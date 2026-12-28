@@ -45,11 +45,13 @@ NEAR_STEP = 1000.0            # near outdoor places stand this far apart: well i
 CACHE = Path(__file__).resolve().parents[2] / "out/sketch-cache"   # the walk's kept results (never committed)
 TIME_LIMIT = 180.0            # seconds one quest's walk may take before it stops and says what it has not reached
 
+ARRIVAL = ("let a thing used or a person spoken to there move it; where only an arrival zone will do, the outline's block "
+           "table says so and the sketch puts a `use` at the spot in its place")
 # The words a writer reaches for that name something the game cannot know or do, each with the nearest thing it can.
 CANNOT = {
-    "enter": "the game cannot know the player is somewhere: let a thing used or a person spoken to there move it",
-    "arrive": "the game cannot know the player is somewhere: let a thing used or a person spoken to there move it",
-    "reach": "the game cannot know the player is somewhere: let a thing used or a person spoken to there move it",
+    "enter": ARRIVAL,
+    "arrive": ARRIVAL,
+    "reach": ARRIVAL,
     "find": "finding moves nothing: the thing found is taken or used, or the person found is spoken to",
     "see": "the game cannot know a thing was looked at: a thing used (a body searched, a note read) moves it",
     "look": "the game cannot know a thing was looked at: a thing used (a body searched, a note read) moves it",
@@ -61,19 +63,21 @@ CANNOT = {
     "count": "the quest cannot count: one named thing or one named death per stage, or a hand-in gated on things "
              "held (`holds jar 3`)",
     "kills": "the quest cannot count: one named death per stage, or a line gated on each named person dead",
-    "cast": "the quest cannot know a spell was cast: a skill check on a line (`skill Restoration 25`) stands in",
+    "cast": "a skill check on a line (`skill Restoration 25`) stands in, also for a spell cast at a person as a test, which the "
+            "outline's block table names",
     "flee": "the quest cannot know a fight was fled: what the player still holds, or who is still alive, stands in",
     "spare": "the quest cannot know someone was spared: a line said to them while they live stands in",
     "follow": "nobody walks for a quest: a person who has gone ahead is a second placement, switched on away "
               "from the player",
     "walk": "nobody walks for a quest: place the person where they are needed",
     "move": "nothing moves for a quest: switch one placement off and another on, away from the player",
-    "scene": "there are no scenes: tell it in a line, or let it have happened already where the player finds it",
+    "scene": "tell it in a line, or let it have happened already where the player finds it; a scene of people speaking in turn is "
+             "named in the outline's block table and stands here as a `line`",
     "price": "no result changes a trader's price: a gold check on a line is the price",
     "met": "the record cannot gate on having spoken before: gate on a stage done at which they spoke",
     "not": "a gate is never negated: use its opposite (alive or dead) or a stage",
-    "hostile": "a line cannot turn its speaker hostile: a person is placed hostile, or the player starts the fight "
-               "(mark the death `choice`)",
+    "hostile": "a person is placed hostile, or speaks: a speaker turned hostile by a line stands here as his death, marked "
+               "`choice`",
 }
 
 CHECKED_WHEN_BUILT = (

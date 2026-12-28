@@ -104,8 +104,11 @@ the document's own extrapolation, derived from cited lore and never from nothing
 - *The player gets there.* The line says how they reach each far place (boat, rootworm or a short walk) and pays
   fixed gold early, enough for the fares.
 - *Each quest is a different kind of job* (a locked box under a household's eyes, an errand into a swamp of
-  beasts, a planned break-in, a ruin of the restless dead), with a turn at half to two-thirds and a finale that is
+  beasts, a planned break-in, a drowned pump-house to set running again), with a turn at half to two-thirds and a finale that is
   a hard choice or a hard place.
+- *A treasure hunt goes through a real dungeon.* Every main quest that sends the player into a ruin, tomb, cave, mine or wreck gives
+  it puzzles, each with a way round, and is long enough to be a journey, of many rooms on several levels
+  ([dungeon-design](../../../docs/design/dungeon-design.md), section 7). The outline's needs of that place say so, with what the puzzles are about.
 - *A title is true of its quest, and no two beside each other are built alike.* A line's titles are written together,
   in one list, as Skyrim's are: a thing (Blood on the Ice), an act (Hitting the Books), a place reached or left (Under
   Saarthal), a person's (Ill Met By Moonlight; Arniel's Endeavor), a single word (Alduin's Wall; Unbound), and only now

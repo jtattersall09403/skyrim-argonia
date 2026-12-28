@@ -80,7 +80,7 @@ reads only the "Local quests" bullet under "Line types" in questlines.md.
 
 | File | What it contains |
 |---|---|
-| `principles/general.md` | what a quest may use and how each dramatic job is done at the ceiling; the owner's bar as craft; truth, trail, world, choices and rewards |
+| `principles/general.md` | how each dramatic job is done at the ceiling; the owner's bar as craft; truth, trail, world, choices and rewards |
 | `principles/actions.md` | the player's skills, patterns of uses, the action plan, the profiles |
 | `principles/questlines.md` | a whole line: how it hangs together, what carries between quests |
 | `principles/investigation.md` | MURDER, MISSING, RECKONING, and a THEFT or FRAUD to solve |
@@ -91,7 +91,8 @@ reads only the "Local quests" bullet under "Line types" in questlines.md.
 | `principles/choices.md` | a choice or several endings: what each outcome gives and costs in play, the outcome table, what builds each kind |
 
 A quest that sends the player into a ruin, tomb, cave, mine or wreck takes its obstacle from that place's own works: read
-[dungeon-design](../../../docs/design/dungeon-design.md), sections 4, 5 and 7, for what a puzzle there may be made of and the way round it.
+[dungeon-design](../../../docs/design/dungeon-design.md), sections 4, 5 and 7, for what a puzzle there may be made of and the way round it. Every dungeon that the main
+quest sends the player into has puzzles on the quest's path, each with its way round.
 
 Each shape lists the `shapeData` sections the record carries (`shapes.yaml`), each described under "Record additions"
 in its file (a THEFT first sets `theftMode`, `commit` when the player steals and `solve` when they find the thief,
@@ -100,8 +101,8 @@ skill, what goes wrong, who pays afterwards).
 
 ## 3. Design at the ceiling
 
-Every step uses only what [quest-system](../quest-system/SKILL.md) lists; a step that needs more is rewritten with
-general.md's table of dramatic jobs, not scripted.
+Every step uses only what the ceiling's table in [quest-system](../quest-system/SKILL.md) lists; a step that needs more is rewritten with
+general.md's table of dramatic jobs, not scripted. The rules below say how each is used.
 
 1. **Skills win the steps.** Each stage that asks something of the player lists the skills it uses (the list is
    general.md's principle 1); climbing and swimming are movement, not skills. A way
@@ -118,8 +119,7 @@ general.md's table of dramatic jobs, not scripted.
    one speaks-first line (rule 8). The place's talkers (talk-write) point at a quest that can start through their rumours:
    the record's `rumours` rows, one each (`place`, `person` by people-source id, `text`), which the build gates on the
    quest's start window. A rumour never tells how the quest ends.
-2. **A stage moves only by an allowed trigger**: a line the player picks, a named thing taken, a named thing used or
-   read, a named person dying, another quest's stage, the player's arrival in an arrival zone (7a). To have the player
+2. **A stage moves only by a trigger on that list.** To have the player
    find a place, put a named thing there to use, read or take, a person there to speak to, or an arrival zone. A person who must be elsewhere next is switched off while the
    player is in another cell and on where they are found, and their line says they went ahead.
 3. **A hand-in is gated on the thing held**, however it was got. Taking a thing writes only a journal note; a thing
@@ -188,6 +188,18 @@ general.md's table of dramatic jobs, not scripted.
    still be heard: an overheard scene (`kind: overheard`, `while`, `within`: two of its people at a spot while the
    quest sends the player there, heard by a player who comes near unseen; blocks.md, an overheard scene). Nothing in
    such a place is a teller, a quest-giver or a rumour.
+7c. **A machine that is broken, mended and then used** (a lift, a pump, a gate, a wheel) is made of blocks we have:
+   - *the broken machine* and *the mended one* are two sets of pieces on the same spot, a state of the place each (place-story, Quest states);
+   - *what is wrong* is found by using or reading one thing at the machine (its empty socket, a note left on it). One thing carries one
+     `use`, so this is not the thing that he works later;
+   - *the part* is a named thing that the player takes, somewhere worth going;
+   - *the mending* is a use of the machine, open from the stage the take sets. Its stage takes the part, fades to black
+     (`fadeToBlack`), switches the broken set off and the mended set on, and gives the next step.
+
+   What the mended machine then does by itself, a lever that moves a gate, a bridge or a water level, is the place's own work and
+   not the quest's ([dungeon-design](../../../docs/design/dungeon-design.md), "What our game can do", which says which parts are owed a first
+   proof). Until the part it needs has been proven, the mended machine opens the way by what a quest can do today: the mending stage unlocks the
+   door, or the mended set holds the bridge or the lowered basket that the broken set lacked. The way it opens leads to something worth having.
 8. **Whoever the player expects to take the initiative leads.** One who sent for the player, one the player is
    brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
    exchange and the player's first prompt answers it. Go through the stages

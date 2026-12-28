@@ -61,8 +61,7 @@ as any change to the method; the quest skills carry it step by step, and their m
   outline set in places the game loads, and read on paper by fresh readers quest by quest until a round converges
   ([story-line](../../.claude/skills/story-line/SKILL.md)). The old quest system is its foundation: its premises,
   factions and spirit kept, its set pieces brought under the ceiling.
-- **The ceiling** is the closed list in quest-system: stages moved by talk, taking, using, a death or another quest;
-  people placed standing; nothing staged in view; anyone can die. An event the story needs has already happened and
+- **The ceiling** is the closed list in quest-system ([the ceiling](../../.claude/skills/quest-system/SKILL.md)); anyone can die. An event the story needs has already happened and
   is found, is told, or happens where the player is not.
 - **Each quest is a record** ([quest-write](../../.claude/skills/quest-write/SKILL.md)) that compiles to the quest
   form ([quest-form](quest-form.md)), routed to the design principles for its shape, with every person, thing, door

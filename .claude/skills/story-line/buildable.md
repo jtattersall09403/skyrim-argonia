@@ -13,77 +13,42 @@ Words of the quest form, glossed once:
 - a **line** is something the player says to a person (a topic, an answer to a question, a greeting, or the one line
   a person speaks first) and what they say back;
 - a **gate** is what must be true for a line to be offered; a **result** is what a stage does as it begins;
-- a **trigger** moves a stage when the player takes a named thing, uses or reads a named thing, or a named person
-  dies, or when another quest reaches a stage;
+- a **trigger** moves a stage when something other than a line happens: a named thing taken, used or read, a named person
+  dead, another quest's stage;
 - an **objective** is the journal's instruction for a stage, with a **marker** on each person or thing it names;
 - **who must live** names a person the quest cannot go on without: their death fails it, with a journal entry;
 - **switching** a person or thing **on or off** makes it appear or vanish; it is only done **away** from the player:
-  in another indoor place, across the line between indoors and outdoors, or far off outdoors.
+  in another indoor place, across the line between indoors and outdoors, or far off outdoors; or behind a fade to black.
 
 ## 1. What the game can know
 
-A stage moves on exactly these, and nothing else:
-
-| It can know | In plain words |
-|---|---|
-| a line was picked | the player said this to this person |
-| a named thing was taken | it went into the player's pack (stolen, looted, bought, given ownership and taken) |
-| a named thing was used or read | a door opened, a container searched, a note or book read, a lever pulled |
-| a named person or creature died | by anyone's hand, at any time |
-| another quest's stage was reached | this quest moves, or starts, when that one does |
-
-A line is offered, or not, by these gates, and nothing else:
-
-| It can check | In plain words |
-|---|---|
-| a stage of this or another quest | is at, is at least, or has passed through |
-| a number we stored | a stage set it: which way an earlier quest ended, which side was taken |
-| faction and rank | the player belongs, at this rank or above |
-| a thing held, or gold | the player holds this named thing (or this many of a stock thing), or this much gold |
-| a skill's level | Speech, Sneak, Lockpicking, Pickpocket, Alchemy, Restoration, a weapon skill, a school |
-| alive or dead | this named person or creature |
-| regard | how this person feels about the player, -4 to 4 |
-| the player's race or sex | |
+What moves a stage and what gates a line are the first two rows of the ceiling's table in
+[quest-system](../quest-system/SKILL.md). Most quests need the plainest of them: a line picked, a thing taken, used or
+read, a death, another quest's stage. An outline may use any other row, and the sketch states it by its nearest word (section 4, "What the
+sketch has no word for").
 
 **What it cannot know, and what stands in.**
 
-- *That the player is somewhere.* A thing used there (a door, a stone, a body's satchel) or a person spoken to there.
-- *That a thing was looked at, or a place found.* A thing used or read there; or a person there who speaks.
+- *That the player is somewhere*, anywhere he may happen to walk. A thing used there (a door, a stone, a body's satchel) or a person
+  spoken to there; where neither fits, an arrival zone across the one way in.
+- *That a thing was looked at.* A thing used or read there; or a person there who speaks.
 - *That a theft, a killing or a trespass was seen.* Skyrim's own crime system answers it under the place's law; the
-  quest knows only that the thing is held or the person dead.
+  quest knows only that the thing is held or the person dead. A thing nobody owns may have one guardian who sees it taken.
 - *How many.* It cannot count. One named thing or one named death per stage; or a hand-in gated on holding several
   of a stock thing (three ash eggs); or a line gated on each named person dead.
-- *That time passed, or the hour.* "Night" and "dusk" are words people say; no step waits.
-- *That a spell was cast.* A line gated on that school's skill stands in (Restoration 25 to ease a burnt hand).
+- *That time passed, or the hour.* "Night" and "dusk" are words people say; no step waits, but for the hour given to prepare a defence.
+- *That a spell was cast* anywhere, at anything. A spell of one school cast at one person as a test; or a line gated on that school's
+  skill (Restoration 25 to ease a burnt hand).
 - *That a fight was fled, or someone spared.* Who is still alive, and a line said to them, stands in.
 - *That the player has met someone before.* A stage done at which they spoke stands in.
-- *What happened in an order.* Only what is held, who is dead and which stages are done; never which came first.
+- *What happened in an order*, save things struck in the order that opens a door. Only what is held, who is dead and which stages are done.
 
 ## 2. What the game can do
 
-A line does one thing: it moves the quest to a stage. **Everything else is done by a stage as it begins:**
-
-| A stage can | In plain words |
-|---|---|
-| give or take a thing, or gold | into or out of the player's pack |
-| set or add to a stored number | for a later line or quest to read |
-| make the player join a faction, set their rank, or put them out of it | |
-| teach the player a spell, power or lasting ability, or take one away | a spell of the load order, under the name we give it |
-| turn a faction's people against the player, or make peace | a faction of the load order: they attack on sight, or no longer do |
-| give the player a perk, or take one away | a perk of the load order, under the name we give it |
-| show a marker on the map | a marker of the quest; it can be travelled to once visited |
-| set the bounty the player carries with a crime faction (0 clears it) | a crime faction of the load order |
-| make a room the player's home | an interior cell of the load order: the room and the unowned things in it become theirs |
-| raise one of the player's skills | by 1 to 10 |
-| open a recipe at a forge, cook pot, tanning rack or smelter | a stage's result, not a line's; the item and 1 to 6 things it needs, each with a count |
-| make the player know every effect of an ingredient | an ingredient of the load order |
-| change a person's regard | -4 to 4 |
-| switch a named person or thing on or off | only away from the player |
-| lock or unlock a named door | |
-| give the player ownership of a container | what it holds is theirs to take, no theft |
-| show a message box | a few words, on the screen |
-| start another quest | at a stage |
-| move on at once to a higher stage | if the player already holds a named thing |
+A line does one thing: it moves the quest to a stage. **Everything else is done by a stage as it begins**, from the third row of the
+ceiling's table in [quest-system](../quest-system/SKILL.md). The sketch's words for each are its results (section 4). Some have limits worth
+knowing as the outline is written: a skill rises by 1 to 10; a regard runs from -4 to 4; a room given is an indoor place the game holds; ownership
+of a container is what makes taking its contents no theft; a stage can move on at once to a higher one if the player already holds a named thing.
 
 A person can be **placed** standing where they are needed, at a fixed level, hostile (they attack on sight) or not;
 a thing on a surface, in a container or carried by a person; a container with a lock, a key and an owner; a door
@@ -93,17 +58,18 @@ locked or not.
 
 - *Move anyone, or the player.* A person who has gone ahead is a second placement of them, switched on away from
   the player; the first is switched off later, away from where the player then stands.
-- *A scene, a walk, someone following, a timetable.* It has already happened and is found; a witness tells it; or
-  it happens where the player is not.
-- *Make a speaking person hostile.* A person is placed hostile, or speaks; never both. If they are to be fought
-  after talking, the player starts the fight (the game lets anyone be attacked) and the death is marked as the
-  player's choice.
+- *A walk, someone following, a timetable.* It has already happened and is found; a witness tells it; or
+  it happens where the player is not. A scene is people standing and speaking in turn, and no more.
+- *Fight someone who has been talked to, unless a line says so.* A person is placed hostile, or speaks. If they are to be fought
+  after talking, the line that ends the talk turns them hostile, or the player starts the fight; either way the sketch marks the death
+  `choice`.
 - *Make a hostile person talk, sell, stand aside, or let anyone pass.* The band stays hostile; the one who speaks is
   someone else, placed apart and not of the band.
 - *Place a body.* A container that was theirs (a satchel, a strongbox) holds what their body would; or they are
   alive at the start and the player finds them killed by what the place holds.
-- *Change a price, teach a skill, change a look, build or burn anything in sight.* A gold check on a line is a
-  price, and it is fixed; a skill book teaches; a burnt camp is a second set of things switched on far away.
+- *Change a price, build or burn anything in sight.* A gold check on a line is a
+  price, and it is fixed; a burnt camp is a second set of things switched on far away, or behind a fade; a broken machine
+  mended is the same (quest-write, rule 7c).
 - *Do something only sometimes.* A stage's results always happen. Two outcomes are two stages.
 - *Switch a group as one.* Eleven stakes, a ring of torches, a crowd: each is a reference of its own, each switched;
   or one thing that reads as the whole group (a row of stakes the place holds as one piece), named as a need of the
@@ -134,14 +100,14 @@ locked or not.
 6. **Ending lines are tried in a stated order** where two could be true at once; the first that holds is said.
 7. **Nobody the quest cannot go on without, unless named.** For every person: if they die at each stage, what moves
    the quest on? If nothing, they must live: name them, with a failed ending and its journal entry.
-8. **A person stands in one place for the whole quest**, and speaks or is hostile, never both.
+8. **A person stands in one place for the whole quest**, and speaks or is placed hostile, never both.
 9. **One name for one thing.** Two people, two bodies, two jars of one name are one thing to the player. A thing
    given in place of a placed one is a stock thing, counted, and every gate checks the stock thing.
 10. **Taken early, dead early.** For every named thing: if the player holds it before the stage that asks for it, the
     stage notices (a take moves on at once when held). For every named person: if they are dead before the stage
     that needs their death, a line at or before that stage gated on them dead moves it.
 11. **Switched only by a line, a take or a use, and far away.** Never by a death or another quest's stage, and never
-    in the cell where the player stands.
+    in the cell where the player stands, except behind a fade to black.
 12. **The journal says only what the player has just done.** A stage reached several ways has an entry true of
     each, or one stage for each way; the same for a player's own words: a prompt that states what someone told the
     player is gated on the stage at which they were told.
@@ -226,6 +192,12 @@ count, side by side, with no comma between them), `ingredient <ingredient form k
 `regard <person> <n>`, `on <ref>`, `off <ref>`, `lock <door>`, `unlock <door>`, `own <container>`, `message "<words>"`,
 `start <quest> <stage>`, `stage <n>`. A form key whose plugin's name holds a space is quoted
 (`home "0AA665:Black Marsh.esm"`).
+
+**What the sketch has no word for.** An arrival, things struck in an order, a yield, a taking in a guardian's sight, a spell cast as a
+test, a speaker turned hostile, a fade, a scene, a choice on a message box and the other rarer rows of the ceiling's table have no statement. The outline's table of step, skill
+and ceiling block says the true one. The sketch puts the nearest statement in its place, so that the walk still runs, with a `#` comment that says
+which block it stands for: a `use` of a thing at the spot for an arrival or an order, a `death ... choice` for a yield or a speaker turned
+hostile, a `line` for a scene, a message's choice or a spell test, a stage with its switches in a `far` place for a fade. The quest writer's record carries the real one.
 
 As the quest writer's record will, `sketch` adds three things for you: a take's stage moves on at once when the thing
 is already held; a take, use or death that could fire after the step it stands for closes there; a job offered at a
@@ -558,7 +530,7 @@ must-live giver fails 96
 **What the game can know.**
 
 - "When the player enters the barn / reaches the ruin / finds the camp": a thing used there or a person spoken to
-  there moves it.
+  there moves it; an arrival zone, where there is neither.
 - "Counting three deaths", "once all the guards are dead": one stage per named death, or a line gated on each dead.
 - "Seen or unseen", "if the theft is noticed": nothing, for an owned thing: Skyrim's crime system answers it, and the
   quest knows the thing is held. A thing that nobody owns, taken while its guardian sees it: `takenInSight`, which
@@ -577,7 +549,7 @@ must-live giver fails 96
   moves to a stage, and the stage does it. One stage per outcome.
 - "He sells it for 150 gold or Speech 35" on the thing he carries: the stage gives ownership of where it lies, or
   the thing is taken from him; a person cannot hand over what is placed.
-- "Told this, he draws": he is not hostile; the player attacks; the death is the player's choice.
+- "Told this, he draws": the line turns him hostile; the sketch has the death, marked `choice`.
 - "The roost lets the bearer pass", "the warband stands aside": hostile people do not; the way past is round them,
   through them, or another speaker's line elsewhere.
 - "A hostile camp's leader who also sells": two people, or one who is not hostile.
@@ -586,7 +558,7 @@ must-live giver fails 96
 - "A ward-stone used as the door's key": the key is a thing the player holds; the stone may be that thing.
 - "Teemal is found hauling at the jetty afterwards": a second placement, switched on by a line away from the jetty.
 - "If named, he is gone": a stage for named and a stage for not named, each with its own switches.
-- "A lesson from the trainer as the reward": a skill book.
+- "A lesson from the trainer as the reward": the stage raises the skill.
 - "Eleven grave-stakes raised": eleven references, or one piece that reads as the row, a need of the place.
 - "Picking that door is a crime": only if the place's rooms are owned; ask for it in the needs of places. "The
   bones are nobody's" in that owned room: they are the room's owner's; put them where nobody owns.

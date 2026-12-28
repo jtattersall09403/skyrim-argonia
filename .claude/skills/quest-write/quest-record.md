@@ -174,7 +174,7 @@ every form ("How a form becomes records" there).
 ## 4. Journal rules
 
 Journal text follows `story/design/text/style-guide.md` § `journal`: first person, past tense for what happened,
-"I'm to ..." for the one step now owed; full names and place names as the game shows them (a person by the name their
+the one step now owed worded as quest-write §3 rule 10 and §3a say; full names and place names as the game shows them (a person by the name their
 base carries, with the role beside it at first mention). One entry per stage (`journal`), written as `journalText`
 in the record, this step only, two to four sentences. An ending's entry may sum up the quest. A failure has its own
 flat entry with its consequence. Directions are landmark prose in the entry beside the objective's target.

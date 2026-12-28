@@ -1,11 +1,9 @@
 # The quest form
 
 A quest is data only: one JSON file per quest in one fixed form, `tools/questform/schema.json` (version 1). The
-form has no place for a scene, a walk, an area to walk into, a timer or a script, so a quest above the ceiling cannot
-be written in it; the added blocks the owner approved (the ending scenes, a choice on a message box, a called ally,
-a stage that kills a named person, a riddle place with no marker until found, the first theft, a visitor on waking,
-a defence with an hour to prepare, a place that changes, a potion the player made) are all in the form, each proven
-at its station before a quest uses it ([blocks](blocks.md), "Blocks approved, all built"). The generic builder turns a form into plugin records; the plugin reader turns the built plugin back
+form has a field for each thing on the ceiling's list ([quest-system](../../.claude/skills/quest-system/SKILL.md)) and for
+nothing else, so a quest above the ceiling cannot be written in it; how each added block is built is in [blocks](blocks.md),
+"Blocks approved, all built". The generic builder turns a form into plugin records; the plugin reader turns the built plugin back
 into a form; the paper game plays a form. Every field not listed here is refused (`additionalProperties: false`
 throughout). Ids, form keys, editor ids and positions are plain strings and numbers.
 

@@ -18,29 +18,10 @@ Binding for `quest-write` and `quest-review`. Each principle ends with its sourc
 | CC | [choice-and-consequence](../../../../docs/research/writing/choice-and-consequence.md) | `P` Principles, `WS` What the sources establish, `K` The kinds of consequence |
 | GK | [outcome-kinds](../../../../docs/research/skyrim/outcome-kinds.md) | the table's rows, by kind |
 
-## What a quest may use
+## Each dramatic job at the ceiling
 
-A quest is one number moved by what the player does, and talk that depends on that number [MW §1; MW §6.1]. The
-closed list is the quest form ([quest-form](../../../../docs/design/quest-form.md)); a step that needs anything
-else is rewritten, never scripted [MW §6.10; OB shape].
-
-- **A stage moves** when the player picks a line, takes a named thing, uses or reads a named thing (a door, a lever,
-  a book, a body), when a named person or creature dies, or when another quest reaches a stage [MW §6.1].
-- **A line or a stage is gated** by a quest's stage, a stored number, faction and rank, a thing held or gold, a skill,
-  a person alive or dead, a person's regard, the player's race or sex, and who is speaking [MW §3].
-- **A line or a stage does** the next stage with its journal entry and objectives (each with a marker), gives or
-  takes things and gold, changes a stored number, a faction, a rank or a regard, locks or unlocks a door, turns its
-  speaker hostile, shows a message box, starts a quest, and switches a named person or thing on or off away from the
-  player [MW §4.6; MW §6.7].
-- **The world per quest** is people placed standing where they are needed, things placed on a surface or in a
-  container (with a lock level, a key and an owner where the play needs them), and doors locked or unlocked.
-  Nothing is built or moved for a quest [MW §6.8; OB shape].
-- **One person per quest may speak first**, standing a few steps from where the player arrives [MW §6.6].
-
-Cut, everywhere: walking into an area, the clock and waiting, being seen or unseen as a quest's own check (one case
-stands: a thing nobody owns, taken in its guardian's sight), scenes,
-people who walk, follow, lead or keep a timetable for a quest, anything appearing, vanishing or moving where the
-player can see it, music and weather [MW §3; MW §4.4; MW §4.5]. Each dramatic job those did is done like this:
+What a quest may use is the ceiling's table in [quest-system](../../quest-system/SKILL.md), a closed list; a step that needs anything
+else is rewritten, never scripted [MW §1; MW §6.10; OB shape]. Each dramatic job is done inside it like this:
 
 | The job | How it is done |
 |---|---|
@@ -48,10 +29,11 @@ player can see it, music and weather [MW §3; MW §4.4; MW §4.5]. Each dramatic
 | suspense in a theft or a break-in | an owned, locked thing whose key a person carries: Skyrim's own crime system supplies being seen, the bounty and the guard, and the quest never checks it [CD P11; MW §6.3]; a thing that nobody owns has no crime to see, so its guardian answers a taking in sight (`takenInSight`), as a rule with a fight to a yield |
 | a chase, a fight that "breaks out" | a hostile person or creature standing where the player must go, whose death moves the quest; or a line whose result makes its speaker attack [MW §4.6; MW §6.7] |
 | an escort, someone who must come along | the person says they will go ahead and is found there; they are switched off where they stood and on at the destination, each away from the player (another interior, or 18,000 units outdoors); the road's danger is a fight on the way [MW §4.5] |
-| "find the place" | a named thing at the place that the player uses, reads or takes (a body, a marker stone, a note) [MW §4.4] |
+| "find the place" | a named thing at the place that the player uses, reads or takes (a body, a marker stone, a note); an arrival zone where nothing there is worth touching [MW §4.4] |
 | an event the story needs (a fire, a rising, a raid) | it has already happened and is found, it is told by a witness, or it happens where the player is not and its aftermath is found [MW §6.8] |
 | a hand-over, a fetch, a report | a line gated on the thing being held, however it was got [MW §6.3] |
-| a finale or a set piece | a hard choice with a named cost, or a hard place (a locked box among armed keepers), never a staged sequence [QL P2; OB shape] |
+| a finale or a set piece | a hard choice with a named cost, or a hard place (a locked box among armed keepers, the last room of a dungeon and its puzzle), never a staged sequence [QL P2; OB shape] |
+| a machine that is broken and mended (a lift, a pump, a gate, a great wheel) | the broken machine used, the part taken, the part fitted by using the machine again behind a fade to black, from then on the mended one (quest-write, rule 7c) |
 | timed aftermath ("after three days...") | what the player finds next time: a person gone, a greeting changed, a topic, a door locked, a price; and a later quest's line reading a stored number [OW P9; OB shape] |
 
 ## The owner's bar, as craft
@@ -142,7 +124,7 @@ player can see it, music and weather [MW §3; MW §4.4; MW §4.5]. Each dramatic
     world really has, a bearing, a word for how far, never a count. A giver who does not know the way names someone
     who does, and the objective points at that person first. The marker shows the obvious main route (the person
     with the key, the front door); a sneakier way is mentioned in words and left to find. A riddle side quest's place alone has no marker until
-    the player finds it ([quest-system](../../quest-system/SKILL.md), "Fifteen added blocks") [OB shape; OB talk;
+    the player finds it ([quest-system](../../quest-system/SKILL.md), the ceiling) [OB shape; OB talk;
     ES P1; ES P2; TJ D].
 26. **One stage, one step.** Each entry says, first person and past tense, what the player has just done, carries
     forward the names and places still needed, and gives the one step now owed; it never tells a later step or an

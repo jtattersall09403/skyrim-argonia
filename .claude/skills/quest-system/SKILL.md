@@ -17,55 +17,33 @@ compiled from the quest's record in the story database, built into the plugin by
 the built plugin into the same form, and played on paper from that form. No quest has code of its own: a handful of
 generic scripts, written once and proven once, carry out every result.
 
-**The ceiling** is Morrowind's level of scripting: a journal number moved by talk and a few simple happenings, and
+**The ceiling** is Morrowind's level of scripting: a journal number moved by talk and a few plain happenings, and
 talk that depends on that number ([morrowind-level-scripting](../../../docs/research/writing/morrowind-level-scripting.md)).
-It is a closed list, with the added blocks named below it, and the form has no field for anything outside them:
+This table is the whole of it and the one place it is written. The other quest skills say how each row is used, never
+what is on the list, and what they do not mention is still allowed when it stands here:
 
 | Kind | A quest may use |
 |---|---|
-| What moves a stage | a line the player picks (a topic, or an answer to a question); taking a named thing; using or reading a named thing (a door, a container, a book, a body); a named person or creature dying; another quest reaching a stage; the player arriving at a place (`placeEntered`, an arrival zone); things struck in an order (`sequenceStruck`, `sequenceWrong`: a chime door) |
+| What moves a stage | a line the player picks (a topic, or an answer to a question); a named thing taken, used or read (a door, a container, a lever, a book, a body, a potion the player made); a thing nobody owns taken in its guardian's sight; a named person or creature dying, or giving up a fight that ends in a yield; another quest reaching a stage; the player arriving at a place (an arrival zone); things struck in an order, and a wrong order; a spell of a school cast at a person as a test; the player's first theft; a visitor who wakes the player from rest; the end of the hour given to prepare a defence |
 | What gates a line or a stage | a quest's stage; a stored number; faction and rank; a thing held, or gold; a skill; a person alive or dead; a person's regard for the player; the player's race or sex; who is speaking; whether they have spoken before |
-| What a line or a stage does | the next stage, its journal entry and its objectives with markers; give or take things and gold; change a stored number, a faction or rank, a regard; switch a named person or thing on or off away from the player (quest-write rule 7); lock or unlock a door; give the player a container's contents; show a message box; start a quest; (a line only) turn its speaker hostile |
-| A person speaking first | one person per quest, with a marker on them (quest-write rule 8) |
-| Who leads, and core exchange first | whoever the player expects to take the initiative opens the exchange, and a person's core exchange (`core: true`) comes before their general talk (quest-write rules 8 and 8a) |
-| The world per quest | people placed standing where they are needed, at fixed levels; things on a measured surface or in a container (with a lock, a key and an owner where the play needs them); doors locked or unlocked |
+| What a line or a stage does | the next stage, its journal entry and its objectives with markers; give or take things and gold; change a stored number, a faction or rank, a bounty, a regard, whether a faction's people attack; teach a spell, a perk, a recipe or an ingredient, raise a skill, give a room, mark a place on the map; switch a named person or thing, or a whole set of them, on or off, away from the player or behind a fade to black; lock or unlock a door; give the player a container's contents; show a message box, with a choice on its buttons; set the player's name; start a quest; kill one named person; start a fight to a yield; give a named ally whom one power calls and another sends away; darken a sick Hist's bark; (a line only) turn its speaker hostile |
+| A person speaking first | one person per quest, with a marker on them |
+| A scene | people who stand where they are and speak in turn: one overheard, a hearing after a fade, an ending with speakers. The main quest's three ending visions alone have one staged scene (a fade, the ending's music, the trees changing, then messages) |
+| The world per quest | people placed standing where they are needed, at fixed levels; things on a measured surface or in a container (with a lock, a key and an owner where the play needs them); doors locked or unlocked; an objective with no marker until the player reaches its place |
 
-In a quest's record a line moves a stage, and its `grants` and the stage it moves to do everything else
-([buildable.md](../story-line/buildable.md) §2). Beyond this table and the added blocks, nothing else exists: no stage is moved by the
-clock, by waiting, by being seen (but for a thing taken in its guardian's sight, `takenInSight`), or by walking into any area but an arrival zone; no scene; nobody who
-walks, follows, leads or works to a timetable for a quest; nothing appearing, vanishing or moving where the player can
-see it; no music or weather; nothing built or moved in the world; no script of a quest's own. A step that seems to
-need one is rewritten: [principles/general.md](../quest-write/principles/general.md) "What a quest may use" gives
-the way each such dramatic job is done inside the ceiling.
+Nothing else exists. No stage is moved by waiting or the hour, by the player being seen, or by how many of a thing were done. Nobody walks,
+follows, leads or keeps a timetable for a quest, the called ally apart. Nothing appears, vanishes, moves or is built
+where the player can see it. No quest changes the weather or has a script of its own. A step that seems to
+need one is rewritten by the table of dramatic jobs
+([principles/general.md](../quest-write/principles/general.md), "Each dramatic job at the ceiling"). In a record a line
+moves a stage, and its `grants` and that stage do everything else; quest-write section 3 has the use of each row, and
+[blocks](../../../docs/design/blocks.md) ("Blocks approved, all built") how each is built.
 
 **Every block is proven in the engine by a walk.** The quest walk in the game is the proof: a shape counts as proven
 when a quest walk has passed using it (`python3 -m tools.questform proven --quest-walk`). A proving-ground station
 ([block-test](../../../docs/design/block-test.md)) is made only to narrow down a fault a quest walk found and could not
 explain; a station that has passed proves its shapes too. Nothing refuses a quest for a shape no station has walked:
 `python3 -m tools.questform proven` reports them.
-
-**The added blocks, all built and open to any quest**; each counts as proven once a quest walk has passed using it
-([blocks](../../../docs/design/blocks.md), "Blocks approved, all built"):
-
-- a choice on a message box's buttons, each button setting a stage;
-- a named ally called to the player's side by one power and sent away by another;
-- a stage that kills one named person;
-- an objective with no marker until the player reaches its place, the journal then saying they guessed right;
-- a sick Hist's bark darkened by our recolour tool;
-- the player's name set from a conversation;
-- a fight that ends in a yield;
-- a visitor who wakes the player from rest;
-- the player's first theft starting a quest;
-- a fade to black after which a person is gone;
-- a spell cast in front of a person as a test;
-- a potion the player made, handed in;
-- a defence with an hour to prepare;
-- a hearing after a fade;
-- a place that changes after a line ends;
-- an ending with no speakers, and an ending scene with speakers.
-
-**One added block for one use only**, the main quest's three ending visions and nothing else: one staged ending
-scene (a fade to black, the ending's music and the trees shown changing, then messages).
 
 **Anyone can die.** No person of our places, placed by us or carried from a source mod, is made unkillable (what the place build takes from a source base and drops: `place-npcs`, The base). A quest lists the people it
 cannot go on without; if one dies the quest fails with a journal entry. Quest-write rule 5 gives the windows, the
