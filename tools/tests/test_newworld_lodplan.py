@@ -483,3 +483,28 @@ def test_a_kit_ruin_with_far_models_of_its_own_is_on_the_map_where_its_block_has
     full = [row("Ruin", "argonia\\gideon\\arggidruinfall.nif")]
     lodplan.own_on_map(full, blocks, {16: collections.Counter({(0, 0): lodplan.BUDGET[16]})}, None, None)
     assert not full[0].get("lod16")
+
+
+def test_a_large_building_the_map_has_no_room_for_is_drawn_there_by_a_light_model_and_no_other_is_lost():
+    def rows():
+        return [dict(_place_row("a", "bighouse.nif", 1, 1500, 8000, 0), high=700), dict(_place_row("b", "farmhouse.nif", 1, 1400, 8000, 0), high=700)]
+    blocks = {s: {4: collections.Counter({(i * 4, 0): 1}), 8: collections.Counter({(i * 8, 0): 1}), 16: collections.Counter({(0, 0): 1})}
+              for i, s in enumerate(("a", "b"))}
+    (big, late), targets = (rs := rows()), {}
+    load = _far(rs, blocks, targets)
+    assert big["lod16"] and big["mech"] == "object"
+    assert late["mech"] == "object" and not late.get("lod16") and "owed for LOD16" in late["why"] and list(targets) == ["farmhouse.nif"]
+    made = {"farmhouse.nif": {"lod": "lod\\farmhouse_lod.nif", "target": 741, "triangles": 200}}
+    (big, late) = rs = rows()
+    load = _far(rs, blocks, {}, made)
+    assert big["lod16"] and big["mech"] == "object" and late["lod16"] and late["mech"] == "lodmodel" and late.get("lod4", True)
+    assert load[16][(0, 0)] == 8200
+
+
+def test_a_tree_only_a_quest_shows_takes_no_room_on_the_map():
+    hist = dict(_place_row("h", "histtree.nif", 1, 2000, 9000, 0), tree_shared=True, landmark=True, lod16=True, state=True)
+    blocks = {"h": {lvl: collections.Counter({(0, 0): 1}) for lvl in (4, 8, 16)}}
+    load, _ = lodplan.squares_first([hist], blocks, {})
+    assert load[4][(0, 0)] == 9000 and not load[16][(0, 0)]
+    del hist["state"]
+    assert lodplan.squares_first([hist], blocks, {})[0][16][(0, 0)] == 9000

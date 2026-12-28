@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import copy
 import glob
 import json
 import math
@@ -381,24 +382,52 @@ def squares_first(rows: list[dict], blocks: dict, made: dict) -> tuple[dict, dic
                 load[lvl][k] += v * t
     for r in (r for r in rows if r.get("tree_shared") and r["mech"] == "object"):  # a place's Hist, drawn whole: with the squares
         for lvl in CITY if r["lod16"] else (4,):
+            if lvl == 16 and r.get("state"):
+                continue        # one a quest shows and hides is never drawn on the map
             for k, v in blocks[r["source"]][lvl].items():
                 load[lvl][k] += v * r["triangles"]
     return load, targets
 
 
 def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: dict, city: dict | None = None) -> None:
+    """The world map's level for a place's buildings (`_far_levels`), so that no large building is left off for another's
+    detail: where a block would leave one with LOD4 alone, a large building drawn there by its full model takes a derived
+    one instead, the smallest first, until every large one is on the map or none is left to lighten."""
+    light: set[str] = set()
+    while True:
+        rs, ld, tg = copy.deepcopy((rows, load, targets))
+        _far_levels(rs, blocks, ld, tg, made, city, light)
+        on = [r for r in rs if r.get("cls") == "place" and not r.get("landmark") and not r.get("square") and not r.get("state")
+              and r.get("triangles") and is_building(_model(r), r["magnitude"], r.get("high", 0)) and not FAR_SKIP.search(_model(r))]
+        full = {k for r in on if r["mech"] in ("object", "lodmodel") and r.get("lod4", True) and r.get("lod16") is not True
+                and "is owed for LOD16" not in r["why"] for k in blocks[r["source"]].get(16, {})}
+        heavy = [r for r in on if r["mech"] == "object" and r.get("lod16") is True and r.get("lod4", True) and r["triangles"] > LOD_MAX
+                 and _model(r) not in light and full & set(blocks[r["source"]].get(16, {}))]
+        if not heavy:
+            break
+        light.add(_model(min(reversed(heavy), key=lambda r: r["magnitude"])))
+    for r, new in zip(rows, rs):
+        r.clear()
+        r.update(new)
+    for old, new in ((load, ld), (targets, tg)):
+        old.clear()
+        old.update(new)
+
+
+def _far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: dict, city: dict | None, light: set[str]) -> None:
     """The world map's level for a place's buildings: LOD16, inside each block's BUDGET[16] beside what is already in it
     (a landmark's own three levels first). Largest first, a model's bases together (a rule is per model):
       - a large static drawn at LOD4 (the PLACE_MAGNITUDE rule) also at LOD8 and LOD16 by the same model, when no LOD8
-        or LOD16 block would pass its BUDGET; else it keeps LOD4 alone;
+        or LOD16 block would pass its BUDGET; else a building is drawn by a derived LOD model that fits (as below), and
+        anything else keeps LOD4 alone;
       - a building under that floor, or a large one the LOD4 budget refused: at LOD16 alone, by its full model when it
         fits, else by a derived LOD model (lodmodels.py: <model>_lod.nif, LOD_RATIO of the triangles, at most LOD_MAX)
         shrunk to what the crowded block has room for (its target joins lod_targets); drawn once made, owed till then;
         a block with no room for LOD_MIN triangles a building drops that building: the smallest go first.
     Fills load[8] and load[16]; load[16] holds what is taken."""
     load.setdefault(16, collections.Counter())
-    for r in rows:  # a landmark's LOD16 is its own rule, counted first
-        if r.get("landmark") and r.get("lod16") and r["mech"] in ("object", "lodmodel") and not r.get("tree_shared"):
+    for r in rows:  # a landmark's LOD16 is its own rule, counted first; one a quest shows and hides is never drawn there
+        if r.get("landmark") and not r.get("state") and r.get("lod16") and r["mech"] in ("object", "lodmodel") and not r.get("tree_shared"):
             t = r.get("lod_triangles") or r.get("triangles") or 0
             for k, v in blocks[r["source"]].get(16, {}).items():
                 load[16][k] += v * t
@@ -420,15 +449,15 @@ def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: 
             full = targets[model]
 
         def room(t: int, lvls: tuple) -> bool:
-            return all(load[lvl][k] + v * t <= most(lvl, k, city) for lvl in lvls for r in rs for k, v in blocks[r["source"]].get(lvl, {}).items())
+            return all(load[lvl][k] + v * t <= most(lvl, k, city) for lvl in lvls for r in rs if not (lvl == 16 and r.get("state")) for k, v in blocks[r["source"]].get(lvl, {}).items())
 
         def take(t: int, lvls: tuple) -> None:
             for lvl in lvls:
-                for r in rs:
+                for r in (r for r in rs if not (lvl == 16 and r.get("state"))):        # what a quest shows and hides is not drawn there
                     for k, v in blocks[r["source"]].get(lvl, {}).items():
                         load[lvl][k] += v * t
         lvls = (8, 16) if lod4 and rs[0]["mech"] == "object" else (16,)
-        if room(full, lvls):
+        if model not in light and room(full, lvls):
             take(full, lvls)
             for r in rs:
                 r["lod16"] = True
@@ -437,21 +466,33 @@ def far_levels(rows: list[dict], blocks: dict, load: dict, targets: dict, made: 
                     r.update(mech="object", lod4=False, lod8=False, heavy=False,
                              why="a place's building: its full model at LOD16 alone, for the world map")
             continue
-        if lod4:  # a drawn-at-LOD4 large static that does not fit LOD8 and LOD16 keeps LOD4 alone
-            continue
+        if lod4 and (rs[0]["mech"] != "object" or not is_building(model, rs[0]["magnitude"], rs[0].get("high", 0))):
+            continue  # a drawn-at-LOD4 large static that does not fit LOD8 and LOD16 keeps LOD4 alone; a building goes on
         t0 = max(LOD_MIN, min(LOD_MAX, round(full * LOD_RATIO), full))
         t = t0
         for r in rs:
             for k, v in blocks[r["source"]].get(16, {}).items():
                 t = min(t, (most(16, k, city) - load[16][k]) // max(v, 1))
+        if t < LOD_MIN and lod4:
+            for r in rs:
+                r["why"] += f"; no room for a LOD16 model of {LOD_MIN} triangles in its block"
+            continue
         if t < LOD_MIN:
             for r in rs:
                 r.update(mech="none", lod4=False, lod8=False, lod16=False, heavy=True,
                          why=f"a place's building: no room for a LOD16 model of {LOD_MIN} triangles in its block (past Tamriel's {BUDGET[16]})")
             continue
-        take(t, (16,))
+        take(min(t, made[model]["triangles"]) if lod4 and model in made else t, (16,))
         targets[model] = min(targets.get(model, t), t)
         ok = model in made  # used as it was made, whatever today's target
+        if lod4:  # a large building: near, as it was; on the map by a far model that fits its block
+            for r in rs:
+                if ok:
+                    r.update(mech="lodmodel", lod_model=made[model]["lod"], lod_triangles=made[model]["triangles"], lod16=True,
+                             why=f"a place's large building whose full model does not fit its LOD16 block: its derived LOD model {made[model]['lod']} ({made[model]['triangles']} triangles)")
+                else:
+                    r["why"] += f"; a LOD model of {targets[model]} triangles is owed for LOD16 (lodmodels.py build)"
+            continue
         for r in rs:
             r.update(lod4=False, lod8=False, lod16=True, heavy=False, far16=targets[model])
             if ok:
@@ -608,13 +649,9 @@ HIST = re.compile(r"\\hist trees\\histtree\d")        # a Hist: the tree a place
 
 def own_on_map(rows: list[dict], blocks: dict, load: dict, city: dict | None, read) -> None:
     """A place's building with far models of its own (a kit's), which DynDOLOD's catch-all rule draws at LOD4 alone: that
-    model at LOD16 too, where each block has room for it. Largest first; no rule of the tool's is written for it: its lines
+    model at LOD16 too, where each block has room for it beside the squares and the Hists. Largest first; no rule of the tool's is written for it: its lines
     are given the level by the edit (farland.py)."""
     load.setdefault(16, collections.Counter())
-    for r in rows:              # planned, and never drawn: what a quest shows and hides has no lines of its own
-        if r.get("state") and r.get("lod16") is True and r["mech"] in ("object", "lodmodel"):
-            for k, v in blocks[r["source"]].get(16, {}).items():
-                load[16][k] -= v * (r.get("lod_triangles") or r.get("triangles") or 0)
     for r in sorted((r for r in rows if r.get("cls") == "place" and r["mech"] == "own" and not r.get("landmark")), key=lambda r: (-r["magnitude"], r["edid"])):
         m = _model(r)
         if not r.get("high", 0) >= BUILDING_HEIGHT or r["magnitude"] < BUILDING_MAGNITUDE or NOT_BUILDING.search("\\" + m) \
@@ -742,8 +779,8 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
             over = [k for k in blocks[r["source"]][4] if load[4][k] > most(4, k, city)]
             if over:
                 raise ValueError(f"{r['edid']}: LOD4 block at {load[4][over[0]]} triangles with its LOD model, past {most(4, over[0], city)}")
+    own_on_map(rows, blocks, load, city, read)      # first: these have one far model each, and the others may be made to fit
     far_levels(rows, blocks, load, targets, made, city)
-    own_on_map(rows, blocks, load, city, read)
     trees = [r for r in rows if r["mech"] == "tree"]
     if len(trees) > BILLBOARD_CAP:  # the atlas holds 256: the most-placed keep theirs
         trees.sort(key=lambda r: -r["refs"])
