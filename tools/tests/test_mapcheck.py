@@ -85,3 +85,21 @@ def test_a_leafy_tree_in_crossed_cards_or_without_its_crown_fails(monkeypatch, t
     held[0] = (worn, None, maptrees.TEXTURE)
     rows[0][15] = "a.dds"
     assert any("crossed cards" in x for x in mapcheck.crowns_fault(trees, {(0, 0): f}, tmp_path, None))
+
+
+def test_a_leaning_mast_is_looked_for_where_it_leans():
+    s = mapcheck.stood([0.0, 0.0, 100.0], [1.5708, 0.0, 0.0], 1.0, [-10, -10, 0, 10, 10, 1000])
+    assert s["off"] + s["reach"] > 990 and s["high"] < 20
+
+
+def test_a_built_place_with_nothing_on_the_map_or_its_hist_left_off_fails_by_name():
+    built = {"a": (0.0, 0.0, 100.0), "b": (50000.0, 0.0, 100.0)}
+    refs = [{"mask": "P.esp;00000901", "base": "x", "model": "argonia\\trees\\Hist trees\\HistTree01.nif", "obnd": [-900, -900, 0, 900, 900, 1700], "scale": 1.0,
+             "pos": [10.0, 10.0, 0.0], "edid": "Hist"}]
+    doc = {"stand_ins": [], "bases": [{"cls": "place", "source": "places:x", "edid": "Hist", "mech": "none", "why": "over", "lod16": False, "magnitude": 3000}]}
+    hall = {"edid": "Hall", "model": "hall.nif", "spot": (5.0, 5.0)}
+    got = mapcheck.places_fault(built, refs, doc, [hall], [])
+    assert len(got) == 2 and "b is not on the map" in got[0] and "a: 1 of Hist" in got[1]
+    doc["stand_ins"] = [{"ref": "p.esp:000901", "pos": [10.0, 10.0, 0.0]}]
+    assert len(mapcheck.places_fault(built, refs, doc, [hall, {**hall, "spot": (50000.0, 5.0)}], [])) == 0
+    assert "a is not on the map" in mapcheck.places_fault(built, refs, doc, [hall], ["Hall (hall.nif) at 5, 5: 0 vertices"])[0]

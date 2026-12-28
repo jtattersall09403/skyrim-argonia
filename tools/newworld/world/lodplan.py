@@ -589,7 +589,7 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
         row = {"edid": r["edid"], "plugin": r["base"].split(":", 1)[1], "key": r["base"], "source": src,
                "sig": r.get("sig", "STAT"), "cls": "place", "refs": n[src], "magnitude": round(mag), "model": r["model"],
                "mech": mech, "why": why, "triangles": triangles(model, read) if mech == "object" else None,
-               "lod_model": lm, "lod8": mark and mech == "object"}
+               "high": round(o[5]), "lod_model": lm, "lod8": mark and mech == "object"}
         if far_only:
             row["lod4"] = False
         if square:
@@ -600,6 +600,56 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
             row.update(landmark=True, mask=r["mask"], lod16=mech == "object", distant_lod=bool(r.get("distant_lod")))
         rows.append(row)
     return rows, blocks
+
+
+RUIN = re.compile(r"ruin", re.I)
+HIST = re.compile(r"\\hist trees\\histtree\d")        # a Hist: the tree a place is known by
+
+
+def own_on_map(rows: list[dict], blocks: dict, load: dict, city: dict | None, read) -> None:
+    """A place's building with far models of its own (a kit's), which DynDOLOD's catch-all rule draws at LOD4 alone: that
+    model at LOD16 too, where each block has room for it. Largest first; no rule of the tool's is written for it: its lines
+    are given the level by the edit (farland.py)."""
+    load.setdefault(16, collections.Counter())
+    for r in rows:              # planned, and never drawn: what a quest shows and hides has no lines of its own
+        if r.get("state") and r.get("lod16") is True and r["mech"] in ("object", "lodmodel"):
+            for k, v in blocks[r["source"]].get(16, {}).items():
+                load[16][k] -= v * (r.get("lod_triangles") or r.get("triangles") or 0)
+    for r in sorted((r for r in rows if r.get("cls") == "place" and r["mech"] == "own" and not r.get("landmark")), key=lambda r: (-r["magnitude"], r["edid"])):
+        m = _model(r)
+        if not r.get("high", 0) >= BUILDING_HEIGHT or r["magnitude"] < BUILDING_MAGNITUDE or NOT_BUILDING.search("\\" + m) \
+                or not (BUILDING_WORDS.search(m) or RUIN.search(m)):
+            continue
+        t = triangles(r.get("lod_model") or lod_model(m, read) or m, read) or 0
+        at = blocks[r["source"]].get(16, {})
+        if all(load[16][k] + v * t <= most(16, k, city) for k, v in at.items()):
+            r["lod16"], r["lod_triangles"] = True, t
+            for k, v in at.items():
+                load[16][k] += v * t
+
+
+def stand_ins(place_list: list[dict], rows: list[dict]) -> list[dict]:
+    """A place's Hist, whose model trees of the forest have too: it is drawn far away and on the map as such a tree is, by its billboard and its crown. [{"ref": "<plugin>:<form id>", "as": the forest tree's editor id, "edid"}].
+    One a quest shows and hides is drawn when another state of the same model stands on the same spot, so that a tree
+    is there whatever the quest has done; the states share the one far form."""
+    forest = {}
+    for r in sorted((r for r in rows if r["mech"] == "tree" and r.get("lod16") == "billboard"), key=lambda r: (-r["refs"], r["edid"])):
+        forest.setdefault(_model(r), r["edid"])
+    spots = collections.defaultdict(list)
+    whole = {r["source"] for r in rows if r["mech"] in ("object", "lodmodel") and r.get("lod16") is True and not r.get("state")}
+    for r in place_list:
+        if ("landmark:" + r["mask"] if r.get("landmark") else "places:" + r["base"]) in whole:
+            continue          # drawn by its own model
+        m = r["model"].replace("/", "\\").lower()
+        if m in forest and HIST.search(m) and r["obnd"][5] * r["scale"] >= MIN_HEIGHT:
+            spots[m, tuple(round(v) for v in r["pos"])].append(r)
+    out = []
+    for (m, _), rs in sorted(spots.items()):
+        always = [r for r in rs if not r.get("state")]
+        for r in always or (sorted(rs, key=lambda r: r["mask"])[:1] if len(rs) > 1 else []):
+            plug, fid = r["mask"].split(";")
+            out.append({"ref": f"{plug.lower()}:{fid[-6:].lower()}", "as": forest[m], "edid": r["edid"], "pos": [round(v, 1) for v in r["pos"]], "scale": r["scale"]})
+    return out
 
 
 def build_rows(plugin: Path, read=None, lodmodels: Path | None = None, places: Path | None = None) -> list[dict]:
@@ -616,7 +666,7 @@ def build(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
            "counts": {k: {"bases": v[0], "refs": v[1]} for k, v in sorted(tally.items())}, "lod_targets": targets,
            "tree_models": sorted({_model(r) for r in rows if r["mech"] == "tree"}),
            "lod_faces": sorted({_model(r) for r in rows if by_faces(r)} & targets.keys()),
-           "bases": rows}
+           "stand_ins": bases["stand_ins"], "bases": rows}
     d = plugin / "map"
     d.mkdir(parents=True, exist_ok=True)
     (d / "lodplan.json").write_text(json.dumps(doc, indent=1))
@@ -693,12 +743,13 @@ def _plan(plugin: Path, read=None, lodmodels: Path | None = None, places: Path |
             if over:
                 raise ValueError(f"{r['edid']}: LOD4 block at {load[4][over[0]]} triangles with its LOD model, past {most(4, over[0], city)}")
     far_levels(rows, blocks, load, targets, made, city)
+    own_on_map(rows, blocks, load, city, read)
     trees = [r for r in rows if r["mech"] == "tree"]
     if len(trees) > BILLBOARD_CAP:  # the atlas holds 256: the most-placed keep theirs
         trees.sort(key=lambda r: -r["refs"])
         for r in trees[BILLBOARD_CAP:]:
             r["mech"], r["why"] = "none", f"past the {BILLBOARD_CAP}-billboard atlas (fewer refs than the {BILLBOARD_CAP} kept)"
-    return rows, targets, bases
+    return rows, targets, {**bases, "stand_ins": stand_ins(place_list or [], rows)}
 
 
 def worlds(plugin: Path) -> list[str]:

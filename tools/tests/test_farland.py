@@ -370,3 +370,22 @@ def test_a_plant_of_the_sea_bed_gets_no_crown_and_leaves_the_map(crossed):
     plan.write_text(json.dumps({"bases": [{"edid": "Tree", "mech": "tree", "model": "tree.nif", "refs": 2, "key": None, "lod16": "None"}]}))
     with pytest.raises(SystemExit, match="no tree wears crossed cards"):
         crossed.order(world(), cells={}, plan=plan, crowns=True)
+
+
+def test_what_the_plan_puts_on_the_map_is_given_its_level_16_by_the_edit_of_what_moved(made):
+    """A place's building drawn by its own far model at level 4 alone, and a place's Hist drawn as the forest's tree is."""
+    plan = made.tmp / "lodplan.json"
+    fern = "argonianewworld.esm:000904"
+    doc = {"stand_ins": [{"ref": fern, "as": "Tree", "edid": "Fern"}],
+           "bases": [{"edid": "Hut", "mech": "own", "cls": "place", "model": "arch\\Hut.nif", "refs": 1, "key": None, "lod16": True},
+                     {"edid": "Rock", "mech": "own", "cls": "place", "model": "rock.nif", "refs": 1, "key": None, "lod16": None}]}
+    plan.write_text(json.dumps(doc))
+    e = made.order(world(), plan=plan, grass=False)
+    assert not e["new_bases"] and not e["textures"]
+    rows = {r[0][2:].lower(): r for r in F.read_export(made.out / "in" / f"LODGen_SSE_Export_{W}.txt")[1]}
+    assert rows["000902"][15] == rows["000902"][13] == "lod\\hut_lod_0.nif"
+    assert not rows["000901"][15:16] or not rows["000901"][15]
+    assert rows["000904"][9:] == rows["000900"][9:] and rows["000904"][2] == F._num(float(np.float32(-31.4 * 4096)))
+    F.take(made.home, made.out, made.laid(e), [made.esm])
+    with pytest.raises(SystemExit, match="every cell is as it was made"):
+        made.order(world(), plan=plan, grass=False)

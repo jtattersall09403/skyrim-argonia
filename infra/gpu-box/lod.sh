@@ -498,7 +498,7 @@ do_edit() {  # one edit of the made far landscape, each part of it done once: a 
     if ! did texgen; then ps1 prepare -Edit -Keep none; ps1 texgen -Edit -Key "$id" -ToolKey "$id"; now_did texgen; fi
     ps1 dyndolod -Edit -Key "$id"
     rm -rf "$out/export"; "$run" get "$MW/edit/export" "$out/" >/dev/null
-    farland merge --order "$EDIT" --export "$out/export" $(over); rm -rf "$out/export"; now_did merged
+    farland merge --order "$EDIT" --export "$out/export" --plan "$plug/map/lodplan.json" $(over); rm -rf "$out/export"; now_did merged
   fi
   if ! did inputs; then "$run" put "$EDIT/in" "$MW/edit/" >/dev/null; now_did inputs; fi
   if [ "$(n textures)" != 0 ] && ! did terrain; then ps1 terrain -Edit -Key "$id" -ToolKey "$id"; now_did terrain; fi

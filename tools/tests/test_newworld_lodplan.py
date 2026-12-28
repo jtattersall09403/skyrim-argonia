@@ -460,3 +460,26 @@ def test_kelp_has_no_place_on_the_map_and_a_quest_states_piece_owes_no_far_form(
     ref = {"base": "H:P.esp", "edid": "H", "model": "a\\hut.nif", "obnd": [-600, -600, 0, 600, 600, 700], "pos": [0.0, 0.0, 0.0]}
     assert lodplan.place_rows([{**ref, "state": True}], lambda p: None, set())[0][0]["state"]
     assert "state" not in lodplan.place_rows([{**ref, "state": True}, ref], lambda p: None, set())[0][0]
+
+
+def test_a_places_hist_stands_in_as_the_forests_tree_of_its_model_whatever_a_quest_shows():
+    m = "argonia\\trees\\Hist trees\\HistTree01.nif"
+    forest = {"mech": "tree", "lod16": "billboard", "refs": 9, "edid": "ForestHist", "model": m, "source": "w"}
+
+    def ref(n, pos, state):
+        return {"model": m, "obnd": [0, 0, 0, 900, 900, 1700], "scale": 1.0, "pos": pos, "state": state, "mask": f"P.esp;00000{n}", "base": "b", "edid": n}
+    got = lodplan.stand_ins([ref("901", [0, 0, 0], True), ref("902", [0, 0, 0], True), ref("903", [9e3, 0, 0], True), ref("904", [2e4, 0, 0], False)], [forest])
+    assert [(s["ref"], s["as"]) for s in got] == [("p.esp:000901", "ForestHist"), ("p.esp:000904", "ForestHist")]      # 903: there only after its quest
+
+
+def test_a_kit_ruin_with_far_models_of_its_own_is_on_the_map_where_its_block_has_room(monkeypatch):
+    import collections
+    monkeypatch.setattr(lodplan, "triangles", lambda m, read: 300)
+    row = lambda e, m: {"edid": e, "cls": "place", "mech": "own", "model": m, "lod_model": "x_lod_0.nif", "high": 500, "magnitude": 800, "source": e}      # noqa: E731
+    rows = [row("Ruin", "argonia\\gideon\\arggidruinfall.nif"), row("Rock", "argonia\\rock01.nif")]
+    blocks = {e: {16: collections.Counter({(0, 0): 2})} for e in ("Ruin", "Rock")}
+    lodplan.own_on_map(rows, blocks, {}, None, None)
+    assert rows[0]["lod16"] is True and rows[0]["lod_triangles"] == 300 and not rows[1].get("lod16")
+    full = [row("Ruin", "argonia\\gideon\\arggidruinfall.nif")]
+    lodplan.own_on_map(full, blocks, {16: collections.Counter({(0, 0): lodplan.BUDGET[16]})}, None, None)
+    assert not full[0].get("lod16")

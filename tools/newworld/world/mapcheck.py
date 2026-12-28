@@ -83,29 +83,111 @@ def drawn_from(folder: Path) -> dict[str, str]:
     return out
 
 
-def buildings(plugin: Path, places: Path | None, drawn: dict[str, str] | None = None) -> list[dict]:
-    """Every reference the plan draws at LOD16 as a place's building: its block, its spot, the middle and reach of its bounds."""
+def cleared(esm: Path, places: Path) -> tuple[set[tuple[int, int]], dict]:
+    """The spots of the world's own things that the places took away or moved, where no far form stands; and each cell's
+    water height."""
+    from tools.newworld.world import farland
+    was, now = farland.look([esm]), farland.look([esm, places])
+    return ({(round(v[5][0]), round(v[5][1])) for k, v in was.refs.items() if k not in now.refs or now.refs[k][5] != v[5]},
+            {k: v[0] for k, v in now.heights.items()})
+
+
+def stood(pos: list, rot: list, scale: float, obnd: list) -> dict:
+    """Where a thing's bounds are once it is turned and leant as it stands: a mast that lies over reaches far from its spot."""
+    from tools.navmesh import pose
+    o = obnd
+    P = np.array([[x, y, z] for x in (o[0], o[3]) for y in (o[1], o[4]) for z in (o[2], o[5])], float) * scale
+    P = P @ pose.rotation(*rot).T
+    lo, hi = P.min(0), P.max(0)
+    return {"at": tuple(pos[:2]), "z": pos[2], "off": math.hypot((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2),
+            "reach": math.dist(lo[:2], hi[:2]) / 2, "low": float(lo[2]), "high": float(hi[2])}
+
+
+def buildings(plugin: Path, places: Path | None, drawn: dict[str, str] | None = None, refs: list[dict] | None = None) -> list[dict]:
+    """Every reference the plan draws at LOD16 as a place's building or Hist: its block, its spot, the middle and reach of its
+    bounds."""
     from tools.newworld.world import lodplan
-    plan = json.loads((plugin / "map" / "lodplan.json").read_text())["bases"]
-    rows = {r["source"]: r for r in plan if r.get("cls") == "place" and r.get("lod16") is True and r["mech"] in ("object", "lodmodel")}
+    doc = json.loads((plugin / "map" / "lodplan.json").read_text())
+    rows = {r["source"]: r for r in doc["bases"] if r.get("cls") == "place" and r.get("lod16") is True and r["mech"] in ("object", "lodmodel", "own")}
+    hist = {s["ref"]: s for s in doc.get("stand_ins", ())}
     got = []
-    for r in lodplan.place_refs(places) if places else []:
+    refs = refs if refs is not None else lodplan.place_refs(places) if places else []
+    for r in refs:
+        plug, fid = r["mask"].split(";")
+        if (s := hist.get(f"{plug.lower()}:{fid[-6:].lower()}")):
+            got.append(({"edid": r["edid"], "model": r["model"], "as": s["as"], "triangles": 0}, r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1.0), r["obnd"]))
+            continue
         if r.get("state"):
             continue              # shown by a quest's state: no far form
         if (row := rows.get("landmark:" + r["mask"] if r.get("landmark") else "places:" + r["base"])):
-            got.append((row, r["pos"], [v * r.get("scale", 1.0) for v in r["obnd"]]))
+            got.append((row, r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1.0), r["obnd"]))
     for row in rows.values():
         for p in (row.get("probe") or {}).get("refs", ()):
-            got.append((row, p["pos"], row["probe"]["obnd"]))
+            got.append((row, p["pos"], [0, 0, 0], 1.0, row["probe"]["obnd"]))
     held = plugin.parent / "lodmodels" / "manifest.json"
     ours = {m["lod"].lower(): m["triangles"] for m in json.loads(held.read_text())["models"].values()} if held.exists() else {}
     read, tris = lodplan.resolver() if drawn else None, {}
-    for e in {w["edid"].lower() for w, _, _ in got} & (drawn or {}).keys():
+    for e in {w["edid"].lower() for w, *_ in got if not w.get("as")} & (drawn or {}).keys():
         m = drawn[e]
-        tris[e] = ours.get(m) or lodplan.triangles(m, read)
-    return [{"edid": w["edid"], "model": w["model"], "tris": tris.get(w["edid"].lower()) or w.get("lod_triangles") or w.get("triangles") or 0, "at": tuple(p[:2]), "z": p[2],
-             "off": math.hypot((o[0] + o[3]) / 2, (o[1] + o[4]) / 2), "reach": math.dist(o[:2], o[3:5]) / 2, "low": o[2], "high": o[5]}
-            for w, p, o in got]
+        tris[e] = ours.get(m) or lodplan.triangles(m, read) or 1          # one of the tool's own far models, not held here: any of it
+    return [{"edid": w["edid"], "model": w["model"], "tris": tris.get(w["edid"].lower()) or w.get("lod_triangles") or w.get("triangles") or 0, "spot": tuple(p[:2]),
+             **stood(p, rot, size, o)} for w, p, rot, size, o in got]
+
+
+GREAT = 450.0          # the least height or width of a building the map must hold: under it, it is less than a dozen pixels
+
+
+def places_fault(built: dict[str, tuple[float, float, float]], refs: list[dict], doc: dict, rows: list[dict], faults: list[str]) -> list[str]:
+    """Every built place is on the map: each has buildings of its own that stand in the map's files, and none of its great
+    buildings or its Hist is left off by the plan. built: {place: (x, y, the reach of its things)}."""
+    from tools.newworld.world import lodplan
+    out = []
+    near = lambda x, y: min(built, key=lambda p: math.dist(built[p][:2], (x, y)) - built[p][2])      # noqa: E731
+    lost = {(f.split(" (")[0], f.split(" at ")[1].split(":")[0]) for f in faults if " at " in f}
+    n = dict.fromkeys(built, 0)
+    for r in rows:
+        if (r["edid"], f"{r['spot'][0]:.0f}, {r['spot'][1]:.0f}") not in lost:
+            n[near(*r["spot"])] += 1
+    out += [f"the built place {p} is not on the map: none of its buildings stands in the map's files" for p, k in sorted(n.items()) if not k]
+    plan = {r["source"]: r for r in doc["bases"] if r.get("cls") == "place"}
+    hist, spots = {s["ref"] for s in doc.get("stand_ins", ())}, {tuple(s["pos"]) for s in doc.get("stand_ins", ())}
+    off = collections.Counter()
+    for r in refs:
+        row = plan.get("landmark:" + r["mask"] if r.get("landmark") else "places:" + r["base"])
+        m = r["model"].replace("/", "\\").lower()
+        if row is None or row.get("lod16") is True and not r.get("state") or "no room for a LOD16 model" in row["why"]:
+            continue
+        plug, fid = r["mask"].split(";")
+        if lodplan.HIST.search(m) and r["obnd"][5] * r["scale"] >= lodplan.MIN_HEIGHT:
+            if f"{plug.lower()}:{fid[-6:].lower()}" not in hist and tuple(round(v, 1) for v in r["pos"]) not in spots:
+                off[near(*r["pos"][:2]), r["edid"]] += 1
+        elif not r.get("state") and row["mech"] != "none" and lodplan.is_building(m, row["magnitude"], row.get("high", 0)) and row["magnitude"] * r["scale"] >= GREAT:
+            off[near(*r["pos"][:2]), r["edid"]] += 1
+    out += [f"{p}: {k} of {e} not planned for the map ({plan_why(plan, e)})" for (p, e), k in sorted(off.items())]
+    print(f"built places: {sum(map(bool, n.values()))} of {len(built)} on the map; the fewest buildings standing there: " +
+          ", ".join(f"{p} {k}" for p, k in sorted(n.items(), key=lambda v: v[1])[:5]))
+    return out
+
+
+def plan_why(plan: dict, edid: str) -> str:
+    return next((r["why"] for r in plan.values() if r["edid"] == edid), "")[:120]
+
+
+def built_at(refs: list[dict]) -> dict[str, tuple[float, float, float]]:
+    """{built place: its middle and the reach of its things}: from its own exterior rows."""
+    from tools.newworld.world import mapdata
+    out = {}
+    for p in mapdata.built_places():
+        P = []
+        with open(mapdata.PLACES / p / "spaces/exterior/refs.jsonl") as f:
+            for ln in f:
+                if (q := json.loads(ln).get("pos")) and len(q) >= 2:
+                    P.append(q[:2])
+        if P:
+            P = np.array(P, float)
+            c = np.median(P, 0)
+            out[p] = (float(c[0]), float(c[1]), float(np.percentile(np.hypot(*(P - c).T), 90)))
+    return out
 
 
 def trees_fault(by: dict, tile: dict, width: dict[str, float]) -> list[str]:
@@ -274,7 +356,8 @@ def buildings_fault(rows: list[dict], tile: dict) -> list[str]:
         if near.sum() >= want:
             seen += 1
         else:
-            faults.append(f"{r['edid']} ({r['model']}) at {r['at'][0]:.0f}, {r['at'][1]:.0f}: {int(near.sum())} vertices in the map's block {k}, {want} or more wanted")
+            x, y = r.get("spot", r["at"])
+            faults.append(f"{r['edid']} ({r['model']}) at {x:.0f}, {y:.0f}: {int(near.sum())} vertices in the map's block {k}, {want} or more wanted")
     print(f"map buildings: {seen} of {len(rows)} stand in the map's own files")
     return faults
 
@@ -317,7 +400,7 @@ def roads_fault(folder: Path, world: str) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    from tools.newworld.world import farheight
+    from tools.newworld.world import farheight, lodplan
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folder", type=Path)
     ap.add_argument("--logs", type=Path, required=True)
@@ -329,6 +412,9 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     tile = tiles(a.folder, a.world)
     trees, width = leafy(a.plugin), farheight.widths(a.logs)
+    if a.places:
+        gone, water = cleared(a.plugin / "ArgoniaNewWorld.esm", Path(a.places))
+        trees = {k: [r for r in v if (round(r["x"]), round(r["y"])) not in gone] for k, v in trees.items()}
     if a.made and (a.made / "crowns" / "crowns.json").exists():
         faults = crowns_fault(trees, tile, a.made, a.logs / "map-kinds.txt")
     else:                         # the make's own state: billboards, whose crowns are the edit owed next
@@ -337,7 +423,14 @@ def main(argv: list[str]) -> int:
         if a.made and (a.made / "made.json").exists():
             faults.append("the map's trees wear crossed cards: lod.sh edit --crowns is owed")
     held = a.made / "export" if a.made and (a.made / "export").exists() else a.logs
-    faults += buildings_fault(buildings(a.plugin, Path(a.places) if a.places else None, drawn_from(held)), tile)
+    refs = lodplan.place_refs(Path(a.places)) if a.places else []
+    rows = buildings(a.plugin, None, drawn_from(held), refs)
+    if refs:                      # the tool draws nothing that lies wholly under water
+        rows = [r for r in rows if r["z"] + r["high"] > water.get((a.world, *(int(v // CELL) for v in r["spot"])), -1e9)]
+    lost = buildings_fault(rows, tile)
+    faults += lost
+    if refs:
+        faults += places_fault(built_at(refs), refs, json.loads((a.plugin / "map" / "lodplan.json").read_text()), rows, lost)
     faults += roads_fault(a.folder, a.world) if a.roads else []
     for f in faults[:40]:
         print("  FAIL", f)

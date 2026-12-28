@@ -614,6 +614,44 @@ def _as_planned(lines: dict, rules: list[dict], base: str) -> set[tuple[str, int
     return at
 
 
+def _owed(lines: dict, doc: dict, now: Look, give: bool = False) -> set[tuple[str, int, int]]:
+    """The cells of what the plan puts on the map and the export's lines do not: a place's tree drawn as a tree of the forest
+    (the plan's stand_ins), and a place's building the plan draws at level 16 whose lines have nothing there. `give`: the
+    lines are given it."""
+    at = set()
+    named = {w: {} for w in lines}
+    for w, ln in lines.items():             # by the editor id its lines carry: a place's file may hold a copy of the tree
+        for ts in ln.tails.values():
+            for t in ts:
+                named[w].setdefault(t[0][1].lower(), set()).add(t)
+    for s in doc.get("stand_ins", ()):
+        k, was = s["ref"], now.refs.get(s["ref"])
+        ln = lines.get(was[0]) if was else None
+        if ln is None:
+            continue
+        tails = sorted(named[was[0]].get(s["as"].lower(), ()), key=lambda t: not any(x[7].lower().endswith(".nif") for x in t if len(x) > 7))
+        plug = k.split(":")[0]
+        if not tails or plug not in ln.index:
+            raise SystemExit(f"farland order: {s['edid']} is drawn as {s['as']}, which the far landscape does not hold")
+        row = [line_of(k, was[5], list(t), ln.index[plug]) for t in tails[0]]
+        old = ln.rows.get(k, [])
+        if old != row and not (old and all(r[15:16] > [""] and all(abs(float(a) - float(b)) < 0.1 for a, b in zip(r[2:9], row[0][2:9])) for r in old)):       # one drawn on the map already is left
+            at.add(tuple(was[:3]))
+            if give:
+                ln.rows[k] = row
+    far = {r["edid"].lower(): "" if r["mech"] == "own" else "meshes\\" + norm(r.get("lod_model") or r["model"])
+           for r in doc["bases"] if r.get("cls") == "place" and r.get("lod16") is True and r["mech"] in ("own", "object", "lodmodel")}
+    for w, ln in lines.items():
+        for rs in ln.rows.values():
+            for r in rs:
+                h = [*r[13:16], "", "", ""][:3]
+                if not h[2] and (m := far.get(r[9].lower())) is not None and (m := m or h[0]).lower().endswith(".nif"):
+                    at.add((w, _cell_of(float(r[2])), _cell_of(float(r[3]))))
+                    if give:
+                        r[13:16] = [h[0], h[1], m]
+    return at
+
+
 def _squares(objects: list, now: Look) -> list[list]:
     """One square of cells a world that covers its level-4 object tiles: [world, plugin, form id, x, y, cells each way]."""
     out = []
@@ -654,7 +692,10 @@ def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str,
         if not at:
             raise SystemExit(f"farland order: no far thing is drawn from {m}")
         edits.setdefault("things", set()).update(at)
-    rules = json.loads(plan.read_text())["bases"] if plan and plan.exists() else []
+    doc_ = json.loads(plan.read_text()) if plan and plan.exists() else {"bases": []}
+    rules, stand = doc_["bases"], {s["ref"] for s in doc_.get("stand_ins", ())}
+    if cells is None and (at := _owed(lines, doc_, now)):
+        edits.setdefault("things", set()).update(at)
     for b in as_planned:
         edits.setdefault("things", set()).update(_as_planned(lines, rules, b))
     edits = {k: {c for c in v if c[0] in corners} for k, v in edits.items()}
@@ -671,12 +712,15 @@ def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str,
         if r[3] in again and r[0] in corners:
             things[k] = r
             edits.setdefault("things", set()).add(tuple(r[:3]))
+    things = {k: v for k, v in things.items() if v is None or k not in stand}      # a stand-in's line is its forest tree's
     new: dict[str, set[str]] = {}
     turned = again | {b for b in made.bases if b in now.bases and made.bases[b][1] != now.bases[b][1]}
     for k, v in things.items():
         for w, ln in lines.items():
             if (base := ln.set(k, v, bool(v) and v[3] in turned)) is not None:
                 new.setdefault(base, set()).add(k)
+    if cells is None:
+        _owed(lines, doc_, now, give=True)
     a = area(corners, edits, _reach(lines, extent or model_radius()) if edits.get("ground") else lambda *_: (), grass)
     if out.exists():
         shutil.rmtree(out)
@@ -733,7 +777,7 @@ def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str,
 SIDE = re.compile(r"LODGen_SSE_(?:FlatTextures|AltTextures_|VC_|Grass_Map_).*\.txt", re.I)   # the lists an export's lines are read with
 
 
-def merge(home: Home, out: Path, export: Path, plugins: list[Path]) -> dict:
+def merge(home: Home, out: Path, export: Path, plugins: list[Path], plan: Path | None = None) -> dict:
     """A thing new to the far landscape: its lines, and what the lists beside them say of it, from the one run of the
     tools made for it. The atlas and every other line stay as made: its texture is drawn from its own file."""
     e = json.loads((out / "edit.json").read_text())
@@ -757,6 +801,9 @@ def merge(home: Home, out: Path, export: Path, plugins: list[Path]) -> dict:
         add = {k: fresh.rows[k] for k in want if k in fresh.rows}
         if crowns:
             maptrees.wear([r for rs in add.values() for r in rs], crowns)
+        if plan and plan.exists():
+            fresh.rows = add
+            _owed({w: fresh}, {"bases": json.loads(plan.read_text())["bases"]}, now, give=True)
         found |= add.keys()
         if not add:
             continue
@@ -1091,7 +1138,10 @@ def main(argv: list[str]) -> int:
     elif a.cmd == "moved":
         doc, made = home.record(), Look.load(home.look)
         now = look(plugins)
-        m = moved(made, now, _drawn({w: Lines(home.export, w, made) for w in doc["corners"]}, plan, now))
+        lines = {w: Lines(home.export, w, made) for w in doc["corners"]}
+        m = moved(made, now, _drawn(lines, plan, now))
+        if plan and plan.exists() and (at := _owed(lines, json.loads(plan.read_text()), now)):
+            m.setdefault("things", set()).update(at)
         for k, v in m.items():
             print(f"{k}: {len(v)} cell(s) not as made, no edit ordered: " + " ".join(f"{w}:{x},{y}" for w, x, y in sorted(v)[:40]) + (" ..." if len(v) > 40 else ""))
         print("every cell is as it was made" if not m else "lod.sh edit --moved --why '...' makes their files")
@@ -1106,7 +1156,7 @@ def main(argv: list[str]) -> int:
         print(f"{e['id']}: {len(e['files'])} files ({len(e['meshes'])} ground meshes, {2 * len(e['textures'])} ground textures, {len(e['objects'])} object tiles)"
               + (f"; {len(e['new_bases'])} base(s) new to the far landscape: one TexGen and one DynDOLOD run" if e["new_bases"] else ""))
     elif a.cmd == "merge":
-        m = merge(home, Path(a.folder), Path(a.export), plugins)
+        m = merge(home, Path(a.folder), Path(a.export), plugins, plan)
         print(f"taken: {len(m['lines'])} lines, {sum(m['lists'].values())} list entries; drawn by no rule: {len(m['without'])} reference(s) {m['without'][:5]}")
     elif a.cmd == "take":
         e = take(home, Path(a.folder), read_hashes(a.hashes), plugins)
