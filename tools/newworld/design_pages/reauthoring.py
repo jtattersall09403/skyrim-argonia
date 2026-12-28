@@ -16,7 +16,7 @@ from tools.newworld import outlines, place_record as R
 
 ROOT = Path(__file__).resolve().parents[3]
 PROP = ROOT / "newworld/proposals/issue-166"
-FIELDS = ["summary", "look", "under", "people", "economy", "present", "history", "dangers"]
+FIELDS = ["summary", "look", "under", "people", "economy", "history", "dangers"]
 
 
 def outline(text):

@@ -47,7 +47,7 @@ dl{margin:0}dt{font:700 15px var(--sans);margin-top:12px}dd{margin:0}
 <div id="home">
 <div class="band" id="top"><div class="in"><h1>31 places, as they are and as they could be</h1>
 <p>Nothing here is in the game or in the quests yet. Open a place to see it now and proposed, side by side. Take the new one, keep the old one, or mix them. You can edit any proposed paragraph where it stands, and leave a note. Everything saves as you go.</p>
-<p>All 31 were rewritten on 28 December after your notes. Where you left a note, the place says what changed because of it. <button class="ed" style="margin:0" data-go="abandoned-village-m4-m109">Zul-Etha with main quest 8</button> <button class="ed" style="margin:0" data-go="kothringi-ruin-m25-m80">Eurydike with main quest 9</button></p>
+<p>All 31 were rewritten on 28 December after your notes. Where you left a note, the place says what changed because of it. The section on what is happening in each place is gone, because the local stories come later. <button class="ed" style="margin:0" data-go="abandoned-village-m4-m109">Zul-Etha with main quest 8</button> <button class="ed" style="margin:0" data-go="kothringi-ruin-m25-m80">Eurydike with main quest 9</button></p>
 <p><a href="#movh" id="tomv" style="color:var(--hot)">Things that move</a> are now planned the way you described: part of what a place is, or machinery for its traps and puzzles that is designed when the place is built. You take or leave each one separately from the place.</p>
 <p>When you have finished, reply "done" on issue 166. You don't have to do them all at once.</p>
 <p class="s" id="tally"></p></div></div>
@@ -62,7 +62,7 @@ dl{margin:0}dt{font:700 15px var(--sans);margin-top:12px}dd{margin:0}
 <div id="place"></div>
 <script>{
 const D=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const H={summary:"In short",look:"What you see",under:"Underneath",people:"Who lives there",economy:"What it lives on",present:"What is happening",history:"How it came to be",dangers:"Dangers"};
+const H={summary:"In short",look:"What you see",under:"Underneath",people:"Who lives there",economy:"What it lives on",history:"How it came to be",dangers:"Dangers"};
 const G=[["quest","Places the main quest uses","Each one still gives the quests everything they need. The list is at the foot of each place."],["town","The other towns and cities",""],["floating","Two that could float","Both are on small islands in Lake Ulaish today. The islands would go, and the places would float in open water."]];
 const LAB={new:"Taking the new one",old:"Keeping the old one",mix:"Mixing the two"};
 let st={},db=null,ready=false,cur=null;const by=Object.fromEntries(D.places.map(p=>[p.id,p])),tm={};
