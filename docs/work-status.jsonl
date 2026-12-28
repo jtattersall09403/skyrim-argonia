@@ -1675,3 +1675,4 @@
 {"item": "ask:i167-2:seen", "state": "done", "evidence": "88b8338865; map check 0 faults on the play machine, looked at in the game 28 Dec (farmap/notes-167.txt)", "at": "2026-12-28T17:01:22Z"}
 {"item": "ask:i167-3:landed", "state": "done", "evidence": "88b8338865; map check 0 faults on the play machine, looked at in the game 28 Dec (farmap/notes-167.txt)", "at": "2026-12-28T17:01:29Z"}
 {"item": "ask:i167-3:deployed", "state": "done", "evidence": "88b8338865; map check 0 faults on the play machine, looked at in the game 28 Dec (farmap/notes-167.txt)", "at": "2026-12-28T17:01:36Z"}
+{"item": "ask:i167-3:seen", "state": "done", "evidence": "88b8338865; map check 0 faults on the play machine, looked at in the game 28 Dec (farmap/notes-167.txt)", "at": "2026-12-28T17:01:43Z"}
