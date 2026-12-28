@@ -436,6 +436,13 @@
    "operator": "raft-master",
    "rank": "spoke",
    "why": "The salvage crew sell their finds to Lilmoth's merchants, and there is no other way off the island (Bell Station record, economy)."
+  },
+  {
+   "place": "estate-16-m108",
+   "mode": "boat",
+   "operator": "raft-master",
+   "rank": "spoke",
+   "why": "The estate's boatmen hire out the boats under its arches and take a passenger to coves and islets (Silt-Orrel record, economy)."
   }
  ],
  "routes": [
@@ -720,6 +727,12 @@
    "b": "outlaw-camp-36-m80",
    "mode": "boat",
    "why": "The crossing to Skeith Isle from Arorha's quay to the south-west beach below Hollow Tide Camp, open from the start for the fare: the one way onto the isle and off it (owner, #111; merchants 6 and 7, pirates 7, the main quest's eleventh)."
+  },
+  {
+   "a": "lilmoth",
+   "b": "estate-16-m108",
+   "mode": "boat",
+   "why": "Up the reed channels to the arches of the estate north of the city."
   }
  ],
  "remote": [

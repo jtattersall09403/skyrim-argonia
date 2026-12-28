@@ -40,9 +40,9 @@ Each place below says what its record promises the player, how it is reached, an
 
 A lighthouse, about 50 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by the lamp family, in the Archwardens' name; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lighthouse-9-m114 -->
 
-The wreckers caught the son when he went down to put out their fire. They say that he stays tied up until the lamp goes out. His family has lit it every night since, because ships are due. <!-- place_note:lighthouse-9-m114/present --> An Argonian couple and their grown children tend the lamp. They touch the bone before they light it, out of respect for the beast. A visitor who has not done so is sent back down the stair. <!-- place_note:lighthouse-9-m114/people --> The Empire's tower slid off the bone into the sea. The Archwardens' people raised it again from its own fallen blocks. <!-- place_note:lighthouse-9-m114/history -->
+An Argonian couple and their grown children tend the lamp. They touch the bone before they light it, out of respect for the beast. A visitor who has not done so is sent back down the stair. <!-- place_note:lighthouse-9-m114/people --> The Empire's tower slid off the bone into the sea. The Archwardens' people raised it again from its own fallen blocks. <!-- place_note:lighthouse-9-m114/history -->
 
-A pale dome of bone stands out of the mist with a great spine on each side. The blocks of the tower are laid out of their old order and pinned to the bone with iron. On the other spine there is a squat red house. The sea booms inside the jaw. <!-- place_note:lighthouse-9-m114/look --> Between teeth as tall as doors a strip of sand leads into the hollow of the skull. Wreckers have their fire there and their takings behind it. Above them, reached from the brow, the left eye is a dry chamber with a window on the sea. <!-- place_note:lighthouse-9-m114/under --> Passing crews leave oil and meal at the landing. The family wants the brass mirror from Mistwatch. <!-- place_note:lighthouse-9-m114/economy -->
+A pale dome of bone stands out of the mist with a great spine on each side. The blocks of the tower are laid out of their old order and pinned to the bone with iron. On the other spine there is a squat red house. The sea booms inside the jaw. <!-- place_note:lighthouse-9-m114/look --> Between teeth as tall as doors a strip of sand leads into the hollow of the skull. Wreckers have their fire there and their takings behind it. Above them, reached from the brow, the left eye is a dry chamber with a window on the sea. <!-- place_note:lighthouse-9-m114/under --> The family grind lamp oil from the beast's old fat, which burns with a long, clear light. They trade it for food. <!-- place_note:lighthouse-9-m114/economy -->
 
 Built custom from the kits Imperial frontier (the Gideon kit) with its the fort set: the tower, Argonian stilt and reed with its the bridge, the mud house and the landing and Wild Deep with its the sea cave in the skull. <!-- place_design:lighthouse-9-m114 -->
 
@@ -57,13 +57,13 @@ The nearest stop is the boat stop at Lilmoth, 900 m away over water. <!-- travel
 
 A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty; salvagers from Soulrest work the wreck; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-m25-m113 -->
 
-The Brine Gull is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands. Soulrest salvagers dive the Brine Gull. A Bosmer captain's chest lies in the stern, and a Soulrest buyer pays for any silk raised dry in its oilcloth. A sea-drake in a cage on the way to nowhere, with a chest behind it. <!-- place_note:shipwreck-m25-m113/present --> The wreck has no residents. The salvagers who dive her are its only visitors. Acra-Tiin's fishermen will not set nets over the Brine Gull. They say that the Bosmer dead follow their own rites and resent Argonian hands. <!-- place_note:shipwreck-m25-m113/people --> The Brine Gull was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin beside the reef. A gully runs through the reef, and bales of her silk have caught along it in their oilcloth, all the way down to the stern. Her Bosmer crew drowned with her. Her builders would cut no tree for her, and the sea found it out. <!-- place_note:shipwreck-m25-m113/history -->
+The wreck has no residents. The salvagers who dive her are its only visitors. Acra-Tiin's fishermen will not set nets over the Brine Gull because of the sea-drake that hunts there. <!-- place_note:shipwreck-m25-m113/people --> The Brine Gull was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin beside the reef. A gully runs through the reef, and bales of her silk have caught along it in their oilcloth, all the way down to the stern. Her Bosmer crew drowned with her. Her builders would cut no tree for her, and the sea found it out. <!-- place_note:shipwreck-m25-m113/history -->
 
-The Brine Gull is a wreck of pale curved ribs and no planks, open as a basket on the blue sea floor. Her planking was grown and not sawn, and it has dissolved. The keel, the ribs and the stern cabin of real timber are left. The captain's chest is in the stern, and the creatures living in the hold go in and out between the ribs. On the sea floor by the islands off Acra-Tiin. A ship that was mostly a plant. <!-- place_note:shipwreck-m25-m113/look --> The Brine Gull carried Valenwood silk and bundled bows, and Soulrest salvagers still bring up the silk and bows the sea has spared. <!-- place_note:shipwreck-m25-m113/economy -->
+The Brine Gull is a wreck of pale curved ribs and no planks, open as a basket on the blue sea floor. Her planking was grown and not sawn, and it has dissolved. The keel, the ribs and the stern cabin of real timber are left. The captain's chest is in the stern, and the creatures living in the hold go in and out between the ribs. On the sea floor by the islands off Acra-Tiin. A ship that was mostly a plant. <!-- place_note:shipwreck-m25-m113/look --> Bundled Bosmer bows lie in the hold, wrapped in waxed silk. <!-- place_note:shipwreck-m25-m113/economy -->
 
 Built custom from the kit Wreck timber with its whole ships. <!-- place_design:shipwreck-m25-m113 -->
 
-It promises the player: Dangerous wildlife: slaughterfish over the wreck (x4); Boss fight: a sea-drake that lies among the ribs; Boss chest: the Bosmer captain's chest in the stern. <!-- place_give:shipwreck-m25-m113/0; place_give:shipwreck-m25-m113/1; place_give:shipwreck-m25-m113/2 -->
+It promises the player: Dangerous wildlife: slaughterfish over the wreck (x4); Boss fight: a sea-drake that lies among the ribs; Boss chest: the Bosmer captain's chest in the stern, with bundled Bosmer bows wrapped in waxed silk. <!-- place_give:shipwreck-m25-m113/0; place_give:shipwreck-m25-m113/1; place_give:shipwreck-m25-m113/2 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Sea-drakes hunt over the wreck. A visitor who cannot breathe water can be caught in the weed among her ribs and drown. <!-- place_note:shipwreck-m25-m113/dangers --> <!-- place_law:shipwreck-m25-m113; place_danger:shipwreck-m25-m113 -->
 
@@ -88,18 +88,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Fishing, wreck salvage, coastal freight and smuggling in small boats are the trades of the people on the sea's coast. <!-- region_note:sea-of-mists/economy -->
 - Sailors perform rites for the drowned. <!-- region_note:sea-of-mists/faith -->
 
-**Mistfall Light.**
-
-- The wreckers caught the son when he went down to put out their fire. <!-- place_note:lighthouse-9-m114/present -->
-- They say that he stays tied up until the lamp goes out. <!-- place_note:lighthouse-9-m114/present -->
-- His family has lit it every night since, because ships are due. <!-- place_note:lighthouse-9-m114/present -->
-
 **Wreck of the Brine Gull.**
 
-- The Brine Gull is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands. <!-- place_note:shipwreck-m25-m113/present -->
-- Soulrest salvagers dive the Brine Gull. <!-- place_note:shipwreck-m25-m113/present -->
-- A Bosmer captain's chest lies in the stern, and a Soulrest buyer pays for any silk raised dry in its oilcloth. <!-- place_note:shipwreck-m25-m113/present -->
-- A sea-drake in a cage on the way to nowhere, with a chest behind it. <!-- place_note:shipwreck-m25-m113/present -->
-- Acra-Tiin's fishermen will not set nets over the Brine Gull. <!-- place_note:shipwreck-m25-m113/people -->
-- They say that the Bosmer dead follow their own rites and resent Argonian hands. <!-- place_note:shipwreck-m25-m113/people -->
+- Acra-Tiin's fishermen will not set nets over the Brine Gull because of the sea-drake that hunts there. <!-- place_note:shipwreck-m25-m113/people -->
 - Her Bosmer crew drowned with her. <!-- place_note:shipwreck-m25-m113/history -->

@@ -22,6 +22,11 @@
 {"place_id":"amalaja","seq":0,"kind":"piece","piece":"trap hoop and double wall in five widths"}
 {"place_id":"amalaja","seq":1,"kind":"piece","piece":"ring of inward poles"}
 {"place_id":"amalaja","seq":2,"kind":"piece","piece":"ledge and stair round the pool"}
+{"place_id":"archon","seq":0,"kind":"piece","piece":"warehouse bay with an upper and a lower door"}
+{"place_id":"archon","seq":1,"kind":"piece","piece":"sunken prize ship"}
+{"place_id":"archon","seq":2,"kind":"piece","piece":"lower warehouse door under the quay, with a flooded room and a stair up"}
+{"place_id":"archon","seq":3,"kind":"piece","piece":"pale lamp stone under water"}
+{"place_id":"archon","seq":4,"kind":"piece","piece":"bench and shrine on the harbour floor"}
 {"place_id":"armanias","seq":0,"kind":"piece","piece":"glazed cone house in eight heights"}
 {"place_id":"armanias","seq":1,"kind":"piece","piece":"half-built house with its coils showing"}
 {"place_id":"armanias","seq":2,"kind":"piece","piece":"seam and lid of a sealed house"}
@@ -31,6 +36,11 @@
 {"place_id":"arorha","seq":1,"kind":"piece","piece":"slope of broken pots"}
 {"place_id":"arorha","seq":2,"kind":"piece","piece":"drowned kiln with stacked blue ware"}
 {"place_id":"arorha","seq":3,"kind":"piece","piece":"diver's jar"}
+{"place_id":"aroxhu","seq":0,"kind":"piece","piece":"terrace wall and house front in seven colours"}
+{"place_id":"aroxhu","seq":1,"kind":"piece","piece":"kiln built into a terrace"}
+{"place_id":"aroxhu","seq":2,"kind":"piece","piece":"root breaking out of a clay wall"}
+{"place_id":"aroxhu","seq":3,"kind":"piece","piece":"egg pit against a warm wall"}
+{"place_id":"aroxhu","seq":4,"kind":"piece","piece":"drying rack with dyed cloth"}
 {"place_id":"ayiin","seq":0,"kind":"piece","piece":"terrace with a fall over it, in four widths"}
 {"place_id":"ayiin","seq":1,"kind":"piece","piece":"house gallery behind a fall"}
 {"place_id":"ayiin","seq":2,"kind":"piece","piece":"bronze gate in its slot, whole and broken"}
@@ -58,6 +68,11 @@
 {"place_id":"balormaak","seq":1,"kind":"piece","piece":"stepped mounting block"}
 {"place_id":"balormaak","seq":2,"kind":"piece","piece":"hanging shell hollow with benches"}
 {"place_id":"balormaak","seq":3,"kind":"piece","piece":"still plank bridge"}
+{"place_id":"bell-station","seq":0,"kind":"piece","piece":"diving bell in a frame, open below"}
+{"place_id":"blackrose","seq":0,"kind":"piece","piece":"round stone room, whole and cut in half"}
+{"place_id":"blackrose","seq":1,"kind":"piece","piece":"plank and reed front for a half room, four makes"}
+{"place_id":"blackrose-prison","seq":0,"kind":"piece","piece":"round room bedded sideways in a wall"}
+{"place_id":"blackrose-prison","seq":1,"kind":"piece","piece":"split bastion with its floors showing"}
 {"place_id":"bucalos","seq":0,"kind":"piece","piece":"cut pyramid face with open rooms, eleven floors"}
 {"place_id":"bucalos","seq":1,"kind":"piece","piece":"bank of fallen blocks"}
 {"place_id":"bucalos","seq":2,"kind":"piece","piece":"bath of black onyx"}
@@ -113,6 +128,10 @@
 {"place_id":"farm-m1-m64","seq":1,"kind":"piece","piece":"a hooked end for the causeway"}
 {"place_id":"farm-m1-m64","seq":2,"kind":"piece","piece":"vats of netch jelly"}
 {"place_id":"farm-m1-m64","seq":3,"kind":"piece","piece":"flooded saltrice"}
+{"place_id":"fort-chalkmoth","seq":0,"kind":"piece","piece":"carved chalk wall, sound, rain-worn and cracked"}
+{"place_id":"fort-chalkmoth","seq":1,"kind":"piece","piece":"trench side with pick marks"}
+{"place_id":"fort-chalkmoth","seq":2,"kind":"piece","piece":"carved chalk room with benches and bunks of the same stone"}
+{"place_id":"fort-chalkmoth","seq":3,"kind":"piece","piece":"sloping stone passage with a trapdoor"}
 {"place_id":"fort-gysilla","seq":0,"kind":"piece","piece":"thatch peak, by the ring"}
 {"place_id":"fort-gysilla","seq":1,"kind":"piece","piece":"room between two coats of reed"}
 {"place_id":"fort-gysilla","seq":2,"kind":"piece","piece":"ramp through reed"}
@@ -146,10 +165,15 @@
 {"place_id":"gaweja","seq":2,"kind":"piece","piece":"flood band"}
 {"place_id":"gaweja","seq":3,"kind":"piece","piece":"street vault with half-silted doorways"}
 {"place_id":"gaweja","seq":4,"kind":"piece","piece":"oven and sleeping shelf in clay"}
-{"place_id":"gemin","seq":0,"kind":"piece","piece":"leaning slab pair"}
+{"place_id":"gemin","seq":0,"kind":"piece","piece":"leaning pair of dark slabs"}
 {"place_id":"gemin","seq":1,"kind":"piece","piece":"round-cornered passage with a hand ridge"}
 {"place_id":"gemin","seq":2,"kind":"piece","piece":"carved warning stone"}
 {"place_id":"gemin","seq":3,"kind":"piece","piece":"flooded hall with dry landings"}
+{"place_id":"gul-tej","seq":0,"kind":"piece","piece":"pair of living bamboo clumps tied into an arch, in leaf and in flower"}
+{"place_id":"gul-tej","seq":1,"kind":"piece","piece":"split bamboo wall and house front"}
+{"place_id":"gul-tej","seq":2,"kind":"piece","piece":"plank market floor"}
+{"place_id":"gul-tej","seq":3,"kind":"piece","piece":"gar pen among roots"}
+{"place_id":"gul-tej","seq":4,"kind":"piece","piece":"lookout in the crown, with a stair"}
 {"place_id":"guxal","seq":0,"kind":"piece","piece":"drop of gum in one piece with four rooms and clear walls"}
 {"place_id":"guxal","seq":1,"kind":"piece","piece":"dead hunter in gum, with a bow that comes away"}
 {"place_id":"guxal","seq":2,"kind":"piece","piece":"Hist root crossing a hollow"}
@@ -166,7 +190,7 @@
 {"place_id":"homestead-29-m88","seq":2,"kind":"piece","piece":"grooved shingle"}
 {"place_id":"homestead-29-m88","seq":3,"kind":"piece","piece":"fallen house on its side, with a room to enter"}
 {"place_id":"homestead-29-m88","seq":4,"kind":"piece","piece":"sea cave with a broken roof"}
-{"place_id":"icalca","seq":0,"kind":"piece","piece":"quill tower in four heights"}
+{"place_id":"icalca","seq":0,"kind":"piece","piece":"painted quill tower in four heights"}
 {"place_id":"icalca","seq":1,"kind":"piece","piece":"round raft base"}
 {"place_id":"icalca","seq":2,"kind":"piece","piece":"hung bell, outside and inside, and one with an open foot"}
 {"place_id":"icalca","seq":3,"kind":"piece","piece":"woven sleeve stair, whole and torn"}
@@ -197,6 +221,14 @@
 {"place_id":"inoio","seq":1,"kind":"piece","piece":"serpent's skull on a post"}
 {"place_id":"inoio","seq":2,"kind":"piece","piece":"cut neck as a doorway"}
 {"place_id":"inoio","seq":3,"kind":"piece","piece":"long shed skin"}
+{"place_id":"inoja","seq":0,"kind":"piece","piece":"fired clay arch, sound and cracked"}
+{"place_id":"inoja","seq":1,"kind":"piece","piece":"two-floor room section with windows and balconies"}
+{"place_id":"inoja","seq":2,"kind":"piece","piece":"covered street section"}
+{"place_id":"inoja","seq":3,"kind":"piece","piece":"kiln tower for a bridge end"}
+{"place_id":"jarecai","seq":0,"kind":"piece","piece":"gallery section in burnt props, straight, turn and end"}
+{"place_id":"jarecai","seq":1,"kind":"piece","piece":"reed panel between props"}
+{"place_id":"jarecai","seq":2,"kind":"piece","piece":"open shaft with galleries on it"}
+{"place_id":"jarecai","seq":3,"kind":"piece","piece":"headframe with a fire basket"}
 {"place_id":"joxhi","seq":0,"kind":"piece","piece":"pit wall section with a house front"}
 {"place_id":"joxhi","seq":1,"kind":"piece","piece":"clay pillar with a broken side"}
 {"place_id":"joxhi","seq":2,"kind":"piece","piece":"neck of clay"}
@@ -211,6 +243,11 @@
 {"place_id":"karketa","seq":2,"kind":"piece","piece":"long loom"}
 {"place_id":"karketa","seq":3,"kind":"piece","piece":"salt pans"}
 {"place_id":"karketa","seq":4,"kind":"piece","piece":"bales of wet cloth"}
+{"place_id":"kharaxos","seq":0,"kind":"piece","piece":"great wheel, 17 to 25 metres, charred"}
+{"place_id":"kharaxos","seq":1,"kind":"piece","piece":"floor and reed wall between spokes"}
+{"place_id":"kharaxos","seq":2,"kind":"piece","piece":"hub hearth"}
+{"place_id":"kharaxos","seq":3,"kind":"piece","piece":"walk from rim to rim"}
+{"place_id":"kharaxos","seq":4,"kind":"piece","piece":"rim bucket planted with herbs"}
 {"place_id":"khariton","seq":0,"kind":"piece","piece":"hull sunk to the rail in turf, with a trunk through it"}
 {"place_id":"khariton","seq":1,"kind":"piece","piece":"cypress with metal wire in its crown"}
 {"place_id":"khariton","seq":2,"kind":"piece","piece":"fieldstone quay arch, silted, with a root ceiling"}
@@ -222,6 +259,15 @@
 {"place_id":"kornakim","seq":1,"kind":"piece","piece":"dome sunk in a dune, whole and broken"}
 {"place_id":"kornakim","seq":2,"kind":"piece","piece":"round room filled with sand, three depths"}
 {"place_id":"kornakim","seq":3,"kind":"piece","piece":"track of footprints in sand"}
+{"place_id":"korydon","seq":0,"kind":"piece","piece":"leaning stone pillar, plain and with a stair"}
+{"place_id":"korydon","seq":1,"kind":"piece","piece":"metal rope in three lengths, whole and fraying"}
+{"place_id":"korydon","seq":2,"kind":"piece","piece":"hung deck, level and sloping"}
+{"place_id":"korydon","seq":3,"kind":"piece","piece":"hung round house"}
+{"place_id":"korydon","seq":4,"kind":"piece","piece":"casting pit with a bell mould, dry and drowned"}
+{"place_id":"kothringi-ruin-m12-m93","seq":0,"kind":"piece","piece":"column in eight heights with an eye for a rope"}
+{"place_id":"kothringi-ruin-m12-m93","seq":1,"kind":"piece","piece":"metal rope, taut, slack and snapped"}
+{"place_id":"kothringi-ruin-m12-m93","seq":2,"kind":"piece","piece":"stage"}
+{"place_id":"kothringi-ruin-m12-m93","seq":3,"kind":"piece","piece":"crypt section shaped like a bow-harp"}
 {"place_id":"kothringi-ruin-m14-m71","seq":0,"kind":"piece","piece":"moonstone figure half out of a wall, eight poses"}
 {"place_id":"kothringi-ruin-m14-m71","seq":1,"kind":"piece","piece":"finished seated moonstone woman"}
 {"place_id":"kothringi-ruin-m14-m71","seq":2,"kind":"piece","piece":"quarry shaft in rings with a stair"}
@@ -244,13 +290,22 @@
 {"place_id":"kothringi-ruin-m23-m76","seq":1,"kind":"piece","piece":"bank of shards against a wall"}
 {"place_id":"kothringi-ruin-m23-m76","seq":2,"kind":"piece","piece":"kiln door in a shard slope"}
 {"place_id":"kothringi-ruin-m23-m76","seq":3,"kind":"piece","piece":"wire-rope bridge that hangs still"}
-{"place_id":"kothringi-ruin-m23-m76","seq":4,"kind":"block","piece":"skeletons switched on when a player walks into the middle of the floor","example":"the arrive trigger and switch_on"}
 {"place_id":"kothringi-ruin-m24-m89","seq":0,"kind":"piece","piece":"root dome over a ring of columns"}
 {"place_id":"kothringi-ruin-m24-m89","seq":1,"kind":"piece","piece":"curtain of dyed glass beads gripped by roots, whole and torn"}
 {"place_id":"kothringi-ruin-m24-m89","seq":2,"kind":"piece","piece":"leaf-carved floor with one slab up"}
 {"place_id":"kothringi-ruin-m24-m89","seq":3,"kind":"piece","piece":"votive shelf with sealed jars"}
 {"place_id":"kothringi-ruin-m24-m89","seq":4,"kind":"block","piece":"a barred door that is unlocked when the three diggers are dead, with a man behind it who then speaks first","example":"Thadgeir's and other prisoners' cells, opened by a quest stage"}
+{"place_id":"kothringi-ruin-m25-m80","seq":0,"kind":"piece","piece":"curved stone blade in three sizes, whole and broken"}
+{"place_id":"kothringi-ruin-m25-m80","seq":1,"kind":"piece","piece":"stone ridge section"}
+{"place_id":"kothringi-ruin-m25-m80","seq":2,"kind":"piece","piece":"barracks front with a barred door"}
+{"place_id":"kothringi-ruin-m25-m80","seq":3,"kind":"piece","piece":"low room section with stone bunks"}
+{"place_id":"kothringi-ruin-m25-m80","seq":4,"kind":"piece","piece":"wide paved road section with a drain beside it"}
+{"place_id":"kothringi-ruin-m25-m80","seq":5,"kind":"piece","piece":"carved king as tall as a house, four of them"}
+{"place_id":"kothringi-ruin-m25-m80","seq":6,"kind":"piece","piece":"broken end of the road over black water"}
 {"place_id":"lighthouse-9-m114","seq":0,"kind":"piece","piece":"spined skull as large as a headland, with its eyes, jaw and hollow"}
+{"place_id":"lilmoth","seq":0,"kind":"piece","piece":"villa under water, three plans"}
+{"place_id":"lilmoth","seq":1,"kind":"piece","piece":"stilt house of the same three plans"}
+{"place_id":"lilmoth","seq":2,"kind":"piece","piece":"stair through a floor into a wet room"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":0,"kind":"piece","piece":"fox-kite in three sizes, hung on a line"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":1,"kind":"piece","piece":"bent line-pole over a clay pipe"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":2,"kind":"piece","piece":"ramped hall wall with sleeping-holes"}
@@ -258,7 +313,7 @@
 {"place_id":"lilmothiit-ruin-10-m103","seq":1,"kind":"piece","piece":"cane with an elven blade grown into it, in four sizes"}
 {"place_id":"lilmothiit-ruin-10-m103","seq":2,"kind":"piece","piece":"clay shelf with a sword's print, full and empty"}
 {"place_id":"lilmothiit-ruin-10-m103","seq":3,"kind":"piece","piece":"ceiling of roots and sword points"}
-{"place_id":"lilmothiit-ruin-12-m110","seq":0,"kind":"piece","piece":"bell-shaped pit with layered shell walls"}
+{"place_id":"lilmothiit-ruin-12-m110","seq":0,"kind":"piece","piece":"round pit with layered shell walls"}
 {"place_id":"lilmothiit-ruin-12-m110","seq":1,"kind":"piece","piece":"shell bank with raised lips"}
 {"place_id":"lilmothiit-ruin-12-m110","seq":2,"kind":"piece","piece":"jars bedded to the neck, whole, open and smashed"}
 {"place_id":"lilmothiit-ruin-12-m110","seq":3,"kind":"piece","piece":"ramp cut in shell"}
@@ -300,12 +355,10 @@
 {"place_id":"lujei-ferry","seq":0,"kind":"piece","piece":"barge oar as a grave-stake, carved, with a lamp, in three ages"}
 {"place_id":"lujei-ferry","seq":1,"kind":"piece","piece":"sunken raft with a lashed box"}
 {"place_id":"lujei-ferry","seq":2,"kind":"piece","piece":"rock in the channel"}
-{"place_id":"luntoc","seq":0,"kind":"piece","piece":"leaning rack in twelve rows with reed matting"}
-{"place_id":"luntoc","seq":1,"kind":"piece","piece":"rack gap with a gutter"}
-{"place_id":"luntoc","seq":2,"kind":"piece","piece":"oil press"}
-{"place_id":"luntoc","seq":3,"kind":"piece","piece":"fish-bone heap, in three sizes"}
-{"place_id":"luntoc","seq":4,"kind":"piece","piece":"round cistern of black stone with a dry floor"}
-{"place_id":"luntoc","seq":5,"kind":"piece","piece":"ash-hole with a stair down"}
+{"place_id":"luntoc","seq":0,"kind":"piece","piece":"rack in twelve rows"}
+{"place_id":"luntoc","seq":1,"kind":"piece","piece":"floating reed ground with a curled edge"}
+{"place_id":"luntoc","seq":2,"kind":"piece","piece":"Dunmer farmhouse, drowned, with a chimney that breaks the surface"}
+{"place_id":"luntoc","seq":3,"kind":"piece","piece":"fish-bone heap"}
 {"place_id":"marzai","seq":0,"kind":"piece","piece":"kiln chamber, in six sizes, with door and smoke-hole"}
 {"place_id":"marzai","seq":1,"kind":"piece","piece":"fire-mouth"}
 {"place_id":"marzai","seq":2,"kind":"piece","piece":"house that leans on the kiln"}
@@ -342,6 +395,11 @@
 {"place_id":"mine-m17-m112","seq":2,"kind":"piece","piece":"great nest with broken shell"}
 {"place_id":"mine-m22-m103","seq":0,"kind":"piece","piece":"low flame wall, the held fire effect with its texture tinted in seven colours"}
 {"place_id":"mine-m22-m103","seq":1,"kind":"piece","piece":"crystal salt crust in four colours"}
+{"place_id":"mir-xal","seq":0,"kind":"piece","piece":"slip of worn logs, up and down"}
+{"place_id":"mir-xal","seq":1,"kind":"piece","piece":"ship's cradle with props, sound and rotten"}
+{"place_id":"mir-xal","seq":2,"kind":"piece","piece":"dry ship, lived in"}
+{"place_id":"mir-xal","seq":3,"kind":"piece","piece":"winding-wheel with a walk for the hauling beasts"}
+{"place_id":"mir-xal","seq":4,"kind":"piece","piece":"coil of hauling cable"}
 {"place_id":"myroleon","seq":0,"kind":"piece","piece":"planted copper gutter, straight and curved"}
 {"place_id":"myroleon","seq":1,"kind":"piece","piece":"spout, hood and table"}
 {"place_id":"myroleon","seq":2,"kind":"piece","piece":"thin gutter pole"}
@@ -350,7 +408,7 @@
 {"place_id":"nacydes","seq":0,"kind":"piece","piece":"cliff in sections with the slanting seam open along it"}
 {"place_id":"nacydes","seq":1,"kind":"piece","piece":"house front to close a gap in rock, three widths"}
 {"place_id":"nacydes","seq":2,"kind":"piece","piece":"casting floor with clay moulds"}
-{"place_id":"nacydes","seq":3,"kind":"piece","piece":"crooked mast hung with new chimes"}
+{"place_id":"nacydes","seq":3,"kind":"piece","piece":"crooked pit prop hung with new chimes"}
 {"place_id":"nacydes","seq":4,"kind":"piece","piece":"clay wall with palm prints, whole and broken"}
 {"place_id":"natai","seq":0,"kind":"piece","piece":"root-disc on edge in three sizes, with decks"}
 {"place_id":"natai","seq":1,"kind":"piece","piece":"giant beached trunk in three lengths, one hollow"}
@@ -384,6 +442,17 @@
 {"place_id":"olvani","seq":1,"kind":"piece","piece":"fishing net slung between masts, five spans"}
 {"place_id":"olvani","seq":2,"kind":"piece","piece":"reclining moonstone Kynareth"}
 {"place_id":"olvani","seq":3,"kind":"piece","piece":"sunken lantern, lit and dark"}
+{"place_id":"orestheia","seq":0,"kind":"piece","piece":"chime-tower with iron arms, whole, broken and fallen"}
+{"place_id":"orestheia","seq":1,"kind":"piece","piece":"round house with bead windows, domed and fallen in"}
+{"place_id":"orestheia","seq":2,"kind":"piece","piece":"the royal hall's great broken dome"}
+{"place_id":"orestheia","seq":3,"kind":"piece","piece":"ring of standing stones"}
+{"place_id":"orestheia","seq":4,"kind":"piece","piece":"chime gallery with windows, round a shaft"}
+{"place_id":"orestheia","seq":5,"kind":"piece","piece":"cavern wall built over with houses and streets"}
+{"place_id":"orestheia","seq":6,"kind":"piece","piece":"knights' long barracks"}
+{"place_id":"orestheia","seq":7,"kind":"piece","piece":"foundry with a hanging bell as large as a house"}
+{"place_id":"orestheia","seq":8,"kind":"piece","piece":"island of bead cairns"}
+{"place_id":"orestheia","seq":9,"kind":"piece","piece":"joint where fieldstone meets an Ayleid wall"}
+{"place_id":"outlaw-camp-36-m80","seq":0,"kind":"piece","piece":"boat hung keel up on ropes"}
 {"place_id":"outpost-1-m67","seq":0,"kind":"piece","piece":"a thatched hall in runs on posts, open at both ends, with a high end and a low end"}
 {"place_id":"outpost-1-m67","seq":1,"kind":"piece","piece":"sunken Dres barges with broken decks and ringed irons"}
 {"place_id":"outpost-1-m67","seq":2,"kind":"piece","piece":"sharpened river stakes"}
@@ -427,7 +496,7 @@
 {"place_id":"outpost-25-m71","seq":1,"kind":"piece","piece":"trunk with a grown stair"}
 {"place_id":"outpost-25-m71","seq":2,"kind":"piece","piece":"grown deck in three lengths"}
 {"place_id":"outpost-25-m71","seq":3,"kind":"piece","piece":"woven root floor over a drop"}
-{"place_id":"outpost-28-m86","seq":0,"kind":"piece","piece":"square drum mound with a ramp"}
+{"place_id":"outpost-28-m86","seq":0,"kind":"piece","piece":"round drum mound with a ramp"}
 {"place_id":"outpost-28-m86","seq":1,"kind":"piece","piece":"hide drumhead"}
 {"place_id":"outpost-28-m86","seq":2,"kind":"piece","piece":"sound-mouth tunnel"}
 {"place_id":"outpost-28-m86","seq":3,"kind":"piece","piece":"drum room"}
@@ -454,8 +523,8 @@
 {"place_id":"outpost-7-m69","seq":4,"kind":"piece","piece":"carved plan floor with basins"}
 {"place_id":"outpost-9-m85","seq":0,"kind":"piece","piece":"woven willow room, in four sizes"}
 {"place_id":"outpost-9-m85","seq":1,"kind":"piece","piece":"hanging crown"}
-{"place_id":"outpost-9-m85","seq":2,"kind":"piece","piece":"outside stair of living stems"}
-{"place_id":"outpost-9-m85","seq":3,"kind":"piece","piece":"root basket with a mouth"}
+{"place_id":"outpost-9-m85","seq":2,"kind":"piece","piece":"root net seen from below"}
+{"place_id":"outpost-9-m85","seq":3,"kind":"piece","piece":"long mooring root"}
 {"place_id":"outpost-m1-m61","seq":0,"kind":"piece","piece":"a small top gate with a worn turtle on the lintel"}
 {"place_id":"outpost-m1-m61","seq":1,"kind":"piece","piece":"the same turtle as large as a house, over the great gate"}
 {"place_id":"outpost-m1-m61","seq":2,"kind":"piece","piece":"cavern walls of banded silt with a root roof"}
@@ -523,7 +592,7 @@
 {"place_id":"outpost-m21-m74","seq":3,"kind":"piece","piece":"rotted rune post"}
 {"place_id":"outpost-m22-m98","seq":0,"kind":"piece","piece":"tall cane hall in the shape of an upturned fish basket"}
 {"place_id":"outpost-m22-m98","seq":1,"kind":"piece","piece":"arm of stakes in two lengths"}
-{"place_id":"outpost-m23-m80","seq":0,"kind":"piece","piece":"double-walled woven tower in two colours, with a stair between the walls"}
+{"place_id":"outpost-m23-m80","seq":0,"kind":"piece","piece":"double-walled tower of woven panels in two colours on ribs of living root, with a stair between the walls"}
 {"place_id":"outpost-m23-m80","seq":1,"kind":"piece","piece":"living-root causeway"}
 {"place_id":"outpost-m23-m80","seq":2,"kind":"piece","piece":"sleeping niche"}
 {"place_id":"outpost-m25-m90","seq":0,"kind":"piece","piece":"wall of coiled cable with a door, its top turns unwound"}
@@ -555,16 +624,20 @@
 {"place_id":"outpost-m9-m99","seq":3,"kind":"piece","piece":"hackwing nest on a root crown"}
 {"place_id":"ovezza","seq":0,"kind":"piece","piece":"arch of the quay in nine heights"}
 {"place_id":"ovezza","seq":1,"kind":"piece","piece":"vaulted boat-hall with its own water, a wharf and the pilot's house"}
-{"place_id":"ovezza","seq":2,"kind":"piece","piece":"long vault with rows for the dead"}
+{"place_id":"ovezza","seq":2,"kind":"piece","piece":"long vault with rows of crates"}
 {"place_id":"ovezza","seq":3,"kind":"piece","piece":"log raft of the Cutbank sawyers, lodged against the quay"}
 {"place_id":"oxayo","seq":0,"kind":"piece","piece":"round tower in stacked storeys with long pointed tie-stones"}
 {"place_id":"oxayo","seq":1,"kind":"piece","piece":"stone horn"}
 {"place_id":"oxayo","seq":2,"kind":"piece","piece":"outer ledge among the points"}
 {"place_id":"oxayo","seq":3,"kind":"piece","piece":"sleeping niche with a neck-stone"}
+{"place_id":"peak-39-m79","seq":0,"kind":"piece","piece":"stone trunk in sections, with a path in its bark"}
+{"place_id":"peak-39-m79","seq":1,"kind":"piece","piece":"stone root, in three sizes"}
+{"place_id":"peak-39-m79","seq":2,"kind":"piece","piece":"broken top with rings"}
+{"place_id":"peak-39-m79","seq":3,"kind":"piece","piece":"knot-hole cave"}
 {"place_id":"peak-m11-m84","seq":0,"kind":"piece","piece":"free-standing chimney in four heights"}
 {"place_id":"peak-m11-m84","seq":1,"kind":"piece","piece":"round sunk hut in four colours of soot"}
 {"place_id":"peak-m11-m84","seq":2,"kind":"piece","piece":"brown and black chimney smoke"}
-{"place_id":"peak-m4-m90","seq":0,"kind":"piece","piece":"leaning hoist mast with bead-strung stays"}
+{"place_id":"peak-m4-m90","seq":0,"kind":"piece","piece":"leaning miners' hoist with bead-strung wires"}
 {"place_id":"peak-m4-m90","seq":1,"kind":"piece","piece":"tall cairn set with glass beads, four shapes"}
 {"place_id":"peak-m4-m90","seq":2,"kind":"piece","piece":"cavern wall set with beads"}
 {"place_id":"peak-m4-m90","seq":3,"kind":"piece","piece":"bronze vault gate"}
@@ -601,6 +674,8 @@
 {"place_id":"shalaia","seq":1,"kind":"piece","piece":"round shell doorway"}
 {"place_id":"shalaia","seq":2,"kind":"piece","piece":"pearl-shell room"}
 {"place_id":"shalaia","seq":3,"kind":"piece","piece":"crab hole through a house wall"}
+{"place_id":"shipwreck-36-m82","seq":0,"kind":"piece","piece":"galleon at a slope, in three sections"}
+{"place_id":"shipwreck-36-m82","seq":1,"kind":"piece","piece":"sloping hold with sand"}
 {"place_id":"siluo","seq":0,"kind":"piece","piece":"reed hump on stake legs, in four ages"}
 {"place_id":"siluo","seq":1,"kind":"piece","piece":"centipede's head as a gate, with lamps"}
 {"place_id":"siluo","seq":2,"kind":"piece","piece":"row of leaning stake legs"}
@@ -610,8 +685,17 @@
 {"place_id":"slough-point","seq":2,"kind":"piece","piece":"house hung under an arch, in four kinds"}
 {"place_id":"slough-point","seq":3,"kind":"piece","piece":"drowned road with carts and coach"}
 {"place_id":"slough-point","seq":4,"kind":"piece","piece":"gatehouse, half drowned"}
+{"place_id":"soulrest","seq":0,"kind":"piece","piece":"Palace dome and front"}
+{"place_id":"soulrest","seq":1,"kind":"piece","piece":"avenue stair with statue plinths"}
+{"place_id":"soulrest","seq":2,"kind":"piece","piece":"ministry front with columns, sound and ruined"}
+{"place_id":"soulrest","seq":3,"kind":"piece","piece":"xanmeer side with a wraxu cut on it"}
+{"place_id":"soulrest","seq":4,"kind":"piece","piece":"office with a claw through its back wall"}
 {"place_id":"southwatch-keep","seq":0,"kind":"piece","piece":"crossbow as wide as a fort, drawn and loaded, that a person can walk on"}
 {"place_id":"southwatch-keep","seq":1,"kind":"piece","piece":"ship's pieces jammed in a cave"}
+{"place_id":"sunken-ruin-23-m112","seq":0,"kind":"piece","piece":"great root along the sea floor, in sections"}
+{"place_id":"sunken-ruin-23-m112","seq":1,"kind":"piece","piece":"root wound round a tower"}
+{"place_id":"sunken-ruin-23-m112","seq":2,"kind":"piece","piece":"root through the wall of a hall"}
+{"place_id":"sunken-ruin-23-m112","seq":3,"kind":"piece","piece":"round chamber walled with roots"}
 {"place_id":"sunken-ruin-24-m109","seq":0,"kind":"piece","piece":"curved stone claw post"}
 {"place_id":"sunken-ruin-24-m109","seq":1,"kind":"piece","piece":"room with a fallen trap floor in four states"}
 {"place_id":"sunken-ruin-24-m109","seq":2,"kind":"piece","piece":"carved warning beside a lever"}
@@ -626,7 +710,7 @@
 {"place_id":"sunken-ruin-31-m110","seq":0,"kind":"piece","piece":"crocodile's head with a way in over the teeth"}
 {"place_id":"sunken-ruin-31-m110","seq":1,"kind":"piece","piece":"column with a spiral ledge"}
 {"place_id":"sunken-ruin-31-m110","seq":2,"kind":"piece","piece":"great standing lamp"}
-{"place_id":"sunken-ruin-31-m110","seq":3,"kind":"piece","piece":"wall niche with a standing skeleton"}
+{"place_id":"sunken-ruin-31-m110","seq":3,"kind":"piece","piece":"wall niche"}
 {"place_id":"sunken-ruin-31-m110","seq":4,"kind":"piece","piece":"oil jar as tall as a man"}
 {"place_id":"surkina","seq":0,"kind":"piece","piece":"a tall straw cone with an outside stair, a railed top and mooring rings"}
 {"place_id":"surkina","seq":1,"kind":"piece","piece":"rings of sleeping shelves round a wall"}
@@ -645,6 +729,11 @@
 {"place_id":"tenmal","seq":1,"kind":"piece","piece":"a painted crowd in panels for the passage and the halls, some with faces cut away"}
 {"place_id":"tenmal","seq":2,"kind":"piece","piece":"a painted meadow under water"}
 {"place_id":"tenmal","seq":3,"kind":"piece","piece":"the painted leader with two amethysts for eyes"}
+{"place_id":"toklea","seq":0,"kind":"piece","piece":"stone drum house, dry, half drowned and drowned"}
+{"place_id":"toklea","seq":1,"kind":"piece","piece":"domed thatch with a chimney"}
+{"place_id":"toklea","seq":2,"kind":"piece","piece":"great slung roof on pillars and wire"}
+{"place_id":"toklea","seq":3,"kind":"piece","piece":"hollow log floor over a pit"}
+{"place_id":"toklea","seq":4,"kind":"piece","piece":"curved causeway and round quay"}
 {"place_id":"tribal-camp-12-m71","seq":0,"kind":"piece","piece":"great wing on a timber frame, left and right, with a walk inside"}
 {"place_id":"tribal-camp-12-m71","seq":1,"kind":"piece","piece":"wing tip with nailed wings"}
 {"place_id":"tribal-camp-12-m71","seq":2,"kind":"piece","piece":"feathered pole with a dead guard"}
@@ -678,7 +767,7 @@
 {"place_id":"tribal-camp-m16-m82","seq":1,"kind":"piece","piece":"turf flap and slits"}
 {"place_id":"tribal-camp-m16-m82","seq":2,"kind":"piece","piece":"turfed mound of dug earth with a burrow in it"}
 {"place_id":"tribal-camp-m16-m82","seq":3,"kind":"piece","piece":"floor of trodden bones and gear"}
-{"place_id":"tribal-camp-m18-m91","seq":0,"kind":"piece","piece":"clay dome room in seven sizes, each opening into the next"}
+{"place_id":"tribal-camp-m18-m91","seq":0,"kind":"piece","piece":"low mud room in seven sizes, each opening into the next"}
 {"place_id":"tribal-camp-m18-m91","seq":1,"kind":"piece","piece":"mud floor, warm and cool"}
 {"place_id":"tribal-camp-m18-m91","seq":2,"kind":"piece","piece":"finger-marked wall, fresh and worn"}
 {"place_id":"tribal-camp-m18-m91","seq":3,"kind":"piece","piece":"rack of bow-staves in mud"}
@@ -699,6 +788,10 @@
 {"place_id":"tribal-camp-m9-m70","seq":0,"kind":"piece","piece":"planted spears, in rows of four ages"}
 {"place_id":"tribal-camp-m9-m70","seq":1,"kind":"piece","piece":"stepped court with a sand floor"}
 {"place_id":"tribal-camp-m9-m70","seq":2,"kind":"piece","piece":"painted hall with mask pegs"}
+{"place_id":"truowa","seq":0,"kind":"piece","piece":"trunk post, sound, wormed and fallen"}
+{"place_id":"truowa","seq":1,"kind":"piece","piece":"floor section with a light hole, a stair and a hoist"}
+{"place_id":"truowa","seq":2,"kind":"piece","piece":"narrow plastered house, five fronts"}
+{"place_id":"truowa","seq":3,"kind":"piece","piece":"crane-house over a trapdoor"}
 {"place_id":"tselan","seq":0,"kind":"piece","piece":"terrace house whose roof is a street, on a xanmeer's step"}
 {"place_id":"tselan","seq":1,"kind":"piece","piece":"roofed Velothi street with shopfronts and smoke-holes"}
 {"place_id":"tselan","seq":2,"kind":"piece","piece":"stone quay crane"}
@@ -707,9 +800,14 @@
 {"place_id":"tydeos","seq":1,"kind":"piece","piece":"stair flight of planks on harpoons, whole and broken"}
 {"place_id":"tydeos","seq":2,"kind":"piece","piece":"rift with a fallen floor"}
 {"place_id":"tydeos","seq":3,"kind":"piece","piece":"fallen harpoon racks"}
+{"place_id":"uluo","seq":0,"kind":"piece","piece":"reed ground, new, old and wet, with a curled edge"}
+{"place_id":"uluo","seq":1,"kind":"piece","piece":"reed channel bank and arched bridge"}
+{"place_id":"uluo","seq":2,"kind":"piece","piece":"well through the ground, seen from above and below"}
+{"place_id":"uluo","seq":3,"kind":"piece","piece":"bundled reed house, five sizes"}
+{"place_id":"uluo","seq":4,"kind":"piece","piece":"underside of the town with ropes and nets"}
 {"place_id":"umpholo","seq":0,"kind":"piece","piece":"chapel wall stained with flood lines, three heights"}
 {"place_id":"umpholo","seq":1,"kind":"piece","piece":"gable with an empty round window"}
-{"place_id":"umpholo","seq":2,"kind":"piece","piece":"crypt shelf with a dead missionary"}
+{"place_id":"umpholo","seq":2,"kind":"piece","piece":"crypt shelf with folded robes and books"}
 {"place_id":"umpholo","seq":3,"kind":"piece","piece":"crypt wall broken through under water"}
 {"place_id":"velothi-ruin-23-m97","seq":0,"kind":"piece","piece":"split black dome with roots in it"}
 {"place_id":"velothi-ruin-23-m97","seq":1,"kind":"piece","piece":"ash drift floor, dry and turning to mud"}
@@ -731,12 +829,13 @@
 {"place_id":"velothi-ruin-28-m92","seq":2,"kind":"piece","piece":"tomb passage with slabs"}
 {"place_id":"velothi-ruin-28-m92","seq":3,"kind":"piece","piece":"stone fire-bowl"}
 {"place_id":"velothi-ruin-28-m92","seq":4,"kind":"piece","piece":"sea cave with an arch and a landing"}
+{"place_id":"vicrium","seq":0,"kind":"piece","piece":"headframe"}
 {"place_id":"virtluush","seq":0,"kind":"piece","piece":"sheet of old silk between walls, four spans"}
 {"place_id":"virtluush","seq":1,"kind":"piece","piece":"silk ceiling and hanging silk for halls"}
 {"place_id":"virtluush","seq":2,"kind":"piece","piece":"round pit with ramp and hung cages"}
 {"place_id":"virtluush","seq":3,"kind":"piece","piece":"tall frame with a stone pulley"}
 {"place_id":"xi-inou","seq":0,"kind":"piece","piece":"round lantern of lit hide, inside and outside"}
-{"place_id":"xi-inou","seq":1,"kind":"piece","piece":"brass cap and ring"}
+{"place_id":"xi-inou","seq":1,"kind":"piece","piece":"cap and ring of salvaged ship's brass"}
 {"place_id":"xi-inou","seq":2,"kind":"piece","piece":"painted figure panel in five figures"}
 {"place_id":"xi-inou","seq":3,"kind":"piece","piece":"lamp on a clay hearth"}
 {"place_id":"xibcan","seq":0,"kind":"piece","piece":"razor raft in eight paintings"}
@@ -748,7 +847,7 @@
 {"place_id":"yalugo","seq":2,"kind":"piece","piece":"clay nest chamber"}
 {"place_id":"yalugo","seq":3,"kind":"piece","piece":"clawed tunnel, dry and wet"}
 {"place_id":"yina","seq":0,"kind":"piece","piece":"chimney in six heights"}
-{"place_id":"yina","seq":1,"kind":"piece","piece":"slate roof with a skylight"}
+{"place_id":"yina","seq":1,"kind":"piece","piece":"black stone roof with a skylight"}
 {"place_id":"yina","seq":2,"kind":"piece","piece":"house floor: dry, ankle, waist and full"}
 {"place_id":"yina","seq":3,"kind":"piece","piece":"open garden doorway and walled garden"}
 {"place_id":"yina","seq":4,"kind":"piece","piece":"screened raft-house"}

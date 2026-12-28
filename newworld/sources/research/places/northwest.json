@@ -286,7 +286,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The jetty market has bone fish-spears, Saxhleel bows, healing potions and soul gems. The weir-warden sells healing spells. The town's warriors guard the ruins of Gemin, Nenria and Loriasel against looters.",
+     "text": "The townsfolk sell reed mats, rope, boats and dried fish to Stormhold. Weir fees come from the fish traps on the creeks. Jal-Veesa's warriors also guard the ruins of Gemin, Nenria and Loriasel against looters, and the buyers at Stormhold's trading halls pay them in kind.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2622,7 +2622,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Unbound store jars of stolen Hist sap by the longhouse until the cult's crews carry them on. They pay the guards in coin.",
+     "text": "The Unbound pay the guards in coin; jars of Hist sap are stacked by the longhouse until the cult's crews carry them on.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4506,7 +4506,7 @@
     },
     {
      "aspect": "people",
-     "text": "An old alchemist, two sisters and a hunter, all Root-Folk of Helstrom. They fetch sap out of the dead roots for the pool. They believe that both trees are of one mind, as all Hist are.",
+     "text": "An old alchemist, two sisters and a hunter, all Root-Folk of Helstrom. They fetch sap from the dead roots for the pool, where their first eggs lie. They believe that both trees are of one mind.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4516,7 +4516,7 @@
     },
     {
      "aspect": "history",
-     "text": "The tribe went north when the old Hist died. A sapling took root within living memory. Root-Folk came back. They drank at Agia Nero until its dead came out.",
+     "text": "The tribe went north when the old Hist died. A sapling took root within living memory. Root-Folk came back. They drank at Agia Nero until outlaws came.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6286,12 +6286,6 @@
      "bank of shards against a wall",
      "kiln door in a shard slope",
      "wire-rope bridge that hangs still"
-    ],
-    "blocks": [
-     {
-      "what": "skeletons switched on when a player walks into the middle of the floor",
-      "example": "the arrive trigger and switch_on"
-     }
     ]
    },
    "terrain_needs": [

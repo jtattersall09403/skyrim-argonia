@@ -6,7 +6,7 @@ read here by everything that wants a place's design, and checked against the for
     python3 -m tools.newworld.place_record show PLACE                 the record as a person reads it
     python3 -m tools.newworld.place_record owed [--out FILE]          what each place still has to have rewritten: sections
                                                                       over their limit, writing faults, no name_from
-    python3 -m tools.newworld.place_record approve A,B                store the owner's approval of these kept places' records
+    python3 -m tools.newworld.place_record approve A,B                store the owner's approval of these places' records as they stand
 """
 from __future__ import annotations
 
@@ -121,20 +121,20 @@ def seal(rec: dict) -> str:
 
 
 def approved(root: Path = ROOT) -> dict[str, str]:
-    """{place on the kept list: the seal of its record with the changes that the owner has approved} (kept-destinations, rule.approved)."""
+    """{place: the seal of its record as the owner has approved it, text and length} (kept-destinations, rule.approved)."""
     rows = (json.loads(x) for x in (root / "newworld/places/rulings.jsonl").read_text(encoding="utf-8").splitlines() if x.strip())
     return {i: s for r in rows if (r.get("rule") or {}).get("reauthor") == "no" for i, s in (r["rule"].get("approved") or {}).items()}
 
 
 def approve(ids: list[str], root: Path = ROOT) -> None:
-    """Store the seals of these kept places as their records now stand: only for changes that the owner has approved."""
+    """Store the seals of these places as their records now stand: only for changes that the owner has approved."""
     p, recs = root / "newworld/places/rulings.jsonl", records(root=root)
     out = []
     for x in p.read_text(encoding="utf-8").splitlines():
         r = json.loads(x) if x.strip() else {}
         if (r.get("rule") or {}).get("reauthor") == "no":
             seals = r["rule"].setdefault("approved", {})
-            seals |= {i: seal(recs[i]) for i in ids if i in r["rule"]["kept"]}
+            seals |= {i: seal(recs[i]) for i in ids}
             x = json.dumps(r, ensure_ascii=False)
         out.append(x)
     p.write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -209,7 +209,7 @@ def _known() -> tuple[set[str], set[str]]:
 def check(base: str | None = None) -> tuple[int, list[str]]:
     """(records read, faults). With a base, only the records changed since; a changed record's sections keep their limits."""
     now, at, (kits, quests) = records(), places(), _known()
-    old, stands = records(base) if base else {}, kept()
+    old, stands, seals = records(base) if base else {}, kept(), approved()
     todo = {i: r for i, r in now.items() if not base or old.get(i) != r}
     out = [f"{i}: its record is gone, and the owner has signed it off" for i in old if i in stands and i not in now]
     for i, r in sorted(todo.items()):
@@ -219,7 +219,7 @@ def check(base: str | None = None) -> tuple[int, list[str]]:
             if i in stands:
                 out += [f"{i} ({r['name']}): {x}" for x in bad + signed(old[i], r)]
                 continue
-            was = written(old[i], kind in MAJOR)
+            was = written(r if seals.get(i) == seal(r) else old[i], kind in MAJOR)   # text he approved stands at its length
             bad += [x for x in written(r, kind in MAJOR) if x not in was]
         out += [f"{i} ({r['name']}): {x}" for x in bad]
     whats = Counter(r["what"].lower() for r in now.values() if r.get("what"))

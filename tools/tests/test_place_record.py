@@ -50,7 +50,7 @@ def test_a_place_the_owner_signed_off_stays_as_it_is():
 
 def test_what_is_happening_is_told_of_no_place_that_is_not_built():
     now = REC["notes"] + [{"aspect": "present", "text": "A boat is late.", "tier": "EXTRAPOLATED"}]
-    assert any("note present" in f for f in faults(notes=now))
+    assert any("note present" in f for f in faults(id="no-such-place", notes=now))
     assert {"bell-station", "orestheia", "aphon-belvedere"} <= R.kept()
     bare = {k: v for k, v in REC.items() if k != "what"}         # and nothing is asked of it that it did not have
     assert any("no what" in f for f in R.faults(bare, "ayleid-ruin", {"stone"}, set()))

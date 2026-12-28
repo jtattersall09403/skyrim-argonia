@@ -9,8 +9,7 @@
 {"place_id":"abandoned-village-9-m97","seq":3,"rests":"In the interior whole heights have fallen apart over still water. Here the crust of the rise was bound with roots, so half a village came down in one piece and stayed standing on its edge."}
 {"place_id":"abandoned-village-m10-m100","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","rests":"the Empire's houses built on Murkmire's soil sank"}
 {"place_id":"abandoned-village-m10-m100","seq":1,"source_id":"dossier-story-lore-soulrest-md","rests":"the Empire sent the Expeditionary Force against these tribes after the risings of 3E 427; that its soldiers cut the ring is ours"}
-{"place_id":"abandoned-village-m10-m100","seq":2,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Apex and set-piece creatures","rests":"Argonian dead whose grave-stake has come loose rise as bog blights"}
-{"place_id":"abandoned-village-m10-m100","seq":3,"rests":"the piles have sunk on one side only, because the roots there have rotted, so the halls lean in to the tree"}
+{"place_id":"abandoned-village-m10-m100","seq":2,"rests":"the piles have sunk on one side only, because the roots there have rotted, so the halls lean in to the tree"}
 {"place_id":"abandoned-village-m11-m107","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Building","rests":"the vine itself: \"a hardy creeper of caves and poorly-lit xanmeers, strong enough to haul heavy objects or be made into a rope-ladder\""}
 {"place_id":"abandoned-village-m11-m107","seq":1,"source_id":"dossier-newworld-sources-research-places-southwest-json","locator":"mine-m12-m107, hooks and history","rests":"the overseer who walled up a cavern with the diggers behind the wall, the same week that they broke into it"}
 {"place_id":"abandoned-village-m11-m107","seq":2,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Apex and set-piece creatures","rests":"the wamasu and its lightning"}
@@ -39,32 +38,34 @@
 {"place_id":"aphon-belvedere","seq":5,"source_id":"reasoning-story-design-quests-lines-pirates-md"}
 {"place_id":"aphon-belvedere","seq":6,"source_id":"dossier-10-the-spine"}
 {"place_id":"aphon-belvedere","seq":7,"source_id":"reasoning-reasoning"}
-{"place_id":"archon","seq":0,"rests":"archon.md: \"Archon is a major stop on the East Empire Company's south-east\" line; material-culture.md calls Archon a major seaport. The curved Company arcade is Extrapolation, with Imperial stone below and Argonian timber above (\"Imperial ashlar below, Argonian work above\")."}
-{"place_id":"archon","seq":1,"source_id":"uesp-lore-archon"}
-{"place_id":"archon","seq":2,"source_id":"dossier-archon-md"}
-{"place_id":"archon","seq":3,"source_id":"extrapolation-argonia-4e201-state-md","locator":"Archon - the eastern port"}
-{"place_id":"archon","seq":4,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"archon","seq":5,"source_id":"reasoning-argonia-4e201-state-md-10-2"}
+{"place_id":"archon","seq":0,"source_id":"dossier-story-lore-archon-md","rests":"Archon's children play their games under water, and its harbour is used as a public road."}
+{"place_id":"archon","seq":1,"rests":"Its people came to use the harbour floor as they use the quay, so every warehouse has a second front door under water."}
+{"place_id":"archon","seq":2,"source_id":"uesp-lore-archon"}
+{"place_id":"archon","seq":3,"source_id":"dossier-archon-md"}
+{"place_id":"archon","seq":4,"source_id":"extrapolation-argonia-4e201-state-md","locator":"Archon - the eastern port"}
+{"place_id":"archon","seq":5,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"archon","seq":6,"source_id":"reasoning-argonia-4e201-state-md-10-2"}
 {"place_id":"armanias","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md-71","rests":"Argonians make pottery of red clay"}
 {"place_id":"armanias","seq":1,"source_id":"dossier-story-lore-regions-blackwood-and-gloommire-md","rests":"death hoppers are common in the Gideon country"}
 {"place_id":"armanias","seq":2,"rests":"The potters fire a whole house as one pot, because reed rotted on their rise."}
 {"place_id":"arorha","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Craft and materials","rests":"ceramic is commonplace among Argonians"}
 {"place_id":"arorha","seq":1,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Building","rests":"the Argonians of Shadowfen build huts of mud"}
 {"place_id":"arorha","seq":2,"rests":"one clay pit was dug so deep that the sea broke in, and it is used as a harbour"}
-{"place_id":"aroxhu","seq":0,"rests":"Extrapolation of material-culture.md: \"Xanmeers: stepped pyramids\" are the old Argonian monument, and \"Ceramic is commonplace; the red clay of the Onkobra delta makes distinctive pottery\"; a hill raised by hand in clay terraces is ours."}
-{"place_id":"aroxhu","seq":1,"source_id":"uesp-no-page"}
-{"place_id":"aroxhu","seq":2,"source_id":"extrapolation-newworld-sources-research-cultures-json"}
-{"place_id":"aroxhu","seq":3,"source_id":"dossier-story-lore-tribes-md"}
-{"place_id":"aroxhu","seq":4,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"aroxhu","seq":5,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
-{"place_id":"aroxhu","seq":6,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md"}
-{"place_id":"aroxhu","seq":7,"source_id":"dossier-story-lore-topics-hist-placement-md"}
+{"place_id":"aroxhu","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","rests":"The Clay-Mound People live in and on their mounds, and the villages of the confederacy each send an elder to Aroxhu."}
+{"place_id":"aroxhu","seq":1,"rests":"Each of the seven villages built a terrace of one hill in the colour of its own clay."}
+{"place_id":"aroxhu","seq":2,"source_id":"uesp-no-page"}
+{"place_id":"aroxhu","seq":3,"source_id":"extrapolation-newworld-sources-research-cultures-json"}
+{"place_id":"aroxhu","seq":4,"source_id":"dossier-story-lore-tribes-md"}
+{"place_id":"aroxhu","seq":5,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"aroxhu","seq":6,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
+{"place_id":"aroxhu","seq":7,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"aroxhu","seq":8,"source_id":"dossier-story-lore-topics-hist-placement-md"}
 {"place_id":"ayiin","seq":0,"source_id":"uesp-lore-argonian","rests":"At Xul-Haj the water of a great wellspring is led through hand-carved tunnels and controlled by a series of water gates."}
 {"place_id":"ayiin","seq":1,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Craft and materials","rests":"Metal has hardly been worked since the Duskfall."}
 {"place_id":"ayiin","seq":2,"source_id":"dossier-docs-design-places-of-wonder-md","locator":"Stone","rests":"The Stone-Sleepers are a tribe that never gave up stone, so they may mend it."}
 {"place_id":"ayiin","seq":3,"rests":"The gates have failed and the spring comes out at the top, because the craft of casting new ones is lost."}
 {"place_id":"ayleid-ruin-m15-m69","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Barsaebic Ayleids","rests":"Barsaebic Ayleids enslaved Argonians and made \"flesh sculptures\" of them."}
-{"place_id":"ayleid-ruin-m15-m69","seq":1,"rests":"Every one of this lord's sculptures is still in its place, as bone, because his raised servants guard them."}
+{"place_id":"ayleid-ruin-m15-m69","seq":1,"rests":"Every one of this lord's sculptures is still in its place, as bone, because the marsh people believe that the ground is sick and will not touch them."}
 {"place_id":"ayleid-ruin-m18-m71","seq":0,"rests":"kothringi.md section 5 gives the Ayleid ruin as \"arched and buried: pale halls going down\", and lost-peoples.md says the Barsaebic Ayleids \"occupied north-eastern Black Marsh and parts of Blackwood\"; a causeway of white arches into a sunk hall is that shape."}
 {"place_id":"ayleid-ruin-m18-m71","seq":1,"source_id":"uesp-lore-black-marsh","locator":"History"}
 {"place_id":"ayleid-ruin-m18-m71","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png","rests":"Ayleid-ruin icon (-18,-71)"}
@@ -81,24 +82,27 @@
 {"place_id":"balormaak","seq":0,"source_id":"uesp-lore-silt-strider","rests":"A strider stands twenty feet tall and more. Riders sit in a compartment carved out of its shell, and the driver steers with hooks."}
 {"place_id":"balormaak","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Cantemiric Velothi","rests":"The Cantemiric Velothi settled the east and died of the Knahaten Flu."}
 {"place_id":"balormaak","seq":2,"rests":"A whole town is built to the height of a strider's rider."}
-{"place_id":"bell-station","seq":0,"rests":"material-culture.md says Argonians \"rarely build big ships — they crew and sail other races' ships, commonly Dunmer or Imperial\"; a bronze diving bell cast by an Imperial company and later used by Argonian divers extends that."}
-{"place_id":"bell-station","seq":1,"source_id":"extrapolation-argonia-4e201-state-md"}
-{"place_id":"bell-station","seq":2,"source_id":"dossier-topics-ecology-encounters-loot-md","locator":"5. Underwater ecology"}
-{"place_id":"bell-station","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png","rests":"PT3 map key: Station (Bell Station: a diving-bell station)"}
-{"place_id":"bell-station","seq":4,"source_id":"reasoning-argonia-4e201-state-md-10"}
-{"place_id":"blackrose","seq":0,"rests":"lost-peoples.md says the Lilmothiit \"founded Lilmoth and Blackrose\" and that their ruined community \"became the fabric of Blackrose Prison\", with a nomadic substratum \"light, wooden, low, easily overbuilt\"; the domes are Extrapolation."}
-{"place_id":"blackrose","seq":1,"source_id":"uesp-lore-blackrose"}
-{"place_id":"blackrose","seq":2,"source_id":"dossier-story-lore-blackrose-md"}
-{"place_id":"blackrose","seq":3,"source_id":"reasoning-large-city-in-the-tulmek-washes-olive-culture-blackrose-4e-201-state"}
-{"place_id":"blackrose","seq":4,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
-{"place_id":"blackrose","seq":5,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"blackrose-prison","seq":0,"rests":"lost-peoples.md says the Lilmothiit ruined community \"became the fabric of Blackrose Prison\" and \"the prison could be quarried out of it\"; eight bastions round a drum is Extrapolation."}
-{"place_id":"blackrose-prison","seq":1,"source_id":"uesp-lore-blackrose-prison"}
-{"place_id":"blackrose-prison","seq":2,"source_id":"dossier-story-lore-topics-prisons-md"}
-{"place_id":"blackrose-prison","seq":3,"source_id":"reasoning-prison-in-the-tulmek-washes-warden-marches-culture-owner-ruling-q3"}
-{"place_id":"blackrose-prison","seq":4,"source_id":"uesp-lore-fourth-era"}
-{"place_id":"blackrose-prison","seq":5,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
-{"place_id":"blackrose-prison","seq":6,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"bell-station","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","rests":"An Imperial salvage company cast diving bells here before the Knahaten Flu. Its divers couldn't breathe water."}
+{"place_id":"bell-station","seq":1,"rests":"Argonians have the station now and can breathe it, so they turned the greatest of the bells into a house."}
+{"place_id":"bell-station","seq":2,"source_id":"extrapolation-argonia-4e201-state-md"}
+{"place_id":"bell-station","seq":3,"source_id":"dossier-topics-ecology-encounters-loot-md","locator":"5. Underwater ecology"}
+{"place_id":"bell-station","seq":4,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png","rests":"PT3 map key: Station (Bell Station: a diving-bell station)"}
+{"place_id":"bell-station","seq":5,"source_id":"reasoning-argonia-4e201-state-md-10"}
+{"place_id":"blackrose","seq":0,"source_id":"dossier-story-lore-blackrose-md","rests":"Three rivers meet at Blackrose, which stands on an island where the fox-folk built first."}
+{"place_id":"blackrose","seq":1,"rests":"Everyone who travels the south by water comes through it, so each of its eight quarters became a market for a different country."}
+{"place_id":"blackrose","seq":2,"source_id":"uesp-lore-blackrose"}
+{"place_id":"blackrose","seq":3,"source_id":"dossier-story-lore-blackrose-md"}
+{"place_id":"blackrose","seq":4,"source_id":"reasoning-large-city-in-the-tulmek-washes-olive-culture-blackrose-4e-201-state"}
+{"place_id":"blackrose","seq":5,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"blackrose","seq":6,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"blackrose-prison","seq":0,"source_id":"dossier-story-lore-blackrose-md","rests":"Blackrose Prison was built from the rubble of the fox-folk's city."}
+{"place_id":"blackrose-prison","seq":1,"rests":"Half a small round door shows here and there in its walls. The people who live in it are descended from the prisoners."}
+{"place_id":"blackrose-prison","seq":2,"source_id":"uesp-lore-blackrose-prison"}
+{"place_id":"blackrose-prison","seq":3,"source_id":"dossier-story-lore-topics-prisons-md"}
+{"place_id":"blackrose-prison","seq":4,"source_id":"reasoning-prison-in-the-tulmek-washes-warden-marches-culture-owner-ruling-q3"}
+{"place_id":"blackrose-prison","seq":5,"source_id":"uesp-lore-fourth-era"}
+{"place_id":"blackrose-prison","seq":6,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"blackrose-prison","seq":7,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"bucalos","seq":0,"source_id":"dossier-story-lore-topics-sithis-nisswo-shadowscales-md-41","rests":"The Nisswo, who read a ruin's collapse as the god's own sermon."}
 {"place_id":"bucalos","seq":1,"source_id":"dossier-story-lore-topics-material-culture-md-37","rests":"The maze of rooms, and the levers and traps in it."}
 {"place_id":"bucalos","seq":2,"source_id":"dossier-story-lore-topics-sithis-nisswo-shadowscales-md-43","rests":"The black onyx stones that the Nisswo use to meditate."}
@@ -170,11 +174,12 @@
 {"place_id":"farm-m6-m64","seq":4,"source_id":"dossier-story-lore-tribes-md"}
 {"place_id":"farm-m6-m64","seq":5,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"farm-m6-m64","seq":6,"source_id":"extrapolation-docs-design-town-character-md"}
-{"place_id":"fort-chalkmoth","seq":0,"rests":"Extrapolation of the record's Legion '-moth' fort style (lost-peoples.md notes the Empire's forts only through the Barsaebic ground they stand on); a chalk-dusted fort is our own."}
-{"place_id":"fort-chalkmoth","seq":1,"source_id":"reasoning-fort-chalkmoth-no-uesp-page-the-legion-s-moth-fort-style"}
-{"place_id":"fort-chalkmoth","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"fort-chalkmoth","seq":3,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
-{"place_id":"fort-chalkmoth","seq":4,"source_id":"dossier-story-lore-extrapolation-settlement-register-md"}
+{"place_id":"fort-chalkmoth","seq":0,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md","rests":"The Legion built Fort Chalkmoth to guard the chalk workings on the mesa."}
+{"place_id":"fort-chalkmoth","seq":1,"rests":"It carved the fort out of the chalk itself, by cutting a trench round one great block."}
+{"place_id":"fort-chalkmoth","seq":2,"source_id":"reasoning-fort-chalkmoth-no-uesp-page-the-legion-s-moth-fort-style"}
+{"place_id":"fort-chalkmoth","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"fort-chalkmoth","seq":4,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"fort-chalkmoth","seq":5,"source_id":"dossier-story-lore-extrapolation-settlement-register-md"}
 {"place_id":"fort-gysilla","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Building","rests":"Argonians build to be replaced."}
 {"place_id":"fort-gysilla","seq":1,"rests":"A garrison alone on an islet only ever laid new thatch over old, so all of the old roof is still there."}
 {"place_id":"fort-reedmoth","seq":0,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Everyday hazards","rests":"After the Great Burn, vents of burning swamp gas broke out of the ground."}
@@ -233,12 +238,13 @@
 {"place_id":"giovesse","seq":6,"source_id":"map-cell-25-83"}
 {"place_id":"giovesse","seq":7,"source_id":"extrapolation-newworld-places-giovesse"}
 {"place_id":"giovesse","seq":8,"rests":"Extrapolation: gideon.md has Castle Giovesse as \"haunted ruins\" \"just in arm's reach from the north gate\". That squatters live against its walls and grow yams in the lee of the towers is ours."}
-{"place_id":"gul-tej","seq":0,"rests":"Extrapolation of material-culture.md's coastal kit (\"wooden stilts, platforms 'sometimes extending high into the air'\") and of Naka-Desh traders (tribes.md: they \"don't care for cultural exchange - except riddles\"); the awning-roofed market deck is ours."}
-{"place_id":"gul-tej","seq":1,"source_id":"reasoning-uesp-search-of-the-lore-namespace-for-gul-tej-found-no-page-2026-11-08"}
-{"place_id":"gul-tej","seq":2,"source_id":"dossier-story-lore-regions-blackwood-and-gloommire-md"}
-{"place_id":"gul-tej","seq":3,"source_id":"map-cell-17-77"}
-{"place_id":"gul-tej","seq":4,"source_id":"dossier-10-the-spine"}
-{"place_id":"gul-tej","seq":5,"source_id":"reasoning-reasoning"}
+{"place_id":"gul-tej","seq":0,"source_id":"dossier-story-lore-topics-fauna-hazards-md","rests":"Bamboo grows in Black Marsh, and Argonians train living plants into walls."}
+{"place_id":"gul-tej","seq":1,"rests":"At Gul-Tej traders bent a grove of giant bamboo over the river until it closed into a roof."}
+{"place_id":"gul-tej","seq":2,"source_id":"reasoning-uesp-search-of-the-lore-namespace-for-gul-tej-found-no-page-2026-11-08"}
+{"place_id":"gul-tej","seq":3,"source_id":"dossier-story-lore-regions-blackwood-and-gloommire-md"}
+{"place_id":"gul-tej","seq":4,"source_id":"map-cell-17-77"}
+{"place_id":"gul-tej","seq":5,"source_id":"dossier-10-the-spine"}
+{"place_id":"gul-tej","seq":6,"source_id":"reasoning-reasoning"}
 {"place_id":"guxal","seq":0,"source_id":"dossier-docs-research-place-names-md-178","rests":"the depassa is a tree whose gum sets very hard"}
 {"place_id":"guxal","seq":1,"source_id":"dossier-story-lore-topics-hist-and-sap-md-15","rests":"the Hist are joined by roots that stretch far"}
 {"place_id":"guxal","seq":2,"source_id":"dossier-story-lore-topics-hist-and-sap-md-79","rests":"eggs die if the Hist's link to them is broken"}
@@ -318,11 +324,12 @@
 {"place_id":"imperial-ruin-m7-m61","seq":4,"source_id":"extrapolation-newworld-places-imperial-ruin-m7-m61-design-md"}
 {"place_id":"inoio","seq":0,"source_id":"dossier-story-lore-topics-fauna-hazards-md-19","rests":"Ample Serpents have reached the length of a dozen cattle laid end to end. Their hide is put to use."}
 {"place_id":"inoio","seq":1,"rests":"One serpent died across a narrow channel, so its body is the bridge."}
-{"place_id":"inoja","seq":0,"rests":"Extrapolation of material-culture.md: \"Ceramic is commonplace; the red clay of the Onkobra delta makes distinctive pottery\"; a gate set with pots is ours."}
-{"place_id":"inoja","seq":1,"source_id":"uesp-no-page"}
-{"place_id":"inoja","seq":2,"source_id":"extrapolation-newworld-sources-research-cultures-json"}
-{"place_id":"inoja","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"inoja","seq":4,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
+{"place_id":"inoja","seq":0,"source_id":"dossier-newworld-sources-research-cultures-json","rests":"The Clay-Mound People fire pottery from red clay and trade it down the rivers."}
+{"place_id":"inoja","seq":1,"rests":"At Inoja they fired a bridge in the same way and built their market into it."}
+{"place_id":"inoja","seq":2,"source_id":"uesp-no-page"}
+{"place_id":"inoja","seq":3,"source_id":"extrapolation-newworld-sources-research-cultures-json"}
+{"place_id":"inoja","seq":4,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"inoja","seq":5,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
 {"place_id":"jal-veesa","seq":0,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"jal-veesa","seq":1,"source_id":"reasoning-jade-culture-veesa-teeleel-reed-wardens-of-the-valley-of-storms-and-ba"}
 {"place_id":"jal-veesa","seq":2,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md"}
@@ -333,14 +340,15 @@
 {"place_id":"jal-veesa","seq":7,"source_id":"extrapolation-story-lore-extrapolation-settlement-register-md"}
 {"place_id":"jal-veesa","seq":8,"source_id":"dossier-story-lore-topics-lost-peoples-md"}
 {"place_id":"jal-veesa","seq":9,"source_id":"extrapolation-docs-design-town-character-md"}
-{"place_id":"jarecai","seq":0,"rests":"extends the Mine-Burners of the record (the basin tribes who \"burned the Imperial mines and timber concessions in 3E 427\") and story/lore/topics/material-culture.md stilt-v1; a town framed from burned mine timber is our own."}
-{"place_id":"jarecai","seq":1,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","locator":"Soulrest"}
-{"place_id":"jarecai","seq":2,"source_id":"dossier-story-lore-soulrest-md"}
-{"place_id":"jarecai","seq":3,"source_id":"map-cell-19-95"}
-{"place_id":"jarecai","seq":4,"source_id":"reasoning-uesp-search-of-the-lore-namespace-for-jarecai-found-no-page-2026-11-08"}
-{"place_id":"jarecai","seq":5,"source_id":"dossier-10-the-spine"}
-{"place_id":"jarecai","seq":6,"source_id":"uesp-lore-soulrest"}
-{"place_id":"jarecai","seq":7,"source_id":"uesp-lore-hist"}
+{"place_id":"jarecai","seq":0,"source_id":"dossier-story-lore-soulrest-md","rests":"In 3E 427 the tribes rose and destroyed the Empire's mines behind Soulrest."}
+{"place_id":"jarecai","seq":1,"rests":"The Mine-Burners dragged the burnt timbers of those mines out of the ground and built their town with them."}
+{"place_id":"jarecai","seq":2,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","locator":"Soulrest"}
+{"place_id":"jarecai","seq":3,"source_id":"dossier-story-lore-soulrest-md"}
+{"place_id":"jarecai","seq":4,"source_id":"map-cell-19-95"}
+{"place_id":"jarecai","seq":5,"source_id":"reasoning-uesp-search-of-the-lore-namespace-for-jarecai-found-no-page-2026-11-08"}
+{"place_id":"jarecai","seq":6,"source_id":"dossier-10-the-spine"}
+{"place_id":"jarecai","seq":7,"source_id":"uesp-lore-soulrest"}
+{"place_id":"jarecai","seq":8,"source_id":"uesp-lore-hist"}
 {"place_id":"joxhi","seq":0,"source_id":"dossier-story-lore-topics-loading-facts-md-55","rests":"a living town on the flooded ruin of an Ayleid one"}
 {"place_id":"joxhi","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md-95","rests":"the Barsaebic Ayleids, exiles who built in this country"}
 {"place_id":"joxhi","seq":2,"source_id":"dossier-story-lore-topics-material-culture-md-72","rests":"red clay and common pottery"}
@@ -361,14 +369,15 @@
 {"place_id":"kaochalit","seq":6,"source_id":"reasoning-docs-research-world-late-game-dangerous-places-md","locator":"9"}
 {"place_id":"karketa","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Craft and materials","rests":"Argonians make a sturdy weave of grass and fibre and guard its secrets closely."}
 {"place_id":"karketa","seq":1,"rests":"One village weaves it in lengths as long as a street and dries them on a whale's jaw."}
-{"place_id":"kharaxos","seq":0,"source_id":"dossier-story-lore-topics-kothringi-md","rests":"section 4: Kothringi settled the basin's shore (\"Where the ruins are\"), and the town sits on a place \"that the Kothringi first settled\"; towers of mine timber are Extrapolation."}
-{"place_id":"kharaxos","seq":1,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","locator":"Soulrest"}
-{"place_id":"kharaxos","seq":2,"source_id":"dossier-story-lore-soulrest-md"}
-{"place_id":"kharaxos","seq":3,"source_id":"map-cell-6-95"}
-{"place_id":"kharaxos","seq":4,"source_id":"reasoning-uesp-search-of-the-lore-namespace-for-kharaxos-found-no-page-2026-11-0"}
-{"place_id":"kharaxos","seq":5,"source_id":"uesp-lore-kothringi"}
-{"place_id":"kharaxos","seq":6,"source_id":"uesp-lore-knahaten-flu"}
-{"place_id":"kharaxos","seq":7,"source_id":"dossier-10-the-spine"}
+{"place_id":"kharaxos","seq":0,"source_id":"dossier-story-lore-soulrest-md","rests":"In 3E 427 the tribes rose and destroyed the Empire's mines behind Soulrest."}
+{"place_id":"kharaxos","seq":1,"rests":"The Mine-Burners took away the great wheels that had drained those mines. They live in them now."}
+{"place_id":"kharaxos","seq":2,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","locator":"Soulrest"}
+{"place_id":"kharaxos","seq":3,"source_id":"dossier-story-lore-soulrest-md"}
+{"place_id":"kharaxos","seq":4,"source_id":"map-cell-6-95"}
+{"place_id":"kharaxos","seq":5,"source_id":"reasoning-uesp-search-of-the-lore-namespace-for-kharaxos-found-no-page-2026-11-0"}
+{"place_id":"kharaxos","seq":6,"source_id":"uesp-lore-kothringi"}
+{"place_id":"kharaxos","seq":7,"source_id":"uesp-lore-knahaten-flu"}
+{"place_id":"kharaxos","seq":8,"source_id":"dossier-10-the-spine"}
 {"place_id":"khariton","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md-30","rests":"The ships. Kothringi builders gave theirs a shallow draught and a sail, for swamp and coast alike."}
 {"place_id":"khariton","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md-29","rests":"The wire in the trees. The Kothringi wove metal strands into their rope."}
 {"place_id":"khariton","seq":2,"rests":"Kothringi ships were made for swamps and coasts. Here the river moved in the plague year with no crews left to follow it, so a whole fleet stands in turf."}
@@ -384,15 +393,17 @@
 {"place_id":"kornakim","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Build implications","rests":"the villages of the Velothi went quiet in the Flu and were never lived in again"}
 {"place_id":"kornakim","seq":1,"source_id":"dossier-story-lore-topics-history-timeline-md","rests":"the Flu began at Stormhold in 2E 560"}
 {"place_id":"kornakim","seq":2,"rests":"the house stands on a headland of blown sand, which has buried it to the roofs"}
-{"place_id":"korydon","seq":0,"rests":"lost-peoples.md has Kothringi music \"above all chimes — one Kothringi hung hundreds of tin and copper chimes from branches\", and kothringi.md has the round stone footings; twelve tuned towers on a drawn circle extend that."}
-{"place_id":"korydon","seq":1,"source_id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-korydon"}
-{"place_id":"korydon","seq":2,"source_id":"map-cell-1-93"}
-{"place_id":"korydon","seq":3,"source_id":"extrapolation-newworld-sources-research-cultures-json","locator":"oxblood"}
-{"place_id":"korydon","seq":4,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Kothringi"}
-{"place_id":"korydon","seq":5,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md"}
-{"place_id":"kothringi-ruin-m12-m93","seq":0,"source_id":"dossier-story-lore-topics-kothringi-md","rests":"section 3 (\"Music and chimes\") and section 1 (round stone, no roof of their own pyramid): the Kothringi built buildings tuned to be heard; the record's hall is drawn from it. the Kothringi dossier"}
-{"place_id":"kothringi-ruin-m12-m93","seq":1,"source_id":"map-cell-16-10"}
-{"place_id":"kothringi-ruin-m12-m93","seq":2,"source_id":"reasoning-argonia-state-story-128b-md-for-the-places-lane-story-design-quests-li"}
+{"place_id":"korydon","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","rests":"The Kothringi wove metal strands into their rope to make it stronger."}
+{"place_id":"korydon","seq":1,"rests":"At Korydon they made it strong enough to carry houses, then hung a town from it."}
+{"place_id":"korydon","seq":2,"source_id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-korydon"}
+{"place_id":"korydon","seq":3,"source_id":"map-cell-1-93"}
+{"place_id":"korydon","seq":4,"source_id":"extrapolation-newworld-sources-research-cultures-json","locator":"oxblood"}
+{"place_id":"korydon","seq":5,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Kothringi"}
+{"place_id":"korydon","seq":6,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"kothringi-ruin-m12-m93","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","rests":"The Kothringi made metal rope and played bow-harps. They hung hundreds of tin and copper chimes."}
+{"place_id":"kothringi-ruin-m12-m93","seq":1,"rests":"At Kyrenos they built a music-hall in the shape of a bow-harp and let the wind play it."}
+{"place_id":"kothringi-ruin-m12-m93","seq":2,"source_id":"map-cell-16-10"}
+{"place_id":"kothringi-ruin-m12-m93","seq":3,"source_id":"reasoning-argonia-state-story-128b-md-for-the-places-lane-story-design-quests-li"}
 {"place_id":"kothringi-ruin-m14-m71","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Kothringi","rests":"the Kothringi made statues of moonstone"}
 {"place_id":"kothringi-ruin-m14-m71","seq":1,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"1. How they built","rests":"the Kothringi lived in round stone huts"}
 {"place_id":"kothringi-ruin-m14-m71","seq":2,"rests":"the statues are still joined to the rock of a quarry under the shrine"}
@@ -412,23 +423,25 @@
 {"place_id":"kothringi-ruin-m24-m89","seq":0,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"2. Faith and shrines","rests":"a Kothringi shrine was a ring of columns open to the sky, and Dibella's bore leaves and flowers"}
 {"place_id":"kothringi-ruin-m24-m89","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Kothringi","rests":"the Kothringi were peerless crafters who made beads of glass"}
 {"place_id":"kothringi-ruin-m24-m89","seq":2,"rests":"the mangroves have not been cut back since 2E 560, so their roots have roofed an open shrine"}
-{"place_id":"kothringi-ruin-m25-m80","seq":0,"rests":"kothringi.md section 1: \"Kothringi knights made up a large part of Gideon's Imperial garrison\" (lost-peoples.md) and Kothringi stone borrows from Ayleid stone; a one-line garrison hall is Extrapolation of their service, not their usual round huts."}
-{"place_id":"kothringi-ruin-m25-m80","seq":1,"source_id":"uesp-lore-kothringi"}
-{"place_id":"kothringi-ruin-m25-m80","seq":2,"source_id":"uesp-lore-knahaten-flu"}
-{"place_id":"kothringi-ruin-m25-m80","seq":3,"source_id":"dossier-10-the-spine"}
-{"place_id":"kothringi-ruin-m25-m80","seq":4,"source_id":"reasoning-reasoning","rests":"a garrison hall near Gideon; Kothringi knights' tombs"}
-{"place_id":"kothringi-ruin-m25-m80","seq":5,"source_id":"dossier-story-lore-topics-lost-peoples-md"}
-{"place_id":"kothringi-ruin-m25-m80","seq":6,"source_id":"map-cell-25-80"}
+{"place_id":"kothringi-ruin-m25-m80","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","rests":"Kothringi knights made up much of Gideon's Imperial garrison."}
+{"place_id":"kothringi-ruin-m25-m80","seq":1,"rests":"These knights had an older duty. Their hall stands over the road that the priest-kings of the Argonians took to the Root."}
+{"place_id":"kothringi-ruin-m25-m80","seq":2,"source_id":"uesp-lore-kothringi"}
+{"place_id":"kothringi-ruin-m25-m80","seq":3,"source_id":"uesp-lore-knahaten-flu"}
+{"place_id":"kothringi-ruin-m25-m80","seq":4,"source_id":"dossier-10-the-spine"}
+{"place_id":"kothringi-ruin-m25-m80","seq":5,"source_id":"reasoning-reasoning","rests":"a garrison hall near Gideon; Kothringi knights' tombs"}
+{"place_id":"kothringi-ruin-m25-m80","seq":6,"source_id":"dossier-story-lore-topics-lost-peoples-md"}
+{"place_id":"kothringi-ruin-m25-m80","seq":7,"source_id":"map-cell-25-80"}
 {"place_id":"lighthouse-9-m114","seq":0,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Apex and set-piece creatures","rests":"the swamp leviathan: \"A mountain of spines, lying on nine-foot-long claws\", whose skeletons \"litter Deepmire\""}
 {"place_id":"lighthouse-9-m114","seq":1,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md","locator":"10.4 What is lost, and since when","rests":"the lighthouses of the Empire, most of which the Archwardens took over after the secession"}
 {"place_id":"lighthouse-9-m114","seq":2,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"Imperial fringe","rests":"the reason that Argonians laid its stone: it was another people's, already standing there, as some tribes are \"less rigid\" about old stone"}
 {"place_id":"lighthouse-9-m114","seq":3,"rests":"The use of the skull is ours. It was the one high thing on a coast of mud, so a lighthouse was built on it."}
-{"place_id":"lilmoth","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","rests":"stilt-v1 for \"the deltas and the coast\", with \"Imperial houses built on the same soil sank\"; the Lilmothiit founding is story/lore/topics/lost-peoples.md (\"They founded Lilmoth and Blackrose\")."}
-{"place_id":"lilmoth","seq":1,"source_id":"uesp-lore-lilmoth"}
-{"place_id":"lilmoth","seq":2,"source_id":"dossier-lilmoth-md"}
-{"place_id":"lilmoth","seq":3,"source_id":"extrapolation-argonia-4e201-state-md","locator":"Lilmoth - OWNER DECISION Q4"}
-{"place_id":"lilmoth","seq":4,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"lilmoth","seq":5,"source_id":"reasoning-argonia-4e201-state-md-10-2"}
+{"place_id":"lilmoth","seq":0,"source_id":"dossier-story-lore-lilmoth-md","rests":"Imperial houses sank in Lilmoth's wet ground, and Argonian houses on stilts did not."}
+{"place_id":"lilmoth","seq":1,"rests":"The people who rebuilt the city after 4E 48 set the posts of their houses on the walls of the drowned villas."}
+{"place_id":"lilmoth","seq":2,"source_id":"uesp-lore-lilmoth"}
+{"place_id":"lilmoth","seq":3,"source_id":"dossier-lilmoth-md"}
+{"place_id":"lilmoth","seq":4,"source_id":"extrapolation-argonia-4e201-state-md","locator":"Lilmoth - OWNER DECISION Q4"}
+{"place_id":"lilmoth","seq":5,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"lilmoth","seq":6,"source_id":"reasoning-argonia-4e201-state-md-10-2"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":0,"source_id":"dossier-story-lore-topics-loading-facts-md-401","rests":"The Lilmothiit who hid with their young when the elves came."}
 {"place_id":"lilmothiit-ruin-1-m107","seq":1,"source_id":"dossier-story-lore-topics-loading-facts-md-345","rests":"The Fox-Kite, bright orange with a real fox's tail, still a toy in Blackwood."}
 {"place_id":"lilmothiit-ruin-1-m107","seq":2,"source_id":"dossier-story-lore-topics-loading-facts-md-402","rests":"The herb-woman's reason. Argonians tell of a Lilmothiit kit who was kind to them, and her family has its own such tale."}
@@ -479,8 +492,8 @@
 {"place_id":"lujei","seq":1,"rests":"Kothringi folklore has a river eel big enough to swallow a haj mota whole. Here people had no wood for walls and no thatch, so they made houses of its skin."}
 {"place_id":"lujei-ferry","seq":0,"source_id":"dossier-story-lore-topics-loading-facts-md-145","rests":"The grave-stake, which pins a body into the mud and has the dead person's story carved on it."}
 {"place_id":"lujei-ferry","seq":1,"rests":"A grave-stake pins the dead into the mud and has their life carved on it. Here the dead are ferrymen who lie under their own crossing, so the stake is the man's oar."}
-{"place_id":"luntoc","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Food and drink","rests":"Argonians eat the small fish trodh alive. Cooked trodh is a deadly poison."}
-{"place_id":"luntoc","seq":1,"rests":"A family cooks trodh on purpose, because hunters will pay for the poison."}
+{"place_id":"luntoc","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","rests":"Argonians eat the small fish trodh alive, and cooked trodh is a deadly poison."}
+{"place_id":"luntoc","seq":1,"rests":"A family cooks it on purpose and sells the poison."}
 {"place_id":"marzai","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Craft and materials","rests":"Pottery is commonplace among Argonians."}
 {"place_id":"marzai","seq":1,"rests":"This village has a single kiln as long as its hill, because there is little to burn on the shore."}
 {"place_id":"mine-16-m69","seq":0,"source_id":"uesp-lore-xit-xaht","rests":"One tribe went on building in lasting stone when the other Argonians had given it up."}
@@ -490,7 +503,7 @@
 {"place_id":"mine-20-m70","seq":1,"source_id":"uesp-lore-swamp-leviathan","rests":"Leviathans swallow whole clutches of eggs. Large pearls form in their stomachs. The peoples of the marsh use their remains."}
 {"place_id":"mine-20-m70","seq":2,"rests":"The throat of one, set in chalk, is a lime kiln."}
 {"place_id":"mine-25-m68","seq":0,"source_id":"dossier-story-lore-regions-secondary-settlements-md","locator":"Loriasel","rests":"Barsaebic Ayleids built an amphitheatre at Loriasel on a hilltop."}
-{"place_id":"mine-25-m68","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Barsaebic Ayleids","rests":"They fought the tribes of the marsh, enslaved Argonians and raised dead slaves as guardians."}
+{"place_id":"mine-25-m68","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Barsaebic Ayleids","rests":"They fought the tribes of the marsh, so they walled up the parts that they could not guard."}
 {"place_id":"mine-25-m68","seq":2,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"Telling a Kothringi ruin apart","rests":"Welkynd stones are bluish and glow."}
 {"place_id":"mine-25-m68","seq":3,"source_id":"dossier-docs-design-places-of-wonder-md","locator":"Stone","rests":"The Stone-Sleepers are a tribe that never gave up stone, so they may quarry it."}
 {"place_id":"mine-25-m68","seq":4,"rests":"The theatre stands inside a hill, roof and all."}
@@ -518,14 +531,15 @@
 {"place_id":"mine-m17-m112","seq":1,"source_id":"dossier-story-lore-soulrest-md","locator":"Sweep addendum","rests":"the feathers, which \"had a cultural connection to Sithis\", the birds etched on local xanmeers and the mines of the concession"}
 {"place_id":"mine-m17-m112","seq":2,"rests":"The date of the last deaths is ours. The fire passed over a sunken valley, so one flock lived on in it until the miners broke in."}
 {"place_id":"mine-m22-m103","seq":0,"source_id":"dossier-story-lore-soulrest-md","locator":"Sweep addendum","rests":"the ground: \"burn-scar geology, gas vents and a dead-forest history are canon here\", and the mines destroyed in 3E 427"}
-{"place_id":"mine-m22-m103","seq":1,"source_id":"dossier-story-lore-topics-magic-practice-md","locator":"2. Magic is folk literacy, not a profession","rests":"the grave-stakes, and the bog blight that rises when one is pulled"}
+{"place_id":"mine-m22-m103","seq":1,"source_id":"dossier-story-lore-topics-magic-practice-md","locator":"2. Magic is folk literacy, not a profession","rests":"the grave-stakes under which the miners lie"}
 {"place_id":"mine-m22-m103","seq":2,"rests":"The colour of the fire is ours. The pit was cut down through beds of different salts and ores, so the gas on each bench burns in another colour."}
-{"place_id":"mir-xal","seq":0,"rests":"material-culture.md's rule 3 says \"Foreign work layers, it does not blend: Imperial ashlar below, Argonian work above\", and argonia-4e201-state.md section 10.4 has Imperial posts left at the secession; an Imperial granary as the toll tower with Argonian houses along it follows that rule."}
-{"place_id":"mir-xal","seq":1,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"mir-xal","seq":2,"source_id":"dossier-story-lore-soulrest-md"}
-{"place_id":"mir-xal","seq":3,"source_id":"reasoning-town-in-the-tulmek-washes-on-the-soulrest-road-umber-culture"}
-{"place_id":"mir-xal","seq":4,"source_id":"uesp-lore-mir-xal"}
-{"place_id":"mir-xal","seq":5,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"mir-xal","seq":0,"source_id":"dossier-story-lore-blackrose-md","rests":"Red Bramman's pirates used a hidden river between Topal Bay and the Blackrose lakes."}
+{"place_id":"mir-xal","seq":1,"rests":"At Mir-Xal their crews could haul a ship out of that river, over a ridge and into the washes, where no warship could follow."}
+{"place_id":"mir-xal","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"mir-xal","seq":3,"source_id":"dossier-story-lore-soulrest-md"}
+{"place_id":"mir-xal","seq":4,"source_id":"reasoning-town-in-the-tulmek-washes-on-the-soulrest-road-umber-culture"}
+{"place_id":"mir-xal","seq":5,"source_id":"uesp-lore-mir-xal"}
+{"place_id":"mir-xal","seq":6,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"myroleon","seq":0,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.dragons-tongue, fact.dragons-tongue-sap","rests":"Dragon's-tongue is lethal to the touch, with fire-red fronds round a golden flower. Argonians harvest its sap."}
 {"place_id":"myroleon","seq":1,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.seasonal-floods","rests":"Rivers in Black Marsh flood several feet each season."}
 {"place_id":"myroleon","seq":2,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"How they built; Telling a Kothringi ruin apart in our game","rests":"The Kothringi lived in round stone huts, worked copper and died of the Flu."}
@@ -553,7 +567,7 @@
 {"place_id":"noota-nara","seq":1,"source_id":"uesp-lore-noota-nara","rests":"The same account of the dragon and the spears."}
 {"place_id":"noota-nara","seq":2,"rests":"The line of the fire is still there as melted ground and is the village's street."}
 {"place_id":"nundi","seq":0,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.xul-vaat","rests":"A grave-stake pins a corpse in the mud so that it does not float up in a flood. The dead person's story is carved on it."}
-{"place_id":"nundi","seq":1,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Apex and set-piece creatures","rests":"A bog blight is an Argonian corpse whose grave-stake has come loose."}
+{"place_id":"nundi","seq":1,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Apex and set-piece creatures","rests":"Why no family lets its stakes be pulled: an Argonian corpse whose grave-stake has come loose can rise as a bog blight."}
 {"place_id":"nundi","seq":2,"rests":"A village uses the stakes of its dead as house posts."}
 {"place_id":"oeneas","seq":0,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"3. Music and chimes","rests":"one Kothringi hung hundreds of tin and copper chimes from the branches"}
 {"place_id":"oeneas","seq":1,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"4. Where the ruins are","rests":"the Chime-Keepers live in empty Kothringi towns that still bear the old names"}
@@ -564,16 +578,18 @@
 {"place_id":"olvani","seq":1,"source_id":"dossier-story-lore-topics-loading-facts-md","rests":"wamasu organs give light and are prized for lanterns"}
 {"place_id":"olvani","seq":2,"source_id":"dossier-newworld-sources-research-cultures-json","locator":"pale-green","rests":"the villagers of the Gideon frontier are mostly Lukiul"}
 {"place_id":"olvani","seq":3,"rests":"one statue lies on a harbour bed, because the barge that carried it foundered there"}
-{"place_id":"orestheia","seq":0,"rests":"kothringi.md section 5: \"Where a Kothringi place stands on Ayleid stone (Zuuk in canon; the capital in our story), the player first sees the round Kothringi roofs and chimes above, then finds the pale arches only on going down.\""}
-{"place_id":"orestheia","seq":1,"source_id":"map-cell-4-1-not-marked-on-the-map-ours"}
-{"place_id":"orestheia","seq":2,"source_id":"reasoning-argonia-state-story-128b-md-for-the-places-lane-story-design-quests-li"}
-{"place_id":"orestheia","seq":3,"source_id":"extrapolation-story-lore-topics-kothringi-md"}
-{"place_id":"orestheia","seq":4,"source_id":"dossier-story-lore-topics-lost-peoples-md"}
-{"place_id":"outlaw-camp-36-m80","seq":0,"rests":"argonia-4e201-state.md lists \"Skeith's half-chartered pirates and smugglers\" as the island's holders; boats hung as roofs extend material-culture.md's rule that Argonians crew other races' ships."}
-{"place_id":"outlaw-camp-36-m80","seq":1,"source_id":"uesp-no-page"}
-{"place_id":"outlaw-camp-36-m80","seq":2,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md"}
-{"place_id":"outlaw-camp-36-m80","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"outlaw-camp-36-m80","seq":4,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
+{"place_id":"orestheia","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","rests":"The lore speaks of the vast, complicated ruins of the Kothringi capitals, deep inland. It says that the Kothringi were once slaves of the Ayleids, that they built on Ayleid ruins and that music was the centre of their lives."}
+{"place_id":"orestheia","seq":1,"rests":"At Orestheia there were caverns under the Ayleid halls. The Kothringi built most of their capital inside them."}
+{"place_id":"orestheia","seq":2,"source_id":"map-cell-4-1-not-marked-on-the-map-ours"}
+{"place_id":"orestheia","seq":3,"source_id":"reasoning-argonia-state-story-128b-md-for-the-places-lane-story-design-quests-li"}
+{"place_id":"orestheia","seq":4,"source_id":"extrapolation-story-lore-topics-kothringi-md"}
+{"place_id":"orestheia","seq":5,"source_id":"dossier-story-lore-topics-lost-peoples-md"}
+{"place_id":"outlaw-camp-36-m80","seq":0,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md","rests":"Skeith is an island of half-chartered pirates and smugglers."}
+{"place_id":"outlaw-camp-36-m80","seq":1,"rests":"This crew lives under its own boats, so that the whole camp can sail within the hour."}
+{"place_id":"outlaw-camp-36-m80","seq":2,"source_id":"uesp-no-page"}
+{"place_id":"outlaw-camp-36-m80","seq":3,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"outlaw-camp-36-m80","seq":4,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"outlaw-camp-36-m80","seq":5,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
 {"place_id":"outlaw-camp-38-m77","seq":0,"rests":"material-culture.md says Argonians \"rarely build big ships\" but crew other races' ships; hulks lashed into a camp extend that for a crew that cannot build."}
 {"place_id":"outlaw-camp-38-m77","seq":1,"source_id":"uesp-no-page"}
 {"place_id":"outlaw-camp-38-m77","seq":2,"source_id":"dossier-story-lore-archon-md"}
@@ -641,8 +657,8 @@
 {"place_id":"outpost-7-m69","seq":1,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.voriplasm-bantam-guar","rests":"A voriplasm is a pool of living slime that slides out to feed and leaves the bones."}
 {"place_id":"outpost-7-m69","seq":2,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Building; Craft and materials","rests":"Settlements of Murkmire are woven from reeds, and sturdy weaving is a guarded craft."}
 {"place_id":"outpost-7-m69","seq":3,"rests":"A village lives round the walls of such a grove, out of the wind."}
-{"place_id":"outpost-9-m85","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"settlement-root-v1, Grounding","rests":"Argonians train living root and wood into shape. Root-training is one of their crafts."}
-{"place_id":"outpost-9-m85","seq":1,"rests":"One family has trained a single willow into its whole house, because a sandbar will not bear a post."}
+{"place_id":"outpost-9-m85","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","rests":"Argonians train living root and wood into shape."}
+{"place_id":"outpost-9-m85","seq":1,"rests":"A family trained one willow into a house. Its roots have gathered so much reed and mud that the tree floats on an island of its own."}
 {"place_id":"outpost-m1-m61","seq":0,"source_id":"dossier-story-lore-regions-murkmire-md","locator":"Notable places: Ixtaxh Xanmeer","rests":"a xanmeer buried until its topmost chamber alone stood above the silt"}
 {"place_id":"outpost-m1-m61","seq":1,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Building","rests":"that Argonians look after the old xanmeers as warnings"}
 {"place_id":"outpost-m1-m61","seq":2,"source_id":"uesp-lore-turtle","rests":"the turtles that pre-Duskfall Argonians carved in amber, and what collectors pay for them"}
@@ -720,7 +736,7 @@
 {"place_id":"outpost-m23-m80","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md-39","rests":"each xanmeer had a chamber to house its tribe's Hist and shut out invaders"}
 {"place_id":"outpost-m23-m80","seq":1,"source_id":"dossier-story-lore-lilmoth-md-110","rests":"a Hist grown from another's root"}
 {"place_id":"outpost-m23-m80","seq":2,"source_id":"dossier-story-lore-topics-hist-and-sap-md-23","rests":"the red flowers that glow"}
-{"place_id":"outpost-m23-m80","seq":3,"rests":"The chamber is woven of reed, because living Root-Folk do not build in stone."}
+{"place_id":"outpost-m23-m80","seq":3,"rests":"The chamber is grown of root and walled in woven reed, because living Root-Folk do not build in stone."}
 {"place_id":"outpost-m25-m90","seq":0,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"1. How they built","rests":"the Kothringi made rope woven with metal strands"}
 {"place_id":"outpost-m25-m90","seq":1,"source_id":"dossier-story-lore-tribes-md","rests":"the Naka-Desh care for no outsider's ways except riddles"}
 {"place_id":"outpost-m25-m90","seq":2,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"3. Music and chimes","rests":"the Naka-Desh loved the Kothringi's music and feasted with them"}
@@ -750,17 +766,18 @@
 {"place_id":"oxayo","seq":1,"source_id":"dossier-docs-design-places-of-wonder-md","locator":"Stone","rests":"The Stone-Sleepers are a tribe that never gave up stone, so they may raise it."}
 {"place_id":"oxayo","seq":2,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Everyday hazards","rests":"Hackwings pounce, give a nasty chop, fly off and come back."}
 {"place_id":"oxayo","seq":3,"rests":"The tie-stones of the wall are left long and filed to points, so that nothing with wings can land."}
-{"place_id":"peak-39-m79","seq":0,"rests":"a landmark crag for seamen; no lore page treats it, and the record's faith line (\"an old bone of a Hist\") is our own."}
-{"place_id":"peak-39-m79","seq":1,"source_id":"uesp-lore-arnesia"}
-{"place_id":"peak-39-m79","seq":2,"source_id":"uesp-no-page"}
-{"place_id":"peak-39-m79","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"peak-39-m79","seq":4,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
-{"place_id":"peak-39-m79","seq":5,"source_id":"reasoning-the-main-quest-s-plot-quests-1-to-4-story-design-quests-lines-main-plo"}
+{"place_id":"peak-39-m79","seq":0,"source_id":"dossier-story-lore-topics-hist-and-sap-md","rests":"Argonians of the coast say that the Grey Tooth is an old bone of a Hist."}
+{"place_id":"peak-39-m79","seq":1,"rests":"The crag has the shape of a broken tree trunk, with roots of rock and a hollow where a branch would have been."}
+{"place_id":"peak-39-m79","seq":2,"source_id":"uesp-lore-arnesia"}
+{"place_id":"peak-39-m79","seq":3,"source_id":"uesp-no-page"}
+{"place_id":"peak-39-m79","seq":4,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"peak-39-m79","seq":5,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
+{"place_id":"peak-39-m79","seq":6,"source_id":"reasoning-the-main-quest-s-plot-quests-1-to-4-story-design-quests-lines-main-plo"}
 {"place_id":"peak-m11-m84","seq":0,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"1. How they built","rests":"the Kothringi lived in round stone huts with chimneys"}
 {"place_id":"peak-m11-m84","seq":1,"rests":"the huts are sunk in a windy hilltop, so that only their chimneys stand out of it"}
 {"place_id":"peak-m4-m90","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Kothringi","rests":"the Kothringi buried their dead in cairns adorned with glass beads"}
 {"place_id":"peak-m4-m90","seq":1,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"1. How they built","rests":"their rope of woven metal strands"}
-{"place_id":"peak-m4-m90","seq":2,"rests":"the cairns stand in a cavern under a bare summit, where the loose stone lay"}
+{"place_id":"peak-m4-m90","seq":2,"rests":"the cairns stand in a cavern that was the ridge's special burial place"}
 {"place_id":"percar-scar","seq":0,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Everyday hazards","rests":"the burning ground: \"vents of burning swamp gas began erupting from the earth below. As the gas below the surface burned, it would eventually explode\""}
 {"place_id":"percar-scar","seq":1,"source_id":"dossier-story-lore-soulrest-md","locator":"Sweep addendum","rests":"the reach of the Great Burn, whose underground fires came as far as Soulrest"}
 {"place_id":"percar-scar","seq":2,"rests":"What is left of the blast is ours. The fire had baked the crust hard, so it was thrown up in one slab, and the gas still burns along the break."}
@@ -828,11 +845,12 @@
 {"place_id":"shipwreck-35-m71","seq":3,"source_id":"uesp-lore-padomaic-ocean"}
 {"place_id":"shipwreck-35-m71","seq":4,"source_id":"uesp-no-page"}
 {"place_id":"shipwreck-35-m71","seq":5,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
-{"place_id":"shipwreck-36-m82","seq":0,"rests":"argonia-4e201-state.md section 10.1 to 10.4 give the chartered privateers and Brethren of Skeith; a beached galleon extends that."}
-{"place_id":"shipwreck-36-m82","seq":1,"source_id":"uesp-no-page"}
-{"place_id":"shipwreck-36-m82","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"shipwreck-36-m82","seq":3,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
-{"place_id":"shipwreck-36-m82","seq":4,"source_id":"reasoning-the-main-quest-s-plot-quests-1-to-4-story-design-quests-lines-main-plo"}
+{"place_id":"shipwreck-36-m82","seq":0,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md","rests":"Privateers and the Brethren fight for the waters round Skeith."}
+{"place_id":"shipwreck-36-m82","seq":1,"rests":"The Stormwidow's captain ran her ashore at full sail to escape, so hard that her bow rode up onto a rock."}
+{"place_id":"shipwreck-36-m82","seq":2,"source_id":"uesp-no-page"}
+{"place_id":"shipwreck-36-m82","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"shipwreck-36-m82","seq":4,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"10"}
+{"place_id":"shipwreck-36-m82","seq":5,"source_id":"reasoning-the-main-quest-s-plot-quests-1-to-4-story-design-quests-lines-main-plo"}
 {"place_id":"shipwreck-42-m78","seq":0,"rests":"argonia-4e201-state.md section 10.3 has Akavir as Uriel V's fleet, 3E 288, \"The one Septim man-of-war in deep water off the east.\""}
 {"place_id":"shipwreck-42-m78","seq":1,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"shipwreck-42-m78","seq":2,"source_id":"uesp-lore-padomaic-ocean"}
@@ -865,14 +883,15 @@
 {"place_id":"siluo","seq":2,"rests":"Each spring's houses are woven as one centipede closed in a ring, with sharpened stakes for legs, because a reed house lasts one year and real centipedes come out of the beds at night."}
 {"place_id":"slough-point","seq":0,"source_id":"dossier-story-lore-regions-secondary-settlements-md","locator":"Book-only","rests":"The white bridge at Slough Point is swamped by the river for days at a time."}
 {"place_id":"slough-point","seq":1,"rests":"A wet season undercut the eastern piers, so that half of the bridge has stayed under water."}
-{"place_id":"soulrest","seq":0,"rests":"material-culture.md: modern Argonians \"still maintain the old xanmeers as warnings\"; soulrest.md puts the Great Burn's \"burn-scar geology, gas vents and a dead-forest\" country at the city's landward edge; xanmeers behind an Imperial port join the two."}
-{"place_id":"soulrest","seq":1,"source_id":"uesp-lore-soulrest"}
-{"place_id":"soulrest","seq":2,"source_id":"dossier-story-lore-soulrest-md"}
-{"place_id":"soulrest","seq":3,"source_id":"reasoning-metropolis-on-cape-percar-umber-culture-soulrest-4e-201-state"}
-{"place_id":"soulrest","seq":4,"source_id":"uesp-lore-fourth-era"}
-{"place_id":"soulrest","seq":5,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
-{"place_id":"soulrest","seq":6,"source_id":"uesp-lore-southern-sea"}
-{"place_id":"soulrest","seq":7,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"soulrest","seq":0,"source_id":"dossier-story-lore-soulrest-md","rests":"Soulrest was the capital of Black Marsh in the Third Era. The lore says that the xanmeers of this coast have wraxu, giant birds now extinct, cut into them."}
+{"place_id":"soulrest","seq":1,"rests":"The Empire made the greatest of those xanmeers the foundation of its capital, with the Palace at the top."}
+{"place_id":"soulrest","seq":2,"source_id":"uesp-lore-soulrest"}
+{"place_id":"soulrest","seq":3,"source_id":"dossier-story-lore-soulrest-md"}
+{"place_id":"soulrest","seq":4,"source_id":"reasoning-metropolis-on-cape-percar-umber-culture-soulrest-4e-201-state"}
+{"place_id":"soulrest","seq":5,"source_id":"uesp-lore-fourth-era"}
+{"place_id":"soulrest","seq":6,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"soulrest","seq":7,"source_id":"uesp-lore-southern-sea"}
+{"place_id":"soulrest","seq":8,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"southwatch-keep","seq":0,"source_id":"dossier-story-lore-topics-umbriel-md","locator":"The summoning, 4E 48","rests":"Umbriel first appeared far off the coast of Black Marsh, south of Lilmoth. It killed the city's people."}
 {"place_id":"southwatch-keep","seq":1,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","locator":"Timeline","rests":"Umbriel's survivors, who had hidden at Deepmire, took the old forts in about 4E 55 to 80."}
 {"place_id":"southwatch-keep","seq":2,"rests":"The garrison built a crossbow large enough to shoot at such a city."}
@@ -885,14 +904,15 @@
 {"place_id":"stormhold","seq":6,"source_id":"uesp-lore-stormhold-crystal"}
 {"place_id":"stormhold","seq":7,"source_id":"dossier-story-lore-topics-hist-placement-md"}
 {"place_id":"stormhold","seq":8,"source_id":"extrapolation-story-lore-extrapolation-settlement-register-md"}
-{"place_id":"sunken-ruin-23-m112","seq":0,"rests":"material-culture.md, Building: \"Xanmeers: stepped pyramids linked by stone bridges; interiors deceptively large and mazelike\"; a stepped tower with a causeway to its neighbours and star-tables extends it."}
-{"place_id":"sunken-ruin-23-m112","seq":1,"source_id":"dossier-topics-ecology-encounters-loot-md","locator":"5. Underwater ecology; S3 - The ruin layers"}
-{"place_id":"sunken-ruin-23-m112","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"sunken-ruin-23-m112","seq":3,"source_id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-teku-su"}
-{"place_id":"sunken-ruin-23-m112","seq":4,"source_id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-bell-station-and"}
-{"place_id":"sunken-ruin-23-m112","seq":5,"source_id":"reasoning-argonia-4e201-state-md-10-1-10-2"}
-{"place_id":"sunken-ruin-23-m112","seq":6,"source_id":"dossier-regions-waters-md"}
-{"place_id":"sunken-ruin-23-m112","seq":7,"source_id":"uesp-lore-black-marsh"}
+{"place_id":"sunken-ruin-23-m112","seq":0,"source_id":"dossier-story-lore-topics-hist-and-sap-md","rests":"Most of the first land where the Hist grew sank under the ocean."}
+{"place_id":"sunken-ruin-23-m112","seq":1,"rests":"The roots of that drowned forest have turned to stone. They come out of the sea floor at Teku-Sul and wrap round the tower."}
+{"place_id":"sunken-ruin-23-m112","seq":2,"source_id":"dossier-topics-ecology-encounters-loot-md","locator":"5. Underwater ecology; S3 - The ruin layers"}
+{"place_id":"sunken-ruin-23-m112","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"sunken-ruin-23-m112","seq":4,"source_id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-teku-su"}
+{"place_id":"sunken-ruin-23-m112","seq":5,"source_id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-bell-station-and"}
+{"place_id":"sunken-ruin-23-m112","seq":6,"source_id":"reasoning-argonia-4e201-state-md-10-1-10-2"}
+{"place_id":"sunken-ruin-23-m112","seq":7,"source_id":"dossier-regions-waters-md"}
+{"place_id":"sunken-ruin-23-m112","seq":8,"source_id":"uesp-lore-black-marsh"}
 {"place_id":"sunken-ruin-24-m109","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md-41","rests":"Xanmeers have a lever that opens a door when it is pushed and drops the floor when it is pulled."}
 {"place_id":"sunken-ruin-24-m109","seq":1,"source_id":"dossier-story-lore-regions-murkmire-md-68","rests":"Lakemire is a xanmeer under the water."}
 {"place_id":"sunken-ruin-24-m109","seq":2,"rests":"The drop ends in deep water, because the lowest hall has stood in the sea since the coast sank."}
@@ -947,12 +967,13 @@
 {"place_id":"thorn","seq":5,"source_id":"reasoning-thorn-uesp-lore-thorn-the-4e-201-state-document-and-its-position-on-th"}
 {"place_id":"thorn","seq":6,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"thorn","seq":7,"source_id":"extrapolation-docs-design-town-character-md"}
-{"place_id":"toklea","seq":0,"rests":"kothringi.md has \"Round stone huts with chimneys, under domed thatched roofs\" and the Chime-Keepers' chimes come from lost-peoples.md (\"above all chimes\"); a curved greathouse on round footings is our extension."}
-{"place_id":"toklea","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md"}
-{"place_id":"toklea","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"toklea","seq":3,"source_id":"reasoning-town-in-the-tulmek-washes-oxblood-chime-keepers-culture"}
-{"place_id":"toklea","seq":4,"source_id":"uesp-lore-toklea"}
-{"place_id":"toklea","seq":5,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"toklea","seq":0,"source_id":"dossier-story-lore-topics-kothringi-md","rests":"The Kothringi lived in round stone houses under domed thatch."}
+{"place_id":"toklea","seq":1,"rests":"Toklea was built on the sides of a hollow where three rivers meet. The water has risen since, so its lowest ring of houses is drowned."}
+{"place_id":"toklea","seq":2,"source_id":"dossier-story-lore-topics-lost-peoples-md"}
+{"place_id":"toklea","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"toklea","seq":4,"source_id":"reasoning-town-in-the-tulmek-washes-oxblood-chime-keepers-culture"}
+{"place_id":"toklea","seq":5,"source_id":"uesp-lore-toklea"}
+{"place_id":"toklea","seq":6,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"tribal-camp-12-m71","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Craft and materials","rests":"The Naga-Kur make weapons and armour from the bodies of their own dead and think it an honour."}
 {"place_id":"tribal-camp-12-m71","seq":1,"source_id":"dossier-story-lore-regions-middle-argonia-md","locator":"The interior breeds","rests":"The Sarpa are winged and hostile. Most of the marsh's brigands are tribeless Naga."}
 {"place_id":"tribal-camp-12-m71","seq":2,"rests":"A warband made one pair of wings for a rock from the bodies of its dead."}
@@ -1005,11 +1026,12 @@
 {"place_id":"tribal-camp-m9-m70","seq":1,"source_id":"dossier-story-lore-tribes-md","locator":"Naga; Sul-Xan","rests":"Most of the native robbers are tribeless Naga. Some Naga wear jade death masks."}
 {"place_id":"tribal-camp-m9-m70","seq":2,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Music, sport and play","rests":"Argonians play a ball game in courts, with hips, elbows and tails."}
 {"place_id":"tribal-camp-m9-m70","seq":3,"rests":"This band has no walls, so its arena is the sunk court of an old xanmeer with the losers' spears round it."}
-{"place_id":"truowa","seq":0,"rests":"Extrapolation of lilmoth.md: \"A merchant city known for the sunken Imperial villas\" with \"council of powerful merchants\" and Argonian \"wooden stilts, platforms 'sometimes extending high into the air'\"; the tall narrow houses are ours."}
-{"place_id":"truowa","seq":1,"source_id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-truowa"}
-{"place_id":"truowa","seq":2,"source_id":"map-cell-13-89"}
-{"place_id":"truowa","seq":3,"source_id":"extrapolation-newworld-sources-research-cultures-json","locator":"rose"}
-{"place_id":"truowa","seq":4,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"Routes"}
+{"place_id":"truowa","seq":0,"source_id":"dossier-story-lore-lilmoth-md","rests":"Lilmoth's people build on platforms that stand on wooden stilts over the water."}
+{"place_id":"truowa","seq":1,"rests":"Traders from Lilmoth joined their platforms into one great floor on a stormy lake and put the harbour in the shelter underneath."}
+{"place_id":"truowa","seq":2,"source_id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-truowa"}
+{"place_id":"truowa","seq":3,"source_id":"map-cell-13-89"}
+{"place_id":"truowa","seq":4,"source_id":"extrapolation-newworld-sources-research-cultures-json","locator":"rose"}
+{"place_id":"truowa","seq":5,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"Routes"}
 {"place_id":"tselan","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md-130","rests":"every great city of the marsh stands on an older people's bones"}
 {"place_id":"tselan","seq":1,"source_id":"dossier-story-lore-duskfall-md-35","rests":"the Stone-Nest of Solstice still live in stone xanmeers and look after them. Our own record of the culture makes the Stone-Sleepers such a tribe"}
 {"place_id":"tselan","seq":2,"rests":"One whole street of the older people is left under a living street."}
@@ -1024,18 +1046,19 @@
 {"place_id":"tydeos","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Kothringi","rests":"the Kothringi used throwing knives, axes and harpoons"}
 {"place_id":"tydeos","seq":1,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Apex and set-piece creatures","rests":"giant snakes as long as a dozen cattle hunt the province"}
 {"place_id":"tydeos","seq":2,"rests":"the harpoons were put to another use, as the brackets of a stair up a cliff"}
-{"place_id":"uluo","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","rests":"\"large twin-hulled canoes, with living platforms spanning the space between the hulls\" (Salt-Cured), and story/lore/topics/hist-placement.md R2 \"Tribal Hist ... A tree with one tribe built around it\" served by a tree-minder; the lashed raft ring is Extrapolation."}
-{"place_id":"uluo","seq":1,"source_id":"uesp-lore-archon","locator":"Notable history"}
-{"place_id":"uluo","seq":2,"source_id":"dossier-tribes-md","locator":"Three Waters Tribe"}
-{"place_id":"uluo","seq":3,"source_id":"extrapolation-argonia-4e201-state-md"}
-{"place_id":"uluo","seq":4,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"uluo","seq":5,"source_id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-uluo-a-"}
-{"place_id":"uluo","seq":6,"source_id":"reasoning-argonia-4e201-state-md-10-2"}
+{"place_id":"uluo","seq":0,"source_id":"dossier-story-lore-regions-secondary-settlements-md","rests":"The delta's people weave with reed, and Black Marsh has floating villages."}
+{"place_id":"uluo","seq":1,"rests":"The Three Waters Tribe lay cut reed so thick that a whole town floats on it."}
+{"place_id":"uluo","seq":2,"source_id":"uesp-lore-archon","locator":"Notable history"}
+{"place_id":"uluo","seq":3,"source_id":"dossier-tribes-md","locator":"Three Waters Tribe"}
+{"place_id":"uluo","seq":4,"source_id":"extrapolation-argonia-4e201-state-md"}
+{"place_id":"uluo","seq":5,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"uluo","seq":6,"source_id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-uluo-a-"}
+{"place_id":"uluo","seq":7,"source_id":"reasoning-argonia-4e201-state-md-10-2"}
 {"place_id":"umpholo","seq":0,"source_id":"dossier-story-lore-regions-middle-argonia-md","rests":"a Temple of Mara was built at Umpholo about 3E 378 and all its missionaries died of swamp rot in the first month"}
 {"place_id":"umpholo","seq":1,"source_id":"dossier-story-lore-tribes-md","rests":"the Agaceph looted the dead monastery for its books"}
 {"place_id":"umpholo","seq":2,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.pf-border-ruin-housing","rests":"some border tribes of Blackwood live in old ruins"}
 {"place_id":"umpholo","seq":3,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.seasonal-floods","rests":"rivers in Black Marsh flood several feet each season"}
-{"place_id":"umpholo","seq":4,"rests":"river families have set their stilt houses inside the dead mission's walls"}
+{"place_id":"umpholo","seq":4,"rests":"river families have set their stilt houses inside the abandoned mission's walls"}
 {"place_id":"velothi-ruin-23-m73","seq":0,"rests":"lost-peoples.md: the Cantemiric Velothi were \"Extinct, the Knahaten Flu\" on \"the eastern seaboard\"; four towers for four sons is Extrapolation on them."}
 {"place_id":"velothi-ruin-23-m73","seq":1,"source_id":"map-cell-19-10"}
 {"place_id":"velothi-ruin-23-m73","seq":2,"source_id":"reasoning-docs-design-d5-places-md"}
@@ -1056,11 +1079,12 @@
 {"place_id":"velothi-ruin-28-m92","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md-120","rests":"the Cantemiric Velothi of this coast and their end in the Flu"}
 {"place_id":"velothi-ruin-28-m92","seq":2,"source_id":"dossier-story-lore-topics-loading-facts-md-512","rests":"bog willow oil, which combusts when it is mixed with snapper oil"}
 {"place_id":"velothi-ruin-28-m92","seq":3,"rests":"This family cut its tomb in a sea cliff, because the ground is wet."}
-{"place_id":"vicrium","seq":0,"rests":"argonia-4e201-state.md has the East Empire Company's works lost at the secession and re-held by locals; lost-peoples.md has \"Kothringi knights made up a large part of Gideon's Imperial garrison\", which the strongbox rests on."}
-{"place_id":"vicrium","seq":1,"source_id":"uesp-no-page"}
-{"place_id":"vicrium","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"vicrium","seq":3,"source_id":"reasoning-east-empire-company-wharves-and-stores-outlast-the-company-argonia-4e2"}
-{"place_id":"vicrium","seq":4,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","rests":"East Empire Company departs at the secession (sections 10.1 and 10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (section 10.2)"}
+{"place_id":"vicrium","seq":0,"source_id":"dossier-story-lore-extrapolation-argonia-4e201-state-md","rests":"The East Empire Company worked mines in Black Marsh and left at the secession."}
+{"place_id":"vicrium","seq":1,"rests":"At Vicrium it cut a hill open in steps and dug each colour of earth from a step of its own."}
+{"place_id":"vicrium","seq":2,"source_id":"uesp-no-page"}
+{"place_id":"vicrium","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"vicrium","seq":4,"source_id":"reasoning-east-empire-company-wharves-and-stores-outlast-the-company-argonia-4e2"}
+{"place_id":"vicrium","seq":5,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","rests":"East Empire Company departs at the secession (sections 10.1 and 10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (section 10.2)"}
 {"place_id":"virtluush","seq":0,"source_id":"uesp-lore-mephala","rests":"spider cults keep giant spiders and feed them on the living; her shrines were called Nests"}
 {"place_id":"virtluush","seq":1,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.cantemiric-mephala","rests":"a Chimeri myth says that Mephala led Velothi into Black Marsh"}
 {"place_id":"virtluush","seq":2,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Cantemiric Velothi","rests":"the Velothi of this coast, killed by the Flu"}

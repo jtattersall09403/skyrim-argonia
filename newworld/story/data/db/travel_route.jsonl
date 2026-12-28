@@ -18,6 +18,7 @@
 {"from_place_id":"blackrose","to_place_id":"soulrest","travel_mode_id":"boat","distance_m":4652,"open_sea_m":398,"fare":45,"hours":3,"why":"Down Bramman's mangrove river to the sea port (argonia-4e201-state.md, Southern water)."}
 {"from_place_id":"blackrose","to_place_id":"truowa","travel_mode_id":"boat","distance_m":1426,"open_sea_m":0,"fare":20,"hours":2,"why":"South from the lake to the confluence city."}
 {"from_place_id":"delta-ferry","to_place_id":"lilmoth","travel_mode_id":"boat","distance_m":1708,"open_sea_m":0,"fare":25,"hours":2,"why":"Up the delta channel on the Lilmoth road."}
+{"from_place_id":"estate-16-m108","to_place_id":"lilmoth","travel_mode_id":"boat","distance_m":846,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the reed channels to the arches of the estate north of the city."}
 {"from_place_id":"gideon","to_place_id":"gul-tej","travel_mode_id":"coach","distance_m":1633,"open_sea_m":0,"fare":20,"hours":2,"why":"The old road east to the market town on the fork."}
 {"from_place_id":"gideon","to_place_id":"helstrom","travel_mode_id":"rootworm","distance_m":2751,"open_sea_m":0,"fare":25,"hours":1,"why":"The rootworm line west to its canon stop at Gideon (Lore:Rootworm)."}
 {"from_place_id":"gideon","to_place_id":"slough-point","travel_mode_id":"coach","distance_m":3321,"open_sea_m":0,"fare":30,"hours":2,"why":"The western road north to its end at the broken bridge, toward the Blackwood."}
@@ -53,6 +54,7 @@
 {"from_place_id":"lilmoth","to_place_id":"archon","travel_mode_id":"boat","distance_m":1774,"open_sea_m":0,"fare":25,"hours":2,"why":"The coast run between the south-east's two great ports."}
 {"from_place_id":"lilmoth","to_place_id":"bell-station","travel_mode_id":"boat","distance_m":1287,"open_sea_m":0,"fare":20,"hours":2,"why":"Out to the salvage station on its island."}
 {"from_place_id":"lilmoth","to_place_id":"delta-ferry","travel_mode_id":"boat","distance_m":1708,"open_sea_m":0,"fare":25,"hours":2,"why":"Up the delta channel on the Lilmoth road."}
+{"from_place_id":"lilmoth","to_place_id":"estate-16-m108","travel_mode_id":"boat","distance_m":846,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the reed channels to the arches of the estate north of the city."}
 {"from_place_id":"lilmoth","to_place_id":"nundi","travel_mode_id":"boat","distance_m":659,"open_sea_m":0,"fare":15,"hours":1,"why":"The short crossing of the strait."}
 {"from_place_id":"lilmoth","to_place_id":"salaxul","travel_mode_id":"boat","distance_m":2623,"open_sea_m":0,"fare":30,"hours":2,"why":"West along the south shore to Salaxul's jetty."}
 {"from_place_id":"lilmoth","to_place_id":"soulrest","travel_mode_id":"boat","distance_m":5069,"open_sea_m":404,"fare":50,"hours":3,"why":"West along the south coast between the two seaports."}

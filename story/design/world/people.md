@@ -559,16 +559,15 @@ Names in the places' researched notes that are not a place, a region or a people
 
 | Name | Where | The sentence |
 |---|---|---|
-| Captain Dravos Indrelo | Wreck of the Stormwidow | In 4E 181 Gaius Cassena of the Topal Bay Company told the Archwardens where she would sail, and their chartered privateers under Captain Dravos Indrelo of the Black Kestrel ran her onto this beach and killed her crew. | <!-- place_note:shipwreck-36-m82/history -->
 | Captain Hareel Tullan | Fort Silvermoth | Captain Hareel Tullan, a sergeant, a smith, a cook and four soldiers. | <!-- place_note:fort-silvermoth/people -->
 | Captain One-Eye | Alten Corimont | In the Second Era the pirate Captain One-Eye ran a tavern, docks and a beached ship here, later a town under a lord. | <!-- place_note:yulca/history -->
 | Captain Severus Arrius | Gideon South Watch | Captain Severus Arrius of the Gideon watch wants the pier cleared and rows down himself when the smugglers grow bold. | <!-- place_note:imperial-ruin-m25-m85/conflict -->
 | Captain Tullus Xoth-Mar | Fort Thornmoth | The quartermaster Dulvas Raviel and Captain Tullus Xoth-Mar have the only keys. | <!-- place_note:fort-thornmoth/conflict -->
-| Elder Nuetepa | Uluo | Archon still remembers Elder Nuetepa. | <!-- place_note:uluo/history -->
+| Elder Nuetepa | Uluo | In Archon people still speak of their Elder Nuetepa. | <!-- place_note:uluo/history -->
 | Gulu-Tasa | Ranor Landing | Gulu-Tasa's family worked the ferry and married into his. | <!-- place_note:outpost-2-m68/history -->
 | King Tibus | Thorn | In the Third Era it was a city-state under King Tibus and a rival to Archon. | <!-- place_note:thorn/history -->
 | Meesh-Ralai | Tsonac | At the quay Meesh-Ralai's raft lies loaded with cut stone while the rigger Neem-Ota checks every knot, and beside them Uta-Xeel drums on the clay to call the rootworm. | <!-- place_note:tsonac/arrival -->
-| Salt-Tooth | Nacydes | The chime-founder would pay to see Salt-Tooth's Naga gone. | <!-- place_note:nacydes/present -->
+| Queen Heciana | Soulrest | In the Third Era Queen Heciana ruled from the Palace, and Soulrest was Gideon's rival. | <!-- place_note:soulrest/history -->
 | Skeel-Ixta | Tsonac | Skeel-Ixta's family also claims the north seam against the family of Tzalak-Ru, who is himself one of the three elders, so his fellow elder Oxu-Meela has to rule on it without him. | <!-- place_note:tsonac/conflict -->
 | Vicecanon Cuts-Her-Own-Row | Thorn | Galyn Threeth and Sarayn Vaxeel each say that a grandmother of theirs stood in the same field on the day the Dres fell, and the Vicecanon Cuts-Her-Own-Row is hearing the case. | <!-- place_note:thorn/conflict -->
 | Vicecanon Nevena Xal-Tuun | Thorn | Her fellow Vicecanon Nevena Xal-Tuun dines with the field-owners and will not hear a word against the sale of Owings, while the foreman Stands-To-Noon wants it forbidden. | <!-- place_note:thorn/conflict -->
