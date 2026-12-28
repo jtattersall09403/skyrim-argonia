@@ -304,3 +304,49 @@ def test_compare_is_read_from_the_command_line(tmp_path, capsys):
         assert e.code != 2
     except (OSError, KeyError):
         pass
+
+
+BILL = "textures\\terrain\\lodgen\\argonianewworld.esm\\tree_00000800.dds"
+
+
+@pytest.fixture
+def crossed(made, monkeypatch):
+    """The made far landscape whose trees wear billboards, the crowns drawn from a stand-in tree."""
+    from tools.newworld.world import lodplan, maptrees
+    f = F.export_file(made.home.export, W)
+    f.write_bytes(f.read_bytes().replace(b"\ttree.nif", ("\ttree.nif" + ("\t" + BILL) * 3).encode()))
+    leaf = {"P": np.array([[-200.0, -200, 300], [200, -200, 300], [200, 200, 300], [-200, 200, 300]]), "I": np.array([[0, 1, 2], [0, 2, 3]])}
+    crown = {"top": np.full((128, 128, 4), 200.0), "side": np.full((128, 128, 4), 200.0), "P": leaf["P"], "UV": np.array([[0.0, 0], [1, 0], [1, 1], [0, 1]]),
+             "N": np.tile([0.0, 0, 1], (4, 1)), "card": np.zeros(4, int), "I": leaf["I"], "form": "small"}
+    monkeypatch.setattr(maptrees, "tree_shapes", lambda raw, tex: [leaf])
+    monkeypatch.setattr(maptrees, "make", lambda shapes, scale: crown)
+    monkeypatch.setattr(maptrees, "nif", lambda k, n: b"nif %d" % n)
+    monkeypatch.setattr(lodplan, "resolver", lambda: lambda m: b"raw")
+    monkeypatch.setattr(lodplan, "tex_resolver", lambda: None)
+    return made
+
+
+def test_the_maps_trees_change_their_crossed_cards_for_crowns_at_level_16_alone(crossed):
+    e = crossed.order(world(), cells={}, crowns=True)
+    assert tiles(e, "objects") == {(16, *F.tile((-64, -64), 16, -32, 5)), (16, *F.tile((-64, -64), 16, -27, 6))}
+    assert e["files"] == sorted([F.object_file(W, 16, t[1:]) for t in tiles(e, "objects")] + ["textures\\argonia\\maptrees\\maptrees.dds"])
+    assert not e["grass"] and not e["things"] and not e["textures"]
+    rows = [r for r in F.read_export(crossed.out / "in" / f"LODGen_SSE_Export_{W}.txt")[1] if r[9] == "Tree"]
+    assert rows and all(r[13:] == [BILL, BILL, "meshes\\argonia\\maptrees\\tree.nif"] for r in rows)
+    assert (crossed.out / "in/extra/meshes/argonia/maptrees/tree.nif").exists() and (crossed.out / "in/extra/textures/argonia/maptrees/maptrees.dds").exists()
+    F.take(crossed.home, crossed.out, crossed.laid(e), [crossed.esm])
+    with pytest.raises(SystemExit, match="no tree wears crossed cards"):
+        crossed.order(world(), cells={}, crowns=True)
+    # the crowns stay for every later edit, and for the whole make they are held against
+    crossed.order(world(scale={0x901: 2.0}))
+    assert (crossed.out / "in/extra/meshes/argonia/maptrees/tree.nif").exists()
+    assert "maptrees\\tree.nif" in (crossed.out / "in" / f"LODGen_SSE_Export_{W}.txt").read_text()
+
+
+def test_a_kind_keeps_its_crown_and_a_new_one_takes_the_next_place(crossed, tmp_path):
+    from tools.newworld.world import maptrees
+    row = lambda e: ["k", "0", "0", "0", "0", "0", "0", "0", "1.0", e, "0", "", f"{e}.nif", BILL, BILL, BILL]
+    assert maptrees.build(tmp_path / "c", [row("Oak")])["kinds"]["oak"]["slot"] == 0
+    was = (tmp_path / "c/meshes/argonia/maptrees/oak.nif").read_bytes()
+    doc = maptrees.build(tmp_path / "c", [row("Ash"), row("Oak")])
+    assert doc["kinds"]["ash"]["slot"] == 1 and (tmp_path / "c/meshes/argonia/maptrees/oak.nif").read_bytes() == was

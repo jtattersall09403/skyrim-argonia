@@ -62,6 +62,7 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld.world import maptrees
 from tools.newworld.world.lodkeys import COMPRESSED, MARKER_BASES, _subs
 
 GROUND = (4, 8, 16, 32)
@@ -445,11 +446,11 @@ def cut_ground(raw: bytes, heights: dict[tuple[int, int], list], edited: set[tup
 # ---- the record -------------------------------------------------------------------------------------------------------
 
 class Home:
-    """The folder a made far landscape's record lives in: made.json, look.json.gz, export/."""
+    """The folder a made far landscape's record lives in: made.json, look.json.gz, export/, crowns/."""
 
     def __init__(self, path: Path):
         self.path = Path(path)
-        self.made, self.look, self.export, self.begun = (self.path / n for n in ("made.json", "look.json.gz", "export", "begun.json"))
+        self.made, self.look, self.export, self.begun, self.crowns = (self.path / n for n in ("made.json", "look.json.gz", "export", "begun.json", "crowns"))
 
     def record(self) -> dict:
         if not self.made.exists():
@@ -551,7 +552,7 @@ def _reach(lines: dict[str, Lines], extent) -> object:
     held: dict[str, list] = {}
     for w, ls in lines.items():
         for r in (r for rs in ls.rows.values() for r in rs):
-            m = next((c for c in (*r[13:], r[12]) if c.lower().endswith(".nif")), None)
+            m = next((c for c in (*r[13:], r[12]) if c.lower().endswith(".nif") and not maptrees.CROWN.match(c)), None)
             rad = (extent(m) if m else 0.0) * float(r[8])
             held.setdefault(w, []).append((float(r[2]), float(r[3]), rad))
     arr = {w: np.array(v) for w, v in held.items()}
@@ -608,10 +609,11 @@ def _squares(objects: list, now: Look) -> list[list]:
 
 
 def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str, set] | None = None, machine: str = "C:\\argonia\\lod",
-          plan: Path | None = None, extent=None, grass: bool = True, models: tuple[str, ...] = (), redo: tuple[str, ...] = ()) -> dict:
+          plan: Path | None = None, extent=None, grass: bool = True, models: tuple[str, ...] = (), redo: tuple[str, ...] = (), crowns: bool = False) -> dict:
     """One edit: its files, and the tools' inputs for them, in `out`. cells None: every cell that is not as made.
     models: a mesh edited in place: the tiles that draw it. redo: a base (editor id or form key) whose billboard or rule
-    is wanted anew: its things' lines and billboard by a run of the tools."""
+    is wanted anew: its things' lines and billboard by a run of the tools. crowns: every tree that still wears crossed cards
+    at level 16 gets its crown there (maptrees.py): the level-16 tiles that hold one, and no other file."""
     if not why.strip():
         raise SystemExit("farland order: --why says what the edit is for")
     doc = home.record()
@@ -632,7 +634,7 @@ def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str,
         edits.setdefault("things", set()).update(at)
     edits = {k: {c for c in v if c[0] in corners} for k, v in edits.items()}
     edits = {k: v for k, v in edits.items() if v}
-    if not edits and not again:
+    if not edits and not again and not crowns:
         raise SystemExit("farland order: every cell is as it was made: nothing to edit")
     things = far_moves(made, now, drawn)
     if cells is not None:         # a named cell brings the things that left it or came to it, and their other cell
@@ -654,6 +656,19 @@ def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str,
     if out.exists():
         shutil.rmtree(out)
     (out / "in").mkdir(parents=True)
+    extra = out / "in" / "extra"            # the crowns the export's lines name: LODGen reads them from Data at every edit
+    if home.crowns.exists():
+        shutil.copytree(home.crowns, extra)
+    if crowns:
+        bare = {w: [r for rs in ln.rows.values() for r in rs if maptrees.crossed(r)] for w, ln in lines.items()}
+        if not any(bare.values()):
+            raise SystemExit("farland order: no tree wears crossed cards at level 16")
+        made_crowns = maptrees.build(extra, [r for v in bare.values() for r in v])
+        at = sorted({(w, 16, *tile(corners[w], 16, _cell_of(float(r[2])), _cell_of(float(r[3])))) for w, v in bare.items() for r in v})
+        for v in bare.values():
+            maptrees.wear(v, made_crowns)
+        a = {"meshes": [], "textures": [], "objects": at, "files": sorted([object_file(w, lv, (x, y)) for w, lv, x, y in at] + [norm(maptrees.TEXTURE)])}
+        grass = False
     kept, dst = f"{machine}\\made\\export\\", f"{machine}\\edit\\objects\\"
     runs = []
     for w, ln in lines.items():
@@ -696,12 +711,23 @@ def merge(home: Home, out: Path, export: Path, plugins: list[Path]) -> dict:
     want = {k for v in e["new_bases"].values() for k in v}
     found: set[str] = set()
     now = look(plugins)
+    extra, crowns = out / "in" / "extra", None
+    if home.crowns.exists():             # a new leafy kind gets its crown with the edit that brings it
+        fresh = [r for p in sorted((out / "in").glob("LODGen_SSE_Export_*.txt")) if export_file(export, p.stem[len("LODGen_SSE_Export_"):]).exists()
+                 for k, rs in Lines(export, p.stem[len("LODGen_SSE_Export_"):], now).rows.items() if k in want for r in rs]
+        had = len(json.loads((extra / "crowns.json").read_text())["kinds"])
+        crowns = maptrees.build(extra, fresh)
+        if len(crowns["kinds"]) > had:
+            e["files"] = sorted({*e["files"], norm(maptrees.TEXTURE)})
+            (out / "in" / "files.txt").write_text("".join(f"{r}\r\n" for r in e["files"]))
     for p in sorted((out / "in").glob("LODGen_SSE_Export_*.txt")):
         w = p.stem[len("LODGen_SSE_Export_"):]
         if not export_file(export, w).exists():
             continue
         fresh = Lines(export, w, now)
         add = {k: fresh.rows[k] for k in want if k in fresh.rows}
+        if crowns:
+            maptrees.wear([r for rs in add.values() for r in rs], crowns)
         found |= add.keys()
         if not add:
             continue
@@ -777,6 +803,10 @@ def take(home: Home, out: Path, hashes: dict[str, str], plugins: list[Path]) -> 
     for f in (out / "in").iterdir():
         if (home.export / f.name).exists():
             shutil.copyfile(f, home.export / f.name)
+    if norm(maptrees.TEXTURE) in e["files"]:
+        if home.crowns.exists():
+            shutil.rmtree(home.crowns)
+        shutil.copytree(out / "in" / "extra", home.crowns)
     doc["edits"].append({k: e[k] for k in ("id", "why", "over", "cells", "files")} | {"changed": n})
     home.write(doc)
     return doc["edits"][-1]
@@ -797,8 +827,12 @@ def whole(home: Home, export: Path, out: Path, machine: str) -> list[str]:
     names = []
     for f in export.iterdir():
         shutil.copyfile(f, out / "in" / f.name)
+    if home.crowns.exists():
+        shutil.copytree(home.crowns, out / "in" / "extra")
     for w in home.record()["corners"]:
         head, rows = read_export(export_file(export, w))
+        if home.crowns.exists():
+            maptrees.wear(rows, json.loads((home.crowns / "crowns.json").read_text()))
         grass = f"{machine}\\out\\grass\\Grass\\"      # the cache itself: Data's way to it is taken away when DynDOLOD ends
         for lv in OBJECTS:
             top = settings(head, lv, [], f"{machine}\\edit\\in\\", f"{machine}\\edit\\objects\\", grass)
@@ -1012,6 +1046,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--cells", nargs="*", default=[])
     ap.add_argument("--model", action="append", default=[])
     ap.add_argument("--redo", action="append", default=[])
+    ap.add_argument("--crowns", action="store_true")
     ap.add_argument("--kind", choices=KINDS, action="append", default=[])
     ap.add_argument("--machine", default="C:\\argonia\\lod")
     ap.add_argument("--no-grass", action="store_true")
@@ -1032,12 +1067,12 @@ def main(argv: list[str]) -> int:
         print("every cell is as it was made" if not m else "lod.sh edit --moved --why '...' makes their files")
         return 3 if m else 0
     elif a.cmd == "order":
-        if sum(map(bool, (a.moved, a.cells, a.model or a.redo))) != 1:
-            raise SystemExit("farland order: one of --moved, --cells with --kind, --model or --redo")
+        if sum(map(bool, (a.moved, a.cells, a.model or a.redo, a.crowns))) != 1:
+            raise SystemExit("farland order: one of --moved, --cells with --kind, --model or --redo, --crowns")
         if a.cells and not a.kind:
             raise SystemExit("farland order: --cells needs --kind")
         e = order(home, plugins, Path(a.folder), a.why, None if a.moved else {k: _cells(a.cells) for k in a.kind}, a.machine, plan,
-                  grass=not a.no_grass, models=tuple(a.model), redo=tuple(a.redo))
+                  grass=not a.no_grass, models=tuple(a.model), redo=tuple(a.redo), crowns=a.crowns)
         print(f"{e['id']}: {len(e['files'])} files ({len(e['meshes'])} ground meshes, {2 * len(e['textures'])} ground textures, {len(e['objects'])} object tiles)"
               + (f"; {len(e['new_bases'])} base(s) new to the far landscape: one TexGen and one DynDOLOD run" if e["new_bases"] else ""))
     elif a.cmd == "merge":

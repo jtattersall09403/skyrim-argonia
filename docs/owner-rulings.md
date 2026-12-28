@@ -2660,3 +2660,6 @@ Asked whether the next update may install the free Virtual Display Driver 25.7.2
 ## 2026-12-28: every built place is on the world map (chat)
 
 "On the map, I will want *all* built places on it, now (I.e. those already built) and going forward (when we add/build new places), not just Helstrom" The rule: Every built place is on the world map with its own buildings, walls and great trees, in their own shapes, those built already and each new one: a place put on the play machine gets its far view and map form in the same update, and a check fails for a built place whose buildings the map does not draw.
+## 2026-12-27: the trees on the world map (chat)
+
+"I don't like the cross shaped trees" The rule: a leafy tree on the world map reads as a tree from the map's own camera, at both zooms, never as crossed cards. It wears a crown made from its own model and leaves at level 16 (`tools/newworld/world/maptrees.py`), and the far landscape's check fails on one that wears crossed cards.

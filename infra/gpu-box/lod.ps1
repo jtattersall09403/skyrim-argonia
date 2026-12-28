@@ -919,6 +919,7 @@ switch ($Step) {
     Lay-Edit-Data
     foreach ($b in Edit-Billboards) { Copy-Into-Data $b[0] $b[1] }
     Lay-LodModels
+    foreach ($d in 'meshes', 'textures') { if (Test-Path "$OutRoot\in\extra\$d") { Link-Into-Data "$OutRoot\in\extra\$d" "\$d" } }   # the map trees' crowns
     if (Test-Path "$OutRoot\in\grass.txt") { Grow-Grass }
     $dir = "$Tools\dyndolod\DynDOLOD\Edit Scripts"
     foreach ($f in Get-ChildItem "$OutRoot\in" -Filter 'objects_*.txt') {
@@ -940,7 +941,7 @@ switch ($Step) {
     $todo = @(); $gone = @()
     foreach ($rel in Get-Content "$OutRoot\in\files.txt" | ? { $_ }) {
       $leaf = Split-Path $rel -Leaf
-      if ($rel -like '*.bto') { $src = "$OutRoot\objects\$leaf" } else { $src = "$($Out.terrain)\$rel" }
+      if ($rel -like '*.bto') { $src = "$OutRoot\objects\$leaf" } elseif (Test-Path -LiteralPath "$OutRoot\in\extra\$rel") { $src = "$OutRoot\in\extra\$rel" } else { $src = "$($Out.terrain)\$rel" }
       if (Test-Path -LiteralPath $src) { $todo += , @($src, $rel) }
       elseif ($rel -like '*.bto') { $gone += $rel }   # nothing far stands in that tile any more
       else { throw "lay: the edit made no $rel" }

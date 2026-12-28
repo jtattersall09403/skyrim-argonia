@@ -31,13 +31,13 @@ The first make:
 
 | Step | What | Where |
 |---|---|---|
-| 1 | **The small world made** (`lod.sh selftest`): the make refuses code not proven there | section 4 |
+| 1 | **The small world made, and an edit tried on it** (`lod.sh trial`, which runs `selftest` first): the make and every edit refuse code not proven there | section 4 |
 | 2 | The small world's map looked at in the game | section 4, "The map of the small world" |
 | 3 | Preflight, and mend every fault it gives | section 5 |
 | 4 | The one make, under the job guard: made, checked, recorded, stored | section 6 |
-| 5 | Read the checks | section 7 |
-| 6 | The whole read-back in the game, the map first | section 8 |
-| 7 | **The trial of the edit on the small world** (`lod.sh trial`), before the first edit: an edit refuses code not proven there | section 4 |
+| 5 | **The map's trees given their crowns** (`lod.sh edit --crowns`): the make leaves them as crossed cards | section 1, "The world map"; section 10 |
+| 6 | Read the checks | section 7 |
+| 7 | The whole read-back in the game, the map first | section 8 |
 
 A change afterwards: section 10 alone. What gets a far form: section 1. The worldspace rule: section 2. What an edit makes
 again of each kind of file: section 3. Costs and the machine: section 9.
@@ -108,6 +108,17 @@ build that gives the map its trees, buildings and roads must hold:
   model: `Billboard1` at LOD4, LOD8 and LOD16 when it is leafy, `None` at LOD16 when it is bare (a model path or editor
   id with leafless, leefless, dead, dry, twig, trunk, stump or snag: `lodplan.BARE_TREE`), the bare rules written above
   the leafy ones and both above the object rules. The mangroves are leafy trees;
+- the trees' crowns: a billboard is two upright cards crossed, and the map's camera, high and tilted, sees every one as a
+  cross; all six of DynDOLOD's billboard kinds are upright cards. So at level 16 each leafy tree wears a crown
+  (`maptrees.py`): a low uneven roof wearing the tree as drawn from straight above, over cards that end under it and wear
+  the tree from the side, 4 to 10 triangles, all made by code from the tree's own model and leaves, on one shared texture
+  whose smaller copies keep each crown's cover. A crown bare in its middle from above is filled with the tree's own
+  leaves; a star of fronds is a palm and is right. `lod.sh edit --crowns` makes the crowns of every kind the kept export
+  draws as a billboard, writes them into that export's level-16 column and makes the level-16 tiles that hold one:
+  levels 4 and 8 keep the billboard, which is seen from the ground. The crowns are stored with the far landscape's record
+  (`made/crowns/`); a new kind gets its own with the edit that brings it. Judge a change to them in the preview from the
+  map's angles, a lone tree and a wood at both zooms, by a reader told nothing: a cross, a star of cards or a ring is a
+  fault. The trees come on top of the block budget below, which holds buildings and rocks;
 - buildings: a kit city's merged squares first (section 1), at all three levels; then a place's large statics (the `PLACE_MAGNITUDE` rule: a house, a tower, a temple, a hull) are drawn at LOD4,
   LOD8 and LOD16 by their full-model rule; a place's building under that floor (a hut, a small house, a wall run, a
   gate, a watchtower: a building word in its model path, from 450 units across and 100 high; never a boat, dock,
@@ -118,7 +129,7 @@ build that gives the map its trees, buildings and roads must hold:
   Largest first, so a block past the budget drops its smallest buildings first. A place's landmarks keep their own
   LOD16 rule. A place with nothing at LOD16 is bare on the map;
 - the check: `mapcheck.py`, part of `lod.sh check` (alone: `lod.sh mapcheck`), reads the laid LOD16 object tiles and LOD32
-  textures and fails when a block's leafy trees, a place's planned buildings or a road that stands out from its ground are not in them where
+  textures and fails when a leafy tree wears crossed cards, when a block's leafy trees, a place's planned buildings or a road that stands out from its ground are not in them where
   they stand in the world. The coverage reads LODGen's own export of this run for what was drawn at each level; with Ultra
   on, DynDOLOD writes no `BillboardsUsed` list, so one found on the machine is an older run's and proves nothing;
 - the look: a still of the map in the game over a city, a wood and a road, closest and widest zoom, beside a still of
@@ -210,7 +221,7 @@ never writes the profile, the game's Data or the real far landscape. It is throw
   LOD models, collect, check, coverage). Each step that ends green is recorded on the machine with its code. A step
   proven for today's code and standing is skipped.
 - **`lod.sh trial`**, asked before an edit, runs the selftest and then proves the edit with the edit's own code:
-  1. the small world's landscape is recorded as made;
+  1. the small world's landscape is recorded as made, and its map's trees get their crowns, read back in the tiles;
   2. edit 1: one far thing moved, on ground raised in its cell;
   3. edit 2: one base drawn by its billboard, made anew by the tools' own run, as a thing new to the far landscape is;
   4. the edited world made whole, and every land mesh and texture compared byte for byte, and every object tile of the
@@ -224,7 +235,7 @@ never writes the profile, the game's Data or the real far landscape. It is throw
   the square of cells FasterNGIO grows. Where it fails, the comparison lists the files: mend `farland.py` or `lod.ps1`, and
   run it again.
 - Run the selftest and the trial whenever `lod.sh`, `lod.ps1`, `pscheck.ps1`, `lodkeys.py`, `farland.py`, the plan's code
-  (`mapdata.py`, `lodplan.py`, `lodmodels.py`, `niflod.cpp`, `lod_models.json`, `NewWorldMap.cs`), `lod-settings.json` or a
+  (`mapdata.py`, `lodplan.py`, `lodmodels.py`, `maptrees.py`, `niflod.cpp`, `lod_models.json`, `NewWorldMap.cs`), `lod-settings.json` or a
   tool changed: the selftest before a make, the trial before an edit; each refuses code it has no proof of. `lod.sh keys` prints the code as it is beside what is proven. This proves code; it never makes a file of the
   real landscape again.
 - `lod.sh selftest pass` runs our mesh pass alone over the standing terrain output;
@@ -419,6 +430,7 @@ long step starts on a red preflight.
 | Some of them now, the others by an edit of their own | `--cells ArgoniaBlackMarsh:12,-40 ... --kind ground\|paint\|things` |
 | The road field or its emphasis over some cells | `--cells ... --kind road` |
 | A far model edited in place (a derived LOD model made again) | `--model <the model's path>` |
+| The map's trees, from crossed cards to their crowns (once, after the make) | `--crowns` |
 | A billboard, a leaf texture or a rule of a base wanted anew | `--redo <the base's editor id or plugin:form id>` |
 
 It writes the order (`out/newworld/lod/edit/edit.json`: every file it will make), sends the game files, makes the ordered

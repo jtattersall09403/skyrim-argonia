@@ -186,6 +186,59 @@ def kinds_fault(by: dict, tile: dict, width: dict[str, float], tex: dict[str, st
     return faults
 
 
+def crowned(ref: dict, kind: dict, held: list) -> bool:
+    """Does the ref's crown stand in the tile where the ref stands (held: a tree of the corners of each shape that wears the
+    crowns' texture)?"""
+    from tools.navmesh import pose
+    R = pose.rotation(*(ref.get("rot") or (0.0, 0.0, 0.0)))
+    P = np.asarray(kind["points"][:kind["roof"]], float) * ref["scale"] @ R.T + (ref["x"], ref["y"], ref["z"])
+    return any((V.query(P)[0] < 8).mean() > 0.5 for V in held)
+
+
+def crowns_fault(by: dict, tile: dict, made: Path, out: Path | None) -> list[str]:
+    """Every leafy tree of the map wears its crown (maptrees.py), never crossed cards: of all of them by the export the tiles
+    were made from, and of each block and each kind by a sample found in the tiles themselves."""
+    from scipy.spatial import cKDTree
+
+    from tools.newworld.world import farland, maptrees
+    kinds = json.loads((made / "crowns" / "crowns.json").read_text())["kinds"]
+    faults, crossed = [], collections.Counter()
+    for f in sorted((made / "export").glob("LODGen_SSE_Export_*.txt")):
+        crossed.update(r[9] for r in farland.read_export(f)[1] if maptrees.crossed(r))
+    faults += [f"the leafy tree {e} ({n} placed) wears crossed cards on the map (lod.sh edit --crowns)" for e, n in crossed.most_common()]
+    kind = collections.defaultdict(list)
+    want = collections.defaultdict(dict)
+    for k, refs in by.items():
+        for i in np.linspace(0, len(refs) - 1, min(SAMPLE, len(refs))).astype(int):
+            want[k][int(i)] = refs[i]
+        for i, r in enumerate(refs):
+            kind[r["edid"]].append((k, i, r))
+    block_pick = {k: list(v) for k, v in want.items()}
+    pick = {e: [v[i] for i in np.linspace(0, len(v) - 1, min(SAMPLE, len(v))).astype(int)] for e, v in kind.items()}
+    for v in pick.values():
+        for k, i, r in v:
+            want[k][i] = r
+    stand = {}
+    for k, refs in want.items():
+        held = [cKDTree(V) for V, _, t in (shapes(tile[k].read_bytes()) if k in tile else ()) if t == maptrees.TEXTURE]
+        for i, r in refs.items():
+            c = kinds.get(r["edid"].lower())
+            stand[k, i] = bool(c) and crowned(r, c, held)
+        n = sum(stand[k, i] for i in block_pick[k])
+        if n < TREES * len(block_pick[k]):
+            faults.append(f"the map's block {k}: {n} of {len(block_pick[k])} trees looked for stand there in their crowns")
+    rows = ["kind\tplaced\tlooked for\tstand in their crown"]
+    for e, v in sorted(pick.items(), key=lambda x: -len(kind[x[0]])):
+        n = sum(stand[k, i] for k, i, _ in v)
+        rows.append(f"{e}\t{len(kind[e])}\t{len(v)}\t{n}")
+        if n < KIND * len(v):
+            faults.append(f"the leafy tree {e} ({len(kind[e])} placed) is not on the map in its crown: {n} of {len(v)} looked for")
+    if out:
+        out.write_text("\n".join(rows) + "\n")
+    print(f"map trees: {sum(stand.values())} of {len(stand)} looked for stand in their crowns, {len(kind)} kinds; {sum(crossed.values())} wear crossed cards")
+    return faults
+
+
 def buildings_fault(rows: list[dict], tile: dict) -> list[str]:
     from tools.newworld.world import farheight
     faults, held, seen = [], {}, 0
@@ -250,12 +303,18 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--plugin", type=Path, default=REPO / "out/newworld/plugin")
     ap.add_argument("--places", default="")
     ap.add_argument("--world", default="ArgoniaBlackMarsh")
+    ap.add_argument("--made", type=Path, default=None, help="the made far landscape's record (farland.py): its crowns and its export")
     ap.add_argument("--roads", action="store_true", help="the roads too (the small world has no road field)")
     a = ap.parse_args(argv)
     tile = tiles(a.folder, a.world)
     trees, width = leafy(a.plugin), farheight.widths(a.logs)
-    faults = trees_fault(trees, tile, width)
-    faults += kinds_fault(trees, tile, width, billboards(a.logs), atlas(a.logs, a.world), a.logs / "map-kinds.txt")
+    if a.made and (a.made / "crowns" / "crowns.json").exists():
+        faults = crowns_fault(trees, tile, a.made, a.logs / "map-kinds.txt")
+    else:                         # the make's own state: billboards, whose crowns are the edit owed next
+        faults = trees_fault(trees, tile, width)
+        faults += kinds_fault(trees, tile, width, billboards(a.logs), atlas(a.logs, a.world), a.logs / "map-kinds.txt")
+        if a.made and (a.made / "made.json").exists():
+            faults.append("the map's trees wear crossed cards: lod.sh edit --crowns is owed")
     faults += buildings_fault(buildings(a.plugin, Path(a.places) if a.places else None), tile)
     faults += roads_fault(a.folder, a.world) if a.roads else []
     for f in faults[:40]:

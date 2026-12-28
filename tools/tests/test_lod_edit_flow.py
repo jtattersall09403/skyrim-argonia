@@ -224,13 +224,14 @@ def test_the_trial_edits_the_small_world_twice_and_holds_it_against_the_whole_ma
     s = s.replace("root=out/newworld-small; src=$root/plugin; plug=$root/play/plugin", "root=out/newworld; src=$root/plugin; plug=$src")
     s = s.replace("; MESM=\"$MWORK\\\\$ESM\"", "; MESM='C:\\argonia\\ours\\newworld\\ArgoniaNewWorld.esm'").replace('MOD="$MWORK\\\\mod"', ":")
     s = s.replace("\ncmd=${1:-}; shift || true", "\ndo_selftest() { echo selftest >> \"$M/steps\"; }\ndo_run() { echo run >> \"$M/steps\"; }\n"
+                  "eval \"$(declare -f do_edit | sed '1s/do_edit/do_edit_real/')\"\ndo_edit() { if [ \"$1\" = --crowns ]; then echo crowns >> \"$M/steps\"; else do_edit_real \"$@\"; fi; }\n"
                   "laid_copy() { mkdir -p \"$1\"; }\neval \"$(declare -f farland | sed '1s/farland/farland_real/')\"\n"
                   "farland() { if [ \"$1\" = compare ]; then echo \"compare $(basename \"$2\") $(basename \"$3\")\" >> \"$M/steps\"; else farland_real \"$@\"; fi; }\n"
                   "cmd=${1:-}; shift || true")
     box.write_text(s)
     rc, out = machine.sh("trial")
     assert rc == 0 and "trial OK" in out, out
-    assert machine.steps == ["selftest", "collect", "made", "preflight", "terrain -Edit", "objects -Edit", "lay -Edit", "made",
+    assert machine.steps == ["selftest", "collect", "made", "crowns", "preflight", "terrain -Edit", "objects -Edit", "lay -Edit", "made",
                              "preflight", "prepare -Edit", "texgen -Edit", "dyndolod -Edit", "objects -Edit", "lay -Edit", "made",
                              "run", "objects -Edit", "compare edited whole", "unlay"]
     assert machine.stored == [f"stored-{machine.first}.tar"]           # nothing of the small world is stored

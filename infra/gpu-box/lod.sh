@@ -420,7 +420,7 @@ do_mapcheck() {  # what the world map draws (objects at LOD16, ground at LOD32),
   "$run" ps "Set-Location '$MOD'; \$l=@(Get-ChildItem 'meshes\\terrain\\$WORLD\\objects' -File -Filter '*.16.*.bto' -EA SilentlyContinue; Get-ChildItem 'textures\\terrain\\$WORLD' -File -EA SilentlyContinue | ? { \$_.Name -match '\\.32\\.-?\\d+\\.-?\\d+\\.dds\$' }) | % { \$_.FullName.Substring('$MOD'.Length + 1).Replace('\\','/') }; if (-not \$l) { throw 'the laid far folder holds no LOD16 objects and no LOD32 ground' }; [IO.File]::WriteAllText('$t.txt', (\$l -join \"\`n\") + \"\`n\"); tar -cf '$t.tar' -T '$t.txt'; if (\$LASTEXITCODE) { throw 'tar failed' }" >/dev/null
   "$run" get "$MW/map-files.tar" "$mf/" >/dev/null; tar -xf "$mf/map-files.tar" -C "$mf"; rm "$mf/map-files.tar"
   "$run" ps "Remove-Item '$t.tar', '$t.txt'" >/dev/null
-  "$PY" -m tools.newworld.world.mapcheck "$mf" --logs "$logs" --plugin "$src" --places "$PLACES" --world "$WORLD" $roads | tee -a "$out/check.txt"
+  "$PY" -m tools.newworld.world.mapcheck "$mf" --logs "$logs" --plugin "$src" --places "$PLACES" --world "$WORLD" --made "$FAR" $roads | tee -a "$out/check.txt"
 }
 
 made_hashes() {  # the laid far folder on the machine, every file's digest: $out/made-hashes.txt
@@ -510,7 +510,9 @@ do_edit() {  # one edit of the made far landscape, each part of it done once: a 
   if ! did taken; then made_hashes; farland take --order "$EDIT" --hashes "$out/made-hashes.txt" $(over); now_did taken; fi
   finish_made
   "$run" ps "Remove-Item $MWORK\\edit -Recurse -Force -EA SilentlyContinue" >/dev/null
+  s=$("$PY" -c 'import json,sys; print(int(any(f.endswith("maptrees.dds") for f in json.load(open(sys.argv[1]))["files"])))' "$EDIT/edit.json")
   fetch_back; rm -rf "$EDIT"
+  if [ "$s" = 1 ]; then local lg="$out/logs"; [ -z "$SMALL" ] || lg="$out/real"; do_mapcheck "$lg"; fi      # the map read back, every tree in its crown
   echo "EDIT OK: $id"
 }
 grass_on() { "$PY" -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["grass"]["on"] else 1)' "$here/lod-settings.json"; }
@@ -533,6 +535,7 @@ do_trial() {  # the edit's own code on the small world, against the edited world
   # an earlier trial's edits may lie in the laid folder: laid again from the tools' whole outputs
   "$run" ps "Remove-Item '$MOD\\argonia-collect.count' -Force -EA SilentlyContinue" >/dev/null; ps1 collect
   do_made
+  do_edit --crowns --why "trial: the map's trees in their crowns"
   e=$(farland trial-world --esm "$first" --out "$t/$ESM"); echo "trial: $e"
   redo=$("$PY" -c 'import json,sys; print(json.loads(sys.argv[1])["redo"])' "$e")
   esm="$t/$ESM"; KEYS=
@@ -630,6 +633,6 @@ case "$cmd" in
     # the map, the LOD plan and their apply into the world file are the rebuild's map and esm stages' outputs: the LOD
     # stage reads them and never writes them (a stage run that rewrote lodplan.json left the world file stale, 12-19)
     if [ "${NW_LOD:-0}" = 1 ]; then refuse_made; do_models; else t0=$SECONDS; do_map; echo "== map: $(( SECONDS - t0 )) s" | tee -a "$out/timings.txt"; fi
-    if [ "${NW_LOD:-0}" = 1 ]; then put_ps1; do_preflight; do_run "$@"; do_check; do_made; fi ;;
+    if [ "${NW_LOD:-0}" = 1 ]; then put_ps1; do_preflight; do_run "$@"; do_check; do_made; echo "owed: the map's trees wear crossed cards until lod.sh edit --crowns --why '...'"; fi ;;
   *) sed -n '2,73p' "$0"; exit 2 ;;
 esac

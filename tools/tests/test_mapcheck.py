@@ -1,4 +1,6 @@
 """The world map's own files are read for its trees, buildings and roads (tools/newworld/world/mapcheck.py)."""
+import json
+
 import numpy as np
 
 from tools.newworld.world import farheight, mapcheck
@@ -60,3 +62,26 @@ def test_a_leafy_kind_absent_from_the_map_or_in_anothers_leaves_fails_by_name(mo
     assert len(got) == 1 and "Ash" in got[0]
     assert "wear" in run([(("Oak", "Ash"), (0.2, 0.2))])[0]         # the ash drawn with the oak's leaves
     assert len(mapcheck.kinds_fault(trees, {}, wide, tex, at, None)) == 2
+
+
+def test_a_leafy_tree_in_crossed_cards_or_without_its_crown_fails(monkeypatch, tmp_path):
+    from tools.newworld.world import farland, maptrees
+    (tmp_path / "crowns").mkdir()
+    (tmp_path / "export").mkdir()
+    (tmp_path / "export/LODGen_SSE_Export_W.txt").write_text("x")
+    roof = [[-300, -300, 500], [300, -300, 500], [300, 300, 500], [-300, 300, 500], [0, 0, 800]]
+    (tmp_path / "crowns/crowns.json").write_text(json.dumps({"kinds": {"oak": {"points": roof, "roof": 5}}}))
+    trees = {(0, 0): [{"edid": "Oak", "x": 1500.0 * i, "y": 500.0, "z": 0.0, "scale": 1.0} for i in range(1, 11)]}
+    rows = [["k"] * 9 + ["Oak", "", "", "oak.nif", "a.dds", "a.dds", "meshes\\argonia\\maptrees\\oak.nif"]]
+    monkeypatch.setattr(farland, "read_export", lambda f: ([], rows))
+    f = tmp_path / "W.16.0.0.bto"
+    f.write_bytes(b"x")
+    worn = np.array([np.array(p) + (t["x"], t["y"], 0) for t in trees[0, 0] for p in roof], float)
+    held = [(worn, None, maptrees.TEXTURE)]
+    monkeypatch.setattr(mapcheck, "shapes", lambda raw: held)
+    assert not mapcheck.crowns_fault(trees, {(0, 0): f}, tmp_path, tmp_path / "kinds.txt")
+    held[0] = (worn, None, "textures\\terrain\\lodgen\\oak.dds")                 # there, but not in its crown
+    assert any("Oak" in x for x in mapcheck.crowns_fault(trees, {(0, 0): f}, tmp_path, None))
+    held[0] = (worn, None, maptrees.TEXTURE)
+    rows[0][15] = "a.dds"
+    assert any("crossed cards" in x for x in mapcheck.crowns_fault(trees, {(0, 0): f}, tmp_path, None))
