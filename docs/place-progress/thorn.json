@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-26T18:43:05Z",
+ "at": "2026-12-28T13:25:49Z",
  "by": "lead",
  "items": {
   "outside": {
@@ -54,9 +54,9 @@
   },
   "records": {
    "pct": 100,
-   "why": "every promise passes; tables, design page and count level with the 155 people, on main at a56593f020",
-   "at": "2026-12-25T15:16:45Z",
-   "since": "2026-12-25T15:16:45Z"
+   "why": "promise list follows the re-worded record (7735d8c7cd); its check passes, services_match 0 problems, each new sentence met by a trader or thing already built",
+   "at": "2026-12-28T13:25:49Z",
+   "since": "2026-12-28T13:25:49Z"
   },
   "law": {
    "pct": 100,

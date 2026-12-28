@@ -1,7 +1,7 @@
 {
  "place": "nenria",
- "at": "2026-12-26T13:47:16Z",
- "by": "world-run agent ae6a972d6c7e7d0e2",
+ "at": "2026-12-28T13:25:49Z",
+ "by": "lead",
  "items": {
   "outside": {
    "pct": 90,
@@ -53,9 +53,9 @@
   },
   "records": {
    "pct": 100,
-   "why": "every sentence true of the build, tables made again",
-   "at": "2026-12-25T13:41:18Z",
-   "since": "2026-12-25T13:41:18Z"
+   "why": "promise list follows the re-worded record (7735d8c7cd); its check passes, services_match 0 problems, each new sentence met by a trader or thing already built",
+   "at": "2026-12-28T13:25:49Z",
+   "since": "2026-12-28T13:25:49Z"
   },
   "law": {
    "none": true,

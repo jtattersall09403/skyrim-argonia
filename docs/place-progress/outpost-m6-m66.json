@@ -1,7 +1,7 @@
 {
  "place": "outpost-m6-m66",
- "at": "2026-12-26T13:47:15Z",
- "by": "world-run agent ae6a972d6c7e7d0e2",
+ "at": "2026-12-28T13:25:49Z",
+ "by": "lead",
  "items": {
   "furnishing": {
    "pct": 90,
@@ -60,9 +60,9 @@
   },
   "records": {
    "pct": 100,
-   "why": "every promise passes, 23 rows",
-   "at": "2026-12-26T07:19:37Z",
-   "since": "2026-12-25T11:42:34Z"
+   "why": "promise list follows the re-worded record (7735d8c7cd); its check passes, services_match 0 problems, each new sentence met by a trader or thing already built",
+   "at": "2026-12-28T13:25:49Z",
+   "since": "2026-12-28T13:25:49Z"
   },
   "law": {
    "pct": 100,

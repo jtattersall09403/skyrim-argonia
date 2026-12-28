@@ -1,7 +1,7 @@
 {
  "place": "fort-thornmoth",
- "at": "2026-12-26T13:47:15Z",
- "by": "world-run agent ae6a972d6c7e7d0e2",
+ "at": "2026-12-28T13:25:48Z",
+ "by": "lead",
  "items": {
   "furnishing": {
    "pct": 100,
@@ -31,9 +31,9 @@
   },
   "records": {
    "pct": 100,
-   "why": "all 20 promises pass (checked again 25 Dec 22:45Z: 19 built, 1 accepted); the reader's 26 record faults are mended; the kit register's row now has its cost and its rocks. Measured as every other place is, by its promises: the 94 before also counted 9 ledger rows on how the work was done, kept in the lane's ledger",
-   "at": "2026-12-25T22:39:00Z",
-   "since": "2026-12-25T22:39:00Z"
+   "why": "promise list follows the re-worded record (7735d8c7cd); its check passes, services_match 0 problems, each new sentence met by a trader or thing already built",
+   "at": "2026-12-28T13:25:48Z",
+   "since": "2026-12-28T13:25:48Z"
   },
   "law": {
    "pct": 100,

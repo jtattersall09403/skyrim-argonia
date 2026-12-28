@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-26T16:33:02Z",
- "by": "the outdoor cost agent",
+ "at": "2026-12-28T13:25:48Z",
+ "by": "lead",
  "items": {
   "rooms": {
    "pct": 98,
@@ -43,9 +43,9 @@
   },
   "records": {
    "pct": 100,
-   "why": "every promise passes, 139 rows",
-   "at": "2026-12-26T07:19:33Z",
-   "since": "2026-12-25T11:42:33Z"
+   "why": "promise list follows the re-worded record (7735d8c7cd); its check passes, services_match 0 problems, each new sentence met by a trader or thing already built",
+   "at": "2026-12-28T13:25:48Z",
+   "since": "2026-12-28T13:25:48Z"
   },
   "law": {
    "pct": 100,

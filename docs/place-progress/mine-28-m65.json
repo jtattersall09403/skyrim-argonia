@@ -58,9 +58,9 @@
   },
   "records": {
    "pct": 100,
-   "why": "promises --check passes, tables made again, room names given",
-   "at": "2026-12-25T16:10:56Z",
-   "since": "2026-12-25T16:10:56Z"
+   "why": "promise list follows the re-worded record (7735d8c7cd); its check passes, services_match 0 problems, each new sentence met by a trader or thing already built",
+   "at": "2026-12-28T13:25:49Z",
+   "since": "2026-12-28T13:25:49Z"
   },
   "build": {
    "pct": 100,
@@ -105,6 +105,6 @@
    "since": "2026-12-26T06:29:04Z"
   }
  },
- "at": "2026-12-26T13:47:16Z",
- "by": "world-run agent ae6a972d6c7e7d0e2"
+ "at": "2026-12-28T13:25:49Z",
+ "by": "lead"
 }
