@@ -42,7 +42,7 @@
 {"place_id":"agia-nero","seq":3,"give_kind_id":"combat-boss","detail":"the outlaws' leader, on the lowest floor","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"agia-nero","seq":4,"give_kind_id":"boss-chest","detail":"the garrison's strongbox in the captain's room, with Legion steel and silver","count":1}
 {"place_id":"agia-nero","seq":5,"give_kind_id":"treasure","detail":"Legion weapons on the walls of the flooded guardroom, and officers' silver in the old kitchen","count":1}
-{"place_id":"agia-nero","seq":6,"give_kind_id":"shrine-blessing","detail":"the well water, which heals the first time that it is drunk","count":1}
+{"place_id":"agia-nero","seq":6,"give_kind_id":"harvest-rare","detail":"the well water, which heals the first time that it is drunk","count":1}
 {"place_id":"amalaja","seq":0,"give_kind_id":"unique-item","detail":"the Drake-Tooth Ring, which gives its wearer more health, on the ledge above the pool","count":1}
 {"place_id":"amalaja","seq":1,"give_kind_id":"combat-creature","detail":"the sea-drake in the pool","count":1,"reward_kind_id":"unique-item","setting":"interior"}
 {"place_id":"amalaja","seq":2,"give_kind_id":"trader-innkeeper","detail":"the cook in the cook-house above the pool, who sells sea-drake-tooth knives and arrows, shell shields, smoked fish, rice cakes and palm wine","count":1}
@@ -203,7 +203,7 @@
 {"place_id":"bucalos","seq":4,"give_kind_id":"combat-boss","detail":"the largest of the snakes, coiled in the onyx bath","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"bucalos","seq":5,"give_kind_id":"boss-chest","detail":"the grave goods behind the bath","count":1}
 {"place_id":"bucalos","seq":6,"give_kind_id":"treasure","detail":"the robbers' map of the traps, partly wrong","count":1}
-{"place_id":"bucalos","seq":7,"give_kind_id":"ore-vein","detail":"old copper and onyx in the broken rooms","count":1}
+{"place_id":"bucalos","seq":7,"give_kind_id":"treasure","detail":"old copper and onyx in the broken rooms","count":1}
 {"place_id":"cave-11-m71","seq":0,"give_kind_id":"combat-creature","detail":"hackwings on the ledges and the sills","count":8,"reward_kind_id":"treasure"}
 {"place_id":"cave-11-m71","seq":1,"give_kind_id":"combat-boss","detail":"the feathered serpent on the top ledge, under the hole of sky","count":1,"reward_kind_id":"unique-item"}
 {"place_id":"cave-11-m71","seq":2,"give_kind_id":"unique-item","detail":"the Sawbeak, a greatsword that a hunter made from a hackwing's beak, which gives its owner health from each cut, on the top ledge beside the bones of its maker","count":1}
@@ -363,7 +363,7 @@
 {"place_id":"fort-silvermoth","seq":5,"give_kind_id":"anvil","detail":"the anvil beside the forge","count":1}
 {"place_id":"fort-silvermoth","seq":6,"give_kind_id":"grindstone","detail":"the grindstone by the stockade","count":1}
 {"place_id":"fort-swiftmoth","seq":0,"give_kind_id":"unique-item","detail":"the helm of the fort's last captain of archers, which steadies a bow, beside his bones in a crocodile's den off the drain","count":1}
-{"place_id":"fort-swiftmoth","seq":1,"give_kind_id":"combat-foes","detail":"the pirates' watch in the lower hall, with bows and boarding axes","count":4,"reward_kind_id":"boss-chest"}
+{"place_id":"fort-swiftmoth","seq":1,"give_kind_id":"combat-foes","detail":"the pirates' watch in the lower hall, with bows and boarding axes","count":4,"reward_kind_id":"treasure"}
 {"place_id":"fort-swiftmoth","seq":2,"give_kind_id":"combat-boss","detail":"the pirates' captain, who carries the key of the strongroom","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"fort-swiftmoth","seq":3,"give_kind_id":"boss-chest","detail":"stolen plate and silver in the strongroom off the lower hall, behind an Expert lock","count":1}
 {"place_id":"fort-swiftmoth","seq":4,"give_kind_id":"combat-creature","detail":"mud-crocodiles in the ditch and the drain","count":4,"reward_kind_id":"unique-item"}
@@ -818,14 +818,14 @@
 {"place_id":"lilmoth","seq":23,"give_kind_id":"communion","detail":"the Hist's communion, Bind the Dying (for 30 seconds a foe up to level 40 that takes a killing blow turns and fights for the player, then falls), which the two minders give once for a deed. The player heals the hurt minder with a spell before the other, then dives past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl","count":1}
 {"place_id":"lilmothiit-ruin-1-m107","seq":0,"give_kind_id":"unique-item","detail":"the Kit's Mask, a child's fox mask that makes Illusion spells cost less, on the smallest bed in the sickroom","count":1}
 {"place_id":"lilmothiit-ruin-1-m107","seq":1,"give_kind_id":"combat-foes","detail":"dead fox-folk in masks, in the sickroom and the school","count":6,"reward_kind_id":"unique-item"}
-{"place_id":"lilmothiit-ruin-1-m107","seq":2,"give_kind_id":"combat-creature","detail":"skeevers in the roof and along the ramp","count":6,"reward_kind_id":"boss-chest"}
+{"place_id":"lilmothiit-ruin-1-m107","seq":2,"give_kind_id":"combat-creature","detail":"skeevers in the roof and along the ramp","count":6,"reward_kind_id":"treasure"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":3,"give_kind_id":"combat-boss","detail":"the school's teacher, dead, in an orange coat","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":4,"give_kind_id":"boss-chest","detail":"the teacher's chest under the foot of the ramp, with silver and a fine light coat","count":1}
 {"place_id":"lilmothiit-ruin-1-m107","seq":5,"give_kind_id":"harvest-rare","detail":"orange dye-root in the kitchen wall","count":1}
 {"place_id":"lilmothiit-ruin-1-m107","seq":6,"give_kind_id":"treasure","detail":"a whole kite-pole and fox masks in the painted room, which antiquaries in Blackrose buy","count":1}
 {"place_id":"lilmothiit-ruin-10-m103","seq":0,"give_kind_id":"unique-item","detail":"the Bramble Sword, an elven sword that traps the soul of whatever it kills, grown into the trunk where the three ways meet","count":1}
 {"place_id":"lilmothiit-ruin-10-m103","seq":1,"give_kind_id":"combat-creature","detail":"venomous snakes in the canes","count":4,"reward_kind_id":"unique-item"}
-{"place_id":"lilmothiit-ruin-10-m103","seq":2,"give_kind_id":"combat-creature","detail":"wild boar in the hall","count":6,"reward_kind_id":"boss-chest"}
+{"place_id":"lilmothiit-ruin-10-m103","seq":2,"give_kind_id":"combat-creature","detail":"wild boar in the hall","count":6,"reward_kind_id":"treasure"}
 {"place_id":"lilmothiit-ruin-10-m103","seq":3,"give_kind_id":"combat-boss","detail":"an old tusker, at the hall's last turn","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"lilmothiit-ruin-10-m103","seq":4,"give_kind_id":"boss-chest","detail":"a clay chest under the last shelf, with elven rings and a breastplate in it","count":1}
 {"place_id":"lilmothiit-ruin-10-m103","seq":5,"give_kind_id":"harvest-common","detail":"bramble berries, which make a potion that restores stamina","count":1}
@@ -911,10 +911,10 @@
 {"place_id":"lujei-ferry","seq":4,"give_kind_id":"treasure","detail":"a dead traveller's pack in the thick of the reeds","count":1,"setting":"nearby"}
 {"place_id":"lujei-ferry","seq":5,"give_kind_id":"fishing","detail":"fishing from the plank landing","count":1}
 {"place_id":"lujei-ferry","seq":6,"give_kind_id":"treasure","detail":"the broken blade, on the bed of the western shallows, for which the family give silver","count":1}
-{"place_id":"lujei-ferry","seq":7,"give_kind_id":"trader-general","detail":"the ferryman, who marks a sunken boat on a passenger's map for the price of a second fare, and sells rope and fishing spears","count":1}
+{"place_id":"lujei-ferry","seq":7,"give_kind_id":"trader-general","detail":"the ferryman, who marks a sunken boat on a passenger's map for the price of a second fare, and sells rope, torches and fishing spears","count":1}
 {"place_id":"luntoc","seq":0,"give_kind_id":"treasure","detail":"a stoppered horn of old trodh oil on the mantel in the farmhouse, stronger than any that the family sells","count":1}
 {"place_id":"luntoc","seq":1,"give_kind_id":"combat-creature","detail":"giant mudcrabs in the farmhouse kitchen","count":3,"reward_kind_id":"treasure","setting":"interior"}
-{"place_id":"luntoc","seq":2,"give_kind_id":"boss-chest","detail":"the grandfather's box in the attic, with orcish arms and pearls","count":1}
+{"place_id":"luntoc","seq":2,"give_kind_id":"treasure","detail":"the grandfather's box in the attic, with orcish arms and pearls","count":1}
 {"place_id":"luntoc","seq":3,"give_kind_id":"trader-apothecary","detail":"the mother: poisons that slow, that stop the breath and that paralyse, dried herbs and fish scales","count":1}
 {"place_id":"luntoc","seq":4,"give_kind_id":"cooking-pot","detail":"a cooking pot over the perch fire","count":1}
 {"place_id":"luntoc","seq":5,"give_kind_id":"free-bed","detail":"a mat in the hut","count":1}
@@ -979,7 +979,7 @@
 {"place_id":"mine-m17-m106","seq":7,"give_kind_id":"harvest-common","detail":"glowing mushrooms on the props of every level, which can be eaten to resist magic","count":1}
 {"place_id":"mine-m17-m112","seq":0,"give_kind_id":"unique-item","detail":"the Wraxu Gloves, stitched with black quills, which add to the harm of a blow struck unseen, among the offerings in the dry room of the xanmeer","count":1}
 {"place_id":"mine-m17-m112","seq":1,"give_kind_id":"combat-creature","detail":"alits in the fern wood round the xanmeer","count":1,"reward_kind_id":"unique-item"}
-{"place_id":"mine-m17-m112","seq":2,"give_kind_id":"combat-foes","detail":"smugglers in the two dry levels","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"mine-m17-m112","seq":2,"give_kind_id":"combat-foes","detail":"smugglers in the two dry levels","count":1,"reward_kind_id":"treasure"}
 {"place_id":"mine-m17-m112","seq":3,"give_kind_id":"combat-boss","detail":"the smugglers' quartermaster","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"mine-m17-m112","seq":4,"give_kind_id":"boss-chest","detail":"the smugglers' store, sunk in the flooded side gallery, with wraxu bones and feathers, moon sugar, stolen jewels and potions of waterbreathing","count":1}
 {"place_id":"mine-m17-m112","seq":5,"give_kind_id":"ore-vein","detail":"iron in the dry upper levels","count":1}
@@ -1113,7 +1113,7 @@
 {"place_id":"outpost-1-m67","seq":5,"give_kind_id":"cooking-pot","detail":"over the fire at the near end of the hall","count":1}
 {"place_id":"outpost-1-m67","seq":6,"give_kind_id":"tanning-rack","detail":"on the near bank","count":1}
 {"place_id":"outpost-1-m67","seq":7,"give_kind_id":"free-bed","detail":"a hammock over the water at the near end","count":1}
-{"place_id":"outpost-1-m67","seq":8,"give_kind_id":"trader-general","detail":"the wardens, who sell long gaffs, shuttered lamps, torches and rope","count":1}
+{"place_id":"outpost-1-m67","seq":8,"give_kind_id":"trader-general","detail":"the wardens, who sell long gaffs, shuttered lamps, torches, fishing spears and rope","count":1}
 {"place_id":"outpost-1-m75","seq":0,"give_kind_id":"unique-item","detail":"the First Tap, a hollow bronze spike used as a dagger that takes health from those it stabs, driven into the root-knot","count":1}
 {"place_id":"outpost-1-m75","seq":1,"give_kind_id":"combat-boss","detail":"the behemoth at the root-knot","count":1,"reward_kind_id":"unique-item"}
 {"place_id":"outpost-1-m75","seq":2,"give_kind_id":"combat-foes","detail":"zealots on the bank and round the shelters","count":6,"reward_kind_id":"treasure"}
@@ -1208,7 +1208,7 @@
 {"place_id":"outpost-7-m69","seq":0,"give_kind_id":"unique-item","detail":"an old axe edged with volcanic glass, which traps the soul of what it kills, on the stone seat in the chamber","count":1}
 {"place_id":"outpost-7-m69","seq":1,"give_kind_id":"combat-creature","detail":"a voriplasm on the carved floor of the old chamber","count":1,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"outpost-7-m69","seq":2,"give_kind_id":"treasure","detail":"old offerings of bronze and jade in the basins of the chamber floor","count":1}
-{"place_id":"outpost-7-m69","seq":3,"give_kind_id":"trader-fletcher","detail":"the elder's sons sell hard-shooting bows of drowned wood, arrows and quivers","count":1}
+{"place_id":"outpost-7-m69","seq":3,"give_kind_id":"trader-fletcher","detail":"the elder's sons sell hard-shooting bows of black bog wood, arrows and quivers","count":1}
 {"place_id":"outpost-7-m69","seq":4,"give_kind_id":"harvest-common","detail":"ferns and mushrooms on the floor of the wood","count":5}
 {"place_id":"outpost-7-m69","seq":5,"give_kind_id":"cooking-pot","detail":"a cooking pot on the middle of the ledge","count":1}
 {"place_id":"outpost-7-m69","seq":6,"give_kind_id":"free-bed","detail":"a hammock in the last house on the ledge","count":1}
@@ -1470,7 +1470,7 @@
 {"place_id":"seafalls-lighthouse","seq":3,"give_kind_id":"free-bed","detail":"a spare berth in the sleeping room","count":1}
 {"place_id":"seafalls-lighthouse","seq":4,"give_kind_id":"cooking-pot","detail":"a cooking pot on the kitchen stove","count":1}
 {"place_id":"seafalls-lighthouse","seq":5,"give_kind_id":"harvest-common","detail":"mussels and sea-pink on the rocks","count":4}
-{"place_id":"seafalls-lighthouse","seq":6,"give_kind_id":"trader-bookseller","detail":"the tender, who sells marked charts: each puts one wreck seen from the light on the buyer's map","count":1}
+{"place_id":"seafalls-lighthouse","seq":6,"give_kind_id":"trader-general","detail":"the tender, who marks a wreck seen from the light on a traveller's map for a fee, and sells torches, rope and healing potions","count":1}
 {"place_id":"shalaia","seq":0,"give_kind_id":"unique-item","detail":"a great pearl on a cord, whose wearer's wounds slowly close, in a fox-folk grave beside the lowest hearth","count":1}
 {"place_id":"shalaia","seq":1,"give_kind_id":"combat-creature","detail":"mudcrabs in the old rooms behind the last family's door","count":5,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"shalaia","seq":2,"give_kind_id":"treasure","detail":"beads and silver tools on the floor of the first old room","count":1}
@@ -1635,7 +1635,7 @@
 {"place_id":"tarak-shan","seq":0,"give_kind_id":"unique-item","detail":"Attrebus's Colour, a Legion standard with its spearhead ground down to a two-handed blade, which sends what it strikes running, planted where the two mines meet","count":1}
 {"place_id":"tarak-shan","seq":1,"give_kind_id":"combat-foes","detail":"dead legionaries and dead defenders in the mines, who fight each other until a living person comes","count":12,"reward_kind_id":"gold-hoard"}
 {"place_id":"tarak-shan","seq":2,"give_kind_id":"gold-hoard","detail":"the Third Legion's pay wagon, walled into the ramp with its driver still on the box","count":1}
-{"place_id":"tarak-shan","seq":3,"give_kind_id":"combat-creature","detail":"feather-serpents denning in the great hall","count":3,"reward_kind_id":"boss-chest"}
+{"place_id":"tarak-shan","seq":3,"give_kind_id":"combat-creature","detail":"feather-serpents denning in the great hall","count":3,"reward_kind_id":"treasure"}
 {"place_id":"tarak-shan","seq":4,"give_kind_id":"combat-boss","detail":"the oldest feather-serpent, coiled on the altar","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"tarak-shan","seq":5,"give_kind_id":"boss-chest","detail":"an offering-well behind the altar, with jade, green gold and an old king's blade","count":1}
 {"place_id":"tarak-shan","seq":6,"give_kind_id":"treasure","detail":"Legion shields and spearheads packed in the ramp, and temple bronze above it","count":1}
@@ -1758,8 +1758,8 @@
 {"place_id":"tribal-camp-9-m83","seq":6,"give_kind_id":"fishing","detail":"fishing from the lower jaw","count":1}
 {"place_id":"tribal-camp-9-m83","seq":7,"give_kind_id":"free-bed","detail":"a hammock between two ribs","count":1}
 {"place_id":"tribal-camp-m12-m74","seq":0,"give_kind_id":"unique-item","detail":"the Seer's Face, a shield covered with a warrior's tanned face that resists poison, on the wall of the den","count":1}
-{"place_id":"tribal-camp-m12-m74","seq":1,"give_kind_id":"combat-boss","detail":"the seer, on her platform under the crown of the arch","count":1,"reward_kind_id":"unique-item"}
-{"place_id":"tribal-camp-m12-m74","seq":2,"give_kind_id":"combat-foes","detail":"Naga raiders at the landing and along the top of the arch","count":5,"reward_kind_id":"boss-chest"}
+{"place_id":"tribal-camp-m12-m74","seq":1,"give_kind_id":"combat-boss","detail":"the seer, on her platform under the crown of the arch","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"tribal-camp-m12-m74","seq":2,"give_kind_id":"combat-foes","detail":"Naga raiders at the landing and along the top of the arch","count":5,"reward_kind_id":"treasure"}
 {"place_id":"tribal-camp-m12-m74","seq":3,"give_kind_id":"boss-chest","detail":"the seer's chest in the den, with an expert lock and its key on the seer","count":1}
 {"place_id":"tribal-camp-m12-m74","seq":4,"give_kind_id":"spell-tome","detail":"Viperbolt, a poison spell, on the bench in the den beside a potion that cures poison","count":1}
 {"place_id":"tribal-camp-m12-m74","seq":5,"give_kind_id":"treasure","detail":"weapons and armour taken from river boats, mended and hung in the arch","count":1}
@@ -1806,8 +1806,8 @@
 {"place_id":"tribal-camp-m7-m80","seq":4,"give_kind_id":"combat-creature","detail":"wisps in the deeper hall and the guard-rooms, round the shining stones","count":6,"reward_kind_id":"boss-chest"}
 {"place_id":"tribal-camp-m7-m80","seq":5,"give_kind_id":"boss-chest","detail":"a chest of elven arms and three welkynd stones in the last guard-room","count":1}
 {"place_id":"tribal-camp-m9-m70","seq":0,"give_kind_id":"unique-item","detail":"the Champion's Claws, a pair of jade claws that now and then leave a foe unable to move, on the champion's hands","count":1}
-{"place_id":"tribal-camp-m9-m70","seq":1,"give_kind_id":"combat-boss","detail":"the champion of the band, on the sand of the pit","count":1,"reward_kind_id":"unique-item"}
-{"place_id":"tribal-camp-m9-m70","seq":2,"give_kind_id":"combat-foes","detail":"Naga of the band round the pit","count":6,"reward_kind_id":"boss-chest"}
+{"place_id":"tribal-camp-m9-m70","seq":1,"give_kind_id":"combat-boss","detail":"the champion of the band, on the sand of the pit","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"tribal-camp-m9-m70","seq":2,"give_kind_id":"combat-foes","detail":"Naga of the band round the pit","count":6,"reward_kind_id":"treasure"}
 {"place_id":"tribal-camp-m9-m70","seq":3,"give_kind_id":"boss-chest","detail":"the band's winnings in a chest under the drum, with Imperial steel, rings and jade from the painted hall","count":1}
 {"place_id":"tribal-camp-m9-m70","seq":4,"give_kind_id":"trainer","detail":"Journeyman Two-handed trainer, the champion, for whoever has beaten him","count":1}
 {"place_id":"tribal-camp-m9-m70","seq":5,"give_kind_id":"treasure","detail":"a spear from the losers' fence, for whoever wins","count":1}
@@ -1876,7 +1876,7 @@
 {"place_id":"tydeos","seq":6,"give_kind_id":"combat-creature","detail":"giant centipedes in the cave under the fallen store","count":4,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"tydeos","seq":7,"give_kind_id":"treasure","detail":"the Kothringi's strongbox beside the harpoon racks, with silver, horn and old arrowheads","count":1}
 {"place_id":"uluo","seq":0,"give_kind_id":"boat-stop","detail":"raft-masters at the landing on the south island","count":1}
-{"place_id":"uluo","seq":1,"give_kind_id":"trader-general","detail":"the dart-maker on the landing: blowguns, darts and the poisons for them, saltrice and shellfish","count":1}
+{"place_id":"uluo","seq":1,"give_kind_id":"trader-general","detail":"the dart-maker on the landing: blowguns, darts and the poisons for them, fishing spears, saltrice and shellfish","count":1}
 {"place_id":"uluo","seq":2,"give_kind_id":"trader-hunter","detail":"Fish and hide buyer at the drying frames: scales, hides, raw fish","count":1}
 {"place_id":"uluo","seq":3,"give_kind_id":"trader-apothecary","detail":"Tree-minder's herb stall: bayou ingredients, Restoration potions, antivenoms","count":1}
 {"place_id":"uluo","seq":4,"give_kind_id":"trader-innkeeper","detail":"Communal cook-house: fish, rice, shellfish; buys food","count":1}

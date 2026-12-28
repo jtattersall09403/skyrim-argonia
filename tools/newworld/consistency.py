@@ -304,6 +304,7 @@ SERVICES = {"trader-general", "trader-innkeeper", "trader-hunter", "trader-black
             "trader-spells", "trader-jeweller", "trader-clothier", "trader-bookseller", "trader-fletcher", "inn-room",
             "free-bed", "trainer", "shrine-blessing", "fence"}
 TREASURE = {"treasure", "boss-chest", "gold-hoard"}
+DEALS = re.compile(r"\bguests?\b|\bwhoever has beaten\b")     # whom the people of a hostile place will still deal with, in the give's words
 LIVED_IN = ("city", "town", "village", "hamlet", "estate")
 # the true settlements' tiers, smallest first: a place of a tier never has fewer people than one of the tier below
 SETTLEMENT_TIERS = ["village", "town", "small-city", "large-city", "metropolis", "megalopolis"]
@@ -337,7 +338,8 @@ def check_internal(ctx, R: Report, only=None):
                       f"friendly {p['place_kind_id']} gives {g['give_kind_id']}: {(g.get('detail') or '')[:80]}", g["_ev"])
         if disp in ("abandoned", "hostile"):
             for g in G:
-                if g["give_kind_id"] in SERVICES:
+                dealt = disp == "hostile" and pop and (g["give_kind_id"] == "fence" or DEALS.search(g.get("detail") or ""))
+                if g["give_kind_id"] in SERVICES and not dealt:
                     R.add("internal", "a hostile or abandoned place offers a service", pid,
                           f"{disp} place gives {g['give_kind_id']}", g["_ev"])
         if disp == "abandoned" and pop > 0:

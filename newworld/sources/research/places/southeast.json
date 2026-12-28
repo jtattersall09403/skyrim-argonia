@@ -662,7 +662,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the dart-maker on the landing: blowguns, darts and the poisons for them, saltrice and shellfish",
+     "detail": "the dart-maker on the landing: blowguns, darts and the poisons for them, fishing spears, saltrice and shellfish",
      "count": 1
     },
     {
@@ -1959,7 +1959,7 @@
      "kind": "combat-foes",
      "detail": "the pirates' watch in the lower hall, with bows and boarding axes",
      "count": 4,
-     "reward": "boss-chest"
+     "reward": "treasure"
     },
     {
      "kind": "combat-boss",

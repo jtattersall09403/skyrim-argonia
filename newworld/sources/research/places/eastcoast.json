@@ -4964,8 +4964,8 @@
     },
     {
      "count": 1,
-     "kind": "trader-bookseller",
-     "detail": "the tender, who sells marked charts: each puts one wreck seen from the light on the buyer's map"
+     "kind": "trader-general",
+     "detail": "the tender, who marks a wreck seen from the light on a traveller's map for a fee, and sells torches, rope and healing potions"
     }
    ],
    "made": {

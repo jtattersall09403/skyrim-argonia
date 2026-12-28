@@ -1486,7 +1486,7 @@
     {
      "count": 1,
      "kind": "trader-general",
-     "detail": "the wardens, who sell long gaffs, shuttered lamps, torches and rope"
+     "detail": "the wardens, who sell long gaffs, shuttered lamps, torches, fishing spears and rope"
     }
    ],
    "made": {
@@ -3661,7 +3661,7 @@
     },
     {
      "count": 1,
-     "kind": "shrine-blessing",
+     "kind": "harvest-rare",
      "detail": "the well water, which heals the first time that it is drunk"
     }
    ],
@@ -5210,13 +5210,13 @@
      "kind": "combat-boss",
      "detail": "the champion of the band, on the sand of the pit",
      "count": 1,
-     "reward": "unique-item"
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-foes",
      "detail": "Naga of the band round the pit",
      "count": 6,
-     "reward": "boss-chest"
+     "reward": "treasure"
     },
     {
      "kind": "boss-chest",

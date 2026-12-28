@@ -1374,7 +1374,7 @@
      "setting": "interior"
     },
     {
-     "kind": "boss-chest",
+     "kind": "treasure",
      "detail": "the grandfather's box in the attic, with orcish arms and pearls",
      "count": 1
     },
@@ -4558,13 +4558,13 @@
      "kind": "combat-boss",
      "detail": "the seer, on her platform under the crown of the arch",
      "count": 1,
-     "reward": "unique-item"
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-foes",
      "detail": "Naga raiders at the landing and along the top of the arch",
      "count": 5,
-     "reward": "boss-chest"
+     "reward": "treasure"
     },
     {
      "kind": "boss-chest",

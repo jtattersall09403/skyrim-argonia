@@ -271,7 +271,7 @@ placements:
   anchor:
     place: fort-chalkmoth
     rule: surface
-    need: the fort's gatehouse
+    need: the fort's gate
   enabled: true
   base:
     kind: existing_base
