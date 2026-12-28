@@ -33,13 +33,16 @@ outside the game has run. After it: the walk, where the owner has asked for one 
 7. **Every built place is on the world map and in the far landscape**: the update's step 6 puts there what was built or changed
    since the last one ([world-lod](../world-lod/SKILL.md), section 10). Its summary line says how many built places are on the
    map; an `OWED` line about the map is mended and `infra/gpu-box/lod.sh catch-up` run before the machine is stopped. A fast
-   update leaves this to the next full one.
+   update that carries places does the same for them.
 8. **The stream's display** is the update's last step (`vdd-install.ps1`: the virtual display with a size near every screen he plays on). Read its
    line in the log: `display: OK` with the size the unfolded phone gets, `display: SKIPPED` (nothing was installed, the next update tries), or
-   `display: OFF` with the reason (the driver and its publisher's trust are off again, the stream is on the card's own output). An `OFF` is cured
-   in the script from the `display said:` and `driver said:` lines above it: first settle from them which step failed and whether the stream needs
-   that step at all, because a check that asks for more than the stream or its way back does is itself the fault. A way back is proven by going it
-   exactly as a fault would. Its `$Try` is raised so that it is tried again, and it is run by itself in about a minute:
-   `infra/gpu-box/stream_display.sh`, the machine up and nobody on the stream. `NOT ALL TAKEN OFF` names what to remove by hand. It never stops an
-   update.
+   `display: OFF` with the reason (the driver and its publisher's trust are off again, the stream is on the card's own output), cured as
+   "A display that is off" below says. It never stops an update.
 9. **The machine is off** before and after; nothing starts it for part of a batch.
+
+## A display that is off
+
+It is cured in the script (`vdd-install.ps1`), from the `display said:` and `driver said:` lines above the `OFF`. First settle from them which
+step failed and whether the stream needs that step at all: a check that asks for more than the stream or its way back does is itself the fault. A
+way back is proven by going it exactly as a fault would. Raise the script's `$Try` so that it is tried again, and run it by itself in about a
+minute: `infra/gpu-box/stream_display.sh`, the machine up and nobody on the stream. `NOT ALL TAKEN OFF` names what to remove by hand.

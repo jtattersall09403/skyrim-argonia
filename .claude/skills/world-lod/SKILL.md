@@ -21,11 +21,11 @@ file. An edit does, and only the files over its own cells.
   started only when the small world's map, opened in the game, shows leafy trees, a city's buildings and plain roads, and
   the far grass is seen from a player's eye height
   (section 4).
-- **An edit**: whenever ground, paint, a road or a thing with a far form has changed since. Gather a session's changes into
-  one edit.
-- **Every update of the play machine** (`tooling/update_play_machine.sh`, its step 6) runs `lod.sh catch-up`: a place built or
-  changed since the last edit gets its far view and its buildings on the world map with the update that carries it. Every
-  built place is on the map (owner, chat, 2026-12-28), and nobody orders an edit for it by hand.
+- **An edit, by the update of the play machine** (`tooling/update_play_machine.sh`, its step 6: `lod.sh catch-up`): the
+  ground, paint, roads and things with a far form that were built or changed since the last edit get their far view and
+  their buildings on the world map with the update that carries them. Every built place is on the map (owner, chat,
+  2026-12-28), and nobody orders an edit for it.
+- **An edit by hand** (section 10): only for a change of how things are drawn from afar, the plan or a look.
 - **The small world**: for all work on the LOD plan, scripts, settings and tools (section 4).
 
 ## The order of work
@@ -101,60 +101,68 @@ An edit grows the grass of its own level-4 tiles alone, in one square of cells a
 The world map is drawn from this LOD alone, as Tamriel's is (Skyrim.esm and its LOD archives): the
 ground at LOD32, the objects at LOD16 (the game's `[MapMenu] uLockedObjectMapLOD`), roads as part of the ground's
 texture (Tamriel's road meshes carry no LOD; its roads are painted ground baked into the far ground's texture). So the
-build that gives the map its trees, buildings and roads must hold:
+build that gives the map its trees, buildings and roads must hold each of these. The check of them is in section 7.
 
-- the roads: the map draws the LOD32 ground textures, 256 px for 32 cells a side (512 units a texel). Our roads are
-  ground paint 4 to 7 m wide (280 to 480 units, under one texel), which xLODGen's bake averages into the ground around
-  them. The `roads` step (section 6) puts our own pass over those textures after `terrain`: the share of each texel a road
-  covers, from `landcover/road.npy`, is drawn one to three texels wide so that it stands out from the ground beside it:
-  over dark ground in the colour of dry trodden earth at `pale` times that ground's luminance, over light ground at
-  `ratio` of it (`lod-settings.json` `roads`). Skyrim's roads are dark lines on pale tundra; Black Marsh's map ground is
-  itself nearly as dark as such a line, and a dark road there cannot be seen. The texture is written uncompressed with its
-  eight mips; the step's own check refuses one that is not square with its full mips. A change of its numbers is judged on
-  the game's own map: put the made textures in the game's Data and start the game anew (it reads a map texture once a
-  session), then look at both zooms, at noon and in the morning;
-- trees: standard tree LOD is hidden on the map (dyndolod.info Help/Ultra-Tree-LOD: "By default the map shows object LOD
-  from LOD level 16, so billboard trees at that level can appear"). So the `dyndolod` settings tick Ultra
-  (`dyndolod.tick`, which `lod.ps1` ticks beside the unticks) and the plan writes a tree rule for each planned tree's
-  model: `Billboard1` at LOD4, LOD8 and LOD16 when it is leafy, `None` at LOD16 when it is bare (a model path or editor
-  id with leafless, leefless, dead, dry, twig, trunk, stump or snag: `lodplan.BARE_TREE`), the bare rules written above
-  the leafy ones and both above the object rules. The mangroves are leafy trees;
-- the trees' crowns: a billboard is two upright cards crossed, and the map's camera, high and tilted, sees every one as a
-  cross; all six of DynDOLOD's billboard kinds are upright cards. So at level 16 each leafy tree wears a crown
-  (`maptrees.py`): a low uneven roof wearing the tree as drawn from straight above, over cards that end under it and wear
-  the tree from the side, 4 to 10 triangles, all made by code from the tree's own model and leaves, on one shared texture
-  whose smaller copies keep each crown's cover. A crown bare in its middle from above is filled with the tree's own
-  leaves; a star of fronds is a palm and is right. `lod.sh edit --crowns` makes the crowns of every kind the kept export
-  draws as a billboard, writes them into that export's level-16 column and makes the level-16 tiles that hold one:
-  levels 4 and 8 keep the billboard, which is seen from the ground. The crowns are stored with the far landscape's record
-  (`made/crowns/`); a new kind gets its own with the edit that brings it. Judge a change to them in the preview from the
-  map's angles, a lone tree and a wood at both zooms, by a reader told nothing: a cross, a star of cards or a ring is a
-  fault. The trees come on top of the block budget below, which holds buildings and rocks;
-- buildings: a kit city's merged squares first (section 1), at all three levels; then a place's large statics (the `PLACE_MAGNITUDE` rule: a house, a tower, a temple, a hull) are drawn at LOD4,
-  LOD8 and LOD16 by their full-model rule; a place's building under that floor (a hut, a small house, a wall run, a
-  gate, a watchtower: a building word in its model path, from 450 units across and 100 high; never a boat, dock,
-  tent, post, rock or plant: `lodplan.is_building`) and a large one the LOD4 budget refused are drawn at LOD16 alone,
-  by the full model when the block has room, else by a derived LOD model (`lodmodels.py`, shrunk to the room left),
-  owed until it is made. Every block is held to Tamriel's own LOD16 p90, measured from its 48 LOD16 `.bto` (p50 4,301,
-  p90 14,748, max 24,508 triangles; Whiterun's block carries 20,323, Riften's 10,827 to 15,818: `lodplan.BUDGET[16]`).
-  Largest first, so a block past the budget drops its smallest buildings first. A place's landmarks keep their own
-  LOD16 rule. A place with nothing at LOD16 is bare on the map;
-- a place's building with far models of its own (a kit's `<model>_lod_0.nif`), which DynDOLOD draws at LOD4 alone, has that
-  model at LOD16 too where its block has room (`lodplan.own_on_map`);
-- a place's large building whose full model does not fit its LOD16 block is drawn by a light far model of its own, near and on
-  the map, so that no large building is left off for another's detail (`lodplan.far_levels`); what only a quest shows takes no
-  room there, and only small pieces (a shed wall, a hut's entrance) are left off a full block;
-- a place's Hist, whose model trees of the forest have too, is drawn as such a tree is: its billboard at LOD4 and LOD8, its
-  crown on the map (`lodplan.stand_ins`). One a quest changes (living, sick, dead on one spot) is drawn once, since a tree
-  stands there whatever the quest has done; a thing that is there only after a quest has no far form;
-- the check: `mapcheck.py`, part of `lod.sh check` (alone: `lod.sh mapcheck`), reads the laid LOD16 object tiles and LOD32
-  textures and fails when a leafy tree wears crossed cards, when a block's leafy trees, a place's planned buildings or a road that stands out from its ground are not in them where
-  they stand in the world; and it fails by name for a built place with no building on the map, and for a building or a Hist of
-  a built place that the plan leaves off it (`places_fault`; tents, boats, docks, walkways, rocks and what lies wholly under
-  water are left off). The coverage reads LODGen's own export of this run for what was drawn at each level; with Ultra
-  on, DynDOLOD writes no `BillboardsUsed` list, so one found on the machine is an older run's and proves nothing;
-- the look: a still of the map in the game over a city, a wood and a road, closest and widest zoom, beside a still of
-  Skyrim's own map (section 8).
+#### Roads
+
+The map draws the LOD32 ground textures, 256 px for 32 cells a side (512 units a texel). Our roads are
+ground paint 4 to 7 m wide (280 to 480 units, under one texel), which xLODGen's bake averages into the ground around
+them. The `roads` step (section 6) puts our own pass over those textures after `terrain`: the share of each texel a road
+covers, from `landcover/road.npy`, is drawn one to three texels wide so that it stands out from the ground beside it:
+over dark ground in the colour of dry trodden earth at `pale` times that ground's luminance, over light ground at
+`ratio` of it (`lod-settings.json` `roads`). Skyrim's roads are dark lines on pale tundra; Black Marsh's map ground is
+itself nearly as dark as such a line, and a dark road there cannot be seen. The texture is written uncompressed with its
+eight mips; the step's own check refuses one that is not square with its full mips. A change of its numbers is judged on
+the game's own map: put the made textures in the game's Data and start the game anew (it reads a map texture once a
+session), then look at both zooms, at noon and in the morning.
+
+#### Trees and their crowns
+
+Standard tree LOD is hidden on the map (dyndolod.info Help/Ultra-Tree-LOD: "By default the map shows object LOD
+from LOD level 16, so billboard trees at that level can appear"). So the `dyndolod` settings tick Ultra
+(`dyndolod.tick`, which `lod.ps1` ticks beside the unticks) and the plan writes a tree rule for each planned tree's
+model: `Billboard1` at LOD4, LOD8 and LOD16 when it is leafy, `None` at LOD16 when it is bare (a model path or editor
+id with leafless, leefless, dead, dry, twig, trunk, stump or snag: `lodplan.BARE_TREE`), the bare rules written above
+the leafy ones and both above the object rules. The mangroves are leafy trees.
+
+A billboard is two upright cards crossed, and the map's camera, high and tilted, sees every one as a
+cross; all six of DynDOLOD's billboard kinds are upright cards. So at level 16 each leafy tree wears a crown
+(`maptrees.py`): a low uneven roof wearing the tree as drawn from straight above, over cards that end under it and wear
+the tree from the side, 4 to 10 triangles, all made by code from the tree's own model and leaves, on one shared texture
+whose smaller copies keep each crown's cover. A crown bare in its middle from above is filled with the tree's own
+leaves; a star of fronds is a palm and is right. `lod.sh edit --crowns` makes the crowns of every kind the kept export
+draws as a billboard, writes them into that export's level-16 column and makes the level-16 tiles that hold one:
+levels 4 and 8 keep the billboard, which is seen from the ground. The crowns are stored with the far landscape's record
+(`made/crowns/`); a new kind gets its own with the edit that brings it. Judge a change to them in the preview from the
+map's angles, a lone tree and a wood at both zooms, by a reader told nothing: a cross, a star of cards or a ring is a
+fault. The trees come on top of the block budget below, which holds buildings and rocks.
+
+#### Buildings
+
+What a place has on the map, in the order it is given room in its block:
+
+1. a kit city's merged squares (above), at all three levels;
+2. its large statics (the `PLACE_MAGNITUDE` rule: a house, a tower, a temple, a hull), at LOD4, LOD8 and LOD16 by their full
+   model. One whose full model does not fit its block is drawn by a light far model of its own (`lodmodels.py`), so that no
+   large building is left off for another's detail (`lodplan.far_levels`);
+3. a building under that floor (a hut, a small house, a wall run, a gate, a watchtower: a building word in its model path,
+   from 450 units across and 100 high; never a boat, dock, tent, post, rock or plant: `lodplan.is_building`), at LOD16
+   alone, by the full model when the block has room, else by a derived one, owed until it is made. The largest come first, so a
+   full block leaves off its smallest.
+
+A building with far models of its own (a kit's `<model>_lod_0.nif`), which DynDOLOD draws at LOD4 alone, has that model at
+LOD16 too (`lodplan.own_on_map`). A landmark has its own LOD16 rule. What only a quest shows takes no room.
+Every block is held to Tamriel's own LOD16 p90, measured from its 48 LOD16 `.bto` (p50 4,301,
+p90 14,748, max 24,508 triangles; Whiterun's block carries 20,323, Riften's 10,827 to 15,818: `lodplan.BUDGET[16]`).
+
+A place's Hist, whose model trees of the forest have too, is drawn as such a tree is: its billboard at LOD4 and LOD8, its
+crown on the map (`lodplan.stand_ins`). One a quest changes (living, sick, dead on one spot) is drawn once, since a tree
+stands there whatever the quest has done; a thing that is there only after a quest has no far form.
+
+#### The look
+
+A still of the map in the game over a city, a wood and a road, closest and widest zoom, beside a still of
+Skyrim's own map (section 8).
 
 ### Far trees: their leaves and their height
 
@@ -250,11 +258,7 @@ never writes the profile, the game's Data or the real far landscape. It is throw
      more or fewer), so a tile is right when every corner of one stands in the other and the grass is as many
      (`farland.alike`). An edit that changed another file stops at 2 or 3.
 
-  Only this run can settle five things, each measured or documented off the machine so far (the LOD design, "What each tool
-  makes alone"): xLODGen making an area's missing textures alone; LODGen's tile limits on DynDOLOD's own export under
-  Windows; the new thing's lines and lists taken from a second DynDOLOD run; a billboard taken from a second TexGen run;
-  the square of cells FasterNGIO grows. Where it fails, the comparison lists the files: mend `farland.py` or `lod.ps1`, and
-  run it again.
+  Where it fails, the comparison lists the files: mend `farland.py` or `lod.ps1`, and run it again.
 - Run the selftest and the trial whenever `lod.sh`, `lod.ps1`, `pscheck.ps1`, `lodkeys.py`, `farland.py`, the plan's code
   (`mapdata.py`, `lodplan.py`, `lodmodels.py`, `maptrees.py`, `niflod.cpp`, `lod_models.json`, `NewWorldMap.cs`), `lod-settings.json` or a
   tool changed: the selftest before a make, the trial before an edit; each refuses code it has no proof of. `lod.sh keys` prints the code as it is beside what is proven. This proves code; it never makes a file of the
@@ -380,6 +384,13 @@ long step starts on a red preflight.
   own model and of its size, and every base's own LOD model of its full model's size
   (`lodplan.far_form`); then the far trees' height against their full models (`farheight.py`: section 1, "Far trees").
   Exit 1 on any miss.
+- The world map: `mapcheck.py`, part of `lod.sh check` (alone: `lod.sh mapcheck`), reads the laid LOD16 object tiles and LOD32
+  textures and fails when a leafy tree wears crossed cards, when a block's leafy trees, a place's planned buildings or a road that stands out
+  from its ground are not in them where they stand in the world; and it fails by name for a built place with no building on the map, and for a building or a Hist of
+  a built place that the plan leaves off it (`places_fault`; tents, boats, docks, walkways, rocks and what lies wholly under
+  water are left off).
+- What was drawn at each level: the coverage reads LODGen's own export of this run for what was drawn at each level; with Ultra
+  on, DynDOLOD writes no `BillboardsUsed` list, so one found on the machine is an older run's and proves nothing.
 - `out/newworld/lod/logs/`: each step's log and the tools' message panes; `metrics/`: seconds and peak memory.
 - A miss is mended at its cause: the plan (`lodplan.py`), a model, a rule, a setting. Before the landscape is recorded, the
   step that made it is run again (`LOD_FORCE`); after, it is an edit (section 10).

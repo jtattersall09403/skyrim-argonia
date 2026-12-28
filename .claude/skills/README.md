@@ -90,7 +90,7 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `world-spaces`: The three worldspaces, their borders and pan boxes.
 - `world-base`: A new base or a moved origin, only on the owner's word.
 - `mod-stack`: The installed mods: a row, its credit, laying them, a magic mod, a shader mod.
-- `world-lod`: Build the new world's LOD (far terrain, trees, objects, the map) on the play machine from the world file, running only the steps a change made stale, the small test world.
+- `world-lod`: Make the far landscape and the world map once, and from then on edit them, only the files over what changed; the update's catch-up puts every built place on them; the small test world and the edit's trial.
 
 ## The owner's pages
 

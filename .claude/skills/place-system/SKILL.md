@@ -294,29 +294,7 @@ with builds and checks run beside his editing:
    swapped in the pass and, for each, the rulings rows it was held to (`rulings <place> <its words>`), with how it
    meets each.
 
-## Planner sessions: how the lead runs place work
-
-- **Start a stretch of place work with the scout** ([rulings-ledger](../rulings-ledger/SKILL.md), The list): the list is fresh before the first brief goes out.
-- **Every brief sets the bar and leaves the agent to reach it** (`tooling/lead-guidance.md`, The bar), measured as the hand-over bar
-  above says.
-- **Brief a `place-drafter`** with: the place id and its record; the source chosen, or the ask to choose it by `place-source`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
-  survey, the captures); the owner's own words and its sections of the rulings list (`rulings-ledger`, The brief); and the rule,
-  the check and the paths for each call it will meet (`tooling/lead-guidance.md`, In the brief). Never offer running short of room as a reason to stop.
-- **A picture the work made anyway goes to the owner's gallery** (`python3 tooling/gallery.py add <place> <still> --title "<what it
-  is>" --note "<what it shows>"`), a clean still of the real pieces, with no boxes or labels. No picture is made for it, and no brief asks for one.
-- **Continue the drafter while it is warm, succeed it when cold.** Before more work on its place goes to it (the
-  owner's notes, a walk's faults), `python3 tooling/agent_idle.py <id>`: exit 0, SendMessage to it; exit 3 (idle past
-  the hour its stored context lasts), never wake it: start a new `place-drafter` briefed as above plus
-  `agent_idle.py handover <id> --out <file>`. A drafter is never succeeded for its context size: it compacts itself at 400k and stays the same agent. Never two agents on one place at once.
-- **Split only tool work** into separate lanes (`deliver`): a tool fault the drafter names becomes a tool lane while
-  the drafter carries on.
-- **A brief never asks for a full gate**: a lane runs the scoped gate its change reaches.
-- **Hand the place to the owner's studio first**: as soon as its files are committed it is his to open and edit;
-  builds and checks run beside his editing, never before it.
-- **Read the final captures yourself** before telling the owner anything; a passing check is not a look.
-- **Record your own calls** as "decided by the lead, for the owner to confirm" in `docs/owner-rulings.md`; never
-  wait for him.
-- **While the owner is away** the lead decides what would otherwise be put to him, as `tooling/lead-guidance.md` says (While the owner is away).
+How the lead briefs, continues and succeeds a place's agent is in `tooling/lead-guidance.md` (Place work).
 
 ## How the skills learn
 
