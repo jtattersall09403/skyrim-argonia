@@ -1669,3 +1669,4 @@
 {"item": "ask:i131-80:landed", "state": "done", "evidence": "7085acd30: The Owing in ten approved places: each people note says it, and the design page says who to cast (#131 item 80)", "at": "2026-12-28T16:54:34Z"}
 {"item": "ask:i167-1:landed", "state": "done", "evidence": "88b8338865; map check 0 faults on the play machine, looked at in the game 28 Dec (farmap/notes-167.txt)", "at": "2026-12-28T17:00:46Z"}
 {"item": "ask:i167-1:deployed", "state": "done", "evidence": "88b8338865; map check 0 faults on the play machine, looked at in the game 28 Dec (farmap/notes-167.txt)", "at": "2026-12-28T17:00:53Z"}
+{"item": "ask:i167-1:seen", "state": "done", "evidence": "88b8338865; map check 0 faults on the play machine, looked at in the game 28 Dec (farmap/notes-167.txt)", "at": "2026-12-28T17:01:00Z"}
