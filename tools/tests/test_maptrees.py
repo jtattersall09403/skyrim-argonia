@@ -34,7 +34,16 @@ def test_the_shared_textures_smaller_copies_keep_each_crowns_cover():
     top[:, :, 3] = np.where(rng.random((M.SIZE, M.SIZE)) < 0.4, 255, 0)
     levels = M.sheet([(top, top)])
     for im in levels[:5]:
-        s = M.SIZE * len(im) // M.SHEET
+        s = M.SIZE * im.shape[1] // M.SHEET
         assert abs((im[:s, :s, 3] >= M.TEST).mean() - 0.4) < 0.2
     raw = M.dds(levels[-2:])
     assert raw[:4] == b"DDS " and raw[28] == 2
+
+
+def test_every_kind_the_plan_can_draw_has_its_own_place_in_the_shared_texture():
+    seen = np.zeros((M.HIGH, M.SHEET), bool)
+    for n in range(256):
+        for side in (False, True):
+            x, y, w, h = M.slot(n, side)
+            assert x + w <= M.SHEET and 0 <= y and y + h <= M.HIGH and not seen[y:y + h, x:x + w].any()
+            seen[y:y + h, x:x + w] = True

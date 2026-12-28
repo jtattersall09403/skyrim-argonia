@@ -282,8 +282,8 @@ def _shrink(im: np.ndarray, s: int) -> np.ndarray:
 
 # ---- the made crowns: a folder with one model a kind and the one texture they share ---------------------------------
 
-SHEET = 2048                       # the shared texture: 16 columns of SIZE; a kind's top is a whole slot, its side half one
-COLS = SHEET // SIZE
+SHEET, HIGH = 2048, 4096           # the shared texture, 16 slots of SIZE by 32: a kind's top is a whole slot, its side half one;
+COLS, ROWS = SHEET // SIZE, HIGH // SIZE     # room for 320 kinds, over the 256 the plan draws at most
 FOLDER = "meshes\\argonia\\maptrees"
 CROWN = re.compile(r"(?i)^meshes\\argonia\\maptrees\\")
 TINT = 0.55                        # what DynDOLOD multiplies a billboard's colour by (FlatLODVertexColor), so near kinds match
@@ -296,7 +296,7 @@ def model_of(edid: str) -> str:
 def slot(n: int, side: bool) -> tuple[int, int, int, int]:
     """(x, y, w, h) of a kind's drawing: tops from the first row down, sides (half as wide) from the last row up."""
     if side:
-        return (n % (2 * COLS)) * SIZE // 2, SHEET - SIZE * (1 + n // (2 * COLS)), SIZE // 2, SIZE
+        return (n % (2 * COLS)) * SIZE // 2, HIGH - SIZE * (1 + n // (2 * COLS)), SIZE // 2, SIZE
     return (n % COLS) * SIZE, n // COLS * SIZE, SIZE, SIZE
 
 
@@ -307,7 +307,7 @@ def sheet(draws: list[tuple[np.ndarray, np.ndarray]]) -> list[np.ndarray]:
     side = SHEET
     while side >= SHEET * 4 // SIZE:
         f = SHEET // side
-        im = np.zeros((side, side, 4), np.uint8)
+        im = np.zeros((HIGH // f, side, 4), np.uint8)
         for n, pair in enumerate(draws):
             for k, d in enumerate(pair):
                 x, y, w, h = (v // f for v in slot(n, bool(k)))
@@ -354,7 +354,7 @@ def nif(k: dict, n: int) -> bytes:
     for c in (0, 1):
         x, y, w, h = slot(n, bool(c))
         m = k["card"] == c
-        UV[m] = (np.array([x, y]) + 0.5 + k["UV"][m] * (w - 1, h - 1)) / SHEET
+        UV[m] = (np.array([x, y]) + 0.5 + k["UV"][m] * (w - 1, h - 1)) / (SHEET, HIGH)
     C = np.full((len(UV), 4), TINT)
     C[:, 3] = 1.0
     s = {"P": k["P"], "UV": UV, "N": k["N"], "C": C, "I": k["I"], "tex": [TEXTURE, "textures\\default_n.dds"], "two_sided": True, "alpha_test": True}
@@ -402,7 +402,7 @@ def build(folder, rows: list[list[str]], read=None, tex=None) -> dict:
             bad.append(f"{e} ({model}): its model cannot be drawn")
             continue
         n = len(top)
-        if n // COLS + (n // (2 * COLS)) + 2 > COLS:
+        if n // COLS + (n // (2 * COLS)) + 2 > ROWS:
             raise SystemExit("maptrees: the shared texture is full")
         top.append(k["top"].clip(0, 255).astype(np.uint8))
         side.append(k["side"].clip(0, 255).astype(np.uint8))
