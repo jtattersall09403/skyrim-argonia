@@ -606,7 +606,6 @@
   },
   "result.switch_off:creature@inside": {
    "used_by": [
-    "MN15",
     "MN17"
    ]
   },
