@@ -343,6 +343,21 @@ def test_the_maps_trees_change_their_crossed_cards_for_crowns_at_level_16_alone(
     assert "maptrees\\tree.nif" in (crossed.out / "in" / f"LODGen_SSE_Export_{W}.txt").read_text()
 
 
+def test_crowns_drawn_before_their_feet_were_trimmed_change_the_crowns_texture_alone(crossed):
+    F.take(crossed.home, crossed.out, crossed.laid(crossed.order(world(), cells={}, crowns=True)), [crossed.esm])
+    f = crossed.home.crowns / "crowns.json"
+    doc = json.loads(f.read_text())
+    for k in doc["kinds"].values():
+        k.pop("trunk")
+    f.write_text(json.dumps(doc))
+    e = crossed.order(world(), cells={}, crowns=True)
+    assert e["files"] == ["textures\\argonia\\maptrees\\maptrees.dds"] and not e["objects"] and not e["object_runs"] and not e["textures"]
+    (crossed.out / "edit.json").write_text(json.dumps({**e, "id": "edit-of-the-next-second"}))     # an edit is known by its second
+    F.take(crossed.home, crossed.out, {**crossed.home.record()["files"], e["files"][0]: "trimmed"}, [crossed.esm])
+    with pytest.raises(SystemExit, match="no tree wears crossed cards"):
+        crossed.order(world(), cells={}, crowns=True)
+
+
 def test_a_kind_keeps_its_crown_and_a_new_one_takes_the_next_place(crossed, tmp_path):
     from tools.newworld.world import maptrees
     row = lambda e: ["k", "0", "0", "0", "0", "0", "0", "0", "1.0", e, "0", "", f"{e}.nif", BILL, BILL, BILL]

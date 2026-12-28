@@ -769,13 +769,15 @@ def stale_scratch(now: float, days: float = JOB_DAYS, tmp: Path = None, projects
 
 def unused_joined(roots: list[Path], now: float, seals: Path | None = None, home: Path | None = None, days: float = 2) -> list[tuple[Path, str]]:
     """Joined models of fixed dressing (tools/places/joined.py) that no checkout's built place and no set of game files
-    names, over `days` old. A model is named by its content, so a changed square leaves its old one behind."""
+    names, over `days` old. A model is named by its content, so a changed square leaves its old one behind. One the record
+    of what is built lists (newworld/built/models) stays: what has been built stays built, and the check asks for it."""
     home = home or HOME / ".argonia/derived/argonia-joined/meshes/Argonia/Joined"
     old = [f for f in home.rglob("*.nif") if now - f.stat().st_mtime > days * 86400] if home.is_dir() else []
     if not old:
         return []
     named = set()
     for f in [*(p for r in _ticking(roots) for p in (r / "out/places/shards").glob("*/plan.json")), *(p for r in roots for p in (r / "out/places/plugin").glob("*.esp")),
+              *(r / "newworld/built/models/argonia-joined.json" for r in roots if (r / "newworld/built/models/argonia-joined.json").is_file()),
               *(seals or HOME / ".argonia/state/seals").glob("*/places/plugin/*.esp")]:
         tick()
         named |= {m.decode().lower() for m in re.findall(rb"([0-9a-f]{12,16})\\?\.nif", f.read_bytes())}

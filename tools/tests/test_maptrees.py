@@ -47,3 +47,26 @@ def test_every_kind_the_plan_can_draw_has_its_own_place_in_the_shared_texture():
             x, y, w, h = M.slot(n, side)
             assert x + w <= M.SHEET and 0 <= y and y + h <= M.HIGH and not seen[y:y + h, x:x + w].any()
             seen[y:y + h, x:x + w] = True
+
+
+def kapok(n=128):
+    """A tree from the side: leaves to row 60, a trunk 10 wide, roots that spread over the last rows."""
+    im = np.zeros((n, n, 4), np.uint8)
+    im[4:60, 14:114] = (30, 60, 20, 255)
+    im[60:128, 59:69] = (200, 200, 180, 255)
+    for i in range(28):
+        im[100 + i, 59 - i:69 + i] = (200, 200, 180, 255)
+    return im
+
+
+def test_the_side_of_a_tree_with_wide_roots_stands_on_its_trunk():
+    out = M.trunk(kapok())
+    on = out[:, :, 3] > 0
+    assert (out[:60] == kapok()[:60]).all() and on[127].any()
+    assert on[60:].sum(1).max() <= 12                         # no star of roots where the two sides cross on the map
+
+
+def test_a_side_without_a_trunk_is_left_as_drawn():
+    bush = kapok()
+    bush[60:128, 14:114] = (30, 60, 20, 255)
+    assert (M.trunk(bush) == bush).all()

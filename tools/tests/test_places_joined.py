@@ -83,6 +83,9 @@ def test_a_joined_model_nothing_names_is_tidied(tmp_path):
         os.utime(f, (0, 0) if f != new else None)
     (root / "out/places/shards/p/plan.json").write_text(json.dumps({"m": [f"Argonia/Joined/{a.name}", f"Argonia/Joined/solids/{b.name}"]}))
     assert [f for f, _ in tidy.unused_joined([root], new.stat().st_mtime + 60, tmp_path, home)] == [c]
+    (root / "newworld/built/models").mkdir(parents=True)          # what the built record lists stays, whoever names it
+    (root / "newworld/built/models/argonia-joined.json").write_text(json.dumps({"models": {f"meshes/Argonia/Joined/{c.name}": "d"}}))
+    assert tidy.unused_joined([root], new.stat().st_mtime + 60, tmp_path, home) == []
 
 
 def test_weeds_set_to_stand_still_are_joined_and_the_same_plant_that_sways_is_not(tmp_path, monkeypatch):

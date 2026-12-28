@@ -671,7 +671,8 @@ def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str,
     """One edit: its files, and the tools' inputs for them, in `out`. cells None: every cell that is not as made.
     models: a mesh edited in place: the tiles that draw it. redo: a base (editor id or form key) whose billboard or rule
     is wanted anew: its things' lines and billboard by a run of the tools. crowns: every tree that still wears crossed cards
-    at level 16 gets its crown there (maptrees.py): the level-16 tiles that hold one, and no other file. as_planned: a base
+    at level 16 gets its crown there (maptrees.py): the level-16 tiles that hold one, and no other file; crowns drawn before
+    their feet were trimmed have their drawings trimmed, the crowns' texture alone. as_planned: a base
     (editor id) the tools drew with another far model than its row of the plan says: its lines are given the plan's, and the
     tiles that hold it are made again."""
     if not why.strip():
@@ -734,7 +735,7 @@ def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str,
             if maptrees.crossed(r) and r[9].lower() in none:
                 r[15] = ""
         bare = {w: [r for rs in ln.rows.values() for r in rs if maptrees.crossed(r)] for w, ln in lines.items()}
-        if not any(bare.values()):
+        if not any(bare.values()) and not maptrees.untrimmed(extra):
             raise SystemExit("farland order: no tree wears crossed cards at level 16")
         made_crowns = maptrees.build(extra, [r for v in bare.values() for r in v])
         at = sorted({(w, 16, *tile(corners[w], 16, _cell_of(float(r[2])), _cell_of(float(r[3])))) for w, v in bare.items() for r in v})
@@ -789,8 +790,9 @@ def merge(home: Home, out: Path, export: Path, plugins: list[Path], plan: Path |
         fresh = [r for p in sorted((out / "in").glob("LODGen_SSE_Export_*.txt")) if export_file(export, p.stem[len("LODGen_SSE_Export_"):]).exists()
                  for k, rs in Lines(export, p.stem[len("LODGen_SSE_Export_"):], now).rows.items() if k in want for r in rs]
         had = len(json.loads((extra / "crowns.json").read_text())["kinds"])
+        trims = maptrees.untrimmed(extra)
         crowns = maptrees.build(extra, fresh)
-        if len(crowns["kinds"]) > had:
+        if len(crowns["kinds"]) > had or trims:
             e["files"] = sorted({*e["files"], norm(maptrees.TEXTURE)})
             (out / "in" / "files.txt").write_text("".join(f"{r}\r\n" for r in e["files"]))
     for p in sorted((out / "in").glob("LODGen_SSE_Export_*.txt")):

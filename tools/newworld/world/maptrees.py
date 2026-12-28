@@ -289,6 +289,37 @@ CROWN = re.compile(r"(?i)^meshes\\argonia\\maptrees\\")
 TINT = 0.55                        # what DynDOLOD multiplies a billboard's colour by (FlatLODVertexColor), so near kinds match
 
 
+def trunk(side: np.ndarray) -> np.ndarray:
+    """The side drawing with its foot no wider than its trunk. The two sides stand crossed under the crown, so a foot of wide
+    roots is a pale star on the map (owner, chat, 2026-12-27: "I don't like the cross shaped trees"). Only a drawing with a
+    trunk is trimmed: one narrow between its leaves and a foot half as wide again."""
+    on = side[:, :, 3] > TEST
+    rows = np.flatnonzero(on.any(1))
+    if not len(rows):
+        return side
+    wide = np.array([np.ptp(np.flatnonzero(on[y])) + 1 for y in rows])
+    low = np.flatnonzero(rows >= rows[0] + 0.4 * np.ptp(rows))
+    n = low[int(np.argmin(wide[low]))]
+    if wide[n] > 0.35 * wide.max() or wide[n:].max() < 1.5 * wide[n]:
+        return side
+    out, half = side.copy(), wide[n] / 2 + 0.5
+    x = float(np.flatnonzero(on[rows[n]]).mean())
+    for y in range(rows[n], side.shape[0]):
+        at = np.flatnonzero(on[y]) if on[y].any() else np.array([x])
+        near = at[np.abs(at - x) <= 2 * half]
+        x = float(np.clip(near.mean() if len(near) else x, x - 1, x + 1))
+        out[y, np.abs(np.arange(side.shape[1]) - x) > half, 3] = 0
+    return out
+
+
+def untrimmed(folder) -> bool:
+    """Whether crowns stored in `folder` were drawn before their feet were trimmed (`trunk`)."""
+    import json
+    from pathlib import Path
+    f = Path(folder) / "crowns.json"
+    return f.exists() and any("trunk" not in k for k in json.loads(f.read_text())["kinds"].values())
+
+
 def model_of(edid: str) -> str:
     return f"{FOLDER}\\{edid.lower()}.nif"
 
@@ -386,13 +417,16 @@ def build(folder, rows: list[list[str]], read=None, tex=None) -> dict:
             kinds[r[9].lower()][0] = r[12]
             kinds[r[9].lower()][1].append(float(r[8]))
     new = sorted(k for k in kinds if k not in doc["kinds"])
-    if not new:
+    feet = [k for k in doc["kinds"].values() if "trunk" not in k]
+    if not new and not feet:
         return doc
-    if read is None:
+    if read is None and new:
         from tools.newworld.world import lodplan
         read, tex = lodplan.resolver(), lodplan.tex_resolver()
     old = np.load(folder / "drawings.npz") if (folder / "drawings.npz").exists() else {"top": np.zeros((0, SIZE, SIZE, 4), np.uint8), "side": np.zeros((0, SIZE, SIZE, 4), np.uint8)}
     top, side, bad = list(old["top"]), list(old["side"]), []
+    for k in feet:                 # only the drawing is trimmed: the kind's model, and so every tile, stays as it was made
+        side[k["slot"]], k["trunk"] = trunk(side[k["slot"]]), True
     for e in new:
         model, at = kinds[e]
         raw = read(re.sub(r"(?i)^meshes\\", "", model))
@@ -405,12 +439,12 @@ def build(folder, rows: list[list[str]], read=None, tex=None) -> dict:
         if n // COLS + (n // (2 * COLS)) + 2 > ROWS:
             raise SystemExit("maptrees: the shared texture is full")
         top.append(k["top"].clip(0, 255).astype(np.uint8))
-        side.append(k["side"].clip(0, 255).astype(np.uint8))
+        side.append(trunk(k["side"].clip(0, 255).astype(np.uint8)))
         f = folder / Path(*model_of(e).split("\\"))
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(nif(k, n))
         doc["kinds"][e] = {"slot": n, "model": model, "form": k["form"], "triangles": len(k["I"]), "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
-                           "points": np.round(k["P"], 2).tolist(), "roof": int((k["card"] == 0).sum())}
+                           "points": np.round(k["P"], 2).tolist(), "roof": int((k["card"] == 0).sum()), "trunk": True}
     if bad:
         raise SystemExit("\n".join(f"FAULT {b}" for b in bad))
     np.savez_compressed(folder / "drawings.npz", top=np.array(top), side=np.array(side))

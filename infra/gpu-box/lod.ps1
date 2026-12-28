@@ -674,6 +674,7 @@ function Preflight {
   if ($f.Count) { throw "preflight: $($f.Count) faults" }
 }
 
+$EdgeWas = @(Get-Process msedge -EA SilentlyContinue).Count   # TexGen and DynDOLOD open their summaries in the browser, over the game
 switch ($Step) {
   'keys' { foreach ($s in 'terrain-tool', 'terrain', 'texgen-tool', 'texgen', 'dyndolod', 'terrain-running', 'objects', 'lay') { if (Test-Path "$OutRoot\$s.key") { Say "$s=$((Get-Content "$OutRoot\$s.key" -Raw).Trim())" } } }
   'preflight' { Preflight }
@@ -1000,4 +1001,5 @@ switch ($Step) {
   }
   default { throw "lod.ps1: step $Step has no code (a step named in the parameter's list and missing from this switch)" }
 }
+if (-not $EdgeWas -and (Get-Process msedge -EA SilentlyContinue)) { Get-Process msedge | Stop-Process -Force -EA SilentlyContinue; Say 'the browser the tool opened is closed' }
 Say "$Step OK"
