@@ -1649,3 +1649,4 @@
 {"item": "ask:i167-7", "state": "start", "by": "the lead (session of 28 December)", "evidence": "the lead (session of 28 December)", "at": "2026-12-28T12:57:31Z"}
 {"item": "ask:i166-19:landed", "state": "done", "evidence": "landed 2cc7b21409; r166/apply.md", "at": "2026-12-28T13:22:47Z"}
 {"item": "ask:i166-20:landed", "state": "done", "evidence": "landed 2cc7b21409; r166/apply.md", "at": "2026-12-28T13:22:54Z"}
+{"item": "ask:i166-24:landed", "state": "done", "evidence": "landed 04c411cf28; r166/apply.md", "at": "2026-12-28T13:23:01Z"}
