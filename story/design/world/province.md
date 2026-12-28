@@ -577,4 +577,4 @@ What a story writer will want and the database does not hold. These are for the 
 - How many live in Thorn: the place row says 155 (its source's residents), the person table names 156.
 - Built places: only Ashgate Landing, Calvian Waystation, Coldbrine Mine, Fort Thornmoth, Gideon, Gideon South Watch, Giovesse, Helstrom, Hist-Deek Fen, Jal-Veesa, Karsh-Naal Camp, Marshgate Watch, Nenria, Proving Ground, Risen Lotus, Thorn, Tsonac, Urvyn Farm, Wreck of the Pale Harvest and Ysan is drafted; every other place is a record and a source, not yet ground a quest can be checked against.
 
-The region files list 385 hooks the notes already hold.
+The region files list 386 hooks the notes already hold.
