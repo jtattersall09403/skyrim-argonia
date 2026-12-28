@@ -121,3 +121,18 @@ Their records do, and their people and talk are made to it when they are built. 
 sixty days left, fair), Tenmal Pits (three delvers whose debts were bought, abused), Surkina (ninety days grown to
 two hundred and seventy, abused), Smoking Byre (Jeen-Wei, abused), Crooked Causeway (a family tenancy, abused), Thornway
 Watch (carters who bet and lost, bent), Seafalls (the burned barge store that Hoxhi is paying for), Bala Karag and Julo as their records say.
+
+Ten more say so in their record's note on the people. Who to cast there when each is built:
+
+| Place | How it stands | Who, at what, and what is seen |
+|---|---|---|
+| Archon | bent, called hiring | two loaders on the quay. One dropped a rope and let a barge drift; the office sold his debt to a ship. The harbour clerk says "hiring". Tsleemu of Thorn was first judged here (tie `archon.tsleemu-anchor`): the boat with the hole can lie on the quay |
+| Soulrest | bent, called hiring | three rope-walkers and loaders under the harbour office, one of them a Bosmer who fell asleep on a watch. A mate walks the gang to the ship at dawn |
+| Stormhold | abused, sold on | a delver whose debt was sold twice in one season (the Chainbreakers' page, section 6, promises her), a porter on the ravine's stairs, and a Vicecanon who sets the days and defends them. The debts at Ashgate Landing were bought here |
+| Blackrose Prison | abused from inside | two newcomers who carry water and wash clothes, and one of the old families who was born owing and sees nothing wrong |
+| Blackrose | bent, taken at the crossing | one plank-mender, with the owner of the boardwalk at his elbow |
+| Vicrium | bent | two miners stained red among the paid ones, from Seafalls and Aroxhu. One stayed after his days ended, for the wage. The owing miners carry and the paid ones cut |
+| Fort Chalkmoth | bent, damage to the road | one herder in white dust, cutting blocks; he is nearly done |
+| Aroxhu | fair | one clay carrier and the potter he works for, side by side |
+| Lilmoth | fair | one roofer, and the household whose stilts he sawed through in a quarrel |
+| Truowa | fair | one floor-layer, a refugee's grandchild, with the neighbour whose stair she broke |
