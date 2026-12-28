@@ -1,0 +1,183 @@
+{
+ "about": "The two main quests redesigned together with their places (owner, chat, 2026-12-27: \"The places and the main quests touching them should be reauthored holistically together\"). A proposal: no quest record, place record or explorer page changes until he approves.",
+ "quests": [
+  {
+   "id": "mn08",
+   "code": "Main quest 8",
+   "title": "Bringing Home a Grave-Stake",
+   "places": [
+    "abandoned-village-m4-m109",
+    "toklea"
+   ],
+   "idea": "The answer to the keystone is carved on a dead woman's grave-stake. It is under a village that its own people drowned to hide a train of gold.",
+   "wrong": "Now you talk to the elder, swim to a chest, swim back and are told the answer. The drowned village has no people and no secret in it. The stake is a price that you pay, and it has nothing to do with the keystone.",
+   "truth": [
+    "Listens-to-Stone led the Chime-Keepers of Toklea at the end of the Third Era. She went to Eurydike and found out what the keystone opens. She feared that treasure hunters would dig up the knights, so she told her family that the answer would be buried with her, carved on her grave-stake.",
+    "A carver in Soulrest made the stake. It was sent home in 3E 427 with a train of gold carts, just as the tribes rose and began to destroy the mines. The carters of Zul-Etha were afraid that the Legion or the tribes would kill them for the gold. They hid it in the stable under the village, cut the bank of the channel in the night and let the water in. Then they walked to Mir-Xal and said that the bank had broken by itself.",
+    "Listens-to-Stone was buried with a plain stake. This year's high water has pulled it loose."
+   ],
+   "now": [
+    "Show the keystone to the elder in Toklea.",
+    "Swim to the chest in Zul-Etha, past crocodiles that lie on the roofs.",
+    "Take the stake back to the elder. She tells you about Eurydike.",
+    "Report to Nesh-Deeka."
+   ],
+   "steps": [
+    [
+     "Toklea",
+     "You show the keystone to Hums-the-Long-Note in the Greathouse. She knows whose secret it is. She doesn't know the answer, because it was carved on the stake that never came home. From the round quay she points out the grave, a low mound at the water's edge with stones piled on it. The stones have begun to move.",
+     ""
+    ],
+    [
+     "Zul-Etha, above water",
+     "Three roof peaks and a plank platform stand out of the water. A salvage crew from Soulrest is camped on the platform. Their captain is a Khajiit called Sabira. They came for the gold and have found eleven carts loaded with plain rock. Sabira offers you a half share if you find it.",
+     "Accept and dive from her platform. Refuse and fight them. Or stay out of their sight and go in at the far end of the street."
+    ],
+    [
+     "Zul-Etha, the drowned street",
+     "Each roof peak is a dry attic with air in it, and you come up into it through the ceiling of the house below. You swim from one attic to the next with crocodiles in the street outside. In the second attic you meet Mends-the-Net, the Natai fisherman who first saw the stake. He is hiding from Sabira's crew and from the crocodiles. He has noticed that the rope joining the carts doesn't end at the last one.",
+     "Shoot the crocodiles from an attic window. Calm them with Illusion. Or swim close along the house walls without being seen."
+    ],
+    [
+     "Zul-Etha, the hidden stable",
+     "You follow the rope along the street from cart to cart, through the doors of the carters' hall and down a flooded ramp. It comes up in a stable cut into the rock, where the air is still good. The twelfth cart stands there with the gold in it. Beside it are the chest with the stake and the bones of two carters who stayed to guard them. One of them scratched the truth about the flood on the wall. An old bull crocodile lives in the pool between you and the cart.",
+     "Kill him from the ledge. Calm him. Or go round by the feeding troughs while he is at the other end."
+    ],
+    [
+     "Toklea, the grave",
+     "When you come back with the stake, the stones have been thrown off the mound. Listens-to-Stone is walking at the water's edge as a bog blight, with two more of the old dead behind her. The families of the lowest houses have shut their doors.",
+     "Fight them. Turn them with Restoration. Or slip past them and drive the stake into her grave, and all three fall where they stand."
+    ],
+    [
+     "Toklea, the reading",
+     "Hums-the-Long-Note reads the stake with her fingers. It says that the keystone opens the tomb of the knight-captain at Eurydike, and that he lies across the road that the old kings took to the Root. She decides that the secret shouldn't be kept by one person again. She teaches the whole of it to Reeh-Tus, her apprentice, while you are there.",
+     ""
+    ],
+    [
+     "Helstrom",
+     "You report to Nesh-Deeka. She already knows that the Unbound have been asking about Eurydike.",
+     ""
+    ]
+   ],
+   "choice": [
+    "Who gets the gold",
+    [
+     [
+      "Tell Sabira where it is",
+      "She pays you 400 gold and from then on sells you Bosmer bows and Khajiit blades cheaply."
+     ],
+     [
+      "Tell the families in Mir-Xal",
+      "Their grandparents hid it. They learn the truth about their village and lend you a house there."
+     ],
+     [
+      "Tell neither",
+      "You carry off a share of the gold yourself."
+     ]
+    ]
+   ],
+   "gets": "A piece of restored Kothringi war gear from Toklea's smiths, and you choose which: a blade, a harpoon or a burial mask.",
+   "stays": [
+    "It still starts with the keystone and ends with the knight-captain's tomb at Eurydike, so quests 7 and 9 join it as before.",
+    "If the elder dies, Reeh-Tus can read the stake. Now a dead elder leaves you with half an answer.",
+    "If you find the stake before you've met the elder, the quest picks up from there.",
+    "The elder's side quest afterwards stays the same."
+   ],
+   "ours": "The lore says that uprisings in 3E 427 destroyed Soulrest's mines and stopped its gold, that a loose grave-stake raises a bog blight and that many sailors on that coast are Khajiit. The carters, their flood and Listens-to-Stone are ours.",
+   "down": [
+    "Quest 8's steps, talk and journal",
+    "The records of Zul-Etha, Toklea, Mir-Xal and Natai",
+    "Every mention of crocodiles on the roofs"
+   ],
+   "made": "Quests can already do every kind of thing in this one. I'd try two of them early, because the drowned street depends on them. One is the flooded ramp that you swim through. The other is a calming spell on a crocodile in water."
+  },
+  {
+   "id": "mn09",
+   "code": "Main quest 9",
+   "title": "Eurydike's Restless Knights",
+   "places": [
+    "kothringi-ruin-m25-m80"
+   ],
+   "idea": "Under the knights' hall is the road that the priest-kings took to the Root. The knights guarded it until they died, and their captain had himself buried across it.",
+   "wrong": "Now you walk down one barracks room, search a pack, open a door and leave. You never find out who the knights were or what they guarded, and the Unbound are three people at a fire.",
+   "truth": [
+    "The priest-kings of the Argonians cut a great road under the ground toward the Root. When the last king fell, his Kothringi knights were ordered to break it so that he could not be followed. They built their hall over the way in and guarded it from then on, though Gideon knew them as part of its garrison.",
+    "The Flu reached them in 2E 560. Their captain was the first to die. He had drawn a map of what lay past the broken road and locked it away in a mine. His knights buried him across the road with the mine's mark, as he had asked. The rest of the garrison barred the barracks from the outside with the sick and the well together inside. That is why these dead don't rest."
+   ],
+   "now": [
+    "Walk through the barracks past five dead knights.",
+    "Search the Unbound's packs and find that the grey paste is a poison.",
+    "Open the tomb and take the disc.",
+    "Report to Nesh-Deeka."
+   ],
+   "steps": [
+    [
+     "Helstrom",
+     "Nesh-Deeka wants what the captain was buried with, and a bottle of the Unbound's grey paste.",
+     ""
+    ],
+    [
+     "Eurydike, the hall",
+     "A digger from Gideon, Cassia Orvane, is camped under the first of the great stone blades. The Unbound paid her to open the barracks. She found that the door had been barred on the outside. Her partner went in with them and was killed. She tells you about the hole that robbers once cut in the roof.",
+     ""
+    ],
+    [
+     "Eurydike, the barracks",
+     "The inside of the door is scored with marks from swords and hands. Sick-beds stand along the walls. A letter to the garrison, begging it to open the door, was never sent. Six of the knights still walk here. An iron gate at the far end shuts off a stair going down.",
+     "Fight the knights. Turn them with Restoration. Or go quietly. The gate's key is on the dead sergeant, its lock can be picked, and the robbers' hole comes down on the far side of it."
+    ],
+    [
+     "Eurydike, the kings' road",
+     "The stair opens on a road as wide as a river, paved in black stone and going down into the dark. Carved kings as tall as houses stand along both sides. A deep drain of clear water runs beside it. Five of the Unbound are camped in the middle with lamps and jars of sap, in front of a tomb that blocks the way. The bottles in their packs are the grey paste. It is a poison that paralyses, and one of them can't move his hand because he spilled it.",
+     "Fight them. Calm them with Illusion. Or swim past in the drain and take a bottle from the packs at the edge of the light."
+    ],
+    [
+     "Eurydike, the tomb",
+     "The keystone opens it. The captain is sitting inside in his mail with the bronze disc on a stand behind him, and he gets up when he notices you. An account is cut in the wall. It says that the knights broke the road on their king's order, and that the captain's map of the way beyond is locked up under this mark. Past the tomb the road runs on a little way and drops into black water.",
+     "Fight him. Turn him. Or take the disc before he sees you."
+    ],
+    [
+     "Eurydike, on the way out",
+     "A second party of the Unbound has come down while you were in the tomb. Their leader, Weeps-for-No-Tree, is waiting on the road with two others. She speaks first. She doesn't want the disc. She wants to look at it.",
+     "Show it to her, and she lets you go. Refuse, and fight the three of them. Or leave by the drain, which comes out among the mangroves."
+    ],
+    [
+     "Helstrom",
+     "Nesh-Deeka knows the mark. It belongs to a mine called Vicrium. She knew that a second party had gone to Eurydike. This time she has to ask you what happened underground.",
+     ""
+    ]
+   ],
+   "choice": [
+    "Whether the Unbound see the disc",
+    [
+     [
+      "Show it to her",
+      "She gives you three bottles of the paste for your own blades. Later she gives you the side quest that comes now from an Unbound whom you spare. If you admit it to Nesh-Deeka, she doesn't pay you."
+     ],
+     [
+      "Refuse",
+      "You get the 100 gold and whatever Weeps-for-No-Tree was carrying. The side quest is lost."
+     ],
+     [
+      "Either way",
+      "Cuts-the-Old-Knot mentions it when you meet her at the gate in quest 17."
+     ]
+    ]
+   ],
+   "gets": "A piece of Kothringi armour from the captain's tomb, besides the gold or the poison.",
+   "stays": [
+    "You still learn that the grey paste is a poison, and still wonder why they would seal a tree. If you ask Weeps-for-No-Tree, she says to ask your employers how they knew that she would be here.",
+    "It still ends with the disc and Vicrium, so quest 10 starts as before. The Unbound still haven't reached the mine when you get there.",
+    "Nesh-Deeka having to ask is a clue to the ending. The order sees what the Hist trees see, and there are none under the stone."
+   ],
+   "ours": "The lore says that Kothringi knights were a large part of Gideon's garrison and that the Flu killed their people from 2E 560. Our story already says that the knights guarded the kings' road. Placing the road here, the breaking of it and the barred door are ours.",
+   "down": [
+    "Quest 9's steps, talk and journal",
+    "Eurydike's record and what lies under it",
+    "One line for Cuts-the-Old-Knot in quest 17",
+    "A line for Gideon's diggers and guards about the barred door"
+   ],
+   "made": "Quests can already do every kind of thing in this one. The road has to be built. It is a wide passage in the old Argonian stone with four carved kings and a broken end."
+  }
+ ]
+}

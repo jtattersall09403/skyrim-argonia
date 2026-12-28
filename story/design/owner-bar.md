@@ -554,6 +554,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   - player choice prompts: numerals allowed when paying or handing over an exact amount ("Pay 50 gold", "Give 20 septims"); words are also fine;
   - journal entries: numerals for exact counts, gold amounts and dates summarising what the quest needs ("I need to collect 20 saltrice"), or small numbers under ten in words for the flow.
   The prose linter's B74 knows which kind a line is and fails a digit in a spoken line, apart from a date. Approved text of his (MN04's rootworm lines, his fare-short examples) takes its numbers in words, unchanged otherwise. [B74]
+- **No "the only x for y" and no "the last x before y"** (owner, #166 review page, 2026-12-27): "It's overused and almost always wrong anyway as you always seem to write it without actually checking if it's true." Say where the thing is and what is round it. The same day he said again that "stopped in a day" is banned. [B79, B80]
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass. [not a line rule]

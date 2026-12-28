@@ -851,3 +851,27 @@
   good:
     - Stop there. The elders will judge what you owe.
   detect: '\b(?:Jarls?|Thanes?|Skyrim)\b'
+- id: B79-only-or-last-of
+  rule: >-
+    No "the only X for Y", "the last X before Y", "no other X", "nowhere else" or "nothing else for miles" in a
+    description or a line (owner, 2026-12-27: "It's overused and almost always wrong anyway as you always seem to write
+    it without actually checking if it's true"). Say where the thing is and what is round it. A key that only one person
+    has, or a thing counted and found true in the data, is said as a plain fact ("The gallery-boss has the key").
+  bad:
+    - The pillars stand in a ring on the only firm ground for miles.
+    - It is the last town on the road east from Gideon.
+    - Nothing else stands above the sea for miles.
+  good:
+    - The pillars stand in a ring on a bank of firm ground, with marsh on every side.
+    - The town is on the road from Gideon to the interior.
+  detect: '(?i)\b(?:the|its|their|his|her)\s+(?:only|last|one)\s+(?:\w+[\s-]){1,4}?(?:for\s+(?:miles|leagues|days)|before|this\s+side\s+of|between|left\b|within|for\s+a\s+(?:day|week|mile|league)|on\s+(?:the|this)\s+(?:road|coast|cape|river|lake|island|isle|way)|in\s+(?:the|this)\s+(?:province|marsh|region|city|town|country|world))|\b(?:nowhere|nothing|nobody)\s+else\b|\bno\s+other\s+\w+|\bfor\s+miles\b'
+- id: B80-gone-in-a-day
+  rule: >-
+    No "stopped in a day", "gone in a night", "over in an hour": a long event squeezed into a set phrase for effect
+    (owner, 2026-12-27: "'stopped in a day' is one of our banned constructions"). Say what happened and to whom. A
+    thing the lore says was done in one day (Blackrose Prison) is told as that fact.
+  bad:
+    - The tribes burned the mines and the gold trade stopped in a day.
+  good:
+    - The tribes burned the mines, so the carters had no more gold to haul.
+  detect: '(?i)\b(?:stopped|ended|gone|over|died|emptied|finished|fell|vanished|lost)\s+in\s+(?:a|one|a\s+single)\s+(?:day|night|hour|week|morning|season)\b'

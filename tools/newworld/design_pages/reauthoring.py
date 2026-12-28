@@ -3,10 +3,11 @@ quests need of it and what an approval would change, and the owner's choice, not
 
     ~/.argonia/venv/bin/python -m tools.newworld.design_pages.reauthoring [OUT.html]     default out/newworld/reauthoring/index.html
 
-It reads newworld/proposals/issue-166/{proposals,place-check,moving}.json, the identity table (newworld/sources/styles/identities.json) and
+It reads newworld/proposals/issue-166/{proposals,quests,place-check,moving}.json (quests.json: a main quest redesigned with its places), the identity table (newworld/sources/styles/identities.json) and
 the place records as they stand. The owner's answers are in the page's own database, collection `choices`, one document a place:
 {choice: new|old|mix, note, edits: {field: text}}, with `general` (note), `fixes` (no: {place id: true}, note) and `moving` (pick: {place id: yes|no}) for the moving parts of moving.json,
-which stand apart from the choice of the place itself."""
+which stand apart from the choice of the place itself, and `quest-<id>` ({choice, note}) for each redesigned quest. A give of
+proposals.json whose first part is "+" is a new thing; any other is the part of the record's own line that finds it."""
 import json
 import sys
 from pathlib import Path
@@ -38,8 +39,8 @@ def data():
                     "region": reg.get(at["region_id"], at["region_id"]), "what": [r.get("what", ""), p["what"]],
                     "idea": [p["lore"], p["here"], p["cite"]], "do": p["do"], "old": {f: old.get(f, "") for f in FIELDS},
                     "new": {f: p[f] for f in FIELDS}, "shape": [outline(r["made"]["outline"]), outline(p["made"]["outline"])],
-                    "gives": [[next((g["detail"] for g in r["gives"] if a in g["detail"]), a), b] for a, b in p["gives"]],
-                    "stay": len(r["gives"]) - len(p["gives"]), "needs": p["needs"], "ground": p["ground"],
+                    "gives": [["" if a == "+" else next(g["detail"] for g in r["gives"] if a in g["detail"]), b] for a, b in p["gives"]],
+                    "stay": len(r["gives"]) - sum(a != "+" for a, _ in p["gives"]), "answer": p.get("answer", ""), "needs": p["needs"], "ground": p["ground"],
                     "pieces": p["made"]["pieces"], "rooms": p["made"]["interiors"], "down": p["downstream"]})
     fixes = [{"id": c["id"], "name": where[c["id"]]["name"], "group": c["group"], "plain": c.get("plain", "")}
              for c in json.loads((PROP / "place-check.json").read_text())["places"] if c["verdict"] != "fits"]
@@ -48,7 +49,8 @@ def data():
     moving = json.loads((PROP / "moving.json").read_text())
     for m in moving["places"]:
         m["name"], m["what"] = where[m["id"]]["name"], recs[m["id"]].get("what", "")
-    return {"places": out, "fixes": fixes, "koth": koth, "checked": checked, "moving": moving}
+    quests = json.loads((PROP / "quests.json").read_text())["quests"]
+    return {"places": out, "quests": quests, "fixes": fixes, "koth": koth, "checked": checked, "moving": moving}
 
 
 def main(argv):
