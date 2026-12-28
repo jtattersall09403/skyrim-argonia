@@ -87,7 +87,8 @@
     "Talk about the chime-smiths and the twelve chime-towers"
    ],
    "group": "quest",
-   "answer": "I used your wording for the look and the history. The town now makes enchanted jewellery and teaches enchanting, so its trade is different from Toklea's. I took out the claim that there was no ground to build on, because the ring is firm ground."
+   "answer": "I used your wording for the look and the history. The town now makes enchanted jewellery and teaches enchanting, so its trade is different from Toklea's. I took out the claim that there was no ground to build on, because the ring is firm ground.",
+   "applied": "2026-12-28"
   },
   {
    "id": "toklea",
@@ -167,7 +168,8 @@
     "Talk about chimes as the town's trade"
    ],
    "group": "quest",
-   "answer": "I rewrote what you see from the start. The town now buys and restores old Kothringi weapons. Its story is written together with main quest 8, which ends at a drowned grave by the lowest houses."
+   "answer": "I rewrote what you see from the start. The town now buys and restores old Kothringi weapons. Its story is written together with main quest 8, which ends at a drowned grave by the lowest houses.",
+   "applied": "2026-12-28"
   },
   {
    "id": "blackrose",
@@ -258,7 +260,8 @@
     "What its traders sell"
    ],
    "group": "quest",
-   "answer": "The right-hand side is now your old Blackrose, with the same outline. The toll is gone from every line. It's the trading city of the south, and each quarter sells goods from a different country. The Empire's part of Blackrose, its wall and gatehouses, now matches the stone and tile of Gideon and Soulrest, as you asked at Soulrest."
+   "answer": "The right-hand side is now your old Blackrose, with the same outline. The toll is gone from every line. It's the trading city of the south, and each quarter sells goods from a different country. The Empire's part of Blackrose, its wall and gatehouses, now matches the stone and tile of Gideon and Soulrest, as you asked at Soulrest.",
+   "applied": "2026-12-28"
   },
   {
    "id": "lilmoth",
@@ -337,7 +340,8 @@
     "What its traders sell"
    ],
    "group": "quest",
-   "answer": "The right-hand side is now your old Lilmoth, with the same outline. I made its trade more useful, took out the dock tolls and tidied the wording."
+   "answer": "The right-hand side is now your old Lilmoth, with the same outline. I made its trade more useful, took out the dock tolls and tidied the wording.",
+   "applied": "2026-12-28"
   },
   {
    "id": "archon",
@@ -444,7 +448,8 @@
     "What its traders sell"
    ],
    "group": "quest",
-   "answer": "The right-hand side is now your old Archon, with the warehouses' lower floors, which you enter from under water, and the swimmers' daily life added. The drowned white square is gone, since I couldn't back it from the lore. Archon now sells prizes taken at sea."
+   "answer": "The right-hand side is now your old Archon, with the warehouses' lower floors, which you enter from under water, and the swimmers' daily life added. The drowned white square is gone, since I couldn't back it from the lore. Archon now sells prizes taken at sea.",
+   "applied": "2026-12-28"
   },
   {
    "id": "inoja",
@@ -523,7 +528,8 @@
     "Directions for the road to Arorha in Main quest 11, if the road is found to start on the other bank"
    ],
    "group": "quest",
-   "answer": "I used your summary. I checked the other claims and changed five that nothing supports, such as strangers being barred from the road to Aroxhu."
+   "answer": "I used your summary. I checked the other claims and changed five that nothing supports, such as strangers being barred from the road to Aroxhu.",
+   "applied": "2026-12-28"
   },
   {
    "id": "kharaxos",
@@ -599,7 +605,8 @@
     "The four towers, wherever they are mentioned"
    ],
    "group": "quest",
-   "answer": "You took this one. I removed four claims that I couldn't support, about who dug the mines and who turned the wheels. The town now sells heavy armour."
+   "answer": "You took this one. I removed four claims that I couldn't support, about who dug the mines and who turned the wheels. The town now sells heavy armour.",
+   "applied": "2026-12-28"
   },
   {
    "id": "mir-xal",
@@ -670,7 +677,8 @@
     "Talk about Zul-Etha, whose carters came here"
    ],
    "group": "quest",
-   "answer": "The line about the street under her keel is gone. I also corrected the hidden river, which still runs, and took out the oxen. Your no to the moving part stands."
+   "answer": "The line about the street under her keel is gone. I also corrected the hidden river, which still runs, and took out the oxen. Your no to the moving part stands.",
+   "applied": "2026-12-28"
   },
   {
    "id": "abandoned-village-m4-m109",
@@ -808,7 +816,8 @@
     "The plan of what lies under Eurydike"
    ],
    "group": "quest",
-   "answer": "Rewritten together with main quest 9, which is below. The place now has the old kings' road under it."
+   "answer": "Rewritten together with main quest 9, which is below. The place now has the old kings' road under it.",
+   "applied": "2026-12-28"
   },
   {
    "id": "vicrium",
@@ -864,7 +873,8 @@
     "None in main quest 10"
    ],
    "group": "quest",
-   "answer": "The right-hand side is now your old Vicrium, with the same outline. Its earths go into healing salves as well as dye."
+   "answer": "The right-hand side is now your old Vicrium, with the same outline. Its earths go into healing salves as well as dye.",
+   "applied": "2026-12-28"
   },
   {
    "id": "peak-39-m79",
@@ -931,7 +941,8 @@
     "None: the name and the climb are the same"
    ],
    "group": "quest",
-   "answer": "The niche matters because the kings' stone stood in it. The scratched words above it send you to the Stormwidow in main quest 11, and the text now says so."
+   "answer": "The niche matters because the kings' stone stood in it. The scratched words above it send you to the Stormwidow in main quest 11, and the text now says so.",
+   "applied": "2026-12-28"
   },
   {
    "id": "shipwreck-36-m82",
@@ -987,7 +998,8 @@
     "Main quest 11 and the record say that the strongbox is in the stern"
    ],
    "group": "quest",
-   "answer": "You're right: she ran ashore bow first, so the bow is up on the rock and the stern is down in the sand. I used your summary. The strongbox is in the forward cabin, because the captain had it carried up when the stern flooded."
+   "answer": "You're right: she ran ashore bow first, so the bow is up on the rock and the stern is down in the sand. I used your summary. The strongbox is in the forward cabin, because the captain had it carried up when the stern flooded.",
+   "applied": "2026-12-28"
   },
   {
    "id": "outlaw-camp-36-m80",
@@ -1040,7 +1052,8 @@
    "downstream": [
     "None"
    ],
-   "group": "quest"
+   "group": "quest",
+   "applied": "2026-12-28"
   },
   {
    "id": "fort-chalkmoth",
@@ -1115,7 +1128,8 @@
     "The toll on chalk carts, wherever it is mentioned",
     "The dust that covers the fort"
    ],
-   "group": "quest"
+   "group": "quest",
+   "applied": "2026-12-28"
   },
   {
    "id": "bell-station",
@@ -1165,7 +1179,8 @@
    "downstream": [
     "The council's share and the weighing of finds, wherever they are mentioned"
    ],
-   "group": "quest"
+   "group": "quest",
+   "applied": "2026-12-28"
   },
   {
    "id": "blackrose-prison",
@@ -1233,7 +1248,8 @@
     "Main quest 14's scene text for the approach. No stage changes"
    ],
    "group": "quest",
-   "answer": "The stone giants are out, and the rest is as you liked it."
+   "answer": "The stone giants are out, and the rest is as you liked it.",
+   "applied": "2026-12-28"
   },
   {
    "id": "kothringi-ruin-m12-m93",
@@ -1294,7 +1310,8 @@
     "Main quest 15: the four dead players become giant snakes, in its steps and talk"
    ],
    "group": "quest",
-   "answer": "After you took this one I changed its dangers, because of what you said about the dead. Thalia's ghost stays, and giant snakes take the place of her four dead players."
+   "answer": "After you took this one I changed its dangers, because of what you said about the dead. Thalia's ghost stays, and giant snakes take the place of her four dead players.",
+   "applied": "2026-12-28"
   },
   {
    "id": "orestheia",
@@ -1376,7 +1393,8 @@
     "The Orestheia Deep in the plan of what lies underground, and the Kothringi lore page's plan of the city",
     "The Kothringi Deep kit gains the caverns, the foundry and the island of cairns"
    ],
-   "group": "quest"
+   "group": "quest",
+   "applied": "2026-12-28"
   },
   {
    "id": "velothi-ruin-23-m73",
@@ -1435,7 +1453,8 @@
    "downstream": [
     "Main quest 16: the household's dead become a wamasu and her young, in its steps and talk"
    ],
-   "group": "quest"
+   "group": "quest",
+   "applied": "2026-12-28"
   },
   {
    "id": "sunken-ruin-23-m112",
@@ -1504,7 +1523,8 @@
     "Main quest 13: the dead attendants become dreugh, in its steps and talk"
    ],
    "group": "quest",
-   "answer": "The new version is now the old one with stone roots coming out of the sea floor and wrapped round the tower. I used your summary."
+   "answer": "The new version is now the old one with stone roots coming out of the sea floor and wrapped round the tower. I used your summary.",
+   "applied": "2026-12-28"
   },
   {
    "id": "soulrest",
@@ -1578,7 +1598,8 @@
     "The Imperial pieces of Soulrest and Blackrose are made to match Gideon's stone, tile and arches"
    ],
    "group": "town",
-   "answer": "Yes, partly. The lore says that the xanmeers around Soulrest have wraxu cut into them. It doesn't say that the city stands on one, so that part is ours. The city now climbs the pyramid by a great avenue to a Palace, to feel like an old capital. Its Imperial buildings use the same grey stone, ochre plaster and red tile as Gideon's. Gideon's outline is a long wall with a round tower, Blackrose's is a mound of domes with streets on stilts, and Soulrest's is a palace on a pyramid."
+   "answer": "Yes, partly. The lore says that the xanmeers around Soulrest have wraxu cut into them. It doesn't say that the city stands on one, so that part is ours. The city now climbs the pyramid by a great avenue to a Palace, to feel like an old capital. Its Imperial buildings use the same grey stone, ochre plaster and red tile as Gideon's. Gideon's outline is a long wall with a round tower, Blackrose's is a mound of domes with streets on stilts, and Soulrest's is a palace on a pyramid.",
+   "applied": "2026-12-28"
   },
   {
    "id": "stormhold",
@@ -1647,7 +1668,8 @@
    "downstream": [
     "Talk that names the three bridges over the ravine, and the river customs"
    ],
-   "group": "town"
+   "group": "town",
+   "applied": "2026-12-28"
   },
   {
    "id": "truowa",
@@ -1725,7 +1747,8 @@
     "Talk about the mooring toll",
     "Directions that place the Hist's square behind the crane-house"
    ],
-   "group": "town"
+   "group": "town",
+   "applied": "2026-12-28"
   },
   {
    "id": "aroxhu",
@@ -1791,7 +1814,8 @@
    "downstream": [
     "The yearly basket of clay, if any line mentions it"
    ],
-   "group": "town"
+   "group": "town",
+   "applied": "2026-12-28"
   },
   {
    "id": "jarecai",
@@ -1856,7 +1880,8 @@
    "downstream": [
     "Talk about a toll on Soulrest's Argonians"
    ],
-   "group": "town"
+   "group": "town",
+   "applied": "2026-12-28"
   },
   {
    "id": "gul-tej",
@@ -1922,7 +1947,8 @@
    "downstream": [
     "The awnings and the rent for shade, wherever they are mentioned"
    ],
-   "group": "town"
+   "group": "town",
+   "applied": "2026-12-28"
   },
   {
    "id": "uluo",
@@ -1991,7 +2017,8 @@
    "downstream": [
     "The five rafts and the elder's share, wherever they are mentioned"
    ],
-   "group": "town"
+   "group": "town",
+   "applied": "2026-12-28"
   },
   {
    "id": "yulca",
@@ -2047,7 +2074,8 @@
    "downstream": [
     "The mooring fee, wherever it is mentioned"
    ],
-   "group": "town"
+   "group": "town",
+   "applied": "2026-12-28"
   },
   {
    "id": "luntoc",
@@ -2122,7 +2150,8 @@
    "downstream": [
     "None"
    ],
-   "group": "floating"
+   "group": "floating",
+   "applied": "2026-12-28"
   },
   {
    "id": "outpost-9-m85",
@@ -2180,7 +2209,8 @@
    "downstream": [
     "None"
    ],
-   "group": "floating"
+   "group": "floating",
+   "applied": "2026-12-28"
   }
  ]
 }

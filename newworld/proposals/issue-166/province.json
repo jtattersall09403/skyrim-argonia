@@ -5,163 +5,190 @@
    "verdict": "keep",
    "id": "shipwreck-33-m67",
    "who": "The drowned crew tend their rice, and their captain is with them.",
-   "text": "They stay. Main quest 7 is about them."
+   "text": "They stay. Main quest 7 is about them.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "kothringi-ruin-m25-m80",
    "who": "The dead knights walk the barracks at night.",
-   "text": "They stay. Main quest 9 is their story."
+   "text": "They stay. Main quest 9 is their story.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "orestheia",
    "who": "The dead knights walk the streets with their captain's wraith.",
-   "text": "They stay. Main quest 15 is about their last order."
+   "text": "They stay. Main quest 15 is about their last order.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "gandranen",
    "who": "An undead elven king has his raised slaves cutting halls.",
-   "text": "They stay. The lore says that these kings raised their slaves, and this is the ruin that shows it."
+   "text": "They stay. The lore says that these kings raised their slaves, and this is the ruin that shows it.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "kaochalit",
    "who": "House Cardruhn's bound dead fill the halls.",
-   "text": "They stay. The House makes and sells them, and this is its seat."
+   "text": "They stay. The House makes and sells them, and this is its seat.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "outpost-m3-m83",
    "who": "Dead chiefs whose stakes were pulled get up as bog blights.",
-   "text": "They stay. A traveller learns here what a loose grave-stake does."
+   "text": "They stay. A traveller learns here what a loose grave-stake does.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "outpost-22-m77",
    "who": "Three staked dead rise if a stake is pulled.",
-   "text": "They stay. They only rise if the player pulls a stake."
+   "text": "They stay. They only rise if the player pulls a stake.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "fort-willowmoth",
    "who": "The wardens of 4E 48 have risen as bog blights.",
-   "text": "They stay. They are left from the army of dead that marched under Umbriel."
+   "text": "They stay. They are left from the army of dead that marched under Umbriel.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "tarak-shan",
    "who": "A dead Legion and dead defenders are still fighting in the mines.",
-   "text": "They stay. The two sides fight each other until a living person interrupts."
+   "text": "They stay. The two sides fight each other until a living person interrupts.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "lilmothiit-ruin-1-m107",
    "who": "Dead fox-folk in masks are on the lowest floor.",
-   "text": "They stay. They are the province's one group of fox-folk dead."
+   "text": "They stay. They are the province's one group of fox-folk dead.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "tribal-camp-m22-m83",
    "who": "Kothringi dead knock behind a bricked-up gate.",
-   "text": "They stay, since the knocking is the idea of the place."
+   "text": "They stay, since the knocking is the idea of the place.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "blackrose-prison",
    "who": "Dead inmates walk the drowned cells.",
-   "text": "They stay. The lore puts them there."
+   "text": "They stay. The lore puts them there.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "nenria",
    "who": "Ayleid dead and a ghost-knight are in the ruin.",
-   "text": "They stay. The place is already built."
+   "text": "They stay. The place is already built.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "keep",
    "id": "giovesse",
    "who": "The ruined castle is said to be haunted, and a lodger hunts its ghosts.",
-   "text": "It stays. The place is already built, and the ghost-hunter depends on it."
+   "text": "It stays. The place is already built, and the ghost-hunter depends on it.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "less",
    "id": "velothi-ruin-28-m82",
    "who": "A whole household of dead walks the halls, with their lord bound behind a door.",
-   "text": "The bound lord stays. Crocodiles have the flooded hall, and the rest of the household lie still."
+   "text": "The bound lord stays. Crocodiles have the flooded hall, and the rest of the household lie still.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "less",
    "id": "loriasel",
    "who": "Dead knights and an Enchanter's wraith guard the keystones.",
-   "text": "The wraith stays. Lamias, which are half woman and half snake, have the knights' hall."
+   "text": "The wraith stays. Lamias, which are half woman and half snake, have the knights' hall.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "less",
    "id": "velothi-ruin-23-m73",
    "who": "A dead household fills the halls, with their lord in the vault.",
-   "text": "The lord stays in his vault. A wamasu and her young have the halls above, and their lightning shows on the walls. This changes main quest 16."
+   "text": "The lord stays in his vault. A wamasu and her young have the halls above, and their lightning shows on the walls. This changes main quest 16.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "less",
    "id": "kothringi-ruin-m12-m93",
    "who": "Four dead players walk, and the ghost of Thalia speaks.",
-   "text": "Thalia's ghost stays. Giant snakes have nested in the crypt round her hammer, and the players rest in peace. This changes main quest 15."
+   "text": "Thalia's ghost stays. Giant snakes have nested in the crypt round her hammer, and the players rest in peace. This changes main quest 15.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "less",
    "id": "sunken-ruin-23-m112",
    "who": "Dead attendants attack in the east halls, and a priest's ghost is at the gate.",
-   "text": "The priest's ghost stays. Dreugh hunt in the east halls. This changes main quest 13."
+   "text": "The priest's ghost stays. Dreugh hunt in the east halls. This changes main quest 13.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "kornakim",
    "who": "Ghosts of the household sit in the buried rooms, and a dead watch-captain is on the stair.",
-   "text": "The rooms are empty and the table is still laid. Smugglers are digging the house out, and their chief sleeps at the top of the tower stair."
+   "text": "The rooms are empty and the table is still laid. Smugglers are digging the house out, and their chief sleeps at the top of the tower stair.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "bala-karag",
    "who": "Ghosts and skeletons of Velothi lords are in all the towers.",
-   "text": "The lords stay in their urns. Hackwings have come down from the roofs into the upper halls, and the last lord's key lies in the largest nest."
+   "text": "The lords stay in their urns. Hackwings have come down from the roofs into the upper halls, and the last lord's key lies in the largest nest.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "virtluush",
    "who": "A necromancer's dead and a steward's ghost are below.",
-   "text": "The house belongs to its spiders. The oldest of them has the last hall, with the ring of the house in her silk."
+   "text": "The house belongs to its spiders. The oldest of them has the last hall, with the ring of the house in her silk.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "balormaak",
    "who": "Skeletons are in the hall, and a dead captain is in his crypt.",
-   "text": "House Cardruhn's hired men are stripping the hall. Skeevers nest in the hanging shells, and the men's leader has shut himself in the crypt."
+   "text": "House Cardruhn's hired men are stripping the hall. Skeevers nest in the hanging shells, and the men's leader has shut himself in the crypt.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "ovezza",
    "who": "Ghosts are in the square, bound dead are in the vault, and a wraith is at its door.",
-   "text": "Dreugh have the square. House Cardruhn's people use the vault as a store, and a living necromancer is at the inner door."
+   "text": "Dreugh have the square. House Cardruhn's people use the vault as a store, and a living necromancer is at the inner door.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "mine-m22-m103",
    "who": "Burnt miners and their overseer walk the benches.",
-   "text": "The miners rest under their stakes. The dangers are burning gas and rival salt-gatherers who rob each other on the ramp."
+   "text": "The miners rest under their stakes. The dangers are burning gas and rival salt-gatherers who rob each other on the ramp.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "estate-15-m110",
    "who": "Two dead planters have risen in the cellar.",
-   "text": "The planters lie still. A brood of giant centipedes has come up through the cellar floor."
+   "text": "The planters lie still. A brood of giant centipedes has come up through the cellar floor.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "imperial-ruin-2-m109",
    "who": "A dead garrison is in the yard, and its centurion digs at the end of the road.",
-   "text": "Giant blind spiders have the yard and the gatehouse. The outlaws above put out their lamps because the spiders climb toward the heat."
+   "text": "Giant blind spiders have the yard and the gatehouse. The outlaws above put out their lamps because the spiders climb toward the heat.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
@@ -173,25 +200,29 @@
    "verdict": "gone",
    "id": "shipwreck-35-m71",
    "who": "A drowned crew and their captain guard the strongbox.",
-   "text": "Two crews are diving on her at once, one from Hollow Tide and one from Marque Landing. They fight over the strongbox."
+   "text": "Two crews are diving on her at once, one from Hollow Tide and one from Marque Landing. They fight over the strongbox.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "shipwreck-42-m78",
    "who": "Drowned Septim marines stand in ranks with their captain.",
-   "text": "The marines' armour lies in ranks on the deck. Dreugh hunt over it, and the largest has the captain's cabin."
+   "text": "The marines' armour lies in ranks on the deck. Dreugh hunt over it, and the largest has the captain's cabin.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "sunken-ruin-30-m101",
    "who": "Dried dead wardens walk the terraces round the sun stone.",
-   "text": "The wardens lie where they dried. Giant lizards have come in to bask in the light and attack whoever crosses the sand."
+   "text": "The wardens lie where they dried. Giant lizards have come in to bask in the light and attack whoever crosses the sand.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "korydon",
    "who": "Taking the cracked chime wakes the dead.",
-   "text": "The chime lies in a drowned casting pit among slaughterfish. Taking it wakes nothing."
+   "text": "The chime lies in a drowned casting pit among slaughterfish. Taking it wakes nothing.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
@@ -203,247 +234,288 @@
    "verdict": "gone",
    "id": "shipwreck-32-m62",
    "who": "Drowned slavers and their captives still move below deck.",
-   "text": "Dreugh live in the hold. The shackles are still there."
+   "text": "Dreugh live in the hold. The shackles are still there.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "tribal-camp-28-m76",
    "who": "Dead Dres soldiers are behind the hurdle.",
-   "text": "Alit, which are all jaw and two legs, have dug a den in the shut half of the trench."
+   "text": "Alit, which are all jaw and two legs, have dug a den in the shut half of the trench.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "joxhi",
    "who": "A dead warden in elven armour guards the tower.",
-   "text": "The robbers who store stolen grave-stakes there guard it, with their leader in the lowest room."
+   "text": "The robbers who store stolen grave-stakes there guard it, with their leader in the lowest room.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "velothi-ruin-24-m84",
    "who": "A dead household walks the sloping rooms.",
-   "text": "A lamia and her brood live in the low end of the tipped house."
+   "text": "A lamia and her brood live in the low end of the tipped house.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "velothi-ruin-28-m92",
    "who": "A dead family walks three rows of tombs.",
-   "text": "Hackwings nest in the open tomb doors of the cliff, between two gangs of smugglers."
+   "text": "Hackwings nest in the open tomb doors of the cliff, between two gangs of smugglers.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "velothi-ruin-23-m97",
    "who": "A dead family attacks among the tombs.",
-   "text": "Robbers from Archon are at work there, and their chief is in the founder's vault."
+   "text": "Robbers from Archon are at work there, and their chief is in the founder's vault.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "kharraluhl",
    "who": "Skeletons and ghosts of plague victims are in the lower halls.",
-   "text": "Two crews of scavengers from Thorn fight over the lower halls."
+   "text": "Two crews of scavengers from Thorn fight over the lower halls.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "tselan",
    "who": "The dead got up when quarrymen broke into their tomb.",
-   "text": "The dead lie still. A giant centipede has come in through the broken wall."
+   "text": "The dead lie still. A giant centipede has come in through the broken wall.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "nacydes",
    "who": "Plague victims walk behind a clay wall in the mine.",
-   "text": "Giant spiders live behind the wall, with the miners' bones in their webs."
+   "text": "Giant spiders live behind the wall, with the miners' bones in their webs.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "tribal-camp-m7-m80",
    "who": "An elven king's dead servants come up from the deep halls.",
-   "text": "Wisps drift in the deep halls round the shining stones."
+   "text": "Wisps drift in the deep halls round the shining stones.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "mine-25-m68",
    "who": "Dead slaves walk an elven theatre.",
-   "text": "A voriplasm, a jelly that strips flesh from bone, lies across the theatre's drowned seats."
+   "text": "A voriplasm, a jelly that strips flesh from bone, lies across the theatre's drowned seats.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "tenmal",
    "who": "Dead slaves and their overseer are in the halls.",
-   "text": "Crystal thieves have tunnelled in from the pits and hide behind the painted crowd."
+   "text": "Crystal thieves have tunnelled in from the pits and hide behind the painted crowd.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "outpost-m1-m61",
    "who": "Skeletons walk the lower terraces of a buried pyramid.",
-   "text": "Pale spiders hunt there."
+   "text": "Pale spiders hunt there.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "gemin",
    "who": "Drowned scholars walk the vaults, with a wraith in the lowest.",
-   "text": "Giant centipedes hunt by sound in the dark. The vaults were cut by a people without eyes."
+   "text": "Giant centipedes hunt by sound in the dark. The vaults were cut by a people without eyes.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "agia-nero",
    "who": "A drowned Legion watch is on the stair of the well.",
-   "text": "Outlaws live on the dry landings, and their leader has the lowest floor."
+   "text": "Outlaws live on the dry landings, and their leader has the lowest floor.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "ayleid-ruin-m15-m69",
    "who": "Raised dead stand posed in the court and attack, and their lord is a wraith.",
-   "text": "The bone statues never move. Relic-hunters are pulling them up for the silver."
+   "text": "The bone statues never move. Relic-hunters are pulling them up for the silver.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "ayleid-ruin-m18-m71",
    "who": "Elven undead and a ghost-knight are in the drowned hall.",
-   "text": "The giant snakes stay, and the largest has the drowned hall."
+   "text": "The giant snakes stay, and the largest has the drowned hall.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "kothringi-ruin-m23-m76",
    "who": "Dead potters rise in the kiln halls.",
-   "text": "Skeevers have tunnelled through the hills of broken pots."
+   "text": "Skeevers have tunnelled through the hills of broken pots.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "kothringi-ruin-m21-m84",
    "who": "Plague victims walk the galleries with a dead carver.",
-   "text": "Thieves are up on ropes, prising out the carved faces' moonstone eyes."
+   "text": "Thieves are up on ropes, prising out the carved faces' moonstone eyes.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "kothringi-ruin-m17-m86",
    "who": "Dead boatbuilders and their master are aboard.",
-   "text": "Smugglers are planking the red ship and mean to float her out."
+   "text": "Smugglers are planking the red ship and mean to float her out.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "khariton",
    "who": "Dead crews fight along the buried quay.",
-   "text": "A voriplasm lies in the flooded quay under the hulls. The outlaws stay on the decks above."
+   "text": "A voriplasm lies in the flooded quay under the hulls. The outlaws stay on the decks above.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "abandoned-village-m10-m100",
    "who": "The village's dead climb to the walkways after dark.",
-   "text": "Giant leeches fill the hollow under the tree. The smugglers stay in the halls."
+   "text": "Giant leeches fill the hollow under the tree. The smugglers stay in the halls.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "nundi",
    "who": "A dead man has got up in the drowned grove.",
-   "text": "Large mudcrabs live in the grove."
+   "text": "Large mudcrabs live in the grove.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "sunken-ruin-31-m110",
    "who": "Dead lamp-keepers walk two of the rooms.",
-   "text": "The smugglers have the whole of the lamp-house."
+   "text": "The smugglers have the whole of the lamp-house.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "bucalos",
    "who": "A dead priest rises from the onyx bath.",
-   "text": "The largest of the snakes lies in the bath."
+   "text": "The largest of the snakes lies in the bath.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "lilmothiit-ruin-10-m103",
    "who": "Elven skeletons are in the hall under the bramble.",
-   "text": "Wild boar live in the hall, with one old tusker at its end."
+   "text": "Wild boar live in the hall, with one old tusker at its end.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "gone",
    "id": "quarry-m14-m107",
    "who": "Dead priests walk under the floor.",
-   "text": "Thieves hired by a collector in Soulrest are sawing up the statues of Sithis."
+   "text": "Thieves hired by a collector in Soulrest are sawing up the statues of Sithis.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "khiar",
    "who": "The villagers think that the dead of the cliff tombs have got up.",
-   "text": "They see lights in the cliff at night. The lights are smugglers' lamps."
+   "text": "They see lights in the cliff at night. The lights are smugglers' lamps.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "shipwreck-25-m95",
    "who": "The wreck has a ghost story.",
-   "text": "The story goes. She is a wreck that beachcombers visit."
+   "text": "The story goes. She is a wreck that beachcombers visit.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "shipwreck-m25-m113",
    "who": "The drowned Bosmer are said to resent Argonian hands.",
-   "text": "The saying goes. Divers stay away because of the sea-drake."
+   "text": "The saying goes. Divers stay away because of the sea-drake.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "shipwreck-0-m111",
    "who": "Divers leave a fish so that the drowned crew will let them take cargo.",
-   "text": "They leave the fish to draw the sea-drake off."
+   "text": "They leave the fish to draw the sea-drake off.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "lilmothiit-ruin-14-m113",
    "who": "The wind sounds like footsteps.",
-   "text": "The line goes. The bone chimes in the tunnels are the smugglers' alarm."
+   "text": "The line goes. The bone chimes in the tunnels are the smugglers' alarm.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "imperial-ruin-m19-m74",
    "who": "Bones lie behind the wall of a house that was walled shut from outside.",
-   "text": "The house was walled shut as a food store. Its sealed jars are still inside."
+   "text": "The house was walled shut as a food store. Its sealed jars are still inside.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "imperial-ruin-22-m105",
    "who": "Soldiers lie dead behind their own barred door.",
-   "text": "The soldiers got out by a drain and left the door barred. The commander's breastplate is on its stand."
+   "text": "The soldiers got out by a drain and left the door barred. The commander's breastplate is on its stand.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "umpholo",
    "who": "Dead missionaries lie on shelves in the crypt.",
-   "text": "The missionaries fell sick and went home. Their books and robes are on the shelves."
+   "text": "The missionaries fell sick and went home. Their books and robes are on the shelves.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "lilmothiit-ruin-12-m110",
    "who": "Fox-folk lie dead beside the medicine that failed them.",
-   "text": "The last pit has the jars of medicine and a row of small beds."
+   "text": "The last pit has the jars of medicine and a row of small beds.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "tale",
    "id": "lilmothiit-ruin-m6-m97",
    "who": "The bones of fox-folk children lie by their hiding place.",
-   "text": "The hiding place has their toys and charms in it, and no bones."
+   "text": "The hiding place has their toys and charms in it, and no bones.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "stays",
    "id": "outpost-6-m77",
    "who": "Dead travellers stand under a crust of lime.",
-   "text": "It stays. The figures are still, and medusas are the danger."
+   "text": "It stays. The figures are still, and medusas are the danger.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "stays",
    "id": "tribal-camp-m12-m74",
    "who": "Raiders have corded skeletons upright along an arch.",
-   "text": "It stays. Living people did it to frighten boats."
+   "text": "It stays. Living people did it to frighten boats.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "stays",
    "id": "sunken-ruin-28-m103",
    "who": "The old dead lie on benches under hardened sap.",
-   "text": "It stays. They lie still."
+   "text": "It stays. They lie still.",
+   "applied": "2026-12-28"
   },
   {
    "verdict": "stays",
    "id": "outpost-m19-m103",
    "who": "Three Legion soldiers are caught in a wall of black glass.",
-   "text": "It stays. They are part of the wall."
+   "text": "It stays. They are part of the wall.",
+   "applied": "2026-12-28"
   }
  ],
  "economy": {
@@ -674,5 +746,221 @@
   "shipwreck-m30-m91": "Iron bars and wine are in the hold. Some of the wine has aged well enough to restore magicka.",
   "shipwreck-m36-m95": "Skooma and Valenwood silk are wrapped in oilcloth in the bow.",
   "fort-shellmoth": "The quartermaster sells heavy steel armour and arrows, and drills recruits in how to fight in it."
+ },
+ "economy_applied": {
+  "arorha": "2026-12-28",
+  "bala-karag": "2026-12-28",
+  "kornakim": "2026-12-28",
+  "shipwreck-33-m67": "2026-12-28",
+  "tribal-camp-28-m76": "2026-12-28",
+  "virtluush": "2026-12-28",
+  "yuva-goli": "2026-12-28",
+  "shipwreck-32-m62": "2026-12-28",
+  "shipwreck-35-m71": "2026-12-28",
+  "shipwreck-42-m78": "2026-12-28",
+  "outlaw-camp-38-m77": "2026-12-28",
+  "rainbreaker-keep": "2026-12-28",
+  "joxhi": "2026-12-28",
+  "gaweja": "2026-12-28",
+  "renhu": "2026-12-28",
+  "khiar": "2026-12-28",
+  "outpost-28-m86": "2026-12-28",
+  "seafalls": "2026-12-28",
+  "seafalls-lighthouse": "2026-12-28",
+  "farm-28-m87": "2026-12-28",
+  "farm-28-m89": "2026-12-28",
+  "homestead-29-m88": "2026-12-28",
+  "icalca": "2026-12-28",
+  "xibcan": "2026-12-28",
+  "yina": "2026-12-28",
+  "outpost-22-m77": "2026-12-28",
+  "tribal-camp-19-m79": "2026-12-28",
+  "velothi-ruin-24-m84": "2026-12-28",
+  "velothi-ruin-28-m82": "2026-12-28",
+  "velothi-ruin-28-m92": "2026-12-28",
+  "marzai": "2026-12-28",
+  "julo": "2026-12-28",
+  "yalugo": "2026-12-28",
+  "fort-gysilla": "2026-12-28",
+  "myroleon": "2026-12-28",
+  "nemeon": "2026-12-28",
+  "nacydes": "2026-12-28",
+  "tydeos": "2026-12-28",
+  "outpost-1-m75": "2026-12-28",
+  "outpost-1-m81": "2026-12-28",
+  "outpost-6-m77": "2026-12-28",
+  "outpost-m2-m79": "2026-12-28",
+  "outpost-m3-m83": "2026-12-28",
+  "outpost-14-m85": "2026-12-28",
+  "outpost-2-m96": "2026-12-28",
+  "outpost-m13-m79": "2026-12-28",
+  "outpost-m7-m77": "2026-12-28",
+  "tribal-camp-m2-m71": "2026-12-28",
+  "tribal-camp-m12-m74": "2026-12-28",
+  "tribal-camp-m7-m80": "2026-12-28",
+  "tribal-camp-m13-m77": "2026-12-28",
+  "tribal-camp-9-m83": "2026-12-28",
+  "tribal-camp-4-m91": "2026-12-28",
+  "peak-m4-m90": "2026-12-28",
+  "peak-m11-m84": "2026-12-28",
+  "thorn": "2026-12-28",
+  "logging-camp-25-m63": "2026-12-28",
+  "outpost-23-m64": "2026-12-28",
+  "guxal": "2026-12-28",
+  "kharraluhl": "2026-12-28",
+  "ovezza": "2026-12-28",
+  "tselan": "2026-12-28",
+  "outpost-12-m63": "2026-12-28",
+  "kaochalit": "2026-12-28",
+  "balormaak": "2026-12-28",
+  "ayiin": "2026-12-28",
+  "cave-11-m71": "2026-12-28",
+  "tribal-camp-12-m71": "2026-12-28",
+  "noota-nara": "2026-12-28",
+  "hirecan": "2026-12-28",
+  "oxayo": "2026-12-28",
+  "mine-16-m69": "2026-12-28",
+  "mine-20-m70": "2026-12-28",
+  "mine-25-m68": "2026-12-28",
+  "outpost-25-m71": "2026-12-28",
+  "outpost-6-m65": "2026-12-28",
+  "outpost-7-m69": "2026-12-28",
+  "fort-willowmoth": "2026-12-28",
+  "surkina": "2026-12-28",
+  "tenmal": "2026-12-28",
+  "farm-m1-m64": "2026-12-28",
+  "outpost-1-m67": "2026-12-28",
+  "outpost-2-m68": "2026-12-28",
+  "outpost-m1-m61": "2026-12-28",
+  "outpost-m3-m60": "2026-12-28",
+  "mine-5-m64": "2026-12-28",
+  "nenria": "2026-12-28",
+  "slough-point": "2026-12-28",
+  "fort-rustmoth": "2026-12-28",
+  "gemin": "2026-12-28",
+  "loriasel": "2026-12-28",
+  "gandranen": "2026-12-28",
+  "agia-nero": "2026-12-28",
+  "ayleid-ruin-m8-m65": "2026-12-28",
+  "ayleid-ruin-m15-m69": "2026-12-28",
+  "outpost-m16-m68": "2026-12-28",
+  "outpost-m6-m66": "2026-12-28",
+  "tribal-camp-m9-m70": "2026-12-28",
+  "umpholo": "2026-12-28",
+  "outpost-m15-m73": "2026-12-28",
+  "outpost-m21-m74": "2026-12-28",
+  "imperial-ruin-m19-m74": "2026-12-28",
+  "kothringi-ruin-m14-m71": "2026-12-28",
+  "kothringi-ruin-m23-m76": "2026-12-28",
+  "ayleid-ruin-m18-m71": "2026-12-28",
+  "inoio": "2026-12-28",
+  "siluo": "2026-12-28",
+  "shalaia": "2026-12-28",
+  "tapauo": "2026-12-28",
+  "xi-inou": "2026-12-28",
+  "oju": "2026-12-28",
+  "badal": "2026-12-28",
+  "fort-swiftmoth": "2026-12-28",
+  "velothi-ruin-23-m97": "2026-12-28",
+  "shipwreck-25-m95": "2026-12-28",
+  "karketa": "2026-12-28",
+  "nundi": "2026-12-28",
+  "sal-axan": "2026-12-28",
+  "fort-reedmoth": "2026-12-28",
+  "southwatch-keep": "2026-12-28",
+  "estate-15-m110": "2026-12-28",
+  "estate-16-m108": "2026-12-28",
+  "estate-23-m106": "2026-12-28",
+  "farm-14-m112": "2026-12-28",
+  "farm-15-m111": "2026-12-28",
+  "farm-18-m110": "2026-12-28",
+  "farm-22-m104": "2026-12-28",
+  "imperial-ruin-14-m109": "2026-12-28",
+  "imperial-ruin-18-m112": "2026-12-28",
+  "imperial-ruin-22-m105": "2026-12-28",
+  "lilmothiit-ruin-12-m110": "2026-12-28",
+  "lilmothiit-ruin-14-m113": "2026-12-28",
+  "lilmothiit-ruin-19-m110": "2026-12-28",
+  "lilmothiit-ruin-20-m105": "2026-12-28",
+  "lilmothiit-ruin-23-m103": "2026-12-28",
+  "echo-deep": "2026-12-28",
+  "shipwreck-25-m111": "2026-12-28",
+  "sunken-ruin-24-m109": "2026-12-28",
+  "sunken-ruin-27-m111": "2026-12-28",
+  "sunken-ruin-28-m103": "2026-12-28",
+  "sunken-ruin-30-m101": "2026-12-28",
+  "sunken-ruin-30-m108": "2026-12-28",
+  "sunken-ruin-31-m110": "2026-12-28",
+  "lujei": "2026-12-28",
+  "lujei-ferry": "2026-12-28",
+  "natai": "2026-12-28",
+  "ka-asei": "2026-12-28",
+  "amalaja": "2026-12-28",
+  "tei-kur": "2026-12-28",
+  "delta-ferry": "2026-12-28",
+  "farm-6-m97": "2026-12-28",
+  "salaxul": "2026-12-28",
+  "khariton": "2026-12-28",
+  "bucalos": "2026-12-28",
+  "tarak-shan": "2026-12-28",
+  "abandoned-village-2-m104": "2026-12-28",
+  "abandoned-village-9-m97": "2026-12-28",
+  "imperial-ruin-2-m109": "2026-12-28",
+  "lilmothiit-ruin-1-m107": "2026-12-28",
+  "lilmothiit-ruin-10-m103": "2026-12-28",
+  "lilmothiit-ruin-m6-m104": "2026-12-28",
+  "shipwreck-0-m111": "2026-12-28",
+  "chasepoint": "2026-12-28",
+  "acra-tiin": "2026-12-28",
+  "naxan": "2026-12-28",
+  "mine-m12-m107": "2026-12-28",
+  "mine-m17-m106": "2026-12-28",
+  "mine-m17-m112": "2026-12-28",
+  "mine-m22-m103": "2026-12-28",
+  "quarry-m14-m107": "2026-12-28",
+  "quarry-m18-m109": "2026-12-28",
+  "logging-camp-m20-m107": "2026-12-28",
+  "imperial-ruin-m17-m113": "2026-12-28",
+  "imperial-ruin-m23-m103": "2026-12-28",
+  "abandoned-village-m11-m107": "2026-12-28",
+  "outpost-m15-m112": "2026-12-28",
+  "outpost-m22-m98": "2026-12-28",
+  "percar-scar": "2026-12-28",
+  "lighthouse-9-m114": "2026-12-28",
+  "shipwreck-m25-m113": "2026-12-28",
+  "gideon": "2026-12-28",
+  "hixinoag": "2026-12-28",
+  "olvani": "2026-12-28",
+  "fort-silvermoth": "2026-12-28",
+  "armanias": "2026-12-28",
+  "kothringi-ruin-m24-m89": "2026-12-28",
+  "kothringi-ruin-m21-m84": "2026-12-28",
+  "kothringi-ruin-m17-m86": "2026-12-28",
+  "kothringi-ruin-m19-m79": "2026-12-28",
+  "imperial-ruin-m19-m82": "2026-12-28",
+  "imperial-ruin-m34-m96": "2026-12-28",
+  "tribal-camp-m16-m82": "2026-12-28",
+  "tribal-camp-m18-m91": "2026-12-28",
+  "tribal-camp-m22-m83": "2026-12-28",
+  "outpost-m14-m89": "2026-12-28",
+  "outpost-m18-m84": "2026-12-28",
+  "outpost-m20-m77": "2026-12-28",
+  "outpost-m25-m90": "2026-12-28",
+  "outpost-m23-m80": "2026-12-28",
+  "outpost-m17-m97": "2026-12-28",
+  "outpost-m9-m99": "2026-12-28",
+  "outpost-m11-m102": "2026-12-28",
+  "outpost-m13-m96": "2026-12-28",
+  "outpost-m16-m87": "2026-12-28",
+  "outpost-m19-m103": "2026-12-28",
+  "oeneas": "2026-12-28",
+  "logging-camp-m19-m101": "2026-12-28",
+  "abandoned-village-m10-m100": "2026-12-28",
+  "lilmothiit-ruin-m6-m97": "2026-12-28",
+  "aphon-belvedere": "2026-12-28",
+  "cave-m32-m92": "2026-12-28",
+  "shipwreck-m30-m91": "2026-12-28",
+  "shipwreck-m36-m95": "2026-12-28",
+  "fort-shellmoth": "2026-12-28"
  }
 }

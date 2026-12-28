@@ -1,5 +1,5 @@
 {
- "about": "Every place that issue 166 does not rewrite, read against newworld/sources/styles/identities.json. The fixes are proposals: none is applied.",
+ "about": "Every place that issue 166 does not rewrite, read against newworld/sources/styles/identities.json. A fix with `applied` is in the record.",
  "places": [
   {
    "id": "estate-15-m110",
@@ -9,7 +9,8 @@
    "why": "A Lilmoth-coast planter frame coated by a Shadowfen hut-maker is a reasoned exception, but the daub is called fat red clay from the red-clay-mound kit, and red clay is the Clay-Mound People colour with no reason for it here.",
    "fix": "Make the daub the local brown or grey mud and retexture the red-clay-mound pieces to it.",
    "name": "Daubed Hall",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "estate-16-m108",
@@ -38,7 +39,8 @@
    "fix": "Change brass keys to wood or bone keys.",
    "name": "Singing Farm",
    "group": "one",
-   "plain": "Its keys are new brass, and new metal is very rare. They become bone."
+   "plain": "Its keys are new brass, and new metal is very rare. They become bone.",
+   "applied": "2026-12-28"
   },
   {
    "id": "farm-15-m111",
@@ -48,7 +50,8 @@
    "why": "The stake ring and plank bridge suit the coast, but the house is a fat clay one from the red-clay-mound kit, far from red clay country and with no reason given.",
    "fix": "Build the house in reed, thatch and plaster on the stilt-reed kit, or give the clay a local colour and a reason.",
    "name": "Guar Ring",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "farm-18-m110",
@@ -122,7 +125,8 @@
    "fix": "Call and shape the pits round or egg-shaped instead of bell-shaped.",
    "name": "White Pits",
    "group": "one",
-   "plain": "The fox-folk's pits are shaped like bells, which is how the Kothringi dug. They become round."
+   "plain": "The fox-folk's pits are shaped like bells, which is how the Kothringi dug. They become round.",
+   "applied": "2026-12-28"
   },
   {
    "id": "lilmothiit-ruin-14-m113",
@@ -160,7 +164,8 @@
    "fix": "Bend the gallery behind the worn post and drop the word straight.",
    "name": "Coiled Mound",
    "group": "one",
-   "plain": "One gallery of the fox-folk's den is straight, and theirs never are. It gets a bend."
+   "plain": "One gallery of the fox-folk's den is straight, and theirs never are. It gets a bend.",
+   "applied": "2026-12-28"
   },
   {
    "id": "nundi",
@@ -324,7 +329,8 @@
    "fix": "look, last sentence but one onwards: \"On the turf at the foot stands a huddle of crooked pit props from the old mine, hung with new chimes that knock together in the wind.\"",
    "name": "Nacydes",
    "group": "one",
-   "plain": "The chimes at the foot of the cliff hang from crooked masts, though this is a mine well away from the water. They hang from old pit props instead."
+   "plain": "The chimes at the foot of the cliff hang from crooked masts, though this is a mine well away from the water. They hang from old pit props instead.",
+   "applied": "2026-12-28"
   },
   {
    "id": "peak-m11-m84",
@@ -344,7 +350,8 @@
    "fix": "Rewrite, by note. summary: \"A tall hoist leans over a crack in the highest rock of Aunike Ridge. Glass beads are strung on the wires that hold it up. The Kothringi lowered their dead from it into the dark. One of the wires has been cut this week, and the hoist has dropped a yard.\" crown: the head of the hoist. look: \"The summit is bald and dry. The hoist has an iron hook at its head. The lip of the crack is grooved where ropes ran over it. Straight wires of twisted metal go down from the hoist to a ring of stone posts. Their beads click in the wind and flash in the sun. Mourners' steps go down one side of the crack.\" history: \"The ridge's Kothringi brought their dead here until 2E 560. The cavern was their special burial place. The miners among them built the hoist, as they would over a shaft.\" present: 'cut a stay' becomes 'cut a wire'; the last line becomes \"If more wires go, the hoist will come down and close the crack.\" lore row 2: the cairns stand in a cavern that was the ridge's special burial place. (owner, #166, 2026-12-27)",
    "name": "Aunike Crown",
    "group": "one",
-   "plain": "The ship's mast over the crack becomes a miners' hoist, because the ridge's people were miners and hunters. The cavern is simply their special burial place, and the line about having no loose stone goes."
+   "plain": "The ship's mast over the crack becomes a miners' hoist, because the ridge's people were miners and hunters. The cavern is simply their special burial place, and the line about having no loose stone goes.",
+   "applied": "2026-12-28"
   },
   {
    "id": "tydeos",
@@ -355,7 +362,8 @@
    "fix": "history: \"Kothringi hunters built here to sleep out of reach of the giant snakes that they hunted. They used harpoons, because a barb and a line hold a snake that would shake off an arrow. Timber pegs slid out of the cracks, but barbed iron stayed. The Flu killed the Kothringi in 2E 560.\"",
    "name": "Tydeos",
    "group": "one",
-   "plain": "It never says what hunters so far inland used harpoons for. They hunted the ridge's giant snakes with them."
+   "plain": "It never says what hunters so far inland used harpoons for. They hunted the ridge's giant snakes with them.",
+   "applied": "2026-12-28"
   },
   {
    "id": "abandoned-village-m10-m100",
@@ -374,7 +382,8 @@
    "why": "The turf dome and warren are the fox-folk den, but the record culture is steel-blue, the Mine-Burners colour, on a fox-folk ruin no one lives in.",
    "fix": "Set culture_id to null as on the other Lilmothiit dens.",
    "name": "Ra'tal Den",
-   "group": "label"
+   "group": "label",
+   "applied": "2026-12-28"
   },
   {
    "id": "logging-camp-m19-m101",
@@ -465,7 +474,8 @@
    "why": "Flooded mud rooms dug below the river are Paatru, but they are roofed with red baked domes and lit vents from the Clay-Mound kit where the row says brown mud, little above ground and no light outside.",
    "fix": "Make the domes low brown mud humps with no light showing.",
    "name": "Red Wallow",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "agia-nero",
@@ -521,7 +531,8 @@
    "fix": "Cut the book tunnels and halls from ayleid-white (or a neutral book-tunnel set) instead of kothringi-deep.",
    "name": "Gandranen",
    "group": "one",
-   "plain": "The Ayleid library uses Kothringi tunnels below. They become white Ayleid stone."
+   "plain": "The Ayleid library uses Kothringi tunnels below. They become white Ayleid stone.",
+   "applied": "2026-12-28"
   },
   {
    "id": "gemin",
@@ -532,7 +543,8 @@
    "fix": "Make the leaning slabs and halls of bare dark cut rock and drop white.",
    "name": "Gemin",
    "group": "one",
-   "plain": "The Orma's dark cut rock has two white Ayleid slabs at its mouth. They become the same dark rock."
+   "plain": "The Orma's dark cut rock has two white Ayleid slabs at its mouth. They become the same dark rock.",
+   "applied": "2026-12-28"
   },
   {
    "id": "loriasel",
@@ -671,7 +683,8 @@
    "fix": "Make the rooms square.",
    "name": "Crocodile Light",
    "group": "one",
-   "plain": "Its six rooms are round. Argonians of that age built square, so they become square."
+   "plain": "Its six rooms are round. Argonians of that age built square, so they become square.",
+   "applied": "2026-12-28"
   },
   {
    "id": "ayleid-ruin-m18-m71",
@@ -700,7 +713,8 @@
    "fix": "summary, first sentence: \"Women, masons and drummers of pale stone lean out of the rock under Moonstone Hill, free only from the waist up.\"",
    "name": "Moonstone Hill",
    "group": "one",
-   "plain": "The half-carved statues are of women, boatmen and drummers. In a hill town of carvers, the boatmen become masons."
+   "plain": "The half-carved statues are of women, boatmen and drummers. In a hill town of carvers, the boatmen become masons.",
+   "applied": "2026-12-28"
   },
   {
    "id": "kothringi-ruin-m23-m76",
@@ -792,7 +806,8 @@
    "fix": "Rename the kit part in MADE from 'the Mine-Burner set' to a Soulrest red gum timber set, with nothing charred.",
    "name": "Giant's Timber",
    "group": "one",
-   "plain": "It borrows burnt timber from the Mine-Burners. It becomes red gum, which is what is cut there."
+   "plain": "It borrows burnt timber from the Mine-Burners. It becomes red gum, which is what is cut there.",
+   "applied": "2026-12-28"
   },
   {
    "id": "mine-m12-m107",
@@ -928,7 +943,8 @@
    "why": "Black Velothi stone round a tomb well is right, but its culture is sky-blue, the Stone-Sleepers'; House Cardruhn and the Velothi are not them.",
    "fix": "Set the record's culture to none, as at Balormaak.",
    "name": "Kaochalit",
-   "group": "label"
+   "group": "label",
+   "applied": "2026-12-28"
   },
   {
    "id": "mine-16-m69",
@@ -1002,7 +1018,8 @@
    "fix": "Add one line to HISTORY saying why it is round (no corner or ledge for a hackwing to grip), or square the tower.",
    "name": "Oxayo",
    "group": "one",
-   "plain": "It is a round tower in a country of square stone. It stays round and gets a reason: there is no corner for a hackwing to grip."
+   "plain": "It is a round tower in a country of square stone. It stays round and gets a reason: there is no corner for a hackwing to grip.",
+   "applied": "2026-12-28"
   },
   {
    "id": "tribal-camp-12-m71",
@@ -1031,7 +1048,8 @@
    "fix": "Build the flooded hall from velothi-stone.",
    "name": "Bala Karag",
    "group": "one",
-   "plain": "The flooded hall of this Velothi place uses old Argonian stone. It becomes black Velothi stone."
+   "plain": "The flooded hall of this Velothi place uses old Argonian stone. It becomes black Velothi stone.",
+   "applied": "2026-12-28"
   },
   {
    "id": "kornakim",
@@ -1050,7 +1068,8 @@
    "why": "Dres terraces worked by House Ulvarys carry culture crimson-red, which is the Empire's.",
    "fix": "Set the record's culture to none.",
    "name": "Coldbrine Mine",
-   "group": "label"
+   "group": "label",
+   "applied": "2026-12-28"
   },
   {
    "id": "outpost-29-m66",
@@ -1097,7 +1116,8 @@
    "fix": "Build the cistern from velothi-stone.",
    "name": "Virtluush",
    "group": "one",
-   "plain": "The cistern of this Velothi place uses old Argonian stone. It becomes black Velothi stone."
+   "plain": "The cistern of this Velothi place uses old Argonian stone. It becomes black Velothi stone.",
+   "applied": "2026-12-28"
   },
   {
    "id": "ysan",
@@ -1341,7 +1361,8 @@
    "why": "The mud totem and its galleries are reasoned, but it is red clay in Murkwood and carries culture forest-green, the Root-Folk's.",
    "fix": "Make the clay brown swamp mud (not red clay) and set the culture to none.",
    "name": "Clay-Face Mere",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "tribal-camp-m2-m71",
@@ -1351,7 +1372,8 @@
    "why": "A tipped black xanmeer with Naga tents is right, but the culture is forest-green, the Root-Folk's.",
    "fix": "Set the record's culture to none, as at The Spine.",
    "name": "Tumbled Xanmeer",
-   "group": "label"
+   "group": "label",
+   "applied": "2026-12-28"
   },
   {
    "id": "tribal-camp-m7-m80",
@@ -1361,7 +1383,8 @@
    "why": "White Ayleid pillars and blue lamps with Naga hide shelters are right, but the culture is forest-green, the Root-Folk's.",
    "fix": "Set the record's culture to none, as at The Spine.",
    "name": "White-Tooth Mound",
-   "group": "label"
+   "group": "label",
+   "applied": "2026-12-28"
   },
   {
    "id": "armanias",
@@ -1399,7 +1422,8 @@
    "fix": "look, last sentence: \"A carved lintel lies on the grass below, with a triskelion and an open hand on it.\"",
    "name": "Ring Cairn",
    "group": "one",
-   "plain": "The fallen lintel has a wave on it for no reason. It becomes the three-legged triskelion, the sign that the Kothringi cut on their rocks."
+   "plain": "The fallen lintel has a wave on it for no reason. It becomes the three-legged triskelion, the sign that the Kothringi cut on their rocks.",
+   "applied": "2026-12-28"
   },
   {
    "id": "kothringi-ruin-m21-m84",
@@ -1437,7 +1461,8 @@
    "fix": "Make the walls trained living root rising from the causeway roots (or woven panels on a grown root frame).",
    "name": "Xal-Jum",
    "group": "one",
-   "plain": "The Root-Folk's tower is woven reed. They grow their buildings, so it becomes woven panels on a frame of living root."
+   "plain": "The Root-Folk's tower is woven reed. They grow their buildings, so it becomes woven panels on a frame of living root.",
+   "applied": "2026-12-28"
   },
   {
    "id": "tribal-camp-m16-m82",
@@ -1457,7 +1482,8 @@
    "fix": "Make the fieldstone grey-white and the tents low mud-and-reed-mat humps.",
    "name": "Knocking Gate",
    "group": "one",
-   "plain": "The Kothringi gate is dark stone, and theirs was grey-white. The Paatru there live in tents, and they become mud humps."
+   "plain": "The Kothringi gate is dark stone, and theirs was grey-white. The Paatru there live in tents, and they become mud humps.",
+   "applied": "2026-12-28"
   },
   {
    "id": "badal",
@@ -1549,7 +1575,8 @@
    "fix": "Say the cap and ring are salvaged ship's brass, or make them wood and shell.",
    "name": "Xi-Inou",
    "group": "one",
-   "plain": "It has a new brass cap. It becomes salvaged ship's brass."
+   "plain": "It has a new brass cap. It becomes salvaged ship's brass.",
+   "applied": "2026-12-28"
   },
   {
    "id": "farm-28-m87",
@@ -1596,7 +1623,8 @@
    "fix": "Paint the towers in bright planes and stop the planks short of the shore.",
    "name": "Icalca",
    "group": "one",
-   "plain": "The Agaceph love colour, and their towers have none. They get painted, and the planks stop short of the shore."
+   "plain": "The Agaceph love colour, and their towers have none. They get painted, and the planks stop short of the shore.",
+   "applied": "2026-12-28"
   },
   {
    "id": "joxhi",
@@ -1634,7 +1662,8 @@
    "fix": "Make the drum mound round.",
    "name": "Redclay Watch",
    "group": "one",
-   "plain": "The clay mound is square, and the mound people build round. It becomes round."
+   "plain": "The clay mound is square, and the mound people build round. It becomes round.",
+   "applied": "2026-12-28"
   },
   {
    "id": "renhu",
@@ -1672,7 +1701,8 @@
    "fix": "history: the sentence 'The oldest boat timber in the nest is Kothringi.' goes.",
    "name": "Hackwing Nest",
    "group": "one",
-   "plain": "It says that the oldest boat timber in the nest is Kothringi, but wood would not last nine hundred years in the open. That line goes."
+   "plain": "It says that the oldest boat timber in the nest is Kothringi, but wood would not last nine hundred years in the open. That line goes.",
+   "applied": "2026-12-28"
   },
   {
    "id": "velothi-ruin-24-m84",
@@ -1719,7 +1749,8 @@
    "fix": "Make the roof, chimneys and chimney-pieces black Velothi stone.",
    "name": "Yina",
    "group": "one",
-   "plain": "The drowned Velothi house has slate, brick and marble like an Imperial one. They become black Velothi stone."
+   "plain": "The drowned Velothi house has slate, brick and marble like an Imperial one. They become black Velothi stone.",
+   "applied": "2026-12-28"
   },
   {
    "id": "shipwreck-32-m62",
@@ -1810,7 +1841,8 @@
    "why": "Stilt huts tipped on a slab fit, but the slab is 'red clay' in the drowned Tulmek lowland, another country's ground.",
    "fix": "Make the slab brown lake mud and peat.",
    "name": "Hanging Paddies",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "amalaja",
@@ -1829,7 +1861,8 @@
    "why": "The stepped maze pyramid is of the xanmeer age, but the record gives it the colour of the Chime-Keepers, who did not build it and do not live here.",
    "fix": "Clear the culture.",
    "name": "Bucalos",
-   "group": "label"
+   "group": "label",
+   "applied": "2026-12-28"
   },
   {
    "id": "delta-ferry",
@@ -1839,7 +1872,8 @@
    "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the shafts, tunnel and middle room in the Tulmek delta, which is not red clay country.",
    "fix": "Name a local mud kit or skin for the shafts, tunnel and middle room in place of red-clay-mound.",
    "name": "Delta Ferry",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "farm-6-m97",
@@ -1877,7 +1911,8 @@
    "fix": "Clear the culture. summary: 'with no water near them' becomes 'cut off from the water'.",
    "name": "Khariton",
    "group": "one",
-   "plain": "Its record says that living Argonians own it, but only the dead and some guards are there. It also says that there is no water near the ships, and there is some a few steps away, so they are only cut off from it."
+   "plain": "Its record says that living Argonians own it, but only the dead and some guards are there. It also says that there is no water near the ships, and there is some a few steps away, so they are only cut off from it.",
+   "applied": "2026-12-28"
   },
   {
    "id": "lilmothiit-ruin-1-m107",
@@ -1887,7 +1922,8 @@
    "why": "The turf hump and den are fox-folk, but the materials say red clay in the Tulmek Washes.",
    "fix": "Make the clay brown packed earth.",
    "name": "Kite Hollow",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "lilmothiit-ruin-10-m103",
@@ -1897,7 +1933,8 @@
    "why": "The dug hall fits, but its shelves are red clay in the Tulmek Washes.",
    "fix": "Make the clay brown packed earth.",
    "name": "Brushmound",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "lilmothiit-ruin-m6-m104",
@@ -1907,7 +1944,8 @@
    "why": "A plaited willow tower is stated interior growers' work over an old fox hearth, but the materials list red clay in the Tulmek Washes.",
    "fix": "Drop red clay or make it brown earth.",
    "name": "Tailhollow",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "lujei",
@@ -1962,7 +2000,8 @@
    "why": "The besieged pyramid and Legion ramp fit, but it carries the lake people's olive culture with nobody living there.",
    "fix": "Clear the culture.",
    "name": "Tarak Shan",
-   "group": "label"
+   "group": "label",
+   "applied": "2026-12-28"
   },
   {
    "id": "tei-kur",
@@ -1972,7 +2011,8 @@
    "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the rice pits in the Tulmek Washes, which is not red clay country.",
    "fix": "Name a local mud kit or skin for the rice pits in place of red-clay-mound.",
    "name": "Tei-Kur",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "myroleon",
@@ -1992,7 +2032,8 @@
    "fix": "Make the five Chime-Keepers (culture oxblood), or send their eggs and dead to Helstrom.",
    "name": "Three Caps",
    "group": "one",
-   "plain": "The people are Root-Folk of Helstrom, but they live among the Chime-Keepers and hatch at Korydon. They become Chime-Keepers."
+   "plain": "The people are Root-Folk of Helstrom, but they live among the Chime-Keepers and hatch at Korydon. They become Chime-Keepers.",
+   "applied": "2026-12-28"
   },
   {
    "id": "tribal-camp-4-m91",
@@ -2011,7 +2052,8 @@
    "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the bank and dome floors in the Valley of Storms, which is not red clay country.",
    "fix": "Name a local mud kit or skin for the bank and dome floors in place of red-clay-mound.",
    "name": "Crooked Causeway",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "fort-willowmoth",
@@ -2084,7 +2126,8 @@
    "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the wardens' two mud huts in the Valley of Storms, which is not red clay country.",
    "fix": "Name a local mud kit or skin for the wardens' two mud huts in place of red-clay-mound.",
    "name": "Turtle Gate",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "outpost-m3-m60",
@@ -2103,7 +2146,8 @@
    "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the mounds and clay floors in the Valley of Storms, which is not red clay country.",
    "fix": "Name a local mud kit or skin for the mounds and clay floors in place of red-clay-mound.",
    "name": "Surkina",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "tenmal",
@@ -2113,7 +2157,8 @@
    "why": "Its form suits its builder, but MADE names the red-clay-mound kit for the seven mud houses and ramp in the Valley of Storms, which is not red clay country.",
    "fix": "Name a local mud kit or skin for the seven mud houses and ramp in place of red-clay-mound.",
    "name": "Tenmal",
-   "group": "clay"
+   "group": "clay",
+   "applied": "2026-12-28"
   },
   {
    "id": "tribal-camp-m2-m68",
