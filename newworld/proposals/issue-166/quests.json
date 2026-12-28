@@ -1,5 +1,5 @@
 {
- "about": "The two main quests redesigned together with their places (owner, chat, 2026-12-27: \"The places and the main quests touching them should be reauthored holistically together\"). A proposal: no quest record, place record or explorer page changes until he approves.",
+ "about": "The two main quests redesigned together with their places (owner, chat, 2026-12-27: \"The places and the main quests touching them should be reauthored holistically together\"). A proposal: no quest record, place record or explorer page changes until he approves. Revised 2026-12-28 for his ask that the hunt's dungeons be long and have puzzles, with a great broken water work at Eurydike (item 24; hunt.json has the size and the puzzles of both).",
  "quests": [
   {
    "id": "mn08",
@@ -18,14 +18,14 @@
    ],
    "now": [
     "Show the keystone to the elder in Toklea.",
-    "Swim to the chest in Zul-Etha, past crocodiles that lie on the roofs.",
+    "Swim to the chest in Zul-Etha, past crocodiles that the old text put on the roofs.",
     "Take the stake back to the elder. She tells you about Eurydike.",
     "Report to Nesh-Deeka."
    ],
    "steps": [
     [
      "Toklea",
-     "You show the keystone to Hums-the-Long-Note in the Greathouse. She knows whose secret it is. She doesn't know the answer, because it was carved on the stake that never came home. She shows you the grave from the round quay. It is under water now, and its plain stake is leaning.",
+     "You show the keystone to Hums-the-Long-Note in the Greathouse. She knows whose secret it is. She doesn't know the answer. It was carved on a stake that never came home. She shows you the grave from the round quay. It is under water now, and its plain stake is leaning.",
      ""
     ],
     [
@@ -35,17 +35,22 @@
     ],
     [
      "Zul-Etha, the drowned street",
-     "Each roof peak is a dry attic with air in it, and you come up into it through the ceiling of the house below. You swim from one attic to the next with crocodiles in the street outside. In the second attic you meet Mends-the-Net, the Natai fisherman who first saw the stake. He is hiding from Sabira's crew and from the crocodiles. He has noticed that the rope joining the carts doesn't end at the last one.",
+     "Each roof peak is an attic with air in it, and you come up into it through the ceiling of the house below. You swim from one attic to the next with crocodiles in the street outside. Some of the hatches are blocked by what floated up against them, so you have to find a way round to the other side. In the second attic you meet Mends-the-Net, the Natai fisherman who first saw the stake. He is hiding from Sabira's crew and from the crocodiles. He has noticed that the rope joining the carts doesn't end at the last one.",
      "Shoot the crocodiles from an attic window. Calm them with Illusion. Or swim close along the house walls without being seen."
     ],
     [
+     "Zul-Etha, the carters' hall",
+     "The rope runs in at the doors of the carters' hall and down to a gate at the top of a flooded ramp. The carters lifted loads here with a hoist that has a stone weight on the other end of its rope. Three of the carts outside are full of stones. You load the hoist, and the gate comes up.",
+     "Raise the gate with the hoist. Or squeeze through the broken bars at the bottom of it, which takes a longer breath."
+    ],
+    [
      "Zul-Etha, the hidden stable",
-     "You follow the rope along the street from cart to cart, through the doors of the carters' hall and down a flooded ramp. It comes up in a stable cut into the rock, where the air is still good. The twelfth cart stands there with the gold in it. Beside it are the chest with the stake and the bones of two carters who stayed to guard them. One of them scratched the truth about the flood on the wall. An old bull crocodile lives in the pool between you and the cart.",
-     "Kill him from the ledge. Calm him. Or go round by the feeding troughs while he is at the other end."
+     "The ramp comes up in a yard cut into the rock, with a stable, a smithy and a feed store round it, and the air is still good. The twelfth cart stands at the back with the gold in it. Beside it are the chest with the stake and the bones of two carters who stayed to guard them. One of them scratched the truth about the flood on the wall. An old bull crocodile lives in the pool between you and the cart. The carters' pump still works. It lowers the pool until he is stuck in the deep end. A well at the back takes you up to the bank when you have finished.",
+     "Pump the pool down and walk past. Kill him from the ledge. Calm him. Or go round by the feeding troughs while he is at the other end."
     ],
     [
      "Toklea, the reading",
-     "Hums-the-Long-Note reads the stake with her fingers. It says that the keystone opens the tomb of the knight-captain at Eurydike, and that he lies across the road that the old kings took to the Root. She decides that the secret shouldn't be kept by one person again. She teaches the whole of it to Reeh-Tus, her apprentice, while you are there.",
+     "Hums-the-Long-Note reads the stake with her fingers. It says that the keystone opens the tomb of the knight-captain at Eurydike, and that he lies across the road that the old kings took to the Root. She decides that one person shouldn't have to carry the secret alone again. She teaches the whole of it to Reeh-Tus, her apprentice, while you are there.",
      ""
     ],
     [
@@ -87,9 +92,9 @@
    "down": [
     "Quest 8's steps, talk and journal",
     "The records of Zul-Etha, Toklea, Mir-Xal and Natai",
-    "Every mention of crocodiles on the roofs"
+    "Every mention of crocodiles on the roofs, because ours can't leave the water"
    ],
-   "made": "Quests can already do every kind of thing in this one. I'd try two of them early, because the drowned street depends on them. One is the flooded ramp that you swim through. The other is a calming spell on a crocodile in water."
+   "made": "Quests can already do almost every kind of thing in this one. Three are worth trying early, because the drowned street depends on them. They are the flooded ramp that you swim through, a calming spell on a crocodile in water, and the pool that goes down when you pump. Its size and its puzzles are in the list of dungeons on this page."
   },
   {
    "id": "mn09",
@@ -98,10 +103,10 @@
    "places": [
     "kothringi-ruin-m25-m80"
    ],
-   "idea": "Under the knights' hall is the road that the priest-kings took to the Root. The knights guarded it until they died, and their captain had himself buried across it.",
+   "idea": "Under the knights' hall is the road that the priest-kings took to the Root. The knights shut it with its own water gates and guarded it until they died, and their captain had himself buried across it.",
    "wrong": "Now you walk down one barracks room, search a pack, open a door and leave. You never find out who the knights were or what they guarded, and the Unbound are three people at a fire.",
    "truth": [
-    "The priest-kings of the Argonians cut a great road under the ground toward the Root. When the last king fell, his Kothringi knights were ordered to break it so that he could not be followed. They built their hall over the way in and guarded it from then on, though Gideon knew them as part of its garrison.",
+    "The priest-kings of the Argonians cut a great road under the ground toward the Root. The people who cut it set water gates along it, so that it could be flooded or drained. When the last king fell, his Kothringi knights were ordered to break the road so that he could not be followed. They smashed the last gate and let the water in. They built their hall over the way down and guarded it from then on, though Gideon knew them as part of its garrison.",
     "The Flu reached them in 2E 560. Their captain was the first to die. He had drawn a map of what lay past the broken road and locked it away in a mine. His knights buried him across the road with the mine's mark, as he had asked. The rest of the garrison barred the barracks from the outside with the sick and the well together inside. That is why these dead don't rest."
    ],
    "now": [
@@ -123,18 +128,23 @@
     ],
     [
      "Eurydike, the barracks",
-     "The inside of the door is scored with marks from swords and hands. Sick-beds stand along the walls. A letter to the garrison, begging it to open the door, was never sent. Six of the knights still walk here. An iron gate at the far end shuts off a stair going down.",
+     "The inside of the door is scored with marks from swords and hands. Sick-beds stand along the walls. A letter to the garrison, begging it to open the door, was never sent. Six of the knights still walk here. An iron gate at the far end shuts off a stair going down. Through a grating beside it you can see lamps moving a long way below.",
      "Fight the knights. Turn them with Restoration. Or go quietly. The gate's key is on the dead sergeant, its lock can be picked, and the robbers' hole comes down on the far side of it."
     ],
     [
+     "Eurydike, the cistern",
+     "The stair goes down past the knights' workshops to a great cistern. A stone gate in its wall is worked by two old levers, and here you find out what it does. It empties this hall and fills the next one. The knights built a door of their own beside it, with four bronze plates that ring when they are struck. The orders for the watch are still painted on the wall, and they give the order of the notes.",
+     "Work the water gate and walk through. Strike the plates in the right order. Or climb down the broken wall behind the workshops."
+    ],
+    [
      "Eurydike, the kings' road",
-     "The stair opens on a road as wide as a river, paved in black stone and going down into the dark. Carved kings as tall as houses stand along both sides. A deep drain of clear water runs beside it. Five of the Unbound are camped in the middle with lamps and jars of sap, in front of a tomb that blocks the way. The bottles in their packs are the grey paste. It is a poison that paralyses, and one of them can't move his hand because he spilled it.",
-     "Fight them. Calm them with Illusion. Or swim past in the drain and take a bottle from the packs at the edge of the light."
+     "You come out on a road as wide as a river, paved in black stone and going down into the dark. Four carved kings as tall as houses stand along it, and there is a water gate at the foot of each. A deep drain of clear water runs down one side. Five of the Unbound are camped at the lowest part with lamps and jars of sap. The pit round the tomb behind them is full of water, and they don't know how to empty it. The bottles in their packs are the grey paste. It is a poison that paralyses, and one of them can't move his hand because he spilled it.",
+     "Fight them. Calm them with Illusion. Swim past in the drain. Or open the second king's gate, which floods their camp, puts out the lamps and drives them up on to the steps."
     ],
     [
      "Eurydike, the tomb",
-     "The keystone opens it. The captain is sitting inside in his mail with the bronze disc on a stand behind him, and he gets up when he notices you. An account is cut in the wall. It says that the knights broke the road on their king's order, and that the captain's map of the way beyond is locked up under this mark. Past the tomb the road runs on a little way and drops into black water.",
-     "Fight him. Turn him. Or take the disc before he sees you."
+     "With the gates set in the right order, the pit round the tomb is dry and its door can be reached. The keystone opens it. The captain is sitting inside in his mail with the bronze disc on a stand behind him, and he gets up when he notices you. An account is cut in the wall. It says that the knights broke the road on their king's order, and that the captain's map of the way beyond is locked up under this mark. Past the tomb the road runs on a little way and goes down under black water. The gate that should drain it has no wheel.",
+     "Drain the pit, or climb down the ladder that the masons left in its side. Then fight him, turn him, or take the disc before he sees you."
     ],
     [
      "Eurydike, on the way out",
@@ -164,20 +174,21 @@
      ]
     ]
    ],
-   "gets": "A piece of Kothringi armour from the captain's tomb, besides the gold or the poison.",
+   "gets": "A piece of Kothringi armour from the captain's tomb, besides the gold or the poison. If you find the missing wheel at Vicrium in quest 10 you can come back, drain the end of the road and open the store of the kings' own guard.",
    "stays": [
     "You still learn that the grey paste is a poison, and still wonder why they would seal a tree. If you ask Weeps-for-No-Tree, she says to ask your employers how they knew that she would be here.",
     "It still ends with the disc and Vicrium, so quest 10 starts as before. The Unbound still haven't reached the mine when you get there.",
     "Nesh-Deeka having to ask is a clue to the ending. The order sees what the Hist trees see, and there are none under the stone."
    ],
-   "ours": "The lore says that Kothringi knights were a large part of Gideon's garrison and that the Flu killed their people from 2E 560. Our story already says that the knights guarded the kings' road. Placing the road here, the breaking of it and the barred door are ours.",
+   "ours": "The lore says that Kothringi knights were a large part of Gideon's garrison and that the Flu killed their people from 2E 560. Argonians of the island of Solstice send water through carved tunnels with gates. Our story already says that the knights guarded the kings' road. Placing the road here, its water gates, the breaking of it and the barred door are ours.",
    "down": [
     "Quest 9's steps, talk and journal",
     "Eurydike's record and what lies under it",
+    "The missing wheel, put beside the strongbox at Vicrium",
     "One line for Cuts-the-Old-Knot in quest 17",
     "A line for Gideon's diggers and guards about the barred door"
    ],
-   "made": "Quests can already do every kind of thing in this one. The road has to be built. It is a wide passage in the old Argonian stone with four carved kings and a broken end."
+   "made": "Quests can already do most of the things in this one. The new one is water that rises and falls between set heights in a closed hall. Skyrim's own Dragonborn dungeons do it, and we would try it once before building on it. The road has to be built. The main quest can be finished without moving any water."
   }
  ]
 }

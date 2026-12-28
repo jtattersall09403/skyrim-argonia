@@ -1,0 +1,804 @@
+{
+ "about": "Issue 166, items 21 and 22: the one sentence that each dungeon-type place would have about its puzzles or traps, in the manner of the people who made it (docs/design/dungeon-design.md, The province's works). High level only: the puzzle itself is designed with the place. `works` is the thing worked, checked so that no place shares it with its nearest neighbour; `need`: sure (Skyrim's own content does it) or try (one trial first). `none` is every dungeon-type place without one, with the reason. A proposal: no record is changed until he has taken a line.",
+ "styles": [
+  {
+   "id": "xanmeer",
+   "name": "The old Argonian temples",
+   "kind": "Weights hung on pulleys, water gates, and levers that do one thing when they are pushed and another when they are pulled. They are cut in stone and fitted in bronze. Most have failed because of silt, lost weights and gates that no longer shut.",
+   "lore": "The lever, the hanging weights, the darts and the blades are in the lore. Water gates are known on the island of Solstice, and using them here is ours."
+  },
+  {
+   "id": "ayleid",
+   "name": "The wild elves of Barsaebica",
+   "kind": "Light stones that open a door when they stand in the right place, and basins, canals and sluices. Their stones have been stolen or gone dark, and their channels have silted up.",
+   "lore": "The keystones and the gates worked by welkynd stones are in the lore. The arrangement of stones as a puzzle is ours."
+  },
+  {
+   "id": "kothringi",
+   "name": "The Kothringi",
+   "kind": "Sound, light on glass and silver, and bridges and hoists on metal rope. You play a note, strike a beat or turn a mirror. Ropes have snapped, and some of the notes are missing.",
+   "lore": "They wove rope of metal, buried their dead with beads, played chimes and drums, and judged things by their sound. Doors that open to a tune are ours."
+  },
+  {
+   "id": "velothi",
+   "name": "The Dark Elf households",
+   "kind": "The order of a family's dead, the threads of Mephala's priests, and lamps and strider shells on long chains. Most of their towers lean or have filled with sand.",
+   "lore": "House burial, Mephala and the shells are in the lore. Making puzzles of them is ours."
+  },
+  {
+   "id": "lilmothiit",
+   "name": "The Lilmothiit, the fox-folk",
+   "kind": "No machines at all. They hid things. You find a false end, a passage too narrow for a sword, a draught that stirs a kite, or mould that glows only in the dark.",
+   "lore": "They were wanderers who flew orange kites and left no machinery. The hiding places are ours."
+  },
+  {
+   "id": "orma",
+   "name": "The Orma",
+   "kind": "They were born without eyes, so their halls are dark and are solved by touch and echo.",
+   "lore": "That they had no eyes is in the lore. The halls are ours."
+  },
+  {
+   "id": "empire",
+   "name": "The Empire's forts and drains",
+   "kind": "Portcullises, bars, sluices, winches and flues, all of iron. Each does one plain thing, and the trouble comes from using two of them together. Rust has stopped some of them.",
+   "lore": "Imperial forts across the border have gates worked by levers. The drains and flues of these forts are ours."
+  },
+  {
+   "id": "works",
+   "name": "Mines and quarries",
+   "kind": "Carts, props, pumps, air doors, gas and loose roofs. Most of these can hurt whatever is chasing you as easily as they can hurt you.",
+   "lore": "The Empire's mines round Soulrest and the burning peat are in the lore. The machinery is ours."
+  },
+  {
+   "id": "clay",
+   "name": "The clay peoples",
+   "kind": "Dampers, flues, clay dams and water in clay channels. You send the smoke, the heat or the water somewhere else.",
+   "lore": "All of this is ours, from how clay is dug and fired."
+  },
+  {
+   "id": "tribes",
+   "name": "The living tribes",
+   "kind": "Snares, swinging weights, flint vine, and the stakes that pin down the dead. Some of it was hung last week.",
+   "lore": "Flint vine and grave-stakes are in the lore. The snares are ours."
+  },
+  {
+   "id": "wild",
+   "name": "Caves that nobody built",
+   "kind": "No machines. There is burning gas, lightning in shallow water, and animals that come to bait, to noise or to blood.",
+   "lore": "Gas, peat fire and the beasts are in the lore. Their use as puzzles is ours."
+  },
+  {
+   "id": "wreck",
+   "name": "Wrecks",
+   "kind": "Tilted decks, cargo that slides, ship's tackle and trapped air.",
+   "lore": "Ours, from how a ship is rigged and loaded."
+  },
+  {
+   "id": "outlaw",
+   "name": "Outlaws in other people's ruins",
+   "kind": "Traps made out of whatever was lying about: bone chimes, tripwires and stacked furniture. You can usually turn them against the people who set them.",
+   "lore": "Ours."
+  }
+ ],
+ "places": [
+  {
+   "id": "tribal-camp-m9-m70",
+   "manner": "xanmeer",
+   "works": "the ball game",
+   "need": "sure",
+   "line": "The jade masks and the paintings on the walls make a puzzle about the old ball game, with a door at the end of it."
+  },
+  {
+   "id": "bucalos",
+   "manner": "xanmeer",
+   "works": "weights",
+   "need": "sure",
+   "line": "Some of its doors still move by weights and pulleys. The maze below turns the opposite way from the maze above."
+  },
+  {
+   "id": "sunken-ruin-31-m110",
+   "manner": "xanmeer",
+   "works": "lamp oil",
+   "need": "sure",
+   "line": "The lamp-house has channels and shutters for burning oil, which light the lower rooms or set fire to them."
+  },
+  {
+   "id": "sunken-ruin-28-m103",
+   "manner": "xanmeer",
+   "works": "sap",
+   "need": "sure",
+   "line": "Hard sap has sealed the inner rooms. It softens where the temple's braziers are lit again."
+  },
+  {
+   "id": "quarry-m14-m107",
+   "manner": "xanmeer",
+   "works": "falling stone",
+   "need": "sure",
+   "line": "The heap of statues shifts under a climber. Some of them can be sent down to make a way across."
+  },
+  {
+   "id": "sunken-ruin-24-m109",
+   "manner": "xanmeer",
+   "works": "levers",
+   "need": "sure",
+   "line": "One of the priests' levers still works. Pushing it does something different from pulling it."
+  },
+  {
+   "id": "outpost-7-m69",
+   "manner": "xanmeer",
+   "works": "a map in stone",
+   "need": "sure",
+   "line": "The plan of the mesa carved in the floor is a puzzle about the old Argonians' water gates. Anyone who solves it will know how the ones at Ayiin work."
+  },
+  {
+   "id": "sunken-ruin-30-m101",
+   "manner": "xanmeer",
+   "works": "the sun stone",
+   "need": "sure",
+   "line": "The chains that carry the sun stone can still be worked. Different doors open as its light falls in different places."
+  },
+  {
+   "id": "farm-6-m97",
+   "manner": "xanmeer",
+   "works": "water in bowls",
+   "need": "sure",
+   "line": "The stone bearers' bowls are weights. Filling them with water moves a door in the flooded hall."
+  },
+  {
+   "id": "outpost-1-m81",
+   "manner": "xanmeer",
+   "works": "darkness",
+   "need": "try",
+   "line": "There are lamps on the four tiers, but the Ghost People come to any that is lit."
+  },
+  {
+   "id": "tselan",
+   "manner": "xanmeer",
+   "works": "water",
+   "need": "sure",
+   "line": "The dry fountain on the buried street belongs to an old Argonian water work. Starting it again opens the way to the tomb."
+  },
+  {
+   "id": "tribal-camp-m2-m71",
+   "manner": "xanmeer",
+   "works": "upside-down traps",
+   "need": "sure",
+   "line": "Some of the temple's traps still work, although the whole building is upside down and so are they."
+  },
+  {
+   "id": "outpost-m1-m61",
+   "manner": "xanmeer",
+   "works": "weights",
+   "need": "sure",
+   "line": "The great gate at the foot of the pyramid opens when the right weight of offerings lies on its shelves."
+  },
+  {
+   "id": "sunken-ruin-27-m111",
+   "manner": "xanmeer",
+   "works": "falling stone",
+   "need": "sure",
+   "line": "Every floor in the leaning tower is a slope. Loose stone blocks can be let go to slide down on what is below."
+  },
+  {
+   "id": "ayleid-ruin-m18-m71",
+   "manner": "ayleid",
+   "works": "water",
+   "need": "sure",
+   "line": "The white arches carried water as well as a road. Turning the water away empties the sunken hall."
+  },
+  {
+   "id": "ayleid-ruin-m15-m69",
+   "manner": "ayleid",
+   "works": "light stones",
+   "need": "sure",
+   "line": "Relic-hunters have pulled the elves' light stones off their stands. The lord's tomb opens when they are set back."
+  },
+  {
+   "id": "mine-25-m68",
+   "manner": "ayleid",
+   "works": "light stones",
+   "need": "sure",
+   "line": "The blue stones were the theatre's stage lights. Setting them as they once were opens what is under the stage."
+  },
+  {
+   "id": "gandranen",
+   "manner": "ayleid",
+   "works": "written tablets",
+   "need": "sure",
+   "line": "The Fenlord's door is a puzzle in clay tablets, which are buried at different depths in the library."
+  },
+  {
+   "id": "joxhi",
+   "manner": "ayleid",
+   "works": "light stones",
+   "need": "sure",
+   "line": "Each of the seven round rooms was locked by a light stone. The robbers have wedged only some of them open."
+  },
+  {
+   "id": "loriasel",
+   "manner": "ayleid",
+   "works": "keystones",
+   "need": "sure",
+   "line": "The hall of keystones has a puzzle that can be understood only by a visitor who has seen on the way down what each kind of stone does."
+  },
+  {
+   "id": "ayleid-ruin-m8-m65",
+   "manner": "ayleid",
+   "works": "water",
+   "need": "sure",
+   "line": "The bath-house has a puzzle of water. Its silted sluice can be cleared, after which each hall can be filled or emptied."
+  },
+  {
+   "id": "tribal-camp-m7-m80",
+   "manner": "ayleid",
+   "works": "silt",
+   "need": "sure",
+   "line": "Silt has buried half of the elves' light stones. Uncovering the right ones opens the guard-rooms."
+  },
+  {
+   "id": "peak-m4-m90",
+   "manner": "kothringi",
+   "works": "light",
+   "need": "sure",
+   "line": "The beads in the cavern walls can be seen only by torchlight. They mark the safe way to the headmen's vault."
+  },
+  {
+   "id": "khariton",
+   "manner": "kothringi",
+   "works": "mooring rings",
+   "need": "sure",
+   "line": "The quay's bronze rings work shutters in its arches, which let the water out of one and into another."
+  },
+  {
+   "id": "tribal-camp-m22-m83",
+   "manner": "kothringi",
+   "works": "sound",
+   "need": "sure",
+   "line": "The knocking has a beat. The town's bronze doors open when the same beat is struck on them."
+  },
+  {
+   "id": "kothringi-ruin-m24-m89",
+   "manner": "kothringi",
+   "works": "mirrors",
+   "need": "sure",
+   "line": "The silver mirrors on the shelves are a puzzle of light, which opens the second room."
+  },
+  {
+   "id": "kothringi-ruin-m14-m71",
+   "manner": "kothringi",
+   "works": "hoists",
+   "need": "sure",
+   "line": "The masons' slings still hang in the shaft. A half-cut figure can be let down in them to open the lower galleries."
+  },
+  {
+   "id": "kothringi-ruin-m21-m84",
+   "manner": "kothringi",
+   "works": "daylight",
+   "need": "sure",
+   "line": "Daylight comes in through the carved eyes. Closing some of them puts it on the one face that opens."
+  },
+  {
+   "id": "kothringi-ruin-m19-m79",
+   "manner": "kothringi",
+   "works": "turning stones",
+   "need": "sure",
+   "line": "The doorways in the rings are out of line. Some of the grave slabs between them turn."
+  },
+  {
+   "id": "kothringi-ruin-m23-m76",
+   "manner": "kothringi",
+   "works": "metal rope",
+   "need": "sure",
+   "line": "The potters' bridge of metal rope has a puzzle at each end of it, one of them on the wrong side of the split."
+  },
+  {
+   "id": "tydeos",
+   "manner": "kothringi",
+   "works": "weights",
+   "need": "sure",
+   "line": "The slabs of the fallen floor still tip under a visitor's weight. The Kothringi's old racks and lines can be used to make a way across them."
+  },
+  {
+   "id": "velothi-ruin-28-m82",
+   "manner": "velothi",
+   "works": "the river chain",
+   "need": "sure",
+   "line": "The windlasses for the old river chain also work the door between the two towers."
+  },
+  {
+   "id": "velothi-ruin-24-m84",
+   "manner": "velothi",
+   "works": "falling things",
+   "need": "sure",
+   "line": "The household's furniture has slid to the low end and jammed there. Pulling out the wrong piece brings the rest down."
+  },
+  {
+   "id": "bala-karag",
+   "manner": "velothi",
+   "works": "keys in other towers",
+   "need": "sure",
+   "line": "The seven tombs open one another. Each lord's door is worked from another lord's tower."
+  },
+  {
+   "id": "balormaak",
+   "manner": "velothi",
+   "works": "chains",
+   "need": "sure",
+   "line": "The striders' shells still hang on their chains above the hall. They can be drawn along to make a way over it."
+  },
+  {
+   "id": "velothi-ruin-23-m97",
+   "manner": "velothi",
+   "works": "star lamps",
+   "need": "sure",
+   "line": "The brass lamps were hung as the stars stood over the family's old home. The vault opens when the lost ones are put back."
+  },
+  {
+   "id": "kaochalit",
+   "manner": "velothi",
+   "works": "the order of the dead",
+   "need": "sure",
+   "line": "Rockfalls are set on the well stair. The last door opens for a visitor who has learnt in what order the household is buried."
+  },
+  {
+   "id": "kharraluhl",
+   "manner": "velothi",
+   "works": "hanging things",
+   "need": "sure",
+   "line": "The household's own snares hang from its vaults on lamp chains. The scavengers have set off only some of them."
+  },
+  {
+   "id": "kornakim",
+   "manner": "velothi",
+   "works": "sand",
+   "need": "try",
+   "line": "Sand can be let out of the buried rooms through their shutters. It clears one door as it covers another."
+  },
+  {
+   "id": "velothi-ruin-28-m92",
+   "manner": "velothi",
+   "works": "the order of the dead",
+   "need": "sure",
+   "line": "Four rows of tombs are joined by stairs that open when the family's stones are set in the order of their lives."
+  },
+  {
+   "id": "ovezza",
+   "manner": "velothi",
+   "works": "thread",
+   "need": "sure",
+   "line": "The spider door has a puzzle in the manner of Mephala's priests. Some of its threads open it, while others do harm."
+  },
+  {
+   "id": "virtluush",
+   "manner": "velothi",
+   "works": "silk and bait",
+   "need": "try",
+   "line": "The iron cage still goes down into the pit. The spiders come down after whatever is put in it."
+  },
+  {
+   "id": "lilmothiit-ruin-19-m110",
+   "manner": "lilmothiit",
+   "works": "light",
+   "need": "sure",
+   "line": "The map cut in the floor of the last hall is a puzzle of light and mould. It leads to a den that has been shut since the fox-folk left."
+  },
+  {
+   "id": "lilmothiit-ruin-10-m103",
+   "manner": "lilmothiit",
+   "works": "fitted swords",
+   "need": "sure",
+   "line": "Each clay shelf has the print of one sword in it. Laying the right blade back in its print opens a way on."
+  },
+  {
+   "id": "lilmothiit-ruin-23-m103",
+   "manner": "lilmothiit",
+   "works": "hidden ways",
+   "need": "sure",
+   "line": "The coil has false ends, but a worn post gives away the gallery behind one of them."
+  },
+  {
+   "id": "lilmothiit-ruin-1-m107",
+   "manner": "lilmothiit",
+   "works": "draughts",
+   "need": "sure",
+   "line": "Some of the eighty sleeping-holes go right through. A kite stirs in front of each one that does."
+  },
+  {
+   "id": "shalaia",
+   "manner": "lilmothiit",
+   "works": "hidden ways",
+   "need": "sure",
+   "line": "The fox-folk's rooms at the bottom have doors hidden in their shell walls."
+  },
+  {
+   "id": "lilmothiit-ruin-12-m110",
+   "manner": "lilmothiit",
+   "works": "jars and pits",
+   "need": "sure",
+   "line": "The fox-folk hid cuts between their pits behind the standing jars and laid thin floors over the deepest ones."
+  },
+  {
+   "id": "gemin",
+   "manner": "orma",
+   "works": "darkness",
+   "need": "sure",
+   "line": "No light burns on any of the five levels, so all of its puzzles are solved by ear and by touch."
+  },
+  {
+   "id": "agia-nero",
+   "manner": "empire",
+   "works": "hoists",
+   "need": "sure",
+   "line": "The well's old hoists still run in the shaft. They move the shutters and loads that block the lower floors."
+  },
+  {
+   "id": "imperial-ruin-22-m105",
+   "manner": "empire",
+   "works": "gates",
+   "need": "sure",
+   "line": "Whoever swims in by the drain has to work out how the dead soldiers' bar and gate are opened from the inside."
+  },
+  {
+   "id": "fort-gysilla",
+   "manner": "empire",
+   "works": "smoke",
+   "need": "sure",
+   "line": "The three iron lids of the old flue turn the smoke from one passage to another."
+  },
+  {
+   "id": "fort-reedmoth",
+   "manner": "empire",
+   "works": "fire",
+   "need": "sure",
+   "line": "Below the iron door, the Legion's old valves still turn the burning gas from one part of the stair to another."
+  },
+  {
+   "id": "fort-rustmoth",
+   "manner": "empire",
+   "works": "water",
+   "need": "sure",
+   "line": "The spring cave has a blocked drain. The way on opens when the water has gone down."
+  },
+  {
+   "id": "fort-swiftmoth",
+   "manner": "empire",
+   "works": "gates",
+   "need": "try",
+   "line": "The Legion's drain has a gate at each end, with which its crocodiles can be let in or shut out."
+  },
+  {
+   "id": "imperial-ruin-m19-m74",
+   "manner": "empire",
+   "works": "doors",
+   "need": "sure",
+   "line": "Forty families hung forty doors on one lane. The marks on the posts give a clue to which of them have rooms behind."
+  },
+  {
+   "id": "imperial-ruin-2-m109",
+   "manner": "empire",
+   "works": "heat",
+   "need": "try",
+   "line": "The blind spiders climb toward heat, so a lit forge will draw them out of the gatehouse."
+  },
+  {
+   "id": "rainbreaker-keep",
+   "manner": "empire",
+   "works": "gates",
+   "need": "sure",
+   "line": "The pirates have mended the keep's portcullis and trapped its stairs. The cistern is the way round both."
+  },
+  {
+   "id": "imperial-ruin-18-m112",
+   "manner": "empire",
+   "works": "a tower on its side",
+   "need": "sure",
+   "line": "The drowned tower lies on its side with air along the top of it. Its doors are in the floor and the ceiling now, so a diver has to work out which of them lead on to the lamp."
+  },
+  {
+   "id": "sunken-ruin-30-m108",
+   "manner": "empire",
+   "works": "chains",
+   "need": "sure",
+   "line": "The salvage company's great chains run through the spire from top to bottom. Slackening the right one frees a door."
+  },
+  {
+   "id": "imperial-ruin-m23-m103",
+   "manner": "empire",
+   "works": "water",
+   "need": "sure",
+   "line": "The cellar under the strongroom floods and drains by a sluice. The outlaws have not found out how it works."
+  },
+  {
+   "id": "mine-m22-m103",
+   "manner": "works",
+   "works": "coloured fire",
+   "need": "sure",
+   "line": "Each colour of fire on the benches burns from its own vent. Blocking one with ash makes the others burn higher, so the way down is a puzzle of which to stop first."
+  },
+  {
+   "id": "outpost-m11-m102",
+   "manner": "works",
+   "works": "fire",
+   "need": "sure",
+   "line": "The company's air doors still turn the peat fire from one gallery to the next."
+  },
+  {
+   "id": "mine-m17-m106",
+   "manner": "works",
+   "works": "water",
+   "need": "sure",
+   "line": "The mine's hand pump still clears the drowned third level, a little at a time."
+  },
+  {
+   "id": "nacydes",
+   "manner": "works",
+   "works": "falling rock",
+   "need": "sure",
+   "line": "The miners left loose roofs between their pillars. A visitor can bring one down on whatever follows him."
+  },
+  {
+   "id": "mine-m12-m107",
+   "manner": "works",
+   "works": "carts",
+   "need": "try",
+   "line": "The winch can still send an ore cart down the slope. What it hits at the bottom gives way."
+  },
+  {
+   "id": "tarak-shan",
+   "manner": "works",
+   "works": "props",
+   "need": "sure",
+   "line": "Both armies left the props that would bring down their mines. They can still be used."
+  },
+  {
+   "id": "mine-5-m64",
+   "manner": "works",
+   "works": "ringing crystal",
+   "need": "sure",
+   "line": "A hollow crystal rings under a tap but bursts under a boot, so the way across the clay floor is found by ear."
+  },
+  {
+   "id": "mine-16-m69",
+   "manner": "works",
+   "works": "props",
+   "need": "sure",
+   "line": "The old crews wedged up the roof wherever it was rubble. Those wedges can be knocked out."
+  },
+  {
+   "id": "tribal-camp-m13-m77",
+   "manner": "clay",
+   "works": "water",
+   "need": "sure",
+   "line": "Clay dams divide the flooded galleries. A broken dam empties one of them into the next."
+  },
+  {
+   "id": "gaweja",
+   "manner": "clay",
+   "works": "smoke",
+   "need": "sure",
+   "line": "The cold ovens on the buried street share one flue. Smoke sent through it drives the centipedes out of a doorway."
+  },
+  {
+   "id": "mine-20-m70",
+   "manner": "clay",
+   "works": "smoke",
+   "need": "sure",
+   "line": "The lime-burners' air shafts can fill a gallery with smoke or clear it."
+  },
+  {
+   "id": "marzai",
+   "manner": "clay",
+   "works": "heat",
+   "need": "sure",
+   "line": "The kiln's dampers turn the fire from chamber to chamber. They have to be worked in the right order to cross."
+  },
+  {
+   "id": "outpost-1-m75",
+   "manner": "tribes",
+   "works": "snares",
+   "need": "sure",
+   "line": "The zealots have hung weights and snares down the whole root road for anyone who comes to tap it."
+  },
+  {
+   "id": "abandoned-village-m11-m107",
+   "manner": "tribes",
+   "works": "flint vine",
+   "need": "sure",
+   "line": "Living flint vine grows down the tunnel. It catches fire at a spark, so it can be used as a rope or as a fuse."
+  },
+  {
+   "id": "outpost-m3-m83",
+   "manner": "tribes",
+   "works": "grave-stakes",
+   "need": "sure",
+   "line": "Each loose stake can be driven back into its hollow, which makes the bog blight that belongs to it lie down again."
+  },
+  {
+   "id": "abandoned-village-m10-m100",
+   "manner": "tribes",
+   "works": "grave-stakes",
+   "need": "sure",
+   "line": "The carved posts and the empty pits under the tree make a puzzle of who was buried where, which leads to what was buried with the headman."
+  },
+  {
+   "id": "badal",
+   "manner": "wild",
+   "works": "water",
+   "need": "sure",
+   "line": "The dyers' old gates turn each spring from its own cavern into the next."
+  },
+  {
+   "id": "abandoned-village-2-m104",
+   "manner": "wild",
+   "works": "beasts",
+   "need": "try",
+   "line": "The haj mota come to orange-grass. A bundle of it can be used to draw them out of the burrow."
+  },
+  {
+   "id": "outpost-m19-m103",
+   "manner": "wild",
+   "works": "gas",
+   "need": "sure",
+   "line": "Gas gathers in the galleries under the hamlet. A flame lit in the right place burns a way through."
+  },
+  {
+   "id": "percar-scar",
+   "manner": "wild",
+   "works": "fire",
+   "need": "sure",
+   "line": "Burning vents bar the hollow. A visitor can choke them with rock or turn them on the outlaws."
+  },
+  {
+   "id": "lilmothiit-ruin-20-m105",
+   "manner": "wild",
+   "works": "noise",
+   "need": "try",
+   "line": "Dry bones and shells lie thick on the floor. Treading on them wakes the crocodiles in the pools, so the way through is a puzzle of noise."
+  },
+  {
+   "id": "cave-11-m71",
+   "manner": "wild",
+   "works": "beasts",
+   "need": "try",
+   "line": "The hackwings come to carrion. A visitor can use it to clear them off the ledge."
+  },
+  {
+   "id": "outpost-m7-m77",
+   "manner": "wild",
+   "works": "lightning",
+   "need": "sure",
+   "line": "The eggs send sparks through the shallow water at even intervals. The dry ways across have to be found or made."
+  },
+  {
+   "id": "yalugo",
+   "manner": "wild",
+   "works": "noise",
+   "need": "try",
+   "line": "The leviathan is blind and comes to noise. A visitor can draw her to one end of the tunnel and leave by the other."
+  },
+  {
+   "id": "chasepoint",
+   "manner": "wreck",
+   "works": "cargo",
+   "need": "sure",
+   "line": "The buried hold still has the ship's tackle in it, which can shift what has slid down and jammed at the bow."
+  },
+  {
+   "id": "southwatch-keep",
+   "manner": "wreck",
+   "works": "cargo",
+   "need": "sure",
+   "line": "The three broken ships in the sea-cave are jammed against one another. Some of their timbers will bear a climber's weight, while others will fall."
+  },
+  {
+   "id": "shipwreck-25-m111",
+   "manner": "wreck",
+   "works": "the crane",
+   "need": "sure",
+   "line": "The hook of the salvage crane is still fast to the stone that sank her. Freeing it opens the hold."
+  },
+  {
+   "id": "shipwreck-42-m78",
+   "manner": "wreck",
+   "works": "trapped air",
+   "need": "sure",
+   "line": "Each deck has air under it. The hatches have to be opened in an order that lets a diver go from one to the next."
+  },
+  {
+   "id": "shipwreck-32-m62",
+   "manner": "wreck",
+   "works": "a hold on end",
+   "need": "sure",
+   "line": "The ship stands on her bow, so her hatches are doors in a shaft. Her cargo falls past whoever cuts it loose."
+  },
+  {
+   "id": "imperial-ruin-14-m109",
+   "manner": "outlaw",
+   "works": "falling things",
+   "need": "sure",
+   "line": "The squatters have rigged the looted furniture so that it comes down on anyone who touches the wrong piece."
+  },
+  {
+   "id": "lilmothiit-ruin-14-m113",
+   "manner": "outlaw",
+   "works": "sound",
+   "need": "sure",
+   "line": "The smugglers have strung bone chimes across the fox-folk's tunnels. A careful visitor can take them down or go round them by the vents."
+  }
+ ],
+ "none": [
+  {
+   "name": "Finished places",
+   "why": "Coldbrine Mine, Calvian Waystation and Nenria are already made. I am not suggesting any change to them.",
+   "ids": [
+    "mine-28-m65",
+    "imperial-ruin-m7-m61",
+    "nenria"
+   ]
+  },
+  {
+   "name": "Small wrecks",
+   "why": "Six wrecks have one chest and one or two rooms. The dive is what makes each of them worth a visit.",
+   "ids": [
+    "shipwreck-m36-m95",
+    "shipwreck-35-m71",
+    "shipwreck-m25-m113",
+    "shipwreck-m30-m91",
+    "shipwreck-0-m111",
+    "shipwreck-25-m95"
+   ]
+  },
+  {
+   "name": "Too small",
+   "why": "These have one to three rooms, or one beast in a hole.",
+   "ids": [
+    "imperial-ruin-m34-m96",
+    "peak-m11-m84",
+    "imperial-ruin-m17-m113",
+    "lilmothiit-ruin-m6-m104",
+    "fort-silvermoth",
+    "fort-willowmoth",
+    "abandoned-village-9-m97",
+    "tribal-camp-m12-m74",
+    "tribal-camp-12-m71",
+    "tribal-camp-19-m79",
+    "seafalls-lighthouse",
+    "lighthouse-9-m114",
+    "outlaw-camp-38-m77"
+   ]
+  },
+  {
+   "name": "Already have their own",
+   "why": "Kelp-Mouth has its flooded passage, Ra'tal Den its blades and darts, Canebrake its falling gate, Medusa Fig its live figures among the stone ones, Uxith-Tzel its stake, and Hollow Tide Camp its tripwire.",
+   "ids": [
+    "cave-m32-m92",
+    "lilmothiit-ruin-m6-m97",
+    "imperial-ruin-m19-m82",
+    "outpost-6-m77",
+    "outpost-22-m77",
+    "outlaw-camp-36-m80"
+   ]
+  },
+  {
+   "name": "People live in them",
+   "why": "The rooms underneath are somebody's home, workshop or store. A trap there would kill the family first.",
+   "ids": [
+    "fort-thornmoth",
+    "tribal-camp-m18-m91",
+    "outpost-m16-m68",
+    "arorha",
+    "armanias",
+    "yina",
+    "outpost-2-m96",
+    "tenmal"
+   ]
+  },
+  {
+   "name": "Part of the main quest",
+   "why": "Echo Deep ends at a slab under Teku-Sul. Its puzzles belong to the tower and are in the first list.",
+   "ids": [
+    "echo-deep"
+   ]
+  }
+ ]
+}

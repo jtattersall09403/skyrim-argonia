@@ -1,0 +1,399 @@
+{
+ "about": "Issue 166, item 24: what each main quest that goes to a dungeon would have in it, by docs/design/dungeon-design.md. `now` is what the quest has today, `size` and `shape` the size and layout asked of the builder, `puzzles` what the player works out, `ties` what they have to do with what the quest finds there, `other` the way through without each, `made` what the game needs. Quests 2, 6 and 7 go to finished places, so theirs are edits of those places. Quests 8 and 9 are written into quests.json as well. A proposal: no quest, place or explorer page changes until he approves.",
+ "none": [
+  [
+   "Main quests 1, 3, 4 and 5",
+   "They go to towns, a landing and a camp in the open, and none of them has a dungeon in it."
+  ]
+ ],
+ "quests": [
+  {
+   "id": "mn02",
+   "code": "Main quest 2",
+   "title": "The moss in the cave",
+   "place": "The cave under Risen Lotus",
+   "places": [
+    "outpost-m11-m63"
+   ],
+   "now": "A winding passage goes down to a cave with a warm black lake, where you pick the moss.",
+   "size": "Four new rooms on two levels, with one way round.",
+   "shape": "The passage and the lake stay as they are. Four rooms are added off the passage, behind an old stone door. They come out on a high ledge above the lake, and you can drop from it into the water near where you started.",
+   "puzzles": [
+    [
+     "The two-way lever",
+     "A lever carved as a reptile's head opens the stone door when you push it. When you pull it, darts fly out of the wall beside it. A pushing hand is carved on the door. Every old Argonian lever in the province works by this rule, so you learn it here, where a mistake costs you very little."
+    ],
+    [
+     "The ledge",
+     "The second lever is across a gap, and the plate that opens the way back is under a stone jar. You shift the jar or break it."
+    ]
+   ],
+   "ties": "The rooms were a shrine of the old Argonians, whose stone temples are called xanmeers. The first of their carved kings is in it, before you know who they were.",
+   "other": "You can walk past the door. The moss doesn't depend on it.",
+   "made": "Lever, stone door and darts are all in the game's own content.",
+   "built": "This place is finished, so this would be an edit to it: one new door in the passage wall and the four rooms. Nothing that stands there would change."
+  },
+  {
+   "id": "mn06",
+   "code": "Main quest 6",
+   "title": "The Collector's silver",
+   "place": "The cellar under Gideon South Watch",
+   "places": [
+    "imperial-ruin-m25-m85"
+   ],
+   "now": "A hidden hatch leads down to a passage, a guard's post and a strongroom with a locked chest.",
+   "size": "Six new rooms on two levels, with two ways into the strongroom.",
+   "shape": "An older cistern lies under the cellar. You get into it from the drain or by a grating behind the guard's post. It winds round below all four rooms and comes up inside the strongroom, so the guard can be avoided completely.",
+   "puzzles": [
+    [
+     "The two gates",
+     "The Legion built the cistern with two iron gates on one chain, so that when one goes up the other comes down. You have to be on the right side when you pull it. A stone block lies beside one of them, and with that wedged underneath, the gate can't close."
+    ],
+    [
+     "The sluice",
+     "A hand wheel lets the water out of the last tank and shows you the steps to the strongroom."
+    ]
+   ],
+   "ties": "The smugglers bring their goods in by water, and this is how they do it. The Collector's silver came the same way.",
+   "other": "The hatch, the key on the smugglers' leader and the lock all work as they do now.",
+   "made": "Gates and wheels are in the game's own content. Water that drops to a second height inside a closed room is there too, but we have never made one and would try it once first.",
+   "built": "This place is finished, so this would be an edit to it: the grating, a hole in the strongroom floor and the six rooms under them."
+  },
+  {
+   "id": "mn07",
+   "code": "Main quest 7",
+   "title": "The captain of the Pale Harvest",
+   "place": "The wreck of the Pale Harvest",
+   "places": [
+    "shipwreck-33-m67"
+   ],
+   "now": "You swim in, pass or fight four dead hands who are still farming rice in the hold, and take the keystone from the captain's strongbox.",
+   "size": "No new rooms. Her hold and two decks are joined by one more hatch, which lets you go round in a ring.",
+   "shape": "The ship stays exactly as she is. The puzzles use what is already on board.",
+   "puzzles": [
+    [
+     "The ship's bell",
+     "The dead crew still live by the ship's bell. If you ring it, all four of them leave the rows and go up to the deck for their meal. The way to the captain's cabin is clear until they come back."
+    ],
+    [
+     "The slanting cargo",
+     "She lies on her side, and the crates above the field are roped to the beams. Cut one rope and they slide down on whoever is below. Cut the other and they pile up into a stair to the upper deck."
+    ]
+   ],
+   "ties": "The crew carried on with their work after they died, so their habits are the key to getting past them.",
+   "other": "You can still fight the crew or swim round them, as now.",
+   "made": "The bell needs the crew to change what they do when it rings, which our quests already do. Cargo that slides once is a new thing for us, and we would try it once first.",
+   "built": "This place is finished, so this would be an edit to it: a bell, some rope and crates, and one hatch."
+  },
+  {
+   "id": "mn08",
+   "code": "Main quest 8",
+   "title": "Bringing Home a Grave-Stake",
+   "place": "The drowned street and the hidden stable of Zul-Etha",
+   "places": [
+    "abandoned-village-m4-m109"
+   ],
+   "now": "You swim to a chest in one drowned street and swim back.",
+   "size": "About sixteen rooms on three levels, with two ways round.",
+   "shape": "Seven houses of the street can be entered, each with air under its roof. A ramp under the carters' hall leads to a yard cut in the rock, with a stable, a smithy, a feed store, a cart shed and a well. The well comes up on the bank behind the platform, so you don't have to swim the street twice.",
+   "puzzles": [
+    [
+     "Air from roof to roof",
+     "Every attic has air in it, and no swim between two of them is longer than ten metres. Some hatches are held shut by what floated up against them, and you have to come at those from the other side."
+    ],
+    [
+     "The carters' hoist",
+     "A hoist in the hall lifted carts by loading stones on the other end of its rope. You use it to raise the gate at the foot of the ramp. The stones are lying about in the street, and three of the carts are full of them."
+    ],
+    [
+     "The well and the bull crocodile",
+     "The carters' pump lowers the stable pool by half. The old crocodile is left in the deep end, where he can't reach the ledge that leads to the twelfth cart."
+    ]
+   ],
+   "ties": "The carters drowned their own village to hide the gold. The same tackle that they hauled it with lets you find it.",
+   "other": "The gate at the ramp has a gap that a swimmer can use, and the crocodile can be fought, calmed or avoided.",
+   "made": "Hatches and gates are in the game's own content. The lowered pool is the one new thing, and we would try it once first.",
+   "built": ""
+  },
+  {
+   "id": "mn09",
+   "code": "Main quest 9",
+   "title": "Eurydike's Restless Knights",
+   "place": "Eurydike and the old kings' road",
+   "places": [
+    "kothringi-ruin-m25-m80"
+   ],
+   "now": "One barracks room and one tomb.",
+   "size": "About thirty rooms on five levels, with three ways back to the hall.",
+   "shape": "The knights' hall stands on top. Below it are the barred barracks, then the workshops and the great cistern, then the kings' road with four carved kings as tall as houses, and at the bottom the drains under the road. From the first stair you look down through a grating at the lamps of the Unbound, long before you can reach them.",
+   "puzzles": [
+    [
+     "The kings' water gates",
+     "A water gate stands at the foot of each of the four carved kings. The old Argonians used them to flood or empty the road. You learn how one works in the cistern, where nothing can hurt you. On the road each gate empties one hall and fills another. The right order drains the pit round the captain's tomb."
+    ],
+    [
+     "Turning the water on the Unbound",
+     "One of the gates fills the low part of the road where the Unbound are camped. It puts out their lamps and drives them up on to the steps, and you can swim past under them."
+    ],
+    [
+     "The knights' own door",
+     "Between the barracks and the cistern is a door with four bronze plates that ring when they are struck. The watch orders on the wall give the order. It is a first, easy lesson in the kind of door that you meet again at Orestheia in quest 15."
+    ],
+    [
+     "The gate that is broken",
+     "The knights smashed the last gate, so the end of the road is still under black water. Its bronze wheel is missing. You may find that wheel later at Vicrium and come back. Behind the water is the store where the kings' own guard kept its arms, and a way out to the river."
+    ]
+   ],
+   "ties": "The knights were ordered to break the road so that their king could not be followed. They did it with its own water gates, and the captain is buried where the water stops.",
+   "other": "The robbers' hole and a dry ladder down the side of the pit lead to the tomb without touching a gate. The broken gate is never needed for the main quest.",
+   "made": "Gates are in the game's own content. Water at two or three heights in a closed hall is there too, but it is new to us and would be tried once first. Doors that open to notes struck in order are built and wait for their first trial in the game.",
+   "built": ""
+  },
+  {
+   "id": "mn10",
+   "code": "Main quest 10",
+   "title": "Down into Vicrium",
+   "place": "Vicrium, the ochre mine",
+   "places": [
+    "vicrium"
+   ],
+   "now": "You get the key to a timber door, go past some smugglers and open a strongbox.",
+   "size": "About thirty rooms on five levels, with three ways back to the shaft.",
+   "shape": "The mine goes down by colour, like the hill: rust, yellow, white and rust again. Under all of that is a much older mine, which the Kothringi knights cut. The big hoist shaft runs through all of it, so you can see the bottom from the top, with a light moving in it. From the bottom you open the shaft gates and climb straight out.",
+   "puzzles": [
+    [
+     "The great pump",
+     "A water wheel and a line of wooden pistons once drained the lower levels. The roof fall broke it. You find its crank and its leather, set them in place, and open the channel that turns the wheel. The water in the shaft goes down by one level, and the crocodiles go down with it."
+    ],
+    [
+     "The ore carts",
+     "Full carts go down the slope and pull empty ones up. You load a cart, let off the brake and use it to break through the rock that fell across the white level."
+    ],
+    [
+     "The knights' colours",
+     "The knights marked their safe galleries with a stripe of ochre. Each gallery without one is a trap for thieves. The strongbox is behind three stone levers, which are rust, yellow and white. The order is the one in which you came down through them."
+    ]
+   ],
+   "ties": "The captain at Eurydike locked his map in this mine under the mark on his disc. The marks on the walls are the same, and the bronze wheel for Eurydike's broken gate is lying by the strongbox.",
+   "other": "The key to the timber door, the flooded lower entrance and a ladder in the shaft all lead down without the pump.",
+   "made": "The pump is levers, a turning wheel and water at two heights. The running cart needs a trial before we promise it. If it fails, you break the rock with the props.",
+   "built": ""
+  },
+  {
+   "id": "mn11",
+   "code": "Main quest 11",
+   "title": "A Map to the Grey Tooth",
+   "place": "The Grey Tooth and the wreck of the Stormwidow",
+   "places": [
+    "peak-39-m79",
+    "shipwreck-36-m82"
+   ],
+   "now": "The Tooth has one small cave with an empty niche in it. The wreck has one hold.",
+   "size": "About twelve rooms in the Tooth on four levels, and eight in the wreck. Each has one way round.",
+   "shape": "The Tooth is hollow. You go in by a sea cave at its foot or by the hole high in its north face, and the two meet in the middle. It was the old kings' lookout, with a chamber where they marked the seven towers. In the wreck you climb from the sand in the stern to the cabin in the bow, through three decks that all slope.",
+   "puzzles": [
+    [
+     "The kings' lookout",
+     "The seven drowned towers are carved on the chamber floor. Daylight comes in by a slit, and stone shutters let you move the light. When it falls on the niche, you can see the shape of the stone that stood there and the sailors' scratches about who took it."
+    ],
+    [
+     "The hollow tooth",
+     "Wind blows through the passages where they are open to the sky, and the false ones are still. The torches that the Collector's men have left show you which way it blows."
+    ],
+    [
+     "The sliding hold",
+     "The crates in the Stormwidow's hold have jammed together. Knock out the right wedge and they slide down into the sand, which makes a stair to the next deck. Knock out the wrong one and they come down where you are standing."
+    ]
+   ],
+   "ties": "You asked what the empty niche was for. The stone from it was the marker for one tower among the seven, and without it the carved map can't be read. That is why you go on to the ship that took it.",
+   "other": "The ledge from the goat-path still leads straight to the niche, and the wreck can be climbed beam by beam.",
+   "made": "Light that is switched from one place to another and crates that slide once are both new to us and would be tried once first. This makes the Tooth much bigger inside than the description that you took. The outside would not change.",
+   "built": ""
+  },
+  {
+   "id": "mn12",
+   "code": "Main quest 12",
+   "title": "Something in the Cellar",
+   "place": "Under Fort Chalkmoth",
+   "places": [
+    "fort-chalkmoth"
+   ],
+   "now": "A store, a stair, a guardroom and a door that you can't open.",
+   "size": "About twenty rooms on three levels, with two ways round.",
+   "shape": "The Legion cut the fort out of one block of chalk and hauled the waste out from below. Those galleries are still there, in a ring round the prison. You hear the moaning first through a crack in the wall, then through a pipe, then at the door.",
+   "puzzles": [
+    [
+     "The hauling slope",
+     "Blocks of chalk went up the slope on a sledge while a box of rubble came down the other side as the weight. You fill the box or empty it, and the sledge comes to the level that you want. It stands across the gap like a bridge."
+    ],
+    [
+     "The listening pipes",
+     "The Legion laid clay pipes so that one guard could hear every cell. You open and shut their stoppers to find out which gallery runs beside the prison, and that is where the gaoler has cut a peephole."
+    ],
+    [
+     "The pair of prison gates",
+     "One gate shuts when the other opens, so that no prisoner could rush them both. A block of chalk wedged under the first one gets you through."
+    ]
+   ],
+   "ties": "The quest is about what you hear before you are allowed to see it. The pipes let you listen to people talking in their sleep about places where you have been.",
+   "other": "The keep's key, the quartermaster's key and the trapdoor all still lead to the guardroom. The prison door stays shut, as in the story.",
+   "made": "The sledge moves while you stand clear of it, and you cross when it has stopped. That needs one trial.",
+   "built": ""
+  },
+  {
+   "id": "mn13",
+   "code": "Main quest 13",
+   "title": "Three Empty Sockets",
+   "place": "Teku-Sul Spire, above the gate",
+   "places": [
+    "sunken-ruin-23-m112"
+   ],
+   "now": "A long dive, one hall with guards, one gallery and the great gate.",
+   "size": "About thirty-five rooms on six levels, with three ways back to the first dry hall.",
+   "shape": "The tower was built on land to look at the stars. You go in at a broken window and down a spiral stair. The great gate can be seen through a hole in the floor of the first dry hall, far below. The east halls, the gallery of the giant mudcrab and the covered way to the next two towers each lead round to it.",
+   "puzzles": [
+    [
+     "The star-tables",
+     "Each hall has a round stone table cut with stars. The priests turned its rings to match the sky. The first one stands under a painted sky, so you can copy it. The later skies are on the ceilings of other halls, and some of those have fallen."
+    ],
+    [
+     "The tower's water",
+     "Two old levers raise and lower the water in the middle of the tower. High water lets you swim up to the gallery. Low water lets you walk to the east halls. The rule is the one that you learnt on the kings' road at Eurydike."
+    ],
+    [
+     "The three doors",
+     "Each door on the way down is worked by one of the three things that you have learnt so far: a two-way lever, a ringing plate or a water gate."
+    ]
+   ],
+   "ties": "The tables were made by the same kings who made the gate. Setting them teaches you the marks round the three sockets before the priest's ghost explains them.",
+   "other": "A cracked stair goes down the outside of the shaft to the gate for anyone who would rather climb.",
+   "made": "Turning stone rings are in the game's own content. Water at two heights is the same new thing as at Eurydike, so one trial proves both.",
+   "built": ""
+  },
+  {
+   "id": "mn14",
+   "code": "Main quest 14",
+   "title": "Breaking Into Blackrose",
+   "place": "Blackrose Prison",
+   "places": [
+    "blackrose-prison"
+   ],
+   "now": "A yard, the chief's hall and a vault with a locked door.",
+   "size": "About thirty rooms on five levels, with four ways round. Each of the three ways in reaches a different part first.",
+   "shape": "Eight round towers stand in a ring about a tall drum. Bridges join them at two heights, and most have been pulled back. The drowned cells go all the way round underneath. You can see the vault window from the yard and have to go up, round and down again to get to it.",
+   "puzzles": [
+    [
+     "The gaolers' levers",
+     "A room in the drum has one lever for each tower. Each lever opens one tower's doors and shuts those of the tower opposite. The warden wanted it so, because then the whole prison could never be open at once."
+    ],
+    [
+     "The bridges",
+     "Iron bridges slide out from the drum to the towers. You can move them only from the drum's side, so you go in by the cells and come out by the bridges."
+    ],
+    [
+     "The dead thief's route",
+     "The masked thief scratched a mark on each door that he got through. His marks go from his cell along the narrow passage behind the drowned cells. They stop at the grating that beat him, and you have the lever that he didn't."
+    ]
+   ],
+   "ties": "The thief had the stone when he died here. You finish his escape backwards.",
+   "other": "A guest of the chief walks through open doors. You can also buy the vault key, steal it, take it by force or pick the lock.",
+   "made": "Levers, doors and sliding bridges are all in the game's own content.",
+   "built": ""
+  },
+  {
+   "id": "mn15",
+   "code": "Main quest 15",
+   "title": "Hymn for Dead Knights",
+   "place": "Kyrenos, and then Orestheia",
+   "places": [
+    "kothringi-ruin-m12-m93",
+    "orestheia"
+   ],
+   "now": "At Kyrenos you cross one crypt. At Orestheia you strike four chimes and go down through the deep halls.",
+   "size": "About twelve rooms at Kyrenos. About sixty at Orestheia on eight levels, with at least five ways back and one long stair straight up to the hill from the bottom.",
+   "shape": "Kyrenos gets the rooms where its players practised, under the stage. Orestheia is the biggest dungeon in the game: a gallery round an open shaft, three enormous caverns with a whole city in them, and white elven halls below. From the first window you see the bell, the lake and the light of the kings' vault, one behind another.",
+   "puzzles": [
+    [
+     "The ropes of Kyrenos",
+     "The hall is a giant harp, and three of its ropes have snapped. You strike the ones that are left with Thalia's hammer and hear which notes are missing from her hymn. Then you find those notes on the small chimes in the practice rooms."
+    ],
+    [
+     "Doors that open to a tune",
+     "The great door at Orestheia opens to the four notes that Thalia taught you. The doors below it use the same four in other orders, and each order is carved near its door as the signs of the gods. A wrong note wakes the dead."
+    ],
+    [
+     "The great bell",
+     "A huge bell hangs over its casting pit in the foundry. Its note loosens the bronze catches all over the second cavern at once. The bridge to the lake comes down, and so do the gates that shut you off from the first cavern. The dead all come to the sound, so you decide where to be standing when you ring it."
+    ],
+    [
+     "The elven halls",
+     "The white halls at the bottom are older, and music does nothing in them. The light stones there open a door when they are set back on their stands. You carry one with you from hall to hall, and wherever you put it down, somewhere else goes dark."
+    ]
+   ],
+   "ties": "The knights sealed the stone behind the music that they loved. By the end you can play their hymn, and you play it once more at the captain's tomb.",
+   "other": "The four chimes are the lock of the story and Thalia teaches them to anyone who asks properly. Past that door every puzzle has a longer way round on foot.",
+   "made": "Doors that open to notes struck in order are built and wait for their first trial in the game. Everything else is levers, gates and lights that a thing you carry switches on. King of the Murkmire has a carried stone that works this way.",
+   "built": ""
+  },
+  {
+   "id": "mn16",
+   "code": "Main quest 16",
+   "title": "At the Dead Lord's Feet",
+   "place": "Vorannuhl",
+   "places": [
+    "velothi-ruin-23-m73"
+   ],
+   "now": "A yard, some deep halls and a bronze door that takes one key.",
+   "size": "About thirty-five rooms on six levels, with three ways back to the pit.",
+   "shape": "The household built four towers for four sons, and three have fallen over. You go through the hollow one on its side, so its stairs run along the walls. The deep halls belong to the four sons, one wing each, round a pit with a web of iron chains across it. The bronze door is at the bottom of the pit and can be seen from the top.",
+   "puzzles": [
+    [
+     "Lightning",
+     "The wamasu, a great lizard that throws lightning, has soaked halls to hunt in. Water carries her lightning from one wall to another. You can stand on dry stone, let the water out, or lead her to strike an iron door that needs it."
+    ],
+    [
+     "The four sons",
+     "Each wing is shut by a stone with four faces. You can read in the household's burial book how each son died and what he was buried with. You turn the faces to tell it truly."
+    ],
+    [
+     "The lamps on chains",
+     "Bronze lamps hang over the pit on chains. You let them down or draw them up from the edge. By their light you can see which of the threads across the passages are webs and which are snares."
+    ]
+   ],
+   "ties": "The book makes you learn who these people were before you meet their father, who still sits in the vault. The offering that belongs on the empty hook in the yard's shrine is in the last son's grave. If you hang it back there, the dead of the household stop attacking you.",
+   "other": "The bronze key still opens the vault, and it can be stolen from Hesh-Var or taken in a fight. Each wing has a broken wall that a climber can use.",
+   "made": "Turning stones, chains and lights are in the game's own content. Lightning that follows water has to be tried once.",
+   "built": ""
+  },
+  {
+   "id": "mn17",
+   "code": "Main quests 17 to 19",
+   "title": "The gate, the hydra and the Eye",
+   "place": "Teku-Sul Spire, beyond the gate",
+   "places": [
+    "sunken-ruin-23-m112"
+   ],
+   "now": "The gate opens on one great hall with the hydra in it, and the Eye is through the far door.",
+   "size": "About fifteen new rooms on four levels, with one way back to the gate.",
+   "shape": "You come back to a tower that you know, and the water stands at a different height in it because the Unbound have used the levers. Beyond the gate the old kings' road goes on down, past their robing rooms and their boats, to the hydra's hall. The chamber of the Eye is a short walk after that.",
+   "puzzles": [
+    [
+     "The tower set against you",
+     "The Unbound have shut the ways that you opened. You use the same levers and star-tables, but from the other end."
+    ],
+    [
+     "The three stones",
+     "The three sockets take the stones in an order. It is the order of the marks that you have seen at Eurydike, at Teku-Sul and on the kings' tablet at Orestheia. A stone in the wrong socket drops out."
+    ],
+    [
+     "The hydra's pool",
+     "When the hydra is hurt it goes under the water to recover. Four levers on the ledge above let the pool out. You have to leave the fight to reach each one, and with the pool half empty it can't hide from you."
+    ]
+   ],
+   "ties": "Everything that the hunt has taught you is used once more on the way to the Eye. The last chamber has no puzzle, because the choice there is enough.",
+   "other": "The hydra can be fought without the levers, or passed by the ledge, as now. The far door's lock can be picked.",
+   "made": "It uses the same water, levers and turning stones as quest 13.",
+   "built": ""
+  }
+ ]
+}

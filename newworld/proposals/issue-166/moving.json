@@ -1,5 +1,5 @@
 {
- "about": "Issue 131, his words of 27 December on things that move, sorted by his three groups of the same day: 'identity' (the movement is part of what the place is, written now at a high level), 'works' (the place has machinery for its traps and puzzles, said in one general sentence, the details designed when it is built) and the parts of a place's level design, which are not written at all until it is built (`later`). He added the same day that the province is not only Argonian, that every crane and stone place stays, and that every place was to be looked at (`stays`, `read`; `new` marks a place added then). A proposal: no record is changed until he has taken one. Each rests on cited lore and on what its people would do (`lore`, `people`, `cite`; all of the lore is in story/lore/topics/moving-things.md). The evidence for what can move is docs/research/skyrim/moving-things.md.",
+ "about": "Issue 166, item 23, his words of 28 December: most of the first list was ornament, and a moving thing is worth making when the player uses it and it has a point. `places` with `kind: use` is the new list: `does` is what the player does with it, `point` is why, `hook` is a local quest in one sentence where there is one (never a written quest), `other` is the way without it, `need` is the row of `kit` it rests on, and `lore`, `people` and `cite` are its grounding. `taken` marks the four that he took on 28 December. The machinery of the dungeons is in puzzles.json. A proposal: no record is changed until he has taken one. The evidence for what can move is docs/research/skyrim/moving-things.md, and all of the lore is in story/lore/topics/moving-things.md.",
  "kit": [
   [
    "Gate",
@@ -58,44 +58,190 @@
   "Currents that push you along, and puzzles that depend on where a loose object rolls or floats to."
  ],
  "rules": [
-  "No main quest, and no way out of a place, ever depends on a moving part.",
+  "You can always get where you need to go without a moving part. A stair, a swim or another road goes there too.",
   "Most places have none."
  ],
  "places": [
   {
-   "id": "oeneas",
-   "kind": "identity",
-   "does": "The whole willow sounds when the wind moves its chimes, and the tuners climb through it to play it.",
-   "lore": "The Kothringi hung tin and copper chimes in a great cypress and played it by leaping from root to branch (the book Chimes of Silver).",
-   "people": "The Chime-Keepers live in the houses that the Kothringi left here. They tune what the Kothringi hung.",
-   "carries": false,
+   "id": "quarry-m18-m109",
+   "kind": "use",
+   "does": "You ride up and down the cleft on the family's quarry hoist, past all eleven homes.",
+   "point": "The people here live on eleven floors of one crack in the rock. The hoist is how they move their goods and themselves. For you it is the quick way down to the passage that leads to the hidden valley under Ninth Shaft.",
+   "hook": "",
+   "other": "The stair goes the same way, through every home.",
+   "lore": "The Empire cut mines round Soulrest and used hoists elsewhere. No text has one in Black Marsh, so this one is our idea.",
+   "people": "The family's crane already stands over the drop. They cut stone for Soulrest's palace, and the stone had to be lifted out.",
+   "need": "plugin",
    "cite": [
-    "Lore:Chimes of Silver",
+    "story/lore/soulrest.md",
+    "story/lore/topics/moving-things.md"
+   ]
+  },
+  {
+   "id": "mine-m17-m112",
+   "kind": "use",
+   "does": "You mend the wheel over the shaft and ride the cage to the bottom of the mine.",
+   "point": "It opens a quick way to the sunken valley, with its lake, its fern wood and its small xanmeer (the stepped stone temples of the old Argonians). After that you can come back whenever you like without the swim.",
+   "hook": "The smugglers want the cage working too, and its rope has to be made at Ropewalk.",
+   "other": "The dry levels and the flooded gallery still lead there.",
+   "lore": "The tribes destroyed the Empire's mines round Soulrest in 3E 427. The valley and the wheel over the shaft are already in this place's description.",
+   "people": "The miners broke into the valley months before the tribes came. The wheel has stood still since then.",
+   "need": "plugin",
+   "cite": [
+    "story/lore/soulrest.md",
+    "Lore:Soulrest"
+   ]
+  },
+  {
+   "id": "outpost-m25-m90",
+   "kind": "use",
+   "does": "You start the old cable-twisting gear in the long hall, and it makes a length of Kothringi metal rope.",
+   "point": "This rope has not been made for over two centuries. A length of it mends the cage at Ninth Shaft and the sinking streets at Korydon.",
+   "hook": "The family has the gear but has never seen it work, and the part that turns it lies in the flooded pit beyond the spiders.",
+   "other": "",
+   "lore": "The Kothringi wove strands of metal into rope. The machine that did it is our idea.",
+   "people": "Half-made cable still hangs in the hall. The Naka-Desh, the river people who live here, came for the rope and have only ever used what was left.",
+   "need": "sure",
+   "cite": [
+    "Lore:Kothringi",
     "story/lore/topics/kothringi.md"
    ]
   },
   {
-   "id": "lilmothiit-ruin-1-m107",
-   "kind": "identity",
-   "does": "The wind on the hill moves the kites in the hall below.",
-   "lore": "The fox-folk flew orange paper kites with a real fox's tail (a toy found in Blackwood).",
-   "people": "They hid their children down here for months at a time. Lines already run from poles on the hill down into the hall, and this says what they are for.",
-   "carries": false,
+   "id": "korydon",
+   "kind": "use",
+   "does": "You ride a basket with a counterweight between the pool and the three levels of the town.",
+   "point": "The town hangs at three heights, and only four of its twelve pillars have stairs. On the north side the basket is broken, and so are some of the ropes that carry the streets.",
+   "hook": "Bring a new rope from Ropewalk, and the north streets are drawn level again. Families move back, and a smith and a bead-setter start selling to you there.",
+   "other": "The stairs reach every level that people live on.",
+   "lore": "The Kothringi's metal rope is in the lore. Old Argonian temples have weights on pulleys. A town hung on rope is our idea, and you have already taken it.",
+   "people": "The rope-weavers here can splice the old rope, but they can't make more of it.",
+   "need": "plugin",
    "cite": [
-    "Lore:Lilmothiit",
-    "Online:Treasures/Blackwood"
+    "Lore:Kothringi",
+    "Lore:Xanmeer",
+    "story/lore/topics/moving-things.md"
    ]
   },
   {
-   "id": "farm-14-m112",
-   "kind": "identity",
-   "does": "The family plays the great pipe by opening and shutting the lids of its frog chambers.",
-   "lore": "Argonians play an instrument of live frogs in chambers with valves, and some are as big as a pipe organ (the book On Playing the Frogs).",
-   "people": "It was built for Lilmoth's festivals. Playing it is what the family does.",
-   "carries": false,
+   "id": "kharaxos",
+   "kind": "use",
+   "does": "You set one of the five black wheels turning in the river again, and it pumps the water out of the mine under the town.",
+   "point": "The far galleries of the older mine have been under water for as long as anyone here remembers. They come out dry, with good iron in them and what the first miners left behind.",
+   "hook": "Some of the elders want the iron. Others say that their grandparents burned these wheels for a reason and that this one should stay dead.",
+   "other": "A strong swimmer can reach the first of the drowned galleries without it.",
+   "lore": "The tribes burned the Empire's mines in 3E 427. No text says that wheels drained those mines or that any stand at Kharaxos. Both are our ideas, and you have already taken them.",
+   "people": "The Mine-Burners brought the wheels here as trophies and live in them. A small one at the end of the row would have to be cleared of its floors first.",
+   "need": "sure",
    "cite": [
-    "Lore:On Playing the Frogs",
-    "story/lore/topics/material-culture.md"
+    "story/lore/soulrest.md",
+    "story/lore/topics/moving-things.md"
+   ]
+  },
+  {
+   "id": "ayiin",
+   "kind": "use",
+   "does": "You open and shut the old bronze water gates and send the river under the mesa one way or the other.",
+   "point": "The last gate has failed, and the passage beyond it has filled with water. It is the way into the caves under the whole mesa, and the old Argonians left things there that have not been reached since.",
+   "hook": "A new gate can't be cast, because that skill was lost. The Tumbled Xanmeer, a temple in Murkwood that fell on its head, had gates by the same makers, so the bronze pin from one of them might fit.",
+   "other": "You can also get into the caves from Sawbeak Cliff and Undercut Hill.",
+   "lore": "Argonians of the island of Solstice send water through carved tunnels with gates. No text says so of Black Marsh, so that part is carried across.",
+   "people": "The Stone-Sleepers, the people here who still build in stone, look after the pyramid. They can mend its stone but not its bronze.",
+   "need": "sure",
+   "cite": [
+    "Lore:Stone-Nest",
+    "Lore:Death/Argonian",
+    "Lore:Xanmeer"
+   ]
+  },
+  {
+   "id": "kothringi-ruin-m17-m86",
+   "kind": "use",
+   "does": "You let water into the stone dock inside the hill, and the red ship floats up to the level of the upper gallery.",
+   "point": "The gallery that leads to the shipwrights' store has no stair, so the ship's deck becomes the bridge to it. The store has some of the best Kothringi weapons and armour in this part of the marsh.",
+   "hook": "",
+   "other": "A good climber can get up the dock wall.",
+   "lore": "The Kothringi were keen sailors. The dock in the hill is our idea.",
+   "people": "This is where they built their boats. The river was too low to launch the last one. The smugglers who want to steal her haven't found the gate that lets the water in.",
+   "need": "sure",
+   "cite": [
+    "Lore:Kothringi"
+   ]
+  },
+  {
+   "id": "icalca",
+   "kind": "use",
+   "does": "You turn the winch that lifts the lowest of the scholars' air bells out of the lake.",
+   "point": "The best books of the library are in that bell, and some of them teach you spells or raise a skill. A great crocodile is in there with them, having come up through the open foot.",
+   "hook": "The seven scholars disagree about whether to lift the bell with the beast inside or to send someone down to kill it first.",
+   "other": "You can swim down and go in the way that the crocodile did.",
+   "lore": "The missionaries' library is in the lore, at Umpholo. The Agaceph carrying it off and the bells of air are our ideas and are already in this place's description.",
+   "people": "The pages rot in the open air, so the scholars store them below. The same winch lowered the bells in the first place.",
+   "need": "sure",
+   "cite": [
+    "story/lore/tribes.md",
+    "story/lore/topics/moving-things.md"
+   ]
+  },
+  {
+   "id": "bell-station",
+   "kind": "use",
+   "does": "You go down in the divers' small bell, which hangs on a windlass beside the big one.",
+   "point": "It gives you air to breathe half way down to the drowned spires. A player who can't breathe water can then explore the spires near it without a potion.",
+   "hook": "",
+   "other": "Argonians, and anyone with a water-breathing spell or potion, can swim. The main quest doesn't need the bell.",
+   "lore": "Argonians breathe water from birth, and other peoples don't. A company casting bells for divers is our idea, and you have already taken it.",
+   "people": "The people who live here now are Argonians and never needed a bell to work. They would hire it to visitors who do.",
+   "need": "sure",
+   "cite": [
+    "Lore:Argonian",
+    "story/lore/topics/moving-things.md"
+   ]
+  },
+  {
+   "id": "slough-point",
+   "kind": "use",
+   "does": "You raise the drowned bridge's lifting span from the gatehouse at its far end.",
+   "point": "The road runs across the river again, so you can walk or ride straight over in place of a swim.",
+   "hook": "The people under the bridge want the road back. The lifting gear is in the gatehouse that stands alone in the river, and a dreugh lives there.",
+   "other": "The river can still be swum.",
+   "lore": "Imperial forts in the lore have drawbridges, and gates that a lever raises. A lifting span in this bridge is our idea.",
+   "people": "An Imperial commission built the bridge with a gatehouse to close it. The half that stands is full of homes, and nothing about it changes.",
+   "need": "sure",
+   "cite": [
+    "Oblivion:Fort Bulwark",
+    "Online:Arx Corinium"
+   ]
+  },
+  {
+   "id": "outpost-23-m64",
+   "kind": "use",
+   "does": "You work the gates of the pens round the fighting pit and let the beasts out in any order you like.",
+   "point": "You can fight them one at a time for the soldiers' bets, or loose one on another and fight what is left. Each win pays more than the one before.",
+   "hook": "",
+   "other": "The road goes past the cage without going in.",
+   "lore": "Imperial forts across the border have gates worked by levers and chains. Lowlifes dug a fighting arena under Gideon, and Blackrose Prison had one too.",
+   "people": "The Legion's beast-catchers built the pit. The soldiers of Fort Thornmoth who sleep in the cage now have filled the pens again.",
+   "need": "sure",
+   "cite": [
+    "story/lore/gideon.md",
+    "Oblivion:Fort Redwater",
+    "story/lore/topics/loading-facts.md"
+   ]
+  },
+  {
+   "id": "fort-shellmoth",
+   "kind": "use",
+   "does": "You raise or drop the iron water gate from the winch room inside the wall.",
+   "point": "The gate shuts the inlet to boats. Pirates will pay to find it open one night, and the garrison will pay for a warning. Whichever side you help gives you better prices afterwards.",
+   "hook": "The pirates have already bribed the man who works the winch.",
+   "other": "You can swim under the arches beside the gate.",
+   "lore": "Imperial forts across the border have gates that a lever raises. A water gate near Soulrest is our idea and is already in this place's description.",
+   "people": "The soldiers live inside the wall over the channel, and letting boats through is their work.",
+   "need": "sure",
+   "cite": [
+    "Oblivion:Fort Bulwark",
+    "Online:Arx Corinium"
    ]
   },
   {
@@ -108,7 +254,8 @@
    "cite": [
     "story/lore/soulrest.md",
     "Lore:Xanmeer (flint vine)"
-   ]
+   ],
+   "taken": "2026-12-28"
   },
   {
    "id": "peak-m4-m90",
@@ -120,156 +267,8 @@
    "cite": [
     "Lore:Kothringi",
     "story/lore/topics/lost-peoples.md"
-   ]
-  },
-  {
-   "id": "lujei-ferry",
-   "kind": "identity",
-   "does": "The ferryman takes you across on his raft, along the row of oars.",
-   "lore": "Rafts are how people travel in Black Marsh (The Argonian Account), and the Riverbacks run ferry boats.",
-   "people": "Every ferryman of the family lies under his own oar, and the crossing goes past all of them.",
-   "carries": true,
-   "cite": [
-    "Lore:The Argonian Account, Book 4",
-    "Lore:Tribes of Blackwood: Riverbacks"
-   ]
-  },
-  {
-   "id": "uluo",
-   "kind": "identity",
-   "does": "The beds of cut reed at the town's edge rise and fall with the water, and the five leaf-shaped vanes over the halls turn in the wind. The streets stay still.",
-   "lore": "Black Marsh has floating villages, and its rivers rise by several feet each season. Argonians made weather vanes in the shape of hackwings. Vanes in the shape of leaves are our idea.",
-   "people": "The Three Waters people cut the ground they live on from reed and moor it. Their raft-masters need to know the wind on the strait.",
-   "carries": false,
-   "cite": [
-    "story/lore/regions/middle-argonia.md",
-    "story/lore/topics/loading-facts.md (fact.seasonal-floods)",
-    "Lore:Hackwing"
-   ]
-  },
-  {
-   "id": "ka-asei",
-   "kind": "identity",
-   "does": "The boatwrights still let finished hulls down from the trees to the water on ropes and blocks. A player can see a boat hanging between the houses and the lake.",
-   "lore": "Flint vine is strong enough to haul heavy loads and make rope ladders. In Murkmire, platforms sometimes stand high in the air. No text has Argonians hoisting boats into trees. That is our idea.",
-   "people": "These families are boatwrights who raised their own hulls into the trees about a hundred years ago. They still build boats for the lake and the delta up there, so every new one has to come down.",
-   "carries": false,
-   "cite": [
-    "Lore:Xanmeer (flint vine)",
-    "story/lore/topics/material-culture.md (Murkmire platforms)"
    ],
-   "new": true
-  },
-  {
-   "id": "mir-xal",
-   "kind": "identity",
-   "does": "One of the two great turning-wheels still works. The haulers walk it round, and it draws small boats and loaded sledges up the log slip and over the ridge.",
-   "lore": "Red Bramman's narrow river from near Soulrest to Blackrose is in the lore. The Empire cut roads and mines in this part of the marsh. No text mentions a portage or a hauling wheel here. Both are our ideas and are already in the place's description.",
-   "people": "The people are Argonian carters and haulers, two families of Imperial descent and a few Khajiit drivers. Moving boats over the ridge is why the town is there. The great ship on the crest stays where it is.",
-   "carries": false,
-   "cite": [
-    "Lore:Red Bramman",
-    "story/lore/regions/waters.md",
-    "story/lore/soulrest.md"
-   ],
-   "new": true
-  },
-  {
-   "id": "mine-25-m68",
-   "kind": "identity",
-   "does": "The timber crane swings out over the pool and lifts cut blocks out of the water.",
-   "lore": "The Xit-Xaht went on building in stone after other Argonians stopped. The Stone-Nest people of the island of Solstice still do, and they use pulleys, weights and rope. No text mentions a crane in Black Marsh. That Stone-Sleepers are a people of the same kind, and that they built this crane, is ours.",
-   "people": "The four cutters are Stone-Sleepers from Ayiin, who never gave up stone. Their quarry is under water. They can cut and tie a block down there, but they need the crane to bring it up.",
-   "carries": false,
-   "cite": [
-    "Lore:Xit-Xaht",
-    "Lore:Stone-Nest",
-    "Online:Solstice Antiquities (Stone-Nest Counter Weight)"
-   ],
-   "new": true
-  },
-  {
-   "id": "tribal-camp-12-m71",
-   "kind": "identity",
-   "does": "The wings nailed to the great wingtips lift and beat when the wind blows up the gorge.",
-   "lore": "The Sarpa are the winged Argonians of Middle Argonia. In Murkmire, some weather vanes were shaped like hackwings, a flying beast of the marsh. That the Sarpa's dead fly while their wings face the wind is our own belief for them and is already in the place's description.",
-   "people": "The Sarpa built the great wings so that their dead could fly in the wind. The robbers who killed them nailed the dead warband's wings there as a jeer. The wind now does what the Sarpa believed it would.",
-   "carries": false,
-   "cite": [
-    "story/lore/tribes.md (Sarpa)",
-    "Lore:Hackwing",
-    "story/lore/topics/loading-facts.md (fact.hackwing-vane)"
-   ],
-   "new": true
-  },
-  {
-   "id": "tribal-camp-28-m76",
-   "kind": "identity",
-   "does": "The wind moves the hundreds of swords on the three totems, and they turn on their cords and strike one another.",
-   "lore": "Argonian totems are made of wood, mud and plumage. Argonians of Murkmire hang nets, feathers and bones over their houses and doors. The battle was in the Arnesian War of 3E 396. Swords in place of feathers are our idea.",
-   "people": "The families are descended from the people who took this ground back from the Dunmer. They hung up the steel that they found in it, on cords of spider silk, because rope rots.",
-   "carries": false,
-   "cite": [
-    "story/lore/topics/material-culture.md",
-    "story/lore/regions/thornmarsh-and-east.md",
-    "Online:Treasures/Murkmire"
-   ],
-   "new": true
-  },
-  {
-   "id": "outpost-23-m64",
-   "kind": "identity",
-   "does": "The soldiers in the cage haul up a gate on its chain, and the beast comes out into the pit to fight you.",
-   "lore": "Imperial forts across the border have gates worked by levers and chains. Lowlifes dug a fighting arena under Gideon, and Blackrose Prison had one too. The chained pen gates are our idea.",
-   "people": "The Legion's beast-catchers built the cage and the pit. The soldiers of Fort Thornmoth live in the cage now, stand round the grate and bet on the fights.",
-   "carries": false,
-   "cite": [
-    "story/lore/gideon.md:45",
-    "story/lore/topics/loading-facts.md (fact.drakeeh-gauntlet)",
-    "Oblivion:Fort Redwater"
-   ],
-   "new": true
-  },
-  {
-   "id": "virtluush",
-   "kind": "identity",
-   "does": "The stone pulley still lowers an iron cage into the pit, and the spiders come down out of the silk to it.",
-   "lore": "Cults of Mephala rear giant spiders and feed them on living people. A Chimeri myth says that Mephala led these Velothi into Black Marsh. In 2E 582 her followers near Stillrise had gates that were worked by levers. The feeding cage is our idea.",
-   "people": "The household hid its shrine of Mephala behind three walls and fed its captives to the spiders in this pit. The rope is spider silk, which has not rotted.",
-   "carries": false,
-   "cite": [
-    "Lore:Mephala",
-    "story/lore/topics/loading-facts.md (fact.cantemiric-mephala)",
-    "Online:Cradle of Shadows"
-   ],
-   "new": true
-  },
-  {
-   "id": "fort-shellmoth",
-   "kind": "identity",
-   "does": "The iron water gate goes up when a boat is let through to the bay and comes down behind it. You can work it yourself from inside the wall.",
-   "lore": "An Imperial fort in Shadowfen is pictured with a lowered drawbridge, and Imperial forts across the border have gates that a lever raises. A water gate at Soulrest is our idea.",
-   "people": "The soldiers live inside the wall, over the channel. Letting boats through is their work, so they have repaired the gate where most Imperial works in the marsh have failed.",
-   "carries": false,
-   "cite": [
-    "Online:Arx Corinium",
-    "Oblivion:Fort Bulwark",
-    "story/lore/soulrest.md"
-   ],
-   "new": true
-  },
-  {
-   "id": "homestead-29-m88",
-   "kind": "identity",
-   "does": "You help to turn the capstan. The rope pulls tight and the house moves one length up the beach on its runners.",
-   "lore": "Most Argonian villages do not stay in one place for long. Argonians also crew ships built by other peoples, so a ship's capstan is a tool they know. Pulling a house with one is our idea. Sailors of every people use such tackle.",
-   "people": "The net-maker lost her first house when the beach gave way. She moves this one away from the sea.",
-   "carries": false,
-   "cite": [
-    "story/lore/topics/material-culture.md:47",
-    "Lore:Sea Transportation"
-   ],
-   "new": true
+   "taken": "2026-12-28"
   },
   {
    "id": "truowa",
@@ -282,131 +281,49 @@
     "story/lore/lilmoth.md",
     "Online:Harbor Winch, Treadwheel"
    ],
-   "new": true
+   "new": true,
+   "taken": "2026-12-28"
   },
   {
-   "id": "southwatch-keep",
+   "id": "uluo",
    "kind": "identity",
-   "does": "Once the kraken is dead, the captain lets you loose the great bow. You pull the release, the arms spring forward and the bolt flies out over the sea.",
-   "lore": "An Argonian captain's galleon in Topal Bay carried heavy ballistae that shot grapnels (the book Pirates of Topal Bay). Umbriel came in from the sea south of Lilmoth in 4E 48. A bow of this size is our idea.",
-   "people": "People who had hidden from Umbriel built it to shoot at a flying city, and it has never been fired. The kraken in the cave below is already the garrison's trouble, and killing it would be the reason to let you.",
+   "does": "The beds of cut reed at the town's edge rise and fall with the water, and the five leaf-shaped vanes over the halls turn in the wind. The streets stay still.",
+   "lore": "Black Marsh has floating villages, and its rivers rise by several feet each season. Argonians made weather vanes in the shape of hackwings. Vanes in the shape of leaves are our idea.",
+   "people": "The Three Waters people cut the ground they live on from reed and moor it. Their raft-masters need to know the wind on the strait.",
    "carries": false,
    "cite": [
-    "Online:Pirates of Topal Bay",
-    "story/lore/topics/umbriel.md"
+    "story/lore/regions/middle-argonia.md",
+    "story/lore/topics/loading-facts.md (fact.seasonal-floods)",
+    "Lore:Hackwing"
    ],
-   "new": true
-  },
-  {
-   "id": "ayiin",
-   "kind": "works",
-   "does": "The old Argonians' water gates still work.",
-   "lore": "Argonians of the island of Solstice send water through carved tunnels with water gates. No text says so of Black Marsh, so that part is carried across.",
-   "people": "The Stone-Sleepers live here and look after it. They can mend its stone, but nobody can cast a new gate, because that skill was lost at the Duskfall.",
-   "carries": false,
-   "cite": [
-    "Lore:Stone-Nest",
-    "Lore:Death/Argonian",
-    "Lore:Xanmeer"
-   ]
-  },
-  {
-   "id": "sunken-ruin-24-m109",
-   "kind": "works",
-   "does": "One of the priests' levers still works.",
-   "lore": "At the temple of Ixtaxh, pushing a lever opens the door and pulling it drops the floor.",
-   "people": "The priests built their floors to drop under thieves. The divers who work here will not touch a lever.",
-   "carries": false,
-   "cite": [
-    "Lore:Ixtaxh Xanmeer",
-    "Lore:Xanmeer"
-   ]
-  },
-  {
-   "id": "bucalos",
-   "kind": "works",
-   "does": "Some of its doors still move by weights and pulleys.",
-   "lore": "Old Argonian temples are mazes, and one has a bridge worked by counterweights on pulleys, called tutan-wei.",
-   "people": "It was built for Sithis as two mazes, one the reverse of the other, so that a thief would be lost.",
-   "carries": false,
-   "cite": [
-    "Lore:Xanmeer"
-   ]
-  },
-  {
-   "id": "kothringi-ruin-m17-m86",
-   "kind": "works",
-   "does": "The boatbuilders' ropes and blocks for moving a hull can still be worked.",
-   "lore": "The Kothringi were keen sailors who wove metal strands into ship's rope. The gear in the hill is our idea.",
-   "people": "This is where they built their boats. The river was too low to launch the last one, so she was never let go.",
-   "carries": false,
-   "cite": [
-    "Lore:Kothringi"
-   ]
-  },
-  {
-   "id": "loriasel",
-   "kind": "works",
-   "does": "The stones in its hall of keystones still power what guards it.",
-   "lore": "The Barsaebic Ayleids put the magic of their captives into keystones. A book about them, Keystones of Loriasel, is about this very place.",
-   "people": "Argonians of Jal-Veesa keep looters away and lay flowers for the captives.",
-   "carries": false,
-   "cite": [
-    "Lore:Keystones of Loriasel",
-    "story/lore/regions/secondary-settlements.md"
-   ]
-  },
-  {
-   "id": "sunken-ruin-30-m101",
-   "kind": "works",
-   "does": "The chains that hold up the sun stone can still be worked.",
-   "lore": "The Root-Whisper tribe's Hist had them build the pyramid of Vakka-Bok to collect sunlight. Vakka stones store the sun's power, and some old temples still work by them after thousands of years. The old Argonians used weights on pulleys. A hanging sun stone that moves is our idea. Vakka stones are only known from Murkmire, so finding them here is also ours.",
-   "people": "A tribe raised the stone on these chains before the Duskfall, and the carvings along the stair show them doing it. Its dead wardens still guard it.",
-   "carries": false,
-   "cite": [
-    "Lore:Root-Whisper Tribe",
-    "Lore:Vakka Stone",
-    "Lore:Xanmeer",
-    "story/lore/topics/loading-facts.md (fact.vakka-bok-bowl-of-sun)"
-   ],
-   "new": true
-  },
-  {
-   "id": "tribal-camp-m2-m71",
-   "kind": "works",
-   "does": "Some of the temple's traps still work, although the whole building is upside down.",
-   "lore": "Old Argonian temples have levers, weights on pulleys, floors that drop and spikes, and some of them still work after thousands of years. A temple that fell over with its traps in it is our idea.",
-   "people": "The builders made it for sacrifices to Sithis and set traps for thieves. The whole temple has since fallen on its head, so every trap in it is upside down.",
-   "carries": false,
-   "cite": [
-    "Lore:Xanmeer",
-    "Lore:Ixtaxh Xanmeer",
-    "Online:Teeth of Sithis"
-   ],
-   "new": true
+   "taken": "2026-12-28"
   }
  ],
- "later": [
-  "Blackrose Prison: the levers for the cell doors",
-  "Old Goldseam: the runaway ore cart",
-  "Gandranen: the stone sled to ride across the cutting"
- ],
+ "later": [],
  "dropped": [
   [
-   "Bell Station's diving bell",
-   "Its people breathe water, and the bell is a good home because they never needed it to work."
+   "The three that you refused",
+   "Capstan House, Mir-Xal's hauling wheel and the crossing at Lujei Ferry are gone."
   ],
   [
-   "The drowned baths, the humming door and Stormhold's water works",
-   "No text gives these peoples works of that kind in Black Marsh. The places stay as they are."
+   "The great bow at Southwatch Keep",
+   "You would have fired it once at an empty sea."
   ],
   [
-   "Hixinoag's drifting edge",
-   "Its description says that the raft has run aground. Uluo does the same thing better."
+   "The ornaments",
+   "These were Oeneas's chimes, Kite Hollow's kites, the Singing Farm's frog pipe, the wings of Winged Rock and the swords of the Field of Many Swords. The things themselves stay in those places. I would do no work to make them move."
+  ],
+  [
+   "Ka-Asei's hanging boats and Daystone Cut's crane",
+   "People there would use them, but you never would."
+  ],
+  [
+   "Virtluush's cage and the old temples' levers",
+   "They have moved to the list of puzzles below, because that is what they are."
   ]
  ],
- "already": "Nacydes, Kyrenos, Orestheia, Korydon and Toklea already have chimes that hang in the wind, so they need nothing added.",
- "read": "All 260 places were read one by one. Most of them have nothing here, because movement would only be an ornament.",
+ "already": "",
+ "read": "I went through all 260 places again for this list. Most of them have nothing here.",
  "stays": [
   [
    "Working, as their descriptions already say",
@@ -418,11 +335,11 @@
   ],
   [
    "Standing still for a reason",
-   "Kharaxos's great wheels, because people live in them. The Kelp Lantern's wrecked crane. Archon's clock, which stopped on the day the Company left. Bell Station's bell, which is a home. Vanua Nen's sluice, which silt has blocked."
+   "The Kelp Lantern's wrecked crane, and Archon's clock, which stopped on the day the Company left. The rest of Kharaxos's wheels, because people live in them."
   ],
   [
    "Cranes and gear to settle when the place is built",
-   "Tselan's quay crane, Red Chimney's crane, Ropewalk's hoist beam, Old Goldseam's winch house, Vicrium's and Ninth Shaft's mine frames."
+   "Tselan's quay crane, Old Goldseam's winch house and Vicrium's frame over the shaft."
   ]
  ]
 }
