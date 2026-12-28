@@ -40,7 +40,7 @@ dungeons 74% have a trap, 59% a lever and only 22% a puzzle piece.
 | From the door to the furthest room | 210 m | 380 m | 500 to 900 m | 900 m and more |
 | That distance at a run, with no stop | under 1 minute | 1¼ minutes | 1½ to 3 minutes | 3 minutes and more |
 | Ways round (loops) | none needed | 1 | 2 | 2 at least, most 3; one of them comes back to the door |
-| Ways out | 1 | 1, and a short way back to it | 2 | 2 |
+| Ways out | 1 | 1, and a short way to it from the boss | 2 | 2 |
 | Puzzles | none or 1 | 1 | 2 or 3, one rule | 3 or 4, one rule and what it is combined with |
 | Kinds of trap | 1 or 2 | 4 | 5 | 5 to 7 |
 | Levers, wheels and chains | 1 or 2 | 3 | 5 to 7 | 7 and more |
@@ -94,7 +94,7 @@ A wreck, a hut's cellar or a beast's hole may be one room and still be good. It 
 answer carved behind the lock is the fault to avoid.
 
 1. **He sees the goal first**, and what stands in the way.
-2. **He learns the rule where a mistake costs nothing.** Valve's testers learned more slowly under any threat at all. No foe and no trap is in this room.
+2. **He learns the rule where a mistake costs nothing.** Valve's testers learned more slowly under any threat at all. No foe is in this room, and what a mistake sets off happens where he can see it and is not standing.
 3. **He uses it where it is harder**: a second lever, a longer way round, a foe on the far side.
 4. **It turns round once.** The water that let him across now lets something else across. The lamp that he needed is what draws them.
 5. **He proves it** at the end, combined with one thing that he learnt before, on the way to the prize.
@@ -145,7 +145,7 @@ Whoever built a place decides what its puzzles are made of. The lore of each row
 
 | Builder | What their works do | Made of | How they fail now | From the lore, and ours |
 |---|---|---|---|---|
-| **The old Argonians**, in xanmeers | weights on pulleys set level against carved signs (*tutan-wei*); a lever that opens when it is pushed and drops the floor when it is pulled (*bijum*); water gates and halls set to a height; darts, closing spikes, blades, fire, a beast let loose; ropes of flint vine | black or green stone, bronze, vine | silted channels, lost weights, gates that no longer shut, floors gone. Nobody can make new ones since the Duskfall | lore: all but the water gates, which are known from Solstice alone; carrying them here is ours. Stones of vakka are Murkmire's only |
+| **The old Argonians**, in xanmeers | weights on pulleys set level against carved signs (*tutan-wei*); a lever that opens when it is pushed and does harm when it is pulled (*bijum*: in the lore it drops the floor); water gates and halls set to a height; darts, closing spikes, blades, fire, a beast let loose; ropes of flint vine | black or green stone, bronze, vine | silted channels, lost weights, gates that no longer shut, floors gone. Nobody can make new ones since the Duskfall | lore: all but the water gates, which are known from Solstice alone; carrying them here is ours. Vakka stones, which still power some temples in Murkmire, are used in no other region |
 | **The Barsaebic Ayleids** | light stones that work a door from the right stand; keystones that harm whoever holds them; basins, wells, canals and sluices | white stone, blue and green light | stones stolen, wedged or gone dark; channels silted | lore: keystones, welkynd gates, wells. Setting stones out as a puzzle is ours |
 | **The Kothringi** | sound: tuned bronze doors, bells, a beat struck on a drum; light on beads, glass and silver; hoists and bridges on metal rope | silver, tin, bronze, twisted metal rope, round stone rooms | snapped ropes, lost notes, doors out of line | lore: chimes, drums, metal rope, beads, judging a thing by its sound. Doors that answer a tune are ours |
 | **The Lilmothiit** | no machines. False ends, runs too narrow for a sword, thin floors over pits, a draught that stirs a kite, mould that glows only when the torch is out, a blade's own print in clay | dug earth, shell, clay | little to fail; others have moved in | lore: nomads, orange kites. All their hiding is ours |
@@ -157,7 +157,7 @@ Whoever built a place decides what its puzzles are made of. The lore of each row
 | **The living tribes** | snares, swinging weights, flint vine, bait, and the stakes that pin the dead | wood, vine, bone, reed. New, and mended last week | nothing has failed; somebody is looking after it | lore: flint vine, grave-stakes, totems that call beasts, plants that a haj mota follows |
 | **Nobody: the wild caves** | burning gas, steam, lightning through shallow water, falling rock; beasts that come to bait, noise or blood | rock, water, root | | lore: gas, peat fire, vents, wamasu eggs. Their use is ours |
 | **Shipwrights** | a deck on its side, cargo that slides, tackle, air trapped under a deck, the crew's own habits | timber, rope, canvas | she sank | ours, from how a ship is rigged |
-| **Outlaws** in someone else's ruin | bone chimes, tripwires, stacked furniture, a mended portcullis. They can be turned on whoever set them | whatever was lying about | they were made in a hurry | ours |
+| **Outlaws** in someone else's ruin | barred doors, tripwires, stacked furniture, a mended portcullis. They can be turned on whoever set them | whatever was lying about | they were made in a hurry | ours |
 | **Dwemer, Nords** | none in the province. Nothing of theirs is used | | | |
 
 ### How it varies by region
@@ -218,7 +218,7 @@ The hint changes with the band as well: carved and plain at D1, half lost at D3,
 
 - **A trick is shown plainly, repeated with a twist, then combined.** Three rooftop ambushes in the Undead Burg have one foe, then two, then four.
 - **About half the foes are easy and at most one is very hard.** Every fight has a reward worth it.
-- **Foes stand where the place gives them something to do**, and some walk. Where they cannot use the works they are hurt by them.
+- **Foes stand where the place gives them something to do**, and some walk. Foes who don't know the works can be hurt by them.
 - **Every trap can be seen, heard or read before it fires**, by its plate, its scorch marks, its worn steps, the bones under it. Dark Souls' makers tried to "create things that screamed 'trap'".
 - **A trap is met first where it can be watched**, then where it matters.
 - **At least one can be turned on the people who guard it**, or on whatever is chasing the player.

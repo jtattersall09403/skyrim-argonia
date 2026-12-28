@@ -683,10 +683,10 @@
    "do": "Swim a drowned street from attic to attic, then follow the rope of a sunken cart train to where the gold went.",
    "summary": "Zul-Etha was a carters' village on the road from Soulrest. It has been under water since 3E 427. Three roof peaks still stand clear, and a train of eleven heavy carts lies along the street below, roped nose to tail. People say that the bank of the channel broke. The carters broke it themselves to hide a load of gold.",
    "look": "Three steep roof peaks stand in a row out of clear green water. Beside them a plank platform leans on its posts, with a salvage crew's tents and a raft. From the platform a visitor can see straight down into the street. Gabled houses line both sides of it with their doors open. A long dark line runs down the middle, which turns out to be carts. Crocodiles swim slowly between the houses.",
-   "under": "Each of the three peaks is a dry attic, entered through the ceiling of the flooded house beneath. One was a family's sleeping loft and one a rope store. A fish-bone shrine to the Hist stands in the third, where the fishers of Natai leave offerings. At the end of the street the rope of the cart train runs in at the doors of the carters' hall and down a flooded ramp. It comes up in a yard cut into the rock with good air in it. A stable for twenty beasts, a smithy, a feed store and a cart shed open off the yard. The twelfth cart is at the back of the stable. A well at the far end goes up to the bank.",
+   "under": "Each of the three peaks is a dry attic, and four lower houses have a pocket of air under the ridge. An attic is entered through the ceiling of the flooded house beneath. One was a family's sleeping loft and one a rope store. A fish-bone shrine to the Hist stands in the third, where the fishers of Natai leave offerings. At the end of the street the rope of the cart train runs in at the doors of the carters' hall and down a flooded ramp. It comes up in a yard cut into the rock with good air in it. A stable for twenty beasts, a smithy, a feed store and a cart shed open off the yard. The twelfth cart is at the back of the stable. A well at the far end goes up to the bank.",
    "people": "No families live here. Sabira, a Khajiit captain from Soulrest, is camped on the platform with three divers. A Natai fisherman, Mends-the-Net, is trapped in the second attic.",
    "economy": "Gold. The twelfth cart is loaded with ingots that a smith or a jeweller can use. Salvagers have been taking the houses' iron and good timber for years.",
-   "history": "The carters hauled ore and gold to the coast. When the tribes rose, the road ahead was cut and the train was caught at Zul-Etha. The carters filled eleven carts with rock and hid the twelfth. They cut the bank at night, then moved to Mir-Xal and said that it had broken by itself. Two of them stayed below with the gold and died there.",
+   "history": "The carters hauled ore and gold to the coast. When the tribes rose, the road ahead was cut and the train was caught at Zul-Etha. The carters filled eleven carts with rock and hid the twelfth. They cut the bank at night, then moved to Mir-Xal and said that it had broken by itself. Two of them stayed below with the gold. The flood buried the lid of the well in mud, so they died there.",
    "dangers": "Four crocodiles in the street and an old bull in the pool of the stable. The water is too deep to stand in. Sabira's crew will fight a stranger who crosses them.",
    "made": {
     "family": "half-drowned",
@@ -711,7 +711,7 @@
    "gives": [
     [
      "+",
-     "gold ingots in the twelfth cart, some of which you can take whatever you decide"
+     "gold ingots in the twelfth cart. How many you leave with depends on whom you tell"
     ],
     [
      "+",
@@ -724,17 +724,17 @@
      "The chest moves into the hidden stable. The crocodiles go into the water."
     ],
     [
-     "Main quest 8 as proposed: three attics with air",
+     "Main quest 8 as proposed: attics with air",
      "They are ten metres or less apart under water, so any character can swim between them on one breath."
     ],
     [
      "Main quest 8 as proposed: a dry way out",
-     "A well behind the stable goes up to the bank, with rungs in its side. Its lid opens from the inside."
+     "A well behind the stable goes up to the bank, with rungs in its side. The mud that buried its lid has washed away since, so it opens from the inside."
     ]
    ],
    "ground": "No change.",
    "downstream": [
-    "Main quest 8, set out above",
+    "Main quest 8, among the main quest's dungeons on this page",
     "The record of Natai, whose fisherman is in it",
     "Every mention of crocodiles on the roofs"
    ],

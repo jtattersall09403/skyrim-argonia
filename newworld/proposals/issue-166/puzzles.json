@@ -2,8 +2,8 @@
  "about": "Issue 166, items 21 and 22: the one sentence that each dungeon-type place would have about its puzzles or traps, in the manner of the people who made it (docs/design/dungeon-design.md, The province's works). High level only: the puzzle itself is designed with the place. `works` is the thing worked, checked so that no place shares it with its nearest neighbour; `need`: sure (Skyrim's own content does it) or try (one trial first). `none` is every dungeon-type place without one, with the reason. A proposal: no record is changed until he has taken a line.",
  "idea": [
   "Whoever built a place decides what its puzzles are made of. The old Argonians left levers, weights and water gates. The Kothringi left bells, metal rope and polished silver. The Lilmothiit built no machines at all, so their burrows are full of false ends and thin floors.",
-  "The region changes how those works behave now. The same Argonian water gate is choked with silt in Murkwood, stands under the sea in Benthic Yobesh and still turns up on the mesa.",
-  "No dungeon has the same thing to work as the dungeon nearest to it. A rule that you learn in an easy place comes back in a harder one. The lever that opens when you push it and bites when you pull it is under Risen Lotus early on. You meet it again in Stone Claws, in the Tumbled Xanmeer and at last in Teku-Sul.",
+  "The region changes how those works behave now. The same Argonian water gate is choked with silt in Murkwood, stands under the sea in Benthic Yobesh and still works at some places on the mesa.",
+  "No dungeon has the same thing to work as the dungeon nearest to it. A rule that you learn in an easy place comes back in a harder one. The lever that opens a door when you push it and shoots darts when you pull it is under Risen Lotus early on. You meet it again in Stone Claws, in the Tumbled Xanmeer and at last in Teku-Sul.",
   "In safe country a puzzle has one step and a mistake only frightens you. In the worst country the works are broken or under water. You have to see how they were meant to go, but a mistake can kill you.",
   "Each of these places gets one line in its description and nothing more. The puzzle itself is designed along with the place, by the new guide to dungeons (docs/design/dungeon-design.md in the repository)."
  ],
@@ -70,7 +70,7 @@
   },
   {
    "id": "wild",
-   "name": "Caves that nobody built",
+   "name": "Natural caves",
    "kind": "No machines. There is burning gas, lightning in shallow water, and animals that come to bait, to noise or to blood.",
    "lore": "Gas, peat fire and the beasts are in the lore. Their use as puzzles is ours."
   },
@@ -83,7 +83,7 @@
   {
    "id": "outlaw",
    "name": "Outlaws in other people's ruins",
-   "kind": "Traps made out of whatever was lying about: bone chimes, tripwires and stacked furniture. You can usually turn them against the people who set them.",
+   "kind": "Traps made out of whatever was lying about: barred doors, tripwires and stacked furniture. You can usually turn them against the people who set them.",
    "lore": "Ours."
   }
  ],
@@ -121,7 +121,7 @@
    "manner": "xanmeer",
    "works": "falling stone",
    "need": "sure",
-   "line": "The heap of statues shifts under a climber. Some of them can be sent down to make a way across."
+   "line": "Some of the fallen statues can be levered loose. They come down hard and make a way across."
   },
   {
    "id": "sunken-ruin-24-m109",
@@ -170,14 +170,14 @@
    "manner": "xanmeer",
    "works": "upside-down traps",
    "need": "sure",
-   "line": "Some of the temple's traps still work, although the whole building is upside down and so are they."
+   "line": "Some of the temple's traps still work, although the whole building is upside down. Its levers hang from the ceiling, so pushing one now does what pulling it used to do."
   },
   {
    "id": "outpost-m1-m61",
    "manner": "xanmeer",
    "works": "weights",
    "need": "sure",
-   "line": "The great gate at the foot of the pyramid opens when the right weight of offerings lies on its shelves."
+   "line": "The great gate at the foot of the pyramid opens when enough offerings have been put back on its shelves."
   },
   {
    "id": "sunken-ruin-27-m111",
@@ -303,7 +303,7 @@
    "manner": "kothringi",
    "works": "weights",
    "need": "sure",
-   "line": "The slabs of the fallen floor still tip under a visitor's weight. The Kothringi's old racks and lines can be used to make a way across them."
+   "line": "Some slabs of the fallen floor tip up when a visitor treads on them. The Kothringi's old racks and lines can be used to make a way across them."
   },
   {
    "id": "velothi-ruin-28-m82",
@@ -728,9 +728,9 @@
   {
    "id": "lilmothiit-ruin-14-m113",
    "manner": "outlaw",
-   "works": "sound",
+   "works": "barred doors",
    "need": "sure",
-   "line": "The smugglers have strung bone chimes across the fox-folk's tunnels. A careful visitor can take them down or go round them by the vents."
+   "line": "The smugglers bar the fox-folk's tunnels from the inside. A visitor who finds the vents can go round the bars and shut the smugglers in with them."
   }
  ],
  "none": [
@@ -802,7 +802,7 @@
   },
   {
    "name": "Part of the main quest",
-   "why": "Echo Deep ends at a slab under Teku-Sul. Its puzzles belong to the tower and are in the first list.",
+   "why": "Echo Deep ends at a slab under Teku-Sul. Its puzzles belong to the tower, which is among the main quest's dungeons at the top of this page.",
    "ids": [
     "echo-deep"
    ]
