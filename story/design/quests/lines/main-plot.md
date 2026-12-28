@@ -399,8 +399,7 @@ on the beach, Unbound scouts have camped in the sand-filled hold and are searchi
 fights them or slips past them; scouts who see the player attack, and the hold's door is not locked. In a crate lies
 the kings' marker stone (a carved stone of King of the Murkmire's, under our name), which shows the seven drowned
 towers with one marked. The wreck's hold comes from Icerunner, Skyrim's wrecked ship, which has two interiors: one
-serves as the sand-filled hold and the other as the stern cabin. The quest uses the hold, never the captain's
-strongbox in the stern, which is the Brethren's. With the scouts' things lies the recipe for the seal (a note under our name). Reading it teaches
+serves as the sand-filled hold and the other as the forward cabin at the top. The quest uses the hold, never the captain's strongbox in the forward cabin, which is the Brethren's. With the scouts' things lies the recipe for the seal (a note under our name). Reading it teaches
 the player to make the paralysis poison, and three bottles lie with it. A wounded scout lies on the beach below the
 bow. She tells the player to ask what moans in the cellar of Fort Chalkmoth. If she is dead, a scrap of bark beside
 her says the same. *Leads on:* Never-Writes-Twice reads the marker stone. The marked tower is one of the drowned
@@ -446,8 +445,7 @@ have never forced. She marks it. If she is dead, the head diver, Sees-Below, tel
 dead, the divers' own chart on the steward's counter shows it. Neither leads the player down. The dive is the longest
 of the seven. The steward gives the player a necklace of waterbreathing that belonged to a diver who went down without
 it, and she sells potions; a spell or the blessing of a Hist serves too. Being Argonian is enough. Inside the tower there is air. The
-drowned priests' attendants walk the east halls, and the player fights them, turns them with Restoration or slips
-past them; they attack whoever they see, and the tower's doors are not locked. Past them stands a
+dreugh have come up into the east halls, and the player fights them or slips past them; they attack whoever they see, and the tower's doors are not locked. Past them stands a
 great gate with three empty sockets (King of the Murkmire's crystal pedestals set in a gate of its Xanmeer pieces).
 The ghost of a priest of the old kings, Sul-Xeeth, stands before it and speaks first, and the player can ask him
 what the Eye is. He says that a seal-stone belongs in each socket. He tells where each was taken when the last king
@@ -492,22 +490,18 @@ quest is lost. *Leads on:* the journal still marks the stones that are left.
 **15. Hymn for Dead Knights** (Kyrenos, a Kothringi music-hall of the Banujha Basin; Orestheia, the Kothringi capital in
 the heart of Murkwood). Sul-Xeeth said that the knights sealed the second stone behind a door that only their music
 opens. Never-Writes-Twice knows where the capital stands, a walk into the deep marsh from Helstrom, and she knows of
-one place where Kothringi music is still remembered: Kyrenos, whose dead still play at night. Both are marked.
+one place where Kothringi music is still remembered: Kyrenos, by the ghost of its chime-master. Both are marked.
 *At Kyrenos.* In the crypt below the music-hall's stage stands the ghost of its chime-master, Thalia Anthemis, beside
-her empty chime-frame. She speaks first. Her four dead players walk the crypt and will not lie down, and she cannot
-rest while they play out of tune. She is a ghost whom no blow can hurt. She knows the knights' door: it was tuned in this hall. She will teach its order to a player who lays her players to rest, or who brings her the chime-hammer they took from her, which lies at the crypt's
-far end. The player destroys the four players (any fighting skill, or Restoration's power over the dead), or slips past
-them and takes the hammer (Sneak); the players attack whoever they see. Then she teaches the order: Kynareth, Dibella,
+her empty chime-frame. She speaks first. Four giant snakes have nested in the crypt round her chime-hammer, among the stone benches where she and her four players died. She is a ghost whom no blow can hurt. She knows the knights' door: it was tuned in this hall. She will teach its order to a player who kills the snakes, or who brings her the chime-hammer from the crypt's far end. The player fights the four snakes (any fighting skill), or slips past them and takes the hammer (Sneak); the snakes attack whoever they notice. Then she teaches the order: Kynareth, Dibella,
 Z'en, Mara. The journal writes it down. The door and the dead beside it answer only to
 somebody she has taught. *At Orestheia.* The player walks out of Helstrom into the heart of the marsh,
-the deadliest country in the game. The knights' restless dead walk the ruined streets and the barracks. Inside, an
+the deadliest country in the game. The knights' restless dead walk the streets on the hill. In the royal hall, an
 Unbound rearguard has camped before the great door. They have no tune and cannot open it; a note by their fire asks their
 leader for somebody who has been taught the music. The player fights them or slips past them; they attack whoever they see. Before the
 door hang four chimes, each carved with its god's sign and each called by its god's name: the Chime of Kynareth, the
 Chime of Dibella, the Chime of Z'en and the Chime of Mara. Struck in the order the chime-master sang, they open the
 door. A wrong chime jars and the player begins again; the first jar also wakes two of the knights'
-dead laid in the hall behind the Unbound's camp, who come out at the noise. Beyond lie the deep halls with
-more of the dead, the richest hoard of the hunt, and in the lowest hall the second stone, guarded by the wraith of the
+dead laid in the hall behind the Unbound's camp, who come out at the noise. Beyond, a gallery hung with chimes winds down to the rest of the city, which fills three great caverns under the hill. More of the dead walk its streets, and a black lake has drowned the lowest of them. Below the lake lie the richest hoard of the hunt, and in the lowest hall the second stone, guarded by the wraith of the
 knights' captain, who attacks whoever it sees. Beside the stone is the kings' own carved tablet, which nobody can
 read, and the knights' copy of it on a page. The page tells the player, in plain words, why the kings sealed the Root. Whoever
 uses the Eye where it sits sends strength down every root, and whoever lifts it parts the trees. The kings trusted
@@ -521,7 +515,7 @@ roofless music-hall of rising rows of columns before a stage, with the crypt bel
 bronze key opens. A band of Sarpa raiders (King of the Murkmire's Argonian raiders, tied in our ecology to the Sarpa) shelters in the outer yard, and one of them, Hesh-Var, carries the key. The player lifts it from him or
 kills him for it; raiders who catch the player at his belt all attack. A hunter at the gate of Noota Nara, Leaves-Two-Tracks,
 knows who has the key, and that the longest of the ruin's fallen towers is hollow and comes out close behind him. The vault's bronze door takes only its key. The
-plague-dead of the old household walk the deep halls, and its lord, a wraith, guards the vault; they attack whoever
+deep halls belong to a wamasu and her two young, and the old household's lord, a wraith, guards the vault; they attack whoever
 they see. Vorannuhl's deep halls lie behind the yard, half sunk in the slope, with the vault behind one of its
 doors, which is locked so that only the bronze key opens it. It is the hunt's hardest single fight or sneak. *Leads
 on:* whichever stone the player takes last, the journal sends the player with all three to Never-Writes-Twice in
@@ -689,9 +683,8 @@ places, which a later piece of work names and marks (section 9).
   The side quests' rewards answer the venom and the roaming heads. It gets a boss track of its own, which we make
   with Fal in the style of our existing music (owner, 2026-11-17).
 - **Creatures and people from what we hold:** crocodiles, mudcrabs and slaughterfish from our ecology's bindings;
-  the drowned crew of the Pale Harvest (bare bones, Skyrim's skeletons) and the restless dead of Eurydike, Kyrenos, Orestheia and Vorannuhl from Skyrim's bare skeletons with
-  their own people's arms and its ghosts, and Teku-Sul's attendants from Curse of Cipactli's tailed Xanmeer skeletons, never
-  a draugr ([ecology](../../../../docs/design/ecology.md), "The walking dead"); the Sarpa raiders of Fort Chalkmoth and Vorannuhl from King of the Murkmire's Argonian
+  the drowned crew of the Pale Harvest (bare bones, Skyrim's skeletons) and the restless dead of Eurydike and Orestheia, and the lord of Vorannuhl, from Skyrim's bare skeletons with
+  their own people's arms and its ghosts, never a draugr ([ecology](../../../../docs/design/ecology.md), "The walking dead"); the Sarpa raiders of Fort Chalkmoth and Vorannuhl from King of the Murkmire's Argonian
   raiders (`newworld/sources/ecology/bindings.json`, "Sarpa raiders"), which have no wings; the Naga of Karsh-Naal
   and Blackrose as Argonians of the Naga breed's look in our ecology.
 - **Named things from meshes we hold:** the keystone (Here There Be Monsters' Kothringi keystone amulet, made a key
@@ -785,10 +778,10 @@ place its rows, and the place is built to them.
 | Bell Station | the station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter | 13. Three Empty Sockets | The steward says that the tower is Teku-Sul, and marks it. | she speaks of the towers; a marker |
 | Teku-Sul Spire | east halls with air in them, where four Unbound keep watch beside their packs in quest 17, a great gate with three sockets, the ghost of a priest beside it (in quest 17 Cuts-the-Old-Knot stands there instead), a great hall beyond the gate with a wide black pool and a ledge above it that the hydra can't climb, a locked door at the ledge's far end, and a last chamber with a plinth among the roots that stays when the Eye is lifted out of it | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
 | Blackrose Prison | a gate-captain on the way in from Blackrose, out of sight and bowshot of the walls; ten of the garrison, whom the quest places, at posts that leave an unseen way from the gate to the hall; the chief's hall, its door called Raj-Kaal's Hall; the warden's vault, its door called Warden's Vault, behind an Expert lock round a corner from the chief's chair; and the Collector on a guest's bench in the hall | 14. Breaking Into Blackrose | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
-| Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end  | 15. Hymn for Dead Knights | The player lays the players to rest or brings the hammer, and she teaches the door's order. | she speaks first; the hammer is a named thing; markers |
-| Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith | 15. Hymn for Dead Knights | The player strikes the chimes in the order she taught, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
+| Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; four giant snakes in the crypt; her chime-hammer at the crypt's far end  | 15. Hymn for Dead Knights | The player kills the snakes or brings the hammer, and she teaches the door's order. | she speaks first; the hammer is a named thing; markers |
+| Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; the chime gallery and the city in three caverns behind the door, with its lowest streets drowned by a black lake; the Ayleid halls below the lake, with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith | 15. Hymn for Dead Knights | The player strikes the chimes in the order she taught, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
 | Noota Nara | the hunter Leaves-Two-Tracks by the burned post at the gate | 16. At the Dead Lord's Feet | She says who has the key and tells of the hollow tower. | she speaks first; a marker |
-| Vorannuhl | four Sarpa raiders at a fire in the yard, Hesh-Var with the bronze key at his belt; Mephala's shrine in the yard with an empty hook; the longest of three fallen towers hollow, open on the slope and at the fire; the deep halls behind a door in the slope, with the household's burial book beside the vault's bronze door, eight plague-dead in the halls and their lord in the vault; the third seal-stone in the chest at his feet | 16. At the Dead Lord's Feet | The player takes the key and the stone in the hunt's hardest place. | markers; the book, the chest and the stone are named things; the hollow tower has no marker |
+| Vorannuhl | four Sarpa raiders at a fire in the yard, Hesh-Var with the bronze key at his belt; Mephala's shrine in the yard with an empty hook; the longest of three fallen towers hollow, open on the slope and at the fire; the deep halls behind a door in the slope, with the household's burial book beside the vault's bronze door, a wamasu and her two young in the halls and the household's lord in the vault; the third seal-stone in the chest at his feet | 16. At the Dead Lord's Feet | The player takes the key and the stone in the hunt's hardest place. | markers; the book, the chest and the stone are named things; the hollow tower has no marker |
 
 
 ### What it asks of the ceiling

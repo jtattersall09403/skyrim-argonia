@@ -25,7 +25,6 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Others in the quest (the player may be sent to them)
 - Hesh-Var: leader of the four Sarpa raiders in the yard; hostile, never speaks to the player
-- Plague-Dead of Vorannuhl: one of the household that the flu killed
 - Lord of Vorannuhl: the household's dead lord; hostile, never speaks to the player
 - Never-Writes-Twice: the order's officer
 
@@ -51,7 +50,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Leaves-Two-Tracks's knowledge at stage 10:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 10 (anything else is explained when first named):
@@ -81,11 +80,11 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### I need to get into the deepest hall of Vorannuhl. (`topic.mn16-hunter-tells`; stages [10, 12, 17]; essential: no refusal band)
-- Intent: Leaves-Two-Tracks, told that the player means to go down into Vorannuhl. Tells: then they'll want a key. The old hunters say that there's a bronze door at the bottom, and none of them ever picked it. She wouldn't go down to try, because the whole household died of the flu and still walks about in there, and their lord is down there too. The key used to hang on Mephala's shrine in the yard. Now it's at the belt of a Sarpa called Hesh-Var. He leads four raiders who are camped among the fallen towers, and they shoot at anyone they see; they have shot at her. But the longest of the fallen towers is hollow, and its broken end lies out on the slope below the yard. She walked in there one evening and came out by their fire, close enough behind Hesh-Var to smell his supper. Does: sets stage 20, and marks that she has told the player.
+- Intent: Leaves-Two-Tracks, told that the player means to go down into Vorannuhl. Tells: then they'll want a key. The old hunters say that there's a bronze door at the bottom, and none of them ever picked it. She wouldn't go down to try, because a wamasu has moved in with two young ones, and lightning shows on the walls from the top of the stair. The dead lord of the house walks in the deepest hall as well, or so the old hunters say. The key used to hang on Mephala's shrine in the yard. Now it's at the belt of a Sarpa called Hesh-Var. He leads four raiders who are camped among the fallen towers, and they shoot at anyone they see; they have shot at her. But the longest of the fallen towers is hollow, and its broken end lies out on the slope below the yard. She walked in there one evening and came out by their fire, close enough behind Hesh-Var to smell his supper. Does: sets stage 20, and marks that she has told the player.
 - May state:
   - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
-  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.below`: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
 - Saying the line does: setFlag ['flag.mn16.hunter-told', True]
 - What the player does at these stages (set it up: who, where, what danger, what they need):
@@ -96,7 +95,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Leaves-Two-Tracks's knowledge at stage 10:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 10 (anything else is explained when first named):
@@ -136,12 +135,12 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Archery: kill-from-range (npc.mn16.hesh-var)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
 - The way, as a walker meets it (the journal of stage 20 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
-  - The usual way: go across country south-east from Noota Nara: Fort Chalkmoth (fort) about 170 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Jawbone Kiln (quarry) about 216 m off, on the north-east side of the way; not drafted yet: if named, promise it; then across a pond about 22 m wide; then the ground rises about 20 m; then the ground falls about 16 m; then Vorannuhl (velothi-ruin) about 97 m off, on the north-east side of the way; not drafted yet: if named, promise it; then the ground falls about 15 m; then across a green marsh about 40 m wide, to Joxhi (village, on the water) (686 m).
+  - The usual way: follow the road north-west from Noota Nara: Jawbone Kiln (quarry) about 162 m off, on the north side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Oxayo, Cypress Edge, Noota Nara); then the ground rises about 16 m, to Fort Chalkmoth (fort) (228 m); then follow the road south-east from Fort Chalkmoth: the ground falls about 15 m; then a fork with a signpost (arms: Oxayo, Cypress Edge, Noota Nara); then Noota Nara (village) about 91 m off, on the south side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Cypress Edge, Noota Nara); then Jawbone Kiln (quarry) about 60 m off, on the north side of the way; not drafted yet: if named, promise it; then the ground rises about 16 m; then a fork with a signpost (arms: Joxhi, Noota Nara, Cypress Edge); then Cypress Edge (outpost) about 249 m off, on the south-east side of the way; not drafted yet: if named, promise it; then Vorannuhl (velothi-ruin) about 37 m off, on the west side of the way; not drafted yet: if named, promise it; then the ground falls about 15 m; then a fork with a signpost (arms: Cypress Edge, Joxhi); then Uxith-Tzel (outpost) about 264 m off, on the south-east side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Cypress Edge, Uxith-Tzel, Joxhi), to Joxhi (village, on the water) (1237 m).
   - From Joxhi, what its people tell: go across country north-west from Joxhi, to Vorannuhl (velothi-ruin) (263 m).
 - Leaves-Two-Tracks's knowledge at stage 20:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 20 (anything else is explained when first named):
@@ -184,7 +183,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Leaves-Two-Tracks's knowledge at stage 20:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 20 (anything else is explained when first named):
@@ -220,11 +219,11 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Two-Handed: fight (npc.mn16.wraith-lord)
-  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+  - Sneak: sneak-past (npc.mn16.wamasu)
 - Leaves-Two-Tracks's knowledge at stage 30:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 30 (anything else is explained when first named):
@@ -256,7 +255,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
   - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
-  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.below`: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
   - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
@@ -266,7 +265,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Leaves-Two-Tracks's knowledge at stage 90:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 90 (anything else is explained when first named):
@@ -298,7 +297,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
   - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
-  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.below`: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
   - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
@@ -307,11 +306,11 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Two-Handed: fight (npc.mn16.wraith-lord)
-  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+  - Sneak: sneak-past (npc.mn16.wamasu)
 - Leaves-Two-Tracks's knowledge at stage 30:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 30 (anything else is explained when first named):
@@ -343,7 +342,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
   - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
-  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.below`: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
   - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
@@ -353,7 +352,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Leaves-Two-Tracks's knowledge at stage 90:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 90 (anything else is explained when first named):
@@ -385,7 +384,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
   - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
-  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.below`: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
   - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
@@ -395,7 +394,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Leaves-Two-Tracks's knowledge at stage 90:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 90 (anything else is explained when first named):
@@ -427,7 +426,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
   - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
-  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.below`: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
   - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
@@ -440,12 +439,12 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn16.hesh-var)
   - Archery: kill-from-range (npc.mn16.hesh-var)
   - Two-Handed: fight (npc.mn16.wraith-lord)
-  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+  - Sneak: sneak-past (npc.mn16.wamasu)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
 - Leaves-Two-Tracks's knowledge at stage 20:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 20 (anything else is explained when first named):
@@ -482,7 +481,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Leaves-Two-Tracks's knowledge at stage 90:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 90 (anything else is explained when first named):
@@ -514,7 +513,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
   - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
-  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.below`: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
   - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
@@ -527,12 +526,12 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn16.hesh-var)
   - Archery: kill-from-range (npc.mn16.hesh-var)
   - Two-Handed: fight (npc.mn16.wraith-lord)
-  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+  - Sneak: sneak-past (npc.mn16.wamasu)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
 - Leaves-Two-Tracks's knowledge at stage 20:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 20 (anything else is explained when first named):
@@ -564,21 +563,21 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
 
 ### What is down in the halls? (`topic.mn16-dead`; stages [20, 30]; not essential)
-- Intent: Leaves-Two-Tracks. Tells: they were a Dunmer household, and they brought the old Dunmer gods here with them. The Knahaten Flu took them all in one season. The potters here have a story that Vorannuhl used to buy their pots, and that is how long ago it was: it's a story. She has only heard the dead from the top of the stair, and they aren't quick, but there are a lot of them. Does: nothing.
+- Intent: Leaves-Two-Tracks. Tells: they were a Dunmer household, and they brought the old Dunmer gods here with them. The Knahaten Flu took them all in one season. The potters here have a story that Vorannuhl used to buy their pots, and that is how long ago it was: it's a story. Only their lord still walks. The wamasu came in later. She has seen it once, from the top of the stair, asleep across the second hall. It's bigger than a cart, and the two young ones bite as well. Does: nothing.
 - May state:
-  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.below`: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Sneak: sneak-past (npc.mn16.sarpa-1)
   - Pickpocket: lift-a-key (npc.mn16.hesh-var)
   - One-Handed: fight (npc.mn16.hesh-var)
   - Archery: kill-from-range (npc.mn16.hesh-var)
   - Two-Handed: fight (npc.mn16.wraith-lord)
-  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+  - Sneak: sneak-past (npc.mn16.wamasu)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
 - Leaves-Two-Tracks's knowledge at stage 20:
   - `fact.mn16.key-on-raider`: knows
   - `fact.mn16.hollow-tower`: knows
-  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.below`: knows
   - `fact.mn16.bronze-door`: knows
   - `fact.mn16.road`: knows
 - The player already knows at stage 20 (anything else is explained when first named):

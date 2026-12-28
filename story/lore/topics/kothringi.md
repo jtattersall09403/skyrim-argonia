@@ -168,16 +168,19 @@ Kothringi building below ground is of three kinds, all in the **Kothringi Deep**
 The plan of Orestheia, for its record and its kit (OURS on the canon of the "vast complicated ruins of the Kothringi
 capitals"):
 
-- **The Horn Gate and the causeway**: a broken stone causeway through drowned trees to a gate of carved stone, cut all
-  over with the triskelion, with a great silver-blue horn on its stand (the record's approach).
-- **The lower town**: round stone houses with fallen domed roofs along streets that climb; bead-houses, a moonstone
-  yard and the chime-makers' casting pits.
-- **The chime-tower forest**: thirty towers on the climb to the square, most fallen, a few still hung with chimes.
-- **The knights' square**: the barracks long hall (the record's) and the drum-hall, its great drum split.
-- **The great ring**: a ring of standing stones the height of a house on the terrace below the royal hall, the
-  capital's sky shrine.
-- **The royal hall**: a round hall on a stepped terrace, its domed roof whole, the great chime-locked door inside it
-  (the record's).
+- **The horn gate and the causeway**: a broken stone causeway through drowned trees to a gate of carved stone, cut all
+  over with the triskelion, with a great silver-blue horn on its stand.
+- **The hill**: three short streets of round stone houses with fallen domed roofs, coloured glass set in their walls,
+  and a line of bare chime-towers with iron arms.
+- **The great ring**: a ring of standing stones round the royal hall, the capital's sky shrine.
+- **The royal hall**: one vast broken dome at the top of the hill. Its floor is laid over a hollow and sounds like a
+  drum underfoot. The great door, which opens to the chimes, is at its far end.
+- **The chime gallery**: it winds down behind the door round an open shaft, and its windows look out over the caverns.
+- **The first cavern**: round houses over the floor and up the walls, street above street, under the roots of the
+  Hist forest.
+- **The second cavern**: the knights' square, with their long barracks, a yard of statues and the bell foundry.
+- **The third cavern**: a black lake with an island of cairns, and the lowest streets half under water.
+- **The Ayleid halls** below the lake, with the kings' vault at the bottom and its one-way stair up to the hill.
 - **The cairn fields** outside the walls, and the edge of the forest of full-grown Hist beyond them.
 - **The Orestheia Deep** below: the sprawling delve of [underground](../../../docs/design/underground.md), section 4.
 

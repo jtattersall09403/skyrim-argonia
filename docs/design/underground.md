@@ -59,7 +59,7 @@ player can get lost but never stuck, and each way in leads to a different layer 
 |---|---|---|---|
 | **The Undermarsh of the Seven Spires** | Benthic Yobesh | the Kings' Gate in Teku-Sul Spire, which the main quest opens; the narrow stair at the foot of Crocodile Light, which does not go round the Gate; the stair behind the dreughs' gallery in Stone Claws, which goes down to the dry ledges of Echo Deep and ends at a slab | a roofed stone way under the sea floor from spire to spire, and the Root's chamber at the bottom, "beside the trench of Echo Deep, behind a door the last king sealed" (`extrapolation/argonia-4e201-state.md`, OURS) |
 | **The Chixathe Underways** | Chixathe Mesa | the dry river bed behind the pool of Sawbeak Cliff; the north gallery of Undercut Hill; the fungus hall of Vorannuhl; the passage as wide as a street beyond the hall of the gates at Ayiin | sinkholes, a river under the mesa and shelves of glow-caps, with a fire-vein of the Great Burn still alight |
-| **The Orestheia Deep** | Murkwood | the great door in the royal hall of Orestheia, which opens to the knights' tune | one gallery winding down round an open shaft, from the chimes to the older elven halls and the kings' vault of the main quest |
+| **The Orestheia Deep** | Murkwood | the great door in the royal hall of Orestheia, which opens to the knights' tune | a gallery hung with chimes winding down round an open shaft to three great caverns one below another, with most of the city in them; a black lake that has drowned the lowest streets; then the older elven halls and the kings' vault of the main quest, whose door opens one way to a long stair up to the hill |
 
 ## 4. The other sprawling places
 

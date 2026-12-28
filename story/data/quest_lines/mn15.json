@@ -9,7 +9,7 @@
      "Ride the rootworm to Korydon for twenty-five gold, then pay the boatman there another twenty-five to take you to Kharaxos.",
      "Leave Kharaxos by the road north-west. When you reach the signpost, take the arm for Oeneas. You'll cross four bridges between Kharaxos and Oeneas, which is a hamlet under one great copper willow.",
      "From Oeneas, follow the road west. You cross one more bridge and pass the signpost for Nacydes. After that, watch the sky ahead for two long rows of tall columns with nothing on top of them but iron arms. That's Kyrenos.",
-     "The way down is behind the old stage, where you'll find steps. Try to arrive by day. The dead walk among the columns after dark."
+     "The way down is behind the old stage, where you'll find steps. Go down them quietly. Travellers who shelter there say that snakes have nested under the stage."
     ],
     "facts": []
    }
@@ -24,8 +24,8 @@
     "lines": [
      "You can walk there from Helstrom. Go out by the East Causeway and follow the road south-east. At the signpost, take the arm for Ixu-Maan. That's a warden post, which you'll pass on your right. Stay on the road until you come to Thtithil-Gah. You'll know it by three huge cups of woven root on stalks, where two rivers meet.",
      "Don't stop at Thtithil-Gah. Egg-thieves live inside the cups. The road ends there. South of it there's a broken stone causeway through the drowned trees. Follow it until you reach a gate that is carved all over.",
-     "Orestheia is behind that gate. The city climbs a round hill of fallen domes. The knights' dead walk its streets and attack whoever they see, so have your weapon or your spells ready before you go in.",
-     "The royal hall is at the top of the city. Look for one enormous broken dome up there. You can see it from far off."
+     "Orestheia is behind that gate. The part you can see is three streets on a small hill. The rest of the city is underneath, in caverns. The knights' dead walk the streets and attack whoever they see, so have your weapon or your spells ready before you go in.",
+     "The royal hall is at the top of the hill. Look for one enormous broken dome. You can see it from far off. The door to the city underneath is in there."
     ],
     "facts": [
      "fact.mn15.city-dead"
@@ -40,8 +40,8 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "There, my players have stopped. They heard somebody breathing. They know that it isn't one of them, because all four of them are dead.",
-     "They'll begin again as soon as you've gone. They've been at the same tune for nearly a thousand years. It gets worse.",
+     "Stand still. There are four snakes further in, each of them as long as a boat. They haven't noticed you yet.",
+     "They don't trouble me. I'm dead, so there's nothing to bite.",
      "I'm Thalia Anthemis. I was the chime-master of this hall, so I taught people to play the chimes. What has a living person come down here for?"
     ],
     "facts": []
@@ -56,13 +56,13 @@
     "prompt": "I need the music that opens the knights' door in Orestheia.",
     "lines": [
      "I tuned that door. The knights of Orestheia had it made when the Knahaten Flu came. It has no lock. It opens to their hymn, struck on the four chimes in front of it by somebody who has learnt it from me.",
-     "I'll teach you once I'm sure that my four players are quiet. You won't learn anything with that going on.",
-     "Be careful of them. They died down here with me. Now they attack anyone living.",
-     "Lay all four of them to rest, or bring me my chime-hammer. They carried it off to the far end of this crypt. Once I have it, I'll stop them myself."
+     "I'll teach it to you, but it takes a while. You won't learn a tune with those snakes in the room.",
+     "If one of them notices you, all four will come.",
+     "Kill all four of them. Or, if you can get past them, bring me my chime-hammer from the far end of the crypt. With that you can tap the tune out softly on my frame here, and we'll be done before they wake."
     ],
     "facts": [
      "fact.mn15.door-sings",
-     "fact.mn15.players"
+     "fact.mn15.snakes"
     ]
    }
   ]
@@ -74,7 +74,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Well, what have you done about my four players?"
+     "Well, what have you done about the snakes?"
     ],
     "facts": []
    }
@@ -85,12 +85,12 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Your players are at rest, all four of them.",
+    "prompt": "The snakes are dead, all four of them.",
     "lines": [
-     "Then I won't hear them begin again when you go. Thank you. They were good once, all four.",
+     "Thank you. My four players lie down here as well. I didn't like to see snakes asleep on them.",
      "Now, the hymn. It goes Kynareth, Dibella, Z'en, Mara. Listen a second time. Kynareth, Dibella, Z'en, Mara. Say it back to me. Yes, that's right.",
      "The chimes in front of the door don't hang in that order, so read the names. If you make a mistake, you'll have to begin the hymn again. Your first mistake will also wake the dead who were laid near the door.",
-     "For anyone I haven't taught, they're only chimes. The door stays shut and the dead don't stir. You've been taught, so the door will open for you and the dead will hear you. What the knights were guarding is in the kings' vault, at the bottom of the halls behind the door."
+     "For anyone I haven't taught, they're only chimes. The door stays shut and the dead don't stir. You've been taught, so the door will open for you and the dead will hear you. What the knights were guarding is in the kings' vault, at the very bottom of everything behind the door."
     ],
     "facts": [
      "fact.mn15.tune",
@@ -106,10 +106,10 @@
     "variant": "main",
     "prompt": "I've brought your chime-hammer.",
     "lines": [
-     "That's the one. When you're well away from here, I'll call in any of my players who are left. I'll play them down to their rest properly. That will be the end of it.",
+     "That's the one. Hold it near the end. Tap the beam of the frame where I point, and do it softly.",
      "You can have your lesson now. Strike Kynareth, Dibella, Z'en, Mara. I'll say that once more, slowly. Kynareth, Dibella, Z'en, Mara. Now you try. Good, you have it.",
      "Each chime has its name on it. Read them before you strike, because they're hung in a different order at the door. One wrong chime and you must start from the beginning. The first time you go wrong, the dead lying on the other side will wake as well.",
-     "Other people could strike those chimes all day. They'd get a pretty noise, a shut door and no trouble from the dead. You're my pupil now, so the door will move and the dead will listen. Once you're through, go down to the lowest of the halls. The kings' vault is there. That's where you'll find what the knights were guarding."
+     "Other people could strike those chimes all day. They'd get a pretty noise, a shut door and no trouble from the dead. You're my pupil now, so the door will move and the dead will listen. Once you're through, go down as far as you can. The kings' vault is at the very bottom. That's where you'll find what the knights were guarding."
     ],
     "facts": [
      "fact.mn15.tune",
@@ -194,7 +194,7 @@
     "variant": "main",
     "prompt": "Who were the four players?",
     "lines": [
-     "I never had a better four. They died within a day of each other. I went last. None of them would leave off practising."
+     "I never had a better four. They died within a day of each other, and I went last. The last of them put my hammer down at the far end, and it has been there ever since."
     ],
     "facts": []
    }
@@ -220,7 +220,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "It's quiet down here now. I'm in no hurry."
+     "Somebody living knows the hymn now. I'm in no hurry any more."
     ],
     "facts": []
    }

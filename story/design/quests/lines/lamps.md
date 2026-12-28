@@ -234,7 +234,7 @@ market who has sold guar." Markers lead to the farm and to Lilmoth's market walk
 *Leads on:* Marcella pays 100 gold and sends the player to a rice estate north-west of Lilmoth, where a man has died.
 
 **4. What the Family Walled Up** (Daubed Hall, a rice estate north-west of Lilmoth). The family walled up the old
-cellar years ago, with the planters' strongbox and the unrested Breton dead inside it (the design has the planter's mansion, half of it clad in red clay and half a bare timber frame; its brick cellar is walled up with placed boards and
+cellar years ago, with the planters' strongbox and two of the Breton planters buried in its floor (the design has the planter's mansion, half of it clad in red clay and half a bare timber frame; its brick cellar is walled up with placed boards and
 stone). Three nights ago someone pried the boards loose and took the strongbox, and the family's old watchman was
 found dead at the cellar door with his head broken. It is the player's first death. The suspects are a son of the
 rival family that claims the estate's east fields, a tenant whose wife the watchman once had beaten, and the
@@ -242,8 +242,7 @@ family's steward, who owes a Lilmoth moneylender. The journal says: "Search the 
 people of the estate." Markers lead to the cellar door and the great house.
 
 - *At the cellar door* the player finds splinters of the boards and a pry-mark, and inside the cellar the
-  strongbox's dust ring on the floor. Two of the risen dead walk the cellar (the record's unrested dead). The player
-  fights them or turns them (Restoration). The journal: "The thief came for the strongbox and knew where it stood."
+  strongbox's dust ring on the floor. A brood of giant centipedes has come up through the cellar floor (the record's). The player fights them or goes round them with a light. The journal: "The thief came for the strongbox and knew where it stood."
 - *In the great house* the family say the rival's son was at Lilmoth's night market that night, which a fish seller
   there confirms when asked. The tenant's neighbours say he sat up with his sick wife all night.
 - *The steward's chest* in the great house has an Apprentice lock. The player picks it at night, or slips in by day
@@ -317,8 +316,7 @@ The journal says: "Ask in Naxan who went to the cut. Search the cut and the vent
 and the cut.
 
 - *In Naxan* the men's kin name the two who went, and one says a third man followed them.
-- *In the cut* the burnt overseer's corpse, risen, walks by the vent shaft (the record's fire-scarred undead). The
-  player fights it or turns it with Restoration. At the shaft's top lies the second man's lamp, and in the cut a
+- *In the cut* the leader of a crew of salt-gatherers camps by the vent shaft and attacks whoever comes down (the record's boss). The player fights him or goes past him in the smoke. At the shaft's top lies the second man's lamp, and in the cut a
   dropped knife marks the third man's way. In the first man's house in Naxan, his boots are scorched from the vent.
 - *The third man* is in Naxan. Speech gets him to say what he saw, or his knife is enough.
 
@@ -505,8 +503,7 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
   silver chain necklace, recoloured to brass, under our name), the brass medallion (a Skyrim amulet, under our name),
   the sale-notes and the Listener's letter (Skyrim's note), Orrel-Sakka's council ring (a Skyrim gold ring, under our
   name).
-- **Creatures:** the unrested dead of Daubed Hall's cellar, the fire-scarred undead of Ashfall Cut and the
-  feather-serpent of Tarak Shan, each as its place's record names it; mudcrabs and the giant mudcrab of Ra'tal Den
+- **Creatures:** the giant centipedes of Daubed Hall's cellar and the feather-serpent of Tarak Shan, each as its place's record names it; mudcrabs and the giant mudcrab of Ra'tal Den
   (Skyrim's); crocodiles at Lujei (the record's).
 - **The Lampbearers' gear:** King of the Murkmire's marsh coat and hood, Sign of Cipactli's light Argonian armour and
   Animated Armoury's rapier, under our names ([reward-gear](../reward-gear.md)).
@@ -522,13 +519,13 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
 | Truowa | a quay warehouse with a Novice lock, the smuggler's shed with the cloth, the merchant's house with his receipt in a desk | 2. Lilmoth Cloth | The player finds where the cloth went. | the journal names the areas; markers |
 | Guar Ring | the barn with the stranger, his dog and his sick kinswoman; the hired hand's bedroll with a guar halter | 3. One Guar Short | The player calms the dog and finds the halter. | the journal names the farm; a marker on it |
 | Lilmoth | a guar butcher in the market | 3. One Guar Short | The butcher names the seller. | a marker on the market |
-| Daubed Hall | the walled cellar's door with its boards pried loose, two of the record's unrested dead inside, the steward's chest in the great house (an Apprentice lock) with the planters' strongbox and an axe | 4. What the Family Walled Up | The player proves the steward robbed the cellar and killed the watchman. | the journal names the cellar and the house; markers |
+| Daubed Hall | the walled cellar's door with its boards pried loose, a brood of giant centipedes inside, the steward's chest in the great house (an Apprentice lock) with the planters' strongbox and an axe | 4. What the Family Walled Up | The player proves the steward robbed the cellar and killed the watchman. | the journal names the cellar and the house; markers |
 | Archon | the fence's store on the lower wharves with a watchman before it and the pilot's bloody knife inside | 5. A Drowned Pilot | The player draws off the watchman and finds the knife. | a marker on the store |
 | Wreck of the Tidewarden | the captain's strongbox on the broken lower deck (an Apprentice lock) with the logbook (in the place's record) | 5. A Drowned Pilot | The player takes the logbook past the mudcrabs. | a marker on the wreck |
 | Giant's Timber | the stolen cart at the camp's edge with two of the salvager's cousins, and the foreman | 6. Dice and Wreck Brass | The player finds the cart and the foreman's word. | markers on the camp's edge and the camp |
 | Lujei Ferry | the ferryman's body in the reeds by the landing, and the outlaw's boat hidden further in | 7. Missing from the Ferry | The player follows Clairvoyance to the boat. | a marker on the landing; the spell shows the way |
 | Lujei | the kinsman's house with the boat-hook (an Adept lock), and the full toll-box | 7. Missing from the Ferry | The player finds the weapon. | a marker on the village |
-| Ashfall Cut | the vent shaft with the risen overseer, a lamp at its top and a knife in the cut (the shaft is in the place's record) | 8. Down the Vent Shaft | The player finds who was at the shaft. | a marker on the cut |
+| Ashfall Cut | the vent shaft with the salt-gatherers' leader beside it, a lamp at its top and a knife in the cut (the shaft is in the place's record) | 8. Down the Vent Shaft | The player finds who was at the shaft. | a marker on the cut |
 | Mudmoth | the outlaws in the upper floors of the broken tower; the toll-man and his men switched on there when the player takes the toll token | 9. Blood on a Toll Token | The culprit attacks the player. | a marker on the ruin |
 | Mir-Xal | the toll-man's house (an Adept lock) with the travellers' things | 9. Blood on a Toll Token | The player recovers what was stolen. | his key; a marker |
 | Fort Halfwall | the boat-builder in the armoury of the upper hall, the lookout on the north wall and smugglers in the yard (in the place's record) | 10. Come Quietly | The player brings him in or kills him. | he speaks first; a marker on the upper hall |

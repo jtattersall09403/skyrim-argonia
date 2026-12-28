@@ -139,7 +139,7 @@ boat stop, from Arorha's or Inoja's, or from the rootworm at Aroxhu or Helstrom;
 | Rank | Given after | Reward |
 |---|---|---|
 | Tomb-Hand | quest 1 | the house's black robe (Skyrim's Dragonborn Dunmer robe, under our name), five common soul gems and the house's traders: the stall in Thorn and the herbalist of Kaochalit's outer tomb |
-| Gravewright | quest 3 | the Coffle-Whip (an Animated Armoury whip, enchanted to absorb stamina) and the tome of Raise Zombie |
+| Gravewright | quest 3 | the Coffle-Whip (an Animated Armoury whip, enchanted to absorb stamina) and the tome of Reanimate Corpse |
 | Soul-Factor | quest 6 | a bonemold helm and a dagger of the house (Skyrim's Dragonborn bonemold helm and Dunmer dagger, under our names, the dagger enchanted with Soul Trap), the tome of Conjure Ghost and the use of the house's enchanter in the hall at Ovezza |
 | Bone-Master | quest 11 | the Bone-Master's robes (DX Necromancer Robes, under our name, enchanted to fortify Conjuration and magicka), two black soul gems and the tome of Dead Thrall |
 | Master of the House | quest 13 | section 7 |
@@ -151,11 +151,7 @@ Ervyn watches the player cast and sends them to Coldbrine, a short walk south-we
 behind the mine. Neeja waits there by a hole in the rock that the old giant mudcrab dug into the far end of the walled
 gallery (the hollow opens under the lowest of the mine's salt pans; the
 hole is one door added in the rock of the hollow). She speaks first and tells
-the player what the house is in a few plain words. A digger of the house went in and raised the salt-kept dead of the
-walled gallery and lost them, and they killed him. Neeja teaches Command Lesser Undead (Magic Expanded). The dead are
-loose in the gallery (King of the Murkmire's Argonian skeletons, under our name), with the giant mudcrab, unless the
-Chainbreakers' line has killed it. The journal says "search the walled gallery for the digger". The player commands
-the dead to fight the crab, or puts the dead down by fire and conjuring. The Sisei-Xul's side of this gallery is their
+the player what the house is in a few plain words. A digger of the house went in last night to raise the salt-kept dead of the walled gallery, and the giant mudcrab killed him before he could start. The diggers' bones lie still. Neeja teaches Raise Zombie, and says that her digger can still be of use. The giant mudcrab is in the gallery, unless the Chainbreakers' line has killed it. The journal says "search the walled gallery for the digger". The player raises the dead digger to fight the crab, or kills it by fire and conjuring. The Sisei-Xul's side of this gallery is their
 3, Bringing Out the Dead. In the dead digger's satchel is the house's token, a silver spider in a circle (a Skyrim amulet
 mesh under our name). The player takes it to Neeja and is made a Tomb-Hand, and Ervyn pays 50 gold. *Leads on:* Neeja
 says the house's carts take the salt dead past Marshgate Watch, and its sergeant has started asking questions. The
@@ -176,11 +172,8 @@ a Velothi watch-hold a walk south-east down the bight.
 
 **3. A Soul for the Fire-Stone** (Kornakim, a ruined Velothi watch-hold on Hatandros Bight). Neeja teaches Soul Trap. A brazier
 at the top of Kornakim's tower once held a spell-lit fire, fed by a soul bound in its
-fire-stone (a Skyrim black soul gem mesh under our name). The soul is spent and the brazier is cold, but the stone is still in its socket and Ervyn wants it (four round domes sunk in the dunes and a hooked black tower; the inner rooms are entered through the broken crown of a dome and are half full of sand, and a railed beam leads out from the watch-room to the brazier). Household ghosts walk the inner rooms. The
-watch-captain's ghost stands on the tower stair (Velothi ghosts, section 9; the captain is the record's boss). The
-journal says the player may fight the ghosts or sneak past them. On the stair they kill the captain's ghost with Soul
-Trap on him, so that his soul goes into their gem, and take the fire-stone from the brazier. A hatch in the courtyard
-floor leads down to a sea cave where a smugglers' crew left a cache (Coldcinder Cave in Dragonborn, a basalt sea
+fire-stone (a Skyrim black soul gem mesh under our name). The soul is spent and the brazier is cold, but the stone is still in its socket and Ervyn wants it (four round domes sunk in the dunes and a hooked black tower; the inner rooms are entered through the broken crown of a dome and are half full of sand, and a railed beam leads out from the watch-room to the brazier). Smugglers dig in the inner rooms, and their chief sleeps at the top of the tower stair (the chief is the record's boss). The journal says the player may fight the smugglers or sneak past them. On the stair they kill the chief with Soul Trap on him, so that his soul goes into a black soul gem that Neeja gave them, and take the fire-stone from the brazier. A hatch in the courtyard
+floor leads down to a sea cave where the smugglers have a cache (Coldcinder Cave in Dragonborn, a basalt sea
 cave with standing water and the skeletons of the dead, is the second interior, behind an added door under the hatch);
 the journal says nothing of it, and a player who goes down finds
 300 gold and a sea-chest of goods guarded by mudcrabs. *Leads on:* Ervyn sells the stone to a buyer in Thorn for a
@@ -203,15 +196,14 @@ urn.
 
 **5. Ashes of Bala Karag** (Bala Karag, seven Velothi tomb-towers that stand in the sea south of Thorn, joined by arches). Ervyn has a
 buyer for the ash urn of the holding's last lord (Dragonborn's Dunmer urn, which Curse of Cipactli also carries, under
-our name). The lord's ghost and the ghosts of his halls strike with frost, as Skyrim's ghosts do, so Ervyn gives the
-player a ring of Resist Frost to break at the arcane enchanter of the Conclave of the One in Thorn, which teaches them
+our name). Hackwings nest high in the halls and have carried the key to the lowest one into their nests, so Ervyn gives the player a ring that steadies a bowman's hand (Skyrim's ring of Archery) to break at the arcane enchanter of the Conclave of the One in Thorn, which teaches them
 the enchantment (Enchanting; Thorn's own source has only a ship interior, so the Conclave of the One is an interior
-added from Imperial and Dunmer pieces, as Thorn's record lists). The player enchants their own armour against frost.
-Bala Karag is a walk south of Thorn and across the stone causeway to the rock (seven black towers go out to sea in a file, each a storey taller than the one before). The lord's ghost carries the key to the lowest hall,
+added from Imperial and Dunmer pieces, as Thorn's record lists). The player puts the same enchantment on a ring or gloves of their own.
+Bala Karag is a walk south of Thorn and across the stone causeway to the rock (seven black towers go out to sea in a file, each a storey taller than the one before). The largest hackwing sits on the key to the lowest hall,
 behind a barred door, where slaughterfish are trapped in a
 sunk pit (the halls are stacked inside the towers; sea water covers the floor of the barred lowest hall to the knee, and the pit in it is deep).
 (Runaways hide in the upper halls in the Chainbreakers' line, and the lord's chest is their reward too.) The player
-fights the ghosts in the upper halls or turns them, kills the lord's ghost for the key, and wades the lowest hall past
+shoots the hackwings in the upper halls or climbs past them, takes the key from the largest nest, and wades the lowest hall past
 the slaughterfish to the chest that holds the urn. *Leads on:* Ervyn sells the urn to his buyer and pays the player
 250 gold. Dalvela, the bone-mistress, sends word through him that Tsonac's minder is about to seal a chamber she
 wants. Tsonac is a boat ride up the river from Thorn.
@@ -222,7 +214,7 @@ added interior of Velothi corridors, altars, ash pits and bones; Skyrim's welkyn
 holder added in the chamber). Akeeta-Sul of the Sisei-Xul has come from Tsonac to seal it, and stands at its door
 with two quarrymen. Tselan is a walk west of Tsonac along the river. Dalvela teaches Paralysis Rune (Magic Expanded).
 The player gets in by laying the rune in the minder's path and passing her while she is held, or by killing her and
-the quarrymen. Inside, the chamber's skeletons are up (Skyrim's skeletons). The player takes the stone.
+the quarrymen. Inside, the dead lie still, and a giant centipede has come in through the broken wall. The player kills it or creeps round it, and takes the stone.
 
 - *If Akeeta-Sul lives*, she knows the player's face, and Tsonac's minder will no longer train them or sell them spells.
 - *If she dies*, the quarrymen who saw it carry word to Tsonac, and the player has a bounty there and loses her trade
@@ -233,27 +225,19 @@ Bride*'s log, and Morvayn wants it before them.
 
 ### Act II: the inner house
 
-**7. Drowned in Their Shackles** (Wreck of the Silt Bride, a slaver brig off Thorn). Dalvela teaches Command Undead
-(Conjuration 50, Magic Expanded) and gives the player two potions of waterbreathing (Skyrim's own); an Argonian has no
+**7. Drowned in Their Shackles** (Wreck of the Silt Bride, a slaver brig off Thorn). Dalvela teaches Revenant (Conjuration 50) and gives the player two potions of waterbreathing (Skyrim's own); an Argonian has no
 need of them. The brig lies on the sea floor a short swim off Thorn (the broken hull is Pilgrims Trench in Skyrim, a
 ship hull of 48 pieces on a rocky shore, and the inside is Icerunner, another Skyrim ship, whose one real interior is
 a hold of crates, barrels and hay with a table, benches and shelves at one end, which serves as both the hold and the
-stern cabin; the sea-floor shelf, the shackles, the strongbox and the log are added). Her drowned crew (Skyrim's
-skeletons) and the shackled dead (King of the Murkmire's Argonian skeletons, with Curse of Cipactli's shackles about
-the hold) walk the hold. The player commands the shackled dead to turn on the crew, or fights them all. The captain
-carries the key to his strongbox in the stern cabin, or the player picks it (an adept lock). In it is the log (a
+stern cabin; the sea-floor shelf, the shackles, the strongbox and the log are added). Dreugh live in the hold, among the shackles that still hang there (Curse of Cipactli's shackles), and the largest has the stern cabin. The player fights them, or kills one and raises it against the others. The captain's strongbox is in the stern cabin. Its key lies among his bones, or the player picks it (an adept lock). In it is the log (a
 Skyrim journal under our name). It names the families who bought from the brig, Morvayn Cardruhn among them. *Leads
 on:* Dalvela says only Morvayn burns that log. She gives the player a key with the spider in a circle on its bow (a
 Skyrim key under our name), which opens the cellar door behind Ovezza's market. The journal marks Ovezza, a walk west
 of Thorn.
 
-**8. Below the Spider** (Ovezza, a ruined Velothi town on the bay). Ovezza's ghosts walk the market square and
-slaughterfish swim in the water over the drowned quay. Behind the market, the key opens the cellar door with Mephala's
+**8. Below the Spider** (Ovezza, a ruined Velothi town on the bay). Dreugh have the drowned end of the market square and slaughterfish swim in the water over the drowned quay. Behind the market, the key opens the cellar door with Mephala's
 spider carved on it (the design has the cellar door carved with a spider, barred from inside, with the Cardruhn hall
-below it). Inside is the house's hall, where the bound dead stand in rows and let a member pass. The wraith that
-guards the inner door (the record's boss, a Velothi ghost) has slipped its binding and killed two of the house.
-Dalvela teaches Sun Fire (Dawnguard's), a spell against the undead that a necromancer turns on a rival's dead. The
-player puts the wraith down with it, or with fire and blade. In the inner room Morvayn waits. He takes the log from
+below it). Inside is the house's hall, where its goods stand in rows of crates. The necromancer who guards the inner door (the record's boss, a living Dunmer) has killed two of the house and means to sell its books to the Vicecanon. He fights with a dead servant that he raises. Dalvela teaches Command Undead (Conjuration 50, Magic Expanded). The player turns the servant on its master, or kills them both with fire and blade. In the inner room Morvayn waits. He takes the log from
 the player, reads his own name in it and says it will go into the fire. He tells the player plainly what he did when
 he was young, and why he thinks the dead owe the living nothing. *Leads on:* Morvayn gives the player Neeja's
 errand: an urn from the Sisei-Xul's hall in Helstrom. Neeja will meet them at the Spine with the house's boat.
@@ -285,15 +269,12 @@ line's first choice, and the player meets it in this order.
 Either way Neeja's teaching ends, and Dalvela teaches from here on. *Leads on:* Ervyn writes to the player, asking
 for a quiet errand that Dalvela must not hear of.
 
-**10. The Steward's Ring** (Virtluush, a ruined Velothi great house inland of the bight). Ervyn wants the ring of the
-lord's house that the steward's ghost still wears. He says it is for a buyer. Virtluush is a walk north of Arorha's
-boat stop. Dalvela has bound that ghost as a guard for her own store, and an apprentice of hers tends it with the
-dead he has raised (three square courts lie one inside another under sheets of spider silk, and in the inmost a ramp goes down a pit of giant spiders to the halls and a flooded cistern; the steward's ghost is the record's boss). A hired archer (King of
+**10. The Steward's Ring** (Virtluush, a ruined Velothi great house inland of the bight). Ervyn wants the ring of the lord's house, which the spiders of Virtluush have wrapped in silk. He says it is for a buyer. Virtluush is a walk north of Arorha's
+boat stop. Dalvela has her own store there, and an apprentice of hers tends it with a servant (three square courts lie one inside another under sheets of spider silk, and in the inmost a ramp goes down a pit of giant spiders to the halls and a flooded cistern; the oldest of the spiders is the record's boss). A hired archer (King of
 the Murkmire's raider) shoots at anyone on the reed-path. The journal says the player
 may shoot the archer or pass him by stealth. Inside, the cistern is a water-filled hall that the player swims across
 to reach the lower halls (the tomb has no flooded hall, so the cistern is a still water plane added in one of its
-halls). They fight Dalvela's apprentice and his dead with Sun Fire and Turn Undead, or command his dead from under
-him (Command Undead), and take the ring from the steward. In the ring's box is Ervyn's letter to the Vicecanon of
+halls). They fight Dalvela's apprentice and his servant or go past them unseen. The oldest spider has the last hall, and they kill it and cut the ring out of its silk. The ring's box is in Dalvela's store, and in it is Ervyn's letter to the Vicecanon of
 Thorn. He offers to hand Morvayn and Dalvela over to the Vicecanon if she lets the trade go on.
 
 - *Keep the letter.* The player gives Ervyn the ring alone. In quest 12 the letter is Dalvela's proof.
@@ -318,14 +299,11 @@ house's last choice, and the player meets it in this order.
 
 1. Dalvela speaks first, in the hall at Ovezza where the player comes to report. Morvayn cannot rise, she says, and
   Ervyn will sell the house to the Vicecanon for a stall. She asks the player to kill him on the *Saltrice Queen* at
-  Thorn's quay. If the player kept Ervyn's letter, she reads it and the journal says so. She goes to Kharraluhl to
-  guard the dead that wait there for the ship. The journal marks both the ship and Kharraluhl.
+  Thorn's quay. If the player kept Ervyn's letter, she reads it and the journal says so. She goes to Kharraluhl to wait for the ship. The journal marks both the ship and Kharraluhl.
 2. At Thorn's quay, Ervyn stands by the ship and asks the player to kill Dalvela instead. With her, he says, the house
   is a war that will bring the Vicecanon and Morrowind down on it; with him it is a trade that pays everyone.
-3. The player chooses by whom they kill. Kharraluhl is a walk west of Thorn. Its upper walls are Dalvela's
-  diggers' camp and bound dead stand in rows in its lower halls (the design has shell-roofed stone houses reduced to
-  their ribs round a plaza). The player fights through her diggers and her dead to her at the
-  household shrine. Or they go aboard the *Saltrice Queen* (Thorn's main source, Thorn in Black Marsh North, has one
+3. The player chooses by whom they kill. Kharraluhl is a walk west of Thorn. Two scavenger crews from Thorn fight over it. Dalvela has hired the one in the lower halls, and the other camps among the upper walls (the design has shell-roofed stone houses reduced to
+  their ribs round a plaza). The player fights or slips past both crews to her at the household shrine. Or they go aboard the *Saltrice Queen* (Thorn's main source, Thorn in Black Marsh North, has one
   interior, a ship with a hold of barrels, a strongbox and an apothecary's satchel, which serves as her, and the
   master lock on its door is added) and fight past Ervyn's crew of three to him.
 4. The one they spared is placed in the hall under the well at Kaochalit, waiting to fight beside them.
@@ -359,8 +337,8 @@ a struck foe that dies rises as the player's thrall for a long time.
 
 | Outcome | It gives | It costs |
 |---|---|---|
-| **With Ervyn** (Dalvela killed) | the house's trade. The strongbox at the stall in Thorn becomes the player's, with 2,000 gold in it, and the stall's trader buys and sells for them. Thorn's Vicecanon sets no bounty on them | the hall at Ovezza is emptied for coin, Dalvela's tomes of command go with her, and the house's bound dead there turn on the player |
-| **With Dalvela** (Ervyn killed) | the house's dead. Dalvela's bound guard, a wraith of the hall, comes to the player's side with a power and goes with another. The hall at Ovezza becomes a second home with its rows of thralls | the Cardruhns' stall in Thorn closes, the Vicecanon names the player, and Thorn's guards attack them on sight until a bounty of 2,000 gold is paid |
+| **With Ervyn** (Dalvela killed) | the house's trade. The strongbox at the stall in Thorn becomes the player's, with 2,000 gold in it, and the stall's trader buys and sells for them. Thorn's Vicecanon sets no bounty on them | the hall at Ovezza is emptied for coin, Dalvela's tomes of command go with her, and the house's people there turn on the player |
+| **With Dalvela** (Ervyn killed) | the house's dead. Dalvela's bound guard, a wraith that she raised at Kaochalit, comes to the player's side with a power and goes with another. The hall at Ovezza becomes a second home with its store and its enchanter | the Cardruhns' stall in Thorn closes, the Vicecanon names the player, and Thorn's guards attack them on sight until a bounty of 2,000 gold is paid |
 
 In both, the Sisei-Xul no longer stake the dead in the north-east, and the order's people who are left attack the
 player on sight. Aroxhu's and Tsonac's tree-minder trainers refuse them, and the clay country's Argonians think less
@@ -373,23 +351,23 @@ plays one line or the other.
 
 | Event | Here | In the Sisei-Xul's line |
 |---|---|---|
-| The salt dead of Coldbrine Mine's walled gallery | 1. Salt-Kept Dead: the player commands them for the house | 3. Bringing Out the Dead: the player stakes them. This shuts the house's door |
+| The salt dead of Coldbrine Mine's walled gallery | 1. Salt-Kept Dead: the player opens the gallery for the house | 3. Bringing Out the Dead: the player stakes them. This shuts the house's door |
 | Uxith-Tzel's stakes and the store under Joxhi | 4. Pulling Up the Dead: the player pulls them. This shuts the Sisei-Xul's door | 5. Drag-Marks to Joxhi: the player brings them back |
 | The welkynd stone under Tselan | 6. Behind Akeeta-Sul's Back: the player takes it | 4. Under the Oldest Foundation: the player stops the house's man |
 | The *Silt Bride*'s log | 7. Drowned in Their Shackles: Morvayn burns it | 7. Reading the Slaver's Log: the Vicecanon closes the stall with it |
 | The urn of Keel-Vaxa | 9. Theft from the Tree-Minders: the player steals it | 8. The Empty Niche: the player follows the thieves |
 | The barred cellar at Ovezza | 8. Below the Spider: Dalvela gives the player the key | 10. Mephala's Door: the player breaks in |
 | The raid on Ixu-Maan | 11. Raid on Ixu-Maan: the order is beaten | 11. Blood in the Nest-Pit: the player breaks the raid |
-| The *Saltrice Queen* and Kharraluhl | 12. A House Divided: Ervyn and Dalvela fight over the ship and the dead | 12. Aboard the Saltrice Queen: the player frees the dead |
+| The *Saltrice Queen* and Kharraluhl | 12. A House Divided: Ervyn and Dalvela fight over the ship and the house | 12. Aboard the Saltrice Queen: the player frees the dead |
 | The hall under the well at Kaochalit | 13. Morvayn's Chosen Heir | 13. Under the Well |
 
 ## 9. What it needs, and what it changes elsewhere
 
 ### What it asks of the world
 
-- **The bound dead:** King of the Murkmire's Argonian skeletons (one-handed and two-handed, bound in the
+- **The bound dead** (at Ixu-Maan, Kaochalit and in the ship): King of the Murkmire's Argonian skeletons (one-handed and two-handed, bound in the
   ecology as the restless dead) and Skyrim's own skeletons, under our names.
-- **The Velothi ghosts, the wraith and the priestess:** no held plugin has a Dunmer undead actor (the ecology
+- **Dalvela's wraith and the priestess:** no held plugin has a Dunmer undead actor (the ecology
   bindings leave the Velothi undead out for that reason), so each is Skyrim's ghost ability and shader set on a
   Dragonborn Dunmer record, as Skyrim makes its own ghosts; their attacks are frost, as Skyrim's ghosts' are.
 - **Creatures:** Curse of Cipactli's bog blight, crocodiles, serpents and Naga; Skyrim's mudcrabs and slaughterfish;
@@ -398,35 +376,33 @@ plays one line or the other.
 - **The *Saltrice Queen*:** the ship interior of Thorn's main source, Thorn in Black Marsh North, at the quay.
 - **The house's mark:** a spider in a circle, on a silver token (a Skyrim amulet), a key bow (a Skyrim key) and
   Ovezza's cellar door (the record's carving).
-- **Items:** Skyrim's Dragonborn Dunmer robe, bonemold helm and dagger, soul gems, welkynd stone, journal, ring of
-  Resist Frost and potions of waterbreathing; Dragonborn's Dunmer urn; King of the Murkmire's Xanmeer urn and its
+- **Items:** Skyrim's Dragonborn Dunmer robe, bonemold helm and dagger, soul gems, welkynd stone, journal, ring of Archery and potions of waterbreathing; Dragonborn's Dunmer urn; King of the Murkmire's Xanmeer urn and its
   broken mesh; Animated Armoury's whip; a Magic Expanded staff; DX Necromancer Robes' robes and Morvayn's staff, the
   one that comes with them, each under our names ([reward-gear](../reward-gear.md)). The custom enchantment
   Morvayn's Due is the line's last reward.
-- **Spells:** all from [Spells by use](../spell-groups.md): Command Lesser Undead, Command Undead and Command Greater
-  Undead, Conjure Ghost, Paralysis Rune and Resurrection come from Magic Expanded.
+- **Spells:** all from [Spells by use](../spell-groups.md): Command Undead and Command Greater Undead, Conjure Ghost, Paralysis Rune and Resurrection come from Magic Expanded.
 
 ### What each quest needs of its places
 
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
 | Thorn | the Cardruhns' stall in the market square, with Ervyn (the record's Dunmer general trader) and a strongbox (a Dragonborn strongbox, added) | Find House Cardruhn; quests 1 to 6; the Ervyn ending | Ervyn asks for the conjuration and gives the house's errands. | the stall's sign; a marker |
-| Coldbrine Mine | Neeja in the brine-pool hollow by the crab's hole (one added door) into the far end of the walled gallery; the salt dead loose in the gallery; the old giant mudcrab; the dead digger's satchel with the spider token | 1. Salt-Kept Dead | The player commands or puts down the dead and takes the token. | Ervyn's directions; Neeja speaks first; a marker on the gallery |
+| Coldbrine Mine | Neeja in the brine-pool hollow by the crab's hole (one added door) into the far end of the walled gallery; the diggers' bones lying still; the old giant mudcrab; the house's dead digger and his satchel with the spider token | 1. Salt-Kept Dead | The player gets past the crab and takes the token. | Ervyn's directions; Neeja speaks first; a marker on the gallery |
 | Marshgate Watch | the sergeant at the bar on the ditch road, and his report in a chest with an easy lock in the post | 2. A Sergeant Too Honest | The player kills him, takes the report or pays him. | Neeja tells them; a marker on the watch |
 | Fort Thornmoth | the guard who lets the house's cart through (the record's hook) | 2. A Sergeant Too Honest | Neeja names him as the house's man. | Neeja tells them |
-| Kornakim | the cold brazier on the tower with its fire-stone, the watch-captain's ghost on the stair, the courtyard hatch to the sea cave and its cache (the record's brazier, ghost, hatch and cache) | 3. A Soul for the Fire-Stone | The player takes the stone. | Ervyn tells them; the stone is a named thing; a marker on the ruin |
+| Kornakim | the cold brazier on the tower with its fire-stone, the smugglers' chief at the top of the stair, the courtyard hatch to the sea cave and its cache (the record's fire-basket, chief, hatch and cache) | 3. A Soul for the Fire-Stone | The player takes the stone. | Ervyn tells them; the stone is a named thing; a marker on the ruin |
 | Uxith-Tzel | staked graves on the trap-line path, owned by Uxith-Tzel; its hunters | 4. Pulling Up the Dead | The player pulls the stakes past the hunters. | Neeja tells them; a marker on the path |
 | Joxhi | the buried Ayleid hall (Root Whisper Village's Vakka Bok interior), with the house's man and its store of stakes | 4. Pulling Up the Dead | The player delivers the stakes. | a marker on the hall |
-| Thorn | the arcane enchanter in the Conclave of the One (an added interior) | 5. Ashes of Bala Karag | The player learns Resist Frost as an enchantment. | Ervyn tells them; a marker |
-| Bala Karag | the lord's ghost with the key, the barred lowest hall with water to the knee, slaughterfish in its sunk pit, and the chest with the lord's ash urn (the record's lord, key and lowest hall) | 5. Ashes of Bala Karag | The player wades the lowest hall for the urn. | Ervyn tells them; the urn is a named thing; a marker on the rock |
-| Tselan | the sealed Velothi chamber (an added interior of Redeyn Ancestral Tomb's tomb pieces) with its skeletons and a welkynd stone in its wall; Akeeta-Sul and two quarrymen at its door | 6. Behind Akeeta-Sul's Back | The player takes the stone. | Dalvela's word; a marker on the chamber |
-| Wreck of the Silt Bride | the drowned captain with the key, the strongbox with an adept lock, the log, the shackled dead and the drowned crew (the record's strongbox and log in the ship's one interior, Icerunner's) | 7. Drowned in Their Shackles | The player takes the log. | Dalvela tells them; a marker on the wreck |
-| Ovezza | the barred cellar behind the market, its door carved with the spider and locked to the key; the house's hall with the bound dead in rows, the loose wraith and Morvayn in the inner room (the record's barred cellar and wraith) | 8. Below the Spider; 12 | The player is let into the inner house. | the key's sign matches the carving on the cellar door; a marker on the cellar |
+| Thorn | the arcane enchanter in the Conclave of the One (an added interior) | 5. Ashes of Bala Karag | The player learns the ring's enchantment. | Ervyn tells them; a marker |
+| Bala Karag | the largest hackwing's nest with the key in it, the barred lowest hall with water to the knee, slaughterfish in its sunk pit, and the chest with the lord's ash urn (the record's nest, key and lowest hall) | 5. Ashes of Bala Karag | The player wades the lowest hall for the urn. | Ervyn tells them; the urn is a named thing; a marker on the rock |
+| Tselan | the sealed Velothi chamber (an added interior of Redeyn Ancestral Tomb's tomb pieces) with its dead lying still, a giant centipede and a welkynd stone in its wall; Akeeta-Sul and two quarrymen at its door | 6. Behind Akeeta-Sul's Back | The player takes the stone. | Dalvela's word; a marker on the chamber |
+| Wreck of the Silt Bride | the captain's bones with the key, the strongbox with an adept lock, the log, and dreugh among the shackles (the record's strongbox and log in the ship's one interior, Icerunner's) | 7. Drowned in Their Shackles | The player takes the log. | Dalvela tells them; a marker on the wreck |
+| Ovezza | the barred cellar behind the market, its door carved with the spider and locked to the key; the house's hall with its crates in rows, the necromancer at the inner door and Morvayn in the inner room (the record's barred cellar and necromancer) | 8. Below the Spider; 12 | The player is let into the inner house. | the key's sign matches the carving on the cellar door; a marker on the cellar |
 | Helstrom | the tree-minders' hall (an added interior of Hist-root pieces), its urn in a case with an expert lock, and two grave-singers | 9. Theft from the Tree-Minders | The player steals the urn. | Morvayn tells them; a marker on the hall |
 | The Spine | the house's hired Naga, its boat and boatman at the landing, and Neeja | 9. Theft from the Tree-Minders | The player gives the urn to Neeja or to the boat. | she speaks first; a marker on the landing |
-| Virtluush | the steward's ghost with the ring, Dalvela's apprentice and the dead he has raised, the hired archer on the reed-path and the water-filled cistern (the record's ghost, archer and cistern) | 10. The Steward's Ring | The player takes the ring and finds Ervyn's letter. | Ervyn tells them; a marker on the ruin |
+| Virtluush | the oldest spider with the ring in her silk, Dalvela's store with the ring's box, her apprentice and his servant, the hired archer on the reed-path and the water-filled cistern (the record's spider, archer and cistern) | 10. The Steward's Ring | The player takes the ring and finds Ervyn's letter. | Ervyn tells them; a marker on the ruin |
 | Ixu-Maan | the nest-pit, the grave-stakes, Okan-Zeel and two grave-singers at the pit, and the house's Naga from White-Tooth Mound placed with the player's side (the record's nest-pit and Naga) | 11. Raid on Ixu-Maan | The player leads the raid and kills the First Grave-Singer. | Morvayn's orders; a marker on the outpost |
-| Kharraluhl | Dalvela at the household shrine, her diggers in the upper walls, the bound dead in the lower halls (the record's crew, halls and shrine) | 12. A House Divided | The player kills Dalvela, or spares her. | Dalvela tells them; a marker on the ruin |
+| Kharraluhl | Dalvela at the household shrine with the crew that she has hired in the lower halls, and a rival crew in the upper walls (the record's crews, halls and shrine) | 12. A House Divided | The player kills Dalvela, or spares her. | Dalvela tells them; a marker on the ruin |
 | Thorn | the *Saltrice Queen* at the quay with Ervyn by it and his crew of three (Thorn's ship interior) | 12. A House Divided | The player kills Ervyn, or spares him. | he speaks; a marker on the quay |
 | Kaochalit | the herbalist in the outer tomb, the flu-dead in the lower halls, the risen priestess and Morvayn in the hall under the well, and the spared heir there (the record's outer tomb, halls and boss) | 13. Morvayn's Chosen Heir | The player kills Morvayn and takes the house. | Morvayn's summons; a marker on the ruin |
 

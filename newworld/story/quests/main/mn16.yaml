@@ -45,8 +45,7 @@ startWhen:
   - 90
 start: 10
 recordStatus: reviewed
-foundation: 'Built from main-plot.md §5 quest 16. Kept: the Sarpa band in the outer yard, the bronze key on Hesh-Var, the
-  plague-dead in the deep halls, the bronze door that only the key opens, the wraith lord and the third stone; the hunt''s
+foundation: 'Built from main-plot.md §5 quest 16. Kept: the Sarpa band in the outer yard, the bronze key on Hesh-Var, the wamasu and her young in the deep halls, the bronze door that only the key opens, the wraith lord and the third stone; the hunt''s
   hardest single fight or sneak. Filled: a hunter of Noota Nara, Leaves-Two-Tracks, tells who has the key and that the longest
   fallen tower is hollow from the slope to the raiders'' fire, which is the quiet way in. If she is dead or never asked, the
   burial book beside the bronze door says where the key used to hang, and that is where the raiders are camped. The key taken
@@ -67,10 +66,10 @@ actionPlan:
   reason: the bronze key hangs at the belt of a raider who sits apart from the others
 - skill: Sneak
   use: sneak-past
-  reason: the hollow tower to the fire, then the dead of the household and their lord
+  reason: the hollow tower to the fire, then the wamasu and the household's lord
 - skill: One-Handed
   use: fight
-  reason: the raiders, the plague-dead and the wraith (Two-Handed and Destruction alike)
+  reason: the raiders, the wamasu and the wraith (Two-Handed and Destruction alike)
 - skill: Archery
   use: kill-from-range
   reason: the raiders at their fire, seen from the slope above the yard
@@ -88,15 +87,14 @@ truth:
   who:
   - npc.mn16.wraith-lord
   where: the deep halls
-  what: The Knahaten Flu killed the household within a season. The dead were carried down to the halls until there was no
-    one left to carry them. They walk there now, and so does their lord.
+  what: The Knahaten Flu killed the household within a season. The dead were carried down to the halls until there was no one left to carry them. Their lord walks in his vault as a wraith.
 - id: t3
   when: this season
   who:
   - npc.mn16.hesh-var
   where: the outer yard
   what: Four Sarpa raiders camp between the fallen towers. Their leader, Hesh-Var, took the bronze key down from the shrine
-    and wears it at his belt. They went below once, met the dead and came straight back up.
+    and wears it at his belt. They went below once, met a wamasu that has her two young down there and came straight back up.
 - id: t4
   when: this season
   who:
@@ -114,9 +112,8 @@ facts:
   claim: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can
     walk in there and come out beside the raiders' fire.
   from: t4
-- id: fact.mn16.dead-below
-  claim: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack
-    anyone they see.
+- id: fact.mn16.below
+  claim: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
   from: t2
 - id: fact.mn16.bronze-door
   claim: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
@@ -149,7 +146,7 @@ cast:
   knowledge:
     fact.mn16.key-on-raider: knows
     fact.mn16.hollow-tower: knows
-    fact.mn16.dead-below: knows
+    fact.mn16.below: knows
     fact.mn16.bronze-door: knows
     fact.mn16.road: knows
 - id: npc.mn16.hesh-var
@@ -161,12 +158,6 @@ cast:
     race: Argonian (Sarpa)
     sex: male
     role: leader of the four Sarpa raiders in the yard; hostile, never speaks to the player
-- id: npc.mn16.plague-dead-1
-  name: Plague-Dead of Vorannuhl
-  persona:
-    invented: true
-    race: walking dead (Dunmer bones)
-    role: one of the household that the flu killed
 - id: npc.mn16.wraith-lord
   name: Lord of Vorannuhl
   wants: nothing taken from beside him
@@ -433,142 +424,51 @@ placements:
     place: velothi-ruin-23-m73
     rule: surface
     need: the ruin's door in the slope behind the yard, not locked, named "Deep Halls of Vorannuhl"
-- ref: npc.mn16.plague-dead-1
+- ref: npc.mn16.wamasu
   kind: person
   enabled: true
-  name: Plague-Dead of Vorannuhl
-  level: 30
-  hostile: true
-  base:
-    kind: template_person
-    id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare human bones (ecology.md, The walking dead)
-  outfit: none
-  weapons: 020EEB:ArgoniaNewWorld.esm
-  anchor:
-    place: velothi-ruin-23-m73
-    room: Deep Halls of Vorannuhl
-    rule: navmesh
-    need: walking the first hall, up and down its middle, with pillars on one side to go behind
-- ref: npc.mn16.plague-dead-2
-  kind: person
-  enabled: true
-  name: Plague-Dead of Vorannuhl
-  level: 30
-  hostile: true
-  base:
-    kind: template_person
-    id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare human bones (ecology.md, The walking dead)
-  outfit: none
-  weapons: 020F76:ArgoniaNewWorld.esm
-  anchor:
-    place: velothi-ruin-23-m73
-    room: Deep Halls of Vorannuhl
-    rule: navmesh
-    need: standing in an alcove of the first hall, facing the wall
-- ref: npc.mn16.plague-dead-3
-  kind: person
-  enabled: true
-  name: Plague-Dead of Vorannuhl
-  level: 30
-  hostile: true
-  base:
-    kind: template_person
-    id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare human bones (ecology.md, The walking dead)
-  outfit: none
-  weapons: 020EEB:ArgoniaNewWorld.esm
-  anchor:
-    place: velothi-ruin-23-m73
-    room: Deep Halls of Vorannuhl
-    rule: navmesh
-    need: walking the stair between the first hall and the second
-- ref: npc.mn16.plague-dead-4
-  kind: person
-  enabled: true
-  name: Plague-Dead of Vorannuhl
-  level: 30
-  hostile: true
-  base:
-    kind: template_person
-    id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare human bones (ecology.md, The walking dead)
-  outfit: none
-  weapons: 020F76:ArgoniaNewWorld.esm
-  anchor:
-    place: velothi-ruin-23-m73
-    room: Deep Halls of Vorannuhl
-    rule: navmesh
-    need: walking the second hall among the fungus
-- ref: npc.mn16.plague-dead-5
-  kind: person
-  enabled: true
-  name: Plague-Dead of Vorannuhl
-  level: 30
-  hostile: true
-  base:
-    kind: template_person
-    id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare human bones (ecology.md, The walking dead)
-  outfit: none
-  weapons: 020EEB:ArgoniaNewWorld.esm
-  anchor:
-    place: velothi-ruin-23-m73
-    room: Deep Halls of Vorannuhl
-    rule: navmesh
-    need: lying among the bones on the floor of the second hall and rising when the player comes near
-- ref: npc.mn16.plague-dead-6
-  kind: person
-  enabled: true
-  name: Plague-Dead of Vorannuhl
+  name: Wamasu
   level: 34
   hostile: true
   base:
     kind: template_person
-    id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare human bones (ecology.md, The walking dead)
-  outfit: none
-  weapons: 020F76:ArgoniaNewWorld.esm
+    id: 020873:ArgoniaNewWorld.esm
+    about: a grown wamasu of the wamasu bundle, about 3.4 m tall at the shoulder
   anchor:
     place: velothi-ruin-23-m73
     room: Deep Halls of Vorannuhl
     rule: navmesh
-    need: walking the rough cave passage below the second hall
-- ref: npc.mn16.plague-dead-7
+    need: lying across the second hall among the fungus, with pillars down one side that a quiet player can stay behind and a way wide enough for it
+- ref: npc.mn16.wamasu-young-1
   kind: person
   enabled: true
-  name: Plague-Dead of Vorannuhl
-  level: 34
+  name: Young Wamasu
+  level: 20
   hostile: true
   base:
     kind: template_person
-    id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare human bones (ecology.md, The walking dead)
-  outfit: none
-  weapons: 020EEB:ArgoniaNewWorld.esm
+    id: 020064:ArgoniaNewWorld.esm
+    about: a young wamasu of the wamasu bundle
   anchor:
     place: velothi-ruin-23-m73
     room: Deep Halls of Vorannuhl
     rule: navmesh
-    need: standing where the cave passage widens, with fungus as tall as a person to one side of it
-- ref: npc.mn16.plague-dead-8
+    need: in the first hall, with pillars on one side to go behind
+- ref: npc.mn16.wamasu-young-2
   kind: person
   enabled: true
-  name: Plague-Dead of Vorannuhl
-  level: 34
+  name: Young Wamasu
+  level: 20
   hostile: true
   base:
     kind: template_person
-    id: Skyrim.esm:02D1FD
-    about: EncSkeleton01Melee1Hshield, bare human bones (ecology.md, The walking dead)
-  outfit: none
-  weapons: 020EEB:ArgoniaNewWorld.esm
+    id: 020064:ArgoniaNewWorld.esm
+    about: a young wamasu of the wamasu bundle
   anchor:
     place: velothi-ruin-23-m73
     room: Deep Halls of Vorannuhl
     rule: navmesh
-    need: walking to and fro before the bronze door, with a side niche to wait in
+    need: where the cave passage below the second hall widens, with fungus as tall as a person to one side of it
 - ref: thing.mn16.vault-door
   kind: door
   enabled: true
@@ -686,7 +586,7 @@ shapeData:
   gate: the four Sarpa in the yard and the key at their leader's belt; then the bronze door at the bottom of the deep halls
   prize: the third seal-stone, and the household's hoard
   prepHints:
-  - Leaves-Two-Tracks, on the key, the hollow tower and the dead
+  - Leaves-Two-Tracks, on the key, the hollow tower and the wamasu
   - Never-Writes-Twice, on the way and on how little is known
   - the burial book beside the bronze door
   pointOfNoReturn: none; the halls lead out the way the player came in
@@ -1059,7 +959,7 @@ stages:
   learns:
   - fact.mn16.key-on-raider
   - fact.mn16.hollow-tower
-  - fact.mn16.dead-below
+  - fact.mn16.below
   - fact.mn16.bronze-door
   - fact.mn16.road
   sends:
@@ -1107,7 +1007,7 @@ stages:
       - journal
       - ask:topic.mn16-hunter-way
       - marker:marker.mn13.vorannuhl
-    - know: the dead below
+    - know: what is below
       by:
       - line:topic.mn16-hunter-tells
 - id: 30
@@ -1139,14 +1039,13 @@ stages:
     - skill: Two-Handed
       use: fight
       target: npc.mn16.wraith-lord
-      note: One-Handed, Archery and Destruction alike; the plague-dead first
+      note: One-Handed, Archery and Destruction alike; the wamasu and her young first
   - id: quiet
     actions:
     - skill: Sneak
       use: sneak-past
-      target: npc.mn16.plague-dead-1
-      note: behind the pillars and through the fungus, then round the lord's tomb to the chest. If the player is seen, the
-        dead who saw them attack and it becomes a fight. The bronze door opens only to the key, and nothing else on the way
+      target: npc.mn16.wamasu
+      note: behind the pillars and through the fungus, then round the lord's tomb to the chest. If the player is seen, the wamasu and her young attack and it becomes a fight. The bronze door opens only to the key, and nothing else on the way
         is locked.
   journal: text.journal.mn16.30
   journalText: I took a bronze key from the Sarpa raiders in the yard of Vorannuhl. It is for the Vault of the Household.
@@ -1157,7 +1056,7 @@ stages:
       kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound
       do.'
     next: Go down through the deep halls, open the vault with the key and take the stone.
-    ways: fight the dead of the household and their lord, or go past them unseen
+    ways: fight the wamasu, her young and the household's lord, or go past them unseen
     carriers:
     - know: the key
       by:
@@ -1169,10 +1068,10 @@ stages:
       - objective
       - marker:thing.mn16.vault-door
       - name:thing.mn16.vault-door
-    - know: the dead and their lord
+    - know: the wamasu and the lord
       by:
-      - look:npc.mn16.plague-dead-1
-      - name:npc.mn16.plague-dead-1
+      - look:npc.mn16.wamasu
+      - name:npc.mn16.wamasu
       - name:npc.mn16.wraith-lord
 - id: 90
   place: velothi-ruin-23-m73
@@ -1245,7 +1144,7 @@ terms:
   ask: topic.mn16-sarpa
 - term: the lord of Vorannuhl
   meets: 20 line
-  told: 'topic.mn16-hunter-tells: the head of the dead household, who walks with them'
+  told: 'topic.mn16-hunter-tells: the head of the dead household, who still walks in his vault'
   ask: topic.mn16-dead
 - term: the Velothi
   meets: 10 line
@@ -1306,7 +1205,7 @@ topics:
   essential: true
   intent: 'Leaves-Two-Tracks, told that the player means to go down into Vorannuhl. Tells: then they''ll want a key. The old
     hunters say that there''s a bronze door at the bottom, and none of them ever picked it. She wouldn''t go down to try,
-    because the whole household died of the flu and still walks about in there, and their lord is down there too. The key
+    because a wamasu has moved in with two young ones, and lightning shows on the walls from the top of the stair. The dead lord of the house walks in the deepest hall as well, or so the old hunters say. The key
     used to hang on Mephala''s shrine in the yard. Now it''s at the belt of a Sarpa called Hesh-Var. He leads four raiders
     who are camped among the fallen towers, and they shoot at anyone they see; they have shot at her. But the longest of the
     fallen towers is hollow, and its broken end lies out on the slope below the yard. She walked in there one evening and
@@ -1319,7 +1218,7 @@ topics:
   uses:
   - fact.mn16.key-on-raider
   - fact.mn16.hollow-tower
-  - fact.mn16.dead-below
+  - fact.mn16.below
   - fact.mn16.bronze-door
   new: true
 - id: topic.mn16-hunter-way
@@ -1465,10 +1364,9 @@ topics:
   essential: false
   intent: 'Leaves-Two-Tracks. Tells: they were a Dunmer household, and they brought the old Dunmer gods here with them. The
     Knahaten Flu took them all in one season. The potters here have a story that Vorannuhl used to buy their pots, and that
-    is how long ago it was: it''s a story. She has only heard the dead from the top of the stair, and they aren''t quick,
-    but there are a lot of them. Does: nothing.'
+    is how long ago it was: it''s a story. Only their lord still walks. The wamasu came in later. She has seen it once, from the top of the stair, asleep across the second hall. It''s bigger than a cart, and the two young ones bite as well. Does: nothing.'
   uses:
-  - fact.mn16.dead-below
+  - fact.mn16.below
   new: true
 - id: topic.mn16-nwt-between
   label: (greeting)
@@ -1587,9 +1485,8 @@ review:
     ids:
     - truth.t1
     - truth.t2
-    finding: The household emptied by the Knahaten Flu in 2E 560; the priests' stone laid with its lord; the dead unquiet.
-    answer: 'sourced: place record velothi-ruin-23-m73 (history, dangers, present); ecology.md, The walking dead (the Flu''s
-      dead walk)'
+    finding: The household emptied by the Knahaten Flu in 2E 560; the priests' stone laid with its lord; its lord unquiet.
+    answer: 'sourced: place record velothi-ruin-23-m73 (history, dangers); ecology.md, a wraith of a Dunmer house'
   - id: L2
     severity: lore
     ids:

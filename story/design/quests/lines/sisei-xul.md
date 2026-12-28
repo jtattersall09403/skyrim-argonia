@@ -175,14 +175,12 @@ dead staked and the overseer refuses. Coldbrine is a walk north along the bight 
 **3. Bringing Out the Dead** (Coldbrine Mine, a rock-salt working south-west of Thorn). Tzeeh wants her great-uncle and
 the other bonded labourers who died in the old shaft's collapse brought out and staked. The overseer walled the
 gallery up and carries the key to its door (the walled gallery is the far end of
-the older shaft's timbered galleries, behind one locked door). The player is taught Turn Undead before they go. They lift the key from the overseer (Pickpocket,
+the older shaft's timbered galleries, behind one locked door). The player is taught Magelight before they go, because there are no lamps in the gallery. They lift the key from the overseer (Pickpocket,
 an easy pocket), pick the wall door's lock (an easy lock), or go round by the brine pools outside, where the old giant
 mudcrab has dug a hole into the gallery's far end (the hole is one door added
-in the rock of the brine-pool hollow). In the gallery the dead are risen (King
-of the Murkmire's Argonian skeletons, under our name). A digger has broken in from the far side to raise them. His
+in the rock of the brine-pool hollow). In the gallery the bones of the diggers lie still, white with salt, and the old giant mudcrab is feeding there. A digger of the house broke in from the far side to raise them, and the crab killed him. His
 side of this gallery is House Cardruhn's 1, Salt-Kept Dead. (The diggers locked in the mine's bunk shed belong to
-House Ulvarys; the Chainbreakers' line frees them.) The journal says the player may fight the dead or turn them, and
-"search the walled gallery". Past the dead lies the satchel of a Dunmer digger who fell to the dead, with a soul gem and a
+House Ulvarys; the Chainbreakers' line frees them.) The journal says the player may fight the crab or keep to the dark, and "search the walled gallery". The player drives a stake for each of the diggers. Beside them lies the body of the Dunmer and his satchel, with a soul gem and a
 silver token of a spider in a circle (a Skyrim amulet mesh under our name; the sign is in its name and the journal).
 *Leads on:* Tzeeh pays the player 100 gold and tells them the spider in a circle is the Cardruhns' mark, put on
 their crates in Thorn's market. Deegla-Tsei makes the player a Leaf-Hand by letter and sends them to Akeeta-Sul at
@@ -194,10 +192,9 @@ Tsonac, a boat ride up the river from Thorn, whose hamlets have graves the Cardr
 west of it). Akeeta-Sul teaches the player Stoneflesh, the first of the Stone-Sleepers' stone spells (Alteration 25).
 Tselan's quarry gang has broken into a sealed Velothi chamber under the hamlet's oldest foundation, and one of them
 went in (the chamber is an added interior of Velothi corridors, altars, ash pits and
-bones). The elder says he was a hired man nobody knew. Tselan is a walk west along the river. Inside, the chamber's
-skeletons are up (Skyrim's own skeletons, as the Velothi dead), and the hired man is prising a welkynd stone from the
+bones). The elder says he was a hired man nobody knew. Tselan is a walk west along the river. Inside, the dead lie still. A giant centipede has come in through the broken wall, and the hired man, who has barred himself in from it at the far end, is prising a welkynd stone from the
 chamber's wall (Skyrim's welkynd stone, set in an Ayleid welkynd holder from Black Marsh & Valenwood and added in the
-chamber). He is the house's. The player fights the dead with Stoneflesh on them, turns them or slips past them, and
+chamber). He is the house's. The player fights the centipede with Stoneflesh on them or slips past it, and
 kills the hired man or takes the stone while his back is turned (Sneak). *Leads on:* the stone goes back to
 Akeeta-Sul, who pays 150 gold. She admits, unasked, that she once sold Ervyn Cardruhn grave-goods for gold. She sends
 the player to Uxith-Tzel, an egg station a long walk south of Tsonac, where two eggs have failed and the egg-minder speaks
@@ -206,7 +203,7 @@ of a curse.
 **5. Drag-Marks to Joxhi** (Uxith-Tzel, a Root-Folk egg station in the marsh west of Inoja; Joxhi, a clay-diggers' village
 north of Inoja). The curse is the dead. Uxith-Tzel's stakes on the trap-line path have been pulled (the stakes are the
 Cipactli stand-ins, laid flat), and bog blights walk the path
-(Curse of Cipactli's bog blight). The egg-minder teaches the player Detect Dead, so that they can see the blights
+(Curse of Cipactli's bog blight). The egg-minder teaches the player Turn Undead and Detect Dead, so that they can see the blights
 where they lie low in the reeds. The journal says "search the trap-line path". The player lays the blights with Turn
 Undead or weapons. On the path north lies one dropped stake, and the diggers of Joxhi, a short walk on, tell the
 player that strangers carry bundles into the buried hall the diggers broke into and will not go back down. Three of
@@ -221,12 +218,9 @@ Tsonac to learn grave-iron from Gam-Meesh. A spike of it, driven through a raise
 the recipe at his forge (the open stone forge hall on Tsonac's lower terrace holds the forge, anvil, grindstone and
 armour workbench the record gives): two iron ingots and a salt pile from Coldbrine (Smithing; the salt pile is
 Skyrim's ingredient, which Coldbrine's record gives). The spike is a dagger of ours under our name, with Skyrim's
-silver-weapon keyword, so the undead take extra harm from it as they do from Skyrim's silver swords. Skeletons walk
-the cellars of Balormaak, a walk east of Tsonac onto the mesa, and Ayiin's quarrymen have seen torches there at night.
-The house has raised a Velothi captain in the tower crypt to guard a cache (the captain is the record's boss,
-Skyrim's skeleton under our name). The player forges three spikes and
-goes in. The journal says the player may fight through the skeletons in the cellars or sneak past them in the silt.
-The captain takes grave harm from a spike and little from anything else. In the cache are Velothi bronze and a letter
+silver-weapon keyword, so the undead take extra harm from it as they do from Skyrim's silver swords. Men hired by the house are stripping the cellars of Balormaak, a walk east of Tsonac onto the mesa, and Ayiin's quarrymen have seen torches there at night.
+Their leader sleeps in the captain's crypt beside the house's cache (he is the record's boss), and one body that he has raised guards the door. The player forges three spikes and
+goes in. The journal says the player may fight through the hired men in the cellars or sneak past them in the silt. Skeevers nest in the shells overhead. The raised body takes grave harm from a spike. In the cache are Velothi bronze and a letter
 of the house about a log in a wreck off Thorn. A player who freed Huzei in the Chainbreakers' 1, Locked In at Coldbrine, can
 get the sack of Coldbrine salt for the spikes from him at Thorn's west gate; Gam-Meesh also sells it. *Leads on:*
 Okan-Zeel makes the player a Stake-Keeper. She has heard of the *Silt Bride*: if her captain's log names the
@@ -237,10 +231,7 @@ order teaches Waterbreathing; an Argonian player has no need of it. The brig lie
 Thorn's coast, ringed by slaughterfish (the broken hull is Pilgrims Trench in Skyrim, a ship hull of 48 pieces on a
 rocky shore, and the inside is Icerunner, another Skyrim ship, whose one real interior is a hold of crates, barrels
 and hay with a table, benches and shelves at one end, which serves as both the hold and the stern cabin; the sea-floor
-shelf, the shackles, the strongbox and the log are added). Her drowned crew (Skyrim's skeletons) and her shackled dead
-(King of the Murkmire's Argonian skeletons, with Curse of Cipactli's shackles about the hold) walk the hold. The
-player fights them, or lays the shackled dead with Turn Undead and grave-iron, and takes the log from the drowned
-captain's strongbox in the stern cabin. The captain carries its key, or the player picks it (an adept lock). The log
+shelf, the shackles, the strongbox and the log are added). Dreugh live in the hold, among the shackles that still hang there (Curse of Cipactli's shackles), and the largest has the stern cabin. The player fights them or swims past them, and takes the log from the captain's strongbox in the stern cabin. Its key lies among his bones, or the player picks it (an adept lock). The log
 names Morvayn Cardruhn as a buyer (a Skyrim journal under our name). The player takes it to the Vicecanon's factor at
 the Vicecanons' hall in Thorn (Thorn's own source has only a ship interior, so the Vicecanons' hall is an interior
 added from Imperial and Dunmer pieces, as Thorn's record lists). He reads it and says it is too old to bring a living
@@ -282,23 +273,18 @@ lied about the poisoner. Whatever the player chose, she sends them to the order'
 a blade enchanted with Turn Undead and asks them to break it at the arcane enchanter in the hall. That teaches them
 the enchantment (Enchanting). Ald Sethan's sealed door hums at night (it has two towers, one on the bank with an outer door on the
 landward side and one standing in the river; a vaulted hall runs under the river between them, the river makes its
-sealed door hum, and the store's keeper comes and goes by boat through the far tower). The house has bound the household's
-ghost behind it to guard its second stake store, and Yina's eldest will pay 300 gold to anyone who opens it quietly.
-Yina is a walk south of Arorha's boat stop. The player enchants their own weapon with Turn Undead and goes down past
-the ghosts in the upper halls (Velothi ghosts, section 9) and the river crocodiles at the landing (Curse of
-Cipactli's). Behind the door the player finds the household's ghost, the stakes and the store's keeper, a Dunmer
+sealed door hum, and the store's keeper comes and goes by boat through the far tower). The house has bound the household's dead lord behind it to guard its second stake store, and Yina's eldest will pay 300 gold to anyone who opens it quietly.
+Yina is a walk south of Arorha's boat stop. The player enchants their own weapon with Turn Undead and goes down past the crocodiles in the flooded hall and at the landing (Curse of Cipactli's). Behind the door the player finds the lord's ghost, the stakes and the store's keeper, a Dunmer
 hireling of the house. The player fights the ghost or
 turns it, takes the stakes and, from the keeper, a key with the spider in a circle on its bow (a Skyrim key under our
 name). *Leads on:* the enchanter knows the spider from the cellar door at Ovezza, carved with the same sign and barred
 from inside. The journal marks Ovezza, a walk west of Thorn.
 
 **10. Mephala's Door** (Ovezza, a ruined Velothi town on the bay). The order teaches Circle of Protection
-(Restoration). Ovezza's ghosts walk the market square and slaughterfish swim in the water over the drowned quay.
+(Restoration). Dreugh have the drowned end of the market square and slaughterfish swim in the water over the drowned quay.
 Behind the market, the cellar door with Mephala's spider carved on it opens to the key (the design has the cellar
 door carved with a spider, barred from inside, with the Cardruhn hall below it). Behind it is the house's hall,
-where its bound dead stand in rows (the Argonian skeletons of quest 3) and a wraith guards the inner door (the
-record's boss, a Velothi ghost). The player raises the Circle at the stair's foot so that the bound dead cannot
-close on them, and fights the dead or slips past them to the wraith. In the hall's inner room lies a sealed letter
+where its goods stand in rows of crates and a living necromancer guards the inner door (the record's boss). He raises the dead he has by him against an intruder. The player raises the Circle at the stair's foot so that they cannot close, and fights him, or slips past him between the crates. In the hall's inner room lies a sealed letter
 of Morvayn's. It names the night the house will raid the order's grave-ground at Ixu-Maan. *Leads on:* Okan-Zeel
 makes the player a Grave-Singer and goes to Ixu-Maan herself. She asks the player to follow when they can, and the
 journal marks the outpost, a walk south of Helstrom.
@@ -314,14 +300,11 @@ with two grave-singers, placed there and fighting. The player kills the Naga at 
 Naga scout-leader (the record's boss). If Okan-Zeel dies, the line goes on without her. The second grave-singer speaks
 in her place. Dalvela is not here. Among the dead is a captain of the house carrying the *Saltrice Queen*'s orders.
 *Leads on:* the orders say the house's crew will ship a hold of bound dead north on the next sailing from Thorn, and
-that the dead wait at Kharraluhl. The journal marks both places. A boat runs to Thorn from Inoja by Archon, or the
+that their stakes wait at Kharraluhl. The journal marks both places. A boat runs to Thorn from Inoja by Archon, or the
 rootworm to Aroxhu and a walk north.
 
 **12. Aboard the Saltrice Queen** (Kharraluhl, a ruined Velothi settlement north of the bay; Thorn). The order teaches Paralyze
-(Alteration 75). Kharraluhl is a walk west of Thorn. The house's diggers camp among its upper walls, and its lower
-halls are full of bound Argonian dead in rows, waiting to be carried to the ship (the diggers are the record's
-scavenger crew). The player fights the diggers or sneaks past them, lays the bound dead or paralyses the diggers who
-guard them, and takes the house's bundle of stakes from the household shrine. Then they go aboard the *Saltrice
+(Alteration 75). Kharraluhl is a walk west of Thorn. Two scavenger crews from Thorn fight over it, one among the upper walls and one in the lower halls, and the house has hired the second to guard its stakes until the ship sails (both are the record's). The player fights them, paralyses them or sneaks past them, and takes the house's bundle of stakes from the household shrine. Then they go aboard the *Saltrice
 Queen* at Thorn's quay (Thorn's main source, Thorn in Black Marsh North, has one interior, a ship with a hold of
 barrels, a strongbox and an apothecary's satchel, which serves as the *Saltrice Queen*, and the master lock on its
 door is added). Ervyn Cardruhn stands on the quay with two of the crew, and the ship's door has a master lock whose
@@ -390,23 +373,23 @@ player plays one line or the other.
 
 | Event | Here | In House Cardruhn's line |
 |---|---|---|
-| The salt dead of Coldbrine Mine's walled gallery | 3. Bringing Out the Dead: the player finds the dead raised and stakes them. This shuts the house's door | 1. Salt-Kept Dead: the player commands them for the house on the day they join |
+| The salt dead of Coldbrine Mine's walled gallery | 3. Bringing Out the Dead: the player finds the dead and stakes them. This shuts the house's door | 1. Salt-Kept Dead: the player opens the gallery for the house on the day they join |
 | Uxith-Tzel's stakes and the store under Joxhi | 5. Drag-Marks to Joxhi: the player brings the stakes back | 4. Pulling Up the Dead: the player pulls them. This shuts the Sisei-Xul's door |
 | The welkynd stone under Tselan | 4. Under the Oldest Foundation: the player stops the house's man | 6. Behind Akeeta-Sul's Back: the player takes it for the house |
 | The *Silt Bride*'s log | 7. Reading the Slaver's Log: the player takes it to the Vicecanon's factor | 7. Drowned in Their Shackles: the player takes it to Morvayn to burn |
 | The urn of Keel-Vaxa | 8. The Empty Niche: the player follows the thieves | 9. Theft from the Tree-Minders: the player steals it |
 | The barred cellar at Ovezza | 10. Mephala's Door: the player breaks into the house's hall | 8. Below the Spider: Dalvela gives the player the key |
 | The raid on Ixu-Maan | 11. Blood in the Nest-Pit: the player defends the order | 11. Raid on Ixu-Maan: the player leads the raid and the order is beaten |
-| The *Saltrice Queen* and Kharraluhl | 12. Aboard the Saltrice Queen: the player frees the dead | 12. A House Divided: Ervyn and Dalvela fight over the ship and the dead |
+| The *Saltrice Queen* and Kharraluhl | 12. Aboard the Saltrice Queen: the player frees the dead | 12. A House Divided: Ervyn and Dalvela fight over the ship and the house |
 | The hall under the well at Kaochalit | 13. Under the Well: the player kills Morvayn | 13. Morvayn's Chosen Heir: the player kills Morvayn and takes his seat |
 
 ## 9. What it needs, and what it changes elsewhere
 
 ### What it asks of the world
 
-- **The bound dead:** King of the Murkmire's Argonian skeletons (one-handed and two-handed, bound in the
+- **The bound dead** (at Ixu-Maan, Kaochalit and in the ship): King of the Murkmire's Argonian skeletons (one-handed and two-handed, bound in the
   ecology as the restless dead) and Skyrim's own skeletons, under our names.
-- **The Velothi ghosts, the wraith and the priestess:** no held plugin has a Dunmer undead actor (the ecology
+- **Ald Sethan's lord and the priestess:** no held plugin has a Dunmer undead actor (the ecology
   bindings leave the Velothi undead out for that reason), so each is Skyrim's ghost ability and shader set on a
   Dragonborn Dunmer record, as Skyrim makes its own ghosts.
 - **The bog blights:** Curse of Cipactli's bog blight (bound in the ecology).
@@ -429,21 +412,21 @@ player plays one line or the other.
 | Arorha | the tree-minder's hut (Keeba Hollow's tree-minder's hut) with three burnt potters on its bed-mats and an alchemy table | 1. Three Burnt Potters | The player gives the worst burnt potter a healing potion. | Deegla-Tsei speaks first at her door; its door shows her name |
 | Arorha | swamp fungal pods and butterflies along the shore road north of the village, among the mudcrabs and giant snakes | 1. Three Burnt Potters | The player gathers what the potion needs past the beasts. | the game names the plants; a marker on the road |
 | Aroxhu | Nadras Velsa in the order's house, the order's alchemist and a table by the Hist, imp stool on the terraces, and a spot below the mounds where his stake stands afterwards | 2. A Painless Cup | The player makes the draught and gives it to him. After the fade he is gone and his stake stands. | the alchemist tells them; markers on the house and the terraces |
-| Coldbrine Mine | the walled gallery at the far end of the older shaft behind a locked door, its key on the overseer, the risen salt dead inside, and the crab's hole from the brine-pool hollow (one added door) | 3. Bringing Out the Dead | The player gets in, lays the dead and finds the digger's satchel. | Tzeeh tells them; a marker on the gallery |
+| Coldbrine Mine | the walled gallery at the far end of the older shaft behind a locked door, its key on the overseer, the diggers' bones lying still inside, the giant mudcrab, and the crab's hole from the brine-pool hollow (one added door) | 3. Bringing Out the Dead | The player gets in, stakes the dead and finds the digger's satchel. | Tzeeh tells them; a marker on the gallery |
 | Coldbrine Mine | the dead digger's satchel, holding a soul gem and the spider token | 3. Bringing Out the Dead | The player learns whose work it is. | the token is a named thing |
-| Tselan | the sealed Velothi chamber under the oldest foundation (an added interior of Redeyn's pieces), with its skeletons, the house's hired man and a welkynd stone in its wall | 4. Under the Oldest Foundation | The player takes the stone back. | the elder tells them; a marker on the chamber |
+| Tselan | the sealed Velothi chamber under the oldest foundation (an added interior of Redeyn's pieces), with its dead lying still, a giant centipede, the house's hired man and a welkynd stone in its wall | 4. Under the Oldest Foundation | The player takes the stone back. | the elder tells them; a marker on the chamber |
 | Tsonac | Akeeta-Sul by the stone ring round the sleeping Hist, and Gam-Meesh at his forge | 4. Under the Oldest Foundation; 6. Grave-Iron | They teach Stoneflesh and grave-iron. | their trades, as the record has them; markers |
 | Uxith-Tzel | pulled stakes and bog blights on the trap-line path, and one dropped stake on the path north | 5. Drag-Marks to Joxhi | The player lays the blights and follows the path. | the egg-minder tells them; Detect Dead shows the blights; a marker on the path |
 | Joxhi | the buried Ayleid hall, with three of the house's men and the bundle of Uxith-Tzel's stakes | 5. Drag-Marks to Joxhi | The player takes the stakes by force or stealth. | the diggers tell them of the hall; a marker on the hall |
 | Helstrom | the tree-minders' hall (an added interior built from King of the Murkmire's Hist-root pieces) with its arcane enchanter, Okan-Zeel, the order's enchanter and an urn niche | 5 to 10, and the ending | The order's mother hall: ranks, teaching and the urn. | its door shows its name; markers |
-| Balormaak | the raised Velothi captain in the tower crypt, with the house's cache and its letter (the record's crypt and boss) | 6. Grave-Iron | The player kills the captain with grave-iron and finds the letter. | Ayiin's quarrymen speak of torches; a marker on the cellars |
-| Wreck of the Silt Bride | the drowned captain's strongbox at the stern-cabin end of the ship's one interior (Icerunner's), its key on him, holding the log | 7. Reading the Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
+| Balormaak | the leader of the house's hired men in the tower crypt, with a raised body at its door, the house's cache and its letter (the record's crypt and boss) | 6. Grave-Iron | The player puts down the raised body with grave-iron, kills the leader and finds the letter. | Ayiin's quarrymen speak of torches; a marker on the cellars |
+| Wreck of the Silt Bride | the captain's strongbox at the stern-cabin end of the ship's one interior (Icerunner's), its key among his bones, with the log in it | 7. Reading the Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
 | Thorn | the Vicecanon's factor in the Vicecanons' hall, and the Cardruhns' stall in the market square, which closes after quest 7 | 7. Reading the Slaver's Log | The player hands over the log, and the stall shuts. | markers; the stall's trader and goods switched off |
 | The Spine | the hired Naga, a chest with an expert lock in the seer's den holding the urn, and Neeja apart at the landing | 8. The Empty Niche | The player takes the urn and hears Neeja. | a marker on the camp, then on Neeja; she speaks first |
 | Ald Sethan | the humming door with the bound ghost behind it, the house's stakes and the store-keeper with the spider key (the record's door and ghost) | 9. Ald Sethan by Night | The player opens the door and takes the key. | Yina's eldest tells them; a marker on the ruin |
-| Ovezza | the barred cellar behind the market, its door carved with the spider and locked to the key; the bound dead in rows and the wraith before the inner room (the record's barred cellar and wraith) | 10. Mephala's Door | The player breaks into the house's hall and takes Morvayn's letter. | the key's sign matches the carving on the cellar door; a marker on the cellar |
+| Ovezza | the barred cellar behind the market, its door carved with the spider and locked to the key; the house's crates in rows and the necromancer before the inner room (the record's barred cellar and necromancer) | 10. Mephala's Door | The player breaks into the house's hall and takes Morvayn's letter. | the key's sign matches the carving on the cellar door; a marker on the cellar |
 | Ixu-Maan | the nest-pit with the Salt-Tooth Naga, the bound dead among the grave-stakes, Okan-Zeel and two grave-singers at the pit, and a captain of the house with the orders (the record's nest-pit and Naga) | 11. Blood in the Nest-Pit | The player breaks the raid. | Okan-Zeel's letter; a marker on the outpost |
-| Kharraluhl | the house's diggers in the upper walls, the bound dead in the lower halls and the bundle of stakes at the household shrine (the record's scavenger crew, lower halls and shrine) | 12. Aboard the Saltrice Queen | The player takes the stakes. | the orders; a marker on the ruin |
+| Kharraluhl | one scavenger crew in the upper walls, the crew hired by the house in the lower halls and the bundle of stakes at the household shrine (the record's crews, lower halls and shrine) | 12. Aboard the Saltrice Queen | The player takes the stakes. | the orders; a marker on the ruin |
 | Thorn | the *Saltrice Queen* at the quay, with a master-locked door, Ervyn and two crew on the quay with its key, and the binding-stone in the hold (Thorn's ship interior) | 12. Aboard the Saltrice Queen | The player frees the dead in the hold. | the ship's name on the quay marker |
 | Thorn | Neeja on the quay after the ship | 12. Aboard the Saltrice Queen | She makes her offer. | she speaks first; a marker |
 | Kaochalit | the herbalist in the outer tomb, the flu-dead in the lower halls, the hall under the well with the risen priestess and Morvayn, and a back way at the well's foot (the record's outer tomb, halls, well and boss; the back way is one added door) | 13. Under the Well | The player kills Morvayn. | the hold's orders name it; a marker on the ruin |
@@ -461,7 +444,7 @@ named thing taken or a named person dead, and the spell is the way through that 
 
 ### What it changes elsewhere
 
-- *Place records:* Coldbrine Mine (the risen salt dead and the crab's hole), Tselan (the welkynd stone and the
+- *Place records:* Coldbrine Mine (the diggers' bones and the crab's hole), Tselan (the welkynd stone and the
   house's man), Joxhi (the house's store in the buried hall), Helstrom (the tree-minders' hall and its urn niche),
   Ald Sethan (the house's stake store behind the humming door), Ovezza (the house's hall in the barred cellar),
   Ixu-Maan (the order's grave-ground), Kharraluhl (the house's diggers and bound dead) and Kaochalit (Morvayn's seat

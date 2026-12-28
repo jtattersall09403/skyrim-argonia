@@ -458,13 +458,13 @@
    "region_id": "ultherus-swamp",
    "people": "Chime-Keepers",
    "minder": "the Hist-shrine's keeper",
-   "kind": "lay the dead",
-   "deed": "taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; put them down, then hang the chime at the Hist-shrine",
-   "blocks": "found at its site, death, use, learn_power",
+   "kind": "dive",
+   "deed": "dive for the cracked Kothringi chime in a drowned casting pit among slaughterfish, then hang it at the Hist-shrine",
+   "blocks": "found at its site, take, use, learn_power",
    "power": "Still the Beasts",
    "effect": "for 60 seconds beasts within 30 feet will not attack you",
    "made_from": "Skyrim's Calm on creatures",
-   "things": "dead as built; chime as planned"
+   "things": "slaughterfish as built; chime as planned"
   },
   {
    "place_id": "lilmoth",
@@ -671,7 +671,7 @@
    "hostiles_cast": "frontier raiders: Firebolt"
   },
   "steel-blue": {
-   "sells": "new: Jarecai's fire-keeper, Fire Rune, Firebolt, Fireball (fire is their rite)",
+   "sells": "new: Jarecai's fire-keeper, fire spells to Adept: Fire Rune, Firebolt, Fireball, with scrolls and tomes of them (fire is their rite)",
    "teaches": "Destruction to Journeyman",
    "people_cast": "warriors Firebolt",
    "hostiles_cast": "deserters: Firebolt, Fast Healing"
@@ -795,7 +795,7 @@
   {
    "place": "jarecai",
    "who": "the fire-keeper",
-   "sheet": "Fire Rune, Firebolt, Fireball",
+   "sheet": "fire spells to Adept: Fire Rune, Firebolt, Fireball, with scrolls and tomes of them",
    "status": "new"
   },
   {
@@ -852,6 +852,12 @@
    "place": "korydon",
    "who": "the chime-smiths' elder",
    "skill": "Illusion, Journeyman",
+   "status": "new"
+  },
+  {
+   "place": "korydon",
+   "who": "the eldest bead-setter",
+   "skill": "Enchanting, Journeyman",
    "status": "new"
   },
   {

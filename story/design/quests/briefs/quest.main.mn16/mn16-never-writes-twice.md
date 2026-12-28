@@ -26,7 +26,6 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ## Others in the quest (the player may be sent to them)
 - Leaves-Two-Tracks: a hunter of Noota Nara who sells bronze arrowheads out of Vorannuhl
 - Hesh-Var: leader of the four Sarpa raiders in the yard; hostile, never speaks to the player
-- Plague-Dead of Vorannuhl: one of the household that the flu killed
 - Lord of Vorannuhl: the household's dead lord; hostile, never speaks to the player
 
 ## Things lines may name (and only these)
@@ -130,7 +129,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn16.hesh-var)
   - Archery: kill-from-range (npc.mn16.hesh-var)
   - Two-Handed: fight (npc.mn16.wraith-lord)
-  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+  - Sneak: sneak-past (npc.mn16.wamasu)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
 - Never-Writes-Twice's knowledge at stage 12:
@@ -195,7 +194,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
   - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
   - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
-  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.below`: A wamasu has her two young in the deep halls. The household's dead lord walks as a wraith behind the bronze door. All of them attack anyone they see.
   - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
   - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 

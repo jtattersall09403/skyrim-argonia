@@ -49,7 +49,7 @@ startWhen:
 start: 10
 recordStatus: reviewed
 foundation: 'Built from main-plot.md §5 quest 15 (option B of the owner''s #128). Kept: the two places in order, the ghost
-  who speaks first, her four dead players to be laid to rest or slipped past for her hammer, the four chimes, the dead who
+  who speaks first, the four giant snakes nested in her crypt, to be killed or slipped past for her hammer, the four chimes, the dead who
   wake at the first wrong one, the Unbound who camp before a door they cannot open, the wraith, the hoard and the kings''
   words on why the Root was sealed. The door answers only to somebody the chime-master has taught, so nobody opens it by trying
   every order: the Unbound have tried. The tune cut into the beam of her chime-frame opens nothing by itself, so the errand
@@ -68,13 +68,13 @@ centrepiece: STEALTH
 actionPlan:
 - skill: Sneak
   use: sneak-past
-  reason: past the dead players to the hammer; past the city's dead and the Unbound to the door
+  reason: past the snakes to the hammer; past the city's dead and the Unbound to the door
 - skill: One-Handed
   use: fight
-  reason: the dead players, the knights' dead, the Unbound and the wraith (Two-Handed and Destruction alike)
+  reason: the snakes, the knights' dead, the Unbound and the wraith (Two-Handed and Destruction alike)
 - skill: Restoration
   use: turn-the-dead
-  reason: the dead players and the dead in the streets, which a trained healer's spells can turn
+  reason: the dead in the streets, which a trained healer's spells can turn
 - skill: Archery
   use: kill-from-range
   reason: the Unbound round their fire, seen from the hall's doors
@@ -96,16 +96,11 @@ truth:
     opens to their hymn, struck by someone she has taught. Then the flu killed them in their halls. It killed Thalia and her
     four players in the crypt under their own stage.
 - id: t3
-  when: since 2E 560
+  when: for some years
   who:
   - npc.mn15.thalia
-  - npc.mn15.player-1
-  - npc.mn15.player-2
-  - npc.mn15.player-3
-  - npc.mn15.player-4
   where: the crypt of Kyrenos
-  what: The four players still play and have forgotten how. They carried off Thalia's hammer to the far end of the crypt,
-    and without it she can't lead them or stop them.
+  what: Giant snakes came in under the stage and nested in the crypt. Four of them live there now. Thalia's hammer lies at the far end, where the last of her players put it down before he died. A ghost cannot carry it.
 - id: t4
   when: a month before the player comes
   who:
@@ -119,9 +114,8 @@ facts:
   claim: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone
     whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
   from: t2
-- id: fact.mn15.players
-  claim: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer
-    lies at the far end.
+- id: fact.mn15.snakes
+  claim: Four giant snakes have nested in the crypt between Thalia's frame and its far end. Her chime-hammer lies at the far end.
   from: t3
 - id: fact.mn15.tune
   claim: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first
@@ -141,15 +135,15 @@ facts:
 cast:
 - id: npc.mn15.thalia
   name: Thalia Anthemis
-  wants: her players to stop
-  fears: that she will have to listen to them for good
+  wants: the hymn taught to somebody before it is forgotten
+  fears: that nobody will ever come down past the snakes
   persona:
     invented: true
     race: Kothringi
     sex: female
     role: the ghost of the chime-master of Kyrenos
     personality:
-      situation: she has listened to four people play one tune badly for nearly a thousand years
+      situation: she has stood beside a frame with no chimes for nearly a thousand years
       attitude: strict and rather funny about music, kind about people
       cares: that a thing is played properly
       register: brisk
@@ -157,7 +151,7 @@ cast:
   knowledge:
     fact.mn15.door-sings: knows
     fact.mn15.tune: knows
-    fact.mn15.players: knows
+    fact.mn15.snakes: knows
 - id: npc.mn.never-writes-twice
   name: Never-Writes-Twice
   persona:
@@ -201,7 +195,7 @@ things:
   kind: item
   name: Thalia's Chime-Hammer
   source: 'new: a copy of Skyrim''s small hammer (05CAE1:Skyrim.esm) under our name'
-  where: the far end of the crypt, past the dead players
+  where: the far end of the crypt, past the snakes
 - id: thing.mn15.chime-kynareth
   kind: activator
   name: Chime of Kynareth
@@ -344,74 +338,66 @@ placements:
     from: 10
     to: 90
     at: marker.mn15.frame
-- ref: npc.mn15.player-1
+- ref: npc.mn15.snake-1
   kind: person
   enabled: true
   base:
     kind: template_person
-    id: Skyrim.esm:02D1DE
-    about: EncSkeleton01Melee1H, bare human bones with Kothringi arms (ecology.md, The walking dead)
-  outfit: none
-  weapons: 0203B5:ArgoniaNewWorld.esm
+    id: 020689:ArgoniaNewWorld.esm
+    about: a giant snake of King of the Murkmire (GiantSnakeBrown01)
   level: 20
   hostile: true
-  name: Dead Player
+  name: Giant Snake
   anchor:
     place: kothringi-ruin-m12-m93
     room: Crypt of Kyrenos
     rule: navmesh
-    need: walking the middle of the crypt, a long way short of Thalia's frame
-- ref: npc.mn15.player-2
+    need: coiled in the middle of the crypt, a long way short of Thalia's frame
+- ref: npc.mn15.snake-2
   kind: person
   enabled: true
   base:
     kind: template_person
-    id: Skyrim.esm:02D1DE
-    about: EncSkeleton01Melee1H, bare human bones with Kothringi arms (ecology.md, The walking dead)
-  outfit: none
-  weapons: 0203BF:ArgoniaNewWorld.esm
+    id: 02068D:ArgoniaNewWorld.esm
+    about: a giant snake of King of the Murkmire (GiantSnakeBrown02)
   level: 20
   hostile: true
-  name: Dead Player
+  name: Giant Snake
   anchor:
     place: kothringi-ruin-m12-m93
     room: Crypt of Kyrenos
     rule: navmesh
-    need: walking the middle of the crypt by the other wall
-- ref: npc.mn15.player-3
+    need: among the benches by the other wall of the crypt
+- ref: npc.mn15.snake-3
   kind: person
   enabled: true
   base:
     kind: template_person
-    id: Skyrim.esm:02D1DE
-    about: EncSkeleton01Melee1H, bare human bones with Kothringi arms (ecology.md, The walking dead)
-  outfit: none
-  weapons: 0203B5:ArgoniaNewWorld.esm
+    id: 020689:ArgoniaNewWorld.esm
+    about: a giant snake of King of the Murkmire (GiantSnakeBrown01)
   level: 20
   hostile: true
-  name: Dead Player
+  name: Giant Snake
   anchor:
     place: kothringi-ruin-m12-m93
     room: Crypt of Kyrenos
     rule: navmesh
-    need: standing before the crypt's far end, with a row of tombs or pillars that a quiet player can stay behind
-- ref: npc.mn15.player-4
+    need: before the crypt's far end, with a row of benches or pillars that a quiet player can stay behind
+- ref: npc.mn15.snake-4
   kind: person
   enabled: true
   base:
     kind: template_person
-    id: Skyrim.esm:02D1DE
-    about: EncSkeleton01Melee1H, bare human bones with Kothringi arms (ecology.md, The walking dead)
-  outfit: none
-  weapons: 0203B7:ArgoniaNewWorld.esm
-  level: 20
+    id: 020692:ArgoniaNewWorld.esm
+    about: the largest of the four, a giant snake of King of the Murkmire (GiantSnakeGreen01)
+  level: 24
   hostile: true
-  name: Dead Player
+  name: Giant Snake
   anchor:
     place: kothringi-ruin-m12-m93
     room: Crypt of Kyrenos
     rule: navmesh
-    need: standing by the chest at the crypt's far end, with his back to the hammer
+    need: coiled by the chest at the crypt's far end, with its head away from the hammer
 - ref: thing.mn15.hammer
   kind: thing
   enabled: true
@@ -423,7 +409,7 @@ placements:
     place: kothringi-ruin-m12-m93
     room: Crypt of Kyrenos
     rule: surface
-    need: on a low ledge at the crypt's far end, beyond the dead players
+    need: on a low ledge at the crypt's far end, beyond the snakes
   name: Thalia's Chime-Hammer
 - ref: npc.mn15.street-dead-1
   kind: person
@@ -812,7 +798,7 @@ placements:
     place: orestheia
     room: Chime Galleries
     rule: navmesh
-    need: on the dry walk round the flooded undercroft
+    need: on the dry walk round the drowned streets by the lake
 - ref: npc.mn15.deep-dead-6
   kind: person
   enabled: true
@@ -835,12 +821,12 @@ placements:
   enabled: true
   base:
     kind: existing_base
-    id: the way from the undercroft into the Kings' Vault, bound by its reference once Orestheia is drafted
+    id: the way from the lake shore into the Kings' Vault, bound by its reference once Orestheia is drafted
   anchor:
     place: orestheia
     room: Chime Galleries
     rule: surface
-    need: the way from the undercroft into the vault, named "Kings' Vault"
+    need: the way from the lake shore into the vault, named "Kings' Vault"
   placeName: Kings' Vault
 - ref: npc.mn15.wraith
   kind: person
@@ -1090,7 +1076,7 @@ stages:
   place: kothringi-ruin-m12-m93
   learns:
   - fact.mn15.door-sings
-  - fact.mn15.players
+  - fact.mn15.snakes
   successors:
   - to: 30
     when:
@@ -1099,13 +1085,13 @@ stages:
         - topic.mn15-at-rest
         - npc.mn15.thalia
       - not:
-          npcAlive: npc.mn15.player-1
+          npcAlive: npc.mn15.snake-1
       - not:
-          npcAlive: npc.mn15.player-2
+          npcAlive: npc.mn15.snake-2
       - not:
-          npcAlive: npc.mn15.player-3
+          npcAlive: npc.mn15.snake-3
       - not:
-          npcAlive: npc.mn15.player-4
+          npcAlive: npc.mn15.snake-4
   - to: 30
     when:
       topicHeardFrom:
@@ -1118,13 +1104,12 @@ stages:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.20
   journalText: The ghost of Thalia Anthemis, who was chime-master of Kyrenos, taught the knights the hymn that opens their
-    door. She'll teach it to me once her four dead players are all at rest, or once she has the chime-hammer that they took
-    to the far end of the crypt. They attack anyone living who comes down here.
+    door. She'll teach it to me once the four giant snakes in her crypt are dead, or once I've brought her the chime-hammer from the far end.
   objectives:
   - id: players
     text: text.objective.mn15.players
-    objectiveText: Lay Thalia's four players to rest, or bring her the chime-hammer.
-    target: thing.mn15.hammer, npc.mn15.player-1, npc.mn15.player-2, npc.mn15.player-3, npc.mn15.player-4, npc.mn15.thalia
+    objectiveText: Kill the four giant snakes in Thalia's crypt, or bring her the chime-hammer.
+    target: thing.mn15.hammer, npc.mn15.snake-1, npc.mn15.snake-2, npc.mn15.snake-3, npc.mn15.snake-4, npc.mn15.thalia
     completeWhen:
       questStage:
       - quest.main.mn15
@@ -1134,38 +1119,32 @@ stages:
     going: 'The second of the three seal-stones that open the Kings'' Gate is in Orestheia, behind a door that opens to the
       knights'' music. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root,
       where all the trees'' roots meet under the sea, before the Unbound do.'
-    next: Get past Thalia's four dead players, or lay them to rest, and go back to her.
-    ways: Fight or turn all four of them, or keep out of their sight and take the hammer from the far end.
+    next: Get past the four snakes in the crypt, or kill them, and go back to Thalia.
+    ways: Fight all four of them, or keep out of their sight and take the hammer from the far end.
     carriers:
     - know: what she asks
       by:
       - journal
       - line:topic.mn15-thalia-door
       - objective
-    - know: the players and the hammer
+    - know: the snakes and the hammer
       by:
       - marker:thing.mn15.hammer
-      - marker:npc.mn15.player-1
+      - marker:npc.mn15.snake-1
       - name:thing.mn15.hammer
   approaches:
-  - id: rest
+  - id: fight
     actions:
     - skill: One-Handed
       use: fight
-      target: npc.mn15.player-1
+      target: npc.mn15.snake-1
       note: any fighting skill
-  - id: turn
-    actions:
-    - skill: Restoration
-      use: turn-the-dead
-      target: npc.mn15.player-1
-      note: then destroy them while they run, or take the hammer
   - id: hammer
     actions:
     - skill: Sneak
       use: sneak-past
-      target: npc.mn15.player-3
-      note: if one sees the player, all four attack; nothing in the crypt is locked
+      target: npc.mn15.snake-3
+      note: if one notices the player, all four attack; nothing in the crypt is locked
 - id: 30
   place: orestheia
   learns:
@@ -1293,11 +1272,6 @@ stages:
 - id: 32
   place: orestheia
   told: 30
-  onEnter:
-  - disableRef: npc.mn15.player-1
-  - disableRef: npc.mn15.player-2
-  - disableRef: npc.mn15.player-3
-  - disableRef: npc.mn15.player-4
   learns:
   - fact.mn15.city-dead
   successors:
@@ -1388,10 +1362,6 @@ stages:
   onEnter:
   - enableRef: npc.mn15.bier-dead-1
   - enableRef: npc.mn15.bier-dead-2
-  - disableRef: npc.mn15.player-1
-  - disableRef: npc.mn15.player-2
-  - disableRef: npc.mn15.player-3
-  - disableRef: npc.mn15.player-4
   successors:
   - to: 40
     when:
@@ -1453,10 +1423,6 @@ stages:
   - setDoorAccess:
     - thing.mn15.door
     - unlocked
-  - disableRef: npc.mn15.player-1
-  - disableRef: npc.mn15.player-2
-  - disableRef: npc.mn15.player-3
-  - disableRef: npc.mn15.player-4
   successors:
   - to: 90
     when:
@@ -1469,8 +1435,7 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.40
-  journalText: I struck the knights' hymn and the great door opened. The kings' vault is at the bottom of the halls behind
-    it.
+  journalText: I struck the knights' hymn and the great door opened. There's a whole city in the caverns under the hill. The kings' vault is at the very bottom, below a black lake.
   objectives:
   - id: stone
     text: text.objective.mn15.stone
@@ -1485,8 +1450,8 @@ stages:
     going: 'The second of the three seal-stones that open the Kings'' Gate is in Orestheia, behind a door that opens to the
       knights'' music. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root,
       where all the trees'' roots meet under the sea, before the Unbound do.'
-    next: Go down through the galleries and the flooded undercroft to the Kings' Vault and take the stone.
-    ways: Fight the dead and the wraith, or keep out of their sight. The undercroft can be swum or walked round.
+    next: Go down the chime gallery and through the city in the caverns to the Kings' Vault, below the black lake, and take the stone.
+    ways: Fight the dead and the wraith, or keep out of their sight. The drowned streets by the lake can be swum or walked round.
     carriers:
     - know: the stone
       by:
@@ -1607,7 +1572,7 @@ topics:
     for twenty-five more. Leave Kharaxos by the road north-west and take the signpost''s arm for Oeneas. It''s four bridges
     to Oeneas, a hamlet under one great copper willow. From there follow the road west, over one more bridge and past the
     signpost for Nacydes. Kyrenos is two rows of tall columns against the sky, and there are steps down behind the stage.
-    The dead walk among the columns after dark. Does: sets stage 12.'
+    Travellers say that snakes have nested under the stage, so go down quietly. Does: sets stage 12.'
   new: true
 - id: topic.mn15-on-foot
   label: How do I walk to Kyrenos?
@@ -1629,8 +1594,7 @@ topics:
   intent: 'Never-Writes-Twice, once the player has the hymn. Tells: out of Helstrom by the East Causeway, then the road south-east,
     past the warden post at Ixu-Maan, to Thtithil-Gah, three huge cups of woven root on stalks where two rivers meet. There''s
     no road after that. A broken stone causeway runs south through the drowned trees and ends at a gate that is carved all
-    over. The knights'' dead walk the streets behind it, and they attack whoever they see. The royal hall is at the top of
-    the city. They shouldn''t stop at Thtithil-Gah, because egg-thieves live inside the cups. Does: sets stage 32.'
+    over. The knights'' dead walk the streets behind it, and they attack whoever they see. The royal hall is at the top of the hill. That is the small part of the city. The rest is underneath, in caverns, behind the door. They shouldn''t stop at Thtithil-Gah, because egg-thieves live inside the cups. Does: sets stage 32.'
   uses:
   - fact.mn15.city-dead
   new: true
@@ -1642,9 +1606,7 @@ topics:
   - 10
   - 12
   essential: true
-  intent: 'The Ghost of Thalia Anthemis, beside her empty frame, as the player comes in. She speaks first: they''ve stopped.
-    They heard somebody breathing, and it isn''t one of them. They''ll begin again as soon as the visitor has gone; they''ve
-    been at it for nearly a thousand years and it gets worse. She is Thalia Anthemis, and she was chime-master of this hall.
+  intent: 'The Ghost of Thalia Anthemis, beside her empty frame, as the player comes in. She speaks first: stand still. There are four snakes further in, each as long as a boat, and they haven''t noticed the visitor yet. They can''t hurt her. She is Thalia Anthemis, and she was chime-master of this hall.
     What has a living person come down here for (its answer is topic.mn15-thalia-door). Does: nothing.'
   kind: speaks-first
   replies:
@@ -1659,13 +1621,10 @@ topics:
   - 12
   essential: true
   intent: 'The Ghost of Thalia Anthemis, told about the door. Tells: she tuned that door. The knights of Orestheia had it
-    made when the flu came, and it opens to their hymn, struck on four chimes by somebody she has taught. She''ll teach the
-    player once she''s sure that her four players are quiet, because nobody learns anything with that going on. They died
-    down here with her, and they attack anyone living. Lay all four of them to rest, or bring her the chime-hammer that they
-    carried off to the far end, and she''ll stop them herself. Does: sets stage 20.'
+    made when the flu came, and it opens to their hymn, struck on four chimes by somebody she has taught. She''ll teach the player once the four snakes are dead, because it takes a while and nobody learns a tune with those about. Or, if the player can get past them, bring her chime-hammer from the far end. With that the player can tap the tune out softly on the frame here, and it will take no time at all. Does: sets stage 20.'
   uses:
   - fact.mn15.door-sings
-  - fact.mn15.players
+  - fact.mn15.snakes
   new: true
 - id: topic.mn15-thalia-waits
   label: (greeting)
@@ -1674,18 +1633,17 @@ topics:
   stages:
   - 20
   essential: false
-  intent: 'The Ghost of Thalia Anthemis, while her players are still at it, or have just stopped. She asks what the player
+  intent: 'The Ghost of Thalia Anthemis, while the snakes may still be there. She asks what the player
     has done about it. Does: nothing.'
   new: true
 - id: topic.mn15-at-rest
-  label: Your players are at rest, all four of them.
+  label: The snakes are dead, all four of them.
   person: npc.mn15.thalia
   core: true
   stages:
   - 20
   essential: true
-  intent: 'The Ghost of Thalia Anthemis, told that the four are at rest. Checks: all four players destroyed. Tells: then nobody
-    will begin again when the player goes, and she thanks them. They were good once, all four. Now the hymn: Kynareth, Dibella,
+  intent: 'The Ghost of Thalia Anthemis, told that the snakes are dead. Checks: all four snakes dead. Tells: she thanks the player. Her own four players lie down here too, and it wasn''t right to have snakes sleeping on them. Now the hymn: Kynareth, Dibella,
     Z''en, Mara. She says it twice and has the player say it back. The chimes in front of the door don''t hang in that order,
     so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid near the
     door. For anyone she hasn''t taught they are only chimes, and neither the door nor the dead will listen. They''ll listen
@@ -1701,13 +1659,11 @@ topics:
   stages:
   - 20
   essential: true
-  intent: 'The Ghost of Thalia Anthemis, given her hammer. Checks: the player has Thalia''s Chime-Hammer. Tells: that''s the
-    one. When the player is well away she''ll call in any of them who are left and play them down properly, and that will
-    be the end of it. Now the hymn: Kynareth, Dibella, Z''en, Mara. She says it twice and has the player say it back. The
+  intent: 'The Ghost of Thalia Anthemis, given her hammer. Checks: the player has Thalia''s Chime-Hammer. Tells: that''s the one. The player is to hold it by the end and tap the beam where she points, softly. Now the hymn: Kynareth, Dibella, Z''en, Mara. She says it twice and has the player say it back. The
     chimes in front of the door don''t hang in that order, so read the names. One mistake and the hymn has to begin again,
     and the first will wake the dead who were laid near the door. For anyone she hasn''t taught they are only chimes, and
     neither the door nor the dead will listen. They''ll listen to the player now. What the knights were guarding is in the
-    kings'' vault, at the bottom of the halls behind the door. Does: takes the hammer; sets stage 30.'
+    kings'' vault, at the bottom of the halls behind the door. Does: takes the hammer, which stays on her frame; sets stage 30.'
   when:
     hasItem:
     - thing.mn15.hammer
@@ -1789,9 +1745,7 @@ topics:
   - 40
   essential: false
   intent: 'The Ghost of Thalia Anthemis. Tells: they were the best four she ever had. They died within a day of each other,
-    and she went last. None of them would leave off practising. Does: nothing.'
-  uses:
-  - fact.mn15.players
+    and she went last. The last of them put her hammer down at the far end. Does: nothing.'
   new: true
 - id: topic.mn15-thalia-over
   label: (greeting)
@@ -1809,8 +1763,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'The Ghost of Thalia Anthemis, after it is all over. Tells: she says it''s quiet down here now, and that she''s
-    in no hurry. Does: nothing.'
+  intent: 'The Ghost of Thalia Anthemis, after it is all over. Tells: she says that she has somebody who knows the hymn now, and that she''s in no hurry. Does: nothing.'
   new: true
 review:
   findings:
@@ -1831,8 +1784,7 @@ review:
     ids:
     - quest.main.mn15
     finding: The hammer line promised to call in players who might be dead, or still walked.
-    answer: She calls in any who are left, once the player is well away; offered with the hammer in hand; the four are taken
-      out on entering 32, 35 and 40.
+    answer: Offered with the hammer in hand; the snakes stay where they are, alive or dead.
   - id: F4
     severity: blocking
     ids:

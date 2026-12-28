@@ -194,11 +194,11 @@ the rank of Brass. Taking it shuts the other doors (section 4).
 **5. Fire on the Headland** (Maren Tomb, a ruined Velothi holding on the headland south of Khiar). The smugglers' boss of
 Maren Tomb ships moon sugar past Archon, and his crew shot two children of Khiar who swam into the sea-cave and saw the bales. The
 crew burn oil in the old fire-bowl on the headland to bring their boats in, and Khiar calls the light spell-fire. Their
-cache is in the sea-cave, which a swimmer reaches from the water. Ancestor ghosts walk the halls (the tomb is cut into
+cache is in the sea-cave, which a swimmer reaches from the water. Hackwings nest in the open tomb doors, and a second gang of smugglers sleeps in the sea-cave (the tomb is cut into
 the sea cliff in four tiers, the oldest at the top, with the sea-cave at its foot). The boss keeps a Khiar fisherman captive on the upper tier (the record's hook).
 Hulee-Tah teaches Muffle before the player goes. The journal says: "Kill the boss on the upper tier of Maren Tomb. The
 order would have the fisherman live." The bonus way is to free the fisherman (an Adept lock on his cell) before the
-boss dies. With Muffle the player passes the ghosts in the halls unheard. They can also fight the ghosts, or shoot the
+boss dies. With Muffle the player passes the hackwings in the halls unheard. They can also fight them, or shoot the
 boss from the halls below the tier. *Leads on:* Hulee-Tah pays 400 gold. The next contract is a bandit leader at
 Fort Blackdoor.
 
@@ -347,7 +347,7 @@ theirs. *Leads on:* the line ends. Contracts go on, small and repeating, from Hu
 - **Traps from Skyrim's own:** a rolling-log trap (Xi-Inou), a rockfall trap with its pull-chain (Coiled Mound), a
   hanging oil lamp over spilt oil (Fort Blackdoor and the Lamp-Hall), a portcullis and lever (Canebrake Waystation).
   Each is placed, with its rope, chain, lamp or lever as the named thing used.
-- **Creatures:** snakes at Horned Barn's marsh edge, the ghosts of Maren Tomb, the crocodiles of Broken Shell, the
+- **Creatures:** snakes at Horned Barn's marsh edge, the hackwings of Maren Tomb, the crocodiles of Broken Shell, the
   slaughterfish of Xi-Inou's channel, as each place's record names them; the giant mudcrab of Ra'tal Den (Skyrim's).
 - **The order's gear:** Black Marsh & Valenwood's Argonian leathers, Shadowscale Set Reborn's armour, hood and mask,
   Skyrim's bow and gloves and Animated Armoury's whip, under our names ([reward-gear](../reward-gear.md)).
@@ -361,7 +361,7 @@ theirs. *Leads on:* the line ends. Contracts go on, small and repeating, from Hu
 | Lilmoth | Black-Tongue Brews, whose keeper sells nightshade, poisons and eel-slime to the order | 3, 4, 11 | The order's branch. | its door shows its name; Hulee-Tah tells them |
 | Horned Barn | the farmhouse with the sergeant's bowl on the table, a dog at the door and deathbell at the marsh edge | 3. A Supper at Horned Barn | The player poisons the sergeant's meal. | Hulee-Tah tells them; a marker on the farm |
 | Coiled Mound | the headman's table in the lower hall under a placed rockfall trap with its chain, a cage with two hatchlings (an Apprentice lock), smugglers at the hall's mouth and stair | 4. Under a Cracked Roof | The contract and the freeing. | a marker on the lower hall |
-| Maren Tomb | the boss and the Khiar fisherman in his cell (an Adept lock) on the upper tier, the ghosts in the halls, the smugglers' sea-cave (in the place's record) | 5. Fire on the Headland | The contract. | a marker on the upper tier |
+| Maren Tomb | the boss and the Khiar fisherman in his cell (an Adept lock) on the upper tier, the hackwings in the halls, the smugglers' sea-cave (in the place's record) | 5. Fire on the Headland | The contract. | a marker on the upper tier |
 | Fort Blackdoor | the bandit leader in the burnt shell under a hanging lamp, a pool of spilt oil at his feet, a lookout and the strongroom's iron door (the record holds the leader, the lookout and the strongroom) | 6. Oil and Lamplight | The contract. | a marker on the shell |
 | Khariton | the Blackguards' watch post of tents with its captain and a horn on a peg (the post is in the record) | 7. Silencing the Horn | The contract. | a marker on the post |
 | Canebrake Waystation | the bandit leader at the tower door at dusk, a placed portcullis above it with its lever on the stair, archers on the tower top, carters in shackles in the tower (an Expert lock) | 8. Before Dark at the Canebrake Tower | The contract and the freeing. | a marker on the tower |

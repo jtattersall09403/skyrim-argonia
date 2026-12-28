@@ -269,8 +269,7 @@ and sells potions of Waterbreathing (her house is a ship's stern in one of the t
 Two of Skeith's divers have died in her. She tells the player the wreck lies off Skeith Isle's east shore. The
 player takes the boat from Arorha to the isle, walks across it and dives from the east shore. Air has stayed inside
 the hull (the design has a four-decked man-of-war upright on the
-sea floor). Six drowned marines (bare skeletons with cutlasses, under our name) guard the main deck and their captain stands on
-the quarterdeck. The player fights them in heavy armour down the gun deck or blocks the hatch with a shield. The
+sea floor). Dreugh hunt on the upper deck, over the ranks of the marines' empty armour, and the largest has the captain's cabin. The player fights them in heavy armour down the gun deck or blocks the hatch with a shield. The
 Akaviri chest holds 600 gold in Akaviri coin and a blade, *the Resolute* (Skyrim's Blades sword under our name),
 enchanted with frost. *Leads on:* Opilia takes the
 gold and lets the player keep the blade. She tells the player the Brethren store their scrolls of Mayhem and Frenzy in
@@ -412,7 +411,7 @@ player. Hollow Tide Camp is hostile unless Rajeel-Kosh was turned. The Brethren'
 | Wrackmoth | outlaws in the yard, the captain in the gatehouse, the Legion forge (the toll chain a named addition; the stockade a locked door in the yard), and a Company trader once taken | 8. A Post at Wrackmoth; 9; 12 | The player takes the fort and uses its forge. | the marker on the fort; the forge is in sight |
 | Old Goldseam | outlaws at the mouth, the chief in the hut at the shaft head, the flooded lower shafts, the gold veins | 9. Gold of Old Goldseam | The player fights the outlaws and mines gold. | the marker on the mine |
 | Seafalls | the pilot-elder, who sells potions of Waterbreathing (the pilot-elder placed in the village) | 10. Down to the Resolute Crest | The player learns where the wreck lies. | she speaks of the wreck; the marker on her house |
-| Wreck of the Resolute Crest | a hull with air inside, the drowned marines and captain, the Akaviri chest (the added interior) | 10. Down to the Resolute Crest | The player takes the chest. | the game names the wreck and the chest; the marker on the wreck |
+| Wreck of the Resolute Crest | a hull with air inside, dreugh over the marines' empty armour, the largest of them in the captain's cabin, the Akaviri chest (the added interior) | 10. Down to the Resolute Crest | The player takes the chest. | the game names the wreck and the chest; the marker on the wreck |
 | Fort Swiftmoth | smugglers in the lower hall, their captain with the strongroom key, the strongroom with the scrolls (a side room of the lowest hall, given a locked door) | 11. Scrolls Behind a Locked Door | The player takes the scrolls. | the marker on the lower hall |
 | Blackdrift | scavengers at the portal, the iron vein near it, the sealed gallery with the overseers' gold | 12. Armour for the Landing | The player mines iron and may take the gold. | the marker on the mine |
 | Olvani | the Company's boatman at the jetty | 13. The Landing | He carries the player to Aphon Isle. | the marker on the jetty |

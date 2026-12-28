@@ -42,7 +42,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Meer-Tasi's knowledge at stage 0:
   - `fact.mn13.teku-sul`: knows
   - `fact.mn13.dive`: knows
-  - `fact.mn13.attendants`: knows
+  - `fact.mn13.dreugh`: knows
 - The player already knows at stage 0 (anything else is explained when first named):
   - `the Hist`: the Hist
   - `the Toh-Reel-Ka`: the Toh-Reel-Ka
@@ -66,11 +66,11 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
 
 ### Which of the drowned towers has its top cut off? (`topic.mn13-which-tower`; stages [0, 10]; essential: no refusal band)
-- Intent: Meer-Tasi, told of a carving of seven towers with one cut short. Tells: that's Teku-Sul Spire, and it isn't the carver's mistake, because its top has broken off. Go down through the hole in the rock under the bell and follow the weighted rope to the ledge. Swim south-west from the ledge. There is a long black trench to cross, with dreugh along its edge, so stay high above it. Past it is a wreck with a crane. Teku-Sul is the next thing standing, the farthest spire of the seven, with its broken top lying beside it, and the way in is next to that. Her divers have cleared the upper floors. At the bottom is a great gate that they have never got open. There is air in the halls, but it is the longest dive they have. Anyone who can't breathe water can take the necklace that is lying beside the chart on her counter. It belonged to a diver who went down without it. The dead who served the priests walk the east halls, and they attack whoever they see. She won't send a diver down with the player. Does: gives the player the Diver's Necklace on the counter as their own, sets stage 20.
+- Intent: Meer-Tasi, told of a carving of seven towers with one cut short. Tells: that's Teku-Sul Spire, and it isn't the carver's mistake, because its top has broken off. Go down through the hole in the rock under the bell and follow the weighted rope to the ledge. Swim south-west from the ledge. There is a long black trench to cross, with dreugh along its edge, so stay high above it. Past it is a wreck with a crane. Teku-Sul is the next thing standing, the farthest spire of the seven, with its broken top lying beside it, and the way in is next to that. Her divers have cleared the upper floors. At the bottom is a great gate that they have never got open. There is air in the halls, but it is the longest dive they have. Anyone who can't breathe water can take the necklace that is lying beside the chart on her counter. It belonged to a diver who went down without it. Dreugh have come up into the east halls, and they walk on a dry floor as well as they swim. She won't send a diver down with the player. Does: gives the player the Diver's Necklace on the counter as their own, sets stage 20.
 - May state:
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
   - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
-  - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
+  - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
 - Saying the line does: giveOwnership thing.mn13.divers-necklace
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round its feet and a lantern mast on the landing.
 - The way, as a walker meets it (the journal of stage 20 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
@@ -79,7 +79,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Meer-Tasi's knowledge at stage 0:
   - `fact.mn13.teku-sul`: knows
   - `fact.mn13.dive`: knows
-  - `fact.mn13.attendants`: knows
+  - `fact.mn13.dreugh`: knows
 - The player already knows at stage 0 (anything else is explained when first named):
   - `the Hist`: the Hist
   - `the Toh-Reel-Ka`: the Toh-Reel-Ka
@@ -107,14 +107,13 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Alchemy: brew-or-buy-a-potion (the dive)
-  - One-Handed: fight (npc.mn.teku-attendant-1)
-  - Sneak: sneak-past (npc.mn.teku-attendant-1)
-  - Restoration: turn-the-dead (npc.mn.teku-attendant-1)
+  - One-Handed: fight (npc.mn.teku-dreugh-1)
+  - Sneak: sneak-past (npc.mn.teku-dreugh-1)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Meer-Tasi's knowledge at stage 20:
   - `fact.mn13.teku-sul`: knows
   - `fact.mn13.dive`: knows
-  - `fact.mn13.attendants`: knows
+  - `fact.mn13.dreugh`: knows
 - The player already knows at stage 20 (anything else is explained when first named):
   - `the Hist`: the Hist
   - `the Toh-Reel-Ka`: the Toh-Reel-Ka
@@ -143,7 +142,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Meer-Tasi's knowledge at stage 90:
   - `fact.mn13.teku-sul`: knows
   - `fact.mn13.dive`: knows
-  - `fact.mn13.attendants`: knows
+  - `fact.mn13.dreugh`: knows
 - The player already knows at stage 90 (anything else is explained when first named):
   - `the Hist`: the Hist
   - `the Toh-Reel-Ka`: the Toh-Reel-Ka
@@ -167,7 +166,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
   - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
-  - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
+  - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
 
@@ -176,14 +175,13 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Alchemy: brew-or-buy-a-potion (the dive)
-  - One-Handed: fight (npc.mn.teku-attendant-1)
-  - Sneak: sneak-past (npc.mn.teku-attendant-1)
-  - Restoration: turn-the-dead (npc.mn.teku-attendant-1)
+  - One-Handed: fight (npc.mn.teku-dreugh-1)
+  - Sneak: sneak-past (npc.mn.teku-dreugh-1)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Meer-Tasi's knowledge at stage 20:
   - `fact.mn13.teku-sul`: knows
   - `fact.mn13.dive`: knows
-  - `fact.mn13.attendants`: knows
+  - `fact.mn13.dreugh`: knows
 - The player already knows at stage 20 (anything else is explained when first named):
   - `the Hist`: the Hist
   - `the Toh-Reel-Ka`: the Toh-Reel-Ka
@@ -211,14 +209,13 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Alchemy: brew-or-buy-a-potion (the dive)
-  - One-Handed: fight (npc.mn.teku-attendant-1)
-  - Sneak: sneak-past (npc.mn.teku-attendant-1)
-  - Restoration: turn-the-dead (npc.mn.teku-attendant-1)
+  - One-Handed: fight (npc.mn.teku-dreugh-1)
+  - Sneak: sneak-past (npc.mn.teku-dreugh-1)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Meer-Tasi's knowledge at stage 20:
   - `fact.mn13.teku-sul`: knows
   - `fact.mn13.dive`: knows
-  - `fact.mn13.attendants`: knows
+  - `fact.mn13.dreugh`: knows
 - The player already knows at stage 20 (anything else is explained when first named):
   - `the Hist`: the Hist
   - `the Toh-Reel-Ka`: the Toh-Reel-Ka
@@ -247,14 +244,13 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Alchemy: brew-or-buy-a-potion (the dive)
-  - One-Handed: fight (npc.mn.teku-attendant-1)
-  - Sneak: sneak-past (npc.mn.teku-attendant-1)
-  - Restoration: turn-the-dead (npc.mn.teku-attendant-1)
+  - One-Handed: fight (npc.mn.teku-dreugh-1)
+  - Sneak: sneak-past (npc.mn.teku-dreugh-1)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Meer-Tasi's knowledge at stage 20:
   - `fact.mn13.teku-sul`: knows
   - `fact.mn13.dive`: knows
-  - `fact.mn13.attendants`: knows
+  - `fact.mn13.dreugh`: knows
 - The player already knows at stage 20 (anything else is explained when first named):
   - `the Hist`: the Hist
   - `the Toh-Reel-Ka`: the Toh-Reel-Ka
@@ -283,7 +279,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Meer-Tasi's knowledge at stage 90:
   - `fact.mn13.teku-sul`: knows
   - `fact.mn13.dive`: knows
-  - `fact.mn13.attendants`: knows
+  - `fact.mn13.dreugh`: knows
 - The player already knows at stage 90 (anything else is explained when first named):
   - `the Hist`: the Hist
   - `the Toh-Reel-Ka`: the Toh-Reel-Ka
@@ -307,7 +303,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
   - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
-  - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
+  - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
 

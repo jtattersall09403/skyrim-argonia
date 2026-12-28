@@ -21,13 +21,13 @@
     "lines": [
      "That's Teku-Sul Spire. If you saw it carved like that, the carver made no mistake. Its top has broken off.",
      "Go down through the hole in the rock under the bell and follow the weighted rope to the ledge. Swim south-west and cross a long black trench. Stay high above it, because dreugh live along the edge. Past it there's a wreck with a crane. The next thing standing is Teku-Sul, the farthest of the seven spires. Its broken top lies beside it. The way in is next to that. There's air in the halls, but it's our longest dive.",
-     "My divers have cleared the upper floors, but they've never got the great gate at the bottom open. The dead who served the priests walk the east halls. They attack whoever they see. I won't send a diver with you.",
+     "My divers have cleared the upper floors, but they've never got the great gate at the bottom open. Dreugh have come up into the east halls. They walk on a dry floor as well as they swim, and they attack whoever they see. I won't send a diver with you.",
      "Take the necklace on my counter if you can't breathe water. It belonged to a diver who went down without it."
     ],
     "facts": [
      "fact.mn13.teku-sul",
      "fact.mn13.dive",
-     "fact.mn13.attendants"
+     "fact.mn13.dreugh"
     ]
    }
   ]
@@ -147,12 +147,12 @@
      "You're thinking of Teku-Sul Spire. The top of that one has broken off. It's the farthest of the seven.",
      "Drop through the hole under the bell and go down along the weighted rope until you're on a ledge. Swim south-west from there, over a long black trench. Stay well up from it, because of the dreugh on its edge. After that, look for a wreck that has a crane on it. The next tower standing after the wreck is Teku-Sul. You'll find the way in beside the piece that fell off. There's air once you're inside.",
      "There's a great gate at the bottom which we've never managed to open. I've had my hand on it. It was warm.",
-     "If you can't breathe water, take the steward's necklace for the swim. It's on her counter, beside the chart. Be careful in the east halls. The dead who served the priests are still in there. If they see you, they'll attack."
+     "If you can't breathe water, take the steward's necklace for the swim. It's on her counter, beside the chart. Be careful in the east halls. Dreugh have come up into them, and they can walk on a dry floor. If they see you, they'll attack."
     ],
     "facts": [
      "fact.mn13.teku-sul",
      "fact.mn13.dive",
-     "fact.mn13.attendants"
+     "fact.mn13.dreugh"
     ]
    }
   ]
@@ -175,14 +175,14 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "What are the dead in the east halls like?",
+    "prompt": "What are the dreugh in the east halls like?",
     "lines": [
-     "They're only bones now, but they still have the priests' bronze on them. Two of them walk up and down, always the same way. I wait until they've gone by.",
-     "The third one never leaves the far door. I go round behind the pillars there.",
-     "I once had a priest with me who could turn the dead. He drove them out of the hall, but it only lasted a while."
+     "There are three of them. They're slower out of the water than in it, but not by much. Two of them hunt up and down the halls. I wait until they've gone by.",
+     "The third is the biggest, and it never leaves the far door. I go round behind the pillars there.",
+     "I threw a dead fish down to the end of the hall once. That got me past all three of them. I didn't have a second fish for the way back."
     ],
     "facts": [
-     "fact.mn13.attendants"
+     "fact.mn13.dreugh"
     ]
    }
   ]
@@ -276,7 +276,7 @@
     "lines": [
      "Then you are a Reel-Ka from today, a Warrior. Here is the armour for it and three hundred gold. I want all three stones, in any order, before the Unbound have so much as one.",
      "Blackrose Prison is just east of Blackrose, over the marsh from the quay. The people who live in it attack strangers. Their gate-captain stands outside, on the way from Blackrose. He may be open to a deal.",
-     "Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia is the worst of the three. It's in deep marsh south-east of Helstrom, past Ixu-Maan and Thtithil-Gah. Its door opens to the knights' music. The dead still play that in the crypt under the stage of Kyrenos, a ruined music-hall west of Kharaxos. Go there first.",
+     "Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia is the worst of the three. It's in deep marsh south-east of Helstrom, past Ixu-Maan and Thtithil-Gah. Its door opens to the knights' music. It is still remembered in the crypt under the stage of Kyrenos, a ruined music-hall west of Kharaxos. Go there first.",
      "Bring the stones to me. No one goes near the gate until I have all three in my hands."
     ],
     "facts": [

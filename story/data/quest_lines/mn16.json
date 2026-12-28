@@ -76,14 +76,14 @@
     "prompt": "I need to get into the deepest hall of Vorannuhl.",
     "lines": [
      "Then you'll want a key. The old hunters say there is a bronze door at the bottom. None of them ever managed to pick the lock.",
-     "I wouldn't go down there to try it. The whole household died of the flu, but they still walk about in those halls. Their lord is down there too.",
+     "I wouldn't go down there to try it. A wamasu has moved in, and she has two young ones with her. From the top of the stair you can see their lightning on the walls. The old hunters say that the dead lord of the house still walks behind his door as well.",
      "The key used to hang in the yard, on the shrine to their god Mephala. Now it's on the belt of a Sarpa called Hesh-Var. He is the leader of the four raiders who are camped among the fallen towers. They shoot at anyone they see. They have shot at me.",
      "But the longest of the fallen towers is hollow. Its broken end lies out on the slope below the yard. I walked in there one evening and came out by the raiders' fire. I was so close behind Hesh-Var that I could smell his supper."
     ],
     "facts": [
      "fact.mn16.key-on-raider",
      "fact.mn16.hollow-tower",
-     "fact.mn16.dead-below",
+     "fact.mn16.below",
      "fact.mn16.bronze-door"
     ]
    }
@@ -234,12 +234,12 @@
     "variant": "main",
     "prompt": "What is down in the halls?",
     "lines": [
-     "The dead of the house are down there. They were a Dunmer household. When they settled here, they brought the old Dunmer gods with them. The Knahaten Flu killed them all in one season.",
+     "A wamasu and her young have the halls now. The people who built them were a Dunmer household. When they settled here, they brought the old Dunmer gods with them. The Knahaten Flu killed them all in one season.",
      "Our potters have a story that the people of Vorannuhl used to buy their pots. It was so long ago that a story is all it is now.",
-     "I have never seen them. I've only heard them, from the top of the stair. They aren't quick, but there are a lot of them. They attack anyone they see."
+     "I've seen the wamasu once, from the top of the stair. She was asleep across the second hall, and she's bigger than a cart. Don't let her see you. The young ones bite as well."
     ],
     "facts": [
-     "fact.mn16.dead-below"
+     "fact.mn16.below"
     ]
    }
   ]

@@ -29,7 +29,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ## Things lines may name (and only these)
 - `thing.mn.seal-stone-vault`: item; the plinth in the Kings' Vault; {'before': 'on the plinth', 'after': 'carried until MN18'}
 - `thing.mn15.kings-tablet`: item; beside the kings' tablet, by the stone's plinth; {}
-- `thing.mn15.hammer`: item; the far end of the crypt, past the dead players; {}
+- `thing.mn15.hammer`: item; the far end of the crypt, past the snakes; {}
 - `thing.mn15.chime-kynareth`: activator; the frame before the great door; {}
 - `thing.mn15.chime-dibella`: activator; the frame before the great door; {}
 - `thing.mn15.chime-zen`: activator; the frame before the great door; {}
@@ -40,7 +40,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### How do I get to Kyrenos? (`topic.mn15-way`; stages [10]; not essential)
-- Intent: Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, then the boat to Kharaxos for twenty-five more. Leave Kharaxos by the road north-west and take the signpost's arm for Oeneas. It's four bridges to Oeneas, a hamlet under one great copper willow. From there follow the road west, over one more bridge and past the signpost for Nacydes. Kyrenos is two rows of tall columns against the sky, and there are steps down behind the stage. The dead walk among the columns after dark. Does: sets stage 12.
+- Intent: Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, then the boat to Kharaxos for twenty-five more. Leave Kharaxos by the road north-west and take the signpost's arm for Oeneas. It's four bridges to Oeneas, a hamlet under one great copper willow. From there follow the road west, over one more bridge and past the signpost for Nacydes. Kyrenos is two rows of tall columns against the sky, and there are steps down behind the stage. Snakes have nested under the stage, so go down quietly. Does: sets stage 12.
 - May state:
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: two long rows of tall stone columns stand against the sky with nothing on top of them but iron arms, taller and taller towards one end.
 - Never-Writes-Twice's knowledge at stage 10:
@@ -106,7 +106,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### How do I get to Orestheia? (`topic.mn15-way-orestheia`; stages [30]; not essential)
-- Intent: Never-Writes-Twice, once the player has the hymn. Tells: out of Helstrom by the East Causeway, then the road south-east, past the warden post at Ixu-Maan, to Thtithil-Gah, three huge cups of woven root on stalks where two rivers meet. There's no road after that. A broken stone causeway runs south through the drowned trees and ends at a gate that is carved all over. The knights' dead walk the streets behind it, and they attack whoever they see. The royal hall is at the top of the city. They shouldn't stop at Thtithil-Gah, because egg-thieves live inside the cups. Does: sets stage 32.
+- Intent: Never-Writes-Twice, once the player has the hymn. Tells: out of Helstrom by the East Causeway, then the road south-east, past the warden post at Ixu-Maan, to Thtithil-Gah, three huge cups of woven root on stalks where two rivers meet. There's no road after that. A broken stone causeway runs south through the drowned trees and ends at a gate that is carved all over. The knights' dead walk the streets behind it, and they attack whoever they see. The royal hall is at the top of the hill. That is the small part of the city. The rest is underneath, in caverns, behind the door. They shouldn't stop at Thtithil-Gah, because egg-thieves live inside the cups. Does: sets stage 32.
 - May state:
   - `fact.mn15.city-dead`: The knights' dead walk the streets of Orestheia and attack whoever they see.
 - What the player does at these stages (set it up: who, where, what danger, what they need):
@@ -147,7 +147,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
   - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
-  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+  - `fact.mn15.snakes`: Four giant snakes have nested in the crypt between Thalia's frame and its far end. Her chime-hammer lies at the far end.
 
 
 ## Surroundings (measured from the place's files; the built world is not read back yet)

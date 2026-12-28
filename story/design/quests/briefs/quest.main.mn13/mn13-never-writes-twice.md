@@ -109,9 +109,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Alchemy: brew-or-buy-a-potion (the dive)
-  - One-Handed: fight (npc.mn.teku-attendant-1)
-  - Sneak: sneak-past (npc.mn.teku-attendant-1)
-  - Restoration: turn-the-dead (npc.mn.teku-attendant-1)
+  - One-Handed: fight (npc.mn.teku-dreugh-1)
+  - Sneak: sneak-past (npc.mn.teku-dreugh-1)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round its feet and a lantern mast on the landing.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Never-Writes-Twice's knowledge at stage 10:
@@ -168,13 +167,13 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
   - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
-  - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
+  - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
 
 ### The gate to the Root needs three stones, and I know where they are. (`topic.mn13-report`; stages [30]; essential: no refusal band)
-- Intent: Never-Writes-Twice, told of the gate, the ghost and the three stones. Tells: then the player is a Reel-Ka from today, a Warrior, and here is the armour for it and three hundred gold. She wants all three stones, in any order, before the Unbound have so much as one. Blackrose Prison is just east of Blackrose, over the marsh from the quay. The people who live in it attack strangers, but their gate-captain stands outside, on the way from Blackrose, and may be open to a deal. Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia is south-east of Helstrom, in deep marsh, past Ixu-Maan and Thtithil-Gah; it is the worst of the three. Its door opens to the knights' music, and the one place where the dead still play that is Kyrenos, a ruined music-hall west of Kharaxos, in the crypt under its stage, so go there first. The stones come to her. No one goes near the gate until she has all three in her hands. Does: sets stage 90.
+- Intent: Never-Writes-Twice, told of the gate, the ghost and the three stones. Tells: then the player is a Reel-Ka from today, a Warrior, and here is the armour for it and three hundred gold. She wants all three stones, in any order, before the Unbound have so much as one. Blackrose Prison is just east of Blackrose, over the marsh from the quay. The people who live in it attack strangers, but their gate-captain stands outside, on the way from Blackrose, and may be open to a deal. Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia is south-east of Helstrom, in deep marsh, past Ixu-Maan and Thtithil-Gah; it is the worst of the three. Its door opens to the knights' music, and the one place where anybody still knows that is Kyrenos, a ruined music-hall west of Kharaxos, in the crypt under its stage, so go there first. The stones come to her. No one goes near the gate until she has all three in her hands. Does: sets stage 90.
 - May state:
   - `fact.mn13.orders`: Never-Writes-Twice's orders are to take all three stones before the Unbound do and to bring them to her.
-  - `fact.mn13.kyrenos`: The knights' music is still played at Kyrenos, a ruined Kothringi music-hall west of Kharaxos.
+  - `fact.mn13.kyrenos`: The knights' music is still remembered at Kyrenos, a ruined Kothringi music-hall west of Kharaxos.
 - Never-Writes-Twice's knowledge at stage 30:
   - `fact.mn13.orders`: knows
   - `fact.mn13.kyrenos`: knows
@@ -201,7 +200,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
   - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
-  - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
+  - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
 
 ### (greeting) (`topic.mn13-nwt-after`; stages [90]; not essential)
 - Intent: Never-Writes-Twice, after the report. Tells: she asks how many of the stones the player has now, and says to bring all three to her together. Does: nothing.
@@ -232,7 +231,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
   - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
-  - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
+  - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
 
@@ -265,7 +264,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
   - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
-  - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
+  - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
 
@@ -274,9 +273,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Alchemy: brew-or-buy-a-potion (the dive)
-  - One-Handed: fight (npc.mn.teku-attendant-1)
-  - Sneak: sneak-past (npc.mn.teku-attendant-1)
-  - Restoration: turn-the-dead (npc.mn.teku-attendant-1)
+  - One-Handed: fight (npc.mn.teku-dreugh-1)
+  - Sneak: sneak-past (npc.mn.teku-dreugh-1)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round its feet and a lantern mast on the landing.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Never-Writes-Twice's knowledge at stage 10:
@@ -333,7 +331,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
   - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
-  - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
+  - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
 

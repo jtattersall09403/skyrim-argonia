@@ -356,13 +356,12 @@ divers need a fighter for the *Resolute Crest*. The journal marks Rainbreaker Ke
 **10. Where Two Divers Died** (Rainbreaker Keep, the Brethren's keep on Skeith Isle; Wreck of the Resolute Crest, a
 Septim man-of-war sunk in deep water off the isle). Two of the island's divers have died trying to reach the
 *Resolute Crest*'s Akaviri tribute chest. One-Eye wants it for the war. In the keep's hall Ixil-Ma, a Seafalls
-diver, says he knows a way into the hull by the stern ports, away from the marines on the main deck, and will sell
+diver, says he knows a way into the hull by the stern ports, away from the dreugh on the main deck, and will sell
 it for 300 gold. The player pays him and he tells the way; or the player keeps the gold and goes in by the main
 deck. Hasha-Jeen gives the player two scrolls of Swift Swim and one of Waterbreathing for the long dive from the
 keep's jetty. Air has stayed inside the hull (the design has a four-decked man-of-war upright on the sea floor; the
 stern ports are a second added door into the same interior). By the main deck,
-six drowned marines (bare skeletons with cutlasses, under our name) and their captain stand between the player and the chest. By
-the stern ports, only the captain does. The player fights them with blade and shield or shoots them down the length
+dreugh hunt over the ranks of the marines' empty armour between the player and the chest. By the stern ports the player meets only the largest, which has the captain's cabin. The player fights them with blade and shield or shoots them down the length
 of the gun deck. The chest holds 600 gold in Akaviri coin and an Akaviri blade, *the Resolute* (Skyrim's Blades
 sword under our name), enchanted with frost. *Leads on:* Hasha-Jeen sends the coin to One-Eye and gives the player
 the blade. He says Rajeel-Kosh and he cannot agree about the *Brindle Gull*, and one of them must have her strongbox
@@ -374,8 +373,7 @@ the *Brindle Gull* was his, and her strongbox of Skeith coin is owed to him. Has
 her and the strongbox is a prize. The water is shallow, but weed crowds the hull. The deckhouse hatch is barred with
 a timber from outside (the design has a small clinker sloop broken over a rock, with the deckhouse slid onto the
 stern half; the bar is a locked door with no key, which opens from the hatch's own side). The player lifts the bar
-and goes in. Inside, the drowned crew and their captain (bare skeletons with cutlasses, under our name) fight. The player fights
-them in the deckhouse. The strongbox key is on the drowned captain. The player now knows, and Rajeel-Kosh does not, that
+and goes in. Both captains' divers are already moored over her and fighting each other for the strongbox, and they attack anyone else who dives. The player fights them or waits until they are at each other's throats. Inside, the key to the strongbox is among the bones of the sloop's captain. The player now knows, and Rajeel-Kosh does not, that
 the crew were shut in before she sank, and only the Brethren knew where she lay. The journal says so. The player then
 chooses whom to give the strongbox to, at Marque Landing or at Hollow Tide Camp, back on the isle by the boat from
 Arorha:
@@ -499,8 +497,8 @@ stay as they were. Every Company player and trader in the province is gone, so t
 | Ysan | the buyer on the jetty | 8. Moon Sugar to Ysan | The player hands over the cargo. | the marker on the jetty |
 | Marque Landing | the *Black Kestrel* at anchor off the north shore, with a small boat at her stern, eight privateers and Dravos in his cabin with the chest (Murkwood's ship interior, Black Marsh & Valenwood) | 9. Revenge on the Black Kestrel | The player boards her and takes the purse. | the ship's name on her door; the marker on the cabin door |
 | Rainbreaker Keep | Ixil-Ma in the hall | 10. Where Two Divers Died | The player buys the way or goes without it. | Hasha-Jeen tells them; the marker on the hall |
-| Wreck of the Resolute Crest | a hull with air inside, a hull door by the main deck and a second door by the stern ports, six drowned marines, their captain and the Akaviri chest (the added interior, with a stern-port door that we add) | 10. Where Two Divers Died | The player takes the chest by either door. | the game names the wreck and the chest; the marker on the wreck |
-| Wreck of the Brindle Gull | the barred deckhouse hatch, the drowned crew and captain inside, the strongbox, its key on the captain | 11. Whose Prize Is the Brindle Gull? | The player raises the strongbox and chooses whom it goes to. | the marker on the wreck; the strongbox is a named thing |
+| Wreck of the Resolute Crest | a hull with air inside, a hull door by the main deck and a second door by the stern ports, dreugh over the marines' empty armour, the largest of them in the captain's cabin, and the Akaviri chest (the added interior, with a stern-port door that we add) | 10. Where Two Divers Died | The player takes the chest by either door. | the game names the wreck and the chest; the marker on the wreck |
+| Wreck of the Brindle Gull | the barred deckhouse hatch, the divers of two crews over her, the strongbox, its key among the captain's bones | 11. Whose Prize Is the Brindle Gull? | The player raises the strongbox and chooses whom it goes to. | the marker on the wreck; the strongbox is a named thing |
 | Wrackmoth | the outlaws in the yard, the captain in the gatehouse, the flooded gate and the Legion forge (the forge a named addition) | 12. Wrackmoth | The player takes the fort for the bay crew. | the marker on the fort; the forge is in sight |
 | Old Goldseam | the Company's miners and five sellswords, the overseer and his chest in the hut at the shaft head, and the flooded lower shafts (the added shed and the flooded shaft interior) | 13. Stealing from Old Goldseam | The player takes the Company's gold. | the marker on the mine |
 | Gideon | a large hall on Blackwood Way named the Topal Bay Company House, with a strong room (one of the source city's larger halls, a door named for the Company) | 14. The Taking of Gideon | The player kills Opilia at her strong room. | its door shows the name; the marker on the house |

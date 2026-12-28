@@ -1,5 +1,5 @@
 {
- "pending": "The towns, the cities and the main quest places are described here as they are proposed on the review page of issue 166. Their own pages in the Atlas still show them as they stand, until you have approved each one.",
+ "pending": "",
  "about": "The architectural identity of every people of Black Marsh: one table, the only one. A place takes its builder's row first, its region's row second and its own site and history last. Issue 166. Once he has approved it, the culture and region rows of building_styles.jsonl are read from here and deleted there. pending is shown at the head of the page while proposals wait.",
  "how_to_use": [
   "Find who built the place. That gives the material and the shape.",
@@ -472,7 +472,7 @@
    "shape": "High and thin above the water, round and heavy under it.",
    "types": {
     "Village": "one found or caught thing turned into houses: eel skins, treetop boats, a sea-drake trap",
-    "City": "Blackrose: the quarried heart of a fox-folk city",
+    "City": "Blackrose: timber quarters on tall stilts, running out over the lake from a walled island of older stone domes",
     "Holy place": "a drowned Hist",
     "Below ground": "rooms of the older towns, entered through the floor"
    },
@@ -554,7 +554,7 @@
    "built_of": "White Ayleid paving under the water, Company brick at the waterline, timber above.",
    "shape": "Three towns one over another, each in its own material.",
    "types": {
-    "City": "Archon: a drowned white square with a brick arcade round it and stilt houses on the roof",
+    "City": "Archon: a brick arcade round a harbour, with a second row of arches under water and stilt houses on the roof",
     "Holy place": "water stairs, and a small Hist inside the land gate",
     "Below ground": "Company vaults, and the sealed Shadowscale school"
    },
@@ -569,7 +569,7 @@
      "the Barsaebics founded Archon; its children play their games under water; the East Empire Company traded there"
     ]
    ],
-   "ours": "The drowned square.",
+   "ours": "The doors under the quay.",
    "comment": "Not in the comment's table. Written for our game.",
    "places": [
     "archon"
@@ -668,7 +668,7 @@
    "types": {
     "Farm": "a Dunmer farm run by Argonians: a netch yard, a causeway",
     "Village": "one large thing from before: a temple wall, a dead silt strider",
-    "City": "Stormhold: a white Ayleid tower with a waterfall inside it",
+    "City": "Stormhold: a hill split by a waterfall, with Dunmer halls on the shelves, mud houses at the foot and white Ayleid arches behind the fall",
     "Below ground": "crystal tunnels, Ayleid halls, a buried pyramid"
    },
    "colour_and_light": "Dark stone, pale mud, white water.",
@@ -684,7 +684,7 @@
      "a mix of Dunmer ornate stone and Argonian mud huts, over Silyanorn, which was built round a waterfall"
     ]
    ],
-   "ours": "The size of the Ayleid tower.",
+   "ours": "The bridges at three heights.",
    "comment": "Not in the comment's table. Written for our game.",
    "places": [
     "stormhold",
@@ -962,7 +962,7 @@
    "shape": "Low humps outside. Inside, dens and runs, each to its own plan.",
    "types": {
     "Den": "one hump with a warren under it",
-    "City": "Blackrose: round stone rooms packed like eggs, most of them quarried away for the Rose"
+    "City": "Blackrose: round stone domes, the oldest of them now under the lake"
    },
    "colour_and_light": "Leaf brown, orange cloth, mould light.",
    "forms": [
@@ -975,7 +975,7 @@
      "nomadic and tribal; they founded Lilmoth and Blackrose, and once hid with their kits from elven invaders"
     ]
    ],
-   "ours": "The stone rooms of Blackrose.",
+   "ours": "The stone domes of Blackrose.",
    "comment": "Not in the comment's table. Written for our game.",
    "places": [
     "lilmothiit-ruin-23-m103",
@@ -1557,7 +1557,7 @@
    "id": "pit",
    "name": "Down a pit or a sinkhole",
    "minor": 7,
-   "major": "Blackrose",
+   "major": "none",
    "note": null
   },
   {

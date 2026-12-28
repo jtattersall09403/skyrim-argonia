@@ -127,7 +127,7 @@ truth:
   - npc.mn17.rearguard-1
   where: Teku-Sul Spire
   what: She came by night in a boat of her own and dived with four of the Unbound. No Hist grows under the sea, so no dreamer
-    saw them. The four cleared the east halls of anything that still walked there and stayed on watch. She expects the order
+    saw them. The four killed the dreugh in the east halls and stayed on watch. She expects the order
     to send fighters after her, so the four have been told to stop whoever comes down. She has no stones, and she is waiting
     before the gate for someone who has.
 - id: t4
@@ -463,50 +463,50 @@ placements:
     from: 0
     to: 90
     at: marker.mn13.ghost
-- ref: npc.mn.teku-attendant-1
+- ref: npc.mn.teku-dreugh-1
   kind: person
-  name: Drowned Attendant
+  name: Land Dreugh
   level: 18
   hostile: true
   base:
     kind: template_person
-    id: 02041A:ArgoniaNewWorld.esm
-    about: a Xanmeer skeleton with its own arms (ecology.md, The walking dead)
+    id: 020AF4:ArgoniaNewWorld.esm
+    about: a land dreugh of the dreugh bundle, the orange one, which walks on dry floors
   anchor:
     place: sunken-ruin-23-m112
     room: Teku-Sul East Halls
     rule: navmesh
-    need: walking the near end of the East Halls
+    need: at the near end of the East Halls
   enabled: true
-- ref: npc.mn.teku-attendant-2
+- ref: npc.mn.teku-dreugh-2
   kind: person
-  name: Drowned Attendant
+  name: Land Dreugh
   level: 18
   hostile: true
   base:
     kind: template_person
-    id: 020CC7:ArgoniaNewWorld.esm
-    about: a Xanmeer skeleton with its own arms (ecology.md, The walking dead)
+    id: 020AF4:ArgoniaNewWorld.esm
+    about: a land dreugh of the dreugh bundle, the orange one, which walks on dry floors
   anchor:
     place: sunken-ruin-23-m112
     room: Teku-Sul East Halls
     rule: navmesh
-    need: walking the middle of the East Halls
+    need: in the middle of the East Halls
   enabled: true
-- ref: npc.mn.teku-attendant-3
+- ref: npc.mn.teku-dreugh-3
   kind: person
-  name: Drowned Attendant
+  name: Land Dreugh
   level: 22
   hostile: true
   base:
     kind: template_person
-    id: 020428:ArgoniaNewWorld.esm
-    about: a Xanmeer skeleton with its own arms (ecology.md, The walking dead)
+    id: 020AFB:ArgoniaNewWorld.esm
+    about: a land dreugh of the dreugh bundle, the red one, which walks on dry floors
   anchor:
     place: sunken-ruin-23-m112
     room: Teku-Sul East Halls
     rule: navmesh
-    need: standing by the far door of the East Halls, with a wall or a row of pillars that a quiet player can stay behind
+    need: by the far door of the East Halls, with a wall or a row of pillars that a quiet player can stay behind
   enabled: true
 - ref: npc.mn.cuts-the-old-knot
   kind: person
@@ -1001,9 +1001,9 @@ stages:
   place: sunken-ruin-23-m112
   onEnter:
   - disableRef: npc.mn.priest-ghost
-  - disableRef: npc.mn.teku-attendant-1
-  - disableRef: npc.mn.teku-attendant-2
-  - disableRef: npc.mn.teku-attendant-3
+  - disableRef: npc.mn.teku-dreugh-1
+  - disableRef: npc.mn.teku-dreugh-2
+  - disableRef: npc.mn.teku-dreugh-3
   - enableRef: npc.mn.cuts-the-old-knot
   - enableRef: thing.mn17.rearguard-packs
   - enableRef: npc.mn17.rearguard-1

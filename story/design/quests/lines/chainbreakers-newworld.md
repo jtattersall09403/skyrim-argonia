@@ -365,12 +365,9 @@ dark when a signal fire burns. At Ysan, a landing where the quarrymen turn away 
 safe house's keeper, Oleeta, tells the player the signal. Bala Karag lies 314 m over the water from Thorn (seven black towers joined by arches go out from the rock, and the signal brazier is added at the far end of the causeway). In the towers the four runaways have hidden in the upper halls among the Velothi dead
 (the halls are tall narrow houses for the dead inside the towers, each tower with its own stair and joined to the next by an arch). The catchers came first and camp at the causeway's fire. There is no talking to them here. They are hostile
 from the start. The player fights them on the causeway, shoots them from the rocks above it, or slips past their fire
-and into the ruin. Inside, the ghosts and skeletons of the upper halls (Skyrim's ghosts and skeletons, as the record
-gives) stand between the player and the runaways. The journal says "find the runaways in the upper halls". The player
-fights the dead or slips past them, finds the runaways and lights the brazier. The runaways fade and are gone by
+and into the ruin. Inside, the hackwings that nest in the upper halls (the record's) are between the player and the runaways. The journal says "find the runaways in the upper halls". The player fights the hackwings or slips past them, finds the runaways and lights the brazier. The runaways fade and are gone by
 sea. One of them, Tsleeksa, will not leave her Hist and goes home to Guxal. *Skills:* One-Handed, Two-Handed, Archery,
-Block, Sneak. *Reward:* 250 gold, and the lowest hall's chest if the player goes down for it. Its key is on the ghost
-of the last lord (the record's boss and boss chest; House Cardruhn's 5 robs the same hall). *Leads on:* the keeper at
+Block, Sneak. *Reward:* 250 gold, and the lowest hall's chest if the player goes down for it. Its key lies in the largest hackwing's nest (the record's boss and boss chest; House Cardruhn's 5 robs the same hall). *Leads on:* the keeper at
 Ysan sends word that a runaway who reached the Aroxhu spear-watch has seen the great roll. Mere-Halu marks Redclay
 Watch: the boat from Thorn to Seafalls, then 652 m by road.
 
@@ -578,7 +575,7 @@ player chooses, the journal says what each gives and costs.
   quest's opening barge at Ashgate Landing, moored and still.
 - **Gear:** Black Marsh & Valenwood's Argonian leathers, Sign of Cipactli's heavy Argonian armour, Skyrim's elven
   bow and Animated Armoury's halberd, claws and quarterstaves, each under our name ([reward-gear](../reward-gear.md)).
-- **Creatures:** Skyrim's giant mudcrab, slaughterfish, ghosts and skeletons; Black Marsh & Valenwood's crocodiles
+- **Creatures:** Skyrim's giant mudcrab and slaughterfish, and the hackwings of our ecology; Black Marsh & Valenwood's crocodiles
   and giant forest spiders; Curse of Cipactli's giant serpents and Naga.
 
 ### What each quest needs of its places

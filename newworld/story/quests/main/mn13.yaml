@@ -17,7 +17,7 @@ anchorPlaces:
 - helstrom
 - lilmoth
 premise: The marked tower is Teku-Sul Spire, says the steward of Bell Station. The player goes down the divers' rope into
-  the drowned tower, gets past the dead who still serve its priests, and finds the Kings' Gate with three empty sockets and
+  the drowned tower, gets past the dreugh in its halls, and finds the Kings' Gate with three empty sockets and
   the ghost of a priest in front of it. He tells what the three seal-stones are and where each one lies, and Never-Writes-Twice
   sends the player after all three.
 costTier: L
@@ -58,7 +58,7 @@ foundation: 'Built from the main plot (main-plot.md §5 quest 13). The quest sta
   player''s own errand to Fort Chalkmoth (MN12); either may come first. The steward of Bell Station tells which tower it is
   and sells potions of waterbreathing; if she is dead her head diver tells it, and the station''s own dive chart tells it
   to a player who has killed them both. The way down is the place''s own: the hole in the rock under the great bell, the weighted
-  rope to the ledge, and the spires below it. The dead in the east halls are Xanmeer skeletons (ecology.md, The walking dead).
+  rope to the ledge, and the spires below it. The creatures in the east halls are land dreugh, which hunt on dry floors as well.
   The ghost speaks first; his answer to the player''s question moves the quest. He is a ghost as Skyrim''s are, whom no blow can hurt, so he needs no who-must-live row. The report gives the third rank, the armour and three hundred gold, marks the
   four places and starts MN14, MN15 and MN16 together. Who the quest cannot go on without: Never-Writes-Twice. The order''s
   people sleep free in every Archwarden fort from the second rank (MN12), so the third gives the armour and the gold and no
@@ -80,14 +80,11 @@ actionPlan:
   reason: 'the long dive needs waterbreathing: the steward gives a necklace and sells potions, an alchemist may brew one,
     and a spell, the Hist''s blessing at Lilmoth or an Argonian body serve too'
 - skill: Two-Handed
-  use: fight-undead
-  reason: the drowned priests' attendants in the east halls (One-Handed, Archery and Destruction alike)
+  use: fight
+  reason: the dreugh in the east halls (One-Handed, Archery and Destruction alike)
 - skill: Sneak
   use: pass-unseen
-  reason: the attendants walk the east halls; a quiet player passes them
-- skill: Restoration
-  use: turn-undead
-  reason: the attendants are undead
+  reason: dreugh hunt in the east halls; a quiet player passes them
 truth:
 - id: t1
   when: the fall of the last of the old kings
@@ -160,11 +157,11 @@ facts:
 - id: fact.mn13.orders
   claim: Never-Writes-Twice's orders are to take all three stones before the Unbound do and to bring them to her.
   from: t4
-- id: fact.mn13.attendants
-  claim: The dead who served the tower's priests still walk its east halls and attack whoever they see.
+- id: fact.mn13.dreugh
+  claim: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   from: t3
 - id: fact.mn13.kyrenos
-  claim: The knights' music is still played at Kyrenos, a ruined Kothringi music-hall west of Kharaxos.
+  claim: The knights' music is still remembered at Kyrenos, a ruined Kothringi music-hall west of Kharaxos.
   from: t2
 cast:
 - id: npc.mn.meer-tasi
@@ -183,7 +180,7 @@ cast:
   knowledge:
     fact.mn13.teku-sul: knows
     fact.mn13.dive: knows
-    fact.mn13.attendants: knows
+    fact.mn13.dreugh: knows
   name: Meer-Tasi
 - id: npc.mn.bell-diver
   persona:
@@ -201,7 +198,7 @@ cast:
   knowledge:
     fact.mn13.teku-sul: knows
     fact.mn13.dive: knows
-    fact.mn13.attendants: knows
+    fact.mn13.dreugh: knows
   name: Sees-Below
 - id: npc.mn.priest-ghost
   persona:
@@ -255,7 +252,7 @@ things:
 
     TEKU-SUL. South-west of the ledge, on the Lilmoth side. The one with its top broken off. Cross the black trench high up,
     because of the dreugh, and go on past the wreck with the crane. The way in is beside the fallen top. Dry halls inside,
-    on the east. The dead in there do not lie still. Great gate at the bottom that will not open. Upper floors cleared, nothing
+    on the east. Dreugh have got into those as well. Great gate at the bottom that will not open. Upper floors cleared, nothing
     left worth a dive.
 
 
@@ -354,50 +351,50 @@ placements:
   base:
     kind: existing_base
     id: the door from the East Halls into the gallery of the gate, bound by its reference once Teku-Sul Spire is drafted
-- ref: npc.mn.teku-attendant-1
+- ref: npc.mn.teku-dreugh-1
   kind: person
-  name: Drowned Attendant
+  name: Land Dreugh
   level: 18
   hostile: true
   base:
     kind: template_person
-    id: 02041A:ArgoniaNewWorld.esm
-    about: a Xanmeer skeleton with its own arms (ecology.md, The walking dead)
+    id: 020AF4:ArgoniaNewWorld.esm
+    about: a land dreugh of the dreugh bundle, the orange one, which walks on dry floors
   anchor:
     place: sunken-ruin-23-m112
     room: Teku-Sul East Halls
     rule: navmesh
-    need: walking the near end of the East Halls
+    need: at the near end of the East Halls
   enabled: true
-- ref: npc.mn.teku-attendant-2
+- ref: npc.mn.teku-dreugh-2
   kind: person
-  name: Drowned Attendant
+  name: Land Dreugh
   level: 18
   hostile: true
   base:
     kind: template_person
-    id: 020CC7:ArgoniaNewWorld.esm
-    about: a Xanmeer skeleton with its own arms (ecology.md, The walking dead)
+    id: 020AF4:ArgoniaNewWorld.esm
+    about: a land dreugh of the dreugh bundle, the orange one, which walks on dry floors
   anchor:
     place: sunken-ruin-23-m112
     room: Teku-Sul East Halls
     rule: navmesh
-    need: walking the middle of the East Halls
+    need: in the middle of the East Halls
   enabled: true
-- ref: npc.mn.teku-attendant-3
+- ref: npc.mn.teku-dreugh-3
   kind: person
-  name: Drowned Attendant
+  name: Land Dreugh
   level: 22
   hostile: true
   base:
     kind: template_person
-    id: 020428:ArgoniaNewWorld.esm
-    about: a Xanmeer skeleton with its own arms (ecology.md, The walking dead)
+    id: 020AFB:ArgoniaNewWorld.esm
+    about: a land dreugh of the dreugh bundle, the red one, which walks on dry floors
   anchor:
     place: sunken-ruin-23-m112
     room: Teku-Sul East Halls
     rule: navmesh
-    need: standing by the far door of the East Halls, with a wall or a row of pillars that a quiet player can stay behind
+    need: by the far door of the East Halls, with a wall or a row of pillars that a quiet player can stay behind
   enabled: true
 - ref: npc.mn.priest-ghost
   kind: person
@@ -638,15 +635,14 @@ shapeData:
   rumour: the marker stone, and Never-Writes-Twice, who knows whom to ask
   route: the rootworm, the raft and boats by Archon and Lilmoth to Bell Station, then down the divers' rope to the ledge and
     across to the tower
-  gate: the swim, then the dead in the east halls
+  gate: the swim, then the dreugh in the east halls
   prize: 'what the ghost before the Kings'' Gate knows: three stones and where they are'
   prepHints:
   - Meer-Tasi, on the dive and what is in the halls
-  - Sees-Below, on how the dead move
+  - Sees-Below, on how the dreugh hunt
   - the dive chart on the counter
   pointOfNoReturn: none; the east halls lead out the way the player came in
-  nonLethalFailure: a player who runs short of breath can turn back to the ledge; one who is seen has the dead to fight or
-    to run from
+  nonLethalFailure: a player who runs short of breath can turn back to the ledge; one who is seen has the dreugh to fight or to run from
   return: up the rope to the bell and home by the boats
 stages:
 - id: 0
@@ -876,7 +872,7 @@ stages:
     Station. The way there is down through the hole in the rock under the bell and along the weighted rope to a ledge, then
     south-west. I should stay high over a long black trench, because of the dreugh along its edge, and go on past a wreck
     with a crane. The way in is beside the fallen top. If I can't breathe water, I can wear the necklace from the steward's
-    counter. The dead in the east halls don't lie still. I have to find the great gate at the bottom, which the divers have
+    counter. There are dreugh in the east halls, where the floors are dry. I have to find the great gate at the bottom, which the divers have
     never been able to open.
   onEnter:
   - grantMapMarker: marker.mn13.teku-sul
@@ -917,31 +913,26 @@ stages:
   learns:
   - fact.mn13.teku-sul
   - fact.mn13.dive
-  - fact.mn13.attendants
+  - fact.mn13.dreugh
   approaches:
   - id: fight
     actions:
     - skill: One-Handed
       use: fight
-      target: npc.mn.teku-attendant-1
+      target: npc.mn.teku-dreugh-1
       note: Two-Handed, Archery and Destruction alike
   - id: sneak
     actions:
     - skill: Sneak
       use: sneak-past
-      target: npc.mn.teku-attendant-1
+      target: npc.mn.teku-dreugh-1
       note: If they see the player they attack, and it becomes the fight. Neither door is locked.
-  - id: turn
-    actions:
-    - skill: Restoration
-      use: turn-the-dead
-      target: npc.mn.teku-attendant-1
   information:
     going: 'The marked tower is Teku-Sul Spire, and a gate at the bottom of it has never been opened. The hunt''s aim: find
       the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under
       the sea, before the Unbound do.'
     next: Dive to Teku-Sul and find the gate, beyond the east halls.
-    ways: 'Fight the dead in the east halls, turn them, or go past unseen. The dive needs waterbreathing for anyone but an
+    ways: 'Fight the dreugh in the east halls, or go past them unseen. The dive needs waterbreathing for anyone but an
       Argonian: a potion, a spell or an enchantment.'
     carriers:
     - know: which tower
@@ -959,11 +950,11 @@ stages:
       by:
       - journal
       - line:topic.mn13-which-tower
-    - know: the dead
+    - know: the dreugh
       by:
       - journal
       - line:topic.mn13-which-tower
-      - name:npc.mn.teku-attendant-1
+      - name:npc.mn.teku-dreugh-1
     - know: find the gate
       by:
       - journal
@@ -1076,7 +1067,7 @@ stages:
   journalText: Never-Writes-Twice made me a Reel-Ka, a Warrior, which is the third rank of the Toh-Reel-Ka. She gave me 300
     gold and the armour that goes with it. She wants all three seal-stones, in any order, before the Unbound have them. She
     told me to stay away from the gate until all three are in her hands. The door in Orestheia opens to the knights' music.
-    That music is still played in the crypt under the stage of Kyrenos, a ruined music-hall. Blackrose Prison is just east
+    That music is still known in the crypt under the stage of Kyrenos, a ruined music-hall. Blackrose Prison is just east
     of Blackrose, over the marsh from the quay. Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia
     is in the deep marsh south-east of Helstrom, past Ixu-Maan and Thtithil-Gah, and Kyrenos is west of Kharaxos.
   onEnter:
@@ -1256,13 +1247,12 @@ topics:
     of the seven, with its broken top lying beside it, and the way in is next to that. Her divers have cleared the upper floors.
     At the bottom is a great gate that they have never got open. There is air in the halls, but it is the longest dive they
     have. Anyone who can''t breathe water can take the necklace that is lying beside the chart on her counter. It belonged
-    to a diver who went down without it. The dead who served the priests walk the east halls, and they attack whoever they
-    see. She won''t send a diver down with the player. Does: gives the player the Diver''s Necklace on the counter as their
+    to a diver who went down without it. Dreugh have come up into the east halls, and they walk on a dry floor as well as they swim. She won''t send a diver down with the player. Does: gives the player the Diver''s Necklace on the counter as their
     own, sets stage 20.'
   uses:
   - fact.mn13.teku-sul
   - fact.mn13.dive
-  - fact.mn13.attendants
+  - fact.mn13.dreugh
   new: true
   grants:
   - giveOwnership: thing.mn13.divers-necklace
@@ -1360,13 +1350,12 @@ topics:
     dreugh along its edge, so stay high above it. Past it is a wreck with a crane. Teku-Sul is the next thing standing, the
     farthest spire of the seven, with its broken top lying beside it, and the way in is next to that. He has had his hand
     on the gate at the bottom, and it was warm. There is air inside. For the swim, anyone who can''t breathe water can take
-    the steward''s necklace from her counter, where it lies beside the chart. The dead who served the priests walk the east
-    halls and attack whoever they see. Does: gives the player the Diver''s Necklace on the counter as their own, sets stage
+    the steward''s necklace from her counter, where it lies beside the chart. Dreugh have come up into the east halls, and they walk on a dry floor as well as they swim. Does: gives the player the Diver''s Necklace on the counter as their own, sets stage
     20.'
   uses:
   - fact.mn13.teku-sul
   - fact.mn13.dive
-  - fact.mn13.attendants
+  - fact.mn13.dreugh
   new: true
   when:
     not:
@@ -1385,18 +1374,16 @@ topics:
     off the rope. Does: nothing.'
   new: true
 - id: topic.mn13-diver-dead
-  label: What are the dead in the east halls like?
+  label: What are the dreugh in the east halls like?
   person: npc.mn.bell-diver
   stages:
   - 20
   - 30
   essential: false
-  intent: 'Sees-Below, asked about the dead in the tower. Tells: they are bones, with the priests'' bronze still on them.
-    Two of them walk the same way up and down, and he waits until they have gone by. The third never leaves the far door.
-    He goes round behind the pillars there. A priest who could turn the dead once cleared the hall for him, for a while. Does:
+  intent: 'Sees-Below, asked about the dreugh in the tower. Tells: there are three, and on land they are slower than a person who runs. Two hunt up and down the halls, and he waits until they have gone by. The third is the biggest and never leaves the far door. He goes round behind the pillars there. A dead fish thrown to the far end of the hall once got him past all three. Does:
     nothing.'
   uses:
-  - fact.mn13.attendants
+  - fact.mn13.dreugh
   new: true
 - id: topic.mn13-diver-end
   label: (greeting)
@@ -1569,8 +1556,7 @@ topics:
     the Unbound have so much as one. Blackrose Prison is just east of Blackrose, over the marsh from the quay. The people
     who live in it attack strangers, but their gate-captain stands outside, on the way from Blackrose, and may be open to
     a deal. Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia is south-east of Helstrom, in deep
-    marsh, past Ixu-Maan and Thtithil-Gah; it is the worst of the three. Its door opens to the knights'' music, and the one place
-    where the dead still play that is Kyrenos, a ruined music-hall west of Kharaxos, in the crypt under its stage, so go there
+    marsh, past Ixu-Maan and Thtithil-Gah; it is the worst of the three. Its door opens to the knights'' music, and the one place where anybody still knows that is Kyrenos, a ruined music-hall west of Kharaxos, in the crypt under its stage, so go there
     first. The stones come to her. No one goes near the gate until she has all three in her hands. Does: sets stage 90.'
   uses:
   - fact.mn13.orders
@@ -1751,5 +1737,5 @@ review:
     severity: low
     ids: []
     finding: Ten low findings.
-    answer: 'All taken: the action row, the sneak note, the third attendant, one gate id, the owed side quest, who-are-you
+    answer: 'All taken: the action row, the sneak note, the third dreugh, one gate id, the owed side quest, who-are-you
       rows, two conclusions, the fare back, MN11''s greeting gate and four terms.'

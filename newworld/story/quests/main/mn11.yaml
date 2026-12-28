@@ -58,7 +58,7 @@ start: 0
 recordStatus: reviewed
 foundation: 'Built from the main plot (main-plot.md §5 quest 11). The quest starts on MN10''s completed ending: Never-Writes-Twice
   has read the parchment map and tells the way to the Grey Tooth. It uses the crag''s small cave on the north face and the
-  Stormwidow''s sand-filled hold only; the cairn, its cache and the stern''s strongbox belong to Bramman''s Brethren and are
+  Stormwidow''s sand-filled hold only; the cairn, its cache and the captain''s strongbox in the forward cabin belong to Bramman''s Brethren and are
   never named as targets. The Collector''s three hired men and the Unbound at the wreck are switched on by stage 10''s start
   (the player is in Helstrom), so a player of the Brethren''s line who comes first meets neither. Reading the Collector''s
   rubbing moves the player on to the wreck; taking the marker stone moves them to the wounded scout; his words, or his death,
@@ -69,7 +69,7 @@ foundation: 'Built from the main plot (main-plot.md §5 quest 11). The quest sta
 recordSources:
   places:
   - newworld place_card peak-39-m79 --mined (Mount Moesring; the cave added from Skyrim's cave pieces)
-  - newworld place_card shipwreck-36-m82 --mined (Icerunner's two interiors as the hold and the stern cabin)
+  - newworld place_card shipwreck-36-m82 --mined (Icerunner's two interiors as the hold and the forward cabin)
   - newworld place_card arorha --mined
   plot: story/design/quests/lines/main-plot.md §3, §4, §5 quests 10 to 13, §9 (travel, what each quest needs)
   lore:
@@ -101,7 +101,7 @@ truth:
   - the Stormwidow's captain
   where: the small cave on the Grey Tooth's north face
   what: The captain of the Stormwidow, a ship of Bramman's Brethren, found a carved stone of the old kings in a niche of the
-    cave and had it carried aboard. His men scratched on the niche's lintel in Cyrodilic that the stone went to the Stormwidow
+    cave and had it carried aboard. His men scratched on the rock above the niche in Cyrodilic that the stone went to the Stormwidow
     by her captain's order. Weeks later the Archwardens' privateers ran the ship onto Skeith Isle's south-west beach and killed
     her crew (the wreck's place history).
 - id: t2
@@ -113,7 +113,7 @@ truth:
   - npc.mn.vanin-hireling-3
   where: the Grey Tooth
   what: The Collector, who hunts the Eye, sent hired men to dig the cave. They found the empty niche. Vanin took a rubbing
-    of the lintel's scratch, wrote his own lines under it and left it in the cave for his men, then sold the wreck's name
+    of the scratched words, wrote his own lines under it and left it in the cave for his men, then sold the wreck's name
     to the Unbound for gold (plot §4, the Collector tells what he learns to whoever pays). His men still dig in case the stone
     came back.
 - id: t3
@@ -248,7 +248,7 @@ things:
   where: on a crate beside the empty niche in the Grey Tooth Cave
   states:
     all: in the cave until taken; reading it moves the quest
-  text: 'Rubbing taken from the lintel over the niche. Grey Tooth, north face. The letters are Cyrodilic, scratched by a sailor.
+  text: 'Rubbing taken from the rock above the niche. Grey Tooth, north face. The letters are Cyrodilic, scratched by a sailor.
 
 
     STONE TO THE STORMWIDOW BY HER CAPTAIN''S ORDER. 181.
@@ -445,7 +445,7 @@ placements:
   anchor:
     place: shipwreck-36-m82
     rule: surface
-    need: the door in the side of the hull into the sand-filled hold, named "Stormwidow's Hold", never the stern cabin's door
+    need: the door in the side of the hull into the sand-filled hold, named "Stormwidow's Hold", never the forward cabin's door
   enabled: true
   base:
     kind: existing_base
