@@ -422,7 +422,7 @@ The Salt Heron is two rows of thick ribs standing twice as high as a man out of 
 
 Built custom from the kit Wreck timber with its whole ships. <!-- place_design:shipwreck-0-m111 -->
 
-It promises the player: Dangerous wildlife: slaughterfish and a sea-drake over the wreck (x4); Boss fight: a sea-drake that dens in the cave behind the hull; Boss chest: the captain's locked chest of Khajiit jewellery in the dry back of the drake's cave; Common harvestables: brass and salt from the casks in the forward hold. <!-- place_give:shipwreck-0-m111/0; place_give:shipwreck-0-m111/1; place_give:shipwreck-0-m111/2; place_give:shipwreck-0-m111/3 -->
+It promises the player: Dangerous wildlife: slaughterfish and a sea-drake over the wreck (x4); Boss fight: a sea-drake that dens in the cave behind the hull; Boss chest: the captain's locked chest of Khajiit jewellery in the captain's cabin; Common harvestables: brass and salt from the casks in the forward hold. <!-- place_give:shipwreck-0-m111/0; place_give:shipwreck-0-m111/1; place_give:shipwreck-0-m111/2; place_give:shipwreck-0-m111/3 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Sea-drakes hunt the shallows over the wreck, a visitor who cannot breathe water can drown in the hull, and broken timbers are sharp. <!-- place_note:shipwreck-0-m111/dangers --> <!-- place_law:shipwreck-0-m111; place_danger:shipwreck-0-m111 -->
 

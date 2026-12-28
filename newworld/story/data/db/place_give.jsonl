@@ -55,6 +55,7 @@
 {"place_id":"aphon-belvedere","seq":3,"give_kind_id":"combat-foes","detail":"pirate crews on the landing and the tower, who attack strangers","count":8,"reward_kind_id":"boss-chest"}
 {"place_id":"aphon-belvedere","seq":4,"give_kind_id":"combat-boss","detail":"One-Eye, the captain, in the view-house","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"aphon-belvedere","seq":5,"give_kind_id":"boss-chest","detail":"the captain's sea chest in the view-house, with prize weapons from the Company's ships","count":1}
+{"place_id":"aphon-belvedere","seq":6,"give_kind_id":"trader-blacksmith","detail":"the Brethren's quartermaster, who sells prize weapons from the Company's ships to guests on the terrace","count":1}
 {"place_id":"archon","seq":0,"give_kind_id":"boat-stop","detail":"harbour boatmen at the wharves","count":1}
 {"place_id":"archon","seq":1,"give_kind_id":"trader-general","detail":"the prize-seller on the quay: foreign weapons and armour from captured ships, usually one of each, with new pieces whenever a crew comes in, besides lockpicks, torches and rope; 750 gold","count":1}
 {"place_id":"archon","seq":2,"give_kind_id":"trader-blacksmith","detail":"Wharf smith in the old Company yard: iron and steel arms and armour, foreign weapons and armour taken at sea, hooks, ingots, ore and hides","count":1}
@@ -354,7 +355,7 @@
 {"place_id":"fort-shellmoth","seq":0,"give_kind_id":"trader-blacksmith","detail":"the garrison quartermaster: heavy steel armour, steel weapons and arrows","count":1}
 {"place_id":"fort-shellmoth","seq":1,"give_kind_id":"forge","detail":"the fort's forge and anvil","count":1}
 {"place_id":"fort-shellmoth","seq":2,"give_kind_id":"free-bed","detail":"a barracks bunk","count":1}
-{"place_id":"fort-shellmoth","seq":3,"give_kind_id":"trainer","detail":"Journeyman Heavy Armor trainer, the fort sergeant","count":1}
+{"place_id":"fort-shellmoth","seq":3,"give_kind_id":"trainer","detail":"Journeyman Heavy Armor trainer, the garrison quartermaster","count":1}
 {"place_id":"fort-silvermoth","seq":0,"give_kind_id":"unique-item","detail":"the Tribune's Sword, a silver blade that wounds the walking dead more deeply, on the last rack of the armoury","count":1}
 {"place_id":"fort-silvermoth","seq":1,"give_kind_id":"combat-creature","detail":"death hoppers in the flooded armoury","count":4,"reward_kind_id":"unique-item","setting":"interior"}
 {"place_id":"fort-silvermoth","seq":2,"give_kind_id":"trainer","detail":"Journeyman Block, taught in the yard by the captain","count":1}
@@ -675,6 +676,7 @@
 {"place_id":"kaochalit","seq":3,"give_kind_id":"combat-boss","detail":"a Velothi priestess of Mephala, risen in the hall under the well","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"kaochalit","seq":4,"give_kind_id":"boss-chest","detail":"the house's chest in the hall under the well","count":1}
 {"place_id":"kaochalit","seq":5,"give_kind_id":"harvest-rare","detail":"glowing and white cap fungus in the cellars","count":4}
+{"place_id":"kaochalit","seq":6,"give_kind_id":"fence","detail":"House Cardruhn's overseer, who buys stolen goods, and sells black soul gems and books on raising the dead to a guest","count":1}
 {"place_id":"karketa","seq":0,"give_kind_id":"unique-item","detail":"the Dyers' Coat, light armour of close-woven fibre that is as strong as scale, in a bale on the ledge of the reef cave","count":1}
 {"place_id":"karketa","seq":1,"give_kind_id":"combat-creature","detail":"a dreugh in the reef cave","count":1,"reward_kind_id":"unique-item","setting":"interior"}
 {"place_id":"karketa","seq":2,"give_kind_id":"trader-clothier","detail":"the headwoman, who sells light armour of dyed sea-drake hide, cloaks that shed water, robes, hoods and boots","count":1}
@@ -786,7 +788,7 @@
 {"place_id":"kothringi-ruin-m25-m80","seq":0,"give_kind_id":"combat-foes","detail":"skeletons of the knights in the barracks","count":5,"reward_kind_id":"treasure"}
 {"place_id":"kothringi-ruin-m25-m80","seq":1,"give_kind_id":"combat-boss","detail":"the knight-captain's skeleton, in mail, in the tomb under the end wall","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"kothringi-ruin-m25-m80","seq":2,"give_kind_id":"boss-chest","detail":"the knight-captain's tomb chest behind the sealed door, with one piece of his Kothringi armour","count":1}
-{"place_id":"kothringi-ruin-m25-m80","seq":3,"give_kind_id":"treasure","detail":"Kothringi arms and burial urns in the barracks and the tomb","count":3}
+{"place_id":"kothringi-ruin-m25-m80","seq":3,"give_kind_id":"treasure","detail":"Kothringi armour, arms and burial urns in the barracks and the tomb","count":3}
 {"place_id":"kothringi-ruin-m25-m80","seq":4,"give_kind_id":"combat-creature","detail":"wild boars and wolves among the blades of the open hall","count":1,"reward_kind_id":"treasure"}
 {"place_id":"kothringi-ruin-m25-m80","seq":5,"give_kind_id":"treasure","detail":"bottles of the Unbound's paralysis poison in the packs behind their fire","count":1}
 {"place_id":"lighthouse-9-m114","seq":0,"give_kind_id":"player-home","detail":"the dry chamber in the left eye of the skull, with a bed, a chest and a window on the sea, given by the family for the return of the son","count":1}
@@ -809,7 +811,7 @@
 {"place_id":"lilmoth","seq":11,"give_kind_id":"tanning-rack","detail":"Tanning rack in the smith's yard","count":1}
 {"place_id":"lilmoth","seq":12,"give_kind_id":"alchemy-lab","detail":"Alchemy lab in the herb-wife's hall","count":1}
 {"place_id":"lilmoth","seq":13,"give_kind_id":"cooking-pot","detail":"Cooking pot in the tavern","count":1}
-{"place_id":"lilmoth","seq":14,"give_kind_id":"trainer","detail":"Expert Sneak trainer, a retired Shadowscale, with stilettos and poisons for a pupil whom he likes","count":1}
+{"place_id":"lilmoth","seq":14,"give_kind_id":"trainer","detail":"Expert Sneak trainer, a retired Shadowscale","count":1}
 {"place_id":"lilmoth","seq":15,"give_kind_id":"trainer","detail":"Expert Alchemy training from a swamp herb-master","count":1}
 {"place_id":"lilmoth","seq":16,"give_kind_id":"trainer","detail":"Journeyman Restoration trainer: a Hist-tender","count":1}
 {"place_id":"lilmoth","seq":17,"give_kind_id":"shrine-blessing","detail":"Sap of the young third Hist, which its two tree-minders give. It cures disease and gives waterbreathing for 8 hours","count":1}
@@ -819,6 +821,7 @@
 {"place_id":"lilmoth","seq":21,"give_kind_id":"combat-creature","detail":"Slaughterfish in the canals and the drowned quarter","count":3,"reward_kind_id":"treasure"}
 {"place_id":"lilmoth","seq":22,"give_kind_id":"treasure","detail":"Salvage from the drowned Imperial villas","count":3}
 {"place_id":"lilmoth","seq":23,"give_kind_id":"communion","detail":"the Hist's communion, Bind the Dying (for 30 seconds a foe up to level 40 that takes a killing blow turns and fights for the player, then falls), which the two minders give once for a deed. The player heals the hurt minder with a spell before the other, then dives past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl","count":1}
+{"place_id":"lilmoth","seq":24,"give_kind_id":"trader-general","detail":"a retired Shadowscale, who sells stilettos and poisons to customers whom he likes","count":1}
 {"place_id":"lilmothiit-ruin-1-m107","seq":0,"give_kind_id":"unique-item","detail":"the Kit's Mask, a child's fox mask that makes Illusion spells cost less, on the smallest bed in the sickroom","count":1}
 {"place_id":"lilmothiit-ruin-1-m107","seq":1,"give_kind_id":"combat-foes","detail":"dead fox-folk in masks, in the sickroom and the school","count":6,"reward_kind_id":"unique-item"}
 {"place_id":"lilmothiit-ruin-1-m107","seq":2,"give_kind_id":"combat-creature","detail":"skeevers in the roof and along the ramp","count":6,"reward_kind_id":"treasure"}
@@ -1104,12 +1107,13 @@
 {"place_id":"outlaw-camp-36-m80","seq":3,"give_kind_id":"boss-chest","detail":"smugglers' cache in the bluff cave","count":1}
 {"place_id":"outlaw-camp-36-m80","seq":4,"give_kind_id":"cooking-pot","detail":"camp cook fire and drying-rack","count":1}
 {"place_id":"outlaw-camp-36-m80","seq":5,"give_kind_id":"boat-stop","detail":"Arorha's boat at the south-west beach below the camp, crewed by Arorha's own boatmen, who are not of the camp","count":1}
-{"place_id":"outlaw-camp-36-m80","seq":6,"give_kind_id":"fence","detail":"a Khajiit under the largest boat who sells skooma, moon sugar and daril, and buys stolen goods","count":1}
+{"place_id":"outlaw-camp-36-m80","seq":6,"give_kind_id":"fence","detail":"a Khajiit under the largest boat, who sells skooma, moon sugar, daril and untaxed wine and buys stolen goods","count":1}
 {"place_id":"outlaw-camp-38-m77","seq":0,"give_kind_id":"combat-foes","detail":"pirate crews on the hulks and jetty","count":8,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-38-m77","seq":1,"give_kind_id":"combat-creature","detail":"slaughterfish under the jetty","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-38-m77","seq":2,"give_kind_id":"combat-boss","detail":"Hasha-Jeen, master of the outpost","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-38-m77","seq":3,"give_kind_id":"boss-chest","detail":"the captain's sea chest, with cutlasses, boarding axes and sea-coats taken from prize ships","count":1}
 {"place_id":"outlaw-camp-38-m77","seq":4,"give_kind_id":"cooking-pot","detail":"crew cook fire on the jetty","count":1}
+{"place_id":"outlaw-camp-38-m77","seq":5,"give_kind_id":"trader-general","detail":"the crews sell cutlasses, boarding axes and sea-coats from prize ships at the quartermaster's counter to guests of the Brethren","count":1}
 {"place_id":"outpost-1-m67","seq":0,"give_kind_id":"unique-item","detail":"the Shackle Axe, a war axe that puts whoever it strikes to flight, left in a rib of the lowest barge beside the chain that it cut, a short dive under the plank walk","count":1}
 {"place_id":"outpost-1-m67","seq":1,"give_kind_id":"combat-creature","detail":"slaughterfish in the lowest barge, under the plank walk","count":3,"reward_kind_id":"unique-item"}
 {"place_id":"outpost-1-m67","seq":2,"give_kind_id":"combat-creature","detail":"crocodiles in the pool downstream of the hall","count":2,"reward_kind_id":"treasure","setting":"nearby","spot":"in the pool downstream of the hall","bearing_deg":190.0,"distance_m":120.0}
@@ -1439,6 +1443,7 @@
 {"place_id":"rainbreaker-keep","seq":0,"give_kind_id":"combat-foes","detail":"pirate crew in the hall, stair and jetty","count":8,"reward_kind_id":"boss-chest"}
 {"place_id":"rainbreaker-keep","seq":1,"give_kind_id":"combat-boss","detail":"the quartermaster","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"rainbreaker-keep","seq":2,"give_kind_id":"boss-chest","detail":"strong-room chest of prize cargo, with foreign weapons in it","count":1}
+{"place_id":"rainbreaker-keep","seq":3,"give_kind_id":"trader-blacksmith","detail":"the quartermaster sells a foreign weapon to a guest whom the captains trust","count":1}
 {"place_id":"renhu","seq":0,"give_kind_id":"unique-item","detail":"the Carver, a dagger of dreugh shell whose cut may paralyse, on the feeding stone in the cave","count":1}
 {"place_id":"renhu","seq":1,"give_kind_id":"combat-creature","detail":"dreugh in the cave at the end of the causeway","count":3,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"renhu","seq":2,"give_kind_id":"treasure","detail":"what the dreugh took off torn boats before they were fed, heaped behind the feeding stone","count":1}
@@ -1488,7 +1493,7 @@
 {"place_id":"shalaia","seq":7,"give_kind_id":"fishing","detail":"clams and cockles raked from the flats","count":2}
 {"place_id":"shipwreck-0-m111","seq":0,"give_kind_id":"combat-creature","detail":"slaughterfish and a sea-drake over the wreck","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"shipwreck-0-m111","seq":1,"give_kind_id":"combat-boss","detail":"a sea-drake that dens in the cave behind the hull","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"shipwreck-0-m111","seq":2,"give_kind_id":"boss-chest","detail":"the captain's locked chest of Khajiit jewellery in the dry back of the drake's cave","count":1}
+{"place_id":"shipwreck-0-m111","seq":2,"give_kind_id":"boss-chest","detail":"the captain's locked chest of Khajiit jewellery in the captain's cabin","count":1}
 {"place_id":"shipwreck-0-m111","seq":3,"give_kind_id":"harvest-common","detail":"brass and salt from the casks in the forward hold","count":1}
 {"place_id":"shipwreck-25-m111","seq":0,"give_kind_id":"combat-creature","detail":"Slaughterfish shoal over the wreck","count":4,"reward_kind_id":"treasure"}
 {"place_id":"shipwreck-25-m111","seq":1,"give_kind_id":"treasure","detail":"the Company's salvage tools and a sealed case of divers' potions in the hold","count":2}

@@ -1845,7 +1845,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "Kothringi arms and burial urns in the barracks and the tomb",
+     "detail": "Kothringi armour, arms and burial urns in the barracks and the tomb",
      "count": 3
     },
     {
@@ -6766,6 +6766,11 @@
      "kind": "boss-chest",
      "detail": "the captain's sea chest in the view-house, with prize weapons from the Company's ships",
      "count": 1
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the Brethren's quartermaster, who sells prize weapons from the Company's ships to guests on the terrace",
+     "count": 1
     }
    ],
    "made": {
@@ -7298,7 +7303,7 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Heavy Armor trainer, the fort sergeant",
+     "detail": "Journeyman Heavy Armor trainer, the garrison quartermaster",
      "count": 1
     }
    ],

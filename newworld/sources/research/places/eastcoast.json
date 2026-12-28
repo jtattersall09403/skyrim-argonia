@@ -2505,7 +2505,7 @@
     {
      "count": 1,
      "kind": "fence",
-     "detail": "a Khajiit under the largest boat who sells skooma, moon sugar and daril, and buys stolen goods",
+     "detail": "a Khajiit under the largest boat, who sells skooma, moon sugar, daril and untaxed wine and buys stolen goods",
      "sharp": true
     }
    ],
@@ -2668,6 +2668,11 @@
     {
      "kind": "cooking-pot",
      "detail": "crew cook fire on the jetty",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the crews sell cutlasses, boarding axes and sea-coats from prize ships at the quartermaster's counter to guests of the Brethren",
      "count": 1
     }
    ],
@@ -2975,6 +2980,11 @@
     {
      "kind": "boss-chest",
      "detail": "strong-room chest of prize cargo, with foreign weapons in it",
+     "count": 1
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the quartermaster sells a foreign weapon to a guest whom the captains trust",
      "count": 1
     }
    ],

@@ -46,7 +46,7 @@ Shellmoth is a low wall across the water on three arches, with an iron gate hang
 
 Built custom from the kit Imperial frontier (the Gideon kit) with its fort set. <!-- place_design:fort-shellmoth -->
 
-It promises the player: Blacksmith trader: the garrison quartermaster: heavy steel armour, steel weapons and arrows; Forge: the fort's forge and anvil; Free bed: a barracks bunk; Skill trainer: Journeyman Heavy Armor trainer, the fort sergeant. <!-- place_give:fort-shellmoth/0; place_give:fort-shellmoth/1; place_give:fort-shellmoth/2; place_give:fort-shellmoth/3 -->
+It promises the player: Blacksmith trader: the garrison quartermaster: heavy steel armour, steel weapons and arrows; Forge: the fort's forge and anvil; Free bed: a barracks bunk; Skill trainer: Journeyman Heavy Armor trainer, the garrison quartermaster. <!-- place_give:fort-shellmoth/0; place_give:fort-shellmoth/1; place_give:fort-shellmoth/2; place_give:fort-shellmoth/3 -->
 
 Law: foreign law, with cells at Fort Shellmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Bay pirates test the fort's landing at night, and slaughterfish crowd the rocks below its sea wall. <!-- place_note:fort-shellmoth/dangers --> <!-- place_law:fort-shellmoth; place_danger:fort-shellmoth -->
 

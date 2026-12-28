@@ -2427,6 +2427,11 @@
      "kind": "harvest-rare",
      "detail": "glowing and white cap fungus in the cellars",
      "count": 4
+    },
+    {
+     "kind": "fence",
+     "detail": "House Cardruhn's overseer, who buys stolen goods, and sells black soul gems and books on raising the dead to a guest",
+     "count": 1
     }
    ],
    "made": {

@@ -454,7 +454,7 @@
     },
     {
      "kind": "trainer",
-     "detail": "Expert Sneak trainer, a retired Shadowscale, with stilettos and poisons for a pupil whom he likes",
+     "detail": "Expert Sneak trainer, a retired Shadowscale",
      "count": 1
     },
     {
@@ -501,6 +501,11 @@
     {
      "kind": "communion",
      "detail": "the Hist's communion, Bind the Dying (for 30 seconds a foe up to level 40 that takes a killing blow turns and fights for the player, then falls), which the two minders give once for a deed. The player heals the hurt minder with a spell before the other, then dives past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "a retired Shadowscale, who sells stilettos and poisons to customers whom he likes",
      "count": 1
     }
    ],
