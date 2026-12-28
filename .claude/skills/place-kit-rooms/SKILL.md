@@ -91,8 +91,7 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
 - One culture's kit and one wealth's furniture in a room (`place-interiors`, Pieces); a second kit only
   where the place's story joins two (a cave dug into a ruin), at a doorway or a glue piece.
 - No surface shows an open field of one plain colour, of any colour, a backing seen through a gap included: a kit
-  with glazed or plastered panels has each faced as the place's builders would (planks, reed or mat panels, hides,
-  shelves). A wall piece that draws one face only is found from both sides (`in <room> at <piece> --eye` from inside
+  with glazed or plastered panels has each faced ([place-rooms](../place-rooms/SKILL.md), Walls of one colour). A wall piece that draws one face only is found from both sides (`in <room> at <piece> --eye` from inside
   and from behind) and backed with the kit's own piece where the player can see its empty side.
 - Statics and rocks may be scaled within reason; a kit shell piece keeps the kit's scale, so its openings meet.
 - A room is as large as the ground outside can hold it: a cave into a hill or a ruin under a mound is laid over the
@@ -110,8 +109,7 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
   overview`).
 - The way in from the world is a doorless mouth where the source has one (the kit's black-door load piece), with
   a passage on to the next cave cell the same way.
-- Size by chambers: a small cave holds one to four chambers between its halls, a medium three to seven, a large six
-  or more, each in one cell; only a huge cave, or a part that needs water when the rest does not, takes a second
+- Its size is its sheet's. Each chamber run is one cell; only a huge cave, or a part that needs water when the rest does not, takes a second
   cell. A mine's dig is a large chamber where it fits.
 
 ## Ruins and tombs

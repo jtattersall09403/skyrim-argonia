@@ -42,14 +42,14 @@ Doors, at every step: a building's door is part of the building and is never cha
 ## Who decides what
 
 - **The place record is the brief.** `python3 -m tools.newworld.place_card <place_id>`: summary, `look`, people,
-  promises (`gives`), dangers, its `present` note and what it is made of (`made`). What the record does not support is pruned; what it
+  promises (`gives`), dangers and what it is made of (`made`). What the record does not support is pruned; what it
   needs and the source lacks is added.
 - **Every builder works from the whole of what the world says of the place**: its story, quests, people by race,
   services, law and rulings. Those who model a kit's outside and its rooms are given it before they model anything
   (`place-kit-session`, The kit's row and its brief); whoever furnishes a room or dresses a space is given it for that room or space
   (`place-interiors`, Furnish a place). What the lore, a quest, a ruling or a named person's role fixes is met; the
   record's number of people, its radius and its unnamed households are estimates that the build settles.
-- **The place's character is the brief for every layer**: the record's `idea`, `conflict` and `arrival` notes,
+- **The place's character is the brief for every layer**: the record's `idea` and `arrival` notes,
   written at `place-plan` step 1 (`docs/design/town-character.md`). People, routines, rooms, dressing, stock, story
   and talk are each made against them.
 - **The lead designs a city** as a place in a game (`place-design`): what each building is for, who works it, when
@@ -80,7 +80,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | Step | What | Skill |
 |---|---|---|
 | 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's); its number of people and its radius early estimates the built place replaces | `place-research` |
-| 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
+| 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
 | 2a | A kit-built place, in place of 2b, 3 and 4. The parts below run in the order `place-kit-intake` gives (The order) | `place-kit-intake` |
 | | Its kit's session: the register of kits, the programme and brief, the hand-over judged by its pictures, a fault sent back | `place-kit-session` |
 | | A small site composed from pieces the game has already | `place-kit-compose` |
@@ -91,9 +91,10 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 2b | How the place is made: custom from kits (its programme, brief and silhouette written before anything is modelled, then 2a), or a source the owner allows. A carried place: find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, the cast (who lives here and why, from the built place, the stories, the culture and the services), a building for every trade, what each door gives the player, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building; the landmarks seen from afar | `place-design` |
-| | Within it, before the cast: who runs the place and how a player can tell, and the state and the Toh-Reel-Ka here | `place-rule` |
+| 3b | A place the player has to get through (a delve, ruin, cave, mine, tomb, wreck, fort cellar or lair): its size, levels, loops, puzzles and traps, its sheet written before any room | `place-design` (A place the player has to get through); then `place-kit-rooms` |
+| | Within 3a, before the cast: who runs the place and how a player can tell, and the state and the Toh-Reel-Ka here | `place-rule` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
-| 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
+| 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies); no wall one plain colour | `place-rooms`; `place-kit-rooms` |
 | 5a | Doors, outside and in: every building has no door by design or the door it was designed with, kept exactly in its sitting as part of the building, moving, seating and sinking with it, never swapped; each re-pointed to its room, in and back out; arrivals, the name each shows; the door check green | `place-doors` |
 | 6 | A town's ways in (its world map marker at the arrival: `world-markers`; each road, landing, travel stop and the arrival designed as a sequence of views to the heart, by town-approaches.md), its streets, lanes and squares; the walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | Every person of the place, any kind, made whole in order (who, base, face and body, voice and shared lines, clothes, what they carry, bed and day with the idle markers and point sounds they live among, service, talk, law, quest use): `place-npcs` is the person's map and owns the base, the day and the services; then the law and the watch | `place-npcs`; `place-law` |
@@ -102,7 +103,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
 | 9a | The grounds: bare ground and every seam where a built piece meets the land dressed along its length, each living Hist's sap pool, small life, stations and a promised shrine, things outdoors | `place-grounds` |
-| 9b | The place furnished and dressed, its rooms of any kind and its streets and spaces, by one command and one recipe: planned whole, every list written to Skyrim's amounts and kinds, placed in one run, counted, a sample read at the end; no wall one plain colour, idle markers, point sounds | `place-interiors` |
+| 9b | The place furnished and dressed, its rooms of any kind and its streets and spaces, by one command and one recipe: planned whole, every list written to Skyrim's amounts and kinds, placed in one run, counted, a sample read at the end; idle markers, point sounds | `place-interiors` |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
 | 9d | What the place holds, every promise delivered | `place-stock` |
 | 9e | What its heaviest view costs to draw, counted once it is dressed, for a place built from a kit of ours; a carried one stays as it is | `place-kit-finish`, section 4 |
@@ -134,7 +135,7 @@ Which skill for a common job:
 | A source thing that makes no sense for our place | `place-adapt` |
 | A carried piece drawn wrong in the game while its record is right (white planes in a crown, mud on a fire's logs) | `place-site` (Lay the baseline, step 6: texture swaps on the mesh we ship) |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
-| A dungeon of any kind to design (a delve, ruin, cave, mine, tomb, wreck, fort cellar or lair): its size, levels, loops, puzzles and traps | [dungeon-design](../../../docs/design/dungeon-design.md), its sheet written with `place-design`; then `place-kit-rooms` |
+| A dungeon of any kind to design; a puzzle, a trap, or a thing that moves | `place-design` (A place the player has to get through; What moves) |
 | A ruin, cave run, hall or chamber no source cell holds as it is (made new from a kit, or a carried room grown) | `place-rooms` (when to make one), then `place-kit-rooms` |
 | An outdoor stone structure no source holds whole (a plaza, terrace, shrine platform, quay edge, stone house) | `place-kit-structures` |
 | A door: its leaf against its frame, a gap or a crossing, a door in thin air, a door given a room, swapped, moved or scaled; its pair, arrival or the name it shows | `place-doors` |

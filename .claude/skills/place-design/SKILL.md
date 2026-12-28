@@ -1,6 +1,6 @@
 ---
 name: place-design
-description: Design a settlement as a place in a game before its rooms are made or dressed - what each building is for to the player, who works it and when it is open, where each function sits for a walker, its quarters, what a player sees first inside each way in, signs and locks - written as one table of every building, sized to the kind of place (all of it for a city, a page for a town, a paragraph for a camp). Use after the baseline is laid and before adaptation, rooms and dressing, and again whenever buildings, households or trades of a drafted place change.
+description: Design a settlement as a place in a game before its rooms are made or dressed - what each building is for to the player, who works it and when it is open, where each function sits for a walker, its quarters, what a player sees first inside each way in, signs and locks, what moves and what the player does with it, and the design of a place the player has to get through (a delve, ruin, cave, mine, tomb or wreck: its levels, loops, puzzles and traps) - written as one table of every building, sized to the kind of place (all of it for a city, a page for a town, a paragraph for a camp). Use after the baseline is laid and before adaptation, rooms and dressing, and again whenever buildings, households or trades of a drafted place change.
 ---
 
 # The design of a settlement
@@ -62,14 +62,24 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
    are designed first; every room, custom and hook follows from them, and nothing in the design contradicts that page's hard facts
    or needs a second marvel. Where the design finds a better idea, the record is changed first ([place-research](../place-research/SKILL.md),
    "A minor place is a discovery") and `python3 -m tools.newworld.discovery check` run on it.
-5. **What moves is designed here**, with the layout, whatever the kind of place. The record says at most that movement is part of what the place is, or that it
-   has machinery for traps and puzzles; this design settles what it does, how the player learns it safely before it matters, what it opens and
-   how it is put back. A layout that wants a moving part may have one the record does not speak of. It is something that the lore and the local people would have
-   ([things that move, by people](../../../story/lore/topics/moving-things.md)). The parts and their limits are in
-   [moving things](../../../docs/research/skyrim/moving-things.md), and most places have none.
-   A place that the player goes into and has to get through is designed by [dungeon-design](../../../docs/design/dungeon-design.md): its rooms, levels
-   and loops by size, its puzzles and traps by who built it, and its sheet, which is part of this design.
-6. **Hooks only** for its minor local quests, until the owner asks for them to be written.
+5. **Hooks only** for its minor local quests, until the owner asks for them to be written.
+
+## What moves
+
+What moves is for the player to use. A moving part is designed here, with the layout, whatever the kind of place, and it earns its making by what the
+player gets through it: a height, a depth, a shorter way, a prize, or the way about a place that could not be lived in
+without it (lifts in a city down an old shaft). The design settles what it does, how the player learns it safely before it matters, what it opens and
+how it is put back. The best of them are broken, mended in a quest, and then used: what a quest can do of that is quest-write, rule 7c. A thing that moves
+and is only looked at is rare. It is something that the lore and the local people would have
+([things that move, by people](../../../story/lore/topics/moving-things.md)), made of the parts, and inside the limits, of
+[moving things](../../../docs/research/skyrim/moving-things.md). Most places have none.
+
+## A place the player has to get through
+
+A delve, ruin, cave, mine, tomb, wreck, fort cellar or lair, and the part of a settlement under it that is one, is designed by
+[dungeon-design](../../../docs/design/dungeon-design.md), read whole, in the order of its section 2. It gives the size, levels and
+loops, the puzzles and traps by who built it, what the main quest's dungeons need besides, and the sheet. The sheet stands in the place's
+`design.md` and passes before a room is laid; `place-kit-rooms` builds from it. The yardsticks and the steps below are for where people live.
 
 ## The yardsticks
 
@@ -109,7 +119,7 @@ or minor places. The finished design is read against it row by row before any ro
    building, its programme of needs is no cast: the people wait for the rooms, and only the people a quest casts are written. A brief that
    gives a number, or no order, is answered with this step. The place is filled, always in
    this order, each class whole before the next is begun:
-   1. **Who runs it and the state here first.** Make the call of who runs the place and write its two `the_state`
+   1. **Who runs it and the state here first.** Make the call of who runs the place and how a player can tell, and write its two `the_state`
       entries by [place-rule](../place-rule/SKILL.md), case by case from the records. The cast is
       not final until `python -m tools.places runner <place>` and `python -m tools.places state --check <place>` pass
       and every person they name is in it.
@@ -237,11 +247,6 @@ in the place's exterior `refs.jsonl` by adding `visible_when_distant` to its `fl
 Skyrim sets on its own landmarks. The build writes it to the reference, the parity check holds the plugin to it, the
 studio's unit list shows it, and the LOD plan (skill `world-lod`) gives the reference its far levels. Mark only what
 the approaches show, a handful a place, never clutter. A landmark inside a room fails the parity check.
-
-## Who runs it and the state here
-
-Who runs the place, how a player can tell, and what the Xeech-Leel and the Toh-Reel-Ka are here are called by
-[place-rule](../place-rule/SKILL.md), before the cast (step 4.1).
 
 ## Carrying it out
 

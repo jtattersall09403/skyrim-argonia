@@ -182,8 +182,8 @@ its torchbugs are the place's own.
    spawner left on Skyrim's.
 3. **Check.** `draft check` fails every Hist or pool with fewer than five within 12 m, and every torchbug spot with fewer
    than four (`python -m tools.places.draft.torchbugs list <place>` lists them), unless the place's
-   `torchbugs_owed.json` lets it stand with a reason (`{"finding": ..., "why": ...}`, for a Hist whose ring holds no free
-   spot). A place that adds them runs `owe` to drop the cured row.
+   `torchbugs_owed.json` lets it stand with a reason (`{"finding": ..., "why": ...}`: a Hist whose ring holds no free
+   spot, or one whose place is designed without them). A place that adds them runs `owe` to drop the cured row.
 4. A torchbug spot is a shape already seen in the game: only one of a new shape gets a card (`place-walk`, The loop).
 
 ## Stations and a shrine

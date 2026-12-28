@@ -159,8 +159,6 @@ one row per state, exactly one `default` (the game's start):
 
 `{id, name, default?, set_by: {quest, stage | ending(s), flag}, parents: {<enable parent ref>: true|false}, hide: [people or quest refs switched off], moves: {<id>: [x, y, z]}, key: [refs], why}`
 
-A village whose Hist falls sick during the main quest has its sick state set by that stage and a row in `story/data/sick-hist-schedule.jsonl`. A line that speaks of that village's sick Hist (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from, and it is only said from that stage on; the tree is built sick from that stage or earlier, and `python3 -m tools.places.sick_hist` passes.
-
 1. The promise list's `[state]` sentences say which states the quests need, and the quest record
    says what each does to the people and their talk: who leaves, dies or arrives, what opens or closes. The quest record says what sets each.
 2. Show a state by enable parents, as the game does: the source's own living/dead parent where it has one (King of
@@ -183,6 +181,9 @@ A village whose Hist falls sick during the main quest has its sick state set by 
    amber pool on the healed parent. King of the Murkmire's dead roots and dead glands round it add to it. The sick
    look must read from across the place: capture it far, middle and close (`look ... --state`) beside the healed
    state, and judge whether a stranger would say the tree is sick.
+   A village whose Hist falls sick during the main quest has its sick state set by that stage and a row in
+   `story/data/sick-hist-schedule.jsonl`: the tree is built sick from that stage or earlier. What people say of it is dialogue-write's.
+   `python3 -m tools.places.sick_hist` passes.
 5. `key` lists the refs that make the state recognisable; the promises check fails a state sentence with no state
    row and a state with no key shown in it.
 6. Check each state as the player sees it: `python -m tools.places states <place_id>` lists them and what each hides;

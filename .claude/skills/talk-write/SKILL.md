@@ -8,7 +8,7 @@ description: General dialogue for everyone in one drafted place of the new world
 **When.** A place's general lines are written as soon as its people (place-people) and their spots (place-npcs)
 are committed, so that no place stands silent while it waits on the owner; the finalise chain's `talk` step
 (`tools/places/finalise.py`) makes the briefs (loop step 3) and starts one headless `dialogue-writer` per person
-still without a lines file (loop step 4), eight at once (a headless chain shares the machine; by hand, the loop's 20); a writer that fails leaves its person without
+still without a lines file (loop step 4) as many at once as loop step 4 says; a writer that fails leaves its person without
 lines and the others have theirs; `python -m tools.places finalise <place> <save> --retalk` writes the rest. The
 place-wide code checks (steps 5 and 6) follow over the written lines. Each person's lines are written once, by their
 writer from the brief; no reader reviews them and nothing rewrites them but their own writer (dialogue-write,
@@ -76,11 +76,11 @@ person who is also in a quest's cast says nothing in their own talk that the que
    tools.questform.askaround pick <record> <stage>`), written as that quest's lines.
 7. **Magic as the people know it** (dialogue-write section 4). The writer reads the culture's row of `newworld/sources/magic/magic.json`
    and the place's `communion` row; the minder alone tells the deed.
-8. **The place's idea is the frame.** Every person's lines sit inside the record's `idea` and `conflict` notes
-   (the brief quotes them). Each person's `news` notes are theirs alone, told under `talk.news` (menu "Local news")
+8. **The place's idea is the frame.** Every person's lines sit inside the record's `idea` note
+   (the brief quotes it). Each person's `news` notes are theirs alone, told under `talk.news` (menu "Local news")
    in their own voice, from what they saw or were told; news never starts a quest (that is a rumour, rule 6). A person
-   speaks of their ties (friend, rival, debt) as their own notes say. A shared matter (the record's `conflict`, the
-   quarrel) is told in full only by the two people closest to it (their notes, trade and role share most of its
+   speaks of their ties (friend, rival, debt) as their own notes say. A shared matter (a quarrel that the brief of an older place
+   quotes) is told in full only by the two people closest to it (their notes, trade and role share most of its
    words; B68 allows a fact said by two or three, the shared answer being the third); every other brief names those two
    and tells its speaker never to retell it, only to say in a clause where it touches their own life and who to ask.
    A quarrel is told as dialogue-write, section 1, sets out.
@@ -159,18 +159,18 @@ person who is also in a quest's cast says nothing in their own talk that the que
    sheet (situation, attitude, cares, register) and their voice card, what a new player knows and the glosses of
    their own terms, the place, the facts they tell and those they leave to an owner, where they stand, the routes
    they can tell, the story here and their
-   part in it, the place's idea and quarrel from its record, the news they tell (`talk.news`), the topics they answer
+   part in it, the place's idea from its record, the news they tell (`talk.news`), the topics they answer
    (both greetings and `talk.self`; the place, their work and directions where they have their own to say; the news where they have some; a rumour where they carry one, for the quest record), and **Already said near you**. The
    shared answer, `_place.tsv`, is written by its own writer from the record (step 4).
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
-   `dialogue-writer` agent per person, started as dialogue-write section 3 says, all in parallel (they run inside the one Claude process, which held every running agent in 0.6 GB on 2026-12-07, so the only limit is the memory free then, `free -g`), each given its brief and the exact output file
+   `dialogue-writer` agent per person, started as dialogue-write section 3 says, all in parallel (the finalise chain starts eight at once, since it shares the machine with other work), each given its brief and the exact output file
    `newworld/story/talk/P/<person id>.tsv`, the person id whole with its place prefix (`giovesse.BVSN….tsv`: the
    store check fails a file named otherwise); TSV `<topic>\t<text>`. In the same batch one more writer writes the
    place's shared answers, `newworld/story/talk/P/_place.tsv` (`talk.place`, `talk.directions`, and `talk.name:<id>`
    for every person of the place: who they are in a clause and where they are through the day by the names the doors
    show), and appends to each person's file their own `talk.name:<own id>` and, for a teller with a tie (kin, partner,
    lodger, rival), their answer about the other (rule 11); its brief is `_place.md`, which `briefs` writes
-   beside the people's: who says the lines (the town's faction), what a new player knows, the place and its quarrel,
+   beside the people's: who says the lines (the town's faction), what a new player knows, the place,
    its ways in, each service with its giver, building, hours and a route walked from the main way in, and every
    person's day for `talk.name`. Each runs its own find step (dialogue-write section 3), lint with `--race` and its own
    checks (dialogue-write sections 5 and 6), and judges every rule that needs judgement while it writes.
@@ -208,7 +208,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    topic no answer links to that starts no top-level branch, a speaker of no master. `ArgoniaPlugin talk --selftest`
    and `talkreach --selftest` prove both on fixtures. The places deploy builds and sends the plugin and its SEQ
    (`infra/gpu-box/places_deploy.sh`).
-8. **Progress.** Each stage of a place's talk is marked `start` as it begins and `done` as it finishes, for the
-   time-left dashboard, committed with it: `python3 tooling/work_status.py done talk:<place id>:<stage> --evidence "<commit or job>"`, the stages
+8. **Progress.** Each stage of a place's talk is marked `start` as it begins and `done` as it finishes, in the
+   work pile that the charts read, committed with it: `python3 tooling/work_status.py done talk:<place id>:<stage> --evidence "<commit or job>"`, the stages
    `sheets` (lines kept, done by itself once the place's folder is committed), `built` (the scenes build
    read back at zero) and `seen` (an agent saw the lines spoken in the deployed game).

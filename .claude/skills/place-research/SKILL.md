@@ -42,7 +42,9 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    A neighbouring province may be drawn on with the reason (a wreck out of Morrowind, Cyrodiil, Elsweyr or
    Valenwood). Every extrapolation agrees with the one story and timeline in `story/lore/extrapolation/`.
    Who built it and who lives there now decide its form: read their rows, the region's row and the kind of place in
-   `newworld/sources/styles/identities.json`, then change one thing for this site.
+   `newworld/sources/styles/identities.json`, then change one thing for this site. That table is the one word on what a people's places share
+   and what they never have: the look common to the Imperial parts of Gideon, Blackrose and Soulrest, which peoples float their towns, what the Kothringi were besides
+   sailors (their boats belong in a record only where boats use the water). Places of one people still differ from each other.
    How it builds is read through `python -m tools.places style <place>`: from its `made` and its look, else its kind's, its
    culture's or its region's row in `newworld/sources/styles/building_styles.jsonl`. A new
    culture, region or ruin kind gets its row, grounded as LORE (file and line), OWNER (his words) or EXTRAPOLATED
@@ -56,15 +58,16 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    ruling party at its seat, the Archwardens at a fort they garrison); `guards` where the watch is someone else's
    people; a faction's seat, branch or hall is a `hall` row naming its spaces once the place is drafted; a body
    present without running anything is `presence`. A camp, an outpost, a ruin or a wreck needs its `governs` row
-   alone. Where people there work off an Owing, `present` says so and how fair it is, by the region (place-law, The Owing at work).
+   alone.
    What the Xeech-Leel and the Toh-Reel-Ka are at the place (`the_state`) is written by its drafter when the
    place is drafted (place-rule, The state here).
 5. Write the record as a sheet, one JSON file of the place's changed fields: `python3 -m tools.newworld.place_sheets check <file>`
    says what is wrong with it, `page` draws it as the Atlas shows it, and `apply` puts it into the records. It is right when:
    - **Each section says its own thing and no other's.** The summary opens on the one thing. `look` says what is seen, heard and
      smelt, and does not repeat the summary. `under` says what is below and within. `people` has their belief and the custom a
-     stranger gets wrong. `present` has what has happened and the story a player can walk into. `history` says who built it and
-     why it stands in this form. The reason to go there is the marked give, never a second sentence about it. A fact that has a
+     stranger gets wrong. `history` says who built it and
+     why it stands in this form. No section tells what is happening there now, and none hints at a quarrel, a loss or a mystery: local stories
+     are authored later, as quests. The reason to go there is the marked give, never a second sentence about it. A fact that has a
      field of its own (the population, the danger band, the travel stops, the ties, the kits) is not told again in prose.
    - **It is inside the limits** of place-record: cut the fact that a player would not miss, never the verb.
    - **It obeys the writing rules** (the "Writing" section of `story/design/owner-bar.md` and
@@ -75,9 +78,11 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
      fact stands on the noun ("a sleeping Hist"), or two facts take two sentences. The form varies from place to place.
    - **It can be delivered** (FORMAT.md, Deliverable in Skyrim): every structure is one that its kits build or its source has;
      it agrees with the `siting` and the ground; a water word names water within a few hundred metres. A Hist pool is always a
-     pool of Hist sap.
+     pool of Hist sap. A beast that lives only in water is said in water ([world-creatures](../world-creatures/SKILL.md)). What moves is
+     said as places-of-wonder rule 10 says, and a dungeon's puzzles as [dungeon-design](../../../docs/design/dungeon-design.md), section 9, says: one plain sentence.
    - **It is about this place alone.** No sentence is shared with another place with only the names changed.
-   - **Its sources are its `lore`**, each with what of the place rests on it.
+   - **Its sources are its `lore`**, each with what of the place rests on it. A claim about a people, a custom, a creature or the wider
+     world that no source or record bears out is taken out.
    - **Its estimates bind nobody.** The people and the radius come from what Skyrim puts in a place of the same kind
      (`tools/places/populations.py`, RULES); no time is spent on them and the prose leaves them out. The place as built sets
      both (`place-design`, The cast; `place-check`). Settle the kind with care, since the design does rest on it: a place the
@@ -87,8 +92,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
      and with which pieces, ending "Still to add: ...". Where the source gives little it says "from the pool" and which pieces
      make the rest. A better source is taken by `python -m tools.places sources-match --pin`, never argued in the note.
 
-   The character notes (`idea`, `conflict`, `arrival`) are not research: `place-plan` writes them when the place is drafted,
-   because they name its people. A minor place is written by "A minor place is a discovery" below. Importance: 5 shapes the
+   The character notes (`idea`, `arrival`) are not research: `place-plan` writes them when the place is drafted. A minor place is written by "A minor place is a discovery" below. Importance: 5 shapes the
    province, 4 major, 3 regional, 2 local, 1 local colour.
 6. Design who lives there, by race: the record's `demographics` (FORMAT.md, Demographics; the method is
    `story/design/world/92-demographics.md`). Start from `python -m tools.places demographics suggest <place>`: its
@@ -107,7 +111,11 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    beasts, kin, memory kept in speech and carving. Black Marsh is not a place of ledgers, rolls, registers,
    tallies and counts, and no place's life or play turns on them; a document appears only where it is natural (an
    outsider's papers).
-8. List what the place gives the player as `gives` (FORMAT.md, Gives): hard gameplay, never local colour, from
+8. Settle what the place lives by (`economy`) before its gives. It is made of things a player would buy, learn, have made or use, it differs from
+   what its neighbours and the other places of its people live by (read theirs first), and the lore bears it out. A toll, plain fish or
+   chimes may be there but are never what a place lives by. Everything the note says a player can get there is then a give, a seller or a trainer, and
+   no give stands apart from it without a reason.
+   List what the place gives the player as `gives` (FORMAT.md, Gives): hard gameplay, never local colour, from
    the whole range Skyrim's places give, several kinds and several of a kind where the place has them. A drafted place's
    people and stock point at a give by its place in this list, so where the list of one is written anew, the same commit sets
    `seq` in its `people.jsonl` and `give_seq` and the `place_give:` cites in its `newworld/sources/stock/places/` file to
@@ -117,15 +125,14 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    the game sells and the player uses (arms and armour, arrows, potions and ingredients, tomes and scrolls, soul
    gems, tools, ingots and hides, clothes, cooked food and drink at an inn), fitted to who sells them and from
    where (place-stock, Traders' lists); a general trader names at least two such goods beyond food and plain
-   wares. What the place makes and ships (stone, lime, pots, reed) is said as its own trade beside them, never as
-   the shelf; a trade that yields only such goods gives its seller a useful line that fits them.
+   wares. Plain stuff that the place also makes (stone, lime, pots, reed) is never the shelf.
    `python3 -m tools.newworld.seller_lint` fails a row that names none. The gives fit the place: a hostile or abandoned place offers no service (no trader,
    bed, trainer, blessing or fence); a place holds one loot store, and a further store only as the reward of its
    own fight; a trade or an inn needs people to run it; an ore vein needs a mine, quarry, pit or seam the record
    names.
 9. Give a settlement no hostile occupants and no other place (a village, a camp, a ruin) folded inside it: its
    extent contains only its own people and buildings. A friendly settlement gives no fight against people, inside
-   or near it: the raiders at its landing, the robbers on its road and the haunted cellar under it are named in
+   or near it: the raiders at its landing, the robbers on its road and the beast in the cellar under it are named in
    its `dangers` note, and a quest that needs the fight brings it. A wary settlement's fight inside lives in a
    dungeon-like interior of it: a cellar, a sewer, a vault, a drowned under-layer, as Riften keeps its thieves in
    the Ratway. A wary settlement's fight just outside it is an encounter near it: the combat give
@@ -136,6 +143,9 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    `interior`, or `provoked` for its own people who fight only when provoked); wildlife in its waters is a
    creature fight and needs none. An outpost or camp
    whose people attack on sight is a hostile place, not a settlement with foes.
+   What fights the player anywhere is first living people or a beast, a rarer one where the place earns it. The dead of those who used to
+   live there (undead, ghosts, a haunted household, a crew, bodies on show) are for few places in the province: one where the lore gives the cause,
+   or that a main quest is about. Read the dangers and gives of the places round it, whole, before giving it any.
 10. Set the danger as fixed geography (`docs/design/danger.md`). A place has four danger facts: its ground, its
    disposition, the strength inside and its reward band. You write one field, `danger_band_id`, the strength of
    what lives inside: for a lived place, the band of the country round it (people of lethal land are formidable),
@@ -182,7 +192,7 @@ field each answer below is written in. The order is:
 4. **The outline, from the ground up.** The one thing gives the place its largest mass above the ground, and that mass is like no
    other place's. A place met at a rim or inside has its rim, and what stands there to bring a player to it, for its outline. An outline or a picture already made for it is a start, changed freely: the design leads
    ([province-silhouettes](../../../docs/design/province-silhouettes.md), "Changing a design").
-5. **What is happening now, what people do there, and the sound, light or smell**, each a consequence of the form (rule 9). Write who or
+5. **What people do there, and the sound, light or smell**, each a consequence of the form (rule 9). Write who or
    what made the place and where a player finds that out (rule 4).
 6. **What it is**, in two to seven plain words that say the one thing, never the kind alone. The Atlas shows it in place of
    the kind, on the map, in the lists and in the search.
@@ -224,8 +234,9 @@ attested. Every promise is worded as [what the engine does](../../../docs/resear
    with people, an ore vein only with a mine) show 0 problems. `python3 -m pytest -q tools/tests/test_places_demographics.py` passes: every region's
    ten shares sum to one with their reasons, and every place's `demographics` has a reason for each race but the Argonians. A water fault is fixed in the record's words, never by moving the place.
 3. Text review (the `text-review` skill): cheap `reader` agents, never the writer, read every sentence of the new
-   or changed prose (`python3 -m tools.newworld.prose_lint --dump FILE` lists the fields) against the writing rules;
-   the writer rewrites each flagged field whole, facts unchanged; then `python3 -m tools.newworld.prose_lint --base
+   or changed prose (`python3 -m tools.newworld.prose_lint --dump FILE` lists the fields) against the writing rules, and mark every claim
+   about a people, a custom, a creature or the world that the record's `lore` does not carry;
+   the writer finds its source or takes it out, and rewrites each flagged field whole, facts unchanged; then `python3 -m tools.newworld.prose_lint --base
    origin/main` reads 0 hard hits (the lane check runs it too).
 4. The Atlas is where the owner reads these records. Build it in your worktree (`python -m tools.newworld.map_page`) and read
    some changed places' pages as he would: what changed shows at a glance. The landing records the page as owed, and it is published
@@ -244,7 +255,7 @@ The place's `the_state` entries carry the Xeech-Leel's and the Toh-Reel-Ka's hoo
 (place-rule, The state here). Where the design's call shows hooks (place-rule, Who runs it), a few of the place's
 hooks come from the people of the bodies that run it: an errand an officer cannot be seen to run, a warden's trouble
 at the hall, a rival body's scheme against it, a critic's grievance. They are written now, for when the place's minor
-quests are written: one or two sentences each in the record's `present` note, naming the office and the hall, never a
+quests are written: one or two sentences each among the hooks of the `the_state` entries, naming the office and the hall, never a
 quest, a stage or a new tie to the main quest. Nothing is built for them now; `quest-write` takes a minor quest's
 premise from them later (A new premise). A place whose stories the owner has parked keeps its hooks as parked drafts,
 never a promise.

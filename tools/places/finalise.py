@@ -549,7 +549,7 @@ def commit_skill(run: Run, msg: str, paths: list[Path]) -> str | None:
 
 TALK_BUDGET_USD = 4.0   # one person's lines (dialogue-write with its corpus-find agents)
 TALK_TURNS = 80
-TALK_AT_ONCE = 8        # writers at once (talk-write allows up to 20; the build VM runs other lanes)
+TALK_AT_ONCE = 8        # writers at once (talk-write, loop step 4; the build VM runs other lanes)
 PRIVATE = Path("/home/ubuntu/argonia-private")
 
 

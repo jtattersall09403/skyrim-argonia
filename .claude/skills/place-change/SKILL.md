@@ -84,8 +84,7 @@ A door or a way is moved for reach only as `place-walk`, Reaching a thing, says.
 - A world tree that stands wrong (too high, sunk too deep, in the way) is moved by Move this tree, which makes it the
   place's row (the world's one cleared there); its note names its type and measured sink, and `notes` lists tree
   notes by tree type against the placement rule's sink. A depth the owner corrects on several trees of one type is a
-  change to how that type is seated (`world-plants`, How deep a tree stands: the placer's trunk-base seat for
-  a trunk tree, the sink window only for a kind without a trunk), never a hand fix tree by tree.
+  change to how that type is seated (`world-plants`, How deep a tree stands), never a hand fix tree by tree.
 - In the studio a thing slides along the ground by its middle handle, along one axis by E–W or N–S, up or down by
   Height alone; a nudge of 1, 10 or 50 units is the panel's Move a little.
 - A rule's output is changed by its stage alone: `python3 -m tools.places draft <stage> <place_id>` changes only the
@@ -181,10 +180,7 @@ and nothing further, and each world thing is cleared by one row. The ground unde
 
 ## Finishing a change
 
-`look <place> commit` seats again every door whose surround the session changed (a shell or doorway swapped, added,
-moved or raised whole), each the leaf of the frame it now stands in at that frame's maker's pose, and fails naming
-any door no maker's pair decides. A batch or a rebase never writes a door row from its own older copy: the draft
-check fails a door row set back to what main had before it changed it; take main's row and make the change on it.
+What a change does to doors is [place-doors](../place-doors/SKILL.md)'s (What a place change does to doors).
 
 The order of a change's checks:
 1. Before starting, take main: `git rebase origin/main`.

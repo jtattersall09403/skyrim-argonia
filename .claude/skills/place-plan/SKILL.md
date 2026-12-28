@@ -38,13 +38,13 @@ brings its own ground as a local patch (`place-site`), and every distance worked
 rough. The record moves only when the story or the owner moves the place (`place-research`, `--at x,y` to try a
 position). Give `--radius` the reach of everything the place lays when it runs past the record's footprint.
 
-Then write the place's character into its record, as three notes of the research record (`docs/design/town-character.md`):
-`idea`, the one idea in a sentence the player could say after five minutes there; `conflict`, the quarrel inside the
-place and who stands on each side; `arrival`, the moment that meets the player at a way in (two people, an hour and a
-spot). Write them from the record and the lore, read the candidate sources (`place-source`) with the idea in view, and
-once place-people has named the people, rewrite the conflict and the arrival to name them. Run
+Then write the place's character into its record, as two notes of the research record (`docs/design/town-character.md`):
+`idea`, the one idea in a sentence the player could say after five minutes there; `arrival`, who meets the player at a way in: two people,
+the hours, the spot and what they are doing there. Neither tells of a quarrel, a loss or a mystery: a story of the place is authored as a
+quest. Write them from the record and the lore, read the candidate sources (`place-source`) with the idea in view, and
+once place-people has named the people, rewrite the arrival to name them. Run
 `python3 -m tools.newworld.refresh` to load them. Nothing else about the place's life is written down twice: who
-rules is `held_by` and its `influences` (place-research), the secret is in `present`, the source's character is
+rules is `held_by` and its `influences` (place-research), a secret is in the place's quests, the source's character is
 `source`, the day is the people's routines.
 `python -m tools.places character <place_id>` checks the notes, news, services by size and ties.
 

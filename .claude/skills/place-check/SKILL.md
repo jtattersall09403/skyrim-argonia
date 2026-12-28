@@ -49,7 +49,7 @@ the place until it ends.
    the whole `draft check <place_id>`: the same fast phase, and only when it is clean a trial of the edit and every
    build check on it; it must say PASS. The trial records nothing: `built edit` then takes what it made.
 2. `python3 -m tools.places seat <place_id>`: 0 refs moved. `python -m tools.places character <place_id>`: ok (the
-   record's idea, conflict and arrival, news tellers, services by size, ties across households; a failure goes to
+   record's idea and arrival, news tellers, services by size, ties across households; a failure goes to
    `place-plan` for the notes, `place-people` for news and ties). `python -m tools.places runner <place_id>`: ok (the
    design's call on who runs it is recorded and each thing it shows is there; a failure goes to `place-rule` for
    the call, `place-research` for the influences, `place-people` for members, `talk-write` for lines), and the

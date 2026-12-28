@@ -401,7 +401,7 @@ The sections are those of [quest-record.md](quest-record.md) §2.
 10b. **Terms**: the quest's `terms` (§3a step 5).
 11. **Topics**, per person and stage window, in the order the player meets them:
     - prompts follow dialogue-write section 4;
-    - a line about a village's sick Hist follows place-story "Quest states";
+    - a line about a village's sick Hist follows dialogue-write;
     - the `intent` says in plain words every fact the line gives (quest-record.md, the topics section);
     - lines follow dialogue-write section 4 (a line that moves a stage never refuses; a question has a reply topic
       per answer);

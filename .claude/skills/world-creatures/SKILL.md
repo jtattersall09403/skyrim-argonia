@@ -7,7 +7,7 @@ description: The new world's creatures, hostile people and critters changed by e
 
 Each change here is an edit of the built world ([world-build](../world-build/SKILL.md)). The design and its
 numbers are [ecology](../../../docs/design/ecology.md). A place's own people, animals and critters are its own files' (`place-npcs`,
-`place-grounds`).
+`place-grounds`). A crocodile is placed in water alone: no row, place or text puts one on a bank, a roof or a deck.
 
 The creatures change by a row of `newworld/sources/ecology_patches.jsonl` and an edit over the cells it means:
 
@@ -30,7 +30,7 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 | `relabel` | `kind`, `hostile`, optional `base` | every creature of that kind (of that one record only, with `base`) counted hostile or calm (How a creature behaves, below) | `patch.py` |
 | `thicken` | | the countryside's calm animals at the province's own density: each cell short of Skyrim's calm animals per cell of its like class, times its habitat's ratio, is given groups of its region's own calm kinds; every creature is kept, clear of roads and places; every calm kind a region's plan gives is placed there at least once | `thicken.py` |
 | `unhide` | | every calm walking kind stands where a walker sees it, on open ground of its habitat lower than itself, by its bindings row's measured `stands`; `thicken` keeps the same rule. Both measure cover by the grass's median blade, never its tallest | `seen.py` |
-| `approach` | `places: "built"` | a built place's own wild life round its ways in and along the roads near it, at the surrounding country's density, Skyrim's village counts the floor: insects and birds as critter spawners only, a bird critter at every way in; no actor its people would fight, no wild animal inside a town, and no hostile near a way in or on any held cell of a place held since the creatures were laid | `approach.py`, `foes.own_ground` |
+| `approach` | `places: "built"` | a built place's own wild life round its ways in and along the roads near it, at the surrounding country's density, Skyrim's village counts the floor: insects and birds as critter spawners only, a bird critter at each way in; a place whose builder chose no such life (`place-grounds`, Small life) has it taken out by `remove` rows that name its cells; no actor its people would fight, no wild animal inside a town, and no hostile near a way in or on any held cell of a place held since the creatures were laid | `approach.py`, `foes.own_ground` |
 | `swarm` | `per: 4, hist: 5, ring: [3, 14], cap: 12` | every torchbug spot of the wilds grown to a swarm within the night spawner's leash | `swarm.py` |
 | `landing` | `marker`, `spawners`, `per`, optional `ring` [near, far], `lift` (units) | that many landing markers round every critter of those spawner records, each its `lift` above the ground at its own spot (over water, above the surface), in `ecology/landing`: flying insects die at once with no plant of Skyrim's list or landing marker in reach | `patch.py` |
 | `relook` | | every placed hostile person drawn from a look whose winning record (the load order's last override) is Unaggressive, or is a test actor of Skyrim's, redrawn from its group's looks in place | `looks.py` |

@@ -1,6 +1,6 @@
 ---
 name: place-rooms
-description: A place's interiors - the source's rooms carried with their door pairs and arrivals, a building's rooms added from one other source, a room made new from a kit when no held cell serves, inner and back doors, cuts and strips, locks, each household its own room (a different carried plan where many buildings share one, the rooms' use and furnishing per household, no two rooms near copies) and the name each room's door shows. Use when the baseline's rooms are carried, when several buildings share one source interior, when a story needs a room the source lacks, when a room keeps too much or too little, and when a room's name is wrong.
+description: A place's interiors - the source's rooms carried with their door pairs and arrivals, a building's rooms added from one other source, a room made new from a kit when no held cell serves, inner and back doors, cuts and strips, locks, each household its own room (a different carried plan where many buildings share one, the rooms' use and furnishing per household, no two rooms near copies), a wall that is one plain colour faced, and the name each room's door shows. Use when the baseline's rooms are carried, when several buildings share one source interior, when a story needs a room the source lacks, when a room keeps too much or too little, when a wall reads as one colour, and when a room's name is wrong.
 ---
 
 # Rooms
@@ -132,8 +132,7 @@ furniture on the same spots).
    tools.places interiors <place> surfaces --plan <source_id>/<cell> ... [--planes]` gives each plan's share of stone
    and of plain glaze (the ceramic plaster, one flat colour) from its real triangles, and with `--planes` every glazed
    wall plane. A stone shell is no Argonian home (only the Xanmeer is stone); prefer the plan with no glaze. A
-   glazed plan once carried is faced (`place-interiors`, [setting
-   things](../place-interiors/references/setting-things.md), Walls of one colour).
+   glazed plan once carried is faced (Walls of one colour, below).
 
    **Rehousing.** `python -m tools.places rehouse <place> <space> <source_id>/<cell> --why "<why>"` carries the choice
    out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes an
@@ -162,6 +161,57 @@ furniture on the same spots).
 The shell stays as carried: its walls, doors and arrivals, its floor (the navmesh rests on it) and every ref a
 person, a quest or a promise names (a swapped piece keeps its id; a moved one is re-pointed). A room that cannot be made to fit its
 household within its shell takes another carried room by step 1.
+
+## Walls of one colour
+
+No wall, floor or ceiling a player sees is one plain colour, and one plain board laid over every wall is one plain
+colour too. The cheapest cure is the plan: chosen before carrying
+(Each household its own room, above); a room that needs no facing is an hour's work, a faced one
+two to three. A carried plan whose shell has glazed plaster (`interiors <place> surfaces --space <room> --planes`
+lists every glazed wall plane: which way it faces, where it stands, its extent and area) has each field faced so
+that no open glaze wider than a hand shows from anywhere a player stands, and faced as a builder frames a wall:
+
+- **The frame.** A post at each corner and at each panel's end, and a horizontal rail along every join between
+  rows of facing (Murkmire's cypress beams and platform pillars), the rows meeting or overlapping behind it so no
+  seam of plaster shows above or below the rail. The rail and posts make a wall read as built and are where things
+  hang.
+- **Below the rail**, boards as a dado.
+- **Above the rail**, by the household's trade, and no two walls of a room alike: woven reed and mat panels for a
+  healer; hides and feather strings for a hide or feather trader; carved and half-finished boards, hides stretched to
+  dry, tool racks and a woven mat for carvers; cloth and loom hangings for weavers; nets for a net loft; a wall left
+  as reed or daub. A side room or alcove takes a facing other than its hall's. The plain board is used least where
+  the eye lands first from the door.
+- **Breaks.** Inside one wall, break a long run where the household would: shelves with bowls and jars, hung strings
+  of fish, peppers and herbs, a net, a hide, a banner, each hung from a peg, the rail or a post.
+
+A woven reed or mat facing shows the glaze through its weave, so it hangs over boards, never straight on the glaze.
+Murkmire's plank walls are one flat face a few units off their origin: measure the face against the wall's plane,
+so it stands in front of the glaze, never in it or behind it. Each facing piece stands upright 3 off the wall on its
+glazed side.
+
+**The door surround first.** A door is the first thing a player sees of a room, and the wall round it is boarded
+before any other: boards on both sides up to the frame's outer edge, from the floor, and a board over the frame's
+head, all behind the frame's face so the door still sits in its wall as it sat in the bare one, never across the
+leaf. Where furniture stands too near a jamb for a board, a post (a platform pillar) closes the strip between the
+frame and the furniture.
+
+**Then every field, and every seam.** `interiors <place> surfaces --space <room> --open [--session]` lists every
+patch of glaze still seen from straight on and from a slant: its side, where it stands, its extent and area, and
+`door` on a patch in a door's surround. Cover each one: a field with boards; a seam between rows of facing, or a
+strip at the floor or under a ceiling, with a thin board flat over it (a rail in front of a seam frames it, but the
+seam still shows above and below the rail from a slant); a door's reveal with a frame. A facing piece never stands
+inside furniture: set the board behind it 3 off the wall and move the furniture forward against the facing, or use
+a post.
+
+**Then the doors and the look.** `python -m tools.places.draft.doors <place>` reads every door again. A door it
+now reads proud of its wall or sunk in it is judged against a facing piece near it (a board on the next wall can be
+taken for the wall round the door): take the pieces near it out one at a time until the reading clears, and set
+that one back or leave it out. A room is faced when `surfaces` lists no patch in a door's surround and none over 1.5 m2, and every door reads flush.
+
+The draft check holds every room of ours to this: a patch of open glaze over 1.5 m2 fails it (a faced wall leaves
+only edge patches under that), and so does any open glaze in a door's surround, however small. A glazed room
+carried before it is faced is listed in the place's `glaze_owed.jsonl` with its open area, held there and never
+worse, and its row goes the day it is faced; a room a player can see is never left owed once its facing is begun.
 
 ## Fitting the building outside
 

@@ -105,8 +105,7 @@ Into the square goes each plain static, and each plant and small tree our own co
 solid shape in it is cut to what a walker two metres off can tell. A thing that opens, burns, glows by the hour, is taken, has its picture swapped by its record, or
 sways because a builder or a hand planted it so, is drawn by itself, once for each of its materials, each time it is placed.
 
-**Gideon, Thorn and Tsonac are cut no further until the owner has walked them** and their frame rate has been read there; the steps below are for
-places being made.
+A place that stands is cut further only when he asks (the ruling `P-triangle-cutting-stops-until-his-walk` in `docs/rulings-index.jsonl` says which wait on his walk). A place being made is made light as it goes.
 
 A place comes out at its cost the first time, because each part is made light where it is made:
 

@@ -149,7 +149,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 
 ## 4. Voice rules
 
-- **A line about a village's sick Hist** follows place-story "Quest states".
+- **A line about a village's sick Hist** (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from, and is said only from that stage on, when the tree is built sick (place-story, Quest states); `python3 -m tools.places.sick_hist` passes.
 - **A line tells; a question is a choice.** A speaker asks the player something ("What name?", "Did you see?", "Give
   me a reason", "Are you crossing?") only when the brief lists the reply topics. With none, the speaker says what
   they know or what they need, as a statement.

@@ -115,6 +115,6 @@ on without asking, members who wear no mark, the dreamers in the forts' cellars)
 **Delivered from the entries.** Each person an entry names is cast in the people source with the trade and the
 household the entry gives (`place-people`, Members of who runs it), works and sleeps where the entry says
 (`place-npcs`), carries their stance into their lines (`talk-write`, rule 10) and enters the promise list
-through their row (`place-plan`); the hooks go into the record's `present` note (`place-story`).
+through their row (`place-plan`); the hooks stay in the entries (place-research, Hooks of who runs it).
 `python -m tools.places state --check <place>` fails a drafted place that is not hostile without both entries, or
 with a person the people source does not give the trade and household it names.

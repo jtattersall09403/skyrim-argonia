@@ -4,7 +4,7 @@ import json
 from tools.places import character as ch
 
 NAMES = ["Vosh-Leera", "Weeltul", "Mizeera", "Okazhu", "Luxeela", "Tikaasi", "Hokaxu", "Sheeluxa"]
-NOTES = {"idea": "A market town.", "conflict": "Mizeera quarrels with Okazhu.",
+NOTES = {"idea": "A market town.",
          "arrival": "Vosh-Leera turns a Stormhold buyer away at the pool from nine to noon."}
 
 

@@ -172,14 +172,14 @@ their settings (Q16, Q19 to Q23); Goodall's "top-down"; the repeated tomb as Mor
 *Test:* cover the name. **Pass** if somebody who knows the lore can say whose place it is and in which region. **Fail** if it could
 be moved to another people or another game with a change of names.
 
-### 9. The story comes out of the place
+### 9. Its life comes out of the place
 
-What is happening now, the custom and the hook each follow from the physical place: the flood that is due, the beast in the ribs, the
-stake that has been pulled, the roof that will not last the season. A custom is something people do for a purpose that the player can
-see. One trouble is enough. What the main quest needs of the place is part of its design from the first line.
+What people do there, the custom, and the sound or smell each follow from the physical place. A custom is something people do for a purpose that the player can
+see. The record tells no story: it says nothing of what is happening there now and hints at no quarrel, loss or mystery. Local stories
+are authored later as quests, and they too will start from the form. What the main quest needs of the place is part of its design from the first line.
 
-*Rests on:* the owner's "also with interesting local story hooks"; the Gnisis mine, which feeds the town and is sick.
-*Test:* take the form away. **Pass** if the story then makes no sense. **Fail** if it could be told of any village.
+*Rests on:* the owner's "We will properly author local stories and quests later" (chat, 2026-12-28); the Gnisis mine, which feeds the town.
+*Test:* take the form away. **Pass** if the custom then makes no sense. **Fail** if it could be told of any village, or if the record tells of a trouble.
 
 ### 10. Everything promised can be built
 
@@ -421,6 +421,6 @@ writer's reasons.
 6. What needs magic to be true? (Nothing; or one documented power, in one of the few.)
 7. Read aloud, is any of it whimsical, cute, a riddle, a joke or office work? (No.)
 8. With the name covered, whose place is it, and in which region? (The right ones.)
-9. With the form taken away, does the story still stand up? (No.)
+9. With the form taken away, does the custom still make sense? (No.) Does the record tell of a trouble there now? (No.)
 10. What kit piece, held thing or block delivers each promise? (One for each.)
 11. Who gave the name, in what language, from which attested words? (As `name_from` says, and it fits.)

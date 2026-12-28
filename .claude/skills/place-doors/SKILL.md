@@ -168,6 +168,8 @@ row's way out`.
 | A room given or changed | re-point the door (rule 4) |
 | A building added from a second source | its door at that source's seat |
 | Ground changed near a door | the building's seat by `place-site`, the door with it |
+| A shell or doorway swapped, added, moved or raised whole in a look session | nothing by hand: `look <place> commit` seats each such door again, the leaf of the frame it now stands in at that frame's maker's pose, and fails naming any door no maker's pair decides |
+| A batch or a rebase that would write a door row from its own older copy | take main's row and make the change on it: the draft check fails a door row set back to what main had before it changed it |
 
 ## The door check
 

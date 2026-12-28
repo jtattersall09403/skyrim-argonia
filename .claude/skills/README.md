@@ -41,11 +41,11 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-kit-finish`: A kit's outside at Skyrim's cost: backs, lanterns and windows, joined streets, the whole view counted.
 - `place-source`: Settle how a place is made (custom from kits; a source place only where the owner allows it), and find and judge an allowed source.
 - `place-site`: Put a place's source onto our ground.
-- `place-design`: Design a settlement as a place in a game before its rooms are made or dressed.
+- `place-design`: Design a place as a place in a game before its rooms are made or dressed: a settlement's buildings and cast, what moves and why, and a delve, ruin or cave by [dungeon-design](../../docs/design/dungeon-design.md).
 - `place-rule`: Who runs a place and how a player can tell, and what the state and its secret order are there.
 - `place-adapt`: Adapt a carried source place to what our record says the place is.
 - `place-rooms`: A place's interiors.
-- `place-kit-rooms`: Build a room from a modular kit. A whole dungeon is designed first, by [dungeon-design](../../docs/design/dungeon-design.md).
+- `place-kit-rooms`: Build a room from a modular kit. A whole dungeon is designed first (`place-design`).
 - `place-kit-structures`: Build an outdoor stone structure from a modular kit.
 - `place-doors`: Every door of a place, outside and inside.
 - `place-streets`: A place's walking.

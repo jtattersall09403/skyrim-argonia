@@ -29,10 +29,10 @@ with their class, the fact that needs them and the built bed and spot they take.
   of its people are of each race and why each outsider people lives there (written by `place-research`).
 - The actor each person is built on: the row of `base_from` in the source bundle's `npcs.jsonl`
   (`out/places/bundles/src.<source_id>/`). It gives body, kit and behaviour; its race and sex follow the cast below.
-- The place record's `idea`, `conflict` and `arrival` notes (`place-plan`). A person is made to fit them, and the
-  conflict and arrival are rewritten to name the people once they exist.
+- The place record's `idea` and `arrival` notes (`place-plan`). A person is made to fit them, and the
+  arrival is rewritten to name its people once they exist.
 - The place record: `db.open("newworld")`, tables `place` (kind, culture, population, held by), `place_note` (read
-  `people`, `economy`, `present`, `history`, `look`, `under`, `dangers`) and `place_give` (its promises, by `seq`).
+  `people`, `economy`, `history`, `look`, `under`, `dangers`) and `place_give` (its promises, by `seq`).
 - The place's wealth: `python3 -m tools.newworld.wealth show <place_id>` (band P1 to P5).
 - The person bands W1 to W5: `person_wealth_bands` in `newworld/sources/stock/scale.json`; each band's `about` says
   what a person of it owns.
@@ -163,7 +163,7 @@ they are. A place whose record has none goes back to `place-research` first (the
 3. Make each household a family that reads as one: at most three generations, the elder a parent of the head or
    the partner, ties that agree with each person's sex. Record every tie a backstory states as a `relations` row
    (`{to, kind}`) on the person it is said of, so that the tie is a fact of the database.
-4. Tie the households to each other, as the record's conflict says: friends, rivals, a debt (`owes`), a
+4. Tie the households to each other by their trades, kin and dealings: friends, rivals, a debt (`owes`), a
    master and apprentice (`works-for`), each a `relations` row on the person it is said of, with a `relationships`
    note on each side that says why in a full sentence. In a town or city at least one person in five holds a tie that
    is not kin, and ties of every kind number at least one person in five (Skyrim's settlements: 0.21 to 1.4
@@ -189,7 +189,7 @@ Copy `role` from `people.jsonl` unchanged. The `trade` is what the person does, 
   the resident whose trade says the most of the promise's kind and detail. Choose who keeps it by writing their
   trade in the promise's words ("rootworm handler at the root landing").
 - **Every other resident**: a trade the place's record supports. Start from the `economy` note (what the place
-  makes, trades and needs), then `people`, `present` and `look`, then the culture and the region's lore.
+  makes, trades and needs), then `people` and `look`, then the culture and the region's lore.
   The goods named in the economy note take the most hands. A household's trades hang together, as kin work
   together: a smith's partner tans, their child is the apprentice. An elder keeps the lighter work of an old
   trade. No trade is held by more than two people of the place unless the economy note makes it the place's
@@ -213,7 +213,7 @@ Read the band's `about` in the scale and choose the one that describes the perso
 - W3: a skilled trade, the head and partner of an ordinary household, the guard's leader.
 - A trader or other service person reaches the place's number where their trade is the place's wealth (a P4
   city's market trader, smith and apothecary are W4). Those who serve travellers for a fare or a bed stay W3.
-- W5 only for a person the record's `people` or `present` note names as rich or ruling.
+- W5 only for a person the record's `people` note names as rich or ruling.
 - W1 only with the reason in the backstory (a debtor working off what is owed).
 - Within a household no member's band is above its head's.
 

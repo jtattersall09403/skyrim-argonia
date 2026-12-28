@@ -41,6 +41,6 @@ On the small world the stages from `land` to `readback` run with `dressing` amon
 the province are printed and not judged; the run names each with its reason.
 
 The read-back's `lod`, `deploy` and `places` rows judge the other machines' work. They run in the whole read-back
-(`python3 -m tools.newworld.verify`) once the LOD is built, the world file deployed and the built places rebuilt.
+(`python3 -m tools.newworld.verify`) once the LOD is built, the world file deployed and the places' game files written.
 
 Before a long job on another machine reads the world file, `tools/newworld/edit.sh settled` must exit 0. The far view's preflight runs it.

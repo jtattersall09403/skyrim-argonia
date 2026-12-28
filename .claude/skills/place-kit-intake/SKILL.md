@@ -108,6 +108,23 @@ place of `export.py take`: [first-kit-rebuild.md](first-kit-rebuild.md).
    runs, and each one placed gets its row by `stock.fill`), and a DOOR row as a door of ours over the kit's leaf, with the sounds and name of Skyrim's Imperial "Wooden Door"
    (`own_bases.KIT_DOOR_COPY`, as the load order's winner has it).
 
+### Things people use
+
+A seat, a bed, a work station or a container works because of its record and the marker in its model, never its shape.
+Use the held piece wherever it looks right. A made look for one is a copy of the held record, as the load order's
+winner has it, with our model on it, and our model carries the same marker at the same place:
+
+| Thing | Record | What makes it work |
+|---|---|---|
+| Seat | FURN | a sit marker in the model (34 units over the floor) and the record's own marker rows |
+| Bed | FURN | a lie-down marker, the keyword `RaceToScale` (a bedroll `FurnitureBedRoll` too), the owner on the placed bed |
+| Cooking pot, grindstone, enchanter, alchemy bench | FURN | the record's bench type, its keywords, one standing marker |
+| Barrel, sack | CONT | a still model of one body |
+| Chest, cupboard, wardrobe, end table | CONT | a model with its open and close movements |
+
+Whatever moves (a lid, a door, a bellows) and every crafting station stays the held piece. The room's list says which
+containers open and whose they are, and `place-stock` fills those; the rest are fixed dressing.
+
 **Everything a person walks on is solid**, the paving with the rest: the game stands a person on what is solid, so over paving without
 collision they wade to the shins in it, and the walking mesh is cut on the land beneath. Walls, stairs, bridges and quays come with
 collision from the kit; one without is a kit fault. Roofs, chimneys, creepers and drains need none. A ramp, a tilted slab or a leaf may be
@@ -250,8 +267,7 @@ smith's, a weaver's, a seat, a strongbox), its outdoor stations (moored boats, r
 carts and coach stops) and the signs and banners the kit hung on it; then every kit sign with its pose.
 
 - **It is the place's list of services**, each staffed. Read it with the building names before the cast is designed (`place-design`, The cast, which
-  also needs the place's call of who runs it and its `the_state` entries first). The cast is made only when each room has its use and its beds in the
-  programme (`python -m tools.places built_first beds <place> <the kit's cities/<city>>`, again for a room the kit has changed). Its
+  says what must stand before it). Its
   things are given out by `place-design`, Built things first; a travel server stands at the boat or stop the kit built.
 - **The kit's signs** are kept as it placed them (`place-signs`, A kit-built place's signs). Where a light kit leaves a spot for a sign of
   ours (`reservations.json`, role `sign`), `refs` hangs the held piece it asks for, a trade disc on an arm with a second one at its back so it

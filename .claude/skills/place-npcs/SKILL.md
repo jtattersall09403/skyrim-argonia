@@ -8,7 +8,7 @@ description: A person of a place, any person (a child, an elder at home, a guard
 Step 7 of the place path ([place-system](../place-system/SKILL.md)), entered for every person of a place, whatever
 their kind: a worker, a child, an elder at home, a guard, a beggar, a bandit, a quest person. A person is made in the
 order below; each part is owned by one skill, and its check is the read-back that says it holds. This skill owns
-parts 2, 7 and 8 itself; the draft gives placeholder names until part 1 is done.
+parts 2, 6a, 7 and 8 itself; the draft gives placeholder names until part 1 is done.
 
 | # | Part | Skill and section | Tool | Check (read-back) |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@ parts 2, 7 and 8 itself; the draft gives placeholder names until part 1 is done.
 | 4 | Voice and the shared lines they speak (barks) | `place-people`, Voice and the shared lines they speak | `tools/places/voices.py` | the draft check (voice shares); `check people` (no voice); questcheck's vanilla-talk (leaks) |
 | 5 | Clothes and gear | `place-stock`, 4 (Materials) and 5 (People's possessions); a guard's issue | the stock source; the worn-mesh audit | `faces` (`same_dress`, `hidden_face`); `wornmesh` |
 | 6 | What they carry and own | `place-stock`, 5 (People's possessions, Containers' contents) | the stock source | the build's `stock` check |
+| 6a | The spells they cast, for a healer, a guard or another trade their culture gives magic | this skill, Spells people cast | the actor base | the build's `people` check |
 | 7 | Bed, day and spots | this skill, On the source's own furniture to A day of one's own; the way between two stops, `place-streets`, Walks, patrols and spots | `draft people`; `tools.places.life` | `life check`; `draft check`; the build's `people` check |
 | 7a | Something to do at each stop, and the sounds round it: idle markers, seats, work furniture, point sounds | `place-interiors`, [setting things](../place-interiors/references/setting-things.md): Where people spend the day; Point sounds | `tools.places idles` | `life check` |
 | 8 | A service, if they give one; a shop's day | this skill, A service-giver, step by step | the place build's services | the build's `services` and `doors` checks; a new shape's walk card |
@@ -61,7 +62,7 @@ under another short name, so every death a quest reads can happen and every subt
 A guard's dress is its place's issue (`place-stock`, the scale's `guard_issue` row): every guard of a place wears and
 carries that place's kit, and the kit's pieces are those the worn-mesh audit passes.
 
-### Spells people cast
+## Spells people cast
 
 A person whose trade the culture's `people_cast` names in `newworld/sources/magic/magic.json` (healers, guards,
 grave-singers, wardens, pilots) carries those spells on their actor base, never levelled; a spell seller casts from
@@ -85,9 +86,14 @@ arrival reaches, by a body's width, and `--fix` moves those written as points. L
 something to do there and a sound where one belongs: the idle markers and point sounds of
 [setting things](../place-interiors/references/setting-things.md) (Where people spend the day; Point sounds).
 
+A ship's cook (`place-light`, A camp fire: she has no fire aboard) works as Skyrim's cooks work at a kitchen table: behind
+her table with its food, ladle and pot as dressing, at a `BrowseIdleMarker` facing the table, her work stop on that marker (its idles
+are IdleExamine and IdleStudy; Bethesda's choice at the kitchen tables of the Blue Palace, Understone Keep and the Thalmor Embassy,
+where it stands among the food).
+
 The place record's `arrival` note names the two people of the arrival moment, their spot in sight of a way in and
 their hours. Give each of them a work or day stop there for those hours, a few metres apart, so the player who arrives
-meets them and hears their quarrel on speaking to either (their lines are talk-write's).
+meets them at what they are doing and hears of it on speaking to either (their lines are talk-write's).
 
 ## How complete people are
 
@@ -179,10 +185,6 @@ day and the late evening go by the kind of place, and the `people` stage sets bo
   (the plank stays a way for the player). A person a story needs aboard at some hour is a ship's person; a quest
   that names them otherwise is brought into agreement (`docs/design/consistency.md`). Check every stop's space and
   point against the ship's deck and hold: `look <place> at <person>` per stop.
-- A ship's cook (`place-light`, A camp fire: she has no fire aboard) works as Skyrim's cooks work at a kitchen table: behind
-  her table with its food, ladle and pot as dressing, at a `BrowseIdleMarker` facing the table, her work stop on that marker (its idles
-  are IdleExamine and IdleStudy; Bethesda's choice at the kitchen tables of the Blue Palace, Understone Keep and the Thalmor Embassy,
-  where it stands among the food).
 
 The `people` stage sets every routine's work stop to the person's `work`; a role's spot is set with `draft.roles`
 `{<role>: {space, pos}}`.

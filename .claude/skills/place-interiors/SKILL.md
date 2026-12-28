@@ -1,6 +1,6 @@
 ---
 name: place-interiors
-description: Furnish and dress a place, the whole recipe - its rooms, of every kind the game holds (a home, a shop, a court, a temple, a ship, a wreck, a ruin, a Xanmeer, a mine, a lair, a cavern nobody built), and its streets, squares, yards, stalls and arcades - the whole place planned first, every room's list written to Skyrim's amounts and kinds before the first is placed, all of them placed by one resumable command (tools.places furnish) that checks, counts and states the figure, and a random sample read cold at the end. Routes to one reference per family of kinds and per starting point. Use when any place, room or space is to be furnished, refurnished or dressed, a wall reads as one colour, a seat or idle spot is wanted, or an invisible wall is judged.
+description: Furnish and dress a place, the whole recipe - its rooms, of every kind the game holds (a home, a shop, a court, a temple, a ship, a wreck, a ruin, a Xanmeer, a mine, a lair, a cavern nobody built), and its streets, squares, yards, stalls and arcades - the whole place planned first, every room's list written to Skyrim's amounts and kinds before the first is placed, all of them placed by one resumable command (tools.places furnish) that checks, counts and states the figure, and a random sample read cold at the end. Routes to one reference per family of kinds and per starting point. Use when any place, room or space is to be furnished, refurnished or dressed, a seat or idle spot is wanted, or an invisible wall is judged.
 ---
 
 # Furnishing and dressing a place
@@ -158,7 +158,7 @@ bed, a table or a household.
 | Natural caverns: root caverns, flooded caves, warrens, beast lairs | [natural-caverns](references/natural-caverns.md) |
 
 How each thing is set once it is chosen (one set and band, things by something, gravity, soft and hard, scale,
-walkable, the check), walls of one colour, where people spend the day and point sounds:
+walkable, the check), where people spend the day and point sounds:
 [setting things](references/setting-things.md).
 
 A kind that fits no family is added to `interior_kinds.py` with its family, or a new family is made with its own

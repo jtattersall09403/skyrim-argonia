@@ -1,12 +1,12 @@
 """A drafted place's character and the life it promises, checked from its record (docs/design/town-character.md).
 
 The place's character lives in its record, as notes like any other (newworld/sources/research/places, aspects in
-newworld/sources/key.json): `idea` (the one idea), `conflict` (the quarrel and the named people on each side) and
+newworld/sources/key.json): `idea` (the one idea) and
 `arrival` (the moment at a way in), and on its people `news` (what each tells as local news, theirs alone). Ties are
 the people source's `relations`. This verb checks what records can hold; the rest is judged by eye.
 
-- **character**: a drafted place (one with a people source) has its idea, conflict and arrival notes; in a city or
-  town the arrival and the conflict each name at least one of the place's own people (Skyrim's cities and larger
+- **character**: a drafted place (one with a people source) has its idea and arrival notes; in a city or
+  town the arrival names at least one of the place's own people (Skyrim's cities and larger
   towns greet the player with a moment between named people: the arrival scenes, measured in
   docs/research/skyrim/living-towns.md).
 - **news**: in a place of eight people or more, at least two of its people tell news (how many more is the place's
@@ -35,7 +35,7 @@ DB = ROOT / "newworld" / "story" / "data" / "db"
 SOURCES = ROOT / "newworld" / "sources" / "people"
 SKYRIM = ROOT / "newworld" / "sources" / "life" / "skyrim_towns.json"
 
-ASPECTS = ("idea", "conflict", "arrival")
+ASPECTS = ("idea", "arrival")
 KIN = {"parent-of", "partner-of", "sibling-of", "kin-of"}
 SERVICES = {
     "city": {"inn": {"trader-innkeeper"}, "general trader": {"trader-general"}, "smith": {"trader-blacksmith"},
@@ -67,10 +67,8 @@ def named(text: str, names: list[str]) -> list[str]:
 
 def check_notes(notes: dict[str, str], size: str, names: list[str], tellers: int) -> list[str]:
     faults = [f"character: the record has no '{a}' note" for a in ASPECTS if not notes.get(a, "").strip()]
-    if size in ("city", "town"):
-        for a in ("arrival", "conflict"):
-            if notes.get(a) and not named(notes[a], names):
-                faults.append(f"character: the {a} names none of the place's people")
+    if size in ("city", "town") and notes.get("arrival") and not named(notes["arrival"], names):
+        faults.append("character: the arrival names none of the place's people")
     n = len(names)
     need = 2 if n >= 8 else 0
     if tellers < need:

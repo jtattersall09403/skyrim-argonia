@@ -67,14 +67,3 @@ collects: talk, quest lines with their prompts, scenes with their outcomes, jour
   in the game" and counted as their own row of the totals.
 - A new kind of dialogue store is a change to `store.py`, then to this generator and its test
   (`tools/tests/test_newworld_dialogue_explorer.py`).
-
-**Topics in the rewrite trial** are flagged from the manifest `~/.argonia/state/dialogue-trial.jsonl` (kept off main: the trial is
-iterated on its own branch until the owner says), one row per trial text: `answer`, `row` (the store id of the row it replaces, or
-null for a whole answer), `status` (`trial` or `rewritten`), `label`, `text`, `models` (Morrowind line numbers only: never their
-text) and `source`. A sample in the trial's format (`## Lnn. ...`, `**(1) Standing:** <row>`, then
-`**(k) <label> (..., models mw1, mw2):** <text>`) is loaded with
-
-    python3 -m tools.newworld.dialogue_explorer trial load <sample.md> --source <name>
-
-which replaces that source's rows and says any standing row it could not find; `trial list` shows them. The manifest is part of the
-page's version, so loading a sample makes the explorer owed.

@@ -192,8 +192,8 @@ Where the kit's own road meets the world's, the gap between them inside the plac
 1. Find the world road's last dry point (a road that ends on a map pin in water stops being used where it gets wet) and lay the kit's
    road from its gate to that point, its ground and its paint, inside the footprint.
 2. Stop the world's road there with a row of `newworld/sources/roads/ends.jsonl` (`road`, `place`, `at` the point where the kit's
-   road begins, `why`), so the world lays none of its own road over the kit's: it waits for the world
-   change that takes it (`world-build`, section 5, says when).
+   road begins, `why`), so the world lays none of its own road over the kit's. Once the row has
+   landed, the edit `tools/newworld/edit.sh road --road <id> --why "..."` takes it (`world-build`, section 3).
 3. A place that is one end of a road between two places (a fort and its city) lays the whole of the road on its own ground, through the
    gates the kit gives it. The road is in the world's database too, or the Atlas and every reader of the network show none: a `link` row
    of class `place` ([world-roads](../world-roads/SKILL.md), A road added), given as the way's `road` in both places'
@@ -217,8 +217,8 @@ Where the kit's own road meets the world's, the gap between them inside the plac
 3. **The country up to the walls.** The base left every place a bare circle (`radius_m`, 300 m for a city) with no plant in it, and a
    kit city fills about a quarter of its circle. When the pieces, the paint and the ground are right,
    `python -m tools.newworld.place.openpad <places> --look <png> --write` (all the places that share the circle; about 90 s) gives the
-   rest back: a `flora_patches.jsonl` row for the world's own plants on the untouched ground, which waits for the world change
-   that takes it (`world-build`, section 5, says when), and rows of the place itself (layout "the ground the place moved, outside its walls") on the ground it
+   rest back: a `flora_patches.jsonl` row for the world's own plants on the untouched ground, which the edit
+   `tools/newworld/edit.sh plants --cells <the row's cells> --why "..."` takes once it has landed (`world-build`, section 3), and rows of the place itself (layout "the ground the place moved, outside its walls") on the ground it
    moved. Read the picture: green is country, grey the city, its roads and their foot. It is run once, when the city stands; where the outline or the ground
    changes later, the plants in the way are taken out by hand (4).
 4. **Clear of the ways.** `python -m tools.places.approach <place>`: a plant of the place's own that stands before a gate, or on the world road (the

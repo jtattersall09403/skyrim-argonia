@@ -16,16 +16,18 @@ explorer, the talk briefs and the checks read it from the same place as every ot
 | Note | On | What it says | Written by |
 |---|---|---|---|
 | `idea` | place | the one idea, in a sentence the player could say after five minutes there | `place-plan`, step 1 |
-| `conflict` | place | the quarrel inside the place and the named people on each side | `place-plan`, named once the people exist |
-| `arrival` | place | the moment at a way in: two named people, the hours, the spot, what passes between them | `place-plan`, the same |
+| `arrival` | place | the moment at a way in: two named people, the hours, the spot, what they are doing there | `place-plan`, named once the people exist |
 | `news` | person | what this person tells as local news, theirs alone there, one item a sentence | `place-people` |
+
+None of them tells of a quarrel, a loss or a mystery at the place: its stories are authored as quests. A place built earlier may still store a
+`conflict` or a `present` note, which its people's talk was written from; neither is written for any other place.
 
 Everything else a design of the place needs already has a home, and is read there, never written again:
 
 | Part of a living place | Its home |
 |---|---|
-| who rules | `held_by`, the `present` note |
-| the secret | the `present` note and the place's quests |
+| who rules | `held_by`, the `influences` |
+| the secret | the place's quests |
 | the source's own character | `made.source_note` |
 | the society, the trades, the odd ones | the people source: households, trades, `backstory` notes |
 | ties across households | the people source's `relations` (friend, rival, owes, works for), each with a `relationships` note |
@@ -45,20 +47,20 @@ hand-work list until it is done.
 
 In the order of the place path; a layer that cannot say the idea says why in its own record.
 
-1. **place-plan** writes `idea`, then `conflict` and `arrival`, and chooses the source with the idea in view: a source
+1. **place-plan** writes `idea`, then `arrival`, and chooses the source with the idea in view: a source
    whose centre is the idea's centre (a Hist, a fire, a hall) is worth more.
 2. **place-adapt** reads `made.source_note` and the idea, and swaps, keeps and adds by them.
 3. **place-people** gives each person a place in the society: a household, a trade from the economy, ties across
    households in a town or city (friend, rival, owes, works for), each with a note saying why, and `news` to at least
-   two people of a place of eight or more; then `place-plan` rewrites the conflict and the arrival to name them.
+   two people of a place of eight or more; then `place-plan` rewrites the arrival to name them.
 4. **place-npcs** builds the arrival moment: its two people stand at their spot at its hours, in sight of the way in.
 5. **place-rooms** gives each household its own room, and **place-interiors** puts in it the one thing that is
    theirs (from their people row), and lays the point sounds and the lights.
 6. **place-stock** sells what the place makes and keeps what each household's trade needs.
 7. **place-story** builds each quest state.
-8. **talk-write** quotes the idea and the conflict in every brief, gives each person's news to them alone (the
-   `talk.news` topic), lets each person speak of their ties, and writes the arrival pair's lines so the quarrel is
-   heard when the player speaks to either.
+8. **talk-write** quotes the idea in every brief, gives each person's news to them alone (the
+   `talk.news` topic), lets each person speak of their ties, and writes the arrival pair's lines so that what they are
+   doing is heard when the player speaks to either.
 9. **place-check** runs `python -m tools.places character <id>`.
 
 ## What tools check, and what is judged by eye
@@ -67,8 +69,8 @@ In the order of the place path; a layer that cannot say the idea says why in its
 `tools/tests/test_places_character.py`), each floor first run over Skyrim's own settlements (`--skyrim`, 0 failures);
 the consistency checker's draft family runs it on every drafted place ("the place's character falls short"):
 
-- a drafted place's record holds its `idea`, `conflict` and `arrival` notes; in a city or town the conflict and the
-  arrival each name at least one of its people;
+- a drafted place's record holds its `idea` and `arrival` notes; in a city or town the
+  arrival names at least one of its people;
 - at least two people of a place of eight or more tell news;
 - services by size: a city carries an inn, a general trader, a smith, an apothecary, a temple or Hist blessing and
   a trainer; a town of twenty or more an inn and a general trader;
@@ -79,9 +81,8 @@ reads, whether a house says who lives there, how the place sounds.
 
 ## Places not yet drafted
 
-Of the 259 place records, 253 have no `idea`, `conflict` or `arrival` note, and no person outside the six drafted
-places has a `news` note (there are no people outside them). None is filled now by rule: the idea is a judgement made
-with the record and the source in view, and the conflict, the arrival and the news name people who exist only once
+A place record that is not drafted has no `idea` or `arrival` note, and its people no `news`. None is filled by rule: the idea is a judgement made
+with the record and the source in view, and the arrival and the news name people who exist only once
 a place is drafted. Each is written at draft time, by `place-plan` and `place-people`; the check applies to a place
 once it has a people source.
 
@@ -114,7 +115,7 @@ journal entry. Its speakers are the place's own placed people, so nothing is add
 scene whose speakers' routines never have them both outdoors and awake at one hour could never play: `scenes check`
 names it and the build leaves it out until its pair or a routine changes. A scene is four to six lines between two
 people taking turns, and
-cites what it says: the place's `arrival`, `conflict` or `idea` note, or a person's `news` or `relationships` note.
+cites what it says: the place's `arrival` or `idea` note (an older place's `conflict` too), or a person's `news` or `relationships` note.
 `python3 -m tools.questform.scenes check` and the questform gate hold the rules; each built form passes the form's
 rules.
 

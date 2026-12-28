@@ -37,7 +37,7 @@ record.
 - The map draws SkyUI's `interface/map.swf`, which takes its markers from `interface/skyui/mapmarkerart.swf`: a marker of type
   number n shows frame n + 1, and 80 frames on while undiscovered. Ours is that file with our drawing on every type a place of ours
   can have, both states: one glyph a type in `newworld/art/map-markers/<Type>.svg`, bone fill, dark rim at the 'between' edge and a
-  narrow glow (owner, #131: "Go with the 'between' edge thickness, but reduce the width of the glow/shadow").
+  narrow glow.
 - To change one, or to give a type its first: the glyph's SVG, its number in `NUMBER` (`tools/newart/mapmarkers.py`), then
 
       python -m tools.newart.mapmarkers check             # it reads as a fill at map size

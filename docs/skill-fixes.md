@@ -41,7 +41,7 @@ proven, and deletes the row in the same commit.
 
 | Recipe | What is owed | Once | By |
 |---|---|---|---|
-| place-interiors (setting-things, Things people use) | The tool's own command for a made look on a held seat, bed or container, and its check | the first made one is built and read back | the furnishing lane (placing-tool) |
+| place-kit-intake (section 2, Things people use) | The tool's own command for a made look on a held seat, bed or container, and its check | the first made one is built and read back | the furnishing lane (placing-tool) |
 | place-interiors (How full a room is; what-the-run-settles, How a wall is composed), place-signs (indoors) | The owner on Gideon's rooms (chat, 2026-12-24): "The wall dressing in those images looks kind of just like bad interior design", "yeah overall a bit sparse", "Every room everywhere was looking too sparse": rooms held to Skyrim's own figures by one table a place, walls composed by bays | the owner passes the new pictures | the furnishing lane (placing-tool) |
 | place-interiors (streets and spaces) | The same method outdoors: how a space and a cover are read, a pavement dressed where 1.2 m of clear way stays past the thing, a stall as one set; [spaces-for-dressing](design/spaces-for-dressing.md), which still says never on a pavement, corrected in both repositories | the fish court and a second, unlike space are proven | the outdoor lane (placing-tool) |
 | place-kit-intake (sections 1 to 3), place-kit-finish (The streets joined) | The command that takes in a light-kit city's outside, and each street block joined into one drawn model with its own far model | the first light-kit city is taken in; Gideon's blocks are in its game files | the kits lane |

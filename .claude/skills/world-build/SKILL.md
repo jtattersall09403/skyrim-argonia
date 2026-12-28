@@ -5,8 +5,7 @@ description: The map of the world skills, and how the built world is changed - w
 
 # Change the built world
 
-What has been built stays built, and a change is an edit: "stuff that's been built stays built and if I want it edited then it is
-edited", and "it and only it is edited" (owner, 2026-12-26). The world stands under `out/newworld/`, layer by layer, and one world file, `ArgoniaNewWorld.esm`,
+What has been built stays built, and a change is an edit of the very thing asked about and nothing beside it. The world stands under `out/newworld/`, layer by layer, and one world file, `ArgoniaNewWorld.esm`,
 is written from it. No changed input, rule, table or record makes any of it again. One command does everything:
 
     tools/newworld/edit.sh state                                    what is built, and which of the game's files are to be written

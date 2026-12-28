@@ -170,7 +170,7 @@ README](../README.md)).
 
 ## Recording progress
 
-Each step of a main quest is marked in the work pile the dashboard reads, `start` as it begins and `done`
+Each step of a main quest is marked in the work pile that the charts read, `start` as it begins and `done`
 as it finishes: `python3 tooling/work_status.py done <item> --evidence "<commit, job or walk sheet>"`, committed with the step's own
 change. The items are `quest:<MN0N>:<step>`, the steps in order `fit` (the record fitted to the built places),
 `dialogue` (written by dialogue-write, its writers' own checks passed), `built` (quest-build's

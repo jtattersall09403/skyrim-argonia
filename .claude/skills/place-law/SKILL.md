@@ -85,7 +85,7 @@ designed:
 
 1. **Whether.** Find the place's row of the note's table. It shows the Owing only where its own record, its ruler or its
    trade gives a reason (an estate, a mine, a toll, a dock, a village with somebody harmed), never in every place. The call goes into the
-   record's `present` note in a sentence, or it is left out.
+   place's design in a sentence (`place-design`, The cast), or it is left out.
 2. **Who, on both sides.** One to three who work it off, at a job that the place really has, and somebody on the other side: the
    person harmed where it is fair, the one who bought the debt or adds to it where it is not. A mine or an estate may have a gang.
    They are cast in the class that fits them (`place-design`, The cast), on beds that are built.
