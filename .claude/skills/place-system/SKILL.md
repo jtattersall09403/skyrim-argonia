@@ -134,6 +134,7 @@ Which skill for a common job:
 | A source thing that makes no sense for our place | `place-adapt` |
 | A carried piece drawn wrong in the game while its record is right (white planes in a crown, mud on a fire's logs) | `place-site` (Lay the baseline, step 6: texture swaps on the mesh we ship) |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
+| A dungeon of any kind to design (a delve, ruin, cave, mine, tomb, wreck, fort cellar or lair): its size, levels, loops, puzzles and traps | [dungeon-design](../../../docs/design/dungeon-design.md), its sheet written with `place-design`; then `place-kit-rooms` |
 | A ruin, cave run, hall or chamber no source cell holds as it is (made new from a kit, or a carried room grown) | `place-rooms` (when to make one), then `place-kit-rooms` |
 | An outdoor stone structure no source holds whole (a plaza, terrace, shrine platform, quay edge, stone house) | `place-kit-structures` |
 | A door: its leaf against its frame, a gap or a crossing, a door in thin air, a door given a room, swapped, moved or scaled; its pair, arrival or the name it shows | `place-doors` |

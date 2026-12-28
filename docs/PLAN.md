@@ -110,7 +110,8 @@ the very end, when the walks are done and place changes have stopped, by the ski
 New art and new kits are made as places and quests need them. The programme of #94
 ([research/new-art/PROPOSAL.md](research/new-art/PROPOSAL.md)) is delivered by [nw-art](phases/nw-art.md); the kits by
 [kits-audit](design/kits-audit.md); how each place is told apart, and its design, by
-[province-silhouettes](design/province-silhouettes.md).
+[province-silhouettes](design/province-silhouettes.md); how every dungeon, ruin, cave, mine, tomb and wreck is designed,
+the main quest's among them, by [dungeon-design](design/dungeon-design.md).
 
 ## 5. Risks, named
 

@@ -16,6 +16,7 @@ about Black Marsh; `place-names.md` is how each people of the province names a p
 | `bmv/` | Black Marsh & Valenwood facts: texture-set gaps, the mods it bundles, creature kinds per region, worldspace-building guides |
 | `skyrim/` | how Skyrim's own records work: tooling (Creation Kit, xEdit, Spriggit, Mutagen), NPC_ and PACK shapes and navmesh, how a quest becomes a running quest, actor values, respawn, water types (`water-types.md`, `sap-water-bethesda.md`), the native map of where each goal lives in Skyrim's systems, and the level-up sting and music |
 | `writing/` | the quest design method (Elder Scrolls and open-world quest design, questline design, the quest shapes, skill-based actions), Morrowind's level scripting (`morrowind-level-scripting.md`) and the post-mortem of the walk 6 opening (`walk-6-post-mortem.md`) |
+| `dungeon-design/` | how a dungeon is made: Dark Souls 1's levels, Bethesda's and modders' guides, Zelda's and other physics puzzles, and Skyrim's own dungeons measured; the recipe drawn from them is [dungeon-design](../design/dungeon-design.md) |
 | `magic/` | the magic proposal and the audits behind it |
 | `new-art/` | the new-art proposal and the audits behind it |
 | `world/` | joining worldspaces, extending land, interiors and places; what a place gives the player (`new-world-place-gives.md`); the walk 5 measurements of the new world's relief, ground, water, atmosphere, far view and navmesh (`nw-02-walk5-*.md`) |

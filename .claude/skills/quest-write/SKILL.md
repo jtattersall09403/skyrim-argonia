@@ -90,6 +90,9 @@ reads only the "Local quests" bullet under "Line types" in questlines.md.
 | `principles/otherworldly.md` | HAUNTING, RITE, WONDER, Daedric and oddity quests |
 | `principles/choices.md` | a choice or several endings: what each outcome gives and costs in play, the outcome table, what builds each kind |
 
+A quest that sends the player into a ruin, tomb, cave, mine or wreck takes its obstacle from that place's own works: read
+[dungeon-design](../../../docs/design/dungeon-design.md), sections 4, 5 and 7, for what a puzzle there may be made of and the way round it.
+
 Each shape lists the `shapeData` sections the record carries (`shapes.yaml`), each described under "Record additions"
 in its file (a THEFT first sets `theftMode`, `commit` when the player steals and `solve` when they find the thief,
 which picks its sections): what the drama turns on (a theft's prize, where it is kept and who carries the key, the ways in by

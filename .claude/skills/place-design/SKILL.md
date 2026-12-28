@@ -67,6 +67,8 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
    how it is put back. A layout that wants a moving part may have one the record does not speak of. It is something that the lore and the local people would have
    ([things that move, by people](../../../story/lore/topics/moving-things.md)). The parts and their limits are in
    [moving things](../../../docs/research/skyrim/moving-things.md), and most places have none.
+   A place that the player goes into and has to get through is designed by [dungeon-design](../../../docs/design/dungeon-design.md): its rooms, levels
+   and loops by size, its puzzles and traps by who built it, and its sheet, which is part of this design.
 6. **Hooks only** for its minor local quests, until the owner asks for them to be written.
 
 ## The yardsticks

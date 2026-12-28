@@ -20,10 +20,8 @@ Research for the owner's order on the lethal (D5) places (#128, 2026-12-18): "Re
 3. **The best-attested fact for our design: Morrowind pays its deadliest places with a few named, fixed, optional
    artifacts, and puts a safe, services-rich anchor (Ghostgate's Temple) at the edge of the worst country.** Sections 3
    and 4 carry that into our danger bands.
-4. **The "loop-back rule" is not what the brief supposes.** Burgess's GDC 2013 talk uses "loop back" for *kit*
-   alignment (a kit's pieces must close a loop on the grid), not for player circulation (section 5.1). The
-   player-circulation idea (a dungeon ends by returning to its start) is common in Skyrim's dungeons but I found no
-   developer statement of it as a rule; one barrow guide shows one instance (section 5.1).
+4. **"Loop back" in Burgess's GDC 2013 talk is about kits** (a kit's pieces must close a loop on the grid), not about the
+   player's route (section 5.1). The rule for the route is in [dungeon-design](../../design/dungeon-design.md), section 3.
 5. **The repo already has most of the reward and band machinery** (section 1). The gaps are: what makes a
    late-game place memorable beyond its reward tier, how a safe hub frames lethal country, and a recipe for the
    variety between sibling dungeons.
@@ -228,10 +226,9 @@ Measured from the article:
   navigable slope (about 60 degrees for AI, 30 to 45 preferred visually), a fixed floor thickness.
 - **"Loop back" in this talk is a kit test**: loop the kit onto itself through its sub-kits; a door ended up half a
   footprint off, and the fix was reworking one corner piece, not adding patch pieces. This is *not* a player-circulation
-  rule. I found no developer statement of a "dungeons end by looping back to the start" rule. (A search for one returned
-  only a barrow guide where the route past a word wall returns to the main barrow area, i.e. one instance, not a
-  rule.) Our own measured Skyrim data would be the way to establish it: count, per dungeon cell group, whether the exit
-  route reaches the entry cell; I have not done this, so it is **not claimed**.
+  rule. Bethesda's rule for circulation is in its own tutorial ("We often like to create loops in our levels so that a player
+  doesn't have to backtrack the whole way out"), and 56% of Skyrim's 167 dungeons have a loop through their load doors
+  ([measured](../dungeon-design/skyrim-dungeons-measured.md); how ours are designed: [dungeon-design](../../design/dungeon-design.md)).
 - Players notice repeated *clutter* before repeated architecture (art fatigue); lighting and occlusion hide awkward
   intersections. Playtest in non-ideal conditions: stack kits vertically, build rooms out of hallway pieces.
 - "Level Design in a Day" (GDC 2013/2014): designers iterate with final art in the editor and play layouts almost as
@@ -330,7 +327,7 @@ own (`new-world-place-gives.md`).
    cell, with the blessings, training and quests that point at the place.
 3. **One premise per place**, shown by two or three missable objects (Smith/Worch), never explained by a speech.
 4. **Above and below** where the source allows (Kogoruhn, Vemynal): a surface approach, then a descent; the way out is
-   shorter than the way in (a loop-back as *circulation*, adopted as our choice, not claimed as Bethesda's rule).
+   shorter than the way in ([dungeon-design](../../design/dungeon-design.md), section 3).
 5. **One named boss, one named, fixed item** at D5, tied to the story (Sunder, Keening); a lesser named amulet-grade
    item at D4. Skill rewards (trainer, word wall) sit behind the fight, never instead of it.
 6. **Siblings differ in shape and gate**, not only in skin: direct and short (Endusal), key-gated (Odrosal), maze with a
@@ -415,5 +412,5 @@ note (`docs/design/d5-places.md`) follow them.
    fire, a trader, training and the people who will later send the player into the marsh.
 9. **Short places still have a hook** (Bthanchend, section 2.5, is the warning: players call it mundane): one or two
    places are short, the same band, but each has its own turn and its own prize that a player would cross the marsh for.
-10. **Deliverable in Skyrim** (FORMAT.md): no rising water, no collapsing floors, no moving machines. Danger comes
-   from foes, traps, darkness, drops and deep water a player can drown in, and from nothing else.
+10. **Deliverable in Skyrim**: what moves, floods, falls or traps is one of the parts of
+   [dungeon-design](../../design/dungeon-design.md), section 4, with its state said.

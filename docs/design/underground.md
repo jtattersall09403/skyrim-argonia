@@ -89,6 +89,8 @@ What is below each is in its row. In a few words, so that no two are built alike
 
 ## 5. What a delve is held to
 
+How one is designed, its size in figures, its loops, its puzzles and traps by who built it, is [dungeon-design](dungeon-design.md). As records:
+
 1. It has one thing below that the player has seen nowhere else, and the way down leads to it.
 2. It is never what the place above led the player to expect.
 3. Everything in it that moves, opens, falls or fights is something the game does by the words of
@@ -103,7 +105,7 @@ Change the place's row, its record and what tells of it together, by the skill `
 
 ## 7. Building them
 
-A delve is built by `place-kit-rooms` from its kind's kit once that kit exists, and until then from the held Ayleid,
+A delve is designed by [dungeon-design](dungeon-design.md), its sheet written first, and built by `place-kit-rooms` from its kind's kit once that kit exists, and until then from the held Ayleid,
 Velothi and cave pieces as today. The kits come in the order of [kits-audit](kits-audit.md): Root and Sap and Drowned
 Xanmeer first (they carry the main quest's Undermarsh and most of the lethal places), then the Kothringi Deep with
 Orestheia, then the Wild Deep, then Imperial Workings.
