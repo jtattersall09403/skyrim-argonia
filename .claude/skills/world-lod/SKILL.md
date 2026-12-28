@@ -23,6 +23,9 @@ file. An edit does, and only the files over its own cells.
   (section 4).
 - **An edit**: whenever ground, paint, a road or a thing with a far form has changed since. Gather a session's changes into
   one edit.
+- **Every update of the play machine** (`tooling/update_play_machine.sh`, its step 6) runs `lod.sh catch-up`: a place built or
+  changed since the last edit gets its far view and its buildings on the world map with the update that carries it. Every
+  built place is on the map (owner, chat, 2026-12-28), and nobody orders an edit for it by hand.
 - **The small world**: for all work on the LOD plan, scripts, settings and tools (section 4).
 
 ## The order of work
@@ -136,9 +139,16 @@ build that gives the map its trees, buildings and roads must hold:
   p90 14,748, max 24,508 triangles; Whiterun's block carries 20,323, Riften's 10,827 to 15,818: `lodplan.BUDGET[16]`).
   Largest first, so a block past the budget drops its smallest buildings first. A place's landmarks keep their own
   LOD16 rule. A place with nothing at LOD16 is bare on the map;
+- a place's building with far models of its own (a kit's `<model>_lod_0.nif`), which DynDOLOD draws at LOD4 alone, has that
+  model at LOD16 too where its block has room (`lodplan.own_on_map`);
+- a place's Hist, whose model trees of the forest have too, is drawn as such a tree is: its billboard at LOD4 and LOD8, its
+  crown on the map (`lodplan.stand_ins`). One a quest changes (living, sick, dead on one spot) is drawn once, since a tree
+  stands there whatever the quest has done; a thing that is there only after a quest has no far form;
 - the check: `mapcheck.py`, part of `lod.sh check` (alone: `lod.sh mapcheck`), reads the laid LOD16 object tiles and LOD32
   textures and fails when a leafy tree wears crossed cards, when a block's leafy trees, a place's planned buildings or a road that stands out from its ground are not in them where
-  they stand in the world. The coverage reads LODGen's own export of this run for what was drawn at each level; with Ultra
+  they stand in the world; and it fails by name for a built place with no building on the map, and for a building or a Hist of
+  a built place that the plan leaves off it (`places_fault`; tents, boats, docks, walkways, rocks and what lies wholly under
+  water are left off). The coverage reads LODGen's own export of this run for what was drawn at each level; with Ultra
   on, DynDOLOD writes no `BillboardsUsed` list, so one found on the machine is an older run's and proves nothing;
 - the look: a still of the map in the game over a city, a wood and a road, closest and widest zoom, beside a still of
   Skyrim's own map (section 8).
@@ -421,13 +431,18 @@ long step starts on a red preflight.
 
 ## 10. An edit
 
+What an update of the play machine carries is edited by the update itself (`lod.sh catch-up`: the plan and the far models of
+what is new, then `edit --moved`, then the map check); what it could not edit is the first line of the update's summary. By
+hand, for a change of the plan or a look:
+
     infra/gpu-box/lod.sh moved
     tooling/job_guard.sh run --gpu nw-lod-edit -- infra/gpu-box/lod.sh edit --moved --why "<what was changed>"
     tooling/job_guard.sh wait nw-lod-edit
 
 1. **Change the world or the place first**, by the skill that owns the change, and have the new world file and places plugin
    on the play machine.
-2. **`lod.sh moved`** (no machine) lists the cells whose ground, paint or far things are not as the far landscape was made.
+2. **`lod.sh moved`** (no machine) lists the cells whose ground, paint or far things are not as the far landscape was made,
+   or that hold a place's building or Hist the plan puts on the map and the made tiles do not.
    Read it: a cell listed that nobody edited is a fault of the world's own files, looked into there, never carried into the
    far landscape by an edit.
 3. **`lod.sh edit`** with `--why` and one of:

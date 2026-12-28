@@ -30,7 +30,11 @@ outside the game has run. After it: the walk, where the owner has asked for one 
 6. **What the update copied** is read from its log before it is called done: a `step <folder>` line for each folder of game files the batch
    changed, and no `NOT IN THIS SET OF GAME FILES` line. A tool that makes a new folder of game files adds it in `places_deploy.sh` both to the
    list the set is made from (`ds`) and as a `lay_step`; `pytest tools/tests/test_places_deploy_every_step.py` reads one against the other.
-7. **The stream's display** is the update's last step (`vdd-install.ps1`: the virtual display with a size near every screen he plays on). Read its
+7. **Every built place is on the world map and in the far landscape**: the update's step 6 puts there what was built or changed
+   since the last one ([world-lod](../world-lod/SKILL.md), section 10). Its summary line says how many built places are on the
+   map; an `OWED` line about the map is mended and `infra/gpu-box/lod.sh catch-up` run before the machine is stopped. A fast
+   update leaves this to the next full one.
+8. **The stream's display** is the update's last step (`vdd-install.ps1`: the virtual display with a size near every screen he plays on). Read its
    line in the log: `display: OK` with the size the unfolded phone gets, `display: SKIPPED` (nothing was installed, the next update tries), or
    `display: OFF` with the reason (the driver and its publisher's trust are off again, the stream is on the card's own output). An `OFF` is cured
    in the script from the `display said:` and `driver said:` lines above it: first settle from them which step failed and whether the stream needs
@@ -38,4 +42,4 @@ outside the game has run. After it: the walk, where the owner has asked for one 
    exactly as a fault would. Its `$Try` is raised so that it is tried again, and it is run by itself in about a minute:
    `infra/gpu-box/stream_display.sh`, the machine up and nobody on the stream. `NOT ALL TAKEN OFF` names what to remove by hand. It never stops an
    update.
-8. **The machine is off** before and after; nothing starts it for part of a batch.
+9. **The machine is off** before and after; nothing starts it for part of a batch.

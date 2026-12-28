@@ -110,6 +110,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map read as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the build's checks (footing among them), the promises check green | `place-check` |
+| 11 (map) | Its far view and its buildings on the world map: made by the update of the play machine that carries the place; nothing is ordered for it | `world-lod` |
 | 11a | The walk in the game, only in a session the owner has asked for, after a full update, and only for the new-shape cards; hand-over does not wait on it | `place-walk` (The loop); its film, `walk-film` |
 | 11b | What only the owner can judge, and the possible faults nobody has looked into, on his walk checklist | `owner-checklist` |
 | 12 | Any change to a drafted place; a fault cured as our other places have it; other drafts for him to compare | `place-change` |
