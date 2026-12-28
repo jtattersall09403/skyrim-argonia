@@ -468,3 +468,10 @@
 {"kind": "item", "issue": 166, "k": 16, "comment": 0, "date": "", "item": "Cut the undead and ghosts of former people across the province, found by reading every place whole", "state": "doing", "commit": "7dbe40ea11", "confirm": ""}
 {"kind": "item", "issue": 166, "k": 17, "comment": 0, "date": "", "item": "Blackrose Prison without the atronachs; Teku-Sul as it was with stone roots out of the sea floor", "state": "doing", "commit": "7dbe40ea11", "confirm": ""}
 {"kind": "item", "issue": 166, "k": 18, "comment": 0, "date": "", "item": "Soulrest feels like an old capital and shares its Imperial look with Gideon and Blackrose; the xanmeer checked against the lore", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 167, "k": 1, "comment": 0, "date": "", "item": "Crossed trees: the map pictures still show them. The replacements look right in the preview and go in next.", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 167, "k": 2, "comment": 0, "date": "", "item": "Helstrom: its ten mud dome towers don't show from far off or on the map, and nine of its domes show the wrong model. Both fixes go in with the new trees.", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 167, "k": 3, "comment": 0, "date": "", "item": "There are red patches in the far reeds by the mangroves.", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 167, "k": 4, "comment": 0, "date": "", "item": "Distant grass looks shorter and greyer than the grass at your feet.", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 167, "k": 5, "comment": 0, "date": "", "item": "Part of the map north of Helstrom looks short of trees.", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "item", "issue": 167, "k": 6, "comment": 0, "date": "", "item": "Finish the previous session's work on the game world map, and tell him when it's all in and he can load his save.", "state": "doing", "commit": "", "confirm": ""}
+{"kind": "ack", "issue": 167, "at": "2026-12-28T11:32:51Z", "url": ""}
