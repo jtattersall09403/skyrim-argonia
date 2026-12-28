@@ -56,7 +56,7 @@ place's shared talk answers are said by; talk_check's store check fails a place 
 aggro radius, as every resident and guard of Skyrim.esm is; a monster mod's soldier taken for a farmer stays calm.
 The `people` check fails a person the record does not make hostile who is built otherwise, or who keeps a faction
 of the mod their base came from. Nobody is essential or protected: the build drops the source base's flags and its
-short name unless that ends the person's name, and the `people` check fails a person built unkillable or speaking
+short name unless that ends the person's name (a title before it), and the `people` check fails a person built unkillable or speaking
 under another short name, so every death a quest reads can happen and every subtitle shows the person's own name.
 
 A guard's dress is its place's issue (`place-stock`, the scale's `guard_issue` row): every guard of a place wears and
@@ -143,8 +143,7 @@ day and the late evening go by the kind of place, and the `people` stage sets bo
 - By day a person with a trade (a work stop of their own: a room, a station, a weir, a stall; whatever their
   role says) is at their work stop (a trade with a room works in that room); a grown-up with no trade (no work
   stop, or only the town-wide wander spot) is in their own home's room or outdoors, split so the whole place's
-  day lands on town-life section 7's "Day indoors" for its kind (a city 73%, a town 63%, a stronghold or camp 64%,
-  a village or farm 40%): the work rooms count first, elders and children with a room of their own keep the
+  day lands on its kind's share (Indoors by kind of place, below): the work rooms count first, elders and children with a room of their own keep the
   homes (the people source's `age_band` old or child), and the other tradeless make up the rest. The stage
   prints the place's share indoors at 13:00 and 21:00 beside the measure.
   Nobody's day is spent at the inn.
@@ -345,12 +344,12 @@ seller the talk that takes the gold and hands the key over. Nobody of the place 
 Buildings are worth entering because people work and live in them. Skyrim's measure is in
 `docs/research/skyrim/town-life.md`, section 7; the plan's `indoors` row (`place-plan`) records the targets:
 
-| Kind of place | Services indoors | A named person's day (8 to 20) indoors | Buildings |
+| Kind of place | Services indoors | A named person's day (8 to 20) indoors: aimed at, and the least `spacing` passes | Buildings |
 |---|---|---|---|
-| City | at least 70% of trade and training, each in its own building with an interior shop | 65 to 75% | half hold a service; every one a service or a person by day |
-| Town | at least 70% | 60 to 65% | a third hold a service; every one a service or a person by day |
-| Stronghold, hut camp | at least a quarter (stalls and the forge outdoors) | about 60% (the longhouse) | each a person by day |
-| Village, outpost, camp with no building | no share | eat and sleep indoors where a building exists | |
+| City | at least 70% of trade and training, each in its own building with an interior shop | 73%, 65% | half hold a service; every one a service or a person by day |
+| Town | at least 70% | 63%, 60% | a third hold a service; every one a service or a person by day |
+| Stronghold, hut camp | at least a quarter (stalls and the forge outdoors) | 64% (the longhouse), 60% | each a person by day |
+| Village, farm, outpost, camp with no building | no share | 40%, no least; eat and sleep indoors where a building exists | |
 
 - Always outdoors may be the forge, the tanning rack, the stall, the pool and the Hist; always indoors are the
   innkeeper, the apothecary, the spell seller, the healer and a trainer who needs books or tools.

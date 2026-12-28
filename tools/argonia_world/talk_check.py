@@ -438,7 +438,7 @@ def sheet(place_id: str, root: Path | None = None) -> str:
 
 
 def standing_topics(place_id: str, store: Path, root: Path) -> list[str]:
-    """The two standing topics a place's data asks for (talk-write rule 11): every person of the place whose name a line
+    """The two standing topics a place's data asks for (talk-write rules 11 and 11b): every person of the place whose name a line
     says has a shared answer to their topic (`talk.name:<id>` in `_place.tsv`); once anyone gives a service
     (people.jsonl `services`) the place has a shared Services answer (`talk.services`), and every giver has their own
     Services answer or is told of in the shared one."""

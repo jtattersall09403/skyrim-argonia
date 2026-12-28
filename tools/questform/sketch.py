@@ -447,8 +447,8 @@ def statement(sk: Sketch, n: int, toks) -> None:
             elif k in ("hostile", "existing", "off"):
                 p[k] = True
             elif k == "dead":
-                sk.errors.append((n, "body", f"person {pid}: nobody is placed dead: a container that is theirs (a "
-                                  "satchel, a strongbox) holds what their body would, or they are alive and killed"))
+                sk.errors.append((n, "body", f"person {pid}: nobody is placed dead: a body to find and search is a "
+                                  "container thing (story-line's buildable.md, section 2), or they are alive and killed"))
             elif k in CANNOT:
                 raise SketchError(f"`{k}`: {CANNOT[k]}")
             else:

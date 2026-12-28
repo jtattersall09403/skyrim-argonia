@@ -82,18 +82,14 @@ underneath, never a cleared plant: the grassless twin of the ground (the same lo
    nothing a player sees growing through it and gets none; nor does a piece under paint a hand laid there.
 4. **Six textures a quadrant.** A land
    quadrant carries six textures: the stage asks the place build's own land rule, with the ground of every place that meets
-   this one laid in, and where a painted texture is pushed out of a quadrant (a corner a row leads at counts), the rows of one of
+   this one laid in (one land record a cell: `place-kit-ground`, The paint, 4), and where a painted texture is pushed out of a quadrant (a corner a row leads at counts), the rows of one of
    the stage's own textures there take together a grassless texture the quadrant must carry anyway; where that frees nothing, the patches under
    goods there are let go. A standing row it would change is listed at the end and stays: `--only <those ids>` is the edit of just those. A
    line `bare: cell ... still cannot keep` naming a quadrant of this place's own paint is one to repaint by hand with fewer
    textures before anything is landed: the place does not build until it is.
    Run it after such a piece is added, moved or swapped; it adds a row for a new piece and keeps every row that stands. Judge it with
    grass drawn as the game draws it (the studio and `strip` grow no grass where grassless paint holds the ground).
-5. **One cell, one ground**: the plugin holds one land record a cell. Places whose ground meets lay all their paths and
-   paint together and are planned together (`neighbour_land.ground_group`), so build a place by its own command and its
-   neighbours are planned with it; never write a plan of one of them made on the other's older rows (the build refuses
-   two plans that disagree on a cell).
-6. **Proof**, in this order: the draft check's build check reads the plan (`tools/places/draft/walkclear.py`) and says
+5. **Proof**, in this order: the draft check's build check reads the plan (`tools/places/draft/walkclear.py`) and says
    the walk and the texture that grows on it; `python -m tools.places ground-paint <place>` reads the plugin itself once
    it is written (ten seconds; the check `land` runs it); a look with grass drawn as the game draws it (`strip`); the
    walk (`place-walk`).

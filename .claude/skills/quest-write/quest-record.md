@@ -144,8 +144,8 @@ have (its cook, its gang-master) is that place's person, one person: the place's
 role `cast: <the placement's ref>` and the record's name (the skill `place-people`). Its use and read triggers are listed under `hooks`
 (`{thing, hook: activate | read | open, setsFlag}`), the rows `thing_hook` gets when it is imported. Its conditions and
 actions are the compiler's terms like any record's. A stage that moves when the player reaches a place (what they
-plainly see there is then recorded, and the marker moves to it) has the successor `placeEntered: <new-world place id>`,
-the term of the block owed "an objective with no marker until found". `python3 -m tools.questform compile
+plainly see there is then recorded, and the marker moves to it) has the successor `placeEntered: <new-world place id>`
+(quest-write, rule 7a), its objective without a marker until then. `python3 -m tools.questform compile
 <view.yaml>` compiles it as far as it can be before its places are built and prints every term it refuses; what only
 the built places give (a placement's form row, a place's name) waits for them, and a term of a block owed
 (blocks.md) is listed as owed. The paper player plays it directly (quest-playtest §2). It is imported and checked as a

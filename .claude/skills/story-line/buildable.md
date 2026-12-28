@@ -52,7 +52,8 @@ of a container is what makes taking its contents no theft; a stage can move on a
 
 A person can be **placed** standing where they are needed, at a fixed level, hostile (they attack on sight) or not;
 a thing on a surface, in a container or carried by a person; a container with a lock, a key and an owner; a door
-locked or not.
+locked or not; a body that the player finds and searches, which the sketch states as a container and the place's needs ask
+for (`place-story`, Who sees what, says how it is made).
 
 **What it cannot do, and the nearest it can.**
 
@@ -65,8 +66,6 @@ locked or not.
   `choice`.
 - *Make a hostile person talk, sell, stand aside, or let anyone pass.* The band stays hostile; the one who speaks is
   someone else, placed apart and not of the band.
-- *Place a body.* A container that was theirs (a satchel, a strongbox) holds what their body would; or they are
-  alive at the start and the player finds them killed by what the place holds.
 - *Change a price, build or burn anything in sight.* A gold check on a line is a
   price, and it is fixed; a burnt camp is a second set of things switched on far away, or behind a fade; a broken machine
   mended is the same (quest-write, rule 7c).
@@ -554,7 +553,7 @@ must-live giver fails 96
   through them, or another speaker's line elsewhere.
 - "A hostile camp's leader who also sells": two people, or one who is not hostile.
 - "His price changes if the player is kind": two lines with two fixed prices, each gated.
-- "Two corpses", "a body with the leaves on it": a container that holds them, or a person alive at the start.
+- "Two corpses", "a body with the leaves on it": each body is a container that holds them (section 2), never a `person`.
 - "A ward-stone used as the door's key": the key is a thing the player holds; the stone may be that thing.
 - "Teemal is found hauling at the jetty afterwards": a second placement, switched on by a line away from the jetty.
 - "If named, he is gone": a stage for named and a stage for not named, each with its own switches.

@@ -1,4 +1,4 @@
-"""Whether a drafted place shows who runs it as its design's call says (place-design, "Who runs it").
+"""Whether a drafted place shows who runs it as its design's call says (place-rule, "Who runs it").
 
 Who runs a place, and how much it shows, is the drafter's call, made case by case from the records and written with
 its reason in `newworld/places/<place>/runner.json`:
@@ -87,7 +87,7 @@ def faults(place_id: str, places: Path = PLACES, db: Path = DB, people_dir: Path
     call = load_call(place_id, places)
     if call is None:
         return [f"{place_id}: the design's call on who runs it is not recorded: write runner.json by the skill "
-                f"place-design (Who runs it; 'nobody' is a call)"], []
+                f"place-rule (Who runs it; 'nobody' is a call)"], []
     bad: list[str] = []
     if call.get("call") not in CALLS:
         bad.append(f"{place_id}: runner.json call {call.get('call')!r} is not one of {CALLS}")
@@ -145,7 +145,7 @@ def faults(place_id: str, places: Path = PLACES, db: Path = DB, people_dir: Path
                              + [r.get("hooks") or "" for r in jsonl(db / "place_state.jsonl") if r["place_id"] == rid])
             shown.append(f"hooks name {body}: {'yes' if names(hooks, ws) else 'no'}")
             if not names(hooks, ws):
-                bad.append(f"{place_id}: its record's hooks never name {body}: by the skill place-story (Hooks of who "
+                bad.append(f"{place_id}: its record's hooks never name {body}: by the skill place-rule (Hooks of who "
                            f"runs it)")
         else:
             shown.append(f"banner of {body}: the owners check judges it")

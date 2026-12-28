@@ -56,8 +56,6 @@ no such ask.
 
 ## By hand in the scene, or by the stage that owns it
 
-A door or a way is moved for reach only as `place-walk`, Reaching a thing, says.
-
 - A pose that only the eye can judge (a piece sunk, leaned, tilted, set flush or swapped) is done by hand in the studio scene and `look commit`
   (`place-look`), by the recipe of the step that owns it (`place-site`, `place-adapt`, `place-story`). After a structure was moved that way,
   `thing <place> follow --why "..."` brings the world's plants back where it stood and clears them where it stands; the owner's own
@@ -76,7 +74,8 @@ A door or a way is moved for reach only as `place-walk`, Reaching a thing, says.
   piece's `unit` (Add to this unit, Take out of this unit), never by moving the pieces one by one.
 - A carried building's doors stay its maker's leaves at the maker's pose through every change: a move, turn, sink or
   scale takes them with the unit, a new room only re-points the pair (both ways), and no swap or prune removes one;
-  what each change does to doors is [place-doors](../place-doors/SKILL.md), What a place change does to doors.
+  what each change does to doors is [place-doors](../place-doors/SKILL.md), What a place change does to doors. A door or a way is
+  moved for reach only as `place-walk`, Reaching a thing, says.
 - A person's spot is moved by dragging the person in the studio (or the stop's Put on map): a stop naming a bed or a
   station moves that thing and every routine naming it follows; a routine is never edited to chase a moved bed. A
   person dropped on a raised platform, deck or stair stands at its height on the walking mesh there, not on the
@@ -179,8 +178,6 @@ and nothing further, and each world thing is cleared by one row. The ground unde
 (`world-build`); the place's own ground is its own patch (`land.jsonl`, `paint.jsonl`), and `built edit <place> ground` makes the cells it covers.
 
 ## Finishing a change
-
-What a change does to doors is [place-doors](../place-doors/SKILL.md)'s (What a place change does to doors).
 
 The order of a change's checks:
 1. Before starting, take main: `git rebase origin/main`.

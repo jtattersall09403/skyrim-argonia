@@ -297,7 +297,7 @@ the ref's id: the build makes the copy under that name.
 **Traders' lists.** A list is written whole, seller by seller, in this order. Each step says what the list must be when it
 is done; `stock.rules` names the seller and the row that is not.
 
-1. **Who the seller is.** Read their row of the people source, the place's give and what they say they sell. Write down the trade
+1. **Who the seller is.** Read their row of the people source, the place's give, what its `economy` note says is made or sold there and what they say they sell. Write down the trade
    and the three to six things such a person has to sell: an Argonian mage of the order of magic, its spells, scrolls and
    reagents; an Imperial merchant in Gideon, Cyrodiilic goods; a Dunmer trader in Archon, Morrowind's; a Khajiit
    caravan, Elsweyr's; a cook on a work barge, hot food, the herbs she cooks with and a remedy. Weapons, armour and ammunition
@@ -328,6 +328,9 @@ is done; `stock.rules` names the seller and the row that is not.
 
 Then the place as a whole, once every list stands:
 
+- It holds what it lives on: each thing the `economy` note says a player can buy, have made or find there is on a list or in a store
+  (section 6), and no list sells the goods of a trade that the note no longer has. Where the note and the gives differ
+  (`python -m tools.newworld.economy_gives`), the record is put right first (`place-research`, step 8).
 - A city or town offers light armour and heavy armour, weapons, food, potions and spells (`place-design` sets which
   building sells what).
 - It is worth coming to early, late and in between: goods of every tier from T1 to the band's own, that tier at as many

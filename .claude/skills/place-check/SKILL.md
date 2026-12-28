@@ -108,20 +108,18 @@ the place until it ends.
    `interiors <place> check` and `interiors <place> alike`: every room's faults of the hands mended (floaters,
    bleeders, lone things, ruled rows, scale, rugs straddled, books, hangings, kit pieces off the grid) and no copies;
    a room `over_refs` thinned or its excess accepted with a reason.
-10. The walk-through, required of every place, a loop that runs down:
-    a. Take and read the looks as `place-look`, The hand-over look, says. Write every issue down in `STATE.md`: what,
-       where, the look that shows it; one about how the place is built, furnished or dressed that the 90 per cent bar
-       (`place-system`) does not cure is written under "left at 90"; any other is fixed.
-    b. Fix the issues the bar cures. Then recapture ONLY the views that showed them: `playwalk --changed` (the stations near what
-       changed since the last walk), or `playwalk <from> <to>` for one leg, `at --stand` for one view, or `stills` for several on one sheet (`place-look`, Many stills and one sheet). Read
-       those. A cure that did not take is fixed and its view recaptured.
-    c. Close the loop the cheap way when every fix was local: each fix's own views recaptured and read clean,
-       `look <place> probe --mesh` showing every door and street point on the main walking network, and the checks
-       green. A second FULL walk is owed only when a fix since the last one could reach beyond its own views: a
-       structure or ground moved, walks re-routed, or walk zones changed how the mesh joins. A new issue the bar cures: back to b.
-    d. Done when the loop is closed that way. An issue that has not moved after several rounds is not chased
-       further: it goes under "For the owner" in `STATE.md` in plain English, with where it stands and the look
-       that shows it.
+10. The walk-through, required of every place: one sitting and one check. What is cured and what is left is
+    [place-system](../place-system/SKILL.md)'s (The 90 per cent bar).
+    a. **The sitting.** Take and read the looks as `place-look`, The hand-over look, says. Write every finding down in `STATE.md`:
+       what, where, the look that shows it, and whether it is cured or "left at 90".
+    b. **The cures**, all of them, each at its cause (A failure, below).
+    c. **The check.** Recapture and read only the views that showed them: `playwalk --changed` (the stations near what
+       changed since the last walk), `playwalk <from> <to>` for one leg, `at --stand` for one view, or `stills` for several on one
+       sheet (`place-look`, Many stills and one sheet). `look <place> probe --mesh` shows every door and street point on the main
+       walking network, and the checks are green. The whole walk is taken again only where a cure could reach beyond its own
+       views: a structure or ground moved, walks re-routed, or walk zones changed how the mesh joins.
+    d. A cure that did not take is mended and its own view taken again. One that still does not goes under "For the owner" in
+       `STATE.md` in plain English, with where it stands and the look that shows it.
 11. The promises check is green: `python -m tools.places promises <place_id> --check` passes (the game files' `promises`
     check runs the same): every gathered sentence of the record, its people and its quests has a row, every built row
     its evidence in the place files, every quest state its `states.jsonl` row with its key refs. Look at each state

@@ -61,7 +61,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    alone.
    What the Xeech-Leel and the Toh-Reel-Ka are at the place (`the_state`) is written by its drafter when the
    place is drafted (place-rule, The state here).
-5. Write the record as a sheet, one JSON file of the place's changed fields: `python3 -m tools.newworld.place_sheets check <file>`
+5. Write the record (a minor place's by "A minor place is a discovery", below) as a sheet, one JSON file of the place's changed fields: `python3 -m tools.newworld.place_sheets check <file>`
    says what is wrong with it, `page` draws it as the Atlas shows it, and `apply` puts it into the records. It is right when:
    - **Each section says its own thing and no other's.** The summary opens on the one thing. `look` says what is seen, heard and
      smelt, and does not repeat the summary. `under` says what is below and within. `people` has their belief and the custom a
@@ -91,9 +91,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
      source (rank 0 of the place card): what it gives (layout, which interior serves as what), what is dropped or replaced
      and with which pieces, ending "Still to add: ...". Where the source gives little it says "from the pool" and which pieces
      make the rest. A better source is taken by `python -m tools.places sources-match --pin`, never argued in the note.
-
-   The character notes (`idea`, `arrival`) are not research: `place-plan` writes them when the place is drafted. A minor place is written by "A minor place is a discovery" below. Importance: 5 shapes the
-   province, 4 major, 3 regional, 2 local, 1 local colour.
+   - **Its `importance` is rated**: 5 shapes the province, 4 major, 3 regional, 2 local, 1 local colour.
+   - **It has no character notes** (`idea`, `arrival`): `place-plan` writes them when the place is drafted.
 6. Design who lives there, by race: the record's `demographics` (FORMAT.md, Demographics; the method is
    `story/design/world/92-demographics.md`). Start from `python -m tools.places demographics suggest <place>`: its
    region's shares of the ten races (`newworld/sources/demographics/regions.json`, each share with why and the lore
@@ -250,14 +249,3 @@ A record that is already built on (a drafted or stocked place) is edited fact by
 or give, with the reason in the commit, and rebuild. A promise the place's builders cannot deliver is dropped or
 changed only here, case by case, as the owner rules, never to avoid the work. After a change, the skills that
 read the fact apply it by their own narrow step (`place-change`, `place-people`, `place-stock`).
-
-## Hooks of who runs it
-
-The place's `the_state` entries carry the Xeech-Leel's and the Toh-Reel-Ka's hooks there
-(place-rule, The state here). Where the design's call shows hooks (place-rule, Who runs it), a few of the place's
-hooks come from the people of the bodies that run it: an errand an officer cannot be seen to run, a warden's trouble
-at the hall, a rival body's scheme against it, a critic's grievance. They are written now, for when the place's minor
-quests are written: one or two sentences each among the hooks of the `the_state` entries, naming the office and the hall, never a
-quest, a stage or a new tie to the main quest. Nothing is built for them now; `quest-write` takes a minor quest's
-premise from them later (A new premise). A place whose stories the owner has parked keeps its hooks as parked drafts,
-never a promise.

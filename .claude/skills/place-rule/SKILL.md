@@ -63,8 +63,7 @@ branch a head and a member or two; a presence, one or two or an agent under cove
 6. **Members' perks**: small perks at the body's own hall (a bed, a chest, a trainer, a members' door), as Skyrim's
    guilds give; a city's services, streets and ordinary doors are never barred by faction, and a body nobody can join
    (the Xeech-Leel) gives none (`place-law`, Who runs it).
-7. **Hooks**: a few of the place's hooks from its runners' people, for when its minor quests are written
-   (`place-research`, Hooks of who runs it).
+7. **Hooks** (Hooks of who runs it, below).
 
 `python -m tools.places runner <place>` checks the call is recorded and that each thing it shows is there, and
 nothing more; the `owners` check judges the banners. Both run in the draft check.
@@ -96,7 +95,7 @@ Empire and the Dunmer):
   the licensed foreigner's papers at a port) or an office extrapolated from them, its tier marked; never an office
   of rolls and counts;
 - how the place's people and its other factions treat them;
-- hooks, for when its minor quests are written (place-research, Hooks of who runs it).
+- its hooks (below).
 
 **The Toh-Reel-Ka here.** From the lore (§2.5: handlers in quiet houses in the cities, local people who pass things
 on without asking, members who wear no mark, the dreamers in the forts' cellars), the main quest's line
@@ -115,6 +114,14 @@ on without asking, members who wear no mark, the dreamers in the forts' cellars)
 **Delivered from the entries.** Each person an entry names is cast in the people source with the trade and the
 household the entry gives (`place-people`, Members of who runs it), works and sleeps where the entry says
 (`place-npcs`), carries their stance into their lines (`talk-write`, rule 10) and enters the promise list
-through their row (`place-plan`); the hooks stay in the entries (place-research, Hooks of who runs it).
+through their row (`place-plan`).
 `python -m tools.places state --check <place>` fails a drafted place that is not hostile without both entries, or
 with a person the people source does not give the trade and household it names.
+
+## Hooks of who runs it
+
+Where the call shows hooks, the `hooks` field of an entry says where a minor quest could later begin with the people who run the
+place: one or two sentences of standing fact, naming the body, the office and its hall, what that office decides, gives out or takes, and
+who comes before it. No trouble, scheme, quarrel, grievance or errand is made up for it, and no quest, stage or new tie to the main quest:
+local stories are authored later, as quests, and `quest-write` (A new premise) starts some of them here. A hook promises nothing and
+nothing is built for it.

@@ -99,34 +99,37 @@ person who is also in a quest's cast says nothing in their own talk that the que
    (place-rule, The state here) say what the Xeech-Leel and the Toh-Reel-Ka are here; a person of the order
    speaks as their cover to a player outside it, and their lines for a player of the order are gated on the
    player's membership, rank and the main quest's stage, never before the main quest's own reveal.
-11. **A heard name and the place's services are standing topics.** Once a line has said a person's name to the
+11. **A heard name is a standing topic.** Once a line has said a person's name to the
    player (any place's talk, a scene, a quest's line), that person's topic, `talk.name:<person id>` with their name as
    its prompt, opens with the place's people: the build sets `ARG_Heard_<person>` as the line ends and gates the topic
-   on it, so nothing is written for that but the answers. The answers are the place's shared one in `_place.tsv`, the
+   on it, so only the answers are written. They are the place's shared one in `_place.tsv`, the
    person's own ("that is me", and where they are found) and an own answer for each teller with a tie to them (kin, a
    partner, a friend, a rival, the head of their house). Each says who the person is in a clause and where they are
-   through the day, by the names the doors show, true at every hour of their routine. A hearing's outcome is never
-   written by hand: once the scene's `outcome` row stands (or changes), `python3 -m tools.argonia_world.talk_names
-   hearings --place P` writes it into the store. Every answer about a party is then told two ways, gated on the
-   hearing's quest at stage 20 and its opposite; after the hearing it opens with the party's `told`, and in either
-   party's own file with that party's `own`. The hall's guards (role guard, at work in the hearing's room) tell
+   through the day, by the names the doors show, true at every hour of their routine, and says the hours its own way:
+   the prose linter, echoes, gimmicks and the phrases check read these lines like any other.
+   `python3 -m tools.argonia_world.talk_names briefs --place P --out DIR` writes the briefs: one per heard person, and
+   the services brief (rule 11b). `talk_check --place P` fails a heard name with no shared answer, and a shared or tie answer
+   that makes a speaker name themself (their own house is "my house").
+11a. **A hearing's outcome is written by the tool.** Write the answers about its parties first (rule 11); once the scene's
+   `outcome` row stands (or changes), `python3 -m tools.argonia_world.talk_names hearings --place P` splits them in the
+   store, and the store check fails while the store and the outcomes disagree. Every answer about a party is then told two
+   ways, gated on the hearing's quest at stage 20 and its opposite; after the hearing it opens with the party's `told`, and
+   in either party's own file with that party's `own`. The hall's guards (role guard, at work in the hearing's room) tell
    `decided` on a topic named for the thing (`talk.<place>-<scene id>`, its prompt the outcome's `topic`), and each
-   party tells their `own` on it. A party's own line that speaks of the hearing as still to come (their work, their
-   day) is written two ways by hand: gated `!stage:<the hearing's quest>:20`, and its answer for after the hearing on
-   the gate itself (`talk_check` fails one left ungated). Write the
-   person's answers before running it, so the tool splits them; the store check fails while the store and the
-   outcomes disagree. A `told` line is said by everyone who answers about that party, so it names nobody but the
-   parties and the elder (say "the herb stall", not its keeper, who is among the tellers). Echoes and gimmicks read
-   each answer as it stood before the hearing and pass over the copy the tool writes for after it.
-   `talk.services` ("Services") tells each service of the place: what it is, who gives it, the building, its hours and
-   travel fares, from `people.jsonl` services and the giver's work hours. It is the place's shared answer, and each
-   giver has their own (their service first, then where the others are). Services take the traders, beds, food,
-   healing and travel out of the shared Directions answer, which keeps the ways out, the head and the landmarks.
-   A city's services are many, so the shared answer gives each in a short clause (who, what, the building, the hours)
-   and stays inside the length every answer keeps (below).
-   A trader's own lines (self, work, services, and a quest person's "Who are you?") name only wares in her stock
-   rows (`newworld/sources/stock/places/<place>.json`, traders) and only a pot, fire or stall the place really has;
-   the wares are read from those rows, never from the place note or a tie's prose.
+   party tells their `own` on it. A `told` line is said by everyone who answers about that party, so it names nobody but the
+   parties and the elder (say "the herb stall", not its keeper, who is among the tellers). By hand, a party's own line that
+   speaks of the hearing as still to come (their work, their day) is written two ways: gated
+   `!stage:<the hearing's quest>:20`, and its answer for after the hearing on the gate itself (`talk_check` fails one left
+   ungated). Echoes and gimmicks read each answer as it stood before the hearing.
+11b. **The place's services are a standing topic.** `talk.services` ("Services") tells each service of the place: what it
+   is, who gives it, the building, its hours and travel fares, from `people.jsonl` services and the giver's work hours. It
+   is the place's shared answer, each service in a short clause so that a city's stays inside rule 12's length, and each
+   giver has their own (their service first, then where the others are). `talk_check` fails a giver with no Services answer
+   of their own whom the shared one leaves out. Services take the traders, beds, food, healing and travel out of the
+   shared Directions answer, which keeps the ways out, the head and the landmarks. A trader's own lines (self, work,
+   services, and a quest person's "Who are you?") name only wares in her stock rows
+   (`newworld/sources/stock/places/<place>.json`, traders), never those of the place note or a tie's prose, and only a pot,
+   fire or stall the place really has.
 12. **An answer is at most eight responses.** The build makes each sentence a response, packing short ones together
    up to 120 characters; no answer of Skyrim's own carries more than eight, and a longer one is offered in the game
    and never said. A longer answer is split into a second topic, or its facts go to the person they belong to (fares
@@ -138,12 +141,6 @@ person who is also in a quest's cast says nothing in their own talk that the que
    or the shared answer. `talk_check` fails a stand no speaker of that kind can answer. A walk row asking the walk to
    hear rewritten talk or scenes is a check of the place's talk card (`faults add --earlier talk:<place>`), never a
    card of its own.
-   They are lines like any other: the prose linter, echoes, gimmicks and the phrases check read them, so the where-by-hour
-   clauses are said a different way by each speaker and in each answer, never one frame for all.
-   `python3 -m tools.argonia_world.talk_names briefs --place P --out DIR` writes the briefs: one per heard person, and
-   the services brief. `talk_check --place P` fails a heard name with no shared answer, a shared or tie answer that makes a
-   speaker name themself (their own house is "my house"), and a service giver with no Services answer of their own
-   whom the shared one leaves out.
 
 ## The loop
 

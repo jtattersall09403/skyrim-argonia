@@ -10,7 +10,7 @@ Part of step 7 of the place path ([place-system](../place-system/SKILL.md)), aft
 
 ## Who runs it: officers, guards and members' doors
 
-The design's call on who runs the place (`place-design`, Who runs it) sets which bodies have people here; this
+The design's call on who runs the place (`place-rule`, Who runs it) sets which bodies have people here; this
 section sets where they work; their beds are `place-npcs`' (Beds decide the people).
 
 - **The state and the order.** A person of the place's `the_state` entries works where their job or cover puts

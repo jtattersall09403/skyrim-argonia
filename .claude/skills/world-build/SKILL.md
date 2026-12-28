@@ -31,7 +31,7 @@ path's paint) is the place's own, never the world's.
 | Creatures, hostile people, critters | `creatures` | [world-creatures](../world-creatures/SKILL.md) |
 | A signpost; a region's small signature things; the mist; the walking mesh alone; the paint of hills and roads | `signpost`, `dressing`, `mist`, `mesh`, `paint` | [changes.md](changes.md) |
 | A map marker; an isle, a border, a pan box; weather, water's look, music, items, the travel menu | none: a record, written out by `write` | [world-markers](../world-markers/SKILL.md), [world-spaces](../world-spaces/SKILL.md), [changes.md](changes.md) |
-| The far view | an edit of its area | [world-lod](../world-lod/SKILL.md) |
+| The far view and the map's picture | none for what was built since: the update brings it (section 5). By hand only for a change of the plan or a look | [world-lod](../world-lod/SKILL.md) |
 | The base itself, or the origin | only on the owner's own words | [world-base](../world-base/SKILL.md) |
 
 A mod added to the stack or taken out of it is [mod-stack](../mod-stack/SKILL.md)'s.
@@ -128,7 +128,7 @@ the thing. It is made because he asked for it, never because the rule changed.
   narrow the edit: cut a ground row back to cells clear of the place; hold the place's ground against a road's bed (`world-roads`, The
   Imperial roads, step 5); leave the hill beside it as it stands. The place's things are never moved to follow the ground. Where the change
   cannot be made without moving it, write down what was tried and give that to the lead, who takes it to the owner; while he is away the
-  lead decides ([place-system](../place-system/SKILL.md), Planner sessions). The lead alone writes the row in
+  lead decides (`tooling/lead-guidance.md`, While the owner is away). The lead alone writes the row in
   `newworld/sources/ground_ordered.jsonl`: `place`, `before` (the digest `compare` prints), `vertices` and `up_to_m`, `under_things`
   where its things stand on that ground, and `why` in the owner's words. Nobody orders their own change.
 - **A terrain need** is met by the place's own ground (`place-site`). A row is added to `newworld/sources/terrain_needs_accepted.json` only
@@ -142,7 +142,8 @@ notice only where the mend is cheap; any other is one line in the current phase'
 1. **Its own files** are committed by the edit. That commit starts the shared test.
 2. **The play machine's copy.** `tooling/update_play_machine.sh` is the one command that puts the world file there, exactly as the checks
    read it ([play-machine-update](../play-machine-update/SKILL.md)). The world file is changed by this skill's command alone.
-3. **The far view** of the area: [world-lod](../world-lod/SKILL.md), once it has been built.
+3. **The far view and the map** need nothing of you: each full update puts what was built since on both by itself
+   (`infra/gpu-box/lod.sh catch-up`).
 4. **The pages**: a landing that changed what the Atlas shows records it as owed (`owner-pages`).
 5. **Before the owner walks**: `python3 -m tools.newworld.verify` (every group) and `python3 -m tools.newworld.assets_audit` over the world
    file and the places plugin together pass in full.

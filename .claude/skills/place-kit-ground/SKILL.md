@@ -177,8 +177,9 @@ The kit's ground paint is `ProjectDraft/ground-intent.json`, textures by editor 
    list is empty), as Whiterun's is under its road and stairs (`LDirt01`, `LFieldGrass01NoGrass`; `place-grounds`, No grass through it). Where a square is meant to have flowers or grass all over, paint it with a grassy texture there; it is never plant rows.
 4. **In the plugin.** Once the place is built, or the paint's edit is made (`built edit <place> ground`), and the game file is written (`verify`), `python -m tools.places ground-paint <place>`
    (ten seconds), which reads the plugin's own LAND records; a plan or a studio picture that shows the paint is not this proof. The
-   plugin holds one LAND a cell, so places whose ground meets each lay all their paths and paint together
+   plugin holds one LAND a cell, so places whose ground meets, kit-built or not, lay all their paths and paint together
    (`neighbour_land.ground_rows`): an edit of one puts a shared cell as it now is into the record of the place that carries it.
+   Never write a plan of one on the other's older rows: the build refuses two plans that disagree on a cell.
 5. **By eye.** Read the painted road cold, from above and from eye height beside it with both edges in frame: a track that reads as the
    ground round it, or as a coloured wash, is wrong. Judge it by difference: the same stand with the stroke and without it (a raised
    view from beside the road and one at eye height 6 to 8 m off it, a large structure as the subject so the capture passes). On marsh

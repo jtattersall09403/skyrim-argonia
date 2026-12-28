@@ -240,10 +240,8 @@ Read the band's `about` in the scale and choose the one that describes the perso
    the place record ("Unbound Guard" at Karsh-Naal Camp, a weir's "Weir-Watcher"); a town's watch with a name of its
    own sets it too. A guard who leads the watch says so in the trade and keeps the
    name, as does anyone a quest casts. Nobody else is shown by a generic name: a kind joins the list (a rule of the
-   lookups' `generic_people`) only with the owner's words for it. The rule is `identities.shown_name`; the place
-   build writes the shown name, and the short name the game shows in subtitles and talk only where it ends that
-   name (a title before it), else none, so a source person's short name never speaks for ours (the place check's
-   people rows fail a short name that is not part of the name); `tools/tests/test_generic_names.py` fails anyone
+   lookups' `generic_people`) only with the owner's words for it. The rule is `identities.shown_name`, and the place
+   build writes it (the short name that subtitles show is `place-npcs`', The base); `tools/tests/test_generic_names.py` fails anyone
    else shown generically.
 
 ## 5. Write each backstory
