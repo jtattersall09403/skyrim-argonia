@@ -524,6 +524,8 @@ def place_refs(esp: Path, data: Path | None = None) -> list[dict]:
         if bases[base]["sig"] != "STAT" and not landmark:
             continue  # an activator gets LOD only as a landmark (a Hist that is a shrine)
         out.append({"base": base, **bases[base], "pos": list(struct.unpack_from("<3f", d)), "landmark": landmark,
+                    "state": bool(r.sub("XESP")),  # shown or hidden by a quest: a far tile is fixed, so DynDOLOD draws none of them
+                    "rot": list(struct.unpack_from("<3f", d, 12)), "scale": struct.unpack("<f", x)[0] if (x := r.sub("XSCL")) else 1.0,
                     "mask": f"{esp.name};{r.formid & 0xFFFFFF:08X}"})  # as DynDOLOD's docs write one: Dawnguard.esm;0000DD63
     return out
 
@@ -538,10 +540,12 @@ def is_building(model: str, mag: float, height: float) -> bool:
 def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]:
     """The plan's rows for a place's statics (one per base, cls "place") and their refs per LOD block, as
     refs_per_base gives the world's."""
-    n, blocks, first = collections.Counter(), {}, {}
+    n, blocks, first, shown = collections.Counter(), {}, {}, set()
     for r in refs:
         src = "landmark:" + r["mask"] if r.get("landmark") else "places:" + r["base"]
         n[src] += 1
+        if not r.get("state"):
+            shown.add(src)
         first.setdefault(src, r)
         cx, cy = int(r["pos"][0] // 4096), int(r["pos"][1] // 4096)
         b = blocks.setdefault(src, {4: collections.Counter(), 8: collections.Counter(), 16: collections.Counter()})
@@ -590,6 +594,8 @@ def place_rows(refs: list[dict], read, own: set[str]) -> tuple[list[dict], dict]
             row["lod4"] = False
         if square:
             row.update(square=True, triangles=triangles(model, read))
+        if src not in shown:
+            row["state"] = True
         if mark:  # a base with LOD models of its own is drawn by DynDOLOD's catch-all rule; one without needs a model rule
             row.update(landmark=True, mask=r["mask"], lod16=mech == "object", distant_lod=bool(r.get("distant_lod")))
         rows.append(row)
@@ -873,6 +879,8 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
         e = r["edid"].lower()
         have = "tree" if bb.get(e) else ("object" if e in obj else "none")
         got[(r["mech"], have)] += r["refs"]
+        if r.get("state"):
+            continue  # its things are shown by a quest's state: no far form is drawn of them
         if r.get("lod4") is False:
             continue  # drawn at LOD16 alone: the LOD4 lists do not hold it (the map read-back owns it)
         if r["mech"] in ("tree", "object", "lodmodel", "own") and have == "none" and r["refs"]:
@@ -881,7 +889,9 @@ def coverage(plugin: Path, logs: Path, read=None) -> int:
             miss.append(f"{r['edid']} ({r['refs']} refs) planned a tree billboard, got {have}")
         elif r["mech"] == "tree" and counted and counted[e] < 0.9 * r["refs"]:
             miss.append(f"{r['edid']} ({r['refs']} refs) planned a tree billboard, drawn for {counted[e]}")
-        elif r["mech"] == "lodmodel" and obj.get(e) != r["lod_model"].lower():
+        elif r["mech"] in ("object", "lodmodel") and obj.get(e) and obj[e] != _model(r) and stranger(r["model"], obj[e]):
+            miss.append(f"{r['edid']} ({r['refs']} refs) drawn as another mod's {obj[e]}")
+        elif r["mech"] == "lodmodel" and obj.get(e) != r["lod_model"].lower() and not obj.get(e, "").startswith("lod\\"):
             miss.append(f"{r['edid']} ({r['refs']} refs) planned its LOD model {r['lod_model']}, drawn from {obj.get(e)}")
     # every rule of ours matched references: each model a rule names is the LOD4 model of some base
     rules = collections.Counter()
@@ -1038,10 +1048,13 @@ def is_bare(r: dict) -> bool:
     return bool(BARE_TREE.search(_model(r)) or BARE_TREE.search(r["edid"].lower()))
 
 
+SEA_BED = "seabed_plant"   # the class of kelp (newworld/sources/flora/families.json)
+
+
 def tree_lod16(rows: list[dict]) -> None:
     """What each planned tree's model draws on the world map (LOD16): "billboard" when leafy, "None" when bare. One rule is
-    per model, so a model is bare when any of its trees is."""
-    bare = {_model(r) for r in rows if r["mech"] == "tree" and is_bare(r)}
+    per model, so a model is bare when any of its trees is. A plant of the sea bed stands under the water the map draws: none."""
+    bare = {_model(r) for r in rows if r["mech"] == "tree" and (is_bare(r) or r.get("cls") == SEA_BED)}
     for r in rows:
         if r["mech"] == "tree":
             r["lod16"] = "None" if _model(r) in bare else "billboard"
@@ -1134,18 +1147,42 @@ def lod_names() -> list[str]:
     return sorted(n for n in names if re.search(r"_lod(_\d)?\.nif$", n))
 
 
+def _paired(names: list[str], ignore: str | None) -> dict[str, list[str]]:
+    """File name of a full model -> the LOD models DynDOLOD pairs with it: by that name alone, whatever the folder, but for
+    `ignore`, its IgnoreLODMesh (parts of a path; None: the settings as they stand)."""
+    if ignore is None:
+        ignore = json.loads((REPO / "infra/gpu-box/lod-settings.json").read_text())["dyndolod"]["ini"]["IgnoreLODMesh"]
+    parts = [x.strip().lower() for x in ignore.split(",") if x.strip()]
+    by = collections.defaultdict(list)
+    for n in names:
+        if not any(x in "\\" + n for x in parts):
+            by[re.sub(r"(_[0-9a-f]{8})?(passthru)?_lod(_\d)?\.nif$", "", n.rsplit("\\", 1)[-1])].append(n)
+    return by
+
+
+def stranger(model: str, far: str) -> bool:
+    """Is the far model `far` another building's than `model`'s, of the same file name by chance? One of the same building
+    shares a folder name with it, written alike or longer (architecture\\solitude\\farms and lod\\solitude; dungeons\\ship and
+    lod\\ships)."""
+    a, b = ([p for p in m.replace("/", "\\").lower().split("\\")[:-1] if p not in ("meshes", "lod", "architecture")] for m in (model, far))
+    return not any(x.startswith(y) or y.startswith(x) for x in a for y in b)
+
+
+def stranger_faults(rows: list[dict], names: list[str], ignore: str | None = None) -> list[str]:
+    """The planned large statics DynDOLOD would draw with another building's far model (Helstrom's mud dome towers in Raven
+    Rock's, 2026-12-28)."""
+    by = _paired(names, ignore)
+    return [f"{e} would be drawn far off as another mod's {f} (lod-settings.json, dyndolod.ini.IgnoreLODMesh)"
+            for e, m in sorted({(r["edid"], _model(r)) for r in rows if r["mech"] in ("object", "lodmodel") and r["refs"]})
+            for f in by.get(m.rsplit("\\", 1)[-1].removesuffix(".nif"), [])[:1] if stranger(m, f)]
+
+
 def tree_lod_faults(trees: list[dict], names: list[str], ignore: str | None = None) -> list[str]:
     """The planned trees whose model has an LOD model DynDOLOD would find: with Ultra on it then exports nothing for them, at
     any level, whatever their rule (small world, 2026-12-27). It pairs the two by file name alone, whatever the folder.
     `ignore` is its IgnoreLODMesh, parts of a path."""
-    if ignore is None:
-        ignore = json.loads((REPO / "infra/gpu-box/lod-settings.json").read_text())["dyndolod"]["ini"]["IgnoreLODMesh"]
-    parts = [x.strip().lower() for x in ignore.split(",") if x.strip()]
-    by = {}
-    for n in names:
-        if not any(x in "\\" + n for x in parts):
-            by[re.sub(r"(_[0-9a-f]{8})?(passthru)?_lod(_\d)?\.nif$", "", n.rsplit("\\", 1)[-1])] = n
-    return [f"the tree {m} has an LOD model ({by[k]}): it would have no far form (lod-settings.json, dyndolod.ini.IgnoreLODMesh)"
+    by = _paired(names, ignore)
+    return [f"the tree {m} has an LOD model ({by[k][0]}): it would have no far form (lod-settings.json, dyndolod.ini.IgnoreLODMesh)"
             for m in sorted({_model(r) for r in trees}) if (k := m.rsplit("\\", 1)[-1].removesuffix(".nif")) in by]
 
 
@@ -1189,7 +1226,8 @@ def preflight(plugin: Path, lodmodels: Path, read=None, places: Path | None = No
     # the kinds of tree the small world lacks are proven here: each has its rule and its billboard's place in the list
     # (above), its model, its leaves, and no LOD model in the billboard's way
     faults += bare_billboards(trees, read, tex or tex_resolver())
-    faults += tree_lod_faults(trees, lod_names() if names is None else names)
+    names = lod_names() if names is None else names
+    faults += tree_lod_faults(trees, names) + stranger_faults(rows, names)
     made = json.loads(lodmodels.read_text())["models"] if lodmodels.exists() else {}
     names = collections.defaultdict(set)
     for r in rows:

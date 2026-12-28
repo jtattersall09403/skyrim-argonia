@@ -435,3 +435,28 @@ def test_a_tree_with_golden_leaves_is_not_bare_for_its_textures_name():
         return lodplan.is_bare({"edid": "ANW_X", "model": m})
     assert not bare("landscape\\trees\\gkbjungletreenew2v2browntwigs.nif") and not bare("landscape\\trees\\gkbjungletreenew11browntwigs.nif")
     assert bare("landscape\\trees\\gkbjungletreenew9v2twigs.nif") and bare("landscape\\trees\\leafless04.nif")
+
+
+def test_a_building_dyndolod_would_draw_as_another_mods_of_the_same_file_name_is_a_fault(tmp_path):
+    dome = {"edid": "Dome", "mech": "object", "model": "architecture\\Phitt\\Stronghold\\dome.nif", "refs": 9}
+    farm = {"edid": "Farm", "mech": "object", "model": "Architecture\\Solitude\\Farms\\SFarmhouse01.nif", "refs": 1}
+    ship = {"edid": "Ship", "mech": "lodmodel", "model": "Dungeons\\Ship\\Kat.nif", "lod_model": "lod\\dungeons\\ship\\kat_lod.nif", "refs": 1}
+    held = ["meshes\\morrowind\\dome_lod.nif", "meshes\\lod\\solitude\\sfarmhouse01_lod.nif", "meshes\\lod\\ships\\kat_lod.nif"]
+    f = lodplan.stranger_faults([dome, farm, ship], held, "")
+    assert len(f) == 1 and f[0].startswith("Dome ")
+    assert not lodplan.stranger_faults([dome, farm, ship], held)                 # the settings as they stand keep it out
+    rc, doc = _coverage(tmp_path, [dome, farm, ship], [], [("Dome", "architecture\\phitt\\stronghold\\dome.nif", "meshes\\morrowind\\dome_lod.nif"),
+                                                          ("Farm", "architecture\\solitude\\farms\\sfarmhouse01.nif", held[1]), ("Ship", "dungeons\\ship\\kat.nif", held[2])])
+    assert len(doc["missing"]) == 1 and "another mod's" in doc["missing"][0]
+
+
+def test_kelp_has_no_place_on_the_map_and_a_quest_states_piece_owes_no_far_form(tmp_path):
+    rows = [{"edid": "Kelp", "mech": "tree", "model": "t\\kelp.nif", "cls": "seabed_plant"}, {"edid": "Oak", "mech": "tree", "model": "t\\oak.nif", "cls": "tree"}]
+    lodplan.tree_lod16(rows)
+    assert [r["lod16"] for r in rows] == ["None", "billboard"]
+    hist = {"edid": "HistDead", "mech": "object", "model": "t\\hist.nif", "refs": 1, "landmark": True}
+    assert _coverage(tmp_path / "a", [hist], [], [])[1]["missing"]
+    assert not _coverage(tmp_path / "b", [{**hist, "state": True}], [], [])[1]["missing"]
+    ref = {"base": "H:P.esp", "edid": "H", "model": "a\\hut.nif", "obnd": [-600, -600, 0, 600, 600, 700], "pos": [0.0, 0.0, 0.0]}
+    assert lodplan.place_rows([{**ref, "state": True}], lambda p: None, set())[0][0]["state"]
+    assert "state" not in lodplan.place_rows([{**ref, "state": True}, ref], lambda p: None, set())[0][0]

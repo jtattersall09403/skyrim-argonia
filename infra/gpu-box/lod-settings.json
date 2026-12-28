@@ -67,7 +67,7 @@
    "GrassBrightnessTopB": "0.383",
    "GrassBrightnessTopG": "0.378",
    "GrassBrightnessTopR": "0.340",
-   "IgnoreLODMesh": ".mohidden,\\aom\\,\\enderal\\,\\smskyrim\\,\\anthelius\\,\\nsurlod\\,\\rigmorcyrodiil\\trees\\,\\lod\\midwoodisle\\,\\lod\\revenant,\\landscape\\trees\\cypress1_lod,\\landscape\\trees\\cypress2_lod,\\landscape\\trees\\cypress3_lod,\\landscape\\trees\\cypress4_lod,\\landscape\\trees\\cypress5_lod,\\_resourcepack\\landscape\\trees\\,\\dyndolod\\lod\\trees\\"
+   "IgnoreLODMesh": ".mohidden,\\aom\\,\\enderal\\,\\smskyrim\\,\\anthelius\\,\\nsurlod\\,\\rigmorcyrodiil\\trees\\,\\lod\\midwoodisle\\,\\lod\\revenant,\\landscape\\trees\\cypress1_lod,\\landscape\\trees\\cypress2_lod,\\landscape\\trees\\cypress3_lod,\\landscape\\trees\\cypress4_lod,\\landscape\\trees\\cypress5_lod,\\_resourcepack\\landscape\\trees\\,\\dyndolod\\lod\\trees\\,\\morrowind\\dome_lod,\\morrowind\\exttower_lod"
   }
  },
  "grass": {

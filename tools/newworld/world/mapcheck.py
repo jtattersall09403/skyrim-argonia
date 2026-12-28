@@ -53,8 +53,9 @@ def tiles(folder: Path, world: str) -> dict[tuple[int, int], Path]:
 
 def leafy(plugin: Path) -> dict[tuple[int, int], list[dict]]:
     """The placed references of every planned leafy tree, by LOD16 block; the small world's probes among them."""
+    from tools.newworld.world import lodplan
     plan = json.loads((plugin / "map" / "lodplan.json").read_text())["bases"]
-    rows = {r["source"]: r for r in plan if r["mech"] == "tree" and r.get("lod16") == "billboard"}
+    rows = {r["source"]: r for r in plan if r["mech"] == "tree" and r.get("lod16") == "billboard" and r.get("cls") != lodplan.SEA_BED}
     d = plugin / "patch" / "flora"
     d = d if any(d.glob("cy*.jsonl")) else plugin / "refs" / "flora"
     by = collections.defaultdict(list)
@@ -70,19 +71,39 @@ def leafy(plugin: Path) -> dict[tuple[int, int], list[dict]]:
     return by
 
 
-def buildings(plugin: Path, places: Path | None) -> list[dict]:
+def drawn_from(folder: Path) -> dict[str, str]:
+    """base -> the model its level-16 form is made from, of every world's export: DynDOLOD draws a building with a far model of
+    its own where one is held (Skyrim's farmhouse: 37 triangles for 6,716)."""
+    from tools.newworld.world import farland
+    out = {}
+    for f in sorted(folder.glob("LODGen_SSE_Export_*.txt")):
+        for r in farland.read_export(f)[1]:
+            if len(r) > 15 and r[15].lower().endswith(".nif"):
+                out.setdefault(r[9].lower(), farland.norm(r[15]).removeprefix("meshes\\"))
+    return out
+
+
+def buildings(plugin: Path, places: Path | None, drawn: dict[str, str] | None = None) -> list[dict]:
     """Every reference the plan draws at LOD16 as a place's building: its block, its spot, the middle and reach of its bounds."""
     from tools.newworld.world import lodplan
     plan = json.loads((plugin / "map" / "lodplan.json").read_text())["bases"]
     rows = {r["source"]: r for r in plan if r.get("cls") == "place" and r.get("lod16") is True and r["mech"] in ("object", "lodmodel")}
     got = []
     for r in lodplan.place_refs(places) if places else []:
+        if r.get("state"):
+            continue              # shown by a quest's state: no far form
         if (row := rows.get("landmark:" + r["mask"] if r.get("landmark") else "places:" + r["base"])):
-            got.append((row, r["pos"], r["obnd"]))
+            got.append((row, r["pos"], [v * r.get("scale", 1.0) for v in r["obnd"]]))
     for row in rows.values():
         for p in (row.get("probe") or {}).get("refs", ()):
             got.append((row, p["pos"], row["probe"]["obnd"]))
-    return [{"edid": w["edid"], "model": w["model"], "tris": w.get("lod_triangles") or w.get("triangles") or 0, "at": tuple(p[:2]), "z": p[2],
+    held = plugin.parent / "lodmodels" / "manifest.json"
+    ours = {m["lod"].lower(): m["triangles"] for m in json.loads(held.read_text())["models"].values()} if held.exists() else {}
+    read, tris = lodplan.resolver() if drawn else None, {}
+    for e in {w["edid"].lower() for w, _, _ in got} & (drawn or {}).keys():
+        m = drawn[e]
+        tris[e] = ours.get(m) or lodplan.triangles(m, read)
+    return [{"edid": w["edid"], "model": w["model"], "tris": tris.get(w["edid"].lower()) or w.get("lod_triangles") or w.get("triangles") or 0, "at": tuple(p[:2]), "z": p[2],
              "off": math.hypot((o[0] + o[3]) / 2, (o[1] + o[4]) / 2), "reach": math.dist(o[:2], o[3:5]) / 2, "low": o[2], "high": o[5]}
             for w, p, o in got]
 
@@ -315,7 +336,8 @@ def main(argv: list[str]) -> int:
         faults += kinds_fault(trees, tile, width, billboards(a.logs), atlas(a.logs, a.world), a.logs / "map-kinds.txt")
         if a.made and (a.made / "made.json").exists():
             faults.append("the map's trees wear crossed cards: lod.sh edit --crowns is owed")
-    faults += buildings_fault(buildings(a.plugin, Path(a.places) if a.places else None), tile)
+    held = a.made / "export" if a.made and (a.made / "export").exists() else a.logs
+    faults += buildings_fault(buildings(a.plugin, Path(a.places) if a.places else None, drawn_from(held)), tile)
     faults += roads_fault(a.folder, a.world) if a.roads else []
     for f in faults[:40]:
         print("  FAIL", f)

@@ -350,3 +350,23 @@ def test_a_kind_keeps_its_crown_and_a_new_one_takes_the_next_place(crossed, tmp_
     was = (tmp_path / "c/meshes/argonia/maptrees/oak.nif").read_bytes()
     doc = maptrees.build(tmp_path / "c", [row("Ash"), row("Oak")])
     assert doc["kinds"]["ash"]["slot"] == 1 and (tmp_path / "c/meshes/argonia/maptrees/oak.nif").read_bytes() == was
+
+
+def test_a_base_the_tools_drew_as_another_building_is_given_the_plans_model_and_its_tiles_alone(made):
+    plan = made.tmp / "lodplan.json"
+    plan.write_text(json.dumps({"bases": [{"edid": "Hut", "mech": "object", "model": "arch\\Hut.nif", "refs": 1, "key": None, "lod8": True, "lod16": False}]}))
+    e = made.order(world(), cells={}, plan=plan, as_planned=("Hut",), grass=False)
+    assert tiles(e, "objects") == {(lv, *F.tile((-64, -64), lv, -34, 4)) for lv in (4, 8, 16)}
+    assert not e["things"] and not e["new_bases"] and not e["textures"]
+    rows = {r[9]: r[13:] for r in F.read_export(made.out / "in" / f"LODGen_SSE_Export_{W}.txt")[1]}
+    assert rows["Hut"][:3] == ["meshes\\arch\\hut.nif", "meshes\\arch\\hut.nif", ""] and rows["Rock"][0] == "lod\\rock_lod_0.nif"
+    F.take(made.home, made.out, made.laid(e), [made.esm])
+    with pytest.raises(SystemExit, match="is drawn as planned"):
+        made.order(world(), cells={}, plan=plan, as_planned=("Hut",))
+
+
+def test_a_plant_of_the_sea_bed_gets_no_crown_and_leaves_the_map(crossed):
+    plan = crossed.tmp / "lodplan.json"
+    plan.write_text(json.dumps({"bases": [{"edid": "Tree", "mech": "tree", "model": "tree.nif", "refs": 2, "key": None, "lod16": "None"}]}))
+    with pytest.raises(SystemExit, match="no tree wears crossed cards"):
+        crossed.order(world(), cells={}, plan=plan, crowns=True)

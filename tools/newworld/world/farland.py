@@ -595,6 +595,25 @@ def model_radius(read=None):
     return radius
 
 
+def _as_planned(lines: dict, rules: list[dict], base: str) -> set[tuple[str, int, int]]:
+    """The export's lines of a base given the far model its row of the plan names, at the levels it names; the cells they stand
+    in."""
+    row = next((r for r in rules if r["edid"].lower() == base.lower() and r["mech"] in ("object", "lodmodel")), None)
+    if row is None:
+        raise SystemExit(f"farland order: the plan draws no {base} from a model")
+    far = "meshes\\" + norm(row.get("lod_model") or row["model"])
+    want = [far if on else "" for on in (row.get("lod4", True), row.get("lod8"), row.get("lod16"))]
+    at = set()
+    for w, ln in lines.items():
+        for k, rs in ln.rows.items():
+            if any(r[9].lower() == base.lower() and r[13:16] != want for r in rs):
+                ln.rows[k] = [[*r[:13], *want, *r[16:]] if r[9].lower() == base.lower() else r for r in rs]
+                at |= {(w, _cell_of(float(r[2])), _cell_of(float(r[3]))) for r in rs}
+    if not at:
+        raise SystemExit(f"farland order: every {base} is drawn as planned")
+    return at
+
+
 def _squares(objects: list, now: Look) -> list[list]:
     """One square of cells a world that covers its level-4 object tiles: [world, plugin, form id, x, y, cells each way]."""
     out = []
@@ -609,11 +628,14 @@ def _squares(objects: list, now: Look) -> list[list]:
 
 
 def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str, set] | None = None, machine: str = "C:\\argonia\\lod",
-          plan: Path | None = None, extent=None, grass: bool = True, models: tuple[str, ...] = (), redo: tuple[str, ...] = (), crowns: bool = False) -> dict:
+          plan: Path | None = None, extent=None, grass: bool = True, models: tuple[str, ...] = (), redo: tuple[str, ...] = (), crowns: bool = False,
+          as_planned: tuple[str, ...] = ()) -> dict:
     """One edit: its files, and the tools' inputs for them, in `out`. cells None: every cell that is not as made.
     models: a mesh edited in place: the tiles that draw it. redo: a base (editor id or form key) whose billboard or rule
     is wanted anew: its things' lines and billboard by a run of the tools. crowns: every tree that still wears crossed cards
-    at level 16 gets its crown there (maptrees.py): the level-16 tiles that hold one, and no other file."""
+    at level 16 gets its crown there (maptrees.py): the level-16 tiles that hold one, and no other file. as_planned: a base
+    (editor id) the tools drew with another far model than its row of the plan says: its lines are given the plan's, and the
+    tiles that hold it are made again."""
     if not why.strip():
         raise SystemExit("farland order: --why says what the edit is for")
     doc = home.record()
@@ -632,6 +654,9 @@ def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str,
         if not at:
             raise SystemExit(f"farland order: no far thing is drawn from {m}")
         edits.setdefault("things", set()).update(at)
+    rules = json.loads(plan.read_text())["bases"] if plan and plan.exists() else []
+    for b in as_planned:
+        edits.setdefault("things", set()).update(_as_planned(lines, rules, b))
     edits = {k: {c for c in v if c[0] in corners} for k, v in edits.items()}
     edits = {k: v for k, v in edits.items() if v}
     if not edits and not again and not crowns:
@@ -660,6 +685,10 @@ def order(home: Home, plugins: list[Path], out: Path, why: str, cells: dict[str,
     if home.crowns.exists():
         shutil.copytree(home.crowns, extra)
     if crowns:
+        none = {r["edid"].lower() for r in rules if r["mech"] == "tree" and r.get("lod16") != "billboard"}     # kelp: nothing on the map
+        for r in (r for ln in lines.values() for rs in ln.rows.values() for r in rs):
+            if maptrees.crossed(r) and r[9].lower() in none:
+                r[15] = ""
         bare = {w: [r for rs in ln.rows.values() for r in rs if maptrees.crossed(r)] for w, ln in lines.items()}
         if not any(bare.values()):
             raise SystemExit("farland order: no tree wears crossed cards at level 16")
@@ -1047,6 +1076,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--model", action="append", default=[])
     ap.add_argument("--redo", action="append", default=[])
     ap.add_argument("--crowns", action="store_true")
+    ap.add_argument("--planned", action="append", default=[], help="a base drawn with another far model than the plan's")
     ap.add_argument("--kind", choices=KINDS, action="append", default=[])
     ap.add_argument("--machine", default="C:\\argonia\\lod")
     ap.add_argument("--no-grass", action="store_true")
@@ -1067,12 +1097,12 @@ def main(argv: list[str]) -> int:
         print("every cell is as it was made" if not m else "lod.sh edit --moved --why '...' makes their files")
         return 3 if m else 0
     elif a.cmd == "order":
-        if sum(map(bool, (a.moved, a.cells, a.model or a.redo, a.crowns))) != 1:
-            raise SystemExit("farland order: one of --moved, --cells with --kind, --model or --redo, --crowns")
+        if sum(map(bool, (a.moved, a.cells, a.model or a.redo or a.planned, a.crowns))) != 1:
+            raise SystemExit("farland order: one of --moved, --cells with --kind, --model, --redo or --planned, --crowns")
         if a.cells and not a.kind:
             raise SystemExit("farland order: --cells needs --kind")
         e = order(home, plugins, Path(a.folder), a.why, None if a.moved else {k: _cells(a.cells) for k in a.kind}, a.machine, plan,
-                  grass=not a.no_grass, models=tuple(a.model), redo=tuple(a.redo), crowns=a.crowns)
+                  grass=not a.no_grass, models=tuple(a.model), redo=tuple(a.redo), crowns=a.crowns, as_planned=tuple(a.planned))
         print(f"{e['id']}: {len(e['files'])} files ({len(e['meshes'])} ground meshes, {2 * len(e['textures'])} ground textures, {len(e['objects'])} object tiles)"
               + (f"; {len(e['new_bases'])} base(s) new to the far landscape: one TexGen and one DynDOLOD run" if e["new_bases"] else ""))
     elif a.cmd == "merge":

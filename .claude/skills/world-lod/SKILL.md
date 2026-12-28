@@ -61,6 +61,14 @@ files the tools read. Change the plan there, never in a tool's window.
 | Grass, beyond the loaded cells | Grass LOD at LOD4: billboards of the grass models, drawn where the grass cache says grass grows | The grass cache and Grass LOD in the `dyndolod` step (Grass, below) |
 | Skyrim's own no-LOD families (small rocks, rock piles), harvestable flora, things under 512 units, ground cover under 256 units high | None | Drawn in the loaded cells only, as in Skyrim |
 
+**A far model of another building.** DynDOLOD pairs a full model with a far one by file name alone, whatever the folder and over
+our rule, so a mod's `dome_lod.nif` draws any `dome.nif`. The preflight fails on a planned building it would pair with one from an
+unrelated folder (`lodplan.stranger`): give the far model's path a part in `IgnoreLODMesh` (`lod-settings.json`,
+`dyndolod.ini`), and where the far landscape is made already, set the lines right by `lod.sh edit --planned <editor id>`.
+
+**What gets no far form for its state or its place.** A thing a quest's state shows or hides (an enable parent) has none:
+a far tile is fixed. A plant of the sea bed has none at level 16: the map draws the water over it.
+
 DynDOLOD does not decimate, so what a rule adds to one LOD block is capped at what Skyrim's own object LOD carries
 there. Dynamic LOD, occlusion data and the terrain underside are not made: only DynDOLOD's own plugins use them,
 and none is enabled.
@@ -431,6 +439,7 @@ long step starts on a red preflight.
 | The road field or its emphasis over some cells | `--cells ... --kind road` |
 | A far model edited in place (a derived LOD model made again) | `--model <the model's path>` |
 | The map's trees, from crossed cards to their crowns (once, after the make) | `--crowns` |
+| A base the tools drew with another far model than its row of the plan | `--planned <the base's editor id>` |
 | A billboard, a leaf texture or a rule of a base wanted anew | `--redo <the base's editor id or plugin:form id>` |
 
 It writes the order (`out/newworld/lod/edit/edit.json`: every file it will make), sends the game files, makes the ordered
