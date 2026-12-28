@@ -67,42 +67,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Orestheia is one of the vast ruins of the Kothringi capitals, in the heart of Murkwood south-east of Helstrom. It was the seat of the knights who served the Kothringi kings, and it has stood empty since the Knahaten Flu. Its dead knights still walk the streets above, and below the royal hall, behind a door that opens only to their music, lie the deep halls and the kings' vault.",
+   "summary": "On the hill at Orestheia there are three streets of fallen round houses, a line of chime-towers and one enormous broken dome. The rest of the city is underneath, in three great caverns one below another. A door that opens to music leads down to it. Its knights died of the Flu and still walk there.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Orestheia is a round hill of fallen domes, street above street of them, climbing to one enormous broken dome at the top, with the red glow of the great Hist forest behind it. A broken stone causeway runs through drowned trees to a gate carved all over with the three-legged triskelion. Behind it lies the lower town of round stone houses, then the square with its long barracks hall, then a stepped terrace to the royal hall's doors. Below the round Kothringi work the stone changes, and the halls under the terrace are pale, arched Ayleid stone. The great door at the end of the royal hall opens only to the knights' tune. In the heart of Murkwood, with the forest of full-grown Hist round it. The largest dead city in the marsh, and it answers to music.",
+     "text": "From a distance it is a small hill of domes rising to one vast broken dome. Bare stone towers stand between the roofs with iron arms held out, and hundreds of green chimes hang from them. A broken causeway leads to a gate cut all over with the triskelion, the Kothringi sign with three curved legs. A silver-blue horn as long as a man lies beside it on a stone stand. Behind the gate three short streets curl up the hill past round houses with their roofs fallen in. Coloured glass is set in the walls. A ring of standing stones goes round the royal hall. The floor inside is laid over a hollow, and a footstep on it sounds like a drum.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "At the far end of the royal hall is the door of chimes. A gallery hung with more chimes winds down behind it round an open shaft. Its windows look out over three enormous caverns. In the first, round houses cover the floor and climb the walls, street above street. Roots of the great Hist forest hang through the roof with small red flowers glowing on them. The second has the knights' square, their long barracks, a yard of pale statues and a foundry where a huge bell still hangs over its pit. The third is a black lake with an island of cairns that glitter with beads. The streets on its shore are half under water. Beyond them the stone turns white and the Ayleid halls begin, with square rooms and arches. The deepest is the kings' vault. A door opens out of it, one way, to a long stair up to the hill.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The city is dead. Five Unbound camp in the royal hall. The knights' dead are many. The Kothringi worshipped Z'en with Dibella, Mara and Kynareth, the mothers of the Around-us. Their knights' door opens to four chimes, one for each of those gods, struck in the order of the knights' hymn.",
+     "text": "Five of the Unbound are camped in the royal hall before the great door. The other people here are dead. Knights walk the hill and the gallery, and the townspeople walk below. The city prayed to Z'en, Dibella, Mara and Kynareth. Each of the four has a chime at the door.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "It was the seat of the knights and a city of music and craft. Now nothing comes out of it, and the Root-Folk do not go in.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Thtithil-Gah. No road reaches it, and the nearest boat stop is at Julo, about 560 m away across the marsh. The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Thtithil-Gah. Orestheia has stood empty of the living since the flu. The knights' dead walk its streets and lie on their biers below. A rearguard of the Unbound has camped in the royal hall, in front of the great door they cannot open. A knight's journal page lies in one of the round houses and tells of the last days of the flu. One of the Unbound's packs holds their note about the door. The kings' tablet stands beside the second seal-stone in the vault. A Kothringi knight's enchanted arms lie in the kings' hoard. The main quest's great ruin: streets of knights, chime locks and a kings' vault.",
+     "text": "Kothringi armour and weapons, still on the racks in the knights' barracks, with jewellery in the houses. It is the richest find of the treasure hunt.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Kothringi built Orestheia on the stone of an older Ayleid town, as they built Zuuk. Their knights, who also served in Gideon's Imperial garrison, made it their seat and played their music in its galleries. When the Knahaten Flu came in 2E 560 the knights carried a seal-stone of the last Argonian king home and sealed it in the kings' vault behind a door of chimes. Then the flu killed them in their halls. The Kothringi set each house a step above the last, so that every roof was in the king's sight.",
+     "text": "An Ayleid town stood here first. The Kothringi built over it and down into the caverns, and it became the seat of the knights who served their kings. The last Argonian king gave the knights a seal-stone to guard. They put it in the vault. When the Flu came, they shut the door of chimes and died at their posts.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The knights' restless dead walk the streets in twos and threes and attack on sight. The Unbound rearguard guards the royal hall. A wrong chime at the great door wakes the dead who lie on biers in the side hall. Below, the chime galleries hold more of the dead, the undercroft is half flooded with slaughterfish in its deep water, and the knight-captain's wraith stands in the kings' vault.",
+     "text": "Dead knights walk every street on the hill, and a wrong chime wakes more. Below, the dead walk the gallery and the city in twos and threes. The paths have long drops beside them. Slaughterfish swim the drowned streets, and a wraith is in the vault.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "kothringi.md section 5: \"Where a Kothringi place stands on Ayleid stone (Zuuk in canon; the capital in our story), the player first sees the round Kothringi roofs and chimes above, then finds the pale arches only on going down.\""
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "rests": "The lore speaks of the vast, complicated ruins of the Kothringi capitals, deep inland. It says that the Kothringi were once slaves of the Ayleids, that they built on Ayleid ruins and that music was the centre of their lives."
+    },
+    {
+     "rests": "At Orestheia there were caverns under the Ayleid halls. The Kothringi built most of their capital inside them."
     },
     {
      "source": {
@@ -136,13 +144,13 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "the knights' restless dead in the lower town's streets",
+     "detail": "skeletons of the knights in the streets on the hill",
      "count": 6,
      "reward": "treasure"
     },
     {
      "kind": "combat-foes",
-     "detail": "the knights' dead in the barracks",
+     "detail": "skeletons of the knights in the barracks in the second cavern",
      "count": 4,
      "reward": "treasure"
     },
@@ -159,18 +167,18 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "the knights' dead in the chime galleries and the side hall",
+     "detail": "Kothringi skeletons in the chime gallery and the city in the caverns, in twos and threes",
      "count": 8,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the side vault off the chime galleries, behind a lock",
+     "detail": "the side vault off the chime gallery, behind a lock",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish in the undercroft's deep water",
+     "detail": "slaughterfish in the drowned streets by the black lake",
      "count": 4,
      "reward": "treasure"
     },
@@ -183,7 +191,8 @@
     {
      "kind": "gold-hoard",
      "detail": "the kings' hoard in the vault, with a Kothringi knight's enchanted arms, gold, gems and chime-silver in a great chest and on the plinths",
-     "count": 1
+     "count": 1,
+     "sharp": true
     }
    ],
    "quest_needs": [
@@ -191,22 +200,22 @@
      "asked_by": [
       "its stories"
      ],
-     "needs": "A door from the kings' vault to the lower town that opens from the vault side only."
+     "needs": "A door from the kings' vault that opens from the vault side only, to a stair up to the streets on the hill."
     },
     {
      "asked_by": [
       "mn15"
      ],
-     "needs": "A ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith."
+     "needs": "A ruined Kothringi city in the heart of Murkwood. On the hill: a carved gate at the end of a broken causeway; the knights' dead in the streets; the royal hall, where an Unbound rearguard is camped before a great door with no lock to pick, and four chimes hang before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, out of the tune's order. Behind the door: the chime gallery with its side vault, the city in the caverns, and the drowned streets by the lake with a dry walk round them, which are the flooded undercroft. Below the lake: the Ayleid halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith."
     }
    ],
    "made": {
     "method": "kit",
     "family": "Kothringi ruin",
-    "shape": "pyramid",
-    "crown": "the royal hall's broken dome over all",
-    "outline": "M0,150,6;d-60,9,6,0;d-48,10,6,2;d-36,11,7,3;d36,11,7,3;d48,10,6,2;d60,9,6,0;b0,48,9,4;d0,30,17,13;-c5,8,11,20",
-    "materials": "Streets of round domed stone houses climbing to a royal hall on a terrace. Carved Kothringi stone, bronze and tin chimes, Ayleid stone below.",
+    "shape": "dome-group",
+    "crown": "one vast broken dome over short streets of smaller ones, with chime-towers between",
+    "outline": "M0,150,13;d-62,12,8,1;d-50,13,8,3;d-38,13,8,6;d-26,13,8,9;d26,13,8,9;d38,13,8,6;d50,13,8,3;d62,12,8,1;b0,46,6,12;d0,38,21,18;-c9,12,16,28;q-56,2.6,17,2;b-56,7,.9,18;b-58.8,1.3,3.2,14.8;b-57.2,1.3,2,16;b-54.8,1.3,2.6,15.4;b-53.2,1.3,3.8,14.2;q-44,2.6,20,5;b-44,7,.9,24;b-46.8,1.3,3.2,20.8;b-45.2,1.3,2,22;b-42.8,1.3,2.6,21.4;b-41.2,1.3,3.8,20.2;q-31,2.6,20,8;b-31,7,.9,27;b-33.8,1.3,3.2,23.8;b-32.2,1.3,2,25;b-29.8,1.3,2.6,24.4;b-28.2,1.3,3.8,23.2;q33,2.6,16,8;b33,7,.9,23;b30.2,1.3,3.2,19.8;b31.8,1.3,2,21;b34.2,1.3,2.6,20.4;b35.8,1.3,3.8,19.2;q45,2.6,19,5;b45,7,.9,23;b42.2,1.3,3.2,19.8;b43.8,1.3,2,21;b46.2,1.3,2.6,20.4;b47.8,1.3,3.8,19.2;q57,2.6,15,2;b57,7,.9,16;b54.2,1.3,3.2,12.8;b55.8,1.3,2,14;b58.2,1.3,2.6,13.4;b59.8,1.3,3.8,12.2",
+    "materials": "Grey-white fieldstone, iron, tin and copper, moonstone, coloured bead. Below, cavern rock, Hist root and white Ayleid stone.",
     "kits": [
      {
       "kit": "kothringi-stone"
@@ -216,10 +225,30 @@
      },
      {
       "kit": "ayleid-white"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the cavern rock and the lake"
+     },
+     {
+      "kit": "root-and-sap",
+      "part": "the roots in the roof"
      }
     ],
-    "interiors": "About seven interiors. They are three or four round houses of the lower town, the knights' barracks hall, the royal hall and the vault below it. They go from cottage to palace, and under the palace the stone turns from Kothringi to Ayleid.",
-    "brief": "Stance: Drowned forest. Tradition: The Kothringi kings and their knights, over an Ayleid city."
+    "interiors": "A sprawling delve. On the hill are the royal hall and three or four round houses. Below are the chime gallery round its shaft, the three caverns, about ten houses to go into, the barracks, the foundry, the drowned streets, the Ayleid halls and the kings' vault.",
+    "brief": "Ground: The rise is shaped into a round hill 13 metres high. The causeway stays. The caverns are reached through the royal hall's doors, so nothing is dug in the marsh.",
+    "pieces": [
+     "chime-tower with iron arms, whole, broken and fallen",
+     "round house with bead windows, domed and fallen in",
+     "the royal hall's great broken dome",
+     "ring of standing stones",
+     "chime gallery with windows, round a shaft",
+     "cavern wall built over with houses and streets",
+     "knights' long barracks",
+     "foundry with a hanging bell as large as a house",
+     "island of bead cairns",
+     "joint where fieldstone meets an Ayleid wall"
+    ]
    },
    "influences": [
     {
@@ -241,7 +270,8 @@
      "radius_m": 120,
      "why": "the lower town and the square"
     }
-   ]
+   ],
+   "what": "Kothringi capital built down into enormous caverns"
   }
  ]
 }

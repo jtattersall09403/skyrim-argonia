@@ -13,42 +13,50 @@
    "statement_tier_id": "CANON_DERIVED",
    "lore_page": "Lore:Archon",
    "aliases": [],
-   "summary": "Archon is the province's best working harbour and its principal legal port, on the Padomaic coast where an estuary meets the sea. Its people go about their daily business in the water as much as on land. Argonian residents swim the harbour and use it as a public road, while cargo travels along the quays. In the town stands a sealed school of the Shadowscales, the Argonian assassins.",
+   "summary": "Archon is the best working harbour in the province and its chief lawful port. Its Argonian people spend as much of the day in the water as on land. They swim to work, meet on the harbour floor and enter the warehouses by doors under the quay. A sealed school of the Shadowscales, the Argonian assassins, stands among the arches.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Archon is a long brick crescent round a harbour full of swimmers, with a square clock tower at one horn and a leaning wooden town piled up behind. The Company built one curved arcade of brick warehouses the whole way round the harbour. Its arches open on the quay, its roof is a road, and wooden stilt houses have climbed up onto it. A low wall closes the landward side behind the stilt town, with a gate on the beach road and the harbour families' small Hist tree just inside it. The clock stopped on the day of the secession. The sealed school is behind the one arch that has been bricked up.",
+     "text": "Archon is a long brick crescent round a harbour full of swimmers, with a square clock tower at one end. The Company built one curved arcade of brick warehouses the whole way round. Its arches open on the quay. Its roof is a road, and stilt houses have been built along it. Below the water is a second row of arches with lamps of pale stone beside them. Swimmers go in and out of these all day. A low wall closes the land side, with a gate on the beach road. The harbour families' small Hist grows just inside it. The clock stopped on the day of the secession.",
      "tier": "CANON_DERIVED"
     },
     {
+     "aspect": "under",
+     "text": "Each warehouse has a flooded floor below its dry one, with a stair between them. Goods that water can't harm are stored there: sealed jars, metal and live shellfish. Families have benches and shrines on the harbour floor. One arch has been bricked up. The Shadowscales' school is behind it, with its own way out under the harbour.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
      "aspect": "people",
-     "text": "About four in five are Argonians. There is a sizeable Dunmer minority from Tear, a short sail away, besides a few Imperials and Khajiit and a floating population of sailors. Pilots, wharfingers, ferrymen and the merchant council have the real authority. As everywhere, the people worship Sithis and the Hist, but the nearest Hist is a small landward tree that harbour families tend. Imperial-descended residents still honour the Nine a little. Sailors leave offerings at the water stairs for those lost at sea.",
+     "text": "About four in five are Argonian. The rest are Dunmer from Tear, some Imperials and Khajiit, and the crews of ships in port. Pilots, dockers and a council of merchants run the harbour. Young Argonians race each other between the ships' keels for bets. Families leave offerings at the water stairs for those lost at sea. A very old ku-vastei lives near the bricked-up arch.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The legal trade of the south-east runs through Archon. Its people work at cargo handling, pilotage, bonded storage, ship chandlery and customs. Chartered privateers do the work of a navy. Lighters bring rice and fish from the bayou. Clay and dye come down from Aroxhu.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Archon is a major port city on the eastern coast, with marsh to the north and beaches to the south, beside an estuary that leads inland. It is the province's principal legal port and the south-east end of the Archon, Lilmoth, Soulrest and Tear trade line. Travellers arriving by sea or by the bayou channels pass through its harbour. The harbour authority works from the old Company wharves, bonded sheds and warehouses. These still stand, but they have no rightful owner. The Archwardens' customs officers man a post on the quay beside them. The Shadowscale school is sealed. The Dark Brotherhood wants it reopened and the townspeople watch it. A very old ku-vastei lives near it. A privateer crew has taken a prize, but the customs officers refuse to call it lawful. A wharf runner bets that a visitor cannot swim to the far quay and back.",
+     "text": "Prizes taken at sea. Chartered privateers sell what they capture here, so the smith and the chandler have foreign weapons and armour that are made nowhere in Black Marsh, usually one of each. The jeweller deals in pearls. The hedge-mage teaches the water spells that sailors want.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Barsaebic exiles founded Archon as an Ayleid town, on ground where the Lilmothiit and the Cantemiric Velothi had lived before them. Pirates swarmed along its coast in the late First Era, until General Lucinia Falco chartered them with letters of marque. The East Empire Company ran its wharves until the secession. The Shadowscales had a school here, which closed in 4E 187. Umbriel, the flying city that came to Black Marsh in 4E 48, never reached Archon. The Company wanted every ship in sight of every counting-house.",
+     "text": "Ayleid exiles, the Barsaebics, founded Archon where the fox-folk and the Cantemiric Velothi had lived before them. Pirates raided from its coast in the First Era until General Lucinia Falco gave them letters of marque. The East Empire Company ran its wharves until the secession. The Shadowscales' school closed in 4E 187.",
      "tier": "CANON_DERIVED"
     },
     {
      "aspect": "dangers",
-     "text": "The town is safe inside the walls. The harbour authority polices the harbour, which residents use as a public road. Pickpockets, drunk sailors and smugglers working the lower wharves are the usual trouble. Outside the walls, the beaches are mostly safe.",
+     "text": "The town is safe inside the walls. Pickpockets and smugglers work the lower wharves at night. Slaughterfish swim in the harbour mouth.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "archon.md: \"Archon is a major stop on the East Empire Company's south-east\" line; material-culture.md calls Archon a major seaport. The curved Company arcade is Extrapolation, with Imperial stone below and Argonian timber above (\"Imperial ashlar below, Argonian work above\")."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/archon.md",
+      "locator": "story/lore/archon.md"
+     },
+     "rests": "Archon's children play their games under water, and its harbour is used as a public road."
+    },
+    {
+     "rests": "Its people came to use the harbour floor as they use the quay, so every warehouse has a second front door under water."
     },
     {
      "source": {
@@ -96,12 +104,12 @@
     },
     {
      "kind": "trader-general",
-     "detail": "Ship chandler selling lockpicks, torches, fishing spears, iron tools, rope and lamp oil, with 750 gold and new stock every 48 hours",
+     "detail": "the prize-seller on the quay: foreign weapons and armour from captured ships, usually one of each, with new pieces whenever a crew comes in, besides lockpicks, torches and rope; 750 gold",
      "count": 1
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "Wharf smith in the old Company yard: iron and steel arms and armour, hooks, ingots, ore and hides",
+     "detail": "Wharf smith in the old Company yard: iron and steel arms and armour, foreign blades taken at sea, hooks, ingots, ore and hides",
      "count": 1
     },
     {
@@ -151,7 +159,7 @@
     },
     {
      "kind": "fence",
-     "detail": "Fence on the lower wharves who buys stolen goods",
+     "detail": "a fence behind one of the lower doors, reached by swimming, who buys stolen goods",
      "count": 1
     },
     {
@@ -211,7 +219,7 @@
     },
     {
      "kind": "fishing",
-     "detail": "Fish and clams from the beaches and the estuary mouth",
+     "detail": "fish and clams from the harbour mouth",
      "count": 1
     },
     {
@@ -223,6 +231,11 @@
      "kind": "communion",
      "detail": "the Hist's communion, Swift Swimmer (swim twice as fast and breathe water for 2 minutes), which the harbour Hist's minder gives once for a deed. The harbour families' votive basket went down with a lighter among the slaughterfish in the harbour mouth. The player dives and brings it up",
      "count": 1
+    },
+    {
+     "kind": "treasure",
+     "count": 2,
+     "detail": "sealed crates on the harbour floor"
     }
    ],
    "quest_needs": [
@@ -230,7 +243,7 @@
      "asked_by": [
       "its stories"
      ],
-     "needs": "A customs post on the quay with the officer's strongbox; Beem-Xal's house with a back room and an alchemy table; the fence's store on the lower wharves."
+     "needs": "A customs post on the quay, one small house with the officer's strongbox; Beem-Xal's house with a back room and an alchemy table, among the timber houses; the fence's store, a dry floor behind the lower wharves."
     }
    ],
    "made": {
@@ -249,7 +262,14 @@
      }
     ],
     "interiors": "Twenty or more interiors. They are Company warehouses in the curved arcade, the customs post, the sealed school, the clock tower, inns, shops, the fence's store and stilt homes on the roof. Brick vaults that bend are below and leaning timber rooms are above, and some homes go down into the vaults.",
-    "brief": "Tradition: The East Empire Company's port, taken over by its own dockers. Setting: The harbour is the main street, and residents swim to work across it. What it offers: A city whose square is made of water. Its part: The province's great legal port: every trade, a home to buy and a school whose existence is a secret."
+    "brief": "Ground: The harbour floor inside the crescent is levelled to 8 metres deep. The sea outside stays. Tradition: The East Empire Company's port, taken over by its own dockers. Each warehouse has a dry floor above and a flooded floor below, with a stair between them and a door under water.",
+    "pieces": [
+     "warehouse bay with an upper and a lower door",
+     "sunken prize ship",
+     "lower warehouse door under the quay, with a flooded room and a stair up",
+     "pale lamp stone under water",
+     "bench and shrine on the harbour floor"
+    ]
    },
    "terrain_needs": [
     {
@@ -262,7 +282,8 @@
      "radius_m": 300,
      "why": "a harbour with water stairs and beaches"
     }
-   ]
+   ],
+   "what": "brick harbour with a second front door under water"
   },
   {
    "id": "lilmoth",
@@ -277,36 +298,36 @@
    "statement_tier_id": "CANON_EXPLICIT",
    "lore_page": "Lore:Lilmoth",
    "aliases": [],
-   "summary": "Lilmoth is the Festering Jewel of Black Marsh. The Slaughter at Lilmoth destroyed the city in 4E 48. Argonians later rebuilt it smaller, as a wholly Argonian stilt town over a mass grave. Its Old Imperial quarter lies drowned and unrepaired. A young Hist grows in the lower town. Two tree-minders, the Argonians who look after it, tend it and fear it.",
+   "summary": "Lilmoth, the Festering Jewel, was destroyed in 4E 48. Argonians rebuilt it as a smaller city on stilts above the drowned villas. Its Old Imperial quarter has been left as it fell. A young Hist grows in the lower town. The two tree-minders who look after it are afraid of what it might become.",
    "notes": [
     {
      "aspect": "look",
-     "text": "From the sea Lilmoth is a hill made of decks: seven levels of stilt houses piled on each other over the drowned roofs of Imperial villas, highest in the middle, with a rank of tall bronze pipes standing out of the water at the seaward end. Stilt houses with reed roofs stand on platforms at seven heights. Stairs, ladders and walkways join them, and the lowest posts are footed on the walls and upper floors of the drowned villas. Old Imperial walls stand in places, and Pusbottom is the lowest deck, just above the water. The pipes belong to the sunken shrine of the Organ Lord, and they sound when the wind is off the sea. The villas' upper windows and roofs stand above the water in the drowned quarter, among mould, vines, big bamboo and sleeping palms, and harmless glowing shines are seen there after dark.",
+     "text": "From the sea Lilmoth is a hill made of decks. Seven levels of stilt houses with reed roofs are piled over the drowned roofs of Imperial villas, highest in the middle. A rank of tall bronze pipes stands out of the water in front. They belong to the sunken shrine of Xhon-Mehl the Fisher and sound when the wind is off the sea. Stairs, ladders and walkways join the levels. Pusbottom is the lowest, just above the water. Old Imperial walls stand on most sides, and an Argonian wall faces the estuary. In the drowned quarter the upper windows of the villas show above the water among bamboo and palms. Harmless glowing shines drift there after dark.",
      "tier": "CANON_EXPLICIT"
     },
     {
+     "aspect": "under",
+     "text": "The thieves of the coast meet in the cellars under Pusbottom. Beyond them are the streets of the old quarter, where salvagers dive for what the rich families left. The shrine of Xhon-Mehl is deeper still.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
      "aspect": "people",
-     "text": "About four in five are Argonians. Bretons, Khajiit and Imperial-descended traders make up a working foreign population on the docks. Elders, among them retired Shadowscales, settle disputes. The tree-minders take turns at the Hist's post, so that a single minder never has charge of it alone. A wall surrounds the third Hist, but the tree is open. Two minders tend it at once. No faction may claim sole access to it. Divers know of a sunken shrine to Xhon-Mehl the Fisher, the Ancestral Organ Lord of Lilmoth.",
+     "text": "About four in five are Argonian. Bretons, Khajiit and families of Imperial descent live by the docks. A council of merchants pays the guards. Quarrels go to the elders, some of whom are retired Shadowscales. Two tree-minders stay with the young Hist together, so that neither of them ever listens to it alone.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The town's trade is lighterage, bay trade, salvage from the drowned quarter and saltrice from the beds of the delta villages. The criminal trade of the coast gets its supplies from Pusbottom, a quarter that people moved back into as a slum.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Lilmoth is a merchant port on the southern point of the Althii islands, built over shallow water. Large ships moor out in the bay. Lighters tie up at the quays. It is the biggest town on the south coast. The people of the delta villages and estates of the Althii islands trade at its market. Lilmoth has been rebuilt but not restored. It is smaller than before and wholly Argonian in its fabric. The merchant council sets the dock tolls and pays the guards. Its people stay at arm's length from the Xeech-Leel. The An-Xileel who ruined the old town are gone. The dock officials still enforce the old law against unlicensed foreigners in some quarters, but they let it lapse in others. Salvagers dive to reach the villas of the drowned quarter. Locals do not say the quarter's name to strangers. The young Hist has two minders. Its people tell the story of the mad tree that grew before it. Pusbottom has its thieves. Some officials still enforce the docks-only law. Divers reach the sunken shrine of Xhon-Mehl only as far as their breath lasts.",
+     "text": "Antiques and knives. Salvagers bring up jewellery, enchanted heirlooms and Imperial armour from the drowned villas. A dealer on the upper walks pays more for a rare piece than any other merchant on the coast. The retired Shadowscales sell stilettos and poisons to customers whom they like. Stolen goods change hands in Pusbottom.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Lilmothiit founded the city. Priest-Kings ruled it until the Empire took it. When the An-Xileel drove the Empire out at the secession, its Imperial Quarter was looted. Its second Hist went mad and summoned Umbriel in 4E 48. The Slaughter at Lilmoth then destroyed the city. Argonians resettled the site in the generations after, because the harbour has no rival nearby. The rebuilders wanted no Imperial wall between themselves and the water again, but the villas were the only firm ground, so every house stands on the villa that it replaced.",
+     "text": "The fox-folk founded Lilmoth. Argonian Priest-Kings ruled it before the Empire did. In 4E 48 its second Hist went mad and called the flying city of Umbriel down on it. The An-Xileel had listened to that tree alone. Under its power they attacked foreigners and city-bred Argonians, and the dead came out of the sea. Argonians built the city again in the generations after.",
      "tier": "CANON_EXPLICIT"
     },
     {
      "aspect": "dangers",
-     "text": "The council's men guard the streets and walkways, which are safe, though slaughterfish swim the canals. Smugglers occupy the drowned Imperial cellars under Pusbottom. The drowned Imperial quarter and the Hist's roots are dangerous. Beyond them, sea-drakes swim in the deep water.",
+     "text": "Guards patrol the walkways. Slaughterfish swim the canals and smugglers use the cellars under Pusbottom. Sea-drakes hunt in deep water beyond the pipes.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -314,10 +335,13 @@
     {
      "source": {
       "kind": "dossier",
-      "title": "story/lore/topics/material-culture.md",
-      "locator": "story/lore/topics/material-culture.md"
+      "title": "story/lore/lilmoth.md",
+      "locator": "story/lore/lilmoth.md"
      },
-     "rests": "stilt-v1 for \"the deltas and the coast\", with \"Imperial houses built on the same soil sank\"; the Lilmothiit founding is story/lore/topics/lost-peoples.md (\"They founded Lilmoth and Blackrose\")."
+     "rests": "Imperial houses sank in Lilmoth's wet ground, and Argonian houses on stilts did not."
+    },
+    {
+     "rests": "The people who rebuilt the city after 4E 48 set the posts of their houses on the walls of the drowned villas."
     },
     {
      "source": {
@@ -365,7 +389,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "Dock trader on the stilt walks: drowned-quarter salvage (weapons, armour and tools), lockpicks, torches, rope and lamp oil; 750 gold, restocked every 48 hours",
+     "detail": "the antiquary on the upper walks: enchanted heirlooms, jewellery and Imperial armour from the drowned villas, with lockpicks, torches and rope. She pays well over the usual price for heirlooms; 750 gold, restocked every 48 hours",
      "count": 1
     },
     {
@@ -405,7 +429,7 @@
     },
     {
      "kind": "fence",
-     "detail": "Pusbottom fence who buys stolen goods",
+     "detail": "a fence in Pusbottom who buys stolen goods and sells picks",
      "count": 1
     },
     {
@@ -430,7 +454,7 @@
     },
     {
      "kind": "trainer",
-     "detail": "Expert Sneak training from a retired Shadowscale",
+     "detail": "Expert Sneak trainer, a retired Shadowscale, with stilettos and poisons for a pupil whom he likes",
      "count": 1
     },
     {
@@ -485,7 +509,7 @@
      "asked_by": [
       "its stories"
      ],
-     "needs": "A stilt-hall tavern with a room to rent; a harbour lodging house; the Eelskins' hall under Pusbottom, behind a hatch on the walkways, with a cistern; Black-Tongue Brews' brew-house; a merchant's house; the hut of the young Hist's two minders beside it."
+     "needs": "On the dry decks: a stilt-hall tavern with a room to rent; a harbour lodging house; Black-Tongue Brews' brew-house; a merchant's house; the hut of the young Hist's two minders beside it. Under Pusbottom: the Eelskins' hall, a villa's top floor entered by a hatch on the walkways, whose bath is its cistern."
     }
    ],
    "made": {
@@ -505,7 +529,12 @@
      }
     ],
     "interiors": "Thirty or more interiors. They are the stilt-hall tavern, the harbour lodging house, the brew-house, merchants' houses, the minders' hut, shops and homes on seven decks, and the Eelskins' hall under Pusbottom. The higher decks are reed and timber, and the lowest rooms are the upper floors of drowned villas with their rose plaster on.",
-    "brief": "Tradition: The delta people of the Murkmire coast, rebuilding after 4E 48 on what the Empire left. Setting: The whole town is over the water of the bay. The young Hist grows from the mud of the lower town, the one place where no deck was laid. What it offers: The one place where a player walks three towns in one climb: the drowned, the poor and the prosperous. Its part: A main city late on the southern roads: every trade, master-level contacts, a home to buy, a drowned quarter to swim for salvage."
+    "brief": "Ground: No change to the land. Tradition: The people who rebuilt Lilmoth on stilts over the villas that sank.",
+    "pieces": [
+     "villa under water, three plans",
+     "stilt house of the same three plans",
+     "stair through a floor into a wet room"
+    ]
    },
    "terrain_needs": [
     {
@@ -518,12 +547,13 @@
      "radius_m": 220,
      "why": "a harbour of small craft and lighters"
     }
-   ]
+   ],
+   "what": "hill of decks over drowned villas"
   },
   {
    "id": "uluo",
    "name": "Uluo",
-   "what": "five lashed rafts round a Hist pool",
+   "what": "floating town of cut reed",
    "status": "inhabited",
    "held_by": "The elder of the Three Waters Tribe and the tribe's council of raft-masters, who know the channel routes",
    "population": 13,
@@ -534,36 +564,36 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Five great rafts lashed corner to corner round a still pool make the only town of the Three Waters Tribe, on the north shore of the Althii islands facing the Nushara Bayou. The elder sits here and deals with Archon's merchants as an equal.",
+   "summary": "Uluo floats. The town lies on beds of cut reed thicker than a person is tall, moored round a young Hist's islet. The bottom rots, so its people lay new reed on top. They come and go through wells in the floor.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Long halls stand on the open water in a five-sided ring, each with a vane like an upright leaf, taller than its roof, pointed into the sea wind. The rafts serve the moot, cooking, landing market and two groups of families, with smaller rafts tied outside. The young Hist grows from a drowned islet in the pool, its sap collecting in a clay ring.",
+     "text": "From the strait it is a yellow island with high curled ends, like many boats in one. The streets, squares and houses are all bundled reed, gold where it is new and grey where it is old. Five leaf-shaped vanes stand over the halls. Arched reed bridges cross the channels between its five islands. Rice and herbs grow in beds of mud along the edges. In the middle is a round pool with an islet of real earth, and the young Hist stands on it. Beside each door is a round well with dark green water in it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Under the town it is dim and gold. Ropes go down to stakes and stone anchors. Nets of shellfish and jars hang below the houses, and roots trail from the rice beds. The oldest reed is black, and pieces of it fall away. Swimmers go from well to well.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Three Waters Argonians, among them the elder and raft-masters who know the channels, with traders from Archon, Lilmoth and Aroxhu. They are devoted to Sithis and the Hist. A tree-minder tends it, families come in from the hamlets to hatch and raft-masters speak to the pool before a journey.",
+     "text": "About thirteen in all, most of them of the Three Waters, with a few traders from Archon, Lilmoth and Aroxhu. Their elder speaks for the hamlets of the bayou. A tree-minder looks after the Hist, and families bring their eggs to it. The elder cuts reed with the rest.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Net-fish, shellfish, saltrice, reed goods and back-water freight between Archon and the Lilmoth delta that passes no customs. The elder takes a share of every raft.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Bayou families bring their catch to this neutral ground, which smugglers pass through. No power has ever taken it and Umbriel's time left it untouched. The tribe is wary of the Xeech-Leel. The elder wants a cargo of saltrice carried to Archon past the customs post. A raft-master offers a back channel for a favour. Two families dispute who tends the sap pool.",
+     "text": "Blowguns. Hunters here shoot darts from tubes of hollow cane, and they sell the tubes, the darts and the poisons to dip them in. The raft-masters take passengers between Archon and the Lilmoth delta by channels that no officer watches.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The town grew where the bayou channels meet the strait. The Flu emptied the coast of others, but these Argonians survived. Each of the five families tells the first settlement its own way and none would stand behind another. Archon still remembers Elder Nuetepa.",
+     "text": "Five families founded Uluo, and each tells the story in its own way. Umbriel passed far off. In Archon people still speak of their Elder Nuetepa.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish swim the channels round the safe town. Smugglers who have not paid the elder's share work the outer channels.",
+     "text": "The town is safe. Slaughterfish swim the outer channels, and smugglers work beyond them.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -571,10 +601,13 @@
     {
      "source": {
       "kind": "dossier",
-      "title": "story/lore/topics/material-culture.md",
-      "locator": "story/lore/topics/material-culture.md"
+      "title": "story/lore/regions/secondary-settlements.md",
+      "locator": "story/lore/regions/secondary-settlements.md"
      },
-     "rests": "\"large twin-hulled canoes, with living platforms spanning the space between the hulls\" (Salt-Cured), and story/lore/topics/hist-placement.md R2 \"Tribal Hist ... A tree with one tribe built around it\" served by a tree-minder; the lashed raft ring is Extrapolation."
+     "rests": "The delta's people weave with reed, and Black Marsh has floating villages."
+    },
+    {
+     "rests": "The Three Waters Tribe lay cut reed so thick that a whole town floats on it."
     },
     {
      "source": {
@@ -624,12 +657,12 @@
    "gives": [
     {
      "kind": "boat-stop",
-     "detail": "raft-masters at the town's raft landing",
+     "detail": "raft-masters at the landing on the south island",
      "count": 1
     },
     {
      "kind": "trader-general",
-     "detail": "Landing market: saltrice, shellfish, reed mats, fishing spears, bone arrows and bayou herbs; 750 gold, restocked every 48 hours",
+     "detail": "the dart-maker on the landing: blowguns, darts and the poisons for them, saltrice and shellfish",
      "count": 1
     },
     {
@@ -649,7 +682,7 @@
     },
     {
      "kind": "inn-room",
-     "detail": "A raft-house for travellers, 10 gold a day",
+     "detail": "a reed house for travellers, 10 gold a day",
      "count": 1
     },
     {
@@ -690,7 +723,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "A smuggler's stashed cargo in the reed edge",
+     "detail": "a smuggler's cargo under the edge of the western island",
      "count": 2
     },
     {
@@ -711,11 +744,11 @@
    ],
    "made": {
     "method": "kit",
-    "family": "floating",
-    "shape": "ring",
-    "crown": "five leaf-shaped wind vanes, one on each hall",
-    "outline": "b0,60,1;g-24,20,6,1;g0,22,7,1;g24,20,6,1;f-24,5,16;f0,5,18;f24,5,16;f-12,5,14;f12,5,14",
-    "materials": "Five long raft halls lashed in a ring round a pool, with reed houses on them. Reed, light timber, rope, leaf-shaped reed vanes.",
+    "family": "floating reed islands",
+    "shape": "raft-field",
+    "crown": "curled reed ends and five leaf-shaped vanes",
+    "outline": "b0,112,2.2;C-54,9,11,1;C54,9,11,1;g-30,17,8,2.2;g-6,12,7,2.2;g16,19,9,2.2;g38,12,7,2.2;f-30,5,14,9.5;f16,6,16,10.5;f38,4,12,8.5;d-46,8,5,2.2;T4,13,15,1.4,2.2;d28,7,5,2.2",
+    "materials": "Cut and bundled reed, new and old, rope, mud beds, hide lamps.",
     "kits": [
      {
       "kit": "floating"
@@ -724,8 +757,15 @@
       "kit": "woven-reed"
      }
     ],
-    "interiors": "About twelve interiors. They are the moot hall, the cook-house, the market hall and family houses on five rafts. All have a slot or a hatch in the floor with the sea under it.",
-    "brief": "Stance: Open bay. Tradition: The Three Waters Tribe, whose towns float."
+    "interiors": "About twelve. The moot hall, the cook-house, the travellers' house, shops and homes, all of bundled reed, each with a well in the floor.",
+    "brief": "Ground: The shore here is dug away to 3 metres deep, so that the town floats clear with water all round it. One round islet is left for the Hist. Moving: the beds of cut reed at the town's edge rise and fall with the water, and the five leaf-shaped vanes over the halls turn in the wind. The streets stay still.",
+    "pieces": [
+     "reed ground, new, old and wet, with a curled edge",
+     "reed channel bank and arched bridge",
+     "well through the ground, seen from above and below",
+     "bundled reed house, five sizes",
+     "underside of the town with ropes and nets"
+    ]
    },
    "terrain_needs": [
     {
@@ -777,12 +817,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They smoke eels, tan snakeskin and pole a raft across for loads too tall for the ribs.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The hide has split over the middle of the bridge and rain comes in on the beds. The shed skin in the burrow would mend it, but the serpent that shed it is still in there.",
+     "text": "The tanner milks marsh snakes and sells the venom for blades. Her gloves of serpent skin resist it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -830,7 +865,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the tanner, who sells snakeskin gloves, leather, fishing spears, lamp oil and healing herbs",
+     "detail": "the tanner, who sells snake venom for blades, gloves of serpent skin that resist it, leather, fishing spears and healing herbs",
      "count": 1
     },
     {
@@ -937,12 +972,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell thatch, mats and eel traps at Uluo and buy salt, iron hooks and cloth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Giant centipedes come out of the reed beds at night. One of them has nested in the oldest ring, behind the new one. The way to the beds goes past the nest, so the cutters have stopped work.",
+     "text": "The reed-master teaches the long reed-cutting blade, which is swung with two hands. His husband sells cord and healing herbs.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -998,7 +1028,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the reed-master's husband, who sells mats, eel traps, fishing spears, strong cord and healing herbs",
+     "detail": "the reed-master's husband, who sells strong cord, healing herbs, eel traps, fishing spears and mats",
      "count": 1
     },
     {
@@ -1091,12 +1121,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Shellfish, dried fish and salt go by raft to Truowa's lighters. Rice and tools come back.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Mudcrabs have dug up from the flats into the old rooms. The last family bars the old door at night. The trader wants company on the road past Fort Gysilla to Truowa. The fort's patrol calls here.",
+     "text": "Pearl divers live in the shell hills. They sell pearls, and a paste of crushed shell that toughens the skin.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1157,7 +1182,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the trader, who sells knives, fishing spears, lamp oil, healing herbs and sea salt",
+     "detail": "the trader, who sells pearls, a paste of crushed shell that toughens the skin, knives, fishing spears, lamp oil and healing herbs",
      "count": 1
     },
     {
@@ -1259,12 +1284,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Their rafts carry saltrice to Uluo and Archon, and to Lilmoth after a good harvest.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Rats breed in the barge and come up the leg into the barn. They have spoiled half of the rice that was bagged for Uluo. The rafts are waiting, half loaded, for the rest.",
+     "text": "The cook distils rice spirit that dulls pain and warms against frost. Rafts take it to Archon with the harvest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1312,7 +1332,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the cook, who sells rice cakes, crab and lotus-root soup",
+     "detail": "the cook, who sells rice spirit that dulls pain and warms against frost, rice cakes, crab and lotus-root soup",
      "count": 1
     },
     {
@@ -1402,7 +1422,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The lantern sits on a raft under a flat brass cap with a ring on it. A leviathan, a heron and a boat are painted dark on the lit skin. Inside, a gallery runs under the cap. A plank landing joins the raft to a quay, with a shed and stilt house. Logs are stacked and roped on the bank.",
+     "text": "The lantern sits on a raft under a flat cap and ring of old ship's brass. A leviathan, a heron and a boat are painted dark on the lit skin. Inside, a gallery runs under the cap. A plank landing joins the raft to a quay, with a shed and stilt house. Logs are stacked and roped on the bank.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1417,12 +1437,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Archon's pilots and boatmen pay for beds and soup. Some cargo is smuggled ashore here, away from Archon's quay.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The raft-master's family will not touch the bones under the landing. Golven Rethan, a Dunmer smuggler, drinks on the quay at night with two of his crew. A raft that set out for Archon has not arrived.",
+     "text": "Smuggled goods come ashore here before they reach Archon. The trader in the shed sells picks and buys stolen things.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1468,7 +1483,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the trader in the shed, who sells rope, lamp oil, fishing spears, lockpicks and potions",
+     "detail": "the trader in the shed, who sells lockpicks, rope, lamp oil, fishing spears and potions, and buys stolen things",
      "count": 1
     },
     {
@@ -1500,9 +1515,9 @@
     "method": "kit",
     "family": "lantern",
     "shape": "dome",
-    "crown": "a flat brass cap with a ring",
+    "crown": "a flat cap and ring of salvaged ship's brass",
     "outline": "b0,24,1.4;e0,21,20,1.2;b0,8,2.4,20;A0,9,7,1.3,21.8;U-19,8,2.4,0,1;U-29,8,2.4,0,1;U-38,6,2,0,1;b17,14,1.6;c27,8,5,3;b27,6,3;c36,7,4.5,3;b36,5,3",
-    "materials": "Scraped wamasu hide, bent cane, black paint, brass.",
+    "materials": "Scraped wamasu hide, bent cane, black paint, salvaged ship's brass.",
     "kits": [
      {
       "kit": "floating",
@@ -1516,7 +1531,7 @@
     "interiors": "One round room lit through its walls, with a gallery, and a low store in the hull.",
     "pieces": [
      "round lantern of lit hide, inside and outside",
-     "brass cap and ring",
+     "cap and ring of salvaged ship's brass",
      "painted figure panel in five figures",
      "lamp on a clay hearth"
     ]
@@ -1581,12 +1596,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Boatmen of Archon and Lilmoth sleep at the hostel and buy fish, rope and palm ale.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Giant spiders have strung silk along the last bridge. The families cut its ropes at their own end. A weaver was still on the far side, gathering silk. The families do not like to be asked about him.",
+     "text": "The net-makers weave robes and hoods of spider silk, which are light and strong. Boatmen stop for a hammock and palm ale.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1639,7 +1649,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a net-maker, who sells rope, fishing spears, lanterns, lamp oil and healing herbs",
+     "detail": "a net-maker, who sells light, strong robes and hoods of spider silk, rope, fishing spears, lanterns and healing herbs",
      "count": 1
     },
     {
@@ -1726,12 +1736,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell cloth, pots, dyes and saltrice to buyers in Archon and Thorn.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Giant leeches have come into the blue spring through the rock. The blue house has dyed nothing since. A buyer from Archon is waiting here for blue cloth. The elder is quarrelling with Aroxhu's elders over a clay bank.",
+     "text": "The dyers use plants and minerals that alchemists want, and they explain each one to a buyer. Their coloured robes are sold in Archon.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1783,12 +1788,12 @@
     },
     {
      "kind": "trader-clothier",
-     "detail": "the dyer of the red house, who sells robes, hoods, boots and wraps",
+     "detail": "the dyer of the red house, who sells coloured robes, hoods, boots and wraps",
      "count": 1
     },
     {
      "kind": "trader-general",
-     "detail": "the potter, who sells pots, potion bottles, healing herbs, sulphur for alchemy, picks and lamp oil",
+     "detail": "the potter, who sells the dyers' plants and minerals and explains each one, potion bottles, healing herbs, sulphur, picks and lamp oil",
      "count": 1
     },
     {
@@ -1908,12 +1913,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The pirates store stolen goods here before they take them inland. The families carry pots to Archon.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Crocodiles came up the drain, broke its grating and got into the lower hall. The pirates drove them out and moved their beds to the strongroom end. The broken grating hangs open behind their watch.",
+     "text": "Stolen cargo is stored under the sails until it can go inland. Pirates guard it by day and drink by night.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1982,6 +1982,11 @@
      "kind": "harvest-common",
      "detail": "reeds and marsh herbs along the ditch",
      "count": 3
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "stolen cargo under the sails in the yard"
     }
    ],
    "quest_needs": [
@@ -2041,8 +2046,8 @@
    "name": "Dralas Tomb",
    "what": "tomb street in a hall of ash",
    "place_kind_id": "velothi-ruin",
-   "status": "ruined",
-   "held_by": "the dead of the Dralas family",
+   "status": "occupied",
+   "held_by": "tomb-robbers from Archon",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -2087,17 +2092,12 @@
     },
     {
      "aspect": "people",
-     "text": "The Dralas family died out in the Knahaten Flu. An old Dunmer family of Archon, no kin of theirs, bring offerings and fill the lamps by the door. They step on no ash, because it was laid for the dead.",
+     "text": "None live here. Robbers from Archon are at work among the lower tombs. An old Dunmer family from the city bring offerings and fill the lamps. They step on no ash, because it was laid for the dead.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Robbers sell the tombs' beakers in Archon. One fetches a month's rent.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The roots forced the crack wider this year and more water comes in. Robbers have dug round it and emptied the upper tombs. The family's dead have risen among the lower ones.",
+     "text": "Velothi funeral beakers sell for a high price in Archon. The family's bonemold and rings are worth more.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2107,7 +2107,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The dead attack among the leaning tombs. Leeches lie in the brown water.",
+     "text": "Robbers among the leaning tombs and their chief in the founders' vault. Leeches lie in the brown water.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2136,19 +2136,19 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the founder's ring of black stone, which adds to its wearer's magicka, on the founder's hand",
+     "detail": "the founder's ring of black stone, which adds to its wearer's magicka, in the chief's pouch",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "combat-boss",
-     "detail": "the founder's skeleton, in the vault under the oldest tomb",
+     "detail": "the robbers' chief, in the vault under the oldest tomb",
      "count": 1,
      "reward": "unique-item"
     },
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the family with Dunmer blades, among the leaning tombs",
+     "detail": "robbers from Archon, among the leaning tombs",
      "count": 5,
      "reward": "treasure"
     },
@@ -2160,7 +2160,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "beakers and silver in the lower tombs, which the robbers have not reached",
+     "detail": "funeral beakers, bonemold and rings in the lower tombs, which the robbers have not reached",
      "count": 1
     },
     {
@@ -2217,7 +2217,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The Tidewarden is a Khajiit-crewed merchant cog. It ran aground on the shore north of Archon in the years when Leyawiin was occupied and the Blackwood Road was shut, and was never refloated. It is a beachcombers' site with a few valuables left and a ghost story.",
+   "summary": "The Tidewarden is a Khajiit-crewed merchant cog. It ran aground on the shore north of Archon in the years when Leyawiin was occupied and the Blackwood Road was shut, and was never refloated. Beachcombers visit it for the few valuables left.",
    "notes": [
     {
      "aspect": "look",
@@ -2226,17 +2226,12 @@
     },
     {
      "aspect": "people",
-     "text": "The wreck has no inhabitants. Beachcombers from Archon come to the hull. A hermit crab-catcher camps nearby. Sailors leave bits of cord on the stern post for the drowned.",
+     "text": "The wreck has no inhabitants. Beachcombers from Archon come to the hull. A hermit crab-catcher camps nearby.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "She was bringing Elsweyr cloth and moon sugar for the Archon trade. Now people strip timber, nails and brass.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A wrecked trading ship on the shore a short walk from Archon. The hull sits upright in the sand up to her rail, stripped of cargo and rigging by locals long ago. A sealed strongbox lies in the hold. In the Khajiit captain's logbook is written the name of the Archon pilot who ran her onto the bar. A beachcomber's wreck near Archon, safe enough for a first one.",
+     "text": "Elsweyr cloth and jars of moon sugar are still dry in the after hold.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2285,7 +2280,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the captain's strongbox and cargo left in the hold",
+     "detail": "Elsweyr cloth, jars of moon sugar and the captain's strongbox in the dry after hold",
      "count": 2
     },
     {
@@ -2355,12 +2350,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Cloth, fish and sea salt go to Lilmoth. The garrison of Southwatch Keep buys its food here.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The dye boat sank on the reef. A dreugh has denned with its bales of cloth. Another boat came home without one of its men. A Lilmoth family took a salt pan for a debt. Lamp oil has fouled it.",
+     "text": "Hunters bring in sea-drakes, and the village makes light armour from the hide and dyes it. The headwoman sells it with cloaks that shed water.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2404,7 +2394,7 @@
     },
     {
      "kind": "trader-clothier",
-     "detail": "the headwoman, who sells dyed robes, hoods, cloaks and boots",
+     "detail": "the headwoman, who sells light armour of dyed sea-drake hide, cloaks that shed water, robes, hoods and boots",
      "count": 1
     },
     {
@@ -2546,22 +2536,17 @@
     },
     {
      "aspect": "economy",
-     "text": "Saltrice, fish and the ferry across the strait. Boatbuilders ask for the old posts and are refused.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A neighbour pulled the stake from under one house last month, because the life carved on it shamed him. The dead man there has got up. He stands in a drowned grove past the end of the rice.",
+     "text": "The boatmen carry travellers over the strait. A woman here carves small charms from old grave-posts, which ward off disease.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Families from the ruins of Lilmoth came to this dyke after 4E 48. They brought stakes from emptied graves and set them up again. No other timber was as sound.",
+     "text": "Families from the ruins of Lilmoth came to this dyke after 4E 48. They brought stakes from emptied graves and set them up again. No timber near here was as sound.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "A bog blight, the dead man, in the drowned grove. Slaughterfish and crocodiles in the outer paddies.",
+     "text": "Large mudcrabs in a drowned grove past the end of the rice. Slaughterfish and crocodiles in the outer paddies.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2582,7 +2567,7 @@
       "locator": "story/lore/topics/fauna-hazards.md"
      },
      "section": "Apex and set-piece creatures",
-     "rests": "A bog blight is an Argonian corpse whose grave-stake has come loose."
+     "rests": "Why no family lets its stakes be pulled: an Argonian corpse whose grave-stake has come loose can rise as a bog blight."
     },
     {
      "rests": "A village uses the stakes of its dead as house posts."
@@ -2591,7 +2576,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Short Stake, a weapon that now and then stops its target where it stands, from the carver, for laying the dead man back under the leaning house",
+     "detail": "the Short Stake, a weapon that now and then stops its target where it stands, from the carver, for clearing the crabs out of the grove where his timber stands",
      "count": 1,
      "sharp": true
     },
@@ -2612,7 +2597,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "the bog blight in the drowned grove, with mudcrabs round it",
+     "detail": "large mudcrabs in the flooded grove",
      "count": 3,
      "reward": "treasure",
      "setting": "nearby",
@@ -2622,7 +2607,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "silver burial pins at the bog blight's feet in the drowned grove",
+     "detail": "silver burial pins washed in among the roots of the drowned grove",
      "count": 1,
      "setting": "nearby"
     },
@@ -2635,6 +2620,11 @@
      "kind": "harvest-common",
      "detail": "saltrice between the posts",
      "count": 4
+    },
+    {
+     "count": 1,
+     "kind": "trader-jeweller",
+     "detail": "a woman who carves charms from old grave-posts, which ward off disease"
     }
    ],
    "made": {
@@ -2715,12 +2705,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Pearls and shell jewellery go to Lilmoth. The quartermaster of Fort Reedmoth buys fish and spare rice.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Bandits from Fort Blackdoor come for rice. Lately they have taken two young men. The families have driven stakes close together under the middle house, where the other young people now sleep.",
+     "text": "Pearls are drilled and strung under water, where they don't crack. The eldest jeweller sells rings and necklaces, and a few are enchanted for divers.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2777,7 +2762,7 @@
     },
     {
      "kind": "trader-jeweller",
-     "detail": "the eldest jeweller, who sells rings, necklaces, pearls and silver",
+     "detail": "the eldest jeweller, who sells rings and necklaces of pearl, a few enchanted for divers, loose pearls and silver",
      "count": 1
     },
     {
@@ -2901,12 +2886,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fishers of Sal-Axan sell fish and rice here. Rice and eggs come from Horned Barn. Travellers come for the smith.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Lizards came up from the marsh while the fort was empty. They breed below. Two soldiers who went down this month did not come back. The captain will unbar the door for a stranger who will try.",
+     "text": "The smith works over burning marsh gas, which is hotter than charcoal. She tempers weapons and armour better than a village forge can.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2980,7 +2960,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the smith, who sells iron and steel arms, armour, arrows and ingots",
+     "detail": "the smith, who tempers weapons and armour over burning marsh gas and sells iron and steel arms, armour, arrows and ingots",
      "count": 1
     },
     {
@@ -3105,12 +3085,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Karketa's fishers sell the garrison food. The quartermaster sells spare arms. Patrols stop at Singing Farm.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A kraken has taken the cave below. The great bow cannot be pointed down at it. No boat has used the landing since. The captain will give whoever kills the beast the bow-maker's first crossbow.",
+     "text": "The garrison watches for krakens with crossbows. The quartermaster sells crossbows, heavy bolts and steel.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3168,7 +3143,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the quartermaster, who sells arrows, bolts, steel arms, torches, rope and healing potions",
+     "detail": "the quartermaster, who sells crossbows, heavy bolts, steel arms, torches, rope and healing potions",
      "count": 1
     },
     {
@@ -3252,7 +3227,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Half of Daubed Hall is fat red clay under thatch. The other half is a cage of posts and beams with the sky in it. A planter's mansion had rotted to its frame when a hut-maker began to coat it in clay. Her descendants are still at work.",
+   "summary": "Half of Daubed Hall is fat brown clay under thatch. The other half is a cage of posts and beams with the sky in it. A planter's mansion had rotted to its frame when a hut-maker began to coat it in clay. Her descendants are still at work.",
    "name_from": {
     "from": "built",
     "by": "Lilmoth's rice buyers, for the house as they see it from the dyke",
@@ -3276,12 +3251,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A tall gabled house stands in the rice. One end is rounded and solid. The other is only timber. Between them the clay stops in a raw edge, higher than a person. Carved door heads are sunk in the red wall on one side and stand bare on the other. The yard smells of wet clay and cut straw.",
+     "text": "A tall gabled house stands in the rice. One end is rounded and solid. The other is only timber. Between them the clay stops in a raw edge, higher than a person. Carved door heads are sunk in the brown wall on one side and stand bare on the other. The yard smells of wet clay and cut straw.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The bare posts rise two storeys beside the raw edge of the clay. A person can walk out to it along the joists. Under the clay end is the mansion's brick cellar, closed with boards and rubble. Two of the planters were buried in it.",
+     "text": "The bare posts rise two storeys beside the raw edge of the clay. A person can walk out to it along the joists. Under the clay is the mansion's brick cellar, closed with rubble. Giant centipedes have come up through its floor. Two of the planters lie buried there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3291,12 +3266,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Rice goes by lighter from the dyke to Lilmoth's market. Tenant kin come from the city for the planting.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The last rains cut into the raw edge. The brothers want it closed before the next, but the old joists frighten them. A sword hilt has come out of the raw clay. At night footsteps sound in the cellar.",
+     "text": "The steward cooks the feast dishes of the old planters. Roast fowl in rice wine strengthens the arm for a day.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3306,7 +3276,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The two dead planters have risen in the cellar. The joists are narrow and high above the floor.",
+     "text": "A brood of giant centipedes in the cellar. The joists are narrow and high above the floor.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3336,14 +3306,14 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "a planter's silver sword, which wounds the risen dead more deeply than steel, drawn out of the clay at the end of the highest joist",
+     "detail": "a planter's silver sword, drawn out of the clay at the end of the highest joist",
      "count": 1,
      "sharp": true
     },
     {
-     "kind": "combat-foes",
-     "detail": "two risen Breton dead in the walled cellar",
-     "count": 2,
+     "kind": "combat-creature",
+     "detail": "a brood of giant centipedes in the walled cellar",
+     "count": 3,
      "reward": "treasure",
      "setting": "interior"
     },
@@ -3354,7 +3324,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the steward, who sells cooked rice, roast fowl and rice wine on the porch",
+     "detail": "the steward, who sells roast fowl in rice wine that strengthens the arm for a day, cooked rice and rice wine on the porch",
      "count": 1
     },
     {
@@ -3373,7 +3343,7 @@
      "asked_by": [
       "The Lampbearers 4, What the Family Walled Up"
      ],
-     "needs": "the brick cellar with its boards prised loose and the old watchman dead at its door; two risen Breton dead inside and the dust ring of the strongbox on the floor; the great house with the steward's chest (an Apprentice lock), which has the strongbox and an axe in it; the family, a tenant and the steward to question; a marker on each"
+     "needs": "the brick cellar with its boards prised loose and the old watchman dead at its door; a brood of giant centipedes inside and the dust ring of the strongbox on the floor; the great house with the steward's chest (an Apprentice lock), which has the strongbox and an axe in it; the family, a tenant and the steward to question; a marker on each"
     }
    ],
    "made": {
@@ -3382,11 +3352,11 @@
     "shape": "gabled",
     "crown": "the clay chimney at the solid end",
     "outline": "d-9,19,15;q-13,3,5,13;b2,1.6,13;b8,1.6,12;b14,1.6,12;b20,1.6,12;b11,19,1.4,6;b11,19,1.4,11.5;c11,20,6,12;-c11,14,4,12.8;b0,46,1.2",
-    "materials": "Red clay, straw, old hardwood posts, brick, thatch.",
+    "materials": "Brown river clay, straw, old hardwood posts, brick, thatch.",
     "kits": [
      {
       "kit": "red-clay-mound",
-      "part": "the clay half"
+      "part": "the clay half, in the local brown mud"
      },
      {
       "kit": "imperial-frontier",
@@ -3444,12 +3414,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The estate grows rice and reed and hires out its boats to the Lilmoth harbour.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A rice and reed estate on the road north of Lilmoth, in an Archein planter's house that is now an Argonian family's home. Four people live on the estate; the family hires out its boats to the harbour. A salvage chest from the drowned quarter lies hidden in the cellar, and the family will not say whose it was. A cousin who left for the Warden fort has come back wanting a share of the boats. Early loot on a dangerous road north of Lilmoth, with a cellar to break open and mudcrabs in the channels.",
+     "text": "The estate's boatmen will take a passenger to coves and islets where no ferry stops.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3529,6 +3494,11 @@
      "kind": "treasure",
      "detail": "salvage chest from the drowned quarter in the cellar",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "boat-stop",
+     "detail": "the estate's boatmen, who take a passenger to coves and islets where no ferry stops"
     }
    ],
    "quest_needs": [
@@ -3618,12 +3588,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Palm wine and rice go by lighter to Lilmoth and Archon. The steward lends the oarsmen to Fort Reedmoth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Two years ago a storm undercut the outermost palm, so the last bridge slopes. The landholder's father fell from it. His amulet hangs in the far crown, where he watched for the lighters. One bound for Archon is missing.",
+     "text": "Palm wine is brewed with roots until it restores magicka. The steward sells it by the gourd.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3669,7 +3634,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the steward, who sells palm wine, cooked rice and roast fowl",
+     "detail": "the steward, who sells palm wine brewed with roots that restores magicka, cooked rice and roast fowl",
      "count": 1
     },
     {
@@ -3803,12 +3768,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Frogs, picked by their note, go to other musicians. Roots and fowls' eggs are sold at Karketa.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A toad sang the lowest note. It died before a festival. Another lies in the mud pit past the guar pen. Only a wheel that croaks like its mate will draw it out. The brother has frightened it twice.",
+     "text": "The farm breeds singing frogs, and their slime is an alchemist's ingredient. A pipe that calls frogs is for sale in the kitchen.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3854,7 +3814,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the mother, who sells soup, eggs and roasted roots from the kitchen",
+     "detail": "the mother, who sells frog pipes, soup, eggs and roasted roots from the kitchen",
      "count": 1
     },
     {
@@ -3864,7 +3824,7 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "roots in the garden and reeds round the pond",
+     "detail": "slime of the singing frogs, roots in the garden and reeds round the pond",
      "count": 3
     },
     {
@@ -3887,7 +3847,7 @@
     "shape": "cleft",
     "crown": "the lip of the upper leaf",
     "outline": "C6,26,22;m14,36,5;g-26,20,6;b0,60,.8",
-    "materials": "Polished hardwood, brass keys, thatch, dune grass.",
+    "materials": "Polished hardwood, bone keys, thatch, dune grass.",
     "kits": [
      {
       "kit": "root-and-sap",
@@ -3967,7 +3927,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Heavy stakes lean outward round a wide clear pond. A fat clay house stands in the middle, with a thatch like a broad hat and a gallery all round it. A long plank bridge crosses to it. The barn is outside the ring. After dark, blue light comes up through the pond.",
+     "text": "Heavy stakes lean outward round a wide clear pond. A fat round house of reed and plaster stands in the middle, with a thatch like a broad hat and a gallery all round it. A long plank bridge crosses to it. The barn is outside the ring. After dark, blue light comes up through the pond.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3982,12 +3942,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Butchers in Lilmoth buy the meat and hides. Tattooers there buy jars of glowing blood for yellow ink.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The second guar went from inside the locked ring. The hired hand carries the key. A stranger pays silver to lodge in the barn. His dog guards it. The neighbour from Singing Farm says that he lost one too.",
+     "text": "The herd's blood glows. The farmer paints it on the skin, where it gives light under water for a day.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4033,7 +3988,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the farmer, who buys hides and raw meat and sells guar hides and leather",
+     "detail": "the farmer, who sells glowing guar blood that lights a swimmer's way for a day, guar hides and leather, and buys hides and raw meat",
      "count": 1
     },
     {
@@ -4075,17 +4030,13 @@
     "method": "kit",
     "family": "stakes and clay",
     "shape": "ring",
-    "crown": "the wide thatch of the clay house",
+    "crown": "the wide thatch of the round house",
     "outline": "y-17,16,4,0,-2;y17,16,4,0,2;b0,11,8;c0,21,8,8;b0,18,1,3;G36,13,9;k-32,16,2.5",
-    "materials": "Leaning stakes, clay, thatch, plank, white sand.",
+    "materials": "Leaning stakes, reed, pale plaster, thatch, plank, white sand.",
     "kits": [
      {
-      "kit": "red-clay-mound",
-      "part": "the clay house"
-     },
-     {
       "kit": "argonian-stilt-reed",
-      "part": "the stakes, bridge, gallery and barn"
+      "part": "the stakes, bridge, round house, gallery and barn"
      }
     ],
     "interiors": "The clay house on two floors and the barn.",
@@ -4164,12 +4115,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Comb paper, soaked and pressed into sheets, is sold in Lilmoth with the orchard's fruit.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Kotu gava, swarming insects that bite, have nested in the upper cells. Giant snakes come from Bamboo Den at night and take fowls. The farmer and her mate will pay a hunter to kill the largest snake.",
+     "text": "The farmer milks wasp stings for a poison that burns. The fruit from the orchard is safe.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4228,7 +4174,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the farmer, who sells fruit, eggs and smoked fish at the foot of the steps",
+     "detail": "the farmer, who sells a burning poison milked from wasp stings, fruit, eggs and smoked fish at the foot of the steps",
      "count": 1
     },
     {
@@ -4335,12 +4281,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Rice and eggs go to Fort Reedmoth's cook. Villagers buy the shaped bowls and handles.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The old shaper's hands have stiffened. One post is eaten so thin that the loft sits on props. The shaper wants back a flint that was traded to the fort. A sergeant from there eats here every evening without paying.",
+     "text": "Slugs eat the wood into any shape that they are led along. The son makes bows and staves with it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4387,7 +4328,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the son, who sells rice, eggs and rice beer at the farmhouse door",
+     "detail": "the son, who sells bows and staves that slugs have shaped, rice, eggs and rice beer at the farmhouse door",
      "count": 1
     },
     {
@@ -4524,12 +4465,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The squatters rob travellers between Karketa and Lilmoth. The smugglers pay them in food for the yard.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The squatters are driving wedges of broken chairs under the stack. They still fetch furniture from the drowned villas of Lilmoth. A boat-builder who strangled his partner hides in the upper hall.",
+     "text": "The squatters sell picks and stolen goods from behind a wall of looted furniture. They'll rob a buyer who looks weak.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4589,6 +4525,11 @@
      "kind": "treasure",
      "detail": "jewel boxes in the dressers of the first storey",
      "count": 2
+    },
+    {
+     "count": 1,
+     "kind": "fence",
+     "detail": "the squatters, who sell picks and stolen goods from behind a wall of looted furniture and rob a buyer who looks weak"
     }
    ],
    "quest_needs": [
@@ -4698,12 +4639,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Smuggled goods lie dry in the cave. Buyers in Lilmoth want eel-slime, which stops eels from biting a swimmer.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Eels gather to the light in such numbers that Nundi's fishers no longer net this shore. The smugglers take the eels for their slime. This year the tower slid again. Its foot has pulled away from the shed.",
+     "text": "Eel-slime, rubbed on the skin, stops eels and slaughterfish from biting. Smugglers store jars of it in the cave.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4768,6 +4704,11 @@
      "kind": "harvest-common",
      "detail": "clams and kelp from beside the light",
      "count": 4
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "smugglers' jars of eel-slime in the cave, which stop eels and slaughterfish from biting"
     }
    ],
    "quest_needs": [
@@ -4877,7 +4818,7 @@
     },
     {
      "aspect": "under",
-     "text": "Steps go down inside the broken walls to a flooded cellar. A drain leads from its far wall to the strongroom, a short swim. This year the iron grating across it rusted through. The bandits do not know. Legion soldiers lie dead beyond it, behind their own bar.",
+     "text": "Steps go down inside the broken walls to a flooded cellar. A drain leads from its far wall to the strongroom, a short swim. The iron grating across it has rusted through, but the bandits do not know. The commander's breastplate still stands beyond it, behind the bar.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4887,17 +4828,12 @@
     },
     {
      "aspect": "economy",
-     "text": "The bandits rob travellers on the island road. Villagers of Sal-Axan and the family of Horned Barn give them rice.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The bandits have cut a heavier ram out of the last roof beam and will use it within days. Fort Reedmoth's captain has put a price on the leader's head, but his patrols will not go into the ruin.",
+     "text": "The garrison's steel is still in the strongroom. The bandits outside have not found a way through the door.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The An-Xileel burnt this post of Fort Reedmoth when they drove out the Empire. Its last soldiers barred themselves in the strongroom, where the smoke killed them.",
+     "text": "The An-Xileel burnt this post of Fort Reedmoth when they drove out the Empire. Its last soldiers barred the strongroom from inside and got away by the drain.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4923,7 +4859,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the commander's breastplate, Legion steel that resists fire, on his body behind the iron door",
+     "detail": "the commander's breastplate, Legion steel that resists fire, on its stand behind the iron door",
      "count": 1,
      "sharp": true
     },
@@ -4946,7 +4882,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the garrison's pay and its greased swords, on racks in the strongroom",
+     "detail": "the garrison's steel, greased swords and pay, on racks in the strongroom behind the iron door",
      "count": 1
     }
    ],
@@ -5043,22 +4979,17 @@
     },
     {
      "aspect": "under",
-     "text": "Twelve bell-shaped pits are joined by cuts through the layered shell. Clay jars stand in the walls up to their necks, most of them full of dust. In the end pit, beside open jars of healing paste, lie fox-folk whom it did not save.",
+     "text": "Twelve round pits are joined by cuts through the layered shell. Clay jars stand in the walls up to their necks, most of them full of dust. The end pit has the jars of healing paste in it and a row of small beds.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None alive. Karketa's people take no shell from the bank, because the dead are in it. They believe that the sickness is in the ground too, although it never killed an Argonian.",
+     "text": "None live here. Karketa's people take no shell from the bank. They believe that the sickness is in the ground, although it never killed an Argonian.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Robbers come from Lilmoth for old glass, silver and jars. Crabs killed the last two.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The surf broke into the seaward pit this year. A king spider crab and its young came in through the gap. They are moving inland along the chain of pits and smashing the jars as they go.",
+     "text": "The fox-folk buried jars of silver and coloured glass in the shell bank. Large crabs have dug in beside them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5110,7 +5041,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "a chest of the clan's silver bells, glass and rings, bedded in the shell behind the crab",
+     "detail": "the fox-folk's jars of silver and coloured glass, with the clan's bells and rings, bedded in the shell behind the crab",
      "count": 1
     },
     {
@@ -5142,9 +5073,9 @@
       "part": "the pit that the sea broke open"
      }
     ],
-    "interiors": "Twelve bell-shaped pits in a chain, each lit from its mouth.",
+    "interiors": "Twelve round pits in a chain, each lit from its mouth.",
     "pieces": [
-     "bell-shaped pit with layered shell walls",
+     "round pit with layered shell walls",
      "shell bank with raised lips",
      "jars bedded to the neck, whole, open and smashed",
      "ramp cut in shell"
@@ -5164,7 +5095,7 @@
    "name": "Kitsa Burrow",
    "place_kind_id": "lilmothiit-ruin",
    "status": "ruined",
-   "held_by": "Smugglers in the tunnels, and the spirits of the dead",
+   "held_by": "Smugglers in the tunnels",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "coast",
@@ -5187,12 +5118,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Kitsa was a small burrow of kits and elders who gleaned the southern shore for eggs, shells and wreck-wood. Now smugglers hide moon sugar and stolen goods in its tunnels and a few treasure-hunters dig for bones.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Kitsa Burrow is a line of domes buried under a dune, with only their clay vents showing and a door that smugglers have cut into its tunnel. Kitsa Burrow lies at the southern tip of the island. Dune sand buries its domes and half fills its tunnels. Argonians who pass by walk on the water side of the dunes. A kit's story scratched on the walls; a smugglers' door added to the tunnel, with moon-sugar crates behind it. A smugglers' den at the end of the southern road, with a quiet way in for a thief.",
+     "text": "Smugglers hide moon sugar in the tunnels. The kits' own hiding places are smaller and have bone charms in them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5202,7 +5128,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Old bone-chime tripwires hang in the tunnels, and the smugglers' door is guarded by armed crews. The wind makes sounds like footsteps among the dunes.",
+     "text": "Bone chimes hang in the tunnels as the smugglers' alarm. Armed crews guard their door.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -5272,7 +5198,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "crates of stolen goods and moon sugar: coins",
+     "detail": "crates of moon sugar and stolen goods in the tunnels, and the kits' small hiding places with bone charms in them",
      "count": 2
     },
     {
@@ -5359,12 +5285,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Gatherers from Lilmoth come for the glowing mould. Hunters come for snakeskin.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Giant snakes have come in for warmth. They lie along the walls and rub the mould away. A gatherer pressed a sheet of paper from Wasp Comb on the last wall to print its lines. A snake killed him.",
+     "text": "The glowing mould helps a person see in the dark when it is eaten or brewed. Snakes sleep in the best patches.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5432,7 +5353,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "glowing lucan mould from the walls",
+     "detail": "glowing lucan mould from the walls, which helps a person see in the dark when it is eaten or brewed",
      "count": 4
     }
    ],
@@ -5529,12 +5450,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hunters from Nundi and Uluo come for hides and eggs but stay near the way in.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The bull digs his bed in the silt of the nest chamber. This year he turned up a fox-folk arm-ring, which slid over his claws. A hunter from Nundi saw it and went back alone. His body is still inside.",
+     "text": "Crocodile eggs and shed hide are taken from the upper chambers. The hide makes light armour.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5608,6 +5524,11 @@
      "kind": "treasure",
      "detail": "the hunter's pack beside his body, in the last side room",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "harvest-rare",
+     "detail": "crocodile eggs and shed hide in the upper chambers"
     }
    ],
    "quest_needs": [
@@ -5695,7 +5616,7 @@
     },
     {
      "aspect": "under",
-     "text": "The outer turn is a hall with a stair and side rooms. The coil goes on behind it, ending one person wide. One post there is worn smooth at the height of a fox-woman's shoulder. Behind it a straight gallery runs to the back of the smugglers' hall.",
+     "text": "The outer turn is a hall with a stair and side rooms. The coil goes on behind it, ending one person wide. One post there is worn smooth at the height of a fox-woman's shoulder. Behind it a gallery bends round to the back of the smugglers' hall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5705,12 +5626,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Contraband is landed on the shore below. The hatchlings go to a rice buyer in Lilmoth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The smugglers have cut out posts to fit in more crates. Their roof is cracking. A trader from the Tulmek Washes was found dead under one fallen stretch. The headman still has his table under the worst of it.",
+     "text": "Contraband waits here for a buyer from Lilmoth: skooma, sugar and stolen blades.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5759,7 +5675,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the headman's strongbox beside his table",
+     "detail": "the headman's strongbox beside his table, with skooma, sugar and stolen blades that wait for a buyer from Lilmoth",
      "count": 1
     },
     {
@@ -5845,42 +5761,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Bell Station is a salvage station of timber huts on a rock islet above the drowned spires of Benthic Yobesh. A small crew from Lilmoth's delta families dive the spires from its landing and stand watch over the deep sea for the merchant council. They pay the council a share of the bronze and vakka stones they raise.",
+   "summary": "A bronze bell as large as a house hangs in a timber frame on a rock in the sea. It was cast for divers who needed air. The Argonian divers who live here sleep in it. A rope goes down through a hole in the rock beneath to the drowned spires.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Bell Station is one enormous bronze bell hanging in a timber frame on a bare rock, with huts no bigger than its mouth crouched round its feet. The bell is a diving bell open below. Its frame straddles a hole in the rock where the sea comes up. The crew's huts, the steward's counter and the racks of diving gear stand round the frame. The lantern mast is on the plank landing. The crew's bunks are inside the bell. Under its mouth a weighted rope goes down through the hole to a ledge halfway to the spires, and the divers follow it. A rock islet over the drowned spires, with deep water on every side. The one bed in the province inside a bell.",
+     "text": "The bell hangs with its rim a step above the rock, green outside and polished inside. Bunks are slung round the wall. A few huts of ship's plank crowd under its frame. A mast on the landing has a lantern that is lit when a diver is down. The bell hums in a heavy sea. The tops of other spires break the water in the distance.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Under the mouth of the bell the sea comes up in a round hole. The rope goes down it to a ledge half way to the drowned spires. On a bright day their tops can be seen from the rim.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Argonian divers, still called bell-divers by the station's old name, a steward of the Archein line and a few hired Khajiit and Imperial specialists. Divers pray to the Hist and to the drowned before they go down. None of them carry Hist amulets, since out here the Hist cannot hear them.",
+     "text": "A steward of an old Archein family, a head diver, a second diver and a cook. They came from Lilmoth's delta. The Hist can't be heard so far out, so they don't wear Hist amulets here.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The divers bring up bronze, vakka stones, jewellery and brass from the spires. The steward sets aside the council's share of each haul in kind. The crew then sell the rest to Lilmoth merchants, who pay them for it.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A working station on a bare islet at sea, east of Lilmoth. No other settlement stands in Benthic Yobesh. The station is named for the diving bell that an Imperial salvage company cast and worked here before the Knahaten Flu; the crew now rest in it. Under it a weighted rope goes down through a hole in the rock to a ledge halfway to the drowned spires, and the divers swim the rest; they come back in when they see the lantern lit on the landing mast. Four crew live on the islet: two divers, a cook and a steward who weighs every find, takes the council's share of each haul and sells potions of waterbreathing to divers. A diver who failed to come up; a diver who wants to hide a find from the steward so that it is not weighed; a salvage crate brought up with something clinging to it. The base for every dive in Benthic Yobesh: bunks, food, a boat and a buyer for what is brought up.",
+     "text": "War gear of the old kings. The divers bring up bronze blades and armour from the spires, older than the Empire, and the steward sells them with pearls and vakka stones. She also sells potions of waterbreathing to those who want to look for their own.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Built in the generations after 4E 48, when divers working Lilmoth's ruined waterfront found the spires of the land that sank in the Dawn Era. Lilmoth's merchant council then sent a crew of the delta families to the islet to bring the salvage up for the council. The Company cast the bell to work here without Argonians; the Argonians who took it over need no air and sleep in it.",
+     "text": "The company cast the bell and worked here in the Second Era, before the Flu. After 4E 48 divers from Lilmoth found the spires of the land that sank in the Dawn Era. They moved into the old station to be near them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "There is no danger on the platform. Below it, dreugh live among the spires. A diver can also run out of breath in the deep.",
+     "text": "The rock is safe. Dreugh live among the spires, and the water is deep.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "material-culture.md says Argonians \"rarely build big ships — they crew and sail other races' ships, commonly Dunmer or Imperial\"; a bronze diving bell cast by an Imperial company and later used by Argonian divers extends that."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "An Imperial salvage company cast diving bells here before the Knahaten Flu. Its divers couldn't breathe water."
+    },
+    {
+     "rests": "Argonians have the station now and can breathe it, so they turned the greatest of the bells into a house."
     },
     {
      "source": {
@@ -5921,8 +5845,9 @@
     },
     {
      "kind": "trader-jeweller",
-     "detail": "the steward trades salvaged jewellery, brass and vakka stones for gold and sells potions of waterbreathing",
-     "count": 1
+     "detail": "the steward: bronze blades and armour of the old kings, pearls and vakka stones, and potions of waterbreathing",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "trader-innkeeper",
@@ -5966,16 +5891,18 @@
     "method": "kit",
     "family": "wreck timber",
     "shape": "bell",
-    "crown": "the bronze bell itself, as tall as a hut",
+    "crown": "the bronze bell, as tall as a house",
     "outline": "m0,44,3;F0,18,20,2;B0,9,11,6;c-15,7,4,3;c15,7,4,3;c21,6,4,2;p-21,10",
-    "materials": "Timber huts round a great frame with a bronze diving bell. Ship's timber, bronze, rope.",
+    "materials": "Bronze, ship's timber, rope.",
     "kits": [
      {
       "kit": "wreck-timber"
      }
     ],
-    "interiors": "About five interiors. They are the bell with the crew's bunks, three or four huts, and the steward's store. The huts are cramped plank rooms, and the bell is round bronze with the sea in its floor.",
-    "brief": "Stance: Bare rock islet. Tradition: A crew of Lilmoth's delta families."
+    "interiors": "Five: the bell, three huts and the steward's store.",
+    "pieces": [
+     "diving bell in a frame, open below"
+    ]
    },
    "terrain_needs": [
     {
@@ -5994,9 +5921,10 @@
      "asked_by": [
       "mn13"
      ],
-     "needs": "The station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter."
+     "needs": "A landing with a lantern mast for the Lilmoth boat; the station's steward by the landing, day and night, who sells potions of waterbreathing; a head diver who knows the towers, by the racks under the bell; the divers' chart on the steward's counter; the rope down."
     }
-   ]
+   ],
+   "what": "divers living in a bronze bell"
   },
   {
    "id": "echo-deep",
@@ -6036,12 +5964,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Jewellers in Lilmoth pay well for bog-blue jaspers. The holds of the four wrecks have not been emptied.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Bell Station had a third diver. He went in by the stair and followed the booming along the ledges. His lamp still stands in front of the slab, with his bones beside it. The other divers wait for news.",
+     "text": "Blue jaspers can be prised from the bank by a diver with a knife. Jewellers in Lilmoth set them in rings.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6194,12 +6117,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a Company salvage barge; now the wreck itself is the salvage: brass fittings, tools and the crew's things left in the hold.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A sunken Company salvage barge on the sea floor near Echo Deep, reached by swimming down to it. It lies on its side, half buried in silt, with its cargo deck broken open and its stern lantern hanging in the kelp. To Bell Station's divers it is a landmark and a salvage prize that they have not yet cleared. The salvage master's locked chest in the stern cabin; an anchor chain to follow across the sand toward the spires. Easy salvage on the way to the harder dives.",
+     "text": "The Company's salvage tools are in the hold, with a sealed case of potions for divers.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6253,7 +6171,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "Brass-fitting salvage and a few coins in the hull",
+     "detail": "the Company's salvage tools and a sealed case of divers' potions in the hold",
      "count": 2
     },
     {
@@ -6290,7 +6208,7 @@
    "name": "Teku-Sul Spire",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "The drowned priests' attendants, reef fish and a giant mudcrab",
+   "held_by": "Dreugh, reef fish and a giant mudcrab; the ghost of a drowned priest at the gate",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "seabed",
@@ -6299,42 +6217,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Teku-Sul Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh. It lies closest to Lilmoth's drowned quarter and is half stripped.",
+   "summary": "Teku-Sul is a drowned xanmeer tower on the sea floor with a giant root of stone wound round it. The root belonged to a Hist that died when the land sank. Divers follow it to the way in. It ends in the last chamber, where the Eye is.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Teku-Sul is a stepped tower snapped off at the shoulder, with its broken top lying beside it and a green light in the highest window that is left. The tower's stair spirals down inside to halls that still have air in them and end at a great carved gate. A roofed causeway runs under the sea floor to Haxtil-Meht and Thul-Kesh. Beyond the gate the halls go down into the Undermarsh, with star-tables cut into the floors of their chambers. Overgrown with weed on the sea floor, closest of the spires to Lilmoth's drowned quarter. The place where the main story ends.",
+     "text": "The tower is stepped and has snapped off at the shoulder. Its broken top lies beside it. Roots of grey stone as thick as houses come up out of the sea floor and wrap round the steps, with weed and coral on them. A green light shows in the highest window left.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A stair winds down inside to halls that still have air. A giant mudcrab has one gallery. At the end of the halls is a great carved gate with three empty sockets. Beyond it are a great hall with a black pool and the last chamber, where the roots come through the walls. A roofed way runs under the sea floor to Haxtil-Meht and Thul-Kesh.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The drowned priests' attendants guard the east halls. A giant mudcrab has taken one gallery. Divers say that a priest's ghost stands before the great gate but never speaks to them. Divers say that it belonged to Sithis and the water-spirits, so they pray before going in. The great gate bears the old kings' marks, carved round three empty sockets.",
+     "text": "Dreugh hunt in the east halls. The ghost of a priest, Sul-Xeeth, stands by the gate and speaks to those who reach it. Divers pray to Sithis before they go in.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Bell Station's divers raised bronze, vakka stones and bone from the upper floors. The crew sell finds like these on to Lilmoth's merchants. What is left of them lies in the mudcrab's gallery and beyond the great gate.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A drowned xanmeer tower standing on the sea floor, reached by diving. It is the spire nearest Lilmoth. It is silted and overgrown with kelp and coral. It lies close enough to Lilmoth for a day's dive. Bell Station's divers have stripped its upper floors bare. There is still air in its east halls, where the attendants of the drowned priests walk. A salvage chest left half-opened in the mudcrab's gallery; the great gate with three empty sockets that Bell Station's divers have never forced; the ghost of a priest who stands before it. Teku-Sul is the main way into the Undermarsh of the Seven Spires, the widest of the drowned ways under the sea. The main quest's last dungeon: the Kings' Gate and the Root.",
+     "text": "Vakka stones and weapons of black glass, in the rooms that Bell Station's divers haven't reached. They have already emptied the upper floors.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Argonians raised it in the Stone-Nest age, before the land sank. According to legend, Murkmire went down beneath the Southern Sea and the Padomaic took most of the Hist's first domain. When the last of the old kings fell, his priests shut the tower's lowest halls behind a great gate. The spires were built on land to look at stars, and the sea came up round them.",
+     "text": "Argonians built it on dry land, with tables of stars cut in the floors, before that land sank. When the last of the old kings fell, his priests shut the lowest halls behind a gate that needs three stones.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "A diver can drown on the long spiral stair when his breath gives out. The attendants attack every intruder in the east halls, the giant mudcrab guards its gallery and reef slaughterfish dart out of the lower windows.",
+     "text": "Drowning on the way in. Slaughterfish at the windows. Dreugh and the giant mudcrab in the east halls.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "material-culture.md, Building: \"Xanmeers: stepped pyramids linked by stone bridges; interiors deceptively large and mazelike\"; a stepped tower with a causeway to its neighbours and star-tables extends it."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/hist-and-sap.md",
+      "locator": "story/lore/topics/hist-and-sap.md"
+     },
+     "rests": "Most of the first land where the Hist grew sank under the ocean."
+    },
+    {
+     "rests": "The roots of that drowned forest have turned to stone. They come out of the sea floor at Teku-Sul and wrap round the tower."
     },
     {
      "source": {
@@ -6401,7 +6327,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "Bronze, vakka stone and bone left in the lower galleries",
+     "detail": "vakka stones and weapons of black glass in the rooms that the divers haven't reached",
      "count": 3
     },
     {
@@ -6415,8 +6341,8 @@
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "the drowned priests' attendants in the east halls",
+     "kind": "combat-creature",
+     "detail": "dreugh in the east halls",
      "count": 3,
      "reward": "treasure"
     }
@@ -6435,16 +6361,16 @@
       "mn18",
       "mn19"
      ],
-     "needs": "East halls with air in them, where four Unbound keep watch beside their packs in quest 17, a great gate with three sockets, the ghost of a priest beside it (in quest 17 Cuts-the-Old-Knot stands there instead), a great hall beyond the gate with a wide black pool and a ledge above it that the hydra can't climb, a locked door at the ledge's far end, and a last chamber with a plinth among the roots that stays when the Eye is lifted out of it."
+     "needs": "The way in under stone roots beside the tower's broken top; a door called Teku-Sul East Halls, with air behind it; East halls with air in them, where dreugh hunt and four Unbound keep watch beside their packs in quest 17; the door Teku-Sul Halls; the Kings' Gate, a great gate with three sockets in reach, the ghost of a priest beside it (in quest 17 Cuts-the-Old-Knot stands there instead); a great hall beyond the gate with a wide black pool and a ledge above it that the hydra can't climb, a locked door at the ledge's far end called The Root, and a last chamber with a plinth among the roots that stays when the Eye is lifted out of it. It is the spire nearest Lilmoth."
     }
    ],
    "made": {
     "method": "kit",
     "family": "drowned xanmeer",
     "shape": "spike",
-    "crown": "a green light behind a round window",
-    "outline": "b0,22,8;b0,17,16;b0,12,24;L0,8,31,24,2;L24,10,8,0,6",
-    "materials": "A broken stepped spire over halls that still have air. Old stone, weed, bronze.",
+    "crown": "a snapped stepped tower with stone roots wrapped round it",
+    "outline": "b0,22,8;b0,17,16;b0,12,24;L0,8,31,24,2;L24,10,8,0,6;L-32,6,13,0,22;L30,5,14,0,-20;L-13,34,4,8,22;L12,26,4,14,-22;L-9,24,4,30,14;b-24,12,5",
+    "materials": "Old dark stone, bronze, roots turned to stone, coral.",
     "kits": [
      {
       "kit": "drowned-xanmeer"
@@ -6452,10 +6378,19 @@
      {
       "kit": "xanmeer-stone",
       "part": "Silted set"
+     },
+     {
+      "kit": "root-and-sap",
+      "part": "the root, inside and out"
      }
     ],
-    "interiors": "One interior, with the spiral stair, the guardian's hall, the great gate, the Undermarsh halls and the Root's chamber. The first part has air in it, and each room below it is larger than the last.",
-    "brief": "Tradition: The Argonians of the xanmeer age."
+    "interiors": "One, from the stair through the east halls to the Kings' Gate, the great hall and the Root.",
+    "pieces": [
+     "great root along the sea floor, in sections",
+     "root wound round a tower",
+     "root through the wall of a hall",
+     "round chamber walled with roots"
+    ]
    },
    "terrain_needs": [
     {
@@ -6463,7 +6398,8 @@
      "radius_m": 60,
      "why": "a spire standing on the sea floor"
     }
-   ]
+   ],
+   "what": "sunken xanmeer tower wrapped in stone roots"
   },
   {
    "id": "sunken-ruin-24-m109",
@@ -6519,12 +6455,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The divers bring up bronze, vakka stones and bone. They sell them to merchants in Lilmoth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The divers have cleared half of the temple, down as far as the flooded hall. Dreugh have since come up and lie on the gallery. At the far end of the gallery there is a shut door with a lever.",
+     "text": "Bronze blades and vakka stones lie among the fallen floors.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6585,7 +6516,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "bronze offerings on the bed of the flooded hall, which fell with the floors",
+     "detail": "bronze blades and vakka stones on the bed of the flooded hall, which fell with the floors",
      "count": 1
     }
    ],
@@ -6650,12 +6581,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The bronze and bone of a temple-tower lie where few can reach. The dreugh's hoard in the nest draws the bravest divers.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A drowned xanmeer tower leaning on the sea floor near Echo Deep, reached by deep diving. It is dark with weed. A dreugh has its nests in the upper galleries. Bell Station's divers rarely go inside, and never alone. A dreugh's hoard lies in the nests; the dead diver's kit at the foot of the stair carries a carved diver's token from Bell Station. A hard dive with a dreugh brood and a hoard.",
+     "text": "Dreugh have piled up bronze, bone and pearls in their nest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6743,7 +6669,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "Chest in the nest",
+     "detail": "the dreugh's heap of bronze, bone and pearls, in a chest in the nest",
      "count": 1
     }
    ],
@@ -6828,12 +6754,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The divers sell the red coral to jewellers in Lilmoth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A boat anchored in the crown this season and dreugh climbed its chain in the night. The crew cut the chain and fled. Bell Station's divers found the end of it and have moored nowhere near the tree since.",
+     "text": "Red coral grows on the dead Hist. A necklace of it guards against poison, and jewellers in Lilmoth buy the raw branches.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6899,7 +6820,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "red coral from the lowest boughs",
+     "detail": "red coral from the lowest boughs, which guards against poison and which jewellers in Lilmoth buy",
      "count": 3
     }
    ],
@@ -6949,7 +6870,7 @@
    "what": "sunken pyramid lit by a sun stone",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "the pyramid's dead wardens",
+   "held_by": "giant lizards",
    "population": 0,
    "footprint_radius_m": 55,
    "siting": "seabed",
@@ -6997,17 +6918,12 @@
     },
     {
      "aspect": "people",
-     "text": "The wardens dried where they stood and still guard the stone. Bell Station's divers refill the basin with sap from Uluo and pray at it before they dive. A visitor should not drink from it.",
+     "text": "None live here. The wardens lie where they dried, on the terraces. Bell Station's divers refill the basin with sap from Uluo and pray at it before they dive. A visitor should not drink from it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Bell Station's divers gather pearls beyond the bare sand.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Three thieves from Lilmoth got through the door behind the altar this season to reach the stone. One came out again and shut it behind him. The other two lie dead on the second terrace.",
+     "text": "Pearls grow round the edge of the bare sand. The sun stone itself lights the whole pyramid.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7017,7 +6933,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Dried wardens walk the terraces. The two strongest stand under the stone.",
+     "text": "Giant lizards bask on the sand in the light of the stone and attack whoever crosses it.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -7045,25 +6961,25 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "a warden's bronze rod with a chip of the sun stone in it, a staff that makes the walking dead flee, on the lowest terrace, level with the stone",
+     "detail": "a warden's bronze rod with a chip of the sun stone in it, a staff that throws fire, on the lowest terrace, level with the stone",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "combat-boss",
-     "detail": "the two chief wardens, with bronze mirrors for shields, on the sand",
-     "count": 2,
+     "detail": "the largest of the lizards, on the sand under the stone",
+     "count": 1,
      "reward": "boss-chest"
     },
     {
-     "kind": "combat-foes",
-     "detail": "dried wardens on the terraces",
+     "kind": "combat-creature",
+     "detail": "giant lizards on the sand and the terraces",
      "count": 5,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the temple's chest of vakka stones and gold, on the sand behind the chief wardens",
+     "detail": "the temple's chest of vakka stones and gold, on the sand under the stone",
      "count": 1
     },
     {
@@ -7133,12 +7049,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Divers from Bell Station have worked it since the station was founded. They take the bronze and the vakka stones that the upper floors still yield. Out of respect, they leave the crew's cache below shut.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A drowned xanmeer tower beside Bell Station, the nearest spire to the platform and the easiest to reach. Around its foot stands a platform made of old salvage, in the shadow of the Company's anchor chains that wrap the spire. Bell Station's divers have taken most of what was valuable above the grave. A failed crew's cache lies in the lower gallery under its trapped lock; the station's first diving platform lies wrecked by the spire. The first dive from Bell Station: shallow, half empty and a warning.",
+     "text": "Bell Station's divers take bronze from the upper floors. The crew's cache below has been left shut out of respect.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7215,7 +7126,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "Remaining salvage in the upper floors",
+     "detail": "bronze left in the upper floors, and the crew's cache below, shut out of respect",
      "count": 2
     },
     {
@@ -7257,7 +7168,7 @@
    "what": "drowned town's light in a crocodile's jaws",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "a smuggling crew above, the dead lamp-keepers below",
+   "held_by": "a smuggling crew",
    "population": 0,
    "footprint_radius_m": 45,
    "siting": "seabed",
@@ -7295,22 +7206,17 @@
     },
     {
      "aspect": "under",
-     "text": "A dry stair goes down the throat to six rooms, one below another. Smugglers use the first three, for oil, bales and beds. The dead lamp-keepers were stood in wall niches in the next two. The sixth is empty but for a narrow stair, which leads down to the Undermarsh.",
+     "text": "A dry stair goes down the throat to six square rooms, one below another. Smugglers use them all, for oil, bales, beds and a long table. In the sixth a narrow stair leads down to the Undermarsh.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "An Argonian crew sleeps in the upper rooms between cargoes. They light the lamp only for their own boats, so an honest captain steers away from it. They do not go below the third room.",
+     "text": "An Argonian crew sleeps here between cargoes. They light the lamp for their own boats alone, so an honest captain steers away from it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The crew bring moon sugar and brandy out of Morrowind and sell them in Lilmoth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The lamp has been lit for three nights, for a boat that is late. The dead in the fourth room have begun to beat on the door. The smugglers' captain has stacked bales against it.",
+     "text": "Smugglers sell brandy and moon sugar from Morrowind to boats that see the lamp.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7320,7 +7226,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The crew fight on the tongue and the stair. The dead lamp-keepers walk in the fourth and fifth rooms.",
+     "text": "The crew fight on the tongue, on the stair and in every room.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -7366,18 +7272,18 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's sea-chest, at the foot of his bed in the third room",
+     "detail": "the captain's sea-chest, with brandy and moon sugar from Morrowind, at the foot of his bed in the third room",
      "count": 1
     },
     {
      "kind": "combat-foes",
-     "detail": "the lamp-keepers' skeletons in the fourth and fifth rooms",
+     "detail": "more of the crew in the fourth and fifth rooms",
      "count": 4,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "the keepers' grave bronzes, in the niches of the fifth room",
+     "detail": "old temple bronzes that the crew have not sold, in the niches of the fifth room",
      "count": 1
     },
     {
@@ -7411,12 +7317,12 @@
       "part": "the head, the reliefs and the broken towers"
      }
     ],
-    "interiors": "One stair with six round rooms on it, all of them dry.",
+    "interiors": "One stair with six square rooms on it, all of them dry.",
     "pieces": [
      "crocodile's head with a way in over the teeth",
      "column with a spiral ledge",
      "great standing lamp",
-     "wall niche with a standing skeleton",
+     "wall niche",
      "oil jar as tall as a man"
     ]
    },

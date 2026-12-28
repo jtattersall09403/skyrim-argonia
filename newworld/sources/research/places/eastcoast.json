@@ -37,12 +37,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Pots go to Thorn and Archon, bread and fish to Marshgate. Coldbrine and Yuva-Goli send salt, kelp and gulls' eggs.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A kiln burst last week and burnt three potters. The divers emptied a drowned freighter up the coast last year. One potter has a sword stolen from Field of Many Swords. The clay has yielded a Velothi tablet.",
+     "text": "The potters fire heavy clay jars that a diver can breathe from, and sell them with healing potions in stoppered pots. Sailors from Archon buy both before a dive.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -87,7 +82,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the pot-painter elder's shop on the quay sells healing potions, lamp oil, arrows, rope, lockpicks and food in stoppered jars",
+     "detail": "the pot-painter elder's shop on the quay sells healing potions, lamp oil, arrows, rope, lockpicks and food in stoppered jars, and heavy clay jars that a diver can breathe from",
      "count": 1
     },
     {
@@ -224,7 +219,7 @@
    "what": "seven tombs standing in the sea",
    "place_kind_id": "velothi-ruin",
    "status": "ruined",
-   "held_by": "the ghosts of the Velothi lords",
+   "held_by": "hackwings in the upper halls, and catchers on the causeway",
    "population": 0,
    "footprint_radius_m": 80,
    "siting": "island",
@@ -256,12 +251,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The household sold salt fish and cut stone. Its grave goods now draw thieves.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Four runaways from an Owing, a debt worked off in labour, hide in the upper halls, waiting for a boat. Catchers have lit the fire on the causeway. A relic-seller in Thorn has a buyer for the last lord's urn.",
+     "text": "Grave robbers come for Velothi rings and ebony-hilted blades. The household's own burial goods are still in the lower towers.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -271,7 +261,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Ghosts and skeletons in the halls, hackwings on the roofs and slaughterfish in the pit. The catchers attack on sight.",
+     "text": "Hackwings in the upper halls and on the roofs, slaughterfish in the pit. The catchers attack on sight.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -306,8 +296,8 @@
      "sharp": true
     },
     {
-     "kind": "combat-foes",
-     "detail": "ghosts and skeletons of the Velothi house in the tomb halls",
+     "kind": "combat-creature",
+     "detail": "hackwings nesting in the upper halls of the towers",
      "count": 6,
      "reward": "boss-chest",
      "setting": "interior"
@@ -320,25 +310,25 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "hackwings nesting on the roofs and slaughterfish in the sunk pit of the lowest hall",
-     "count": 4,
+     "detail": "slaughterfish in the sunk pit of the lowest hall",
+     "count": 3,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "grave-gold beside the ash pits of the second and third towers",
+     "detail": "grave-gold and Velothi rings beside the ash pits of the second and third towers",
      "count": 1
     },
     {
      "kind": "combat-boss",
-     "detail": "the ghost of the last lord, who has the key to the lowest hall",
+     "detail": "the largest hackwing, on the nest where the key to the lowest hall lies",
      "count": 1,
      "reward": "boss-chest",
      "setting": "interior"
     },
     {
      "kind": "boss-chest",
-     "detail": "the chest in the barred lowest hall, with Velothi jewels, soul gems and the last lord's ash urn",
+     "detail": "the chest in the barred lowest hall, with Velothi jewels, ebony-hilted blades, soul gems and the last lord's ash urn",
      "count": 1
     }
    ],
@@ -353,7 +343,7 @@
      "asked_by": [
       "House Cardruhn 5"
      ],
-     "needs": "the lord's ghost with the key; the barred lowest hall with water to the knee, a deep pit in it for the slaughterfish and a chest with the lord's ash urn"
+     "needs": "the largest hackwing nest with the last lord's key in it; the barred lowest hall with water to the knee, a deep pit in it for the slaughterfish and a chest with the lord's ash urn"
     },
     {
      "asked_by": [
@@ -372,11 +362,7 @@
     "kits": [
      {
       "kit": "velothi-stone",
-      "part": "the towers and arches"
-     },
-     {
-      "kit": "drowned-xanmeer",
-      "part": "the flooded hall"
+      "part": "the towers, the arches and the flooded hall"
      }
     ],
     "interiors": "Tomb halls in the seven towers, joined at the bottom of the last three where the barred hall is.",
@@ -411,8 +397,8 @@
    "name": "Kornakim",
    "what": "house drowned in a dune",
    "place_kind_id": "velothi-ruin",
-   "status": "ruined",
-   "held_by": "the ghosts of the household",
+   "status": "occupied",
+   "held_by": "smugglers, who are digging the house out",
    "population": 0,
    "footprint_radius_m": 70,
    "siting": "coast",
@@ -439,17 +425,12 @@
     },
     {
      "aspect": "people",
-     "text": "None alive. Ghosts of the household are in the buried rooms. Smugglers come and go by the cave and dig the court clear.",
+     "text": "None live here. Smugglers come by the sea cave to dig the rooms clear. Their chief sleeps in the watch-room at the top of the tower stair. The household's bowls and cups are still where they were set.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Ships paid the household for its light. Smugglers now leave goods on the ledge in the cave.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Wind uncovered the seaward dome this year. The basket still has the stone whose bound soul once fed the fire. It is spent, but could be filled again. House Cardruhn has a buyer for it.",
+     "text": "Smugglers leave crates on the ledge in the sea cave. A thief with a light can take from them before the next boat comes.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -459,7 +440,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs and hackwings on the beach, ghosts in the rooms and the watch-captain's ghost on the stair.",
+     "text": "Mudcrabs and hackwings on the beach. Smugglers in the buried rooms and their chief on the tower stair.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -494,7 +475,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "ghosts of the household in the buried rooms",
+     "detail": "smugglers digging in the buried rooms",
      "count": 5,
      "reward": "boss-chest",
      "setting": "interior"
@@ -507,19 +488,19 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the watch-captain's ghost on the tower stair",
+     "detail": "the smugglers' chief, at the top of the tower stair",
      "count": 1,
      "reward": "boss-chest",
      "setting": "interior"
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's chest in the watch-room at the top of the stair, with bonemould armour and Velothi arms",
+     "detail": "the watch-captain's chest in the watch-room at the top of the stair, with bonemould armour and Velothi arms",
      "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "the smugglers' sea-chest on the ledge in the sea cave",
+     "detail": "the smugglers' crates and sea-chest on the ledge in the sea cave",
      "count": 1
     }
    ],
@@ -534,7 +515,7 @@
      "asked_by": [
       "House Cardruhn 3"
      ],
-     "needs": "the cold fire-basket at the tower top, reached by a railed beam, with the fire-stone in its socket; the watch-captain's ghost on the stair; household ghosts in the inner rooms; the hatch in the court down to the sea cave with the smugglers' sea-chest and mudcrabs"
+     "needs": "the cold fire-basket at the tower top, reached by a railed beam, with the fire-stone in its socket; the smugglers' chief at the top of the stair; smugglers in the inner rooms; the hatch in the court down to the sea cave with the smugglers' sea-chest and mudcrabs"
     },
     {
      "asked_by": [
@@ -650,7 +631,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs on the lake shore below the slope, the giant one underground, and the dead behind the wall.",
+     "text": "Mudcrabs on the lake shore below. The old giant one is underground, in its burrow beside the walled gallery.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -757,7 +738,7 @@
       "Sisei-Xul 3",
       "House Cardruhn 1"
      ],
-     "needs": "the walled gallery at the far end of the older shaft, behind an easy lock whose key is on the overseer; a clear floor in it for the risen dead; the crab's hole into it, one door in the rock of the brine-pool hollow, where Neeja waits; the dead digger's satchel"
+     "needs": "the walled gallery at the far end of the older shaft, behind an easy lock whose key is on the overseer; the diggers' bones, lying still, with a clear floor round them; one door in the rock of the brine-pool hollow, where Neeja waits; the dead digger's satchel"
     }
    ],
    "made": {
@@ -1135,7 +1116,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Ysan's divers would live on her for ten years if they could get past the hold door.",
+     "text": "Ysan's divers want the captain's strongbox. It is behind a door that they can't get past.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1288,7 +1269,7 @@
     },
     {
      "aspect": "under",
-     "text": "An old war trench runs from pole to pole under a roof of turf. Dunmer shields shore its sides with their House marks turned inward. Beds and cooking fires fill the near half. A hurdle of thorn shuts off the rest.",
+     "text": "An old war trench runs from pole to pole under a roof of turf. Dunmer shields shore its sides with their House marks turned inward. Beds and cooking fires fill the near half. A hurdle of thorn shuts off the rest, where alit have dug a den.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1298,12 +1279,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell hides at Arorha. The cords are twisted from old silk off the walls of Virtluush, because rope rots.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A storm shook blades off one side of the smallest totem. Scavengers carried a bundle away before morning. One sword was sold at Arorha. An old woman wants the bundle back. The families want the dead behind the hurdle destroyed.",
+     "text": "Swords can be pulled from the poles, though the hunters watch for it. The hunters sharpen Dunmer daggers and string their bows with old silk, which makes a light, quick bow.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1313,7 +1289,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Alit in the grass and risen Dres dead behind the hurdle. The families fight thieves.",
+     "text": "Alit in the grass and in the shut half of the trench. The families fight thieves.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1349,7 +1325,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "a hunter's mat at the trench mouth, with arrows, hides, leather and sharpened Dunmer daggers",
+     "detail": "a hunter's mat at the trench mouth, with silk-strung bows, arrows, hides, leather and sharpened Dunmer daggers",
      "count": 1
     },
     {
@@ -1358,9 +1334,9 @@
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "Dres dead in the shut half of the trench",
-     "count": 5,
+     "kind": "combat-creature",
+     "detail": "alit in their den in the shut half of the trench",
+     "count": 4,
      "reward": "boss-chest",
      "setting": "interior"
     },
@@ -1384,6 +1360,11 @@
      "detail": "a scavenger's sack with two fine blades in it, where the alit caught him",
      "count": 1,
      "setting": "nearby"
+    },
+    {
+     "count": 3,
+     "kind": "treasure",
+     "detail": "swords pulled from the poles of the field, while the hunters aren't looking"
     }
    ],
    "made": {
@@ -1455,7 +1436,7 @@
     },
     {
      "aspect": "under",
-     "text": "A ramp winds down the pit past iron cages to two upper halls. Beyond a flooded cistern are two lower ones. A necromancer of House Cardruhn has her store there. The household's dead steward guards the last door, which leads to the vault. Silk covers every ceiling.",
+     "text": "A ramp winds down the pit past iron cages to two upper halls. Beyond a flooded cistern are two lower ones. A necromancer of House Cardruhn has her store in the first of these. The oldest of the spiders lives in the last, before the vault. Silk covers every ceiling.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1465,12 +1446,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The people of Field of Many Swords pull silk off the outer wall. They go no further in.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Dalvela of House Cardruhn has bound the steward's ghost to guard her store. Her apprentice burns a way in through the silk, which the spiders close by the next night. A relic-seller in Thorn will pay for the ghost's ring.",
+     "text": "Silk from the outer walls makes light robes that a mage can fight in. Weavers in Thorn pay well for a clean length of it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1480,7 +1456,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Giant spiders in the courts and pit and an archer on the reed path. Raised dead and a ghost below.",
+     "text": "Giant spiders in the courts, pit and last hall. An archer outside and an apprentice of House Cardruhn below.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1542,14 +1518,14 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "the apprentice of House Cardruhn and his raised dead, in the halls below the pit",
-     "count": 4,
+     "detail": "the apprentice of House Cardruhn and his servant, in the halls below the pit",
+     "count": 2,
      "reward": "boss-chest",
      "setting": "interior"
     },
     {
      "kind": "combat-boss",
-     "detail": "the steward's ghost, with the ring of the house, in the last hall before the vault",
+     "detail": "the oldest of the spiders, with the ring of the house wrapped in her silk, in the hall before the vault",
      "count": 1,
      "reward": "boss-chest",
      "setting": "interior"
@@ -1558,6 +1534,16 @@
      "kind": "boss-chest",
      "detail": "the vault past the lower halls, with heirloom jewels and elven arms",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "harvest-common",
+     "detail": "lengths of spider silk on the outer walls, which weavers in Thorn buy"
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "a light robe of spider silk, made for a mage who fights, in the outer court"
     }
    ],
    "quest_needs": [
@@ -1565,7 +1551,7 @@
      "asked_by": [
       "House Cardruhn 10"
      ],
-     "needs": "three nested courts; the steward's ghost with the ring of the lord's house; the ring's box with Ervyn's letter in Dalvela's store; Dalvela's apprentice with his raised dead; a hired archer on the reed path; the water-filled cistern that is swum to reach the lower halls"
+     "needs": "three nested courts; the oldest spider in the last hall, with the ring of the lord's house in her silk; the ring's box with Ervyn's letter in Dalvela's store; Dalvela's apprentice; a hired archer on the reed path; the water-filled cistern that is swum to reach the lower halls"
     }
    ],
    "made": {
@@ -1578,11 +1564,7 @@
     "kits": [
      {
       "kit": "velothi-stone",
-      "part": "the courts, the pit and the halls"
-     },
-     {
-      "kit": "drowned-xanmeer",
-      "part": "the cistern"
+      "part": "the courts, the pit, the halls and the cistern"
      }
     ],
     "interiors": "The pit, four halls, the cistern and the vault.",
@@ -1853,12 +1835,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Kelp, sea salt and sea-birds' eggs go to Arorha for clay. The brothers carry word to Helstrom twice a year.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Outlaws strip the bark at night to tan their sails. The tree leans further than in spring. The pair sleep in the guest nest. The brothers stand guard, so the elder needs a traveller to fetch fresh sap from Helstrom.",
+     "text": "The elder sells sea-birds' eggs and kelp to alchemists. The brothers climb for hackwing feathers and make them into arrows that fly far.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1913,7 +1890,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the elder's shelf in the lowest nest sells healing potions, arrows, lockpicks, sea salt, dried fish and eggs",
+     "detail": "the elder's shelf in the lowest nest sells healing potions, far-flying arrows fletched with hackwing feathers, sea-birds' eggs, kelp, lockpicks, sea salt and dried fish",
      "count": 1
     },
     {
@@ -1993,7 +1970,7 @@
    "id": "shipwreck-32-m62",
    "name": "Wreck of the Silt Bride",
    "status": "sunken",
-   "held_by": "Empty of the living; the drowned dead of the hold",
+   "held_by": "Empty; dreugh in the hold",
    "population": 0,
    "footprint_radius_m": 45,
    "siting": "seabed",
@@ -2002,7 +1979,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Wreck of the Silt Bride is a Dunmer slaver brig lost off the coast of Thorn in the late Third Era, before the Red Year. Shackles still hang in her hold and the drowned crew and captives still walk it.",
+   "summary": "Wreck of the Silt Bride is a Dunmer slaver brig lost off the coast of Thorn in the late Third Era, before the Red Year. Shackles still hang in her hold. Dreugh live there now.",
    "notes": [
     {
      "aspect": "look",
@@ -2011,17 +1988,12 @@
     },
     {
      "aspect": "people",
-     "text": "The wreck has no living residents. The slaver crew drowned in the hold with their captives, and the shackled dead still move in the cabin and along the lower deck. Thorn's coast Argonians do not pray at the Silt Bride, because she carried their kin in chains. They leave a painted shell on the nearest shore for the captives and spit on the water over the hull.",
+     "text": "The wreck has no residents. The slaver crew drowned in the hold with their captives. Thorn's coast Argonians do not pray at the Silt Bride, because she carried their kin in chains. They leave a painted shell on the nearest shore for the captives and spit on the water over the hull.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Nothing is made here. Divers from Thorn go down for the captain's strongbox and the brass fittings, and Dunmer relic-hunters pay for anything marked with Dres colours.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Silt Bride stands on her bow on the shelf off Thorn, a short swim from shore. She was a Dres-chartered slaver of the Arnesian trade. The brig stands on her bow on the shelf, her stern cabin whole. Fish have taken the cabin windows. The captain's log, still in the stern cabin, lists the Dunmer families who bought captives from Thorn; some of them still trade there. The Thorn Vicecanon wants the log, and so do the families on its pages. A hard dive with a captain who deserves it, in sight of Thorn.",
+     "text": "Divers go down for the captain's strongbox. Dunmer collectors pay for anything with the Dres mark on it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2031,7 +2003,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Drowned crew and shackled dead in the hold, slaughterfish around the hull and a captain who keeps his strongbox. The wreck is a short swim from shore.",
+     "text": "Dreugh in the hold, the largest of them in the stern cabin with the strongbox. Slaughterfish swim round the hull. The wreck is a short swim from shore.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2079,8 +2051,8 @@
    ],
    "gives": [
     {
-     "kind": "combat-foes",
-     "detail": "drowned slaver crew and shackled dead in the hold",
+     "kind": "combat-creature",
+     "detail": "dreugh in the hold, among the shackles",
      "count": 5,
      "reward": "boss-chest"
     },
@@ -2092,13 +2064,13 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the drowned captain in the stern cabin",
+     "detail": "the largest dreugh, in the stern cabin",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "captain's strongbox",
+     "detail": "the captain's strongbox, with Dunmer goods that have the Dres mark on them",
      "count": 1
     }
    ],
@@ -2141,7 +2113,7 @@
     "why": "moved from the map's mark (Skyrim cell (63, 25) after the origin move, on the mainland's wall) to the Kornakim shoals closer to the coast (owner, #111, 2026-11-30): 24 m of water at the centre and water all round for 60 m, measured on the world's heights; 5 cells inside the mainland's wall, about 160 m off Kornakim"
    },
    "status": "sunken",
-   "held_by": "Ownerless; the drowned dead of the sloop",
+   "held_by": "Ownerless; two crews of divers from Skeith are at work on her",
    "population": 0,
    "footprint_radius_m": 45,
    "siting": "seabed",
@@ -2154,22 +2126,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The Brindle Gull is broken over a rock like a loaf over a knee, bow and stern hanging down on either side. She was a small clinker sloop. The rock comes up through her middle where the deckhouse was, and the deckhouse has slid down onto the stern half. The locked deckhouse has the strongbox in it, and the captain on the wrong side of the lock. Soft with weed on the Kornakim shoals, spars and lines floating above her. A wreck that can be swum over, under and through.",
+     "text": "The Brindle Gull is broken over a rock like a loaf over a knee, bow and stern hanging down on either side. She was a small clinker sloop. The rock comes up through her middle where the deckhouse was, and the deckhouse has slid down onto the stern half. The strongbox is in the locked deckhouse. Soft with weed on the Kornakim shoals, spars and lines floating above her.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The wreck has no living residents. The smuggler crew died on the shoals, and the captain stands guard over the strongbox as a drowned dead man. Skeith smugglers drop a coin in the water above the Brindle Gull before a night run, for luck against the privateers. Arorha's fishers leave a knotted cord on the shore for the crew.",
+     "text": "The wreck has no residents. Two crews are diving on her at once, one from Hollow Tide Camp and one from Marque Landing. Their boats are moored over her. Each crew says that the strongbox is theirs. Arorha's fishers leave a knotted cord on the shore for the sloop's crew.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Divers go down for her cargo: moon-sugar casks gone to rot and a strongbox of Skeith coin. The Skeith crews who dive for it do not talk about it.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Brindle Gull was a fast sloop on the Skeith Isle run to the Arorha shore. She lies broken over a tall rock on the Kornakim shoals, down in green water. The hull lies broken over the top of a rock with an arch through it, bow and stern hanging down either side and kelp all round. A diver can swim through the arch and up into the stern half, the deckhouse slid onto the stern half with its hatch still shut. The Hollow Tide crew says the sloop was theirs and the strongbox is owed to them; the Marque Landing captain says his privateers sank her and the strongbox is a prize. Whoever brings it up has both camps asking after it. A small hard dive below Kornakim.",
+     "text": "Her strongbox of Skeith coin is still aboard, with a chest of sailors' charms against drowning.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2179,7 +2146,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish and the drowned captain who guards the strongbox. The shoal bottom is jagged and the hull is crowded with weed.",
+     "text": "The two crews fight each other and any stranger over the strongbox. Slaughterfish swim round the hull. The shoal bottom is jagged and the hull is crowded with weed.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2228,8 +2195,8 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "drowned sloop crew",
-     "count": 3,
+     "detail": "divers of the two crews, on the boats moored over her",
+     "count": 6,
      "reward": "boss-chest"
     },
     {
@@ -2240,13 +2207,13 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the drowned captain",
+     "detail": "the captain of the Marque Landing crew, on the larger boat",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "locked strongbox of Skeith coin",
+     "detail": "locked strongbox of Skeith coin, with a chest of sailors' charms against drowning beside it",
      "count": 1
     }
    ],
@@ -2263,7 +2230,7 @@
       "part": "whole ships"
      }
     ],
-    "interiors": "Two interiors. They are the flooded stern half and the locked deckhouse on top of it. The captain is on the inside of the lock.",
+    "interiors": "Two interiors. They are the flooded stern half and the locked deckhouse on top of it.",
     "brief": "Tradition: A smuggler's crew."
    },
    "terrain_needs": [
@@ -2278,7 +2245,7 @@
    "id": "shipwreck-42-m78",
    "name": "Wreck of the Resolute Crest",
    "status": "sunken",
-   "held_by": "Abandoned; the drowned marines",
+   "held_by": "Abandoned; dreugh",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "seabed",
@@ -2291,22 +2258,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The Resolute Crest sits level on the bottom with all her gun-less castles standing, a town of black oak in deep blue water. She was the biggest ship of her fleet, four decks and three castles, and she sank whole. The marines still stand in ranks on her upper deck. The Akaviri chest is lashed on the quarterdeck, where every man aboard could see it. In deep water off Skeith Isle, ringed with weed, a worn bronze crest at her bow. The largest wreck in the province, and the least damaged.",
+     "text": "The Resolute Crest sits level on the bottom with all her gun-less castles standing, a town of black oak in deep blue water. She was the biggest ship of her fleet, four decks and three castles, and she sank whole. The marines' armour still lies in ranks on her upper deck. The Akaviri chest is lashed on the quarterdeck, where every man aboard could see it. In deep water off Skeith Isle, ringed with weed, a worn bronze crest at her bow. The largest wreck in the province, and the least damaged.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The wreck has no living residents. The marines went down with the ship, and their drowned dead still stand on the quarterdeck. Skeith's crews tie a knotted cord at their camp for the Navy dead. The coast Argonians call the wreck a drowned Imperial's grave and do not touch the figurehead.",
+     "text": "The wreck has no residents. The marines' armour lies in ranks on the upper deck, where they stood when she sank. Skeith's crews tie a knotted cord at their camp for the Navy dead. The coast Argonians call the wreck a drowned Imperial's grave and do not touch the figurehead.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Nothing is made here. A chest of Akaviri tribute and the ship's brass would fetch a great price from a collector at Archon. They are still down there because the swim to them is so long.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Resolute Crest sailed in Uriel Septim V's fleet against Akavir in 3E 288 and went down off the east coast. She rests upright on the deep shelf east of Skeith Isle. The great hull rests on the deep shelf east of Skeith Isle, upright, weedgrown, the quarterdeck still above the silt. Two Skeith divers have gone down to it and have not come back. The pirates of Marque Landing will pay the diver who returns with the chest. A Seafalls diver at Rainbreaker Keep will tell a buyer the way in by the stern ports, for coin. The great dive of the south-east: marines, a captain and an Akaviri chest.",
+     "text": "A chest of Akaviri tribute lies in the hold, with a curved sword in it. Few divers have the breath to reach it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2316,7 +2278,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A long swim down through dark water to a deep hull, drowned Imperial marines on the decks and slaughterfish in the dark below the quarterdeck.",
+     "text": "A long swim down through dark water. Dreugh hunt over the decks, and the largest has the captain's cabin. Slaughterfish are in the dark below the quarterdeck.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2371,8 +2333,8 @@
    ],
    "gives": [
     {
-     "kind": "combat-foes",
-     "detail": "drowned Septim marines on the decks",
+     "kind": "combat-creature",
+     "detail": "dreugh over the marines' armour on the upper deck",
      "count": 6,
      "reward": "boss-chest"
     },
@@ -2384,13 +2346,13 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the drowned marine captain on the quarterdeck",
+     "detail": "the largest dreugh, in the captain's cabin",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "Akaviri tribute chest",
+     "detail": "Akaviri tribute chest, with a curved sword in it",
      "count": 1
     }
    ],
@@ -2407,7 +2369,7 @@
       "part": "whole ships"
      }
     ],
-    "interiors": "One interior of four full decks and the captain's cabin. Everything is in order and under water, the marines in their ranks included.",
+    "interiors": "One interior of four full decks and the captain's cabin. Everything is in order and under water, the marines' armour included.",
     "brief": "Tradition: The Septim navy."
    },
    "terrain_needs": [
@@ -2431,42 +2393,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Hollow Tide Camp is the smugglers' beach camp on the south-west of Skeith Isle. Its smugglers run untaxed goods between the isle and the Okuwun-Rahei shore and slip past the customs men of Archon and Thorn.",
+   "summary": "Hollow Tide Camp is made of boats hung upside down between boulders, with fires under them. A hull is the roof and a sail is the wall. When a privateer comes looking, its seven smugglers lower the boats and leave.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Hollow Tide is three boats hung upside down between the boulders of a grey beach, with fires under them. The camp is only boats, canvas and barrels, with a hull for a roof and a sail for a wall, and all of it could be at sea in ten minutes. The cache is in the bluff cave, behind the drying-rack that smokes whether there is fish on it or not. On the south-west shingle of the isle with the Stormwidow in sight; Arorha's boat puts in below. A camp with no ground plan.",
+     "text": "From the water the camp looks like a few boats drawn up on a grey beach, with smoke coming out from under them. The largest hangs keel up between two rocks at the height of a house. A lamp burns in it all night. Barrels and canvas make the walls. A rack of fish smokes in front of the bluff. Arorha's boat puts in on the beach below, and its crew stay beside it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The smoke hides the mouth of a cave. The crew's takings are in a side room at the back, with a tripwire across the entrance.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Mixed crews: Argonian boatmen of the Okuwun coast, a few Dunmer from Tear, runaway Archein families and Khajiit moon-sugar dealers. The leader is a former Archon harbour hand who knows every customs man on the quay by name. Mostly none; some Dunmer keep a Tribunal-era charm, some Argonians a village-tree token. Everyone shows the sea respect.",
+     "text": "Seven: Argonian boat hands, two Dunmer from Tear, a runaway from an Archein house and a Khajiit who deals in moon sugar. Their leader used to work on the quay at Archon and knows its officers by sight.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "They move moon sugar, salt, ash-glass, Dunmer wine and untaxed saltrice, and they take a cut from every cargo. Unlike the chartered pirates of Marque Landing, they are outlaws in full. The two crews are rivals.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Hollow Tide Camp is a smugglers' camp in the lee of Skeith Isle's low south-western bluffs, hidden from the sea lanes between Thorn and Archon. Seven men and women live under hung boats and canvas above the shingle, with two hidden coves and a cache in the caves under the bluff. Their boats are hauled up in the coves. The leader will hire a stranger to carry a cargo past Marshgate Watch. A rival pirate crew has burned one of his boats, and war between the two camps is close. The landing for the isle on the main road of the story, among smugglers.",
+     "text": "Forbidden things: skooma, moon sugar and daril, the marsh drug that lets a person taste colours. The crew also sell untaxed wine. They also buy stolen goods.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Customs stand only at the recognised ports, so smugglers use any unwatched beach near one. Skeith lies between Thorn, Seafalls and Archon, which makes it the obvious cache for goods that dodge both customs houses. A camp that floats leaves no evidence.",
+     "text": "The crew came here to be close to both Thorn and Archon. The pirates of Marque Landing were on the island already, and the two have been rivals from the start.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Armed lookouts attack strangers quickly. The smugglers have strung snares and tripwires across the coves. Mudcrabs live in the bluff caves, where there is also a trapped store room.",
+     "text": "Lookouts who shoot at strangers. Snares in the coves. Mudcrabs in the cave.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "argonia-4e201-state.md lists \"Skeith's half-chartered pirates and smugglers\" as the island's holders; boats hung as roofs extend material-culture.md's rule that Argonians crew other races' ships."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/extrapolation/argonia-4e201-state.md",
+      "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+     },
+     "rests": "Skeith is an island of half-chartered pirates and smugglers."
+    },
+    {
+     "rests": "This crew lives under its own boats, so that the whole camp can sail within the hour."
     },
     {
      "source": {
@@ -2531,6 +2501,12 @@
      "kind": "boat-stop",
      "detail": "Arorha's boat at the south-west beach below the camp, crewed by Arorha's own boatmen, who are not of the camp",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "fence",
+     "detail": "a Khajiit under the largest boat who sells skooma, moon sugar and daril, and buys stolen goods",
+     "sharp": true
     }
    ],
    "made": {
@@ -2538,8 +2514,8 @@
     "family": "wreck timber",
     "shape": "saddle",
     "crown": "a longboat hung as a roof between two rocks",
-    "outline": "e-13,7,7,0;e0,6,6,0;e12,8,7,0;v-6,14,3,6;v6,14,3,6;p6,14",
-    "materials": "Boats slung upside down between boulders with canvas walls. Boats, tarred canvas, driftwood.",
+    "outline": "e-22,7,7,0;e-7,8,8,0;e8,7,7,0;e23,8,8,0;v-15,15,3,6.5;v1,15,3,7;p-7,14;b16,3,3",
+    "materials": "Boats, tarred canvas, driftwood, boulders.",
     "kits": [
      {
       "kit": "wreck-timber"
@@ -2548,8 +2524,11 @@
       "kit": "wild-deep"
      }
     ],
-    "interiors": "One interior, the bluff cave. The camp itself is hulls and sailcloth open to the beach, and what it steals is in the cave behind the smoke.",
-    "brief": "Stance: Grey shingle. Tradition: Smugglers of Skeith Isle."
+    "interiors": "One, the cave in the bluff.",
+    "brief": "Main quest 11: Arorha's boat lands on the beach below the camp, with its own boatmen.",
+    "pieces": [
+     "boat hung keel up on ropes"
+    ]
    },
    "terrain_needs": [
     {
@@ -2562,7 +2541,8 @@
      "radius_m": 50,
      "why": "the hidden coves"
     }
-   ]
+   ],
+   "what": "smugglers' camp under hung boats"
   },
   {
    "id": "outlaw-camp-38-m77",
@@ -2591,12 +2571,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The crews take prize cargoes and sell them at Alten Corimont. The masters of coast boats pay them for protection. For the Chainbreakers, they carry freed people out by sea.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Marque Landing is a pirate camp of hide tents on five hulks chained out from the keep's jetty, joined by plank walks and a broken Imperial mole, in the shallows on Skeith Isle's western shore. Its pirates also man Rainbreaker Keep above it. Four ships' crews of the Brethren share the camp under Hasha-Jeen, master of the outpost. They use the keep above as a strong room and raid the Archwardens' chartered ships. The master wants the Stormwidow's strongbox raised from her stern cabin. He also wants the chartered privateer that watches the landing captured. A pirate camp fought from ship to ship.",
+     "text": "Crews sell cutlasses, boarding axes and sea-coats taken from prize ships. Prices fall when two ships come in together.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2687,7 +2662,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "captain's sea chest",
+     "detail": "the captain's sea chest, with cutlasses, boarding axes and sea-coats taken from prize ships",
      "count": 1
     },
     {
@@ -2745,42 +2720,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The Grey Tooth is the one crag on Skeith Isle, a grey-green stone spire that seamen use as a mark. The summit gives a view of the whole coast.",
+   "summary": "The Grey Tooth is the crag of Skeith Isle. From the sea it looks like a fang. From the beach it looks like the stump of an enormous stone tree. Sailors in the east steer by it. A small cave opens high on its north face.",
    "notes": [
     {
      "aspect": "look",
-     "text": "The Grey Tooth is one curved fang of grey-green rock, bare to the point, that a sailor can see before he sees the isle. There is nothing built but the summit cairn and a bare ledge below it where the lookout sits. A goat-path climbs the south face from a campfire at its foot, and a small cave opens high in the north face. At the summit a cairn covers a cache, and at the back of the cave there is a niche with nothing in it. Thin salt-grass on the lower slopes and nests in every crack. The mark that every pilot in the east steers by.",
+     "text": "From the sea it is a grey fang. Closer, the rock is furrowed from top to bottom like bark, with ridges as thick as ships running down under the sand like roots. The top is a jagged break, white with droppings. A goat-path climbs the south side in one of the furrows. High on the north face is a round black hole, like a knot-hole in a trunk. A cairn stands on the summit, and a bare ledge below it is worn smooth where lookouts sit.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The knot-hole is the mouth of a small cave with curved walls. At the back is a niche, where a carved stone of the old Argonian kings once stood. The captain of the Stormwidow took it aboard his ship in 4E 181. His sailors scratched that on the rock above the niche, so the empty niche sends the player on to the wreck. Fresh spoil lies in a heap on the floor.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "No residents. A lookout from Marque Landing climbs it in the day. Sailors leave a pebble on the cairn for luck. The Argonians say that the stone is an old bone of a Hist.",
+     "text": "None live here. A lookout from Marque Landing climbs it by day. Sailors put a pebble on the cairn when they land.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Nothing is made here. Both camps use it as their lookout, and boats on the Okuwun coast steer by it as a mark.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A bare grey-green peak of dark, sea-worn rock at the island's centre, called the Grey Tooth for its look. Its stone is dark green-grey like the rest of the island. It serves as a seamark. A rough cairn stands at the top. A goat-path climbs the south face. The pirates watch the sea from a lookout post on it. Both camps believe the captain of the Stormwidow buried his share under the cairn, and both have dug around it and found only stones. Pirates tell of a shaman's bones in a cave on the north face. An Imperial relic-hunter's hired men camp at the foot of the goat-path and dig in the cave on the north face. A main-quest climb that has a camp below, a cave above and pirates between.",
+     "text": "A find for treasure hunters. A dead captain's chart of the eastern wrecks is hidden in the cache under the cairn.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Seamen of every age have steered by it as a landmark. The Empire built the keep on the shore in sight of it. An Imperial garrison manned the keep until the secession. The isle was a mountain once, and this is the part of it that remained after the sea wore the rest away.",
+     "text": "The isle was a mountain once. The sea wore the rest of it away and left this part standing.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Steep cliffs, loose rock and nesting hackwings, plus a pirate lookout who shoots at strangers.",
+     "text": "A long fall. Nesting hackwings. Pirates on the upper path.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "a landmark crag for seamen; no lore page treats it, and the record's faith line (\"an old bone of a Hist\") is our own."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/hist-and-sap.md",
+      "locator": "story/lore/topics/hist-and-sap.md"
+     },
+     "rests": "Argonians of the coast say that the Grey Tooth is an old bone of a Hist."
+    },
+    {
+     "rests": "The crag has the shape of a broken tree trunk, with roots of rock and a hollow where a branch would have been."
     },
     {
      "source": {
@@ -2834,8 +2817,9 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "buried cache under the cairn",
-     "count": 1
+     "detail": "the cache under the cairn, with a dead captain's chart that marks a wreck",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "harvest-common",
@@ -2846,17 +2830,28 @@
    "made": {
     "method": "kit",
     "family": "wild place",
-    "shape": "spike",
-    "crown": "a white streak of droppings like snow on one side",
-    "outline": "A8,30,56,12;L-2,24,56,0,8",
-    "materials": "Nothing built, only a rock fang with a goat-path and a cave. Rock.",
+    "shape": "trunk",
+    "crown": "a jagged break, white on one side, over furrowed bark and roots",
+    "outline": "M0,80,12;c0,46,34,3;b0,24,36,4;c-8,9,15,38;c0,8,8,38;c8,8,12,38;L-9,4,8,30,-6",
+    "materials": "Grey stone with the grain of wood. Nothing built.",
     "kits": [
      {
-      "kit": "wild-deep"
+      "kit": "wild-deep",
+      "part": "the cave"
+     },
+     {
+      "kit": "rocks-black-coast",
+      "part": "a stone trunk made for this place"
      }
     ],
-    "interiors": "One interior, the shaman's cave. It is bare, and what was in the niche has gone.",
-    "brief": "Stance: Isle's middle. Tradition: The sea-birds, and the Brethren's lookouts."
+    "interiors": "One, the cave in the knot-hole.",
+    "brief": "Ground: The crag's 53 metres stay. The model stands on it.",
+    "pieces": [
+     "stone trunk in sections, with a path in its bark",
+     "stone root, in three sizes",
+     "broken top with rings",
+     "knot-hole cave"
+    ]
    },
    "terrain_needs": [
     {
@@ -2870,9 +2865,10 @@
      "asked_by": [
       "mn11"
      ],
-     "needs": "The Collector's men camped at the foot of the goat-path, and their dig in the small cave high in the north face, reached by a ledge from the goat-path, with a rubbing beside the empty niche; pirate lookouts only on the summit and the upper path."
+     "needs": "A relic-hunter's hired men, the Collector's, have a fire at the foot of the goat-path on the south face, between two roots of the rock and out of the pirates' sight, and are digging in the knot-hole. The knot-hole is a small cave high in the north face, reached by a ledge from the goat-path, with a rubbing beside the empty niche and a rock to go behind. Pirate lookouts are only on the summit and the upper path."
     }
-   ]
+   ],
+   "what": "stone tree standing on an island"
   },
   {
    "id": "rainbreaker-keep",
@@ -2901,12 +2897,7 @@
     },
     {
      "aspect": "economy",
-     "text": "A strong room for prize cargoes before they go to Alten Corimont.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A stone keep on a sea rock at the shore of Skeith Isle. The Empire built it; pirates occupy it now. The Brethren took it in 4E 189. They use the upper hall as their moot-room and the old powder room and cistern below the hall as a strong room. The undercroft, once the garrison's cells, stands empty. A Seafalls diver who dives for the keep knows the way into the Resolute Crest. The quartermaster knows which wardens took the pirates' money. The Brethren's strong room, a hard keep over Marque Landing.",
+     "text": "Prize goods are locked in the strong room until a buyer comes. The quartermaster will sell a foreign weapon to a guest whom the captains trust.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2983,7 +2974,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "strong-room chest of prize cargo",
+     "detail": "strong-room chest of prize cargo, with foreign weapons in it",
      "count": 1
     }
    ],
@@ -3041,42 +3032,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The Stormwidow is a privateer galleon wrecked on the south-west beach of Skeith Isle. Scavengers from both camps strip her, but they have not yet found her captain's strongbox.",
+   "summary": "The Stormwidow is a privateer's galleon, driven ashore on Skeith Isle at full sail. Her bow is driven up on a stack of rock. There is a strongbox in the cabin at the top.",
    "notes": [
     {
      "aspect": "look",
-     "text": "The Stormwidow lies on her side on the beach with her deck to the sea, so from the land there is only a long wooden wall. At her bow is a veiled woman whom the pirates have turned to face the water. A galleon with her ribs open to the sky amidships. A door in her hull leads into the sand-filled hold, and her stern cabin has its own. The sand under the bow has been dug in a dozen places and none of them is the right one. On the south-west beach of Skeith Isle, half buried in grey sand. The face, which the camps both leave flowers for to turn her bad luck aside.",
+     "text": "She slopes up the beach like a ramp. Her stern is at the low end, sunk in grey sand to the windows, and waves wash round it at high tide. At the high end her bow juts out over a stack of rock at the height of a house. The figurehead, a veiled woman, leans out in the air above the beach. Pirates have laid flowers on the rock below her. The ship's side is open amidships, and the sky shows through her ribs. Holes have been dug in the sand all round.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The hold slopes and is half full of sand. Mudcrabs live at the low end by the stern. Ballast crates have slid down and jammed together in the middle. The way up to the forward cabin is a climb from beam to beam.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The wreck has no living residents. Scavengers from both camps sneak in at night. None; the pirates say the figurehead is bad luck and have turned it to face the sea.",
+     "text": "None live here. The pirates believe that the figurehead brings bad luck, so they leave flowers for it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Scavengers strip the timber, copper sheathing and cordage for use in the camps. The captain's strongbox is the real prize.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Stormwidow lies beached on the south-west shore of Skeith Isle, where both island camps can reach her. Her upper hull is picked clean; the lower hold is full of sand and rarely entered. The captain's strongbox is still sealed in the stern. The pirates believe its brass key opens the cache under the cairn on the Grey Tooth. Scavengers from both camps search for it, but neither camp has found it. Unbound scouts camp in the sand-filled hold and search the ballast crates. One of the scouts lies wounded on the beach below the bow. A main-quest wreck with a race to find what is in the ballast.",
+     "text": "The captain's weapons and gold are in the strongbox. The two camps take her copper and rope.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "A ship of Bramman's Brethren that sailed under a letter of marque. In 4E 181 Gaius Cassena of the Topal Bay Company told the Archwardens where she would sail, and their chartered privateers under Captain Dravos Indrelo of the Black Kestrel ran her onto this beach and killed her crew. Before he died, her captain hid her letter of marque in the cache under the cairn on the Grey Tooth. Her captain ran her ashore to save her letter of marque, and never admitted that he had hidden it under the cairn on the Grey Tooth.",
+     "text": "She was one of the Brethren's ships and had a letter of marque. In 4E 181 Gaius Cassena told the Archwardens where she would sail. Dravos Indrelo's privateers chased her, and her captain steered for the beach. He had his strongbox carried up to the forward cabin when the stern began to fill. Before he died, he hid the letter in a cache on the Grey Tooth.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Rotten decks, mudcrabs below decks and scavengers who attack strangers at the wreck.",
+     "text": "Rotten decks. Mudcrabs. Scavengers from both camps.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "argonia-4e201-state.md section 10.1 to 10.4 give the chartered privateers and Brethren of Skeith; a beached galleon extends that."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/extrapolation/argonia-4e201-state.md",
+      "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+     },
+     "rests": "Privateers and the Brethren fight for the waters round Skeith."
+    },
+    {
+     "rests": "The Stormwidow's captain ran her ashore at full sail to escape, so hard that her bow rode up onto a rock."
     },
     {
      "source": {
@@ -3116,31 +3115,35 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "mudcrabs in the sand-filled hold",
+     "detail": "mudcrabs at the low end of the hold, by the stern",
      "count": 3,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "captain's sealed strongbox",
-     "count": 1
+     "detail": "the captain's strongbox in the forward cabin at the top, with his weapons and gold",
+     "count": 1,
+     "sharp": true
     }
    ],
    "made": {
     "method": "kit",
     "family": "wreck",
     "shape": "hull",
-    "crown": "a veiled woman on the bow, turned toward the sea",
-    "outline": "L0,36,14,0,-2;-b2,8,6,9;A20,5,18,1.6;q-19,1,9,0,-9",
-    "materials": "A galleon on her side in the sand. Ship's timber, grey sand.",
+    "crown": "a galleon's bow in the air on a rock",
+    "outline": "b22,10,11;L-20,14,9,0,8;L-8,14,10,3,8;L6,14,11,7,7;L20,13,14,11,5;q-2,1.2,15,12,-7;q12,1.2,13,17,-6;-b-3,6,4,8",
+    "materials": "Ship's timber, grey sand, a black rock.",
     "kits": [
      {
       "kit": "wreck-timber",
       "part": "whole ships"
      }
     ],
-    "interiors": "Two interiors. They are the hold full of sand and the stern cabin. The middle of the ship between them is open sky.",
-    "brief": "Stance: Grey beach. Tradition: A privateer's crew."
+    "interiors": "Two: the sloping hold and the forward cabin.",
+    "pieces": [
+     "galleon at a slope, in three sections",
+     "sloping hold with sand"
+    ]
    },
    "terrain_needs": [
     {
@@ -3154,9 +3157,10 @@
      "asked_by": [
       "mn11"
      ],
-     "needs": "Unbound scouts camped in the sand-filled hold, away from its mudcrabs, a ballast crate with the kings' marker stone, the seal's recipe with three bottles, and a wounded scout on the beach below the bow."
+     "needs": "Unbound scouts camped half way up the sand-filled hold, where the floor is dry, away from its mudcrabs; a ballast crate with the kings' marker stone in the middle of the hold; the seal's recipe with three bottles; a wounded scout on the beach in the shade of the bow; the captain's strongbox in the forward cabin at the top."
     }
-   ]
+   ],
+   "what": "galleon with her bow up on rock"
   },
   {
    "id": "aroxhu",
@@ -3171,42 +3175,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Aroxhu is the great mound-town of the Clay-Mound People, the largest tribal settlement of the east interior. Its council of elders speaks for the whole confederacy and meets under its Hist.",
+   "summary": "Aroxhu is a hill built up by hand in seven bands of colour. Seven villages share it, and each has a terrace in its own clay. The Hist stands on top. Inside the hill, passages follow its roots down to a pool of sap.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Aroxhu is a red hill made by hand, seven terraces high, with a great twisted Hist on the top. Thatched clay houses stand round each terrace with their backs to the hill, and smoke goes up from every one. Two ramps wind between them, one for going up and one for coming down. The clay-paved moot-ground is at the foot of the tree. The hill is hollow in places. The council's store rooms go in under the roots to the root pool of sap, where the rootworm comes. Fields of madder lie round the foot of the hill, above the marsh pools.",
+     "text": "The bottom terrace is black, then grey, brown, ochre, white and rose. The top one is madder red. The houses are part of the hill, with round doors under thatch. Kiln smoke comes out of holes above them. Two ramps wind up through all seven colours, with dyed cloth on racks along the way. On top is a clay-paved meeting ground under the Hist, whose roots break out through the terraces below. Fields of madder lie round the foot, above the marsh pools.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A passage goes in at the meeting ground and winds down beside the thickest root. The egg pits are off it, against the backs of the kilns, where the clay is warm. Lower down are the stores. The rootworm comes to the root pool at the bottom. The dead are laid in the walls, each under the house where they lived.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "About thirty-eight Argonians of the Oxhu-Teeleel live here. A council of seven elders, each from one village, chooses a speaker every year. Most of the others are potters, dyers, mound-farmers and boatmen. The elders lead the hatching rite under the Hist, and eggs are laid in warm clay-pits at its roots. The dead go into the mounds beneath their own houses.",
+     "text": "About thirty of the Oxhu-Teeleel: potters, dyers, mound-farmers and boatmen. Each village sends one elder to the meetings under the tree. The Sisei-Xul, an order of healers and alchemists, have a house on the ochre terrace.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Pottery, red clay, ochre and madder dye go down the waterways to Archon and Thorn. In return the people of Aroxhu take salt, fish, metal tools and coin. The clay trade is the confederacy's wealth. The Archwardens envy it.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The council meets under the Hist, and the potters' kilns burn day and night. A thief has sold a kiln-master's secret madder red to a buyer from Thorn, and the council wants the thief found. Families from two villages dispute where one mound ends and the next begins. The speaker needs a go-between who belongs to neither.",
+     "text": "Alchemy. The dyers and the Sisei-Xul buy and sell more kinds of ingredient than any market in the east, and they tell a buyer what each one does. The order also teaches spells of poison and rot. Pottery and dyed cloth go down the rivers to Archon and Thorn.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The confederacy raised Aroxhu over generations on a clay ridge, and never gave it a stone wall. The Arorha and Inoja families moved up to its mounds when raiders burned their villages on the low ground. Every household has brought one basket of clay a year to the hill since before the Kothringi came.",
+     "text": "The confederacy raised Aroxhu over generations on a ridge of clay. Families from Arorha and Inoja moved up to it when raiders burned their villages. The hill has never had a wall.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The town is safe. Spear-bearers chosen by the elders watch over it quietly. The road to Inoja is mostly safe, but Sarpa and Paatru bands raid the outlying mounds.",
+     "text": "The town is safe, and the elders' spear-bearers watch it. Sarpa and Paatru bands raid the outlying mounds.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "Extrapolation of material-culture.md: \"Xanmeers: stepped pyramids\" are the old Argonian monument, and \"Ceramic is commonplace; the red clay of the Onkobra delta makes distinctive pottery\"; a hill raised by hand in clay terraces is ours."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "The Clay-Mound People live in and on their mounds, and the villages of the confederacy each send an elder to Aroxhu."
+    },
+    {
+     "rests": "Each of the seven villages built a terrace of one hill in the colour of its own clay."
     },
     {
      "source": {
@@ -3262,12 +3274,12 @@
    "gives": [
     {
      "kind": "rootworm-stop",
-     "detail": "the root pool of sap under the great Hist on the mound",
+     "detail": "the root pool of sap at the bottom of the hill",
      "count": 1
     },
     {
      "kind": "trader-general",
-     "detail": "the council's market stall: madder and ochre for the alchemist, fired clay potion jars, iron tools, fishing spears and hide armour from the mound-farmers' hunts, beside the town's pottery and red clay",
+     "detail": "the dyers' market: alchemy ingredients from the whole east and clay potion jars. A dyer tells a buyer what an ingredient does",
      "count": 1
     },
     {
@@ -3326,7 +3338,7 @@
      "asked_by": [
       "its stories"
      ],
-     "needs": "The order's house. It has two alchemy tables, linen and drying herbs; the drying racks of cloth dyed madder red and ochre yellow on the terraces."
+     "needs": "The order's house on the ochre terrace, with two alchemy tables, linen and drying herbs; the racks of cloth dyed madder red and ochre yellow along both ramps."
     }
    ],
    "made": {
@@ -3335,14 +3347,25 @@
     "shape": "pyramid",
     "crown": "a great gnarled Hist on the summit",
     "outline": "z0,120,30,7;T0,40,26,5,28;c-50,8,7,4;c-41,8,7,8;c-32,8,7,13;c32,8,7,13;c41,8,7,8;c50,8,7,4",
-    "materials": "Thatched clay houses on seven ramped terraces of a red hill under a Hist. Red clay, reed thatch, fired tile.",
+    "materials": "Clay in seven colours, reed thatch, fired tile, living root.",
     "kits": [
      {
       "kit": "red-clay-mound"
+     },
+     {
+      "kit": "root-and-sap",
+      "part": "the root passage and pool"
      }
     ],
-    "interiors": "About fifteen interiors. They are the Order's house, the inn, shops and clay homes on the terraces, and the council's stores that lead to the root pool. Every one is dug or backed into the hill, and the deeper the room the more root is in its walls.",
-    "brief": "Tradition: The Clay-Mound People, the oldest builders in the east."
+    "interiors": "About fifteen. Clay houses that go back into the hill, the Sisei-Xul's house, shops, the kilns, and the root passage with the egg pits, the stores and the pool.",
+    "brief": "Ground: The hill is already 14 metres high. It is made steeper and raised to about 28.",
+    "pieces": [
+     "terrace wall and house front in seven colours",
+     "kiln built into a terrace",
+     "root breaking out of a clay wall",
+     "egg pit against a warm wall",
+     "drying rack with dyed cloth"
+    ]
    },
    "terrain_needs": [
     {
@@ -3355,12 +3378,13 @@
      "radius_m": 100,
      "why": "the mounds rise above the plain"
     }
-   ]
+   ],
+   "what": "seven villages on one painted hill"
   },
   {
    "id": "inoja",
    "name": "Inoja",
-   "what": "a wall-less red arch hung with pots",
+   "what": "market inside a fired clay bridge",
    "status": "inhabited",
    "held_by": "Inoja elders, under the Aroxhu council",
    "population": 13,
@@ -3371,42 +3395,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A huge red arch without a wall, set with hundreds of pots, marks the farthest point that outsiders may go. Beside it on the river crossing south of Aroxhu is the confederacy's market.",
+   "summary": "A humped red bridge of fired clay crosses the river at Inoja, and the market is inside it. Two floors of shops and homes are built into the bridge.",
    "notes": [
     {
      "aspect": "look",
-     "text": "The wind plays on the pots, which are set in the arch mouth outward. Behind it lies the market ground, with stalls under reed awnings and long terraced mounds on two sides. The stilted inn stands out over the river beside the rope ferry. Each pot was given by a trader who came back safe. Those plugged with clay belong to traders who never returned.",
+     "text": "Five round arches carry the bridge, and it rises to a hump in the middle. The clay is as thick as a hand is long. Windows and small balconies run along both sides, with pots and cloth hung out of them. A chimney smokes at each end. A covered street goes through the middle of the bridge between the stalls. A stilted inn and a barge landing are on one bank. On the other a red gate marks the road to the mounds.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The lower floor is inside the arches. Each family has a round room there with a hatch over the river and hoists goods up from the boats. Heat from the kilns runs under the floors. The middle room is empty. Its floor has cracked, and the river can be seen through it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "About twenty-one Oxhu-Teeleel live here as traders, boatmen, ferrymen and inn-keepers, with a few visiting Dunmer and Khajiit. Small clay shrines to the dead line the market. Their tree is the Hist of Aroxhu, from which sap-gatherers bring sap back.",
+     "text": "About thirteen of the Oxhu-Teeleel live in the bridge: traders, boatmen, potters and the innkeeper's family. Dunmer and Khajiit traders lodge at the inn. The Clay-Mound People don't want strangers inside their mounds, so foreigners do their buying here. No Hist grows at Inoja. A small clay shrine to the dead stands at the top of the hump.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Clay, pottery and dye are sold here in bulk. The townsfolk take a toll on the market ground and run the river ferry. Aroxhu's elders decide which families may sell to outsiders.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Dunmer clay-buyers from Thorn, Okuwun boatmen and now and then a Khajiit trader bargain in the busy market, where the elders rule on disputes between buyers and sellers. A Thorn buyer has paid for a barge of pots that never arrived. The ferryman saw something on the river that night but will tell only a friend.",
+     "text": "Foreign armour for clay-jar medicine. Dunmer traders from Thorn sell bonemold helmets, shields and mail here. The families of the bridge sell healing, cure and antidote potions in sealed clay jars, brewed at Aroxhu. A traveller can buy both, or bring herbs to the potion-sellers.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Inoja grew from a ferry crossing at a river fork into the confederacy's market, where roads from Aroxhu, Arorha and the southern villages meet. The Aroxhu elders, a day's walk away, do not want strangers inside their mounds. They built the arch large enough for the limit to be seen from the boats.",
+     "text": "Inoja grew from a ferry crossing at the fork of the river. The Clay-Mound elders had the bridge built so that trade would not stop in high water. It was raised in raw clay, packed with wood and burned until it was hard.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The town is safe apart from pickpockets. A few Naga road-robbers work alone on the river road.",
+     "text": "The town is safe apart from pickpockets. A few Naga robbers work the river road.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "Extrapolation of material-culture.md: \"Ceramic is commonplace; the red clay of the Onkobra delta makes distinctive pottery\"; a gate set with pots is ours."
+     "source": {
+      "kind": "dossier",
+      "title": "newworld/sources/research/cultures.json",
+      "locator": "newworld/sources/research/cultures.json"
+     },
+     "rests": "The Clay-Mound People fire pottery from red clay and trade it down the rivers."
+    },
+    {
+     "rests": "At Inoja they fired a bridge in the same way and built their market into it."
     },
     {
      "source": {
@@ -3441,12 +3473,12 @@
    "gives": [
     {
      "kind": "boat-stop",
-     "detail": "the river barge at the market ground",
+     "detail": "the river barge at the landing below the inn",
      "count": 1
     },
     {
      "kind": "trader-general",
-     "detail": "the market-ground trader: iron tools and fishing spears bought from Thorn, potion jars, salves and herbs, with the clay, pots and dye the mound country sells in bulk",
+     "detail": "a Dunmer trader from Thorn in the bridge street: bonemold helmets, shields and mail, with iron tools and fishing spears",
      "count": 1
     },
     {
@@ -3461,29 +3493,44 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "hides and river game bought on the market ground",
+     "detail": "a hunter at the strangers' end of the bridge who buys hides",
      "count": 1
     },
     {
      "kind": "fishing",
-     "detail": "the river fork at the ferry",
+     "detail": "fishing below the bridge",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-apothecary",
+     "detail": "the potion-seller of the bridge: healing, cure and antidote potions in clay jars, and she buys herbs"
     }
    ],
    "made": {
     "method": "kit",
-    "family": "sculpted earth",
-    "shape": "arch",
-    "crown": "a clay gate with pots built into it",
-    "outline": "a0,24,20;b-34,30,4;b34,30,4;c-34,7,5,4;c-26,7,5,4;c30,7,5,4;k54,14,3;G54,10,8,3",
-    "materials": "A great pot-studded clay arch before a market between terraced mounds, with a stilted inn. Red clay, fired pots, reed, timber.",
+    "family": "fired clay bridge",
+    "shape": "bridge",
+    "crown": "a hump of fired clay with a smoking chimney at each end",
+    "outline": "a-30,15,9;a-15,15,12;a0,15,14;a15,15,12;a30,15,9;b-30,15,5,9;b-15,15,5,12;b0,15,5,14;b15,15,5,12;b30,15,5,9;v-39,6,20;v39,6,20;k-58,16,3;G-58,11,8,3",
+    "materials": "Fired red clay, glazed in places, reed awnings, timber hoists, a timber inn.",
     "kits": [
      {
       "kit": "red-clay-mound"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the inn and landing"
      }
     ],
-    "interiors": "About eight interiors. They are the stilted inn, the rope-ferry hut, and clay homes in the terraced mounds. The homes are earth and still, and the inn is half earth and half timber over the river.",
-    "brief": "Tradition: The Clay-Mound People."
+    "interiors": "About nine. Round rooms in two floors of the bridge, joined by a covered street, and the timber inn.",
+    "brief": "Ground: The river is narrowed to about 60 metres at the bridge and dug to 3 metres deep under it. Main quest 11 and Main quest 12: the boats from Archon stop at the barge landing on the strangers' bank, on the way to Noota Nara. The road east to Arorha leaves from the gate end of the bridge.",
+    "pieces": [
+     "fired clay arch, sound and cracked",
+     "two-floor room section with windows and balconies",
+     "covered street section",
+     "kiln tower for a bridge end"
+    ]
    },
    "terrain_needs": [
     {
@@ -3524,7 +3571,7 @@
     },
     {
      "aspect": "under",
-     "text": "The neck ends at a round white hall, the top of an elven tower cased in clay. Seven round rooms lie below it one under another, all dry. Outside, for a swimmer, the old diggings go down to a bed of broken jars.",
+     "text": "The neck ends at a round white hall, the top of an elven tower cased in clay. Seven round rooms lie below it one under another, all dry. Robbers store stolen grave-stakes in them. Outside, for a swimmer, the old diggings go down to a bed of broken jars.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3534,12 +3581,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fired red clay goes downriver to Inoja and Aroxhu. The elder distrusts Thorn's buyers, who offer too much.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Two diggers died in traps below the round hall and the rest will not go back. Strangers have been seen on the neck at night. The woman on the pillar hears footsteps under her floor.",
+     "text": "Diggers find elven metal in the red clay, an axe head one month and a buckle the next. They sell their finds from a stall on the top ledge, with picks for those who want to dig.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3549,7 +3591,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Traps in the tower and the dead warden who guards it. Crocodiles at the river mouth.",
+     "text": "Traps in the tower and the robbers who use it. Crocodiles in the water at the river mouth.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3591,19 +3633,19 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the tower's dead warden, in Ayleid armour, in the lowest room",
+     "detail": "the leader of the robbers, in the lowest room of the tower",
      "count": 1,
      "reward": "boss-chest",
      "setting": "interior"
     },
     {
      "kind": "boss-chest",
-     "detail": "the elves' white chest behind the warden, with silver and a glass bow",
+     "detail": "the elves' white chest in the lowest room, with silver and a glass bow",
      "count": 1
     },
     {
      "kind": "trader-general",
-     "detail": "the diggers' stall on the top ledge, with picks, iron tools and clay potion jars, and with hides and feathers from Cypress Edge",
+     "detail": "the diggers' stall on the top ledge, with elven axe heads, buckles and blades out of the clay, picks, iron tools and clay potion jars, and with hides and feathers from Cypress Edge",
      "count": 1
     },
     {
@@ -3636,6 +3678,13 @@
      "detail": "a jar of old jade that a digger hid on the bank at the river mouth",
      "count": 1,
      "setting": "nearby"
+    },
+    {
+     "kind": "combat-foes",
+     "count": 3,
+     "detail": "robbers who store stolen grave-stakes in the round hall",
+     "reward": "boss-chest",
+     "setting": "interior"
     }
    ],
    "quest_needs": [
@@ -3650,7 +3699,7 @@
       "House Cardruhn 4, Pulling Up the Dead",
       "Sisei-Xul 5, Drag-Marks to Joxhi"
      ],
-     "needs": "The round hall inside the door as a store for grave-stakes, with a stair to watch and room for three men. Diggers who tell of strangers with bundles."
+     "needs": "The round hall inside the door as the robbers' store for grave-stakes, with a stair to watch and room for three men. Diggers who tell of strangers with bundles."
     }
    ],
    "made": {
@@ -3742,12 +3791,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Dried fish, eel-paste and rice go by boat to Alten Corimont and Aroxhu.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Giant centipedes have tunnelled into the old street from the lake side. Water is coming in along their holes toward this year's seed rice. A fisher here found the carved pole of Icalca's eldest scholar and wants payment for it.",
+     "text": "The cook's eel-paste restores stamina for hours, and rowers buy it by the jar. A healer mixes the clay of the village wall into a salve for burns.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3811,7 +3855,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the cook, who sells eel-paste, rice, dried fish and palm ale",
+     "detail": "the cook, who sells eel-paste that restores stamina for hours, rice, dried fish and palm ale",
      "count": 1
     },
     {
@@ -3844,6 +3888,11 @@
      "detail": "a netter's bronze-bound box, sunk beyond the landing",
      "count": 1,
      "setting": "nearby"
+    },
+    {
+     "count": 1,
+     "kind": "trader-apothecary",
+     "detail": "a healer by the village wall, who sells a clay salve for burns, healing potions and lake herbs"
     }
    ],
    "made": {
@@ -3925,12 +3974,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell fish, and beds to people on the Seafalls road. The Agaceph of Yina trade ash-glass here.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The dreugh stopped eating nine days ago, then tore open a net-boat. No carrier has gone in since. The elders want a basket taken into the cave. The water round the feeding stone is foul from a dead shark.",
+     "text": "Dreugh-hunters live here. They sell dreugh wax and hide, and spears with long heads for fighting in the surf.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3995,6 +4039,11 @@
      "kind": "harvest-common",
      "detail": "samphire and shellfish round the islets",
      "count": 4
+    },
+    {
+     "count": 1,
+     "kind": "trader-hunter",
+     "detail": "the dreugh-hunters sell dreugh wax, dreugh hide and spears with long heads for fighting in the surf"
     }
    ],
    "made": {
@@ -4079,12 +4128,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They trade salted fish for Seafalls pearls. The Redclay watch pays them in clay. Strangers have paid in old bronze.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A Dunmer wants a hull that cannot rot. The boat-wright has heard a flaw but cannot find it. The villagers believe that the dead of Maren Tomb have got up. A fisherman went there and is missing.",
+     "text": "The boat-wright's hammers and hooks are heavy enough to fight with. Old bronze that strangers have paid with is for sale by weight, and some of it is weapons.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4128,7 +4172,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the boat-wright's store, with fishing spears, hide armour, iron arrows, salted fish and pearls from Seafalls",
+     "detail": "the boat-wright's store, with hammers and hooks heavy enough to fight with, old bronze weapons sold by weight, fishing spears, hide armour, iron arrows and pearls from Seafalls",
      "count": 1
     },
     {
@@ -4168,7 +4212,7 @@
      "asked_by": [
       "Shadowscales 5, Fire on the Headland"
      ],
-     "needs": "The household of the captive fisherman and the family of the two children who were shot. People who speak of the light on the headland."
+     "needs": "The household of the captive fisherman and the family of the two children who were shot. People who speak of the lights in the cliff at night, which are smugglers' lamps."
     }
    ],
    "made": {
@@ -4255,7 +4299,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A square block of red earth with a flat jutting lip of hide. A tall scale-hide tent stands at the edge, inside a fence of stretched skins. A ramp goes up the back. The road runs under the mound, with a bar across it. The mouths look like doors with no steps below them.",
+     "text": "A round mound of red earth with a flat jutting lip of hide. A tall scale-hide tent stands at the edge, inside a fence of stretched skins. A ramp goes up the back. The road runs under the mound, with a bar across it. The mouths look like doors with no steps below them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4270,12 +4314,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The watch pays the elders of both villages in fish and clay for the spears that they send.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A raider from Skeith is tied to the tent post, with Archon coin in his pack. His crew is coming. The leader wants him taken to Aroxhu first. Alits, wide-mouthed beasts, have denned in the drum and deadened it.",
+     "text": "The watch teaches the spear to those who will stand a night with them. The elders pay them in shields.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4321,7 +4360,7 @@
    "gives": [
     {
      "kind": "trainer",
-     "detail": "the watch-leader, a Journeyman trainer in Block, who teaches on the drumhead",
+     "detail": "the watch-leader, a Journeyman trainer in Block, who teaches fighting with spear and shield on the drumhead",
      "count": 1,
      "sharp": true
     },
@@ -4397,7 +4436,7 @@
     ],
     "interiors": "The drum room and the bone pit in its floor",
     "pieces": [
-     "square drum mound with a ramp",
+     "round drum mound with a ramp",
      "hide drumhead",
      "sound-mouth tunnel",
      "drum room",
@@ -4439,42 +4478,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Vicrium is an old ochre and alum mine in the clay country behind Seafalls. The Imperial name has stayed in use. Its lower galleries run deeper than the miners work.",
+   "summary": "Vicrium is an old ochre and alum mine in the clay country behind Seafalls. The hill is cut open in four coloured terraces. Miners work the upper galleries. The lower ones are locked and run deeper than any of the miners has been.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Vicrium is a hill cut open in four broad terraces, rust, yellow, white and rust again, with a tall headframe on the highest of them. Each colour of ochre has its own bench with a two- or three-pace rise. The miners' cabins stand along the yellow one and ore carts run on the white. On the creek bank below, the Old Lower Adit's timber frame stands half in still water, its door long rotted away. In the upper galleries a locked timber door leads to the lower ones. Yellow-stained pools lie at the foot, with crocodiles in the drowned adit. The brightest hill on the east coast.",
+     "text": "Vicrium is a hill cut open in four broad terraces, rust, yellow, white and rust again, with a tall headframe on the highest of them. The miners' cabins stand along the yellow terrace. Ore carts run on the white one. On the creek bank below, the timber frame of the Old Lower Adit stands half in still water. Its door rotted away long ago. Yellow-stained pools lie at the foot of the hill.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The upper galleries end at a locked timber door that leads to the lower ones. The Old Lower Adit goes in from the creek, and its first passage is flooded. Crocodiles swim in it. The two ways meet in the lower galleries, where smugglers store their goods.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "About six miners, Oxhu clay-diggers and Seafalls families. A gallery-boss leads them and has the key. The miners leave a pot of ochre at the mouth. Their dead are carried to Aroxhu and staked there.",
+     "text": "About six miners, Oxhu clay-diggers and families from Seafalls. A gallery-boss, Ah-Zish, leads them and has the key to the lower galleries. The miners leave a pot of ochre at the mouth for luck. Their dead are carried to Aroxhu and staked there.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Ochre for dye and alum for fixing it. Both go to Aroxhu's dyers, and any surplus is sold to Archon.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A mine on the road between Renhu and Seafalls whose Imperial-sounding name marks an old East Empire Company working. The upper galleries are worked. The lower ones are plugged with clay behind a locked timber door after a roof fall killed two men. An old strongbox of the Kothringi knights of Gideon lies in the sealed lower galleries. The gallery-boss has the key to the timber door. There is also a way round the door through the flooded drift, past the crocodiles. A main-quest mine with two ways in, a locked door or a drowned one.",
+     "text": "Earths that heal and burn. Alum stops a wound from bleeding, so the miners sell it in salves and healing powders. Alchemists buy the ochre. A player who digs here gets both, and iron.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Company worked this ochre and alum mine in the last years of the Third Era and left at the secession. Aroxhu's clay-diggers and Seafalls families reopened the upper galleries in the generations after. Each colour is a different dye or fixing salt, so each band was cut separately; Aroxhu's dyers take them and Archon the surplus.",
+     "text": "The Company worked this mine in the last years of the Third Era and left at the secession. Clay-diggers from Aroxhu and families from Seafalls reopened the upper galleries in the generations after. Each colour of earth has its own use, so each was cut separately.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Rock-fall traps in the old galleries, a crocodile nest in the flooded drift and smugglers who use the sealed lower galleries as a store.",
+     "text": "Falling rock in the old galleries. Crocodiles in the flooded adit. Smugglers in the lower galleries.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "argonia-4e201-state.md has the East Empire Company's works lost at the secession and re-held by locals; lost-peoples.md has \"Kothringi knights made up a large part of Gideon's Imperial garrison\", which the strongbox rests on."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/extrapolation/argonia-4e201-state.md",
+      "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+     },
+     "rests": "The East Empire Company worked mines in Black Marsh and left at the secession."
+    },
+    {
+     "rests": "At Vicrium it cut a hill open in steps and dug each colour of earth from a step of its own."
     },
     {
      "source": {
@@ -4513,7 +4560,7 @@
     },
     {
      "kind": "ore-vein",
-     "detail": "ochre (clay-type) seams in the adit",
+     "detail": "ochre and alum seams in the galleries and the adit",
      "count": 3
     },
     {
@@ -4548,6 +4595,11 @@
      "kind": "treasure",
      "detail": "the knights' old strongbox in the lower galleries and an ore-cart cache",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-apothecary",
+     "detail": "a miner's wife at the cabins: healing salves and powders made from the alum, ochre for alchemists, picks"
     }
    ],
    "made": {
@@ -4566,7 +4618,10 @@
      }
     ],
     "interiors": "About three interiors. They are two miners' cabins, and the galleries from the upper workings to the flooded adit. The mine changes colour at every level.",
-    "brief": "Stance: Striped hillside. Tradition: The Company's old ochre mine, which stands over a Kothringi working."
+    "brief": "Ground: No change to the land. Tradition: The East Empire Company's miners, and the Seafalls and Aroxhu families who came after them.",
+    "pieces": [
+     "headframe"
+    ]
    },
    "terrain_needs": [
     {
@@ -4588,7 +4643,8 @@
      ],
      "needs": "A locked timber door, with no plug behind it, from the upper galleries to the lower, its key on the gallery-boss; the old lower adit on the creek bank with water in its first passage; the knights' strongbox past the smugglers."
     }
-   ]
+   ],
+   "what": "mine cut in four coloured terraces"
   },
   {
    "id": "seafalls",
@@ -4626,12 +4682,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Pilots run boats to Archon and Thorn. Divers sell pearls and salvage. Salt, nets and hides come from farms nearby.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A pupil must read the shoals in the chart cave to become a pilot, but slaughterfish have got in. The burnt barge-store on the shore has not been rebuilt. One ship's cargo does not match her master's story.",
+     "text": "Divers sell pearls, waterbreathing potions and scrolls for swimming fast. The pilots take passengers to Archon and Thorn.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4842,12 +4893,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The pilots give the tender a share of each wreck's salvage. An Archon merchant's lamp oil lights the stair.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The lamp grows weaker every month. A fresh organ would mend it. The tender has heard that two wamasu are lying by the Renhu road, below Redclay Watch.",
+     "text": "The tender has written down every wreck seen from the light. For a fee he marks one on a traveller's map.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4915,6 +4961,11 @@
      "kind": "harvest-common",
      "detail": "mussels and sea-pink on the rocks",
      "count": 4
+    },
+    {
+     "count": 1,
+     "kind": "trader-bookseller",
+     "detail": "the tender, who sells marked charts: each puts one wreck seen from the light on the buyer's map"
     }
    ],
    "made": {
@@ -5016,12 +5067,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell salt and sedge at Seafalls. People on the Vicrium road buy goods from the mother's shelf.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The dead man robbed travellers on the Vicrium road and hid in the cellar from a storm. The family wants him brought up before rain brings down the rest of the wall.",
+     "text": "The mother packs meat in salt and herbs so that it heals as it feeds. Hunters on the Vicrium road stock up here.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5065,7 +5111,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the mother's shelf in the salt house, with iron knives, arrows, lockpicks, lamp oil, sedge rope and salt",
+     "detail": "the mother's shelf in the salt house, with herbed salt meat that heals as it feeds, iron knives, arrows, lockpicks, lamp oil, sedge rope and salt",
      "count": 1
     },
     {
@@ -5202,12 +5248,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell hide, milk and rice at Seafalls. A few guar go to Archon on the pilots' boats.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Rats have nested in the flue and blocked it. Half the barn has no smoke, so three guar there have bald sores. A fourth guar is gone from the meadow. Its tracks lead toward the Vicrium mine.",
+     "text": "The family cures guar hide over the smoke. It makes light, tough jerkins and boots, which they sell from the longhouse.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5263,7 +5304,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the family's shelf in the longhouse, with hide armour, iron tools, arrows, milk and rice",
+     "detail": "the family's shelf in the longhouse, with jerkins and boots of smoked guar hide, iron tools, arrows, milk and rice",
      "count": 1
     },
     {
@@ -5384,12 +5425,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell nets and rope to Seafalls and to boats that put in.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Mudcrabs have got at the winter nets, wanted at Seafalls before the fish come in. The net-maker's brother, a pilot there, wants her to give up the beach. Her niece wants what was left in the old house.",
+     "text": "The net-maker's gloves have fine leather fingertips that make a lock easier to work. She says that they are for knots, and sells picks to go with them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5433,7 +5469,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the niece's stall by the capstan, with fishing spears, hide boots, iron tools, arrows, nets and rope",
+     "detail": "the niece's stall by the capstan, with fine-fingered leather gloves, lockpicks, fishing spears, hide boots, iron tools, arrows and rope",
      "count": 1
     },
     {
@@ -5533,7 +5569,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The towers are of reed, narrow as quills and no two of one height. Planks join each raft to the next and run in to the shore. The lake lies still, so every tower is seen twice. Pale round shapes lie between them, down in the water. Oil lamps burn in the windows after dark.",
+     "text": "The towers are of reed, narrow as quills, painted in bright planes of red, blue and yellow. Planks join each raft to the next and stop short of the shore. The lake lies still, so every tower is seen twice. Pale round shapes lie between them, down in the water. Oil lamps burn in the windows after dark.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5548,12 +5584,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell spells, and trade the books that they have finished to Hirecan's raft crews for others.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The scholars want the crocodile killed and the books unharmed. The eldest also wants a carved pole that he lost in a flood. A fisher at Gaweja has it.",
+     "text": "The scholars sell books that they have finished with, among them some that teach a skill. They'll also write out a scroll while the buyer waits.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5605,12 +5636,12 @@
     },
     {
      "kind": "trader-bookseller",
-     "detail": "mission books and tracts that the scholars have finished with",
+     "detail": "mission books and tracts that the scholars have finished with, some of which teach a skill",
      "count": 1
     },
     {
      "kind": "trader-spells",
-     "detail": "Illusion tomes to Apprentice, with scrolls of calm and of fear",
+     "detail": "Illusion tomes to Apprentice, with scrolls of calm and of fear that the scholars write out while the buyer waits",
      "count": 1
     },
     {
@@ -5637,7 +5668,7 @@
     "shape": "ring",
     "crown": "the tallest of the seven quill towers",
     "outline": "b0,62,1.4;q-28,5,12,1.4,1.5;q-19,5,18,1.4,2;q-10,5.6,14,1.4,-1.5;q0,6,23,1.4,2;q10,5,16,1.4,-2;q19,5.6,20,1.4,-1.5;q28,5,10,1.4,-1.5",
-    "materials": "Reed on bent poles, fired clay, sap rubber",
+    "materials": "Painted reed on bent poles, fired clay, sap rubber",
     "kits": [
      {
       "kit": "floating",
@@ -5650,7 +5681,7 @@
     ],
     "interiors": "Seven small tower rooms above and seven bells below, joined by sleeves",
     "pieces": [
-     "quill tower in four heights",
+     "painted quill tower in four heights",
      "round raft base",
      "hung bell, outside and inside, and one with an open foot",
      "woven sleeve stair, whole and torn"
@@ -5713,12 +5744,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They fish and sell Illusion tomes and scrolls to the few travellers who come.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The third rider was killed in the silted channel. The eldest wants his raft found for the cone. She will also pay in scrolls for a painted prow of her mother's, which was sold to a trader at Seafalls.",
+     "text": "Carvers paint wooden masks for riders and dancers. Some carry a small enchantment against fear or poison.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5795,6 +5821,11 @@
      "detail": "the dead rider's raft and its load, sunk in the silted channel",
      "count": 1,
      "setting": "nearby"
+    },
+    {
+     "count": 1,
+     "kind": "trader-clothier",
+     "detail": "the carvers, who sell painted wooden masks and hoods, some with a small enchantment against fear or poison"
     }
    ],
    "made": {
@@ -5860,12 +5891,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A crowd of thin black chimneys stands out of the water at all heights. Six low rafts with painted screens are moored among them. A slate ridge stands clear of the surface, with the eaves showing below it. A skylight in the ridge opens on the attic, where hammocks hang.",
+     "text": "A crowd of thin black chimneys stands out of the water at all heights. Six low rafts with painted screens are moored among them. A ridge of black stone stands clear of the surface, with the eaves showing below it. A skylight in the ridge opens on the attic, where hammocks hang.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The stair goes down from the attic by half-storeys. Drying racks and tool benches stand on the waist-deep floor. The lowest has eel pens between marble chimney-pieces, lit by jars of glowing fungus. An open garden doorway leads out to a walled bed of weed.",
+     "text": "The stair goes down from the attic by half-storeys. Drying racks and tool benches stand on the waist-deep floor. The lowest has eel pens between chimney-pieces of black stone, lit by jars of glowing fungus. An open garden doorway leads out to a walled bed of weed.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5875,12 +5906,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell eels, ash-glass and Illusion tomes on the rafts, and trade a little with Renhu.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Ripper eels broke the rotten garden door and ate a third of the penned eels. The eldest wants the rippers killed. At night she hears the humming door under Ald Sethan and will pay to have it opened quietly.",
+     "text": "Ash-glass from the drowned gallery is worked here into short blades and arrowheads. Eelskin armour is sold on the first raft.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5941,7 +5967,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the trader on the first raft, with potions, eelskin armour, arrows, lamp oil and ash-glass",
+     "detail": "the trader on the first raft, with potions, eelskin armour, lamp oil, short blades and arrows of ash-glass",
      "count": 1
     },
     {
@@ -5969,7 +5995,7 @@
     "shape": "mast-group",
     "crown": "the tallest of the black chimneys",
     "outline": "b0,56,1.4;b-23,9,4.6;b-8,8,4;b7,9,5;b21,8,4;b-27,2,10;b-16,2.4,17;b-13,2,12;b-2,2.2,8;b1.6,2,14;b13,2.6,20;b16,2,11;b27,2,8",
-    "materials": "Black slate and brick, painted screens, weed",
+    "materials": "Black Velothi stone, painted screens, weed",
     "kits": [
      {
       "kit": "floating",
@@ -5983,7 +6009,7 @@
     "interiors": "Six raft rooms and the house's four floors, from dry to drowned",
     "pieces": [
      "chimney in six heights",
-     "slate roof with a skylight",
+     "black stone roof with a skylight",
      "house floor: dry, ankle, waist and full",
      "open garden doorway and walled garden",
      "screened raft-house",
@@ -6060,11 +6086,6 @@
     {
      "aspect": "economy",
      "text": "Salvage, sap, contraband for the coast and anything else that floats is landed, sold on or hidden here. The captain of the port takes a mooring fee from every hull without questions. Clay-mound villagers sell fish, clay and rice.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "No tribe, council or Archwarden owns this free port of smugglers. Each wet season the wintering ship-masters choose a captain of the port, who enforces its one peace. A ship-master wants a crewman back from the camp of the crew whom the captain turned out. A Dunmer chandler is selling a sea-chart that he swears was drawn aboard the Golden Era. An old crewman will pay to learn whether that is true.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6308,12 +6329,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The hunters sell hides and skins to Aroxhu.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Two eggs of the clutch have gone dull. The egg-minder believes that the place is cursed and asks a stranger to find out why. Giant snakes have come into the gallery to eat the rest.",
+     "text": "The hunters buy rare pelts and pay above the market for a clean one. They sell bone arrows.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6385,7 +6401,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "a hunter in the first lodge, who sells hides, meat, bone arrows and a hunting bow",
+     "detail": "a hunter in the first lodge, who buys pelts above the market price and sells hides, meat, bone arrows and a hunting bow",
      "count": 1
     },
     {
@@ -6527,17 +6543,12 @@
     },
     {
      "aspect": "economy",
-     "text": "Traders in Alten Corimont buy hackwing hides for armour.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Naga have robbed the nest of its eggs. The birds have killed two of the eight Naga, but the other six will not go without a full load of hides. Dead travellers' packs lie on the road, still tied.",
+     "text": "The nest's shed hide and feathers make light armour. A climber who gets past the birds can fill a sack.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The creek shifted and the trees died standing. No others that tall are left on this bank. The oldest boat timber in the nest is Kothringi.",
+     "text": "The creek shifted and the trees died standing. No others that tall are left on this bank.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6612,7 +6623,7 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "hackwing feathers in the nest",
+     "detail": "hackwing feathers and shed hide in the nest",
      "count": 6
     }
    ],
@@ -6664,7 +6675,7 @@
    "what": "great house tipped into a marsh",
    "place_kind_id": "velothi-ruin",
    "status": "ruined",
-   "held_by": "its dead family",
+   "held_by": "a lamia and her brood",
    "population": 0,
    "footprint_radius_m": 70,
    "siting": "inland",
@@ -6673,7 +6684,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "One corner of the house went down into the marsh in a night, but the rest did not break. It leans there still, black and enormous, with its high corner over the trees. Everything loose inside has slid to the bottom. The family's dead walk among it.",
+   "summary": "One corner of the house went down into the marsh in a night, but the rest did not break. It leans there still, black and enormous, with its high corner over the trees. Everything loose inside has slid to the bottom, where a lamia has made her nest.",
    "name_from": {
     "from": "built",
     "by": "Dunmer traders of Thorn, from the name over the front door",
@@ -6709,17 +6720,12 @@
     },
     {
      "aspect": "people",
-     "text": "None living. The Clay-Mound people leave offerings on the rise beside the ruin, so that the dead stay inside. A traveller should leave the offerings where they lie.",
+     "text": "None live here. The Clay-Mound people leave offerings on the rise beside the ruin for the family who built it. A traveller should leave the offerings where they lie.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "A hedge-mage at Alten Corimont pays for carved Velothi tablets. Some of the best are set into these walls.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The house slipped again last wet season and cracked open. The dead stand in the gap after dark. The family's own tablet opens the vault, but it slid away and lies somewhere in the heap.",
+     "text": "A hedge-mage at Alten Corimont pays for carved Velothi tablets. A few of them teach a spell.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6729,7 +6735,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The dead of the household. Crocodiles have come in at the low corner.",
+     "text": "A lamia and her brood in the low rooms. Crocodiles in the drowned court.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -6763,7 +6769,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the steward of the house, dead, in chitin mail, at the vault",
+     "detail": "the lamia, at the door of the vault",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -6773,9 +6779,9 @@
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "dead of the household in the sloping rooms",
-     "count": 6,
+     "kind": "combat-creature",
+     "detail": "her brood in the low end of the sloping rooms",
+     "count": 5,
      "reward": "treasure"
     },
     {
@@ -6791,7 +6797,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "carved Velothi tablets in the walls of the high rooms",
+     "detail": "carved Velothi tablets in the walls of the high rooms, a few of which teach a spell",
      "count": 4
     }
    ],
@@ -6837,7 +6843,7 @@
    "what": "two towers joined under a river",
    "place_kind_id": "velothi-ruin",
    "status": "ruined",
-   "held_by": "its dead household",
+   "held_by": "House Cardruhn, behind the humming door; crocodiles in the flooded hall",
    "population": 0,
    "footprint_radius_m": 70,
    "siting": "inland",
@@ -6876,22 +6882,17 @@
     },
     {
      "aspect": "under",
-     "text": "Halls go down below the bank tower to a broad low vault, with ribs as thick as a man is tall. Tomb niches line its sides. Water shines on the stone, but none drips through. The door is locked, but the river tower's stair reaches its far side.",
+     "text": "Halls go down below the bank tower. River water fills the middle one, and crocodiles swim in it. Beyond is a broad low vault with huge ribs and tomb niches down its sides. The door is locked, but the river tower's stair reaches its far side.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The dead of the Sethan household walk the halls. A Dunmer hireling of House Cardruhn comes by boat through the river tower. Agaceph from Yina read by day on the gallery, where the family's tablets are left in their places.",
+     "text": "None live here. The Sethan household lies in the niches. A Dunmer hireling of House Cardruhn comes by boat through the river tower. Agaceph from Yina read by day on the gallery, where the family's tablets are left in place.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The Agaceph take shards of ash-glass from the gallery and trade them.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "House Cardruhn's necromancers store stolen grave-stakes behind the door, with the household's dead lord bound there as a guard. The eldest of Yina will pay to have the door opened quietly.",
+     "text": "The Agaceph pick ash-glass from the gallery for blades. Better pieces lie beyond the humming door.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6901,7 +6902,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Velothi dead in the halls, a stronger one behind the door and crocodiles at the landing.",
+     "text": "Crocodiles in the flooded hall and at the landing. The household's dead lord, bound behind the door.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -6935,19 +6936,19 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the lord of the household, dead and bound behind the humming door",
+     "detail": "the lord of the household, a bound wraith behind the humming door",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the household's strongbox behind the humming door, with elven arms and river pearls",
+     "detail": "the household's strongbox behind the humming door, with elven arms, ash-glass blades and river pearls",
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "dead of the household in the halls of the bank tower",
-     "count": 6,
+     "kind": "combat-creature",
+     "detail": "crocodiles in the flooded hall of the bank tower",
+     "count": 3,
      "reward": "treasure"
     },
     {
@@ -6965,6 +6966,11 @@
      "kind": "spell-tome",
      "detail": "an Adept tome of Illusion, Frenzy, on the reading stand of the roof gallery",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "harvest-rare",
+     "detail": "ash-glass in the gallery"
     }
    ],
    "quest_needs": [
@@ -6972,7 +6978,7 @@
      "asked_by": [
       "Sisei-Xul 9, Ald Sethan by Night"
      ],
-     "needs": "An outer door on the landward side. Ghosts in the halls of the bank tower. The sealed door, which hums at night. Behind it the bound ghost, the stakes and the store's hireling, whose key has a spider on its bow. A landing with crocodiles."
+     "needs": "An outer door on the landward side. Crocodiles in the flooded hall of the bank tower. The sealed door, which hums at night. Behind it the bound ghost of the lord, the stakes and the store's hireling, whose key has a spider on its bow. A landing with crocodiles in the water."
     }
    ],
    "made": {
@@ -6988,7 +6994,7 @@
       "part": "both towers, the halls and the vault"
      }
     ],
-    "interiors": "The bank tower's halls, the long vault and the river tower's stair and top room",
+    "interiors": "The bank tower's halls, one of them flooded, the long vault and the river tower's stair and top room",
     "pieces": [
      "black tower on a bank",
      "black tower with its foot in water",
@@ -7017,7 +7023,7 @@
    "what": "cliff of tombs above the sea",
    "place_kind_id": "velothi-ruin",
    "status": "occupied",
-   "held_by": "a smuggling crew, above and below the dead",
+   "held_by": "two gangs of smugglers, one above and one below",
    "population": 0,
    "footprint_radius_m": 70,
    "siting": "inland",
@@ -7026,7 +7032,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Four rows of doors are cut one above another in the sea cliff south of Khiar. A Velothi family, old Dunmer settlers, lies behind them. A stone bowl on the brow has been cold since 2E 560. Smugglers have moved in above and below the dead.",
+   "summary": "Four rows of doors are cut one above another in the sea cliff south of Khiar. A Velothi family, old Dunmer settlers, lies behind them. A stone bowl on the brow has been cold since 2E 560. Hackwings nest in the open doors now, with smugglers above and below them.",
    "name_from": {
     "from": "built",
     "by": "the family that cut it, before 2E 560; the name is over the top row",
@@ -7062,17 +7068,12 @@
     },
     {
      "aspect": "people",
-     "text": "Smugglers and their boss sleep in the cave and the top row. The dead of the Maren family walk the three rows below. The people of Khiar will not go up the headland after dark.",
+     "text": "Two gangs of smugglers sleep here, one in the top row with its boss and one in the sea cave. They share the takings and distrust each other. The people of Khiar will not go up the headland after dark.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Swimmers bring sealed moon sugar in from boats off the arch. The crew spend grave bronze at Khiar as strangers.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The smugglers store bog willow oil in the emptied graves of the top row. Two children of Khiar have died of the moon sugar that they bring in. A fisherman who came to look is locked in a cell.",
+     "text": "Sealed moon sugar comes in from boats at night. The smugglers sell it to those who know their sign, and grave bronze too.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7082,7 +7083,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Armed smugglers above and below, the family's dead between them and a long drop from the ledges.",
+     "text": "Armed smugglers above and below, with hackwings nesting between them. A long drop from the ledges.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -7135,20 +7136,26 @@
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "Velothi dead in the three lower rows, and smugglers in the sea cave",
-     "count": 7,
+     "kind": "combat-creature",
+     "detail": "hackwings nesting in the open tomb doors of the three lower rows",
+     "count": 5,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "the smugglers' strongbox and sealed bales in the sea cave",
+     "detail": "the smugglers' strongbox and sealed bales of moon sugar in the sea cave, with grave bronze",
      "count": 1
     },
     {
      "kind": "harvest-common",
      "detail": "sea-fennel on the ledges",
      "count": 5
+    },
+    {
+     "kind": "combat-foes",
+     "count": 4,
+     "detail": "the second gang of smugglers, in the sea cave",
+     "reward": "treasure"
     }
    ],
    "quest_needs": [
@@ -7156,7 +7163,7 @@
      "asked_by": [
       "Shadowscales 5, Fire on the Headland"
      ],
-     "needs": "The smugglers' boss on the top row. The Khiar fisherman in a cell there with an Adept lock. The dead in the halls between. The smugglers' cache in the sea cave, reached by swimming. A stair shaft with a clear shot up to the top row."
+     "needs": "The smugglers' boss on the top row. The Khiar fisherman in a cell there with an Adept lock. Hackwings in the halls between. The smugglers' cache in the sea cave, reached by swimming. A stair shaft with a clear shot up to the top row."
     }
    ],
    "made": {

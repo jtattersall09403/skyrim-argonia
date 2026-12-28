@@ -42,7 +42,15 @@ def test_a_sentence_said_twice_and_a_key_that_points_at_nothing_are_told():
 
 def test_a_place_the_owner_signed_off_stays_as_it_is():
     assert R.signed(REC, REC | {"population": 3, "made": {}}) == []
-    assert R.signed(REC, REC | {"summary": "New."})
+    assert R.signed(REC, REC | {"summary": "New."}, {})
+    new = REC | {"summary": "New."}
+    seals = {REC["id"]: R.seal(new)}                              # he approved this change, and no other
+    assert R.signed(REC, new, seals) == [] and R.signed(REC, new | {"summary": "Newer."}, seals)
+
+
+def test_what_is_happening_is_told_of_no_place_that_is_not_built():
+    now = REC["notes"] + [{"aspect": "present", "text": "A boat is late.", "tier": "EXTRAPOLATED"}]
+    assert any("note present" in f for f in faults(notes=now))
     assert {"bell-station", "orestheia", "aphon-belvedere"} <= R.kept()
     bare = {k: v for k, v in REC.items() if k != "what"}         # and nothing is asked of it that it did not have
     assert any("no what" in f for f in R.faults(bare, "ayleid-ruin", {"stone"}, set()))

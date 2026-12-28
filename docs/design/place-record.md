@@ -17,12 +17,11 @@ A minor place is read in about a minute. The limits are in words for a minor pla
 | under the name | `what` | 2 to 7 | what it is, unlike any other place (a minor place; a city or a town shows its kind) |
 | the drawing | `made.outline` | | its outline against the sky, drawn to scale |
 | the lead | `summary` | 50 | the one thing found only here, opened on straight away, and one plain fact left open |
-| What you see | note `look` | 60 | its outline from afar, how it is built, what grows and stands round it, its sound, light or smell |
+| What you see | note `look` | 65 | its outline from afar, how it is built, what grows and stands round it, its sound, light or smell |
 | Under it and inside | `under`, note `under` | 50 | how large it is below and within, what is there, and what the outside does not tell |
 | Who lives here | note `people` | 40 | who they are, what they believe, and the custom a stranger gets wrong |
-| What they live by | note `economy` | 20 | what they make, catch, trade and need; for a ruin, what draws people now |
-| What is going on now | note `present` | 40 | what has happened and what is about to, with the story that a player can walk into |
-| Its past | note `history` | 30 | who built it and why it stands here in this form |
+| What they live by | note `economy` | 45 | what a traveller comes here to buy or do, and what they make it from; for a ruin, what draws people now |
+| Its past | note `history` | 40 | who built it and why it stands here in this form |
 | Dangers | note `dangers`, the computed bands | 20 | what can hurt a visitor, then how hard it is and why |
 | What you find and do | `gives` | | the reason to go first, then the rest |
 | What the quests need of it | `quest_needs` | | the people, rooms, things and ways that a quest uses here |
@@ -31,7 +30,7 @@ A minor place is read in about a minute. The limits are in words for a minor pla
 | Where it stands (folded) | the facts of the map and the network | | region, people, siting, cells, travel, law, ground |
 
 A drafted place also has the three notes of its character ([town-character](town-character.md)): `idea` is shown under the
-lead, `conflict` and `arrival` under What is going on now. Its finished design (`design.md`) opens from How it is made.
+lead, `conflict` and `arrival` after Who lives here. Its finished design (`design.md`) opens from How it is made.
 
 Nothing is said twice on the page. The lead says the one thing; What you see does not repeat it. The reason to go is
 one of the gives, marked, never a second sentence about it.

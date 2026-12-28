@@ -31,18 +31,18 @@
      "tier": "CANON_EXPLICIT"
     },
     {
+     "aspect": "under",
+     "text": "The halls of Silyanorn are behind the fall and under its upper compound. The upper ones are the trading halls and the city's mortuary. The lower ones lead to tunnels where Stormhold Crystals grow, and to a drowned Ayleid well-room that outlaws use. A very old book about the crystals is somewhere in the tunnels.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
      "aspect": "people",
      "text": "Argonians beside the largest and oldest Dunmer minority in Argonia, descended from a colonial population, about a fifth of the city. The western quarter was where the Argonians who worked for the Dunmer lived, and the memory is still live. Townsfolk meet outsiders with pragmatism; they have always had to live with them. Several Vicecanons sit at once, one for each people. The Hist tree stands in the town square in the middle of a pool of its sap, ringed by ancient pillars and a low stone wall. It is open to the public and guarded. Dunmer households honour their ancestors and follow a discreet habit of worship shaped by the Tribunal. The Argonian custom of grave-stakes and the Ayleid-compound mortuary are found side by side.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "River traffic to Morrowind and to Alten Corimont down the northern trunk road, the customs on that traffic and the Stormhold Crystals dug in the tunnels below. Sedge mats, dried fish and reed goods come from Jal-Veesa and the weirs; the trading halls sit in the repurposed Ayleid compound.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Stormhold is the largest settlement of Shadowfen and a major city of Black Marsh, near the banks of the river that forms the border with Morrowind. It is the city of the Valley of Storms and the likeliest first sight of the province for a newcomer. The waterfall, the mounds cut apart by ravines, the Hist in its sap pool and the Silyanorn substructure all survived 4E 48. The rest has been rebuilt in the 153 years since. The population, though, has not recovered. The Vicecanons run the river customs and the frontier screen's offices from here. Crystal galleries lie in the Silyanorn tunnels below the city, with an Ayleid well-room that outlaws use as a hideout. A thief has stolen a clutch of eggs from the Hist's sap pool in the square. Over it, the Argonians of the west quarter and the Dunmer families have taken up their old quarrel again. The Vicecanons want the thief found before the two sides settle it themselves.",
+     "text": "Soul gems. Stormhold Crystals can hold a soul, and the cutters in the tunnels sell them in every size, empty or filled. Enchanters come here from all over the province for them. The Dunmer merchants sell armour of netch leather and chitin from Morrowind.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -128,7 +128,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a Dunmer merchant in the old Ayleid compound: Morrowind's chitin and netch leather, iron tools, lockpicks, torches and Ayleid salvage",
+     "detail": "a Dunmer merchant in the old Ayleid compound: netch leather and chitin armour from Morrowind, lockpicks, torches and Ayleid salvage",
      "count": 1
     },
     {
@@ -148,7 +148,7 @@
     },
     {
      "kind": "trader-jeweller",
-     "detail": "a crystal-cutter selling cut Stormhold Crystals (amethyst and garnet) and silver rings",
+     "detail": "the crystal-cutters: soul gems cut from Stormhold Crystal in every size, empty and filled, with amethysts and garnets",
      "count": 1
     },
     {
@@ -286,7 +286,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The townsfolk sell reed mats, rope, boats and dried fish to Stormhold. Weir fees come from the fish traps on the creeks. Jal-Veesa's warriors also guard the ruins of Gemin, Nenria and Loriasel against looters, and the buyers at Stormhold's trading halls pay them in kind.",
+     "text": "The jetty market has bone fish-spears, Saxhleel bows, healing potions and soul gems. The weir-warden sells healing spells. The town's warriors guard the ruins of Gemin, Nenria and Loriasel against looters.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -546,12 +546,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Stormhold's traders send steel, flour and lamp oil. The wardens send back willow oil, pressed from the prunings.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "At night the wardens hear footsteps behind the gap. They cannot cut the root, which bears the cellar roof. A magistrate of Stormhold has had a Dunmer trader's barge stopped at the jetty, with a covered cage on deck.",
+     "text": "Green willow oil is rubbed into cuts to close them and into bowstaves to keep them supple. The smith sells steel beside it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -634,7 +629,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the smith sells steel arms, armour and arrows at the forge",
+     "detail": "the smith sells steel arms, armour, arrows and green willow oil that closes cuts at the forge",
      "count": 1
     },
     {
@@ -764,12 +759,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The farmers sell saltrice, eels and beer in Stormhold. The Vandrels give them netch hide for eels and beer.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Neetra is away under an Owing, a debt of labour that has grown from ninety days to two hundred and seventy. She sank a box in the rice first. Her mother set one stake out of its row above it.",
+     "text": "The farm wife's marsh beer makes the drinker strong and a little clumsy. Stormhold's porters swear by it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -848,7 +838,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the farm wife sells rice cakes, smoked eel and rice beer in the largest of the low houses",
+     "detail": "the farm wife sells marsh beer that makes the drinker strong and a little clumsy, rice cakes and smoked eel in the largest of the low houses",
      "count": 1
     },
     {
@@ -881,7 +871,7 @@
      },
      {
       "kit": "red-clay-mound",
-      "part": "the mounds and the clay floors"
+      "part": "the mounds and the clay floors, in grey river mud"
      },
      {
       "kit": "furniture",
@@ -956,12 +946,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Miners take beds at the wayhouse. Leaning Tree's hunters bring hides and reed and take iron and salt home.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Thieves are cutting faces out of the plaster to sell in Stormhold. The old painter paints them back from memory. He cannot remember the last one stolen, a woman with a lamp, well enough. He wants it found.",
+     "text": "The pit-boss's wife sets amethysts and garnets from the pits in silver. A few of the rings resist magic.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -971,7 +956,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The top of the wall is safe. Skeletons of slaves and their overseer attack whoever goes past the first hall.",
+     "text": "The wall is safe. Crystal thieves in the halls inside the hill attack whoever goes past the first.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1025,14 +1010,14 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the slaves who died in the halls inside the hill",
+     "detail": "crystal thieves who have tunnelled in from the pits, behind the painted crowd",
      "count": 6,
      "setting": "interior",
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the skeleton of their overseer, beside the well where the crowd arrives",
+     "detail": "the leader of the thieves, beside the well where the crowd arrives",
      "count": 1,
      "setting": "interior",
      "reward": "gold-hoard"
@@ -1054,7 +1039,7 @@
     },
     {
      "kind": "trader-jeweller",
-     "detail": "the pit-boss's wife, in the house by the ramp, sells rings and necklaces, raw amethyst and garnet",
+     "detail": "the pit-boss's wife, in the house by the ramp, sells silver rings and necklaces set with amethyst and garnet, a few of which resist magic, and raw stones",
      "count": 1
     },
     {
@@ -1085,7 +1070,7 @@
      },
      {
       "kit": "red-clay-mound",
-      "part": "the seven mud houses and the ramp"
+      "part": "the seven mud houses and the ramp, in brown mud"
      },
      {
       "kit": "wild-deep",
@@ -1181,12 +1166,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Vandrels sell hide and jelly in Stormhold. They give Surkina's farmers hide for eels and beer.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The oldest cow, heavy with calf, has left the herd. Crocodiles have gathered under her. The family is under an Owing, a debt of labour. Its overseer works Saveri in the fields and locks him in the barn at night.",
+     "text": "The Vandrels make netch leather armour and sell the jelly, which cures paralysis.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1235,7 +1215,7 @@
    "gives": [
     {
      "kind": "harvest-rare",
-     "detail": "netch jelly from the curing house, the main ingredient of a poison that paralyses",
+     "detail": "netch jelly from the curing house, the main ingredient of a poison that paralyses, and a cure for paralysis",
      "count": 3,
      "sharp": true
     },
@@ -1274,6 +1254,11 @@
      "kind": "free-bed",
      "detail": "a bed in the loft over the calf shed",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-general",
+     "detail": "the Vandrels sell netch leather armour, netch jelly, arrows and saltrice"
     }
    ],
    "quest_needs": [
@@ -1294,7 +1279,7 @@
     "kits": [
      {
       "kit": "red-clay-mound",
-      "part": "the bank and the floors of the domes"
+      "part": "the bank and the floors of the domes, in grey marsh mud"
      },
      {
       "kit": "imperial-roads",
@@ -1394,12 +1379,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The wardens trap gar, and eels, which gather in the dark. They smoke both for Stormhold and send spare sedge.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The last flood broke open the lowest barge. Slaughterfish have moved into it, among the slavers' bones. The young wardens will not dive to free the eel traps that are snagged on the hulls.",
+     "text": "The wardens fish at night with long gaffs and shuttered lamps. Both are useful underground, and they sell spares.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1502,6 +1482,11 @@
      "kind": "free-bed",
      "detail": "a hammock over the water at the near end",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-general",
+     "detail": "the wardens, who sell long gaffs, shuttered lamps, torches and rope"
     }
    ],
    "made": {
@@ -1610,12 +1595,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Gulu-Tasa sells beds and meals. Sunken Grove's people bring matting, rope, reed, feathers and hides for lamp oil and salt.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "One hind leg has split at the joint where the flood throws timber against it. Gulu-Tasa has lashed it with the barge's own chain. She wants strider shell for a splint. Two lodgers ask every traveller about runaways.",
+     "text": "Gulu-Tasa cooks ash-yam stew from Morrowind, which protects against fire. A bed in the strider comes with it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1679,7 +1659,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "Gulu-Tasa sells smoked meat, saltrice, ash-yam stew and drink from the driver's seat",
+     "detail": "Gulu-Tasa sells ash-yam stew that protects against fire, smoked meat, saltrice and drink from the driver's seat",
      "count": 1
     },
     {
@@ -1798,12 +1778,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The trader sells torches, rope and supper. Now and then the wardens sell a jade bead in Stormhold.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The wardens have cleared four terraces. The dead below the fourth cut their rope last week. They want the fifth made safe before the rains.",
+     "text": "Jade beads turn up in the cavern floor. The trader threads them into necklaces that ease the breath and sells torches for the stair.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1813,7 +1788,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The way is safe to the fourth terrace. Below it walk the skeletons of Argonians whom the silt shut in.",
+     "text": "The way is safe to the fourth terrace. Pale spiders hunt in the dark below it.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1866,15 +1841,15 @@
      "sharp": true
     },
     {
-     "kind": "combat-foes",
-     "detail": "skeletons of those who were shut in when the silt came, on the terraces below the fourth",
+     "kind": "combat-creature",
+     "detail": "pale spiders on the terraces below the fourth",
      "count": 8,
      "setting": "interior",
      "reward": "treasure"
     },
     {
      "kind": "trader-general",
-     "detail": "the trader under the striped awning sells torches, arrows, healing potions, lockpicks and food",
+     "detail": "the trader under the striped awning sells jade necklaces that ease the breath, torches, arrows, healing potions, lockpicks and food",
      "count": 1
     }
    ],
@@ -1896,7 +1871,7 @@
      },
      {
       "kit": "red-clay-mound",
-      "part": "the two huts"
+      "part": "the two huts, in brown mud"
      },
      {
       "kit": "outdoor-dressing",
@@ -1980,12 +1955,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The cutters sell dried sedge to the mat-makers of Jal-Veesa and Stormhold.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The cutters, who do not know of the drain, have searched the channels for a week. Smugglers stole the barge by night, poled it up the drain and left it there with their goods aboard.",
+     "text": "The cutters shoot marsh birds with sedge blow-tubes and sell the tubes and darts. The birds' feathers go to fletchers.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2054,6 +2024,11 @@
      "kind": "cooking-pot",
      "detail": "over the fire in the cooking room",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-hunter",
+     "detail": "the cutters sell sedge blow-tubes, darts and marsh birds' feathers"
     }
    ],
    "made": {
@@ -2158,12 +2133,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Stormhold's cutters buy clear crystal. Sunken Grove's people send sedge for baskets. The crew have promised Leaning Tree's hunters iron.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Hollow stones store corruption. Two crews once slept beside a heap of them and had killed one another by morning. Free miners will not work where the stones are buried. The pit-boss put the three delvers there.",
+     "text": "The crew dig blue crystal that can hold a small soul. Raw pieces are cheap here and dear in Stormhold.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2255,7 +2225,7 @@
     },
     {
      "kind": "ore-vein",
-     "detail": "amethyst and garnet in the first level",
+     "detail": "blue crystal that can hold a small soul, amethyst and garnet in the first level",
      "count": 2
     },
     {
@@ -2365,7 +2335,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Once an outlying hall of the Ayleid settlement; now a source of loot for scavengers.",
+     "text": "Scavengers come for Ayleid silver and welkynd stones. The easy ones have gone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2652,7 +2622,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Unbound pay the guards in coin; jars of Hist sap are stacked by the longhouse until the cult's crews carry them on.",
+     "text": "The Unbound store jars of stolen Hist sap by the longhouse until the cult's crews carry them on. They pay the guards in coin.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2815,12 +2785,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish, pots and reed come from Umpholo. Brandy and cloth from Cyrodiil go the other way.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Fishing lines let down over the road come up cut, because a dreugh has denned in the drowned gatehouse. The innkeeper has locked a Gideon trader, Titus Faenius's brother, in the third pier for fighting.",
+     "text": "Brandy, cloth and lanterns come over the bridge from Cyrodiil. The herb-woman's cures for swamp fever are the first thing that foreigners buy.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2900,7 +2865,7 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "the herb-woman, who sells herbs, cures, poisons and potions of waterbreathing",
+     "detail": "the herb-woman, who sells cures for swamp fever, herbs, poisons and potions of waterbreathing",
      "count": 1
     },
     {
@@ -3001,12 +2966,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Swords, nails and pots go to Gideon by cart. Flour, salt fish and pay come back.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Spears are crusting to the armoury wall, because the drain is blocked and the spring has come up under it. The soldier sent to clear the drain is missing. A sergeant asks who sets stakes on the mound at Aransel.",
+     "text": "The fort digs its own ore and forges heavy steel armour from it. The quartermaster also tempers customers' own armour.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3067,7 +3027,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the quartermaster, who sells steel arms and armour, arrows and iron ingots",
+     "detail": "the quartermaster, who sells heavy steel armour forged from the fort's own ore, steel arms, arrows and iron ingots, and tempers customers' armour",
      "count": 1
     },
     {
@@ -3146,7 +3106,7 @@
    "name": "Gemin",
    "what": "vaults cut by an eyeless people",
    "status": "ruined",
-   "held_by": "Wild; haunted",
+   "held_by": "Wild",
    "population": 0,
    "footprint_radius_m": 90,
    "siting": "swamp",
@@ -3165,7 +3125,7 @@
      }
     }
    ],
-   "summary": "There is no lamp bracket anywhere in the Vaults of Gemin, on any of five levels. The vaults were cut by the Orma, a people born without eyes. Scholars came later. The drowned ones still walk. A visitor finds the way by listening.",
+   "summary": "There is no lamp bracket anywhere in the Vaults of Gemin, on any of five levels. The vaults were cut by the Orma, a people born without eyes. Giant centipedes hunt there now, by sound. A visitor finds the way by listening.",
    "name_from": {
     "from": "map"
    },
@@ -3173,7 +3133,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Two tall white slabs lean together over a black slit in a wet hillside. A path of round stones goes up to them. The dark begins at the first step. Inside, the passages have rounded corners and a ridge along the wall at the height of a resting hand. A warning is carved deep at the head of each stair.",
+     "text": "Two tall dark slabs lean together over a black slit in a wet hillside. A path of round stones goes up to them. The dark begins at the first step. Inside, the passages have rounded corners and a ridge along the wall at the height of a resting hand. A warning is carved deep at the head of each stair.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3188,12 +3148,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Collectors in Stormhold buy fragments of old tablets.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A scholar of Stormhold went in last month for fragments and has not come back. Her lamp is lying on the second stair. A colleague at Stormhold is waiting for news of her.",
+     "text": "The old scholars' tablets are worth money in Stormhold. Some can still be read, and one teaches how to move in silence.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3203,7 +3158,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The drowned scholars walk the third and fifth levels. Slaughterfish swim the fourth. A wraith guards the vault.",
+     "text": "Giant centipedes on the third and fifth levels, which hunt by sound. Slaughterfish swim the fourth.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3238,8 +3193,8 @@
      "sharp": true
     },
     {
-     "kind": "combat-foes",
-     "detail": "skeletons of the drowned scholars, who attack on the third and fifth levels",
+     "kind": "combat-creature",
+     "detail": "giant centipedes on the third and fifth levels",
      "count": 6,
      "reward": "boss-chest"
     },
@@ -3251,12 +3206,12 @@
     },
     {
      "kind": "treasure",
-     "detail": "fragments of old tablets and the missing scholar's pack, on the floor of the lowest vault",
+     "detail": "old tablets, a few still legible and one that teaches how to move in silence, and the missing scholar's pack, on the floor of the lowest vault",
      "count": 1
     },
     {
      "kind": "combat-boss",
-     "detail": "the vault's guardian, a dread wraith, in the lowest vault",
+     "detail": "the largest centipede, coiled in the lowest vault",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -3272,18 +3227,15 @@
     "shape": "cleft",
     "crown": "the crossed tips of two slabs",
     "outline": "M0,60,8;L-10,5,24,2,8.5;L10,5,20,2,-7;-q0,4,9,0",
-    "materials": "White slabs above, dark carved limestone below.",
+    "materials": "Bare dark limestone, above and below.",
     "kits": [
      {
       "kit": "wild-deep"
-     },
-     {
-      "kit": "ayleid-white"
      }
     ],
     "interiors": "Five levels without a light, the fourth flooded, and a vault at the foot.",
     "pieces": [
-     "leaning slab pair",
+     "leaning pair of dark slabs",
      "round-cornered passage with a hand ridge",
      "carved warning stone",
      "flooded hall with dry landings"
@@ -3335,12 +3287,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Looters come for keystones. Stormhold's traders pay the wardens in goods to turn them away.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Looters broke the door. One was caught and taken to Jal-Veesa. The rest of the band went down and are still in the caverns. The lamias have begun to come up on to the stage.",
+     "text": "Keystones bring looters here. A mage can draw power from one before it cracks.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3350,7 +3297,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Lamias hunt on the stage and below. The bound knights' bones still fight. The Enchanter's wraith guards the keystones.",
+     "text": "Lamias hunt on the stage, in the caverns and in the knights' guard hall. The Enchanter's wraith guards the keystones.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3396,9 +3343,9 @@
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "skeletons of the lord's knights, in the citadel's guard hall",
-     "count": 5,
+     "kind": "combat-creature",
+     "detail": "lamias nesting in the citadel's guard hall, among the arms of the lord's knights",
+     "count": 4,
      "reward": "boss-chest"
     },
     {
@@ -3416,6 +3363,11 @@
      "kind": "arcane-enchanter",
      "detail": "the Enchanter's own table",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "altar-power",
+     "detail": "a keystone that gives a mage its power once and then cracks"
     }
    ],
    "quest_needs": [
@@ -3500,12 +3452,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Books from the slope are sold at Stormhold. Most are damp.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The slope slipped in the spring rain and opened a tunnel near the top. Three brothers who sell the books went in for dry ones. Their cart still stands loaded at the foot of the slope.",
+     "text": "Books slide out into the swamp every day. Most are ruined, but spell tomes seem to resist the damp.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3545,7 +3492,7 @@
    "gives": [
     {
      "kind": "skill-book",
-     "detail": "books that teach Alteration, Enchanting and Illusion, on the shelves under the dome",
+     "detail": "spell tomes and books that teach Alteration, Enchanting and Illusion, on the shelves under the dome",
      "count": 3,
      "sharp": true
     },
@@ -3592,10 +3539,8 @@
     "materials": "White stone, paper, vellum, leather, clay.",
     "kits": [
      {
-      "kit": "ayleid-white"
-     },
-     {
-      "kit": "kothringi-deep"
+      "kit": "ayleid-white",
+      "part": "the dome, the tunnels through the books and the tomb halls"
      }
     ],
     "interiors": "A sprawl of book tunnels in three layers, with bare white halls under them.",
@@ -3618,8 +3563,8 @@
    "id": "agia-nero",
    "name": "Agia Nero",
    "what": "sunken tower round one deep well",
-   "status": "ruined",
-   "held_by": "Wild; its drowned garrison below",
+   "status": "occupied",
+   "held_by": "outlaws",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "inland",
@@ -3646,17 +3591,12 @@
     },
     {
      "aspect": "people",
-     "text": "None live here. The Root-Folk of Tum-Deek came down the stair for water until last winter.",
+     "text": "Outlaws live on the dry landings of the stair and sleep in the barracks. Their leader has the lowest floor. The Root-Folk of Tum-Deek came down for water until the outlaws arrived.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Hunters carry off squared blocks from the yard for hearthstones.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Each floor was bricked off when it was given up. One wall gave way last winter. The drowned watch behind it are on the stair now. The Root-Folk of Tum-Deek would like their well back.",
+     "text": "Legion weapons hang on the walls of the flooded guardroom. The well water heals the first time that it is drunk.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3666,7 +3606,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Skeletons of the watch are on the stair. Their captain is below. Slaughterfish swim in the flooded guardroom.",
+     "text": "Outlaws on the stair and their leader at the bottom. Slaughterfish swim in the flooded guardroom.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3693,7 +3633,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the drowned watch, in Legion harness, on the stair of the well",
+     "detail": "outlaws on the dry landings of the well stair",
      "count": 5,
      "reward": "treasure"
     },
@@ -3705,7 +3645,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the skeleton of the captain who drowned with the watch, at the door of the lowest floor",
+     "detail": "the outlaws' leader, on the lowest floor",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -3716,8 +3656,13 @@
     },
     {
      "kind": "treasure",
-     "detail": "officers' silver in the old kitchen, two floors down",
+     "detail": "Legion weapons on the walls of the flooded guardroom, and officers' silver in the old kitchen",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "shrine-blessing",
+     "detail": "the well water, which heals the first time that it is drunk"
     }
    ],
    "made": {
@@ -3804,12 +3749,7 @@
     },
     {
      "aspect": "economy",
-     "text": "A relic-seller in Jal-Veesa will pay for the Welkynd stone on the altar.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Relic-diggers pulled up the ward-stake on the west side to clear a path for a sledge. One of them lies dead on the rim, bitten through. Hulzeeth, a warden at Hist-Deek Fen, wants the stake put back.",
+     "text": "A Welkynd stone still glows on the altar, and touching it restores magicka. A relic-seller in Jal-Veesa wants it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3863,7 +3803,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "a great Welkynd stone on the altar at the west end of the rim",
+     "detail": "a great Welkynd stone on the altar at the west end of the rim, which restores magicka at a touch",
      "count": 1
     },
     {
@@ -3904,8 +3844,8 @@
    "id": "ayleid-ruin-m15-m69",
    "name": "Aransel",
    "what": "gallery of slaves made into statues",
-   "status": "ruined",
-   "held_by": "Wild; the dead servants of a Barsaebic lord below",
+   "status": "occupied",
+   "held_by": "relic-hunters",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
@@ -3948,17 +3888,12 @@
     },
     {
      "aspect": "people",
-     "text": "No living people stay here. A ruin-warden of the Veesa-Teeleel, the reed-cutters of Jal-Veesa, comes after dark. Her people believe that the mound is sick ground and that the bones have to be brought to the dirt.",
+     "text": "None live here. Relic-hunters sleep in the lord's workroom. A ruin-warden of the Veesa-Teeleel, the reed-cutters of Jal-Veesa, comes after dark. Her people believe the mound is sick ground and that the bones have to be brought to the dirt.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Relic-hunters from Slough Point and soldiers from Fort Rustmoth dig for white stone and pull up the stakes.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The warden carves a stake for each of the dead and resets any that are pulled up. She pays visitors to copy the marks that captives scratched inside their collars. A Tum-Deek hunter wants to return a stone.",
+     "text": "The silver rods in the court are worth more than the white stone that robbers dig for. Few of them have the stomach to pull one out.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3968,7 +3903,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The lord's raised dead attack whoever steps into the court. He is in the tomb. Snakes lie in the reeds.",
+     "text": "Relic-hunters in the court and the tomb. Snakes lie in the reeds. The statues never move.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3983,7 +3918,7 @@
      "rests": "Barsaebic Ayleids enslaved Argonians and made \"flesh sculptures\" of them."
     },
     {
-     "rests": "Every one of this lord's sculptures is still in its place, as bone, because his raised servants guard them."
+     "rests": "Every one of this lord's sculptures is still in its place, as bone, because the marsh people believe that the ground is sick and will not touch them."
     }
    ],
    "gives": [
@@ -3995,13 +3930,13 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "Argonian and Naga skeletons, the lord's raised servants, among the posed dead on the floor of the court",
+     "detail": "relic-hunters pulling up the statues in the court for their silver",
      "count": 5,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the lord of Aransel, a wraith, in the tomb behind the court",
+     "detail": "the leader of the relic-hunters, in the tomb behind the court",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -4020,6 +3955,11 @@
      "detail": "snakes in the reeds round the mound",
      "count": 2,
      "reward": "treasure"
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "the silver rods in the court, worth more than the white stone"
     }
    ],
    "made": {
@@ -4571,12 +4511,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Salves of amber and lake herbs go north to Helstrom and to the soldiers of Fort Rustmoth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A rootworm came up one dead root this summer and lies in front of the last full hollow. The sisters want word of the first eggs taken to Helstrom. The hunter wants a carved stone returned to Aransel.",
+     "text": "The two sisters melt amber from the dead Hist into a salve that heals burns and wounds. They sell cures for poison beside it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4630,7 +4565,7 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "one of the two sisters, who sells amber salve, potions that cure disease and poison, lake herbs and glass bottles",
+     "detail": "one of the two sisters, who sells amber salve that heals burns and wounds, cures for disease and poison, lake herbs and glass bottles",
      "count": 1
     },
     {
@@ -4719,7 +4654,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fungus remedies and speared gar go up the road to Jal-Veesa and across to Urvyn Farm.",
+     "text": "Heem-Jasa grows fungus in the shade of the tree and teaches what each kind does. She sells cures for rot-lung.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5218,12 +5153,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They rob carts on the road to Slough Point.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Bouts used to end at the first fall. The champion has killed two of his own band in a month. Two more would be glad to see him beaten.",
+     "text": "Losers leave their spears on the fence, and winners take one. The champion teaches two-handed fighting to those who have beaten him.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5292,6 +5222,16 @@
      "kind": "boss-chest",
      "detail": "the band's winnings in a chest under the drum, with Imperial steel, rings and jade from the painted hall",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trainer",
+     "detail": "Journeyman Two-handed trainer, the champion, for whoever has beaten him"
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "a spear from the losers' fence, for whoever wins"
     }
    ],
    "quest_needs": [
@@ -5356,7 +5296,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Thatched houses stand on stilts in the nave of a roofless chapel at Umpholo. Missionaries of Mara built the chapel and died of swamp rot in their first month. River families live there now because its walls break the floods. They nailed the crypt door shut this year.",
+   "summary": "Thatched houses stand on stilts in the nave of a roofless chapel at Umpholo. Its missionaries of Mara all caught swamp rot within a month and were carried home to die. River families live there now because its walls break the floods. They nailed the crypt door shut this year.",
    "name_from": {
     "from": "map"
    },
@@ -5369,7 +5309,7 @@
     },
     {
      "aspect": "under",
-     "text": "The crypt has two rooms. In the first, missionaries lie on shelves beside empty bookcases. The last to die cut all their names over the door. The second room is flooded to the waist, with a dry ledge and a hole to the river.",
+     "text": "The crypt has two rooms. In the first, the missionaries' books and robes lie on shelves beside empty bookcases. They cut all their names over the door before they left. The second room is flooded to the waist, with a dry ledge and a hole to the river.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5379,12 +5319,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish, clay pots and reed go to Slough Point. Hides and smoked fish come from Lightning Mast.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A dreugh from the river broke through the crypt wall in the last floods. It robs the families' nets. The potter wants it dead. Reed-cutters see a white light at night in Anutasil, a sunken elven hall nearby.",
+     "text": "Lesson books from the ruined chapel are stacked in the potter's stall. Several teach a skill, and she sells them as kindling to those who don't look.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5394,7 +5329,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A land dreugh in the flooded crypt. Crocodiles in the river below the landing.",
+     "text": "A land dreugh in the flooded crypt. Crocodiles in the river by the landing.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -5434,13 +5369,13 @@
      "rests": "rivers in Black Marsh flood several feet each season"
     },
     {
-     "rests": "river families have set their stilt houses inside the dead mission's walls"
+     "rests": "river families have set their stilt houses inside the abandoned mission's walls"
     }
    ],
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Prior's Staff, a staff that heals the person it is pointed at, beside the prior of the mission, whose shelf is in the flooded room",
+     "detail": "the Prior's Staff, a staff that heals the person it is pointed at, on the prior's shelf in the flooded room",
      "count": 1,
      "sharp": true
     },
@@ -5458,7 +5393,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the potter sells healing potions, fishing spears, leather, torches, pots and river fish from a stall in the nave",
+     "detail": "the potter sells lesson books from the chapel, several of which teach a skill, with healing potions, fishing spears, torches and leather from a stall in the nave",
      "count": 1
     },
     {
@@ -5506,13 +5441,13 @@
     "pieces": [
      "chapel wall stained with flood lines, three heights",
      "gable with an empty round window",
-     "crypt shelf with a dead missionary",
+     "crypt shelf with folded robes and books",
      "crypt wall broken through under water"
     ]
    },
    "demographics": {
     "basis": "planned",
-    "reasoning": "Naka-Desh and lukiul river families, all Argonians, in a place that killed the last foreigners who settled there.",
+    "reasoning": "Naka-Desh and lukiul river families, all Argonians, in a place whose fever drove out the last foreigners who settled there.",
     "counts": {
      "ArgonianRace": 10
     },
@@ -5585,12 +5520,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They hunt the river bank and sell hides and smoked fish to the families at Umpholo.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The joint under the tip has worked loose. The naheesh offers the axe to a climber who will drive in a new pin. Raiders from Moonstone Hill rob the camp. The naheesh also pays to have their digging stopped.",
+     "text": "Bones struck by a wamasu hold the charge for years. The camp makes knives of them that give a small shock.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5636,7 +5566,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the camp's hunter buys hides and meat and sells arrows, hunting bows and leather",
+     "detail": "the camp's hunter sells knives of wamasu bone that give a small shock, arrows, hunting bows and leather, and buys hides and meat",
      "count": 1
     },
     {
@@ -5745,12 +5675,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The guards hunt the bank and sell the meat to the Hide Masts. Their scouts range south to Forty Doors.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The tallest willow leans so far that travellers at the ford can no longer see its runes. Raiders have twice waded over. Until the tree is propped up, the guards stand among the trunks at night with real spears.",
+     "text": "The bowyer grows bows on the living willow and cuts them when they are ready. He sells an arrow poison that stiffens the limbs.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5813,7 +5738,7 @@
     },
     {
      "kind": "trader-fletcher",
-     "detail": "the post's bowyer sells willow bows, arrows and paralysis poison",
+     "detail": "the post's bowyer sells willow bows grown on the living tree, arrows and a poison that stiffens the limbs",
      "count": 1
     },
     {
@@ -5890,7 +5815,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Under a square tower with bricked-up windows, a street runs into the rock with forty front doors along it. Families lived down there while the peat burned round the rock. Six of the doors still open. The last house was walled shut from the outside.",
+   "summary": "Under a square tower with bricked-up windows, a street runs into the rock with forty front doors along it. Families lived down there while the peat burned round the rock. Six of the doors still open. The last house was walled shut as a food store.",
    "name_from": {
     "from": "built",
     "by": "the Hutan-Tzel scouts who found the street, about thirty years ago",
@@ -5919,7 +5844,7 @@
     },
     {
      "aspect": "under",
-     "text": "A winding stair goes up inside the tower to a top landing and down to a lane. Each family cut a room there and hung a door on it. Most are jammed by fallen rock. Bones lie behind the last wall. Dry rock has preserved the timber.",
+     "text": "A winding stair goes up inside the tower and down to a lane. Each family cut a room there and hung a door on it. Most are jammed by fallen rock. The last house was a food store, and its sealed jars are still behind the wall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5929,12 +5854,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Travellers come for the strongbox that a courier left on the top landing before he died.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The scouts used to sleep in the street. Giant spiders came down the shaft this year and webbed the lower rooms. The scouts need the street back before the rains, because the yard has no roof.",
+     "text": "A courier's strongbox stands on the top landing. The way up has fallen in.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6054,7 +5974,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Women, boatmen and drummers of pale stone lean out of the rock under Moonstone Hill, free only from the waist up. The Kothringi carved them down the wall of a round shaft and finished few. At the bottom one finished statue sits with a book in her lap.",
+   "summary": "Women, masons and drummers of pale stone lean out of the rock under Moonstone Hill, free only from the waist up. The Kothringi carved them down the wall of a round shaft and finished few. At the bottom one finished statue sits with a book in her lap.",
    "name_from": {
     "from": "built",
     "by": "the Naka-Desh river people, who traded with the town before 2E 560",
@@ -6093,12 +6013,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The raiders trade moonstone for blades and food.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Now the raiders want to lift statues out whole. Their trench has reached the second gallery. They also rob the camp at Lightning Mast. Its naheesh, or elder, pays a stranger to stop the digging and fill the trench.",
+     "text": "Moonstone can be dug from the statue quarry. Smiths need it for elven armour.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6258,17 +6173,12 @@
     },
     {
      "aspect": "people",
-     "text": "Relic-hunters from Cyrodiil sleep in the first kiln hall. The potters' dead rise in the second when a person walks out into the middle. Upturned bowls along one wall mark the safe way round. The hunters shoot strangers.",
+     "text": "Relic-hunters from Cyrodiil sleep in the first kiln hall. Skeevers have tunnelled through the hills and nest in the second and third. Upturned bowls along one wall mark a way past the nests. The hunters shoot strangers.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The relic-hunters sell unbroken bowls to a buyer at the Hide Masts.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Two of the relic-hunters crossed the bridge last week. The dead rose behind them and they cannot get back. Woodcutters from Hixinoag heard screams and ran without their saws. A coil of the potters' wire rope lies by the bridge.",
+     "text": "Unbroken Kothringi bowls are rare, and a buyer at Hide Masts pays for them. The elven store hall has weapons.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6278,7 +6188,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Armed relic-hunters in the first hall and beyond the bridge. Kothringi skeletons in the second and third. A deep split.",
+     "text": "Armed relic-hunters in the first hall and beyond the bridge. Skeevers in the second and third. A deep split.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -6322,7 +6232,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "skeletons of the Kothringi potters in the second and third kiln halls",
+     "detail": "skeevers in tunnels through the shards of the second and third kiln halls",
      "count": 6,
      "reward": "unique-item"
     },
@@ -6342,6 +6252,11 @@
      "detail": "the leader of the relic-hunters, at the door of the second hall",
      "count": 1,
      "reward": "unique-item"
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "elven weapons in the store hall"
     }
    ],
    "made": {
@@ -6414,12 +6329,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The old Ayleid hall now lies unused under the black water, its roof an arm's length below the surface.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Anutasil is a Barsaebic Ayleid hall in the western marsh, the furthest west of their halls in the province. According to the lore, the Barsaebics ruled parts of Blackwood after 1E 198. The name is of Ayleid form. The hall of the ruin in the western marsh is sunk under the water. The people who live nearby avoid it. Umpholo reed-cutters say a white light moves in the flooded hall at night, and a Welkynd stone lies on the stair below the water. A ruin with a drowned hall for a swimmer, off the far western road.",
+     "text": "Ayleid blades lie under the black water, still bright.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6429,7 +6339,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "In the flooded ruin there are undead guardians and giant snakes.",
+     "text": "Giant snakes swim in the flooded hall. The largest lies over the chest.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -6464,26 +6374,20 @@
    ],
    "gives": [
     {
-     "kind": "combat-foes",
-     "detail": "Ayleid undead guardians",
+     "kind": "combat-creature",
+     "detail": "giant snakes in the flooded hall",
      "count": 4,
      "reward": "boss-chest"
     },
     {
-     "kind": "combat-creature",
-     "detail": "giant snakes in the flooded hall",
-     "count": 2,
-     "reward": "boss-chest"
-    },
-    {
      "kind": "combat-boss",
-     "detail": "a ghost-knight in the drowned hall",
+     "detail": "the largest of the snakes, in the drowned hall",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "in the drowned hall, reached by swimming",
+     "detail": "Ayleid blades, still bright, in a chest in the drowned hall, reached by swimming",
      "count": 1
     }
    ],

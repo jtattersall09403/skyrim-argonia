@@ -35,7 +35,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Thorn's wealth is saltrice, which the East Empire Company once exported; the Tear road, border tolls and smuggling add to it. Timber and stone come in from the Arnesian jungle to the west. The people of Tsonac sell goods to Thorn's people and buy their rice.",
+     "text": "Thorn is where Morrowind's goods come in: chitin, netch leather, bonemold and Tear's potions. The Conclave of the One sells scrolls and soul gems, and old Velothi bronze turns up in the shops under the west gallery. Saltrice pays for all of it.",
      "tier": "CANON_DERIVED"
     },
     {
@@ -501,7 +501,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The quartermaster sells leftover Legion steel to travellers. Soldiers take bribes to pass smugglers' carts. Poor carters work an Owing.",
+     "text": "The quartermaster sells Legion steel and Imperial armour left behind at the secession. He has both the heavy set and the light one.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -745,12 +745,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Boards go to Thorn and Fort Thornmoth by raft. The cook buys food and rope from Guxal.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A fifth sawyer climbed after the spiders with the best axe in the camp and did not come back. The rest will not saw. The gang boss also wants her raft, which broke loose and lodged at Ovezza's quay.",
+     "text": "The sawyers cut heartwood with slugs that eat grooves in it. The result is a light axe or staff that hits like a heavy one.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -794,7 +789,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the cook sells food, rope, woodcutter's axes, arrows and lamp oil",
+     "detail": "the cook sells light axes and staves of slug-cut heartwood that hit like heavy ones, food, rope, arrows and lamp oil",
      "count": 1
     },
     {
@@ -932,12 +927,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The fort's garrison sends flour. Soup, bets and snakeskins bring in the rest. Losing carters work an Owing.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The sergeant has a new jaguar and asks any traveller with a weapon to fight it. The guards stand round the grate and shout advice. Beyond the well stands a Tsonac carver's cart, its ox dead of snake bite.",
+     "text": "Soldiers bet on beasts in the pit. A traveller can bet with them, or go down and fight for the purse.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -998,7 +988,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the guards sell soup, water, dried fish and bread",
+     "detail": "the guards sell soup, water, dried fish and bread, and take bets on the beasts in the pit",
      "count": 1
     },
     {
@@ -1016,6 +1006,11 @@
      "detail": "a locked chest on the stone-carver's abandoned cart beyond the well, with carved amber and a moonstone",
      "count": 1,
      "setting": "nearby"
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "the purse for whoever goes down into the pit and wins"
     }
    ],
    "quest_needs": [
@@ -1110,12 +1105,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Gum, smoked fish, hides and feathers go to Thorn for salt and cloth. Cutbank Camp buys food and rope here.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The last storm cracked the drop. New gum has run over the root. The eggs are late. The headwoman wants Tsonac's tree-minder to see them. Two of the clan hunt by day as far as Ovezza.",
+     "text": "Clear gum from the great tree keeps flies and leeches off the skin. The headwoman's family sell it in shells, with bows for the jungle.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1177,7 +1167,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "his wife sells food, rope, knives, arrows, lockpicks and salt on the smoking floor",
+     "detail": "his wife sells the great tree's clear gum in shells, which keeps flies and leeches off the skin, with bows for the jungle, food, rope, knives, arrows and lockpicks on the smoking floor",
      "count": 1
     },
     {
@@ -1292,7 +1282,7 @@
    "id": "kharraluhl",
    "name": "Kharraluhl",
    "status": "ruined",
-   "held_by": "Nothing living; scavengers and the dead",
+   "held_by": "Nothing living but scavengers",
    "population": 0,
    "footprint_radius_m": 70,
    "siting": "inland",
@@ -1305,22 +1295,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Kharraluhl is a nest of curved stone ribs standing out of the vine, pair after pair, like the chests of great animals lying on their backs. The houses had shell-shaped roofs carried on stone ribs. The shells have fallen and the ribs stand, over a cracked round plaza from which every street leaves at a slant. In the plaza a stair goes down into the slope to eight lower halls cut into the hill; the household's shrine stands in the last of them, with the boss chest, and a cave with a river opens off it into the hillside, no deeper than the halls. Jungle vine has tied the ribs together overhead, so the streets are green tunnels. The largest Velothi ruin near Thorn.",
+     "text": "Kharraluhl is a nest of curved stone ribs standing out of the vine, pair after pair, like the chests of great animals lying on their backs. The houses had shell-shaped roofs carried on stone ribs. The shells have fallen and the ribs stand, over a cracked round plaza from which every street leaves at a slant. In the plaza a stair goes down into the slope to eight lower halls cut into the hill; the household's shrine stands in the last of them, and a cave with a river opens off it into the hillside, no deeper than the halls. Jungle vine has tied the ribs together overhead, so the streets are green tunnels. The largest Velothi ruin near Thorn.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The ruin has no living inhabitants. A scavenger crew out of Thorn camps among the walls when it is working the halls, and the Dunmer families of Thorn come to leave food and incense for ancestors whose names they have lost. According to the Chimeri story, the Cantemiric Velothi followed Mephala; some shrine marks may remain. The Hist believe the ground is sick.",
+     "text": "The ruin has no living inhabitants. Two scavenger crews out of Thorn fight over the lower halls. One camps among the walls and the other below. The Dunmer families of Thorn come to leave food and incense for ancestors whose names they have lost. According to the Chimeri story, the Cantemiric Velothi followed Mephala; some shrine marks may remain. The Hist believe the ground is sick.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "It was a settlement of masons and farmers; now it is a quarry of cut stone and a source of old Velothi goods for Thorn's markets.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A ruin of the Cantemiric Velothi, the Dunmer dissident settlers of the eastern seaboard around Thorn, Archon and Arnesia. Roofless, overgrown and picked over by Thorn's scavengers. The lower halls are cut into the slope. Cut stone and old Velothi goods still lie in them, where the scavengers have not yet got to them. A Thorn scavenger crew that went down the stair to the lower halls and has not come back up, and a Dunmer grandmother in Thorn who wants a carved ancestor mask from the household shrine below. The first big dungeon east of the border: scavengers above, the dead below, a river at the bottom.",
+     "text": "Scavengers from Thorn dig here for Velothi bronze. Bonemold and burial silver are still in the lower halls.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1330,7 +1315,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Undead of the flu-dead, tripwire traps and scavenger crews who guard their finds; it is dark and cold below.",
+     "text": "Two scavenger crews who fight over the lower halls and guard their finds with tripwire traps. It is dark and cold below.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1388,25 +1373,25 @@
      "reward": "treasure"
     },
     {
-     "kind": "combat-creature",
-     "detail": "skeletons and ghosts of the Velothi flu-dead in the lower halls",
+     "kind": "combat-foes",
+     "detail": "a second crew from Thorn, in the lower halls",
      "count": 6,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the ghost of the household's head at the shrine in the deepest hall",
+     "detail": "the leader of the second crew, at the shrine in the deepest hall",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "boss chest at the household shrine",
+     "detail": "boss chest at the household shrine, with bonemold and burial silver",
      "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "the scavengers' sacks of Velothi silver and pottery",
+     "detail": "the scavengers' sacks of Velothi bronze, silver and pottery",
      "count": 1
     },
     {
@@ -1455,8 +1440,8 @@
    "name": "Ovezza",
    "what": "Velothi harbour under the bay",
    "place_kind_id": "velothi-ruin",
-   "status": "ruined",
-   "held_by": "the plague-dead, and House Cardruhn beneath",
+   "status": "occupied",
+   "held_by": "House Cardruhn, in the vault",
    "population": 0,
    "footprint_radius_m": 70,
    "siting": "riverbank",
@@ -1478,22 +1463,17 @@
     },
     {
      "aspect": "under",
-     "text": "The covered way slopes under water and comes up beside a dry wharf in the boat-hall. Moored hulls lie half foundered round the pilot's house. Behind the spider door is a separate vault, where House Cardruhn's bound dead stand in rows before a study.",
+     "text": "The covered way slopes under water and comes up beside a dry wharf in the boat-hall. Moored hulls lie half foundered round the pilot's house. Behind the spider door is a separate vault. House Cardruhn stores its goods there, in rows of crates before a study.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Only the plague-dead are left. Guxal's hunters pass through by day. People of House Cardruhn come and go by night. The Velothi here followed Mephala, whose mark is the spider.",
+     "text": "None live in the ruin. Guxal's hunters pass through by day. People of House Cardruhn come and go by night, and a necromancer is always at the vault's inner door. The Velothi here followed Mephala, whose mark is the spider.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Bronze boat fittings from the ruin turn up on Thorn's stalls.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Fishers have seen lights on the water at night, where House Cardruhn is robbing the boats. A Thorn ferryman wants his father's boat found at the old quay. The raft of the Cutbank sawyers has lodged there too.",
+     "text": "Bronze fittings from the drowned quay are sold in Thorn. The sealed hall has Velothi armour that has never been wet.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1503,7 +1483,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Ghosts attack in the square, slaughterfish over the drowned arches. A wraith guards the vault's inner door.",
+     "text": "Dreugh in the square, slaughterfish over the drowned arches, and House Cardruhn's people and a necromancer in the vault.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1537,7 +1517,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "ghosts of the plague-dead in the market square",
+     "detail": "dreugh in the drowned end of the market square",
      "count": 4,
      "reward": "treasure"
     },
@@ -1559,14 +1539,24 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "a Velothi wraith before the inner door of the house's hall",
+     "detail": "a living necromancer of House Cardruhn, before the inner door of the vault",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "a chest in the study behind the wraith, with House Cardruhn's gold and soul gems",
+     "detail": "a chest in the study behind the necromancer, with House Cardruhn's gold and soul gems",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "bronze fittings from the drowned quay"
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "Velothi armour that has never been wet, in the sealed hall"
     }
    ],
    "quest_needs": [
@@ -1582,7 +1572,7 @@
       "House Cardruhn 12",
       "Sisei-Xul 10, Mephala's Door"
      ],
-     "needs": "A cellar door behind the market, carved with Mephala's spider, locked to a key and barred from inside. The house's hall with its bound dead in rows, clear floor at the stair's foot, an enchanter's table, the wraith before the inner door, Morvayn or Dalvela in the inner room, and his sealed letter there. Ghosts in the market square."
+     "needs": "A cellar door behind the market, carved with Mephala's spider, locked to a key and barred from inside. The vault with the house's store in rows, clear floor at the stair's foot, an enchanter's table, the necromancer before the inner door, Morvayn or Dalvela in the inner room, and his sealed letter there. Dreugh in the market square."
     }
    ],
    "made": {
@@ -1604,7 +1594,7 @@
     "pieces": [
      "arch of the quay in nine heights",
      "vaulted boat-hall with its own water, a wharf and the pilot's house",
-     "long vault with rows for the dead",
+     "long vault with rows of crates",
      "log raft of the Cutbank sawyers, lodged against the quay"
     ]
    },
@@ -1649,7 +1639,7 @@
     },
     {
      "aspect": "under",
-     "text": "A stair by the elder's house goes down from pale stone into black. The people store roots and cheeses in the old shopfronts. A dry fountain stands halfway. At the far end is a broken wall, with a sealed tomb behind it.",
+     "text": "A stair by the elder's house goes down from pale stone into black. The people store roots and cheeses in the old shopfronts. A dry fountain stands halfway. At the far end is a broken wall, with a tomb behind it. A giant centipede has come in there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1659,12 +1649,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Cut stone goes to Tsonac for cloth and tools. The boatman buys pelts from Snakeskin Hollow.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The quarrymen broke through the end wall. The dead in the tomb got up. A stranger is in there with a chisel, cutting out a welkynd stone. Akeeta-Sul, Tsonac's tree-minder, waits at the breach.",
+     "text": "The stone-breakers swing a two-handed hammer all day, and one of them teaches it. The boatman sells healing herbs from up the river.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1674,7 +1659,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Skeletons walk in the broken tomb. The hamlet and the old street are safe.",
+     "text": "A giant centipede in the broken tomb. The hamlet and the old street are safe.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1713,7 +1698,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the elder's family sells picks, lamps, arrows, healing herbs, river fish and fruit",
+     "detail": "the elder's family sells picks, lamps, arrows, river fish and healing herbs that the boatman brings from up the river",
      "count": 1
     },
     {
@@ -1728,8 +1713,8 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "bare Velothi skeletons in the broken chamber",
-     "count": 4,
+     "detail": "a giant centipede in the broken tomb",
+     "count": 1,
      "reward": "treasure",
      "setting": "interior"
     },
@@ -1737,6 +1722,11 @@
      "kind": "treasure",
      "detail": "a Velothi urn of old coin in the chamber",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trainer",
+     "detail": "Journeyman Two-handed trainer, a stone-breaker who swings a two-handed hammer all day"
     }
    ],
    "quest_needs": [
@@ -1745,7 +1735,7 @@
       "House Cardruhn 6, Behind Akeeta-Sul's Back",
       "Sisei-Xul 4, Under the Oldest Foundation"
      ],
-     "needs": "The sealed Velothi chamber under the oldest foundation, with its skeletons and a welkynd stone in its wall. Akeeta-Sul and two quarrymen at its door. A broken wall as the way in. The hired man at the stone, and room to pass him unseen."
+     "needs": "The sealed Velothi chamber under the oldest foundation, with its dead lying still, a giant centipede and a welkynd stone in its wall. Akeeta-Sul and two quarrymen at its door. A broken wall as the way in. The hired man at the stone, and room to pass him unseen."
     }
    ],
    "made": {
@@ -1817,7 +1807,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Tsonac's people sell quarried stone, hardwood, hides and carved goods to Thorn. They buy saltrice, cloth and iron.",
+     "text": "The carvers' amulets of polished stone are worn all over the east. The tree-minder's pupil sells the spells that turn skin to stone. Tsonac's people buy saltrice, cloth and iron from Thorn.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2179,12 +2169,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell pelts and snakeskin at Tselan. Weavers buy the skin to wrap fine cloth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The snake has laid and never leaves the den, so the hunters cannot reach this year's skin. The trapper has seen torches at night in the ruin at Kaochalit.",
+     "text": "The old trapper makes light armour of giant snakeskin, which resists poison.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2241,7 +2226,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the old trapper buys hides and sells bows, arrows, snakeskin and smoked meat",
+     "detail": "the old trapper sells light armour of giant snakeskin that resists poison, bows, arrows and smoked meat, and buys hides",
      "count": 1
     },
     {
@@ -2347,12 +2332,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Once a mason town; now the house's seat, where its necromancers bind the dead whom its traders sell as servants and guards. Tsonac's quarrymen take dressed stone from the outer wall and do not go further in.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Kaochalit is a ruin of the Cantemiric Velothi, the Dunmer settlers of the eastern coast, on the mesa top south of Tsonac. House Cardruhn's necromancers live in it and work the dead of its lower halls. A Dunmer herbalist in the outer tomb is the house's watch. Necromancers of the house work in the lower halls, binding the flu-dead. Their master, Morvayn, sits in the hall under the well with a risen priestess of Mephala at his side. A back way into the hall, a door at the foot of the old well, opens to a key which the herbalist carries. A Tsonac mason's grandfather's chisel lies in the cellars where he dropped it when the dead rose. The house's bill of sale for the town's dead lies on Morvayn's table. The seat of a lethal house of necromancers.",
+     "text": "House Cardruhn sells the bound dead as guards to those who can pay. Its workshops have black soul gems and books on raising the dead.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2423,7 +2403,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the necromancers' tomes and reagents in their workroom",
+     "detail": "the necromancers' books on raising the dead, black soul gems and reagents in their workroom",
      "count": 1
     },
     {
@@ -2478,8 +2458,8 @@
    "name": "Balormaak",
    "what": "town with its doors four storeys up",
    "place_kind_id": "velothi-ruin",
-   "status": "ruined",
-   "held_by": "the Velothi dead, and House Cardruhn's hired men by night",
+   "status": "occupied",
+   "held_by": "House Cardruhn's hired men",
    "population": 0,
    "footprint_radius_m": 70,
    "siting": "inland",
@@ -2501,22 +2481,17 @@
     },
     {
      "aspect": "under",
-     "text": "The tallest tower belonged to the captain who led the settlers. A stair in it goes down to one long silted hall under all the houses. Riding-hollows cut from striders' shells hang there on chains, with benches, curtains and drivers' hooks. The captain's crypt is at the far end.",
+     "text": "The tallest tower belonged to the captain who led the settlers. A stair in it goes down to one long silted hall under all the houses. Riding-hollows cut from strider shells hang there. The captain's crypt is at the far end. The hired men's leader has shut himself in it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None. The people of Ayiin leave a shell at the foot of the street for each hatchling, because their own ancestors sheltered in the hall here.",
+     "text": "None live here. Men hired by the Dunmer necromancers of House Cardruhn are stripping the hall. The people of Ayiin leave a shell at the foot of the street for each hatchling, because their ancestors sheltered here.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "It is a dead town. Its bronze sells well in Thorn.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Men hired by the Dunmer necromancers of House Cardruhn use the captain's tower at night. The necromancers have raised the captain in his crypt. A woman of Ayiin dropped her daughter's egg-charm through a crack in the street last week.",
+     "text": "Velothi bronze armour hangs in the old harness hall. House Cardruhn's men are packing it up for sale.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2526,7 +2501,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Hired men on the lips, skeletons in the hall and a long fall.",
+     "text": "Hired men on the lips and in the hall. Skeevers in the hanging shells and a long fall.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2568,24 +2543,24 @@
     },
     {
      "kind": "treasure",
-     "detail": "a chest of Velothi bronze in one of the hanging hollows",
+     "detail": "Velothi bronze armour in the old harness hall, half of it packed in chests",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "Velothi skeletons and skeevers in the harness hall",
+     "detail": "skeevers nesting in the hanging shells of the harness hall",
      "count": 6,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the raised Velothi captain, a skeleton in bronze, in the crypt at the far end of the harness hall",
+     "detail": "the leader of the hired men, in the crypt at the far end of the harness hall",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "House Cardruhn's coin, black soul gems and a letter, behind the captain",
+     "detail": "House Cardruhn's coin, black soul gems and a letter, beside the leader's bed in the crypt",
      "count": 1
     }
    ],
@@ -2594,7 +2569,7 @@
      "asked_by": [
       "the Sisei-Xul's sixth quest, Grave-Iron"
      ],
-     "needs": "a crypt with the raised Velothi captain, House Cardruhn's coin, black soul gems and letter behind him, and silted cellars that a player can cross unseen"
+     "needs": "a crypt with the leader of House Cardruhn's hired men, and the house's coin, black soul gems and letter beside him; silted cellars that a player can cross unseen"
     }
    ],
    "made": {
@@ -2632,7 +2607,7 @@
    "name": "Vorannuhl",
    "culture_id": "sky-blue",
    "status": "ruined",
-   "held_by": "A Sarpa warband in the outer yard; the flu-dead and their wraith lord below",
+   "held_by": "A Sarpa warband in the outer yard; a wamasu and her young in the halls, and the household's wraith lord below",
    "population": 0,
    "footprint_radius_m": 90,
    "siting": "inland",
@@ -2641,7 +2616,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Vorannuhl is the deepest Cantemiric Velothi ruin of the east, half sunk into the mesa's south slope near Middle Argonia. Sarpa raiders shelter among its fallen towers. Below, its deep halls go down past the household's flu-dead to a vault behind a bronze-locked door, where the household's lord waits as a wraith beside one of the seal-stones of the old kings.",
+   "summary": "Vorannuhl is the deepest Cantemiric Velothi ruin of the east, half sunk into the mesa's south slope near Middle Argonia. Sarpa raiders shelter among its fallen towers. A wamasu has her young in the halls below. Beyond them, behind a bronze-locked door, the household's lord waits as a wraith beside one of the seal-stones of the old kings.",
    "notes": [
     {
      "aspect": "look",
@@ -2659,18 +2634,13 @@
      "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "present",
-     "text": "Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota Nara call it by this name. A Sarpa warband shelters in the outer yard and leaves bones there. One of them carries a key of Velothi bronze taken from the ruin. Below, the flu-dead of the household are unquiet. The Sarpa raider with the bronze key; the bronze arrowheads still racked in the high tower's armoury, for which the hunters of Noota Nara pay; and the seal-stone in the deepest hall. A main-quest place: Sarpa above, the household's wraith and a seal-stone below.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
      "aspect": "history",
      "text": "The Knahaten Flu emptied the town in 2E 560. It lies too far from any road to have been scavenged. The priests of the last Argonian king hid one of their three seal-stones in its deepest hall, where the household's lord had been laid to rest. The household built four towers for four sons, and the slope moved under three.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The Sarpa shoot at travellers they take for robbers. The flu-dead, skeletons and ghosts of the household, fill the deep halls. The household's lord, a Velothi wraith, guards the vault.",
+     "text": "The Sarpa shoot at travellers they take for robbers. A wamasu and her young are in the deep halls, and their lightning shows on the walls. The household's lord, a Velothi wraith, guards the vault.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2736,8 +2706,8 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "the flu-dead of the household, skeletons and ghosts, in the deep halls",
-     "count": 8,
+     "detail": "a wamasu and her two young in the deep halls",
+     "count": 3,
      "reward": "boss-chest"
     },
     {
@@ -2768,7 +2738,7 @@
      "asked_by": [
       "mn16"
      ],
-     "needs": "Four Sarpa raiders at a fire in the yard, Hesh-Var with the bronze key at his belt; Mephala's shrine in the yard with an empty hook; the longest of three fallen towers hollow, open on the slope and at the fire; the deep halls behind a door in the slope, with the household's burial book beside the vault's bronze door, eight plague-dead in the halls and their lord in the vault; the third seal-stone in the chest at his feet."
+     "needs": "Four Sarpa raiders at a fire in the yard, Hesh-Var with the bronze key at his belt; Mephala's shrine in the yard with an empty hook; the longest of three fallen towers hollow, open on the slope and at the fire; the deep halls behind a door in the slope, with the household's burial book beside the vault's bronze door, a wamasu and her young in the halls and the household's lord in the vault; the third seal-stone in the chest at his feet."
     }
    ],
    "made": {
@@ -2834,12 +2804,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Terrace fish and quarried stone go to Thorn for grain and tools.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Another gate has gone. Crocodiles have come up through the gap from the river caves and are loose in the settling halls. The families hear them behind the back walls. The elder wants them killed before they find the stair.",
+     "text": "The elder has a store of offerings from before the village: jade, bronze and one ceremonial spear. She trades them for things of equal age.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2918,7 +2883,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the elder sells arrows, picks, rope, potions and dried fish from a niche behind the third fall",
+     "detail": "the elder trades old offerings of jade and bronze and one ceremonial spear for things of equal age, and sells arrows, picks, rope and potions, from a niche behind the third fall",
      "count": 1
     },
     {
@@ -3047,12 +3012,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hunters used to climb for hackwing hide, which makes light strong armour.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A feathered serpent is after the hackwings' eggs and lies on the top ledge, so the flock is out on the sills. Oxayo's egg basket is in a high nest. A man of Sunken Grove lies dead halfway up.",
+     "text": "Hackwing hide makes light, strong armour. The birds shed it on the lower ledges.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3125,6 +3085,11 @@
      "kind": "harvest-common",
      "detail": "white mushrooms at the pool's edge",
      "count": 4
+    },
+    {
+     "count": 1,
+     "kind": "harvest-rare",
+     "detail": "shed hackwing hide on the lower ledges, for light, strong armour"
     }
    ],
    "made": {
@@ -3214,12 +3179,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They rob the Tsonac road and Noota Nara's carriers.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The caravan owners of Tsonac blame the Sarpa and want their three guards back. Each guard still wears a badge. Noota Nara's smiths want their salts. As a jeer the robbers nailed the murdered warband's wings to the great wingtips.",
+     "text": "The robbers take fire salts and lamp oil from the Tsonac road. Barrels of both stand by their fires.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3287,7 +3247,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "loads of fire salts under a hide in the robbers' camp",
+     "detail": "barrels of fire salts and lamp oil by the robbers' fires",
      "count": 3
     },
     {
@@ -3355,42 +3315,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Fort Chalkmoth is a stone fort on the mesa top above Noota Nara. A small garrison of the Archwardens mans it and guards the chalk pit and the road across the mesa.",
+   "summary": "Fort Chalkmoth is carved from one block of white rock. The Legion quarried the chalk away in a ring and left the middle standing. Gate, keep and tower are all part of it. Ten people live here and watch the mesa road for raiders.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Chalkmoth is dead white. Dust from the pit has covered it from the gate to the tower, and it stands on the brown mesa like a tooth. A gatehouse, a yard and a square keep are set in a line back from the edge, with the barracks on the left and the watch tower on the right. The old prison is below the keep, and its old passage comes up under a trapdoor in the yard. Behind the barracks a trapdoor comes up in the yard from the prison, and the dust on it is always disturbed. On the mesa top over Noota Nara, bare rock on three sides; the road comes in from the west. The one white fort, seen from Noota Nara at midnight.",
+     "text": "It stands in a square white trench on the brown mesa, with a bridge of uncut rock to the gate. The walls lean in and are ribbed with the marks of picks. The stairs, benches and mangers are cut from the same stone. Rain has rounded every edge until it looks like wax. Reed-cord pennants hang from the walls. The fort can be seen from Noota Nara at night.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The stair in the keep goes down to a guardroom and a locked door. The Legion's prison is behind it. A second passage, cut for hauling out stone, slopes up from the guardroom to a trapdoor in the yard. The trapdoor is behind the barracks, out of sight of the walls.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Argonian garrison families of old Archein lines, with a Dunmer quartermaster. No Hist; the garrison goes to Noota Nara's tree for hatching and burial.",
+     "text": "About ten, led by an old Archein family who hold the keys for the Archwardens. The quartermaster is a Dunmer, Theyne Indarys. The gaoler below is a stranger to them and doesn't talk about his work. They hatch and bury at Noota Nara.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The garrison of Fort Chalkmoth lives on tolls from the mesa road and on a share of the chalk that its carters take on to Thorn.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Fort Chalkmoth is an Imperial fort whose name follows the Legion's '-moth' style. In 4E 201 it serves as a toll and watch post across the mesa. A dozen at most man it. They take a toll on the chalk carts that leave the mesa and watch the Sarpa to the west. A garrison captain whose chalk cart and its driver vanished on the western road. The old Legion prison below the keep stays locked. A gaoler of the Toh-Reel-Ka, not of the garrison, stands at its door. The carters say they hear moaning from it at night. A trapdoor in the yard behind the barracks, hidden from the walls, opens on the prison's old passage. The passage's ladder comes up into the guardroom at the foot of the prison stair. A main-quest fort: a smith, archery training and a way in from below.",
+     "text": "Crossbows. The Sarpa raid from high ground and are gone before a sword can reach them, so the garrison shoots. The quartermaster sells crossbows, bolts and Legion armour. The wall captain trains Archery. Chalk goes to Thorn by cart.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Empire built it to guard the chalk and limestone working beside it. The Legion left at the secession (4E 5-10). Since then an ex-Archein family has had charge of the keys in the Archwardens' name. The fort was built to guard the chalk, and the chalk dust has since covered the fort.",
+     "text": "The Legion cut the fort in the Empire's time here and left at the secession. An Archein family has had charge of the keys since then in the Archwardens' name.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The garrison guards the walls and the road. Sarpa raids come to its western approach. The gaoler turns away all who try to go down the prison stair.",
+     "text": "Sarpa on the western road. The gaoler attacks intruders.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "Extrapolation of the record's Legion '-moth' fort style (lost-peoples.md notes the Empire's forts only through the Barsaebic ground they stand on); a chalk-dusted fort is our own."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/extrapolation/argonia-4e201-state.md",
+      "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+     },
+     "rests": "The Legion built Fort Chalkmoth to guard the chalk workings on the mesa."
+    },
+    {
+     "rests": "It carved the fort out of the chalk itself, by cutting a trench round one great block."
     },
     {
      "source": {
@@ -3423,7 +3391,7 @@
    "gives": [
     {
      "kind": "trader-blacksmith",
-     "detail": "the Dunmer quartermaster in his store in the keep: iron and steel arms, arrows",
+     "detail": "the Dunmer quartermaster in his store: crossbows and bolts, Legion armour, iron and steel arms",
      "count": 1
     },
     {
@@ -3439,7 +3407,8 @@
     {
      "kind": "trainer",
      "detail": "Archery, Journeyman, the wall captain who watches the Sarpa and sits in the keep's hall off watch",
-     "count": 1
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "free-bed",
@@ -3469,33 +3438,40 @@
      "asked_by": [
       "mn12"
      ],
-     "needs": "The wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker."
+     "needs": "The wall captain, who carries the keep's key, in the gate at the end of the rock bridge, in sight of the road from Noota Nara; three Sarpa raiders on the western approach, one with a bow and one by the robbed chalk cart; the keep, whose door opens only to that key, with the quartermaster at the counter by his store door, its Adept lock's key on him, and jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; the stone-cutters' passage, a slope that anyone can walk, from an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker."
     },
     {
      "asked_by": [
       "mn19"
      ],
-     "needs": "The keep with its trainer, smith, bed and benches (in the place's record)."
+     "needs": "The keep with its trainer, smith, bed and benches, in carved rooms."
     }
    ],
    "made": {
     "method": "kit",
     "family": "foreign fort",
     "shape": "block",
-    "crown": "a white watch tower with a black roof",
-    "outline": "b-22,14,9;b0,40,6;b12,16,15;b26,6,22;c26,7,4,22",
-    "materials": "A gatehouse, yard, barracks, keep and watch tower dusted white. Pale grey stone, chalk, slate.",
+    "crown": "one white block with a tower, standing in its own trench",
+    "outline": "b0,96,9;-b0,84,8,1;Y0,56,20,0;b0,40,20,1;b10,16,29,1;b10,18,2,28;b-18,4,24,1;-a-9,5,7,9;-b-6,16,3,18;-b2,5,2,28.6",
+    "materials": "White chalk, cut and never laid. Oak doors, reed cord.",
     "kits": [
      {
-      "kit": "imperial-frontier",
-      "part": "fort set"
+      "kit": "imperial-workings",
+      "part": "carved chalk set"
      },
      {
-      "kit": "imperial-workings"
+      "kit": "imperial-frontier",
+      "part": "doors and fittings"
      }
     ],
-    "interiors": "About five interiors. They are the gatehouse, the barracks, the keep with the quartermaster's store, the watch tower and the old prison. White dust lies through all of them, and the doors in use have footprints at them.",
-    "brief": "Stance: Mesa shoulder. Tradition: The Archwardens in a fort of the '-moth' line."
+    "interiors": "Five, all carved: gatehouse, barracks, keep with the store, tower, and the guardroom before the prison.",
+    "brief": "Ground: A trench 14 metres wide and 8 deep is dug round the fort, except at the bridge.",
+    "pieces": [
+     "carved chalk wall, sound, rain-worn and cracked",
+     "trench side with pick marks",
+     "carved chalk room with benches and bunks of the same stone",
+     "sloping stone passage with a trapdoor"
+    ]
    },
    "terrain_needs": [
     {
@@ -3508,7 +3484,8 @@
      "radius_m": 40,
      "why": "it stands on a rise on the mesa"
     }
-   ]
+   ],
+   "what": "fort cut out of solid chalk"
   },
   {
    "id": "noota-nara",
@@ -3548,12 +3525,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Spears, pots and fish go to the fort and down the lake by raft.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Robbers at Winged Rock have taken the last three loads of fire salts. The smiths have a blade half made and need salts to finish it. Leaves-Two-Tracks will pay for bronze arrowheads out of Vorannuhl.",
+     "text": "The spear-smiths harden steel in the glassy ground that the dragon burned. A smith who helps them is taught how it is done.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3598,7 +3570,7 @@
     },
     {
      "kind": "trainer",
-     "detail": "Smithing, Journeyman, the elder of the spear-smiths",
+     "detail": "Smithing, Journeyman, the elder of the spear-smiths, who teaches how steel is hardened in the glassy ground",
      "count": 1
     },
     {
@@ -3763,12 +3735,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell spell tomes, lessons and a few of the mission's books. Their rafts trade at Alten Corimont and Icalca.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The roof of the deepest room is coming down. The teacher wants to bring up the last chest before it falls. She will show a willing stranger the way.",
+     "text": "The elder pupil teaches Illusion and sells its spells. The bookseller on the top terrace has books out of the old mission.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3944,17 +3911,12 @@
     },
     {
      "aspect": "economy",
-     "text": "The crew quarry stone at Undercut Hill. The shop sells to travellers going up the mesa.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A hackwing took a basket of eggs bound for Tsonac's Hist. The oldest mason will pay for its return from Sawbeak Cliff. The shopkeeper's daughter, hurt by another bird, is with kin at Tsonac. A Kaochalit herbalist asks for her.",
+     "text": "Travellers stock up here before the mesa: rope, arrows, hot food and potions against the cold. The shopkeeper knows which paths have fallen.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Masons who never gave up stone raised the tower with rock from Undercut Hill. They filed the first points after a flock stripped their drying racks and hurt a mason.",
+     "text": "Masons who never gave up stone raised the tower with rock from Undercut Hill. They made it round, so that a hackwing would have no corner to grip. They filed the first points after a flock hurt a mason.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4020,7 +3982,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the shopkeeper sells arrows, potions, picks, rope, food and river goods",
+     "detail": "the shopkeeper sells arrows, potions against the cold, hot food, picks, rope and river goods, and knows which paths have fallen",
      "count": 1
     },
     {
@@ -4134,12 +4096,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Blocks go by ox to the river and on by raft to Tsonac.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "One leg has cracked. The cousin went down to the old hall for timber to prop it. Giant spiders have come up from the caves. He hangs in their web, alive. The foreman will show strangers the ramp.",
+     "text": "The quarry crew drink a bitter tea of roots that lets them carry stone all day. They sell bricks of it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4216,6 +4173,11 @@
      "kind": "smelter",
      "detail": "a smelter against the fattest leg",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-apothecary",
+     "detail": "the quarry crew's brewer, who sells bricks of a bitter root tea that lets a person carry more all day, with healing herbs"
     }
    ],
    "made": {
@@ -4319,12 +4281,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Lime goes to Noota Nara and Fort Chalkmoth for pots, fields and walls.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The diggers have broken into the belly. They found the skeleton of a swallowed man there, with the beast's last pearl. The four will not touch him. The kiln-master wants a stranger to bring out his skull for burial.",
+     "text": "Burnt lime, thrown in the face, blinds. The kiln crew sell it in clay pots that break when thrown.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4394,6 +4351,11 @@
      "kind": "treasure",
      "detail": "the swallowed man's skull, to take up for burial",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-general",
+     "detail": "the kiln crew, who sell clay pots of burnt lime that blind when thrown, picks and torches"
     }
    ],
    "made": {
@@ -4487,7 +4449,7 @@
     },
     {
      "aspect": "under",
-     "text": "The hole is below the lowest ledge. Inside it the floor climbs out of the water to a white stone door. An Ayleid theatre stands beyond under one vault, lit by blue welkynd stones. Twelve curved rows go down to a stage. Dead servants still walk them.",
+     "text": "The hole is below the lowest ledge. Inside, the floor climbs out of the water to a white door. An Ayleid theatre stands beyond under one vault, lit by blue welkynd stones. Twelve curved rows go down to a stage. A voriplasm lies across the lowest, which are under water.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4497,22 +4459,17 @@
     },
     {
      "aspect": "economy",
-     "text": "Pale blocks go down to Thorn with Ayiin's stone. A mason of Thorn buys chips of the shining stone.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The daughter dived for a lost block last week and found where the shining chips come from. She came back with a whole shining stone and an old arrow in her arm. The crew will not go in again.",
+     "text": "The shining stone can be cut like a gem. One mason in Thorn buys chips, and whole pieces are still at the bottom of the pool.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids built the theatre in the First Era and walled it into the hill during their war with the tribes. Their slaves were bound to serve after death.",
+     "text": "Barsaebic Ayleids built the theatre in the First Era and walled it into the hill during their war with the tribes.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The dead walk the rows, some with bows. The pool itself is safe.",
+     "text": "A voriplasm, a jelly that strips flesh from bone, in the theatre. The pool itself is safe.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -4533,7 +4490,7 @@
       "locator": "story/lore/topics/lost-peoples.md"
      },
      "section": "Barsaebic Ayleids",
-     "rests": "They fought the tribes of the marsh, enslaved Argonians and raised dead slaves as guardians."
+     "rests": "They fought the tribes of the marsh, so they walled up the parts that they could not guard."
     },
     {
      "source": {
@@ -4565,9 +4522,9 @@
      "sharp": true
     },
     {
-     "kind": "combat-foes",
-     "detail": "the skeletons of the theatre's slaves, with swords and bows",
-     "count": 6,
+     "kind": "combat-creature",
+     "detail": "a voriplasm across the theatre's flooded seats",
+     "count": 1,
      "reward": "treasure",
      "setting": "interior"
     },
@@ -4585,6 +4542,11 @@
      "kind": "free-bed",
      "detail": "a cot in the crew's hut",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "whole pieces of the shining stone at the bottom of the pool, which one mason in Thorn buys"
     }
    ],
    "made": {
@@ -4683,12 +4645,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hides, feathers and herbs go to Ayiin and Joxhi.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The old woman's brother robbed travellers on the Thorn road until he died in the winter. Three partners of his have climbed to the root floor for their shares. The family has shut the hatch. The robbers are chopping it.",
+     "text": "The hunters shoot with blowguns from the cliff house and tip the darts with cypress poison.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4751,7 +4708,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the hunters buy hides and sell bows, arrows and smoked duck",
+     "detail": "the hunters buy hides and sell blowguns, darts tipped with cypress poison, bows, arrows and smoked duck",
      "count": 1
     },
     {
@@ -4865,12 +4822,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hides and reeds go to Helstrom and Tenmal. Lamp oil and iron come back.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Two megalania have dug their lair round the last root and cracked the ground. They killed the elder's youngest son when he went to prop the root. She wants his bow back, to lay on his grave.",
+     "text": "The widow makes dark leathers for hunting in Murkwood. They muffle the wearer's steps.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4928,7 +4880,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the widow sells bows, arrows, hides and smoked meat",
+     "detail": "the widow sells dark leathers that muffle the wearer's steps, bows, arrows, hides and smoked meat",
      "count": 1
     },
     {
@@ -5046,12 +4998,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Reed and matting go to Ranor Landing for salt and lamp oil. Sedge and wax go to the Tenmal Pits.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The door was found open in the spring. A voriplasm lives in the stone room now and the pool cannot be used. Water is carried down the ledge from the river. The weaver's grown son is missing on Sawbeak Cliff.",
+     "text": "The elder's sons cut bows from wood that has lain under water for an age. It bends slowly and shoots hard.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5118,7 +5065,7 @@
     },
     {
      "kind": "trader-fletcher",
-     "detail": "the elder's sons sell bows, arrows and quivers",
+     "detail": "the elder's sons sell hard-shooting bows of drowned wood, arrows and quivers",
      "count": 1
     },
     {

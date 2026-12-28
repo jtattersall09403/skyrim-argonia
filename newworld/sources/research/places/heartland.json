@@ -479,7 +479,7 @@
   {
    "id": "korydon",
    "name": "Korydon",
-   "what": "a ring town crowned with chime-towers",
+   "what": "town hung on metal rope between leaning pillars",
    "status": "inhabited",
    "held_by": "A council of craft-guild elders of the Chime-Keepers",
    "population": 13,
@@ -490,42 +490,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Twelve chime-towers tuned to one chord ring a circle of stone in a circle of water. One tower has been silent since a bell-founder died in it. This principal Chime-Keeper town of the interior, between Helstrom and the southern lakes, is orderly and prosperous for the marsh.",
+   "summary": "Twelve stone pillars lean outward round a black pool. Metal rope runs between them and carries the town: plank streets, a market and round reed houses. The Hist grows on an islet below. The houses on the north side stand empty.",
    "notes": [
     {
      "aspect": "look",
-     "text": "The thin towers stand round the rim like the points of a crown. The town is one ring of houses two deep on Kothringi footings. The houses face in to the market square and the village tree with its pool of sap. Outside them a stone landing goes all the way round.",
+     "text": "The pillars are as tall as big trees and stand in a ring. Over the cattails they look like the points of a crown. The ropes run from pillar to pillar at three heights and dip toward the middle. Decks lie on them. Houses like upturned baskets hang under the decks with lamps in their windows. Copper chimes hang at every crossing. Broad stairs wind up the four thickest pillars. Through the gaps between the planks a walker sees the crown of the Hist, and below it black water. On the north side the decks slope and the lamps are out.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The Kothringi cut their casting pits round the edge of the pool. Water has filled them since, and old moulds lie on the bottom. The rootworm comes up in a root pool beside the Hist's islet. A low door in the oldest pillar leads down to a round chamber where the Kothringi dead lie. Its walls are set with glass beads.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "About thirteen residents, nearly all Argonian, work as chime-smiths, rope-weavers, boat-wrights and a tin trader. They honour Sithis and the Hist, whose tree-minder tends the egg-laying tree. The chime-smiths also tend a shrine to Z'en, a Kothringi god of toil, and a few families a cairn for the Kothringi whose houses they took.",
+     "text": "Thirteen people live here, nearly all of them Argonian: bead-setters, rope-weavers, smiths, a tin trader and a herb-gatherer. The oldest of each craft speak for the town. They honour Sithis and the Hist, whose tree-minder lives on the islet. The smiths also leave ore at a shrine of Z'en, the Kothringi god of toil.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Tuned chimes, metal-woven rope and shallow-draft boats go up the channels to Helstrom, Truowa and Blackrose for tin, copper, sap and dragon's-tongue.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The most orderly town of the interior is run by a council of guild elders, cold toward the Archwardens and warm toward Gideon, who strike the great chime at dawn and dusk. They quarrel over who may tune the Hist-shrine chime. One chime rings on a still night over a Kothringi cairn of beads under the oldest footings. A boatwright needs rare Ultherus herbs.",
+     "text": "Charms. The bead-setters make rings and necklaces of glass and silver that carry small enchantments, as the Kothringi wore beads. Their eldest gives lessons in enchanting, which are hard to find in Black Marsh. Travellers sell her their filled soul gems.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Argonians, immune to the Knahaten Flu that emptied this Kothringi town (2E 560 to 603), moved into the houses, went on using the old name because it belonged to the place and took up Kothringi habits that the Hist did not forbid. Nativists called them half-foreign. The ring was drawn by the Kothringi with a rope and a peg.",
+     "text": "The Kothringi built their town above the ground for protection. Their metal rope was strong enough to carry houses, so they raised pillars and hung the town in the middle. The Flu killed them in 2E 560. Argonians who could not catch it moved in and mended it in reed.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The elders post a watch and predators seldom cross the water. Beyond it lie the Ultherus swamp, Tumnatu hunters and deep-water predators.",
+     "text": "The town is safe. Slaughterfish swim in the drowned casting pits. Tumnatu hunters and large water predators are met outside the ring.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "lost-peoples.md has Kothringi music \"above all chimes — one Kothringi hung hundreds of tin and copper chimes from branches\", and kothringi.md has the round stone footings; twelve tuned towers on a drawn circle extend that."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "rests": "The Kothringi wove metal strands into their rope to make it stronger."
+    },
+    {
+     "rests": "At Korydon they made it strong enough to carry houses, then hung a town from it."
     },
     {
      "source": {
@@ -569,12 +577,12 @@
    "gives": [
     {
      "kind": "rootworm-stop",
-     "detail": "the root pool at the village tree",
+     "detail": "a plank stage at the root pool beside the Hist's islet",
      "count": 1
     },
     {
      "kind": "boat-stop",
-     "detail": "the boatwright's boat at the channel landing",
+     "detail": "the boatwright's boat at the landing outside the ring",
      "count": 1
     },
     {
@@ -584,7 +592,7 @@
     },
     {
      "kind": "trader-jeweller",
-     "detail": "chime-smith selling tin, silver and gems",
+     "detail": "the bead-setter: rings and necklaces with small enchantments, silver, gems and filled soul gems, which she also buys",
      "count": 1
     },
     {
@@ -604,27 +612,27 @@
     },
     {
      "kind": "forge",
-     "detail": "the chime-smiths' forge",
+     "detail": "the smithy at the foot of a pillar",
      "count": 1
     },
     {
      "kind": "anvil",
-     "detail": "the chime-smiths' forge",
+     "detail": "the smithy at the foot of a pillar",
      "count": 1
     },
     {
      "kind": "armour-workbench",
-     "detail": "the chime-smiths' forge",
+     "detail": "the smithy at the foot of a pillar",
      "count": 1
     },
     {
      "kind": "grindstone",
-     "detail": "the chime-smiths' forge",
+     "detail": "the smithy at the foot of a pillar",
      "count": 1
     },
     {
      "kind": "smelter",
-     "detail": "the chime-smiths' forge",
+     "detail": "the smithy at the foot of a pillar",
      "count": 1
     },
     {
@@ -639,48 +647,84 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Smithing (a chime-smith)",
+     "detail": "Journeyman Smithing trainer, a smith of the town",
      "count": 1
     },
     {
      "kind": "shrine-blessing",
-     "detail": "a blessing of the Hist (Resist Disease for eight hours), given at the village tree beside the chime-hung shrine",
+     "detail": "a blessing of the Hist (Resist Disease for eight hours), given at the shrine on the Hist's islet",
      "count": 1
     },
     {
      "kind": "trader-spells",
-     "detail": "the chime-smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness",
+     "detail": "the smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness",
      "count": 1
     },
     {
      "kind": "trainer",
-     "detail": "Illusion, Journeyman trainer, the chime-smiths' elder",
+     "detail": "Illusion, Journeyman trainer, the smiths' elder",
      "count": 1
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion, Still the Beasts (beasts within 30 feet will not attack for 60 seconds), given once by the tender of the Hist-shrine for a deed. Taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; the deed is to put them down, then hang the chime at the Hist-shrine",
+     "detail": "the Hist's communion, Still the Beasts (beasts within 30 feet will not attack for 60 seconds), given once by the tender of the Hist-shrine for a deed. A cracked Kothringi chime lies in a drowned casting pit among slaughterfish. The deed is to dive for it and hang it at the Hist-shrine",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trainer",
+     "detail": "Journeyman Enchanting trainer, the eldest bead-setter"
+    },
+    {
+     "count": 1,
+     "kind": "arcane-enchanter",
+     "detail": "an enchanting table in the bead-setters' house"
+    },
+    {
+     "kind": "combat-creature",
+     "count": 3,
+     "detail": "slaughterfish in the drowned casting pits",
+     "reward": "treasure"
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "old castings of copper and silver on the floor of the pits"
     }
    ],
    "made": {
     "method": "kit",
-    "family": "terraced stone",
+    "family": "hung on wire",
     "shape": "ring",
-    "crown": "a crown of chime-towers round the whole island",
-    "outline": "b0,100,3;G-40,8,6,3;G-30,8,6,3;G-20,8,6,3;G-10,8,6,3;G0,8,6,3;G10,8,6,3;G20,8,6,3;G30,8,6,3;G40,8,6,3;q-46,1.6,20;q-34,1.6,20;q-17,1.6,20;q17,1.6,20;q34,1.6,20;q46,1.6,20",
-    "materials": "A ring of timber houses on stone footings with twelve chime-towers and a round stone landing. Kothringi stone, timber, tin and copper, metal-woven rope.",
+    "crown": "twelve leaning stone pillars with chimes between them",
+    "outline": "q-46,3.4,27,0,-9;q-34,3,30,0,-6;q-20,2.6,32,0,-3;q20,2.6,32,0,3;q34,3,30,0,6;q46,3.4,27,0,9;b-40,20,1.4,15;b-22,20,1.4,12.5;b0,30,1.4,10.5;b22,20,1.4,12.5;b40,20,1.4,15;V-30,8,5,9;V-12,8,5,7;V10,8,5,7;V28,8,5,9;c-22,8,4,13.9;c4,9,4,11.9;c26,8,4,13.9",
+    "materials": "Grey fieldstone pillars, metal rope, plank, woven reed, copper chimes.",
     "kits": [
      {
       "kit": "kothringi-stone"
      },
      {
+      "kit": "woven-reed",
+      "part": "the hung houses"
+     },
+     {
       "kit": "argonian-stilt-reed",
       "part": "Chime-Keepers' set"
+     },
+     {
+      "kit": "kothringi-deep",
+      "part": "the bead chamber"
      }
     ],
-    "interiors": "About fifteen interiors. They are the elders' guest-house, the inn, shops and homes in the ring, and the foot of a chime-tower or two. All of them curve, with one door to the square and one to the water.",
-    "brief": "Stance: Ring of ground in water. Tradition: The Chime-Keepers, who built on the Kothringi's finest footings."
+    "interiors": "About fourteen. The elders' guest-house, the smithy at the foot of a pillar, shops and homes, all round, the hung ones with the pool in view through the floor. The bead chamber is below.",
+    "brief": "Ground: A round pool is dug inside the ring of ground, 60 metres across and up to 8 deep. The ring itself stays. Main quest 14 and Main quest 15 leave from here: the landing on the ring outside the pillars and the root pool at the islet are both reached on foot.",
+    "pieces": [
+     "leaning stone pillar, plain and with a stair",
+     "metal rope in three lengths, whole and fraying",
+     "hung deck, level and sloping",
+     "hung round house",
+     "casting pit with a bell mould, dry and drowned"
+    ]
    },
    "terrain_needs": [
     {
@@ -708,42 +752,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Truowa is a small trading city on the south-east shore of Lake Ulaish, where the lake's waters meet the Nushara channels toward Lilmoth. A merchant council tied to Lilmoth's commerce runs it. It is the interior's lake harbour, richer than the villages around it and wary of the Archwardens.",
+   "summary": "Truowa stands on one great wooden floor over Lake Ulaish, and its harbour is underneath. Boats come in out of the wind among tree trunks hung with lamps. Stairs go up from the landings to the streets. Traders who didn't want to live under the Xeech-Leel made it a town.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Truowa is a curved front of thirty tall thin houses shoulder to shoulder on the lake, rose, white and ochre, with stepped gables and their feet in the water. Each has a hoist-beam in its gable and a boat door below. Behind them are the warehouses, the harbour smithy and the quay tavern. A small Hist tree grows in the square behind the crane-house. The ferry stage and a shrine of Zenithar are on the deep-water quay, and the fishers' stilt quays are at the ends. The merchant council meets in the crane-house, where the floor is a trapdoor over the deepest water.",
+     "text": "From the lake it is a long table on dark legs, with tall narrow houses crowded on top, plastered rose, white and ochre. A crane-house with a striped roof stands at the edge. Closer, the legs are whole trunks with the bark on, set as thick as a wood. Lamps burn far in between them. That is the harbour. Shafts of daylight come down through holes in the street, each with a stair, a hoist and a landing. The Hist grows on a mud islet down among the posts, and its crown comes up through the largest hole into the square.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The harbour goes back a long way and grows darker and lower. The ferry and the merchants have the front landings. Behind them are fishers' berths and net-lofts, and the smugglers are behind those. Old trunks have fallen there, with slaughterfish living among them. Sunken boats lie on the bottom under the hoists.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "About 31 residents, mostly Argonian, with a few Imperial, Khajiit and Bosmer traders on the quay who have come up the river from Lilmoth's coast. Among them are council merchants, harbour watchmen, ferrymen, rice buyers and a tree-minder known to everyone. The Hist grows in a small city tree. The people worship Sithis in private. The foreign factors tend a shrine to Zenithar.",
+     "text": "About thirty, most of them Argonian, with a few Imperial, Khajiit and Bosmer traders. The merchants' council meets in the crane-house over its open trapdoor. The Lampbearers live on the front landing. People worship Sithis in private. Foreigners have a shrine of Zenithar on the quay. A tree-minder looks after the Hist from a boat.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Rice, fish, sap, feathers and clay come down the lake; cloth, tin, tools and salt go back up. The harbour master charges a mooring toll. The council controls the deep-water quay on the lake.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A merchant council runs the city, as one does in Lilmoth, and posts a harbour watch. Goods from the delta and the coast arrive here and go up the lake to Helstrom. A cargo of cloth has gone missing from the quay. The merchants blame the garrison of Fort Gysilla, which has begun to stop Truowa's boats, and the garrison blames the merchants. A trader from Lilmoth wants a guard for the boat journey to Helstrom.",
+     "text": "Gear for fighting in water. The smith makes tridents, spears and scaled armour that doesn't drag a swimmer down. The herb seller has potions and spell tomes of waterbreathing. Hunters and salvagers outfit themselves here before they go out on the lake.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Truowa does not appear in any song before its rise. It grew from a lake landing where interior goods were loaded onto coast-bound boats. In the generations after Umbriel destroyed Lilmoth, traders who would not live under the Xeech-Leel came here. Frontage was taxed by the pace, so everybody built narrow and high.",
+     "text": "Truowa grew from a landing on the lake. In the generations after Umbriel, traders came here who would not live under the Xeech-Leel. Storms broke up their first platforms, so they built one floor in place of many.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Safe inside the harbour watch. Smuggling and tolls start quarrels on the quay; out on the lake there are slaughterfish in the deep water and rival boatmen.",
+     "text": "The streets and front landings are safe. Slaughterfish and smugglers are at the back of the harbour.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "Extrapolation of lilmoth.md: \"A merchant city known for the sunken Imperial villas\" with \"council of powerful merchants\" and Argonian \"wooden stilts, platforms 'sometimes extending high into the air'\"; the tall narrow houses are ours."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/lilmoth.md",
+      "locator": "story/lore/lilmoth.md"
+     },
+     "rests": "Lilmoth's people build on platforms that stand on wooden stilts over the water."
+    },
+    {
+     "rests": "Traders from Lilmoth joined their platforms into one great floor on a stormy lake and put the harbour in the shelter underneath."
     },
     {
      "source": {
@@ -780,7 +832,7 @@
    "gives": [
     {
      "kind": "boat-stop",
-     "detail": "the lake ferry at the deep-water quay",
+     "detail": "the lake ferry at the front landing under the town",
      "count": 1
     },
     {
@@ -790,7 +842,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the harbour smith: iron and steel weapons, hide and scaled armour, ingots and tools",
+     "detail": "the harbour smith: tridents, spears and scaled armour light enough to swim in, with iron and steel",
      "count": 1
     },
     {
@@ -800,12 +852,12 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "a sap and herb seller",
+     "detail": "the diver's herb seller: waterbreathing potions and tomes, sap and healing herbs",
      "count": 1
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the quay tavern: fish stew, rice and ale",
+     "detail": "the quay tavern, half way up the front stair: fish stew, rice and ale",
      "count": 1
     },
     {
@@ -815,7 +867,7 @@
     },
     {
      "kind": "fence",
-     "detail": "a smuggler on the quay",
+     "detail": "a smuggler at the back of the harbour, under the town",
      "count": 1
     },
     {
@@ -879,27 +931,37 @@
      "asked_by": [
       "its stories"
      ],
-     "needs": "The Lampbearers' house on the quay, a home with a shop; a merchant's house with a room set aside."
+     "needs": "The Lampbearers' house, a home with a shop, on the front landing under the town with the lamps in their charge; a merchant's house with a room set aside, one of the narrow houses on the street."
     }
    ],
    "made": {
     "method": "kit",
-    "family": "foreign city",
-    "shape": "gabled",
-    "crown": "a striped harbour crane-house",
-    "outline": "G-36,6,17;G-30,6,19;G-24,6,16;G-18,6,20;G-12,6,18;G-6,6,21;G0,6,17;G6,6,20;G12,6,18;G18,6,16;G24,6,19;b32,9,15;q34,1,10,15,8;k48,20,3",
-    "materials": "A curved waterfront of narrow stepped-gable merchant houses on piles, with warehouses behind. Rose-washed plaster, timber, reed piles, tile.",
+    "family": "city on a table",
+    "shape": "crown-deck",
+    "crown": "tall narrow houses crowded on one floor, high over the lake",
+    "outline": "k0,92,9;p-30,9;p-22,9;p-14,9;p-6,9;p2,9;p10,9;p18,9;p26,9;b0,3,9;G-40,6,13,9;G-33,6,15,9;G-26,6,12,9;G-19,6,16,9;G-12,6,13,9;T0,16,17,2,9;G11,6,14,9;G18,6,17,9;G25,6,12,9;b36,11,13,9;c36,13,5,22;q41,1,9,17,7",
+    "materials": "Whole tree trunks with the bark on, plank, rose and white plaster, tile, lamps.",
     "kits": [
      {
-      "kit": "imperial-frontier",
-      "part": "drowned set"
+      "kit": "argonian-stilt-reed"
      },
      {
-      "kit": "argonian-stilt-reed"
+      "kit": "imperial-frontier",
+      "part": "merchants' houses"
+     },
+     {
+      "kit": "floating",
+      "part": "landings and boats"
      }
     ],
-    "interiors": "About eighteen interiors. They are the crane-house, merchants' tall houses, the Lampbearers' house and shop, warehouses, the smithy, the quay tavern and stilt homes at the ends. The merchants' houses are one narrow room to a floor with a boat door below and a hoist above.",
-    "brief": "Stance: Lake quay. Tradition: Lilmoth's merchants on the inland lake."
+    "interiors": "About eighteen. Narrow houses with one room to a floor and a hatch over the water, the crane-house, the smithy, the quay tavern, warehouses. The harbour below is out of doors, under the floor.",
+    "brief": "Ground: The shore is dug back so that the harbour floor under the town is 4 metres deep. Moving: hoists lift goods from the boats in the harbour through the holes in the street. The largest lifts them through the trapdoor of the crane-house.",
+    "pieces": [
+     "trunk post, sound, wormed and fallen",
+     "floor section with a light hole, a stair and a hoist",
+     "narrow plastered house, five fronts",
+     "crane-house over a trapdoor"
+    ]
    },
    "terrain_needs": [
     {
@@ -912,7 +974,8 @@
      "radius_m": 120,
      "why": "quays and the lake harbour"
     }
-   ]
+   ],
+   "what": "city on a table over its harbour"
   },
   {
    "id": "marzai",
@@ -950,12 +1013,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Pots go to Truowa and Aroxhu for salt and tin. Cypress for the fire comes from carvers at Heartwood.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A voriplasm, a crawling green slime, killed a stoker in the diggings. Red glaze came only from the chamber that split. At night a barge shows a lantern below the kiln. A wisp farther out draws egg-carriers into deep water.",
+     "text": "The kilns give off steady heat, so brewers have moved in above them. They sell strong potions of health and stamina in glazed jars.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1004,7 +1062,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the potters' stall at the landing, with potions in glazed jars, lockpicks, arrows, lamp oil and dyed cloth",
+     "detail": "the potters' stall at the landing, with strong potions of health and stamina in glazed jars, lockpicks, arrows, lamp oil and dyed cloth",
      "count": 1
     },
     {
@@ -1131,12 +1189,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Saltrice, a ferry toll across the braid and small trade with Helstrom's outposts for sap and eggs.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Julo is House Ulvarys' saltrice estate at the delta where Helstrom's waters spread into the lake. It follows the Stormhold manner of raised stone footings and causeways. In 4E 201 Aldyne Ulvarys, the house's matriarch, has her hall here. The great roll of the Owings that Aldyne Ulvarys and her family have bought lies in the cellar under it. The people whose Owings they own work the saltrice paddies. The house's fighters guard the farmhouses and the ferry. At each Root Talk the house still sends a gift of rice to Helstrom. The great roll lies in the cellar under the hall, behind a Master lock; the ferry-rope has been cut twice; a cairn on the nearest firm bank has been opened; a salt trader's body washed up at the paddies. A ferry and a fire at the lake's north-west corner.",
+     "text": "The egg-tenders brew a draught of rice and Hist sap that hardens the skin for a while. Travellers may buy one if the minder agrees.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1205,6 +1258,11 @@
      "kind": "free-bed",
      "detail": "the ferry hut",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-apothecary",
+     "detail": "the egg-tenders, who sell a draught of rice and Hist sap that hardens the skin for a while, if the minder agrees, with healing herbs"
     }
    ],
    "made": {
@@ -1241,7 +1299,7 @@
   {
    "id": "luntoc",
    "name": "Luntoc",
-   "what": "racks where fish are cooked into poison",
+   "what": "poisoners' raft on a drowned chimney",
    "status": "inhabited",
    "held_by": "a family of trodh fishers",
    "footprint_radius_m": 40,
@@ -1251,7 +1309,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Trodh are tiny fish that Argonians eat alive. Cooked, they are a deadly poison. The family on this islet cooks them, thousands at a time, on a great funnel of racks over one hearth. The oil goes to hunters. Dead herons lie round the foot of the racks.",
+   "summary": "Trodh are tiny fish that Argonians eat alive. Cooked, they are a deadly poison. A family cooks them here in a tall funnel of racks and sells the oil to hunters. Their home is a floating island of cut reed, tied to the chimney of a drowned farm.",
    "name_from": {
     "from": "map"
    },
@@ -1259,37 +1317,32 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A wide funnel of racks stands on its narrow end, matted on the outside with reed. Twelve rows lean outward round the hearth, so each drips clear of the row beneath. One gap leads in. A low hut stands beside it. An old causeway of stones comes out through the shallows. The islet smells of fish oil.",
+     "text": "A raft of reed as large as a market square is yellow at the edges and black in the middle. On it a funnel of racks stands narrow end down round a hearth of old black stone. A low hut is beside it. A square stone chimney comes up through the reed next to the hut.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Under the hearth is a round stone cistern with a dry floor. A stair goes down to it from the ash-hole. The family has thrown its pressed fish there for three generations. The small white bones stand in heaps as high as a person, with paths between them.",
+     "text": "The farmhouse is on the lake bed below, with its door open. The family throw the pressed bones down the chimney, so white fish bones have filled the kitchen as high as the table. The ground floor is under water. The attic is above it, inside the reed.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A mother, her brother, two daughters and a son. All are Argonian, so the poison does them no harm. They put the first trodh of each catch back alive, so that the shallows stay full.",
+     "text": "A mother, her brother, two daughters and a son. All are Argonian, so the poison does them no harm. They put the first trodh of each catch back alive.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Trodh oil, sold to hunters. The garrison of Fort Gysilla sends a boat for perch, smoked on a separate frame.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Giant mudcrabs have bred among the warm bones and dug out the footing of the hearth. The fire is out and the season's catch hangs raw. The garrison's boat has gone home half empty twice.",
+     "text": "Poisons. The mother sells trodh oil for arrows and blades in three strengths: one slows, one stops the breath and one paralyses. The garrison of Fort Gysilla sends a boat for smoked perch.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The cistern belonged to a Dunmer farm that is long gone. The mother's grandparents built the racks here because the shallows are thick with trodh.",
+     "text": "The farm belonged to Dunmer before the lake covered it. The mother's grandparents came here because the water was thick with trodh. They tied a raft to the chimney and have added reed to it ever since.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Cooked trodh is deadly to all but Argonians. Giant mudcrabs are in the cistern.",
+     "text": "Cooked trodh is deadly to every people but Argonians. Giant mudcrabs are in the farmhouse.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1300,35 +1353,34 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md"
      },
-     "section": "Food and drink",
-     "rests": "Argonians eat the small fish trodh alive. Cooked trodh is a deadly poison."
+     "rests": "Argonians eat the small fish trodh alive, and cooked trodh is a deadly poison."
     },
     {
-     "rests": "A family cooks trodh on purpose, because hunters will pay for the poison."
+     "rests": "A family cooks it on purpose and sells the poison."
     }
    ],
    "gives": [
     {
      "kind": "treasure",
-     "detail": "a stoppered horn of old trodh oil, a poison for a blade, stronger than what the family sells, on the ledge of the cistern",
+     "detail": "a stoppered horn of old trodh oil on the mantel in the farmhouse, stronger than any that the family sells",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "combat-creature",
-     "detail": "giant mudcrabs between the heaps of fish bones in the cistern",
+     "detail": "giant mudcrabs in the farmhouse kitchen",
      "count": 3,
      "reward": "treasure",
      "setting": "interior"
     },
     {
      "kind": "boss-chest",
-     "detail": "the grandfather's box behind the last heap of bones, with orcish arms and pearls",
+     "detail": "the grandfather's box in the attic, with orcish arms and pearls",
      "count": 1
     },
     {
      "kind": "trader-apothecary",
-     "detail": "the mother, who sells trodh oil and other poisons, dried herbs and fish scales",
+     "detail": "the mother: poisons that slow, that stop the breath and that paralyse, dried herbs and fish scales",
      "count": 1
     },
     {
@@ -1343,42 +1395,42 @@
     },
     {
      "kind": "fishing",
-     "detail": "fishing for perch off the causeway",
+     "detail": "fishing for perch off the raft",
      "count": 1
     },
     {
      "kind": "harvest-common",
-     "detail": "swamp reeds along the causeway",
+     "detail": "swamp reeds along the edge of the raft",
      "count": 3
     }
    ],
    "made": {
     "method": "kit",
-    "family": "woven reed",
+    "family": "floating reed",
     "shape": "vessel",
-    "crown": "the open rim of the racks, smoking",
-    "outline": "b0,46,1;v-6,30,15,1;q-6,7,5,1;G17,7,4,1",
-    "materials": "Poles, reed matting, fish, old black stone.",
+    "crown": "the open rim of the racks on a floating island, smoking",
+    "outline": "b0,48,1.6;v-7,28,14,1.6;q-7,7,5,1.6;d15,9,5,1.6;b6.5,2.6,6,1.6;C-26,6,5,1;C26,6,4,1",
+    "materials": "Cut reed, poles, fish, the black stone of a Dunmer farm.",
     "kits": [
+     {
+      "kit": "floating"
+     },
      {
       "kit": "woven-reed"
      },
      {
-      "kit": "argonian-stilt-reed"
-     },
-     {
-      "kit": "velothi-stone"
+      "kit": "velothi-stone",
+      "part": "the farmhouse"
      }
     ],
-    "interiors": "The space inside the racks, one hut and the bone cistern.",
+    "interiors": "The space inside the racks, one hut, and the drowned farmhouse.",
     "pieces": [
-     "leaning rack in twelve rows with reed matting",
-     "rack gap with a gutter",
-     "oil press",
-     "fish-bone heap, in three sizes",
-     "round cistern of black stone with a dry floor",
-     "ash-hole with a stair down"
-    ]
+     "rack in twelve rows",
+     "floating reed ground with a curled edge",
+     "Dunmer farmhouse, drowned, with a chimney that breaks the surface",
+     "fish-bone heap"
+    ],
+    "brief": "Ground: The islet is removed and the lake floor there taken down to 8 metres. The farmhouse stands on it. Ropes as thick as an arm go round the chimney. Dead herons float along the edge of the raft."
    },
    "demographics": {
     "basis": "planned",
@@ -1437,12 +1489,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Grain and smoked fish go to Fort Gysilla for less than they are worth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The egg is due. A swamp leviathan has dug nearer to it every week. A farmer took his axe down her tunnel and never returned. Both families will pay to be rid of her and may refuse the garrison grain.",
+     "text": "The retired cook was once in the kitchens at Fort Gysilla. Her onion soup and smoked eel are eaten before a long march, and she teaches the recipes.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1498,7 +1545,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the retired cook, who sells rice, smoked fish, onion soup and beer",
+     "detail": "the retired cook, who sells onion soup that restores stamina, smoked eel, rice, smoked fish and beer, and teaches her recipes",
      "count": 1
     },
     {
@@ -1598,12 +1645,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The garrison stops boats for the Archwardens. Food comes from Yalugo and Luntoc.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Wet reed heats by itself. The oldest coats have caught, because a guard opened the flue lids to warm three prisoners. Smoke has been in the lowest rooms for three days. Truowa's council wants the garrison replaced.",
+     "text": "The smith makes mail and steel shields for the garrison, and sells what they don't need.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1783,12 +1825,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Cures and dried dragon's-tongue go up to Korydon.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A Dunmer of Blackrose asked for sap to kill with and was refused. He cut the plant at night with bare hands. He lies dead in his boat, a chest beside him. The healers want to know who sent him.",
+     "text": "The healers grow poisons to learn their cures. They sell both, and dried dragon's-tongue, to customers who can tell them apart.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1843,7 +1880,7 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "the healers sell potions of healing and cure poison, dragon's-tongue and other ingredients",
+     "detail": "the healers sell potions of healing and cure poison, poisons, dried dragon's-tongue and other ingredients",
      "count": 1
     },
     {
@@ -1955,12 +1992,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The boat-wife's sons paddle to Korydon with eels, herbs and mended nets. The family's eggs go to the Hist there.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "If the last boat's rope parts, the family will lose that boat. The boat-wife needs Kothringi wire rope and would give her collar for a coil. She has heard of a bridge of it under Shard Hills.",
+     "text": "The boat-wife's green salve heals slowly for a whole day. She also sells spears and dried herbs from the second boat.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2014,7 +2046,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the boat-wife sells healing salves, herbs, fishing spears, torches and smoked eel in the second boat",
+     "detail": "the boat-wife sells a green salve that heals slowly for a whole day, dried herbs, fishing spears, torches and smoked eel in the second boat",
      "count": 1
     },
     {
@@ -2119,12 +2151,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "House fronts of old fieldstone, patched with wood and thatch, close off the wide places of the slot one above another. The hanging rock is their roof. An open forge glows halfway up. On the turf at the foot stands a huddle of crooked masts hung with new chimes, which knock together in the wind.",
+     "text": "House fronts of old fieldstone, patched with wood and thatch, close off the wide places of the slot one above another. The hanging rock is their roof. An open forge glows halfway up. On the turf at the foot stands a huddle of crooked pit props from the old mine, hung with new chimes that knock together in the wind.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Galleries follow the seam down into the hill between pillars that the miners left. The last had been walled shut with clay. There is a hole in the wall now. Behind it are the tin, the miners' chest and their dead.",
+     "text": "Galleries follow the seam down into the hill between pillars that the miners left. The last had been walled shut with clay. There is a hole in the wall now. Behind it are the tin, the miners' chest and giant spiders, with the miners' bones in their webs.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2134,12 +2166,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They cast chimes for Helstrom. By night Paatru leave river tin and take the chime hung out for them.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The nephew broke through the clay last month. The dead behind it walk. The tin is out of reach. The guide was last seen near a fire at Leaning Stakes. The chime-founder would pay to see Salt-Tooth's Naga gone.",
+     "text": "The founder's sister casts bells, but her steel is better. She makes maces with bell-metal heads, which stagger what they hit.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2149,7 +2176,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Flu-dead in the mine, giant snakes on the ridge path and Naga robbers at the edge of the wood.",
+     "text": "Giant spiders behind the clay wall, giant snakes on the ridge path and Naga robbers by the wood.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2194,7 +2221,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the chime-founder's sister at the forge sells ingots, tools, arrows and steel weapons and buys ore and hides",
+     "detail": "the chime-founder's sister at the forge sells maces with bell-metal heads that stagger what they hit, steel weapons, ingots, tools, arrows, buys ore and hides",
      "count": 1
     },
     {
@@ -2213,15 +2240,15 @@
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "Kothringi flu-dead in the lower galleries of the mine",
+     "kind": "combat-creature",
+     "detail": "giant spiders behind the clay wall in the lower galleries of the mine",
      "count": 6,
      "reward": "boss-chest",
      "setting": "interior"
     },
     {
      "kind": "combat-boss",
-     "detail": "the headman of the miners, who was laid nearest to the clay",
+     "detail": "the oldest of the spiders, in the walled gallery",
      "count": 1,
      "reward": "boss-chest",
      "setting": "interior"
@@ -2250,7 +2277,7 @@
      },
      {
       "kit": "outdoor-dressing",
-      "part": "the forge and the masts"
+      "part": "the forge and the props"
      }
     ],
     "interiors": "Three houses, the forge store and the mine, which has two galleries and the one behind the wall.",
@@ -2258,7 +2285,7 @@
      "cliff in sections with the slanting seam open along it",
      "house front to close a gap in rock, three widths",
      "casting floor with clay moulds",
-     "crooked mast hung with new chimes",
+     "crooked pit prop hung with new chimes",
      "clay wall with palm prints, whole and broken"
     ]
    },
@@ -2320,17 +2347,12 @@
     },
     {
      "aspect": "economy",
-     "text": "The menders repair chimes for Korydon. The hunters sell hides, horn and arrows to parties that cross the ridge.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A storm tore six treads and their harpoons from the third flight. A beam spans the gap. The menders want twelve harpoons from the cave. The elder mender climbed Aunike Crown two evenings ago and has not come home.",
+     "text": "Hunters of the ridge make bows of horn and sinew for shooting across the gap. They sell them with narrow-headed arrows that go through hide.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Kothringi hunters built here to sleep out of reach of snakes. Timber pegs slid out of the cracks, but barbed iron stayed. The Flu killed the Kothringi in 2E 560.",
+     "text": "Kothringi hunters built here to sleep out of reach of giant snakes. They used harpoons, because a barb and a line hold a snake that would shake off an arrow. Pegs slid out of the cracks, but barbed iron stayed.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2376,7 +2398,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the hunters sell bows, arrows and leather at their house on the ledge and buy pelts and meat",
+     "detail": "the hunters sell bows of horn and sinew, narrow-headed arrows that go through hide, and leather at their house on the ledge, and buy pelts and meat",
      "count": 1
     },
     {
@@ -2510,12 +2532,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The zealots live on fish and what they take from the dead. No fresh sap can be drawn.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The leader went to drink the dregs of the sap. A behemoth, the hulk that Hist sap can make of an Argonian, stands at the knot with the leader's collar on. Gatherers' kin at Helstrom want the last full sap-skin.",
+     "text": "Flakes of old, hard sap lie at the foot of the taps. An alchemist can make a strong resistance potion from them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2588,7 +2605,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "flakes of old Hist sap from the road's walls",
+     "detail": "flakes of old Hist sap from the road's walls, which make a strong resistance potion",
      "count": 1
     }
    ],
@@ -2697,12 +2714,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Ghost People fish both rivers at night. They have nothing to trade and speak to no other tribe.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The thieves came up into the cups from below. The last stolen clutch lies whole in the lowest hall, marked with a drop of sap, the Root-Folk's sign. An egg-tender who fled to Helstrom longs to have it back.",
+     "text": "The Ghost People do not trade. Their pale bone knives can be found where they have hunted.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2789,6 +2801,11 @@
      "kind": "boss-chest",
      "detail": "a locked chest in a niche behind the nest, beside the marked clutch",
      "count": 1
+    },
+    {
+     "count": 2,
+     "kind": "treasure",
+     "detail": "pale bone knives left where the Ghost People have hunted"
     }
    ],
    "quest_needs": [
@@ -2901,12 +2918,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hunters came for the down of the fellrunner, a flightless bird. An armband of it hides them in Murkwood.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The hunters came from Ixu-Maan. The fifth had the band of down and reached the pool unseen, but a medusa's snakes bit him there. A warden at Ixu-Maan asks travellers for news of his brother, one of the four.",
+     "text": "Fellrunner down catches in the branches. An armband of it makes its wearer hard to see in Murkwood.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2977,7 +2989,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "fellrunner feathers caught in the reeds under the hunters' racks",
+     "detail": "fellrunner down and feathers caught in the reeds under the hunters' racks",
      "count": 1
     }
    ],
@@ -3055,12 +3067,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The wardens live on what Helstrom's tree-minders send them by boat: food, arrows and poultices, which the quartermaster sells on to travellers. The egg-tender takes a small fee from rafts that pass between the south fork and the city.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Ixu-Maan is the Root-Folk's warden post on a low rise between the river arms south of Helstrom. Three rings of sharpened stakes circle the rise, and a lamp burns all night on a tall pole at its crest. Beyond the lamp the marsh is lethal ground. The warden-captain and a second warden stand watch in turns, and the captain sends hunters, sap-gatherers and any traveller with a blade to the places in the marsh that have gone bad. An egg-tender tends the nest-pit, and a grave-singer of the Sisei-Xul tends the grave-ground. A quartermaster sells what a traveller needs before going further in. The warden-captain has a list of places in the marsh that have gone bad and pays for word of each. The grave-singer asks travellers to bring back the grave-stakes of any dead whom they find out there. A warden's brother walked east to Medusa Fig and has not come back. The last place with a shop, a bed and a trainer before the deadliest marsh.",
+     "text": "The quartermaster sells poultices, cures and arrows to travellers going down the root-road. The warden captain teaches Archery.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3227,12 +3234,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The chiefs were buried with their goods, which are still below.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A guide from Nacydes took the lights for a camp and led two travellers toward them. All three are dead. The guide's pouch has a letter in it for his daughter. More stakes come loose in every flood.",
+     "text": "The chiefs were buried with bronze weapons and jade. Few have taken any and got away.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3297,7 +3299,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the first chief's grave-goods, in a chest at his feet",
+     "detail": "the first chief's grave-goods, bronze weapons and jade, in a chest at his feet",
      "count": 1
     },
     {
@@ -3363,7 +3365,7 @@
   {
    "id": "outpost-9-m85",
    "name": "Basket Willow",
-   "what": "house and eel-trap of living willow",
+   "what": "willow house on a floating island",
    "status": "inhabited",
    "held_by": "an eel-trapping family of the Root-Folk",
    "footprint_radius_m": 40,
@@ -3373,7 +3375,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A sandbar in the lake will not bear a post, so the family there grew a house. Four round rooms of living willow stand one on another. The third is dying. The cause is under water, where the roots have been trained into an eel-trap.",
+   "summary": "Basket Willow is a house grown from a living tree, on a floating island that the same tree made. The family who live here trained four round rooms from its branches, one on another.",
    "name_from": {
     "from": "built",
     "by": "the boatmen of the lake, who steer by it",
@@ -3397,37 +3399,32 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A leaning stack of green baskets stands in the shallows under a wide crown that hangs to the water. Each room is a ball of woven living stems, high enough for a person to stand upright. A stair of stems winds up the outside. Eel-smoke comes out of the lowest door. Yellow leaves are falling from the third room.",
+     "text": "Out on the open lake a wide green crown hangs down to the water. Under it is a leaning stack of woven balls, each a room, with a stair of living stems up the outside. Smoke comes from the lowest. The ground round it is soft and a few steps wide, with the lake on every side.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The willow's roots close round a room under the house, waist deep in water. It has a dry shelf round the wall and a mouth toward the open lake. Eels swim in and cannot find the way back.",
+     "text": "The roots hang down like a net with light coming through them. The family trained them into an eel trap. In the middle is a woven room, waist deep in water, with a dry shelf round it. Three long roots moor the island to the lake bed.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A mother and father, their grown son and his wife, and an aunt who smokes the catch. All are Root-Folk and belong to Helstrom's Hist. Each generation trains a room of its own.",
+     "text": "A mother and father, their grown son and his wife, and an aunt who cooks. All are Root-Folk and belong to Helstrom's Hist. Each generation trains a room of its own.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Smoked eels go to Marzai and Julo, and news to Helstrom.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Giant leeches came into the trap two years ago, so the family has not cut the roots back since. The uncut roots have choked one another and no longer feed the third room. The father wants the trap cleared.",
+     "text": "Food that heals, and a grown shield. The aunt's hot eel pie and willow beer restore a traveller's strength. Willow bark and resin from the tree go into her salves. The father grows shields on the branches, which takes him years for each.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The great-grandmother tied the first saplings together for a dry place to sleep. Her ties have grown into the bark of the lowest room.",
+     "text": "The great-grandmother tied the first saplings together to have a dry place to sleep. They grew into one trunk, and her knots can still be seen in the bark of the lowest room. The island formed round the roots later.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Giant leeches are in the root-trap. Slaughterfish swim off the sandbar.",
+     "text": "Giant leeches in the roots. Slaughterfish in the lake.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3438,11 +3435,10 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md"
      },
-     "section": "settlement-root-v1, Grounding",
-     "rests": "Argonians train living root and wood into shape. Root-training is one of their crafts."
+     "rests": "Argonians train living root and wood into shape."
     },
     {
-     "rests": "One family has trained a single willow into its whole house, because a sandbar will not bear a post."
+     "rests": "A family trained one willow into a house. Its roots have gathered so much reed and mud that the tree floats on an island of its own."
     }
    ],
    "gives": [
@@ -3466,7 +3462,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the aunt, who sells smoked eel, eel pie, bread and willow beer",
+     "detail": "the aunt: hot eel pie and willow beer that restore health and stamina, and willow-bark salves",
      "count": 1
     },
     {
@@ -3486,21 +3482,17 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish off the sandbar",
+     "detail": "slaughterfish round the island",
      "count": 3,
-     "reward": "treasure",
-     "setting": "nearby",
-     "spot": "off the sandbar",
-     "bearing_deg": 10,
-     "distance_m": 120
+     "reward": "treasure"
     }
    ],
    "made": {
     "method": "kit",
     "family": "living wood",
     "shape": "canopy",
-    "crown": "the drooping willow crown",
-    "outline": "b0,20,2;e-3,13,8,2;e0,11,7,9;e3,10,6.5,15.5;e5,8,6,21.5;e5,34,13,25;b-9,4,20,11;b19,4,24,9",
+    "crown": "the drooping willow crown, with water all round it",
+    "outline": "b0,24,1.6;e-3,13,8,1.6;e0,11,7,9;e3,10,6.5,15.5;e5,8,6,21.5;e5,34,13,25;b-9,4,20,11;b19,4,24,9;C-13,6,3,.6",
     "materials": "Live willow, reed, eel smoke.",
     "kits": [
      {
@@ -3508,15 +3500,19 @@
      },
      {
       "kit": "root-and-sap"
+     },
+     {
+      "kit": "floating"
      }
     ],
     "interiors": "Four round woven rooms and the root basket.",
     "pieces": [
      "woven willow room, in four sizes",
      "hanging crown",
-     "outside stair of living stems",
-     "root basket with a mouth"
-    ]
+     "root net seen from below",
+     "long mooring root"
+    ],
+    "brief": "Ground: The sandbar is removed and the lake floor there taken down to 12 metres."
    },
    "demographics": {
     "basis": "planned",
@@ -3586,12 +3582,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell bows, paddles and shafts to passing boats, and offcuts to Marzai for its kiln.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The last storm split the trunk from the third floor to the fifth. The bow-maker needs heartwood out of the fallen top to brace the split. A cask with the Truowa quay-mark is still on the landing, unclaimed.",
+     "text": "Black cypress makes a heavy bow with a long reach. The bow-maker sells them, and the boat-woman buys stolen goods after dark.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3640,7 +3631,7 @@
     },
     {
      "kind": "trader-fletcher",
-     "detail": "the bow-maker, who sells bows, arrows and bone knives",
+     "detail": "the bow-maker, who sells heavy bows of black cypress with a long reach, arrows and bone knives",
      "count": 1
     },
     {
@@ -3714,7 +3705,7 @@
    "what": "lodgings sawn in three giant mushrooms",
    "place_kind_id": "station",
    "status": "inhabited",
-   "held_by": "five Root-Folk boatmen and gatherers",
+   "held_by": "five Chime-Keeper boatmen and gatherers",
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D3",
@@ -3761,12 +3752,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They let beds and mend boats for salt, oil and iron.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A Dunmer trader died of swamp fever in the lowest bedroom. The wall closed over the door. Boatmen have promised his amulet to his brother at Blackrose. A herb-gatherer wants glowing caps taken to Korydon. Robbers strip a Blackrose boat.",
+     "text": "Glowing caps grow on the walls of every room. The gatherers sell them to alchemists and show a buyer which are poisonous.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3838,7 +3824,7 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "the herb-gatherers sell glowing mushrooms, potions and poisons",
+     "detail": "the herb-gatherers sell glowing caps, potions and poisons. They show a buyer which caps are poisonous",
      "count": 1
     },
     {
@@ -3920,7 +3906,8 @@
      "radius_m": 30,
      "why": "the landing"
     }
-   ]
+   ],
+   "culture_id": "oxblood"
   },
   {
    "id": "outpost-m13-m79",
@@ -3980,12 +3967,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They ferry travellers over the Panther River and make rubber gloves, boots and coats for hunters.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Naga from the Spine rob the ferry when it is full. They have taken its totem-stone. The naheesh offers a bounty on their seer. Travellers are also asked for news of the tribe's post at Wamasu-Uxith, silent since the rains.",
+     "text": "The hide-workers boil rubber sap into gloves, boots and coats. They protect the wearer from lightning, so wamasu hunters come here first.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4039,7 +4021,7 @@
     },
     {
      "kind": "trader-clothier",
-     "detail": "the hide-worker's partner sells rubber gloves and boots, hide coats and hoods in the lowest hut",
+     "detail": "the hide-worker's partner sells rubber gloves, boots and coats that protect from lightning, with hoods, in the lowest hut",
      "count": 1
     },
     {
@@ -4161,12 +4143,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Scale and shell went down the river by canoe. Hunters still come for both.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The broken totem now draws the beasts that it used to turn away. More wamasu come to lay each week. The naheesh, or elder, at Black-Bone Ferry has had no word from the post since the rains.",
+     "text": "Wamasu scale and shed shell lie in the shallows. Both make armour that resists shock.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4229,7 +4206,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "shed wamasu scale in the canoe shed",
+     "detail": "shed wamasu scale in the canoe shed and the shallows, for armour that resists shock",
      "count": 1
     }
    ],
@@ -4338,12 +4315,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The band robs travellers north of Helstrom and ransoms captives to their families.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The leader now lives in the lowest room and wants the band to follow. Half mean to go. The rest want the drain walled up. A Root-Folk sap-gatherer lies bound in a side cellar until his kin at Ixu-Maan pay.",
+     "text": "The band's loot is stacked in the upside-down shrine. Among it are onyx idols that a jeweller will buy.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4418,7 +4390,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the band's loot in the side cellar",
+     "detail": "the band's loot in the side cellar and the upside-down shrine, with onyx idols that a jeweller will buy",
      "count": 1
     },
     {
@@ -4531,12 +4503,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The band robs river boats and Black-Bone Ferry. House Cardruhn pays it to guard goods.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The bones on the bench belong to a rival leader killed last week. His band will want them, so the seer has doubled the guard at the landing. The stone under her bench is Black-Bone Ferry's totem-stone.",
+     "text": "Weapons and armour taken from river boats hang in the arch. The band's smith mends them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4608,6 +4575,11 @@
      "kind": "spell-tome",
      "detail": "Viperbolt, a poison spell, on the bench in the den beside a potion that cures poison",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "weapons and armour taken from river boats, mended and hung in the arch"
     }
    ],
    "quest_needs": [
@@ -4669,7 +4641,6 @@
    "name": "White-Tooth Mound",
    "what": "silted elven hall dug by captives",
    "place_kind_id": "outlaw-camp",
-   "culture_id": "forest-green",
    "status": "occupied",
    "held_by": "a Naga band under a one-eyed leader",
    "footprint_radius_m": 30,
@@ -4713,7 +4684,7 @@
     },
     {
      "aspect": "under",
-     "text": "In the first hall the silt comes up to the tops of the pillars, close under a carved ceiling. Farther in, the silt slopes down to the floor, where blue lamps still burn. Beyond are the guard-rooms of a Fenlord, an undead king of the marsh elves.",
+     "text": "In the first hall the silt comes up to the tops of the pillars. Farther in, the silt slopes down to the floor, where blue lamps still burn. Beyond are the guard-rooms of a Fenlord, a king of the marsh elves. Wisps drift there round the shining stones.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4723,12 +4694,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The band sells the shining stones down the river and robs travellers near Nacydes.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Since the hall was opened the Fenlord's dead servants have come up. The leader sends the captives in first. Two have not come back. The people of Nacydes would pay to see the band gone.",
+     "text": "The shining stones that the captives dig up can be cut and set. The leader has the finest in the tent by the pit.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4738,7 +4704,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Naga round the pit and in the first hall. Undead servants of the Fenlord in the deep halls.",
+     "text": "Naga round the pit and in the first hall. Wisps in the deep halls, which drain life.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -4793,12 +4759,12 @@
     },
     {
      "kind": "treasure",
-     "detail": "rings and silver taken from the captives, in the leader's tent",
+     "detail": "cut shining stones, rings and silver taken from the captives, in the leader's tent by the pit",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "undead servants in elven arms, in the deeper hall and the guard-rooms",
+     "detail": "wisps in the deeper hall and the guard-rooms, round the shining stones",
      "count": 6,
      "reward": "boss-chest"
     },
@@ -4907,12 +4873,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The face is a low red dome with two round holes for eyes and a mouth wide enough for ten to walk in abreast. A small dome stands on each side. At the broken lip the coats of clay show like the rings of a cut tree. Black water comes up to the chin. Toads call from the reeds.",
+     "text": "The face is a low brown dome with two round holes for eyes and a mouth wide enough for ten to walk in abreast. A small dome stands on each side. At the broken lip the coats of clay show like the rings of a cut tree. Black water comes up to the chin. Toads call from the reeds.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Five galleries of red clay go down from the back of the mouth, one below another. Spade marks of one shape cover every wall. Water stands waist deep between dry ledges. In the last hall sits the band's old totem, a clay figure twice the height of a Naga.",
+     "text": "Five galleries of brown clay go down from the back of the mouth, one below another. Spade marks of one shape cover every wall. Water stands waist deep between dry ledges. In the last hall sits the band's old totem, a clay figure twice the height of a Naga.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4922,12 +4888,7 @@
     },
     {
      "aspect": "economy",
-     "text": "By night they leave river tin, frogspawn and mudpot herbs at Nacydes and take the chime hung out for them.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The crack must be filled before the next flood. New clay comes from the deepest gallery, where death hoppers, the great frogs of the marsh, have bred. A drowned caravan's goods are heaped beyond it in the old totem's lap.",
+     "text": "The Paatru gather frogspawn and brew a poison that numbs. They leave jars of it by night for those who leave tin.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5008,7 +4969,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "mudpot herbs and frogspawn along the ledges",
+     "detail": "mudpot herbs, frogspawn and jars of numbing poison along the ledges",
      "count": 1
     }
    ],
@@ -5018,11 +4979,11 @@
     "shape": "face",
     "crown": "the brow of the clay face",
     "outline": "m0,60,1.6;d0,32,14,1;-e-7,4.6,4.6,8.2;-e7,4.6,4.6,8.2;-b0,14,4,1.6;d-25,10,6,1;d24.5,11,7,1",
-    "materials": "Red clay, coat upon coat, smoke, black water.",
+    "materials": "Brown swamp mud, coat upon coat, smoke, black water.",
     "kits": [
      {
       "kit": "red-clay-mound",
-      "part": "the face, the domes and the galleries"
+      "part": "the face, the domes and the galleries, in brown swamp mud"
      }
     ],
     "interiors": "The mouth is a hall of its own. The five galleries go on from it as one interior.",
@@ -5101,12 +5062,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish, eels and reed mats go to Marzai and Julo. Pots come back.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Hackwings have taken to the backbone, where the catch is dried. They have killed a netter. The headwoman offers the spear of the kill to whoever drives them off. She blames Marzai for a cut net-line and wants a go-between.",
+     "text": "The camp carves the leviathan's smaller bones into clubs, knives and shields as hard as iron. Its netters sell them from a stall behind the teeth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5160,7 +5116,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a netter's stall behind the teeth, with smoked fish, hide armour, bone arrows and mats",
+     "detail": "a netter's stall behind the teeth, with clubs, knives and shields carved from the leviathan's bones, hide armour, bone arrows and smoked fish",
      "count": 1
     },
     {
@@ -5269,12 +5225,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Pelts, herbs and fish go to Korydon, where the hunters are not let in.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Giant spiders have moved into the marshweed beds behind the camp. The smoke lane is the only way through the flies. When the last bundle burns the people will be shut in. Korydon's elders say these hunters stole a chime.",
+     "text": "The herb-wife's black grease hides a hunter's smell, and beasts notice the wearer late. She sells poisons too.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5406,7 +5357,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A mast leans over a crack in the highest rock of Aunike Ridge. Glass beads are strung on the ropes that stay it. The Kothringi let their dead down from its head into the dark. One of the ropes has been cut this week. The mast has dropped a yard.",
+   "summary": "A tall hoist leans over a crack in the highest rock of Aunike Ridge. Glass beads are strung on the wires that hold it up. The Kothringi lowered their dead from it into the dark. One wire has been cut this week, and the hoist has dropped a yard.",
    "name_from": {
     "from": "built",
     "by": "the Chime-Keepers of the ridge's hamlets, when they settled there after 2E 560",
@@ -5430,7 +5381,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The summit is bald and dry. The mast has an iron hook at its head. The lip of the crack is grooved where ropes ran over it. Straight stays of twisted metal go down to a ring of stone posts. Their beads click in the wind and flash in the sun. Mourners' steps go down one side of the crack.",
+     "text": "The summit is bald and dry. The hoist has an iron hook. The lip of the crack is grooved where ropes ran over it. Straight wires of twisted metal go down from the hoist to a ring of stone posts. Their beads click in the wind and flash in the sun. Mourners' steps go down one side of the crack.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5445,17 +5396,12 @@
     },
     {
      "aspect": "economy",
-     "text": "The Kothringi left their dead with beads and arms. Robbers now come for both.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Two robbers cut a stay for its beads and opened six cairns before the snakes woke. The mender went after them and has shut herself in the vault, calling out. If more stays go, the mast will close the crack.",
+     "text": "The Kothringi left beads and arms with their dead. Robbers have opened the nearer cairns.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The ridge's Kothringi brought their dead here until 2E 560. The bare summit had no loose stone for cairns. Slabs fallen from the cavern's roof gave them plenty.",
+     "text": "The ridge's Kothringi brought their dead here until 2E 560. The cavern was their special burial place. The miners among them built the hoist, as they would over a shaft.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5484,7 +5430,7 @@
      "rests": "their rope of woven metal strands"
     },
     {
-     "rests": "the cairns stand in a cavern under a bare summit, where the loose stone lay"
+     "rests": "the cairns stand in a cavern that was the ridge's special burial place"
     }
    ],
    "gives": [
@@ -5502,7 +5448,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "a robber's sack among the opened cairns, with silver, coloured glass beads and small gems",
+     "detail": "a robber's sack among the opened cairns, with Kothringi arms, silver, coloured glass beads and small gems",
      "count": 1
     },
     {
@@ -5516,13 +5462,13 @@
     "method": "kit",
     "family": "Kothringi burial ground",
     "shape": "mast-group",
-    "crown": "the head of the hoist mast",
+    "crown": "the head of the hoist",
     "outline": "M0,64,15;q3,3,25,14,-6;L-13,1.8,20,12,12;L12,1.8,20,12,-14;e0,6,5,13;b-14,2.4,3,11;b14,2.4,3,11",
     "materials": "Bare rock, metal rope, coloured glass, iron, bronze.",
     "kits": [
      {
       "kit": "kothringi-stone",
-      "part": "the mast, the posts and the steps"
+      "part": "the hoist, the posts and the steps"
      },
      {
       "kit": "kothringi-deep",
@@ -5535,11 +5481,12 @@
     ],
     "interiors": "One cavern and the headmen's vault.",
     "pieces": [
-     "leaning hoist mast with bead-strung stays",
+     "leaning miners' hoist with bead-strung wires",
      "tall cairn set with glass beads, four shapes",
      "cavern wall set with beads",
      "bronze vault gate"
-    ]
+    ],
+    "brief": "Moving: the hoist's basket still goes down into the cavern. Whether a person can ride in it is settled when the place is built."
    },
    "terrain_needs": [
     {
@@ -5602,12 +5549,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Bread, reed and pitch come up from Nacydes. The sentry sends down soot for dye.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A giant snake has nested on the black hearth, so the sentry has no way to call for help. He wants it killed. He burns wet reed each evening. The sentry before him has not been found.",
+     "text": "The sentry can see half the ridge. For a meal she'll mark a map with places that she has noticed from up there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5668,6 +5610,11 @@
      "kind": "treasure",
      "detail": "the last sentry's pack beside his body in the crevice, with his silver and two scrolls of Frenzy that he had bought against the Naga of Salt-Tooth",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-general",
+     "detail": "the sentry by the hearths, who marks a place on the player's map for a meal, and sells torches and arrows"
     }
    ],
    "made": {

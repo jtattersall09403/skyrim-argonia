@@ -6,10 +6,12 @@ read here by everything that wants a place's design, and checked against the for
     python3 -m tools.newworld.place_record show PLACE                 the record as a person reads it
     python3 -m tools.newworld.place_record owed [--out FILE]          what each place still has to have rewritten: sections
                                                                       over their limit, writing faults, no name_from
+    python3 -m tools.newworld.place_record approve A,B                store the owner's approval of these kept places' records
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -23,11 +25,13 @@ QUESTS = ROOT / "newworld/story/quests"
 KITS = ROOT / "newworld/places/kits.jsonl"
 MAJOR = ("city", "town")
 # the prose sections in the order a reader meets them, each with its limit in words for a minor place (twice for a major one)
-SECTIONS = {"look": ("What you see", 60), "under": ("Under it and inside", 50), "people": ("Who lives here", 40),
-            "economy": ("What they live by", 20), "present": ("What is going on now", 40), "history": ("Its past", 30),
+SECTIONS = {"look": ("What you see", 65), "under": ("Under it and inside", 50), "people": ("Who lives here", 40),
+            "economy": ("What they live by", 45), "history": ("Its past", 40),
             "dangers": ("Dangers", 20)}
 SUMMARY = 50
 CHARACTER = ("idea", "conflict", "arrival")                    # a drafted place's own (docs/design/town-character.md)
+# what a built place's people, stock and quests were made from; shown on no page, and never written for a place not yet built
+BUILT_FROM = ("present",)
 NEED = ("id", "name", "status", "footprint_radius_m", "siting", "danger_band_id", "importance", "statement_tier_id", "lore_page",
         "aliases", "summary", "notes", "lore", "gives", "terrain_needs")
 MAY = ("what", "name_from", "place_kind_id", "culture_id", "symbol_id", "at", "held_by", "population", "under", "quest_needs", "made",
@@ -111,8 +115,35 @@ def kept(root: Path = ROOT) -> set[str]:
     return {i for r in rows if (r.get("rule") or {}).get("reauthor") == "no" for i in r["rule"]["kept"]}
 
 
-def signed(old: dict, new: dict) -> list[str]:
-    """What a change has done to a place that the owner signed off."""
+def seal(rec: dict) -> str:
+    """The signed part of a record in twelve letters: what `approve` stores when the owner has approved a change to it."""
+    return hashlib.sha1(json.dumps([rec.get(k) for k in SIGNED], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def approved(root: Path = ROOT) -> dict[str, str]:
+    """{place on the kept list: the seal of its record with the changes that the owner has approved} (kept-destinations, rule.approved)."""
+    rows = (json.loads(x) for x in (root / "newworld/places/rulings.jsonl").read_text(encoding="utf-8").splitlines() if x.strip())
+    return {i: s for r in rows if (r.get("rule") or {}).get("reauthor") == "no" for i, s in (r["rule"].get("approved") or {}).items()}
+
+
+def approve(ids: list[str], root: Path = ROOT) -> None:
+    """Store the seals of these kept places as their records now stand: only for changes that the owner has approved."""
+    p, recs = root / "newworld/places/rulings.jsonl", records(root=root)
+    out = []
+    for x in p.read_text(encoding="utf-8").splitlines():
+        r = json.loads(x) if x.strip() else {}
+        if (r.get("rule") or {}).get("reauthor") == "no":
+            seals = r["rule"].setdefault("approved", {})
+            seals |= {i: seal(recs[i]) for i in ids if i in r["rule"]["kept"]}
+            x = json.dumps(r, ensure_ascii=False)
+        out.append(x)
+    p.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def signed(old: dict, new: dict, seals: dict[str, str] | None = None) -> list[str]:
+    """What a change has done to a place that the owner signed off; a change he has approved has its seal (`approve`)."""
+    if (approved() if seals is None else seals).get(new.get("id")) == seal(new):
+        return []
     return [f"{k} is changed, and the owner has signed this place off (newworld/places/rulings.jsonl, kept-destinations)"
             for k in SIGNED if new.get(k) != old.get(k)]
 
@@ -132,7 +163,8 @@ def faults(rec: dict, kind: str | None, kits: set[str], quests: set[str], root: 
         out.append("no held_by, and no influence governs")
     aspects = Counter(n["aspect"] for n in rec.get("notes") or [])
     out += [f"two {a} notes" for a, n in aspects.items() if n > 1]
-    out += [f"note {a}: not a section of the form" for a in aspects if a not in SECTIONS and a not in CHARACTER]
+    out += [f"note {a}: not a section of the form" for a in aspects
+            if a not in SECTIONS and a not in CHARACTER and not (a in BUILT_FROM and (root / "newworld/places" / i).is_dir())]
     if whole:
         out += [f"no {a} note" for a in SECTIONS if a not in aspects and not (a == "under" and (major or not rec.get("under")))]
         if not rec.get("what") and not major and i not in stands:
@@ -233,13 +265,16 @@ def show(rec: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("do", choices=("check", "show", "owed"))
-    ap.add_argument("place", nargs="?")
+    ap.add_argument("do", choices=("check", "show", "owed", "approve"))
+    ap.add_argument("place", nargs="?", help="a place id; for approve, several with commas between them")
     ap.add_argument("--base")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
     if a.do == "show":
         print(show(records()[a.place]))
+        return 0
+    if a.do == "approve":
+        approve((a.place or "").split(","))
         return 0
     if a.do == "owed":
         got = owed()

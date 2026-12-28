@@ -673,8 +673,7 @@ function showPlace(id) {
   const m = p.made, made = m ? factsHtml([["Kits", m.kits.join(", ")], ["Built from", m.from], ["Materials", m.materials], ["Rooms", m.rooms], ["For its builder", m.brief], ["To be made", m.new.join(". ")]]) : "";
   const best = p.gives.find(g => g.seq === p.best), rest = p.gives.filter(g => g !== best);
   const extra = {
-    people: `<p class="sub">${dim([p.held ? "Held by: " + p.held : "", p.pop ? `${p.pop} live here` : "", p.status].filter(Boolean).join(" · "))}</p>${p.hands.map(([f, t]) => `<p><b>${esc(f)}</b>: ${esc(t)}</p>`).join("")}${p.state.map(([h, t]) => fold(h, `<p>${esc(t)}</p>`)).join("")}`,
-    present: [["The quarrel", p.conflict], ["On arrival", p.arrival]].filter(x => x[1]).map(([h, t]) => `<p><b>${h}.</b> ${esc(t)}</p>`).join(""),
+    people: `<p class="sub">${dim([p.held ? "Held by: " + p.held : "", p.pop ? `${p.pop} live here` : "", p.status].filter(Boolean).join(" · "))}</p>${p.hands.map(([f, t]) => `<p><b>${esc(f)}</b>: ${esc(t)}</p>`).join("")}${[["The quarrel", p.conflict], ["On arrival", p.arrival]].filter(x => x[1]).map(([h, t]) => `<p><b>${h}.</b> ${esc(t)}</p>`).join("")}${p.state.map(([h, t]) => fold(h, `<p>${esc(t)}</p>`)).join("")}`,
     dangers: `<p>${p.danger.filter(x => x[2]).map(([k, v, id]) => `${k} ${bandChip(id, v)}`).join(" ")}</p>${fold("How hard it is, and why", p.danger.map(([k, v, id, why]) => `<p><b>${k}</b> ${id ? bandChip(id, v) : esc(v)} ${dim(why)}</p>`).join(""))}${(p.enc || []).map(e => `<p><b>${esc(e.k)}</b> near it: ${esc(e.d)}, at ${esc(e.spot)} <span class="mono">(${esc(e.at)})</span> ${bandChip(e.s, e.sl)} ${dim(e.sw)} Reward ${bandChip(e.r, e.rl)} ${dim(e.rw)}</p>`).join("")}`,
   };
   setBody(`<button class="back" data-home>← Overview</button>

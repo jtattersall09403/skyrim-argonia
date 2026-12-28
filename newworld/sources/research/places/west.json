@@ -36,7 +36,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The market is busy with hunting produce, herbs, red-clay pottery from the Onkobra delta and goods of the Leyawiin trade. The cooks serve outsiders a swamp food that a foreign stomach can manage. River boats bring Middle Argonian goods down to the quay; salt and iron go out to the Naka-Desh river stations.",
+     "text": "Leyawiin's goods reach the marsh through Gideon: Imperial steel, potions, books and wine. The arena's smith sells weapons for the pit, and a relic dealer buys what diggers bring out of the mangroves. Two mages sell spells.",
      "tier": "CANON_DERIVED"
     },
     {
@@ -702,12 +702,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Herbs and live trodh, a fish poisonous when cooked, go to Gideon for salt. Red Wallow's hunters bring skins.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The mud is rising along the low side. The households argue over which piece to cut loose first. The woodcutters fled from Shard Hills and left their saws there. They would pay to have them back.",
+     "text": "The herb-woman sells live trodh to poisoners, and healing potions to everyone else.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -768,7 +763,7 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "the herb-woman sells healing potions, herbs and mortars",
+     "detail": "the herb-woman sells healing potions, live trodh for poisoners, herbs and mortars",
      "count": 1
     },
     {
@@ -877,12 +872,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish and eel go up the road to Gideon. The village's eggs go by cart to Gideon's tree.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The net across the harbour gap was cut. Slaughterfish have come in, so the lanterns cannot be changed. Two families blame each other. The divers' grown son did it, to take a boat out by night.",
+     "text": "Strait divers grease themselves with fish fat against the cold, and sell it with short spears. The net-mender makes oilskins.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -952,7 +942,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the net-mender sells leather, daggers, arrows, oilskins and torches",
+     "detail": "the net-mender sells oilskins, short spears, jars of fish fat against the cold, leather, daggers, arrows and torches",
      "count": 1
     },
     {
@@ -1076,12 +1066,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Flour and arrows come from Gideon. Its merchants stop to drink and to mend their wheels.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The leaning tower's stump is sinking. The captain wants the old arms out of it. Death hoppers have bred in the armoury, but he cannot spare a soldier from the road. Gideon has asked for the smuggler in the stockade.",
+     "text": "The smith salvages Legion shields and faces them with reed-hardened hide, which stops arrows.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1145,7 +1130,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the smith sells steel weapons, shields, arrows and hide armour",
+     "detail": "the smith sells Legion shields faced with hide that stops arrows, steel weapons, arrows and hide armour",
      "count": 1
     },
     {
@@ -1270,12 +1255,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The potters pack pots in saltrice and sell both in Gideon.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A gallery has fallen in. Water and death hoppers have got into the lowest hall. The potters want them driven out before the damp brings down more. A buyer in Gideon wants the lost blue glaze.",
+     "text": "The glazer's minerals burn, freeze or spark when thrown. He sells them in small jars.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1319,7 +1299,7 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "the glazer sells bottles, fire salts, ground minerals and potions from the house nearest the road",
+     "detail": "the glazer sells small jars of minerals that burn, freeze or spark when thrown, fire salts, bottles and potions from the house nearest the road",
      "count": 1
     },
     {
@@ -1390,7 +1370,7 @@
   {
    "id": "gul-tej",
    "name": "Gul-Tej",
-   "what": "plank market roofed wholly in coloured awnings",
+   "what": "market under a hall of living bamboo",
    "status": "inhabited",
    "held_by": "A council of Lukiul and Naka-Desh trader families",
    "population": 13,
@@ -1401,42 +1381,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A plank market spans a river fork under awnings so crowded that no roof shows, where the edge of town is wherever the shade stops. It is the last settled stop before the Naka-Desh river stations, on the eastern road out of Gideon.",
+   "summary": "Giant bamboo stands on both banks where the river forks. Its tops have been bent together and tied, and they have grown into a green hall over the water. The market is inside. The road from Gideon ends at its caravan yard.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Red, yellow, brown and blue cloth, slung from mast to mast, makes a tilting patchwork over the fork. Stalls stand on the plank deck with boats tied in rows beneath. Thirteen houses ring the edge with their backs to it, among them the inn with a loft room over the cook-house. The caravan yard with the carter's stand lies on the Gideon road.",
+     "text": "From the road it is a long high back of leaves with light coming through. Inside, the poles stand in pairs down both sides, each as thick as a person, and meet in points far overhead. The river runs down the middle. Plank floors on either side are full of stalls, with boats tied between them. Cut stems are used for gutters, cups, scaffolds and the walls of the houses. The poles knock together when the wind blows. The caravan yard is on the Gideon side, in the open.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Naka-Desh families have pens under the plank floors, where they rear osheeja gars. They bridle these fish and use them to hunt others. A swimmer can go from one end of the market to the other below the stalls.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Lukiul traders, Archein landholders, caravan drivers, Naka-Desh fishers and a few Nibenese herb dealers. There is a Dibella wayside shrine and a Naka-Desh chime post where riddle-games are played.",
+     "text": "About thirteen: traders, some of them Argonians brought up in Gideon, Nibenese herb dealers, Naka-Desh fishers and drivers. The traders settle quarrels among themselves. The Naka-Desh trade for salt and iron, and they'll always stop to hear a new riddle. A wayside shrine of Dibella stands in the yard.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Gideon's salt and iron, with herbs, go for river fish, clay and osheeja gar. River boats serve the Onkobra line.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "About thirteen people live in this gate from Gideon to the interior, where a council of traders settles disputes and answers to Gideon's council, with no Warden toll gate on the fork. There are a riddle contest with a prize, a quarrel over salt and a caravan that has not come.",
+     "text": "Bows. Craftsmen glue strips of bamboo into light bows and cut the rest for staves and arrows. Hunters come for them from both sides of the river. The herb dealers sell plants from the Gideon country. The cook-house is known for hot dishes that let a traveller go all day.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Naka-Desh met traders at this fork long before the Empire came, bringing fish and clay from the interior and taking away salt and iron. Rent here is paid for shade and not for ground.",
+     "text": "The Naka-Desh and the traders of Gideon met at this fork to barter, in the shade of the grove. The stems were tied over to shelter the boats from rain, and later traders carried on.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The town is safe, but the roads are wild and Paatru camps lie west of the river.",
+     "text": "The town is safe. Paatru camps lie west of the river, and the roads are wild.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "Extrapolation of material-culture.md's coastal kit (\"wooden stilts, platforms 'sometimes extending high into the air'\") and of Naka-Desh traders (tribes.md: they \"don't care for cultural exchange - except riddles\"); the awning-roofed market deck is ours."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "rests": "Bamboo grows in Black Marsh, and Argonians train living plants into walls."
+    },
+    {
+     "rests": "At Gul-Tej traders bent a grove of giant bamboo over the river until it closed into a roof."
     },
     {
      "source": {
@@ -1485,13 +1473,13 @@
      "count": 1
     },
     {
-     "kind": "trader-blacksmith",
-     "detail": "a smith who works Gideon's iron into weapons, armour and arrows",
+     "kind": "trader-fletcher",
+     "detail": "the bowyer: bamboo bows, staves and arrows with iron heads",
      "count": 1
     },
     {
      "kind": "trader-hunter",
-     "detail": "a Naka-Desh hide-buyer at the boat rows",
+     "detail": "a Naka-Desh hide-buyer at the boats",
      "count": 1
     },
     {
@@ -1501,7 +1489,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the caravan yard's cook-house: gar stew, rice and ale",
+     "detail": "the caravan yard's cook-house: hot dishes that slowly restore stamina, rice and ale",
      "count": 1
     },
     {
@@ -1527,18 +1515,28 @@
    ],
    "made": {
     "method": "kit",
-    "family": "stilt and reed",
-    "shape": "sail",
-    "crown": "forty awnings at every angle over the water",
-    "outline": "k0,80,3;L-32,12,3,7,3;L-22,12,3,9,-3;L-10,14,3,8,4;L3,12,3,10,-3;L15,13,3,7,3;L28,14,3,9,-4;p-27,15;p-16,15;p-3,16;p9,15;p22,15",
-    "materials": "A plank market deck under slung awnings, ringed by reed-thatched stilt houses. Plank, sailcloth, reed thatch, tin chimes.",
+    "family": "living bamboo hall",
+    "shape": "long-roof",
+    "crown": "a high pointed back of leaves over the river",
+    "outline": "c0,26,27;g0,72,24;-c-24,9,15;-c-12,9,17;-c0,10,18;-c12,9,17;-c24,9,15;c-38,10,17;c38,10,17;G-54,9,7;p-46,24;p46,23",
+    "materials": "Living and cut bamboo, plank, rope, reed, some Gideon iron.",
     "kits": [
+     {
+      "kit": "canopy",
+      "part": "living bamboo"
+     },
      {
       "kit": "argonian-stilt-reed"
      }
     ],
-    "interiors": "About thirteen interiors. They are the inn with its loft over the cook-house, shops and homes with their backs to the market. Each is a small plain house whose best roof, ceiling or partition was once a boat's cloth.",
-    "brief": "Tradition: The Gideon frontier's marsh traders."
+    "interiors": "About eleven. The inn, the smithy, shops and homes, walled in split bamboo. The hall itself is out of doors.",
+    "pieces": [
+     "pair of living bamboo clumps tied into an arch, in leaf and in flower",
+     "split bamboo wall and house front",
+     "plank market floor",
+     "gar pen among roots",
+     "lookout in the crown, with a stair"
+    ]
    },
    "terrain_needs": [
     {
@@ -1606,12 +1604,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The diggers sell its mirrors and carved stone in Gideon, where Ovinius Calo buys.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Four diggers opened the cellar and fell out over the finds. The youngest barred himself in the far room with the best of them. The other three sit outside his door with drawn blades.",
+     "text": "Beads, bronze mirrors and carved stone hang in the roots. Ovinius Calo in Gideon buys them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1669,7 +1662,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the offerings on the cellar's shelves, silver mirrors, gems and scent jars",
+     "detail": "the offerings on the cellar's shelves and in the roots: beads, bronze and silver mirrors, gems and scent jars, which Ovinius Calo in Gideon buys",
      "count": 1
     },
     {
@@ -1726,7 +1719,7 @@
    "id": "kothringi-ruin-m25-m80",
    "name": "Eurydike",
    "status": "ruined",
-   "held_by": "Abandoned to the dead; diggers and Naka-Desh chime-hangers come and go",
+   "held_by": "Abandoned to the dead; diggers from Gideon come and go",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "swamp",
@@ -1735,42 +1728,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Eurydike is a Kothringi ruin in the Kotherra Mangroves. It is the hall of Kothringi knights who served in Gideon's Second-Era garrison. Its dead still walk the barracks, and Gideon's diggers work its tombs.",
+   "summary": "Eurydike was a hall of Kothringi knights who served in Gideon's garrison. Pairs of curved stone blades meet overhead along its whole length, like swords raised in a salute. Under it is a wide stone road that the knights guarded for the old Argonian kings. They died here of the Flu, shut in by their own garrison, and they still walk.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Eurydike is one long hall with no roof and a single row of broken columns down its middle, like a spine with the ribs taken away. The knights ate and slept in the one hall, and the barracks wing stands across its back end, fallen in along one side but with its door and lower rooms still whole. The stone tomb door with its keystone socket is in the end wall under the shield. The columns are all broken at the height of a mounted man's sword. On the swamp's edge north of Gideon, with wild boar in the nave. A ruin that is a rank of soldiers.",
+     "text": "From the Gideon road it looks like two ranks of giants with their swords raised. Each sword is a curved blade of pale stone that rises out of the mangroves and meets its partner high overhead. A stone ridge runs along the top from the first pair to the last. Strips of green copper hang from it and knock together in the wind. Boars root about on the floor. The barracks at the far end still have their walls and roof. A carving of wind and waves, for Kynareth and Mara, is over the door. Two iron brackets for a bar are on the outside of the frame.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The barracks are a long low room with stone bunks down both walls and sick-beds between them. The inside of the door is scored with marks. A side room off it still has a door that shuts. In the end wall is a stone door with a socket for a Kothringi keystone. The knight-captain's tomb is behind it, built across the kings' road and blocking it. The road is as wide as a river and paved in black Argonian stone. Carved kings as tall as houses stand along it. It goes on a short way, then breaks off above black water.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The hall is uninhabited. Off-duty guards from Gideon sometimes camp in its doorway and tell the hall's story to newcomers. Treasure-hunters come for the knights' tombs. The knights took Kynareth and Mara as their patrons, as many Kothringi did. A worn wave-and-wind carving is cut into the hall's end wall. A soldier from Gideon will leave a coin on it for luck.",
+     "text": "The hall has no settled people. Gideon's guards camp under the first pair of blades and tell recruits about the hall. A soldier will leave a coin on the carving for luck.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The knights' hall was maintained with the garrison's pay and with grain sent from the farms around Gideon. Today Gideon's builders take dressed stone from it. The odd corroded blade or buckle turns up there too.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A ruin of the Kothringi, the silver-skinned humans of the Blackwood who died of the Knahaten Flu. It is a hall of Kothringi knights who served in Gideon's garrison in the Second Era. It stands empty. It lies within a day's walk of Gideon, so Gideon's watch and the diggers both know it. Carters on the Gideon road steer by its broken gable. The knight-captain's tomb under the end wall, sealed behind a stone door with a socket for a Kothringi keystone that no digger has opened; a re-opened grave or a quarrel over a silver-skinned mummy that two diggers both found. A main-quest place with the walking dead and the keystone's door.",
+     "text": "Diggers come for Kothringi armour. Pieces of it are still in the barracks and the tomb, and smiths in Toklea pay well for them. Gideon's builders have carried off most of the wall stones.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Eurydike was a hall of Kothringi knights who served in Gideon's garrison in the Second Era. They died in the Knahaten Flu with the rest of their people, and the hall has stood empty since; its barracks block fell in long ago. The knights were raised to be one line, and they built one.",
+     "text": "The priest-kings cut the road. When the last of them fell, his Kothringi knights broke it on his orders and built their hall over the way in. In the Second Era they also served in Gideon's garrison. The Flu came in 2E 560. The captain was the first to die, and his knights buried him across the road as he had asked. Then the other soldiers barred the barracks from outside with all the knights in it, sick and well. It stayed barred until this year.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Restless dead of the knights walk the barracks at night, and wild boars and wolves den in the roofless nave. The tomb steps are narrow and dark.",
+     "text": "Five dead knights in the barracks and their captain in the tomb. Three of the Unbound in the side room. Boars and wolves in the open hall.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "kothringi.md section 1: \"Kothringi knights made up a large part of Gideon's Imperial garrison\" (lost-peoples.md) and Kothringi stone borrows from Ayleid stone; a one-line garrison hall is Extrapolation of their service, not their usual round huts."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "rests": "Kothringi knights made up much of Gideon's Imperial garrison."
+    },
+    {
+     "rests": "These knights had an older duty. Their hall stands over the road that the priest-kings of the Argonians took to the Root."
     },
     {
      "source": {
@@ -1821,40 +1822,46 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "the knights' restless dead in the barracks",
-     "count": 1,
+     "detail": "skeletons of the knights in the barracks",
+     "count": 5,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the knight-captain's dead, in mail, in the tomb under the end wall",
+     "detail": "the knight-captain's skeleton, in mail, in the tomb under the end wall",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the knight-captain's tomb chest behind the sealed door",
-     "count": 1
+     "detail": "the knight-captain's tomb chest behind the sealed door, with one piece of his Kothringi armour",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "treasure",
-     "detail": "burial urns in the knights' tombs",
+     "detail": "Kothringi arms and burial urns in the barracks and the tomb",
      "count": 3
     },
     {
      "kind": "combat-creature",
-     "detail": "wild boars and wolves denning in the roofless nave",
+     "detail": "wild boars and wolves among the blades of the open hall",
      "count": 1,
      "reward": "treasure"
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "bottles of the Unbound's paralysis poison in the packs behind their fire"
     }
    ],
    "made": {
     "method": "kit",
     "family": "Kothringi ruin",
-    "shape": "colonnade",
-    "crown": "a stone shield above the end wall",
-    "outline": "b0,44,3;q-18,1.6,6;q-12,1.6,6.4;q-6,1.6,6;q0,1.6,6.4;q6,1.6,6;q12,1.6,6.4;b24,3,12;b30,12,4",
-    "materials": "A long roofless hall with a central row of broken columns and a barracks wing. Grey-white fieldstone, iron.",
+    "shape": "ribs",
+    "crown": "a stone ridge held up on two ranks of curved blades",
+    "outline": "R-6,44,15,1;b-6,46,1.4,14.2;b24,15,9;d24,15,4,9",
+    "materials": "Grey-white fieldstone, green copper, iron.",
     "kits": [
      {
       "kit": "kothringi-stone"
@@ -1863,8 +1870,16 @@
       "kit": "kothringi-deep"
      }
     ],
-    "interiors": "Two interiors. They are the barracks wing with its lower rooms, and the knights' tomb. One is laid ready for an inspection, and the other is shut behind a keystone door.",
-    "brief": "Stance: Swamp bank. Tradition: The Kothringi knights who served in Gideon's garrison."
+    "interiors": "Three: the barracks, the kings' road with its camp, and the captain's tomb.",
+    "pieces": [
+     "curved stone blade in three sizes, whole and broken",
+     "stone ridge section",
+     "barracks front with a barred door",
+     "low room section with stone bunks",
+     "wide paved road section with a drain beside it",
+     "carved king as tall as a house, four of them",
+     "broken end of the road over black water"
+    ]
    },
    "terrain_needs": [
     {
@@ -1879,7 +1894,7 @@
      "asked_by": [
       "mn09"
      ],
-     "needs": "The knight-captain's tomb behind a sealed door that the keystone opens, with the bronze disc inside."
+     "needs": "The knight-captain's tomb behind a sealed door in the barracks' end wall that the keystone opens, with the bronze disc inside."
     },
     {
      "asked_by": [
@@ -1887,14 +1902,15 @@
      ],
      "needs": "A side room of the barracks wing, its door shut against the dead, with three Unbound at a fire and their packs with bottles of paralysis poison; five dead knights in the wing between it and the tomb."
     }
-   ]
+   ],
+   "what": "knights' hall over the old kings' road"
   },
   {
    "id": "kothringi-ruin-m21-m84",
    "name": "Quarry of Faces",
    "what": "quarry wall carved with a town's dead",
-   "status": "ruined",
-   "held_by": "its dead",
+   "status": "occupied",
+   "held_by": "thieves after the moonstone eyes",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "inland",
@@ -1937,17 +1953,12 @@
     },
     {
      "aspect": "people",
-     "text": "The town's dead. Relic-diggers come up from the river by day. A face in the lowest row is Dibella's, with leaves carved round it. Visitors from Gideon still leave flowers there.",
+     "text": "None live here. Thieves come up from the river and work on ropes, prising out the carved faces' moonstone eyes. A face in the lowest row is Dibella's, with leaves carved round it. Visitors from Gideon still leave flowers there.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Diggers sell moonstone and silver from here to the relic-buyer at Hide Masts.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Diggers levered the head on the second ledge round last year and went in behind it. Their ropes and lamps are still outside. They came out quickly and will not go back.",
+     "text": "The carved faces have moonstone eyes. A relic-buyer at Hide Masts pays by the pair.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1957,7 +1968,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The dead of the plague year walk the galleries. The upper ledges are narrow.",
+     "text": "Thieves in the galleries and on ropes over the wall. The upper ledges are narrow.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1985,25 +1996,25 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Carver's Chisel, a steel dagger that now and then stops a man where he stands, in the carver's hand",
+     "detail": "the Carver's Chisel, a steel dagger that now and then stops a man where he stands, on the bench behind the blank head",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "combat-foes",
-     "detail": "Kothringi skeletons, the dead of the Flu, in the galleries behind the faces",
+     "detail": "thieves in the galleries behind the faces and on ropes over the wall",
      "count": 6,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the carver, a skeleton on the top gallery behind the blank head",
+     "detail": "the leader of the thieves, on the top gallery behind the blank head",
      "count": 1,
      "reward": "unique-item"
     },
     {
      "kind": "treasure",
-     "detail": "silver and moonstone in the niches of the upper galleries",
+     "detail": "moonstone eyes of the carved faces and silver in the niches of the upper galleries, which a relic-buyer at Hide Masts buys by the pair",
      "count": 1
     },
     {
@@ -2051,8 +2062,8 @@
    "id": "kothringi-ruin-m17-m86",
    "name": "Boatbuilders' Slip",
    "what": "refugee ship shut in a hill",
-   "status": "ruined",
-   "held_by": "the dead crew of the ship",
+   "status": "occupied",
+   "held_by": "smugglers",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "riverbank",
@@ -2090,22 +2101,17 @@
     },
     {
      "aspect": "under",
-     "text": "Past the fallen stones, galleries lead by a rope-walk, a ward of stone beds and a sail-loft with one scarlet sail spread on its floor. They end at a vaulted dock. The ship lies there in still water with her gangplank down and her dead crew on deck.",
+     "text": "Past the fallen stones, galleries lead by a rope-walk, a ward of stone beds and a sail-loft with one scarlet sail spread on its floor. They end at a vaulted dock. The ship lies there in still water with her gangplank down. Smugglers are planking her.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The dead of the quay. Boatwrights and diggers come out from Gideon by day. The seven stones on the hill were set up for crews who did not come home.",
+     "text": "Smugglers work and sleep aboard and mean to float her out. Boatwrights and diggers come from Gideon by day, no further than the boat-house. The seven stones on the hill were set up for crews who did not come home.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Gideon's boatwrights come to draw the half-planked hull.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "One boatwright has begun to shift the stones at the back of the boat-house. He heard footsteps behind them and wants company before he moves more. The ship's rail is cut with a list of landing places to the west.",
+     "text": "The ship's stores are still aboard: medicine from the plague year, bronze tools and sailcloth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2115,7 +2121,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles lie below the slip. Skeletons walk the galleries. Their master stands at the steering oar.",
+     "text": "Crocodiles swim below the slip. Smugglers are in the galleries. Their captain is aboard the ship.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2149,19 +2155,19 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "skeletons of Kothringi boatbuilders in the rope-walk and the sail-loft",
+     "detail": "smugglers in the rope-walk and the sail-loft",
      "count": 5,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the ship's master, a skeleton in bronze at the steering oar",
+     "detail": "the smugglers' captain, at the steering oar of the red ship",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the master's sea-chest in the stern",
+     "detail": "the old master's sea-chest in the stern",
      "count": 1
     },
     {
@@ -2174,6 +2180,11 @@
      "detail": "crocodiles below the slip",
      "count": 2,
      "reward": "treasure"
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "the ship's stores: medicine from the plague year, bronze tools and sailcloth"
     }
    ],
    "made": {
@@ -2250,7 +2261,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The cut face shows curved walls of fieldstone, one inside another, with dark gaps between them. Each has a low doorway, and no two doorways are in line. Fallen stones make a rough stair up to the first. A carved lintel lies on the grass below, with a wave and an open hand on it.",
+     "text": "The cut face shows curved walls of fieldstone, one inside another, with dark gaps between them. Each has a low doorway, and no two doorways are in line. Fallen stones make a rough stair up to the first. A carved lintel lies on the grass below, with a triskelion and an open hand on it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2265,12 +2276,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The robbers sell Kothringi bronze and silver in Gideon.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The robbers have broken through four rings and open more graves each night. Their leader sleeps in the domed room. Lucan Severinus, a scholar of Gideon, copies the lintel below the cut on fine days.",
+     "text": "Kothringi bronze and silver are buried in the outer rings. The robbers have reached the third.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2374,7 +2380,7 @@
    "name": "Kyrenos",
    "culture_id": "steel-blue",
    "status": "ruined",
-   "held_by": "The Kothringi dead; the ghost of the chime-master Thalia Anthemis in the crypt",
+   "held_by": "The ghost of the chime-master Thalia Anthemis in the crypt; giant snakes round her",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "inland",
@@ -2383,36 +2389,36 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Kyrenos is a Kothringi music-hall in the Banujha Basin, a long hall of columns open to the sky where a few chimes still turn. Its dead walk the colonnade at night. In the crypt below the stage the ghost of its chime-master, Thalia Anthemis, waits with her four dead players.",
+   "summary": "Kyrenos is a music-hall built like a harp. Two rows of stone columns rise from the height of a door to that of a great tree. Metal ropes slant down from their tops to the floor, and the wind sounds them. The ghost of Thalia, the chime-master, is in the crypt under the stage.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Kyrenos is two long rows of very tall stone columns with nothing on top of them but iron arms, standing against the sky like the strings of an instrument. The music-hall had no roof and never did. Its columns get taller towards the stage, and the floor between them is deep in drifted leaves. Steps behind the stage go down to the crypt, where an empty chime-frame stands at the near end with the tune cut into its beam, and a mallet lies at the far end beyond the dead. Flat ground at the basin path; the wind comes across the open water and reaches the columns first. The one ruin that a traveller hears before he sees it.",
+     "text": "A traveller hears it first: one low note, a long way off. Then the columns come into sight, each taller than the one before, with ropes slanting down between them. Several ropes have snapped and lie curled on the leaves. Between the rows is a floor where hundreds of people could stand. Green copper chimes turn on the northern side. The stage is at the tall end, with steps behind it going down to a door.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The crypt is long and narrow, with stone benches down both sides. An empty chime-frame stands near the door with a tune cut in its beam. A hammer lies at the far end.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The hall is dead. The ghost of Thalia Anthemis, the chime-master, stands in the crypt. The bards of Gideon still talk of the hall as a place where the columns sing. Music was the Kothringi's prayer to Dibella and Kynareth, and the columns were tuned so that the wind would sing for both. Thalia's hymn is sung to Kynareth, Dibella, Z'en and Mara.",
+     "text": "None living. The ghost of Thalia Anthemis, the chime-master, stands beside the frame in the crypt. She speaks to visitors. Bards in Gideon say that the hall sings to Dibella and Kynareth.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "A hall of music and festival. Diggers prise its bronze chime-fittings off for scrap when they dare.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Kyrenos is a Kothringi music-hall on dry ground at the north edge of the Banujha Basin. It is a long hall of tall columns open to the sky, with a crypt below its stage. Its chime-master's ghost, Thalia Anthemis, stands in the crypt beside her empty chime-frame. The hall is empty of the living. Its dead walk the colonnade at night, and the four dead players walk the crypt. Thalia's ghost is not hostile; she speaks first to a living visitor. Thalia asks the living to lay her four players to rest or to bring her chime-hammer from the crypt's far end; a quiet player can take it unseen. The tune that she sings is also cut into her chime-frame's beam. A few chimes of fine Kothringi tuning still hang on the north columns. A main-quest place: the knights' tune is learned here.",
+     "text": "A spell book of the Kothringi musicians lies in the crypt. Diggers prise off the bronze fittings when they dare to come this close.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Kothringi played and feasted here until the Knahaten Flu of 2E 560 killed the players. Thalia Anthemis taught the knights of Orestheia the hymn that opens their door. She died with her four players in the crypt, and she has stayed with them. The Kothringi tuned the hall to the wind of this one valley.",
+     "text": "The knights of Orestheia had the door of their capital tuned here, and Thalia taught them the hymn that opens it. She and her four players died in the crypt of the Flu in 2E 560.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The hall's dead walk the colonnade at night and attack on sight. In the crypt, Thalia's four dead players walk between her frame and the far end, hostile to the living. Two of the tall columns lean over the floor with their footings cracked.",
+     "text": "Giant snakes have nested in the crypt. The old ropes can snap.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2420,10 +2426,13 @@
     {
      "source": {
       "kind": "dossier",
-      "title": "story/lore/topics/kothringi.md",
-      "locator": "story/lore/topics/kothringi.md"
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
      },
-     "rests": "section 3 (\"Music and chimes\") and section 1 (round stone, no roof of their own pyramid): the Kothringi built buildings tuned to be heard; the record's hall is drawn from it. the Kothringi dossier"
+     "rests": "The Kothringi made metal rope and played bow-harps. They hung hundreds of tin and copper chimes."
+    },
+    {
+     "rests": "At Kyrenos they built a music-hall in the shape of a bow-harp and let the wind play it."
     },
     {
      "source": {
@@ -2442,19 +2451,13 @@
    ],
    "gives": [
     {
-     "kind": "combat-creature",
-     "detail": "Kothringi dead who walk the colonnade at night",
-     "count": 4,
-     "reward": "treasure"
-    },
-    {
      "kind": "treasure",
      "detail": "bronze chime-fittings and coins among the leaves",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "Thalia's four dead players in the crypt",
+     "detail": "giant snakes nested in the crypt round Thalia's hammer",
      "count": 4,
      "reward": "boss-chest"
     },
@@ -2462,6 +2465,12 @@
      "kind": "boss-chest",
      "detail": "the players' chest at the crypt's far end",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "spell-tome",
+     "detail": "a spell tome of the Kothringi musicians, in the crypt",
+     "sharp": true
     }
    ],
    "quest_needs": [
@@ -2469,22 +2478,22 @@
      "asked_by": [
       "its stories"
      ],
-     "needs": "A crypt below the stage."
+     "needs": "A crypt below the stage, its door called Crypt of Kyrenos, with steps behind the stage down to it."
     },
     {
      "asked_by": [
       "mn15"
      ],
-     "needs": "The ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end."
+     "needs": "The ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame near the crypt's door; giant snakes among the benches; her chime-hammer at the crypt's far end; the foot of the two rows of columns."
     }
    ],
    "made": {
     "method": "kit",
     "family": "Kothringi ruin",
-    "shape": "colonnade",
-    "crown": "iron arms on every column, a few chimes still turning",
-    "outline": "b0,60,1.5;q-27,1.4,9;q-20,1.4,11;q-13,1.4,13;q-6,1.4,15;q1,1.4,17;q8,1.4,19;q15,1.4,21;q22,1.4,23;b27,8,3",
-    "materials": "Two rising rows of tall columns with iron arms before a stage. Kothringi fieldstone, iron, tin and copper.",
+    "shape": "sail",
+    "crown": "slanting metal ropes from a rising row of columns",
+    "outline": "b2,64,1.5;q-27,1.4,6,1.5;q-20,1.4,8,1.5;q-13,1.4,11,1.5;q-6,1.4,14,1.5;q1,1.4,18,1.5;q8,1.4,22,1.5;q15,1.4,26,1.5;q22,1.6,31,1.5;q18,.5,29,1.5,7;q11,.5,24,1.5,7;q4,.5,19,1.5,6;q-3,.5,15,1.5,5;b30,9,5",
+    "materials": "Grey-white fieldstone, metal rope, tin and copper.",
     "kits": [
      {
       "kit": "kothringi-stone"
@@ -2493,8 +2502,13 @@
       "kit": "kothringi-deep"
      }
     ],
-    "interiors": "One interior, the players' crypt below the stage. It is a single long room with the dead for an audience.",
-    "brief": "Stance: Open basin floor. Tradition: The Kothringi, who made buildings to be heard."
+    "interiors": "One, the players' crypt.",
+    "pieces": [
+     "column in eight heights with an eye for a rope",
+     "metal rope, taut, slack and snapped",
+     "stage",
+     "crypt section shaped like a bow-harp"
+    ]
    },
    "terrain_needs": [
     {
@@ -2503,7 +2517,8 @@
      "facing_deg": 180,
      "why": "the ruin's entrance is cut into a bank"
     }
-   ]
+   ],
+   "what": "harp as large as a street"
   },
   {
    "id": "imperial-ruin-m19-m82",
@@ -2558,12 +2573,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The crew lives on ransom and sells stolen goods in Gideon.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The carters are chained in the tower until their kin pay. By day they cut back the shoots that are splitting the stair wall. At dusk the leader comes down to the door to look for travellers.",
+     "text": "The crew holds travellers for ransom and stores stolen goods on the dry floors.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2876,12 +2886,7 @@
     },
     {
      "aspect": "economy",
-     "text": "A signal post for the bay's shipping, once paid for out of Imperial dues. Today the Brethren use it to sight the Company's ships.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A ruined Imperial signal tower on the high ground of Aphon Isle, paired with the view-house that is now Bramman's Watch. Four Brethren lookouts live in the tower's base and watch the bay from its top. Hired men once lifted the floor of the base in a dig and left it open. The open dig in the tower's base. The lookouts sight every boat that comes for Aphon before it lands. A short ranged fight with a Marksman book and a chest at the bottom.",
+     "text": "The Brethren watch the bay from here with a brass spyglass. Their share of the last prize is under the floor.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2972,12 +2977,12 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the lookouts' chest in the tower base",
+     "detail": "the lookouts' chest under the tower's floor, with their share of the last prize",
      "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "the lookouts' satchels on the stair",
+     "detail": "the lookouts' brass spyglass and satchels on the stair",
      "count": 2
     },
     {
@@ -3067,12 +3072,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Cured hides go to Gul-Tej. The daughter sells bows and snares.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The haj mota took a trader's mule last week with the packs on. The hunters' arrows do not pierce its shell. The trader, an Imperial from Gideon, is staying until he has them back, because of a letter.",
+     "text": "The family hunts from behind a false bank. They buy rare pelts and sell snares, bows and scent that draws game.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3124,7 +3124,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the daughter sells hunting bows, arrows, snares and cured hides behind the second curtain",
+     "detail": "the daughter buys rare pelts and sells hunting bows, arrows, snares, scent that draws game and cured hides behind the second curtain",
      "count": 1
     },
     {
@@ -3215,7 +3215,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Red domes go down the bank at Red Wallow in a line, the last one half under the river. Each room inside is wetter than the one above it: dry floor, warm mud, cool mud, clear water. Finger-marks cover the walls, worn almost smooth in the oldest rooms.",
+   "summary": "Low humps of brown mud go down the bank at Red Wallow in a line, the last one half under the river. Each room inside is wetter than the one above it: dry, warm red mud, cool mud, clear water. Finger-marks cover the walls, almost smooth in the oldest rooms.",
    "name_from": {
     "from": "built",
     "by": "the Paatru family who dug it, for travellers",
@@ -3239,7 +3239,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The domes are baked clay, largest at the top of the bank and joined wall to wall. Round vents let out steam by day and lamplight after dark. Skins dry on frames beside the first door. Herbs hang in bunches from pegs. A slick runs up from the water to the lowest dome. The bank smells of wet earth.",
+     "text": "The humps are brown mud, largest at the top of the bank and joined wall to wall. From the river they look like the bank itself, with no light. Skins dry on frames beside the first door. Herbs hang in bunches from pegs. A slick runs up from the water to the lowest hump. The bank smells of wet earth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3254,17 +3254,12 @@
     },
     {
      "aspect": "economy",
-     "text": "Skins, herbs and bows. The hunters take them north to Hixinoag to sell.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The old hunter's nephew dug too far this spring and broke through to the river. It filled the three lowest rooms and let in giant leeches. The family will wall them off with clay once its bow-wood is out.",
+     "text": "Hunters coat themselves in red mud, which hides their heat and smell. They sell it in gourds, with snake venom and its cure.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "A hunter dug the first wallow in deep clean clay. His children roofed it and baked the roof with burning reed. Each generation has dug one room further.",
+     "text": "A hunter dug the first wallow in clean clay with a red seam. His children roofed it with mud and reed. Each generation has dug one room further.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3315,7 +3310,7 @@
     },
     {
      "kind": "trader-apothecary",
-     "detail": "the daughter sells herbs, healing salves and an antidote for snake bite",
+     "detail": "the daughter sells gourds of mud that hides a hunter's heat and smell, snake venom and its cure, herbs and healing salves",
      "count": 1
     },
     {
@@ -3338,13 +3333,13 @@
     "method": "kit",
     "family": "sculpted earth",
     "shape": "dome-group",
-    "crown": "the highest and driest of the domes",
+    "crown": "the highest and driest of the humps",
     "outline": "e-24,14,13,2;m-24,17,5;e-10,12,10,.6;m-10,14,4;e2,10,8;e12.5,9,6.4;d22,9,4;d31,8,2.6;d39,7,1.4",
-    "materials": "Red clay baked hard, wet mud, hide.",
+    "materials": "Brown mud over reed, wet red and brown mud, hide.",
     "kits": [
      {
       "kit": "red-clay-mound",
-      "part": "the domes and the wet rooms"
+      "part": "the humps and the wet rooms, in brown mud with no vent or light outside"
      },
      {
       "kit": "wild-deep",
@@ -3353,7 +3348,7 @@
     ],
     "interiors": "One interior of seven domed rooms in a line, four of them dry or muddy and three under water.",
     "pieces": [
-     "clay dome room in seven sizes, each opening into the next",
+     "low mud room in seven sizes, each opening into the next",
      "mud floor, warm and cool",
      "finger-marked wall, fresh and worn",
      "rack of bow-staves in mud",
@@ -3413,7 +3408,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The gate is tall and round-headed. Its top stands above the hillside. Its bricks are of every kind. Hide tents stand before it on a broad paved road. The bricks have been taken out of a small wicket at its foot, which is barred from within. A stream runs out of a drain beside it.",
+     "text": "The gate is tall and round-headed. Its top stands above the hillside. Its bricks are of every kind. Low humps of mud and reed mat stand before it on a broad paved road. The bricks have been taken out of a small wicket at its foot, which is barred from within. A stream runs out of a drain beside it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3428,12 +3423,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hides go by boat to Gideon, where Uta-Meeh buys them.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The stream has washed the grille out of the drain. The knocking has been louder since. The hide-seller wants the wicket opened from inside, but will not send her sons.",
+     "text": "The hide-seller drills his arrowheads so that they whistle. Beasts turn toward the sound.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3485,7 +3475,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the old hide-seller sells hides, bows, arrows, traps and dried meat beside the gate",
+     "detail": "the old hide-seller sells whistling arrows that beasts turn toward, hides, bows, traps and dried meat beside the gate",
      "count": 1
     },
     {
@@ -3522,7 +3512,7 @@
     "shape": "arch",
     "crown": "a round-headed gate",
     "outline": "M12,46,9;q-3,17,13,0;d-3,17,8,13;L-20,7,4.4,0,2;L-29,6,4,0,-2;b-13,5,2",
-    "materials": "Dark fieldstone, brick of every kind, hide",
+    "materials": "Grey-white fieldstone, brick of every kind, mud and reed mat",
     "kits": [
      {
       "kit": "kothringi-stone"
@@ -3612,12 +3602,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Smoked fish, gar skins and teeth, sold to passing boats.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Under the plank the outer fence has gone at one turn, and a ripper eel is in the lane. It killed two gars. The brother went in after it with the family's club and came out without it.",
+     "text": "Gar teeth are set in clubs that tear armour. The son's wife sells them with gar-scale leather.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3668,7 +3653,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the son's wife sells gar-scale leather, arrows, daggers, healing potions and smoked fish",
+     "detail": "the son's wife sells gar-toothed clubs that tear armour, gar-scale leather, arrows, daggers, healing potions and smoked fish",
      "count": 1
     },
     {
@@ -3785,12 +3770,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Cut shell goes to Gul-Tej by boat. Rope, iron and rice come back.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Land dreugh have nested in the cave. The family cannot fetch shell from its beach. What soaks on the racks is the last of it. A net for Gul-Tej lies ready for the ferry.",
+     "text": "The shellcutter makes shields and helms of thick river shell, lighter than steel and nearly as strong.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3844,7 +3824,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the shellcutter sells shell shields and helms, fish-spears, knives and arrows at the dry counter",
+     "detail": "the shellcutter sells shields and helms of thick river shell, lighter than steel, fish-spears, knives and arrows at the dry counter",
      "count": 1
     },
     {
@@ -3988,12 +3968,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Leather goes down to Gul-Tej. The guards at Spear Willows sell them meat.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Crocodiles have moved into the shallows before the hole. The family's first tanner went in to copy the floor and died there. The relic-buyer pays best for unbroken Kothringi bowls. The family has a message to send to Gul-Tej.",
+     "text": "The tanners make scaled crocodile armour in every size. They also buy relics from diggers.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4045,7 +4020,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the uncle sells hide and scaled armour, bows, arrows and smoked meat in the shop on the deck",
+     "detail": "the uncle sells scaled crocodile armour in every size, hide, bows, arrows and smoked meat, and buys relics from diggers, in the shop on the deck",
      "count": 1
     },
     {
@@ -4183,12 +4158,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish and old rope, sold to the boats that come from Gideon.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The family has sold every length near the shaft and has begun to sell the house. The top three turns of the wall are gone, and rain comes in. More good cable hangs beyond the gap in the hall.",
+     "text": "Strands of Kothringi cable make bowstrings that don't stretch in the rain. The elder daughter restrings any bow.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4254,7 +4224,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the elder daughter sells arrows, leather, tools, lanterns and dried fish",
+     "detail": "the elder daughter restrings bows with Kothringi cable that rain doesn't stretch, and sells bows, arrows, leather, tools and lanterns",
      "count": 1
     },
     {
@@ -4340,7 +4310,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A tower of black and white reed stands in open swamp with the crown of a tree above its rim. A young Hist grows inside. The builders of the xanmeers shut their Hist away in chambers of stone. These Root-Folk have woven a chamber of reed.",
+   "summary": "A tower of black and white reed on a frame of living root stands in open swamp, with a tree above its rim. A young Hist grows inside. The builders of the xanmeers shut their Hist away in chambers of stone. These Root-Folk have grown one and woven its walls.",
    "name_from": {
     "from": "built",
     "by": "its own Root-Folk, when they wove the first band",
@@ -4364,7 +4334,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The tower is slender and flares at the lip. Red flowers above it glow at night. A causeway of living root runs out to a low round door. A stair climbs between two woven walls to the rim. The tree stands in the middle, open to the sky, with a pool of sap and a clutch of eggs.",
+     "text": "The tower is slender and flares at the lip. Red flowers above it glow at night. A causeway of living root runs out to a low round door. Thick roots rise as ribs, with woven panels between them. A stair climbs between the two walls to the rim. The tree stands in the middle with a pool of sap and a clutch of eggs.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4379,17 +4349,12 @@
     },
     {
      "aspect": "economy",
-     "text": "Resin and the first shells of eggs go to Helstrom as gifts. Rice and arrows come back.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The hunter went out to cut reed for this year's band and has not come back. The others heard him shout from the reed beds to the south. He is hurt and needs a healing potion before he can walk.",
+     "text": "Resin from the young Hist closes wounds. The keepers give a little to those who bring food.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "A root of Helstrom's Hist sent up a shoot here in open water, where crocodiles and sap-thieves could reach it. Helstrom sent people to weave a wall round it.",
+     "text": "A root of Helstrom's Hist sent up a shoot here in open water, where crocodiles and sap-thieves could reach it. Helstrom sent people to grow a frame of root round it and weave the walls.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4424,7 +4389,7 @@
      "rests": "the red flowers that glow"
     },
     {
-     "rests": "The chamber is woven of reed, because living Root-Folk do not build in stone."
+     "rests": "The chamber is grown of root and walled in woven reed, because living Root-Folk do not build in stone."
     }
    ],
    "gives": [
@@ -4483,9 +4448,9 @@
     "method": "kit",
     "family": "woven reed",
     "shape": "tower",
-    "crown": "a flowering crown over a woven rim",
+    "crown": "a flowering crown over a rim of root and reed",
     "outline": "q0,13,19,0;q0,15.5,7,13;d0,19,9,20;b14,16,1.6;b25,8,1.2",
-    "materials": "Black and white reed, living root, Hist resin",
+    "materials": "Living root, black and white reed panels, Hist resin",
     "kits": [
      {
       "kit": "woven-reed"
@@ -4496,7 +4461,7 @@
     ],
     "interiors": "One tall round room round the tree, with a stair in its double wall, and the root hollow",
     "pieces": [
-     "double-walled woven tower in two colours, with a stair between the walls",
+     "double-walled tower of woven panels in two colours on ribs of living root, with a stair between the walls",
      "living-root causeway",
      "sleeping niche"
     ]
@@ -4570,12 +4535,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Jarecai and Soulrest send food and cloth with their eggs. A yearly gift goes to Helstrom.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Three mornings running the tenders have found a basket empty. Tree-vipers come up by the split. The tenders dare not leave the eggs to go down after them.",
+     "text": "The egg-tenders know more cures than most healers, and they sell potions for disease and viper bite.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4741,12 +4701,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Sap-gatherers sleep here on their way to the basin's trees and pay in food and sap.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Hackwings have nested on the crown, where the two sides were grafted last year. Their claws are tearing the graft. From the highest basket the lookout can see which paths the smugglers of Xul-Uxith watch.",
+     "text": "Sap-gatherers sleep here and pay in sap. The hunter boils it down into a draught that slowly restores health.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4820,7 +4775,7 @@
     },
     {
      "kind": "trader-fletcher",
-     "detail": "the hunter sells hunting bows, arrows and hide armour",
+     "detail": "the hunter sells a sap draught that slowly restores health, hunting bows, arrows and hide armour",
      "count": 1
     },
     {
@@ -4923,12 +4878,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell smoked fish and old company iron at Jarecai.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Diggers from Soulrest tunnelled in from the river after the company's gold. They cut up the iron door that starved the fire. The fire has come a gallery nearer the house. The elders at Jarecai have to be told.",
+     "text": "The brothers dig old company iron out of the hill. They also have the Company's plans of three burnt mines and will sell a copy.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5001,7 +4951,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the elder brother sells iron ingots, picks, arrows and old Imperial swords and buys ore",
+     "detail": "the elder brother sells old company iron in ingots, picks, arrows and Imperial swords, and copies of the plans of three burnt mines, and buys ore",
      "count": 1
     },
     {
@@ -5118,12 +5068,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Crocodile hide, the best in the basin, goes to Jarecai and Kharaxos.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A bull crocodile has taken the wallow. The family has barred the lid of the stair. An egg is due and has to go to Jarecai, away from him. The husband wants the elders there told.",
+     "text": "The hide-worker's crocodile armour has two layers and stops an arrow. Buyers bring their own hides.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5189,7 +5134,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the hide-worker sells hides, leather, scaled armour and bows and buys pelts",
+     "detail": "the hide-worker sells crocodile armour in two layers that stops an arrow, leather and bows. He works the hides that a buyer brings",
      "count": 1
     },
     {
@@ -5297,12 +5242,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Skin lacquer, torchbug jars and light armour, sold to boats from Gul-Tej.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The widow blames the boat crews for the cut in her mother's bell. Her son did it. He has promised the strip to a captain from Gul-Tej for armour and hidden it in his own jar.",
+     "text": "Shed skin is lacquered until it is as hard as horn. The son sells it as light armour and shields.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5351,7 +5291,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the son sells scaled and hide armour, leather and lacquered shields",
+     "detail": "the son sells light armour and shields of lacquered shed skin as hard as horn, and leather",
      "count": 1
     },
     {
@@ -5460,12 +5400,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They knap black glass into blades and arrowheads and bake eels on the warm ground.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Water got into the seam and put out the fire under one trunk. Voriplasm, a green slime that eats flesh, came in with it. Two brothers have had to move out of that trunk.",
+     "text": "Black glass is knapped hot into arrows, daggers and short swords, sharper than steel and easier to break.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5525,7 +5460,7 @@
     },
     {
      "kind": "trader-fletcher",
-     "detail": "the glass-knapper sells black arrows, daggers and hunting bows",
+     "detail": "the glass-knapper sells arrows, daggers and short swords of black glass, sharper than steel and easier to break, and hunting bows",
      "count": 1
     },
     {
@@ -5588,7 +5523,7 @@
   {
    "id": "jarecai",
    "name": "Jarecai",
-   "what": "burned mine headframe crowned with sacred fire",
+   "what": "mine built above the ground in burnt timber",
    "status": "inhabited",
    "held_by": "The Mine-Burner tribes' council of elders",
    "population": 13,
@@ -5599,42 +5534,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The sacred fire burns where the wheel once turned on a whole mine headframe, which was carried from the burned Imperial mines into this black stilt town. It is the seat of the Mine-Burner tribes of the Banujha Basin, who have charge of Soulrest's hatching grounds.",
+   "summary": "Jarecai is a mine built above the ground. The Mine-Burners raised it from the charred timbers of the mines that they destroyed. Its streets are covered galleries, stacked three high. The shaft in the middle is open to the sky, with the Hist at the bottom.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Every hall is framed in burned mine timbers in the mines' own shapes, slanted props, square sets and trestles, with reed walls between. The basin's oldest Hist stands in a low court beside the headframe. A stockade of burned stakes rings the town at the waterline. Each beam still bears its shaft number and the elders can say who burned which.",
+     "text": "It is a black stepped mass on the river, three storeys of timber galleries with their open ends pointing every way. Firelight shows in each. A headframe stands over the middle with an iron basket of fire hanging in it. A fence of burnt stakes runs round the waterline. Inside, the streets are framed in slanting props, with doors along both sides. Reed panels let in stripes of light. The galleries all come out on the shaft, where the Hist's crown fills the lower half. The fire hangs high above the leaves.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The lowest gallery goes on into the ground. It leads by an old mine-mouth to the place where the rising began. Young warriors have their trial there. Imperial numbers are still cut on the props, with the marks of the families who burned them beside each one.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Mine-Burner Argonians under council elders and war-leaders. No Imperial-descended family lives here and Soulrest's ex-Imperial administrators are unwelcome. They worship Sithis, guard the Hist nearest Soulrest, count burning among their rites and treat the burned mine-mouths as shrines.",
+     "text": "About thirteen: council elders, war-leaders, a smith and the tender of the fire. People of Imperial descent are unwelcome. Soulrest has no Hist of its own, so its Argonians bring their eggs and their dead to this one. The people treat burnt mine-mouths as shrines.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Fish, salvaged mine metal, Kharaxos trade and the toll on Soulrest Argonians coming inland.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "About thirteen people live in tiered halls behind the palisade. The elders judge disputes and, since the port needs the grounds to hatch, name and bury, can press Soulrest to do as they wish. A Soulrest egg-tender's clutch must reach the Jarecai Hist before hatching. A young warrior faces a trial at the burned mine and the elders set a price for crossing the basin.",
+     "text": "Fire and black glass. The tender of the sacred fire teaches fire spells and sells tomes and scrolls of them. Volcanic glass is dug where gas burns out of the ground. The smith heats it and splits it into arrowheads and knives.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The tribes burned the Imperial mines and timber concessions in 3E 427 and never made peace with the coast. The town grew round the Hist where their elders meet. They live in what they took from the people who had made them dig.",
+     "text": "The tribes of the basin fought the mines here in 3E 427. The tender's fire was lit from the burning galleries and has been fed ever since. The first hall was built to show children what a mine had been.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Friends of the tribes are safe. Coastal strangers are challenged, questioned and sometimes locked up. Outlying watchers are hostile.",
+     "text": "Friends are safe. Strangers from the coast are challenged at the fence. Watchers further out shoot first.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "extends the Mine-Burners of the record (the basin tribes who \"burned the Imperial mines and timber concessions in 3E 427\") and story/lore/topics/material-culture.md stilt-v1; a town framed from burned mine timber is our own."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "rests": "In 3E 427 the tribes rose and destroyed the Empire's mines behind Soulrest."
+    },
+    {
+     "rests": "The Mine-Burners dragged the burnt timbers of those mines out of the ground and built their town with them."
     },
     {
      "source": {
@@ -5696,7 +5639,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "a Mine-Burner smith selling salvaged mine iron, steel and hide armour",
+     "detail": "a Mine-Burner smith: black glass knives and arrows, steel and hide armour",
      "count": 1
     },
     {
@@ -5731,12 +5674,12 @@
     },
     {
      "kind": "cooking-pot",
-     "detail": "the council hall hearth",
+     "detail": "a cooking pot at the council hall hearth",
      "count": 1
     },
     {
      "kind": "trader-spells",
-     "detail": "the tender of the sacred fire: Fire Rune, Firebolt, Fireball",
+     "detail": "the tender of the sacred fire: fire spells to Adept, with scrolls and tomes of them",
      "count": 1
     },
     {
@@ -5752,19 +5695,28 @@
    ],
    "made": {
     "method": "kit",
-    "family": "palisade",
+    "family": "mine above ground",
     "shape": "frame",
-    "crown": "a mine headframe of burnt timber with a fire in it",
-    "outline": "y0,80,5;F0,14,26;e0,5,5,24;L-20,14,12,2,3;L20,14,12,2,-3;L-34,12,8,2,2;L34,12,8,2,-2",
-    "materials": "Tiered stilt halls framed with burned mine timbers round a carried headframe, behind burned stakes. Scorched mine timber, reed, iron.",
+    "crown": "a burnt headframe with a fire hanging in it",
+    "outline": "b0,74,6;b-6,56,6,6;b4,36,5,12;-b-30,5,3.6,1;-b-20,5,3.6,1;-b22,5,3.6,1;-b32,4,3.6,1;-b-24,5,3.6,7.4;-b-12,5,3.6,7.4;-b14,5,3.6,7.4;-b-8,4,3.2,12.8;-b16,4,3.2,12.8;F4,15,17,17;e4,4,4,24;L-41,9,1,5,3;y0,90,3.4",
+    "materials": "Charred mine timber, rusted rail and chain, reed panels, fire.",
     "kits": [
      {
       "kit": "argonian-stilt-reed",
       "part": "Mine-Burner set"
+     },
+     {
+      "kit": "imperial-workings"
      }
     ],
-    "interiors": "About twelve interiors. They are the council hall and family halls. Each is framed like a mine gallery, with slanted props that have their shafts' numbers on them.",
-    "brief": "Stance: River water. Tradition: The Mine-Burners of the Banujha, who took the Empire's mines apart."
+    "interiors": "About twelve, nearly all joined by covered galleries: the council hall, the smithy, family rooms, the tender's room at the shaft, and the trial ground.",
+    "brief": "Ground: No change but a level bank 90 metres long. Moving: eggs are lowered down the shaft to the Hist on a rope of living flint vine, from a beam beside the sacred fire.",
+    "pieces": [
+     "gallery section in burnt props, straight, turn and end",
+     "reed panel between props",
+     "open shaft with galleries on it",
+     "headframe with a fire basket"
+    ]
    },
    "terrain_needs": [
     {
@@ -5782,7 +5734,7 @@
   {
    "id": "kharaxos",
    "name": "Kharaxos",
-   "what": "four uneven towers linked by rope bridges",
+   "what": "houses inside burnt mine wheels",
    "status": "inhabited",
    "held_by": "Mine-Burner elders, under Jarecai",
    "population": 13,
@@ -5793,36 +5745,36 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Four thin black towers of different heights stand in the water, one household to a floor, with rope bridges strung between them. This Mine-Burner town on the east of the Banujha Basin still bears its Kothringi name and trades with the other towns that do.",
+   "summary": "Five black wheels stand along the river at Kharaxos, each as high as a watchtower. They drained the Empire's mines until the tribes burned them. The Mine-Burners brought the wheels here and built their halls between the spokes. The largest stands over a much older mine.",
    "notes": [
     {
      "aspect": "look",
-     "text": "The bridges hang like washing lines between the towers, which are pit-head stairs stacked and planked in. The river market is a deck slung between their feet and a scorched palisade guards the land side. The tallest tower's stair also goes down, ending in the spoil of an old Kothringi mine, and iron ore can still be dug from the shore heaps.",
+     "text": "The wheels stand upright in a row with their feet in the river. They are charred black and bound in rust. Plank floors run from spoke to spoke with reed walls between them, so each wheel is a round house of four floors. Fires burn at the hubs. Walkways lead from one rim to the next. Herbs grow in the old buckets. A market deck lies along the water below, and a fence of burnt stakes guards the land side.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The largest wheel stands over a square pit. A ramp goes down it to an older mine, whose round galleries are flooded at the far end. Iron can still be dug from the nearer ones. The Mine-Burners leave a burnt stake at the pit's mouth each year.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Mine-Burner Argonians and some Chime-Keeper traders from Oeneas. They honour Sithis and the Hist and mark graves with burned posts.",
+     "text": "About thirteen: Mine-Burners, with a few Chime-Keepers from Oeneas who trade in tin. The Mine-Burners are descended from the tribes who destroyed the mines. They honour Sithis and the Hist of Jarecai, and they mark their graves with burnt posts.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Salvaged mine metal and fish sold in the river market.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "About thirteen people live in this trade stop and muster point for the basin's war-bands, from which the tribes travel on to the Chime-Keeper towns toward Blackrose. There may be a metal dispute, a war-band muster or a Chime-Keeper wedding.",
+     "text": "Heavy iron. The smiths melt down mine iron and make plate armour, war hammers and picks from it. War-bands of the basin come here to be armed. The metal-trader sells ingots, tempers weapons and trains Smithing.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The name comes from the Kothringi of this shore before the Knahaten Flu, left unchanged by the tribes who settled after it, as by other resettlers of the old Kothringi country. Four families each raised a tower to look down on the other three and then married.",
+     "text": "The name comes from the Kothringi who once lived on this shore. After the rising of 3E 427 the tribes floated the wheels down the channels on rafts. They set them up at the river as a trophy, and families moved in later.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The town is safe, but its war-bands are heavily armed and the east road is wild.",
+     "text": "The town is safe, but its war-bands are armed and quick to anger. The road east is wild.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -5830,10 +5782,13 @@
     {
      "source": {
       "kind": "dossier",
-      "title": "story/lore/topics/kothringi.md",
-      "locator": "story/lore/topics/kothringi.md"
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
      },
-     "rests": "section 4: Kothringi settled the basin's shore (\"Where the ruins are\"), and the town sits on a place \"that the Kothringi first settled\"; towers of mine timber are Extrapolation."
+     "rests": "In 3E 427 the tribes rose and destroyed the Empire's mines behind Soulrest."
+    },
+    {
+     "rests": "The Mine-Burners took away the great wheels that had drained those mines. They live in them now."
     },
     {
      "source": {
@@ -5890,27 +5845,27 @@
    "gives": [
     {
      "kind": "boat-stop",
-     "detail": "a boatman at the river market",
+     "detail": "a boatman at the market deck",
      "count": 1
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "a metal-trader selling salvaged mine iron and corundum",
+     "detail": "the smiths at the first wheel: heavy iron and steel armour, war hammers, picks and ingots",
      "count": 1
     },
     {
      "kind": "smelter",
-     "detail": "in the river market",
+     "detail": "at the hub of the first wheel",
      "count": 1
     },
     {
      "kind": "ore-vein",
-     "detail": "iron ore in the old mine spoil heaps by the shore",
+     "detail": "iron ore in the pit under the largest wheel",
      "count": 3
     },
     {
      "kind": "trader-general",
-     "detail": "a river-market stall: fish, salvaged iron ingots and tools, and herbs from the basin",
+     "detail": "a stall on the market deck: fish, iron tools and torches, healing herbs and tin from Oeneas",
      "count": 1
     },
     {
@@ -5922,23 +5877,48 @@
      "kind": "trainer",
      "detail": "Journeyman Smithing trainer, the metal-trader",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "grindstone",
+     "detail": "at the hub of the first wheel"
+    },
+    {
+     "count": 1,
+     "kind": "armour-workbench",
+     "detail": "at the hub of the first wheel"
     }
    ],
    "made": {
     "method": "kit",
-    "family": "palisade",
-    "shape": "tower-group",
-    "crown": "four black timber towers with no two the same height",
-    "outline": "q-24,6,18;q-8,6,30;q8,6,22;q24,6,13;b0,60,1,3;b-16,12,.4,14;b0,12,.4,17;b16,12,.4,11",
-    "materials": "Four tall planked towers of mine timber joined by rope bridges over a market deck. Scorched timber, plank, rope, Oeneas tin.",
+    "family": "mine wheels",
+    "shape": "screen",
+    "crown": "a row of great black wheels standing on edge",
+    "outline": "A-37,21,21,1.8;e-37,21,21,0;-e-41,6,6,12;-e-33,6,6,12;-e-41,6,6,3;-e-33,6,6,3;e-14,24,25,0;-e-19,7,7,14;-e-9,7,7,14;-e-19,7,7,3.5;-e-9,7,7,3.5;e10,20,20,0;-e6,5,5,12;-e14,5,5,12;-e6,5,5,3;-e14,5,5,3;e31,17,17,0;-e27.6,4.5,4.5,10;-e34.4,4.5,4.5,10;-e27.6,4.5,4.5,2.6;-e34.4,4.5,4.5,2.6;b0,100,1.6",
+    "materials": "Charred oak, rusted iron, plank, reed panels, earth.",
     "kits": [
      {
       "kit": "argonian-stilt-reed",
       "part": "Mine-Burner set"
+     },
+     {
+      "kit": "imperial-workings",
+      "part": "the wheels"
+     },
+     {
+      "kit": "kothringi-deep",
+      "part": "the old mine"
      }
     ],
-    "interiors": "About ten interiors. They are households one to a floor in four towers, and the old mine at the foot of the tallest. Every home is a landing on a pit-head stair, so neighbours walk through it.",
-    "brief": "Stance: Shore channel. Tradition: The Mine-Burners, who live in a place that the Kothringi first settled."
+    "interiors": "About ten. Wedge-shaped rooms round a hub with a fire in it, and the pit with its round galleries.",
+    "brief": "Ground: No change but a level bank for the wheels, 100 metres long. Main quest 13 and Main quest 15: boats stop at the market deck, and the road north-west to Oeneas and Kyrenos leaves by the gate in the fence of stakes.",
+    "pieces": [
+     "great wheel, 17 to 25 metres, charred",
+     "floor and reed wall between spokes",
+     "hub hearth",
+     "walk from rim to rim",
+     "rim bucket planted with herbs"
+    ]
    },
    "terrain_needs": [
     {
@@ -5990,12 +5970,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They sell chimes and copper rope. Two cousins sell them at Kharaxos.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Boatmen cut down forty tubes in one night for the copper. The boughs over the landing are bare. The cousins are looking for the thieves at Kharaxos. The smith needs slag from the cave to cast more.",
+     "text": "Blue copper crystals grow in the old workings. The smith cuts them and sets them in rings that restore a little magicka.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6048,7 +6023,7 @@
     },
     {
      "kind": "trader-jeweller",
-     "detail": "the chime-smith sells copper rings, silver necklaces, ingots and gems",
+     "detail": "the smith, who sets blue copper crystals in rings that restore a little magicka and sells silver necklaces, ingots and gems",
      "count": 1
     },
     {
@@ -6192,12 +6167,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Old iron, fallen timber and bark go down to Soulrest merchants. Food and lamp oil come back.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The floor is giving way where a root has come through it. The crew sleep outside and want the camp boss's room emptied before the house drops. Rats drove them out of the cellar twice.",
+     "text": "The foreman digs up the old company's tools and tempers them again. His axes and picks last longer than new ones.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6249,7 +6219,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the foreman sells axes, iron ingots, leather, arrows, lanterns and dried food from the tail of a cart",
+     "detail": "the foreman sells the old company's axes and picks, tempered again, iron ingots, leather, arrows and lanterns from the tail of a cart",
      "count": 1
     },
     {
@@ -6364,7 +6334,7 @@
     },
     {
      "aspect": "under",
-     "text": "A hollow opens between the rotted roots. The village staked its dead there, each under a carved post. For the headman they used the tree-minder's staff. Many posts lie fallen in the mud, each beside an empty pit. His pit is the largest.",
+     "text": "A hollow opens between the rotted roots. The village staked its dead there, each under a carved post. For the headman they used the tree-minder's staff. Giant leeches fill the black water at the bottom.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6374,12 +6344,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Moon sugar comes up from the coast by night and lies in fish barrels until the road is clear.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Posts fall as the roots rot, and more of the dead get up. After dark they climb to the walkways and try the doors. The captain has lost two men but will not leave a season's sugar behind.",
+     "text": "Moon sugar lies in fish barrels until the road is clear.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6389,7 +6354,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Smugglers shoot at strangers. Bog blights walk after dark. Slaughterfish swim under the walkways.",
+     "text": "Smugglers shoot at strangers. Giant leeches fill the hollow. Slaughterfish swim under the walkways.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -6411,22 +6376,13 @@
      "rests": "the Empire sent the Expeditionary Force against these tribes after the risings of 3E 427; that its soldiers cut the ring is ours"
     },
     {
-     "source": {
-      "kind": "dossier",
-      "title": "story/lore/topics/fauna-hazards.md",
-      "locator": "story/lore/topics/fauna-hazards.md"
-     },
-     "section": "Apex and set-piece creatures",
-     "rests": "Argonian dead whose grave-stake has come loose rise as bog blights"
-    },
-    {
      "rests": "the piles have sunk on one side only, because the roots there have rotted, so the halls lean in to the tree"
     }
    ],
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Winding Root, the tree-minder's staff, which stops a foe where he stands, in the headman's empty pit at the bottom of the hollow",
+     "detail": "the Winding Root, the tree-minder's staff, which stops a foe where he stands, upright in the mud at the bottom of the hollow",
      "count": 1,
      "sharp": true
     },
@@ -6444,18 +6400,18 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's sea-chest, wedged level under the headman's table, with moon sugar, gems and coin",
+     "detail": "the captain's sea-chest, wedged level under the headman's table, with gems and coin",
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "bog blights, on the walkways after dark and in the hollow at any hour",
+     "kind": "combat-creature",
+     "detail": "giant leeches in the hollow under the tree",
      "count": 6,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the old headman, a bog blight, at the bottom of the hollow",
+     "detail": "the largest leech, round the headman's stake at the bottom of the hollow",
      "count": 1,
      "reward": "unique-item"
     },
@@ -6463,6 +6419,11 @@
      "kind": "treasure",
      "detail": "the grave gifts of silver and jade under the roots",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "moon sugar in fish barrels, waiting until the road is clear"
     }
    ],
    "quest_needs": [
@@ -6521,7 +6482,6 @@
   {
    "id": "lilmothiit-ruin-m6-m97",
    "name": "Ra'tal Den",
-   "culture_id": "steel-blue",
    "status": "ruined",
    "held_by": "Uninhabited; mudcrabs, crocodiles and a giant crab; the Shadowscales train here in secret",
    "population": 0,
@@ -6541,17 +6501,12 @@
     },
     {
      "aspect": "people",
-     "text": "The den has no residents. The Shadowscales come and go by night. Charms of orange paper to the fox spirits still hang inside the dome. Small bones and carved toys lie by the kit-cache, where the last kits died hidden.",
+     "text": "The den has no residents. The Shadowscales come and go by night. Charms of orange paper to the fox spirits still hang inside the dome. Carved toys and charms lie by the kit-cache, where the kits were hidden.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The den was a camp of the fox-folk. Diggers now find scraps of fox-kite fabric and bone-charms there.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Ra'tal Den is an unbroken low dome of turf and leaf, built by the Lilmothiit, on dry ground in the Banujha Basin. Behind its hearth chamber is a hidden warren where the fox-folk once hid their kits. The den is empty of the living. Crocodiles lie in the pools round the mound, and mudcrabs and a giant crab live in the dark passages. The Shadowscales train their novices here in secret, and have set the warren with the traps of their trial. At the warren's heart the fox-folk's kit-cache holds the Kit-Charm that their elders gave the kits to keep them hidden from an invader; it still hides its wearer. A Shadowscale novice dropped training notes that mark where the warren's traps are, for a player who finds them first. A small lethal den with a named charm and a warren of traps.",
+     "text": "Diggers find bone charms and scraps of fox-kite. The charms bring a thief luck, or so they say in Blackrose.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6702,12 +6657,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The pirates take prize cargoes from the Topal Bay Company's ships, store them in Kelp-Mouth Cave and sell them up Bramman's river at Alten Corimont.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A view-house built for an Imperial governor, with a tower on the water below it; now the seat of the pirates of Topal Bay, who call it Bramman's Watch. Seven pirates live at the Watch. Their lookouts count every ship that comes into the bay for Gideon, and their boat crosses to Olvani. The bosun fights every newcomer before the captain will see them. The captain wants the Stormwidow's letter of marque brought from Skeith Isle. A pirate stronghold in the bay for a player who comes by the Olvani ferry.",
+     "text": "Prize weapons from the Company's ships are sold on the terrace to other crews.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6804,7 +6754,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's sea chest in the view-house",
+     "detail": "the captain's sea chest in the view-house, with prize weapons from the Company's ships",
      "count": 1
     }
    ],
@@ -6866,12 +6816,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Brethren store prize cargo here before it goes up Bramman's river to be sold at Alten Corimont.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A sea-cut cave on Aphon Isle's eastern shore, on the side away from Bramman's Watch. Its outer chamber is dry; its inner chamber is flooded and reached by swimming. A store crew of five camps in the dry outer chamber. The store chest stands in the flooded inner chamber, reached only by swimming. The store chest in the flooded inner chamber, where the captain keeps the prize silver and her papers. A short pirate cave on the island: one fight, one swim, one chest.",
+     "text": "Prize cargo waits here to go up the river. The mate's chart of other caches is in his chest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6950,7 +6895,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the store chest in the flooded inner chamber, reached by swimming",
+     "detail": "the store chest in the flooded inner chamber, reached by swimming, with the prize cargo and the mate's chart of other caches",
      "count": 1
     },
     {
@@ -7032,12 +6977,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Cyrodiilic wine casks and iron bars still lie in the ship's hold, and the divers have brought up a few.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Grey Heron is a Leyawiin merchantman that sank off Gideon's estuary and now lies on the floor of Topal Bay. Olvani's divers have worked the wreck and hauled up the wine casks and iron bars they could reach. Part of the cargo is still in the hold, behind beams too heavy to shift. The captain's chest still in the stern cabin, the iron Olvani's divers cannot lift or a Gideon family's wine that never arrived. An easy dive near Olvani: wine and iron.",
+     "text": "Iron bars and wine are in the hold. Some of the wine has aged well enough to restore magicka.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7103,7 +7043,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "Cyrodiilic wine casks and iron ingots in the hold",
+     "detail": "iron bars and casks of wine in the hold, some of it aged well enough to restore magicka",
      "count": 3
     },
     {
@@ -7163,12 +7103,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Its hold carried moon sugar, skooma flasks and bolts of Valenwood silk, some of it still wrapped in oilcloth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Sallow Anne is a Khajiit smuggler's sloop that was wrecked on the rocks off Aphon Isle. Divers from Aphon and Soulrest have searched the wreck. The Kelp-Mouth crew are still looking for the captain's strongbox, which has never been found. The captain's strongbox is wedged somewhere in the cleft. The rival crew who sank the sloop are still on the bay, and Bramman's Brethren from Kelp-Mouth Cave want the cargo first. A small prize off Aphon Isle for a swimmer.",
+     "text": "Skooma and Valenwood silk are wrapped in oilcloth in the bow.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7226,7 +7161,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "oilcloth bundles of Valenwood silk and moon sugar in the hold",
+     "detail": "skooma and Valenwood silk wrapped in oilcloth in the bow",
      "count": 2
     }
    ],
@@ -7282,12 +7217,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The garrison collects tolls and runs a ferry for its own needs.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A small stone fort at the mouth of Topal Bay near Soulrest, one of the '-moth' forts. Eight soldiers log shipping and collect tolls; they co-operate with Soulrest's merchant council. A smuggler in the lock-up, a missing log or a captain bribed. Arrows, steel and heavy armour training outside Soulrest.",
+     "text": "The quartermaster sells heavy steel armour and arrows, and drills recruits in how to fight in it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7343,7 +7273,7 @@
    "gives": [
     {
      "kind": "trader-blacksmith",
-     "detail": "the garrison quartermaster: arrows, steel weapons and armour",
+     "detail": "the garrison quartermaster: heavy steel armour, steel weapons and arrows",
      "count": 1
     },
     {

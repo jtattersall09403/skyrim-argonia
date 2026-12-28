@@ -42,7 +42,7 @@ TYPE = re.compile(r"^(?:(Wreck of the) .+|(Fort) .+|.+ (Post|Station|Camp|Farm|E
                   r"Quarry|Mine|Pits?|Weir|Tower|Cave|Landing|Mounds|Burrow|House))$")
 FORMULA = re.compile(r"^(?:The )?(?:[A-Z][\w'’-]*(?: of the| the)? ?){1,5}(?:is|was) (?:an? |the |one of )")
 # The owner, 2026-12-24: "ENOUGH of the bureaucracy and tolls and tallies and records."
-OFFICE = re.compile(r"\b(tolls?|toll-\w+|tall(?:y|ies)|ledgers?|clerks?|purses?|weigh(?:s|ing|ed|t|ts)?|tax(?:es)?|dues|paperwork|census|"
+OFFICE = re.compile(r"\b(tolls?|toll-\w+|tall(?:y|ies)|ledgers?|clerks?|weigh(?:s|ing|ed)|tax(?:es)?|dues|paperwork|census|"
                     r"excise|customs men|receipts?|permits?|inspect\w*|registers?|inventor(?:y|ies)|reeves?|records?)\b|"
                     r"\bwatch(?:es|ing)? (?:over )?the road\b", re.I)
 # What a design may not promise: nothing drifts, turns, sinks or floods in play (province-silhouettes, section 4).

@@ -76,9 +76,10 @@ Atlas shows it. The fields stand in this order:
  "terrain_needs": [{"id": "flat-pad", "radius_m": 200, "why": "the city's built area"}]}
 ```
 
-Notes, one for each of these aspects: `look`, `under` (where something is under or inside it), `people`, `economy`, `present`,
+Notes, one for each of these aspects: `look`, `under` (where something is under or inside it), `people`, `economy`,
 `history`, `dangers`; a drafted place also has `idea`, `conflict` and `arrival`. No other aspect exists for a place: belief and
-custom are part of `people`, and what a player can walk into is part of `present`.
+custom are part of `people`. No note tells what is happening at a place now: its stories are written with its quests. A built place still
+stores the `present` note that its people and stock were made from; no page shows it and it is not written for any other place.
 
 `population` is written only where the record has no `demographics`, whose counts it would repeat; a 0 beside them says that a
 band works the place and none of them lives there. `held_by` is written only where no influence governs the place. `lore`

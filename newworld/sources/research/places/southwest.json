@@ -13,42 +13,50 @@
    "statement_tier_id": "CANON_DERIVED",
    "lore_page": "Lore:Soulrest",
    "aliases": [],
-   "summary": "Soulrest is Black Marsh's Third Era capital and its only city on the Topal Bay and Southern Sea corner. It was a port of the Empire, but the Empire is gone. Half of its government quarter is unused. Its mixed population lives off sea trade, salvage and the hidden channel of Red Bramman. Three groups contest who rules the city.",
+   "summary": "Soulrest was the Empire's capital in Black Marsh, and it was built to look like one. A straight avenue climbs from the harbour to a domed Palace on top of an old xanmeer. The Empire left at the secession. Half of the ministries along the avenue are shut, and the rest have shops and families in them.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Soulrest is two cities back to back: white Imperial domes and a customs tower on the sea side, and behind them, black against the hills, three stepped xanmeers with trees on them. The stone government quarter fills the peninsula's neck behind its gates. Below it, timber and stilt wharves go down to the harbour. The burn-scarred ground with its gas vents lies between the city and the xanmeers. Half of the government quarter is shuttered, and a player can walk in at one end of a ministry and out at the other without meeting a clerk.",
+     "text": "The Palace dome is the first thing that a ship sees. Below it the avenue comes down the front of the pyramid in five long flights, each opening on a terrace with columned ministries on both sides. The buildings are grey stone and ochre plaster under red tile, as in Gideon, and much larger. Statues of emperors line the flights, and most have lost their heads. At the foot is a square wide enough for a legion to parade in, where a market is held now. Timber wharves and old hulls crowd the harbour beyond the gates. The other three sides of the pyramid are bare black stone with trees on the steps. Wraxu are cut into them, each as long as a ship.",
      "tier": "CANON_DERIVED"
     },
     {
+     "aspect": "under",
+     "text": "In several ministries a stone beak or claw comes through the plaster of the back wall. Behind the old treasury the wall has been broken in. A stair climbs from there inside the pyramid, past birds cut in the dark, to the Palace cellars. Older rooms go on under the harbour.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
      "aspect": "people",
-     "text": "About 60% Argonian, a large Khajiit share among seafarers, Imperial-descended administrators' families, Bosmer and other maritime minorities. A few dozen named residents. The city's Argonians worship Sithis and the Hist through the interior tribes' trees. Families of Imperial descent honour the Nine in small shrines. Khajiit sailors worship the moons. The townsfolk know that the Brotherhood of Seth is present, but its members stay hidden.",
+     "text": "About six in ten are Argonian. Many of the sailors are Khajiit. Families whose forebears ran the Imperial ministries still live here, and Bosmer trade on the wharf. Those families, the merchants and the traders of the mangrove rivers all claim to run the city. No Hist grows here, so Argonians take their eggs and their dead inland to Banujha.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Southern Sea trade, salvage from wrecks off the cape and Red Bramman's concealed channel from Topal Bay to the Blackrose lakes. Gold and timber are no longer exported at scale; the old workings behind the city are derelict.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The southwest coast port on a peninsula wrapping Topal Bay, capital of Black Marsh in the Third Era. In 4E 201 it is an administrative city with nothing left to administer, and the most mixed and contested city in the province. A merchant council, the officials of the former Imperial civil service, who serve no sovereign, and the traders of the mangrove rivers all contest the city. Their contest is the 'struggle for regional hegemony', whose cause has not been explained. Meanwhile the mine-burning tribes of the interior control the hatching grounds. The government quarter is half empty, with some of its buildings put to other uses. The city has no Hist, so its Argonians hatch, name and bury inland in Banujha country. A faction contest for the council, a hidden mangrove landing to find, derelict Imperial mines to enter, the Banujha tribes' power over the city through the hatching grounds and control of smuggling through Red Bramman's channel.",
+     "text": "Bows and blades from across the bay. Bosmer on the wharf sell Valenwood bows, arrows and hide armour. Khajiit captains sell curved daggers, claws and moon sugar. Legion steel is still sold from the Imperial quarter. The Bosmer clothier and the Khajiit mates also teach what they know.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Argonians lived here since the wraxu birds were alive. Red Bramman ran pirates from a mangrove river nearby in 1E; the Great Burn (1E 2828) reached its edge; the tribes burned its plantations and mines in 3E 427, ending gold and timber exports. The Legion and the Company sailed away at the secession (4E 5-10). The Empire built its capital with its back to what had been there before.",
+     "text": "Argonians lived here when the wraxu were alive. The Great Burn of 1E 2828 reached the edge of the city. In the Third Era Queen Heciana ruled from the Palace, and Soulrest was Gideon's rival. The Empire sent gold and timber home from here until the tribes rose and destroyed the mines in 3E 427. The Legion sailed away at the secession.",
      "tier": "CANON_EXPLICIT"
     },
     {
      "aspect": "dangers",
-     "text": "Guards police the streets inside the gates. The threats there are theft, smugglers' feuds and carrying the wrong cargo. On the landward side lies a burn-scar of gas and dead timber. The inland tribes are hostile to officials from the coast.",
+     "text": "Guards walk the streets inside the gates. Theft and smugglers' feuds are common. Stone falls from the empty ministries. Gas burns on the landward side.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "material-culture.md: modern Argonians \"still maintain the old xanmeers as warnings\"; soulrest.md puts the Great Burn's \"burn-scar geology, gas vents and a dead-forest\" country at the city's landward edge; xanmeers behind an Imperial port join the two."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "rests": "Soulrest was the capital of Black Marsh in the Third Era. The lore says that the xanmeers of this coast have wraxu, giant birds now extinct, cut into them."
+    },
+    {
+     "rests": "The Empire made the greatest of those xanmeers the foundation of its capital, with the Palace at the top."
     },
     {
      "source": {
@@ -116,7 +124,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "harbour general goods trader: wreck-salvage (weapons, armour, tools), Khajiit moon sugar and lockpicks, and Elsweyr's sea goods",
+     "detail": "a Khajiit captain on the quay: curved daggers, claws, moon sugar, lockpicks and salvage",
      "count": 1
     },
     {
@@ -146,7 +154,7 @@
     },
     {
      "kind": "trader-clothier",
-     "detail": "Bosmer clothier on the wharf: Valenwood hide armour, silk robes and hoods",
+     "detail": "the Bosmer of the wharf: Valenwood bows, arrows and hide armour, robes and hoods",
      "count": 1
     },
     {
@@ -176,7 +184,7 @@
     },
     {
      "kind": "tanning-rack",
-     "detail": "tanning rack by the fish market",
+     "detail": "tanning rack by the wharf stalls",
      "count": 1
     },
     {
@@ -186,7 +194,7 @@
     },
     {
      "kind": "arcane-enchanter",
-     "detail": "enchanter in the half-empty government quarter",
+     "detail": "enchanter in one of the ministries on the avenue",
      "count": 1
     },
     {
@@ -225,29 +233,40 @@
      "asked_by": [
       "its stories"
      ],
-     "needs": "The Lamp-Hall, a stone house with a hearing room, a bed and a private room; a harbour inn with rooms and a back room for the crew; a harbour smelter; a smithy in the Imperial quarter with a forge and an anvil."
+     "needs": "The Lamp-Hall, one of the smaller ministries on the lowest terrace, sound and lived in, with a hearing room, a bed and a private room; a harbour inn with rooms and a back room for the crew; a harbour smelter; a smithy in the Imperial quarter on the lowest terrace with a forge and an anvil."
     }
    ],
    "made": {
     "method": "kit",
-    "family": "foreign city",
-    "shape": "tower-group",
-    "crown": "burnt xanmeers with wraxu on their faces behind the port",
-    "outline": "b-40,50,12;d-46,14,10,12;d-28,10,7,12;b-14,7,32;k-70,30,3;z30,44,26,6;z62,34,18,5;z10,26,20,5",
-    "materials": "An Imperial government quarter of stone with stilt wharves below and xanmeers behind. Imperial stone, timber, old xanmeer stone.",
+    "family": "capital on a pyramid's face",
+    "shape": "pyramid",
+    "crown": "a domed palace at the head of a stepped avenue",
+    "outline": "z10,120,40,6;b0,26,48;d0,20,12,48;c0,3,64;b-20,12,33;b20,12,26;b-34,12,22;c-20,3,41;b-52,14,14;b-66,10,9;U-82,14,6;z82,30,16,4",
+    "materials": "The Imperial stone, plaster and red tile that Gideon has. Black xanmeer stone behind. Ship's timber and piles below.",
     "kits": [
      {
       "kit": "imperial-frontier"
      },
      {
+      "kit": "xanmeer-stone"
+     },
+     {
       "kit": "argonian-stilt-reed"
      },
      {
-      "kit": "xanmeer-stone"
+      "kit": "wreck-timber",
+      "part": "the harbour"
      }
     ],
-    "interiors": "Twenty or more interiors. They are the Lamp-Hall, ministries, the customs tower, the smithy, the harbour inn, the smelter, shops and homes. Stone offices, half of them shuttered, are on the hill, and crowded timber rooms are at the wharves.",
-    "brief": "Stance: Peninsula neck. Tradition: The Empire's old capital of Black Marsh, and all who have washed up in it. Setting: Harbour on two sides, mangrove inlets to the south and dead ground to landward. What it offers: The only city with older ruins than itself inside its walls. Its part: The south's great port: every service, three factions and a dead government to walk through."
+    "interiors": "Twenty or more. The Palace, ministries whose back wall is carved black stone, the Lamp-Hall, the smithy, the harbour inn, the smelter, homes, and the stair and chambers inside the pyramid.",
+    "brief": "Ground: The three black pyramids become one large one with the city on its seaward side and two small ones. The hill under it is raised about 6 metres. Its Imperial buildings use the same grey stone, ochre plaster, red tile and arches as Gideon's and Blackrose's. The three cities are told apart by their outlines: Gideon's is a long wall with a round tower, Blackrose's a mound of domes with streets on stilts, and Soulrest's a palace on a pyramid.",
+    "pieces": [
+     "Palace dome and front",
+     "avenue stair with statue plinths",
+     "ministry front with columns, sound and ruined",
+     "xanmeer side with a wraxu cut on it",
+     "office with a claw through its back wall"
+    ]
    },
    "terrain_needs": [
     {
@@ -260,7 +279,8 @@
      "radius_m": 300,
      "why": "the port frontage on the bay"
     }
-   ]
+   ],
+   "what": "old Imperial capital climbing a pyramid"
   },
   {
    "id": "blackrose",
@@ -275,42 +295,50 @@
    "statement_tier_id": "CANON_DERIVED",
    "lore_page": "Lore:Blackrose",
    "aliases": [],
-   "summary": "Blackrose is a lake-island city where three rivers meet, ringed by stilt districts and boardwalks over the water. The rulers of the island core collect a toll on everything that moves between Murkwood, Oliis Bay, eastern Blackwood and Bramman's river, which makes the city the hinge of the south. Its people are the oddest mix in the province and trust no institution.",
+   "summary": "Blackrose is an island city in a lake where three rivers meet. It is the great trading city of the south. Eight quarters of timber streets run out over the water from its old stone wall. Boats come to them from Murkwood, the coast, Blackwood and the hidden river to Soulrest. Its people come from everywhere and trust no ruler for long.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Blackrose is an island with a stone wall like a collar and grey domes swelling above it, and wooden streets running out over the lake from it in all directions like roots. Eight boardwalk districts reach out from its gates on tall stilts, each district ending in a landing. Three of the landings are shore quarters at the feeder mouths, where the hide buyer and the tanning racks are. The oldest domes are under the lake, and a swimmer can look in at their doors.",
+     "text": "Blackrose is an island with a stone wall like a collar and grey domes above it. The Empire rebuilt the wall, and its towers and gatehouses are the grey stone and red tile of Gideon's. Wooden streets run out over the lake in every direction like roots. Each of the eight quarters stands on tall stilts and ends in a landing. Three of the landings are on the shore, where the rivers come in. The hide buyer and the tanning racks are there. The oldest domes are under the lake, and a swimmer can look in at their doors.",
      "tier": "CANON_DERIVED"
     },
     {
+     "aspect": "under",
+     "text": "Fox-folk cellars run under the island. In several of the taverns and shops a stair goes down from a timber room into an older stone one. The Hist lies drowned in the lake. Divers who reach it are given its blessing.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
      "aspect": "people",
-     "text": "Argonian-majority, with prison staff families, ex-prisoners, deserters, refugees and coerced migrants. Distrust of battlemages and of the Rose runs through all of them. The Hist lies drowned in the lake. The island core's government decides hatching and naming. There are shrines to Sithis on the boardwalks. The townsfolk still share a feeling from the Lilmothiit era that the dead own the ground.",
+     "text": "Most are Argonian, with prison families, former prisoners, deserters and refugees. They distrust battlemages and dislike the Rose. The captains of the wall govern the island and decide who may bring eggs to the tree. Shrines of Sithis stand on the boardwalks. Many of the people believe that the ground still belongs to the fox-folk's dead.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Tolls and transit at the three-river confluence, lake commerce by canoe, fish and reeds and the chimes and saltrice that come out of the Rose by water or by raft.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A major city in a lake in south-central Black Marsh where three rivers converge. The Rose lies off in the marsh and is not the city's, though outsiders assume it is. The city still works, but it is diminished. Its quarters come from several ages, some ruined and some rebuilt. Old siege earthworks from Welloc's campaign lie in the marsh. The toll and the hatching are run from the island core. Its Hist lies drowned in the lake, and boats and divers are the only way to reach it. Lilmothiit foundations under the island core, the drowned Hist's dive, the quarrel with the Rose, Welloc's vampiric cloud and the rebel army's abandoned works and a smuggler contact for Bramman's river.",
+     "text": "Trade between countries. Boats from Murkwood bring root-carved bows and healing resin. Pearls and spell scrolls come from the coast, and foreign steel comes up the hidden river from Soulrest. The Rose's outlaws sell captured weapons at night. A thief can buy picks, dark leathers and a blackjack on the boardwalks and sell what they stole at the next stall.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Lilmothiit built it; the Kothringi and Yespest lived nearby. Red Bramman's bandit kingdom stood here around 1E 1033. The Imperials rebuilt it after 1E 2837. In the Second Era it was rumoured to be in ruins. Its people later raised an army against the Third Empire, which the battlemage Welloc broke with his vampiric cloud. The fox-folk left the strongest walls in the south, and every people since has moved into them.",
+     "text": "The Lilmothiit built it, and the Kothringi and Yespest lived nearby. Red Bramman's bandit kingdom stood here around 1E 1033. The Empire rebuilt it after 1E 2837, but travellers in the Second Era heard that it was in ruins. In the Third Era its people raised an army against the Empire. The battlemage Welloc broke it with a vampiric cloud, and the army's earthworks are still in the marsh.",
      "tier": "CANON_EXPLICIT"
     },
     {
      "aspect": "dangers",
-     "text": "The city is guarded and watchful inside. Gar and crocodilians live along the lake margins. The feuds on the boardwalks are real. In the marsh around the city lie rebel earthworks and Lilmothiit dens. Outlaws bred at the Rose are on the roads.",
+     "text": "The city is guarded. Feuds on the boardwalks sometimes end in knives. Gar and crocodiles swim the edges of the lake. Outlaws from the Rose rob travellers on the roads.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "lost-peoples.md says the Lilmothiit \"founded Lilmoth and Blackrose\" and that their ruined community \"became the fabric of Blackrose Prison\", with a nomadic substratum \"light, wooden, low, easily overbuilt\"; the domes are Extrapolation."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/blackrose.md",
+      "locator": "story/lore/blackrose.md"
+     },
+     "rests": "Three rivers meet at Blackrose, which stands on an island where the fox-folk built first."
+    },
+    {
+     "rests": "Everyone who travels the south by water comes through it, so each of its eight quarters became a market for a different country."
     },
     {
      "source": {
@@ -357,17 +385,17 @@
     },
     {
      "kind": "trader-general",
-     "detail": "island-core trader in lake goods and Rose plunder: weapons and armour taken from the prison, lockpicks, chimes and saltrice",
+     "detail": "the night market on the south landing: weapons and armour that the Rose's outlaws have taken, changing every few days",
      "count": 1
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "island-core smith working bog iron into iron weapons, armour and arrows",
+     "detail": "island-core smith working bog iron into iron weapons, armour and arrows, with foreign steel from Soulrest",
      "count": 1
     },
     {
      "kind": "trader-apothecary",
-     "detail": "lake herbalist selling swamp ingredients and poisons",
+     "detail": "a herbalist who sells cures for snakebite, poisons, swamp ingredients and Murkwood's healing resin",
      "count": 1
     },
     {
@@ -387,7 +415,7 @@
     },
     {
      "kind": "fence",
-     "detail": "boardwalk fence who buys from the Rose's outlaws",
+     "detail": "a fence on the boardwalks: picks, dark leathers, blackjacks and knives, and she buys stolen goods",
      "count": 1
     },
     {
@@ -449,6 +477,16 @@
      "kind": "communion",
      "detail": "the Hist's communion: Drowned Sight (see the living through water, mud and walls for 60 seconds), given once by the drowned Hist's minder for a deed: picking up Broken Shell's egg-stone on the leaning minder's platform starts it; carry it past the crocodiles to the drowned tree's roots",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-fletcher",
+     "detail": "a river trader on the west landing: root-carved bows and arrows from Murkwood"
+    },
+    {
+     "count": 1,
+     "kind": "trader-jeweller",
+     "detail": "a pearl trader on the south-east landing: pearls, spell scrolls and enchanted jewellery"
     }
    ],
    "quest_needs": [
@@ -462,7 +500,7 @@
      "asked_by": [
       "mn14"
      ],
-     "needs": "A quay where the boat from Korydon ties up."
+     "needs": "A quay where the boat from Korydon ties up: the west gate landing, outside the wall, on the lake."
     }
    ],
    "made": {
@@ -485,7 +523,11 @@
      }
     ],
     "interiors": "Twenty or more interiors. They are the tavern, inns, shops and homes of eight boardwalk districts, the stone house on the east shore, the moored hulk, the beached hulk and the Chainbreakers' bunkhouse. Timber rooms stand over fox-folk domes, and in several of them the older room can be seen or entered below.",
-    "brief": "Tradition: The lake people, who built on the Lilmothiit's old city. Setting: On an island where three rivers meet, with mist most mornings. What it offers: A city shaped like the old city from which it grew. Its part: The hinge of the south: three trainers, a drowned Hist's gift and tolls in every direction."
+    "brief": "Ground: No change to the land. Its one trade is being the market of the whole south: each of the eight quarters sells the goods of a different country. The wall, towers and gatehouses use Gideon's stone and tile.",
+    "pieces": [
+     "round stone room, whole and cut in half",
+     "plank and reed front for a half room, four makes"
+    ]
    },
    "terrain_needs": [
     {
@@ -498,7 +540,8 @@
      "radius_m": 220,
      "why": "stilt districts and landings around the island"
     }
-   ]
+   ],
+   "what": "trading city on stilts round a walled island"
   },
   {
    "id": "blackrose-prison",
@@ -530,42 +573,50 @@
      }
     }
    ],
-   "summary": "The Rose is the Second Empire's fortress prison, built in a day from the ruins of Lilmothiit Blackrose. In 4E 201 the prison-born heirs of the Blackguards live in it under a Naga raj-kaal. The risen dead of its old inmates haunt its drowned lower levels.",
+   "summary": "Blackrose Prison is a ring of eight round bastions closed tight about a drum twice as high. The outlaws who live in it are descended from the people who were locked up here. They hang their washing between the towers and dislike hearing it called a prison.",
    "notes": [
     {
      "aspect": "look",
-     "text": "The Rose is a flower of grey stone: eight round bastions set close round one drum twice their height, all sunk in the marsh, with fires along the petals. The gate is between two bastions, the yard is a ring round the drum, and the chief's hall with the warden's vault is on the drum's upper floor. The bastions are cells from top to bottom. The walls are the fox-folk's rubble, and here and there half a small round door is built into them sideways. Part-flooded, with its outer bastions standing in marsh water and the lower cells drowned. A prison that looks beautiful until it is close enough to hear.",
+     "text": "From above it would look like a flower. The bastions are the petals and the drum is the middle. One bastion has split from top to bottom, and boards cover the gap. The gate is between two others. Half a small round door shows here and there in the walls, from the fox-folk's city. Fires burn along the top.",
      "tier": "CANON_DERIVED"
     },
     {
+     "aspect": "under",
+     "text": "The lower cells are under water, and those who died in them walk there. A narrow passage called the sanctum path runs behind them.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
      "aspect": "people",
-     "text": "Blackguards' heirs, escapees' descendants, exiles and outlaws, Naga allies and a few dozen hangers-on. They raid the roads and trade quietly with the lake villages. Sithis and a Naga raj-kaal's necromantic rites; the old Hist tradition is absent behind these walls.",
+     "text": "About a dozen of the Blackguards' heirs, born here to parents who were born here, with a few Naga. Their raj-kaal, or war chief, is a Naga.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Highway tolls and robbery, stripping the old Imperial settlements around it, smuggling through Blackrose's channels.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Imperial prison, 'the Rose', a short walk east of Blackrose city across the marsh (canon's 'a day's march' is the old measure; here the city's quay is about 280 m away). It is a ruin reoccupied by the Blackguards' heirs. Blackguard families many generations deep and a Naga raj-kaal control it; all of them resent the word prison. They have made the upper walls their stronghold. The undead haunt the lower levels. A quest to break in, to bargain with the raj-kaal, to find the legacy of Jagar Tharn's last associates or to learn why the Rose is not the city's. A main-quest fortress held by its own prisoners.",
+     "text": "Naga war gear and stolen weapons. The outlaws rob the roads and sell what they take in Blackrose by night. The raj-kaal's own people make scale armour, flint-edged clubs and shields of spiked shell. A guest of the raj-kaal can buy them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Pelladil Direnni raised it with stone atronachs for Potentate Versidue-Shaie. After the Second Empire fell it was abandoned, and the inmates' descendants lived on in it. The Third Empire took it back, but it was broken again late in the Third Era. When the Empire left at the secession, the inmates' heirs took it a third time. The architect had eight wards to guard from one middle, and one day in which to do it.",
+     "text": "Direnni raised it for Potentate Versidue-Shaie. The Blackguards took it over from inside, lost it and took it again. The wardens left at the secession, and the prisoners' families have lived here ever since.",
      "tier": "CANON_EXPLICIT"
     },
     {
      "aspect": "dangers",
-     "text": "Blackguard bands above, Naga and undead below and a sanctum path left open to test challengers.",
+     "text": "Outlaws on the walls. The dead in the lower cells.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "lost-peoples.md says the Lilmothiit ruined community \"became the fabric of Blackrose Prison\" and \"the prison could be quarried out of it\"; eight bastions round a drum is Extrapolation."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/blackrose.md",
+      "locator": "story/lore/blackrose.md"
+     },
+     "rests": "Blackrose Prison was built from the rubble of the fox-folk's city."
+    },
+    {
+     "rests": "Half a small round door shows here and there in its walls. The people who live in it are descended from the prisoners."
     },
     {
      "source": {
@@ -638,8 +689,9 @@
     },
     {
      "kind": "gold-hoard",
-     "detail": "the Rose's highway tolls, in the old warden's vault",
-     "count": 1
+     "detail": "what the Rose's outlaws have robbed on the roads, in the old warden's vault",
+     "count": 1,
+     "sharp": true
     },
     {
      "kind": "forge",
@@ -650,26 +702,38 @@
      "kind": "skill-book",
      "detail": "a Lockpicking skill book in the old warden's office",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-blacksmith",
+     "detail": "the raj-kaal's armourer, for his guests: scale armour, flint-edged clubs and spiked shell shields of the Naga"
     }
    ],
    "made": {
     "method": "kit",
     "family": "foreign fort",
     "shape": "bulb",
-    "crown": "one great drum as high again as its eight round bastions",
-    "outline": "b0,20,31;d-28,12,14;d-20,12,14;d-10,13,15;d2,13,15;d13,13,15;d22,12,14;d30,12,14;b-28,11,10;b30,11,10;b0,60,9",
-    "materials": "Eight round bastions round a central drum with a ring yard. Grey rubble stone, iron, Blackguard banners.",
+    "crown": "one great drum in a ring of eight round towers, one of them split",
+    "outline": "b0,20,31;d-28,12,14;d-14,12,15;d0,13,16;d14,12,15;d30,12,14;b-28,11,10;b30,11,10;b0,56,7;-W22,3,13,4",
+    "materials": "Grey rubble, round fox-folk masonry, iron, outlaw banners.",
     "kits": [
      {
       "kit": "imperial-frontier",
       "part": "fort set"
      },
      {
+      "kit": "lilmothiit-den",
+      "part": "Stone set"
+     },
+     {
       "kit": "imperial-workings"
      }
     ],
-    "interiors": "About seven interiors. They are the gate, the drum with the chief's hall and vault, cell bastions and the drowned cells. Every room is a slice of a circle, and the cells all look out on the lake.",
-    "brief": "Stance: Lake marsh. Tradition: The Second Empire on Lilmothiit rubble, and the Blackguards' heirs."
+    "interiors": "Seven: gate, drum with the hall and the vault, cell bastions and the drowned cells.",
+    "pieces": [
+     "round room bedded sideways in a wall",
+     "split bastion with its floors showing"
+    ]
    },
    "terrain_needs": [
     {
@@ -688,9 +752,10 @@
      "asked_by": [
       "mn14"
      ],
-     "needs": "A gate-captain on the way in from Blackrose, out of sight and bowshot of the walls; ten of the garrison, whom the quest places, at posts that leave an unseen way from the gate to the hall; the chief's hall, its door called Raj-Kaal's Hall; the warden's vault, its door called Warden's Vault, behind an Expert lock round a corner from the chief's chair; and the Collector on a guest's bench in the hall."
+     "needs": "A gate-captain on the way in from Blackrose, behind a length of fallen wall that lies across the path, out of sight and bowshot of the walls; ten of the garrison, whom the quest places, at posts that leave an unseen way from the gate to the hall, through the split bastion and behind the towers, as wide as a door throughout; the chief's hall on the upper floor of the drum, its door called Raj-Kaal's Hall; the warden's vault, its door called Warden's Vault, behind an Expert lock round a corner from the chief's chair; and the Collector on a guest's bench in the hall, with soup, away from the chair."
     }
-   ]
+   ],
+   "what": "round prison shaped like a flower"
   },
   {
    "id": "toklea",
@@ -705,42 +770,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Toklea is a Kothringi-named town on round stone footings round a river fork, resettled by Argonians after 2E 560. It is a tidy, chime-hung trading town on the road between Blackrose and Helstrom.",
+   "summary": "Toklea is built like a bowl. Three rings of round stone houses go down the sides of a hollow to a pool where three channels meet. The lowest ring is under water. The Greathouse, where the elder of the Chime-Keepers lives, stands on a round stone quay in the middle of the pool.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Toklea is a half-circle of stone round a river fork, every house the same height with chimes along its eave, and the long curved Kothringi Greathouse closing the back of it like the seats of a theatre. One stone quay curves the whole way round the fork. Timber houses stand on the round Kothringi footings behind it, and the greathouse's front is a single bent colonnade. When a boat comes in, the eaves are struck in order from its side of the river, so that everyone in the town can tell where it is. At the fork itself with a neat boatyard and rope-walks on the channel. The tidiest town in the marsh.",
+     "text": "The road comes to the edge of a wide hollow with the town inside it. The houses are round and built of grey stone, with domed thatch roofs. They stand in three rings, one below another, like the seats of a theatre. The top ring is dry and has gardens. The middle ring stands at the water's edge. The lowest ring is under water, clear enough for its roofs to be seen from the bank. In the centre is the Greathouse, a round hall whose thatched roof hangs from a ring of tall stone pillars. Three stone causeways lead to it from the bank. Boats tie up at the quay round its foot.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The drowned houses are the town's cellars. The families above them store sealed jars there and pen live eels in the rooms. A sunken boat lies between two of them with its cargo still inside. The floor of the Greathouse is laid over a hollow, so footsteps on it sound like a drum.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Argonians of the oxblood towns with a few mixed families: metalworkers, boatwrights, traders. Sithis and the Hist, with a quiet regard for Z'en and Dibella beside them.",
+     "text": "Argonians, with a few mixed families: smiths, boatwrights, a fisher family and an innkeeper. Hums-the-Long-Note, the eldest of the Chime-Keepers, lives in the Greathouse with her apprentice, Reeh-Tus. The people honour Sithis and the Hist, with some regard for Z'en and Dibella.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Tin and copper chimes, metal-woven rope, shallow-draft sail-and-paddle boats and fees from river traffic.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A market town that the Kothringi named, run by Argonians who settled the empty Kothringi towns after the Knahaten Flu. A craft-masters' council governs and deals coldly with the Archwardens and warmly with Gideon. It is the best-ordered place for days around. Kothringi treasure rumours, a chime-maker's commission, a dispute over a wreck and the old stone footings that carry the town. A main-quest town with an elder in the greathouse, a smith and an inn.",
+     "text": "Old Kothringi weapons. Divers and diggers bring in corroded blades, harpoons, burial masks and pieces of armour. The smiths restore them and sell them one at a time. They'll restore a piece that a customer has found. The eldest smith trains Smithing.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "A Kothringi town before 2E 560. Argonians immune to the flu resettled it and went on using its name; in the generations since, nativists have called its people half-foreign. The Kothringi built for one audience and the Chime-Keepers left the seats as they were.",
+     "text": "The Kothringi built Toklea and called the Greathouse their music-hall. The Flu killed them in 2E 560. Argonians, who could not catch it, settled here afterwards and went on using the name. The lowest ring was dry then.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Safe inside. Large predators roam the surrounding washes. Outlaws from the Rose watch the roads east.",
+     "text": "The town is safe. Large predators swim the washes, and outlaws from the Rose watch the road east.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "kothringi.md has \"Round stone huts with chimneys, under domed thatched roofs\" and the Chime-Keepers' chimes come from lost-peoples.md (\"above all chimes\"); a curved greathouse on round footings is our extension."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "rests": "The Kothringi lived in round stone houses under domed thatch."
+    },
+    {
+     "rests": "Toklea was built on the sides of a hollow where three rivers meet. The water has risen since, so its lowest ring of houses is drowned."
     },
     {
      "source": {
@@ -781,32 +854,32 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "chime-maker and general trader on the stone footing: tin and copper ingots, chimes, iron tools and picks, and metal-woven rope",
+     "detail": "the relic-buyer on the top ring: old Kothringi blades, harpoons, restored burial masks and armour, picks and hooks",
      "count": 1
     },
     {
      "kind": "trader-jeweller",
-     "detail": "tin, copper and glass chime-smith who buys and sells ingots and gems",
+     "detail": "the smith who restores a corroded Kothringi piece for a fee, buys and sells ingots and gems",
      "count": 1
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "river-fork inn with rooms: eel stew, rice and ale",
+     "detail": "the inn on the top ring: eel stew, rice and ale",
      "count": 1
     },
     {
      "kind": "inn-room",
-     "detail": "room at the river-fork inn",
+     "detail": "a room at the inn on the top ring",
      "count": 1
     },
     {
      "kind": "smelter",
-     "detail": "chime-smith's smelter",
+     "detail": "the relic-smith's smelter",
      "count": 1
     },
     {
      "kind": "forge",
-     "detail": "chime-smith's forge with its anvil",
+     "detail": "the relic-smith's forge with its anvil",
      "count": 1
     },
     {
@@ -816,22 +889,22 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Smithing trainer, the chime-smith",
+     "detail": "Journeyman Smithing trainer, the eldest smith",
      "count": 1
     },
     {
      "kind": "fishing",
-     "detail": "fishing at the river fork",
+     "detail": "fishing off the round quay",
      "count": 1
     }
    ],
    "made": {
     "method": "kit",
-    "family": "terraced stone",
-    "shape": "crescent",
-    "crown": "a greathouse with a copper horn at each end of its roof",
-    "outline": "b0,80,3;b0,50,7,3;g0,52,5,10;q-24,3,16,9,-7;q24,3,16,9,7;G-34,7,7,3;G34,7,7,3",
-    "materials": "A curved stone quay and timber houses on round footings before a bent colonnaded greathouse. Kothringi stone, timber, tin and copper.",
+    "family": "stone rings in a basin",
+    "shape": "dome-group",
+    "crown": "the Greathouse roof, slung from a ring of stone pillars",
+    "outline": "d0,46,17,3;b0,40,5;q-31,2.6,25;q-19,2.4,28;q19,2.4,28;q31,2.6,25;d-54,11,7,5;d-66,11,7,6;d-42,10,7,2;d54,11,7,5;d66,11,7,6;d42,10,7,2;b-60,26,6;b60,26,6;b-42,12,2.4;b42,12,2.4",
+    "materials": "Grey fieldstone drums, domed thatch, stone pillars, metal rope, tin and copper.",
     "kits": [
      {
       "kit": "kothringi-stone"
@@ -841,8 +914,15 @@
       "part": "Chime-Keepers' set"
      }
     ],
-    "interiors": "About fifteen interiors. They are the greathouse, the inn, shops and homes round the fork. Every room is on a round Kothringi footing and has a line of chimes in it.",
-    "brief": "Tradition: The Chime-Keepers, who built on Kothringi footings."
+    "interiors": "About fifteen. The Greathouse is one round hall with rooms round its edge. The inn, the smithy, shops and homes are stone drums, some with a wet cellar.",
+    "brief": "Ground: The bank is raised 3 to 4 metres in a ring, and a basin 70 metres across is dug where the channels meet, 3 metres deep at the drowned ring. A smith and an inn stand on the dry top ring.",
+    "pieces": [
+     "stone drum house, dry, half drowned and drowned",
+     "domed thatch with a chimney",
+     "great slung roof on pillars and wire",
+     "hollow log floor over a pit",
+     "curved causeway and round quay"
+    ]
    },
    "terrain_needs": [
     {
@@ -861,14 +941,15 @@
      "asked_by": [
       "mn08"
      ],
-     "needs": "The Chime-Keepers' elder and her apprentice, in the old Kothringi greathouse in the middle of the town."
+     "needs": "The Chime-Keepers' elder and her apprentice, in the Kothringi Greathouse on the quay in the middle of the town. Its door faces the road."
     }
-   ]
+   ],
+   "what": "three rings of stone houses going down to a pool"
   },
   {
    "id": "mir-xal",
    "name": "Mir-Xal",
-   "what": "ridge street pierced by a toll tower",
+   "what": "ridge where ships were hauled overland",
    "status": "inhabited",
    "held_by": "A reeve of the Soulrest merchant council",
    "population": 13,
@@ -879,42 +960,50 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The whole Soulrest-Blackrose road passes through a single tall toll tower in the middle of this long ridge-top street. The toll families collect for Soulrest and the carters ship timber and stone to the coast.",
+   "summary": "A three-masted ship stands on top of the ridge at Mir-Xal. Pirates and later timber traders hauled boats over the ridge here on wooden rollers. This ship was left at the top when the trade stopped. The town's market is in the shade beneath her hull.",
    "notes": [
     {
      "aspect": "look",
-     "text": "The tower is an Imperial granary with an arch cut through it. Timber and reed houses line the ridge one deep on both sides, their backs hanging over the slope on posts, above a warehouse quay. From the top both ends of the road can be seen and a clerk notes each comer unawares.",
+     "text": "The ridge is long and low, with water at both ends of the town. A broad slipway of logs climbs it from each side. At the crest a timber cradle as large as a hall holds the ship upright. Washing hangs from her yards. Two great winding-wheels stand beside her. Houses line both slipways, built from old cradles, sledges and hatch covers. The road from Soulrest to Blackrose crosses the crest and passes between the props of the cradle.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The market square lies between the legs of the cradle, with the ship's keel overhead. Families live in her hold. Below the crest is the old rope cellar, where hauling cables lie coiled higher than a person. Snakes nest in them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Argonians, a few Khajiit teamsters and two families of Imperial descent who run the toll house. Small Sithis shrines line the street. The dead are carried out to the Banujha tree, not buried in the washes.",
+     "text": "About thirteen: Argonian carters and haulers, two families of Imperial descent and a few Khajiit drivers. A reeve speaks for them to the merchants of Soulrest. Some of the carters' grandparents came from Zul-Etha, the drowned village to the south-east. Shrines of Sithis stand along the slipways. The dead are carried to the Hist in Banujha.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Road tolls, carting timber and stone and a river quay for Blackrose-bound goods.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Soulrest's merchant council is in charge here, though the town's reeve also hears the mine-burning tribes' complaints. There is a toll dispute, a smuggler caught with cargo from Bramman's river and a message for the Banujha tribes.",
+     "text": "Strength for the road. The haulers brew draughts that let a person carry more and tire less, and sell them to every traveller on the ridge. The smith makes steel weapons for the carters. Timber and stone go down to the coast from here. The inn feeds the drivers.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "A Third Era timber waystation whose traders went on when the mines burned in 3E 427, growing into a toll town. It covers the whole of the one dry line across the washes.",
+     "text": "Pirates hauled the first boats across in the First Era. Timber traders built the slipways in the Third. The tribes stopped Soulrest's exports in 3E 427 with this ship on the crest, and her crew walked away. The traders who stayed turned to carting.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The town is safe, but bandits work the marsh roads and predators the washes.",
+     "text": "The town is safe. Bandits work the marsh roads, and crocodiles swim in the water at the foot of the slipways.",
      "tier": "EXTRAPOLATED"
     }
    ],
    "lore": [
     {
-     "rests": "material-culture.md's rule 3 says \"Foreign work layers, it does not blend: Imperial ashlar below, Argonian work above\", and argonia-4e201-state.md section 10.4 has Imperial posts left at the secession; an Imperial granary as the toll tower with Argonian houses along it follows that rule."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/blackrose.md",
+      "locator": "story/lore/blackrose.md"
+     },
+     "rests": "Red Bramman's pirates used a hidden river between Topal Bay and the Blackrose lakes."
+    },
+    {
+     "rests": "At Mir-Xal their crews could haul a ship out of that river, over a ridge and into the washes, where no warship could follow."
     },
     {
      "source": {
@@ -955,12 +1044,12 @@
    "gives": [
     {
      "kind": "boat-stop",
-     "detail": "a boatman at the river quay",
+     "detail": "a boatman at the foot of the eastern slipway",
      "count": 1
     },
     {
      "kind": "trader-general",
-     "detail": "market-house trader: carters' tools and picks, torches and iron arrows, beside the washes' timber and stone",
+     "detail": "the haulers' stall: draughts for carrying more and tiring less, torches, rope and food for the road",
      "count": 1
     },
     {
@@ -1000,7 +1089,7 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Archery trainer, a toll-house guard",
+     "detail": "Journeyman Archery trainer, a guard at the gatehouse",
      "count": 1
     }
    ],
@@ -1009,26 +1098,37 @@
      "asked_by": [
       "its stories"
      ],
-     "needs": "A toll house, guards' quarters, a market house, a stage inn and the toll-man's house."
+     "needs": "In the legs of the cradle, where the road passes under the ship: a toll house and guards' quarters. Beside it a market house, a stage inn and the toll-man's house."
     }
    ],
    "made": {
     "method": "kit",
-    "family": "lived-in shell",
-    "shape": "tower",
-    "crown": "a toll-tower with a road through its foot",
-    "outline": "m0,130,5;b0,10,22,5;-a0,6,6,5;G-14,8,7,4;G-23,8,7,4;G-32,8,7,3.6;G14,8,7,4;G23,8,7,4;G32,8,7,3.6;G-42,8,6,2.6;G42,8,6,2.6",
-    "materials": "A ridge street of timber and reed houses with a toll tower astride the road. Timber, reed, Imperial brick, red clay.",
+    "family": "ship on a hill",
+    "shape": "mound",
+    "crown": "a whole ship upright on the crest of the ridge",
+    "outline": "M0,132,11;b0,34,11,4;q-14,2,9,8;q-5,2,8,9;q5,2,8,9;q14,2,9,8;U0,36,12,12.6;q-10,1.4,16,24;q1,1.5,19,24;q11,1.4,14,24;b-10,10,1.3,33;b1,12,1.3,36;G-34,8,7,6;G-46,8,7,3;G-57,7,6,1;G34,8,7,6;G46,8,7,3;G57,7,6,1",
+    "materials": "Ship's timber, greased logs, rope, reed thatch, some Imperial brick.",
     "kits": [
+     {
+      "kit": "wreck-timber"
+     },
      {
       "kit": "argonian-stilt-reed"
      },
      {
-      "kit": "imperial-frontier"
+      "kit": "imperial-frontier",
+      "part": "brick footings"
      }
     ],
-    "interiors": "About twelve interiors. They are the granary toll tower, guards' quarters, a market house, the stage inn, the toll-man's house, homes along the ridge and the quay warehouse. The houses are one room deep, with the road at the front and air at the back.",
-    "brief": "Stance: Dry ridge. Tradition: Soulrest's carters."
+    "interiors": "About twelve. The gatehouse and guards' room in the cradle's legs, the market house, the inn, homes, the ship's hold and cabins, and the rope cellar.",
+    "brief": "Ground: The ridge is raised from 4 metres to about 11 at the crest, with a slope to the water on both sides.",
+    "pieces": [
+     "slip of worn logs, up and down",
+     "ship's cradle with props, sound and rotten",
+     "dry ship, lived in",
+     "winding-wheel with a walk for the hauling beasts",
+     "coil of hauling cable"
+    ]
    },
    "terrain_needs": [
     {
@@ -1075,12 +1175,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish from the west channel, hides bought from hunters and blue stone sold at Blackrose.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The couple's house has split down one side. There is no skin to mend it, so they sleep at the cook-house. The widow would patch it with reed, but the elder says that reed will rot here by spring.",
+     "text": "The families find blue stones in the gizzards of eels and set them in silver. The hide buyer pays well for snake and crocodile.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1145,6 +1240,11 @@
      "kind": "harvest-common",
      "detail": "lake-weed and blue jasper chips",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-jeweller",
+     "detail": "the families, who sell blue stones out of eels' gizzards set in silver"
     }
    ],
    "quest_needs": [
@@ -1230,12 +1330,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The ferryman carries travellers, hides and rice over the lake to Blackrose and back, for a fare.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A barge broke the oar beside the rock in fog, so its lamp is gone. The family will not set up another until the broken blade is found. It is in the western shallows, the man's life cut into it.",
+     "text": "The ferryman has crossed the lake for forty years. He marks sunken boats on a passenger's map for the price of a second fare.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1304,6 +1399,11 @@
      "kind": "treasure",
      "detail": "the broken blade, on the bed of the western shallows, for which the family give silver",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-general",
+     "detail": "the ferryman, who marks a sunken boat on a passenger's map for the price of a second fare, and sells rope and fishing spears"
     }
    ],
    "quest_needs": [
@@ -1389,12 +1489,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Salt, shellfish and salvage. The divers work the wreck of the Salt Heron by turns.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Giant mudcrabs came in with the seventh tree and have bred in the cave. At night they climb out, strip the drying racks and foul the salt pans. The salt-pan couple have lost most of a season's salt.",
+     "text": "Divers work the wreck of the Salt Heron. They sell brass lamps, Khajiit daggers and ingots from her hold.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1442,7 +1537,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the salt-pan couple, who sell tools, ingots, lockpicks, the odd weapon from the wreck, salt and shellfish",
+     "detail": "the salt-pan couple, who sell Khajiit daggers, ingots, brass lamps, tools and lockpicks from the wreck of the Salt Heron, with salt and shellfish",
      "count": 1
     },
     {
@@ -1559,12 +1654,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hulls for the lake and the delta, built of drowned cypress. They also fish.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "At night the boatwright hears the dreugh inside the hollow trunk, so he has nailed up its door. The net that the fisherman borrowed at Amalaja is in the den. The fisherman has told his daughter alone.",
+     "text": "The boatwrights sell axes and hooks for the drowned forest, and a pitch that burns even when it is wet.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1607,7 +1697,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the boatwright's family on the longhouse deck, who sell tools, arrows, fishing spears, lanterns and rope",
+     "detail": "the boatwright's family on the longhouse deck, who sell axes and hooks for the drowned forest, pitch that burns even when it is wet, arrows, lanterns and rope",
      "count": 1
     },
     {
@@ -1728,12 +1818,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Red snapper, which they swap for delta rice. Shed drake teeth sell at Lilmoth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "For nineteen years the smell of this drake has driven other drakes away. Now she has stopped eating. At night a bull drake from the deep leans on the weave. The villagers fear that they must kill her.",
+     "text": "Sea-drake teeth make knives and arrowheads, and the shells make shields. The cook sells both beside the smoked fish.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1784,7 +1869,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the cook in the cook-house above the pool, who sells smoked fish, rice cakes, palm wine and drake teeth",
+     "detail": "the cook in the cook-house above the pool, who sells sea-drake-tooth knives and arrows, shell shields, smoked fish, rice cakes and palm wine",
      "count": 1
     },
     {
@@ -1885,12 +1970,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Rice for Blackrose, Lilmoth and Delta Ferry. A farmer will pay to have a load taken to Blackrose.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Black mould has started in the oldest fold, at the bottom. It has to be cut out before the rains, but the folds above lean on it. The only tools fine enough are the first weaver's, in the lowest pit.",
+     "text": "The load-carriers chew a grass that lets them bear twice the weight. A farmer sells it in twists.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1955,6 +2035,11 @@
      "kind": "fishing",
      "detail": "fishing from the landing",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-apothecary",
+     "detail": "a farmer who sells twists of a grass that lets its chewer carry twice the weight, with healing herbs"
     }
    ],
    "made": {
@@ -1971,7 +2056,7 @@
      },
      {
       "kit": "red-clay-mound",
-      "part": "the rice pits"
+      "part": "the rice pits, in brown river mud"
      },
      {
       "kit": "argonian-stilt-reed",
@@ -2030,12 +2115,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fares on the boat, beds, a shop and a dry way across for rice, which spoils in the wet.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Soon the boat must be tied up for the rains. Giant leeches have got into both wet ends of the tunnel. The mother has promised her grandmother's dagger, which hangs in the middle room, to whoever clears them out.",
+     "text": "The boat and the tunnel take travellers across. The daughter's shop has torches, picks and rope for those who go on into the ruins.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2099,7 +2179,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the daughter's shop in the south house, which sells fishing spears, torches, lockpicks, rope and healing potions",
+     "detail": "the daughter's shop in the south house, which sells torches, picks, lockpicks, rope, fishing spears and healing potions",
      "count": 1
     },
     {
@@ -2140,7 +2220,7 @@
      },
      {
       "kit": "red-clay-mound",
-      "part": "the shafts, the tunnel and the middle room"
+      "part": "the shafts, the tunnel and the middle room, in brown river mud"
      }
     ],
     "interiors": "Two small houses of one room, each round its shaft head, and one tunnel under the river with a square dry room halfway.",
@@ -2212,12 +2292,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Rice, which goes on Tei-Kur's boat to Blackrose and Delta Ferry.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The harvest is on. The crack runs from the bowl down into the wrist, where a stair has come to light. The family have roped that hand off. They are reaping early, in case more hands crack.",
+     "text": "The family leave rice in the open stone hands, and those who add an offering are given a blessing for the road.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2290,6 +2365,11 @@
      "kind": "fishing",
      "detail": "fishing from the boat landing",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "shrine-blessing",
+     "detail": "a blessing for the road, for whoever adds an offering to the rice in the open stone hands"
     }
    ],
    "quest_needs": [
@@ -2373,12 +2453,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Salt, clams and casks go out by day. Khajiit boats land moon sugar at night, bound for Lilmoth.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A stave has sprung at the store's seaward end and let the water in. The next Khajiit boat is due. The coopers' new stave is as long as a house, so they cannot carry it in without the Imperial seeing.",
+     "text": "Khajiit boats land at night with claws, curved daggers and moon sugar. The villagers let them sell from the casks until morning.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2419,7 +2494,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the trader in the nearest cask, who sells lockpicks, healing potions, torches, arrows, salt and shellfish",
+     "detail": "the trader in the nearest cask, who sells Khajiit claws, curved daggers and moon sugar landed by night, lockpicks, healing potions, torches and arrows",
      "count": 1
     },
     {
@@ -2487,7 +2562,6 @@
    "name": "Khariton",
    "what": "stranded fleet with trees in it",
    "place_kind_id": "kothringi-ruin",
-   "culture_id": "oxblood",
    "status": "occupied",
    "held_by": "Blackguards from Blackrose Prison, in tents on two of the decks",
    "population": 0,
@@ -2498,7 +2572,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A dozen Kothringi ships stand deep in turf, side by side as they were moored, with no water near them. Big cypresses have grown up through the holds. Tin ore still lies in the bottoms as ballast. Under one hull is a new hole with cut stone below.",
+   "summary": "A dozen Kothringi ships stand deep in turf, side by side as they were moored, cut off from the water. Big cypresses have grown up through the holds. Tin ore still lies in the bottoms as ballast. Under one hull is a new hole with cut stone below.",
    "name_from": {
     "from": "map"
    },
@@ -2511,7 +2585,7 @@
     },
     {
      "aspect": "under",
-     "text": "The old quay runs below the hulls, a row of round fieldstone arches silted to the waist. Cypress roots have closed over it for a roof. Bronze mooring rings are still in the wall. The crews of the plague year died along it. Their skeletons fight whoever comes down.",
+     "text": "The old quay runs below the hulls, a row of round fieldstone arches flooded to the waist. Cypress roots have closed over it for a roof. Bronze mooring rings are still in the wall. A voriplasm, a jelly that strips flesh from bone, lies in the water there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2521,12 +2595,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Tin and copper were shipped from here. The Blackguards rob travellers on the lake road.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Blackguards were digging out the ballast to sell when they broke through onto the old quay. The captain wants the hole filled. His men have seen bronze down there. The watch horn hangs between his tent and theirs.",
+     "text": "Tin and copper ingots are stacked in the holds. The Blackguards sell stolen goods from the decks.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2536,7 +2605,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Blackguards on the decks, who all come if the horn is blown. Kothringi skeletons under the roots.",
+     "text": "Blackguards on the decks, who all come if the horn is blown. A voriplasm in the quay under the roots.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2564,14 +2633,14 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Kedge, a boat's anchor hafted as a warhammer, which can paralyse what it hits, in the hands of the dead harbour captain at the end of the quay",
+     "detail": "the Kedge, a boat's anchor hafted as a warhammer, which can paralyse what it hits, on two pegs at the end of the quay",
      "count": 1,
      "sharp": true
     },
     {
-     "kind": "combat-foes",
-     "detail": "Kothringi crews, dead since the plague year, along the buried quay",
-     "count": 6,
+     "kind": "combat-creature",
+     "detail": "a voriplasm in the flooded quay under the hulls",
+     "count": 1,
      "reward": "unique-item"
     },
     {
@@ -2593,13 +2662,18 @@
     },
     {
      "kind": "treasure",
-     "detail": "the sack of goods from the lake road in the second tent",
+     "detail": "the Blackguards' sacks of stolen goods in the second tent, for sale from the decks",
      "count": 1
     },
     {
      "kind": "ore-vein",
      "detail": "tin and copper in the old workings of the dry bank",
      "count": 4
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "tin and copper ingots stacked in the holds"
     }
    ],
    "quest_needs": [
@@ -2650,7 +2724,6 @@
    "id": "bucalos",
    "name": "Bucalos",
    "what": "pyramid with half its rooms showing",
-   "culture_id": "oxblood",
    "status": "abandoned",
    "held_by": "Unclaimed. Tomb-robbers are camped in front of it",
    "population": 0,
@@ -2684,12 +2757,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Toklea's people haul fieldstone and old copper from the footings. They take nothing from the pyramid.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Robbers have drawn the open face on a sail and marked three routes on it. The first two failed. On the third a man pulled the wrong lever on the seventh floor. They have not gone in since.",
+     "text": "Old copper and onyx come out of the broken rooms. The robbers have a map of the traps, and it is partly wrong.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2699,7 +2767,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Robbers in the footings. Inside are dart traps, giant snakes and the temple's dead priest, whom the wrong lever wakes.",
+     "text": "Robbers in the footings. Inside are dart traps and giant snakes, the largest in the bath at the bottom.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2758,7 +2826,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the temple's dead priest, waist-deep in the onyx bath",
+     "detail": "the largest of the snakes, coiled in the onyx bath",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -2766,6 +2834,16 @@
      "kind": "boss-chest",
      "detail": "the grave goods behind the bath",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "the robbers' map of the traps, partly wrong"
+    },
+    {
+     "count": 1,
+     "kind": "ore-vein",
+     "detail": "old copper and onyx in the broken rooms"
     }
    ],
    "made": {
@@ -2849,12 +2927,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Scavengers pull bronze from the foot of the ramp.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Scavengers are hauling a wagon out of the ramp's foot, so the slope above has sagged. They know that the Legion's pay wagon is halfway up. A tunnel to it starts in the mines, where they dare not go.",
+     "text": "Legion shields and spearheads are packed in the ramp, and temple bronze is above it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2925,6 +2998,11 @@
      "kind": "boss-chest",
      "detail": "an offering-well behind the altar, with jade, green gold and an old king's blade",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "Legion shields and spearheads packed in the ramp, and temple bronze above it"
     }
    ],
    "quest_needs": [
@@ -3026,12 +3104,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The villagers hunted haj mota and sold the shells as shields and bowls. Lujei's salvagers want the whole shells.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Two haj mota have a nest of three eggs in the den. One stays there while the other hunts crocodiles in the yard. The salvagers no longer dare to go in. They want the pair gone before the eggs hatch.",
+     "text": "Whole haj mota shells still line the walls. One makes a shield that turns a sword.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3110,6 +3183,11 @@
      "kind": "harvest-common",
      "detail": "orange-grass on the shoal outside the wall",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "a whole haj mota shell on the wall, which makes a shield that turns a sword"
     }
    ],
    "quest_needs": [
@@ -3198,7 +3276,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The slab leans over the salt flats like the lid of a box, red clay on its back and green on its face. The torn root of a great tree slants up from hut to hut, wide enough to walk along. One corner of the village stayed level and has nets drying on it. Loose thatch rattles in the wind.",
+     "text": "The slab leans over the salt flats like the lid of a box, brown lake mud and peat on its back and green on its face. The torn root of a great tree slants up from hut to hut, wide enough to walk on. One corner stayed level and has nets drying on it. Loose thatch rattles in the wind.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3213,12 +3291,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Villagers here grew rice for Lilmoth. People now come for the planks.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Every plank within reach of the ground is gone. Farmers have cleared the way up as far as the second hut, where giant snakes nest. A family at Tei-Kur wants the bride-box from the top hut.",
+     "text": "People took their planks and left their cellars, which are now half way up a wall. Jars of rice wine are still sealed in them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3289,6 +3362,11 @@
      "kind": "harvest-common",
      "detail": "rice from the hanging banks",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "sealed jars of rice wine in the cellars half way up the wall"
     }
    ],
    "made": {
@@ -3297,7 +3375,7 @@
     "shape": "ledge",
     "crown": "the torn upper edge of the slab",
     "outline": "L-2,13,26,0,-9;L-12,8,3.4,7,-1;L-14,8,3.4,14,-1;L-17,8,3.4,20.5,-1;b10,16,3;W-34,14,3",
-    "materials": "Red clay, bog oak root, wattle, thatch and rice.",
+    "materials": "Brown lake mud and peat, bog oak root, wattle, thatch and rice.",
     "kits": [
      {
       "kit": "argonian-stilt-reed",
@@ -3356,11 +3434,6 @@
     {
      "aspect": "economy",
      "text": "Mir-Xal salvagers wade in for roof timber and iron fittings, and eel-trappers set weirs between the posts. The salvage is nearly exhausted.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Zul-Etha stood between Mir-Xal and Natai on the old cart road. Three roof peaks and a leaning platform now show above green water, and Natai fishermen call it the drowned place. The village has fallen into the water. Three roof peaks and a bent tree-minder's platform are all that shows. Natai fishermen call it the drowned place. A Natai fisherman saw a carved grave-stake in a chest in the drowned street, and a Chime-Keeper family of Toklea wants its ancestor's stake raised before the eels have it. A main-quest dive among crocodiles.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3533,27 +3606,22 @@
     },
     {
      "aspect": "people",
-     "text": "None live here by right. Five outlaws have the tower's top. They put out every light by the stair at dusk, because they think that light draws the dead up from below.",
+     "text": "None live here by right. Five outlaws have the tower's top. They put out their lamps and the cooking fire at dusk, because the blind spiders below climb toward the heat.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The outlaws rob travellers on the Soulrest road.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The dead have begun to climb the tower at night. The outlaws have barred the stair door on the third floor down. One of their own was on the wrong side of it. They mean to open it by daylight.",
+     "text": "The fort's armoury fell with it and is still locked.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Legion built the post on a rise. A river had washed out the ground beneath. The whole fort dropped in one night. The garrison died digging along the road.",
+     "text": "The Legion built the post on a rise. A river had washed out the ground beneath. The whole fort dropped in one night. The garrison climbed out through the cracks.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The outlaws shoot on sight. Legion skeletons in the yard and at the gate. Slaughterfish in the black river.",
+     "text": "The outlaws shoot on sight. Giant blind spiders in the yard and the gatehouse. Slaughterfish in the black river.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3573,7 +3641,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Centurion's Helm, which makes its wearer's arrows hit harder, on the dead centurion at the shut end of the buried road",
+     "detail": "the Centurion's Helm, which makes its wearer's arrows hit harder, on a post at the shut end of the buried road",
      "count": 1,
      "sharp": true
     },
@@ -3589,14 +3657,14 @@
      "count": 1
     },
     {
-     "kind": "combat-foes",
-     "detail": "the dead garrison in the yard and the gatehouse",
-     "count": 7,
+     "kind": "combat-creature",
+     "detail": "giant blind spiders in the yard and the gatehouse",
+     "count": 6,
      "reward": "unique-item"
     },
     {
      "kind": "combat-boss",
-     "detail": "the dead centurion, digging at the end of the road",
+     "detail": "the oldest of the blind spiders, at the end of the buried road",
      "count": 1,
      "reward": "unique-item"
     },
@@ -3608,7 +3676,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the quartermaster's chest, sunk against the cavern's west wall, with an officer's sword and breastplate",
+     "detail": "the fort's locked armoury chest, sunk against the cavern's west wall, with an officer's sword and breastplate",
      "count": 1
     },
     {
@@ -3714,12 +3782,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Blackrose's antiquaries pay well for a whole kite-pole. One lies loose on the hill.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Skeevers gnaw through the lines where they enter the pipes. More kites have fallen this year than the herb-woman can hang again. She works from the ramp and goes no lower, because the dead have come out of the sickroom.",
+     "text": "Antiquaries in Blackrose pay well for a whole kite-pole. The fox-folk's masks are worth more to a thief.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3796,6 +3859,11 @@
      "kind": "harvest-rare",
      "detail": "orange dye-root in the kitchen wall",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "a whole kite-pole and fox masks in the painted room, which antiquaries in Blackrose buy"
     }
    ],
    "made": {
@@ -3804,7 +3872,7 @@
     "shape": "hump",
     "crown": "the tip of the middle pole",
     "outline": "d0,34,6;q-12,1.6,9,3;q0,1.6,11,5;q12,1.6,8,3;b19,3,3",
-    "materials": "Turf, red clay, orange paper, long poles, painted plaster.",
+    "materials": "Turf, brown packed earth, orange paper, long poles, painted plaster.",
     "kits": [
      {
       "kit": "lilmothiit-den",
@@ -3870,7 +3938,7 @@
     },
     {
      "aspect": "under",
-     "text": "A long low hall turns twice beneath the roots. Clay shelves line it, each pressed with the print of one sword. Most are empty. Points come down through the ceiling where blades are halfway to the surface. The elves who carried them lie along the foot of the wall.",
+     "text": "A long low hall turns twice beneath the roots. Clay shelves line it, each pressed with the print of one sword. Most are empty. Points come down through the ceiling where blades are halfway to the surface. Wild boar have made their beds along the foot of the wall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3880,12 +3948,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Berries, which the pickers sell fresh at Mir-Xal.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The trader has cut one of the three ways wider with an axe. He wants the sword in the trunk, but snakes turned him back short of it. The pickers want him gone before he brings the whole bramble down.",
+     "text": "Elven swords hang in the bramble. The berries make a potion that restores stamina.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3895,7 +3958,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Snakes in the canes. Elven skeletons in the hall. There is no way through the thorns but the three.",
+     "text": "Snakes in the canes. Wild boar in the hall. There are three ways through the thorns.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3926,14 +3989,14 @@
      "reward": "unique-item"
     },
     {
-     "kind": "combat-foes",
-     "detail": "skeletons of Barsaebic elves in the hall",
+     "kind": "combat-creature",
+     "detail": "wild boar in the hall",
      "count": 6,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the elves' captain, at the hall's last turn",
+     "detail": "an old tusker, at the hall's last turn",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -3944,8 +4007,13 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "berries that restore a little health",
+     "detail": "bramble berries, which make a potion that restores stamina",
      "count": 1
+    },
+    {
+     "count": 2,
+     "kind": "treasure",
+     "detail": "elven swords hung in the bramble"
     }
    ],
    "made": {
@@ -3954,7 +4022,7 @@
     "shape": "heap",
     "crown": "the highest canes",
     "outline": "m0,44,2.5;d-2,31,13,1;q-17,1.6,9,4,-7;q-11,1.6,9,9,-5;q-4,1.6,9,12,-2;q4,2.2,13,12,2;q10,1.6,8,9,6;q14,1.6,7,5,8;-b-2,4,3.4,0",
-    "materials": "Blackthorn cane, bright elven metal, red clay.",
+    "materials": "Blackthorn cane, bright elven metal, brown packed earth.",
     "kits": [
      {
       "kit": "lilmothiit-den",
@@ -4035,12 +4103,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Honey, willow bark and pruned staves for Mir-Xal. Reed-cutters work the reed beds round the tower.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A voriplasm, the slime that lives in the root-room, has begun to climb the stair. Last week a hive was stripped to the frame. Fire would kill the slime, but fire inside would kill the willows too.",
+     "text": "Wild honey and willow bark can be gathered from the tower. Together they make a strong healing draught.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4103,7 +4166,7 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "willow bark, honey and bog moss",
+     "detail": "willow bark and wild honey, which together make a strong healing draught, and bog moss",
      "count": 1
     }
    ],
@@ -4113,7 +4176,7 @@
     "shape": "trunk",
     "crown": "the top of the plait's curve",
     "outline": "m-6,30,3;e-12,13,9,2;e-11,11,9,8;e-9,9.6,8.6,14;e-6,8.6,8,20;e-1,8.4,7.4,24;e5,7.6,6.8,24.4;e10.6,6.4,6.6,21;e14,5.2,6.6,16;e16,4.2,6.4,11;e17,3.2,6,6;e17.6,2.4,6.6,0",
-    "materials": "Living bog willow, willow ties, honey, red clay.",
+    "materials": "Living bog willow, willow ties, honey, brown earth.",
     "kits": [
      {
       "kit": "root-and-sap",
@@ -4162,17 +4225,12 @@
     },
     {
      "aspect": "people",
-     "text": "The wreck has no residents. The Natai salvagers who dive it are its only visitors. Natai's divers lay a fish on the bow before they go in, so the drowned Khajiit let them take from the hold.",
+     "text": "The wreck has no residents. The Natai salvagers who dive it are its only visitors. They leave a fish on the bow before they go in, to draw the sea-drake off.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The Salt Heron carried Senchal cloth, brass lamps and casks of salt; Natai's divers still bring pieces of it up.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Salt Heron is a Khajiit coaster from Senchal lying off the south shore of the washes, a short wade from Natai. Natai's salvagers dive the Salt Heron by turns, each taking a share of the Senchal cloth, brass lamps and salt they bring up. A sea-drake broke through her seaward planks into a cave in the rock behind, and it dens there. The back of the cave is dry. The captain's locked chest was dragged through the broken planks into the drake's cave, and moon sugar is packed in a false bottom of the salt casks. A sea-drake in shallow water within sight of a village.",
+     "text": "Casks and brass are left in the forward hold, and a locked chest of Khajiit jewellery is in the captain's cabin.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4263,12 +4321,12 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's locked chest in the dry back of the drake's cave",
+     "detail": "the captain's locked chest of Khajiit jewellery in the dry back of the drake's cave",
      "count": 1
     },
     {
      "kind": "harvest-common",
-     "detail": "salt from the broken casks",
+     "detail": "brass and salt from the casks in the forward hold",
      "count": 1
     }
    ],
@@ -4332,12 +4390,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Carters haul goods inland. Salvagers sell brass, iron and timber out of wrecks.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The well was sweet until this month. The innkeeper has barred his cellar. A carter has been found dead at the roadside and his cart is gone. His partner says that he was at the smithy all that day.",
+     "text": "Salvagers sell ships' weapons in the street: cutlasses, boarding axes and the odd captain's sword. The smith repairs the rusted ones.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4407,12 +4460,12 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the salvage store in the second house, which sells rope, tools, lanterns, ingots and weapons out of wrecks",
+     "detail": "the salvage store in the second house, which sells cutlasses, boarding axes and the odd captain's sword out of wrecks, rope, tools and lanterns",
      "count": 1
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the smith in the bow, who sells iron and steel weapons, arrows and ingots",
+     "detail": "the smith in the bow, who repairs rusted weapons and sells iron and steel weapons, arrows and ingots",
      "count": 1
     },
     {
@@ -4518,12 +4571,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fish and salt go to Soulrest by boat. The families buy tar, rope and iron.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "On dark nights wreckers light a false lamp on the dunes. A coaster has struck the rocks below it. The overdue boat was coming home that way. Her crew's grandmother sits on the jetty with a lamp of her own.",
+     "text": "The boats sail on to coves along the cape that no road reaches. The cook's fish soup restores stamina at sea.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4581,7 +4629,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "fish soup, salt fish and ale, sold at a hatch in the largest hull",
+     "detail": "fish soup that restores stamina at sea, salt fish and ale, sold at a hatch in the largest hull",
      "count": 1
     },
     {
@@ -4690,12 +4738,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They fish and raft red gum to Soulrest. The Topal Bay Company pays its loggers on the landing.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A hackwing has got in under the ridge and nests at the dark end. A log-hauler went to Ashfall Cut and has not come home. Another man has come back with scorched boots.",
+     "text": "The raft crews drink a red-gum draught before they haul, which gives them strength for an hour. The landing store sells it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4757,7 +4800,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the landing store, which sells woodcutters' axes, rope, torches, lanterns and dried fish",
+     "detail": "the landing store, which sells a red-gum draught that gives strength for an hour, woodcutters' axes, rope, torches and lanterns",
      "count": 1
     },
     {
@@ -4880,12 +4923,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Old Goldseam was a gold mine worked under the Soulrest concession until the tribes burned it in 3E 427.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Old Goldseam is a high timber trestle of rusted rails that comes out of the hill, crosses half a valley and stops where the sluice stood, with collapsed timber props, flooded shafts and a ruined winch house over the mine mouth. Outlaws from the Percar hills shelter in the mine mouth. The mine is a ruin of flooded shafts and a winch house fallen into disrepair, with outlaws sheltering at its mouth. A buried payroll, a rich vein left unmined and a rescue of trapped diggers. The diggers broke into a cavern in 3E 426 and the overseer walled it up the same week. Something has broken the wall since. An outlaw mine with gold in the walls and a sealed cavern beneath.",
+     "text": "Gold can still be dug from the burnt galleries.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4970,7 +5008,7 @@
     },
     {
      "kind": "ore-vein",
-     "detail": "gold ore veins left in the upper gallery",
+     "detail": "gold ore veins left in the burnt upper gallery",
      "count": 3
     }
    ],
@@ -5063,12 +5101,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Salvagers from Chasepoint come in numbers to haul out iron and charred beams. The scavengers rob lone visitors.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Since the spring the scavengers have robbed all who came for the rite. The headman believes that there is gold past the flooded gallery. His men refuse to go through the water.",
+     "text": "The fungus that has grown over the mine glows and can be eaten to resist magic. Scavengers rob those who come alone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5155,7 +5188,7 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "glowing mushrooms on the props of every level",
+     "detail": "glowing mushrooms on the props of every level, which can be eaten to resist magic",
      "count": 1
     }
    ],
@@ -5253,12 +5286,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Moon sugar and jewels pass through by night. The smugglers sell wraxu bones and feathers in Soulrest.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The smugglers have found the valley. They are breaking up the skeletons and have half emptied the feather room. The war-captain of Kaal-Tzel wants them gone. Their quartermaster would sooner sell his goodwill than fight.",
+     "text": "Smugglers sell wraxu bones and feathers in Soulrest. An arrow with a wraxu feather flies further.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5322,13 +5350,18 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the smugglers' store, sunk in the flooded side gallery, with moon sugar, stolen jewels and potions of waterbreathing",
+     "detail": "the smugglers' store, sunk in the flooded side gallery, with wraxu bones and feathers, moon sugar, stolen jewels and potions of waterbreathing",
      "count": 1
     },
     {
      "kind": "ore-vein",
      "detail": "iron in the dry upper levels",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "arrows fletched with wraxu feathers, which fly further, by the smugglers' beds"
     }
    ],
    "quest_needs": [
@@ -5381,8 +5414,8 @@
    "name": "Ashfall Cut",
    "what": "open pit burning in many colours",
    "culture_id": "umber",
-   "status": "abandoned",
-   "held_by": "the burned dead",
+   "status": "occupied",
+   "held_by": "rival crews of salt-gatherers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -5430,17 +5463,12 @@
     },
     {
      "aspect": "people",
-     "text": "No living person stays here. The dead were pinned with grave-stakes where they lay, as marsh people do to give them rest. The stakes have burned. Kin in Naxan heap grave goods at the shaft and despise whoever takes them.",
+     "text": "None live here. Two crews of salt-gatherers camp on the ramp by turns and rob each other. The miners lie under grave-stakes at the shaft. Kin in Naxan heap grave goods there and despise whoever takes them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Healers in the marsh buy the coloured salts. Few gatherers go below the third bench.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A log-hauler of Naxan lies dead at the foot of the vent shaft. He went for the grave goods. The lamp at its top is not his. A knife has been dropped on the ramp. His kin want answers.",
+     "text": "The coloured salts resist fire, frost or shock, one to each colour. They lie on the benches beside the flames.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5450,7 +5478,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The burnt dead walk the benches. Their overseer walks beside the shaft.",
+     "text": "Burning gas on every bench. Salt-gatherers who attack on the ramp. Heat in the galleries.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -5471,7 +5499,7 @@
       "locator": "story/lore/topics/magic-practice.md"
      },
      "section": "2. Magic is folk literacy, not a profession",
-     "rests": "the grave-stakes, and the bog blight that rises when one is pulled"
+     "rests": "the grave-stakes under which the miners lie"
     },
     {
      "rests": "The colour of the fire is ours. The pit was cut down through beds of different salts and ores, so the gas on each bench burns in another colour."
@@ -5486,8 +5514,8 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "the burnt miners, risen as bog blights, on the benches",
-     "count": 1,
+     "detail": "two crews of salt-gatherers who rob each other on the ramp",
+     "count": 5,
      "reward": "treasure"
     },
     {
@@ -5497,7 +5525,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the risen overseer, beside the vent shaft",
+     "detail": "the leader of the stronger crew, beside the vent shaft",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -5513,7 +5541,7 @@
     },
     {
      "kind": "harvest-rare",
-     "detail": "fire salts along the burning benches",
+     "detail": "coloured salts along the burning benches, which resist fire, frost or shock, one to each colour",
      "count": 1
     }
    ],
@@ -5522,7 +5550,7 @@
      "asked_by": [
       "The Lampbearers 8, Down the Vent Shaft"
      ],
-     "needs": "A ramp down to the vent shaft. The risen overseer beside it. A body at the shaft's foot. A lamp at its top. A dropped knife on the ramp. Grave goods at the shaft. Heat that would scorch a boot"
+     "needs": "A ramp down to the vent shaft. The leader of the salt-gatherers beside it. A body at the shaft's foot. A lamp at its top. A dropped knife on the ramp. Grave goods at the shaft. Heat that would scorch a boot"
     }
    ],
    "made": {
@@ -5600,7 +5628,7 @@
     },
     {
      "aspect": "under",
-     "text": "The stair goes down to a square hall that is heaped to the roof with statues of Sithis, thrown in from above. The way across is over their backs. The last priests of that worship lie among them, where they went down to die.",
+     "text": "The stair goes down to a square hall that is heaped to the roof with statues of Sithis, thrown in from above. The way across is over their backs. Thieves hired by a collector in Soulrest have come in to saw the faces off.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5610,22 +5638,17 @@
     },
     {
      "aspect": "economy",
-     "text": "Half of Soulrest's harbour wall is their pale stone, which they cut and cart themselves.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "A builder in Soulrest is waiting for a great order. The quarryman set wedges in a figure to fill it. That night there were footsteps in the hall below. Work has stopped. His wife wants to go to her kin.",
+     "text": "The quarryman teaches how to wear heavy armour, which he says is lighter than stone. He sells picks and hammers.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Argonians dug it round the Duskfall to bury their old statues of Sithis. They closed the hall over the last priests while five statues still stood at the lip.",
+     "text": "Argonians dug it round the Duskfall to bury their old statues of Sithis. They closed the hall while five statues still stood at the lip.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Dead priests walk in the hall below. Bandits lie in wait at the bend of the road.",
+     "text": "Thieves in the hall of statues. Bandits lie in wait at the bend of the road.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -5661,14 +5684,14 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "the dead priests in the hall of statues",
-     "count": 1,
+     "detail": "thieves hired by a collector in Soulrest, sawing up the statues in the hall",
+     "count": 5,
      "reward": "boss-chest",
      "setting": "interior"
     },
     {
      "kind": "combat-boss",
-     "detail": "the last high priest, at the far side of the hall",
+     "detail": "the leader of the thieves, at the far side of the hall",
      "count": 1,
      "reward": "boss-chest",
      "setting": "interior"
@@ -5697,6 +5720,11 @@
      "kind": "cooking-pot",
      "detail": "a pot on the third terrace, outside the cave",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trainer",
+     "detail": "Journeyman Heavy Armor trainer, the quarryman, who says that it is lighter than stone"
     }
    ],
    "made": {
@@ -5794,12 +5822,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The family's red facing stone went by sled and barge to Soulrest. A little is left to sell.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The seam ran out this month, under the daughter's chisel, into the hole. Her own floor should have been there. The foreman will not lay planks until a person with a light has been down and come back.",
+     "text": "Corundum and red garnets come out of the cleft now that the facing stone is nearly gone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5842,7 +5865,7 @@
     },
     {
      "kind": "ore-vein",
-     "detail": "corundum in the red wall of the ninth floor",
+     "detail": "corundum and red garnets in the cleft of the ninth floor",
      "count": 1
     },
     {
@@ -5953,12 +5976,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They saw red gum planks for Soulrest from trees that were already dead. They need rope and saw blades.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "For years the crew has cut trunks out of the side above the house, because the giant walks the other side. The cut side is nearly gone. The young logger wants to leave, but he owes money at dice.",
+     "text": "The woodcutters teach the two-handed axe and sell heavy ones. Red gum resin goes to healers.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6023,7 +6041,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the foreman, who sells axes, firewood, rope, torches and red gum planks",
+     "detail": "the foreman, who sells heavy two-handed axes, red gum resin for healers, firewood, rope and torches",
      "count": 1
     },
     {
@@ -6035,6 +6053,11 @@
      "kind": "cooking-pot",
      "detail": "the kettle outside the house door",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trainer",
+     "detail": "Journeyman Two-handed trainer, a woodcutter"
     }
    ],
    "quest_needs": [
@@ -6061,7 +6084,7 @@
     "kits": [
      {
       "kit": "argonian-stilt-reed",
-      "part": "the Mine-Burner set: the trunks, the house and the saw pit"
+      "part": "the Soulrest red gum set, with nothing charred: the trunks, the house and the saw pit"
      }
     ],
     "interiors": "The house is one room with three bunks. The saw pit is one long low room under the trunks, webbed at the sides.",
@@ -6115,12 +6138,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a south-shore watch post and signal tower for the Imperial coast, abandoned at the secession. Scavengers now come to it after worked stone and brass, with the odd smuggler.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Mistwatch is a broken stone tower on a rise, with a chipped Divines' niche at its base. Its watchmen signalled ships bound for Soulrest when Soulrest was the Imperial capital of the province. Smugglers use it now. The tower stands empty. Smugglers use it as a lookout and a place to hide goods. At night the smugglers light a signal lamp in the tower. The lamp-tenders of Mistfall Light want the old watch's brass signal mirror, which is still bolted to the driftwood frame at the top. A smugglers' tower on the cape with a chest at the bottom.",
+     "text": "The signal lens is still in the tower. A crate of flares for the coast is under the stair.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6204,6 +6222,11 @@
      "kind": "boss-chest",
      "detail": "the smugglers' chest in the tower base",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "treasure",
+     "detail": "the signal lens in the tower, and a crate of flares under the stair"
     }
    ],
    "made": {
@@ -6261,12 +6284,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a fort on the north coast of the cape, guarding the Topal Bay road. Naxan builders now come for its stone and timber; scavengers come after Legion iron.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "Wrackmoth is a flooded fort of stone walls grown over with creepers. From it the Legion guarded the Topal Bay road. The Archwardens watch from Aphon and have left the fort empty. The fort is empty and its yard and lower rooms stand flooded. The fort's iron-doored strongroom under the gatehouse has never been opened. Outlaws have hidden a stash in the yard. Outlaws, crocodiles and a forge near Soulrest.",
+     "text": "Legion iron and a few whole shields are under the fallen roof.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6348,7 +6366,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the strongroom under the gatehouse",
+     "detail": "Legion iron and a few whole shields, in the strongroom under the gatehouse and the fallen roof",
      "count": 1
     },
     {
@@ -6456,12 +6474,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Salvagers cut the thick vine into poles and rope for sale in Salaxul.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The wamasu came with the last rains. A hunter from Salaxul has seen it go in. The scavengers, who come over from Old Goldseam, take the noise under the floor for thunder. They have not been down to look.",
+     "text": "The vines give a sap that hardens like glue. Bowyers want it for laminated bows.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6540,6 +6553,11 @@
      "kind": "harvest-common",
      "detail": "swamp fungus on the walls of the cave",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "harvest-rare",
+     "detail": "flint-vine sap, which hardens like glue and which bowyers want for laminated bows"
     }
    ],
    "made": {
@@ -6631,12 +6649,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They fish over the drowned deck. Their tribe sends meal and arrows by canoe.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The seams have begun to weep. The rubber to mend them has to come through Soulrest, where Mine-Burners are hated. The war-captain wants the smugglers out of Ninth Shaft and offers her own bow for the feathers that they took.",
+     "text": "The watchers spear large fish through the drowned deck. They sell harpoons and throwing spears.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6713,6 +6726,11 @@
      "kind": "fishing",
      "detail": "fishing from the landing at the foot of the mast",
      "count": 1
+    },
+    {
+     "count": 1,
+     "kind": "trader-hunter",
+     "detail": "the watchers, who sell harpoons, throwing spears and speared fish"
     }
    ],
    "made": {
@@ -6808,12 +6826,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They smoke river fish for travellers. They buy salt, cloth and iron.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The crocodile is penned with the fish. The family cannot take any out until it is dead. The smoke-racks are nearly bare. They have sent a message to Gideon with the road courier, asking for a hunter.",
+     "text": "The grandmother makes soft boots of fish skin for stalking the river. They are quiet on wood and stone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6875,7 +6888,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the elder son, who sells smoked fish, fishing spears, bone arrows and river herbs for potions",
+     "detail": "the elder son, who sells his grandmother's quiet boots of fish skin, smoked fish, fishing spears, bone arrows and river herbs for potions",
      "count": 1
     },
     {
@@ -6981,12 +6994,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The outlaws sell fire-oil to pirates. Gatherers come for sulphur and fire salts.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The outlaws have been here since the rains ended. The gatherer who works for the apothecary in Soulrest cannot reach the sulphur beds past them. She has tried twice. The second time they burned her cart.",
+     "text": "The outlaws draw fire-oil and sell it in flasks. Fire salts crust the ground round the flames.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7038,7 +7046,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the outlaws' coin, among the jars by their beds",
+     "detail": "the outlaws' coin and flasks of fire-oil, among the jars by their beds",
      "count": 1
     },
     {
@@ -7149,12 +7157,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Passing crews leave oil and meal at the landing. The family wants the brass mirror from Mistwatch.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The wreckers caught the son when he went down to put out their fire. They say that he stays tied up until the lamp goes out. His family has lit it every night since, because ships are due.",
+     "text": "The family grind lamp oil from the beast's old fat, which burns with a long, clear light. They trade it for food.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7304,17 +7307,12 @@
     },
     {
      "aspect": "people",
-     "text": "The wreck has no residents. The salvagers who dive her are its only visitors. Acra-Tiin's fishermen will not set nets over the Brine Gull. They say that the Bosmer dead follow their own rites and resent Argonian hands.",
+     "text": "The wreck has no residents. The salvagers who dive her are its only visitors. Acra-Tiin's fishermen will not set nets over the Brine Gull because of the sea-drake that hunts there.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The Brine Gull carried Valenwood silk and bundled bows, and Soulrest salvagers still bring up the silk and bows the sea has spared.",
-     "tier": "EXTRAPOLATED"
-    },
-    {
-     "aspect": "present",
-     "text": "The Brine Gull is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands. Soulrest salvagers dive the Brine Gull. A Bosmer captain's chest lies in the stern, and a Soulrest buyer pays for any silk raised dry in its oilcloth. A sea-drake in a cage on the way to nowhere, with a chest behind it.",
+     "text": "Bundled Bosmer bows lie in the hold, wrapped in waxed silk.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7405,7 +7403,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the Bosmer captain's chest in the stern",
+     "detail": "the Bosmer captain's chest in the stern, with bundled Bosmer bows wrapped in waxed silk",
      "count": 1
     }
    ],

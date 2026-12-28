@@ -27,7 +27,7 @@ What each show asks:
   talk     at least `speakers` people with lines of their own speak of the body;
   hall     each space is one of the place's rooms;
   banner   judged by the owners check (`python -m tools.places owners <place>`);
-  hooks    the record's `present` note, or its `the_state` hooks, names the body.
+  hooks    the record's `the_state` hooks, or a built place's `present` note, names the body.
 """
 from __future__ import annotations
 
