@@ -179,7 +179,7 @@
    "cite": "story/lore/blackrose.md",
    "do": "Buy a thief's tools, a Naga shield and a cure for snakebite in one walk round the boardwalks, then dive to the drowned Hist.",
    "summary": "Blackrose is an island city in a lake where three rivers meet. It is the great trading city of the south. Eight quarters of timber streets run out over the water from its old stone wall. Boats come to them from Murkwood, the coast, Blackwood and the hidden river to Soulrest. Its people come from everywhere and trust no ruler for long.",
-   "look": "Blackrose is an island with a stone wall like a collar and grey domes above it. Wooden streets run out over the lake in every direction like roots. Each of the eight quarters stands on tall stilts and ends in a landing. Three of the landings are on the shore, where the rivers come in. The hide buyer and the tanning racks are there. The oldest domes are under the lake, and a swimmer can look in at their doors.",
+   "look": "Blackrose is an island with a stone wall like a collar and grey domes above it. The Empire rebuilt the wall, and its towers and gatehouses are the grey stone and red tile of Gideon's. Wooden streets run out over the lake in every direction like roots. Each of the eight quarters stands on tall stilts and ends in a landing. Three of the landings are on the shore, where the rivers come in. The hide buyer and the tanning racks are there. The oldest domes are under the lake, and a swimmer can look in at their doors.",
    "under": "Fox-folk cellars run under the island. In several of the taverns and shops a stair goes down from a timber room into an older stone one. The Hist lies drowned in the lake. Divers who reach it are given its blessing.",
    "people": "Most are Argonian, with prison families, former prisoners, deserters and refugees. They distrust battlemages and dislike the Rose. The captains of the wall govern the island and decide who may bring eggs to the tree. Shrines of Sithis stand on the boardwalks. Many of the people believe that the ground still belongs to the fox-folk's dead.",
    "economy": "Trade between countries. Boats from Murkwood bring root-carved bows and healing resin. Pearls and spell scrolls come from the coast, and foreign steel comes up the hidden river from Soulrest. The Rose's outlaws sell captured weapons at night. A thief can buy picks, dark leathers and a blackjack on the boardwalks and sell what they stole at the next stall.",
@@ -258,7 +258,7 @@
     "What its traders sell"
    ],
    "group": "quest",
-   "answer": "The right-hand side is now your old Blackrose, with the same outline. The toll is gone from every line. It's the trading city of the south, and each quarter sells goods from a different country."
+   "answer": "The right-hand side is now your old Blackrose, with the same outline. The toll is gone from every line. It's the trading city of the south, and each quarter sells goods from a different country. The Empire's part of Blackrose, its wall and gatehouses, now matches the stone and tile of Gideon and Soulrest, as you asked at Soulrest."
   },
   {
    "id": "lilmoth",
@@ -375,6 +375,9 @@
      "drowned paving, seats and broken arches",
      "light stone under water",
      "sunken prize ship",
+     "lower warehouse door under the quay, with a flooded room and a stair up",
+     "pale lamp stone under water",
+     "bench and shrine on the harbour floor",
      "lower warehouse door under the quay, with a flooded room and a stair up",
      "pale lamp stone under water",
      "bench and shrine on the harbour floor",
@@ -1507,25 +1510,25 @@
    "id": "soulrest",
    "who": "soulrest-coast",
    "degree": "new form",
-   "what": "Imperial capital built onto a pyramid",
-   "lore": "Soulrest was the Empire's capital here. Old xanmeers stand behind it with the wraxu, giant birds now dead, carved on them.",
-   "here": "The Empire built its ministries against the front of the greatest xanmeer and used the old stone as their back wall.",
+   "what": "old Imperial capital climbing a pyramid",
+   "lore": "Soulrest was the capital of Black Marsh in the Third Era. The lore says that the xanmeers of this coast have wraxu, giant birds now extinct, cut into them.",
+   "here": "The Empire made the greatest of those xanmeers the foundation of its capital, with the Palace at the top.",
    "cite": "story/lore/soulrest.md",
-   "do": "Go in at a ministry's front door and come out on the top step of a pyramid, above burning ground.",
-   "summary": "From the sea Soulrest is a white Imperial capital. From the land it is a black pyramid. The Empire built its ministries against a xanmeer and left them at the secession. Half of the white front is empty now and coming loose.",
-   "look": "The white front has a dome, a tower and five rows of columns one above another. Each row stands on a step of the pyramid behind. A crack has opened between the two, and at the bottom it is wide enough to walk into. Below the gates, timber wharves and old hulls crowd the harbour. The pyramid's other three sides are bare and burnt, with trees on the steps. Wraxu are cut into them, each as long as a ship. Small flames come out of the ground there at night. Two lesser pyramids stand beyond.",
-   "under": "In several ministries a stone beak or claw comes through the plaster of the back wall. Behind the old treasury the wall has been broken in. A stair climbs from there inside the pyramid, past birds cut in the dark, to a door on the top step. Older rooms go on under the harbour.",
+   "do": "Walk up a broad avenue of headless emperors to an empty Palace, and go out by its back door on to the bare steps of a pyramid.",
+   "summary": "Soulrest was the Empire's capital in Black Marsh, and it was built to look like one. A straight avenue climbs from the harbour to a domed Palace on top of an old xanmeer. The Empire left at the secession. Half of the ministries along the avenue are shut, and the rest have shops and families in them.",
+   "look": "The Palace dome is the first thing that a ship sees. Below it the avenue comes down the front of the pyramid in five long flights, each opening on a terrace with columned ministries on both sides. The buildings are grey stone and ochre plaster under red tile, as in Gideon, and much larger. Statues of emperors line the flights, and most have lost their heads. At the foot is a square wide enough for a legion to parade in, where a market is held now. Timber wharves and old hulls crowd the harbour beyond the gates. The other three sides of the pyramid are bare black stone with trees on the steps. Wraxu are cut into them, each as long as a ship.",
+   "under": "In several ministries a stone beak or claw comes through the plaster of the back wall. Behind the old treasury the wall has been broken in. A stair climbs from there inside the pyramid, past birds cut in the dark, to the Palace cellars. Older rooms go on under the harbour.",
    "people": "About six in ten are Argonian. Many of the sailors are Khajiit. Families whose forebears ran the Imperial ministries still live here, and Bosmer trade on the wharf. Those families, the merchants and the traders of the mangrove rivers all claim to run the city. No Hist grows here, so Argonians take their eggs and their dead inland to Banujha.",
    "economy": "Bows and blades from across the bay. Bosmer on the wharf sell Valenwood bows, arrows and hide armour. Khajiit captains sell curved daggers, claws and moon sugar. Legion steel is still sold from the Imperial quarter. The Bosmer clothier and the Khajiit mates also teach what they know.",
-   "history": "Argonians lived here when the wraxu were alive. The Great Burn of 1E 2828 reached the edge of the city. The Empire made Soulrest the capital in the Third Era and sent gold and timber home from it. The tribes rose and destroyed the mines in 3E 427. The Legion sailed away at the secession.",
-   "dangers": "Guards walk the streets inside the gates. Theft and smugglers' feuds are common. Falling stone has killed people under the front. Gas burns on the landward side.",
+   "history": "Argonians lived here when the wraxu were alive. The Great Burn of 1E 2828 reached the edge of the city. In the Third Era Queen Heciana ruled from the Palace, and Soulrest was Gideon's rival. The Empire sent gold and timber home from here until the tribes rose and destroyed the mines in 3E 427. The Legion sailed away at the secession.",
+   "dangers": "Guards walk the streets inside the gates. Theft and smugglers' feuds are common. Stone falls from the empty ministries. Gas burns on the landward side.",
    "made": {
     "family": "capital on a pyramid's face",
     "shape": "pyramid",
-    "crown": "a white dome and tower stuck to a black stepped side",
-    "outline": "z14,104,36,6;b-38,14,12;b-32,12,19;b-24,10,25;d-38,11,8,12;b-27,5,14,25;c-27,5,4,39;b-54,18,6;U-68,14,6;z72,30,16,4",
-    "materials": "White Imperial stone in front, black xanmeer stone behind, ship's timber and piles below.",
-    "interiors": "Twenty or more. Ministries whose back wall is carved black stone, the Lamp-Hall, the smithy, the harbour inn, the smelter, homes, and the stair and chambers inside the pyramid.",
+    "crown": "a domed palace at the head of a stepped avenue",
+    "outline": "z10,120,40,6;b0,26,48;d0,20,12,48;c0,3,64;b-20,12,33;b20,12,26;b-34,12,22;c-20,3,41;b-52,14,14;b-66,10,9;U-82,14,6;z82,30,16,4",
+    "materials": "The Imperial stone, plaster and red tile that Gideon has. Black xanmeer stone behind. Ship's timber and piles below.",
+    "interiors": "Twenty or more. The Palace, ministries whose back wall is carved black stone, the Lamp-Hall, the smithy, the harbour inn, the smelter, homes, and the stair and chambers inside the pyramid.",
     "kits": [
      {
       "kit": "imperial-frontier"
@@ -1542,10 +1545,11 @@
      }
     ],
     "pieces": [
-     "Imperial front in sections, sound and leaning",
+     "Palace dome and front",
+     "avenue stair with statue plinths",
+     "ministry front with columns, sound and ruined",
      "xanmeer side with a wraxu cut on it",
-     "office with a claw through its back wall",
-     "inside stair"
+     "office with a claw through its back wall"
     ]
    },
    "gives": [
@@ -1561,18 +1565,20 @@
    "needs": [
     [
      "stories: the Lamp-Hall, a stone house with a hearing room, a bed and a private room",
-     "One house of the white front, on its lowest row, sound and lived in."
+     "One of the smaller ministries on the lowest terrace, sound and lived in."
     ],
     [
      "stories: a harbour inn with rooms and a back room; a harbour smelter; the Imperial quarter's smithy",
-     "All unchanged, at the harbour and on the lowest row."
+     "All unchanged, at the harbour and on the lowest terrace."
     ]
    ],
    "ground": "The three black pyramids become one large one with the city on its seaward side and two small ones. The hill under it is raised about 6 metres.",
    "downstream": [
-    "Talk about the shuttered ministries and the customs tower"
+    "Talk about the shuttered ministries and the customs tower",
+    "The Imperial pieces of Soulrest and Blackrose are made to match Gideon's stone, tile and arches"
    ],
-   "group": "town"
+   "group": "town",
+   "answer": "Yes, partly. The lore says that the xanmeers around Soulrest have wraxu cut into them. It doesn't say that the city stands on one, so that part is ours. The city now climbs the pyramid by a great avenue to a Palace, to feel like an old capital. Its Imperial buildings use the same grey stone, ochre plaster and red tile as Gideon's. Gideon's outline is a long wall with a round tower, Blackrose's is a mound of domes with streets on stilts, and Soulrest's is a palace on a pyramid."
   },
   {
    "id": "stormhold",
