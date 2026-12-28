@@ -72,6 +72,22 @@ fi
 # hash for the fault ledger, tools/ingame/faults.py). A machine without hand_move.ps1 is sent it once.
 [ "${HAND_PUT:-0}" = 1 ] && "$run" put "$here/infra/gpu-box/hand.ps1" "$here/infra/gpu-box/hand_move.ps1" C:/argonia/infra/ >/dev/null
 dir=${HAND_DIR:-$HOME/.argonia/state/ingame-check}; mkdir -p "$dir"
+# a jump (coc, cow, moveto) made while the player's collision is off crashes the game as the new area's bodies settle
+# (three of three, 2026-12-28; ten of ten clean with it on), so it is refused until the walker sends tcl again
+tcl=0; [ -e "$dir/.tcl-off" ] && tcl=1
+prev=; for a in "$@"; do
+  if [ "$prev" = -Console ]; then
+    while IFS= read -r cl; do
+      case "$(tr 'A-Z' 'a-z' <<<"$cl" | xargs 2>/dev/null)" in
+        tcl) tcl=$((1 - tcl)) ;;
+        coc\ *|cow\ *|centeroncell\ *|centeronworld\ *|player.moveto\ *)
+          [ $tcl = 0 ] || { echo "hand.sh: collision is off (tcl): a jump now crashes the game; send tcl first: refused" >&2; exit 2; } ;;
+      esac
+    done < <(tr '|' '\n' <<<"$a")
+  fi
+  prev=$a
+done
+if [ $tcl = 1 ]; then : > "$dir/.tcl-off"; else rm -f "$dir/.tcl-off"; fi
 q=""; for a in "$@"; do case "$a" in -[A-Z]*) q+=" $a" ;; *) q+=" '${a//\'/\'\'}'" ;; esac; done
 b64=$(printf '%s' "$q" | base64 -w0)
 move() { "$run" ps "& C:\\argonia\\infra\\hand_move.ps1 -A '$b64' -WaitS ${DESKTOP_WAIT:-240}" | tr -d '\r'; }

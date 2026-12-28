@@ -426,7 +426,8 @@ long step starts on a red preflight.
      lays Data again from the derived folders by hard link (`stack.ps1`), which undoes a hand edit there without a word.
   2. Start the game fresh (`tools/ingame/walk_ready.sh`).
   3. Before any still, read the MD5 of the block in Data and check that it matches the swapped file.
-  4. Set the pose by console (`tcl`, `player.setpos`, `player.setangle`), with the weather forced fair and time
+  4. Jump to the cell first (`cow`), then set the pose by console (`tcl`, `player.setpos`, `player.setangle`), and
+     send `tcl` again before the next jump, which crashes the game with collision off, with the weather forced fair and time
      stopped. Check the still's status `pos` before reading the still.
   5. Stand inside the band where level-4 object LOD is in view: from `uLargeRefLODGridSize`/2 cells out to
      `fBlockLevel0Distance`/4096 cells.

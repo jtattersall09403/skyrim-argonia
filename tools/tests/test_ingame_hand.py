@@ -394,3 +394,13 @@ def test_the_head_in_view_retry_never_runs_with_a_menu_open(tmp_path, fields, re
     r = call(tmp_path, run, "pick", "-Keys", "E")
     assert ("view=first" in log.read_text()) is retries, r.stderr
     assert ("no retry" in r.stderr) is (not retries)
+
+
+def test_a_jump_with_collision_off_is_refused_until_tcl_is_sent_again(tmp_path):
+    run, _ = fake_run(tmp_path)
+    assert call(tmp_path, run, "up", "-Console", "cow W 1 2|TCL|player.setpos z 900").returncode == 0
+    r = call(tmp_path, run, "jump", "-Console", "cow W 3 4")
+    assert r.returncode == 2 and "collision is off" in r.stderr
+    assert call(tmp_path, run, "move", "-Console", "player.setpos x 5").returncode == 0
+    assert call(tmp_path, run, "back", "-Console", "tcl|coc Riverwood").returncode == 0
+    assert call(tmp_path, run, "jump", "-Console", "cow W 3 4").returncode == 0

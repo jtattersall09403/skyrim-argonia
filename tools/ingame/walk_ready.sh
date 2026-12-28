@@ -39,6 +39,7 @@ case "$s" in idle|stopped) ;; *) echo "walk_ready: the play machine is $s: refus
 "$run" up >/dev/null
 # a running game holds the staged plugin (copied by hard link): it is closed first; the start below restarts it anyway
 "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null
+rm -f "${HAND_DIR:-$HOME/.argonia/state/ingame-check}/.tcl-off"   # a game just started has collision on (hand.sh)
 "$gpu/hand_plugin.sh"
 [ -z "$proof" ] || "$gpu/proof_plugin.sh"
 # the machine-side scripts as this tree has them (the -Hand switch, the hand actions), and no command left from a past
