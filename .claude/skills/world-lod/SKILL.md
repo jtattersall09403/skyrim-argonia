@@ -130,7 +130,8 @@ cross; all six of DynDOLOD's billboard kinds are upright cards. So at level 16 e
 (`maptrees.py`): a low uneven roof wearing the tree as drawn from straight above, over cards that end under it and wear
 the tree from the side, 4 to 10 triangles, all made by code from the tree's own model and leaves, on one shared texture
 whose smaller copies keep each crown's cover. A crown bare in its middle from above is filled with the tree's own
-leaves; a star of fronds is a palm and is right. `lod.sh edit --crowns` makes the crowns of every kind the kept export
+leaves; a star of fronds is a palm and is right. The side drawing's foot is trimmed to its trunk's width
+(`maptrees.trunk`), since wide roots on two crossed cards show as a pale star. `lod.sh edit --crowns` makes the crowns of every kind the kept export
 draws as a billboard, writes them into that export's level-16 column and makes the level-16 tiles that hold one:
 levels 4 and 8 keep the billboard, which is seen from the ground. The crowns are stored with the far landscape's record
 (`made/crowns/`); a new kind gets its own with the edit that brings it. Judge a change to them in the preview from the
