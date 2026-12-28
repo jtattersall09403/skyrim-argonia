@@ -157,7 +157,7 @@ Whoever built a place decides what its puzzles are made of. The lore of each row
 | **The living tribes** | snares, swinging weights, flint vine, bait, and the stakes that pin the dead | wood, vine, bone, reed. New, and mended last week | nothing has failed; somebody is looking after it | lore: flint vine, grave-stakes, totems that call beasts, plants that a haj mota follows |
 | **Nobody: the wild caves** | burning gas, steam, lightning through shallow water, falling rock; beasts that come to bait, noise or blood | rock, water, root | | lore: gas, peat fire, vents, wamasu eggs. Their use is ours |
 | **Shipwrights** | a deck on its side, cargo that slides, tackle, air trapped under a deck, the crew's own habits | timber, rope, canvas | she sank | ours, from how a ship is rigged |
-| **Outlaws** in someone else's ruin | barred doors, tripwires, stacked furniture, a mended portcullis. They can be turned on whoever set them | whatever was lying about | they were made in a hurry | ours |
+| **Outlaws** in someone else's ruin | warning strings, tripwires, stacked furniture, a mended portcullis. They can be turned on whoever set them | whatever was lying about | they were made in a hurry | ours |
 | **Dwemer, Nords** | none in the province. Nothing of theirs is used | | | |
 
 ### How it varies by region

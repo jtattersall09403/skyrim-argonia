@@ -25,7 +25,7 @@
     ],
     [
      "The ledge",
-     "The last room ends at a gap with a second lever on the far side. That lever swings a stone bridge out over the gap, but only while a stone plate in the floor is pressed down. You push one of the shrine's jars on to the plate, or make the jump."
+     "The last room ends at a gap. A second lever on your side slides a stone bridge out over it, but only while a stone plate in the floor is pressed down. You push one of the shrine's jars on to the plate, or make the jump."
     ]
    ],
    "traps": "The darts, and a loose slab in the last room that tips you into the lake.",
@@ -141,7 +141,7 @@
     ],
     [
      "The knights' own door",
-     "Between the barracks and the cistern is a door with four bronze plates that ring when they are struck. You open the water gate first. The water turns a small bronze wheel behind the door, which plays four notes over and over. You listen and strike the same four back. It is a first, easy lesson in the kind of door that you meet again at Orestheia in quest 15."
+     "In the wall of the cistern, beside the water gate, is a door with four bronze plates that ring when they are struck. When you let the water run, it turns a small bronze wheel behind the door, which plays four notes over and over. You listen and strike the same four back. It is a first, easy lesson in the kind of door that you meet again at Orestheia in quest 15."
     ],
     [
      "The gate that is broken",
@@ -239,7 +239,7 @@
     ],
     [
      "The pair of prison gates",
-     "You met two gates on one chain under Gideon in quest 6 and wedged one with a loose stone. The Legion left no loose stone here. You have to send the sledge down the slope a second time and stop it under the first gate."
+     "You met two gates on one chain under Gideon in quest 6 and wedged one with a loose stone. The Legion left no loose stone here. You use the pipes instead. Knock on the one that comes from the furthest cell, and the gaoler goes to look. He leaves the first gate up for himself."
     ]
    ],
    "traps": "Old shafts under a thin crust of chalk, a rack of spikes behind the second gate, and the sledge, which crushes whatever is on the slope below it.",
@@ -293,7 +293,7 @@
    "puzzles": [
     [
      "The gaolers' levers",
-     "A room in the drum has one lever for each tower. Each lever opens one tower's doors and shuts those of the tower opposite. It is the pair of gates from quests 6 and 12 again, but this time it is a whole prison."
+     "A room in the drum has one lever for each tower. Each lever opens one tower's doors and shuts those of the tower opposite. It is the pair of gates from quests 6 and 12 again, but here it works the doors of a whole prison."
     ],
     [
      "The bridges",
@@ -301,7 +301,7 @@
     ],
     [
      "The dead thief's route",
-     "The thief who stole the stone that you are after died in here. He scratched one line on each door that he got through and two where he was nearly caught. Whatever nearly caught him is still behind those. His marks stop at the grating that beat him, but you have the lever that he didn't."
+     "The thief who stole the stone that you are after died in here. He scratched one line on each door that he got through and two where he was nearly caught. Whatever nearly caught him is still behind those. His marks stop at the grating that he couldn't get through, but you have the lever that he didn't."
     ]
    ],
    "traps": "Pitch that can be tipped from the bridges and lit, gratings that drop you into the drowned cells, and the pirates' tripwires.",
@@ -333,7 +333,7 @@
     ],
     [
      "The great bell",
-     "A huge bell hangs over its casting pit in the foundry. Its note loosens the bronze catches all over the second cavern at once. The bridge to the lake comes down, and so do the gates that shut you off from the first cavern. The dead all come to the sound, so you decide where to be standing when you ring it."
+     "A huge bell hangs over its casting pit in the foundry. Its note loosens the bronze catches all over the second cavern at once. The bridge to the lake comes down, and the gates back to the first cavern open. The dead all come to the sound, so you decide where to be standing when you ring it."
     ],
     [
      "The elven halls",
@@ -364,7 +364,7 @@
     ],
     [
      "The four sons",
-     "Each wing is shut by a stone with four faces. The household's burial book says that all four died in battle. Their graves say otherwise: one has a poisoned cup in it and one a broken ladder. You turn the faces to what you find, not to what the book says."
+     "Each wing is shut by a stone with four faces. The household's burial book says that all four died in battle. Each son's grave is at the near end of his own wing, and the graves say otherwise: one has a poisoned cup in it and one a broken ladder. You turn the faces to what you find, not to what the book says."
     ],
     [
      "The lamps on chains",
@@ -372,7 +372,7 @@
     ]
    ],
    "traps": "Threads that bring spiders down on you, lightning in every pool, and lamps that fall burning when their chain is cut.",
-   "ties": "The graves tell you what this family lied about before you meet the father, who still sits in the vault. The offering that belongs on the empty hook in the yard's shrine is in the last son's grave. If you hang it back there, the dead of the household stop attacking you.",
+   "ties": "From the graves you learn what this family lied about before you meet the father, who still sits in the vault. The offering that belongs on the empty hook in the yard's shrine is in the last son's grave. If you hang it back there, the dead of the household stop attacking you.",
    "other": "The bronze key still opens the vault. It can be stolen from Hesh-Var, who carries it, or taken in a fight. Each wing has a broken wall that a climber can use.",
    "made": "Turning stones, chains and lights are in the game's own content. Lightning that follows water has to be tried once.",
    "built": ""
@@ -391,7 +391,7 @@
    "puzzles": [
     [
      "The Unbound have changed the water",
-     "The halls that you walked through in quest 13 are now under water. The ones that you swam through are dry. Every way that you knew has changed, and the Unbound are waiting at the levers."
+     "The Unbound have filled the tower higher than you left it. Halls that you walked through in quest 13 are flooded, and doors that you could only see from below are now within reach. The Unbound stand guard at both of the levers. You have to win the levers back one at a time, and each one that you take changes which halls you can cross to reach the other."
     ],
     [
      "The three stones",

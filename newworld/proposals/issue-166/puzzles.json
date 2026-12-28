@@ -83,7 +83,7 @@
   {
    "id": "outlaw",
    "name": "Outlaws in other people's ruins",
-   "kind": "Traps made out of whatever was lying about: barred doors, tripwires and stacked furniture. You can usually turn them against the people who set them.",
+   "kind": "Traps made out of whatever was lying about: warning strings, tripwires and stacked furniture. You can usually turn them against the people who set them.",
    "lore": "Ours."
   }
  ],
@@ -728,9 +728,9 @@
   {
    "id": "lilmothiit-ruin-14-m113",
    "manner": "outlaw",
-   "works": "barred doors",
-   "need": "sure",
-   "line": "The smugglers bar the fox-folk's tunnels from the inside. A visitor who finds the vents can go round the bars and shut the smugglers in with them."
+   "works": "warning strings",
+   "need": "try",
+   "line": "The smugglers have run strings through the fox-folk's tunnels to a bell in their own room. A visitor can cut the strings, or pull them to send the smugglers the wrong way."
   }
  ],
  "none": [
