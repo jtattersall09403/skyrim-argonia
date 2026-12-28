@@ -9,14 +9,14 @@
    "lore": "The Kothringi wove metal strands into their rope to make it stronger.",
    "here": "At Korydon they made it strong enough to carry houses, then hung a town from it.",
    "cite": "story/lore/topics/lost-peoples.md",
-   "do": "Walk the hung streets over the pool, then dive from the lowest deck to the drowned casting pits.",
+   "do": "Walk the hung streets over the pool, then dive from the lowest deck to the drowned casting pits for a cracked chime.",
    "summary": "Twelve stone pillars lean outward round a black pool. Metal rope runs between them and carries the town: plank streets, a market and round reed houses. The Hist grows on an islet below. The houses on the north side stand empty.",
    "look": "The pillars are as tall as big trees and stand in a ring. Over the cattails they look like the points of a crown. The ropes run from pillar to pillar at three heights and dip toward the middle. Decks lie on them. Houses like upturned baskets hang under the decks with lamps in their windows. Copper chimes hang at every crossing. Broad stairs wind up the four thickest pillars. Through the gaps between the planks a walker sees the crown of the Hist, and below it black water. On the north side the decks slope and the lamps are out.",
    "under": "The Kothringi cut their casting pits round the edge of the pool. Water has filled them since, and old moulds lie on the bottom. The rootworm comes up in a root pool beside the Hist's islet. A low door in the oldest pillar leads down to a round chamber where the Kothringi dead lie. Its walls are set with glass beads.",
    "people": "Thirteen people live here, nearly all of them Argonian: bead-setters, rope-weavers, smiths, a tin trader and a herb-gatherer. The oldest of each craft speak for the town. They honour Sithis and the Hist, whose tree-minder lives on the islet. The smiths also leave ore at a shrine of Z'en, the Kothringi god of toil.",
    "economy": "Charms. The bead-setters make rings and necklaces of glass and silver that carry small enchantments, as the Kothringi wore beads. Their eldest gives lessons in enchanting, which are hard to find in Black Marsh. Travellers sell her their filled soul gems.",
    "history": "The Kothringi built their town above the ground for protection. Their metal rope was strong enough to carry houses, so they raised pillars and hung the town in the middle. The Flu killed them in 2E 560. Argonians who could not catch it moved in and mended it in reed.",
-   "dangers": "The town is safe. Taking the cracked chime wakes the dead in the bead chamber. Tumnatu hunters and large water predators are met outside the ring.",
+   "dangers": "The town is safe. Slaughterfish swim in the drowned casting pits. Tumnatu hunters and large water predators are met outside the ring.",
    "made": {
     "family": "hung on wire",
     "shape": "ring",
@@ -72,7 +72,7 @@
     ],
     [
      "bead cairn",
-     "the Hist's communion, Still the Beasts, given once for a deed as now. The cracked chime is taken from the bead chamber under the oldest pillar"
+     "the Hist's communion, Still the Beasts, given once for a deed as now. The cracked chime now lies in a drowned casting pit among slaughterfish, and taking it wakes nothing"
     ]
    ],
    "needs": [
@@ -104,7 +104,7 @@
    "people": "Argonians, with a few mixed families: smiths, boatwrights, a fisher family and an innkeeper. Hums-the-Long-Note, the eldest of the Chime-Keepers, lives in the Greathouse with her apprentice, Reeh-Tus. The people honour Sithis and the Hist, with some regard for Z'en and Dibella.",
    "economy": "Old Kothringi weapons. Divers and diggers bring in corroded blades, harpoons, burial masks and pieces of armour. The smiths restore them and sell them one at a time. They'll restore a piece that a customer has found. The eldest smith trains Smithing.",
    "history": "The Kothringi built Toklea and called the Greathouse their music-hall. The Flu killed them in 2E 560. Argonians, who could not catch it, settled here afterwards and went on using the name. The lowest ring was dry then.",
-   "dangers": "The town is safe. Large predators swim the washes, and outlaws from the Rose watch the road east. During main quest 8 the dead walk at the graves by the water.",
+   "dangers": "The town is safe. Large predators swim the washes, and outlaws from the Rose watch the road east.",
    "made": {
     "family": "stone rings in a basin",
     "shape": "dome-group",
@@ -154,7 +154,7 @@
     ],
     [
      "Main quest 8 as proposed: a grave by the water",
-     "A mud bank at the edge of the pool, outside the houses, with room to fight."
+     "Under water beside the lowest houses, a short dive from the round quay."
     ],
     [
      "Main quest 8: a smith and an inn",
@@ -167,7 +167,7 @@
     "Talk about chimes as the town's trade"
    ],
    "group": "quest",
-   "answer": "I rewrote what you see from the start. The town now buys and restores old Kothringi weapons. Its story is written together with main quest 8, which now ends with a fight at its graves."
+   "answer": "I rewrote what you see from the start. The town now buys and restores old Kothringi weapons. Its story is written together with main quest 8, which ends at a drowned grave by the lowest houses."
   },
   {
    "id": "blackrose",
@@ -375,6 +375,18 @@
      "drowned paving, seats and broken arches",
      "light stone under water",
      "sunken prize ship",
+     "lower warehouse door under the quay, with a flooded room and a stair up",
+     "pale lamp stone under water",
+     "bench and shrine on the harbour floor",
+     "lower warehouse door under the quay, with a flooded room and a stair up",
+     "pale lamp stone under water",
+     "bench and shrine on the harbour floor",
+     "lower warehouse door under the quay, with a flooded room and a stair up",
+     "pale lamp stone under water",
+     "bench and shrine on the harbour floor",
+     "lower warehouse door under the quay, with a flooded room and a stair up",
+     "pale lamp stone under water",
+     "bench and shrine on the harbour floor",
      "lower warehouse door under the quay, with a flooded room and a stair up",
      "pale lamp stone under water",
      "bench and shrine on the harbour floor",
@@ -1153,23 +1165,23 @@
    "id": "blackrose-prison",
    "who": "empire",
    "degree": "reworked",
-   "what": "round prison propped by stone giants",
-   "lore": "Pelladil Direnni raised the Rose in one day with an army of stone atronachs, from the rubble of the fox-folk's city.",
-   "here": "Some of the atronachs were left where they stood. They still prop up the walls.",
+   "what": "round prison shaped like a flower",
+   "lore": "Blackrose Prison was built from the rubble of the fox-folk's city.",
+   "here": "Half a small round door shows here and there in its walls. The people who live in it are descended from the prisoners.",
    "cite": "story/lore/blackrose.md",
-   "do": "Go in between two stone giants and slip behind the bent backs of the rest to the chief's hall.",
-   "summary": "Blackrose Prison was raised in a day by an army of stone atronachs. Eight of them are still here, bent between its round towers with their shoulders against the stone. The outlaws who live in the prison are descended from the people locked up in it. They hang their washing on the giants.",
-   "look": "From above it would look like a flower: eight round bastions close about a drum twice as high. In each gap a stone figure four times as tall as a person leans into the wall. One has fallen, and the bastion beside it has split from top to bottom. The gate is between two that face each other. Half a small round door shows here and there in the walls, from the fox-folk's city. Fires burn along the top.",
-   "under": "The lower cells are under water, and those who died in them walk there. In one row of cells an atronach's feet come through the ceiling. A narrow passage called the sanctum path runs behind them.",
-   "people": "About a dozen of the Blackguards' heirs, born here to parents who were born here, with a few Naga. Their raj-kaal is a Naga. They dislike hearing it called a prison. The children have given each of the giants a name.",
+   "do": "Slip in through the split bastion and along the narrow way behind the towers to the chief's hall.",
+   "summary": "Blackrose Prison is a ring of eight round bastions closed tight about a drum twice as high. The outlaws who live in it are descended from the people who were locked up here. They hang their washing between the towers and dislike hearing it called a prison.",
+   "look": "From above it would look like a flower. The bastions are the petals and the drum is the middle. One bastion has split from top to bottom, and boards cover the gap. The gate is between two others. Half a small round door shows here and there in the walls, from the fox-folk's city. Fires burn along the top.",
+   "under": "The lower cells are under water, and those who died in them walk there. A narrow passage called the sanctum path runs behind them.",
+   "people": "About a dozen of the Blackguards' heirs, born here to parents who were born here, with a few Naga. Their raj-kaal, or war chief, is a Naga.",
    "economy": "Naga war gear and stolen weapons. The outlaws rob the roads and sell what they take in Blackrose by night. The raj-kaal's own people make scale armour, flint-edged clubs and shields of spiked shell. A guest of the raj-kaal can buy them.",
    "history": "Direnni raised it for Potentate Versidue-Shaie. The Blackguards took it over from inside, lost it and took it again. The wardens left at the secession, and the prisoners' families have lived here ever since.",
    "dangers": "Outlaws on the walls. The dead in the lower cells.",
    "made": {
     "family": "foreign fort",
     "shape": "bulb",
-    "crown": "one great drum, with stone giants bent against the towers round it",
-    "outline": "b0,20,31;d-28,12,14;d-14,12,15;d0,13,16;d14,12,15;d30,12,14;b-28,11,10;b30,11,10;b0,56,7;L-41,6,12,0,7;e-34.5,4,4,10.5;L42,6,12,0,-6;e36.5,4,4,10.5;-W22,3,13,4",
+    "crown": "one great drum in a ring of eight round towers, one of them split",
+    "outline": "b0,20,31;d-28,12,14;d-14,12,15;d0,13,16;d14,12,15;d30,12,14;b-28,11,10;b30,11,10;b0,56,7;-W22,3,13,4",
     "materials": "Grey rubble, round fox-folk masonry, iron, outlaw banners.",
     "interiors": "Seven: gate, drum with the hall and the vault, cell bastions and the drowned cells.",
     "kits": [
@@ -1186,10 +1198,8 @@
      }
     ],
     "pieces": [
-     "stone atronach as a buttress, four poses and one fallen",
      "round room bedded sideways in a wall",
-     "split bastion",
-     "cell with a stone foot through its ceiling"
+     "split bastion with its floors showing"
     ]
    },
    "gives": [
@@ -1201,11 +1211,11 @@
    "needs": [
     [
      "Main quest 14: the gate between two bastions; a gate-captain on the way in from Blackrose, behind a bank or broken wall, out of sight and bowshot",
-     "The fallen giant lies across that path. The captain stands behind it."
+     "A length of fallen wall lies across that path. The captain stands behind it."
     ],
     [
      "Main quest 14: ten posts for the garrison that leave an unseen way from the gate to the hall",
-     "The way is behind the giants, in the gap between their legs and the wall. It is as wide as a door throughout."
+     "The way runs through the split bastion and behind the towers. It is as wide as a door throughout."
     ],
     [
      "Main quest 14: Raj-Kaal's Hall with the chair and a guest's bench with soup, away from the chair; the Warden's Vault behind an Expert lock, round a corner",
@@ -1214,9 +1224,10 @@
    ],
    "ground": "No change.",
    "downstream": [
-    "Main quest 14's scene text for the approach can mention the giants. No stage changes"
+    "Main quest 14's scene text for the approach. No stage changes"
    ],
-   "group": "quest"
+   "group": "quest",
+   "answer": "The stone giants are out, and the rest is as you liked it."
   },
   {
    "id": "kothringi-ruin-m12-m93",
@@ -1226,14 +1237,14 @@
    "lore": "The Kothringi made metal rope and played bow-harps. They hung hundreds of tin and copper chimes.",
    "here": "At Kyrenos they built a music-hall in the shape of a bow-harp and let the wind play it.",
    "cite": "story/lore/topics/lost-peoples.md",
-   "do": "Walk down the inside of a giant harp to the stage, then go under it to meet the dead players.",
+   "do": "Walk down the inside of a giant harp to the stage, then go under it to meet the ghost of the woman who played it.",
    "summary": "Kyrenos is a music-hall built like a harp. Two rows of stone columns rise from the height of a door to that of a great tree. Metal ropes slant down from their tops to the floor, and the wind sounds them. The ghost of Thalia, the chime-master, is in the crypt under the stage.",
    "look": "A traveller hears it first: one low note, a long way off. Then the columns come into sight, each taller than the one before, with ropes slanting down between them. Several ropes have snapped and lie curled on the leaves. Between the rows is a floor where hundreds of people could stand. Green copper chimes turn on the northern side. The stage is at the tall end, with steps behind it going down to a door.",
    "under": "The crypt is long and narrow, with stone benches down both sides. An empty chime-frame stands near the door with a tune cut in its beam. A hammer lies at the far end.",
-   "people": "None living. The ghost of Thalia Anthemis, the chime-master, stands beside the frame in the crypt. She is not hostile. Bards in Gideon say that the hall sings to Dibella and Kynareth.",
-   "economy": "A spell of the Kothringi musicians, for a player who can put them to rest. Diggers prise off the bronze fittings when they dare to come this close.",
+   "people": "None living. The ghost of Thalia Anthemis, the chime-master, stands beside the frame in the crypt. She speaks to visitors. Bards in Gideon say that the hall sings to Dibella and Kynareth.",
+   "economy": "A spell book of the Kothringi musicians lies in the crypt. Diggers prise off the bronze fittings when they dare to come this close.",
    "history": "The knights of Orestheia had the door of their capital tuned here, and Thalia taught them the hymn that opens it. She and her four players died in the crypt of the Flu in 2E 560.",
-   "dangers": "The dead walk the hall by night, and four more are in the crypt. The old ropes can snap.",
+   "dangers": "Giant snakes have nested in the crypt. The old ropes can snap.",
    "made": {
     "family": "Kothringi ruin",
     "shape": "sail",
@@ -1269,14 +1280,15 @@
     ],
     [
      "Main quest 15: Thalia's ghost beside the empty chime-frame near the crypt door; four dead players walking; the hammer at the far end",
-     "Unchanged. The benches give a quiet player cover."
+     "The ghost, the frame and the hammer stay. Giant snakes lie among the benches in place of the players. A player can fight them, calm them or creep past."
     ]
    ],
    "ground": "No change.",
    "downstream": [
-    "None in the quest. Talk about the iron arms on the columns"
+    "Main quest 15: the four dead players become giant snakes, in its steps and talk"
    ],
-   "group": "quest"
+   "group": "quest",
+   "answer": "After you took this one I changed its dangers, because of what you said about the dead. Thalia's ghost stays, and giant snakes take the place of her four dead players."
   },
   {
    "id": "orestheia",
@@ -1371,11 +1383,11 @@
    "do": "Walk through a town that leans, and go in by the hollow inside of a fallen tower.",
    "summary": "Vorannuhl is a black Velothi town that slid down a hill. The houses went down together and stopped half way, still upright and all leaning the same way. Three of its four towers fell. The halls of its dead are cut into the rock behind.",
    "look": "A black town stands on a green slope at the wrong angle. Door sills, windows and stairs all tip toward the valley. One tall tower is still straight, on rock that did not move. Three more have fallen down the hill in a line, and each is hollow. The Sarpa have tied feathers to the walls. Their fire is in the yard, near the open end of the longest tower.",
-   "under": "A door in the slope leads to the deep halls. The first of them tip with the town, and burial urns have rolled into one corner. Further in, the halls are cut in sound rock and are level. A split leads through a cave with pale fungus to a bronze door. The household's burial book lies beside it.",
-   "people": "Four Sarpa are camped in the yard. The household that lived here honoured Mephala. Her shrine stands upright in the yard with an empty hook on it.",
+   "under": "A door in the slope leads to the deep halls. Blue light flickers on their walls, from a wamasu and her young. The first halls tip with the town, and burial urns have rolled into one corner. Further in, the halls are cut in sound rock and are level. A split leads through a cave with pale fungus to a bronze door. The household's burial book lies beside it.",
+   "people": "Four Sarpa are camped in the yard and won't go into the halls. The household that lived here honoured Mephala. Her shrine stands upright in the yard with an empty hook on it.",
    "economy": "Dunmer goods from before the Flu: bonemold armour, ebony-hilted blades and burial jewellery. Hunters from Noota Nara climb up for old bronze arrowheads.",
    "history": "The Flu emptied the town in 2E 560. The household had already laid its lord to rest in the vault. Priests of the last Argonian king had asked the family to hide a seal-stone, and they put it at his feet. The slope went long after the last of them died.",
-   "dangers": "Sarpa in the yard. The household's dead walk the halls, and their lord is in the vault.",
+   "dangers": "Sarpa in the yard. A wamasu and her young are in the halls, and their lightning runs through any water on the floor. The household's dead lord is in the vault.",
    "made": {
     "family": "Velothi ruin",
     "shape": "fallen",
@@ -1410,12 +1422,12 @@
     ],
     [
      "Main quest 16: a door in the slope to the deep halls; eight plague-dead; the burial book beside the bronze door; the lord's wraith and the third seal-stone in a chest at his feet",
-     "Unchanged. The halls where people fight have level floors."
+     "The door, the book, the lord's wraith and the stone stay. The wamasu and her young take the place of the eight dead. The levels of the halls give a dry way past the water."
     ]
    ],
    "ground": "The slope is made steeper and even between the mesa edge and the yard.",
    "downstream": [
-    "The four sons, wherever they are mentioned"
+    "Main quest 16: the household's dead become a wamasu and her young, in its steps and talk"
    ],
    "group": "quest"
   },
@@ -1423,22 +1435,22 @@
    "id": "sunken-ruin-23-m112",
    "who": "xanmeer-age",
    "degree": "reworked",
-   "what": "sea-floor tower in the grip of a root",
+   "what": "sunken xanmeer tower wrapped in stone roots",
    "lore": "Most of the first land where the Hist grew sank under the ocean.",
-   "here": "A root of that drowned forest lies along the sea floor, long dead and turned to stone. It is wound round the tower of Teku-Sul.",
+   "here": "The roots of that drowned forest have turned to stone. They come out of the sea floor at Teku-Sul and wrap round the tower.",
    "cite": "story/lore/topics/hist-and-sap.md",
-   "do": "Follow a stone root along the sea floor to a tower, then follow it down inside to where it ends.",
-   "summary": "Teku-Sul is a stepped tower on the sea floor with a giant root of stone wound round it. The root belonged to a Hist that died when the land sank. Divers follow it to the way in. It ends in the last chamber, where the Eye is.",
-   "look": "The root comes into sight before the tower does, lying along the bottom like a wall. It is grey and ridged, with coral on it. It climbs the tower, goes twice round it and enters at the top, where it has broken off the upper steps. They lie beside the tower. There is a green light behind the highest window left.",
-   "under": "A stair winds down beside the root into halls that still have air. At their end is the Kings' Gate, with three empty sockets. Beyond it are a great hall with a black pool, a ledge above it and a door. Stone roots line the walls of the last chamber and meet at a plinth.",
-   "people": "The dead of the priests' household walk the east halls. The ghost of a priest, Sul-Xeeth, stands by the gate and speaks to those who reach it. Divers pray to Sithis before they go in.",
+   "do": "Dive to a broken tower on the sea floor and find the way in among the stone roots.",
+   "summary": "Teku-Sul is a drowned xanmeer tower on the sea floor with a giant root of stone wound round it. The root belonged to a Hist that died when the land sank. Divers follow it to the way in. It ends in the last chamber, where the Eye is.",
+   "look": "The tower is stepped and has snapped off at the shoulder. Its broken top lies beside it. Roots of grey stone as thick as houses come up out of the sea floor and wrap round the steps, with weed and coral on them. A green light shows in the highest window left.",
+   "under": "A stair winds down inside to halls that still have air. A giant mudcrab has one gallery. At the end of the halls is a great carved gate with three empty sockets. Beyond it are a great hall with a black pool and the last chamber, where the roots come through the walls. A roofed way runs under the sea floor to Haxtil-Meht and Thul-Kesh.",
+   "people": "Dreugh hunt in the east halls. The ghost of a priest, Sul-Xeeth, stands by the gate and speaks to those who reach it. Divers pray to Sithis before they go in.",
    "economy": "Vakka stones and weapons of black glass, in the rooms that Bell Station's divers haven't reached. They have already emptied the upper floors.",
    "history": "Argonians built it on dry land, with tables of stars cut in the floors, before that land sank. When the last of the old kings fell, his priests shut the lowest halls behind a gate that needs three stones.",
-   "dangers": "Drowning on the way in. Slaughterfish at the windows. The attendants in the east halls.",
+   "dangers": "Drowning on the way in. Slaughterfish at the windows. Dreugh and the giant mudcrab in the east halls.",
    "made": {
     "family": "drowned xanmeer",
     "shape": "spiral",
-    "crown": "a great root wound twice round a broken tower",
+    "crown": "a snapped stepped tower with stone roots wrapped round it",
     "outline": "b0,22,9;b0,17,17;b0,13,25;L2,30,6,2,-9;L-1,25,5,12,9;L1,18,4.5,20,-6;b-23,26,8;m-40,20,7;L24,10,8,0,6;e-1,4,4,24.5",
     "materials": "Old dark stone, bronze, living root, coral.",
     "interiors": "One, from the stair through the east halls to the Kings' Gate, the great hall and the Root.",
@@ -1466,15 +1478,15 @@
    "needs": [
     [
      "Main quest 13: the broken top beside the way in; halls with air behind the door called Teku-Sul East Halls",
-     "Unchanged. The root leads to the door."
+     "Unchanged. The roots lead to the door."
     ],
     [
      "Main quest 13 and Main quest 17: the door Teku-Sul Halls; the Kings' Gate with three sockets as large as a fist, in reach; the priest's ghost; a room to fight in; four Unbound",
-     "Unchanged."
+     "Unchanged, except that dreugh take the place of the dead attendants."
     ],
     [
      "Main quest 18 and Main quest 19: the great hall with a wide black pool and a ledge that the hydra cannot climb; the locked door called The Root; the round chamber and the plinth with the Eye",
-     "Unchanged. The root outside now makes the last room something that the player has been following since the sea floor."
+     "Unchanged. The roots that a diver sees outside come through the walls of the last chamber."
     ],
     [
      "It must stay the spire nearest Lilmoth",
@@ -1483,9 +1495,10 @@
    ],
    "ground": "No change. The root is a model.",
    "downstream": [
-    "None in the stages. Main quest 13 could mention following the root"
+    "Main quest 13: the dead attendants become dreugh, in its steps and talk"
    ],
-   "group": "quest"
+   "group": "quest",
+   "answer": "The new version is now the old one with stone roots coming out of the sea floor and wrapped round the tower. I used your summary."
   },
   {
    "id": "soulrest",

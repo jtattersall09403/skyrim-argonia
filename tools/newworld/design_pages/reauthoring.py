@@ -3,11 +3,14 @@ quests need of it and what an approval would change, and the owner's choice, not
 
     ~/.argonia/venv/bin/python -m tools.newworld.design_pages.reauthoring [OUT.html]     default out/newworld/reauthoring/index.html
 
-It reads newworld/proposals/issue-166/{proposals,quests,place-check,moving}.json (quests.json: a main quest redesigned with its places), the identity table (newworld/sources/styles/identities.json) and
+It reads newworld/proposals/issue-166/{proposals,quests,province,place-check,moving}.json (quests.json: a main quest redesigned with its places), the identity table (newworld/sources/styles/identities.json) and
 the place records as they stand. The owner's answers are in the page's own database, collection `choices`, one document a place:
 {choice: new|old|mix, note, edits: {field: text}}, with `general` (note), `fixes` (no: {place id: true}, note) and `moving` (pick: {place id: yes|no}) for the moving parts of moving.json,
 which stand apart from the choice of the place itself, and `quest-<id>` ({choice, note}) for each redesigned quest. A give of
-proposals.json whose first part is "+" is a new thing; any other is the part of the record's own line that finds it."""
+proposals.json whose first part is "+" is a new thing; any other is the part of the record's own line that finds it.
+province.json is what he asked of every place: `economy` (place id: its new line) for each place without a proposal of its own, and
+`dead` (id, verdict keep|less|gone|tale|stays, who, text) for each place with undead or the like. His answers: `province` {econ: {id: "old"}, dead:
+{id: "old"}, edits: {id: text}, notes: {region or "dead": text}}."""
 import json
 import sys
 from pathlib import Path
@@ -50,7 +53,12 @@ def data():
     for m in moving["places"]:
         m["name"], m["what"] = where[m["id"]]["name"], recs[m["id"]].get("what", "")
     quests = json.loads((PROP / "quests.json").read_text())["quests"]
-    return {"places": out, "quests": quests, "fixes": fixes, "koth": koth, "checked": checked, "moving": moving}
+    pv = json.loads((PROP / "province.json").read_text())
+    econ = [{"id": i, "name": where[i]["name"], "region": reg.get(where[i]["region_id"], where[i]["region_id"]), "new": t,
+             "old": next((n["text"] for n in recs[i].get("notes", []) if n["aspect"] == "economy"), "")} for i, t in pv["economy"].items()]
+    dead = [d | {"name": where[d["id"]]["name"], "what": recs[d["id"]].get("what") or "",
+                 "region": reg.get(where[d["id"]]["region_id"], where[d["id"]]["region_id"])} for d in pv["dead"]]
+    return {"places": out, "econ": econ, "dead": dead, "deadintro": pv["deadintro"], "quests": quests, "fixes": fixes, "koth": koth, "checked": checked, "moving": moving}
 
 
 def main(argv):

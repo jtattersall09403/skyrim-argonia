@@ -14,7 +14,7 @@
    "truth": [
     "Listens-to-Stone led the Chime-Keepers of Toklea at the end of the Third Era. She went to Eurydike and found out what the keystone opens. She feared that treasure hunters would dig up the knights, so she told her family that the answer would be buried with her, carved on her grave-stake.",
     "A carver in Soulrest made the stake. It was sent home in 3E 427 with a train of gold carts, just as the tribes rose and began to destroy the mines. The carters of Zul-Etha were afraid that the Legion or the tribes would kill them for the gold. They hid it in the stable under the village, cut the bank of the channel in the night and let the water in. Then they walked to Mir-Xal and said that the bank had broken by itself.",
-    "Listens-to-Stone was buried with a plain stake. This year's high water has pulled it loose."
+    "Listens-to-Stone was buried with a plain stake. This year's high water has covered her grave, and the stake is working loose. If it comes out, she'll rise. Hums-the-Long-Note is her great-granddaughter and is afraid of that."
    ],
    "now": [
     "Show the keystone to the elder in Toklea.",
@@ -25,7 +25,7 @@
    "steps": [
     [
      "Toklea",
-     "You show the keystone to Hums-the-Long-Note in the Greathouse. She knows whose secret it is. She doesn't know the answer, because it was carved on the stake that never came home. From the round quay she points out the grave, a low mound at the water's edge with stones piled on it. The stones have begun to move.",
+     "You show the keystone to Hums-the-Long-Note in the Greathouse. She knows whose secret it is. She doesn't know the answer, because it was carved on the stake that never came home. She shows you the grave from the round quay. It is under water now, and its plain stake is leaning.",
      ""
     ],
     [
@@ -44,14 +44,14 @@
      "Kill him from the ledge. Calm him. Or go round by the feeding troughs while he is at the other end."
     ],
     [
-     "Toklea, the grave",
-     "When you come back with the stake, the stones have been thrown off the mound. Listens-to-Stone is walking at the water's edge as a bog blight, with two more of the old dead behind her. The families of the lowest houses have shut their doors.",
-     "Fight them. Turn them with Restoration. Or slip past them and drive the stake into her grave, and all three fall where they stand."
-    ],
-    [
      "Toklea, the reading",
      "Hums-the-Long-Note reads the stake with her fingers. It says that the keystone opens the tomb of the knight-captain at Eurydike, and that he lies across the road that the old kings took to the Root. She decides that the secret shouldn't be kept by one person again. She teaches the whole of it to Reeh-Tus, her apprentice, while you are there.",
      ""
+    ],
+    [
+     "Toklea, the grave",
+     "The families gather on the quay at dusk with lamps. You dive to the grave among the drowned houses and set the carved stake in it, and Reeh-Tus sings the keystone's song from above. Listens-to-Stone has her own story over her at last.",
+     "Dive with it yourself. Or, if you can't stay under so long, give it to Reeh-Tus and watch from the quay."
     ],
     [
      "Helstrom",

@@ -1,0 +1,678 @@
+{
+ "deadintro": "Six readers went through all 260 places in full, whatever words each one uses. At 59 of them you can meet the dead, or are told that the place is haunted. That would come down to 19. I took most of the dead households, crews and garrisons out and put in living people or animals, with the rarer kinds first. Another 14 places have a ghost story or bodies on show, and ten of those change too. A single body beside a pack of loot isn't counted.",
+ "dead": [
+  {
+   "verdict": "keep",
+   "id": "shipwreck-33-m67",
+   "who": "The drowned crew tend their rice, and their captain is with them.",
+   "text": "They stay. Main quest 7 is about them."
+  },
+  {
+   "verdict": "keep",
+   "id": "kothringi-ruin-m25-m80",
+   "who": "The dead knights walk the barracks at night.",
+   "text": "They stay. Main quest 9 is their story."
+  },
+  {
+   "verdict": "keep",
+   "id": "orestheia",
+   "who": "The dead knights walk the streets with their captain's wraith.",
+   "text": "They stay. Main quest 15 is about their last order."
+  },
+  {
+   "verdict": "keep",
+   "id": "gandranen",
+   "who": "An undead elven king has his raised slaves cutting halls.",
+   "text": "They stay. The lore says that these kings raised their slaves, and this is the ruin that shows it."
+  },
+  {
+   "verdict": "keep",
+   "id": "kaochalit",
+   "who": "House Cardruhn's bound dead fill the halls.",
+   "text": "They stay. The House makes and sells them, and this is its seat."
+  },
+  {
+   "verdict": "keep",
+   "id": "outpost-m3-m83",
+   "who": "Dead chiefs whose stakes were pulled get up as bog blights.",
+   "text": "They stay. A traveller learns here what a loose grave-stake does."
+  },
+  {
+   "verdict": "keep",
+   "id": "outpost-22-m77",
+   "who": "Three staked dead rise if a stake is pulled.",
+   "text": "They stay. They only rise if the player pulls a stake."
+  },
+  {
+   "verdict": "keep",
+   "id": "fort-willowmoth",
+   "who": "The wardens of 4E 48 have risen as bog blights.",
+   "text": "They stay. They are left from the army of dead that marched under Umbriel."
+  },
+  {
+   "verdict": "keep",
+   "id": "tarak-shan",
+   "who": "A dead Legion and dead defenders are still fighting in the mines.",
+   "text": "They stay. The two sides fight each other until a living person interrupts."
+  },
+  {
+   "verdict": "keep",
+   "id": "lilmothiit-ruin-1-m107",
+   "who": "Dead fox-folk in masks are on the lowest floor.",
+   "text": "They stay. They are the province's one group of fox-folk dead."
+  },
+  {
+   "verdict": "keep",
+   "id": "tribal-camp-m22-m83",
+   "who": "Kothringi dead knock behind a bricked-up gate.",
+   "text": "They stay, since the knocking is the idea of the place."
+  },
+  {
+   "verdict": "keep",
+   "id": "blackrose-prison",
+   "who": "Dead inmates walk the drowned cells.",
+   "text": "They stay. The lore puts them there."
+  },
+  {
+   "verdict": "keep",
+   "id": "nenria",
+   "who": "Ayleid dead and a ghost-knight are in the ruin.",
+   "text": "They stay. The place is already built."
+  },
+  {
+   "verdict": "keep",
+   "id": "giovesse",
+   "who": "The ruined castle is said to be haunted, and a lodger hunts its ghosts.",
+   "text": "It stays. The place is already built, and the ghost-hunter depends on it."
+  },
+  {
+   "verdict": "less",
+   "id": "velothi-ruin-28-m82",
+   "who": "A whole household of dead walks the halls, with their lord bound behind a door.",
+   "text": "The bound lord stays. Crocodiles have the flooded hall, and the rest of the household lie still."
+  },
+  {
+   "verdict": "less",
+   "id": "loriasel",
+   "who": "Dead knights and an Enchanter's wraith guard the keystones.",
+   "text": "The wraith stays. Lamias, which are half woman and half snake, have the knights' hall."
+  },
+  {
+   "verdict": "less",
+   "id": "velothi-ruin-23-m73",
+   "who": "A dead household fills the halls, with their lord in the vault.",
+   "text": "The lord stays in his vault. A wamasu and her young have the halls above, and their lightning shows on the walls. This changes main quest 16."
+  },
+  {
+   "verdict": "less",
+   "id": "kothringi-ruin-m12-m93",
+   "who": "Four dead players walk, and the ghost of Thalia speaks.",
+   "text": "Thalia's ghost stays. Giant snakes have nested in the crypt round her hammer, and the players rest in peace. This changes main quest 15."
+  },
+  {
+   "verdict": "less",
+   "id": "sunken-ruin-23-m112",
+   "who": "Dead attendants attack in the east halls, and a priest's ghost is at the gate.",
+   "text": "The priest's ghost stays. Dreugh hunt in the east halls. This changes main quest 13."
+  },
+  {
+   "verdict": "gone",
+   "id": "kornakim",
+   "who": "Ghosts of the household sit in the buried rooms, and a dead watch-captain is on the stair.",
+   "text": "The rooms are empty and the table is still laid. Smugglers are digging the house out, and their chief sleeps at the top of the tower stair."
+  },
+  {
+   "verdict": "gone",
+   "id": "bala-karag",
+   "who": "Ghosts and skeletons of Velothi lords are in all the towers.",
+   "text": "The lords stay in their urns. Hackwings have come down from the roofs into the upper halls, and the last lord's key lies in the largest nest."
+  },
+  {
+   "verdict": "gone",
+   "id": "virtluush",
+   "who": "A necromancer's dead and a steward's ghost are below.",
+   "text": "The house belongs to its spiders. The oldest of them has the last hall, with the ring of the house in her silk."
+  },
+  {
+   "verdict": "gone",
+   "id": "balormaak",
+   "who": "Skeletons are in the hall, and a dead captain is in his crypt.",
+   "text": "House Cardruhn's hired men are stripping the hall. Skeevers nest in the hanging shells, and the men's leader has shut himself in the crypt."
+  },
+  {
+   "verdict": "gone",
+   "id": "ovezza",
+   "who": "Ghosts are in the square, bound dead are in the vault, and a wraith is at its door.",
+   "text": "Dreugh have the square. House Cardruhn's people use the vault as a store, and a living necromancer is at the inner door."
+  },
+  {
+   "verdict": "gone",
+   "id": "mine-m22-m103",
+   "who": "Burnt miners and their overseer walk the benches.",
+   "text": "The miners rest under their stakes. The dangers are burning gas and rival salt-gatherers who rob each other on the ramp."
+  },
+  {
+   "verdict": "gone",
+   "id": "estate-15-m110",
+   "who": "Two dead planters have risen in the cellar.",
+   "text": "The planters lie still. A brood of giant centipedes has come up through the cellar floor."
+  },
+  {
+   "verdict": "gone",
+   "id": "imperial-ruin-2-m109",
+   "who": "A dead garrison is in the yard, and its centurion digs at the end of the road.",
+   "text": "Giant blind spiders have the yard and the gatehouse. The outlaws above put out their lamps because the spiders climb toward the heat."
+  },
+  {
+   "verdict": "gone",
+   "id": "mine-28-m65",
+   "who": "Nine walled-in diggers are to rise when the wall is opened.",
+   "text": "The diggers' bones lie still. The giant mudcrab has broken into the gallery with her young. The place is already built, so this would be an edit to it."
+  },
+  {
+   "verdict": "gone",
+   "id": "shipwreck-35-m71",
+   "who": "A drowned crew and their captain guard the strongbox.",
+   "text": "Two crews are diving on her at once, one from Hollow Tide and one from Marque Landing. They fight over the strongbox."
+  },
+  {
+   "verdict": "gone",
+   "id": "shipwreck-42-m78",
+   "who": "Drowned Septim marines stand in ranks with their captain.",
+   "text": "The marines' armour lies in ranks on the deck. Dreugh hunt over it, and the largest has the captain's cabin."
+  },
+  {
+   "verdict": "gone",
+   "id": "sunken-ruin-30-m101",
+   "who": "Dried dead wardens walk the terraces round the sun stone.",
+   "text": "The wardens lie where they dried. Giant lizards have come in to bask in the light and attack whoever crosses the sand."
+  },
+  {
+   "verdict": "gone",
+   "id": "korydon",
+   "who": "Taking the cracked chime wakes the dead.",
+   "text": "The chime lies in a drowned casting pit among slaughterfish. Taking it wakes nothing."
+  },
+  {
+   "verdict": "gone",
+   "id": "toklea",
+   "who": "My new ending to main quest 8 had three risen dead.",
+   "text": "It has none now. The quest ends with a dive to a grave that is about to lose its stake."
+  },
+  {
+   "verdict": "gone",
+   "id": "shipwreck-32-m62",
+   "who": "Drowned slavers and their captives still move below deck.",
+   "text": "Dreugh live in the hold. The shackles are still there."
+  },
+  {
+   "verdict": "gone",
+   "id": "tribal-camp-28-m76",
+   "who": "Dead Dres soldiers are behind the hurdle.",
+   "text": "Alit, which are all jaw and two legs, have dug a den in the shut half of the trench."
+  },
+  {
+   "verdict": "gone",
+   "id": "joxhi",
+   "who": "A dead warden in elven armour guards the tower.",
+   "text": "The robbers who store stolen grave-stakes there guard it, with their leader in the lowest room."
+  },
+  {
+   "verdict": "gone",
+   "id": "velothi-ruin-24-m84",
+   "who": "A dead household walks the sloping rooms.",
+   "text": "A lamia and her brood live in the low end of the tipped house."
+  },
+  {
+   "verdict": "gone",
+   "id": "velothi-ruin-28-m92",
+   "who": "A dead family walks three rows of tombs.",
+   "text": "Hackwings nest in the open tomb doors of the cliff, between two gangs of smugglers."
+  },
+  {
+   "verdict": "gone",
+   "id": "velothi-ruin-23-m97",
+   "who": "A dead family attacks among the tombs.",
+   "text": "Robbers from Archon are at work there, and their chief is in the founder's vault."
+  },
+  {
+   "verdict": "gone",
+   "id": "kharraluhl",
+   "who": "Skeletons and ghosts of plague victims are in the lower halls.",
+   "text": "Two crews of scavengers from Thorn fight over the lower halls."
+  },
+  {
+   "verdict": "gone",
+   "id": "tselan",
+   "who": "The dead got up when quarrymen broke into their tomb.",
+   "text": "The dead lie still. A giant centipede has come in through the broken wall."
+  },
+  {
+   "verdict": "gone",
+   "id": "nacydes",
+   "who": "Plague victims walk behind a clay wall in the mine.",
+   "text": "Giant spiders live behind the wall, with the miners' bones in their webs."
+  },
+  {
+   "verdict": "gone",
+   "id": "tribal-camp-m7-m80",
+   "who": "An elven king's dead servants come up from the deep halls.",
+   "text": "Wisps drift in the deep halls round the shining stones."
+  },
+  {
+   "verdict": "gone",
+   "id": "mine-25-m68",
+   "who": "Dead slaves walk an elven theatre.",
+   "text": "A voriplasm, a jelly that strips flesh from bone, lies across the theatre's drowned seats."
+  },
+  {
+   "verdict": "gone",
+   "id": "tenmal",
+   "who": "Dead slaves and their overseer are in the halls.",
+   "text": "Crystal thieves have tunnelled in from the pits and hide behind the painted crowd."
+  },
+  {
+   "verdict": "gone",
+   "id": "outpost-m1-m61",
+   "who": "Skeletons walk the lower terraces of a buried pyramid.",
+   "text": "Pale spiders hunt there."
+  },
+  {
+   "verdict": "gone",
+   "id": "gemin",
+   "who": "Drowned scholars walk the vaults, with a wraith in the lowest.",
+   "text": "Giant centipedes hunt by sound in the dark. The vaults were cut by a people without eyes."
+  },
+  {
+   "verdict": "gone",
+   "id": "agia-nero",
+   "who": "A drowned Legion watch is on the stair of the well.",
+   "text": "Outlaws live on the dry landings, and their leader has the lowest floor."
+  },
+  {
+   "verdict": "gone",
+   "id": "ayleid-ruin-m15-m69",
+   "who": "Raised dead stand posed in the court and attack, and their lord is a wraith.",
+   "text": "The bone statues never move. Relic-hunters are pulling them up for the silver."
+  },
+  {
+   "verdict": "gone",
+   "id": "ayleid-ruin-m18-m71",
+   "who": "Elven undead and a ghost-knight are in the drowned hall.",
+   "text": "The giant snakes stay, and the largest has the drowned hall."
+  },
+  {
+   "verdict": "gone",
+   "id": "kothringi-ruin-m23-m76",
+   "who": "Dead potters rise in the kiln halls.",
+   "text": "Skeevers have tunnelled through the hills of broken pots."
+  },
+  {
+   "verdict": "gone",
+   "id": "kothringi-ruin-m21-m84",
+   "who": "Plague victims walk the galleries with a dead carver.",
+   "text": "Thieves are up on ropes, prising out the carved faces' moonstone eyes."
+  },
+  {
+   "verdict": "gone",
+   "id": "kothringi-ruin-m17-m86",
+   "who": "Dead boatbuilders and their master are aboard.",
+   "text": "Smugglers are planking the red ship and mean to float her out."
+  },
+  {
+   "verdict": "gone",
+   "id": "khariton",
+   "who": "Dead crews fight along the buried quay.",
+   "text": "A voriplasm lies in the flooded quay under the hulls. The outlaws stay on the decks above."
+  },
+  {
+   "verdict": "gone",
+   "id": "abandoned-village-m10-m100",
+   "who": "The village's dead climb to the walkways after dark.",
+   "text": "Giant leeches fill the hollow under the tree. The smugglers stay in the halls."
+  },
+  {
+   "verdict": "gone",
+   "id": "nundi",
+   "who": "A dead man has got up in the drowned grove.",
+   "text": "Large mudcrabs live in the grove."
+  },
+  {
+   "verdict": "gone",
+   "id": "sunken-ruin-31-m110",
+   "who": "Dead lamp-keepers walk two of the rooms.",
+   "text": "The smugglers have the whole of the lamp-house."
+  },
+  {
+   "verdict": "gone",
+   "id": "bucalos",
+   "who": "A dead priest rises from the onyx bath.",
+   "text": "The largest of the snakes lies in the bath."
+  },
+  {
+   "verdict": "gone",
+   "id": "lilmothiit-ruin-10-m103",
+   "who": "Elven skeletons are in the hall under the bramble.",
+   "text": "Wild boar live in the hall, with one old tusker at its end."
+  },
+  {
+   "verdict": "gone",
+   "id": "quarry-m14-m107",
+   "who": "Dead priests walk under the floor.",
+   "text": "Thieves hired by a collector in Soulrest are sawing up the statues of Sithis."
+  },
+  {
+   "verdict": "tale",
+   "id": "khiar",
+   "who": "The villagers think that the dead of the cliff tombs have got up.",
+   "text": "They see lights in the cliff at night. The lights are smugglers' lamps."
+  },
+  {
+   "verdict": "tale",
+   "id": "shipwreck-25-m95",
+   "who": "The wreck has a ghost story.",
+   "text": "The story goes. She is a wreck that beachcombers visit."
+  },
+  {
+   "verdict": "tale",
+   "id": "shipwreck-m25-m113",
+   "who": "The drowned Bosmer are said to resent Argonian hands.",
+   "text": "The saying goes. Divers stay away because of the sea-drake."
+  },
+  {
+   "verdict": "tale",
+   "id": "shipwreck-0-m111",
+   "who": "Divers leave a fish so that the drowned crew will let them take cargo.",
+   "text": "They leave the fish to draw the sea-drake off."
+  },
+  {
+   "verdict": "tale",
+   "id": "lilmothiit-ruin-14-m113",
+   "who": "The wind sounds like footsteps.",
+   "text": "The line goes. The bone chimes in the tunnels are the smugglers' alarm."
+  },
+  {
+   "verdict": "tale",
+   "id": "imperial-ruin-m19-m74",
+   "who": "Bones lie behind the wall of a house that was walled shut from outside.",
+   "text": "The house was walled shut as a food store. Its sealed jars are still inside."
+  },
+  {
+   "verdict": "tale",
+   "id": "imperial-ruin-22-m105",
+   "who": "Soldiers lie dead behind their own barred door.",
+   "text": "The soldiers got out by a drain and left the door barred. The commander's breastplate is on its stand."
+  },
+  {
+   "verdict": "tale",
+   "id": "umpholo",
+   "who": "Dead missionaries lie on shelves in the crypt.",
+   "text": "The missionaries fell sick and went home. Their books and robes are on the shelves."
+  },
+  {
+   "verdict": "tale",
+   "id": "lilmothiit-ruin-12-m110",
+   "who": "Fox-folk lie dead beside the medicine that failed them.",
+   "text": "The last pit has the jars of medicine and a row of small beds."
+  },
+  {
+   "verdict": "tale",
+   "id": "lilmothiit-ruin-m6-m97",
+   "who": "The bones of fox-folk children lie by their hiding place.",
+   "text": "The hiding place has their toys and charms in it, and no bones."
+  },
+  {
+   "verdict": "stays",
+   "id": "outpost-6-m77",
+   "who": "Dead travellers stand under a crust of lime.",
+   "text": "It stays. The figures are still, and medusas are the danger."
+  },
+  {
+   "verdict": "stays",
+   "id": "tribal-camp-m12-m74",
+   "who": "Raiders have corded skeletons upright along an arch.",
+   "text": "It stays. Living people did it to frighten boats."
+  },
+  {
+   "verdict": "stays",
+   "id": "sunken-ruin-28-m103",
+   "who": "The old dead lie on benches under hardened sap.",
+   "text": "It stays. They lie still."
+  },
+  {
+   "verdict": "stays",
+   "id": "outpost-m19-m103",
+   "who": "Three Legion soldiers are caught in a wall of black glass.",
+   "text": "It stays. They are part of the wall."
+  }
+ ],
+ "economy": {
+  "arorha": "The potters fire heavy clay jars that a diver can breathe from, and sell them with healing potions in stoppered pots. Sailors from Archon buy both before a dive.",
+  "bala-karag": "Grave robbers come for Velothi rings and ebony-hilted blades. The household's own burial goods are still in the lower towers.",
+  "kornakim": "Smugglers leave crates on the ledge in the sea cave. A thief with a light can take from them before the next boat comes.",
+  "mine-28-m65": "The salters pack wounds with salt and marsh herbs, and sell the packs to soldiers and hunters. A pack heals more than a bandage and costs less than a potion.",
+  "outpost-29-m66": "The watch traps black crabs among the roots and cooks them with pepper. A plate of it warms a traveller against frost for hours.",
+  "shipwreck-33-m67": "Ysan's divers want the captain's strongbox. It is behind a door that they can't get past.",
+  "tribal-camp-28-m76": "Swords can be pulled from the poles, though the hunters watch for it. The hunters sharpen Dunmer daggers and string their bows with old silk, which makes a light, quick bow.",
+  "virtluush": "Silk from the outer walls makes light robes that a mage can fight in. Weavers in Thorn pay well for a clean length of it.",
+  "ysan": "The stone-traders set aside bronze weapons that come up in the quarry under the sea. They'll sell one to a buyer who has done them a service. Cut stone and lime go to Thorn.",
+  "yuva-goli": "The elder sells sea-birds' eggs and kelp to alchemists. The brothers climb for hackwing feathers and make them into arrows that fly far.",
+  "shipwreck-32-m62": "Divers go down for the captain's strongbox. Dunmer collectors pay for anything with the Dres mark on it.",
+  "shipwreck-35-m71": "Her strongbox of Skeith coin is still aboard, with a chest of sailors' charms against drowning.",
+  "shipwreck-42-m78": "A chest of Akaviri tribute lies in the hold, with a curved sword in it. Few divers have the breath to reach it.",
+  "outlaw-camp-38-m77": "Crews sell cutlasses, boarding axes and sea-coats taken from prize ships. Prices fall when two ships come in together.",
+  "rainbreaker-keep": "Prize goods are locked in the strong room until a buyer comes. The quartermaster will sell a foreign weapon to a guest whom the captains trust.",
+  "joxhi": "Diggers find elven metal in the red clay, an axe head one month and a buckle the next. They sell their finds from a stall on the top ledge, with picks for those who want to dig.",
+  "gaweja": "The cook's eel-paste restores stamina for hours, and rowers buy it by the jar. A healer mixes the clay of the village wall into a salve for burns.",
+  "renhu": "Dreugh-hunters live here. They sell dreugh wax and hide, and spears with long heads for fighting in the surf.",
+  "khiar": "The boat-wright's hammers and hooks are heavy enough to fight with. Old bronze that strangers have paid with is for sale by weight, and some of it is weapons.",
+  "outpost-28-m86": "The watch teaches the spear to those who will stand a night with them. The elders pay them in shields.",
+  "seafalls": "Divers sell pearls, waterbreathing potions and scrolls for swimming fast. The pilots take passengers to Archon and Thorn.",
+  "seafalls-lighthouse": "The tender has written down every wreck seen from the light. For a fee he marks one on a traveller's map.",
+  "farm-28-m87": "The mother packs meat in salt and herbs so that it heals as it feeds. Hunters on the Vicrium road stock up here.",
+  "farm-28-m89": "The family cures guar hide over the smoke. It makes light, tough jerkins and boots, which they sell from the longhouse.",
+  "homestead-29-m88": "The net-maker's gloves have fine leather fingertips that make a lock easier to work. She says that they are for knots, and sells picks to go with them.",
+  "icalca": "The scholars sell books that they have finished with, among them some that teach a skill. They'll also write out a scroll while the buyer waits.",
+  "xibcan": "Carvers paint wooden masks for riders and dancers. Some carry a small enchantment against fear or poison.",
+  "yina": "Ash-glass from the drowned gallery is worked here into short blades and arrowheads. Eelskin armour is sold on the first raft.",
+  "outpost-22-m77": "The hunters buy rare pelts and pay above the market for a clean one. They sell bone arrows.",
+  "tribal-camp-19-m79": "The nest's shed hide and feathers make light armour. A climber who gets past the birds can fill a sack.",
+  "velothi-ruin-24-m84": "A hedge-mage at Alten Corimont pays for carved Velothi tablets. A few of them teach a spell.",
+  "velothi-ruin-28-m82": "The Agaceph pick ash-glass from the gallery for blades. Better pieces lie beyond the humming door.",
+  "velothi-ruin-28-m92": "Sealed moon sugar comes in from boats at night. The smugglers sell it to those who know their sign, and grave bronze too.",
+  "marzai": "The kilns give off steady heat, so brewers have moved in above them. They sell strong potions of health and stamina in glazed jars.",
+  "julo": "The egg-tenders brew a draught of rice and Hist sap that hardens the skin for a while. Travellers may buy one if the minder agrees.",
+  "yalugo": "The retired cook was once in the kitchens at Fort Gysilla. Her onion soup and smoked eel are eaten before a long march, and she teaches the recipes.",
+  "fort-gysilla": "The smith makes mail and steel shields for the garrison, and sells what they don't need.",
+  "myroleon": "The healers grow poisons to learn their cures. They sell both, and dried dragon's-tongue, to customers who can tell them apart.",
+  "nemeon": "The boat-wife's green salve heals slowly for a whole day. She also sells spears and dried herbs from the second boat.",
+  "nacydes": "The founder's sister casts bells, but her steel is better. She makes maces with bell-metal heads, which stagger what they hit.",
+  "tydeos": "Hunters of the ridge make bows of horn and sinew for shooting across the gap. They sell them with narrow-headed arrows that go through hide.",
+  "outpost-1-m75": "Flakes of old, hard sap lie at the foot of the taps. An alchemist can make a strong resistance potion from them.",
+  "outpost-1-m81": "The Ghost People do not trade. Their pale bone knives can be found where they have hunted.",
+  "outpost-6-m77": "Fellrunner down catches in the branches. An armband of it makes its wearer hard to see in Murkwood.",
+  "outpost-m2-m79": "The quartermaster sells poultices, cures and arrows to travellers going down the root-road. The warden captain teaches Archery.",
+  "outpost-m3-m83": "The chiefs were buried with bronze weapons and jade. Few have taken any and got away.",
+  "outpost-14-m85": "Black cypress makes a heavy bow with a long reach. The bow-maker sells them, and the boat-woman buys stolen goods after dark.",
+  "outpost-2-m96": "Glowing caps grow on the walls of every room. The gatherers sell them to alchemists and show a buyer which are poisonous.",
+  "outpost-m13-m79": "The hide-workers boil rubber sap into gloves, boots and coats. They protect the wearer from lightning, so wamasu hunters come here first.",
+  "outpost-m7-m77": "Wamasu scale and shed shell lie in the shallows. Both make armour that resists shock.",
+  "tribal-camp-m2-m71": "The band's loot is stacked in the upside-down shrine. Among it are onyx idols that a jeweller will buy.",
+  "tribal-camp-m12-m74": "Weapons and armour taken from river boats hang in the arch. The band's smith mends them.",
+  "tribal-camp-m7-m80": "The shining stones that the captives dig up can be cut and set. The leader has the finest in the tent by the pit.",
+  "tribal-camp-m13-m77": "The Paatru gather frogspawn and brew a poison that numbs. They leave jars of it by night for those who leave tin.",
+  "tribal-camp-9-m83": "The camp carves the leviathan's smaller bones into clubs, knives and shields as hard as iron. Its netters sell them from a stall behind the teeth.",
+  "tribal-camp-4-m91": "The herb-wife's black grease hides a hunter's smell, and beasts notice the wearer late. She sells poisons too.",
+  "peak-m4-m90": "The Kothringi left beads and arms with their dead. Robbers have opened the nearer cairns.",
+  "peak-m11-m84": "The sentry can see half the ridge. For a meal she'll mark a map with places that she has noticed from up there.",
+  "thorn": "Thorn is where Morrowind's goods come in: chitin, netch leather, bonemold and Tear's potions. The Conclave of the One sells scrolls and soul gems, and old Velothi bronze turns up in the shops under the west gallery. Saltrice pays for all of it.",
+  "fort-thornmoth": "The quartermaster sells Legion steel and Imperial armour left behind at the secession. He has the full set in three sizes.",
+  "logging-camp-25-m63": "The sawyers cut heartwood with slugs that eat grooves in it. The result is a light axe or staff that hits like a heavy one.",
+  "outpost-23-m64": "Soldiers bet on beasts in the pit. A traveller can bet with them, or go down and fight for the purse.",
+  "guxal": "Clear gum from the great tree keeps flies and leeches off the skin. The headwoman's family sell it in shells, with bows for the jungle.",
+  "kharraluhl": "Scavengers from Thorn dig here for Velothi bronze. Bonemold and burial silver are still in the lower halls.",
+  "ovezza": "Bronze fittings from the drowned quay are sold in Thorn. The sealed hall has Velothi armour that has never been wet.",
+  "tselan": "The stone-breakers swing a two-handed hammer all day, and one of them teaches it. The boatman sells healing herbs from up the river.",
+  "tsonac": "The carvers' amulets of polished stone are worn all over the east, and some are enchanted. The tree-minder's pupil sells the spells that turn skin to stone.",
+  "outpost-12-m63": "The old trapper makes light armour of giant snakeskin, which resists poison.",
+  "kaochalit": "House Cardruhn sells the bound dead as guards to those who can pay. Its workshops have black soul gems and books on raising the dead.",
+  "balormaak": "Velothi bronze armour hangs in the old harness hall. House Cardruhn's men are packing it up for sale.",
+  "ayiin": "The elder has a store of offerings from before the village: jade, bronze and one ceremonial spear. She trades them for things of equal age.",
+  "cave-11-m71": "Hackwing hide makes light, strong armour. The birds shed it on the lower ledges.",
+  "tribal-camp-12-m71": "The robbers take fire salts and lamp oil from the Tsonac road. Barrels of both stand by their fires.",
+  "noota-nara": "The spear-smiths harden steel in the glassy ground that the dragon burned. A smith who helps them is taught how it is done.",
+  "hirecan": "The elder pupil teaches Illusion and sells its spells. The bookseller on the top terrace has books out of the old mission.",
+  "oxayo": "Travellers stock up here before the mesa: rope, arrows, hot food and potions against the cold. The shopkeeper knows which paths have fallen.",
+  "mine-16-m69": "The quarry crew drink a bitter tea of roots that lets them carry stone all day. They sell bricks of it.",
+  "mine-20-m70": "Burnt lime, thrown in the face, blinds. The kiln crew sell it in clay pots that break when thrown.",
+  "mine-25-m68": "The shining stone can be cut like a gem. One mason in Thorn buys chips, and whole pieces are still at the bottom of the pool.",
+  "outpost-25-m71": "The hunters shoot with blowguns from the cliff house and tip the darts with cypress poison.",
+  "outpost-6-m65": "The widow makes dark leathers for hunting in Murkwood. They muffle the wearer's steps.",
+  "outpost-7-m69": "The elder's sons cut bows from wood that has lain under water for an age. It bends slowly and shoots hard.",
+  "jal-veesa": "The weir-wardens take ruin finds off looters and sell what isn't sacred: Ayleid arrows, soul gems and old silver. The weir-warden teaches water spells. The jetty market has bone spears and Saxhleel bows.",
+  "fort-willowmoth": "Green willow oil is rubbed into cuts to close them and into bowstaves to keep them supple. The smith sells steel beside it.",
+  "surkina": "The farm wife's marsh beer makes the drinker strong and a little clumsy. Stormhold's porters swear by it.",
+  "tenmal": "The pit-boss's wife sets amethysts and garnets from the pits in silver. A few of the rings resist magic.",
+  "farm-m1-m64": "The Vandrels make netch leather armour and sell the jelly, which cures paralysis.",
+  "outpost-1-m67": "The wardens fish at night with long gaffs and shuttered lamps. Both are useful underground, and they sell spares.",
+  "outpost-2-m68": "Gulu-Tasa cooks ash-yam stew from Morrowind, which protects against fire. A bed in the strider comes with it.",
+  "outpost-m1-m61": "Jade beads turn up in the cavern floor. The trader threads them into necklaces that ease the breath and sells torches for the stair.",
+  "outpost-m3-m60": "The cutters shoot marsh birds with sedge blow-tubes and sell the tubes and darts. The birds' feathers go to fletchers.",
+  "mine-5-m64": "The crew dig blue crystal that can hold a small soul. Raw pieces are cheap here and dear in Stormhold.",
+  "nenria": "Scavengers come for Ayleid silver and welkynd stones. The easy ones have gone.",
+  "imperial-ruin-m7-m61": "A courier hid his satchel here. The letters in it mark three Legion caches along the road.",
+  "tribal-camp-m2-m68": "The Unbound store jars of stolen Hist sap by the longhouse. A jar strengthens an Argonian and sickens other people.",
+  "slough-point": "Brandy, cloth and lanterns come over the bridge from Cyrodiil. The herb-woman's cures for swamp fever are the first thing that foreigners buy.",
+  "fort-rustmoth": "The fort digs its own ore and forges heavy steel armour from it. The quartermaster also tempers customers' own armour.",
+  "gemin": "The old scholars' tablets are worth money in Stormhold. Some can still be read, and one teaches how to move in silence.",
+  "loriasel": "Keystones bring looters here. A mage can draw power from one before it cracks.",
+  "gandranen": "Books slide out into the swamp every day. Most are ruined, but spell tomes seem to resist the damp.",
+  "agia-nero": "Legion weapons hang on the walls of the flooded guardroom. The well water heals the first time that it is drunk.",
+  "ayleid-ruin-m8-m65": "A Welkynd stone still glows on the altar, and touching it restores magicka. A relic-seller in Jal-Veesa wants it.",
+  "ayleid-ruin-m15-m69": "The silver rods in the court are worth more than the white stone that robbers dig for. Few of them have the stomach to pull one out.",
+  "outpost-m11-m63": "The villagers press an oil from cave eels that makes a blade spark. They sell it by the thimble.",
+  "outpost-m13-m65": "The barge cook feeds the reed-cutters, and her stew restores health and stamina together. She sells cooking herbs that an alchemist can use.",
+  "outpost-m16-m68": "The two sisters melt amber from the dead Hist into a salve that heals burns and wounds. They sell cures for poison beside it.",
+  "outpost-m6-m66": "Heem-Jasa grows fungus in the shade of the tree and teaches what each kind does. She sells cures for rot-lung.",
+  "farm-m6-m64": "The wife cooks saltrice and eel for the road, with a pepper that warms the blood. Hist-Deek Fen's remedies are sold at the same table.",
+  "tribal-camp-m9-m70": "Losers leave their spears on the fence, and winners take one. The champion teaches two-handed fighting to those who have beaten him.",
+  "umpholo": "Lesson books from the ruined chapel are stacked in the potter's stall. Several teach a skill, and she sells them as kindling to those who don't look.",
+  "outpost-m15-m73": "Bones struck by a wamasu hold the charge for years. The camp makes knives of them that give a small shock.",
+  "outpost-m21-m74": "The bowyer grows bows on the living willow and cuts them when they are ready. He sells an arrow poison that stiffens the limbs.",
+  "imperial-ruin-m19-m74": "A courier's strongbox stands on the top landing. The way up has fallen in.",
+  "kothringi-ruin-m14-m71": "Moonstone can be dug from the statue quarry. Smiths need it for elven armour.",
+  "kothringi-ruin-m23-m76": "Unbroken Kothringi bowls are rare, and a buyer at Hide Masts pays for them. The elven store hall has weapons.",
+  "ayleid-ruin-m18-m71": "Ayleid blades lie under the black water, still bright.",
+  "inoio": "The tanner milks marsh snakes and sells the venom for blades. Her gloves of serpent skin resist it.",
+  "siluo": "The reed-master teaches the long reed-cutting blade, which is swung with two hands. His husband sells cord and healing herbs.",
+  "shalaia": "Pearl divers live in the shell hills. They sell pearls, and a paste of crushed shell that toughens the skin.",
+  "tapauo": "The cook distils rice spirit that dulls pain and warms against frost. Rafts take it to Archon with the harvest.",
+  "xi-inou": "Smuggled goods come ashore here before they reach Archon. The trader in the shed sells picks and buys stolen things.",
+  "oju": "The net-makers weave robes and hoods of spider silk, which are light and strong. Boatmen stop for a hammock and palm ale.",
+  "badal": "The dyers use plants and minerals that alchemists want, and they explain each one to a buyer. Their coloured robes are sold in Archon.",
+  "fort-swiftmoth": "Stolen cargo is stored under the sails until it can go inland. Pirates guard it by day and drink by night.",
+  "velothi-ruin-23-m97": "Velothi funeral beakers sell for a high price in Archon. The family's bonemold and rings are worth more.",
+  "shipwreck-25-m95": "Elsweyr cloth and jars of moon sugar are still dry in the after hold.",
+  "karketa": "Hunters bring in sea-drakes, and the village makes light armour from the hide and dyes it. The headwoman sells it with cloaks that shed water.",
+  "nundi": "The boatmen carry travellers over the strait. A woman here carves small charms from old grave-posts, which ward off disease.",
+  "sal-axan": "Pearls are drilled and strung under water, where they don't crack. The eldest jeweller sells rings and necklaces, and a few are enchanted for divers.",
+  "fort-reedmoth": "The smith works over burning marsh gas, which is hotter than charcoal. She tempers weapons and armour better than a village forge can.",
+  "southwatch-keep": "The garrison watches for krakens with crossbows. The quartermaster sells crossbows, heavy bolts and steel.",
+  "estate-15-m110": "The steward cooks the feast dishes of the old planters. Roast fowl in rice wine strengthens the arm for a day.",
+  "estate-16-m108": "The estate's boatmen will take a passenger to coves and islets where no ferry stops.",
+  "estate-23-m106": "Palm wine is brewed with roots until it restores magicka. The steward sells it by the gourd.",
+  "farm-14-m112": "The farm breeds singing frogs, and their slime is an alchemist's ingredient. A pipe that calls frogs is for sale in the kitchen.",
+  "farm-15-m111": "The herd's blood glows. The farmer paints it on the skin, where it gives light under water for a day.",
+  "farm-18-m110": "The farmer milks wasp stings for a poison that burns. The fruit from the orchard is safe.",
+  "farm-22-m104": "Slugs eat the wood into any shape that they are led along. The son makes bows and staves with it.",
+  "imperial-ruin-14-m109": "The squatters sell picks and stolen goods from behind a wall of looted furniture. They'll rob a buyer who looks weak.",
+  "imperial-ruin-18-m112": "Eel-slime, rubbed on the skin, stops eels and slaughterfish from biting. Smugglers store jars of it in the cave.",
+  "imperial-ruin-22-m105": "The garrison's steel is still in the strongroom. The bandits outside have not found a way through the door.",
+  "lilmothiit-ruin-12-m110": "The fox-folk buried jars of silver and coloured glass in the shell bank. Large crabs have dug in beside them.",
+  "lilmothiit-ruin-14-m113": "Smugglers hide moon sugar in the tunnels. The kits' own hiding places are smaller and have bone charms in them.",
+  "lilmothiit-ruin-19-m110": "The glowing mould helps a person see in the dark when it is eaten or brewed. Snakes sleep in the best patches.",
+  "lilmothiit-ruin-20-m105": "Crocodile eggs and shed hide are taken from the upper chambers. The hide makes light armour.",
+  "lilmothiit-ruin-23-m103": "Contraband waits here for a buyer from Lilmoth: skooma, sugar and stolen blades.",
+  "echo-deep": "Blue jaspers can be prised from the bank by a diver with a knife. Jewellers in Lilmoth set them in rings.",
+  "shipwreck-25-m111": "The Company's salvage tools are in the hold, with a sealed case of potions for divers.",
+  "sunken-ruin-24-m109": "Bronze blades and vakka stones lie among the fallen floors.",
+  "sunken-ruin-27-m111": "Dreugh have piled up bronze, bone and pearls in their nest.",
+  "sunken-ruin-28-m103": "Red coral grows on the dead Hist. A necklace of it guards against poison, and jewellers in Lilmoth buy the raw branches.",
+  "sunken-ruin-30-m101": "Pearls grow round the edge of the bare sand. The sun stone itself lights the whole pyramid.",
+  "sunken-ruin-30-m108": "Bell Station's divers take bronze from the upper floors. The crew's cache below has been left shut out of respect.",
+  "sunken-ruin-31-m110": "Smugglers sell brandy and moon sugar from Morrowind to boats that see the lamp.",
+  "lujei": "The families find blue stones in the gizzards of eels and set them in silver. The hide buyer pays well for snake and crocodile.",
+  "lujei-ferry": "The ferryman has crossed the lake for forty years. He marks sunken boats on a passenger's map for the price of a second fare.",
+  "natai": "Divers work the wreck of the Salt Heron. They sell brass lamps, Khajiit daggers and ingots from her hold.",
+  "ka-asei": "The boatwrights sell axes and hooks for the drowned forest, and a pitch that burns even when it is wet.",
+  "amalaja": "Sea-drake teeth make knives and arrowheads, and the shells make shields. The cook sells both beside the smoked fish.",
+  "tei-kur": "The load-carriers chew a grass that lets them bear twice the weight. A farmer sells it in twists.",
+  "delta-ferry": "The boat and the tunnel take travellers across. The daughter's shop has torches, picks and rope for those who go on into the ruins.",
+  "farm-6-m97": "The family leave rice in the open stone hands, and those who add an offering are given a blessing for the road.",
+  "salaxul": "Khajiit boats land at night with claws, curved daggers and moon sugar. The villagers let them sell from the casks until morning.",
+  "khariton": "Tin and copper ingots are stacked in the holds. The Blackguards sell stolen goods from the decks.",
+  "bucalos": "Old copper and onyx come out of the broken rooms. The robbers have a map of the traps, and it is partly wrong.",
+  "tarak-shan": "Legion shields and spearheads are packed in the ramp, and temple bronze is above it.",
+  "abandoned-village-2-m104": "Whole haj mota shells still line the walls. One makes a shield that turns a sword.",
+  "abandoned-village-9-m97": "People took their planks and left their cellars, which are now half way up a wall. Jars of rice wine are still sealed in them.",
+  "imperial-ruin-2-m109": "The fort's armoury fell with it and is still locked.",
+  "lilmothiit-ruin-1-m107": "Antiquaries in Blackrose pay well for a whole kite-pole. The fox-folk's masks are worth more to a thief.",
+  "lilmothiit-ruin-10-m103": "Elven swords hang in the bramble. The berries make a potion that restores stamina.",
+  "lilmothiit-ruin-m6-m104": "Wild honey and willow bark can be gathered from the tower. Together they make a strong healing draught.",
+  "shipwreck-0-m111": "Casks and brass are left in the forward hold, and a locked chest of Khajiit jewellery is in the captain's cabin.",
+  "chasepoint": "Salvagers sell ships' weapons in the street: cutlasses, boarding axes and the odd captain's sword. The smith repairs the rusted ones.",
+  "acra-tiin": "The boats sail on to coves along the cape that no road reaches. The cook's fish soup restores stamina at sea.",
+  "naxan": "The raft crews drink a red-gum draught before they haul, which gives them strength for an hour. The landing store sells it.",
+  "mine-m12-m107": "Gold can still be dug from the burnt galleries.",
+  "mine-m17-m106": "The fungus that has grown over the mine glows and can be eaten to resist magic. Scavengers rob those who come alone.",
+  "mine-m17-m112": "Smugglers sell wraxu bones and feathers in Soulrest. An arrow with a wraxu feather flies further.",
+  "mine-m22-m103": "The coloured salts resist fire, frost or shock, one to each colour. They lie on the benches beside the flames.",
+  "quarry-m14-m107": "The quarryman teaches how to wear heavy armour, which he says is lighter than stone. He sells picks and hammers.",
+  "quarry-m18-m109": "Corundum and red garnets come out of the cleft now that the facing stone is nearly gone.",
+  "logging-camp-m20-m107": "The woodcutters teach the two-handed axe and sell heavy ones. Red gum resin goes to healers.",
+  "imperial-ruin-m17-m113": "The signal lens is still in the tower. A crate of flares for the coast is under the stair.",
+  "imperial-ruin-m23-m103": "Legion iron and a few whole shields are under the fallen roof.",
+  "abandoned-village-m11-m107": "The vines give a sap that hardens like glue. Bowyers want it for laminated bows.",
+  "outpost-m15-m112": "The watchers spear large fish through the drowned deck. They sell harpoons and throwing spears.",
+  "outpost-m22-m98": "The grandmother makes soft boots of fish skin for stalking the river. They are quiet on wood and stone.",
+  "percar-scar": "The outlaws draw fire-oil and sell it in flasks. Fire salts crust the ground round the flames.",
+  "lighthouse-9-m114": "The family grind lamp oil from the beast's old fat, which burns with a long, clear light. They trade it for food.",
+  "shipwreck-m25-m113": "Bundled Bosmer bows lie in the hold, wrapped in waxed silk.",
+  "gideon": "Leyawiin's goods reach the marsh through Gideon: Imperial steel, potions, books and wine. The arena's smith sells weapons for the pit, and a relic dealer buys what diggers bring out of the mangroves. Two mages sell spells.",
+  "giovesse": "The squatters know every ruin between here and the city. They sell a marked map and won't come along.",
+  "hixinoag": "The herb-woman sells live trodh to poisoners, and healing potions to everyone else.",
+  "olvani": "Strait divers grease themselves with fish fat against the cold, and sell it with short spears. The net-mender makes oilskins.",
+  "fort-silvermoth": "The smith salvages Legion shields and faces them with reed-hardened hide, which stops arrows.",
+  "armanias": "The glazer's minerals burn, freeze or spark when thrown. He sells them in small jars.",
+  "kothringi-ruin-m24-m89": "Beads, bronze mirrors and carved stone hang in the roots. Ovinius Calo in Gideon buys them.",
+  "kothringi-ruin-m21-m84": "The carved faces have moonstone eyes. A relic-buyer at Hide Masts pays by the pair.",
+  "kothringi-ruin-m17-m86": "The ship's stores are still aboard: medicine from the plague year, bronze tools and sailcloth.",
+  "kothringi-ruin-m19-m79": "Kothringi bronze and silver are buried in the outer rings. The robbers have reached the third.",
+  "imperial-ruin-m19-m82": "The crew holds travellers for ransom and stores stolen goods on the dry floors.",
+  "imperial-ruin-m25-m85": "Smugglers leave picks, dark clothes and unmarked coin in the old watch-house for those who work for them.",
+  "imperial-ruin-m34-m96": "The Brethren watch the bay from here with a brass spyglass. Their share of the last prize is under the floor.",
+  "tribal-camp-m16-m82": "The family hunts from behind a false bank. They buy rare pelts and sell snares, bows and scent that draws game.",
+  "tribal-camp-m18-m91": "Hunters coat themselves in red mud, which hides their heat and smell. They sell it in gourds, with snake venom and its cure.",
+  "tribal-camp-m22-m83": "The hide-seller drills his arrowheads so that they whistle. Beasts turn toward the sound.",
+  "outpost-m14-m89": "Gar teeth are set in clubs that tear armour. The son's wife sells them with gar-scale leather.",
+  "outpost-m18-m84": "The shellcutter makes shields and helms of thick river shell, lighter than steel and nearly as strong.",
+  "outpost-m20-m77": "The tanners make scaled crocodile armour in every size. They also buy relics from diggers.",
+  "outpost-m25-m90": "Strands of Kothringi cable make bowstrings that don't stretch in the rain. The elder daughter restrings any bow.",
+  "outpost-m23-m80": "Resin from the young Hist closes wounds. The keepers give a little to those who bring food.",
+  "outpost-m17-m97": "The egg-tenders know more cures than most healers, and they sell potions for disease and viper bite.",
+  "outpost-m9-m99": "Sap-gatherers sleep here and pay in sap. The hunter boils it down into a draught that slowly restores health.",
+  "outpost-m11-m102": "The brothers dig old company iron out of the hill. They also have the Company's plans of three burnt mines and will sell a copy.",
+  "outpost-m13-m96": "The hide-worker's crocodile armour has two layers and stops an arrow. Buyers bring their own hides.",
+  "outpost-m16-m87": "Shed skin is lacquered until it is as hard as horn. The son sells it as light armour and shields.",
+  "outpost-m19-m103": "Black glass is knapped hot into arrows, daggers and short swords, sharper than steel and easier to break.",
+  "oeneas": "Blue copper crystals grow in the old workings. The smith cuts them and sets them in rings that restore a little magicka.",
+  "logging-camp-m19-m101": "The foreman digs up the old company's tools and tempers them again. His axes and picks last longer than new ones.",
+  "abandoned-village-m10-m100": "Moon sugar lies in fish barrels until the road is clear.",
+  "lilmothiit-ruin-m6-m97": "Diggers find bone charms and scraps of fox-kite. The charms bring a thief luck, or so they say in Blackrose.",
+  "aphon-belvedere": "Prize weapons from the Company's ships are sold on the terrace to other crews.",
+  "cave-m32-m92": "Prize cargo waits here to go up the river. The mate's chart of other caches is in his chest.",
+  "shipwreck-m30-m91": "Iron bars and wine are in the hold. Some of the wine has aged well enough to restore magicka.",
+  "shipwreck-m36-m95": "Skooma and Valenwood silk are wrapped in oilcloth in the bow.",
+  "fort-shellmoth": "The quartermaster sells heavy steel armour and arrows, and drills recruits in how to fight in it."
+ }
+}
