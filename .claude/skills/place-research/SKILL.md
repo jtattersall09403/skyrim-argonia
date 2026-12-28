@@ -114,7 +114,9 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
 8. Settle what the place lives by (`economy`) before its gives. It is made of things a player would buy, learn, have made or use, it differs from
    what its neighbours and the other places of its people live by (read theirs first), and the lore bears it out. A toll, plain fish or
    chimes may be there but are never what a place lives by. Everything the note says a player can get there is then a give, a seller or a trainer, and
-   no give stands apart from it without a reason.
+   no give stands apart from it without a reason. When either changes, read the place whole: the same goods, terms and seller in both, the seller of a
+   dropped trade out, what quests need left in, the basics (food, a bed, a smith, healing) near enough in the region, and the region's own
+   `economy` note and goods (`newworld/sources/stock/regions.json`) still true. `python -m tools.newworld.economy_gives` fails a place whose two disagree.
    List what the place gives the player as `gives` (FORMAT.md, Gives): hard gameplay, never local colour, from
    the whole range Skyrim's places give, several kinds and several of a kind where the place has them. A drafted place's
    people and stock point at a give by its place in this list, so where the list of one is written anew, the same commit sets
@@ -127,7 +129,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    where (place-stock, Traders' lists); a general trader names at least two such goods beyond food and plain
    wares. Plain stuff that the place also makes (stone, lime, pots, reed) is never the shelf.
    `python3 -m tools.newworld.seller_lint` fails a row that names none. The gives fit the place: a hostile or abandoned place offers no service (no trader,
-   bed, trainer, blessing or fence); a place holds one loot store, and a further store only as the reward of its
+   bed, trainer or blessing; a fence, or one whose detail says whom its people deal with, may be there); a place holds one loot store, and a further store only as the reward of its
    own fight; a trade or an inn needs people to run it; an ore vein needs a mine, quarry, pit or seam the record
    names.
 9. Give a settlement no hostile occupants and no other place (a village, a camp, a ruin) folded inside it: its

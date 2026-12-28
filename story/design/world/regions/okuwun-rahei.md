@@ -157,6 +157,23 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Inoja, 400 m away over water. Roads run from it to Uxith-Tzel (track, 660 m south-west), Cypress Edge (track, 740 m north), Inoja (track, 900 m south-east), Jawbone Kiln (track, 1.0 km north-west), Noota Nara (track, 1.2 km north-west) and Fort Chalkmoth (track, 1.2 km north-west). <!-- travel_approach:joxhi; road_node:place=joxhi -->
 
 
+### Maren Tomb
+
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is occupied, held by two gangs of smugglers, one above and one below; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-28-m92 -->
+
+Two gangs of smugglers sleep here, one in the top row with its boss and one in the sea cave. They share the takings and distrust each other. The people of Khiar will not go up the headland after dark. <!-- place_note:velothi-ruin-28-m92/people --> Graves dug in this country fill with water, so the Marens cut theirs in rock, from the top row down. The Knahaten Flu killed the last of them. <!-- place_note:velothi-ruin-28-m92/history -->
+
+A blunt headland pitted with black doorways. A ledge runs along each row, broken in places over a long drop. The names of the dead are cut above the lintels. A door in the landward slope opens on the top row. Wind sounds in the open doors all day. <!-- place_note:velothi-ruin-28-m92/look --> Behind each row a passage runs into the rock, with graves on both sides. Stairs inside join the four. At sea level is a cave with a ledge of planks. A swimmer reaches it by a short dive under an arch. <!-- place_note:velothi-ruin-28-m92/under --> Sealed moon sugar comes in from boats at night. The smugglers sell it to those who know their sign, and grave bronze too. <!-- place_note:velothi-ruin-28-m92/economy -->
+
+Built custom from the kits Velothi stone with its the tomb fronts, passages and the fire-bowl and Wild Deep with its the cliff face and the sea cave. <!-- place_design:velothi-ruin-28-m92 -->
+
+It promises the player: Unique item: the Maren Signet, a bronze ring that adds to magicka, in the first grave of the top row; Boss fight: the smugglers' boss, armed and awake at night, on the top row; Boss chest: the boss's chest beside the stair to the bowl, with scaled armour and gold; Dangerous wildlife: hackwings nesting in the open tomb doors of the three lower rows (x5); Lesser treasure: the smugglers' strongbox and sealed bales of moon sugar in the sea cave, with grave bronze; Common harvestables: sea-fennel on the ledges (x5); Hostile occupants: the second gang of smugglers, in the sea cave (x4); Fence: the smugglers' lookout, who sells sealed moon sugar and grave bronze to whoever knows their sign. <!-- place_give:velothi-ruin-28-m92/0; place_give:velothi-ruin-28-m92/1; place_give:velothi-ruin-28-m92/2; place_give:velothi-ruin-28-m92/3; place_give:velothi-ruin-28-m92/4; place_give:velothi-ruin-28-m92/5; place_give:velothi-ruin-28-m92/6; place_give:velothi-ruin-28-m92/7 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Armed smugglers above and below, with hackwings nesting between them. A long drop from the ledges. <!-- place_note:velothi-ruin-28-m92/dangers --> <!-- place_law:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m92 -->
+
+The nearest stop is the boat stop at Seafalls, 440 m away across the marsh on foot. Roads run from it to Khiar (track, 470 m west) and Smoking Byre (track, 510 m north). <!-- travel_approach:velothi-ruin-28-m92; road_node:place=velothi-ruin-28-m92 -->
+
+
 ### Gaweja
 
 A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the elders of Gaweja, under the Aroxhu council; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:gaweja -->
@@ -257,23 +274,6 @@ It promises the player: Unique item: the Doorward's Staff, which turns foes on o
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. A lamia and her brood in the low rooms. Crocodiles in the drowned court. <!-- place_note:velothi-ruin-24-m84/dangers --> <!-- place_law:velothi-ruin-24-m84; place_danger:velothi-ruin-24-m84 -->
 
 The nearest stop is the boat stop at Inoja, 760 m away across the marsh on foot. No road reaches it. <!-- travel_approach:velothi-ruin-24-m84; road_node:place=velothi-ruin-24-m84 -->
-
-
-### Maren Tomb
-
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is occupied, held by two gangs of smugglers, one above and one below; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-28-m92 -->
-
-Two gangs of smugglers sleep here, one in the top row with its boss and one in the sea cave. They share the takings and distrust each other. The people of Khiar will not go up the headland after dark. <!-- place_note:velothi-ruin-28-m92/people --> Graves dug in this country fill with water, so the Marens cut theirs in rock, from the top row down. The Knahaten Flu killed the last of them. <!-- place_note:velothi-ruin-28-m92/history -->
-
-A blunt headland pitted with black doorways. A ledge runs along each row, broken in places over a long drop. The names of the dead are cut above the lintels. A door in the landward slope opens on the top row. Wind sounds in the open doors all day. <!-- place_note:velothi-ruin-28-m92/look --> Behind each row a passage runs into the rock, with graves on both sides. Stairs inside join the four. At sea level is a cave with a ledge of planks. A swimmer reaches it by a short dive under an arch. <!-- place_note:velothi-ruin-28-m92/under --> Sealed moon sugar comes in from boats at night. The smugglers sell it to those who know their sign, and grave bronze too. <!-- place_note:velothi-ruin-28-m92/economy -->
-
-Built custom from the kits Velothi stone with its the tomb fronts, passages and the fire-bowl and Wild Deep with its the cliff face and the sea cave. <!-- place_design:velothi-ruin-28-m92 -->
-
-It promises the player: Unique item: the Maren Signet, a bronze ring that adds to magicka, in the first grave of the top row; Boss fight: the smugglers' boss, armed and awake at night, on the top row; Boss chest: the boss's chest beside the stair to the bowl, with scaled armour and gold; Dangerous wildlife: hackwings nesting in the open tomb doors of the three lower rows (x5); Lesser treasure: the smugglers' strongbox and sealed bales of moon sugar in the sea cave, with grave bronze; Common harvestables: sea-fennel on the ledges (x5); Hostile occupants: the second gang of smugglers, in the sea cave (x4); Fence: the smugglers' lookout, who sells sealed moon sugar and grave bronze to whoever knows their sign. <!-- place_give:velothi-ruin-28-m92/0; place_give:velothi-ruin-28-m92/1; place_give:velothi-ruin-28-m92/2; place_give:velothi-ruin-28-m92/3; place_give:velothi-ruin-28-m92/4; place_give:velothi-ruin-28-m92/5; place_give:velothi-ruin-28-m92/6; place_give:velothi-ruin-28-m92/7 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Armed smugglers above and below, with hackwings nesting between them. A long drop from the ledges. <!-- place_note:velothi-ruin-28-m92/dangers --> <!-- place_law:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m92 -->
-
-The nearest stop is the boat stop at Seafalls, 440 m away across the marsh on foot. Roads run from it to Khiar (track, 470 m west) and Smoking Byre (track, 510 m north). <!-- travel_approach:velothi-ruin-28-m92; road_node:place=velothi-ruin-28-m92 -->
 
 
 ### Icalca
@@ -418,7 +418,7 @@ Crocodiles, giant snakes, hackwings, tribeless Naga robbers, smuggler landings a
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 1% safe, 5% settled, 43% wild, 41% dangerous and 10% deadly. <!-- region:okuwun-rahei; cell:region=okuwun-rahei -->
 
-Places that fight a visitor: Ald Sethan (abandoned, deadly: ruined; what moved in: the lord of the household, a bound wraith behind the humming door; crocodiles in the flooded hall of the bank tower; river crocodiles at the landing); Andalas Manor (abandoned, deadly: ruined; what moved in: the lamia, at the door of the vault; her brood in the low end of the sloping rooms; crocodiles in the drowned court); Maren Tomb (hostile, dangerous: occupied: two gangs of smugglers, one above and one below); Hackwing Nest (hostile, deadly: a camp whose own people attack: the leader of the Naga, with a glass spear). <!-- place_danger:velothi-ruin-28-m82; place_danger:velothi-ruin-24-m84; place_danger:velothi-ruin-28-m92; place_danger:tribal-camp-19-m79 -->
+Places that fight a visitor: Maren Tomb (hostile, dangerous: occupied: two gangs of smugglers, one above and one below); Ald Sethan (abandoned, deadly: ruined; what moved in: the lord of the household, a bound wraith behind the humming door; crocodiles in the flooded hall of the bank tower; river crocodiles at the landing); Andalas Manor (abandoned, deadly: ruined; what moved in: the lamia, at the door of the vault; her brood in the low end of the sloping rooms; crocodiles in the drowned court); Hackwing Nest (hostile, deadly: a camp whose own people attack: the leader of the Naga, with a glass spear). <!-- place_danger:velothi-ruin-28-m92; place_danger:velothi-ruin-28-m82; place_danger:velothi-ruin-24-m84; place_danger:tribal-camp-19-m79 -->
 
 ## Hooks the data already holds
 
@@ -441,6 +441,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - Ayleids exiled from Cyrodiil built the tower. <!-- place_note:joxhi/history -->
 
+**Maren Tomb.**
+
+- Two gangs of smugglers sleep here, one in the top row with its boss and one in the sea cave. <!-- place_note:velothi-ruin-28-m92/people -->
+- The people of Khiar will not go up the headland after dark. <!-- place_note:velothi-ruin-28-m92/people -->
+- The Knahaten Flu killed the last of them. <!-- place_note:velothi-ruin-28-m92/history -->
+- The smugglers sell it to those who know their sign, and grave bronze too. <!-- place_note:velothi-ruin-28-m92/economy -->
+
 **Xibcan.**
 
 - Some carry a small enchantment against fear or poison. <!-- place_note:xibcan/economy -->
@@ -452,13 +459,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Andalas Manor.**
 
 - The house sank in 2E 559, a year before the Flu killed them. <!-- place_note:velothi-ruin-24-m84/history -->
-
-**Maren Tomb.**
-
-- Two gangs of smugglers sleep here, one in the top row with its boss and one in the sea cave. <!-- place_note:velothi-ruin-28-m92/people -->
-- The people of Khiar will not go up the headland after dark. <!-- place_note:velothi-ruin-28-m92/people -->
-- The Knahaten Flu killed the last of them. <!-- place_note:velothi-ruin-28-m92/history -->
-- The smugglers sell it to those who know their sign, and grave bronze too. <!-- place_note:velothi-ruin-28-m92/economy -->
 
 **Redclay Watch.**
 

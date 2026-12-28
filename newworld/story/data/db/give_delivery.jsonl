@@ -786,7 +786,7 @@
 {"place_id":"kothringi-ruin-m25-m80","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: skeletons of the knights in the barracks)"}
 {"place_id":"kothringi-ruin-m25-m80","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the knight-captain's skeleton, in mail, in the tomb under the end wall)"}
 {"place_id":"kothringi-ruin-m25-m80","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the knight-captain's tomb chest behind the sealed door, with one piece of his Kothringi armour)"}
-{"place_id":"kothringi-ruin-m25-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Kothringi armour, arms and burial urns in the barracks and the tomb)"}
+{"place_id":"kothringi-ruin-m25-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Kothringi arms and burial urns in the barracks and the tomb)"}
 {"place_id":"kothringi-ruin-m25-m80","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: wild boars and wolves among the blades of the open hall)"}
 {"place_id":"kothringi-ruin-m25-m80","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bottles of the Unbound's paralysis poison in the packs behind their fire)"}
 {"place_id":"lighthouse-9-m114","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (player-home: the dry chamber in the left eye of the skull, with a bed, a chest and a window on the sea, given by the family for the return of the son)"}
@@ -1092,7 +1092,7 @@
 {"place_id":"orestheia","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: skeletons of the knights in the streets on the hill)"}
 {"place_id":"orestheia","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: skeletons of the knights in the barracks in the second cavern)"}
 {"place_id":"orestheia","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the Unbound rearguard in the royal hall)"}
-{"place_id":"orestheia","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the round houses' small caches of jewellery, the barracks' racks of Kothringi armour and arms and the Unbound's packs)"}
+{"place_id":"orestheia","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the round houses' small caches, the barracks' racks of Kothringi arms and the Unbound's packs)"}
 {"place_id":"orestheia","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Kothringi skeletons in the chime gallery and the city in the caverns, in twos and threes)"}
 {"place_id":"orestheia","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the side vault off the chime gallery, behind a lock)"}
 {"place_id":"orestheia","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the drowned streets by the black lake)"}
@@ -1104,7 +1104,7 @@
 {"place_id":"outlaw-camp-36-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: smugglers' cache in the bluff cave)"}
 {"place_id":"outlaw-camp-36-m80","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: camp cook fire and drying-rack)"}
 {"place_id":"outlaw-camp-36-m80","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: Arorha's boat at the south-west beach below the camp, crewed by Arorha's own boatmen, who are not of the camp)"}
-{"place_id":"outlaw-camp-36-m80","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: a Khajiit under the largest boat, who sells skooma, moon sugar, daril and untaxed wine and buys stolen goods)"}
+{"place_id":"outlaw-camp-36-m80","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: a Khajiit under the largest boat who sells skooma, moon sugar and daril, and buys stolen goods)"}
 {"place_id":"outlaw-camp-38-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: pirate crews on the hulks and jetty)"}
 {"place_id":"outlaw-camp-38-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish under the jetty)"}
 {"place_id":"outlaw-camp-38-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: Hasha-Jeen, master of the outpost)"}
@@ -1416,12 +1416,11 @@
 {"place_id":"peak-m4-m90","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the largest snake, across the floor in front of the vault's gate)"}
 {"place_id":"percar-scar","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: a tome of Flame Cloak, in the chest of the outlaws' fire-boiler)"}
 {"place_id":"percar-scar","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: outlaws in the burnt hollow)"}
-{"place_id":"percar-scar","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the outlaws' coin and flasks of fire-oil, among the jars by their beds)"}
+{"place_id":"percar-scar","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the outlaws' coin and the flasks of fire-oil that they sell, among the jars by their beds)"}
 {"place_id":"percar-scar","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the fire-boiler, an outlaw mage beside the largest pan)"}
 {"place_id":"percar-scar","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the fire-boiler's chest, behind the boiling pans)"}
 {"place_id":"percar-scar","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: fire salts at the vents in the hollow)"}
 {"place_id":"percar-scar","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: sulphur along the cracks of the plain)"}
-{"place_id":"percar-scar","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: an outlaw at the edge of the hollow, who sells fire-oil in flasks to a buyer who calls out first)"}
 {"place_id":"quarry-m14-m107","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Idol's Face, the broad thin face of a broken statue, borne as a shield that blocks more, on the heap of statues in the hall)"}
 {"place_id":"quarry-m14-m107","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: thieves hired by a collector in Soulrest, sawing up the statues in the hall)"}
 {"place_id":"quarry-m14-m107","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the leader of the thieves, at the far side of the hall)"}
@@ -1624,11 +1623,10 @@
 {"place_id":"sunken-ruin-31-m110","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the gloves of black crocodile skin on the captain's hands, whose wearer is harder to notice)"}
 {"place_id":"sunken-ruin-31-m110","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: smugglers on the tongue and in the upper rooms)"}
 {"place_id":"sunken-ruin-31-m110","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the smugglers' captain, beside the lamp)"}
-{"place_id":"sunken-ruin-31-m110","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's sea-chest, with brandy and moon sugar from Morrowind, at the foot of his bed in the third room)"}
+{"place_id":"sunken-ruin-31-m110","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's sea-chest, with the brandy and moon sugar from Morrowind that the crew sell, at the foot of his bed in the third room)"}
 {"place_id":"sunken-ruin-31-m110","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: more of the crew in the fourth and fifth rooms)"}
 {"place_id":"sunken-ruin-31-m110","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: old temple bronzes that the crew have not sold, in the niches of the fifth room)"}
 {"place_id":"sunken-ruin-31-m110","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: white anemones on the ledge under the water)"}
-{"place_id":"sunken-ruin-31-m110","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: a hand of the crew at the steps under the lamp, who sells brandy and moon sugar to boats that come to it)"}
 {"place_id":"surkina","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Neetra's box, sunk in the rice at the foot of the stake that stands out of its row when seen from the top of the tower, with a planter's gold and a garnet ring in it)"}
 {"place_id":"surkina","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant leeches in the outer fields)"}
 {"place_id":"surkina","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the farm wife sells marsh beer that makes the drinker strong and a little clumsy, rice cakes and smoked eel in the largest of the low houses)"}

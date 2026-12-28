@@ -786,7 +786,7 @@
 {"place_id":"kothringi-ruin-m25-m80","seq":0,"give_kind_id":"combat-foes","detail":"skeletons of the knights in the barracks","count":5,"reward_kind_id":"treasure"}
 {"place_id":"kothringi-ruin-m25-m80","seq":1,"give_kind_id":"combat-boss","detail":"the knight-captain's skeleton, in mail, in the tomb under the end wall","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"kothringi-ruin-m25-m80","seq":2,"give_kind_id":"boss-chest","detail":"the knight-captain's tomb chest behind the sealed door, with one piece of his Kothringi armour","count":1}
-{"place_id":"kothringi-ruin-m25-m80","seq":3,"give_kind_id":"treasure","detail":"Kothringi armour, arms and burial urns in the barracks and the tomb","count":3}
+{"place_id":"kothringi-ruin-m25-m80","seq":3,"give_kind_id":"treasure","detail":"Kothringi arms and burial urns in the barracks and the tomb","count":3}
 {"place_id":"kothringi-ruin-m25-m80","seq":4,"give_kind_id":"combat-creature","detail":"wild boars and wolves among the blades of the open hall","count":1,"reward_kind_id":"treasure"}
 {"place_id":"kothringi-ruin-m25-m80","seq":5,"give_kind_id":"treasure","detail":"bottles of the Unbound's paralysis poison in the packs behind their fire","count":1}
 {"place_id":"lighthouse-9-m114","seq":0,"give_kind_id":"player-home","detail":"the dry chamber in the left eye of the skull, with a bed, a chest and a window on the sea, given by the family for the return of the son","count":1}
@@ -1092,7 +1092,7 @@
 {"place_id":"orestheia","seq":0,"give_kind_id":"combat-foes","detail":"skeletons of the knights in the streets on the hill","count":6,"reward_kind_id":"treasure"}
 {"place_id":"orestheia","seq":1,"give_kind_id":"combat-foes","detail":"skeletons of the knights in the barracks in the second cavern","count":4,"reward_kind_id":"treasure"}
 {"place_id":"orestheia","seq":2,"give_kind_id":"combat-foes","detail":"the Unbound rearguard in the royal hall","count":5,"reward_kind_id":"treasure"}
-{"place_id":"orestheia","seq":3,"give_kind_id":"treasure","detail":"the round houses' small caches of jewellery, the barracks' racks of Kothringi armour and arms and the Unbound's packs","count":3}
+{"place_id":"orestheia","seq":3,"give_kind_id":"treasure","detail":"the round houses' small caches, the barracks' racks of Kothringi arms and the Unbound's packs","count":3}
 {"place_id":"orestheia","seq":4,"give_kind_id":"combat-creature","detail":"Kothringi skeletons in the chime gallery and the city in the caverns, in twos and threes","count":8,"reward_kind_id":"boss-chest"}
 {"place_id":"orestheia","seq":5,"give_kind_id":"boss-chest","detail":"the side vault off the chime gallery, behind a lock","count":1}
 {"place_id":"orestheia","seq":6,"give_kind_id":"combat-creature","detail":"slaughterfish in the drowned streets by the black lake","count":4,"reward_kind_id":"treasure"}
@@ -1104,7 +1104,7 @@
 {"place_id":"outlaw-camp-36-m80","seq":3,"give_kind_id":"boss-chest","detail":"smugglers' cache in the bluff cave","count":1}
 {"place_id":"outlaw-camp-36-m80","seq":4,"give_kind_id":"cooking-pot","detail":"camp cook fire and drying-rack","count":1}
 {"place_id":"outlaw-camp-36-m80","seq":5,"give_kind_id":"boat-stop","detail":"Arorha's boat at the south-west beach below the camp, crewed by Arorha's own boatmen, who are not of the camp","count":1}
-{"place_id":"outlaw-camp-36-m80","seq":6,"give_kind_id":"fence","detail":"a Khajiit under the largest boat, who sells skooma, moon sugar, daril and untaxed wine and buys stolen goods","count":1}
+{"place_id":"outlaw-camp-36-m80","seq":6,"give_kind_id":"fence","detail":"a Khajiit under the largest boat who sells skooma, moon sugar and daril, and buys stolen goods","count":1}
 {"place_id":"outlaw-camp-38-m77","seq":0,"give_kind_id":"combat-foes","detail":"pirate crews on the hulks and jetty","count":8,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-38-m77","seq":1,"give_kind_id":"combat-creature","detail":"slaughterfish under the jetty","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"outlaw-camp-38-m77","seq":2,"give_kind_id":"combat-boss","detail":"Hasha-Jeen, master of the outpost","count":1,"reward_kind_id":"boss-chest"}
@@ -1416,12 +1416,11 @@
 {"place_id":"peak-m4-m90","seq":3,"give_kind_id":"combat-boss","detail":"the largest snake, across the floor in front of the vault's gate","count":1,"reward_kind_id":"unique-item"}
 {"place_id":"percar-scar","seq":0,"give_kind_id":"spell-tome","detail":"a tome of Flame Cloak, in the chest of the outlaws' fire-boiler","count":1}
 {"place_id":"percar-scar","seq":1,"give_kind_id":"combat-foes","detail":"outlaws in the burnt hollow","count":1,"reward_kind_id":"treasure"}
-{"place_id":"percar-scar","seq":2,"give_kind_id":"treasure","detail":"the outlaws' coin and flasks of fire-oil, among the jars by their beds","count":1}
+{"place_id":"percar-scar","seq":2,"give_kind_id":"treasure","detail":"the outlaws' coin and the flasks of fire-oil that they sell, among the jars by their beds","count":1}
 {"place_id":"percar-scar","seq":3,"give_kind_id":"combat-boss","detail":"the fire-boiler, an outlaw mage beside the largest pan","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"percar-scar","seq":4,"give_kind_id":"boss-chest","detail":"the fire-boiler's chest, behind the boiling pans","count":1}
 {"place_id":"percar-scar","seq":5,"give_kind_id":"harvest-rare","detail":"fire salts at the vents in the hollow","count":1}
 {"place_id":"percar-scar","seq":6,"give_kind_id":"harvest-rare","detail":"sulphur along the cracks of the plain","count":1}
-{"place_id":"percar-scar","seq":7,"give_kind_id":"fence","detail":"an outlaw at the edge of the hollow, who sells fire-oil in flasks to a buyer who calls out first","count":1}
 {"place_id":"quarry-m14-m107","seq":0,"give_kind_id":"unique-item","detail":"the Idol's Face, the broad thin face of a broken statue, borne as a shield that blocks more, on the heap of statues in the hall","count":1}
 {"place_id":"quarry-m14-m107","seq":1,"give_kind_id":"combat-foes","detail":"thieves hired by a collector in Soulrest, sawing up the statues in the hall","count":5,"reward_kind_id":"boss-chest","setting":"interior"}
 {"place_id":"quarry-m14-m107","seq":2,"give_kind_id":"combat-boss","detail":"the leader of the thieves, at the far side of the hall","count":1,"reward_kind_id":"boss-chest","setting":"interior"}
@@ -1624,11 +1623,10 @@
 {"place_id":"sunken-ruin-31-m110","seq":0,"give_kind_id":"unique-item","detail":"the gloves of black crocodile skin on the captain's hands, whose wearer is harder to notice","count":1}
 {"place_id":"sunken-ruin-31-m110","seq":1,"give_kind_id":"combat-foes","detail":"smugglers on the tongue and in the upper rooms","count":5,"reward_kind_id":"boss-chest"}
 {"place_id":"sunken-ruin-31-m110","seq":2,"give_kind_id":"combat-boss","detail":"the smugglers' captain, beside the lamp","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"sunken-ruin-31-m110","seq":3,"give_kind_id":"boss-chest","detail":"the captain's sea-chest, with brandy and moon sugar from Morrowind, at the foot of his bed in the third room","count":1}
+{"place_id":"sunken-ruin-31-m110","seq":3,"give_kind_id":"boss-chest","detail":"the captain's sea-chest, with the brandy and moon sugar from Morrowind that the crew sell, at the foot of his bed in the third room","count":1}
 {"place_id":"sunken-ruin-31-m110","seq":4,"give_kind_id":"combat-foes","detail":"more of the crew in the fourth and fifth rooms","count":4,"reward_kind_id":"treasure"}
 {"place_id":"sunken-ruin-31-m110","seq":5,"give_kind_id":"treasure","detail":"old temple bronzes that the crew have not sold, in the niches of the fifth room","count":1}
 {"place_id":"sunken-ruin-31-m110","seq":6,"give_kind_id":"harvest-rare","detail":"white anemones on the ledge under the water","count":3}
-{"place_id":"sunken-ruin-31-m110","seq":7,"give_kind_id":"fence","detail":"a hand of the crew at the steps under the lamp, who sells brandy and moon sugar to boats that come to it","count":1}
 {"place_id":"surkina","seq":0,"give_kind_id":"treasure","detail":"Neetra's box, sunk in the rice at the foot of the stake that stands out of its row when seen from the top of the tower, with a planter's gold and a garnet ring in it","count":1}
 {"place_id":"surkina","seq":1,"give_kind_id":"combat-creature","detail":"giant leeches in the outer fields","count":3,"reward_kind_id":"treasure"}
 {"place_id":"surkina","seq":2,"give_kind_id":"trader-innkeeper","detail":"the farm wife sells marsh beer that makes the drinker strong and a little clumsy, rice cakes and smoked eel in the largest of the low houses","count":1}

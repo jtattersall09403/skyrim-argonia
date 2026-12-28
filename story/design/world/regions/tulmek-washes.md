@@ -157,6 +157,23 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Blackrose, 580 m away across the marsh on foot. Roads run from it to Kite Hollow (track, 750 m west), Blackrose (track, 880 m north-west), Lujei (track, 1.3 km west), Amalaja (track, 1.4 km east) and Khariton (track, 1.7 km east). <!-- travel_approach:ka-asei; road_node:place=ka-asei -->
 
 
+### Khariton
+
+A Kothringi ruin, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is occupied, held by Blackguards from Blackrose Prison, in tents on two of the decks; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:khariton -->
+
+Blackguards from Blackrose Prison have a watch on two decks under a captain. They shoot at whoever comes up without hailing them. Hunters from Delta Ferry left their bedding in the stern of the southernmost hull. <!-- place_note:khariton/people --> The Kothringi of this harbour died of the Knahaten Flu in 2E 560. The river moved away that year. Peat filled the basin and has saved the hulls from rot. <!-- place_note:khariton/history -->
+
+Two hulls still have whole decks, with tents on them. The others are down to black ribs, which stand round the tree trunks. The trees have lifted the old rigging as they grew, so green metal wire hangs in the crowns. To the north is a dry bank with mine holes. The whole wood smells of peat. <!-- place_note:khariton/look --> The old quay runs below the hulls, a row of round fieldstone arches flooded to the waist. Cypress roots have closed over it for a roof. Bronze mooring rings are still in the wall. A voriplasm, a jelly that strips flesh from bone, lies in the water there. <!-- place_note:khariton/under --> Tin and copper ingots are stacked in the holds. The Blackguards sell stolen goods from the decks. <!-- place_note:khariton/economy -->
+
+Built custom from the kits Wreck timber with its the hulls, their ribs and decks, Kothringi stone with its the mine mouths in the bank and Kothringi Deep with its the buried quay. <!-- place_design:khariton -->
+
+It promises the player: Unique item: the Kedge, a boat's anchor hafted as a warhammer, which can paralyse what it hits, on two pegs at the end of the quay; Dangerous wildlife: a voriplasm in the flooded quay under the hulls; Hostile occupants: Blackguards walking the decks in pairs (x6); Boss fight: the Blackguards' captain, in the larger tent; Boss chest: the captain's locker under his cot, with a good pair of gloves and prison silver in it; Lesser treasure: the Blackguards' sacks of stolen goods in the second tent, for sale from the decks; Ore or mineral vein: tin and copper in the old workings of the dry bank (x4); Lesser treasure: tin and copper ingots stacked in the holds; Fence: a Blackguard on the decks, who sells stolen goods to whoever hails the watch. <!-- place_give:khariton/0; place_give:khariton/1; place_give:khariton/2; place_give:khariton/3; place_give:khariton/4; place_give:khariton/5; place_give:khariton/6; place_give:khariton/7; place_give:khariton/8 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Blackguards on the decks, who all come if the horn is blown. A voriplasm in the quay under the roots. <!-- place_note:khariton/dangers --> <!-- place_law:khariton; place_danger:khariton -->
+
+The nearest stop is the boat stop at Delta Ferry, 520 m away across the marsh on foot. Roads run from it to Amalaja (track, 560 m south-west), Blackrose (track, 1.4 km north-west), Ka-Asei (track, 1.7 km west), Lujei (track, 1.8 km west) and Kite Hollow (track, 1.8 km west). <!-- travel_approach:khariton; road_node:place=khariton -->
+
+
 ### Lujei
 
 A village, about 120 m across, sited on lakeshore, of The Island of Blackrose. In 4E 201 it is inhabited, held by the ferry families and their elder; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lujei -->
@@ -291,23 +308,6 @@ It promises the player: Unique item: the Sermon Stone, a Nisswo's black onyx wor
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Robbers in the footings. Inside are dart traps and giant snakes, the largest in the bath at the bottom. <!-- place_note:bucalos/dangers --> <!-- place_law:bucalos; place_danger:bucalos -->
 
 The nearest stop is the boat stop at Lujei Ferry, 270 m away across the marsh on foot. No road reaches it. <!-- travel_approach:bucalos; road_node:place=bucalos -->
-
-
-### Khariton
-
-A Kothringi ruin, about 120 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is occupied, held by Blackguards from Blackrose Prison, in tents on two of the decks; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:khariton -->
-
-Blackguards from Blackrose Prison have a watch on two decks under a captain. They shoot at whoever comes up without hailing them. Hunters from Delta Ferry left their bedding in the stern of the southernmost hull. <!-- place_note:khariton/people --> The Kothringi of this harbour died of the Knahaten Flu in 2E 560. The river moved away that year. Peat filled the basin and has saved the hulls from rot. <!-- place_note:khariton/history -->
-
-Two hulls still have whole decks, with tents on them. The others are down to black ribs, which stand round the tree trunks. The trees have lifted the old rigging as they grew, so green metal wire hangs in the crowns. To the north is a dry bank with mine holes. The whole wood smells of peat. <!-- place_note:khariton/look --> The old quay runs below the hulls, a row of round fieldstone arches flooded to the waist. Cypress roots have closed over it for a roof. Bronze mooring rings are still in the wall. A voriplasm, a jelly that strips flesh from bone, lies in the water there. <!-- place_note:khariton/under --> Tin and copper ingots are stacked in the holds. The Blackguards sell stolen goods from the decks. <!-- place_note:khariton/economy -->
-
-Built custom from the kits Wreck timber with its the hulls, their ribs and decks, Kothringi stone with its the mine mouths in the bank and Kothringi Deep with its the buried quay. <!-- place_design:khariton -->
-
-It promises the player: Unique item: the Kedge, a boat's anchor hafted as a warhammer, which can paralyse what it hits, on two pegs at the end of the quay; Dangerous wildlife: a voriplasm in the flooded quay under the hulls; Hostile occupants: Blackguards walking the decks in pairs (x6); Boss fight: the Blackguards' captain, in the larger tent; Boss chest: the captain's locker under his cot, with a good pair of gloves and prison silver in it; Lesser treasure: the Blackguards' sacks of stolen goods in the second tent, for sale from the decks; Ore or mineral vein: tin and copper in the old workings of the dry bank (x4); Lesser treasure: tin and copper ingots stacked in the holds; Fence: a Blackguard on the decks, who sells stolen goods to whoever hails the watch. <!-- place_give:khariton/0; place_give:khariton/1; place_give:khariton/2; place_give:khariton/3; place_give:khariton/4; place_give:khariton/5; place_give:khariton/6; place_give:khariton/7; place_give:khariton/8 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Blackguards on the decks, who all come if the horn is blown. A voriplasm in the quay under the roots. <!-- place_note:khariton/dangers --> <!-- place_law:khariton; place_danger:khariton -->
-
-The nearest stop is the boat stop at Delta Ferry, 520 m away across the marsh on foot. Roads run from it to Amalaja (track, 560 m south-west), Blackrose (track, 1.4 km north-west), Ka-Asei (track, 1.7 km west), Lujei (track, 1.8 km west) and Kite Hollow (track, 1.8 km west). <!-- travel_approach:khariton; road_node:place=khariton -->
 
 
 ### Kite Hollow
@@ -452,7 +452,7 @@ Crocodilians, gar, deep channels, bandits and the Rose; the deep washes are dang
 
 Away from roads and towns its baseline is dangerous (band 3 of 5, foes about level 20). Its ground, cell by cell: 3% safe, 8% settled, 52% wild, 35% dangerous and 2% deadly. <!-- region:tulmek-washes; cell:region=tulmek-washes -->
 
-Places that fight a visitor: Blackrose Prison (hostile, deadly: occupied: The Blackguards' heirs under a Naga raj-kaal; the risen inmates in the lower levels); Tarak Shan (abandoned, deadly: ruined; what moved in: dead legionaries and dead defenders in the mines, who fight each other until a living person comes; feather-serpents denning in the great hall; the oldest feather-serpent, coiled on the altar); Brushmound (abandoned, deadly: ruined; what moved in: venomous snakes in the canes; wild boar in the hall; an old tusker, at the hall's last turn); Bucalos (hostile, deadly: abandoned, held by tomb-robbers camped in the footings under a painted sail); Khariton (hostile, deadly: occupied: Blackguards from Blackrose Prison, in tents on two of the decks); Kite Hollow (abandoned, dangerous: abandoned; what moved in: dead fox-folk in masks, in the sickroom and the school; skeevers in the roof and along the ramp; the school's teacher, dead, in an orange coat); Mudmoth (hostile, dangerous: occupied: A few outlaws in the topmost floors); Tailhollow (abandoned, deadly: abandoned; what moved in: the voriplasm in the root-room); Broken Shell (abandoned, deadly: abandoned; what moved in: the nesting pair of haj mota in the den; crocodiles in the flooded yard); Hanging Paddies (abandoned, deadly: abandoned; what moved in: the miregaunt in the hollow under the slab; giant snakes nesting in the sideways huts); Wreck of the Salt Heron (abandoned, dangerous: sunken; what moved in: slaughterfish and a sea-drake over the wreck; a sea-drake that dens in the cave behind the hull); Zul-Etha (abandoned, dangerous: abandoned; what moved in: crocodiles among the roof peaks; an old bull crocodile on the highest roof). <!-- place_danger:blackrose-prison; place_danger:tarak-shan; place_danger:lilmothiit-ruin-10-m103; place_danger:bucalos; place_danger:khariton; place_danger:lilmothiit-ruin-1-m107; place_danger:imperial-ruin-2-m109; place_danger:lilmothiit-ruin-m6-m104; place_danger:abandoned-village-2-m104; place_danger:abandoned-village-9-m97; place_danger:shipwreck-0-m111; place_danger:abandoned-village-m4-m109 -->
+Places that fight a visitor: Blackrose Prison (hostile, deadly: occupied: The Blackguards' heirs under a Naga raj-kaal; the risen inmates in the lower levels); Tarak Shan (abandoned, deadly: ruined; what moved in: dead legionaries and dead defenders in the mines, who fight each other until a living person comes; feather-serpents denning in the great hall; the oldest feather-serpent, coiled on the altar); Khariton (hostile, deadly: occupied: Blackguards from Blackrose Prison, in tents on two of the decks); Brushmound (abandoned, deadly: ruined; what moved in: venomous snakes in the canes; wild boar in the hall; an old tusker, at the hall's last turn); Bucalos (hostile, deadly: abandoned, held by tomb-robbers camped in the footings under a painted sail); Kite Hollow (abandoned, dangerous: abandoned; what moved in: dead fox-folk in masks, in the sickroom and the school; skeevers in the roof and along the ramp; the school's teacher, dead, in an orange coat); Mudmoth (hostile, dangerous: occupied: A few outlaws in the topmost floors); Tailhollow (abandoned, deadly: abandoned; what moved in: the voriplasm in the root-room); Broken Shell (abandoned, deadly: abandoned; what moved in: the nesting pair of haj mota in the den; crocodiles in the flooded yard); Hanging Paddies (abandoned, deadly: abandoned; what moved in: the miregaunt in the hollow under the slab; giant snakes nesting in the sideways huts); Wreck of the Salt Heron (abandoned, dangerous: sunken; what moved in: slaughterfish and a sea-drake over the wreck; a sea-drake that dens in the cave behind the hull); Zul-Etha (abandoned, dangerous: abandoned; what moved in: crocodiles among the roof peaks; an old bull crocodile on the highest roof). <!-- place_danger:blackrose-prison; place_danger:tarak-shan; place_danger:khariton; place_danger:lilmothiit-ruin-10-m103; place_danger:bucalos; place_danger:lilmothiit-ruin-1-m107; place_danger:imperial-ruin-2-m109; place_danger:lilmothiit-ruin-m6-m104; place_danger:abandoned-village-2-m104; place_danger:abandoned-village-9-m97; place_danger:shipwreck-0-m111; place_danger:abandoned-village-m4-m109 -->
 
 ## Hooks the data already holds
 
@@ -485,6 +485,10 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The families were boatwrights who had lost many houses to floods and lake bandits. <!-- place_note:ka-asei/history -->
 - The boatwrights sell axes and hooks for the drowned forest, and a pitch that burns even when it is wet. <!-- place_note:ka-asei/economy -->
 
+**Khariton.**
+
+- The Blackguards sell stolen goods from the decks. <!-- place_note:khariton/economy -->
+
 **Natai.**
 
 - Drowned forests lie off Murkmire's south, where great storms tear them up. <!-- place_note:natai/history -->
@@ -492,10 +496,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Tei-Kur.**
 
 - How the mat is woven is a secret. <!-- place_note:tei-kur/people -->
-
-**Khariton.**
-
-- The Blackguards sell stolen goods from the decks. <!-- place_note:khariton/economy -->
 
 **Broken Shell.**
 

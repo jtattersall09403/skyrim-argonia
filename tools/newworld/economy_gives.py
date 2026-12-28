@@ -85,7 +85,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base")
     a = ap.parse_args(argv)
     recs, old = place_record.records(), place_record.records(a.base) if a.base else {}
-    signed, bad, owed, read = place_record.kept(), 0, 0, 0
+    seals, bad, owed, read = place_record.approved(), 0, 0, 0
+    signed = set(place_record.kept()) | {i for i, r in recs.items() if seals.get(i) == place_record.seal(r)}
     for i, rec in sorted(recs.items()):
         if a.base and old.get(i) == rec:
             continue

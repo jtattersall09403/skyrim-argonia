@@ -2505,7 +2505,7 @@
     {
      "count": 1,
      "kind": "fence",
-     "detail": "a Khajiit under the largest boat, who sells skooma, moon sugar, daril and untaxed wine and buys stolen goods",
+     "detail": "a Khajiit under the largest boat who sells skooma, moon sugar and daril, and buys stolen goods",
      "sharp": true
     }
    ],
@@ -7039,7 +7039,7 @@
    "place_kind_id": "velothi-ruin",
    "status": "occupied",
    "held_by": "two gangs of smugglers, one above and one below",
-   "population": 0,
+   "population": null,
    "footprint_radius_m": 70,
    "siting": "inland",
    "danger_band_id": "D3",
@@ -7224,7 +7224,18 @@
      "why": "the landward door to the top row",
      "facing_deg": 120
     }
-   ]
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Two gangs of the coast between Archon and Morrowind.",
+    "counts": {
+     "ArgonianRace": 6,
+     "DarkElfRace": 4
+    },
+    "why": {
+     "DarkElfRace": "the moon sugar comes in on boats from Morrowind"
+    }
+   }
   }
  ]
 }

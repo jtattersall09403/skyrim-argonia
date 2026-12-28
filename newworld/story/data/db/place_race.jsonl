@@ -58,6 +58,7 @@
 {"place_id":"jal-veesa","race_id":"ArgonianRace","count":13}
 {"place_id":"joxhi","race_id":"ArgonianRace","count":10}
 {"place_id":"karketa","race_id":"ArgonianRace","count":16}
+{"place_id":"khariton","race_id":"ArgonianRace","count":8}
 {"place_id":"khiar","race_id":"ArgonianRace","count":8}
 {"place_id":"lighthouse-9-m114","race_id":"ArgonianRace","count":4}
 {"place_id":"lilmothiit-ruin-23-m103","race_id":"ArgonianRace","count":7}
@@ -169,6 +170,8 @@
 {"place_id":"tsonac","race_id":"DarkElfRace","count":2,"why":"buyers for Thorn trading houses who lodge at the Quay House while they buy stone and carved goods"}
 {"place_id":"tydeos","race_id":"ArgonianRace","count":6}
 {"place_id":"umpholo","race_id":"ArgonianRace","count":10}
+{"place_id":"velothi-ruin-28-m92","race_id":"ArgonianRace","count":6}
+{"place_id":"velothi-ruin-28-m92","race_id":"DarkElfRace","count":4,"why":"the moon sugar comes in on boats from Morrowind"}
 {"place_id":"xi-inou","race_id":"ArgonianRace","count":6}
 {"place_id":"xi-inou","race_id":"DarkElfRace","count":1,"why":"The trader in the shed came with the smugglers' boats out of Tear and stayed to sell to the boatmen."}
 {"place_id":"xibcan","race_id":"ArgonianRace","count":8}

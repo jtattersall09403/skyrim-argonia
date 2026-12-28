@@ -270,7 +270,9 @@ def main(argv=None) -> int:
             print(f"{v:4d}  {k}")
         return 0
     minor, place, names = load()
-    only = (changed(a.base, minor) if a.base else set(minor)) - place_record.kept()      # those the owner signed off stand
+    only = (changed(a.base, minor) if a.base else set(minor)) - place_record.kept()
+    seals, recs = place_record.approved(), place_record.records()
+    only -= {i for i in only if seals.get(i) == place_record.seal(recs[i])}      # a text the owner approved stands as he read it
     bad = faults(minor, place, names, only, place_record.records(a.base) if a.base else None)
     print("\n".join(bad))
     print(f"discoveries: {len(only)} place(s) read, {len(bad)} fault(s)")

@@ -17,7 +17,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The Palace dome is the first thing that a ship sees. Below it the avenue comes down the front of the pyramid in five long flights, each opening on a terrace with columned ministries on both sides. The buildings are grey stone and ochre plaster under red tile, as in Gideon, and much larger. Statues of emperors line the flights, and most have lost their heads. At the foot is a square wide enough for a legion to parade in, where a market is held now. Timber wharves and old hulls crowd the harbour beyond the gates. The other three sides of the pyramid are bare black stone with trees on the steps. Wraxu are cut into them, each as long as a ship.",
+     "text": "The Palace dome is the first thing that sailors see. Below it the avenue comes down the front of the pyramid in five long flights, each opening on a terrace with columned ministries on both sides. The buildings are grey stone and ochre plaster under red tile, as in Gideon. They are much larger. Statues of emperors line the flights, and most have lost their heads. At the foot is a square wide enough for a legion to parade in, where a market is held now. Timber wharves and old hulls crowd the harbour beyond the gates. The other three sides of the pyramid are bare black stone with trees on the steps. Wraxu are cut into them, each as long as a ship.",
      "tier": "CANON_DERIVED"
     },
     {
@@ -2569,7 +2569,7 @@
    "place_kind_id": "kothringi-ruin",
    "status": "occupied",
    "held_by": "Blackguards from Blackrose Prison, in tents on two of the decks",
-   "population": 0,
+   "population": null,
    "footprint_radius_m": 60,
    "siting": "swamp",
    "danger_band_id": "D3",
@@ -2728,7 +2728,15 @@
      "radius_m": 60,
      "why": "the stilt village's footprint"
     }
-   ]
+   ],
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Blackguards from the prison, most of them Argonians of the lake.",
+    "counts": {
+     "ArgonianRace": 8
+    },
+    "why": {}
+   }
   },
   {
    "id": "bucalos",
@@ -7056,7 +7064,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the outlaws' coin and flasks of fire-oil, among the jars by their beds",
+     "detail": "the outlaws' coin and the flasks of fire-oil that they sell, among the jars by their beds",
      "count": 1
     },
     {
@@ -7078,11 +7086,6 @@
     {
      "kind": "harvest-rare",
      "detail": "sulphur along the cracks of the plain",
-     "count": 1
-    },
-    {
-     "kind": "fence",
-     "detail": "an outlaw at the edge of the hollow, who sells fire-oil in flasks to a buyer who calls out first",
      "count": 1
     }
    ],

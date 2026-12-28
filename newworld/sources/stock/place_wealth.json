@@ -1086,11 +1086,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D4",
    "danger_tier": "T4",
-   "wealth_score": null,
-   "band": null,
-   "open_tier": "T3",
+   "wealth_score": 28,
+   "band": "P1",
+   "open_tier": "T1",
    "ceiling_tier": "T4",
-   "why": "occupied: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)",
+   "why": "score 28 = kothringi-ruin 4 + importance 2 10 + population 8 10 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T4 (hostile: the higher of wealth T1 and reward tier T4; reward band D4 T4)",
    "owner": null
   },
   {
@@ -3257,11 +3257,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": null,
-   "band": null,
-   "open_tier": "T2",
+   "wealth_score": 33,
+   "band": "P2",
+   "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "occupied: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
+   "why": "score 33 = velothi-ruin 4 + importance 3 15 + population 10 10 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
    "owner": null
   },
   {

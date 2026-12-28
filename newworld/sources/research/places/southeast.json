@@ -7272,7 +7272,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's sea-chest, with brandy and moon sugar from Morrowind, at the foot of his bed in the third room",
+     "detail": "the captain's sea-chest, with the brandy and moon sugar from Morrowind that the crew sell, at the foot of his bed in the third room",
      "count": 1
     },
     {
@@ -7290,11 +7290,6 @@
      "kind": "harvest-rare",
      "detail": "white anemones on the ledge under the water",
      "count": 3
-    },
-    {
-     "kind": "fence",
-     "detail": "a hand of the crew at the steps under the lamp, who sells brandy and moon sugar to boats that come to it",
-     "count": 1
     }
    ],
    "quest_needs": [
