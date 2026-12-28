@@ -18,7 +18,7 @@ parts 2, 6a, 7 and 8 itself; the draft gives placeholder names until part 1 is d
 | 4 | Voice and the shared lines they speak (barks) | `place-people`, Voice and the shared lines they speak | `tools/places/voices.py` | the draft check (voice shares); `check people` (no voice); questcheck's vanilla-talk (leaks) |
 | 5 | Clothes and gear | `place-stock`, 4 (Materials) and 5 (People's possessions); a guard's issue | the stock source; the worn-mesh audit | `faces` (`same_dress`, `hidden_face`); `wornmesh` |
 | 6 | What they carry and own | `place-stock`, 5 (People's possessions, Containers' contents) | the stock source | the build's `stock` check |
-| 6a | The spells they cast, for a healer, a guard or another trade their culture gives magic | this skill, Spells people cast | the actor base | the build's `people` check |
+| 6a | The spells they cast, for a healer, a guard or another trade their culture gives magic | this skill, Spells people cast | the actor base | none in code: read against the culture's `people_cast` row |
 | 7 | Bed, day and spots | this skill, On the source's own furniture to A day of one's own; the way between two stops, `place-streets`, Walks, patrols and spots | `draft people`; `tools.places.life` | `life check`; `draft check`; the build's `people` check |
 | 7a | Something to do at each stop, and the sounds round it: idle markers, seats, work furniture, point sounds | `place-interiors`, [setting things](../place-interiors/references/setting-things.md): Where people spend the day; Point sounds | `tools.places idles` | `life check` |
 | 8 | A service, if they give one; a shop's day | this skill, A service-giver, step by step | the place build's services | the build's `services` and `doors` checks; a new shape's walk card |
