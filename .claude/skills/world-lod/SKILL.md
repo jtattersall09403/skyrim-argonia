@@ -141,6 +141,9 @@ build that gives the map its trees, buildings and roads must hold:
   LOD16 rule. A place with nothing at LOD16 is bare on the map;
 - a place's building with far models of its own (a kit's `<model>_lod_0.nif`), which DynDOLOD draws at LOD4 alone, has that
   model at LOD16 too where its block has room (`lodplan.own_on_map`);
+- a place's large building whose full model does not fit its LOD16 block is drawn by a light far model of its own, near and on
+  the map, so that no large building is left off for another's detail (`lodplan.far_levels`); what only a quest shows takes no
+  room there, and only small pieces (a shed wall, a hut's entrance) are left off a full block;
 - a place's Hist, whose model trees of the forest have too, is drawn as such a tree is: its billboard at LOD4 and LOD8, its
   crown on the map (`lodplan.stand_ins`). One a quest changes (living, sick, dead on one spot) is drawn once, since a tree
   stands there whatever the quest has done; a thing that is there only after a quest has no far form;
