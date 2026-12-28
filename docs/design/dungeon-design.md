@@ -55,7 +55,7 @@ A wreck, a hut's cellar or a beast's hole may be one room and still be good. It 
 
 ## 2. The order of work
 
-1. **One sentence.** What is in this place that the player has seen nowhere else, why it was dug, by whom, and what has happened to it since.
+1. **One sentence.** What the player finds here for the first time, why it was dug, by whom, and what has happened to it since.
    Bethesda starts from one to three paragraphs, on "one unique thing about this particular level that will make it stand out".
 2. **The people's works.** Take the row of whoever built it from section 5. That gives what moves, what it is made of and how it has failed. A place with
    two builders has two rows, one below the other.
@@ -70,14 +70,14 @@ A wreck, a hut's cellar or a beast's hole may be one room and still be good. It 
 
 ## 3. The shape
 
-- **Come back to a place he knows.** After the player has fought to the far end of a branch, he opens a way from that end to somewhere that he has already
+- **Come back to where he has been.** After the player has fought to the far end of a branch, he opens a way from that end to somewhere that he has already
   been, and it stays open. A barred door, a kicked-down ladder, a gate with its lever on the far side, a drop into the first hall. Bethesda: "We often
   like to create loops in our levels so that a player doesn't have to backtrack the whole way out".
 - **No walk back through empty rooms.** From the boss to the open air is shorter than the way in.
 - **Show it, then make him go round.** From the first hall he sees the prize, the great door or the light at the bottom, and cannot reach it yet. From deep down
   he sees back up to where he stood. Dark Souls lets a player look down on Blighttown from the shrine where the game begins.
 - **One main direction.** Down into dread or up toward a goal, and then one quick way that folds it back to the start.
-- **One big thing to steer by** on each level, seen from most of its rooms: a shaft, a statue, a bell, a waterfall. The player has no map worth using.
+- **One big thing to steer by** on each level, seen from most of its rooms: a shaft, a statue, a bell, a waterfall. He should be able to find his way without opening the map.
 - **A choice is a real one.** Two ways that look alike are no choice. He sees, hears or smells the difference before he picks.
 - **Wings change each other.** What is done in one wing opens, floods, lights or empties a room in another. Rooms that only hang off one hall, each with its own
   lock, play like separate small places joined by a corridor, which is what a critic faulted in Tears of the Kingdom's temples.
@@ -96,7 +96,7 @@ answer carved behind the lock is the fault to avoid.
 1. **He sees the goal first**, and what stands in the way.
 2. **He learns the rule where a mistake costs nothing.** Valve's testers learned more slowly under any threat at all. No foe and no trap is in this room.
 3. **He uses it where it is harder**: a second lever, a longer way round, a foe on the far side.
-4. **It turns round once.** The water that let him across now lets something else across. The light that he needed is the light they come to.
+4. **It turns round once.** The water that let him across now lets something else across. The lamp that he needed is what draws them.
 5. **He proves it** at the end, combined with one thing that he learnt before, on the way to the prize.
 
 And in every puzzle:
@@ -106,7 +106,7 @@ And in every puzzle:
 - **Things look like what they do**, and the same way in every place of that people. What can be moved looks loose. What is fixed is tied down, mortared or sunk.
 - **It answers at once**, with a sound and something seen to move. If the thing that opens is out of sight, the player hears where it is.
 - **A mistake costs seconds**: a jar of darts, a short fall, a walk of one room. It can always be tried again. A piece that can be lost comes back.
-- **The state is plain from the middle.** Where a whole building changes (its water, its light, its fire), the main hall shows which state it is in, and every
+- **The state is plain from the middle.** Where a whole building changes (its water, its light, its fire), he can see which state it is in from the main hall, and every
   lever that changes it can be reached from there quickly. Ocarina's Water Temple went wrong at exactly this.
 - **It belongs to who built it**, and to what the place is for. A door in a tomb asks about the dead. A mine asks about rock, water and carts.
 - **It stays solved.**
@@ -219,7 +219,7 @@ The hint changes with the band as well: carved and plain at D1, half lost at D3,
 - **A trick is shown plainly, repeated with a twist, then combined.** Three rooftop ambushes in the Undead Burg have one foe, then two, then four.
 - **About half the foes are easy and at most one is very hard.** Every fight has a reward worth it.
 - **Foes stand where the place gives them something to do**, and some walk. Where they cannot use the works they are hurt by them.
-- **Every trap can be seen, heard or read before it fires**, by its plate, its scorch marks, its worn steps, the bones under it. Dark Souls' makers tried to make theirs "scream trap".
+- **Every trap can be seen, heard or read before it fires**, by its plate, its scorch marks, its worn steps, the bones under it. Dark Souls' makers tried to "create things that screamed 'trap'".
 - **A trap is met first where it can be watched**, then where it matters.
 - **At least one can be turned on the people who guard it**, or on whatever is chasing the player.
 - **It has room to move**, a way past, and a way to be stopped if it fires again. A trigger box is at least 128 units (1.8 m) thick.
@@ -249,7 +249,7 @@ Written before any room is made and kept with the place's design (`place-design`
 
 ```
 PLACE, size, band, builder(s), who is in it now
-ONE THING seen nowhere else:
+ONE THING of its own:
 THE RULE and where it is: learnt / harder / turned round / proved:
 A RULE FROM ELSEWHERE used here, and what learnt here serves later:
 NET: rooms by level, the loops, the one-way doors, what each lever changes

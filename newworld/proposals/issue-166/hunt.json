@@ -3,7 +3,7 @@
  "none": [
   [
    "Main quests 1, 3, 4 and 5",
-   "They go to towns, a landing and a camp in the open, and none of them has a dungeon in it."
+   "They go to towns, a landing and a camp in the open. None of them has a dungeon in it."
   ]
  ],
  "quests": [
@@ -17,7 +17,7 @@
    ],
    "now": "A winding passage goes down to a cave with a warm black lake, where you pick the moss.",
    "size": "Four new rooms on two levels, with one way round.",
-   "shape": "The passage and the lake stay as they are. Four rooms are added off the passage, behind an old stone door. They come out on a high ledge above the lake, and you can drop from it into the water near where you started.",
+   "shape": "The passage and the lake stay as they are. Four rooms are added off the passage, behind an old stone door. They come out on a high ledge above the lake. You can drop from it into the water near where you started.",
    "puzzles": [
     [
      "The two-way lever",
@@ -25,7 +25,7 @@
     ],
     [
      "The ledge",
-     "The second lever is across a gap, and the plate that opens the way back is under a stone jar. You shift the jar or break it."
+     "The second lever is across a gap. The plate that opens the way back is under a stone jar. You shift the jar or break it."
     ]
    ],
    "ties": "The rooms were a shrine of the old Argonians, whose stone temples are called xanmeers. The first of their carved kings is in it, before you know who they were.",
@@ -54,7 +54,7 @@
      "A hand wheel lets the water out of the last tank and shows you the steps to the strongroom."
     ]
    ],
-   "ties": "The smugglers bring their goods in by water, and this is how they do it. The Collector's silver came the same way.",
+   "ties": "The smugglers bring their goods in by water. This is how they do it. The Collector's silver came the same way.",
    "other": "The hatch, the key on the smugglers' leader and the lock all work as they do now.",
    "made": "Gates and wheels are in the game's own content. Water that drops to a second height inside a closed room is there too, but we have never made one and would try it once first.",
    "built": "This place is finished, so this would be an edit to it: the grating, a hole in the strongroom floor and the six rooms under them."
@@ -77,12 +77,12 @@
     ],
     [
      "The slanting cargo",
-     "She lies on her side, and the crates above the field are roped to the beams. Cut one rope and they slide down on whoever is below. Cut the other and they pile up into a stair to the upper deck."
+     "She lies on her side. The crates above the field are roped to the beams. Cut one rope and they slide down on whoever is below. Cut the other and they pile up into a stair to the upper deck."
     ]
    ],
    "ties": "The crew carried on with their work after they died, so their habits are the key to getting past them.",
    "other": "You can still fight the crew or swim round them, as now.",
-   "made": "The bell needs the crew to change what they do when it rings, which our quests already do. Cargo that slides once is a new thing for us, and we would try it once first.",
+   "made": "The bell needs the crew to change what they do when it rings, which our quests already do. Cargo that slides once is a new thing for us, so we would try it once first.",
    "built": "This place is finished, so this would be an edit to it: a bell, some rope and crates, and one hatch."
   },
   {
@@ -99,11 +99,11 @@
    "puzzles": [
     [
      "Air from roof to roof",
-     "Every attic has air in it, and no swim between two of them is longer than ten metres. Some hatches are held shut by what floated up against them, and you have to come at those from the other side."
+     "Every attic has air in it. No swim between two of them is longer than ten metres. Some hatches are held shut by what floated up against them, so you have to come at those from the other side."
     ],
     [
      "The carters' hoist",
-     "A hoist in the hall lifted carts by loading stones on the other end of its rope. You use it to raise the gate at the foot of the ramp. The stones are lying about in the street, and three of the carts are full of them."
+     "A hoist in the hall lifted carts by loading stones on the other end of its rope. You use it to raise the gate at the foot of the ramp. The stones are lying about in the street. Three of the carts are full of them."
     ],
     [
      "The well and the bull crocodile",
@@ -111,8 +111,8 @@
     ]
    ],
    "ties": "The carters drowned their own village to hide the gold. The same tackle that they hauled it with lets you find it.",
-   "other": "The gate at the ramp has a gap that a swimmer can use, and the crocodile can be fought, calmed or avoided.",
-   "made": "Hatches and gates are in the game's own content. The lowered pool is the one new thing, and we would try it once first.",
+   "other": "The gate at the ramp has a gap that a swimmer can use. The crocodile can be fought, calmed or avoided.",
+   "made": "Hatches and gates are in the game's own content. The lowered pool is the one new thing, so we would try it once first.",
    "built": ""
   },
   {
@@ -133,7 +133,7 @@
     ],
     [
      "Turning the water on the Unbound",
-     "One of the gates fills the low part of the road where the Unbound are camped. It puts out their lamps and drives them up on to the steps, and you can swim past under them."
+     "One of the gates fills the low part of the road where the Unbound are camped. It puts out their lamps and drives them up on to the steps. You can swim past under them."
     ],
     [
      "The knights' own door",
@@ -144,7 +144,7 @@
      "The knights smashed the last gate, so the end of the road is still under black water. Its bronze wheel is missing. You may find that wheel later at Vicrium and come back. Behind the water is the store where the kings' own guard kept its arms, and a way out to the river."
     ]
    ],
-   "ties": "The knights were ordered to break the road so that their king could not be followed. They did it with its own water gates, and the captain is buried where the water stops.",
+   "ties": "The knights were ordered to break the road so that their king could not be followed. They did it with its own water gates. The captain is buried where the water stops.",
    "other": "The robbers' hole and a dry ladder down the side of the pit lead to the tomb without touching a gate. The broken gate is never needed for the main quest.",
    "made": "Gates are in the game's own content. Water at two or three heights in a closed hall is there too, but it is new to us and would be tried once first. Doors that open to notes struck in order are built and wait for their first trial in the game.",
    "built": ""
@@ -163,7 +163,7 @@
    "puzzles": [
     [
      "The great pump",
-     "A water wheel and a line of wooden pistons once drained the lower levels. The roof fall broke it. You find its crank and its leather, set them in place, and open the channel that turns the wheel. The water in the shaft goes down by one level, and the crocodiles go down with it."
+     "A water wheel and a line of wooden pistons once drained the lower levels. The roof fall broke it. You find its crank and its leather, set them in place, and open the channel that turns the wheel. The water in the shaft goes down by one level. The crocodiles go down with it."
     ],
     [
      "The ore carts",
@@ -174,7 +174,7 @@
      "The knights marked their safe galleries with a stripe of ochre. Each gallery without one is a trap for thieves. The strongbox is behind three stone levers, which are rust, yellow and white. The order is the one in which you came down through them."
     ]
    ],
-   "ties": "The captain at Eurydike locked his map in this mine under the mark on his disc. The marks on the walls are the same, and the bronze wheel for Eurydike's broken gate is lying by the strongbox.",
+   "ties": "The captain at Eurydike locked his map in this mine under the mark on his disc. The marks on the walls are the same. The bronze wheel for Eurydike's broken gate is lying by the strongbox.",
    "other": "The key to the timber door, the flooded lower entrance and a ladder in the shaft all lead down without the pump.",
    "made": "The pump is levers, a turning wheel and water at two heights. The running cart needs a trial before we promise it. If it fails, you break the rock with the props.",
    "built": ""
@@ -190,15 +190,15 @@
    ],
    "now": "The Tooth has one small cave with an empty niche in it. The wreck has one hold.",
    "size": "About twelve rooms in the Tooth on four levels, and eight in the wreck. Each has one way round.",
-   "shape": "The Tooth is hollow. You go in by a sea cave at its foot or by the hole high in its north face, and the two meet in the middle. It was the old kings' lookout, with a chamber where they marked the seven towers. In the wreck you climb from the sand in the stern to the cabin in the bow, through three decks that all slope.",
+   "shape": "The Tooth is hollow. You go in by a sea cave at its foot or by the hole high in its north face. The two meet in the middle. It was the old kings' lookout, with a chamber where they marked the seven towers. In the wreck you climb from the sand in the stern to the cabin in the bow, through three decks that all slope.",
    "puzzles": [
     [
      "The kings' lookout",
-     "The seven drowned towers are carved on the chamber floor. Daylight comes in by a slit, and stone shutters let you move the light. When it falls on the niche, you can see the shape of the stone that stood there and the sailors' scratches about who took it."
+     "The seven drowned towers are carved on the chamber floor. Daylight comes in by a slit. Stone shutters let you move the light. When it falls on the niche, you can see the shape of the stone that stood there and the sailors' scratches about who took it."
     ],
     [
      "The hollow tooth",
-     "Wind blows through the passages where they are open to the sky, and the false ones are still. The torches that the Collector's men have left show you which way it blows."
+     "Wind blows through the passages where they are open to the sky, but the false ones are still. The torches that the Collector's men have left show you which way it blows."
     ],
     [
      "The sliding hold",
@@ -206,7 +206,7 @@
     ]
    ],
    "ties": "You asked what the empty niche was for. The stone from it was the marker for one tower among the seven, and without it the carved map can't be read. That is why you go on to the ship that took it.",
-   "other": "The ledge from the goat-path still leads straight to the niche, and the wreck can be climbed beam by beam.",
+   "other": "The ledge from the goat-path still leads straight to the niche. The wreck can be climbed beam by beam.",
    "made": "Light that is switched from one place to another and crates that slide once are both new to us and would be tried once first. This makes the Tooth much bigger inside than the description that you took. The outside would not change.",
    "built": ""
   },
@@ -228,7 +228,7 @@
     ],
     [
      "The listening pipes",
-     "The Legion laid clay pipes so that one guard could hear every cell. You open and shut their stoppers to find out which gallery runs beside the prison, and that is where the gaoler has cut a peephole."
+     "The Legion laid clay pipes so that one guard could hear every cell. You open and shut their stoppers to find out which gallery runs beside the prison. That is where the gaoler has cut a peephole."
     ],
     [
      "The pair of prison gates",
@@ -237,7 +237,7 @@
    ],
    "ties": "The quest is about what you hear before you are allowed to see it. The pipes let you listen to people talking in their sleep about places where you have been.",
    "other": "The keep's key, the quartermaster's key and the trapdoor all still lead to the guardroom. The prison door stays shut, as in the story.",
-   "made": "The sledge moves while you stand clear of it, and you cross when it has stopped. That needs one trial.",
+   "made": "The sledge moves while you stand clear of it. You cross when it has stopped. That needs one trial.",
    "built": ""
   },
   {
@@ -254,7 +254,7 @@
    "puzzles": [
     [
      "The star-tables",
-     "Each hall has a round stone table cut with stars. The priests turned its rings to match the sky. The first one stands under a painted sky, so you can copy it. The later skies are on the ceilings of other halls, and some of those have fallen."
+     "Each hall has a round stone table cut with stars. The priests turned its rings to match the sky. The first one stands under a painted sky, so you can copy it. The later skies are on the ceilings of other halls, but some of those have fallen."
     ],
     [
      "The tower's water",
@@ -280,7 +280,7 @@
    ],
    "now": "A yard, the chief's hall and a vault with a locked door.",
    "size": "About thirty rooms on five levels, with four ways round. Each of the three ways in reaches a different part first.",
-   "shape": "Eight round towers stand in a ring about a tall drum. Bridges join them at two heights, and most have been pulled back. The drowned cells go all the way round underneath. You can see the vault window from the yard and have to go up, round and down again to get to it.",
+   "shape": "Eight round towers stand in a ring about a tall drum. Bridges join them at two heights, but most have been pulled back. The drowned cells go all the way round underneath. You can see the vault window from the yard and have to go up, round and down again to get to it.",
    "puzzles": [
     [
      "The gaolers' levers",
@@ -292,7 +292,7 @@
     ],
     [
      "The dead thief's route",
-     "The masked thief scratched a mark on each door that he got through. His marks go from his cell along the narrow passage behind the drowned cells. They stop at the grating that beat him, and you have the lever that he didn't."
+     "The masked thief scratched a mark on each door that he got through. His marks go from his cell along the narrow passage behind the drowned cells. They stop at the grating that beat him, but you have the lever that he didn't."
     ]
    ],
    "ties": "The thief had the stone when he died here. You finish his escape backwards.",
@@ -315,11 +315,11 @@
    "puzzles": [
     [
      "The ropes of Kyrenos",
-     "The hall is a giant harp, and three of its ropes have snapped. You strike the ones that are left with Thalia's hammer and hear which notes are missing from her hymn. Then you find those notes on the small chimes in the practice rooms."
+     "The hall is a giant harp. Three of its ropes have snapped. You strike the ones that are left with Thalia's hammer and hear which notes are missing from her hymn. Then you find those notes on the small chimes in the practice rooms."
     ],
     [
      "Doors that open to a tune",
-     "The great door at Orestheia opens to the four notes that Thalia taught you. The doors below it use the same four in other orders, and each order is carved near its door as the signs of the gods. A wrong note wakes the dead."
+     "The great door at Orestheia opens to the four notes that Thalia taught you. The doors below it use the same four in other orders. Each order is carved near its door as the signs of the gods. A wrong note wakes the dead."
     ],
     [
      "The great bell",
@@ -327,7 +327,7 @@
     ],
     [
      "The elven halls",
-     "The white halls at the bottom are older, and music does nothing in them. The light stones there open a door when they are set back on their stands. You carry one with you from hall to hall, and wherever you put it down, somewhere else goes dark."
+     "The white halls at the bottom are older. Music does nothing in them. The light stones there open a door when they are set back on their stands. You carry one with you from hall to hall. Wherever you put it down, somewhere else goes dark."
     ]
    ],
    "ties": "The knights sealed the stone behind the music that they loved. By the end you can play their hymn, and you play it once more at the captain's tomb.",
@@ -345,7 +345,7 @@
    ],
    "now": "A yard, some deep halls and a bronze door that takes one key.",
    "size": "About thirty-five rooms on six levels, with three ways back to the pit.",
-   "shape": "The household built four towers for four sons, and three have fallen over. You go through the hollow one on its side, so its stairs run along the walls. The deep halls belong to the four sons, one wing each, round a pit with a web of iron chains across it. The bronze door is at the bottom of the pit and can be seen from the top.",
+   "shape": "The household built four towers for four sons. Three have fallen over. You go through the hollow one on its side, so its stairs run along the walls. The deep halls belong to the four sons, one wing each, round a pit with a web of iron chains across it. The bronze door is at the bottom of the pit and can be seen from the top.",
    "puzzles": [
     [
      "Lightning",
@@ -361,7 +361,7 @@
     ]
    ],
    "ties": "The book makes you learn who these people were before you meet their father, who still sits in the vault. The offering that belongs on the empty hook in the yard's shrine is in the last son's grave. If you hang it back there, the dead of the household stop attacking you.",
-   "other": "The bronze key still opens the vault, and it can be stolen from Hesh-Var or taken in a fight. Each wing has a broken wall that a climber can use.",
+   "other": "The bronze key still opens the vault. It can be stolen from Hesh-Var or taken in a fight. Each wing has a broken wall that a climber can use.",
    "made": "Turning stones, chains and lights are in the game's own content. Lightning that follows water has to be tried once.",
    "built": ""
   },
@@ -375,7 +375,7 @@
    ],
    "now": "The gate opens on one great hall with the hydra in it, and the Eye is through the far door.",
    "size": "About fifteen new rooms on four levels, with one way back to the gate.",
-   "shape": "You come back to a tower that you know, and the water stands at a different height in it because the Unbound have used the levers. Beyond the gate the old kings' road goes on down, past their robing rooms and their boats, to the hydra's hall. The chamber of the Eye is a short walk after that.",
+   "shape": "You come back to a tower that you know. The water stands at a different height in it because the Unbound have used the levers. Beyond the gate the old kings' road goes on down, past their robing rooms and their boats, to the hydra's hall. The chamber of the Eye is a short walk after that.",
    "puzzles": [
     [
      "The tower set against you",
@@ -387,7 +387,7 @@
     ],
     [
      "The hydra's pool",
-     "When the hydra is hurt it goes under the water to recover. Four levers on the ledge above let the pool out. You have to leave the fight to reach each one, and with the pool half empty it can't hide from you."
+     "When the hydra is hurt it goes under the water to recover. Four levers on the ledge above let the pool out. You have to leave the fight to reach each one. With the pool half empty it can't hide from you."
     ]
    ],
    "ties": "Everything that the hunt has taught you is used once more on the way to the Eye. The last chamber has no puzzle, because the choice there is enough.",

@@ -1,16 +1,13 @@
-"""The review page of a reauthoring proposal (issue 166): each place as it is beside the place proposed, with its outline, what the
-quests need of it and what an approval would change, and the owner's choice, notes and edits of the text beside them.
+"""The review page of a reauthoring proposal (issue 166): what the owner has still to answer comes first, and what he has answered is one folded list.
 
     ~/.argonia/venv/bin/python -m tools.newworld.design_pages.reauthoring [OUT.html]     default out/newworld/reauthoring/index.html
 
-It reads newworld/proposals/issue-166/{proposals,quests,province,place-check,moving}.json (quests.json: a main quest redesigned with its places), the identity table (newworld/sources/styles/identities.json) and
-the place records as they stand. The owner's answers are in the page's own database, collection `choices`, one document a place:
-{choice: new|old|mix, note, edits: {field: text}}, with `general` (note), `fixes` (no: {place id: true}, note) and `moving` (pick: {place id: yes|no}) for the moving parts of moving.json,
-which stand apart from the choice of the place itself, and `quest-<id>` ({choice, note}) for each redesigned quest. A give of
-proposals.json whose first part is "+" is a new thing; any other is the part of the record's own line that finds it.
-province.json is what he asked of every place: `economy` (place id: its new line) for each place without a proposal of its own, and
-`dead` (id, verdict keep|less|gone|tale|stays, who, text) for each place with undead or the like. His answers: `province` {econ: {id: "old"}, dead:
-{id: "old"}, edits: {id: text}, notes: {region or "dead": text}}."""
+It reads newworld/proposals/issue-166/: `hunt` (the dungeons of the main quest), `quests` (a main quest redesigned whole), `moving` (things that move:
+`kind: use` is offered, `taken` is answered), `puzzles` (the line each dungeon would have, by who built it) and `proposals` (a place beside its rewrite,
+shown for the ids in OPEN); and the place records as they stand.
+His answers are in the page's own database, collection `choices`: `hunt`, `moving` and `puzzles` ({pick: {id: yes|no}, notes: {id: text}}),
+`quest-<id>` ({choice: new|old, note}), one document a place ({choice: new|old|mix, note, edits: {field: text}}) and `general` ({note}).
+Answers to sections that have left the page (`fixes`, `province`, the other places) stay in the database untouched."""
 import json
 import sys
 from pathlib import Path
@@ -20,6 +17,11 @@ from tools.newworld import outlines, place_record as R
 ROOT = Path(__file__).resolve().parents[3]
 PROP = ROOT / "newworld/proposals/issue-166"
 FIELDS = ["summary", "look", "under", "people", "economy", "history", "dangers"]
+OPEN = ["abandoned-village-m4-m109"]    # the places he has not answered
+SETTLED = [["The other 30 places", "Each of them is being written the way that you chose, with your notes and your edits."],
+           ["The undead", "All of the proposals, as you said."],
+           ["What each place lives on, and the small fixes to other places", "You struck none of them, so I am using them all."],
+           ["Four things that move", "Jarecai, Aunike Crown, Truowa and Uluo. You said yes to these. Capstan House, Mir-Xal and Lujei Ferry are gone, as you asked."]]
 
 
 def outline(text):
@@ -29,36 +31,38 @@ def outline(text):
             "p": [[int(cut), " ".join(f"{x:g},{y:g}" for x, y in p)] for cut, p in polys]}
 
 
+def read(name):
+    return json.loads((PROP / f"{name}.json").read_text())
+
+
 def data():
     recs = R.records()
     where = {(p := json.loads(line))["id"]: p for line in open(ROOT / "newworld/story/data/db/place.jsonl")}
     table = json.loads((ROOT / "newworld/sources/styles/identities.json").read_text())
     who, reg = {p["id"]: p["name"] for p in table["peoples"]}, {r["id"]: r["name"] for r in table["regions"]}
-    out = []
-    for p in json.loads((PROP / "proposals.json").read_text())["places"]:
-        r, at = recs[p["id"]], where[p["id"]]
+
+    def named(row):
+        return row | {"name": where[row["id"]]["name"], "what": recs[row["id"]].get("what") or "",
+                      "region": reg.get(where[row["id"]]["region_id"], where[row["id"]]["region_id"])}
+    places = []
+    for p in read("proposals")["places"]:
+        if p["id"] not in OPEN or p.get("applied"):
+            continue
+        r = recs[p["id"]]
         old = {"summary": r.get("summary", "")} | {n["aspect"]: n["text"] for n in r.get("notes", [])}
-        out.append({"id": p["id"], "name": at["name"], "group": p["group"], "degree": p["degree"], "who": who[p["who"]],
-                    "region": reg.get(at["region_id"], at["region_id"]), "what": [r.get("what", ""), p["what"]],
-                    "idea": [p["lore"], p["here"], p["cite"]], "do": p["do"], "old": {f: old.get(f, "") for f in FIELDS},
-                    "new": {f: p[f] for f in FIELDS}, "shape": [outline(r["made"]["outline"]), outline(p["made"]["outline"])],
-                    "gives": [["" if a == "+" else next(g["detail"] for g in r["gives"] if a in g["detail"]), b] for a, b in p["gives"]],
-                    "stay": len(r["gives"]) - sum(a != "+" for a, _ in p["gives"]), "answer": p.get("answer", ""), "needs": p["needs"], "ground": p["ground"],
-                    "pieces": p["made"]["pieces"], "rooms": p["made"]["interiors"], "down": p["downstream"]})
-    fixes = [{"id": c["id"], "name": where[c["id"]]["name"], "group": c["group"], "plain": c.get("plain", "")}
-             for c in json.loads((PROP / "place-check.json").read_text())["places"] if c["verdict"] != "fits"]
-    koth = next(p for p in table["peoples"] if p["id"] == "kothringi")
-    checked = len(json.loads((PROP / "place-check.json").read_text())["places"])
-    moving = json.loads((PROP / "moving.json").read_text())
-    for m in moving["places"]:
-        m["name"], m["what"] = where[m["id"]]["name"], recs[m["id"]].get("what", "")
-    quests = json.loads((PROP / "quests.json").read_text())["quests"]
-    pv = json.loads((PROP / "province.json").read_text())
-    econ = [{"id": i, "name": where[i]["name"], "region": reg.get(where[i]["region_id"], where[i]["region_id"]), "new": t,
-             "old": next((n["text"] for n in recs[i].get("notes", []) if n["aspect"] == "economy"), "")} for i, t in pv["economy"].items()]
-    dead = [d | {"name": where[d["id"]]["name"], "what": recs[d["id"]].get("what") or "",
-                 "region": reg.get(where[d["id"]]["region_id"], where[d["id"]]["region_id"])} for d in pv["dead"]]
-    return {"places": out, "econ": econ, "dead": dead, "deadintro": pv["deadintro"], "quests": quests, "fixes": fixes, "koth": koth, "checked": checked, "moving": moving}
+        places.append(named({"id": p["id"]}) | {
+            "who": who[p["who"]], "what": [r.get("what", ""), p["what"]], "idea": [p["lore"], p["here"], p["cite"]], "do": p["do"],
+            "old": {f: old.get(f, "") for f in FIELDS}, "new": {f: p[f] for f in FIELDS},
+            "shape": [outline(r["made"]["outline"]), outline(p["made"]["outline"])],
+            "gives": [["" if a == "+" else next(g["detail"] for g in r["gives"] if a in g["detail"]), b] for a, b in p["gives"]],
+            "stay": len(r["gives"]) - sum(a != "+" for a, _ in p["gives"]), "answer": p.get("answer", ""), "needs": p["needs"],
+            "ground": p["ground"], "pieces": p["made"]["pieces"], "rooms": p["made"]["interiors"], "down": p["downstream"]})
+    moving, puzzles = read("moving"), read("puzzles")
+    moving["places"] = [named(m) for m in moving["places"] if m["kind"] == "use" and not m.get("applied")]
+    puzzles["places"] = [named(p) for p in puzzles["places"] if not p.get("applied")]
+    for n in puzzles["none"]:
+        n["names"] = sorted(where[i]["name"] for i in n["ids"])
+    return {"places": places, "quests": read("quests")["quests"], "hunt": read("hunt"), "moving": moving, "puzzles": puzzles, "settled": SETTLED}
 
 
 def main(argv):

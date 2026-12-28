@@ -1,10 +1,17 @@
 {
  "about": "Issue 166, items 21 and 22: the one sentence that each dungeon-type place would have about its puzzles or traps, in the manner of the people who made it (docs/design/dungeon-design.md, The province's works). High level only: the puzzle itself is designed with the place. `works` is the thing worked, checked so that no place shares it with its nearest neighbour; `need`: sure (Skyrim's own content does it) or try (one trial first). `none` is every dungeon-type place without one, with the reason. A proposal: no record is changed until he has taken a line.",
+ "idea": [
+  "Whoever built a place decides what its puzzles are made of. The old Argonians left levers, weights and water gates. The Kothringi left bells, metal rope and polished silver. The Lilmothiit built no machines at all, so their burrows are full of false ends and thin floors.",
+  "The region changes how those works behave now. The same Argonian water gate is choked with silt in Murkwood, stands under the sea in Benthic Yobesh and still turns up on the mesa.",
+  "No dungeon has the same thing to work as the dungeon nearest to it. A rule that you learn in an easy place comes back in a harder one. The lever that opens when you push it and bites when you pull it is under Risen Lotus early on. You meet it again in Stone Claws, in the Tumbled Xanmeer and at last in Teku-Sul.",
+  "In safe country a puzzle has one step and a mistake only frightens you. In the worst country the works are broken or under water. You have to see how they were meant to go, but a mistake can kill you.",
+  "Each of these places gets one line in its description and nothing more. The puzzle itself is designed along with the place, by the new guide to dungeons (docs/design/dungeon-design.md in the repository)."
+ ],
  "styles": [
   {
    "id": "xanmeer",
    "name": "The old Argonian temples",
-   "kind": "Weights hung on pulleys, water gates, and levers that do one thing when they are pushed and another when they are pulled. They are cut in stone and fitted in bronze. Most have failed because of silt, lost weights and gates that no longer shut.",
+   "kind": "Weights hung on pulleys, water gates and levers that do one thing when they are pushed and another when they are pulled. They are cut in stone and fitted in bronze. Most have failed because of silt, lost weights and gates that no longer shut.",
    "lore": "The lever, the hanging weights, the darts and the blades are in the lore. Water gates are known on the island of Solstice, and using them here is ours."
   },
   {
@@ -58,7 +65,7 @@
   {
    "id": "tribes",
    "name": "The living tribes",
-   "kind": "Snares, swinging weights, flint vine, and the stakes that pin down the dead. Some of it was hung last week.",
+   "kind": "Snares, swinging weights, flint vine and the stakes that pin down the dead. Some of it was hung last week.",
    "lore": "Flint vine and grave-stakes are in the lore. The snares are ours."
   },
   {
@@ -769,7 +776,7 @@
   },
   {
    "name": "Already have their own",
-   "why": "Kelp-Mouth has its flooded passage, Ra'tal Den its blades and darts, Canebrake its falling gate, Medusa Fig its live figures among the stone ones, Uxith-Tzel its stake, and Hollow Tide Camp its tripwire.",
+   "why": "Kelp-Mouth has its flooded passage, Ra'tal Den its blades and darts, Canebrake its falling gate, Medusa Fig its live figures among the stone ones, Uxith-Tzel its stake and Hollow Tide Camp its tripwire.",
    "ids": [
     "cave-m32-m92",
     "lilmothiit-ruin-m6-m97",

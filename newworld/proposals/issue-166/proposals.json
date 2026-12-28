@@ -683,7 +683,7 @@
    "do": "Swim a drowned street from attic to attic, then follow the rope of a sunken cart train to where the gold went.",
    "summary": "Zul-Etha was a carters' village on the road from Soulrest. It has been under water since 3E 427. Three roof peaks still stand clear, and a train of eleven heavy carts lies along the street below, roped nose to tail. People say that the bank of the channel broke. The carters broke it themselves to hide a load of gold.",
    "look": "Three steep roof peaks stand in a row out of clear green water. Beside them a plank platform leans on its posts, with a salvage crew's tents and a raft. From the platform a visitor can see straight down into the street. Gabled houses line both sides of it with their doors open. A long dark line runs down the middle, which turns out to be carts. Crocodiles swim slowly between the houses.",
-   "under": "Each of the three peaks is a dry attic, entered through the ceiling of the flooded house beneath. One was a family's sleeping loft and one a rope store. A fish-bone shrine to the Hist stands in the third, where the fishers of Natai leave offerings. At the end of the street the rope of the cart train runs in at the doors of the carters' hall and down a flooded ramp. It comes up in a stable cut into the rock, with stalls for twenty beasts and good air. The twelfth cart is there.",
+   "under": "Each of the three peaks is a dry attic, entered through the ceiling of the flooded house beneath. One was a family's sleeping loft and one a rope store. A fish-bone shrine to the Hist stands in the third, where the fishers of Natai leave offerings. At the end of the street the rope of the cart train runs in at the doors of the carters' hall and down a flooded ramp. It comes up in a yard cut into the rock with good air in it. A stable for twenty beasts, a smithy, a feed store and a cart shed open off the yard. The twelfth cart is at the back of the stable. A well at the far end goes up to the bank.",
    "people": "No families live here. Sabira, a Khajiit captain from Soulrest, is camped on the platform with three divers. A Natai fisherman, Mends-the-Net, is trapped in the second attic.",
    "economy": "Gold. The twelfth cart is loaded with ingots that a smith or a jeweller can use. Salvagers have been taking the houses' iron and good timber for years.",
    "history": "The carters hauled ore and gold to the coast. When the tribes rose, the road ahead was cut and the train was caught at Zul-Etha. The carters filled eleven carts with rock and hid the twelfth. They cut the bank at night, then moved to Mir-Xal and said that it had broken by itself. Two of them stayed below with the gold and died there.",
@@ -694,7 +694,7 @@
     "crown": "three roof peaks in a row above clear water",
     "outline": "c-18,12,6;c0,12,7;c18,12,6;L32,7,2,0,2;b-4,5,.8,6.4",
     "materials": "Drowned timber houses, thatch and weed. A train of ox carts, rope, grey ore.",
-    "interiors": "Three drowned houses with a dry attic each, the carters' hall, and the stable under the village. The street is out of doors.",
+    "interiors": "Seven drowned houses with air under their roofs, the carters' hall with its hoist, and the yard, stable, smithy, feed store, cart shed and well under the village. The street is out of doors.",
     "kits": [
      {
       "kit": "argonian-stilt-reed",
@@ -729,7 +729,7 @@
     ],
     [
      "Main quest 8 as proposed: a dry way out",
-     "From the stable a drovers' stair goes up to the bank. A cart blocks it, and it can be moved from the inside."
+     "A well behind the stable goes up to the bank, with rungs in its side. Its lid opens from the inside."
     ]
    ],
    "ground": "No change.",
@@ -739,7 +739,7 @@
     "Every mention of crocodiles on the roofs"
    ],
    "group": "quest",
-   "answer": "Rewritten together with main quest 8, which is below. The crocodiles are in the water and never on a roof."
+   "answer": "Rewritten together with main quest 8, which you can read among the main quest's dungeons on this page. The crocodiles are in the water and never on a roof."
   },
   {
    "id": "kothringi-ruin-m25-m80",

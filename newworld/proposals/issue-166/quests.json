@@ -10,11 +10,11 @@
     "toklea"
    ],
    "idea": "The answer to the keystone is carved on a dead woman's grave-stake. It is under a village that its own people drowned to hide a train of gold.",
-   "wrong": "Now you talk to the elder, swim to a chest, swim back and are told the answer. The drowned village has no people and no secret in it. The stake is a price that you pay, and it has nothing to do with the keystone.",
+   "wrong": "Now you talk to the elder, swim to a chest, swim back and are told the answer. The drowned village has no people and no secret in it. The stake is a price that you pay. It has nothing to do with the keystone.",
    "truth": [
     "Listens-to-Stone led the Chime-Keepers of Toklea at the end of the Third Era. She went to Eurydike and found out what the keystone opens. She feared that treasure hunters would dig up the knights, so she told her family that the answer would be buried with her, carved on her grave-stake.",
     "A carver in Soulrest made the stake. It was sent home in 3E 427 with a train of gold carts, just as the tribes rose and began to destroy the mines. The carters of Zul-Etha were afraid that the Legion or the tribes would kill them for the gold. They hid it in the stable under the village, cut the bank of the channel in the night and let the water in. Then they walked to Mir-Xal and said that the bank had broken by itself.",
-    "Listens-to-Stone was buried with a plain stake. This year's high water has covered her grave, and the stake is working loose. If it comes out, she'll rise. Hums-the-Long-Note is her great-granddaughter and is afraid of that."
+    "Listens-to-Stone was buried with a plain stake. This year's high water has covered her grave. The stake is working loose. If it comes out, she'll rise. Hums-the-Long-Note is her great-granddaughter and is afraid of that."
    ],
    "now": [
     "Show the keystone to the elder in Toklea.",
@@ -25,7 +25,7 @@
    "steps": [
     [
      "Toklea",
-     "You show the keystone to Hums-the-Long-Note in the Greathouse. She knows whose secret it is. She doesn't know the answer. It was carved on a stake that never came home. She shows you the grave from the round quay. It is under water now, and its plain stake is leaning.",
+     "You show the keystone to Hums-the-Long-Note in the Greathouse. She knows whose secret it is. She doesn't know the answer. It was carved on a stake that never came home. She shows you the grave from the round quay. It is under water now. Its plain stake is leaning.",
      ""
     ],
     [
@@ -35,17 +35,17 @@
     ],
     [
      "Zul-Etha, the drowned street",
-     "Each roof peak is an attic with air in it, and you come up into it through the ceiling of the house below. You swim from one attic to the next with crocodiles in the street outside. Some of the hatches are blocked by what floated up against them, so you have to find a way round to the other side. In the second attic you meet Mends-the-Net, the Natai fisherman who first saw the stake. He is hiding from Sabira's crew and from the crocodiles. He has noticed that the rope joining the carts doesn't end at the last one.",
+     "Each roof peak is an attic with air in it. You come up into it through the ceiling of the house below. You swim from one attic to the next with crocodiles in the street outside. Some of the hatches are blocked by what floated up against them, so you have to find a way round to the other side. In the second attic you meet Mends-the-Net, the Natai fisherman who first saw the stake. He is hiding from Sabira's crew and from the crocodiles. He has noticed that the rope joining the carts doesn't end at the last one.",
      "Shoot the crocodiles from an attic window. Calm them with Illusion. Or swim close along the house walls without being seen."
     ],
     [
      "Zul-Etha, the carters' hall",
-     "The rope runs in at the doors of the carters' hall and down to a gate at the top of a flooded ramp. The carters lifted loads here with a hoist that has a stone weight on the other end of its rope. Three of the carts outside are full of stones. You load the hoist, and the gate comes up.",
+     "The rope runs in at the doors of the carters' hall and down to a gate at the top of a flooded ramp. The carters lifted loads here with a hoist that has a stone weight on the other end of its rope. Three of the carts outside are full of stones. You load the hoist and the gate comes up.",
      "Raise the gate with the hoist. Or squeeze through the broken bars at the bottom of it, which takes a longer breath."
     ],
     [
      "Zul-Etha, the hidden stable",
-     "The ramp comes up in a yard cut into the rock, with a stable, a smithy and a feed store round it, and the air is still good. The twelfth cart stands at the back with the gold in it. Beside it are the chest with the stake and the bones of two carters who stayed to guard them. One of them scratched the truth about the flood on the wall. An old bull crocodile lives in the pool between you and the cart. The carters' pump still works. It lowers the pool until he is stuck in the deep end. A well at the back takes you up to the bank when you have finished.",
+     "The ramp comes up in a yard cut into the rock, with a stable, a smithy and a feed store round it. The air is still good. The twelfth cart stands at the back with the gold in it. Beside it are the chest with the stake and the bones of two carters who stayed to guard them. One of them scratched the truth about the flood on the wall. An old bull crocodile lives in the pool between you and the cart. The carters' pump still works. It lowers the pool until he is stuck in the deep end. A well at the back takes you up to the bank when you have finished.",
      "Pump the pool down and walk past. Kill him from the ledge. Calm him. Or go round by the feeding troughs while he is at the other end."
     ],
     [
@@ -55,7 +55,7 @@
     ],
     [
      "Toklea, the grave",
-     "The families gather on the quay at dusk with lamps. You dive to the grave among the drowned houses and set the carved stake in it, and Reeh-Tus sings the keystone's song from above. Listens-to-Stone has her own story over her at last.",
+     "The families gather on the quay at dusk with lamps. You dive to the grave among the drowned houses and set the carved stake in it. Reeh-Tus sings the keystone's song from above. Listens-to-Stone has her own story over her at last.",
      "Dive with it yourself. Or, if you can't stay under so long, give it to Reeh-Tus and watch from the quay."
     ],
     [
@@ -104,7 +104,7 @@
     "kothringi-ruin-m25-m80"
    ],
    "idea": "Under the knights' hall is the road that the priest-kings took to the Root. The knights shut it with its own water gates and guarded it until they died, and their captain had himself buried across it.",
-   "wrong": "Now you walk down one barracks room, search a pack, open a door and leave. You never find out who the knights were or what they guarded, and the Unbound are three people at a fire.",
+   "wrong": "Now you walk down one barracks room, search a pack, open a door and leave. You never find out who the knights were or what they guarded. The Unbound are three people at a fire.",
    "truth": [
     "The priest-kings of the Argonians cut a great road under the ground toward the Root. The people who cut it set water gates along it, so that it could be flooded or drained. When the last king fell, his Kothringi knights were ordered to break the road so that he could not be followed. They smashed the last gate and let the water in. They built their hall over the way down and guarded it from then on, though Gideon knew them as part of its garrison.",
     "The Flu reached them in 2E 560. Their captain was the first to die. He had drawn a map of what lay past the broken road and locked it away in a mine. His knights buried him across the road with the mine's mark, as he had asked. The rest of the garrison barred the barracks from the outside with the sick and the well together inside. That is why these dead don't rest."
@@ -133,17 +133,17 @@
     ],
     [
      "Eurydike, the cistern",
-     "The stair goes down past the knights' workshops to a great cistern. A stone gate in its wall is worked by two old levers, and here you find out what it does. It empties this hall and fills the next one. The knights built a door of their own beside it, with four bronze plates that ring when they are struck. The orders for the watch are still painted on the wall, and they give the order of the notes.",
+     "The stair goes down past the knights' workshops to a great cistern. A stone gate in its wall is worked by two old levers. Here you find out what it does. It empties this hall and fills the next one. The knights built a door of their own beside it, with four bronze plates that ring when they are struck. The orders for the watch are still painted on the wall. They give the order of the notes.",
      "Work the water gate and walk through. Strike the plates in the right order. Or climb down the broken wall behind the workshops."
     ],
     [
      "Eurydike, the kings' road",
-     "You come out on a road as wide as a river, paved in black stone and going down into the dark. Four carved kings as tall as houses stand along it, and there is a water gate at the foot of each. A deep drain of clear water runs down one side. Five of the Unbound are camped at the lowest part with lamps and jars of sap. The pit round the tomb behind them is full of water, and they don't know how to empty it. The bottles in their packs are the grey paste. It is a poison that paralyses, and one of them can't move his hand because he spilled it.",
+     "You come out on a road as wide as a river, paved in black stone and going down into the dark. Four carved kings as tall as houses stand along it, with a water gate at the foot of each. A deep drain of clear water runs down one side. Five of the Unbound are camped at the lowest part with lamps and jars of sap. The pit round the tomb behind them is full of water. They don't know how to empty it. The bottles in their packs are the grey paste. It is a poison that paralyses. One of them can't move his hand because he spilled it.",
      "Fight them. Calm them with Illusion. Swim past in the drain. Or open the second king's gate, which floods their camp, puts out the lamps and drives them up on to the steps."
     ],
     [
      "Eurydike, the tomb",
-     "With the gates set in the right order, the pit round the tomb is dry and its door can be reached. The keystone opens it. The captain is sitting inside in his mail with the bronze disc on a stand behind him, and he gets up when he notices you. An account is cut in the wall. It says that the knights broke the road on their king's order, and that the captain's map of the way beyond is locked up under this mark. Past the tomb the road runs on a little way and goes down under black water. The gate that should drain it has no wheel.",
+     "With the gates set in the right order, the pit round the tomb is dry and its door can be reached. The keystone opens it. The captain is sitting inside in his mail with the bronze disc on a stand behind him. He gets up when he notices you. An account is cut in the wall. It says that the knights broke the road on their king's order, and that the captain's map of the way beyond is locked up under this mark. Past the tomb the road runs on a little way and goes down under black water. The gate that should drain it has no wheel.",
      "Drain the pit, or climb down the ladder that the masons left in its side. Then fight him, turn him, or take the disc before he sees you."
     ],
     [
@@ -178,7 +178,7 @@
    "stays": [
     "You still learn that the grey paste is a poison, and still wonder why they would seal a tree. If you ask Weeps-for-No-Tree, she says to ask your employers how they knew that she would be here.",
     "It still ends with the disc and Vicrium, so quest 10 starts as before. The Unbound still haven't reached the mine when you get there.",
-    "Nesh-Deeka having to ask is a clue to the ending. The order sees what the Hist trees see, and there are none under the stone."
+    "Nesh-Deeka having to ask is a clue to the ending. The order sees what the Hist trees see, but there are none under the stone."
    ],
    "ours": "The lore says that Kothringi knights were a large part of Gideon's garrison and that the Flu killed their people from 2E 560. Argonians of the island of Solstice send water through carved tunnels with gates. Our story already says that the knights guarded the kings' road. Placing the road here, its water gates, the breaking of it and the barred door are ours.",
    "down": [
@@ -188,7 +188,7 @@
     "One line for Cuts-the-Old-Knot in quest 17",
     "A line for Gideon's diggers and guards about the barred door"
    ],
-   "made": "Quests can already do most of the things in this one. The new one is water that rises and falls between set heights in a closed hall. Skyrim's own Dragonborn dungeons do it, and we would try it once before building on it. The road has to be built. The main quest can be finished without moving any water."
+   "made": "Quests can already do most of the things in this one. The new one is water that rises and falls between set heights in a closed hall. Skyrim's own Dragonborn dungeons do it, but we would try it once before building on it. The road has to be built. The main quest can be finished without moving any water."
   }
  ]
 }
