@@ -1,9 +1,9 @@
 {
  "about": "The owner's page of the dungeon guide (docs/design/dungeon-design.md), shown first on the review page of issue 166. It says less than the guide and never anything different. His answers are in the page's database, document `guide` ({pick: {id: value}, notes: {section: text}}).",
- "lede": "A dungeon is one hard problem that you walk about inside. Its rooms, enemies, traps, locks and supplies are all parts of that problem, and you get to the end because you've understood the place, and not because your numbers went up.",
+ "lede": "A dungeon is one hard problem that you walk about inside, and solving it is how you get to the end. There's no way round.",
  "sub": "This is a draft for you to change. No place has been redesigned with it, and none will be until you've signed it off. After that we try it on a few of the main quest's places. The full guide that the agents follow is about four times as long as this page.",
  "smoke": {
-  "text": "Here's a made-up example that you can try. A warren of kilns is cut into a hill, and the peat underneath has been burning for years. Smoke has to go somewhere, so whatever you clear, you fill somewhere else. The smoke that chokes you is also what keeps a nest of wasps asleep.",
+  "text": "Here's a made-up example that you can try. A warren of kilns is cut into a hill, and the peat underneath has been burning for years. Smoke has to go somewhere, so whatever you clear, you fill somewhere else. The same smoke keeps a nest of wasps asleep. The prize is in the deep hall, behind a slab that hangs on the dampers' chains.",
   "states": [
    {
     "id": "found",
@@ -18,12 +18,12 @@
     ],
     "deep": [
      0,
-     "queen awake"
+     "slab shut"
     ],
     "chim": 0,
     "front": "you're here",
-    "gives": "You can climb the chimney past the nest without waking it.",
-    "takes": "You can't breathe in the east, and the robbers sit between you and the wheel."
+    "gives": "You can see down the barred chimney to the deep hall, and the light on the prize.",
+    "takes": "You can't breathe in the east, and the slab is the only way down."
    },
    {
     "id": "wheel",
@@ -38,12 +38,12 @@
     ],
     "deep": [
      0,
-     "queen awake"
+     "slab shut"
     ],
     "chim": 0,
     "front": "robbers run here",
-    "gives": "The east is clear, and the pin at its far end lets you work each damper by itself.",
-    "takes": "You've filled the hall that you were standing in. The robbers have fled to the front hall ahead of you, and the nest is awake."
+    "gives": "The east is clear. The pin that ties the two dampers together is at its far end.",
+    "takes": "You've filled the hall that you were standing in. The robbers have reached the front hall first, and the nest is awake."
    },
    {
     "id": "shut",
@@ -58,17 +58,21 @@
     ],
     "deep": [
      1,
-     "queen asleep"
+     "open, queen asleep"
     ],
     "chim": 1,
     "front": "clear",
-    "gives": "The queen sleeps, so the hardest fight in the place can start with her helpless.",
-    "takes": "You can't breathe down there for long either, and you've shut your own quick way home."
+    "gives": "With the pin out, both dampers drop together and their weight lifts the slab. The queen is asleep in the smoke.",
+    "takes": "You can't breathe in there for long. Let the air in and she wakes."
    }
   ],
-  "after": "Nothing in it can be done without changing something else, trying every lever wakes the nest, and a fighter can still win by going in and killing the queen while she's awake."
+  "after": "Shutting one damper had always opened the other, so you have to undo what you learnt to get in. Nothing else opens the slab: it has no lock, the chimney is barred, and nobody in there knows the answer."
  },
  "rules": [
+  [
+   "The puzzle is the way",
+   "Solving it is the only way to go on, as in a shrine in Breath of the Wild. Nothing goes round it."
+  ],
   [
    "One idea",
    "The whole place comes down to one sentence about how it works. Every room uses that idea, bends it or breaks it."
@@ -78,12 +82,12 @@
    "It can be in two to four states. Each thing you do opens one way and shuts another, so rooms you know ask you something new."
   ],
   [
-   "See it, be refused, come back",
-   "You see the prize early and can't reach it. Later you stand in the same spot, knowing more."
+   "Somebody made it, for a reason",
+   "It was made by the people who built the place, or by the people in it now. Where nobody would have, there's no puzzle."
   ],
   [
-   "Everything asks a question",
-   "Each fight, trap, gap and lock has at least two good answers, and one of them is already in the room."
+   "See it, be refused, come back",
+   "You see the prize early and can't reach it. Later you stand in the same spot, knowing more."
   ],
   [
    "Safe, worse, turned round, proved",
@@ -94,31 +98,31 @@
    "It's hard because two rules meet or a habit lets you down. It's never hard because a switch was hidden or the controls were fiddly."
   ],
   [
+   "Every fight asks a question too",
+   "Enemies are hard because of where they stand and what they do. The answers are lying in the room."
+  ],
+  [
    "Failing teaches you",
    "You can see what beat you, and you can try something different within a minute or two."
   ],
   [
-   "Your build changes the problem",
-   "A lockpicker, a mage, a fighter and a climber can each have their own way. It leads to a different kind of trouble, and never straight to the prize."
+   "Every build solves the same puzzle",
+   "If it needs a spell, a mage knows it, a fighter wins the scroll and a thief steals it. Then they all do the same thinking."
   ],
   [
-   "Supplies are part of it",
-   "Health doesn't come back by itself in our game. What a place costs you, and what it offers against that, is designed too."
-  ],
-  [
-   "Never stuck, never levelled to you",
-   "There's a way on from every spot in every state. How dangerous a place is depends on where it is in the province."
-  ],
-  [
-   "It explains itself without words",
-   "Things look like what they do, answer at once and sound right. The journal gives you the goal and never the answer."
+   "Stuck is fair, trapped is not",
+   "You can be stopped until you work it out. You're never shut in with no way to reach the answer. Danger never follows your level."
   ],
   [
    "It could stand nowhere else",
-   "Who built it, what has happened to it and who is in it now decide what the problem is made of."
+   "No two dungeons in the province ask the same thing of you."
   ]
  ],
  "tests": [
+  [
+   "The walk-round test",
+   "Take the puzzle away. If you could still finish, it was decoration, so the way round is shut or the puzzle is cut."
+  ],
   [
    "The five locks test",
    "If you can do the tasks in any order and none of them changes another, it's a corridor with chores on it. This is what you disliked in Tears of the Kingdom's temples."
@@ -141,7 +145,7 @@
   [
    "From Dark Souls",
    "Enemies placed as problems. Levels that make one argument from start to finish. A boss that tests what the way there taught you. Habits that are taught and then broken once.",
-   "We leave out bosses that can only be hurt by doing a trick, long walks back through nothing, and ambushes that you could never have seen coming."
+   "We leave out bosses where you repeat one fiddly trick, long walks back through nothing, and ambushes that you could never have seen coming."
   ],
   [
    "From puzzle makers",
@@ -222,6 +226,7 @@
    ]
   ],
   "never": [
+   "A way past for whoever gets stuck. The cure is better clues",
    "More steps of the same kind",
    "A hidden switch on the only way through",
    "Fiddly controls or jumps measured in inches",
@@ -231,36 +236,31 @@
   ]
  },
  "builds": {
-  "text": "Any lock in Skyrim can be opened by anyone with enough picks and patience, so a lock by itself doesn't stop anybody. If your way in simply skipped the problem, everyone would take it. So each way in puts you somewhere different, and each is paid for differently. Two or three builds get a way of their own in each dungeon, and every build gets its share across the province.",
-  "door": "One door: a strongroom in a ruined fort, barred on the inside, with robbers in the hall in front",
+  "text": "Nobody gets a way round. Some puzzles need a thing before you can work them, and each build gets it by what it's good at. Here the pin in the kiln is stuck fast in old glaze, and only fire frees it.",
+  "door": "Getting the fire",
   "ways": [
    [
-    "Anyone who works it out",
-    "The bar is on the drawbridge's chain. Letting down the bridge lifts the bar.",
-    "The men across the ditch come over it."
+    "A mage",
+    "Knows a fire spell already. If a quest leads here, an earlier step taught or sold it.",
+    "It costs magicka, and light and noise in there wake things."
    ],
    [
     "A fighter",
-    "The robbers' captain has the key to a back way in. He's much tougher than the rest, and he never leaves his yard.",
-    "He costs you health that won't come back by itself."
+    "Beats the robbers' wizard, who has a scroll of fire.",
+    "Be quick, or he reads it at you."
    ],
    [
     "A thief",
-    "His spare key is in a locked box beside his bed. The lock is easy.",
-    "Two men are playing dice in that room, and his dogs are waiting at the back door."
+    "Takes another scroll from the locked chest beside the captain's bed.",
+    "Two men are playing dice in that room."
    ],
    [
-    "A mage",
-    "Any fire spell burns through the swollen shutters.",
-    "There's oil on the floor inside, unless you think to drain it first."
-   ],
-   [
-    "Anyone with a scroll",
-    "The robbers' wizard has a scroll of fire. There's another on a dead scout under the bridge.",
-    "Kill the wizard quickly or he'll read it at you."
+    "Whoever explores",
+    "Finds the third on a dead scout, on a ledge under the bridge.",
+    "You have to climb down to it."
    ]
   ],
-  "magic": "When a place wants magic it takes any spell of the right kind, and never one named spell. If a quest leads there, an earlier step teaches or sells one. Everyone else can find a scroll, in a spot where a mage would struggle to get it."
+  "magic": "The fire doesn't tell you what to burn, so after that everyone does the same thinking. Places that need magic take any spell of the right kind, and never one named spell. A door that isn't a puzzle, such as a locked store, can still be picked or opened with a key that you win in a fight."
  },
  "climb": {
   "text": "You've settled how climbing works: when your stamina runs out you fall, and none comes back until you're standing on something. The change is written up for the next big session, and every design assumes it. Heights are the same for everyone, so a wall you can't manage today is a reason to come back.",
@@ -287,7 +287,7 @@
    ]
   ],
   "note": "These heights are worked out from the climbing mod's own figures, and nobody has timed a climb in our game yet.",
-  "use": "About one dungeon in five would use a climb on purpose, for example a chimney that you can only climb while it's clear of smoke. In the rest, every wall is checked so that a climb can skip a room but never the whole idea. If a wall mustn't be climbed, you can see why: it overhangs, it's broken, or it moves."
+  "use": "In about one dungeon in five a climb would be part of the puzzle, for example a great wall whose line of ledges you have to find from below. In the rest, every wall is checked so that a climb can save you a walk but never skip a puzzle. If a wall mustn't be climbed, you can see why: it overhangs, it's broken, or it moves."
  },
  "vary": {
   "text": "The twelve rules make the dungeons one family. Eight choices make them different. Next to its three nearest neighbours, and next to the main quest's dungeons before and after it, a place can share at most two of the eight.",
@@ -317,8 +317,8 @@
     "and what they want"
    ],
    [
-    "Which builds get their own way",
-    "two or three of them"
+    "What you have to get first",
+    "a spell, a key, a missing part, or nothing but the thought"
    ],
    [
     "How it ends",
@@ -439,12 +439,16 @@
  },
  "agents": [
   [
-   "Start from what happened there",
-   "They settle who built it, what went wrong and who's in it now."
+   "Ask whether it's a dungeon",
+   "They settle who built it, what went wrong, who's in it now, and who would have made a puzzle there. If nobody would, they stop."
   ],
   [
    "Find the one idea",
    "They try two or three on paper for every one that's used."
+  ],
+  [
+   "Say what has to be solved",
+   "Each essential puzzle gets one sentence, with what you can't reach until it's done."
   ],
   [
    "Write the states and the map",
@@ -455,12 +459,12 @@
    "Each has its answers, and the place where you first see it coming."
   ],
   [
-   "Plan the ways through, and the cost",
-   "They decide which builds get their own way, and how many healing potions a clean run and a bad run use up."
+   "Plan what each build gets, and the cost",
+   "This includes how many healing potions a clean run and a bad run use up."
   ],
   [
    "A different agent tries to break it",
-   "It walks the plan as a fighter, a mage, a thief, a climber, someone who falls down every hole and someone who tries every lever. One failure sends the design back."
+   "It takes each puzzle out and tries to finish anyway, by climbing, swimming, picking and talking. Then it tries to get trapped. One failure sends the design back."
   ],
   [
    "Then the rooms are built bare and walked",
@@ -471,10 +475,6 @@
   [
    "Copy how Skyrim did it, or don't",
    "We copy Skyrim where it did a thing well. Dungeons and puzzles are the named exception."
-  ],
-  [
-   "Always a way past, or much harder",
-   "Nobody is ever stopped for good in the main quest, but the second way is now a challenge of its own. The old guide allowed a plain way round."
   ],
   [
    "Easy puzzles in safe country",
@@ -506,7 +506,7 @@
    ]
   }
  ],
- "older": "The main quest dungeons and the puzzle lines further down the review page were written before this guide, so you don't need to answer those yet. At least two of them fail the pillar test: the star tables at Teku-Sul and the four-faced stones at Vorannuhl. Once you've signed off the guide, I'll go through all of them against it and bring you better ones.",
+ "older": "The main quest dungeons and the puzzle lines on the review page were written before this guide, so you don't need to answer those yet. The main quest ones have ways past their puzzles, and those will go. At least two also fail the pillar test: the star tables at Teku-Sul and the four-faced stones at Vorannuhl. Once you've signed off the guide, I'll design them all again by it.",
  "length": {
   "text": "You've settled this for now: lengths vary, decided place by place. What the place is comes first, because a wreck has the rooms of a ship. Then harder country means longer dungeons. These are the usual numbers of rooms, and a place outside them needs a reason.",
   "bands": [
@@ -543,5 +543,39 @@
   ],
   "note": "Of any dungeon and its three nearest neighbours, at most two can be the same size, so you can't guess what you're walking into. A few short, savage places sit in the worst country. The main quest's dungeons vary too, but each still has many rooms on several levels.",
   "enemy": "An enemy that you can't beat the first time is allowed. It happens once in the main quest, where you're meant to lose and find out why. Anywhere else you can see it first and stay out of its way. I'll ask you before choosing which main quest it goes in."
- }
+ },
+ "shapes": {
+  "text": "These are your two shapes, and any other design goes back.",
+  "list": [
+   [
+    "The puzzle is essential",
+    "There's no way round. This is the default, and it's what we want nearly always. No spare key, ladder, cracked wall or longer path is put beside it. It can have more than one answer if each answer comes from understanding the place."
+   ],
+   [
+    "The puzzle is a secret way",
+    "This is rare. The main way is something else, such as a very hard fight, and the puzzle gets you past it. It's hidden like an Easter egg, nothing points to it, and it's hard. If you find it, you can choose the fight or the puzzle."
+   ]
+  ],
+  "who": "A place only has puzzles or traps if somebody had a reason to make them. That can be its builders, or the people in it now: robbers string wires, and a hostile village digs pits. Risen Lotus fails that, so I've withdrawn what I proposed there. A friendly place can have something that works like a puzzle without anyone calling it one, such as a broken hoist that you mend for a neighbour and then ride up to somewhere worth going.",
+  "tells": "If solving a puzzle also tells you something about what you came for, that's a bonus. The puzzle's job is to stand between you and the end.",
+  "works": "Because you can't go round it, an essential puzzle has to work every time. Lost pieces come back, you can put it back to how you found it, it stays solved, and it's tried in the game with a save in the middle before the place is finished."
+ },
+ "came": [
+  [
+   "\"There is always another way past\"",
+   "It wasn't a ruling of yours. An agent wrote it into the first dungeon guide on 28 December: \"A way round every one of them. A player who can't or won't solve it can still finish.\" It gave no source. Your rule of 6 November, that every main quest has two ways through on different skills, sat in the quest skills beside it and made it look right. I've rewritten both."
+  ],
+  [
+   "\"Solving them tells you something about what you came for\"",
+   "The same agent wrote that on the same day, as a rule for every main quest dungeon. With the ways round beside it, telling the story became all that the puzzles were for. It's now a bonus."
+  ],
+  [
+   "How it came out the opposite of Zelda",
+   "The research did say that Nintendo asks for three solutions to each shrine, which means three ways of solving it. The note then talked about which \"bypasses\" to allow, and the guide went on to add ways of not solving it at all. I've corrected the note too."
+  ],
+  [
+   "Puzzles at Risen Lotus",
+   "The old guide gave puzzles to any ruin, cave or wreck that the main quest visits. It never asked who would have made them. That's now the first question."
+  ]
+ ]
 }

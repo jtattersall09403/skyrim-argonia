@@ -53,9 +53,9 @@ Every one needs one trial in a walk session the owner asks for.
 1. **Noise lure.** Turns "beasts go there" into one call, with no change to their day. Trial: lever rings a bell, a hostile creature comes, one of a friendly kind does not.
 2. **Throwing with noise and breakage (po3 Grab And Throw).** One dependency gives distraction, striking a far target and knocking things down. Trial: load on 1.7.104; a jar thrown draws a foe and breaks a breakable; a quest item cannot be lost.
 3. **Grab and release events (held).** A puzzle can know he is carrying the stone without polling. Trial: the event fires for our own placed object, and after save and load.
-4. **Our own breakable wall, floor and vine.** A build route through or a way opened by force, all in records. Trial: one destructible piece of ours, its collision before and after.
+4. **Our own breakable wall, floor and vine.** A way opened by force or fire, all in records. Trial: one destructible piece of ours, its collision before and after.
 5. **Updraft and slow fall through po3 velocity and gravity (held).** Shafts, long drops and a current in an air room with no new dependency. Trial: player in a column for ten seconds, third and first person, no jitter, no fall damage, save inside it.
-6. **Freeze points on water.** A frost user gets a second way across, which fits "two answers at least". Trial: one scripted ice slab on a frost hit (records), stood on; Frostwalker only if free freezing is wanted.
+6. **Freeze points on water.** A pool can be crossed by whoever has got hold of frost. Trial: one scripted ice slab on a frost hit (records), stood on; Frostwalker only if free freezing is wanted.
 7. **Weight plate (small plugin).** Lets the player solve with anything heavy, which invites several answers. Trial: ten mixed objects dropped on one plate, twice reloaded, same total each time.
 8. **Knock-off and wall-impact damage.** Makes where a foe stands the puzzle. Trial: the mod loads; a shout or power attack off a ledge kills; followers are safe.
 9. **Camera pan to the goal.** "He sees the goal first" and hears-and-sees answers. Trial: a three-second path, controls returned, combat interrupting it.

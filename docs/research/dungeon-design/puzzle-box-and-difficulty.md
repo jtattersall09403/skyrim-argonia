@@ -245,7 +245,7 @@ See the return message; they are in this order: (1) cycles beat trees, with unsa
 ## Recommendations
 
 1. Edit docs/design/dungeon-design.md only. Add a "graph" step to section 2 (order of work) and a "harder by insight" list to section 4. Evidence: the doc has neither, grep found no Boss Keys, Jaquays, cycle or three-clue text anywhere in the repo.
-2. Replace the doc's "Two answers at least, three if they come easily" with three routes by role (puzzle, build, fight) per D, because Spector's postmortem says routes had to be planned by hand.
+2. Not taken up: three routes by role (puzzle, build, fight). That is how immersive sims work. The owner's rule is that a puzzle is essential and has no way round (2026-12-29).
 3. Add a graph audit to the place check: every lock has a reachable key, every one-way edge has a far-side exit (the doc already says "Never stuck", so only the tool is missing).
 
 ## Could not reach

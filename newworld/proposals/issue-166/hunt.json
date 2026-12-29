@@ -1,39 +1,12 @@
 {
- "about": "Issue 166, item 24: what each main quest that goes to a dungeon would have in it, by docs/design/dungeon-design.md. `now` is what the quest has today, `size` and `shape` the size and layout asked of the builder, `puzzles` what the player works out, `ties` what they have to do with what the quest finds there, `other` the way through without each, `made` what the game needs. Quests 2, 6 and 7 go to finished places, so theirs are edits of those places. Quests 8 and 9 are written into quests.json as well. A proposal: no quest, place or explorer page changes until he approves.",
+ "about": "Issue 166, item 24: what each main quest that goes to a dungeon would have in it, by docs/design/dungeon-design.md. `now` is what the quest has today, `size` and `shape` the size and layout asked of the builder, `puzzles` what the player works out, `ties` what they have to do with what the quest finds there, `other` the ways past each, written before the owner ruled them out (2026-12-29) and to be designed out, `made` what the game needs. Quests 6 and 7 go to finished places, so theirs are edits of those places. Quests 8 and 9 are written into quests.json as well. A proposal: no quest, place or explorer page changes until he approves.",
  "none": [
   [
-   "Main quests 1, 3, 4 and 5",
-   "They go to towns, a landing and a camp in the open. None of them has a dungeon in it."
+   "Main quests 1 to 5",
+   "They go to towns, a landing, a camp in the open and the cave under Risen Lotus. None of those is a dungeon. I had proposed puzzles for the cave, and I've withdrawn them, because nobody there would have made any."
   ]
  ],
  "quests": [
-  {
-   "id": "mn02",
-   "code": "Main quest 2",
-   "title": "The moss in the cave",
-   "place": "The cave under Risen Lotus",
-   "places": [
-    "outpost-m11-m63"
-   ],
-   "now": "A winding passage goes down to a cave with a warm black lake, where you pick the moss.",
-   "size": "Four new rooms on two levels, with one way round.",
-   "shape": "The passage and the lake stay as they are. Four rooms are added off the passage, behind an old stone door. They come out on a high ledge above the lake. You can drop from it into the water near where you started.",
-   "puzzles": [
-    [
-     "The two-way lever",
-     "A lever carved as a reptile's head opens the stone door when you push it. When you pull it, darts fly across the far end of the room, so you see what a wrong pull does before one can hurt you. A pushing hand is carved on the door. Every old Argonian lever in the province works by this rule, so you learn it here, where a mistake costs you very little."
-    ],
-    [
-     "The ledge",
-     "The last room ends at a gap. A second lever on your side slides a stone bridge out over it, but only while a stone plate in the floor is pressed down. You push one of the shrine's jars on to the plate, or make the jump."
-    ]
-   ],
-   "traps": "The darts, and a loose slab in the last room that tips you into the lake.",
-   "ties": "The rooms were a shrine of the old Argonians, whose stone temples are called xanmeers. You see one of their carved kings here for the first time, well before you learn who those kings were.",
-   "other": "You can walk past the door. The moss doesn't depend on it.",
-   "made": "Lever, stone door and darts are all in the game's own content.",
-   "built": "This place is finished, so this would be an edit to it: one new door in the passage wall and the four rooms. Nothing that stands there would change."
-  },
   {
    "id": "mn06",
    "code": "Main quest 6",

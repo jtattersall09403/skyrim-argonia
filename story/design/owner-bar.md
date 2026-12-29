@@ -55,8 +55,13 @@ reads this first; a new ruling is added here the day it is made, as well as to o
 - Every quest uses named Skyrim skills and names which: One-Handed, Two-Handed, Archery, Block, Destruction,
   Alteration, Illusion, Conjuration, Restoration, Alchemy, Sneak, Lockpicking, Pickpocket, Speech
   (OR 2026-11-06, #50). Mysticism is not a school or a skill of ours: the schools are Skyrim's five (OR 2026-11-26). Swimming and climbing are not skills and do not count (OR 2026-11-06, #53).
-- Every main quest offers at least two ways through, each with different named skills, so different builds can
-  finish it (#50). "Different builds being able to complete main" (OR 2026-11-12).
+- Any build can finish every main quest. A step that needs a skill, such as picking a lock or sneaking, has a second way on a
+  different skill (#50, as restated 2026-12-29). "Different builds being able to complete main" (OR 2026-11-12).
+- A puzzle is essential by default, in the main quest too: solving it is the only way forward. "we can and very often should make it so that the only way to
+  progress is to solve a puzzle". No way round is added. The rare exception is a puzzle that is
+  itself a secret, unsignposted and hard way past something else, such as a hard fight. A puzzle exists only where somebody had a
+  reason to make it. If solving it tells the player something about what they came for, fine; the point is that it has to be solved. The one fault is a player who is trapped, "stuck in a room with a key-only
+  door to get out and no way to get to the key" (OR 2026-12-29).
 - A build is a mix of melee (of several kinds), ranged, stealth and magic, or one of them alone; stealth is always
   paired with another. "Talker" is not a build: "no one is playing Skyrim purely for speechcraft". A few quests may
   have a Speech way, and no quest assumes a player's main build is Speech (OR 2026-11-13, story explorer notes).

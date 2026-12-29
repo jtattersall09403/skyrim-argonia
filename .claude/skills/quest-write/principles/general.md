@@ -42,8 +42,9 @@ else is rewritten, never scripted [MW §1; MW §6.10; OB shape]. Each dramatic j
    Two-Handed, Archery, Block, Heavy Armor, Light Armor, Smithing, Destruction, Restoration, Alteration,
    Conjuration, Illusion, Enchanting, Alchemy, Sneak, Lockpicking, Pickpocket, Speech). Never talk-to-X-then-Y, never a chore. Why: using the character's skills is the fun [OB skills;
    AS P4; AS A].
-2. **A main quest has at least two ways through by different skills**, each able to go wrong in its own interesting
-   way, and none is the only way. Why: any build can finish the main quest [OB skills; AS P1; CD P1].
+2. **Any build can finish a main quest.** A puzzle is the only way on by default, because every build can solve it. A step that
+   needs a skill (a lock, a watched room, a spell) has a second way on a different skill, each able to go wrong in its own
+   interesting way. Why: any build can finish the main quest [OB skills; AS P1; CD P1].
 3. **A faction's quests lean on the faction's skills** (`profiles.yaml`), and each faction has drama and tension of
    its own kind: what it fights, who it fights, what it costs. Why: the guild feels real only when its work uses its
    craft [OB skills; OB bar; AS P6].
@@ -106,7 +107,8 @@ else is rewritten, never scripted [MW §1; MW §6.10; OB shape]. Each dramatic j
     one seems obvious [OW P1].
 19. **Concept clues say what happened; leads say where to go next.** Tag each clue; every stage the player reaches
     offers leads out, so the player is never stuck [OW P3; OW P4].
-20. **Three ways past every chokepoint** (a locked door, a name, a person who must be met), of different kinds: a
+20. **Three ways past every chokepoint** (a locked door, a name, a person who must be met; never a dungeon's puzzle,
+    which has to be solved), of different kinds: a
     key someone carries, a lock to pick, a Speech check, a price, a fight, a second person who knows [OW P2;
     OW M Chokepoint list].
 21. **The player deduces or decides; nobody hands over the answer** [OW R; ES A].

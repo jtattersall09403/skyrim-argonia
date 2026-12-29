@@ -91,9 +91,11 @@ reads only the "Local quests" bullet under "Line types" in questlines.md.
 | `principles/otherworldly.md` | HAUNTING, RITE, WONDER, Daedric and oddity quests |
 | `principles/choices.md` | a choice or several endings: what each outcome gives and costs in play, the outcome table, what builds each kind |
 
-A quest that sends the player into a ruin, tomb, cave, mine or wreck takes its obstacle from that place's own works: read
-[dungeon-design](../../../docs/design/dungeon-design.md), "In short" and sections 4, 5, 7 and 10, for what a problem there may be made of and the ways through it. Every dungeon that the main
-quest sends the player into has such problems on the quest's path, each with a second way through that is a challenge of its own. Where a way
+A quest that sends the player into a dungeon (a place where somebody had a reason to make puzzles or traps, by that guide's section 1; a
+village's cave gets none) takes its obstacle from that place's own works: read
+[dungeon-design](../../../docs/design/dungeon-design.md), "In short" and sections 1, 4, 5, 7 and 10, for what a puzzle there may be made of and what each build brings to it. Every dungeon that the main
+quest sends the player into has such problems on the quest's path, and its central puzzles have to be solved to go on: they take thought and no
+particular skill, so every build can solve them and no way round is written. A stage says that the way opens when the puzzle is solved. Where a way
 wants a spell, an earlier step of the quest teaches or sells one, and the dungeon has a scroll of it that some other build is better placed to get.
 
 Each shape lists the `shapeData` sections the record carries (`shapes.yaml`), each described under "Record additions"
@@ -109,8 +111,8 @@ general.md's table of dramatic jobs, not scripted. The rules below say how each 
 1. **Skills win the steps.** Each stage that asks something of the player lists the skills it uses (the list is
    general.md's principle 1); climbing and swimming are movement, not skills. A way
    through can go wrong as Skyrim's own systems make it go wrong: a check with a fixed threshold, a lock level, a
-   theft or pickpocket the crime system sees, a fight that can be lost. A main quest has at least two ways through on
-   different skills; a faction quest leans on its faction's skills (`profiles.yaml`). Hearing the task, handing over
+   theft or pickpocket the crime system sees, a fight that can be lost. In a main quest a step that needs a skill has a second
+   way on a different one, and a puzzle is by default the only way on; a faction quest leans on its faction's skills (`profiles.yaml`). Hearing the task, handing over
    and reporting carry no check; every way forward a check guards has at least one other way on a different skill, a
    price or a fight (general.md principle 20 aims at three), and the refusal line says so. A failed check may stay
    closed until the player returns stronger.

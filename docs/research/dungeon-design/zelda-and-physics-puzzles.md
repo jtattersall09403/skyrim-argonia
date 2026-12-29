@@ -7,7 +7,7 @@ Evidence for [the dungeon guide](../../design/dungeon-design.md), gathered from 
 
 1. Breath of the Wild makes puzzles from a few rules that hold everywhere, not from one-off contraptions.
 2. A lesson comes first without danger, then harder, then twisted, then proved (Mario's four steps; Valve's training and testing).
-3. Nintendo asked for three solutions for every shrine and dungeon. The builder then has to decide which bypasses are allowed.
+3. Nintendo asked for three solutions for every shrine and dungeon. These are three ways of solving it, and none of them skips it: a shrine can't be finished unsolved.
 4. The complaints are: too few puzzle ideas, too easy, the same shape for every temple (several jobs in any order), forced motion controls, and water layouts that confuse.
 5. For long, interlocked dungeons Zelda's newer temples are a weak model (Den of Geek, below). The older water dungeons give the idea of one state that changes the whole building.
 
@@ -160,5 +160,5 @@ Skipped or not reached: the GDC and CEDEC videos themselves; Zelda Dungeon, Game
 
 1. The guide should give each culture a small fixed set of mechanisms and one look for each, and give each dungeon one mechanism taught in four steps (sections 2 and 3).
 2. Use one hub-visible state per main dungeon (water, power, weight), with wings that change each other, rather than free-order locks alone (sections 6 and 7; Byrd).
-3. A main quest's dungeon may have moving parts that do not carry the player, each with a way round it ([the guide](../../design/dungeon-design.md), section 6).
+3. A main quest's dungeon may have moving parts that do not carry the player, and working one may be the only way on ([the guide](../../design/dungeon-design.md), section 6).
 4. Prefer conditions over keys (any weight, any flame), with a floor under anything the story needs (section 4; CLAUDE.md on quest states).

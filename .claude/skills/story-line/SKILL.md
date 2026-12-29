@@ -106,8 +106,9 @@ the document's own extrapolation, derived from cited lore and never from nothing
 - *Each quest is a different kind of job* (a locked box under a household's eyes, an errand into a swamp of
   beasts, a planned break-in, a drowned pump-house to set running again), with a turn at half to two-thirds and a finale that is
   a hard choice or a hard place.
-- *A treasure hunt goes through a real dungeon.* Every main quest that sends the player into a ruin, tomb, cave, mine or wreck gives
-  it problems to work out, each with a second way through, and has many rooms on several levels, longer where the country is harder
+- *A treasure hunt goes through a real dungeon.* Every main quest that sends the player into a dungeon (a place where
+  somebody had a reason to make puzzles or traps) gives
+  it puzzles that have to be solved to go on, and has many rooms on several levels, longer where the country is harder
   ([dungeon-design](../../../docs/design/dungeon-design.md), section 7). The outline's needs of that place say so, with what the puzzles are about.
 - *A title is true of its quest, and no two beside each other are built alike.* A line's titles are written together,
   in one list, as Skyrim's are: a thing (Blood on the Ice), an act (Hitting the Books), a place reached or left (Under
@@ -182,7 +183,8 @@ be built. Places are those the game loads, with their form keys.
 - **Moral ambiguity**: each side of a conflict arguable, a patron with something to hide, nobody who gets out free.
 - **Paperwork is rare and never the play**: where a document truly belongs (an outsider's papers, an ex-Imperial
   household's count) it is a thing to steal, swap or burn; no step is won by reading, counting or filing.
-- **Any build can finish the main quest**: every main quest has at least two ways through on different skills. A
+- **Any build can finish the main quest**: its puzzles are essential by default, because every build can solve them, and a
+  step that needs a skill has a second way on a different one. A
   faction's quests lean on the faction's skills.
 - **A new player can follow it** as it happens: names and local words given before they are used.
 - **Inside the ceiling**: an event the story needs has already happened and is found, is told by a witness, or

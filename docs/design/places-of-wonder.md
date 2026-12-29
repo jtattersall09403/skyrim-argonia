@@ -197,7 +197,7 @@ The design is ambitious in form and promises only what the game can do:
   on is cited ([by people](../../story/lore/topics/moving-things.md)), and it is something that the people of that place would make, use or live with. Each is one of
   the parts of [moving things](../research/skyrim/moving-things.md); one that carries the player needs our own plugin first. Nobody walks
   about at home on a thing that moves, nobody steers a boat, no sea, lake or river changes its height, and no way out depends on one. A main quest's dungeon may have moving parts that
-  do not carry the player, each with a way round it.
+  do not carry the player, and working one may be the only way on.
 - Water does what "Living with the water" below says that it can. A dive that everybody has to make is at most ten metres from air to
   air. Nobody crawls: a way through is at least 1.8 metres high.
 - What a quest or a spell does is one of the [blocks](blocks.md). There are no companions.

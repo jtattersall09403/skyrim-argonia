@@ -16,7 +16,7 @@ a culprit fought.
    one person. A clue is four steps (reach it, notice it, know what it is, connect it), so three is the least, never
    the aim [IN P1; IN P2].
 4. **Three ways past each chokepoint**, not only three clues: the vital door has a key someone carries, a lock, and a
-   person who will open it [IN P3].
+   person who will open it [IN P3]. A puzzle in a dungeon is not a chokepoint of this kind: it has to be solved.
 5. **Clues point to nodes** (people, places, things, groups, events), not to the next clue. The start offers three
    leads; every node the player must reach has three leads in from different nodes; after any two nodes are visited,
    three leads to the rest remain. Five to nine nodes to a cluster; a harder case adds a second cluster linked by a

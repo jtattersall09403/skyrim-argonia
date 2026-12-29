@@ -78,8 +78,8 @@ quests is a quest record. Fill every field; no quest text before fields 1 to 9 a
 
 - **Faction lines**: as above. Joining one closes another only where the rival map says so; the line never forces
   the player to stay [QL P8].
-- **The main quest** ("The Eye and the Root"): any build can finish it, each quest by at least two ways on different
-  skills; urgency is told and shown by consequence; every objective has a marker and directions in words; the
+- **The main quest** ("The Eye and the Root"): any build can finish it: its puzzles are essential, and a step that
+  needs a skill has a second way on another; urgency is told and shown by consequence; every objective has a marker and directions in words; the
   factions are part of its story; its three endings (CUT, CLAIM, MEND) each change what the player meets afterwards
   [OB skills; OB shape; QL P9; QL P10].
 - **Local quests**: one place's people and facts; a hook, two lines of enquiry, a discovery, a decision, a visible

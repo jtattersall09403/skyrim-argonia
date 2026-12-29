@@ -607,7 +607,7 @@ sketch together:
 - that a hostile band cannot reach the person who speaks at its edge, and that a level is right for its place;
 - that a stand-in person's lines, a choice's two sides and an ending's switches tell one story;
 - that the player's own words state nothing they may not yet have been told;
-- that every locked door between places has its ways past (key, pick, a line that unlocks it, another way round):
+- that every locked door between places has its ways past (key, pick, a line that unlocks it, another way round, or the puzzle that opens it, which may be the only one):
   the walk goes from place to place without doors;
 - that a thing placed in a container is one the container could hold, and a thing the player is told to take is
   where they are told it is.

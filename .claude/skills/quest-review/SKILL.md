@@ -22,7 +22,7 @@ true of the built world and buildable inside the ceiling, while changing it is c
 - **(c) Lore**: against canon or the extrapolation, or resting on an unsourced claim (checklist 19).
 - **(d) A Nordic element** we add, or anything levelled against the player.
 - **(e) The skill rule**: a step that asks something of the player and lists no skill, or whose only way cannot go
-  wrong; a main quest without two ways through on different skills; a faction quest that ignores its faction's
+  wrong; a main quest step that needs a skill and has no second way on another; a way round a puzzle (it is essential by default); a faction quest that ignores its faction's
   skills; a step whose entry, objective and target do not say what to do and where.
 - **(f) Outside the ceiling**: anything [quest-system](../quest-system/SKILL.md) does not list, even where the form
   would compile it (a line or journal entry that implies a person walks for the quest, an event staged in view, a
@@ -119,7 +119,7 @@ Play
 11. Is any task still offered or described after the quest has ended? Does each ending leave its people a greeting
     true of that ending, and does a line shared by several endings say only what is true of all?
 12. Is any fact given to two speakers in one place and stage window?
-13. Is there more than one approach somewhere, with different costs, one of them for a player with no stealth; does
+13. Where steps need a skill, is there more than one approach (never a way round a puzzle), with different costs, one of them for a player with no stealth; does
     every sneak way say what happens if the player is caught and which doors on it are locked (level, key); does the
     marker show the obvious route and leave the sneaky one to words; and is the quest long enough beside comparable
     Morrowind, Oblivion and Skyrim quests?

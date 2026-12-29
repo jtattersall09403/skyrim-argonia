@@ -137,7 +137,7 @@ The hunt runs through dangerous country (D3) into deadly country (D4), and its l
 province's worst ruins (D5). Section 9 lists the danger bands that the plot changes and how the player travels to
 each quest.
 
-Every quest has at least two ways through for different builds: melee of any kind, archery or magic,
+Any build can finish every quest. Its puzzles are essential, and a step that needs a skill has a second way for another build: melee of any kind, archery or magic,
 alone or with stealth beside them. A few quests also have a spoken way, which no quest needs. Every quest has a way
 for a player with no stealth. Every objective has a marker, and the marker shows the obvious way (the person with the
 key, the front door); a quieter way round is mentioned in the journal or by a person and left for the player to find.
