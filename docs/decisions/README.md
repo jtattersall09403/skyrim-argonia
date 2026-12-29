@@ -16,7 +16,7 @@ made redundant and deleted; their text is in git history.
 - [0024](0024-content-is-written-from-one-source-of-truth.md) Quests, dialogue and text are written from one record through the skills
 - [0025](0025-a-detectives-faction.md) A detectives' faction
 - [0032](0032-every-world-call-is-grounded-in-the-lore.md) Every world, people and quest call is grounded in the lore
-- [0034](0034-ask-how-bethesda-did-it-and-do-the-same.md) Before any rule of ours, ask how Bethesda did it
+- [0034](0034-ask-how-bethesda-did-it-and-do-the-same.md) Before any rule of ours, ask how Bethesda did it, and do the same where Skyrim did it well (dungeons and puzzles are the exception)
 - [0035](0035-nothing-is-levelled-against-the-player.md) Nothing is levelled against the player
 - [0037](0037-work-is-interrupt-proof.md) Work is interrupt-proof
 - [0039](0039-the-play-machine-is-a-g4dn-on-demand.md) The play machine is a g4dn.xlarge on demand
