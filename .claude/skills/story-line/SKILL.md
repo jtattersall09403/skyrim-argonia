@@ -108,7 +108,7 @@ the document's own extrapolation, derived from cited lore and never from nothing
   a hard choice or a hard place.
 - *A treasure hunt goes through a real dungeon.* Every main quest that sends the player into a dungeon (a place where
   somebody had a reason to make puzzles or traps) gives
-  it puzzles that have to be solved to go on, and has many rooms on several levels, longer where the country is harder
+  it puzzles that have to be solved to go on, and is long, with many rooms on several levels, in safe country too
   ([dungeon-design](../../../docs/design/dungeon-design.md), section 7). The outline's needs of that place say so, with what the puzzles are about.
 - *A title is true of its quest, and no two beside each other are built alike.* A line's titles are written together,
   in one list, as Skyrim's are: a thing (Blood on the Ice), an act (Hitting the Books), a place reached or left (Under

@@ -508,40 +508,45 @@
  ],
  "older": "The main quest dungeons and the puzzle lines on the review page were written before this guide, so you don't need to answer those yet. The main quest ones have ways past their puzzles, and those will go. At least two also fail the pillar test: the star tables at Teku-Sul and the four-faced stones at Vorannuhl. Once you've signed off the guide, I'll design them all again by it.",
  "length": {
-  "text": "You've settled this for now: lengths vary, decided place by place. What the place is comes first, because a wreck has the rooms of a ship. Then harder country means longer dungeons. These are the usual numbers of rooms, and a place outside them needs a reason.",
+  "text": "Long dungeons run right through the game. The worst country is always long and the two bands below it usually are. The safer country has a mix, so that the first dungeons you do aren't boring.",
   "bands": [
    [
     "Safest country",
-    1,
-    6,
-    "Up to 10"
+    "About half are long",
+    9,
+    20,
+    6
    ],
    [
     "Fairly safe",
-    3,
-    12,
-    "Up to 18"
+    "About half are long",
+    9,
+    25,
+    8
    ],
    [
     "Dangerous",
-    6,
-    18,
-    "Up to 30"
+    "About three in four are long",
+    12,
+    30,
+    8
    ],
    [
     "Very dangerous",
-    12,
-    28,
-    "Up to 40"
+    "About four in five are long",
+    15,
+    40,
+    8
    ],
    [
     "The worst",
+    "All are long",
     20,
-    40,
-    "Up to 60"
+    60,
+    0
    ]
   ],
-  "note": "Of any dungeon and its three nearest neighbours, at most two can be the same size, so you can't guess what you're walking into. A few short, savage places sit in the worst country. The main quest's dungeons vary too, but each still has many rooms on several levels.",
+  "note": "Danger decides how hard a dungeon is. A long one in safe country still has one rule and cheap mistakes, and it uses that rule in more ways. The short ones are minor places such as a wreck or a small cave. The main quest's dungeons are all long. If an idea isn't big enough for a long dungeon, agents find a better idea and never pad it.",
   "enemy": "An enemy that you can't beat the first time is allowed. It happens once in the main quest, where you're meant to lose and find out why. Anywhere else you can see it first and stay out of its way. I'll ask you before choosing which main quest it goes in."
  },
  "shapes": {

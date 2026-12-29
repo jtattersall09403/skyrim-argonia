@@ -160,34 +160,32 @@ whole shrine meant for children. These are plans, so the first one walked is tim
 
 ### How long each one is
 
-The owner's rule (2026-12-29): lengths vary, decided case by case by what suits the place and by its danger. Harder places are longer, and the
-province as a whole has a good spread. The band is where the place stands on the map and never the player's level.
+The owner's rule (2026-12-29): long dungeons run right through the game. The hardest band is always long and D3 and D4 are usually long. D1 and D2 are
+a mix of short and long, because the dungeons that everybody does first would be boring if they were all short. Some minor places can be short.
 
-| Band | Rooms, usually | May be as short as | May be as long as |
+"Long" is 9 rooms or more. "Short" is 1 to 8. The band is where the place stands on the map and never the player's level.
+
+| Band | How many are long | A long one here | A short one here |
 |---|---|---|---|
-| D1 | 1 to 6 | 1 | 10 |
-| D2 | 3 to 12 | 1 | 18 |
-| D3 | 6 to 18 | 1 | 30 |
-| D4 | 12 to 28 | 3 | 40 |
-| D5 | 20 to 40 | 6 | 60 |
+| D1 | about half | 9 to 20 rooms | 1 to 6 |
+| D2 | about half | 9 to 25 | 1 to 8 |
+| D3 | most, about three in four | 12 to 30 | 1 to 8, a minor place |
+| D4 | most, about four in five | 15 to 40 | 3 to 8, a minor place |
+| D5 | all | 20 to 60 | none |
 
-Choose in this order:
+- **Danger decides how hard it is, and doesn't decide that an easy one is short.** A long dungeon in safe country still has one rule and fair, cheap mistakes
+  (section 5, "How danger changes it"). It is long because that rule is used in more ways, with more to see and more ways back to places they know.
+- **The first dungeons that a new player is likely to meet include a long one**, good enough to be remembered.
+- **What the place is comes first within its band.** A wreck has the rooms of a ship. A king's burial city is long because it was a city. A place is never padded:
+  if there isn't enough in the idea for a long one, find a better idea, or make it one of the short ones.
+- **A short place is a minor one**, and it is still good: it asks one hard question and stops.
+- **Neighbours differ.** In D1 and D2, a dungeon and its three nearest have both short and long among them. Higher up, where most are long, they differ in how long and
+  in shape.
+- **Count them by band whenever a batch is designed**, against the table. Of the 103 places with a puzzle line today, only 11 are down as "sprawling", the size word that
+  means 9 rooms or more, so many will grow when they are designed.
 
-1. **What the place is.** A wreck has the rooms of a ship. A beast's hole may be one room at any band up to D3. A king's burial city is long because
-   it was a city. A place is never padded or cut to reach a figure.
-2. **Its band**, by the table. A place outside "usually" has a line on its sheet that says why.
-3. **Its neighbours.** Of a dungeon and its three nearest, no more than two are of one size (small, large or sprawling), and a player who goes from
-   one to the next should not be able to guess the length.
-4. **The province.** The sizes are counted for each band whenever a batch is designed. Longer on average at each band than at the one below, with some
-   short, savage places high up and one or two long, gentler ones low down. Of the 103 places with a puzzle line today, 41 are "large" ones at
-   D3, so that is where the lengths have to be spread the most.
-
-The record's size word (`under`) is made to agree when the place is designed. **The main quest's dungeons** follow the same rule among themselves, but
-each has many rooms on several levels, so the last column above is their floor, and their length above it comes from their band and from what the
-quest needs. Finished places
-that are only being added to are the exception.
-
-A short one is still good: it asks one hard question and stops.
+The record's size word (`under`) is made to agree when the place is designed. **The main quest's dungeons** are all long, whatever their band: the last column of the
+sizes above is their floor. Finished places that are only being added to are the exception.
 
 ## 2. The order of work
 
@@ -658,7 +656,7 @@ Everything above, and:
 
 - **Its puzzles are essential.** The quest can't be finished without solving them. That is what the player was sent there to do.
 - **Only where the quest goes to a dungeon.** A quest that goes to a village's cave, a camp or a town gets no puzzle for the sake of it (section 1).
-- **Many rooms on several levels, and not all of one length.** Section 1's last column is the least, and the harder ones are longer.
+- **Long, with many rooms on several levels, and not all of one length.** Section 1's last column is the least.
 - **Two to four puzzles out of one rule.** It is good if solving them shows the player something about what they came for, and nobody should strain to
   make it so.
 - **Any build can finish it.** A puzzle that takes thought is open to everyone. Where one needs a spell or a thing, every build can get it (section
