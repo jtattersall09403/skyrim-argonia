@@ -89,8 +89,30 @@ dungeons 74% have a trap, 59% a lever and only 22% a puzzle piece.
 **Minutes of play.** The rule's hardest use is planned at ten to twenty minutes the first time, and a fight that asks a question at two to five, with its failures. Nintendo planned ten minutes for a
 whole shrine meant for children. These are plans, so the first one walked is timed and this line is set to it.
 
-**Which are long.** Every dungeon of the main quest is long and complex, with many rooms on several levels. Elsewhere most are large or sprawling. A wreck, a hut's cellar or a beast's hole may be one
-room and still be good: it asks one hard question and stops. It is never padded to reach a size.
+### How long each one is
+
+The owner's rule (2026-12-29): lengths vary, decided case by case by what suits the place and by its danger. Harder places are longer, and the province as a whole has a good spread. The band is where the place stands on the map and never the player's level.
+
+| Band | Rooms, usually | May be as short as | May be as long as |
+|---|---|---|---|
+| D1 | 1 to 6 | 1 | 10 |
+| D2 | 3 to 12 | 1 | 18 |
+| D3 | 6 to 18 | 1 | 30 |
+| D4 | 12 to 28 | 3 | 40 |
+| D5 | 20 to 40 | 6 | 60 |
+
+Choose in this order:
+
+1. **What the place is.** A wreck has the rooms of a ship. A beast's hole may be one room at any band up to D3. A king's burial city is long because it was a city. A place is never padded or cut to reach a figure.
+2. **Its band**, by the table. A place outside "usually" has a line on its sheet that says why.
+3. **Its neighbours.** Of a dungeon and its three nearest, no more than two are of one size (small, large or sprawling), and a player who goes from one to the next should not be able to guess the length.
+4. **The province.** The sizes are counted for each band whenever a batch is designed. Longer on average at each band than at the one below, with some short, savage places high up and one or two long, gentler ones low down. Of the 103 places with a puzzle line today, 41 are "large" ones at
+   D3, so that is where the lengths have to be spread the most.
+
+The record's size word (`under`) is made to agree when the place is designed. **The main quest's dungeons** follow the same rule among themselves, but each has many rooms on several levels, so the last column above is their floor, and their length above it comes from their band and from what the quest needs. Finished places
+that are only being added to are the exception.
+
+A short one is still good: it asks one hard question and stops.
 
 ## 2. The order of work
 
@@ -479,7 +501,7 @@ It is strongest on the way on, on the lever and on the prize, and it always has 
 
 Everything above, and:
 
-- **Long, many rooms, many levels.** Section 1's last column is the least.
+- **Many rooms on several levels, and not all of one length.** Section 1's last column is the least, and the harder ones are longer (section 1, "How long each one is").
 - **Two to four problems out of one rule, tied to what the quest finds there.** The player understands the story better for having solved them. What each one has now is in
   [`hunt.json`](../../newworld/proposals/issue-166/hunt.json). Those proposals were written before this guide and are read against it once it is signed off.
 - **Nobody is ever stopped for good.** Each problem on the main way has a second way through with a different skill, one of which needs no stealth. The second way is a different challenge of its own weight. It is not a stair past the problem.
@@ -494,7 +516,7 @@ Everything above, and:
 Written before any room is made and kept with the place's design (`place-design`).
 
 ```
-PLACE, size, band
+PLACE, band, rooms, and why that length:            ITS THREE NEAREST, and their lengths:
 THE EIGHT CHOICES: built by / worked / kind of problem / shape / taken away / who is in it / builds with a way / how it ends
 THE IDEA, in one sentence about how the place works:
 STATES: a line each: what is open, what is shut, who is awake, what it sounds and looks like from the middle, which saved step of the quest or place holds it
@@ -525,7 +547,7 @@ TRIALS OWED before it is built:
 6. **The dullard's walk.** Someone who tries every lever in every position. How long does it take, and what does it cost? If that is the quickest way, the design is wrong.
 7. **The bill** (section 11): can someone who plays it cleanly finish on what they bring and what they find?
 8. **The clues.** Someone who is given only what each room shows says what they think the rule is, room by room. The first room where a careful reader is wrong and can't find out why is redesigned.
-9. **The difference** (section 5): two of eight at most.
+9. **The difference** (section 5): two of eight at most. The length differs from the neighbours' too (section 1).
 10. **The parts.** Is each marked now, or is its trial listed? Nothing says "now" that the table in section 4 doesn't.
 
 ## 9. What a record says
@@ -593,6 +615,16 @@ Each of the five arrives in a different part of the same trouble. Nobody walks i
 **Air** is part of the bill. A dive that everybody must make is 10 m at most from breath to breath, in a passage at least 1.8 m high. Longer ones are for those who can breathe water, who have the potion, or who found the pocket of air.
 
 **A place that can be left and come back to** is a mercy that Dark Souls uses well. Something in there that can't be beaten yet is good design if it can be seen, avoided and remembered.
+
+### The enemy that can't be beaten the first time
+
+Allowed by the owner (2026-12-29), in two forms:
+
+- **Once in the main quest, the meeting is forced and lost**, as with Seath in Dark Souls. The player wakes somewhere worse, with what they carried or within reach of it, and the way out shows them why it couldn't be hurt. The game must look and sound as if it meant this, so that nobody reloads a save or drinks every potion they have:
+  the enemy shrugs off the first blows in plain sight, and it is over quickly. Losing without the player's death is a new block, so it is tried in the game before the quest leans on it. Which quest has it is the owner's to approve.
+- **Anywhere else it can be seen first and avoided.** It guards something or wanders, the player can run or hide, and what would beat it can be found in that dungeon or in another. A player who comes back stronger may also simply win. It is strong, by its fixed band, and never made proof against a good fighter without a reason that can be seen.
+
+It is a rare thing: no more than one in ten dungeons, and never in two neighbours.
 
 ## 12. A dungeon worked through
 

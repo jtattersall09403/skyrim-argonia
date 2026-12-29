@@ -107,7 +107,7 @@ the document's own extrapolation, derived from cited lore and never from nothing
   beasts, a planned break-in, a drowned pump-house to set running again), with a turn at half to two-thirds and a finale that is
   a hard choice or a hard place.
 - *A treasure hunt goes through a real dungeon.* Every main quest that sends the player into a ruin, tomb, cave, mine or wreck gives
-  it problems to work out, each with a second way through, and is long enough to be a journey, of many rooms on several levels
+  it problems to work out, each with a second way through, and has many rooms on several levels, longer where the country is harder
   ([dungeon-design](../../../docs/design/dungeon-design.md), section 7). The outline's needs of that place say so, with what the puzzles are about.
 - *A title is true of its quest, and no two beside each other are built alike.* A line's titles are written together,
   in one list, as Skyrim's are: a thing (Blood on the Ice), an act (Hitting the Books), a place reached or left (Under
