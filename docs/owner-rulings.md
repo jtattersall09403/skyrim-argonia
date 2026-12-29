@@ -2672,7 +2672,11 @@ The rule: Most dungeon and delve places, the main quest's among them, have puzzl
 
 ## 2026-12-29: climbing in the design of places (chat)
 
-"And yeah, I want climbing in our game well fostered. We have free climb, so it's important for the guide to bear that in mind and to use it sometimes as well, deliberately, as part of the place design. ... don't overdo this, don't use it for everything. Just saying is another thing in the toolbox" The rule: Climbing is fostered: every dungeon is designed knowing the player can climb its fixed walls, and some, never all, use a climb on purpose as part of the place, a puzzle or a challenge. A way is limited by the shape of the wall, since stamina slows a climber and never stops one.
+"And yeah, I want climbing in our game well fostered. We have free climb, so it's important for the guide to bear that in mind and to use it sometimes as well, deliberately, as part of the place design. ... don't overdo this, don't use it for everything. Just saying is another thing in the toolbox"
+
+On running out of stamina: "I'm thinking more like how much stamina you have may affect how far you can climb, right? Like it does in Breath of the Wild." and "Yes I like that as how climbing should work. There is already a handover file for the next big session agent to work from, so add that climbing change into there, and yes, design on the assumption that we will implement it that way."
+
+The rule: Climbing is fostered: every dungeon is designed knowing the player can climb its fixed walls, and some, never all, use a climb on purpose as part of the place, a puzzle or a challenge. Stamina decides how far a player can climb, as in Breath of the Wild: at nothing they fall, and none comes back until they stand on something (our own version of FreeClimb, docs/phases/climbing-stamina.md). Places are designed on the assumption that it is done. A wall's height is fixed for everyone.
 
 ## 2026-12-29: how far we copy Skyrim, and adding to the engine (chat)
 

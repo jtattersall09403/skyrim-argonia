@@ -1,0 +1,111 @@
+{
+ "about": "The owner's page of the dungeon guide (docs/design/dungeon-design.md), shown first on the review page of issue 166. It says less than the guide and never anything different. His answers are in the page's database, document `guide` ({pick: {id: value}, notes: {section: text}}).",
+ "lede": "A dungeon is one hard problem that you walk about inside. Its rooms, enemies, traps, locks and supplies are all parts of that problem, and you get to the end because you've understood the place, and not because your numbers went up.",
+ "sub": "This is a draft for you to change. No place has been redesigned with it, and none will be until you've signed it off. After that we try it on a few of the main quest's places. The full guide that the agents follow is about four times as long as this page.",
+ "smoke": {
+  "text": "Here's a made-up example that you can try. A warren of kilns is cut into a hill, and the peat underneath has been burning for years. Smoke has to go somewhere, so whatever you clear, you fill somewhere else. The smoke that chokes you is also what keeps a nest of wasps asleep.",
+  "states": [
+   {"id": "found", "label": "As you find it", "west": [0, "robbers' camp"], "east": [1, "nest asleep"], "deep": [0, "queen awake"], "chim": 0, "front": "you're here",
+    "gives": "You can climb the chimney past the nest without waking it.", "takes": "You can't breathe in the east, and the robbers sit between you and the wheel."},
+   {"id": "wheel", "label": "Turn the great wheel", "west": [1, "wheel is here"], "east": [0, "nest awake"], "deep": [0, "queen awake"], "chim": 0, "front": "robbers run here",
+    "gives": "The east is clear, and the pin at its far end lets you work each damper by itself.", "takes": "You've filled the hall that you were standing in. The robbers have fled to the front hall ahead of you, and the nest is awake."},
+   {"id": "shut", "label": "Shut both dampers", "west": [0, "empty"], "east": [0, "nest awake"], "deep": [1, "queen asleep"], "chim": 1, "front": "clear",
+    "gives": "The queen sleeps, so the hardest fight in the place can start with her helpless.", "takes": "You can't breathe down there for long either, and you've shut your own quick way home."}
+  ],
+  "after": "Nothing in it can be done without changing something else, trying every lever wakes the nest, and a fighter can still win by going in and killing the queen while she's awake."
+ },
+ "rules": [
+  ["One idea", "The whole place comes down to one sentence about how it works. Every room uses that idea, bends it or breaks it."],
+  ["The building is the puzzle", "It can be in two to four states. Each thing you do opens one way and shuts another, so rooms you know ask you something new."],
+  ["See it, be refused, come back", "You see the prize early and can't reach it. Later you stand in the same spot, knowing more."],
+  ["Everything asks a question", "Each fight, trap, gap and lock has at least two good answers, and one of them is already in the room."],
+  ["Safe, worse, turned round, proved", "You learn a rule where a mistake is cheap. It gets harder one thing at a time, works against you once, and is tested at the end."],
+  ["Hard to work out, easy to do", "It's hard because two rules meet or a habit lets you down. It's never hard because a switch was hidden or the controls were fiddly."],
+  ["Failing teaches you", "You can see what beat you, and you can try something different within a minute or two."],
+  ["Your build changes the problem", "A lockpicker, a mage, a fighter and a climber can each have their own way. It leads to a different kind of trouble, and never straight to the prize."],
+  ["Supplies are part of it", "Health doesn't come back by itself in our game. What a place costs you, and what it offers against that, is designed too."],
+  ["Never stuck, never levelled to you", "There's a way on from every spot in every state. How dangerous a place is depends on where it is in the province."],
+  ["It explains itself without words", "Things look like what they do, answer at once and sound right. The journal gives you the goal and never the answer."],
+  ["It could stand nowhere else", "Who built it, what has happened to it and who is in it now decide what the problem is made of."]
+ ],
+ "tests": [
+  ["The five locks test", "If you can do the tasks in any order and none of them changes another, it's a corridor with chores on it. This is what you disliked in Tears of the Kingdom's temples."],
+  ["The pillar test", "If you can read the answer off a wall, or find it by trying every setting in under a minute, it's a lock with extra steps. This throws out Skyrim's turning pillars, and anything of ours that's one in disguise."],
+  ["The one room test", "If a room could be moved into another dungeon and nobody would notice, it isn't finished."]
+ ],
+ "from": [
+  ["From Zelda", "Whole buildings that change: a tower that drops a floor, a temple that turns over, one room's water level that is another room's key. From the shrines, a rule learnt safely and then twisted.", "We leave out the temples with five separate errands, and anything that's only hard to control, such as rolling a ball round a maze."],
+  ["From Dark Souls", "Enemies placed as problems. Levels that make one argument from start to finish. A boss that tests what the way there taught you. Habits that are taught and then broken once.", "We leave out bosses that can only be hurt by doing a trick, long walks back through nothing, and ambushes that you could never have seen coming."],
+  ["From puzzle makers", "Put two rules together and see what they do. Give three clues to anything that's needed. Throw most of the drafts away.", "We leave out riddles, codes to match and guessing what the designer meant."],
+  ["From Skyrim", "What the engine can do, how rooms are built and what they cost to run.", "We don't use its puzzles as a model. Some reviewers rate its dungeons above Oblivion's, but others fault the claw doors as too easy and many of the dungeons as linear and alike."]
+ ],
+ "fights": {
+  "text": "This is what Dark Souls does best, and it's where most of your time in a dungeon goes. A fight is a question that the room asks, and the answers are already lying in the room. Enemies are hard because of where they stand and what they do. More health isn't design.",
+  "steps": [
+   ["Two weak swordsmen in a small space", "an enemy"],
+   ["One throws fire from the edge of a drop, and one waits in a doorway", "if you chase one, the other has your back"],
+   ["An open square with a crossbow above it", "open ground against cover"],
+   ["A narrow bridge under the fire throwers, and a knight who comes in from the side", "time"],
+   ["A thrower behind you, two in front, and a ladder to a roof", "the same parts in a new order"],
+   ["Two knights under a stair, and an archer on a turret", "someone who punishes you for standing still"]
+  ],
+  "note": "The first level of Dark Souls, step by step. Each fight changes one thing, and you can see the danger on the bridge before you cross it.",
+  "questions": ["Which one do you turn your back on?", "Why won't they stay down?", "How do you reach the one who's doing the harm?", "This room is bad for you and the last one was good. Will they follow?", "What does this one never do?", "What will wake it?", "Who else does that trap hurt?", "What if you don't fight at all?"]
+ },
+ "hard": {
+  "use": [["Two rules meet", "You know both. Nobody has said what they do together."], ["The answer is made somewhere else", "What you do in one room is needed in another, or in a different place altogether."], ["Something is taken away", "Light, air, quiet, or the way back."], ["A habit lets you down", "It worked three times. There was a sign that the fourth would be different."], ["You work backwards", "You can see how it has to end, and must find the state that allows it."], ["There isn't enough", "Three lamps and four rooms."]],
+  "never": ["More steps of the same kind", "A hidden switch on the only way through", "Fiddly controls or jumps measured in inches", "Symbols to match, or a code in a note next door", "Waiting for a slow lift on every try", "Guessing what the designer meant"]
+ },
+ "builds": {
+  "text": "Any lock in Skyrim can be opened by anyone with enough picks and patience, so a lock by itself doesn't stop anybody. If your way in simply skipped the problem, everyone would take it. So each way in puts you somewhere different, and each is paid for differently. Two or three builds get a way of their own in each dungeon, and every build gets its share across the province.",
+  "door": "One door: a strongroom in a ruined fort, barred on the inside, with robbers in the hall in front",
+  "ways": [
+   ["Anyone who works it out", "The bar is on the drawbridge's chain. Letting down the bridge lifts the bar.", "The men across the ditch come over it."],
+   ["A fighter", "The robbers' captain has the key to a back way in. He's much tougher than the rest, and he never leaves his yard.", "He costs you health that won't come back by itself."],
+   ["A thief", "His spare key is in a locked box beside his bed. The lock is easy.", "Two men are playing dice in that room, and his dogs are waiting at the back door."],
+   ["A mage", "Any fire spell burns through the swollen shutters.", "There's oil on the floor inside, unless you think to drain it first."],
+   ["Anyone with a scroll", "The robbers' wizard has a scroll of fire. There's another on a dead scout under the bridge.", "Kill the wizard quickly or he'll read it at you."]
+  ],
+  "magic": "When a place wants magic it takes any spell of the right kind, and never one named spell. If a quest leads there, an earlier step teaches or sells one. Everyone else can find a scroll, in a spot where a mage would struggle to get it."
+ },
+ "climb": {
+  "text": "You've settled how climbing works: when your stamina runs out you fall, and none comes back until you're standing on something. The change is written up for the next big session, and every design assumes it. Heights are the same for everyone, so a wall you can't manage today is a reason to come back.",
+  "bars": [[8, "Up to 8 m", "Anyone. The most that the main way ever asks for."], [12, "8 to 12 m", "Anyone with 100 stamina who starts fresh. Falling hurts."], [27, "12 to 27 m", "You've raised your stamina to about 200, or you drink a potion on the wall."], [40, "More", "Nobody in one go. You need ledges, and finding the line between them is the puzzle."]],
+  "note": "These heights are worked out from the climbing mod's own figures, and nobody has timed a climb in our game yet.",
+  "use": "About one dungeon in five would use a climb on purpose, for example a chimney that you can only climb while it's clear of smoke. In the rest, every wall is checked so that a climb can skip a room but never the whole idea. If a wall mustn't be climbed, you can see why: it overhangs, it's broken, or it moves."
+ },
+ "vary": {
+  "text": "The twelve rules make the dungeons one family. Eight choices make them different. Next to its three nearest neighbours, and next to the main quest's dungeons before and after it, a place can share at most two of the eight.",
+  "choices": [["Who built it", "and who has changed it since"], ["What you work with", "water, smoke, weight, light, sound, rope, stone, beasts"], ["The kind of problem", "one of the twelve kinds listed here"], ["The shape", "a shaft, a ring, two halves that mirror each other, a tower on its side"], ["What's taken away", "light, air, quiet, the way back, or nothing"], ["Who's in it now", "and what they want"], ["Which builds get their own way", "two or three of them"], ["How it ends", "a fight, a choice, an escape, a thing mended, a truth"]],
+  "kinds": [["The building that changes", "Which state do you leave it in?"], ["The broken machine", "What was it for, and what's missing?"], ["What happened here", "The truth is the key."], ["Something to carry", "It hates light, water, noise or being put down."], ["Not enough", "What will you go without?"], ["The hunter", "Something in there can't be beaten yet."], ["The siege", "You take it from people who know it better than you."], ["Turned on its keepers", "You make the place fight for you."], ["One way in", "The door has gone. How do you get out?"], ["Two places, one answer", "What you learnt over there opens this."], ["The false place", "Part of what you're shown is a lie."], ["The ascent or the descent", "Find the line up a great wall or down a drowned well."]],
+  "note": "Some things stay the same everywhere, so that you get better at it. The old Argonians' levers always work the same way, and the signs for loose, fixed and trapped never change. A small wreck or cave is one of these done once: one room, one hard question and one real prize."
+ },
+ "can": {
+  "now": ["Levers, chains and wheels that move gates, bridges and stairs", "Plates that you can weigh down with a body, or set off with an arrow or a spell from far away", "Oil and gas that burn", "Traps that hurt enemies as well as you", "Climbing, swimming and diving", "Enemies who can be calmed, scared off or turned on each other"],
+  "trial": ["Water at several heights in one room", "Smoke, bad air or cold that you send from one wing to another", "Doors that answer a kind of magic, from a spell, scroll or staff", "Ropes, lamps and bells that you shoot", "A lamp or stone that changes the room while you carry it"],
+  "add": [["noise", "A noise that enemies go to look at", "Our own scripts."], ["throw", "Throwing things to distract, hit or break", "An open mod that we could add."], ["break", "Our own walls, floors and vines that break", "Our own data, with no new mod."], ["air", "Rising air, slow falls and a current that pushes you", "A mod that we already have. We'd need to see whether it's smooth."], ["ice", "Water that freezes where you hit it with frost", "Our own scripts, at set places."], ["weigh", "A plate that really weighs what's on it", "A small plugin of our own."], ["view", "The view turning for a moment to show what you've just opened", "A mod that we'd need to read first."], ["ride", "Lifts, rafts and floors that carry you", "A large plugin of our own, and the most work of them all."]],
+  "no": "I found no mod that does these: light that really bounces off mirrors, seas or rivers that rise, or swinging on ropes. There are no shouts or followers in our game, so nothing can depend on them."
+ },
+ "agents": [
+  ["Start from what happened there", "They settle who built it, what went wrong and who's in it now."],
+  ["Find the one idea", "They try two or three on paper for every one that's used."],
+  ["Write the states and the map", "This covers every lock, key, one-way door, drop and climb, and what each needs."],
+  ["Write each fight and trap as a question", "Each has its answers, and the place where you first see it coming."],
+  ["Plan the ways through, and the cost", "They decide which builds get their own way, and how many healing potions a clean run and a bad run use up."],
+  ["A different agent tries to break it", "It walks the plan as a fighter, a mage, a thief, a climber, someone who falls down every hole and someone who tries every lever. One failure sends the design back."],
+  ["Then the rooms are built bare and walked", "Only after that do the enemies, traps, light and furniture go in."]
+ ],
+ "settled": [
+  ["Copy how Skyrim did it, or don't", "We copy Skyrim where it did a thing well. Dungeons and puzzles are the named exception."],
+  ["Always a way past, or much harder", "Nobody is ever stopped for good in the main quest, but the second way is now a challenge of its own. The old guide allowed a plain way round."],
+  ["Easy puzzles in safe country", "The old guide made them childishly simple, with one step and the answer in the same room. Now the first ones have fewer parts, and still take real thought."],
+  ["Traps", "Skyrim's own trap damage goes up with your level. That breaks your rule, so ours get fixed damage of their own."],
+  ["Tides", "The old guide had tides at a door in the Althii Archipelago. The province has no tides, so that's gone."]
+ ],
+ "asks": [
+  {"id": "sign", "q": "Is the guide ready to use?", "text": "If you sign it off, I'd try it first on two or three main quest dungeons and show you those designs before doing any more.", "opts": [["yes", "Sign it off"], ["changes", "Not yet, see my notes"]]},
+  {"id": "size", "q": "Do all dungeons have to be long, or only the main quest's?", "text": "On 28 December you said that \"all the dungeons must be long and complex\", in a sentence about the main quest. I've read it as the main quest's dungeons. Most of the others would be large too, but a shipwreck or a small cave could be one room with one hard question.", "opts": [["main", "Small ones are fine"], ["all", "All of them long"]]},
+  {"id": "seath", "q": "Can a dungeon have an enemy that you can't beat the first time you meet it?", "text": "Dark Souls does this with the dragon Seath: you lose, wake up in his prison and have to find out why he couldn't be hurt. I'd allow it once in the main quest, and in other places only where you can see the thing and avoid it.", "opts": [["yes", "Yes, like that"], ["avoid", "Only if I can avoid it"], ["no", "No"]]}
+ ],
+ "older": "The main quest dungeons and the puzzle lines further down the review page were written before this guide, so you don't need to answer those yet. At least two of them fail the pillar test: the star tables at Teku-Sul and the four-faced stones at Vorannuhl. Once you've signed off the guide, I'll go through all of them against it and bring you better ones."
+}

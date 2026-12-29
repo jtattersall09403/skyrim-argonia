@@ -92,8 +92,9 @@ reads only the "Local quests" bullet under "Line types" in questlines.md.
 | `principles/choices.md` | a choice or several endings: what each outcome gives and costs in play, the outcome table, what builds each kind |
 
 A quest that sends the player into a ruin, tomb, cave, mine or wreck takes its obstacle from that place's own works: read
-[dungeon-design](../../../docs/design/dungeon-design.md), sections 4, 5 and 7, for what a puzzle there may be made of and the way round it. Every dungeon that the main
-quest sends the player into has puzzles on the quest's path, each with its way round.
+[dungeon-design](../../../docs/design/dungeon-design.md), "In short" and sections 4, 5, 7 and 10, for what a problem there may be made of and the ways through it. Every dungeon that the main
+quest sends the player into has such problems on the quest's path, each with a second way through that is a challenge of its own. Where a way
+wants a spell, an earlier step of the quest teaches or sells one, and the dungeon has a scroll of it that some other build is better placed to get.
 
 Each shape lists the `shapeData` sections the record carries (`shapes.yaml`), each described under "Record additions"
 in its file (a THEFT first sets `theftMode`, `commit` when the player steals and `solve` when they find the thief,

@@ -2,10 +2,10 @@
 
     ~/.argonia/venv/bin/python -m tools.newworld.design_pages.reauthoring [OUT.html]     default out/newworld/reauthoring/index.html
 
-It reads newworld/proposals/issue-166/: `hunt` (the dungeons of the main quest), `quests` (a main quest redesigned whole), `moving` (things that move:
+It reads newworld/proposals/issue-166/: `guide` (the owner's page of docs/design/dungeon-design.md, its own view at #guide), `hunt` (the dungeons of the main quest), `quests` (a main quest redesigned whole), `moving` (things that move:
 `kind: use` is offered, `taken` is answered), `puzzles` (the line each dungeon would have, by who built it) and `proposals` (a place beside its rewrite,
 shown for the ids in OPEN); and the place records as they stand.
-His answers are in the page's own database, collection `choices`: `hunt`, `moving` and `puzzles` ({pick: {id: yes|no}, notes: {id: text}}),
+His answers are in the page's own database, collection `choices`: `guide`, `hunt`, `moving` and `puzzles` ({pick: {id: value}, notes: {id: text}}),
 `quest-<id>` ({choice: new|old, note}), one document a place ({choice: new|old|mix, note, edits: {field: text}}) and `general` ({note}).
 Answers to sections that have left the page (`fixes`, `province`, the other places) stay in the database untouched."""
 import json
@@ -62,7 +62,7 @@ def data():
     puzzles["places"] = [named(p) for p in puzzles["places"] if not p.get("applied")]
     for n in puzzles["none"]:
         n["names"] = sorted(where[i]["name"] for i in n["ids"])
-    return {"places": places, "quests": read("quests")["quests"], "hunt": read("hunt"), "moving": moving, "puzzles": puzzles, "settled": SETTLED}
+    return {"guide": read("guide"), "places": places, "quests": read("quests")["quests"], "hunt": read("hunt"), "moving": moving, "puzzles": puzzles, "settled": SETTLED}
 
 
 def main(argv):
