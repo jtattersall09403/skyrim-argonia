@@ -2,13 +2,16 @@
 
     ~/.argonia/venv/bin/python -m tools.newworld.design_pages.reauthoring [OUT.html]     default out/newworld/reauthoring/index.html
 
-It reads newworld/proposals/issue-166/: `guide` (the owner's page of docs/design/dungeon-design.md, its own view at #guide), `hunt` (the dungeons of the main quest), `quests` (a main quest redesigned whole), `moving` (things that move:
+It reads newworld/proposals/issue-166/: `guide` (what is asked of him about the guide; the guide's own view at #guide is
+docs/design/dungeon-design.md and dungeon-examples.md themselves, with the plans), `hunt` (the dungeons of the main quest), `quests` (a main quest redesigned whole), `moving` (things that move:
 `kind: use` is offered, `taken` is answered), `puzzles` (the line each dungeon would have, by who built it) and `proposals` (a place beside its rewrite,
 shown for the ids in OPEN); and the place records as they stand.
 His answers are in the page's own database, collection `choices`: `guide`, `hunt`, `moving` and `puzzles` ({pick: {id: value}, notes: {id: text}}),
 `quest-<id>` ({choice: new|old, note}), one document a place ({choice: new|old|mix, note, edits: {field: text}}) and `general` ({note}).
 Answers to sections that have left the page (`fixes`, `province`, the other places) stay in the database untouched."""
+import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -16,6 +19,7 @@ from tools.newworld import outlines, place_record as R
 
 ROOT = Path(__file__).resolve().parents[3]
 PROP = ROOT / "newworld/proposals/issue-166"
+REPO = "https://github.com/jtattersall09403/skyrim-argonia/blob/claude/adoring-wozniak-vszeep/"
 FIELDS = ["summary", "look", "under", "people", "economy", "history", "dangers"]
 OPEN = ["abandoned-village-m4-m109"]    # the places he has not answered
 SETTLED = [["The other 30 places", "Each of them is being written the way that you chose, with your notes and your edits."],
@@ -33,6 +37,72 @@ def outline(text):
 
 def read(name):
     return json.loads((PROP / f"{name}.json").read_text())
+
+
+def inline(s, base):
+    s = html.escape(s, quote=False)
+
+    def link(m):
+        text, to = m.groups()
+        if to.startswith("dungeon-examples.md"):
+            return f'<a href="#guide" data-to="{"eg-" + n.group(1) if (n := re.search("#([0-9]+)-", to)) else "g-examples"}">{text}</a>'
+        if to == "dungeon-design.md":
+            return text
+        return f'<a href="{to if to.startswith("http") else REPO + str((base / to).resolve().relative_to(ROOT))}">{text}</a>'
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    return re.sub(r"\*(.+?)\*", r"<i>\1</i>", s)
+
+
+def prose(text, base):
+    """The markdown the guide uses (headings, paragraphs, lists, tables, a plan by its picture link) as HTML."""
+    out = []
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = block.split("\n")
+        while lines and lines[0].startswith("#"):
+            n, head = lines.pop(0).split(" ", 1)
+            out.append(f"<h{len(n)}>{inline(head, base)}</h{len(n)}>")
+        if not lines:
+            continue
+        if m := re.fullmatch(r"!\[[^\]]*\]\((.+\.svg)\)", lines[0]):
+            out.append(f'<div class="fig">{(base / m.group(1)).read_text()}</div>')
+        elif lines[0].startswith("|"):
+            rows = [[inline(c.strip(), base) for c in r.strip().strip("|").split("|")] for r in lines if not re.fullmatch(r"[|\s-]+", r)]
+            cells = ["".join(f"<{k}>{c}</{k}>" for c in r) for k, r in zip(["th"] + ["td"] * len(rows), rows)]
+            head = f"<thead><tr>{cells[0]}</tr></thead>" if any(rows[0]) else ""
+            out.append(f'<div class="tw"><table>{head}<tbody>{"".join(f"<tr>{c}</tr>" for c in cells[1:])}</tbody></table></div>')
+        else:
+            para, items, kind = [], [], None
+            for ln in lines:
+                if m := re.match(r"(-|\d+\.) (.*)", ln):
+                    kind = "ul" if m.group(1) == "-" else "ol"
+                    items.append(m.group(2))
+                elif items:
+                    items[-1] += " " + ln.strip()
+                else:
+                    para.append(ln)
+            out += [f"<p>{inline(' '.join(para), base)}</p>"] if para else []
+            out += [f"<{kind}>{''.join(f'<li>{inline(i, base)}</li>' for i in items)}</{kind}>"] if items else []
+    return "\n".join(out)
+
+
+def guide():
+    base = ROOT / "docs/design"
+    head, *parts = re.split(r"(?m)^## ", (base / "dungeon-design.md").read_text())
+    lead, *eg = re.split(r"(?m)^## ", (base / "dungeon-examples.md").read_text())
+    asked = read("guide")
+
+    def cut(s):
+        name, body = s.split("\n", 1)
+        return re.match(r"(\d+)\. (.*)", name).groups() + (body,)
+    out = {"lede": prose(head.split("\n", 1)[1], base), "eglede": prose(lead.split("\n", 1)[1], base), "asks": asked["asks"], "parts": [], "examples": []}
+    for n, name, body in map(cut, parts):
+        out["parts"].append({"id": f"s{n}", "nav": asked["nav"].get(n, name), "name": name, "html": prose(body, base)})
+    for n, name, body in map(cut, eg):
+        kind, _, title = name.partition(": ")
+        out["examples"].append({"id": f"eg-{n}", "name": title[:1].upper() + title[1:], "kind": kind, "html": prose(body, base)})
+    return out
 
 
 def data():
@@ -62,7 +132,7 @@ def data():
     puzzles["places"] = [named(p) for p in puzzles["places"] if not p.get("applied")]
     for n in puzzles["none"]:
         n["names"] = sorted(where[i]["name"] for i in n["ids"])
-    return {"guide": read("guide"), "places": places, "quests": read("quests")["quests"], "hunt": read("hunt"), "moving": moving, "puzzles": puzzles, "settled": SETTLED}
+    return {"guide": guide(), "places": places, "quests": read("quests")["quests"], "hunt": read("hunt"), "moving": moving, "puzzles": puzzles, "settled": SETTLED}
 
 
 def main(argv):

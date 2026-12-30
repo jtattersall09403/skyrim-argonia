@@ -93,7 +93,7 @@ reads only the "Local quests" bullet under "Line types" in questlines.md.
 
 A quest that sends the player into a dungeon (a place where somebody had a reason to make puzzles or traps, by that guide's section 1; a
 village's cave gets none) takes its obstacle from that place's own works: read
-[dungeon-design](../../../docs/design/dungeon-design.md), "In short" and sections 1, 4, 5, 7 and 10, for what a puzzle there may be made of and what each build brings to it. Every dungeon that the main
+[dungeon-design](../../../docs/design/dungeon-design.md), sections 1, 2 and 10, for which of the five kinds it is and what a puzzle there may be made of. Every dungeon that the main
 quest sends the player into has such problems on the quest's path, and its central puzzles have to be solved to go on: they take thought and no
 particular skill, so every build can solve them and no way round is written. A stage says that the way opens when the puzzle is solved. Where a way
 wants a spell, an earlier step of the quest teaches or sells one, and the dungeon has a scroll of it that some other build is better placed to get.
@@ -201,7 +201,7 @@ general.md's table of dramatic jobs, not scripted. The rules below say how each 
      (`fadeToBlack`), switches the broken set off and the mended set on, and gives the next step.
 
    What the mended machine then does by itself, a lever that moves a gate, a bridge or a water level, is the place's own work and
-   not the quest's ([dungeon-design](../../../docs/design/dungeon-design.md), "What our game can do", which says which parts are owed a first
+   not the quest's ([dungeon-design](../../../docs/design/dungeon-design.md), section 14, which says which parts are owed a first
    proof). Until the part it needs has been proven, the mended machine opens the way by what a quest can do today: the mending stage unlocks the
    door, or the mended set holds the bridge or the lowered basket that the broken set lacked. The way it opens leads to something worth having.
 8. **Whoever the player expects to take the initiative leads.** One who sent for the player, one the player is

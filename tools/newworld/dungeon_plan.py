@@ -1,0 +1,176 @@
+"""A dungeon's plan as data: the drawing of it, and the proof that it can be played to its end.
+
+    ~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check FILE.json      every dungeon in the file; exits 1 if one fails
+    ~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan draw FILE.json DIR   one SVG for each
+
+A file is {"dungeons": [...]}. Each dungeon has `levels` (what is drawn, in metres, x to the east and y to the south) and may have
+`start`, `exit`, `goal`, `state`, `links`, `acts` and `needed` (what is played):
+
+    "levels": [{"name": "...", "rooms": [[no, x, y, w, h] or [no, cx, cy, r]], "ways": [[[x, y], [x, y]]], "marks": [[kind, x, y]]}]
+    "state":  {"water": "high", "keys": 0}
+    "links":  [[a, b, {condition}], [a, b, {condition}, "oneway"]]
+    "acts":   [{"at": room, "do": name, "if": {condition}, "set": {name: value}, "add": {"keys": 1}, "once": true}]
+    a condition is {name: value, name: [values], name: {"min": n}}
+
+The player walks every link and does every act in every order. Three things are proved: the goal can be reached; it can still be reached from every
+state that play can get into (so nobody is ever trapped, and no order of keys or levers ruins the game); and each act named in `needed`
+cannot be left out (so nothing goes round it). It knows nothing of climbing, swimming or strength: a way that those open is written as a link."""
+import json
+import sys
+from pathlib import Path
+
+KINDS = {"foe": "enemy", "hid": "hidden enemy", "trap": "trap", "work": "lever or wheel", "key": "key or found thing", "prize": "prize", "bed": "bed"}
+
+
+def meets(cond, s):
+    for k, want in (cond or {}).items():
+        have = s[k]
+        if isinstance(want, dict):
+            if have < want["min"]:
+                return False
+        elif have not in (want if isinstance(want, list) else [want]):
+            return False
+    return True
+
+
+def moves(d, at, s, done, without=None):
+    for a, b, cond, *one in d["links"]:
+        if meets(cond, s):
+            if a == at:
+                yield b, s, done
+            elif b == at and not one:
+                yield a, s, done
+    for a in d["acts"]:
+        if a["at"] == at and a["do"] != without and a["do"] not in done and meets(a.get("if"), s):
+            t = s | a.get("set", {})
+            for k, n in a.get("add", {}).items():
+                t[k] += n
+            yield at, t, done | {a["do"]} if a.get("once") else done
+
+
+def explore(d, without=None):
+    """Every state that play can reach, each with the states it leads to."""
+    first = (d["start"], d["state"], frozenset())
+    ident = lambda n: (n[0], tuple(sorted(n[1].items())), n[2])
+    seen, todo, nexts = {ident(first): first}, [first], {}
+    while todo:
+        n = todo.pop()
+        nexts[ident(n)] = out = []
+        for m in moves(d, *n, without):
+            out.append(ident(m))
+            if ident(m) not in seen:
+                seen[ident(m)] = m
+                todo.append(m)
+    return nexts
+
+
+def finishing(d, nexts):
+    """The states from which the goal can still be reached."""
+    back = {}
+    for a, bs in nexts.items():
+        for b in bs:
+            back.setdefault(b, []).append(a)
+    ok = {n for n in nexts if n[0] == d["goal"]}
+    todo = list(ok)
+    while todo:
+        for a in back.get(todo.pop(), []):
+            if a not in ok:
+                ok.add(a)
+                todo.append(a)
+    return ok
+
+
+def faults(d):
+    if "start" not in d:
+        return []
+    nexts, out = explore(d), []
+    ok = finishing(d, nexts)
+    if not ok:
+        return ["the end can't be reached"]
+    lost = sorted((n for n in nexts if n not in ok), key=str)
+    if lost:
+        out.append(f"{len(lost)} of {len(nexts)} states can never finish, the first at {lost[0][0]} with {dict(lost[0][1])}")
+    for name in d.get("needed", []):
+        if not any(a["do"] == name for a in d["acts"]):
+            out.append(f"needed act '{name}' isn't an act")
+        elif finishing(d, explore(d, name)):
+            out.append(f"'{name}' can be left out")
+    return out
+
+
+def svg(d):
+    """The floors one under another, a scale bar in metres, and only the marks that the plan uses."""
+    gap, y0, body, wide = 9, 0, [], 0
+    boxes = []
+    for lv in d["levels"]:
+        rs = [(r[1] - r[3], r[2] - r[3], r[1] + r[3], r[2] + r[3]) if len(r) == 4 else (r[1], r[2], r[1] + r[3], r[2] + r[4]) for r in lv["rooms"]]
+        boxes.append((min(r[0] for r in rs), min(r[1] for r in rs), max(r[2] for r in rs), max(r[3] for r in rs)))
+        wide = max(wide, boxes[-1][2] - boxes[-1][0])
+    for lv, (x1, y1, x2, y2) in zip(d["levels"], boxes):
+        dx, dy = -x1 + 2, y0 + 8 - y1
+        g = [f'<text class="lv" x="2" y="{y0 + 2.6:.1f}">{lv["name"]}</text>']
+        for w in lv.get("ways", []):
+            g.append('<polyline class="way" points="%s"/>' % " ".join(f"{x + dx:g},{y + dy:g}" for x, y in w))
+        for r in lv["rooms"]:
+            if len(r) == 4:
+                g.append(f'<circle class="rm" cx="{r[1] + dx:g}" cy="{r[2] + dy:g}" r="{r[3]:g}"/>')
+            else:
+                g.append(f'<rect class="rm" x="{r[1] + dx:g}" y="{r[2] + dy:g}" width="{r[3]:g}" height="{r[4]:g}"/>')
+        for r in lv["rooms"]:
+            at = (r[1] + r[3] * .75, r[2] - r[3] * .75 - .6) if len(r) == 4 else (r[1] + .2, r[2] - .8)
+            g.append(f'<text class="no" x="{at[0] + dx:g}" y="{at[1] + dy:g}">{r[0]}</text>')
+        for kind, x, y in lv.get("marks", []):
+            g.append(mark(kind, x + dx, y + dy))
+        body += g
+        y0 += y2 - y1 + 8 + gap
+    used = [k for k in KINDS if any(m[0] == k for lv in d["levels"] for m in lv.get("marks", []))]
+    wide = max(wide + 4, 64)
+    x, y = 2.0, y0
+    for k in used:
+        w = 4 + len(KINDS[k]) * 1.25
+        if x + w > wide:
+            x, y = 2.0, y + 4
+        body.append(mark(k, x + 1, y - .8) + f'<text class="ky" x="{x + 3:g}" y="{y:g}">{KINDS[k]}</text>')
+        x += w + 1
+    y += 5
+    body.append(f'<path class="bar" d="M2 {y - 1.4:g}v1.4h10v-1.4"/><text class="ky" x="14" y="{y:g}">10 metres</text>')
+    style = ('<style>.rm{fill:var(--bg,#fff);stroke:var(--ink,#14211e);stroke-width:.5}.way{fill:none;stroke:var(--rock,#8fa596);stroke-width:2.2}'
+             'text{font-family:var(--sans,sans-serif);fill:var(--ink,#14211e)}.lv{font-size:2.7px;font-weight:700}.no{font-size:2.6px;font-weight:700}'
+             '.ky{font-size:2.3px}.f{fill:var(--hot,#a83a16)}.h{fill:var(--bg,#fff);stroke:var(--hot,#a83a16);stroke-width:.5}.k{fill:var(--ink,#14211e)}'
+             '.bar{fill:none;stroke:var(--ink,#14211e);stroke-width:.4}</style>')
+    return (f'<svg class="plan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {wide:g} {y + 2:g}" role="img" aria-label="Plan of {d["name"]}">'
+            f'{style}{"".join(body)}</svg>')
+
+
+def mark(kind, x, y):
+    if kind == "foe":
+        return f'<circle class="f" cx="{x:g}" cy="{y:g}" r=".95"/>'
+    if kind == "hid":
+        return f'<circle class="h" cx="{x:g}" cy="{y:g}" r=".8"/>'
+    if kind == "trap":
+        return f'<path class="f" d="M{x:g} {y - 1.1:g}l1.15 2h-2.3z"/>'
+    if kind == "work":
+        return f'<rect class="k" x="{x - .8:g}" y="{y - .8:g}" width="1.6" height="1.6"/>'
+    if kind == "key":
+        return f'<path class="k" d="M{x:g} {y - 1.2:g}l1.2 1.2l-1.2 1.2l-1.2 -1.2z"/>'
+    if kind == "bed":
+        return f'<rect class="k" x="{x - 1.2:g}" y="{y - .5:g}" width="2.4" height="1"/>'
+    return f'<path class="k" d="M{x:g} {y - 1.4:g}l.42 .95h1l-.75 .75l.3 1.1l-.97 -.6l-.97 .6l.3 -1.1l-.75 -.75h1z"/>'
+
+
+def main(argv):
+    do, path, *rest = argv
+    bad = 0
+    for d in json.loads(Path(path).read_text())["dungeons"]:
+        if do == "draw":
+            Path(rest[0]).mkdir(parents=True, exist_ok=True)
+            Path(rest[0], d["id"] + ".svg").write_text(svg(d) + "\n")
+            continue
+        out = faults(d)
+        bad += bool(out)
+        print(d["id"], "; ".join(out) if out else "no fault" + (f", {len(explore(d))} states played" if "start" in d else ", drawn only"))
+    return bad and 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

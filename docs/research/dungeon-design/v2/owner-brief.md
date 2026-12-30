@@ -24,3 +24,14 @@ On ambushes and a fifth kind of dungeon: "Ambushes can also literally just be li
 Also I remembered another type of dungeon: stealth puzzles. Find a walkthrough for that level in the wind waker where you lose your sword, quite early, and have to infiltrate a castle. Something a. It like that but you don't lose your weapons. Placement and patrols of guards, enemies, traps, light, perhaps sound-making floors, and other stuff is designed over a whole series of areas and levels such that there is a sequence of movements that works if you get the timing right to sneak through unseen, and can get to the loot/prize in the final room by stealth. If you're caught they attack you and either you fight your way out or reload an earlier save. And if you're a bulky melee build you can just do it your own way and bulldoze in and fight everyone."
 
 ("inches" is niches.) On boss rooms, answering "Some monsters won't fit indoors. The giant snake is 40 metres long and the kraken 23, so each needs a hall built around it.": "Yes agreed and just like Zelda and dark souls boss rooms obviously needs to be factored into the design of any places that will have a boss".
+
+Later the same day, on what he had been told of the plan, each in his words:
+
+- On danger: "'a big creature in the most dangerous areas hits for 147 to 273, and you start with 100 health.' Use your common sense mate. Yes you *start* with 100 health, but obviously a level 1 player *should* find 'the most dangerous' areas impossible! That's the whole point! You earn the ability to beat those areas by training up throughout the game and getting better."
+- On communion powers: "'My recommendation on powers is to design everything without them for now' no, include them as an option in the guide. Surely you can come up with some simple fun vibe- appropriate lore appropriate Argonia appropriate things"
+- On dying: "Listen to me, dying and reloading is fine, I want it, the entire dark souls franchise is built on it"
+- On plain dungeons: "'What makes a plain dungeon good without a puzzle: one idea you could say in a sentence, a story you read from what's lying around, a sight of somewhere you'll reach later, and a different way back out' this sounds very thin."
+- On mines: "And yeah mines should have ore in, across the province should have coverage of all the things needed for making all the gear in our game (regionally distributed in logical lore consistent ways)"
+- On people as bosses: "pretty sure the current combat implementation is fine, boss people can just be hard/higher level people with good gear and/or spells etc."
+- On Dark Souls' bosses: "all 26 dark souls bosses are good except for bed of chaos"
+- On communion powers, again: "yeah I guess shouldn't be once a day powers, should basically be powers you can learn that are on the shout button and are useful both for the dungeon and generally in the world/game"

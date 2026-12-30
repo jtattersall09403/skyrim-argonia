@@ -1,499 +1,26 @@
 {
- "about": "The owner's page of the dungeon guide (docs/design/dungeon-design.md), shown first on the review page of issue 166. It says less than the guide and never anything different. His answers are in the page's database, document `guide` ({pick: {id: value}, notes: {section: text}}).",
- "lede": "A dungeon is one hard problem that you walk about inside, and solving it is how you get to the end. There's no way round.",
- "sub": "This is a draft for you to change. No place has been redesigned with it, and none will be until you've signed it off. After that we try it on a few of the main quest's places. The full guide that the agents follow is about four times as long as this page.",
- "smoke": {
-  "text": "Here's a made-up example that you can try. A warren of kilns is cut into a hill, and the peat underneath has been burning for years. Smoke has to go somewhere, so whatever you clear, you fill somewhere else. The same smoke keeps a nest of wasps asleep. The prize is in the deep hall, behind a slab that hangs on the dampers' chains.",
-  "states": [
-   {
-    "id": "found",
-    "label": "As you find it",
-    "west": [
-     0,
-     "robbers' camp"
-    ],
-    "east": [
-     1,
-     "nest asleep"
-    ],
-    "deep": [
-     0,
-     "slab shut"
-    ],
-    "chim": 0,
-    "front": "you're here",
-    "gives": "You can see down the barred chimney to the deep hall, and the light on the prize.",
-    "takes": "You can't breathe in the east, and the slab is the only way down."
-   },
-   {
-    "id": "wheel",
-    "label": "Turn the great wheel",
-    "west": [
-     1,
-     "wheel is here"
-    ],
-    "east": [
-     0,
-     "nest awake"
-    ],
-    "deep": [
-     0,
-     "slab shut"
-    ],
-    "chim": 0,
-    "front": "robbers run here",
-    "gives": "The east is clear. The pin that ties the two dampers together is at its far end.",
-    "takes": "You've filled the hall that you were standing in. The robbers have reached the front hall first, and the nest is awake."
-   },
-   {
-    "id": "shut",
-    "label": "Shut both dampers",
-    "west": [
-     0,
-     "empty"
-    ],
-    "east": [
-     0,
-     "nest awake"
-    ],
-    "deep": [
-     1,
-     "open, queen asleep"
-    ],
-    "chim": 1,
-    "front": "clear",
-    "gives": "With the pin out, both dampers drop together and their weight lifts the slab. The queen is asleep in the smoke.",
-    "takes": "You can't breathe in there for long. Let the air in and she wakes."
-   }
-  ],
-  "after": "Shutting one damper had always opened the other, so you have to undo what you learnt to get in. Nothing else opens the slab: it has no lock, the chimney is barred, and nobody in there knows the answer."
+ "about": "What is asked of the owner about the dungeon guide. The guide itself is docs/design/dungeon-design.md and docs/design/dungeon-examples.md, which the page shows whole.",
+ "nav": {
+  "1": "All of them",
+  "2": "The five kinds",
+  "3": "Plain places",
+  "4": "Small puzzles",
+  "5": "Dark Souls",
+  "6": "Major",
+  "7": "Stealth",
+  "8": "Traps",
+  "9": "Enemies and bosses",
+  "10": "Mechanics",
+  "11": "Powers",
+  "12": "Ore",
+  "13": "Making each different",
+  "14": "How it's checked"
  },
- "rules": [
-  [
-   "The puzzle is the way",
-   "Solving it is the only way to go on, as in a shrine in Breath of the Wild. Nothing goes round it."
-  ],
-  [
-   "One idea",
-   "The whole place comes down to one sentence about how it works. Every room uses that idea, bends it or breaks it."
-  ],
-  [
-   "The building is the puzzle",
-   "It can be in two to four states. Each thing you do opens one way and shuts another, so rooms you know ask you something new."
-  ],
-  [
-   "Somebody made it, for a reason",
-   "It was made by the people who built the place, or by the people in it now. Where nobody would have, there's no puzzle."
-  ],
-  [
-   "See it, be refused, come back",
-   "You see the prize early and can't reach it. Later you stand in the same spot, knowing more."
-  ],
-  [
-   "Safe, worse, turned round, proved",
-   "You learn a rule where a mistake is cheap. It gets harder one thing at a time, works against you once, and is tested at the end."
-  ],
-  [
-   "Hard to work out, easy to do",
-   "It's hard because two rules meet or a habit lets you down. It's never hard because a switch was hidden or the controls were fiddly."
-  ],
-  [
-   "Every fight asks a question too",
-   "Enemies are hard because of where they stand and what they do. The answers are lying in the room."
-  ],
-  [
-   "Failing teaches you",
-   "You can see what beat you, and you can try something different within a minute or two."
-  ],
-  [
-   "Every build solves the same puzzle",
-   "If it needs a spell, a mage knows it, a fighter wins the scroll and a thief steals it. Then they all do the same thinking."
-  ],
-  [
-   "Stuck is fair, trapped is not",
-   "You can be stopped until you work it out. You're never shut in with no way to reach the answer. Danger never follows your level."
-  ],
-  [
-   "It could stand nowhere else",
-   "No two dungeons in the province ask the same thing of you."
-  ]
- ],
- "tests": [
-  [
-   "The walk-round test",
-   "Take the puzzle away. If you could still finish, it was decoration, so the way round is shut or the puzzle is cut."
-  ],
-  [
-   "The five locks test",
-   "If you can do the tasks in any order and none of them changes another, it's a corridor with chores on it. This is what you disliked in Tears of the Kingdom's temples."
-  ],
-  [
-   "The pillar test",
-   "If you can read the answer off a wall, or find it by trying every setting in under a minute, it's a lock with extra steps. This throws out Skyrim's turning pillars, and anything of ours that's one in disguise."
-  ],
-  [
-   "The one room test",
-   "If a room could be moved into another dungeon and nobody would notice, it isn't finished."
-  ]
- ],
- "from": [
-  [
-   "From Zelda",
-   "Whole buildings that change: a tower that drops a floor, a temple that turns over, one room's water level that is another room's key. From the shrines, a rule learnt safely and then twisted.",
-   "We leave out the temples with five separate errands, and anything that's only hard to control, such as rolling a ball round a maze."
-  ],
-  [
-   "From Dark Souls",
-   "Enemies placed as problems. Levels that make one argument from start to finish. A boss that tests what the way there taught you. Habits that are taught and then broken once.",
-   "We leave out bosses where you repeat one fiddly trick, long walks back through nothing, and ambushes that you could never have seen coming."
-  ],
-  [
-   "From puzzle makers",
-   "Put two rules together and see what they do. Give three clues to anything that's needed. Throw most of the drafts away.",
-   "We leave out riddles, codes to match and guessing what the designer meant."
-  ],
-  [
-   "From Skyrim",
-   "What the engine can do, how rooms are built and what they cost to run.",
-   "We don't use its puzzles as a model. Some reviewers rate its dungeons above Oblivion's, but others fault the claw doors as too easy and many of the dungeons as linear and alike."
-  ]
- ],
- "fights": {
-  "text": "This is what Dark Souls does best, and it's where most of your time in a dungeon goes. A fight is a question that the room asks, and the answers are already lying in the room. Enemies are hard because of where they stand and what they do. More health isn't design.",
-  "steps": [
-   [
-    "Two weak swordsmen in a small space",
-    "an enemy"
-   ],
-   [
-    "One throws fire from the edge of a drop, and one waits in a doorway",
-    "if you chase one, the other has your back"
-   ],
-   [
-    "An open square with a crossbow above it",
-    "open ground against cover"
-   ],
-   [
-    "A narrow bridge under the fire throwers, and a knight who comes in from the side",
-    "time"
-   ],
-   [
-    "A thrower behind you, two in front, and a ladder to a roof",
-    "the same parts in a new order"
-   ],
-   [
-    "Two knights under a stair, and an archer on a turret",
-    "someone who punishes you for standing still"
-   ]
-  ],
-  "note": "The first level of Dark Souls, step by step. Each fight changes one thing, and you can see the danger on the bridge before you cross it.",
-  "questions": [
-   "Which one do you turn your back on?",
-   "Why won't they stay down?",
-   "How do you reach the one who's doing the harm?",
-   "This room is bad for you and the last one was good. Will they follow?",
-   "What does this one never do?",
-   "What will wake it?",
-   "Who else does that trap hurt?",
-   "What if you don't fight at all?"
-  ]
- },
- "hard": {
-  "use": [
-   [
-    "Two rules meet",
-    "You know both. Nobody has said what they do together."
-   ],
-   [
-    "The answer is made somewhere else",
-    "What you do in one room is needed in another, or in a different place altogether."
-   ],
-   [
-    "Something is taken away",
-    "Light, air, quiet, or the way back."
-   ],
-   [
-    "A habit lets you down",
-    "It worked three times. There was a sign that the fourth would be different."
-   ],
-   [
-    "You work backwards",
-    "You can see how it has to end, and must find the state that allows it."
-   ],
-   [
-    "There isn't enough",
-    "Three lamps and four rooms."
-   ]
-  ],
-  "never": [
-   "A way past for whoever gets stuck. The cure is better clues",
-   "More steps of the same kind",
-   "A hidden switch on the only way through",
-   "Fiddly controls or jumps measured in inches",
-   "Symbols to match, or a code in a note next door",
-   "Waiting for a slow lift on every try",
-   "Guessing what the designer meant"
-  ]
- },
- "builds": {
-  "text": "Nobody gets a way round. Some puzzles need a thing before you can work them, and each build gets it by what it's good at. Here the pin in the kiln is stuck fast in old glaze, and only fire frees it.",
-  "door": "Getting the fire",
-  "ways": [
-   [
-    "A mage",
-    "Knows a fire spell already. If a quest leads here, an earlier step taught or sold it.",
-    "It costs magicka, and light and noise in there wake things."
-   ],
-   [
-    "A fighter",
-    "Beats the robbers' wizard, who has a scroll of fire.",
-    "Be quick, or he reads it at you."
-   ],
-   [
-    "A thief",
-    "Takes another scroll from the locked chest beside the captain's bed.",
-    "Two men are playing dice in that room."
-   ],
-   [
-    "Whoever explores",
-    "Finds the third on a dead scout, on a ledge under the bridge.",
-    "You have to climb down to it."
-   ]
-  ],
-  "magic": "The fire doesn't tell you what to burn, so after that everyone does the same thinking. Places that need magic take any spell of the right kind, and never one named spell. A door that isn't a puzzle, such as a locked store, can still be picked or opened with a key that you win in a fight."
- },
- "climb": {
-  "text": "You've settled how climbing works: when your stamina runs out you fall, and none comes back until you're standing on something. The change is written up for the next big session, and every design assumes it. Heights are the same for everyone, so a wall you can't manage today is a reason to come back.",
-  "bars": [
-   [
-    8,
-    "Up to 8 m",
-    "Anyone. The most that the main way ever asks for."
-   ],
-   [
-    12,
-    "8 to 12 m",
-    "Anyone with 100 stamina who starts fresh. Falling hurts."
-   ],
-   [
-    27,
-    "12 to 27 m",
-    "You've raised your stamina to about 200, or you drink a potion on the wall."
-   ],
-   [
-    40,
-    "More",
-    "Nobody in one go. You need ledges, and finding the line between them is the puzzle."
-   ]
-  ],
-  "note": "These heights are worked out from the climbing mod's own figures, and nobody has timed a climb in our game yet.",
-  "use": "In about one dungeon in five a climb would be part of the puzzle, for example a great wall whose line of ledges you have to find from below. In the rest, every wall is checked so that a climb can save you a walk but never skip a puzzle. If a wall mustn't be climbed, you can see why: it overhangs, it's broken, or it moves."
- },
- "vary": {
-  "text": "The twelve rules make the dungeons one family. Eight choices make them different. Next to its three nearest neighbours, and next to the main quest's dungeons before and after it, a place can share at most two of the eight.",
-  "choices": [
-   [
-    "Who built it",
-    "and who has changed it since"
-   ],
-   [
-    "What you work with",
-    "water, smoke, weight, light, sound, rope, stone, beasts"
-   ],
-   [
-    "The kind of problem",
-    "one of the twelve kinds listed here"
-   ],
-   [
-    "The shape",
-    "a shaft, a ring, two halves that mirror each other, a tower on its side"
-   ],
-   [
-    "What's taken away",
-    "light, air, quiet, the way back, or nothing"
-   ],
-   [
-    "Who's in it now",
-    "and what they want"
-   ],
-   [
-    "What you have to get first",
-    "a spell, a key, a missing part, or nothing but the thought"
-   ],
-   [
-    "How it ends",
-    "a fight, a choice, an escape, a thing mended, a truth"
-   ]
-  ],
-  "kinds": [
-   [
-    "The building that changes",
-    "Which state do you leave it in?"
-   ],
-   [
-    "The broken machine",
-    "What was it for, and what's missing?"
-   ],
-   [
-    "What happened here",
-    "The truth is the key."
-   ],
-   [
-    "Something to carry",
-    "It hates light, water, noise or being put down."
-   ],
-   [
-    "Not enough",
-    "What will you go without?"
-   ],
-   [
-    "The hunter",
-    "Something in there can't be beaten yet."
-   ],
-   [
-    "The siege",
-    "You take it from people who know it better than you."
-   ],
-   [
-    "Turned on its keepers",
-    "You make the place fight for you."
-   ],
-   [
-    "One way in",
-    "The door has gone. How do you get out?"
-   ],
-   [
-    "Two places, one answer",
-    "What you learnt over there opens this."
-   ],
-   [
-    "The false place",
-    "Part of what you're shown is a lie."
-   ],
-   [
-    "The ascent or the descent",
-    "Find the line up a great wall or down a drowned well."
-   ]
-  ],
-  "note": "Some things stay the same everywhere, so that you get better at it. The old Argonians' levers always work the same way, and the signs for loose, fixed and trapped never change. A small wreck or cave is one of these done once: one room, one hard question and one real prize."
- },
- "can": {
-  "now": [
-   "Levers, chains and wheels that move gates, bridges and stairs",
-   "Plates that you can weigh down with a body, or set off with an arrow or a spell from far away",
-   "Oil and gas that burn",
-   "Traps that hurt enemies as well as you",
-   "Climbing, swimming and diving",
-   "Enemies who can be calmed, scared off or turned on each other"
-  ],
-  "trial": [
-   "Water at several heights in one room",
-   "Smoke, bad air or cold that you send from one wing to another",
-   "Doors that answer a kind of magic, from a spell, scroll or staff",
-   "Ropes, lamps and bells that you shoot",
-   "A lamp or stone that changes the room while you carry it"
-  ],
-  "add": [
-   [
-    "noise",
-    "A noise that enemies go to look at",
-    "Our own scripts."
-   ],
-   [
-    "throw",
-    "Throwing things to distract, hit or break",
-    "An open mod that we could add."
-   ],
-   [
-    "break",
-    "Our own walls, floors and vines that break",
-    "Our own data, with no new mod."
-   ],
-   [
-    "air",
-    "Rising air, slow falls and a current that pushes you",
-    "A mod that we already have. We'd need to see whether it's smooth."
-   ],
-   [
-    "ice",
-    "Water that freezes where you hit it with frost",
-    "Our own scripts, at set places."
-   ],
-   [
-    "weigh",
-    "A plate that really weighs what's on it",
-    "A small plugin of our own."
-   ],
-   [
-    "view",
-    "The view turning for a moment to show what you've just opened",
-    "A mod that we'd need to read first."
-   ],
-   [
-    "ride",
-    "Lifts, rafts and floors that carry you",
-    "A large plugin of our own, and the most work of them all."
-   ]
-  ],
-  "no": "I found no mod that does these: light that really bounces off mirrors, seas or rivers that rise, or swinging on ropes. There are no shouts or followers in our game, so nothing can depend on them."
- },
- "agents": [
-  [
-   "Ask whether it's a dungeon",
-   "They settle who built it, what went wrong, who's in it now, and who would have made a puzzle there. If nobody would, they stop."
-  ],
-  [
-   "Find the one idea",
-   "They try two or three on paper for every one that's used."
-  ],
-  [
-   "Say what has to be solved",
-   "Each essential puzzle gets one sentence, with what you can't reach until it's done."
-  ],
-  [
-   "Write the states and the map",
-   "This covers every lock, key, one-way door, drop and climb, and what each needs."
-  ],
-  [
-   "Write each fight and trap as a question",
-   "Each has its answers, and the place where you first see it coming."
-  ],
-  [
-   "Plan what each build gets, and the cost",
-   "This includes how many healing potions a clean run and a bad run use up."
-  ],
-  [
-   "A different agent tries to break it",
-   "It takes each puzzle out and tries to finish anyway, by climbing, swimming, picking and talking. Then it tries to get trapped. One failure sends the design back."
-  ],
-  [
-   "Then the rooms are built bare and walked",
-   "Only after that do the enemies, traps, light and furniture go in."
-  ]
- ],
- "settled": [
-  [
-   "Copy how Skyrim did it, or don't",
-   "We copy Skyrim where it did a thing well. Dungeons and puzzles are the named exception."
-  ],
-  [
-   "Easy puzzles in safe country",
-   "The old guide made them childishly simple, with one step and the answer in the same room. Now the first ones have fewer parts, and still take real thought."
-  ],
-  [
-   "Traps",
-   "Skyrim's own trap damage goes up with your level. That breaks your rule, so ours get fixed damage of their own."
-  ],
-  [
-   "Tides",
-   "The old guide had tides at a door in the Althii Archipelago. The province has no tides, so that's gone."
-  ]
- ],
  "asks": [
   {
-   "id": "sign",
+   "id": "sign-2",
    "q": "Is the guide ready to use?",
-   "text": "If you sign it off, I'd try it first on two or three main quest dungeons and show you those designs before doing any more.",
+   "text": "If you sign it off, I'll design one dungeon of each kind for real places first and show you those before doing any more.",
    "opts": [
     [
      "yes",
@@ -504,83 +31,53 @@
      "Not yet, see my notes"
     ]
    ]
+  },
+  {
+   "id": "powers",
+   "q": "Do you want communion powers in dungeons?",
+   "text": "They'd be learnt from an old root, sit on the shout button and be ready again in seconds. I suggest four or five of them over the whole province, beside found things.",
+   "opts": [
+    [
+     "both",
+     "Yes, beside found things"
+    ],
+    [
+     "none",
+     "No, found things only"
+    ]
+   ],
+   "note": true
+  },
+  {
+   "id": "seventeen",
+   "q": "Should the communion powers already in the game change to match?",
+   "text": "There are seventeen, each used once a day. The best of them could be made weaker and always ready. The rest would stay as they are.",
+   "opts": [
+    [
+     "yes",
+     "Yes, change the best ones"
+    ],
+    [
+     "no",
+     "No, leave them"
+    ]
+   ]
+  },
+  {
+   "id": "numbers",
+   "q": "How many of each kind?",
+   "text": "For about 80 dungeons I suggest 34 plain places, 20 small puzzle dungeons, 10 Dark Souls levels, 8 major dungeons and 8 stealth dungeons.",
+   "opts": [
+    [
+     "yes",
+     "About right"
+    ],
+    [
+     "changes",
+     "Different, see my note"
+    ]
+   ],
+   "note": true
   }
- ],
- "older": "The main quest dungeons and the puzzle lines on the review page were written before this guide, so you don't need to answer those yet. The main quest ones have ways past their puzzles, and those will go. At least two also fail the pillar test: the star tables at Teku-Sul and the four-faced stones at Vorannuhl. Once you've signed off the guide, I'll design them all again by it.",
- "length": {
-  "text": "Long dungeons run right through the game. The worst country is always long and the two bands below it usually are. The safer country has a mix, so that the first dungeons you do aren't boring.",
-  "bands": [
-   [
-    "Safest country",
-    "About half are long",
-    9,
-    20,
-    6
-   ],
-   [
-    "Fairly safe",
-    "About half are long",
-    9,
-    25,
-    8
-   ],
-   [
-    "Dangerous",
-    "About three in four are long",
-    12,
-    30,
-    8
-   ],
-   [
-    "Very dangerous",
-    "About four in five are long",
-    15,
-    40,
-    8
-   ],
-   [
-    "The worst",
-    "All are long",
-    20,
-    60,
-    0
-   ]
-  ],
-  "note": "Danger decides how hard a dungeon is. A long one in safe country still has one rule and cheap mistakes, and it uses that rule in more ways. The short ones are minor places such as a wreck or a small cave. The main quest's dungeons are all long. If an idea isn't big enough for a long dungeon, agents find a better idea and never pad it.",
-  "enemy": "An enemy that you can't beat the first time is allowed. It happens once in the main quest, where you're meant to lose and find out why. Anywhere else you can see it first and stay out of its way. I'll ask you before choosing which main quest it goes in."
- },
- "shapes": {
-  "text": "These are your two shapes, and any other design goes back.",
-  "list": [
-   [
-    "The puzzle is essential",
-    "There's no way round. This is the default, and it's what we want nearly always. No spare key, ladder, cracked wall or longer path is put beside it. It can have more than one answer if each answer comes from understanding the place."
-   ],
-   [
-    "The puzzle is a secret way",
-    "This is rare. The main way is something else, such as a very hard fight, and the puzzle gets you past it. It's hidden like an Easter egg, nothing points to it, and it's hard. If you find it, you can choose the fight or the puzzle."
-   ]
-  ],
-  "who": "A place only has puzzles or traps if somebody had a reason to make them. That can be its builders, or the people in it now: robbers string wires, and a hostile village digs pits. Risen Lotus fails that, so I've withdrawn what I proposed there. A friendly place can have something that works like a puzzle without anyone calling it one, such as a broken hoist that you mend for a neighbour and then ride up to somewhere worth going.",
-  "tells": "If solving a puzzle also tells you something about what you came for, that's a bonus. The puzzle's job is to stand between you and the end.",
-  "works": "Because you can't go round it, an essential puzzle has to work every time. Lost pieces come back, you can put it back to how you found it, it stays solved, and it's tried in the game with a save in the middle before the place is finished."
- },
- "came": [
-  [
-   "\"There is always another way past\"",
-   "It wasn't a ruling of yours. An agent wrote it into the first dungeon guide on 28 December: \"A way round every one of them. A player who can't or won't solve it can still finish.\" It gave no source. Your rule of 6 November, that every main quest has two ways through on different skills, sat in the quest skills beside it and made it look right. I've rewritten both."
-  ],
-  [
-   "\"Solving them tells you something about what you came for\"",
-   "The same agent wrote that on the same day, as a rule for every main quest dungeon. With the ways round beside it, telling the story became all that the puzzles were for. It's now a bonus."
-  ],
-  [
-   "How it came out the opposite of Zelda",
-   "The research did say that Nintendo asks for three solutions to each shrine, which means three ways of solving it. The note then talked about which \"bypasses\" to allow, and the guide went on to add ways of not solving it at all. I've corrected the note too."
-  ],
-  [
-   "Puzzles at Risen Lotus",
-   "The old guide gave puzzles to any ruin, cave or wreck that the main quest visits. It never asked who would have made them. That's now the first question."
-  ]
  ]
 }

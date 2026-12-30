@@ -21,7 +21,7 @@ Research for the owner's order on the lethal (D5) places (#128, 2026-12-18): "Re
    artifacts, and puts a safe, services-rich anchor (Ghostgate's Temple) at the edge of the worst country.** Sections 3
    and 4 carry that into our danger bands.
 4. **"Loop back" in Burgess's GDC 2013 talk is about kits** (a kit's pieces must close a loop on the grid), not about the
-   player's route (section 5.1). The rule for the route is in [dungeon-design](../../design/dungeon-design.md), section 3.
+   player's route (section 5.1). The rule for the route is in [dungeon-design](../../design/dungeon-design.md), section 14.
 5. **The repo already has most of the reward and band machinery** (section 1). The gaps are: what makes a
    late-game place memorable beyond its reward tier, how a safe hub frames lethal country, and a recipe for the
    variety between sibling dungeons.
@@ -413,4 +413,4 @@ note (`docs/design/d5-places.md`) follow them.
 9. **Short places still have a hook** (Bthanchend, section 2.5, is the warning: players call it mundane): one or two
    places are short, the same band, but each has its own turn and its own prize that a player would cross the marsh for.
 10. **Deliverable in Skyrim**: what moves, floods, falls or traps is one of the parts of
-   [dungeon-design](../../design/dungeon-design.md), section 4, with its state said.
+   [dungeon-design](../../design/dungeon-design.md), section 14, with its state said.

@@ -105,7 +105,7 @@ Change the place's row, its record and what tells of it together, by the skill `
 
 ## 7. Building them
 
-A delve is designed by [dungeon-design](dungeon-design.md), its sheet written first, and built by `place-kit-rooms` from its kind's kit once that kit exists, and until then from the held Ayleid,
+A delve is designed by [dungeon-design](dungeon-design.md), its plan and room script written first, and built by `place-kit-rooms` from its kind's kit once that kit exists, and until then from the held Ayleid,
 Velothi and cave pieces as today. The kits come in the order of [kits-audit](kits-audit.md): Root and Sap and Drowned
 Xanmeer first (they carry the main quest's Undermarsh and most of the lethal places), then the Kothringi Deep with
 Orestheia, then the Wild Deep, then Imperial Workings.

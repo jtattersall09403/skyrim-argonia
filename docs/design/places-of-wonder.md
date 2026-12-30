@@ -192,7 +192,7 @@ The design is ambitious in form and promises only what the game can do:
   what the place is**, so that the place would be less itself without it, the record says so in one sentence. Where it is a thing
   that **the player uses and that has a point**, a way to a height, a depth or a prize, the record says what it does in a sentence or two. Where it is **machinery for
   traps and puzzles**, which most dungeon places have, the record says that the place has it, in the manner of the people who built it, and nothing more
-  ([dungeon-design](dungeon-design.md), sections 5 and 9). A thing that moves and is only looked at is rare. Where it belongs to
+  ([dungeon-design](dungeon-design.md), section 10). A thing that moves and is only looked at is rare. Where it belongs to
   **the layout**, the record says nothing. How any of them works is designed when the place is built, with the rest of its level. The lore it rests
   on is cited ([by people](../../story/lore/topics/moving-things.md)), and it is something that the people of that place would make, use or live with. Each is one of
   the parts of [moving things](../research/skyrim/moving-things.md); one that carries the player needs our own plugin first. Nobody walks

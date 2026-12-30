@@ -1,0 +1,2516 @@
+{
+ "about": "The example dungeons of docs/design/dungeon-examples.md: their plans in metres and the play that tools/newworld/dungeon_plan.py proves. None of them is a place in the game.",
+ "dungeons": [
+  {
+   "id": "pitch-cut",
+   "name": "The Pitch Cut",
+   "start": 1,
+   "exit": 1,
+   "goal": 8,
+   "state": {
+    "bridge": "up",
+    "keeper": "shut"
+   },
+   "levels": [
+    {
+     "name": "Upper level, at the ground",
+     "rooms": [
+      [
+       1,
+       0,
+       4,
+       8,
+       7
+      ],
+      [
+       2,
+       12,
+       0,
+       10,
+       14
+      ],
+      [
+       8,
+       38,
+       0,
+       10,
+       12
+      ]
+     ],
+     "ways": [
+      [
+       [
+        8,
+        7.5
+       ],
+       [
+        12,
+        7.5
+       ]
+      ],
+      [
+       [
+        22,
+        6
+       ],
+       [
+        38,
+        6
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "hid",
+       1.2,
+       10
+      ],
+      [
+       "foe",
+       40,
+       9.5
+      ],
+      [
+       "work",
+       39.5,
+       4
+      ],
+      [
+       "prize",
+       45,
+       3.5
+      ]
+     ]
+    },
+    {
+     "name": "Lower level, 8 metres down",
+     "rooms": [
+      [
+       3,
+       12,
+       16,
+       3,
+       16
+      ],
+      [
+       4,
+       18,
+       24,
+       16,
+       12
+      ],
+      [
+       5,
+       38,
+       28,
+       22,
+       3
+      ],
+      [
+       6,
+       64,
+       24,
+       4,
+       12
+      ],
+      [
+       7,
+       62,
+       4,
+       14,
+       14
+      ],
+      [
+       9,
+       24,
+       41,
+       12,
+       8
+      ],
+      [
+       10,
+       18,
+       2,
+       18,
+       14
+      ]
+     ],
+     "ways": [
+      [
+       [
+        13.5,
+        31
+       ],
+       [
+        18,
+        31
+       ]
+      ],
+      [
+       [
+        34,
+        29.5
+       ],
+       [
+        38,
+        29.5
+       ]
+      ],
+      [
+       [
+        60,
+        29.5
+       ],
+       [
+        64,
+        29.5
+       ]
+      ],
+      [
+       [
+        66,
+        24
+       ],
+       [
+        66,
+        18
+       ]
+      ],
+      [
+       [
+        28,
+        36
+       ],
+       [
+        28,
+        41
+       ]
+      ],
+      [
+       [
+        36,
+        9
+       ],
+       [
+        52,
+        9
+       ],
+       [
+        52,
+        21
+       ],
+       [
+        66,
+        21
+       ],
+       [
+        66,
+        26
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "key",
+       32,
+       46
+      ],
+      [
+       "foe",
+       28,
+       8
+      ],
+      [
+       "foe",
+       22,
+       12
+      ],
+      [
+       "key",
+       33,
+       5
+      ],
+      [
+       "trap",
+       13.5,
+       28.5
+      ],
+      [
+       "foe",
+       23,
+       30
+      ],
+      [
+       "foe",
+       27,
+       28
+      ],
+      [
+       "foe",
+       30,
+       33
+      ],
+      [
+       "hid",
+       20,
+       34.5
+      ],
+      [
+       "trap",
+       27,
+       31.5
+      ],
+      [
+       "foe",
+       58,
+       29.5
+      ],
+      [
+       "trap",
+       49,
+       29.5
+      ],
+      [
+       "hid",
+       64.8,
+       34.6
+      ],
+      [
+       "hid",
+       67.3,
+       26.5
+      ],
+      [
+       "foe",
+       68,
+       9
+      ],
+      [
+       "work",
+       74.5,
+       5.5
+      ]
+     ]
+    }
+   ],
+   "links": [
+    [
+     1,
+     2,
+     {}
+    ],
+    [
+     2,
+     3,
+     {}
+    ],
+    [
+     3,
+     4,
+     {}
+    ],
+    [
+     4,
+     5,
+     {}
+    ],
+    [
+     5,
+     6,
+     {}
+    ],
+    [
+     6,
+     7,
+     {}
+    ],
+    [
+     7,
+     8,
+     {}
+    ],
+    [
+     4,
+     9,
+     {}
+    ],
+    [
+     2,
+     10,
+     {},
+     "oneway"
+    ],
+    [
+     10,
+     6,
+     {}
+    ],
+    [
+     2,
+     8,
+     {
+      "bridge": "down"
+     }
+    ]
+   ],
+   "acts": [
+    {
+     "at": 8,
+     "do": "lower the bridge",
+     "set": {
+      "bridge": "down"
+     }
+    },
+    {
+     "at": 8,
+     "do": "raise the bridge",
+     "set": {
+      "bridge": "up"
+     }
+    }
+   ],
+   "needed": []
+  },
+  {
+   "id": "stone-lanes",
+   "name": "The House of Sliding Stones",
+   "start": 1,
+   "exit": 1,
+   "goal": 7,
+   "state": {
+    "first": "near",
+    "a": "back",
+    "b": "back",
+    "mill": "turning",
+    "keeper": "alive"
+   },
+   "levels": [
+    {
+     "name": "One level",
+     "rooms": [
+      [
+       1,
+       0,
+       30,
+       6,
+       20
+      ],
+      [
+       2,
+       10,
+       30,
+       30,
+       4
+      ],
+      [
+       3,
+       44,
+       24,
+       8,
+       16
+      ],
+      [
+       4,
+       56,
+       28,
+       26,
+       8
+      ],
+      [
+       5,
+       69,
+       11,
+       12
+      ],
+      [
+       6,
+       40,
+       4,
+       14,
+       14
+      ],
+      [
+       7,
+       20,
+       6,
+       12,
+       10
+      ]
+     ],
+     "ways": [
+      [
+       [
+        6,
+        32
+       ],
+       [
+        10,
+        32
+       ]
+      ],
+      [
+       [
+        40,
+        32
+       ],
+       [
+        44,
+        32
+       ]
+      ],
+      [
+       [
+        52,
+        32
+       ],
+       [
+        56,
+        32
+       ]
+      ],
+      [
+       [
+        69,
+        28
+       ],
+       [
+        69,
+        23
+       ]
+      ],
+      [
+       [
+        57,
+        11
+       ],
+       [
+        54,
+        11
+       ]
+      ],
+      [
+       [
+        40,
+        11
+       ],
+       [
+        32,
+        11
+       ]
+      ],
+      [
+       [
+        20,
+        11
+       ],
+       [
+        3,
+        11
+       ],
+       [
+        3,
+        30
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "trap",
+       3,
+       42
+      ],
+      [
+       "trap",
+       3,
+       49
+      ],
+      [
+       "work",
+       11,
+       33.2
+      ],
+      [
+       "trap",
+       38.5,
+       32
+      ],
+      [
+       "hid",
+       25,
+       30.4
+      ],
+      [
+       "work",
+       45.2,
+       38.6
+      ],
+      [
+       "foe",
+       50.5,
+       26
+      ],
+      [
+       "foe",
+       50.5,
+       38
+      ],
+      [
+       "trap",
+       80.8,
+       32
+      ],
+      [
+       "work",
+       57.2,
+       35
+      ],
+      [
+       "work",
+       57.2,
+       29
+      ],
+      [
+       "hid",
+       63,
+       28.6
+      ],
+      [
+       "key",
+       69,
+       35
+      ],
+      [
+       "work",
+       69,
+       11
+      ],
+      [
+       "foe",
+       75,
+       16
+      ],
+      [
+       "foe",
+       63,
+       17
+      ],
+      [
+       "trap",
+       58.5,
+       11
+      ],
+      [
+       "foe",
+       47,
+       9
+      ],
+      [
+       "work",
+       52.6,
+       16.6
+      ],
+      [
+       "trap",
+       41.4,
+       16.6
+      ],
+      [
+       "prize",
+       25,
+       9.5
+      ]
+     ]
+    }
+   ],
+   "links": [
+    [
+     1,
+     2,
+     {}
+    ],
+    [
+     2,
+     3,
+     {}
+    ],
+    [
+     3,
+     4,
+     {}
+    ],
+    [
+     4,
+     5,
+     {
+      "a": "shield",
+      "b": "gate"
+     }
+    ],
+    [
+     5,
+     6,
+     {
+      "mill": "stopped right"
+     }
+    ],
+    [
+     6,
+     7,
+     {
+      "keeper": "dead"
+     }
+    ],
+    [
+     7,
+     1,
+     {},
+     "oneway"
+    ]
+   ],
+   "acts": [
+    {
+     "at": 4,
+     "do": "send the first stone to the plate",
+     "set": {
+      "a": "plate"
+     }
+    },
+    {
+     "at": 4,
+     "do": "send the first stone to the crossing",
+     "set": {
+      "a": "shield"
+     }
+    },
+    {
+     "at": 4,
+     "do": "bring the first stone back",
+     "set": {
+      "a": "back"
+     }
+    },
+    {
+     "at": 4,
+     "do": "send the second stone under the gate",
+     "if": {
+      "a": "plate"
+     },
+     "set": {
+      "b": "gate"
+     }
+    },
+    {
+     "at": 4,
+     "do": "bring the second stone back",
+     "if": {
+      "a": [
+       "plate",
+       "back"
+      ]
+     },
+     "set": {
+      "b": "back"
+     }
+    },
+    {
+     "at": 5,
+     "do": "stop the mill at the way out",
+     "if": {
+      "mill": "turning"
+     },
+     "set": {
+      "mill": "stopped right"
+     }
+    },
+    {
+     "at": 5,
+     "do": "stop the mill elsewhere",
+     "if": {
+      "mill": "turning"
+     },
+     "set": {
+      "mill": "stopped wrong"
+     }
+    },
+    {
+     "at": 5,
+     "do": "start the mill",
+     "if": {
+      "mill": [
+       "stopped wrong",
+       "stopped right"
+      ]
+     },
+     "set": {
+      "mill": "turning"
+     }
+    },
+    {
+     "at": 6,
+     "do": "beat the stone-keeper",
+     "set": {
+      "keeper": "dead"
+     },
+     "once": true
+    }
+   ],
+   "needed": [
+    "send the first stone to the plate",
+    "send the second stone under the gate",
+    "send the first stone to the crossing",
+    "stop the mill at the way out",
+    "beat the stone-keeper"
+   ]
+  },
+  {
+   "id": "moulting-house",
+   "name": "The Moulting House",
+   "start": 1,
+   "exit": 1,
+   "goal": 6,
+   "state": {
+    "power": "no",
+    "skin": "none",
+    "beast": "above",
+    "nap": "no"
+   },
+   "levels": [
+    {
+     "name": "Upper level",
+     "rooms": [
+      [
+       1,
+       0,
+       8,
+       12,
+       10
+      ],
+      [
+       2,
+       16,
+       10,
+       30,
+       6
+      ],
+      [
+       3,
+       50,
+       8,
+       8,
+       10
+      ]
+     ],
+     "ways": [
+      [
+       [
+        12,
+        13
+       ],
+       [
+        16,
+        13
+       ]
+      ],
+      [
+       [
+        46,
+        13
+       ],
+       [
+        50,
+        13
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "key",
+       3,
+       10.5
+      ],
+      [
+       "trap",
+       10,
+       15
+      ],
+      [
+       "hid",
+       3.5,
+       15.5
+      ],
+      [
+       "trap",
+       45,
+       11.2
+      ],
+      [
+       "trap",
+       45,
+       14.8
+      ],
+      [
+       "hid",
+       31,
+       10.6
+      ],
+      [
+       "work",
+       52,
+       10
+      ],
+      [
+       "work",
+       56,
+       16
+      ],
+      [
+       "trap",
+       54,
+       13
+      ]
+     ]
+    },
+    {
+     "name": "Middle level, 6 metres down",
+     "rooms": [
+      [
+       4,
+       50,
+       6,
+       20,
+       14
+      ]
+     ],
+     "ways": [],
+     "marks": [
+      [
+       "hid",
+       51.2,
+       18.5
+      ],
+      [
+       "foe",
+       66,
+       9
+      ],
+      [
+       "trap",
+       60,
+       13
+      ]
+     ]
+    },
+    {
+     "name": "Lower level, 12 metres down",
+     "rooms": [
+      [
+       5,
+       28,
+       4,
+       42,
+       14
+      ],
+      [
+       6,
+       8,
+       6,
+       14,
+       10
+      ]
+     ],
+     "ways": [
+      [
+       [
+        22,
+        11
+       ],
+       [
+        28,
+        11
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "trap",
+       64,
+       11
+      ],
+      [
+       "trap",
+       39,
+       5
+      ],
+      [
+       "trap",
+       39,
+       17
+      ],
+      [
+       "foe",
+       57,
+       14
+      ],
+      [
+       "prize",
+       12,
+       10.5
+      ]
+     ]
+    }
+   ],
+   "links": [
+    [
+     1,
+     2,
+     {
+      "skin": "plate 1"
+     }
+    ],
+    [
+     2,
+     3,
+     {}
+    ],
+    [
+     3,
+     4,
+     {
+      "skin": "pan"
+     }
+    ],
+    [
+     4,
+     5,
+     {
+      "beast": "below"
+     }
+    ],
+    [
+     5,
+     6,
+     {
+      "nap": "on the plate"
+     }
+    ],
+    [
+     6,
+     1,
+     {},
+     "oneway"
+    ],
+    [
+     2,
+     1,
+     {},
+     "oneway"
+    ],
+    [
+     4,
+     3,
+     {},
+     "oneway"
+    ]
+   ],
+   "acts": [
+    {
+     "at": 1,
+     "do": "take the power",
+     "set": {
+      "power": "yes"
+     }
+    },
+    {
+     "at": 1,
+     "do": "leave the skin on the first plate",
+     "if": {
+      "power": "yes"
+     },
+     "set": {
+      "skin": "plate 1"
+     }
+    },
+    {
+     "at": 3,
+     "do": "leave the skin on the far pan",
+     "if": {
+      "power": "yes"
+     },
+     "set": {
+      "skin": "pan"
+     }
+    },
+    {
+     "at": 4,
+     "do": "leave the skin on the cracked floor",
+     "if": {
+      "power": "yes",
+      "beast": "above"
+     },
+     "set": {
+      "skin": "none",
+      "beast": "below"
+     }
+    },
+    {
+     "at": 5,
+     "do": "leave the skin on the last plate for the beast",
+     "if": {
+      "power": "yes"
+     },
+     "set": {
+      "skin": "none",
+      "nap": "on the plate"
+     }
+    },
+    {
+     "at": 5,
+     "do": "wait too long",
+     "if": {
+      "nap": "on the plate"
+     },
+     "set": {
+      "nap": "no"
+     }
+    }
+   ],
+   "needed": [
+    "take the power",
+    "leave the skin on the first plate",
+    "leave the skin on the far pan",
+    "leave the skin on the cracked floor",
+    "leave the skin on the last plate for the beast"
+   ]
+  },
+  {
+   "id": "tolling-tower",
+   "name": "The Tolling Tower",
+   "start": 1,
+   "exit": 1,
+   "goal": 15,
+   "state": {
+    "bar": "barred",
+    "hatch": "shut",
+    "bell": "hung",
+    "raiser": "alive"
+   },
+   "levels": [
+    {
+     "name": "Ground level",
+     "rooms": [
+      [
+       1,
+       0,
+       16,
+       16,
+       10
+      ],
+      [
+       2,
+       24,
+       12,
+       14,
+       14
+      ],
+      [
+       3,
+       44,
+       19,
+       5
+      ]
+     ],
+     "ways": [
+      [
+       [
+        16,
+        21
+       ],
+       [
+        24,
+        21
+       ]
+      ],
+      [
+       [
+        38,
+        19
+       ],
+       [
+        41,
+        19
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "bed",
+       3,
+       18
+      ],
+      [
+       "hid",
+       19,
+       20
+      ],
+      [
+       "hid",
+       21,
+       22.2
+      ],
+      [
+       "foe",
+       28,
+       15
+      ],
+      [
+       "foe",
+       31,
+       15
+      ],
+      [
+       "foe",
+       34,
+       15
+      ],
+      [
+       "work",
+       24.6,
+       24
+      ]
+     ]
+    },
+    {
+     "name": "First level, 9 metres up",
+     "rooms": [
+      [
+       4,
+       12,
+       10,
+       26,
+       4
+      ],
+      [
+       3,
+       44,
+       19,
+       5
+      ],
+      [
+       5,
+       8,
+       -2,
+       20,
+       3
+      ],
+      [
+       6,
+       24,
+       18,
+       14,
+       11
+      ]
+     ],
+     "ways": [
+      [
+       [
+        44,
+        14
+       ],
+       [
+        44,
+        12
+       ],
+       [
+        38,
+        12
+       ]
+      ],
+      [
+       [
+        14,
+        10
+       ],
+       [
+        14,
+        1
+       ]
+      ],
+      [
+       [
+        26,
+        14
+       ],
+       [
+        26,
+        18
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "hid",
+       18,
+       10.5
+      ],
+      [
+       "hid",
+       27,
+       13.5
+      ],
+      [
+       "foe",
+       32,
+       10.7
+      ],
+      [
+       "foe",
+       11,
+       -0.5
+      ],
+      [
+       "key",
+       26.5,
+       -0.5
+      ],
+      [
+       "trap",
+       20,
+       -0.5
+      ],
+      [
+       "foe",
+       31,
+       26
+      ],
+      [
+       "foe",
+       27,
+       22
+      ],
+      [
+       "foe",
+       35,
+       22
+      ],
+      [
+       "work",
+       36.5,
+       27.7
+      ]
+     ]
+    },
+    {
+     "name": "Second level, 18 metres up",
+     "rooms": [
+      [
+       7,
+       24,
+       10,
+       18,
+       18
+      ],
+      [
+       8,
+       46,
+       14,
+       8,
+       6
+      ],
+      [
+       9,
+       8,
+       14,
+       12,
+       10
+      ]
+     ],
+     "ways": [
+      [
+       [
+        42,
+        17
+       ],
+       [
+        46,
+        17
+       ]
+      ],
+      [
+       [
+        24,
+        19
+       ],
+       [
+        20,
+        19
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "trap",
+       30,
+       15
+      ],
+      [
+       "trap",
+       36,
+       19
+      ],
+      [
+       "trap",
+       30,
+       23
+      ],
+      [
+       "foe",
+       40,
+       26
+      ],
+      [
+       "bed",
+       51,
+       18
+      ],
+      [
+       "foe",
+       11,
+       17
+      ],
+      [
+       "foe",
+       14,
+       21
+      ],
+      [
+       "hid",
+       18.6,
+       15.5
+      ],
+      [
+       "foe",
+       10,
+       22
+      ]
+     ]
+    },
+    {
+     "name": "The loft, 28 metres up",
+     "rooms": [
+      [
+       10,
+       10,
+       14,
+       5,
+       14
+      ],
+      [
+       11,
+       30,
+       19,
+       10
+      ]
+     ],
+     "ways": [
+      [
+       [
+        15,
+        19
+       ],
+       [
+        20,
+        19
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "trap",
+       12.5,
+       24
+      ],
+      [
+       "foe",
+       34,
+       15
+      ],
+      [
+       "work",
+       30,
+       19
+      ]
+     ]
+    },
+    {
+     "name": "The vault, 12 metres down",
+     "rooms": [
+      [
+       12,
+       24,
+       12,
+       12,
+       14
+      ],
+      [
+       13,
+       0,
+       15,
+       18,
+       8
+      ],
+      [
+       14,
+       -12,
+       17,
+       6,
+       5
+      ],
+      [
+       15,
+       -34,
+       19,
+       13
+      ]
+     ],
+     "ways": [
+      [
+       [
+        24,
+        19
+       ],
+       [
+        18,
+        19
+       ]
+      ],
+      [
+       [
+        0,
+        19
+       ],
+       [
+        -6,
+        19
+       ]
+      ],
+      [
+       [
+        -12,
+        19
+       ],
+       [
+        -21,
+        19
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "hid",
+       4,
+       16.2
+      ],
+      [
+       "foe",
+       -34,
+       12
+      ],
+      [
+       "prize",
+       -44,
+       19
+      ],
+      [
+       "key",
+       -34,
+       21.5
+      ]
+     ]
+    }
+   ],
+   "links": [
+    [
+     1,
+     2,
+     {}
+    ],
+    [
+     2,
+     3,
+     {}
+    ],
+    [
+     3,
+     4,
+     {}
+    ],
+    [
+     4,
+     5,
+     {}
+    ],
+    [
+     4,
+     6,
+     {}
+    ],
+    [
+     6,
+     1,
+     {
+      "bar": "open"
+     }
+    ],
+    [
+     6,
+     7,
+     {}
+    ],
+    [
+     7,
+     8,
+     {}
+    ],
+    [
+     7,
+     9,
+     {}
+    ],
+    [
+     9,
+     10,
+     {}
+    ],
+    [
+     10,
+     11,
+     {}
+    ],
+    [
+     10,
+     9,
+     {},
+     "oneway"
+    ],
+    [
+     11,
+     7,
+     {
+      "bell": "down"
+     }
+    ],
+    [
+     7,
+     2,
+     {
+      "bell": "down"
+     }
+    ],
+    [
+     2,
+     12,
+     {
+      "bell": "down"
+     }
+    ],
+    [
+     12,
+     13,
+     {}
+    ],
+    [
+     13,
+     14,
+     {}
+    ],
+    [
+     14,
+     15,
+     {}
+    ]
+   ],
+   "acts": [
+    {
+     "at": 6,
+     "do": "lift the bar",
+     "set": {
+      "bar": "open"
+     }
+    },
+    {
+     "at": 6,
+     "do": "kill the raiser",
+     "set": {
+      "raiser": "dead"
+     }
+    },
+    {
+     "at": 11,
+     "do": "cut the bell down",
+     "set": {
+      "bell": "down"
+     },
+     "once": true
+    }
+   ],
+   "needed": [
+    "cut the bell down"
+   ]
+  },
+  {
+   "id": "root-cistern",
+   "name": "The Root Cistern",
+   "start": 1,
+   "exit": 1,
+   "goal": 17,
+   "state": {
+    "inlet": "open",
+    "drain": "shut",
+    "channel": "dry",
+    "spout": "dry",
+    "keys": 0,
+    "crank": "no",
+    "great": "no",
+    "d6": "locked",
+    "d10": "locked",
+    "d5": "locked"
+   },
+   "levels": [
+    {
+     "name": "Upper level, 16 metres up",
+     "rooms": [
+      [
+       1,
+       37,
+       62,
+       6,
+       14
+      ],
+      [
+       2,
+       40,
+       45,
+       11
+      ],
+      [
+       3,
+       57,
+       40,
+       14,
+       8
+      ],
+      [
+       4,
+       77,
+       36,
+       18,
+       12
+      ],
+      [
+       5,
+       78,
+       16,
+       16,
+       14
+      ],
+      [
+       6,
+       8,
+       38,
+       16,
+       8
+      ],
+      [
+       7,
+       12,
+       18,
+       14,
+       14
+      ]
+     ],
+     "ways": [
+      [
+       [
+        40,
+        62
+       ],
+       [
+        40,
+        55
+       ]
+      ],
+      [
+       [
+        51,
+        44
+       ],
+       [
+        57,
+        44
+       ]
+      ],
+      [
+       [
+        71,
+        42
+       ],
+       [
+        77,
+        42
+       ]
+      ],
+      [
+       [
+        86,
+        36
+       ],
+       [
+        86,
+        30
+       ]
+      ],
+      [
+       [
+        29,
+        43
+       ],
+       [
+        24,
+        43
+       ]
+      ],
+      [
+       [
+        18,
+        38
+       ],
+       [
+        18,
+        32
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "hid",
+       38,
+       64
+      ],
+      [
+       "foe",
+       47,
+       39
+      ],
+      [
+       "trap",
+       61,
+       46
+      ],
+      [
+       "work",
+       69.5,
+       41.5
+      ],
+      [
+       "foe",
+       82,
+       45
+      ],
+      [
+       "foe",
+       90,
+       39
+      ],
+      [
+       "key",
+       93,
+       46
+      ],
+      [
+       "foe",
+       86,
+       20
+      ],
+      [
+       "key",
+       92,
+       18
+      ],
+      [
+       "foe",
+       12,
+       40
+      ],
+      [
+       "foe",
+       20,
+       44
+      ],
+      [
+       "work",
+       24.6,
+       25
+      ],
+      [
+       "hid",
+       13.4,
+       30.6
+      ]
+     ]
+    },
+    {
+     "name": "Middle level, 8 metres up",
+     "rooms": [
+      [
+       2,
+       40,
+       45,
+       11
+      ],
+      [
+       8,
+       8,
+       36,
+       16,
+       12
+      ],
+      [
+       9,
+       10,
+       18,
+       12,
+       12
+      ],
+      [
+       10,
+       57,
+       40,
+       12,
+       10
+      ],
+      [
+       11,
+       75,
+       36,
+       16,
+       12
+      ],
+      [
+       12,
+       73,
+       12,
+       20,
+       18
+      ]
+     ],
+     "ways": [
+      [
+       [
+        29,
+        43
+       ],
+       [
+        24,
+        43
+       ]
+      ],
+      [
+       [
+        16,
+        36
+       ],
+       [
+        16,
+        30
+       ]
+      ],
+      [
+       [
+        51,
+        45
+       ],
+       [
+        57,
+        45
+       ]
+      ],
+      [
+       [
+        69,
+        44
+       ],
+       [
+        75,
+        44
+       ]
+      ],
+      [
+       [
+        83,
+        36
+       ],
+       [
+        83,
+        30
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "work",
+       33,
+       51.5
+      ],
+      [
+       "hid",
+       10,
+       46
+      ],
+      [
+       "foe",
+       18,
+       39
+      ],
+      [
+       "work",
+       22.5,
+       46.5
+      ],
+      [
+       "hid",
+       16,
+       20
+      ],
+      [
+       "key",
+       12,
+       20
+      ],
+      [
+       "foe",
+       60,
+       42
+      ],
+      [
+       "foe",
+       65,
+       42
+      ],
+      [
+       "trap",
+       80,
+       42
+      ],
+      [
+       "trap",
+       86,
+       42
+      ],
+      [
+       "hid",
+       90,
+       37.5
+      ],
+      [
+       "foe",
+       83,
+       20
+      ],
+      [
+       "key",
+       83,
+       17
+      ],
+      [
+       "work",
+       91.5,
+       14
+      ]
+     ]
+    },
+    {
+     "name": "Lower level, the floor of the well",
+     "rooms": [
+      [
+       2,
+       40,
+       45,
+       11
+      ],
+      [
+       13,
+       34,
+       62,
+       12,
+       16
+      ],
+      [
+       14,
+       14,
+       62,
+       14,
+       12
+      ],
+      [
+       15,
+       35,
+       22,
+       10,
+       8
+      ],
+      [
+       16,
+       40,
+       1,
+       15
+      ],
+      [
+       17,
+       63,
+       -4,
+       10,
+       9
+      ]
+     ],
+     "ways": [
+      [
+       [
+        40,
+        62
+       ],
+       [
+        40,
+        56
+       ]
+      ],
+      [
+       [
+        34,
+        68
+       ],
+       [
+        28,
+        68
+       ]
+      ],
+      [
+       [
+        40,
+        34
+       ],
+       [
+        40,
+        30
+       ]
+      ],
+      [
+       [
+        40,
+        22
+       ],
+       [
+        40,
+        16
+       ]
+      ],
+      [
+       [
+        55,
+        1
+       ],
+       [
+        63,
+        1
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "foe",
+       44,
+       49
+      ],
+      [
+       "hid",
+       37,
+       74
+      ],
+      [
+       "hid",
+       43,
+       70
+      ],
+      [
+       "foe",
+       20,
+       66
+      ],
+      [
+       "key",
+       16,
+       72
+      ],
+      [
+       "trap",
+       24,
+       64
+      ],
+      [
+       "foe",
+       40,
+       -6
+      ],
+      [
+       "work",
+       28.5,
+       4
+      ],
+      [
+       "work",
+       51.5,
+       4
+      ],
+      [
+       "prize",
+       68,
+       1
+      ]
+     ]
+    }
+   ],
+   "links": [
+    [
+     1,
+     2,
+     {}
+    ],
+    [
+     2,
+     3,
+     {
+      "drain": "shut"
+     }
+    ],
+    [
+     3,
+     4,
+     {}
+    ],
+    [
+     4,
+     5,
+     {
+      "channel": "wet",
+      "inlet": "open",
+      "drain": "shut",
+      "d5": "open"
+     }
+    ],
+    [
+     2,
+     6,
+     {
+      "d6": "open"
+     }
+    ],
+    [
+     6,
+     7,
+     {}
+    ],
+    [
+     2,
+     "2, middle ring",
+     {}
+    ],
+    [
+     "2, middle ring",
+     8,
+     {
+      "inlet": "shut"
+     }
+    ],
+    [
+     "2, middle ring",
+     8,
+     {
+      "drain": "open"
+     }
+    ],
+    [
+     8,
+     9,
+     {}
+    ],
+    [
+     "2, middle ring",
+     10,
+     {
+      "inlet": "shut",
+      "d10": "open"
+     }
+    ],
+    [
+     "2, middle ring",
+     10,
+     {
+      "drain": "open",
+      "d10": "open"
+     }
+    ],
+    [
+     10,
+     11,
+     {}
+    ],
+    [
+     11,
+     12,
+     {},
+     "oneway"
+    ],
+    [
+     12,
+     11,
+     {
+      "crank": "yes"
+     },
+     "oneway"
+    ],
+    [
+     "2, middle ring",
+     "2, floor",
+     {}
+    ],
+    [
+     "2, floor",
+     13,
+     {
+      "drain": "open"
+     }
+    ],
+    [
+     13,
+     14,
+     {}
+    ],
+    [
+     "2, floor",
+     15,
+     {
+      "drain": "open",
+      "spout": "wet"
+     }
+    ],
+    [
+     15,
+     16,
+     {
+      "great": "yes"
+     }
+    ],
+    [
+     16,
+     17,
+     {}
+    ]
+   ],
+   "acts": [
+    {
+     "at": 4,
+     "do": "first small key",
+     "add": {
+      "keys": 1
+     },
+     "once": true
+    },
+    {
+     "at": 9,
+     "do": "second small key",
+     "add": {
+      "keys": 1
+     },
+     "once": true
+    },
+    {
+     "at": 14,
+     "do": "third small key",
+     "add": {
+      "keys": 1
+     },
+     "once": true
+    },
+    {
+     "at": 2,
+     "do": "unlock the keeper's walk",
+     "if": {
+      "d6": "locked",
+      "keys": {
+       "min": 1
+      }
+     },
+     "set": {
+      "d6": "open"
+     },
+     "add": {
+      "keys": -1
+     }
+    },
+    {
+     "at": "2, middle ring",
+     "do": "unlock the pens",
+     "if": {
+      "d10": "locked",
+      "keys": {
+       "min": 1
+      },
+      "inlet": "shut"
+     },
+     "set": {
+      "d10": "open"
+     },
+     "add": {
+      "keys": -1
+     }
+    },
+    {
+     "at": "2, middle ring",
+     "do": "unlock the pens with the well drained",
+     "if": {
+      "d10": "locked",
+      "keys": {
+       "min": 1
+      },
+      "drain": "open"
+     },
+     "set": {
+      "d10": "open"
+     },
+     "add": {
+      "keys": -1
+     }
+    },
+    {
+     "at": 4,
+     "do": "unlock the great key's hall",
+     "if": {
+      "d5": "locked",
+      "keys": {
+       "min": 1
+      },
+      "channel": "wet",
+      "inlet": "open",
+      "drain": "shut"
+     },
+     "set": {
+      "d5": "open"
+     },
+     "add": {
+      "keys": -1
+     }
+    },
+    {
+     "at": 7,
+     "do": "shut the inlet",
+     "set": {
+      "inlet": "shut"
+     }
+    },
+    {
+     "at": 7,
+     "do": "open the inlet",
+     "set": {
+      "inlet": "open"
+     }
+    },
+    {
+     "at": 12,
+     "do": "take the crank",
+     "set": {
+      "crank": "yes"
+     }
+    },
+    {
+     "at": "2, middle ring",
+     "do": "open the drain",
+     "if": {
+      "crank": "yes",
+      "inlet": "shut"
+     },
+     "set": {
+      "drain": "open"
+     }
+    },
+    {
+     "at": "2, middle ring",
+     "do": "shut the drain",
+     "if": {
+      "crank": "yes",
+      "drain": "open"
+     },
+     "set": {
+      "drain": "shut"
+     }
+    },
+    {
+     "at": 3,
+     "do": "open the channel",
+     "if": {
+      "crank": "yes"
+     },
+     "set": {
+      "channel": "wet"
+     }
+    },
+    {
+     "at": 3,
+     "do": "close the channel",
+     "if": {
+      "crank": "yes"
+     },
+     "set": {
+      "channel": "dry"
+     }
+    },
+    {
+     "at": 8,
+     "do": "open the spout",
+     "if": {
+      "crank": "yes"
+     },
+     "set": {
+      "spout": "wet"
+     }
+    },
+    {
+     "at": 8,
+     "do": "close the spout",
+     "if": {
+      "crank": "yes"
+     },
+     "set": {
+      "spout": "dry"
+     }
+    },
+    {
+     "at": 5,
+     "do": "take the great key",
+     "set": {
+      "great": "yes"
+     }
+    }
+   ],
+   "needed": [
+    "first small key",
+    "second small key",
+    "third small key",
+    "shut the inlet",
+    "take the crank",
+    "open the drain",
+    "open the channel",
+    "open the spout",
+    "take the great key"
+   ]
+  }
+ ]
+}

@@ -79,7 +79,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    - **It can be delivered** (FORMAT.md, Deliverable in Skyrim): every structure is one that its kits build or its source has;
      it agrees with the `siting` and the ground; a water word names water within a few hundred metres. A Hist pool is always a
      pool of Hist sap. A beast that lives only in water is said in water ([world-creatures](../world-creatures/SKILL.md)). What moves is
-     said as places-of-wonder rule 10 says, and a dungeon's puzzles as [dungeon-design](../../../docs/design/dungeon-design.md), section 9, says: one plain sentence.
+     said as places-of-wonder rule 10 says, and a dungeon's puzzles in one plain sentence, their design being the place's own ([dungeon-design](../../../docs/design/dungeon-design.md)). A mine names the ores in it (that guide's section 12).
    - **It is about this place alone.** No sentence is shared with another place with only the names changed.
    - **Its sources are its `lore`**, each with what of the place rests on it. A claim about a people, a custom, a creature or the wider
      world that no source or record bears out is taken out.

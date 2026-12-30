@@ -77,9 +77,9 @@ and is only looked at is rare. It is something that the lore and the local peopl
 ## A place the player has to get through
 
 A delve, ruin, cave, mine, tomb, wreck, fort cellar or lair, and the part of a settlement under it that is one, is designed by
-[dungeon-design](../../../docs/design/dungeon-design.md), read whole, in the order of its section 2. It gives the size, levels and
-loops, the puzzles and traps by who built it, what the main quest's dungeons need besides, and the sheet. The sheet stands in the place's
-`design.md` and passes before a room is laid; `place-kit-rooms` builds from it. The yardsticks and the steps below are for where people live.
+[dungeon-design](../../../docs/design/dungeon-design.md), read whole with the worked example of its kind. Choose the kind first (its section 2), follow
+that kind's own section, then write what its section 14 lists: the plan drawn to scale, the room script, the puzzles' answers and the bosses. These stand in the
+place's `design.md` and pass the plan checker before a room is laid; `place-kit-rooms` builds from it. The yardsticks and the steps below are for where people live.
 
 ## The yardsticks
 

@@ -1,863 +1,511 @@
-# Designing a dungeon
+# How we design dungeons
 
-How any place that a player goes into and has to get through is designed: a delve, ruin, mine, tomb, wreck, fort cellar or lair, and
-every dungeon of the main quest. It is read whole before one is designed, and its sheet (section 8) is written before a room is made.
+**Dying and reloading is wanted, in every kind of dungeon in this guide.** Dark Souls is built on it. Players die, understand what killed them, and come back knowing something.
 
-**State: a draft for the owner to sign off.** No place is designed or changed by it until he has.
+This guide is for whoever designs one of the fifty to a hundred dungeons of Black Marsh. It covers five kinds of dungeon, and each is made in its own way. Beside it are
+[the examples](dungeon-examples.md), one worked through room by room for each kind, and the catalogues in
+[the research folder](../research/dungeon-design/v2/), which this guide points to and doesn't repeat. The owner's own words are in
+[the brief](../research/dungeon-design/v2/owner-brief.md), and they win over anything here.
 
-> "1) the puzzle is essential and there's no way round (default, preferred, solving the puzzle is the task)." ... "the main point of these puzzles is
-> that solving them is necessary to complete the dungeon/level/quest." (owner, chat, 2026-12-29)
+## 1. What holds for all of them
 
-> "much harder than the Zelda ones, because this isn't a kid's game" (owner, chat, 2026-12-29)
+- **Danger comes from where the dungeon is.** Each part of the province has a danger band and a dungeon hits as hard as its band. A new character should find the
+  worst places impossible. They come back when they've trained, and that's the game. Nothing is ever set to the player's level.
+- **Healing is potions and beds.** A bed is a bonfire. Anyone who runs out loads an earlier save, or leaves, rests and buys more.
+- **Whoever built it had a reason.** Every trap, gate and puzzle was made by the people who built the place or the people who live there now, and it did a job for them.
+- **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
+- **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
+- **The simplest ambush is somebody standing where you don't look:** behind the door, round the corner, in a niche, under the stairs, on a beam. Use that first and most. Anything
+  that rises out of water or drops from a ceiling is an extra, for a special moment.
+- **Climbing works as in Breath of the Wild.** Stamina decides how high you get. Nearly anyone can climb 8 metres; 12 takes more; 25 is for somebody who has worked at
+  it. Give a dungeon one good climb, to a ledge, a short cut or a hidden thing. A wall that mustn't be climbed leans outwards or has a ceiling over it.
+- **Different characters solve some things differently,** where that comes naturally. A fire spell and a torch both light the oil. If a room needs a spell, the scroll is in the dungeon, and the spell is on sale somewhere the player has been.
+- **A room with a boss in it is built for that boss.** Its size, height, floor and cover are decided with the fight, before the rooms round it (section 9).
+- **How long.** The highest danger band is always long. The two below it are usually long. Lower ones are a mix, and there are long dungeons from the start of the game to the end.
 
-> "Skyrim's puzzles are famously rubbish, so don't base any of ours on those particularly closely. I'm thinking especially of the rotating pillar
-> puzzles" (owner, chat, 2026-12-29)
+## 2. The five kinds
 
-## In short
-
-**A dungeon is one hard problem that the player walks about inside, and solving it is how they get to the end.** Rooms, foes, traps, locks and
-supplies are all parts of it. The player finishes because they have understood the place, and not because their numbers went up.
-
-"Puzzle" is meant widely here. A hall of water gates is one kind. So is a flooded stair, a guard who never leaves his post, and the question of how to
-get back out with four potions left.
-
-1. **The puzzle is the way.** Solving it is the only way to go on, as in a shrine in Breath of the Wild. Nothing goes round it.
-2. **One idea.** The whole place can be said in one sentence about how it works, and every room uses it, bends it or breaks it.
-3. **The building is the puzzle.** It can stand in two to four states. Each thing the player does opens one way and shuts another, so old rooms ask
-   new questions.
-4. **Somebody made it, for a reason.** The people who built the place, or the people in it now. Where nobody would have, there is no puzzle.
-5. **Shown, refused, reached.** The player sees the prize early and can't get to it. They come back to the same spot knowing more.
-6. **Safe, worse, turned round, proved.** A rule is learnt where a mistake is cheap, made harder one thing at a time, turned against the player once,
-   and tested at the end.
-7. **Hard to work out, easy to do.** It is hard because two rules meet or a habit fails. It is never hard because the clue is hidden, the controls are
-   fiddly or there are more steps.
-8. **Every fight asks a question too.** Foes are hard because of where they stand and what they do, and the answers are lying in the room.
-9. **Failing teaches.** The player can see what beat them, and can try something different within a minute or two.
-10. **Every build solves the same puzzle.** What differs is how each one gets what it needs: the mage knows the spell, the fighter wins the scroll,
-    the thief steals it.
-11. **Stuck is fair, trapped is not.** A player may be stopped until they work it out. They are never shut in with no way to reach the answer. Danger
-    is fixed by where the place is, and never by the player's level.
-12. **It could stand nowhere else.** No two dungeons in the province ask the same thing of the player.
-
-### Four tests that throw out a weak design
-
-- **The walk-round test.** Take the puzzle away. If the player can still finish, the puzzle was decoration. Close the way round, or cut the puzzle.
-- **The five locks test.** If the tasks can be done in any order and none of them changes another, it is a corridor with chores on it. Tears of the
-  Kingdom's temples were faulted for this. Make the tasks change each other, or cut them to one.
-- **The pillar test.** If the answer can be read off a wall, or found by trying every setting in under a minute, it is a lock with extra steps.
-  Skyrim's turning pillars and claw doors fail both ways. So does any stone, ring or dial of ours that is turned until it matches a picture.
-- **The one room test.** If a room could be lifted out and put into another dungeon without anyone noticing, it isn't finished. Nor is it if nobody
-  can say who made the thing in it, and why.
-
-### Where else to look
-
-| For | Read |
-|---|---|
-| what is under each place of the province, the five kinds of delve and the joined systems | [underground](underground.md) |
-| what a place record may promise, and what makes a place a discovery | [places of wonder](places-of-wonder.md) |
-| what the game can move, and each kind's limits | [moving things](../research/skyrim/moving-things.md) |
-| what each people's lore gives for machines | [things that move, by people](../../story/lore/topics/moving-things.md) |
-| laying, lighting and meshing rooms from a kit | skill `place-kit-rooms` |
-| what a lethal place owes the player | [late-game dangerous places](../research/world/late-game-dangerous-places.md), section 9 |
-| rewards by danger | [what a place gives](../research/world/new-world-place-gives.md) |
-
-The evidence, with links and quotations: [Dark Souls 1's levels](../research/dungeon-design/dark-souls.md),
-[Dark Souls 1 as a set of puzzles](../research/dungeon-design/souls-as-puzzle.md),
-[Zelda and physics puzzles](../research/dungeon-design/zelda-and-physics-puzzles.md),
-[puzzle boxes, hard puzzles and several answers](../research/dungeon-design/puzzle-box-and-difficulty.md),
-[what our game gives a puzzle](../research/dungeon-design/puzzle-mechanics.md),
-[what mods have added to the engine](../research/dungeon-design/engine-extensions.md),
-[Bethesda's and modders' guides](../research/dungeon-design/skyrim-guides.md),
-[Skyrim's dungeons measured](../research/dungeon-design/skyrim-dungeons-measured.md). The last two are for how rooms are built and what they cost to
-run. The design is taken from the
-others ([0034](../decisions/0034-ask-how-bethesda-did-it-and-do-the-same.md), point 6).
-
-## 1. What a dungeon is, what has to be solved, and how big it is
-
-### Is it a dungeon at all?
-
-Ask this before anything else. **A place has puzzles or traps only if somebody had a reason to make them**, or if what has happened to it makes one by
-itself:
-
-- **the people who built it**: to keep something safe, to test whoever came, or to do a job, such as moving water or sending heat;
-- **the people in it now**: to keep strangers out. Robbers string wires, a hostile village digs pits, smugglers rig a gate;
-- **what has gone wrong**: a flooded mine, a ship on her side, a burning seam.
-
-If none of these is true the place is not a dungeon, and it gets no puzzle, whoever is sent there. The cave under Risen Lotus is no dungeon: main quest 2
-goes there for moss, nobody there would have made a trap, and a quest's going there is no reason to add one.
-
-**A friendly place can have something puzzle-shaped** without anyone calling it a puzzle. The village hoist is broken. A neighbour asks for help, the
-player works out what is missing and mends it, and the hoist takes them somewhere new. There has to be something up there that is worth going for.
-That is a local quest's work, and it uses section 4 in small.
-
-### The two shapes that are allowed
-
-**1. The puzzle is essential, and there is no way round.** This is the default, and it is what is wanted nearly always. Solving the puzzle is the
-task. The dungeon, the level or the quest can't be finished without it.
-
-- No spare key, ladder, cracked wall, longer path, bribe or lock to pick is put beside it "in case". Nobody proposes one.
-- The ways that a player might find for themselves are shut: a bar and not a lock, an overhang and not a wall, a grille where a hand could reach
-  through.
-- It takes thought. If it also needs a thing, that thing can be got by every build (section 10).
-- Several *answers* are fine if each one comes from understanding the place's rule. Nintendo asks for that in its shrines. A path that needs no
-  understanding is a way round, and it goes.
-
-**2. The puzzle is a secret other way**, beside a main way that is something else, such as a very hard fight. It gives whoever finds it the choice of
-fight or puzzle.
-
-- It is rare: a handful in the whole province.
-- It is hidden, like an Easter egg. Nothing points to it: no marker, no journal line, no person who mentions it, no light left on it.
-- Its puzzle is hard, at least as hard as the fight is.
-- The dungeon's own essential puzzles are still there. The secret way goes round the fight and never round them.
-
-Any other shape goes back. A side room or a small extra prize may sit behind a puzzle of its own, and there too the puzzle is the only way to it.
-
-### An essential puzzle has to work every time
-
-If it breaks, the game stops there. So:
-
-- it is made of parts marked "now" in section 4, or of parts whose trial has passed;
-- every loose piece that it needs comes back if it is lost, burnt or dropped down a hole;
-- it can be put back to how it was found, by the player, from inside;
-- what has been solved is saved in the quest's or place's own steps, and stays solved;
-- it is walked in the game in every state, with a save and a load in the middle, before the place is called finished.
-
-### Stuck is fair, trapped is not
-
-**Stuck** means that the player hasn't worked it out yet. They can walk about, look again, leave and come back. That is the game. The help they get is
-fairness: the parts can be reached, a wrong try shows why, there are three clues (section 4), and they are never offered a way past.
-
-**Trapped** means that no play could get them out: shut in a room whose only door needs a key that is on the other side. That is a fault, and the
-audit in section 3 is there to find it.
-
-### The sizes
-
-The sizes are those of a record's `under`. The floor, height, foes and lever figures are the medians of Skyrim's own dungeons (31 measured, by
-class of floor area). The loops and puzzles are set above Skyrim's on purpose: of its 167
-dungeons 74% have a trap, 59% a lever and only 22% a puzzle piece.
-
-| | small | large | sprawling | a main quest's dungeon |
+| | Made of | Length | What kills a first-time player | Worked example |
 |---|---|---|---|---|
-| Rooms | 1 to 3 | 4 to 8 | 9 to 30 | 12 at least, most 20 to 35; Orestheia about 60 |
-| Floor to walk on | to 2,000 m² | 2,000 to 5,000 m² | 5,000 to 12,500 m² | 7,500 m² and more (Bleak Falls Barrow has 10,082, the Teeth of Sithis 14,127) |
-| Levels | 1 or 2 | 2 or 3 | 3 to 5 | 3 at least, most 5 or 6 |
-| Lowest floor to highest | to 24 m | 24 to 33 m | 33 to 42 m | 42 m and more |
-| From the door to the furthest room | 210 m | 380 m | 500 to 900 m | 900 m and more |
-| That distance at a run, with no stop | under 1 minute | 1¼ minutes | 1½ to 3 minutes | 3 minutes and more |
-| Loops in the net | none needed | 1 | 2 | 2 at least, most 3; one of them comes back to the door |
-| Ways out | 1 | 1, and a short way to it from the boss | 2 | 2 |
-| Puzzles that have to be solved to finish | 1, done well | 1 or 2, out of one rule | 2 or 3, out of one rule | 3 or 4, out of one rule and what it is combined with |
-| States the building can be in | 1 or 2 | 2 | 2 or 3 | 3 or 4, never more |
-| Fights that ask a question (section 6) | 1 to 3 | 4 to 7 | 7 to 12 | 10 to 15 |
-| Kinds of trap | 1 or 2 | 4 | 5 | 5 to 7 |
-| Levers, wheels and chains | 1 or 2 | 3 | 5 to 7 | 7 and more |
-| Foes | to 12 | up to 35 | 35 to 55 | 35 to 55 |
-| Boss | none or 1 | 1 | 1 | 1 |
+| **Plain places** | People and beasts, traps, levers, a good shape and a story | 10 to 40 minutes, 5 to 30 rooms | 1 to 5 deaths, to people round corners and traps they didn't see | [The Pitch Cut](dungeon-examples.md#1-a-plain-dungeon-the-pitch-cut) |
+| **Small puzzle dungeons** | One or two mechanics that grow harder in every room | 20 to 45 minutes, 5 to 9 rooms | 5 to 12, to the puzzle itself | [The House of Sliding Stones](dungeon-examples.md#2-a-small-puzzle-dungeon-the-house-of-sliding-stones), [The Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) |
+| **Dark Souls levels** | A long route, written step by step, learnt by dying | 1 to 2 hours, 12 to 25 areas | 15 to 30, to everything | [The Tolling Tower](dungeon-examples.md#4-a-dark-souls-level-the-tolling-tower) |
+| **Major dungeons** | A building that is itself a puzzle, with keys, a found thing and bosses | 2 to 4 hours, 17 to 30 rooms | 20 or more, to fights, traps and wrong ideas | [The Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) |
+| **Stealth dungeons** | Guards, light and noise, arranged so that a sequence of moves gets you to the end | 30 to 60 minutes, 5 to 10 areas | Being seen, and what happens next | [The stealth example](dungeon-examples.md#6-a-stealth-dungeon) |
 
-**Minutes of play.** The hardest puzzle is planned at ten to twenty minutes the first time, and a fight that asks a question at two to five, with its
-failures. Nintendo planned ten minutes for a
-whole shrine meant for children. These are plans, so the first one walked is timed and this line is set to it.
+Most of the province's dungeons are plain places, and they should be as good as the rest. The others are rarer, so each can be a thing people talk about.
 
-### How long each one is
+## 3. Plain places
 
-The owner's rule (2026-12-29): long dungeons run right through the game. The hardest band is always long and D3 and D4 are usually long. D1 and D2 are
-a mix of short and long, because the dungeons that everybody does first would be boring if they were all short. Some minor places can be short.
+Wrecks, caves, mines, dens, forts, smugglers' holes and old tombs. There are no pillar puzzles. The player explores, fights, springs things and finds things. Skyrim and Morrowind are the models, and these are the dungeons players spend most time in.
 
-"Long" is 9 rooms or more. "Short" is 1 to 8. The band is where the place stands on the map and never the player's level.
+### How big
 
-| Band | How many are long | A long one here | A short one here |
+We measured Skyrim's own. A small cave has about seven rooms and five passages, a mine five and five, a vampire lair twenty, a Nordic ruin about 27, and a Dwemer ruin 64. Of 73
+caves, nine have one or two rooms. **So one or two rooms is for wrecks, and almost nothing else.** Make a small den five to eight rooms, an ordinary mine or cave eight to fifteen, and an old tomb or a fort fifteen to thirty. A wreck can be one hull.
+
+### What to work out, in order
+
+**1. What the place was, and what went wrong.** Two times, at least. It was one thing, and now it's another: a mine that broke into a tomb, a cottage with a smugglers' hall under it, a lighthouse whose
+family went down to the cellar. Skyrim's best small dungeons nearly all have this. Pinewatch is a house on top of a bandit hall. Redwater Den is a drug den on top of the spring
+that poisons it. In Frostflow Lighthouse you read a family's end as you go down through it.
+
+**2. Its shape.** Draw it before anything else. These are the shapes that work, with one of each to go and look at:
+
+| Shape | What it does for the player | Look at |
+|---|---|---|
+| A ring that ends above where you came in | You drop down beside the door and see how it fitted together | Swindler's Den, Shimmermist Cave |
+| One great room crossed at several heights | Every level shows you the ones you've been on and the ones you haven't | Embershard Mine, Ustengrav |
+| Down a shaft, and out at the bottom | Each floor is a decision to go on | Urshilaku Burial Caverns in Morrowind |
+| In at the foot of a hill and out at the top | You come out in daylight, somewhere new | Volskygge |
+| A house with a lid | The first room lies to you about the size of what's under it | Pinewatch |
+| A hub and two or three wings | You choose, and the door in the middle waits | Angarvunde, Valthume |
+| A raid walked backwards | You follow the damage to whoever did it | Liar's Retreat |
+| The place that falls on you | The way in is gone, and the whole dungeon is the way out | Kagrenzel, Darkfall Cave |
+| A building with many doors | The front, the roof, the drain or the cellar; each makes it a different place | Fort Greymoor |
+
+**3. A change halfway.** New stone underfoot, new enemies, water where it was dry, darkness, or a drop. If a player who was blindfolded in the last third would think they were still in the first, there's no change.
+
+**4. What each room is for.** Write down what the player *does* in it. No two rooms in a row have the same answer, and "fights two bandits" can be the answer once. Here is a
+stock to start from. Eight or nine of them make a dungeon.
+
+- Sneak past or surprise people who are doing something: eating, quarrelling, burying someone, gambling, asleep.
+- Come in above a room, and choose who to shoot, what to drop, or whether to go down at all.
+- Start a fire you can control. Oil, a hanging lamp, gas, a powder store.
+- Fight where the floor is against you: knee water, a plank bridge, a slope, a rope walk with an archer at the end.
+- Get past something too strong for you that's asleep, chained or eating.
+- Find the lever that moves the thing you saw earlier: a bridge, a grating, a lift, a sluice.
+- Go down in the water for something you can see, with a breath that's just long enough.
+- Set two groups on each other. The smugglers and what came up through their floor. The guards and their own dog.
+- Talk. Someone is caged, trapped, hiding, dying, or guarding a door for a wage. They want something, and they may be lying.
+- Search a room where something happened, with nobody in it. Then hear the door.
+- Be chased.
+- Climb to something that catches the light.
+- Take the prize off its stand, and deal with what that does.
+
+**5. The people.** Bandits aren't "bandits". Give the band a trade, a leader who's a person, a quarrel and a plan for tomorrow. Two of them have names. One could be talked to. What they say
+while you listen in the dark is about each other. It's the same for beasts: something is nesting, or it's starving, or it was let loose.
+
+**6. The story in the things.** Three to five finds, in the order that a player comes on them, each of which changes what the last one meant. In the Pitch Cut: a dead man lying the wrong way; four names crossed out in a
+book; three bodies pointing at a gate; the man who shut it. One short note is worth having, and three aren't. A player who reads nothing should still be able to say what happened here.
+
+**7. Traps.** Three to six, of at least three kinds, and hard to see (section 8). One gets used twice: once on you, and once by you.
+
+**8. A strong opponent at or near the end,** with a room made for them. It needn't be a boss. It may be the beast, or a hard pair, or someone you could have talked to.
+
+**9. The prize, the ore and the way out.** The prize belongs to the story and is worth the walk: a named weapon, a spell, a key to somewhere, a person rescued, a lot of money that is
+somebody's. Then a short way out. In 13 of the 26 Skyrim dungeons we measured, the way out was less than half as long as the way in. A bar you lift, a bridge you lower, a ledge to jump from, a rock that
+swings aside, a hole into the sea.
+
+**10. Something you could miss.** A locked room, an underwater side cave, a ledge, a second end to the story. About one player in three should find it, and nothing points to it.
+
+### By type
+
+- **Mines** have ore in them, the ore of their region, in veins the player can work (section 12). They also have a reason for stopping: a flood, a fire, a strike, something they dug into. The working parts are the
+  fun: carts, hoists, props you can knock out, pumps, powder.
+- **Wrecks** can be one hull. The interest is that it's lying wrong. A deck is a wall and a door is a hatch. Half is drowned, and what the ship was carrying matters more than who's in it now. There's usually a second, drier part above.
+- **Caves** are lived in by something, and it uses them. There's a way it comes and goes, a place it eats, a place it sleeps. The player who works that out can choose where to meet it.
+- **Forts and hideouts** are buildings. They have a kitchen, a latrine, stores, somewhere warm, and somewhere the leader sleeps. More than one way in, always.
+- **Old tombs** without puzzles are about what's still in them and who came to rob them. The robbers got as far as they got, and you find each of them.
+- **Dens and lairs** may be short, but there's still one thing to discover in them beyond the owner.
+
+### Twelve to begin from
+
+None is assigned to a place. There are thirty more in [the catalogue](../research/dungeon-design/v2/skyrim-morrowind.md), section 6.
+
+1. A ferry house where the ferryman's family rob the passengers. Under the boards are the boats of everyone they robbed, tied up in a row, and one still has someone in it.
+2. A leech farm that has lost its keeper. The tanks have been overflowing downhill for a month, and the leeches have been growing. He's in the last tank, on a chain, alive.
+3. A clay mine where two families each hold one end and have done for a generation. Each will pay you to go through and finish the other.
+4. A wreck on its side, held up by the trees that grew through it. The crew never left. They nailed new floors to the walls, and their grandchildren think everybody lives like this.
+5. A bandit fort with its own hangman's drop in the hall. The captain uses it on his own men. The lever is on the balcony, and the balcony has another door.
+6. A salt cave with bodies hung up in it, dried. They're the honoured dead of a village. Somebody has started adding new ones.
+7. A smugglers' tunnel under a customs post, with a customs man at each end who thinks he's the only one being paid.
+8. A crocodile's larder. You wake up in it if it drags you under, and otherwise you have to find the way in. It isn't the only thing that eats there.
+9. An alchemist's cave where the gardens have been left to themselves. Every room is a plant that does something to you, and every one is worth money.
+10. A sinkhole village. The houses went down whole in one night. Lamps are still lit in some of them.
+11. A hunting lodge of rich outsiders, with trophies, cages, and a hedge maze. The trophies at the end of the hall aren't animals.
+12. A quarry where the workers found a face in the rock, and dug round it, and then stopped working, and then stopped leaving.
+
+## 4. Small puzzle dungeons
+
+A place that looks like a ruin and works like a box. It has one mechanic, or two that change each other, and five to nine rooms that each make it harder. Breath of the Wild's shrines are built like this. Ours are harder. The first room can kill you, there's no practice, and it never turns out that the rule was something else.
+
+### How to make one
+
+1. **Choose the mechanic** from section 10, and say in one line what everything here does. "Darts fly down the lane while anything stands on the plate. Stones stop darts."
+2. **Write the last room first.** It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, or if somebody could get it by trying everything, it isn't hard yet.
+3. **Work backwards.** Each earlier room uses one part of that answer. Change **one** thing at a time: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
+4. **Make room one dangerous, with the whole rule in it.** The player dies of it and now knows it. Nobody explains.
+5. **Never let two rooms have the same answer.** Three plates with three weights is one room.
+6. **Put enemies in it who belong to the puzzle:** in the shelter you need, at the winch, on the plate.
+7. **A wrong try costs time or a life, and never the puzzle.** Everything can be put back.
+8. **Show the prize early,** through bars or across a gap, and finish beside the way in.
+9. **Keep the handling simple.** Pull, stand, push along a track, light, shoot, carry to a place. Loose objects that must be balanced or turned by hand are for another engine.
+
+### What makes a puzzle hard without making it annoying
+
+- **You can see all of it, and still don't know.** Put the parts in one view, so the player argues with it instead of walking about.
+- **There's one piece too few.** Two doors and one weight. Something has to be used twice, or something else has to be a weight.
+- **The obvious order is wrong,** and it's obvious why as soon as it fails.
+- **What you need is also what's in your way.**
+- **The danger is the tool.** The dart that kills you breaks the wall. The crusher is the lift.
+- **You have to leave something behind,** and choose what.
+- **The answer was in an earlier room,** and you walked past it.
+
+### The other sort: a small dungeon made of traps
+
+Some of these have no puzzle to work out. They are a run of traps and ambushes that you learn by dying, like a short Sen's Fortress. The same method works. There's one kind of danger, it changes in every room, and near the end you
+reach **the thing that makes it**, and stop it or turn it on somebody. In Elden Ring's Auriza Hero's Grave a chariot runs you down on a slope. You learn the niches. There are two chariots. One niche has a skeleton in it. Then you find what makes them, raise it, and they smash each other. That's a whole dungeon.
+
+## 5. Dark Souls levels
+
+The player goes through a place that has been arranged against them, dies, and goes through again knowing more. What they learn is where, when, who first, and what not to touch. It's a puzzle made of a building and the people in it.
+
+### How to make one
+
+1. **One rule that changes how you move or fight in here,** in a sentence. The dead get up at every bell. You can't see the floor. You have to be cursed to hurt them. Levels without one are the ones players call samey.
+2. **One change that the player makes and can see.** The bell falls. The water drains. The bridge turns. It comes about two thirds of the way through, and it makes a place they know into a different one.
+3. **Draw the route as a line that crosses itself.** Two or three short ways back that open from the far side: a barred door, a lift, a ladder to kick down. The bed is at the start, and by the end it's one minute from the boss.
+4. **Write it as a list of moments,** 25 to 50 of them, in order, with distances. Each says what's there, what kills you, and what somebody who knows does about it. The table in the Tolling Tower is the form.
+5. **Space the deaths.** Two hard moments, then one where you're only walking. After a long climb, a view. Before the boss, a quiet stretch.
+6. **Hide one bed,** a look over an edge away from the path. People remember Sen's Fortress for that.
+7. **Then go through your list and kill the player on purpose.** For each moment, ask what they'll do the first time. That's where the danger goes.
+
+### What the player learns by dying
+
+There are 27 kinds in Dark Souls, with the rooms, in [the catalogue](../research/dungeon-design/v2/ds1-levels-a.md), section 15. A level should use at least eight. The most useful to us:
+
+| What you learn | In Dark Souls | In our game |
+|---|---|---|
+| Who is behind the door | The first houses of the Undead Burg | Someone in the corner by the hinge, every time you come in fast |
+| Look up | Slimes over the passage in the Depths | A person on a beam over the only light |
+| Don't trust it twice | The swordsman at the head of the stairs, who comes earlier on the next visit | The third niche on the right going up is the third on the left coming down |
+| Kill that one first | The Channeler in the Parish chapel | A raiser, a drummer, a healer, someone with a horn |
+| When to go | The blades over the bridges in Sen's Fortress | Weights that swing on each toll |
+| Wait | Sen's pit, which fills with boulders until you can walk across | Keep still behind the pillar and the patrol opens the gate for you |
+| Leave it alone | The egg carriers in Quelaag's Domain | The sick man in the corner, who screams if he's touched |
+| The price of the prize | The dragon in the Valley of Drakes | A good shield at the end of a ledge that an archer watches |
+| Where the floor isn't | Blighttown's planks | Boards over the shaft; the nailed ones hold |
+| Falling isn't always death | Sen's tar pit, the Depths holes | You land somewhere worse, with something in it, and a way back up |
+| Turn it on them | The boulders, once you reach the machine | Let the cage down on the people below |
+| You're supposed to run | The Asylum Demon, the first time | Something you can't hurt yet, and a gate you can reach |
+| Where the safe place is | The balcony bonfire in Sen's | Over the edge, or behind the cupboard |
+
+**A fair death** has one cause that you can name straight away, and something you could have done about it that was already there. It may be cruel. It may not be a mystery.
+
+### The levels, by name, and what each is for
+
+[All of them are walked room by room](../research/dungeon-design/v2/ds1-levels-a.md) in [two parts](../research/dungeon-design/v2/ds1-levels-b.md). Read two before designing one.
+
+| Level | What it's about | Its best moment | What we can take |
 |---|---|---|---|
-| D1 | about half | 9 to 20 rooms | 1 to 6 |
-| D2 | about half | 9 to 25 | 1 to 8 |
-| D3 | most, about three in four | 12 to 30 | 1 to 8, a minor place |
-| D4 | most, about four in five | 15 to 40 | 3 to 8, a minor place |
-| D5 | all | 20 to 60 | none |
+| Undead Asylum | Being somewhere you can't win yet | You drop on the demon that chased you off | The boss you flee and come back to from above |
+| Undead Burg | A town street by street, with someone round each corner | The dragon burns the bridge | Ambush as the ordinary way people fight. A bridge that isn't safe |
+| Undead Parish | A church held by an army | The Channeler dancing behind the crowd | Kill order. A lift that brings you home |
+| Lower Burg | Doors | The doors open behind you | A street where the houses are the danger |
+| Depths | Things overhead and holes underfoot | The dragon in the drain | Slimes, holes to a worse floor, a curse you carry out with you |
+| Blighttown | Height, darkness and poison | The lift down to a swamp under a city | A whole village on stilts, with snipers who stay dead when you find them |
+| Quelaag's Domain | Not hitting people | The egg carriers bowing | A room where the sick are harmless until you hurt them |
+| Darkroot Garden and Basin | The scenery is alive | The trees stand up | Plants, moss and logs that aren't |
+| Sen's Fortress | A building that's a trap, and the machine that runs it | You find who throws the boulders | Traps on their masters. Steer the thing that was killing you |
+| Anor Londo | A palace approached by its roofs | Two archers and a ledge | The outside of the building is the level |
+| Painted World | You can't leave | The wheel skeletons in the cellar | A place entered by accident, with its own way out |
+| Duke's Archives | You lose, and wake in a cell | The siren, and what it lets out | Being captured once, and a prison you escape from the inside |
+| Crystal Cave | A floor you can't see | Dropping something to find it | Paths under black water, marked by what floats |
+| Catacombs | The dead get up until you find who raises them | Knocking the raiser off his perch | Look for the cause |
+| Tomb of the Giants | Dark | The eyes | You carry a lantern or a shield, and never both |
+| New Londo Ruins | A drowned town with two states | Draining it, and what was under the water | The lever that everything has been leading to |
+| Demon Ruins, Lost Izalith | Lava, and too many of the same thing | | A warning. No rule, no change, the same enemies in rows |
+| Royal Wood, Oolacile Township | A town where everybody changed | Someone is calling from inside a wall | Neighbours become monsters. Casters above and behind |
+| Chasm of the Abyss | The dark is crowded | The light that turns out to be a friend | One gentle thing in the worst place |
 
-- **Danger decides how hard it is, and doesn't decide that an easy one is short.** A long dungeon in safe country still has one rule and fair, cheap mistakes
-  (section 5, "How danger changes it"). It is long because that rule is used in more ways, with more to see and more ways back to places they know.
-- **The first dungeons that a new player is likely to meet include a long one**, good enough to be remembered.
-- **What the place is comes first within its band.** A wreck has the rooms of a ship. A king's burial city is long because it was a city. A place is never padded:
-  if there isn't enough in the idea for a long one, find a better idea, or make it one of the short ones.
-- **A short place is a minor one**, and it is still good: it asks one hard question and stops.
-- **Neighbours differ.** In D1 and D2, a dungeon and its three nearest have both short and long among them. Higher up, where most are long, they differ in how long and
-  in shape.
-- **Count them by band whenever a batch is designed**, against the table. Of the 103 places with a puzzle line today, only 11 are down as "sprawling", the size word that
-  means 9 rooms or more, so many will grow when they are designed.
+## 6. Major dungeons
 
-The record's size word (`under`) is made to agree when the place is designed. **The main quest's dungeons** are all long, whatever their band: the last column of the
-sizes above is their floor. Finished places that are only being added to are the exception.
+There should be fewer than ten. Each is one of the best things in the game, and it is remembered by one image. It has the puzzles of a Zelda temple, the danger of Dark Souls, and it's harder than any Zelda. Some lean
+to thinking and some to fighting, and each says which.
 
-## 2. The order of work
+### What it's made of
 
-1. **What happened here.** Who built it, what for, what has gone wrong since and who is in it now. Two or three plain sentences. **Then: is it a
-   dungeon?** (section 1) Say who made its puzzles and why. If nobody would have, stop here.
-2. **The idea.** One sentence about how the place works that the player will know at the end and doesn't know at the door. "Whatever smoke you clear
-   from one hall fills another." It comes from the builder's row in section 5 and from what went wrong.
-3. **The kind of problem**, from the list in section 5, chosen against the nearest dungeons.
-4. **What has to be solved.** Each essential puzzle in one sentence, and what can't be reached until it is done. The last one stands between the
-   player and the prize.
-5. **The states.** A table with a line for each state of the building, and for each part of it what is open, what is shut and who is awake. If two
-   lines differ in only one place, one of them goes.
-6. **The net.** Rooms as boxes and ways as lines, by level: every lock and key, one-way door, drop and climb, and the state that each needs. Section 3
-   is the check.
-7. **The steps.** Safe, worse, turned round, proved, each given a room on the net (section 4).
-8. **The fights and traps**, each written as a question with its answers and its cue (section 6).
-9. **What each build does** to get what the puzzles need (section 10), and **what it costs** (section 11).
-10. **The audits** in section 8, on paper. A design that fails one goes back to the step where the fault began. It isn't patched.
-11. **Rooms bare, then walked** end to end before one is furnished (`place-kit-rooms`). Then foes, traps and moving parts; then light and things; then
-    the faults.
+- **One idea about the building,** which is also its main puzzle. The Water Temple is a tower whose water you set at three heights. The Forest Temple is a house whose corridors twist. Stone Tower turns upside down. If you can't say it in a line, look for another.
+- **Two or three mechanics that change each other.** Water, and roots that swell when wet. First one alone, then the other, then both in one room, then both during a fight.
+- **A place in the middle that you keep coming back to,** where you can see what you've changed and how far there is to go.
+- **A found thing,** about halfway, that opens rooms you've already seen (below).
+- **Keys.** Two to six small ones, and one for the boss.
+- **At least one miniboss,** who guards the found thing and often uses it on you.
+- **A boss,** fought in a room made for it, that wants everything the dungeon has taught.
+- **Traps, ambushes and hard ordinary fights** the whole way. It's a dangerous place that happens to be a puzzle.
 
-Expect to throw drafts away. The maker of Patrick's Parabox kept 364 puzzles and dropped over 600. Two or three ideas are tried on paper for every one
-that is used.
+### The order that works
 
-## 3. The shape, and the building as a puzzle box
+Every one of the 23 Zelda dungeons in [the catalogue](../research/dungeon-design/v2/zelda-dungeons.md) does most of this.
 
-### The building has a state
+1. A way in that's hard already.
+2. The middle place. Most of its doors are shut, and you can see why.
+3. The first wing: the first mechanic, a small key.
+4. The second wing, opened by it: the second mechanic, or the first in reverse.
+5. The miniboss, and the found thing. The room won't let you out until you've used it.
+6. Back through the middle, which looks different now. Three or four things you passed can be opened.
+7. The last wing, where both mechanics and the found thing are in the same rooms, with somebody trying to stop you.
+8. The boss's key, at the end of the hardest puzzle.
+9. A door you've been looking at since the start.
+10. The boss, the prize, and a quick way out.
 
-- **One thing in the middle changes the whole.** Water, smoke, light, a bridge, a great weight, a fallen floor, who holds the levers. In Zelda's best
-  dungeons the building itself is the lock: a tower drops a floor
-  onto the one below, a temple turns over, one room's water level is another room's key.
-- **Two to four states and no more.** Few enough to hold in the head, so that the player can plan. Hard puzzles grow very fast with each rule added.
-- **Every change gives and takes.** The lever that lowers the bridge lets the archers cross it. If a change only gives, it is a door with a long
-  handle.
-- **The state is plain from the middle.** From the main hall the player can see or hear which state it is in, and every lever that changes it can be
-  reached from there quickly. Ocarina's
-  Water Temple went wrong at exactly this.
-- **About half way, the old rooms ask something new.** A find, a break or a change of hands makes the rooms that the player knows into different ones.
-  That doubles the dungeon without a new room.
+### The keys, traced through two dungeons
 
-### The net
+**The Forest Temple** (Ocarina of Time, 23 rooms) has five small keys and a boss key. Key 1 is up a tree outside. Key 2 comes from two skeletons just off the hall. Then you drain a well, and key 3 is at the bottom. Those three let you through the west side to a corridor that's twisted on its
+side, with a chest stuck on what is now a wall. You can't reach it. You fight your way past to the **bow**. Shooting a painting gets you key 4. Then you go back to the corridor, shoot the eye over the
+door, and it untwists. The chest is on the floor, and in it is the boss key. *What to copy: the most important chest in the building was in plain sight, forty minutes before you could open it, and the thing you found turned the room round.*
 
-- **Start from a loop with a lock in it.** The player goes out one way, wins or works something, and comes back to a place they know by another. Then
-  put a smaller loop with its own lock and key inside the first. Two or three loops are enough. A loop takes the player back to where they were. It
-  never takes them round a puzzle.
-- **Come back to where they have been.** From the far end of a branch the player opens a way to somewhere they know, and it stays open: a barred door,
-  a kicked-down ladder, a gate with
-  its lever on the far side, a drop into the first hall.
-- **Every way onward crosses a puzzle.** Draw the net with the essential puzzles taken out. If the prize can still be reached, the net is wrong.
-- **Shown, refused, reached.** From the first hall they see the prize, the great door or the light at the bottom. From deep down they see back up to
-  where they stood.
-- **A shut way is remembered.** A lock is met before its key, so that finding the key is a thought ("that door!") and not a prompt. Each shut way
-  looks different from the others.
-- **Hub, spokes or neither.** A hall in the middle works when the wings change each other. It fails when each spoke is a separate errand. Other shapes
-  are in section 5.
-- **Join the levels in odd places.** A shaft that skips a level, a level that can't be crossed without going above or below it, a flooded way, a way
-  in half way down.
-- **One main direction**, down into dread or up toward a goal, and then one quick way that folds it back to the start.
-- **One big thing to steer by** on each level, seen from most of its rooms. The player should find their way without opening the map.
-- **A choice is a real one.** They see, hear or smell the difference before they pick.
-- **A quiet room** after each hard stretch, warm or lit or beautiful, with nothing in it that attacks. The first room is safe too.
-- **No walk back through empty rooms.** From the boss to the open air is shorter than the way in.
-- **The last third is as good as the first.** Critics fault Dark Souls' last areas here. Lay the bottom before polishing the top.
-- **Long sights are broken** by a bend or a stair, so that no line of sight passes through more than three to five room openings.
+**The Earth Temple** (The Wind Waker, 21 rooms) has three small keys and a boss key. You have a partner who can throw a beam of light with her harp. For half the dungeon, one beam does everything: it turns slimes to stone, makes
+ghosts solid and clears fog. Then you're separated, and you win a **mirror shield** by yourself. From there on you have two beams. Every old problem comes back needing both: one person lights the other, who lights the wall. The hall before the boss key wants six mirrors and the two of you. *What to
+copy: the found thing doubled something you already had, so nothing you'd learnt was wasted.*
 
-### Locks and keys
+**So, for keys.** A key is a reward and a choice of door. It's always won by doing something, never lying about. No door is locked until the player has seen it. Any small key fits any small door, so the order is theirs, and then **the plan checker has to prove that no order leaves
+them stuck** (section 14). A key can be other things: a severed hand for a bowl, a name to say, a prisoner who knows the way.
 
-A **lock** is anything that stops the player, and a **key** is anything that gets them past it: a lever, a thing carried, a fact learnt, a state of
-the building, a key.
+### The found thing
 
-- **Knowledge is the best key.** The player could have opened it in the first minute if they had known. It can't be lost, sold or picked.
-- **A small key is a ticket**: it buys one door, and choosing which door is a decision when there are two.
-- **The great key** is deep in the hardest wing, and winning it shows that the player has understood the rule.
-- **A thing that opens the way is used at least three times**, each time differently, or it is only a key.
-- **A lock that can be picked holds nobody.** Anyone with patience and enough picks can open any lock in our game. A door that must hold has a bar, a
-  chain, a weight or its own key.
+- It's in the way of something the player has **already tried**. Four such things at least, passed in the first half.
+- It has **four or more later uses, in three or more different ways.** The crank in the Root Cistern opens a gate, drains a well, wets a root from above, and stops a boss.
+- The first use gets you out of the room you found it in. The second is at a distance or against the clock. The third works together with the dungeon's other mechanic. The last is in the boss fight.
+- **It's good in a fight as well,** and it stays good after the dungeon.
+- It isn't a key with a handle on. If it only opens things that have its picture on them, choose another.
+- It can be a thing, a spell with its scrolls, a power (section 11), or knowledge.
 
-**The audit**, done on the net before any room is laid. It has two halves, and both must pass.
+There are 28 worked out in [the catalogue](../research/dungeon-design/v2/mechanics.md), part 3. The strongest: a crank that fits every wheel; an ember lantern that melts set sap and burns webs, and costs you your shield hand; a diver's weighted belt; a cord that burns at an even
+speed, for doing two things at once; a second handle that lets every lever be pushed as well as pulled; a mask that the statues know.
 
-*Nothing goes round.*
+### What goes wrong
 
-1. List every lock with every key that opens it, and the state each needs.
-2. Rub out each essential puzzle in turn and start again from the door. If the prize can still be reached, by walking, climbing, swimming, picking,
-   dropping, squeezing past a guard or talking, the design goes back.
+- **Walking.** The Water Temple is hated for changing the water a few steps at a time. Any change must be possible within half a minute's walk of where it's needed, and done in five seconds.
+- **Not knowing what you changed.** You see it, from where you stand, or you hear it and can look.
+- **Wings that don't touch.** Four errands and a door isn't a dungeon. What you do in one wing has to matter in another.
+- **Three hours of thinking and one fight,** or the reverse.
 
-*Nobody is trapped.*
+## 7. Stealth dungeons
 
-3. Start at the door with nothing. Mark every room that can be reached, in every state that can be made from there. Add what is found there. Repeat
-   until nothing new opens. Everything that is needed must be marked.
-4. Do it again from the far side of every one-way door, drop, flooded room and moved bridge, in the worst state. The player can always reach what
-   opens the next thing, or get out and come back. A gate that can shut behind them has a lever on both sides.
-5. Anything that the player can use up, drop, sell or break is never the only key, or it comes back.
-6. A drop is chosen or seen. A fall of over 8.6 m hurts ([minor place promises](../research/skyrim/minor-place-promises.md)).
+STEALTH_SECTION
 
-### Climbing
+## 8. Traps
 
-The player can climb any fixed wall steeper than about 45 degrees ([how the climbing mod decides](../research/mods/climb-anything.md)). So **every
-dungeon is designed knowing it**, and **some use it on purpose**. In about one in five a climb is part of the puzzle. In the rest, the walls are only
-checked. It is one tool among many.
+[Every trap and trigger in Skyrim and Morrowind](../research/dungeon-design/v2/skyrim-morrowind.md) is in the catalogue, sections 1 and 2, with what sets it off and how it's beaten. All of them can be used. What changes is that ours are **hard to see**.
 
-- **Stamina decides how far.** The owner has ordered it to work as in Breath of the Wild (2026-12-29; [the change](../phases/climbing-stamina.md)):
-  moving on a wall costs stamina, none comes back until the climber stands on something, and at nothing they fall. Every design assumes it. The change
-  is still to be made, so nothing that needs it is built first.
+**How to hide one**
 
-  | From one resting place to the next | Who can do it |
-  |---|---|
-  | to 8 m | anyone, with some to spare. The most that a climb everybody must make ever asks |
-  | 8 to 12 m | anyone with 100 stamina who starts fresh and doesn't dither. A fall from here hurts |
-  | 12 to 27 m | someone who has raised their stamina (27 m is about 200), or drinks on the wall |
-  | more | nobody in one go. It needs ledges, and finding the line between them is the puzzle |
+- Put it where people aren't looking. The top step. Just inside a door, when there's something to look at in the room. Under the only loot. Round a corner you take while running away.
+- Cover it with what belongs there: leaves, silt, knee-deep water, a rug, a body, straw, shadow after a bright doorway.
+- Hide the trigger or hide what it sets off. If both are hidden, there's nothing to learn from.
+- Leave a sign that only makes sense afterwards. A clean patch. A groove in the wall. A dead rat. A stain at chest height. Steps worn on one side only, by people who knew.
+- The first time it's a surprise. The second time it's your own fault.
 
-  The figures are worked out from the mod's own costs (10 a second at 100 units a second, 12 to pull over the top). No climb has been timed in our
-  game.
-- **Heights are fixed** and never follow the player's level. A wall that is out of reach today is a reason to come back.
-- **What stops a climb is what the wall is**: a deep overhang, broken or narrow rock, bars, a thing that moves, or a start from deep water. Nobody can
-  climb with a weapon drawn, sneaking or riding. A wall that must not be climbed is built as one of these, and it looks it. There is never an
-  invisible wall.
-- **Good uses.** A climb that is open only in one state of the building. A great wall whose line of ledges has to be found from below. A way up that
-  archers can see. A climb over a sleeping thing, where a fall wakes it. A look down from a height, which shows how the floors fit together.
-- **The climb audit.** From each room, look at every wall, shaft, window and ledge. Whatever can be reached by the best climber with a potion is
-  either meant, or shut off by its shape. A climb may save a walk. It never skips a puzzle.
+**How to make them different**
 
-## 4. The puzzles of the place
-
-**A puzzle is a rule about the place, found out by trying it, that has to be understood to go on.** It is never a code read off a wall and typed into
-the wall beside it.
-
-### The steps
-
-1. **They see the goal first**, and what stands in the way.
-2. **Safe.** They learn the rule where a mistake costs nothing. No foe is in this room, and what a mistake sets off happens where they can see it and
-   are not standing.
-3. **Worse, by one thing at a time.** A longer way, a foe on the far side, less light, less air. If two things change at once the player can't tell
-   what beat them.
-4. **Turned round, once.** Something they had come to trust works against them. The smoke that kept the nest asleep is on the way home. Dark Souls
-   lets a player open chests safely for hours before the first one bites, and that chest can still be told from the others by its chain.
-5. **Proved** at the end, together with one other thing they know, under some pressure. This one stands between them and the prize.
-
-### What makes it hard, and what doesn't
-
-| Use | How it is hard | An example of the kind |
-|---|---|---|
-| **Two rules meet** | each is known, and nobody has said what they do together | the light that opens the door also wakes what is behind it |
-| **The answer is made somewhere else** | what is done in one room is needed in another, or in another place altogether | two of Breath of the Wild's shrines hold each other's answer |
-| **Something is taken away** | light, air, quiet, a weapon, the way back | a hall that has to be learnt lit and crossed dark |
-| **A habit fails** | what has worked three times is wrong the fourth, and there was a sign | a floor that has always been safe where it was worn |
-| **Working backwards** | the end is seen, and the state that allows it has to be worked out | the bridge is up when the gate is open, so how was the cart got through? |
-| **The machine is broken** | the player works out what it was for, then what part is missing | a sluice with one chain too few |
-| **One thing does two jobs** | using it for one gives up the other | the block that holds the gate is also the only cover |
-| **Too little of something** | there are three lamps and four rooms | the stones at the bottom of Orestheia |
-
-| Don't use | Because |
+| The player's answer | Traps that ask it |
 |---|---|
-| more steps of the same kind | it is longer and no harder. Pulling a fourth lever teaches nothing |
-| a hidden switch, a dark corner, a tiny clue | it tests eyesight or patience |
-| fine control: rolling a ball, tilting a maze, a jump measured in inches | the player knew the answer and was refused it |
-| a way past for whoever is stuck | it makes the puzzle pointless. Better clues are the cure |
-| guessing what the designer meant | a sign nobody could read is not a sign |
-| symbols to match, rings and pillars to turn, a code in a note next door | the pillar test |
-| waiting | a lift ride or a slow gate on each try punishes thinking |
-| riddles in verse and jokes | they belong to no place in the province ([places of wonder](places-of-wonder.md), rule 7) |
+| Stop | Darts that fire ahead of you, where you'd be if you kept running |
+| Keep running | Falling rock, a gate, a floor that's going |
+| Don't touch it | A lever by a door, a chest with no dust on it, a purse on a wire |
+| Look behind you | Blades or darts from over the door you came in by |
+| Let them go first | A plate in a guardroom doorway, gas and a man with a torch |
+| Set it off yourself | A ram, an oil lamp, a crossbow you can turn round and load |
+| Get on it | A rising floor or a swinging blade that reaches a ledge |
+| Wait | Vents that blow in turn, a stone that rolls past every twenty seconds |
+| Do it in another order | A chest that bars the door you haven't been through yet |
 
-### In every puzzle
+**Two at once.** This is where they become good. A tripwire at the end of a stair that an archer makes you run down. Darts along a plank bridge. A pit just past the thing you jumped. A rope that drops you a floor, into the room where the dogs are. Oil on the floor, and the one person who isn't
+afraid of fire. A bell that wakes the room you just crept through.
 
-- **One sentence says the thought.** "They have to see that the way out is through the room they just flooded." If it takes three sentences, it is
-  three puzzles.
-- **No more than three rules are live in a room.**
-- **At least three clues to anything that is needed**, of different kinds and in different rooms: something seen, something heard, something done by a
-  foe or a body. The clue for a step is in sight before the step is. The harder the puzzle, the fairer its clues have to be, because nobody can go
-  round it.
-- **A wrong try says why.** The gate lifts a hand's width and drops. The lamp flares and dies. The player learns more from it than from standing
-  still.
-- **Trying everything is a bad plan.** Either there are too many ways, or a wrong one costs something, or the place says only that a whole set is
-  right and not which part of it (Return of the Obra Dinn confirms three answers at a time).
-- **Hunt down the dull answer.** Much of the testing of Baba Is You went into removing answers that weren't interesting. A clever answer that nobody
-  planned is kept if it uses the place's rule. One that skips the thought is closed by the building's shape.
-- **It answers at once**, with a sound and something seen to move. If the thing that opened is out of sight, the player hears where it is, and it can
-  be seen from where they stand or on the way back. The view is taken from them for a moment only if that has been tried.
-- **Things look like what they do**, the same way in every work of that people. What can be moved looks loose. What is fixed is tied down, mortared or
-  sunk.
-- **It stays solved.** So does everything that the player has opened, freed, broken or drained.
-- **The journal gives the goal and what has been learnt, and never the answer.**
-- **It is worth solving for itself.** If it also tells the player something about what they came for, good. It doesn't have to. Its job is to stand in
-  the way.
+**Traps the people use.** The people who live there walk round it, and if you watch, you'll see them do it. They run for the lever when they see you. They'll be on the far side of the blades. They can be pushed.
 
-### What our game can do
+## 9. Enemies, minibosses and bosses
 
-A problem is made of these parts. **Now** means that Skyrim's own content does it with records and scripts that we hold. **Trial** means that it is
-new to us, and is made and walked once before a second
-is designed on it. **Plugin** means that it needs code of our own first. The measurements are in [moving things](../research/skyrim/moving-things.md)
-and
-[what our game gives a puzzle](../research/dungeon-design/puzzle-mechanics.md), and this table never says more than they do. What the engine can't do
-is called impossible only after looking at what a mod, our records and scripts, or our own plugin could add.
+### Ordinary enemies
 
-| Part | What the player does | State |
+[64 creatures and peoples](../research/dungeon-design/v2/enemies.md) are in the catalogue, with what each does, where it hides, and what it's good with. It ends with twenty ways to open a fight. A dungeon has a small cast, four to six kinds, and one that belongs to it alone.
+
+- **Put people together who need each other.** A shield in front and a caster on the stairs. Someone who runs at you and someone who waits for you to step back. One alone, who runs for help.
+- **Use the ground.** The same two spearmen are a different fight on a stair, in water, behind a table and in the dark.
+- **Not everyone has seen you.** Some are asleep, eating, facing away, on the other side of a grille.
+- **Some fights should be avoided.** One thing that's far too strong and can be got round.
+- **Mix the sizes.** One that takes three minutes is worth more than six that take thirty seconds.
+
+There are no machines or golems in Black Marsh. The nearest is the miregaunt, a walking heap of bog and masonry.
+
+### Bosses
+
+A long dungeon has a boss. A major dungeon has a miniboss as well, and may have three. A plain place may have one, or a strong opponent.
+
+**People make good bosses, and we have what we need for them.** A boss who is a person is a hard, high-level fighter in the best armour in the building, with a good weapon, and spells, potions or scrolls. Our combat already gives them blocks, dodges, stagger and parries. What makes one different from another is
+who they are, what they carry, who's with them, and the room. Of the 119 bosses our places already plan, more than half are people.
+
+**Dark Souls' bosses are the models,** all of them except the Bed of Chaos. [Each one is in the catalogue](../research/dungeon-design/v2/bosses.md) with its arena, its attacks, and what it asks of you. These are the kinds:
+
+| Kind of fight | In Dark Souls | What we might do with it |
 |---|---|---|
-| Lever, chain, wheel, plate or button to a gate, bridge, stair or stone block | pulls, pushes or stands on it; the thing opens, shuts, slides out or turns | now; our own lever-to-gate block needs its trial |
-| Two gates on one chain, or a lever that does one thing pushed and another pulled | one opens as the other shuts | parts are there now; the pair is a trial |
-| Things worked in an order | strikes, lights or pulls them; a wrong one costs something | our `sequence` block is made; its first walk is owed |
-| Water at two to four heights in one closed room | works a wheel; swims up, walks across the bottom, or crosses on what floats up | now in the game's own content; trial for us |
-| Weights in a pan, bowl or basket | puts a thing in or pours water; the partner moves | trial. It is a lever that looks like a weight. Nothing is really weighed |
-| A plate that something lies on | drags a body onto it, sets down something heavy, or has a summoned creature stand on it | now |
-| A plate, cable or rune set off from far away | shoots it, or throws a spell at it | now. So every plate has an answer for an archer, meant or not |
-| A thing carried that changes what happens round it | carries a stone and a barrier lifts; carries a lamp or a smoke pot and beasts keep off | the stone, now; the others, trial |
-| Something struck by an arrow, a spell or a weapon | shoots a rope, a bell or a lamp; burns a web | trial. The scripts are in our mod list and haven't been tried on our version of the game |
-| A door or thing that answers a kind of magic | casts any spell of that school or that element, reads a scroll or uses a staff | now in the game's own content; trial for us. Never one named spell |
-| Light and dark | puts lamps out or lights them; foes see or don't; a thing lives only in the dark | now for who sees whom; trial for a door that asks how light it is |
-| Light moved from place to place | opens a shutter or turns a mirror; one light goes out and another comes on | trial. The beam is drawn, not bounced |
-| Fire, oil and gas | lights oil by spell, torch, fire arrow or a lamp shot down; burns gas off from a distance | now |
-| Smoke, bad air, cold or heat in a whole wing | sends it somewhere else | trial. It is a hurt that is switched on and off |
-| Something that falls or slides once | cuts a rope or knocks out a prop; it comes down and stays down | now for pieces the game has; trial for a new one |
-| A beast asleep in one state of the building and awake in another | changes the state, or makes a noise | trial |
-| Bait and noise | rings, throws or lays something; the beasts go there | trial. One of our spells already throws a noise |
-| Foes who fight each other, run, or are calmed | uses an illusion, or lets something in with them | now, with limits by the foe's level that are the foe's own and fixed |
-| Traps: darts, spikes, blades, rams, falling rock, fire, gas, lashing vines | sees the tell, goes round, sets it off from a distance or leads a foe into it | now. Skyrim's own trap damage goes up with the player's level, so ours have their own fixed damage |
-| Trap doors, floors that fall | steps on it, or drops through on purpose | now |
-| A wall to climb, a ledge to rest on | section 3 | now; falling when stamina runs out is on order |
-| Water to dive in | section 11 | now |
-| Lift, sledge, raft or turning floor that carries the player | rides it | plugin. A thing that moves while they stand clear, and is crossed when it has stopped, does not need it |
+| A duel | Artorias, Gwyn | A knight-captain, a pit champion, a Naga with a glass spear who strikes when you drink |
+| Two who aren't alike | Ornstein and Smough | A huge man with a hammer and a woman with a bow. Whoever is left takes up the other's weapon |
+| One, and then another | Bell Gargoyles, Four Kings | A brother comes down the stairs at half health |
+| A great beast | Sif, Kalameet, the Gaping Dragon | Cipactli in a flooded court. A haj mota that charges, and turns slowly |
+| On an edge | Taurus Demon, Iron Golem | A captain on an open gallery who kicks |
+| Better from above | Asylum Demon | Something in a pit that you can drop a load of stone on |
+| Can't be hurt until you've broken something | Seath | A necromancer kept up by three bound servants, or by a fire you have to put out |
+| Which is the real one | Pinwheel, Priscilla | A priestess whose copies throw no shadow |
+| Get to them | Gwyndolin | A mage across the boiling pans, and three pieces of cover |
+| Get past it | The Hellkite on the bridge | A serpent whose body is the walls of the room |
+| Too big to fight whole | The Hydra, Ceaseless Discharge | A kraken in a sea cave. Cut the arms when they lie across the rock |
+| A crowd in a small space | Capra Demon | A kennel master in his own yard, and one flight of steps |
+| It rots or burns the ground | Quelaag, Centipede Demon | A wamasu in shallow water. Stand on the stones |
+| The one you could spare | Priscilla | A thing that doesn't fight unless you do |
 
-### What could be added to the engine
+**How to design one**
 
-Skyrim's modders have added things that the game couldn't do. These are the ones worth most to a dungeon for the least work, best first ([the
-evidence](../research/dungeon-design/engine-extensions.md)). **None has been tried in our game.** Each needs one
-trial, and nothing that the player has to do rests on one until it has passed.
+1. **Who are they, and why are they here?** One line. The best ones are sad or frightening before they move.
+2. **What do you have to work out?** Say it in one line as well. "Get her to charge into the bell."
+3. **The room.** Decide the size from the boss. A duel wants a circle 20 to 28 metres across. A beast needs at least four times its own length one way and three the other, and a ceiling half as high again as it
+   can reach. A crocodile 8 metres long fights in a court 30 metres across. The largest monsters (a 40-metre serpent, a 23-metre kraken) don't come indoors: they have a flooded hall, a sea cave or the open sky, and may show only a part of themselves. Then choose the cover, the floor and the light. Every pillar is there for a reason.
+4. **How they come in.** You see them before the fight: across the room, on a throne, through a window two rooms earlier, or by hearing them walk under you for an hour.
+5. **Five to seven attacks.** For each, what it looks like, what to do, and what you get for doing it. One is slow and huge. One comes a beat later than you think. One stops you hiding far away, and one stops you drinking.
+6. **When you get to hit back.** After which attacks, and for how long. Two or three good openings, not one.
+7. **A change,** at half health or so. Something about the fight is different, and not only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
+8. **How the dungeon helps.** At least one thing you learnt or found on the way matters here.
+9. **How it's won another way,** where it comes naturally: drained, crushed, talked down, poisoned.
+10. **What they leave.** Their weapon, or something made from them.
 
-| Addition | What it gives a dungeon | How |
-|---|---|---|
-| 1. A noise that foes go to look at | bells, falling pots, a stone thrown down a well | our own records and scripts |
-| 2. Throwing things, with their noise, weight and breakage | distraction, a far target, a thing knocked down | an open mod we could depend on (Grab And Throw) |
-| 3. The game knowing what the player has picked up or put down | a lamp or a stone that changes the room while it is carried | a mod that we already have |
-| 4. Our own walls, floors and vines that break | a way opened by force or fire | our own records |
-| 5. Rising air, slow falling, a current that pushes | shafts that lift, long drops, a flooded passage that carries you | a mod that we already have; smoothness is the question |
-| 6. Water that freezes where frost hits it | ice to cross or to stand on, for whoever has brought frost: a spell, a staff or a scroll | our own records, at set places |
-| 7. A plate that truly weighs what lies on it | finding something heavy enough, and doing without it | a small plugin of ours |
-| 8. Foes hurt by being knocked into walls and off ledges | where a foe stands becomes the answer | a mod to be read first |
-| 9. The view turning for a moment to what has just opened | the player sees what they did | a mod to be read first |
-| 10. Floors that carry the player | lifts, rafts, turning rooms | a large plugin of ours, the dearest of them |
+**Minibosses** are one good idea each. A strong ordinary enemy in a bad place counts: Havel, at the bottom of a narrow stair. Three attacks and a room are enough.
 
-With them come new ways to skip things, so each is read against every carried stone and every gap. The maker of one well-liked set of puzzle mods puts
-a grille wherever a free hand would spoil the problem, and gives every loose thing a way to be put back.
+**Creatures to use.** We already hold most of the marsh's monsters: crocodiles and Cipactli, haj motas and wamasu, miregaunts, rootworms, giant leeches and snakes, dreugh, medusas, a kraken, and the hydra that ends the main quest. [Twenty-five bosses from those and from people](../research/dungeon-design/v2/bosses.md)
+are sketched in the catalogue, section 5. Mods built on another company's models are left out.
 
-Nothing was found, in any mod, for light that truly bounces off mirrors, sea or river water that rises, fire that spreads by itself through grass, a
-recorded copy of the player, or swinging on ropes. A chain of placed things can look like the third.
+## 10. Mechanics, and which go together
 
-What isn't in our game, whatever a guide to Skyrim says: shouts, so nothing asks for one; followers, so nobody can be left standing on a plate; slowed
-time, teleporting and passing through walls. Floating (Levitate) is one prize in one place, so no dungeon needs it and each
-one is read once for what it would skip.
+[54 mechanics](../research/dungeon-design/v2/mechanics.md) are written out in the catalogue, each with how it works, how it gets harder, and what it needs. Nineteen need nothing new, 34 need a short script, and one may need more.
 
-Not to be designed: anything that depends on where a loose object rolls, floats or comes to rest; balances that truly tip; sea, lake or river water
-that changes height; a wall that turns out not to be there. Where a scene seems to need one, the player does it with the activate
-key and the thing moves in one planned way.
-
-## 5. The province's works
-
-Whoever built a place decides what its puzzles are made of. The lore of each row is in [things that move, by
-people](../../story/lore/topics/moving-things.md), with its pages. What is ours is marked.
-
-| Builder | What their works do | Made of | How they fail now | From the lore, and ours |
-|---|---|---|---|---|
-| **The old Argonians**, in xanmeers | weights on pulleys set level against carved signs (*tutan-wei*); a lever that opens when it is pushed and does harm when it is pulled (*bijum*: in the lore it drops the floor); water gates and halls set to a height; darts, closing spikes, blades, fire, a beast let loose; ropes of flint vine | black or green stone, bronze, vine | silted channels, lost weights, gates that no longer shut, floors gone. Nobody can make new ones since the Duskfall | lore: all but the water gates, which are known from Solstice alone; carrying them here is ours. Vakka stones, which still power some temples in Murkmire, are used in no other region |
-| **The Barsaebic Ayleids** | light stones that work a door from the right stand; keystones that harm whoever holds them; basins, wells, canals and sluices | white stone, blue and green light | stones stolen, wedged or gone dark; channels silted | lore: keystones, welkynd gates, wells. Setting stones out as a puzzle is ours |
-| **The Kothringi** | sound: tuned bronze doors, bells, a beat struck on a drum; light on beads, glass and silver; hoists and bridges on metal rope | silver, tin, bronze, twisted metal rope, round stone rooms | snapped ropes, lost notes, doors out of line | lore: chimes, drums, metal rope, beads, judging a thing by its sound. Doors that answer a tune are ours |
-| **The Lilmothiit** | no machines. False ends, runs too narrow for a sword, thin floors over pits, a draught that stirs a kite, mould that glows only when the torch is out, a blade's own print in clay | dug earth, shell, clay | little to fail; others have moved in | lore: nomads, orange kites. All their hiding is ours |
-| **The Velothi and Dunmer households** | the order of a family's dead; Mephala's threads, some to pull and some to leave; lamps and strider shells drawn along on chains; a windlass for the river chain | brown stone, bronze lamps, chitin, silk | towers lean, halls fill with sand or ash, furniture has slid to the low end | lore: house burial, Mephala's cults, shells. The puzzles are ours |
-| **The Orma** | touch and echo, with no light at all | smooth-worn stone | nothing | lore: born without eyes. The rest is ours |
-| **The Empire** | portcullis and bar, sluice, drain, winch, drawbridge, flue. Each does one plain thing, and two of them on one chain make the trouble | square stone, iron, oak | rust, drowned footings, the garrison's own repairs | lore: Cyrodiil's forts have levers, gates and drawbridges. Those in ours are ours |
-| **Mines and quarries** | carts, props, pumps, air doors, gas, loose roofs. All of them hurt what follows you as easily as you | timber, iron, rope | flooded, burned in 3E 427, propped badly | lore: Soulrest's mines and their burning, peat fires. The gear is ours |
-| **The clay peoples** | dampers, flues, dams and channels: heat, smoke or water sent somewhere else | red or brown clay, glazed | cracked, cold, blocked | ours, from their craft |
-| **The living tribes** | snares, swinging weights, flint vine, bait, and the stakes that pin the dead | wood, vine, bone, reed. New, and mended last week | nothing has failed; somebody is looking after it | lore: flint vine, grave-stakes, totems that call beasts, plants that a haj mota follows |
-| **Nobody: the wild caves** | burning gas, steam, lightning through shallow water, falling rock; beasts that come to bait, noise or blood | rock, water, root | | lore: gas, peat fire, vents, wamasu eggs. Their use is ours |
-| **Shipwrights** | a deck on its side, cargo that slides, tackle, air trapped under a deck, the crew's own habits | timber, rope, canvas | she sank | ours, from how a ship is rigged |
-| **Outlaws** in someone else's ruin | warning strings, tripwires, stacked furniture, a mended portcullis. They can be turned on whoever set them | whatever was lying about | they were made in a hurry | ours |
-| **Whoever lives there now** | what they need to keep strangers out and beasts off: strings, pits, dropped gates, a dog on a chain, a floor they know not to tread on. Friendly people have works too, and those are for use: a hoist, a pump, a water gate | what the place has to hand | their traps work. Their hoist may not | ours, from who they are |
-| **Dwemer, Nords** | none in the province. Nothing of theirs is used | | | |
-
-### How it varies by region
-
-The region changes what the works meet: its water, its ground, its beasts and who came after.
-
-| Region | What is most met there | What the region does to it |
-|---|---|---|
-| Benthic Yobesh | old Argonian spires | the works are under the sea: air has to be found first, and light comes from oil, sap or the sun stone |
-| Murkwood, and the lethal heart | drowned and overturned temples, living snares, stakes | root and silt have grown through everything, and nothing lies the right way up |
-| Barsaebica | wild elves, Imperial drains above them | white water works, robbed for their stones |
-| Kotherra, Nha-Enasa, Aunike Ridge, Blackwood's hills | the Kothringi | dry stone, ropes and light on the ridges; water and drums lower down |
-| Hatandros Bight, the Arnesian Jungle, Okuwun-Rahei | Dunmer tombs and manors | leaning, sanded up, full of spiders |
-| The Chixathe Mesa | every builder in turn | fire below, drops everywhere, carts and props |
-| Cape Percar, the Tulmek Washes | burned and flooded mines, mixed ruins | gas and coloured salts; pumps |
-| The Althii Archipelago | the fox-folk and shipwrights, with smugglers in both | narrow dry runs, a door under water, traps set by the people living there |
-| Lake Ulaish, Banujha, the Valley of Storms | clay, glass and a scatter of all kinds | smoke, heat and gas |
-
-### No two alike: the eight choices
-
-There are 92 places in the province with a planned puzzle line, and the main quest's dungeons besides. What makes them one family is the twelve rules
-at the top of this page. What makes them different is **eight choices**, made in this order and written at the top of each sheet:
-
-1. **Who built it**, and who has changed it since. The table above.
-2. **What is worked**: water, smoke, weight, light, sound, rope, stone, air, beasts, the dead, cargo, cold.
-3. **The kind of problem** (below).
-4. **The shape** (below).
-5. **What is taken away**, if anything: light, air, quiet, height, the way back, a safe floor, time.
-6. **Who is in it now**, and what they want: living there, robbing it, guarding it, trapped in it, or nobody.
-7. **What has to be got before the puzzle can be worked**, and how each build gets it (section 10): a spell, a key, a missing part, or nothing but
-   thought.
-8. **How it ends**: a fight, a choice, an escape, a thing mended, a truth, or a quiet room.
-
-**The rule of difference.** Set beside each of its three nearest dungeons, and beside the main quest's dungeon before it and the one after, a place
-shares at most two of the eight. And no pair of *what is worked* and *kind of problem* is used twice in the province. Eight places work with
-water, and they are fine if they are eight different kinds of problem.
-
-**Kinds of problem.** One is chief in each dungeon.
-
-| Kind | What the player is working out | Suits |
-|---|---|---|
-| **The building that changes** | which state to leave it in, and in what order | xanmeers, Imperial works, kilns |
-| **The broken machine** | what it was for, and what is missing | Ayleid water works, mines, the old Argonians |
-| **What happened here** | the truth, from bodies, rooms and things out of place. The truth is the key | tombs, wrecks, burned mines |
-| **Something to carry** | how to get a thing through that hates light, water, noise or being put down | elven stones, a lamp, a living root |
-| **Not enough** | what to go without | few lamps, few stones, little air |
-| **The hunter** | how to get about with something in there that can't be beaten yet | root caves, drowned temples |
-| **The siege** | how to take a place from people who know it, room by room | forts, outlaw ruins, prisons |
-| **Turned on its keepers** | how to make the place fight for you | xanmeers, tribal snares |
-| **One way in** | how to get out, once the door has gone | pits, sinkholes, a ship on her side |
-| **Two places, one answer** | what was learnt over there that opens this | towers in sight of each other, twin tombs |
-| **The false place** | which part of what you are shown is a lie | the fox-folk's burrows, cults |
-| **The ascent, or the descent** | the line up or down a great wall, shaft or drowned well | shafts, leaning towers, cliffs |
-
-**Shapes.** A shaft with rooms round it; a ring round something shut; two halves that mirror each other; a spiral; a hall with wings that change each
-other; a long line folded back on itself; a place inside another builder's place; a tower on its side; a drowned
-level under a dry one; a city street with houses that open into each other; a net of burrows with no middle.
-
-**A small place is one of these done once.** One room, one hard question, one real prize. It leaves out steps of section 4 and never the thought, and
-the prize can't be had without solving it.
-
-**What stays the same everywhere, so that skill carries over.** A people's works behave alike in all their ruins: the old Argonians' two-way lever is
-always the same lever. The signs for "loose", "fixed", "trapped" and "warm" don't change. Rules learnt in one place come back in another.
-
-The planned line of each place, its builder and what is worked are in [`puzzles.json`](../../newworld/proposals/issue-166/puzzles.json) until the
-owner has approved them, and in each record after. Before one is changed or added, its three nearest are read.
-
-### A rule learnt in one place serves in the next
-
-These are planned, so that a player who explores is quicker at the hunt. A main quest's dungeon still teaches each rule that it asks for, because the
-player may have been nowhere else:
-
-| Learnt at | Used again at |
+| Family | What's in it |
 |---|---|
-| The two-way lever: Stone Claws, the Tumbled Xanmeer | the levers of Teku-Sul (quest 13), whose first hall teaches it to whoever hasn't been to either |
-| Weights, by filling a bowl: The Open Hands | Turtle Gate, Bucalos |
-| The old Argonians' water gates: Eurydike (quest 9), where the cistern teaches it | Teku-Sul's tower water (quest 13) and again from the other end (quests 17 to 19); Ayiin, by the plan in Sunken Grove's floor |
-| Two gates on one chain: the South Watch cellar (quest 6) | Fort Chalkmoth (quest 12), Blackrose Prison (quest 14), Fort Blackdoor |
-| A door struck in order: the plates at Eurydike (quest 9), the Knocking Gate | the great door and all the lower doors of Orestheia (quest 15) |
-| Light stones on their stands: Aransel, Joxhi, Daystone Cut | the elven halls under Orestheia, White-Tooth Mound |
-| The order of a household's dead: Maren Tomb | Vorannuhl (quest 16), Kaochalit |
-| Lightning in shallow water: Wamasu-Uxith or Vorannuhl (quest 16), whichever is reached first | the other |
+| Water | Raising and draining a hall, sharing a fixed amount between rooms, water that drives a wheel, things that float up, trapped air, walking on the bottom |
+| Fire | Burning a way, carrying a flame, oil that runs, fuses, fire that follows the draught |
+| Weight | Plates and pans, bowls filled with water, two loads on one rope, stones on tracks, letting a heavy thing go, props and falling roofs |
+| Growing things | Roots that grow or die, plants that strike, sap that sets hard and melts, roots that let go when you hit them |
+| Light | Lamps that hold something off, a beam turned by mirrors, the hour outside, things that show in one light only |
+| Sound | Tunes for a door, noise that wakes and calls, something that keeps time |
+| Air, gas, heat and cold | Marsh gas, vents, bad air that lies low, hot stone, freezing a pool |
+| Machinery | Rooms and bridges that turn, a lever that does two things, gates tied to each other, hoists |
+| Creatures | A beast that does the heavy work, bait and scent, a slime that eats what's in its way |
+| The dead | Blood for a door, the dead who rise and what lays them down, seeing a place as it was |
+| People | Being taken for somebody else |
 
-A thing found in one place may also mend another. The metal rope made at Ropewalk mends the basket and streets of Korydon and the cage at Ninth Shaft.
-The bronze pin from the Tumbled Xanmeer mends the gate at Ayiin. The
-wheel that lies at Vicrium drains the end of the road at Eurydike. Each is optional.
+**Two go together when one changes the other.** Side by side in a room, they're only two puzzles. The eight strongest pairs, of [the 28 that are worked out with rooms](../research/dungeon-design/v2/mechanics.md):
 
-### How danger changes it
+| Pair | What happens between them |
+|---|---|
+| Water height and living roots | A wet root swells and a dry one shrinks. The water that lifts one door shuts another |
+| Running water and lightning | The stream that turns the wheel also carries the charge, so each door you open makes somewhere else deadly |
+| Noise and a thin floor | Something heavy comes to a noise. The floor holds you and not it |
+| A beast and a ring of gates | You're the bait and the gatekeeper. It breaks what you can't |
+| Stone tracks and darts | Your shelter stands on the plate that fires the darts |
+| Air doors and burning seams | Air decides where fire lives, and gas decides what it does there |
+| The dead and weights | A body can stand on a plate, if you let it get up |
+| Turning rooms and running oil | Each turn of the room sends the fire somewhere else |
 
-Bands are fixed by where a place stands, and nothing is levelled against the player
-([0035](../decisions/0035-nothing-is-levelled-against-the-player.md)). A player who goes in too early meets the whole of it, and can leave. The
-thought is grown up in every band. What rises is how much has to be
-held in the head, how far the clue is from its use, and what being wrong costs.
+Pairs to avoid: anything matched by colour, darkness with exact jumps, long swims with fights, loose blocks on scales, and anything where the player leaves the room while it fills.
 
-| Band | The problem | Where the clue is | Being wrong | Foes |
-|---|---|---|---|---|
-| D1 | one rule, two states, one real thought | in sight of the problem | hurts, and shows why | few, and each asks something |
-| D2 | one rule, turned round once | a room or two away | hurts, and wakes somebody | where the answer has to be carried out |
-| D3 | two rules that meet | another wing, or half lost | may kill someone who is careless | they use the works too |
-| D4 | two rules and something taken away; one learnt in an earlier place | several, and none enough alone | kills, and the player can see how | they are part of the machine |
-| D5 | the works are broken, reversed or drowned, and the player has to see how they were meant to go | only in what the machine does | kills | whatever lives here knows it better than the player |
+**Cause and effect are always in sight.** You pull it and you see what moved. If it's far away, something in this room moves as well: a chain, a shaft of light, the water at your feet.
 
-A quest that sends a new character somewhere never sends them to a hard ruin.
+## 11. Communion powers, an option
 
-## 6. Foes and traps as problems
+You touch an old living root and learn something from it. The power is yours for good, on the shout button, and ready again after a few seconds, never once a day. It opens the dungeon where you learnt it, and it's
+**just as useful everywhere else**: in a fight on the road, in a river, sneaking into a camp. A dungeon that needs one teaches it just inside the entrance, so everybody has it in time. A power can also be the found thing halfway through a major dungeon.
 
-This is what Dark Souls does best, and most of our dungeons' minutes are spent in it. **A fight is a question that a room asks, and the answers are
-already lying in the room.** Foes are hard because of where they stand and what they do. Giving one more health is not design.
-
-### Writing one
-
-A fight is not a puzzle in the sense of section 1, so it can have several answers. Each fight on the sheet is one line: **the question / at least two
-answers, one of them made of the room / where the player first sees it coming / the reward.**
-
-> *Two archers on the far ledge cover a bare stair.* Answers: the broken pillar half way up shields you from one at a time; a noise in the side
-> passage brings them down; the ledge can be reached by a 7 m climb behind them. Seen from the door below, where one of their arrows is
-> stuck in a dead man. Reward: their ledge looks down on the lever.
-
-### Changing one thing at a time
-
-The Undead Burg, Dark Souls' first real level, does nothing else for twenty minutes. In our words:
-
-| Step | What is there | The one new thing |
-|---|---|---|
-| 1 | two weak swordsmen in a small space | a foe |
-| 2 | one of them throws fire from the edge of a drop, one stands inside a doorway | two threats of different kinds. Chasing one shows the other your back |
-| 3 | an open square, two swordsmen, a crossbow above | open ground against cover |
-| 4 | a narrow bridge under the fire throwers, a knight who comes from the side a few seconds later | time |
-| 5 | a thrower behind, two in front, a stair and a ladder to a roof | the same parts in a new order |
-| 6 | two knights under a stair, a slow spearman, an archer on a turret | somebody who punishes standing still. Looking round first, and climbing the turret, is the answer |
-
-Everything on the bridge can be seen before it is crossed. A player who dies there knows why.
-
-### Questions a foe can ask
-
-Take a different one for each fight. No more than three foes come at once unless the room gives a way to split them.
-
-- **Turn your back on which?** Two foes placed so that facing one shows your back to the other.
-- **Why won't they stay down?** Something in the room raises, heals or shields them. It is in sight.
-- **How do you reach the one doing the harm?** The archer, the bell ringer, the one who works the gate.
-- **Where do you want to fight?** This room is bad for you and the one before is good. Will they follow?
-- **What does this one never do?** Leave its post, turn quickly, look up, go into the light, go into water. The giant who guards a door can be passed
-  by someone who watches.
-- **What wakes it?** Noise, light, blood, the thing you came to take.
-- **Who else is hurt by this?** The dart plate, the falling rock, the bad air and the beast in the pit don't take sides.
-- **What if you don't fight?** A foe can be passed, bribed with bait, shut in, or let out onto somebody else.
-- **What did they know?** Foes who live there use the works against you, and they stand clear of the floors that fall.
-
-What our own fighting gives the designer: a dodge costs stamina, so a long stair or climb before a fight matters. A parry works on people and draugr
-only and not on beasts. The foe can be locked on to, so a second one out of sight is a real threat. Foes follow into
-water, and heavy armour sinks. Crocodiles stay in the water.
-
-### Traps
-
-- **Every trap can be seen, heard or read before it fires**: its plate, its scorch marks, the bones under it. Dark Souls' makers wanted things that
-  "screamed" trap.
-- **Met first where it can be watched**, then where it matters, then where it can be used.
-- **At least one can be turned on the people who guard it.** The way through Sen's Fortress is learnt by leading its snake men onto their own dart
-  plates.
-- **It has room to move**, a way to get by it unhurt, and a way to be stopped if it fires again. A trigger box is at least 128 units (1.8 m) thick.
-
-### Trust, and breaking it
-
-- **Teach a habit, then break it once**, with a sign that a careful player can catch. Once in a dungeon is a shock. Twice is spite.
-- **An ambush needs the room's help.** There is somewhere to go and something that gave it away. Foes simply let out behind the player are what
-  critics fault in Dark Souls 2.
-- **Warn with sound.** Something walks about under the floor for half the dungeon before it is met.
-- **The only way on is never hidden.** Hidden things are prizes.
-
-### The boss
-
-- **The boss is the exam.** The room holds the thing that the way there taught: a ledge to drop from, a gate to shut, bad air to let in.
-- **It may have to be used.** A boss that can't be beaten until the player has understood something is a puzzle like any other, and it may be
-  essential. Then the thought is the hard part, and once they have had it the fight is still a fight.
-- **Never the same trick three times**, and never a trick that is hard to carry out once it is known. Dark Souls' Bed of Chaos is that, and its
-  director has said that it is the thing they regret most.
-- **What was broken in the fight stays broken** when the player comes back to it.
-
-### One other party
-
-Somebody else in the place is after something: a robber band, a prisoner, a beast that hunts the others. The player can free them, follow them, use
-them or be hunted by them. What becomes of them changes at least one later room. They are not a companion and don't
-follow the player about.
-
-### Light
-
-It is strongest on the way on, on the lever and on the prize, and it always has a source. Darkness is used only where darkness is the problem, and
-then the footing is fair. The caps on lights are `place-light`'s. **A room is somebody's**: what it was for is settled before it is dressed
-(`place-interiors`), and one or two things in it tell what happened there.
-
-## 7. The main quest's dungeons
-
-Everything above, and:
-
-- **Its puzzles are essential.** The quest can't be finished without solving them. That is what the player was sent there to do.
-- **Only where the quest goes to a dungeon.** A quest that goes to a village's cave, a camp or a town gets no puzzle for the sake of it (section 1).
-- **Long, with many rooms on several levels, and not all of one length.** Section 1's last column is the least.
-- **Two to four puzzles out of one rule.** It is good if solving them shows the player something about what they came for, and nobody should strain to
-  make it so.
-- **Any build can finish it.** A puzzle that takes thought is open to everyone. Where one needs a spell or a thing, every build can get it (section
-  10). Where a step is not a puzzle but asks for a skill, such as a lock or a watched room, it can also be done with a different skill.
-- **Nothing that has to be done waits for a plugin or for a trial.** That includes the new climbing. A moving part that doesn't carry the player may
-  stand on the way once it has been walked in the game.
-- **The quest's own fixed things stay where the story has them**: its keys, locks, people and the thing sought. The rooms grow round them.
-- **Morrowind's level of scripting and no more**: levers, gates, orders, switched things, and the quest form's [blocks](blocks.md).
-- **What was learnt comes back.** Each uses one rule from an earlier quest where there is one (the table in section 5), and teaches it again in its
-  first rooms. The last ones use several.
-- **A finished place is edited, never made again**: an addition is a new door and what lies beyond it.
-
-The proposals in [`hunt.json`](../../newworld/proposals/issue-166/hunt.json) were written before this guide, each with ways past its puzzles. They are
-designed again by it once the owner has signed it off.
-
-## 8. The sheet and the audits
-
-Written before any room is made and kept with the place's design (`place-design`).
-
-```
-PLACE, band, rooms, and why that length:            ITS THREE NEAREST, and their lengths:
-WHO MADE ITS PUZZLES, AND WHY:
-THE EIGHT CHOICES: built by / worked / kind of problem / shape / taken away / who is in it / what has to be got first / how it ends
-THE IDEA, in one sentence about how the place works:
-WHAT HAS TO BE SOLVED: each essential puzzle in one sentence, and what can't be reached until it is
-STATES: a line each: what is open, what is shut, who is awake, what it sounds and looks like from the middle, which saved step of the quest or place holds it
-STEPS: safe / worse / turned round / proved, and the room of each
-NET: rooms by level, loops, locks and their keys, one-way doors, drops, climbs with their heights between rests
-FIGURES against section 1
-SEEN FROM THE FIRST HALL:            SEEN LOOKING BACK FROM THE BOTTOM:
-EACH PUZZLE: the thought in one sentence / goal seen / parts and their state / three clues and where / a wrong try shows / a wrong try costs / how it is put back
-WHAT WOULD GO ROUND IT, and what shuts each: climb / swim / lock / drop / another path / a person
-EACH FIGHT: question / answers, one from the room / first seen from / reward
-TRAPS: who set it / kind, tell, fixed damage / how it is turned on a foe
-THE HABIT that is broken, and its sign:          THE OTHER PARTY, and what becomes of them:
-BOSS: what it tests, and whether it has to be used:
-WHAT HAS TO BE GOT, and how each build gets it: mage / fighter / thief / whoever explores
-SECRET WAY (rare; most have none): the fight it avoids / where it is hidden / its puzzle
-THE BILL: a clean run / a bad run / what the place offers against it, and where
-QUIET ROOMS:                         THE SHORT WAY OUT:
-THREE NEAREST DUNGEONS, and the main quest's before and after: what is shared (two at most)
-TRIALS OWED before it is built:
-```
-
-**The audits.** All are done on paper by an agent that didn't design it, and the answers are written under the sheet. One "no" sends the design back.
-
-1. **The four tests** at the top of this page: walk-round, five locks, pillar, one room.
-2. **Who and why.** Would the people named have made this, here? Say it aloud. "The robbers strung it to hear who comes" passes. "It is an old ruin"
-   does not.
-3. **Nothing goes round** (section 3): each puzzle rubbed out in turn. Then tried by the best climber with a potion, a swimmer, a master lockpicker,
-   someone who can float (Levitate), and someone who talks to everybody.
-4. **Nobody is trapped** (section 3), in every state.
-5. **The thought.** Can the idea be said in one sentence, and does every essential puzzle use it?
-6. **The walks.** A fighter with no picks and no spells, a mage in robes, a thief who fights nobody, someone who falls down every hole, and someone
-   who comes back a week later. Each gets everything that the puzzles need, solves the same puzzles, and finishes. Did each meet at least two hard
-   moments?
-7. **The dullard's walk.** Someone who tries every lever in every position. How long does it take, and what does it cost? If that is the quickest way,
-   the design is wrong.
-8. **The clues.** Someone who is given only what each room shows says what they think the rule is, room by room. The first room where a careful reader
-   is wrong and can't find out why is redesigned. Its clues are made better. No way past is added.
-9. **The bill** (section 11): can someone who plays it cleanly finish on what they bring and what they find?
-10. **The difference** (section 5): two of eight at most. The length differs from the neighbours' too (section 1).
-11. **The parts.** Is each marked now, or is its trial passed? Does an essential puzzle survive a lost piece, a save and a week away?
-
-## 9. What a record says
-
-A place that is only a record gets **one plain sentence**: that it has puzzles, traps or works of this kind, in the manner of whoever made them. How
-they work is designed here when the place is. It gets none if nobody would have made any (section 1): a village's cave, somebody's home, a camp. It
-gets none either if it is a small place whose danger is already of another kind.
-
-## 10. What each build brings to the same puzzle
-
-**Everybody solves the same puzzle.** A build doesn't get a way round it. What changes with the build is the way to what the puzzle needs, how the
-fights go, and which side rooms are worth the trouble.
-
-### When a puzzle needs something
-
-Some puzzles want a spell cast, a door opened or a part put back. Then every build can get it, and each gets it by what it is good at:
-
-| Who | How they get it | A worked case: the pin is set fast in old glaze, and only fire will free it |
-|---|---|---|
-| **A mage** | already knows it. If a quest leads here, an earlier step taught or sold it | any fire spell |
-| **A fighter** | wins it from somebody hard to beat | the robbers' wizard has a scroll of fire, and reads it at you if you are slow |
-| **A thief** | takes it from a guarded, locked place | another scroll is in the chest beside the captain's bed, where two men are playing dice |
-| **Whoever explores** | finds it somewhere hard to reach | a dead scout has the third, on a ledge under the bridge |
-
-- **Ask for a school or an element, never one named spell.** A scroll or staff of it counts.
-- **At least two of them are in the dungeon**, before the puzzle that wants them, in spots where a mage would struggle.
-- **It comes back or lasts.** A scroll works once. If the player can waste it, there is another to be had.
-- **Then they all do the same thinking.** Having the fire doesn't say what to burn.
-
-### A door that isn't a puzzle
-
-A locked store, a watched gate or a side room can have two or three answers, as in the rest of the game: pick it, or beat the man who has the key.
-Rules for these:
-
-1. **It isn't an essential puzzle, and it never leads round one.**
-2. **Each way puts the player somewhere a little different, with different trouble.** The picked door opens behind the archers. The key's owner has
-   friends.
-3. **Two or three builds get something like this in each dungeon**, and every build gets its share across the province. A dungeon that serves all of
-   them at each door serves none.
-4. **Nobody has to have a skill to finish.** If the door is on the way, there is more than one way to open it.
-
-### What each skill costs, and what to watch for
-
-| Skill | Paid for in | Made hard by | Watch for |
+| Power | What it does | In a dungeon | Out in the world |
 |---|---|---|---|
-| **Fighting** | health, which doesn't come back by itself | section 6 | a hard foe who can be left alone guards something worth it |
-| **Shooting and throwing** | arrows, and being seen | cover, distance, a rope that is only in sight from one place | plates and cables can be set off from far away, so decide whether that is a good answer or a way round |
-| **Sneaking** | time, and what is lost when it fails | light, noise, a watcher who doesn't move | it is never the only way past people |
-| **Picking a lock** | picks, noise, and standing still in a bad place | who walks past, what is behind the door | any lock can be opened by anybody in the end, so an essential puzzle never rests on one |
-| **Magic** | magicka, and having learnt it beforehand | what the spell also does: light shows you, fire lights the oil | carrying things by magic, and floating, can go round a puzzle |
-| **Climbing** | stamina, and a fall | height between ledges, archers, what is asleep below (section 3) | open to every build, so it is the commonest way round |
-| **Swimming and diving** | air, and arriving wet with weapons away | distance between breaths, what lives in the water | Argonians breathe water and any people can be played. Nobody has to swim more than 10 m between breaths |
-| **Heavy armour** | weight | it sinks, and it can walk along the bottom | a use for it now and then is a gift to a build that seldom gets one |
-| **Talking** | what is given up | a robber who wants out as much as you do | a person can give a clue or a thing. They never open the puzzle for the player |
+| **Shed Skin** | You step out of your own skin and leave it standing | It holds down a plate, draws the darts, gets eaten instead of you | Enemies go for it while you run, hide or get behind them |
+| **Marsh Voice** | You throw your voice, and a frog croaks where you're looking | People and beasts go to see. The floor there may not hold them | Draw a guard off a door, or a crocodile off the bank |
+| **Wake the Root** | A root comes up where you're looking | It becomes a ladder, a bridge or a bar across a door, where an old root grows in the wall | It takes hold of somebody's legs for a few seconds |
+| **Sink and Rise** | You're as heavy as stone, or as light as a bladder | Walk along the bottom, stand against a current, press a plate, or float up a flooded shaft | Walk across under a river to what's lying there. Can't be knocked down |
+| **Carry the Lightning** | You draw off a charge and hold it for ten seconds | Take it from a pool and give it to a bronze door, with water in between | Take a wamasu's or a mage's lightning and give it back |
+| **Hold the Water** | Water near you stops moving and bears your weight | Climb a waterfall, or keep a filling room from filling | Cross a lake. Hold whatever's swimming at you |
+| **Sap Memory** | For half a minute you see what happened here | Where they stepped, which lever they pulled, what the bricked-up door led to | Where the dead fell and what they hid. Tracks |
 
-## 11. Failing, saving and supplies
+**For it.** They belong to Black Marsh and to nobody else, a fighter gets as much from them as a mage, and learning one feels like finding a new spell and a new key together. Every one of them makes a puzzle that a lever can't. The [Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) is built on the first.
+**Against it.** Each is a new piece of script with its own look and sound, and has to be seen working before a dungeon relies on it. Shed Skin and Marsh Voice would be tried first. And once you own one, it works in every dungeon after that, so each new dungeon is checked against all of them. Something
+that would let you walk past a puzzle has to be part of the puzzle.
+**Suggestion.** Both. Four or five powers over the whole province, each with a small dungeon of its own and then a part in a bigger one. Everywhere else has found things.
 
-- **Defeat is information.** Before the design is passed, each deadly thing has an answer to "what did it show them that they can use next time?"
-- **They are back at the problem within a minute or two**, with something they can do differently. A lever, a ladder or a barred door that they have
-  opened brings them back quickly. A long walk back is right only if it is worth playing again.
-- **People save when they like.** We don't fight it. Whatever can be beaten by loading a save until it works is badly made: a guess, a one in four
-  chance, a blow that can't be seen coming. A problem that is understood is easy on every try, and one that isn't is hard on every try.
-- **What they have done stays done.** Opened, drained, freed and broken things are held in the quest's or place's own saved steps, because the game
-  puts doors, locks and traps back when a place resets. Whether traps reset on loading a save hasn't been measured for our game.
+**The old roots are not any city's Hist,** and take no side in the war, so no ending of the main quest takes these powers away. The seventeen communion powers already in the game are used once a day. If these are wanted, the best of
+those could be changed to work the same way, weaker and always ready.
 
-**The bill.** Health doesn't come back by itself, so every hit is paid for. For each dungeon write:
+## 12. Ore, and everything else that gear is made from
 
-- what someone who plays it cleanly uses up, and what someone who doesn't uses up, counted in ordinary healing potions;
-- **what the place itself does to them**, such as poison, bad air, cold or wet, and the cheapest thing that answers it. That thing lies in the place,
-  before it is first needed, where it can be recognised. In Dark Souls the moss that cures poison grows on the way to the
-  poisoned town;
-- what they can win back, and whether winning it is a risk: the healing spring is in the next room but one from the thing that hunts;
-- the point at which a sensible person would turn round, and the way out from there.
+**Every mine has ore in it, and every material that any gear in our game needs can be got somewhere in the province.** Where it's found makes sense: the kind of ground, who has worked it, and what the region's own people make.
 
-**Air** is part of the bill. A dive that everybody must make is 10 m at most from breath to breath, in a passage at least 1.8 m high. Longer ones are
-for those who can breathe water, who have the potion, or who found the pocket of air.
+**In a mine.** Skyrim's mines have between 1 and 22 veins, and most have three to eight. Ours have at least four, of the ore that belongs to that region, with one richer vein near the end or behind something. Veins are where people were digging: at the face, by the carts. There's a pickaxe. In a flooded or burnt mine there's
+still ore, because that's why anyone goes back. Quarries give stone, clay, flint and salt. Tombs and Ayleid ruins give worked metal and old ingots.
 
-**A place that can be left and come back to** is a mercy that Dark Souls uses well. Something in there that can't be beaten yet is good design if it
-can be seen, avoided and remembered.
+**Where each comes from.** Our place records name most of these already. The rest are proposals that fit the ground, marked with a star, to be checked against the lore when the list is made.
 
-### The enemy that can't be beaten the first time
+| Material | Where | Why there |
+|---|---|---|
+| Bog iron | Banujha Basin, the wet edges of Barsaebica (Fort Rustmoth), and small amounts in most swamp | Iron comes up in the red water. The Mine-Burners smelt their own |
+| Iron, and the steel made from it | Cape Percar (Ashfall Cut, Blackdrift), Arnesian Jungle* | The Empire's burnt iron pits. Dres slave mines in the north-east* |
+| Gold | Cape Percar (Old Goldseam, and the deep level of Ninth Shaft*) | Gold was what Soulrest sent to the Empire |
+| Copper and its alloys (corundum in the game) | Aunike Ridge (Nacydes) | The green stain down the cliff, where miners took out a sheet of ore |
+| Tin and old bronze | Tulmek Washes (Khariton) | Still in the bottoms of the Kothringi ships as ballast |
+| Silver | Nha Enasa*, Arnesian Jungle* | Kothringi country, and the hills behind Thorn |
+| Moonstone and malachite | Barsaebica and Nha Enasa, in Ayleid ruins; a vein or two under them* | The Ayleids built and worked here |
+| Orichalcum | Chixathe Mesa*, Blackwood* | The highest and hardest rock in the province, and the border hills |
+| Quicksilver | Skeith Isle*, Valley of Storms* | Old dark rock, and ground full of strange minerals |
+| Ebony | Skeith Isle*, the deepest part of one mine on the mesa* | Volcanic rock. Very little of it, and hard to reach |
+| Obsidian and volcanic glass | Skeith Isle*, and old Xanmeers everywhere | The old Argonians' blades |
+| Flint, chalk and lime | Chixathe Mesa (Jawbone Kiln, Undercut Hill) | Flint lies in chalk |
+| Gems and Stormhold crystal | Valley of Storms (Tenmal Pits) | They've been dug there for two centuries |
+| Salt, ochre and alum | Hatandros Bight (Coldbrine Mine), Okuwun Rahei (Vicrium) | For hides, dyes and food |
+| Hist amber | Murkwood, Ultherus Swamp* | It comes from old sap |
+| Shell, pearl and coral | Althii Archipelago, Topal Bay, Nushara Bayou | The coast |
+| Chitin, scales, tusk, hide and bone | Everywhere, by what lives there | Most Argonian gear is made of these |
 
-Allowed by the owner (2026-12-29), in two forms:
+**What's missing now.** Only one mine in our records, Coldbrine, says what can be dug from it, and it's iron. Silver, quicksilver, orichalcum and gold ore have no source at all. Ebony, moonstone and malachite come only from salvage. So the list of materials has to be made from the game's own recipes, given to mines and regions, and
+checked by a program: every material in every recipe has a source, and nothing common is only on the far side of the most dangerous country. Ordinary metal is near the towns where you start. The best is deep, far and guarded.
 
-- **Once in the main quest, the meeting is forced and lost**, as with Seath in Dark Souls. The player wakes somewhere worse, with what they carried or
-  within reach of it, and the way out shows them why it couldn't be hurt. The game must look and sound as if it meant this, so that nobody reloads a
-  save or drinks every potion they have:
-  the enemy shrugs off the first blows in plain sight, and it is over quickly. Losing without the player's death is a new block, so it is tried in the
-  game before the quest leans on it. Which quest has it is the owner's to approve.
-- **Anywhere else it can be seen first and avoided.** It guards something or wanders, the player can run or hide, and what would beat it can be found
-  in that dungeon or in another. A player who comes back stronger may also simply win. It is strong, by its fixed band, and never made proof against a
-  good fighter without a reason that can be seen.
+## 13. Making each one worth remembering, and none of them alike
 
-It is a rare thing: no more than one in ten dungeons, and never in two neighbours.
+**Before drawing anything, answer these in a line each.** If one of them has no answer, the dungeon isn't ready.
 
-## 12. A dungeon worked through
+1. What will somebody tell a friend about it?
+2. What's the best moment, and which room is it in?
+3. What does it look like from the door, and how is it lit? What's the one colour or shape that's only here?
+4. What does it sound like? And where does the sound stop?
+5. Who's in it, and what do they want?
+6. What's the prize, and would you walk back for it?
+7. What does the player do here that they don't do in any other?
 
-This is an example to show how the rules join up. It isn't one of our places, and nobody is to build it.
+**One list for the whole province.** It holds a row for each dungeon. Each row says the kind, what the player mostly *does*, the mechanic, the found thing, the boss and its kind of fight, the shape, the light, the best moment and the prize. A new dungeon is read
+against the list first:
 
-**What happened here.** The clay people cut a kiln-warren into a hill, with dampers and a great wheel to send heat where they wanted it. The peat
-under it caught fire long ago and can't be put out. Marsh wasps have nested in the warm galleries. Robbers came for the glazed ware a month ago. They
-have strung wires across the west galleries, and they can't get back out past the smoke.
+- No mechanic is the main one twice, unless the second is a different size and does something new with it. A pair is never used twice.
+- No boss fight of the same kind in two neighbouring places.
+- No two neighbours of the same kind, shape and light.
+- No trick twice. A second foreman who locked his men in isn't a surprise.
 
-**Who made its puzzles, and why.** The potters made the wheel, the dampers and the hoist, to do their work. The robbers set the wires, to hear who
-comes. The fire has made the rest.
+**Rewards.** Half of what's worth having is off the main path, and something's worth having in each long stretch: a weapon with a name, a spell, ore, a map to somewhere, a merchant who moves to town, a short way back. The best is a thing that changes how you play. Knowing something counts too.
 
-**The idea.** *Smoke has to go somewhere. Whatever you clear, you fill somewhere else, and the smoke that chokes you is what keeps the nest asleep.*
+## 14. What has to be written, and how it's checked
 
-**What has to be solved.** The deep hall's door is a slab of fired clay on the same chains as the two dampers. It lifts only when both dampers are
-down. There is no other way in: the chimney is barred at every floor, and the slab has no lock.
+Nothing is built until all of this is there, in the form the examples use.
 
-| State | West galleries | East galleries | The deep hall | The chimney |
-|---|---|---|---|---|
-| **1, as found** | clear. The robbers camp here | full of smoke. The nest sleeps | shut | clear: you can see down it |
-| **2, the great wheel turned** | full. The robbers run out into the front hall | clear. The nest is awake | shut | clear |
-| **3, both dampers down** | clear | clear. The nest is awake | open, and full of smoke. The queen sleeps, and you can't breathe | full |
+1. **The seven answers** from section 13, and the dungeon's kind, danger band and length.
+2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers and prizes.
+3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; how a first-time player dies; what somebody who knows does; what you find. With distances and seconds wherever something moves.
+4. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
+5. **Each boss and miniboss** as in section 9, with the table of attacks.
+6. **What to build it from:** the kits, creatures, sounds and mechanics. Anything that hasn't been seen working in the game is named.
 
-- **Seen first.** From the front hall a barred window looks down the chimney to the deep hall and the light on the prize. Dead wasps lie round a
-  smouldering brazier.
-- **Safe.** In the potters' store one shutter moves smoke between two small bays behind a grille. In the smoky bay the wasps lie still. When it clears
-  they get up. A small slab at the back lifts when both shutters drop.
-- **Worse.** The east can't be crossed while it is full of smoke. The great wheel that clears it is at the far end of the west galleries, and turning
-  it fills the hall that the player is standing in. There is a drop back to the front hall, and the robbers have got there first. Now the east is
-  open, and awake.
-- **Turned round.** The two dampers are pinned to one chain, so that shutting one has always opened the other. The slab wants both down, which the
-  player has never seen happen. The pin is at the top of the east galleries. Take it out and each damper works alone, and everything they have learnt
-  about the wheel is now half wrong.
-- **Proved.** Both dampers down, the slab lifts. The queen sleeps, in air that nobody can breathe for long. Let one damper up and the air clears, and
-  she wakes. How much of the fight to have in smoke is the player's to choose.
-- **What has to be got.** The pin is set fast in old glaze, and only fire frees it. The four ways to come by fire are in section 10.
-- **What would go round it.** The chimney is barred. The galleries' outer walls are inside the hill. The robbers would talk, but they don't know how
-  the door works. They think that it is a wall.
-- **The secret way.** Most dungeons have none. Here, one kiln in the potters' store was never fired. Nothing says so but its clean brick. An old flue
-  behind it leads, by a hard puzzle of its own with three shutters, to a loft over the queen, where a stack of glazed jars hangs from a hoist. It goes
-  round the fight, and the way back into the hall is still through the slab.
-- **The other party.** The robbers want out. Clear the way for them and they are gone, and so are the smoke pots that they made for getting out. Fight
-  them and the pots are yours.
-- **The bill.** Smoke costs health for each breath. Wet cloth from the potters' cistern halves it, and the cistern is in the second room.
-- **The short way out.** Open both dampers again: the chimney clears, and a chain in the deep hall drops the bars and lets down the potters' ladder.
+**Then, in this order:**
 
-Set against the tests. Take away the dampers and nobody gets in. No task can be done without changing the others. Trying every lever wakes the nest.
-None of its rooms could stand in a wreck.
+1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. It draws the plan as well.
+2. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
+3. **A cold reader.** Another agent is given the room script with the answers cut out and plays it on paper. If they solve the hard room at once, it's too easy. If they can't say what killed them, that's the fault to fix.
+4. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
+5. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
+6. **The owner plays the first of each kind,** and the first of each kind of boss. How a fight feels is theirs to judge. What they say changes the numbers and this guide.
+
+**To be tried in the game first,** because many designs rest on them: a lever tied to the gate it moves by our own place builder; a stone that moves on a track with somebody walking behind it; water that rises in a room with people in it; a floor that gives way; whether people and beasts can be led onto a trap; someone rising out of water; a boss who changes at half health; and Shed Skin, if the powers are wanted.

@@ -45,4 +45,4 @@ A version of our own, from the same source. The code is GPL-3.0-only, so ours is
 - Places and quests that ask for a climb are read again for height: any climb that a quest leans on is no more than 8 m between ledges, or has another way. Known: Fort Gysilla's curtain wall and the council house's stilts (Thieves' line), the hull and
   the summit cairn (Pirates' line), the curtain wall by night (Chainbreakers' line).
 - `docs/controls.md`, the help text and `docs/research/skyrim/minor-place-promises.md`, section 5.
-- [dungeon-design](../design/dungeon-design.md), "Climbing", is written for the new way already.
+- [dungeon-design](../design/dungeon-design.md), section 1, is written for the new way already.
