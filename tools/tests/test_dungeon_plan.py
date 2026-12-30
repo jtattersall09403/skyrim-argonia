@@ -47,3 +47,18 @@ def test_a_climber_who_leaves_a_needed_thing_behind_is_found():
 def test_a_link_of_an_unknown_kind_is_refused():
     with pytest.raises(ValueError):
         D.faults(GATE | {"links": GATE["links"] + [[1, 3, {}, "clmb"]]})
+
+
+def test_rooms_that_run_into_each_other_are_a_fault():
+    hall, cellar = ["hall", 0, 0, 10, 8, 0, 4], ["cellar", 2, 2, 5, 5, -4, -0.2]
+    assert D.clashes({"boxes": [hall, cellar]}) == ["hall and cellar have only 0.2 m between them"]
+    assert D.clashes({"boxes": [hall, [*cellar[:6], 1]]}) == ["hall and cellar run into each other"]
+    assert not D.clashes({"boxes": [hall, [*cellar[:6], 1]], "open": [["hall", "cellar"]]})
+    assert not D.clashes({"boxes": [hall, [*cellar[:6], -0.5]]})
+    assert D.clashes({"boxes": [hall], "open": [["hall", "attic"]]}) == ["'open' names attic, and there's no such box"]
+
+
+def test_the_rooms_a_fall_skips_are_named():
+    d = {"start": "top", "goal": "end", "state": {}, "acts": [], "links": [["top", "guards", {}], ["guards", "end", {}], ["top", "end", {}, "oneway"]]}
+    assert D.skipped(d) == ["guards"]
+    assert D.skipped(d | {"links": d["links"][:2]}) == []

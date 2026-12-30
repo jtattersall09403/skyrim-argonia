@@ -17,7 +17,12 @@ state that play can get into (so nobody is ever trapped, and no order of keys or
 cannot be left out (so nothing goes round it). A "climb" is a way from a to b that is built to be too high, and that somebody with potions and patience gets up anyway. When there is one the dungeon is played
 a second time with every climb open, in every order. From each state a climber can get into, the goal has to be reachable **without another climb**, because the potion is
 drunk; and `needed` is asked only of a player who doesn't climb, because breaking the order that way is allowed. It is only as true as its links: write each from what the machinery does, never from the answer that
-was meant, and give an act to each creature the puzzle needs being killed. It knows nothing of swimming or strength, or of a wall that anybody can climb: a way that those open is written as an ordinary link."""
+was meant, and give an act to each creature the puzzle needs being killed. It knows nothing of swimming or strength, or of a wall that anybody can climb: a way that those open is written as an ordinary link.
+
+`boxes` proves that the building fits together: [[name, x, y, w, h, floor, top], ...] for every room, shaft and passage of every level, in metres, all measured from
+one corner of the building and one height. `top` is the highest point of the ceiling. Two of them must have at least half a metre of wall, floor or rock between them, unless
+`open` names the pair ([[name, name], ...]) because they're one space or a doorway, stair or hole joins them. The check also prints the rooms that the quickest way to the end never enters: write every fall and every
+push off an edge as a link, and look at what it skips."""
 import json
 import sys
 from pathlib import Path
@@ -97,13 +102,52 @@ def finishing(d, nexts):
     return ok
 
 
+ROCK = 0.5
+
+
+def clashes(d):
+    """Rooms that run into each other, or have less than half a metre between them, once every level is put in one building."""
+    bs, joined = d.get("boxes", []), {frozenset(map(str, pair)) for pair in d.get("open", [])}
+    out = []
+    names = [str(b[0]) for b in bs]
+    out += [f"'open' names {n}, and there's no such box" for n in sorted({n for pair in joined for n in pair} - set(names))]
+    for i, a in enumerate(bs):
+        for b in bs[i + 1:]:
+            if a[0] == b[0] or frozenset((str(a[0]), str(b[0]))) in joined:
+                continue
+            gaps = [max(a[1] - b[1] - b[3], b[1] - a[1] - a[3]), max(a[2] - b[2] - b[4], b[2] - a[2] - a[4]), max(a[5] - b[6], b[5] - a[6])]
+            if max(gaps) < ROCK - 1e-9:
+                out.append(f"{a[0]} and {b[0]} " + ("run into each other" if max(gaps) < 0 else f"have only {max(gaps):.1f} m between them"))
+    return out
+
+
+def skipped(d):
+    """The rooms that the quickest way to the end never enters."""
+    first = (d["start"], d["state"], frozenset())
+    ident = lambda n: (n[0], tuple(sorted(n[1].items())), n[2])
+    came, todo = {ident(first): None}, [first]
+    for n in todo:
+        if n[0] == d["goal"]:
+            at, seen = ident(n), set()
+            while at:
+                seen.add(at[0])
+                at = came[at]
+            rooms = {x for link in d["links"] for x in link[:2]}
+            return sorted(rooms - seen, key=str)
+        for m in moves(d, *n):
+            if ident(m) not in came:
+                came[ident(m)] = ident(n)
+                todo.append(m)
+    return []
+
+
 def faults(d):
     if "start" not in d:
-        return []
-    nexts, out = explore(d), []
+        return clashes(d)
+    nexts, out = explore(d), clashes(d)
     ok = finishing(d, nexts)
     if not ok:
-        return ["the end can't be reached"]
+        return [*out, "the end can't be reached"]
     lost = sorted((n for n in nexts if n not in ok), key=str)
     if lost:
         out.append(f"{len(lost)} of {len(nexts)} states can never finish, the first at {lost[0][0]} with {dict(lost[0][1])}")
@@ -199,6 +243,10 @@ def main(argv):
         out = faults(d)
         bad += bool(out)
         print(d["id"], "; ".join(out) if out else "no fault" + (f", {len(explore(d, climbing=True))} states played" if "start" in d else ", drawn only"))
+        if "start" in d and (miss := skipped(d)):
+            print("  the quickest way to the end never enters:", ", ".join(map(str, miss)))
+        if "boxes" not in d and len(d.get("levels", [])) > 1:
+            print("  there's more than one level and no `boxes`, so nothing shows that the floors fit together")
     return bad and 1
 
 

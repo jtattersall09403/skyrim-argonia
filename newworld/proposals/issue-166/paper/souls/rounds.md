@@ -147,3 +147,126 @@ The design is rewritten whole. Two rulings came in from the owner while I was wo
 **Can it be built?** The table is in section 15, with the bill. Two things are known parts put together in a new way: the noise script, and the last boss's fight script. Nothing needs a plugin, and nobody rides on anything.
 
 **Where I didn't do what was asked.** The reviewer would have liked one long animal in place of the six in a line. It would have been the third centipede.
+
+## Loop 1, round 2: the design (a fresh reader, 2026-12-30)
+
+**It doesn't pass yet.** It's a very good level, and nearly everything from the last round is cured. Three things hold it back. Falling off the fall hall is the best route in the building. The clever way to win the last fight doesn't fit into its own seconds. And the plan puts one hall straight on top of another with no rock between them. None of these touches the idea.
+
+I read the design cold and settled the marks before I opened this file. I measured from `make_plan.py` and `plan.json`, and ran the checker's own code on the plan: no faults, 2,124 states, as the design says. I didn't look at whether each row of section 15 can be built, because somebody else is doing that.
+
+### Rules broken
+
+1. **A plan with a section through the whole building, and every room fitting under the one above (section 14, item 2). Serious.** `plan.svg` has the six levels and no section, and no floor thickness is given anywhere.
+   - The organ hall is "30 × 16, 14" high on a floor at -32, so its roof is at -18. That's exactly the floor of the second level. By the squares, the wall walk, the south side of the fall hall, Orle's cell and the start of the Old Listener's tunnel all stand on it, over 224 squares, with no rock at all.
+   - The Old Listener's tunnel is drawn for its first nine metres only (x 46 to 50, y 34 to 42), and then "It goes sheer within a few metres". Anywhere on those squares, sheer means down through the organ hall.
+   - The old way up is drawn from a corner of its own, and isn't placed against the vault it leaves or the pond it reaches.
+2. **How many hits kill each player (section 1, "Who you're designing for"). Moderate.** Section 14 says "A mage, with 202, dies to the fourth and the second." The band's table says the second ordinary hit and the first heavy one, because a mage in robes loses more to the same blow. So the bash and the Keeper's big one each kill a mage outright, and the design doesn't know it.
+3. **How many blows each opening gives (section 9, step 6). Serious.** The count is there now, but the seconds don't allow it. See fault 2.
+4. **Traps can be spotted by somebody who looks (sections 1 and 8). Moderate.** "You do every dive blind and by touch", and the root curtain is in the third dive, with "a clear way along each side". Nobody can see that. The crocodile's sign is "two knots standing up out of the water", and you come up beside it with your light out. Its long wet breath is a fair sign, and the knots aren't one.
+5. **Whoever built it had a reason (section 1). Moderate.** The rail, the slimed tread and the cord on Tem's wrist have makers. Nothing says who hung a stone "the weight of a cow" in the cleft and why, how they got past it each morning, who put a blade in the fifth niche, or why taking the shoes should stop the hum. The biggest one is the water gate. Why would people who live by sound build a way down that opens only when the sound stops?
+6. **Play the last fight with everything they could be carrying (section 5, step 8). Moderate.** The shoes, Hush, rattles and torches are all answered. The game's own things aren't. The Muffle spell, the candle and mage lights, a Khajiit's eyes, and the shout that throws your voice are nowhere in the design. The whole place rests on noise and dark, so each needs a line.
+7. **"The form is the table in the Tolling Tower", 25 to 50 moments in order (section 5, step 4). Small.** Section 8 is a script by room, and it's good. The moments are never counted or put in a line, so nobody can read down it to see where the deaths fall (step 5).
+
+**Kept, and how I checked.** I went through sections 1, 5, 8, 9, 10, 13 and 14 one rule at a time.
+
+- *What the owner has said.* The rulings don't name Gemin, and the only cut is the row of 28 December. The dead are allowed by the newer word. There's no draugr and no smoke, and no boss can be skipped.
+- *Health of enemies, traps' damage and climbs* are the band's figures. The one climb that everybody makes is 27 metres, the limit, with potions for a mage.
+- *Nobody is shut in,* climbs included. Each one-way drop is kept by its shape.
+- *Length, the short way out, cover,* the table of rooms and the research are all there.
+- *The boss's room* is big enough by the guide's rule.
+- *Water* isn't a lock, and an Argonian gets time and nothing else.
+
+### Does it do what this kind is for?
+
+**Yes.** Each level takes away what the last one taught: hug the rail, then don't; be quiet, then be anywhere but there; be quiet again, and be bitten for it. That's learning by dying. The change is made by the player and heard everywhere. It's weakened by one thing: the stretch that kills most people can also be the way past the next two stretches.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 8 | "Each kind knows you by one thing." It comes from the Orma and suits this place alone. But "nothing that lives in them now can see" isn't true of its own cast: three diggers, a scholar and, a little, the Keeper | A sentence that's true of everybody: "The animals and the dead down here can't see" |
+| Pull | 8 | The horn that turns out to be the tip of a leg, the light behind the fall, the barred door, the ball in its well. But a player who falls in the fall hall turns the wheel without ever having seen the gate | Everybody sees the shut gate before they reach the wheel |
+| The areas | 8 | The web dome, the ring round a hole, the forest of pipes, the kerb, the breathing shelves. The fourth level is three black tubes that nobody can see | Something to see, or to feel your way by, under the water |
+| The challenge | 7 | The kerb (23) and the breathing hall (24) are excellent: each turns the last lesson round. The fall hall's punishment is a short cut, and the dives ask for "Hold your nerve" and little more | Faults 1 and 5 cured |
+| Enemies and bosses | 7 | The runner that strikes where you were, the sitter that quiet can't fool, the Keeper's chain and post. The last fight has a fine idea whose figures don't work, and it's never said which ring the beast goes back to | Fault 2 cured |
+| Traps and surprises | 8 | The fifth niche with its mason's edge, the empty bed in the cells, the hum that stops when you lift the shoes. The strongbox with nothing wrong with it is a good joke | Makers and reasons for the stone and the blade, and something a hand could find in the roots |
+| Making sense | 6 | The table of who knows you by what is clear, and each death can be explained. Then the Keeper has lived for nine years on a chain with nothing to eat, and Vant's pack is behind clay that nothing could have got through | Faults 3, 4 and 6 cured |
+| Pace and length | 8 | Silence, roar, hum, water, silence, and a quiet walk that nobody will believe. For somebody who goes over the edge, a third of it is gone | Fault 1 cured |
+| The story and the people | 8 | "We asked it for silence. It gave us everything but that." Vant's leg, and the sign over the mouth that saves the Keeper, are the best things in it. The Orma themselves stay faint | What the Orma used the gate, the hum and the vault for |
+| The reward and the end | 9 | The climb out through its skins, from one like a boat to one like a finger, and the live one at the top. The shoes are worth going back for | A reason to have wanted the chest before you find it. It's never seen or heard of |
+| Being remembered | 8 | "I turned the water off, and it went quiet, and then something the size of a barge came through the wall." In the same list, Bled Root's boss is called Listens-Below, and this one is the Old Listener | Another name for one of them |
+
+### Faults, worst first
+
+1. **Falling off is the best way through.** The six drowned push you over the edge. "If you go over the edge you don't die: it's 27 m into deep water, for 40 health."
+   - You land in the pool, which is the one place on that level where "nothing can hear you or be heard". The climb behind the fall is beside you, and the Keeper and the wheel are at the top of it.
+   - So one shove misses out the diggers, the organ hall, Vant and the bed, the shoes, the first landing and its dive. After the wheel you go down the shaft and swim on, and you still never need them. The checker allows it, because nothing there is needed.
+   - Somebody who goes that way hears the hum only as it dies. They also turn the wheel before they've seen the gate it opens, so puzzle G is answered before it's asked.
+   - In Dark Souls you fall somewhere worse. This is somewhere better.
+
+   *Cure: a small change to the plan, or a new part.* The short way is a good thing to find on a second visit, so keep it and make it cost something. The pool could have something living in it, or the climb could start from a place that only the third level reaches, or the wheel could need something that Vant or the diggers have. Then run the checker again, with a player who falls first.
+
+2. **The clever half of the last fight doesn't fit its seconds.** A ringing stone puts it on its side for ten seconds and a rattle for five, "and either way you get two good turns". From ring to ring is 31 metres, "six seconds at a run".
+   - Somebody with a sword strikes the stone, runs for six seconds, and has four left. Two turns are eight blows, and the guide's page on danger counts one blow on a boss every five seconds or so. Even at a blow every second it would be four.
+   - With a rattle thrown from where the text puts them, "near yours", they arrive after it's up.
+   - An archer has no run, but two turns are four arrows in ten seconds.
+   - It's also never said how long it takes to lose you, which ring it goes back to, or how long it lies there. At a creep, 31 metres takes 46 seconds, and there are six of these openings to earn.
+
+   *Cure: a small change.* A rattle flies 22 metres, so a warrior could stand nine metres from its head and throw it into the other ring. Say so, let that be the thing to work out, and count again from the seconds. Give the ring it chooses a rule that can be learnt, such as the one further from the last noise.
+
+3. **The plan has no rock between the second and third levels,** and the tunnel has nowhere to go down. See rule 1. *Cure: a small change.* Take the organ hall down to 11 metres, or drop the third level by three and count the stairs again. Bring the tunnel south past y 45 before it goes sheer, clear of the hall and the pipe walk. Then draw the section, with the old way up on it.
+
+4. **The pack and the chest are behind a wall that nothing has passed.** The clay "can't be broken by hand" and "breaks when the thing dies against it". But the den behind it is "where it dragged whatever it found on its floor".
+   - Vant heard something take the pack out of the water at night, "going down". The gate was shut, the clay in the fall hall was whole, and the Old Listener sleeps for as long as the hum lasts, which was then.
+
+   *Cure: a small change.* Perhaps it plugs the den itself, with fresh clay, and has a wet way into the pool that's too small for its body now. Or something else took the pack, and the player finds that out.
+
+5. **The fourth level is the thin one.** Three swims in the dark, with the same answer each time: slip in, and make the noise somewhere else. The landings are good, above all the crocodile's. The swims aren't yet rooms. *Cure: fresh research,* into swimming where you can't see: the drowned passages in Sirenroot, Zelda's water temples, and how cave divers follow a line by hand. The rail is already in this place, and nobody has used it under water, where it would be at its best.
+
+6. **The Keeper has nothing to eat.** Nine years on a chain, that "never let them leave". Everybody asks this at once, and it makes a sad story into a silly one. *Cure: a small change that could be a gift.* Fish come down with the river. Or somebody lowers a basket through the hole in the roof, and the warden at the door knows more than they say.
+
+7. **The hole in the roof of the fall hall.** The light there is "Grey, from above", and daylight comes down when the river stops. So there's an opening to the hillside about nine metres above the second level, and climbers will look for it. Section 12 doesn't mention it. It also means that the light isn't "None at all, except what you carry", as the list says. *Cure: a small change.* Close it with a leaning lip or a grating of roots, or let it be a way in and say what it skips.
+
+8. **Small things.**
+   - "The edge in the fall hall: 40, into deep water." The guide says that falling into deep water does no harm. The bowl's fall is 16 metres "in two drops" for 80, and it never says what breaks it. Two falls of eight metres wouldn't hurt.
+   - The Old Listener bursts in and eats for half a minute, and "a noise brings it over the bridge". It doesn't say what somebody on the fall hall's side sees, if they've crossed the bridge in the 23 seconds before it comes.
+   - Shooting it from the doorway is answered. Hanging on the vault's wall, out of its reach, isn't.
+   - After the wheel, the three drowned in the sump are still down there. Say whether they still get up.
+
+### Last round's faults, checked
+
+I read these only after the marks.
+
+| Last round | Now |
+|---|---|
+| 1. The drowned scholars | **Gone,** and well argued. They have one level, and a job there that nothing living could do |
+| 2. The Old Listener's way to the shaft | **Half gone.** The route, the width and the seconds are right. The tunnel can't go down where it's drawn (fault 3) |
+| 3. The raft | **Gone** |
+| 4. The rings | **Gone** as physics. What's left is the seconds (fault 2) |
+| 5. Vant could have left | **Gone.** The leg is simple and you can see it |
+| 6. Rattles in the last fight | **Gone** |
+| 7. The shoes and Hush | **Gone.** The game's own quiet spells still need the same answer (rule 6) |
+| 8. The Keeper's reason | **Gone,** and it's now one of the best parts. It brings fault 6 with it |
+| 9. Small things | **Gone,** all five |
+| Rules 1 to 8 | **Gone,** all but the openings, which are counted but don't fit |
+
+### What to keep
+
+- The question, "How does it know I'm here?", and the table of answers.
+- The rail that saves you on one level and kills you on the next.
+- The kerb, the gap and the clean fan of floor under one hole.
+- The hall that breathes, for four seconds in twelve.
+- The Keeper, all of it: the raised hand, the chain, the post, and the sign that spares them.
+- Standing still in the doorway while it eats.
+- Orle, whose hand tells you where the next blow comes from.
+- Vant, and "I think it keeps something else quiet."
+- The way out through the skins.
+
+### For the guide
+
+1. **A fall must not be a gift by accident.** Wherever somebody can be thrown down or jump, write what they've just skipped, and what they now meet before its question has been asked. The checker says that nobody is stuck. It doesn't say what they missed. It could: list every area that the shortest way to the end never enters.
+2. **Count openings in seconds as well as in blows.** The danger page has how often a blow lands. An opening is its seconds, less the time to get there, divided by that.
+3. **Ask for the rock.** Levels can be stacked with nothing between them, because each is drawn by itself. A few lines in the checker, with a floor and a height for each room, would find it.
+4. **Anybody who lives in a dungeon eats.** Section 9 could ask of every living person what they eat and where it comes from.
+5. **A level built on one sense needs a list of what the game already sells against it:** Muffle, the light spells, a Khajiit's eyes, the shouts.
+6. **Names go in the list too.** Two of these five bosses are listeners.
