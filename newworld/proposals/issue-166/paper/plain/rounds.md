@@ -752,3 +752,264 @@ This answers both readers. `design.md`, the plan, the maps, `plain.js` and `plai
 `plain.js` is written again to this design. `check` finds no fault. The script finishes it as the fighter, the archer and the mage. I also ran eight short scripts for what the main one doesn't do: talking and not paying, two pulls and no pulls, climbing in the wrong half of the saw, the slab, being loud and then meeting Corvus, jumping and coming up the track from below, falling through the planks, and running up to Safiya. Then I played five turns with the real dungeon master, at the gate and against Safiya. The random player went through it 84 times without a crash.
 
 **Not mine to change.** The place's record and quest 6 still sell the quartermaster's peace for 200 gold. It's in "For the guide".
+
+## Loop 1, round 4: Can we build it? (the second reader, third build check, 30 December 2026)
+
+**Not quite as it's drawn. It can be built once the five things below are changed.** All five are changes to the text, the plan's numbers or the bill. None touches the idea, and none needs a plugin of ours or anything that carries a player. Seven of the last eight changes have been made. The eighth, the bird that can't be climbed, has been made with too small a number. The dungeon still waits for the same-room tool and the Wild Deep kit, as the design says.
+
+### What I did
+
+I judged only what has changed. I read the new design whole, the designer's answer, `tiles.py`, and the parts of `plain.js` that run the hall, the frogs and Teeba-Lan. I opened the lines quoted from our own files. The plan checker passes both plans (4,908 and 2,160 states, no fault), and it knows nothing about sound, sight or time. So I measured those on the plan's own squares with a short program. I ran nothing in the game, and the game's own files aren't on this machine. Short names are as in the design.
+
+### Have the last eight gone?
+
+| Asked for | Now |
+|---|---|
+| 1. The truck on the cavern floor | **Gone.** Ten lengths, 42 metres in 4.7 seconds, and the four on the floor are half a second each, which is right. One slip: on the plan the wreck (squares 50 to 52) ends one metre from the way through (54 to 56), not two. That's still clear |
+| 2. Climbing the bird | **Not gone.** Change 1 below |
+| 3. The mine sees the valley | **Gone, as far as paper can settle it.** It's marked to be tried and has a plainer version. The sheet of light only hides the valley from the eye. What stops it being drawn is the walls behind it, so trial 11 has to be about those |
+| 4. The saw | **Gone,** and one figure is wrong. The berths are 8 metres from the trestle at their nearest corner, not 14, so a reach of 15 is heard all over their north half. The design says that nobody hears the saw between the gate and the well. Take the plainer version now: a reach of about 8. The sound in the well covers the kerb |
+| 5. Safiya at the bars | **Gone.** She's a voice, J'mhad sells, and prices are the game's |
+| 6. Her attacks | **Gone.** Each is an ordinary movement. The words before each are marked to be tried, with a plainer version |
+| 7. Winding | **Gone.** The claim is taken back, and it's in trial 6 |
+| 8. Loud, and then jumped | **Gone,** with one condition to add. There are two copies of Corvus. Somebody can kill or wound the one in the squeeze, go back and jump off the staging, and then a fresh one is switched on at the drum. Write: only if the first is alive and hasn't been fought |
+
+The smaller ones (the barrier over the hole, the rails, "We've done it", saving halfway) have gone too.
+
+### What still has to change
+
+1. **The bird's boards don't lean far enough.** The climbing mod takes hold of any face down to a normal of -0.15 (*climbing*, "Angle"). That's about 8.6 degrees of overhang. Half a metre over 4.6 metres is 6.2 degrees, a normal of -0.11, so the player can still climb it. *Cure:* ten degrees or more, which is 0.8 metres at the least, and a full metre to be safe. The staging's rock needs the same angle, which is 1.4 metres over its 8, so write the angle there as well. There's room for it in the hall. If the boards lean out at the west end too, they come within about a metre of her platform, so keep that end upright behind the skull or try a jump across in trial 3.
+2. **The frogs don't reach where the story needs them, and they have no script in the bill.** The only looping sound we've measured is silent past 30 metres (*promises*, section 4).
+   - *Where they are.* The nearest frogs to the winding floor are the ones behind the plank wall, 44 to 53 metres away. So nobody hears frogs "come up the slope" there, or in the squeeze (33 metres or more). On the landing the loudest are the two in the shaft, which is behind the player and not down the passage. That's the first fork, and it points the wrong way. *Cure:* move the lower shaft one into the mouth of the passage, add one halfway down the track and one by the east crack of the pay office, and give each a reach in metres. That makes 14 places.
+   - *What works them.* A box that answers to an alit, or to a player only when they aren't creeping, waits ten seconds after it's empty, and obeys a one-minute hush for the whole place isn't "one thing switching another". Skyrim's own trigger boxes ask only who walks in, never whether they're sneaking (*measured*, line 891). Somebody who creeps in and then stands up has to be noticed as well. *Cure:* one small script, counted.
+   - "Skyrim does it" should read "Made of known parts". A sound that stops when somebody comes in is itself a shape that we haven't proved (*promises*, section 4).
+3. **J'mhad can't get to the kerb in a pause.** From his end of the saw to the nearest square beside the kerb is 12 metres round the trestle and the crates. At the walk the design gives Safiya that's 11 seconds, and the pause is eight, with the way back still to come. As it stands he'd never be seen looking down, yet whoever's in the top half of the well is caught. *Cure:* he runs (about 2.2 seconds each way at the speed in `plain.js`), and the pause becomes 12 seconds. Or take the plainer version: only his steps are heard, and Teeba-Lan's line about him becomes "The one-eared one listens". Put the walk in trial 3, because he also has to let go of the saw and take it up again.
+4. **Teeba-Lan does four things that have no row.**
+   - *His signs.* A finger to the lips, a flat hand, a point upwards and three fingers. I found no source in our files for a person doing any of them, least of all one who's held in a seat. The three fingers carry the news that the hall knows. *Cure:* one whispered word for each, "Wait." and "They know. All three." The rest of the warning is already there: no saw and no light.
+   - *Stopping in the middle of a word.* No row says how. *Cure:* record the line so that it breaks off, and keep each under 20 seconds. Then nothing has to cut it short.
+   - *Where he sits.* The sill is 1.4 metres above the water, so his feet can't be in it. The next step down is a metre and a half lower, which is also too high to walk up. *Cure:* two or three more steps between them, and he sits on the lowest dry one. Skyrim has a marker for sitting on a ledge (`people-in-places.md`, line 351). A held person who sits is a new shape for us, because our block is one who stands (*blocks*, line 102), so mark it "Made of known parts".
+   - *If he's killed outright.* Nobody in our game is unkillable (*blocks*, line 107), so one good arrow can kill him before anything switches him off. *Cure:* say that he can die, that the hall is warned, and that no voice calls at the end. The windlass still offers the three choices. The room says "without a splash" and the table says "in a splash". The splash is what hides the change, so keep that one.
+5. **The ending with the bird has no way to be asked, and one person too many.**
+   - *The question.* A voice at the bottom of a well, 21 metres down, can't open a talk. Our block for somebody who speaks first reaches 3.7 metres (*blocks*, line 32), and we have no block for a voice with nobody there. *Cure:* the chain's rattle and his words are a sound played at the kerb. The choice is a message box on the windlass with three buttons, which is a block we've proved (*blocks*, "A choice on a message box"; `result.choice` in `proven.json`). He's then only a recording, and needs no copy up there.
+   - *When it happens.* The room text has it going down piece by piece in front of the player. The table says that nothing changes until they've left, and the table is right. *Cure:* the text says so: "He'll see to it when the place is quiet." It should also say who takes out the pegs, because Teeba-Lan never comes up, and Dral may be dead.
+   - *The carter.* He comes, looks, counts the toes and pays 200, and he isn't in the table. *Cure:* the next time the player comes, the hall is empty, and the 200 is on the trestle with a note about the toes. That's a switch while the player's away, which we've done.
+
+Smaller ones, a line each:
+
+- **Two J'mhads.** The one at the saw is there from the start. While the other talks at the grating, anybody can hear the saw going and may see him on it, 11 metres behind. Stop the saw while he's at the gate, and stand a stack of crates behind the grating.
+- **The hall when it's been warned.** The game has Dral and J'mhad waiting by the kerb, facing it. The table only turns off the light and the sound. Add a second placing of both, as in the berths.
+- **The dart room's birds.** The room says that darts come out of the beaks of carved birds. The table says plain ports beside carved birds, and no carved bird is in the bill. Put the birds on the sheet of pictures, and let the room say what the table says. The scratched drawing on the ledge goes on the same sheet.
+- **The bird's length** is eight metres in the fight and nine at the end.
+
+### Everything new, one by one
+
+"†" waits for the same-room tool.
+
+| What | Verdict | Why |
+|---|---|---|
+| Frogs heard through the mine | Yes after a trial | With change 2 |
+| Frogs that stop where an alit is † | Yes after a trial | Known parts and a small script. The plainer version, two alits in the ferns, is sound |
+| All frogs quiet after a fall † | Yes after a trial | The same script |
+| Teeba-Lan's four lines † | Yes | The saw's script says them. With change 4 |
+| Teeba-Lan's signs with his hands | Only in the plainer version | No source. A whispered word |
+| Teeba-Lan gone when he's hit † | Yes after a trial | It happens an arm's length from the player, so the splash has to hide it |
+| The voice, and the choice about the bird | Only in the plainer version | Change 5: a sound, and a message box |
+| The bird moved to the lake, or gone | Yes | It's done while the player is out of the place. A second colouring of a model that's already counted |
+| J'mhad called by the gate, and never by looking | Yes | Using the gate opens the window for his line. A held person then speaks on nearness (*blocks*, line 32) |
+| Three pulls, and the berths waiting † | Yes | A second placing, out of sight. The bar and the lantern are ordinary |
+| Two pulls by the player, or none by the ledge † | Yes | A cord that's used, and a box on the ledge |
+| The rope cut and the lantern covered † | Yes | Both are far from the player when it happens |
+| Two minutes' quiet after the truck | Yes after a trial | In the saw's script |
+| J'mhad looking down the well | Only in the plainer version | Until change 3 is made. Then yes, after a trial |
+| The truck, with the wreck to the north † | Yes after a trial | As trial 2 |
+| The baulk and the wall going flat | Yes | A swap behind dust |
+| The thread of daylight, and the square of day † | Yes | Lights and a beam, one of them switched |
+| The floor of pay slips | Yes | Skyrim's loose notes are held (`registry-vanilla.jsonl`, `note01`), laid as still pieces |
+| Safiya going back up when somebody's on the bird | Yes after a trial | In her script. With change 1 it should hardly ever happen |
+
+**Saving halfway.** The new states are all kept by the quest. The saw's script works out afresh which state it's in, which is right. The frogs' script has to do the same, or a hush can last for ever.
+
+**How many fight at once.** Unchanged: three, or four with Meeli.
+
+### The bill, against the room script
+
+| | The design says | I count |
+|---|---|---|
+| Scripts | 5, and perhaps a sixth for the slab | **6.** The five are right, and the frogs' is missing. The slab doesn't need one: something set off by another thing can carry a delay (*measured*, line 887), as long as the same-room tool writes it. The windlass's half minute is done the same way |
+| Models that move | None | **None** |
+| Models that stand still | 13 | **13.** I went through every room and found each of them, and nothing else that has to be new, if the carved birds and the ledge's drawing go on the sheet of pictures. If the birds are carved in the round it's 14 |
+| Creatures | None new, two copies | **The same** |
+| Copied records | 6 | **About 10.** Add the boathook and the boarding hook as weapons, the coloured gloves, and the bundle of black feathers. Each sound's reach is a small record as well. They're cheap, but they should be listed |
+| Recordings | 2, and Safiya's words | **2,** and the words of everybody who speaks. Teeba-Lan has four lines, two whispers and the voice at the end |
+| Plugins of ours | None | **None** |
+
+The frogs' script is one that other dungeons can use: a noise that stops when something big goes by.
+
+### To be tried first
+
+The design's order is right. Add to it:
+
+- **To 3:** the bird's boards at the new angle, a jump across from the platform, and J'mhad's run to the kerb and back.
+- **To 7:** Teeba-Lan hit on the sill, and whether the splash hides him going.
+- **To 9:** the frogs from the landing, the pay office, the squeeze and the winding floor. In the wood, how far each patch should reach: if it's 30 metres then all eight are heard at once, and one that stops may not be missed.
+
+### The answer
+
+**What still has to change:** the angle of the bird's boards, the frogs' places and their script, J'mhad's eight seconds, Teeba-Lan's signs and seat and death, and how the bird is asked about and paid for. When those five are written in, it's buildable as it's drawn, with its trials. They can be checked by reading the changed lines, and don't need another whole build check.
+
+### For the guide
+
+- **"It leans out" needs an angle.** The climbing mod holds on to an overhang of up to about 8.6 degrees. Write ten or more.
+- **Time everybody's walk, and not only the boss's.** Somebody who comes to look has to get there and back inside the pause.
+- **A voice can't ask a question.** If nobody's there, the choice belongs on something that the player uses.
+
+## Loop 1, round 4: a fresh reader's review of the design (30 December 2026)
+
+**It doesn't pass yet, and it's close.** The mine, the valley, the traps and the story are all good enough to go on. What keeps it back is the first stage of the last fight. It's meant to make you keep going round the bird, and each of the three builds has a simple way to finish it without doing that. The last stretch is also still the Pitch Cut's, by a count of three. Both can be cured without touching the rest of the building.
+
+**How I read it.** I read the guide, its plain example, the owner's words, the place's record, the list and the design. I wrote my marks and my own table against the Pitch Cut into a scratch file before I opened this one or the designer's table. One row of the designer's table ("The boss's weapon") came up by accident when I searched the design for "platform", and I'd seen nothing else of it. I haven't changed a mark since. The plan checker finds no fault from either way in (4,908 and 2,160 states). I measured the hall with a program of my own, from the squares on the design's sheet. I didn't open `plain.js`.
+
+### Rules broken
+
+1. **"Then don't run at all... A stage that has no answer to that is over for two of the three builds before it begins" (section 9). Serious.** The design tests somebody who shoots at Safiya from far off. It doesn't test somebody who shoots at Dral, and he's the one whose death ends the stage. See fault 1.
+2. **"Three or more, and you've built the example again" (section 13). Serious by the rule's own words, though the third is open to argument.** See fault 2.
+3. **"If reaching the boss ends a stage or spoils their idea, something has to be in the way" (section 9). Moderate.** "None of it ends the first stage" isn't true of somebody who turns aside from the push. See fault 1.
+4. **"The times. Every timed move is worked out from the plan" (section 14). Moderate.** J'mhad's walk to the well doesn't fit into the pause. See fault 3.
+5. **"In each stage, stand as far off as the room allows... in metres and seconds" (section 9). Small to moderate.** There are no metres or seconds for the second stage. See fault 4.
+
+**Checked and kept to.** I went through section 1 one rule at a time, and then sections 3, 8, 9, 10, 12 and 13.
+
+- *Danger.* The blows, the health and the traps are the band's figures, and nothing follows the player's level.
+- *The way out* is about 50 metres, and it opens only from inside.
+- *Traps.* All of them can be spotted, and none easily: the rope ends, the nail, the pick with a new handle, the grit, the nutshells, the trodden line, the bare floor.
+- *Nobody is shut in,* from either way in, or after any climb.
+- *The boss can't be skipped.* The box, the gate and Nuxal-Tei's purse all wait for her.
+- *Meeting the player.* The hall now remembers it, and both sides' next moves are written.
+- *Climbing.* The well is the 22 metres that the band allows, and the potions for a mage lie below it.
+- *Water isn't a lock.* From the lake to the first air is 8 metres, then about 8, 6 and 7.
+- *Cover* is decided in every room, and so is the lack of it.
+- *Ore.* There are four veins of iron, one of them richer, and gold in the hole.
+- *No smoke, no trick, no strange rule.* Frogs that fall silent when something big goes by are only frogs.
+- *Length.* It's long for a mine, and the reason is written down.
+
+### Does it do what this kind is for?
+
+**Yes.** It's a mine you'd believe in, and it's good because of its shape, its fights, its traps, its finds and what happened there. Levers, trucks and gates are parts of the place. Nobody would laugh at the sentence.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| **The idea** | 9 | "The last giant birds in Black Marsh were shot in a valley at the bottom of this mine, and the thieves who live here now are selling the bones." It's one sentence, it's sad, and it belongs to Soulrest | Nothing on paper |
+| **Pull** | 9 | Frogs coming up a mine shaft (1), the bone with a 31 on it (4), the little light across the cavern (7), the chest on the rock and the headless man beside it (16) | Something in the lake or the gallery that makes whoever leaps look back at the wood once they've gone on |
+| **The areas** | 9 | A plank walk round the top of a pit and then the pit's floor, a white floor of pay slips, one thread of day on the drum, a valley, a rope under water, a well. I could draw it | The drowned gallery is only a tunnel with fish. It could show one thing that nothing else does |
+| **The challenge** | 8 | The berths can be done four ways (6). The beam and the alit (15) and listening for the hole in the noise (18) are very good | The wood using its own idea once more, in a place where you have to act on what you hear and can't wait |
+| **Enemies and bosses** | 7 | Each of the crew asks for something else, and Safiya coming down for Dral is a fine change. But her platform, her three places and the bird are only needed in stage one, and stage one can be got through without them (fault 1) | A first stage that no build can finish without the bird |
+| **Traps and surprises** | 9 | Hask in the hole that you ran to (12), Meeli's vein (7), the silence in the squeeze (10), the cut rope (24) | Nothing on paper |
+| **Making sense** | 8 | Nearly everybody has a reason now, and Corvus and his baulk are both funny and true. J'mhad's walk and the draught are wrong (faults 3 and 5) | Those two put right |
+| **Pace and length** | 8 | Rests at 1, 8, 16 and 19 fall between loud rooms, and the quiet after each crash is well used | For whoever leaps, a little more between the ledge and the well than four fish they needn't fight |
+| **The story and the people** | 9 | The guards and the pictures, the bird under the rope, two left feet. Each changes the last, and all three lie on the way. The *Pelican* is told in what Safiya does | Nothing on paper |
+| **The reward and the end** | 8 | A box that's somebody's, three owners for the feathers, "Is it you, or her?", and a bird that you can put back in its lake | The last stretch arriving in some way that isn't the Pitch Cut's |
+| **Being remembered** | 8 | The bird in the hall, the frogs and the voice from the well are only here | Fault 2 |
+
+### Faults, worst first
+
+1. **All three builds can finish stage one without the bird. Serious. It needs a small change to who's hurt, and from where, but it has to be worked out again for all three.** "What you have to work out" is that she won't shoot through the bird, so you keep going round it. The stage ends when Dral has lost 255 health, or Safiya 435.
+
+   - **Stand still and shoot Dral.** An archer who came up under the saw is behind the crate by the well, 12 to 15 metres from him by the way he has to walk. The first arrow does 133, and the next two do 67 each. That's 267, so he's dead in three. He needs a second to let go of the saw and 2.3 to 2.8 seconds to run, so he arrives after 3.3 to 3.8 seconds. At about two seconds an arrow (my own figure, since we haven't measured it) the second lands before he gets there, and the third about when he swings. The stage is over in some 5 seconds, for one blow of the maul at most and one bolt. From the middle of the platform Safiya can't see that corner at all. The design's likely fight for the archer gives 15 seconds and a walk round both ends of the bird, but nothing makes them take that walk.
+   - **A mage does it in two.** The guide gives a mage's spell from both hands as 132 in this band. Twice that is 264. The design counts only single spells of 60, so it has five.
+   - **Fight Dral where she can't shoot.** The answer that the design gives is "Nobody can shoot at her from safety". That's true, and it answers the wrong question, because in this stage you aren't shooting at her. Dral comes to you, wherever you are. The short passage inside the gate is three metres by two, and none of her places can see into it. Neither can they see behind the crates in the south-east, on my count. **And nothing says what's under her platform.** It's three metres up on posts, and ten metres long. If somebody can walk in there, it's the best place in the hall to fight Dral, and no bolt can reach it.
+   - **Run straight at her.** The first seconds are right now. I measure 19.7 metres and 15.3 to the foot of the steps, and Dral gets there at 2.0 seconds. But then: two blows before the push, three more for turning aside, and "she's away to the other end of the platform". She walks at 1.1 metres a second and the player runs at 5.3, on boards ten metres long, so she isn't away. Five blows of 29 are 145. Three rounds of that are 435, which is half her health, in about 14 seconds. Dral comes up behind, and what follows is the harder second stage, so this isn't free. But it does end the stage, and the design says that it doesn't.
+
+   *Cures to choose from.* Give Dral the 460 of a strong enemy, or stand him where the well can't see him, behind the bird, so that he has to be met. Board up the underside of the platform, or fill it with crates. Say why the gate's passage is no use, or let J'mhad's boathook be the thing that drags people out of corners. On the platform, let her push again at once, or walk her back past the head of the steps as Dral arrives. Then write the archer standing still, the double-handed mage and the warrior in a corner into the table of seconds.
+
+2. **The last stretch is still the Pitch Cut's. Serious by the rule, and close to the line. One part of it needs a new job.** This is my own table, made cold, from every row of the example:
+
+   | In the Pitch Cut | Here | The same? |
+   |---|---|---|
+   | 1. A lookout in the corner behind the door | Bassus just inside the berths with his bar up, if they've been told | Partly |
+   | 2. An archer across a pit shoots at you on a ledge | Meeli across the cavern, while you're on the staging. Only if you dig, and you can come round behind her | Partly |
+   | 2 and 8. Near the start you see the last room, lit, across something that you can't cross. At the end you open that from inside | You look through the grating into the lit hall at one of its bones, and hear the boss. At the end you open that gate from inside | **Yes** |
+   | 3. A cord on the stair, a crate of rocks, a dead man looking at it | A string of cups. A slab that you bring down yourself | No |
+   | 4. People at work, and a fire you can start | People asleep | No |
+   | 5. Ten metres in, a man at the far end sets off something that fills the passage, and dies of it. The richest ore is behind the props | Eight metres in, a man at the top sets off something that fills the passage, and it can kill his friend. The richest ore holds up a slab with a prop under it | Partly |
+   | 6. A barred gate, and bodies that show who shut whom in | A nailed wall, and bodies that face the mine | Partly |
+   | 7. A beast that runs straight | An alit in a narrow gallery, and planks | Partly |
+   | 7. One of the crew, wronged by the leader, alive at the foot of the hoist to the last room. The last scene is his | One of the crew, lied to by the leader, alive at the foot of the well to the last room. The last scene is his | **Half.** Cold, I had this as the same. The designer's reasons are good: he's safe, he's owed nothing, he never comes up, and he's the cause of the whole delay |
+   | 7 and 8. Up the hoist into the leader's room from below, behind their back, and a noise decides whether they turn round | Up the hauling well into the leader's room from below, behind their backs, and a noise decides whether they turn round | **Yes** |
+   | 8. The leader shoots from cover, and offers a bargain | The leader shoots from a platform, then comes down. She can't be bought | Partly |
+   | 8. Packets of wages with names on them | Little bags of pay with a man's number on each | Partly |
+   | 9. An empty side room with a tally book and a purse | An empty side room with a tally book and 60 gold | Partly, and harmless |
+   | 10. Jump off the ledge into the dark, and miss the middle | Jump off the staging into the dark, and miss rooms 8 to 11 | **Yes** |
+   | 10. A drowned man's satchel | A drowned smuggler's satchel | Yes, but it's tiny |
+   | The sound | Work-songs that stop. Here, frogs that stop for a reason you can use | No |
+
+   That's three, after giving the designer Teeba-Lan. The designer has two, and leaves the gate out because the guide asks everybody for a short way out. The guide does ask for the way out. It doesn't ask that the last room be shown to you beside the front door, and that's the row I'm counting. *Cure:* change one, and it needn't be the well or the grating, which are both too good to lose. The jump is the cheapest. If the staging's rock could be climbed, it would be a climb down in full view of Meeli's shelf and not a leap in the dark. Or the leap could land somebody somewhere that costs them something new. And change the satchel to something that isn't one.
+
+3. **J'mhad can't walk to the well in the pause. Moderate. A small change to a number.** "In a pause J'mhad walks over, leans on the kerb and looks down", and the pause is eight seconds. From his end of the saw to the nearest side of the kerb is 9.7 metres on the plan's squares. That's 8.8 seconds at a walk, one way, after a second to let go. He'd still have to get back before the next stroke. The whole climb is timed by him, and the player can watch it from the top of the well. *Cure:* move the trestle nearer to the well, make the pause 16 to 20 seconds, or have him go only every other time and stay there longer. If the trestle moves, Dral's race to the steps has to be worked out again.
+
+4. **Stage two isn't measured, and two things in it aren't decided. Small to moderate. A few lines.**
+   - *Far off with a bow.* She takes 5 seconds to come down, and then runs 17 to 27 metres from the foot of the steps, which is 3 to 5 seconds more. So an archer in the far corner has 8 to 10 seconds, or three or four arrows if they can see her for all of it: 200 to 270 of her 870. That's fair, and the stage has its answer, because she runs at them. The design should say so.
+   - *The five seconds on the steps.* The guide wants the change to be a time when nobody can hurt anybody. A warrior who's standing at the foot of the steps gets about six blows in, unless something says that they can't.
+   - *Her empty platform.* Once she's down, anybody can go up there. They let her follow, drop three metres off the north end unhurt, and shoot while she comes back round by the steps, which is some 25 to 30 metres. It could be repeated for the whole stage. Let her drop off the edge as well, or let the steps come away.
+
+5. **The draught goes the wrong way for its reason. Small. One line.** "It's warm, so it rises", up the mine and out of the shaft. But the three holes come out at +4 to +7 and the stair's mouth is at 0, so warm air in the valley would leave by the holes and draw air *down* the stair. *Cure:* the wind blows in at the holes on the hill's back and comes out on the sheltered side. The record's warm air that smells of leaves is kept, and so are the frogs.
+
+6. **Going back down the well in the middle of the fight.** Small. It's 22 metres into deep water, so it hurts nobody. Say what the three of them do then, and what somebody finds who climbs up again.
+
+### The two checks, and the hatches
+
+**Is it the worked example again?** Three jobs are the same, one is half, and one tiny thing is the same. See fault 2.
+
+**Everything that runs:**
+
+| What | Where it goes, with heights | When it stops |
+|---|---|---|
+| Water | Rain (+4 to +7), the holes (-8), then one water at -34.6 in the lake, the gallery and the well. The spill goes down through the limestone. **It works** | It doesn't. The mine at -20 stays dry |
+| Air | From the valley (-34) by the gallery (-20) and the mine (-12) to the stair's mouth (0). **The way is possible, and the reason is wrong** (fault 5) | It isn't stopped. More comes when the wall breaks, and that's written |
+| The frogs | From the valley, with the draught. **It works** | For a minute after a crash, and wherever something big goes by |
+| Daylight | The holes, the valley, the ledge and the gallery. The wire hole to the drum. **It works** | At night the frogs still lead the way |
+| The truck | -12 to -20 in 24 metres, then 18 metres of floor, in 4.7 seconds, and it slews north. **It works now** | The wall is down, an alit wakes, the saw stops for two minutes. All of that is written |
+| The saw | The trestle, the landing, the well. **It works,** but for J'mhad's walk (fault 3) | Teeba-Lan falls silent, the pause begins, and when it's for good that's a warning |
+| The chain | The bottom of the well (-39) to the windlass (-12). **It works** | Nothing else hangs on it |
+
+**Everything opened, as if it stays open for good.** The front gate can only be opened after Safiya is beaten, so it can't let anybody past her. The broken wall leads only onward. With the staging climbed by a trick, nothing breaks. The one thing that the design leaves standing open is Safiya's own platform (fault 4).
+
+### The last round's faults
+
+I read these after marking.
+
+| Last round | Now |
+|---|---|
+| The Pitch Cut, in five jobs | **Better, and not quite gone.** The sound and the end are new, and Teeba-Lan is a much better person than he was. Three are left |
+| The sawing is Fort Blackdoor's hammer | Gone. The frogs lead the way, and the saw holds people's hands instead of hiding you |
+| The hall forgets that it's met you | Gone, and the three pulls on the string are the best thing that came out of it |
+| When the saw starts again | Gone. Two minutes, with a reason |
+| Corvus breaks his own wall | Gone. The baulk is a very good answer |
+| The crate round the bird | Gone |
+| The truck's last ten metres | Gone |
+| The run at Safiya, measured wrong | Gone. My figures agree with the new ones to within a metre. What happens once somebody is up there is fault 1 |
+| The leap takes the best country away | Mostly gone. The chest calls you, and nobody misses Teeba-Lan |
+| Black, black, black | Gone |
+| The small slips | Gone |
+
+### What to keep
+
+- The frogs, all of it: leading you down, stopping after a crash, and the hole in the noise that moves.
+- The three pulls, the dark berths, and pulling the string twice yourself.
+- Meeli's secret vein, and the squeeze where silence is the warning.
+- Corvus, the baulk, and Hask shouting that it won't hold.
+- The ledge at the end of the black gallery.
+- The planks, the beam, and the alit that goes through.
+- Two left feet, and Teeba-Lan, who talks only while they saw.
+- Dral, the *Pelican*, and Safiya putting the crossbow down carefully.
+- "Is it you, or her?", and the bird standing in the shallows afterwards.
+
+### For the guide
+
+1. **When a stage ends with a helper's death, test the helper.** Section 9 says to run at the boss and to shoot at the boss. Here the design did both, honestly and in seconds, and the stage still fell over, because its health was somebody else's. Say "whoever's health ends the stage".
+2. **Use the player's best blow in that test, and not the ordinary one.** The table has a first arrow from hiding and a spell from both hands. A stage of 255 health is three of one or two of the other.
+3. **Somewhere safe from the boss is where people will take the helper.** "Nobody can shoot at the boss from there" isn't enough. Ask what comes to them there, and whether they'd be glad of it.
+4. **Say what's under, behind and on top of anything the boss stands on,** in every stage, and above all once they've left it.
+5. **Time what the enemies do between two signals as well as what the player does.** Everybody times the climb. Nobody timed the man who's supposed to walk over and look.
+6. **Air goes out at the highest hole.** Section 1 asks for heights along the water. A draught that leads the player needs the same line.
