@@ -294,3 +294,280 @@ The design is the third version now. Room numbers are the same in `design.md` an
 **The checker.** No room touches another that isn't joined to it. Every fall is a link. The quickest way never goes into the side hollow, the wormhole, the river or the two secrets, and that's what they're for. It finds no fault in 485,768 states, climbing included, and none of the acts it calls needed can be left out.
 
 **What I didn't do.** The road doesn't change between the two times you walk it, apart from what's in it and what the young worm has done. The playable version is still the first draft, and follows when this has passed.
+
+## Loop 1, round 2: is the design good? (a fresh reader, 2026-12-30)
+
+**It doesn't pass.** The rework is a large step up, and the hardest puzzle is now a very good idea. But the player can walk round it through a hatch that they unbolt themselves. The water can't reach the first puzzle at all. And seven of this dungeon's main jobs are done the same way in the guide's own example, the Root Cistern.
+
+**How I read it.** I wrote my marks down before I opened this file. I wasn't cold on the puzzles, though: I read the design in one go, and its answers stand right under its questions. So what I say below about a first plan is what I'd try from the view that the design gives, worked out afterwards, and not a fair trial. Somebody who gets only the views should still do that. I couldn't run the plan checker here, because this machine lacks one of its parts. I ran my own search over the links and acts in `plan.py` instead. As they're written, it agrees that the end can be reached and that the boat has to be stuck to the wall.
+
+### How far a first plan gets
+
+| Puzzle | What I'd try first | How far it gets |
+|---|---|---|
+| The pit (3) | Red, to see what it does. Then grey, then the third chain | It's solved in the first three pulls. It teaches, so that's allowed, but the three chains used in the order they're described are the answer |
+| The bridge (4) | Red until the sheet is level with me, then grey | All the way. It's room 3 again, taller |
+| The round door (11) | Nothing. It's already open | It solves itself, because the caught chain has left the sheet up and the well empty |
+| The sheet to the second ring (14) | Bring the water to the second ring, turn it cold, and swim across | The design never says what happens (fault 4) |
+| The hall (16) | Sheet at the top, hot water at the second ring | To the gate, and it fails there for a reason I can see. That's just what the guide asks for. Then I'd go down the hatch, and it works (fault 1) |
+| The spring's wheel (18) | Turn it, let go, use the horn | It fails once, and the cure is plain |
+| The ninth cup (21) | Leave the boat somewhere with the sheet. No ring is level with the hole | It fails, and tying the boat is a lovely answer |
+| The cutters' cupboard (22) | The sheet at the first ring | All the way |
+
+### Is it the worked example again?
+
+I made this table before looking for the designer's. There isn't one: the design names the Root Cistern once, in the bill.
+
+| Job | The Root Cistern | Bled Root | The same? |
+|---|---|---|---|
+| The building | A well 22 metres across with three rings, water set at fixed heights, and a way winding down round it | A well 22 metres across with three rings, a floor set at fixed heights by water, and a road winding down round it | **Yes.** What the water carries is new |
+| What you see on arriving | Sixteen metres down, through clear water, the face where you're going | Eighteen metres down, through clear sap, the shapes and the key | **Yes** |
+| What holds back the first half | The well can be filled and lowered but not emptied, because the drain has no handle | The floor can be raised but the well can't be emptied, because the drain's chain is cut | **Yes** |
+| The miniboss and the found item | A gate drops behind you. The Keeper uses the crank on you. You take it, and it lets you out | A gate drops behind you. Counts-the-Cups uses the horn on you. You take it, and it lets you out | **Yes,** step by step |
+| The great key | On the far side of a second, harder guardian, in a room half under water | Inside a second, harder guardian, in a room half under sap | **Nearly** |
+| The hardest lock | Two things at the bottom want the well full and empty at once. Something you left filled earlier does one of them | The hall wants the ring hot and your floor there at once. Something you left earlier does one of them | **Yes, the same kind of problem.** The answer is different, and better |
+| The last boss | A huge creature on the floor of the waterworks, in three stages with the floor changed between them. The player changes it too, from sockets in the wall. Raised stones to stand on. What it charges into breaks, once each | A huge creature on the floor of the well, in three stages with the floor changed between them. The player changes it too, from bungs in the wall. Raised ribs to stand on. What it charges into breaks, once each | **Yes.** The third stage, by ear, is new |
+| Small creatures | Leeches, and a crab at the bottom | Leeches, and two crabs by the spring | Partly |
+| The small keys | Three that fit any door | Three, each with its own lock | No |
+| The way out | A hoist to a false wall | A worm | No |
+
+**Six are the same and one is nearly so.** The guide says that three or more means "you've built the example again". This is a serious fault. The sap, the boat, the people and the end are its own, so the cure is to give some of these jobs to something else, and not to start again.
+
+### Following what runs
+
+Heights are above the bottom of the well.
+
+| What | Its way | Where it goes wrong |
+|---|---|---|
+| **Hot water** | From the spring at 0. Its own pressure "lifts it to the top ring and no further", which is +18. It rises in the well to +6, +12 or +18 | **The pit in room 3 is at +20, and its brim is at +24.** It can't be filled from this spring. The loft's floor is at +18, so the duct behind its wall has no hot water above the player's feet |
+| **Water and sap in the pit** | From +20 to +24, with the way on through an open arch two metres high, at +20 | **Nothing shuts the arch.** By `maps.txt` the floor beyond it falls from +20 to +18, to the top landing. "The water stands in it" can't be true. Boiling water and sap would run down to the chains |
+| **Water in the well at the top ring, +18** | Held by the round door and the gates, which open towards the well | **The cell's doorway is at +13, and no door is drawn or named there.** Each time the sheet goes to the top, five metres of boiling water, with sap on it, stand against an open doorway. It would fill the cell with its book and coat, go up the rungs to the landing, and go down the stair to the hall at +9.5. That's in the third pull at the great well, and in the answer to the hardest puzzle |
+| **The hall's pipe** | Leaves the well at +12, and runs to a trough whose rim is at +9.5 | Once the tap's open and its handle has broken off, nothing stops it. At the second ring the water has two and a half metres of fall, and at the top ring eight and a half. The trough runs over and the hall fills. No way out for it is given |
+| **The ninth cup** | "A sealed closet that simply fills" | It has a shaft with rungs up to the landing's hatch, so it isn't sealed. At the top ring the water stands just under the hatch |
+| **Molten gold sap, when you drain** | Goes down with the water, and sets on the bottom | The throat is as wide as a bucket. Say why the sap doesn't follow the water down it |
+| **Cold river water from the bungs** | Over the floor and down the throat to -9 | So the throat is open. In stage two the floor is molten, ankle deep, over that same open throat |
+| **The river that turns the drum** | In at the second landing | It isn't said where the water goes next. The leech comes in by its old channel |
+
+**Now stop each one.**
+
+- *The spring, with the lid down.* The red chain dies, and the design says so. The trough goes hard, with whatever is still in it. The heat goes under the red floor, and that's good. Then "the spring has found another way out", and nobody says where. It should be somewhere that the player can see on the way home.
+- *The drum.* The river still arrives. Nothing is said about where it goes.
+- *The jet.* The pressure stays in the pipe. That's all right.
+- *The well, emptied by the third chain.* The trough sets, and all the doors are free. That's right.
+- *The cold river.* It's never stopped, and nothing needs it to be.
+- *The heat in the last fight.* The floor goes hard in stage three because the heat has gone. Minutes later the gold that runs out of Listens-Below is still "as hot as the spring", and melts the plug. By rule 6 only the spring can do that, "where it comes out of the rock".
+
+### Rules broken
+
+1. **A puzzle has to be solved, and there's no way round it (section 1). Serious.** Line 535: "Rungs go up to a hatch in the landing, bolted on this side." See fault 1.
+2. **Compare it with the worked example, and three things in common is too many (sections 13 and 14). Serious.** The table that section 14 asks for isn't there, and mine has six or seven.
+3. **Water runs down; say where it comes from, where it goes and how high (section 13). Serious.** Line 103 against the heights in line 177, and line 412.
+4. **Write each link from what the machinery does, "never from the answer you had in mind" (section 14). Serious.** `plan.py` has `["15", "4", {}, "oneway"]` and the same from room 21. Nothing in the design makes the hatch one way once it's unbolted. So "none of the acts it calls needed can be left out" (line 624) isn't true of the place as described.
+5. **Water isn't a lock, because many players breathe it (section 8). Moderate.** Swimming in the well isn't mentioned anywhere. See fault 4.
+6. **The rooms in the middle have to be hard as well (section 4). Moderate.** See fault 6.
+7. **Every trap's makers got past it, and could get to it (section 1). Moderate.** The zealots made the false floor in room 6 and the logs in room 10. Both are behind door 1. Its key hangs in the loft, under the gatherers' own trap, across a bridge that isn't there until you make it.
+8. **What's said in one place is true in the others (section 14). Small.** Section 1 says two to two and a half hours. Section 12 guesses an hour and a half to two, and a major dungeon is two to four. The doorway across the slot is "six metres off", and on the map it's seven or eight from the gate.
+
+**Checked, one at a time, and kept:** the band's figures for blows, traps and health; a short way out; traps that can be spotted and are hard to spot; ambushes that owe nothing; potions and a bed; climbing, with every upright thing listed; cover decided for the whole place; the boss's room; bosses who can't be skipped; the boss in stages; an item of our own that does more than open things; "within five seconds"; the keys, whose separate locks have a good reason; no smoke, no draugr, nothing levelled; the dead considered; the record used whole; nothing used that the owner cut. *Nobody shut in* holds on the links as they're written. The plan has no link for somebody who falls into cold water under a high sheet, so that has to be added.
+
+### Does it do what this kind is for?
+
+**Yes in what it sets out to do, and no as it stands.** The building really is the puzzle, the found item changes the machine, and the boss is a use of both. But the puzzle that all of it builds up to can be missed by going back the way you came.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 8 | "Hot water melts it and floats it up, cold water sets it hard, and then it's your floor." It could only be here | A building that isn't the Root Cistern's well, or a reason in this place for everything they share |
+| Pull | 8 | The landing (4): a door across the drop, a chain caught in the middle of nothing, dark shapes in the glass. Then a boat and a hole that no floor reaches | Something new that you want, between the breach and the cutters' gate |
+| The areas | 9 | The maze of cups, the bright stretch where nothing happens, the open breach, the hall split by its trough. The table in section 6 really does differ down its columns | A road that has changed when you walk back up it |
+| The challenge | 6 | The two floors and a boat (16) would be a 9 by itself, and the ninth cup is its equal. But the hatch undoes the first, the round door opens itself, and there's no puzzle from the bridge to the gate | Faults 1, 4 and 6 cured |
+| Enemies and bosses | 8 | The Old Drinker, whose trough is its road. Crabs that want one heavy blow. A third stage that you win by being quiet | Fewer leeches: thirteen of them, in six places |
+| Traps and surprises | 8 | "No gleam" on the water that isn't water. The gut line where there'd be a nail. The rattle of the links when somebody else is at your chains | A surprise in the second half made by the well itself |
+| Making sense | 5 | "If you can see through it, you can walk on it" is perfect, and red and gold sap is a fine cure. But the first machine you meet has a hole in its side, and stands above its own water supply | Every row of the table of what runs put right |
+| Pace and length | 7 | The road is walked down once. The slide with a chain at its foot is a very good cure. The rest in the bright stretch is well placed | A thinking room between the breach and the return, and one honest figure for the length |
+| The story and the people | 9 | "They were asleep. They didn't feel it." You hear it from the one who did it, and find out later who it was. The scorch marks. Cup 4,031 | How the zealots got in to lay their traps, and why the sleeper's eyes are open |
+| The reward and the end | 9 | The horn, the Tap that you're asked to pull, the last skin as a choice, forty heartbeats in the dark | Say what the horn does in two real places outside |
+| Being remembered | 7 | Standing on the floor while the water goes out from under it. But somebody who's played the other well will say so | Its own building |
+
+### Faults, worst first
+
+1. **The hatch walks round the hardest puzzle, and the one before it.** The first time in the cell you unbolt the hatch and climb out by it. The answer in section 8 has the player do just that. From then on there's a ladder from the chains to the cell. So set the sheet at the top, drain, pull red twice, and go down the rungs. The hall's hot, and you never needed the boat or the gate. This is the "good plan that fails at the very end", with a ladder five metres from the chains.
+   - *It's worse than that.* The cell can be reached almost at the start: red twice and grey once, then down the vine and across the sheet. Unbolt the hatch then, and the cutters' gate never has to be opened at all.
+   - *And the ninth cup comes up by the same hatch.*
+   - I let the hatch stay open in the designer's own plan and searched it. The end is reached without sticking the boat, and without opening the cutters' gate.
+
+   *Cure: a small change, but it needs care.* The way up from the cell has to be one that can't be used downwards, or has to be shut by the same hot water that the puzzle needs. The second is better, because it follows the rule of the place. Somebody who has opened the tap still needs a way out of the cell with cold water in the well. Give the ninth cup a way out of its own. Then write the hatch in the plan as a thing with two states.
+
+2. **It's the Root Cistern again in six or seven jobs.** *Cure: new parts, and fresh research into how other great dungeons are put together that aren't a round shaft with rings.* The easiest three to change are how the horn is won, what's visible from the first landing, and what the player works from the wall in the last fight. The hardest is the shaft. A root isn't a well, and it needn't be round, or have rings, or have a road winding round it. What must stay is a floor that you set at different heights.
+
+3. **The water can't do what the first room says, and it floods rooms that it mustn't.** The pit is above the spring's reach and has an open arch in it. The cell has no door. The hall has no overflow. *Cure: a small change for each, and then the table of what runs goes into the design.* The pit could have its own small spring, or stand lower. Its arch needs a door that opens into the pit, like the others. The cell needs a gate against the well that you can open from the boat and from the sheet.
+
+4. **Cold water under a high sheet is a state that nobody thought about.** With the sheet at the top and cold water at the second ring, the gate opens, and the doorway is a short swim away with its sill a metre above the water. That takes three pulls, or four, and the design's answer takes seven. It's the first thing that a player who's an Argonian will try. The hole of the ninth cup is two and a half metres under that same water, and the cutters' cupboard is level with cold water at the first ring. So both secrets can be swum to once the gates are open, with no boat and no floor.
+   *Cure: decide it.* Either the water in the well is never still enough to swim in, for a reason the player can see, or something in it kills, or let them swim and build the puzzles to allow for it. Then say how somebody gets out who falls in, because our climbing doesn't start from water. The rope at the cutters' gate may be enough if it reaches.
+
+5. **The horn's one law is broken in two places that matter.** "New red sap sticks for good to old red sap." The floor of the boss's room is old red sap, so a gob there should stay and hold for the whole of stage one, and not for ten seconds. The crabs are crusted with old red sap, so one squeeze should glue a crab for good. A player who has learnt the law will try both. *Cure: a small change.* Let it work on the crabs, once, as a reward for thinking. Give the floor a reason, such as a skin of ash, or let the gob stay and have the giant tear it up.
+
+6. **The middle has things to do and nothing to work out.** From the bridge to the cutters' gate you pass the loft, the road, the store, the breach, the bottom of the well, the den, the pipe, the drum and the closet. They're good rooms, but each asks for a fight, a jump or one squeeze of the horn. The round door is listed as something to realise, and it has opened by itself. *Cure: a new part.* One puzzle there that uses the sheet at the first ring, which only a secret uses now. The low gate is already in the right place. And let the player reach the round door with the well in the wrong state.
+
+7. **Too many leeches.** One in the pit, two in the loft, three at the bottom, two in the store, two in the river, and three in the hall. The places differ, and their three attacks don't. *Cure: a small change.* Take them out of the loft or the store, and let something that sank out of the sheet, or somebody with a reason, be there.
+
+8. **Small ones.** How the zealots got past door 1. The two lengths. The heat that melts the plug. Where the spring goes at the end. The gap across the slot. Counts-the-Cups lives behind a door whose key is at the bottom of the well, and a jet that kills: say how they get to the river for their fish.
+
+### Have the last round's faults gone?
+
+| | Fault | Now |
+|---|---|---|
+| 1 | The sap breaks its rule | Gone for the floor, the plug and the trough. The horn's law and the plug's heat are new cracks in it |
+| 2 | The pillar | Gone |
+| 3 | The daylight | Gone, and it's better than before |
+| 4 | The hardest puzzle is the easiest | Cured on paper, and undone by the hatch |
+| 5 | The horn is a key | Mostly gone. The boat and the lid change the machine |
+| 6 | One kind of enemy, an empty second half | The second half is cured. There are still too many leeches |
+| 7 | The road three times | Gone |
+| 8 | What it was for, and who was under it | Gone, and it's now the best of the story |
+| 9 | The last fight | Gone |
+| 10 | The broken steps | Gone |
+| 11 | Rewards on the side | Gone. Two of the three secrets can be swum to |
+| 12 | The best moment | Gone |
+| 13 | Small ones | Gone |
+
+The challenge was given 6 last time and making sense 5, and I'd given them the same before I read that. The guide says to stop polishing when that happens. I don't think that the idea underneath is wrong: the two floors and the boat prove it. What's wrong is that the water has never been followed on the section, and that the plan was told what the answer is.
+
+### What to keep
+
+- Two floors and a boat, exactly as it is, and the table of what a sensible person tries.
+- The ninth cup's line, going tight with a crack.
+- The drain, pulled from the floor you're standing on.
+- Red sap and gold, and everything that's hung on it.
+- Counts-the-Cups, the scorch marks, and what they say at the end.
+- The Old Drinker that uses its trough as a road.
+- The slide with a chain at its foot.
+- The third stage by ear, with the kettles ringing.
+- The bright stretch, the shoes, "for good" on the wheel, and the worm.
+
+### For the guide
+
+- **A one-way door is a claim about the first time only.** A bolt, a bar or a ladder let down is open for good afterwards, in both directions. Section 14 should say: write every such way as a thing with two states, and never as a link that only goes one way. Then ask whether the last puzzle still needs doing once every short way is open. The checker could refuse a one-way link that isn't a fall, unless a reason is written beside it.
+- **Any design with water needs a row for cold, still water.** Ask what somebody who breathes it does in every state of the machine, and not only whether water blocks the way.
+- **The table of what runs should be asked for in section 14,** with a height at each point, beside the section through the building. This design has careful heights for every room and never set the water beside them.
+- **The comparison with the worked example has to be done before the building is drawn.** By now most of the seven likenesses are walls.
+- **A reviewer can't try the puzzles cold when the answers are printed under them.** Ask designers to put what the player sees in one file and the answers in another.
+
+## Loop 1, round 2: Can we build it? (the second reader, 2026-12-30)
+
+**Yes. The dungeon can be built, sap and all, with no plugin of our own.** Seven of the eight faults from round 1 are really gone, and the eighth, the pillar, has been given a cure that can't be built as it's written. Eight new faults have to be put right on paper, and they're listed below. One trial decides how good the sap looks. The bill is bigger than the design says.
+
+I read the design, `plan.py`, `maps.py` and our notes on how Skyrim moves things. I haven't tried anything in the game. Numbers in brackets are lines of `design.md`. *Moving* is `docs/research/skyrim/moving-things.md`, *measured* is `docs/research/dungeon-design/v2/skyrim-measured.md`, *promises* is `docs/research/skyrim/minor-place-promises.md`, and *beasts* is `docs/research/dungeon-design/v2/skyrim-measured-beasts.jsonl`.
+
+### The owner's question: should you worry that the wax and sap can't be built?
+
+**No. You don't need to worry about whether it can be built. The thing to worry about is how it looks, and one trial early on settles that.**
+
+Nothing in it is a real liquid. It's a handful of fixed pictures: a clear floor at each of four heights, and an orange disc and a sheet of water that slide between those heights. A script switches one off and the next one on. Skyrim's Nchardak moves its water in the same way (*moving*, 161 to 164). If the trial goes badly, the plainer version at the end of this part keeps every puzzle.
+
+| Step | What you'd see and feel | What could look wrong, and the cure | Verdict |
+|---|---|---|---|
+| **1. It lies there, hard** | A disc of clear gold with dark things in it. It's a floor like any other | The sheet is half a metre thick (97), and it's supposed to hold kettles 1.6 metres across and leeches about 0.7 metres high. They'd stick out of it. Make the lowest sheet two metres thick, or let them stick out on purpose | **Yes** |
+| **2. It melts** | Over two seconds the clear disc clouds, turns orange and glows. The light in the well turns orange with it | For two seconds there are two see-through discs at the same height, and they may flicker or hide each other. The design cites nothing for this fade, though it says "Skyrim does it" (858) | **Yes after a trial:** one disc fading into the other |
+| **3. It rises** | The orange disc climbs past you with water under it | It has to climb 6 metres in 4 seconds (87), which is 105 of the game's units a second. If the melting comes first there are only 2 seconds left, and that's 210. The moving water we've read in other places goes at 40 to 70 (*measured*, 1129 and 1140). The lights will also jump from ring to ring, because they're switched and don't travel. Overlap them, and let the surge of water cover the jump | **Yes after a trial** of the speed |
+| **4. It sets** | The glow goes out, it's clear, and it's a floor | The floor has to be there before anybody can step on it, and the design has that right (859) | **Yes** |
+| **5. You stand on it while the water goes** | A roar. The light under you sinks. A crack runs across the disc, and it holds | This is the best moment in the dungeon, and it's the safest one to build, because **your floor doesn't move and isn't swapped.** Two things have to be written down. The crack must be a thin picture laid over the floor, with nothing solid in it, and never a second, cracked floor put in the first one's place. The water must stop below the underside of the sheet, or you may be swimming while you stand on it | **Yes after a trial** |
+| **6. The drain** | The water, or the molten sheet, goes down 18 metres | In 3 seconds (89) that's 420 units a second, six times the fastest we've read. It would look dropped and not drained. Give it 6 to 8 seconds from the top ring | **Yes, slower** |
+| **7. You look down through it** | The kettles, the key, three dark shapes, and the giant's outline in a red floor | In these games the nearest see-through thing can hide the ones behind it (summary of a search, [one thread](https://forums.nexusmods.com/topic/497202-alpha-priorites), which I haven't opened). With the water gone and the red floor solid to the eye, there's only one clear thing in the way, so this view should work. The leeches "moving a little" (428) can't be still models. Leave them still | **Yes after a trial.** Do this one first |
+| **8. You step on it while it's molten** | You should sink to the shins, burn, and be dead in 2.6 seconds | **Nothing in the design holds you up.** The orange disc has no floor in it (857), so you'd drop straight through into the water and look up at the sap from below. Put an unseen floor a hand's breadth under the surface at each ring while it rests there. While it's moving, a fall into it should be a dark screen and death | **Yes, once that's written in, and after a trial** |
+| **9. You load a save made halfway** | Everything is already where it was going | The way Nchardak does it is right: it stops when you leave and jumps to its place when you return (*moving*, 163). A quest keeps the numbers (863) | **Yes after a trial** |
+
+**What the plainer version is.** The water is black and solid to the eye. There's never more than one clear thing in front of another. The disc doesn't travel: it fades out at one ring and in at the next, behind a surge and a cloud of steam. You lose the pleasure of watching a floor climb the well. You keep the bridge, the two floors, the boat, the ninth cup and the drain under your feet, and it would still be a good dungeon.
+
+### Have round 1's faults gone?
+
+| | Fault | Now |
+|---|---|---|
+| 1 | The arch out of the pit was too low | **Gone.** It's two metres high. But it has no door, and that's a new fault (1 below) |
+| 2 | The caught chain swung by itself | **Gone.** One model goes off and another comes on (864) |
+| 3 | Held people couldn't be hurt | **Gone.** It's a slow now, and not a copy of Ash Shell. It still needs its trial: an attack that carries the body forward, a roll and a jump could all break it |
+| 4 | The boat and the vine went through the leaning walls | **Gone.** The slot is straight, 6 metres wide and 2 deep, and the boat fits |
+| 5 | The player stood on a boat while it was moved | **Gone.** Boats that never move are switched on and off. The count is wrong, though: its own list makes eight and it says seven (869). `plan.py` also has a ninth state, a boat knocked loose and lying under the sheet, and that has no model |
+| 6 | The Old Drinker could die in the sap with the key | **Gone** |
+| 7 | You could climb the pillar | **Only on paper.** See fault 2 below |
+| 8 | A fall of six metres did no harm | **Gone.** Spikes at the bottom do it |
+
+### New faults, in what's changed
+
+1. **The openings that have no door.** With the pit full, 4 metres of water and sap stand against the arch (412), and there's nothing in it. It would run down to the top landing. The other reader found the same thing at the cell's doorway, at +13 with the water at +18, and I agree. *Cure:* a door in each, opening towards the water, like the rest.
+2. **The pillar's skirts would fill the well.** One every metre and a half, "each half a metre wider than the last" (339), is about 16 skirts between 3 metres and the roof. The widest would stick out 8 metres on each side, and the necks of the well are under 16 metres across. *Cure:* every skirt sticks out half a metre from the stem, and all are the same. Then every disc has the same hole in it, too.
+3. **You may never get out of the lower river (10 and 23).** The way back is up old taps on the wall (475), out of deep water. The climbing mod never starts while somebody is swimming (*promises*, section 5), and neither the text nor the map gives a shore. A player who falls in would be shut in for ever, and that's the one thing that isn't allowed. *Cure:* a shelf of rock at the foot of the taps, with a slope up to it out of the water.
+4. **Nothing holds you up in molten sap.** That's step 8 above.
+5. **What boiling water does to somebody is never said.** The hall puzzle needs 6 metres of it to be a wall. The coat, the ring and the flakes all make heat hurt less, so somebody could swim it. *Cure:* say that it kills as fast as the sap does, whatever you're wearing, and that the test leaves out anybody standing in the boat, whose keel touches it.
+6. **The test for harm hits people who are standing safely.** It asks whether you're "in the well and within a metre and a half above" the sheet (861). The landing, the ledge and the gates are level with it, so its edge has to be drawn to leave them out.
+7. **The spear zealot can take the floor from under you.** They pull red while you're in the well (432). If you're on the sheet, your floor melts, and that breaks the design's own promise that you never stand on anything while it changes. *Cure:* give it an order in time. The links rattle, the disc clouds for two seconds and is still a floor, and only then does it go. The design should also say that no chain works while a change is running. I couldn't find that anywhere.
+8. **In stage three it can't strike the kettle as described.** We can only start three of this body's blows by order: the plain left, and the power swipe with either hand (*beasts*, `werewolfbeast`). The blow with both hands isn't one of them. *Cure:* use a power swipe on the kettle and on empty spots.
+
+**Small ones.** The sheet left at the first ring is already in four pieces before the fight (673), and yet stage three drops four slabs from it: say which. The two late zealots are switched on "at the top of the road" (889), and that sends them past room 3's pit, which the player may have left full. Put them on the landing. "Nine red places" (900) has eight in its list. "No models that move by themselves" isn't true either: see the bill.
+
+### Everything else that moves, listens or fights oddly
+
+| What | Verdict | Why, and what the trial is |
+|---|---|---|
+| A chain that works something in its own room | **Yes after a trial** | Our tools write no such link yet (*moving*, 73 to 77). Everything waits for it |
+| A leech bursting out of its rind | **Yes after a trial** | Dawnguard has creatures frozen in ice (*measured*, 496). Try one of ours in the pit's 6 by 6 metres |
+| The leeches in the river | **Yes after a trial** | "As quick as you are" in water (475) hasn't been measured |
+| The Old Drinker's dive | **Yes after a trial** | It has no movement for diving or heaving itself out. You'd see a lunge, a splash, nothing, a splash, and then it's there. Its health has to come across. *Plainer:* bubbles where the hump would be |
+| The sap-crabs | **Yes. The crust only after a trial** | A blow that counts for a third is a new script. The lunge's record has no stagger of its own (*measured*, 1273), so it has to be added. *Plainer:* a lot of armour. I found no source for them starting sunk in the ground |
+| Counts-the-Cups casting, and drinking | **Yes after a trial** | The design says so itself (893) |
+| The gob lying on the floor | **Yes after a trial** | It copies a rune, and we've only read about runes. *Plainer:* it catches whoever it hits |
+| The horn on red places | **Yes** in the plainer version, by using the place with the horn in hand. The shot is a trial | |
+| Swinging logs, the drum, the log on a cord | **Yes after a trial** | Skyrim's own traps (*measured*, 326, 342 and 344) with new shapes on them. We've never put a new shape on a moving model. Whether two stay in step after a load is unknown |
+| The kettles and slabs breaking when it walks through | **Yes after a trial** | A box a little bigger than each one |
+| The three stages | **Yes after a trial** | It's already in the plan for the next big session. The hardest save is in the middle of a change |
+| The floor that turns orange in the last fight | **Yes after a trial** | The real floor never changes and an orange skin fades in over it. That's sound |
+| Rib to rib, 3 to 3.2 metres | **Yes after a trial** | Nobody has measured the jump |
+| It goes to noises, blind | **Yes after a trial, and the least certain thing here** | Our notes say to send it to a set place and not to trust its hearing (`mechanics.md`, 296). The plainer version is a good fight |
+| A zealot pulling a chain by order | **Yes after a trial** | *Plainer:* they only fight |
+| The worm, slides, ropes, vine, bungs, lid, gutters | **Yes** | Switches and dark screens |
+| How many fight at once, and how much is in view | **Yes** | Four at most, and one simple room. The only cost I'd watch is see-through things in front of one another, and that's step 7 |
+
+"Four things made of known parts" (845) is fairer as nine: the well, holding, breaking things, the stages, the dive, going to noises, the lying gob, the crust, and people working the machine. The guide allows one or two in a dungeon. Four of the nine can go to their plainer version without hurting anything: the dive's hump, the lying gob, the crust, and the zealot who pulls the chain.
+
+### The bill, counted again, room by room
+
+These are my counts from the text, so take them as good to about one in ten.
+
+| | The design | My count | What makes the difference |
+|---|---|---|---|
+| New models that are the place itself | 24 | **about 36** with sharing, 43 without | Bank 3. Upper road 4. Tapping room and pit 2. The well and its landing 9. Loft 3. The hole under the road 1. Cup stacks 2. Closet 1. Glass wall 1. The breach 1. Ribs and red floor 2. Den 1. Pipes 1. Gates and doors 3. Hall and trough 2. The slide 1. The basin 1. The chimney 1. Ninth cup and cupboard 2. Taps 1. A red patch 1. One round pot at several sizes, and one ring used three times, save about seven |
+| New models that are switched or moved | 32 | **about 50** | The design's own list already comes to about 36. Missing from it: the pit's water, the vine, the log and beam before and after, the still drum, the bung, the hand of water on the floor, the hump, the lying gob, the shell round somebody's feet, the pipe before and after it's mended, the wheel, the kettles' rims, the tipped pot, the loose boat and the crack |
+| New shapes on Skyrim's moving models | none | **3** | The swinging log, the drum and the log on a cord |
+| New scripts | 12 | **about 18** | Missing: day and night, the pot and the kneel, the bungs' timer, the lid and its countdown, the Tap held for three seconds, and things that are switched when you come near |
+| Records of creatures | 10 | **12** | The zealot with a spear and the one with a bow. If the worm is a still model, it's 11 |
+| New things to hold or wear | 6 | **6, and about 7 small ones** | The coat, the last skin, a cup of raw sap and four keys |
+| Work on our tools | 1 | **1** | The lever |
+| Plugins | none | **none** | |
+
+**What could be cut without hurting it:**
+
+- The hump in the trough. Bubbles do it.
+- The gold running along the floor. The plug just fades.
+- Day and night in the well.
+- The crabs' crust. Armour does it.
+- The gob that lies on the floor. A straight hit still holds.
+- The ring of splashes in the last fight.
+- The worm's second pose.
+- A different log for each log trap. One log serves all three.
+- Separate pieces for slabs, kettles and the sheet. One heap of broken sap and one of bronze serve them all.
+
+That brings it to **about 35 switched models and 13 scripts**. If more has to go, take the cupboard at the first ring and the chest in the river. **Never cut** the well, the drain under your feet or the boat left at a ring.
+
+**What another dungeon could use:** the lever, the well (the Root Cistern and any drowned hall), things that break when they're walked into, the stages of a boss, holding somebody still, going to noises, and creatures that burst out of something.
+
+### What to try first, in this order
+
+1. A chain that works something in its own room.
+2. **One disc and one round sheet of water at four heights.** *Look:* from above, from below and through a pane, with clear water and with black. *Move:* at 70, 105 and 210 units a second, and a drain at 6 to 8 seconds. *Stand:* on the hard sheet with water just under it, and in the molten one on the unseen floor. *Save* halfway. If only one trial is ever done, it should be this.
+3. Harm that's switched on under somebody, and the jump between two ribs.
+4. Holding a person and the giant while they attack, roll and jump.
+5. The change of stage, with one enormous blow and a save in the middle.
+6. The giant through a kettle, then sent blind to a noise and made to swing at an empty spot.
+7. The Old Drinker's dive.
+8. The small ones: a leech out of its rind, two logs in step after a load, a leech swimming, and a log's shape on a moving trap.

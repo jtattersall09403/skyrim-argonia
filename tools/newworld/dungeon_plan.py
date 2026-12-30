@@ -8,7 +8,7 @@ A file is {"dungeons": [...]}. Each dungeon has `levels` (what is drawn, in metr
 
     "levels": [{"name": "...", "rooms": [[no, x, y, w, h] or [no, cx, cy, r]], "ways": [[[x, y], [x, y]]], "marks": [[kind, x, y]]}]
     "state":  {"water": "high", "keys": 0}
-    "links":  [[a, b, {condition}], [a, b, {condition}, "oneway"], [a, b, {condition}, "climb"]]
+    "links":  [[a, b, {condition}], [a, b, {condition}, "oneway", "why it can only go one way"], [a, b, {condition}, "climb"]]
     "acts":   [{"at": room, "do": name, "if": {condition}, "set": {name: value}, "add": {"keys": 1}, "once": true}]
     a condition is {name: value, name: [values], name: {"min": n}}
 
@@ -245,6 +245,8 @@ def main(argv):
         out = faults(d)
         bad += bool(out)
         print(d["id"], "; ".join(out) if out else "no fault" + (f", {len(explore(d, climbing=True))} states played" if "start" in d else ", drawn only"))
+        if bare := [f"{a} to {b}" for a, b, _, *how in d.get("links", []) if how == ["oneway"]]:
+            print("  these go one way and don't say why (a bolt or a bar is open from both sides once it's been opened):", ", ".join(bare))
         if "start" in d and (miss := skipped(d)):
             print("  the quickest way to the end never enters:", ", ".join(map(str, miss)))
     return bad and 1
