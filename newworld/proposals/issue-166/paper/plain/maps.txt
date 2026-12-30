@@ -187,7 +187,7 @@ vale
   j  -34  ferns higher than a person: nothing is seen through them but under the fronds
   k  -20  the ledge
   l  -24  the trunk of a tree fern solid
-  m  -29  the top of the rock, 5 metres up
+  m  -30  the top of the rock, 4 metres up
   n  -20.58  the cut path down the cliff
   o  -21.17  the cut path down the cliff
   p  -21.75  the cut path down the cliff

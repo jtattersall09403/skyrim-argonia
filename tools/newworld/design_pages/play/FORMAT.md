@@ -51,6 +51,8 @@ up: { name: "The upper street", light: .1, ceil: 3,
 
 - **`look`** is told when they first come in, by the narrator in its own words. Give what an eye takes in at once: shape, size in metres, height, where the ways on are by compass and by how they look, what stands out, light, sound, smell. Facts only, no meanings. 40 to 100 words. Never mention what can't be seen from the way in, or anything hidden.
 - **`truth`** is for the referee only: everything true of the room, from your design. How each thing works in numbers and in cause and effect, what happens when and to whom, what each thing shows when it's looked at closely, what's hidden and what finds it, what every clever idea you can think of would do, what kills and how. 100 to 500 words. Say which parts "the program does by itself". Never "the player should".
+- **`now: g => "..."`** (optional, on a room and on the dungeon itself) gives plain facts that are true to the eye or ear at this moment: what's lit, what stands open, how high the water is, whether the roar is on. The narrator gets it every turn and it wins over `look`. Anything the player can change belongs here and not in `look`. Only what can be perceived from where they are.
+- When your own rule stops a walk or does harm, push a line that says what did it.
 - **`details`** are small ordinary things an eye may pass over, told in passing once they're in sight and within `near` metres. This is where the sign of a trap goes: write it as a plain fact, exactly like the others. **For each one that matters write at least four that don't**, in rooms with and without traps, or the player will learn that a detail means danger. `when: "var"` and `unless: "var"` make one depend on a variable.
 
 ### The dungeon's own truth

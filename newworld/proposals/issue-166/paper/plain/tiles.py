@@ -110,7 +110,7 @@ def vale():
     for x in (17, 18, 19, 20, 21):
         for y in (12, 15):
             m.put(x, y, 1, 1, wall=1)
-    m.put(29, 33, 4, 4, h=-29, say="the top of the rock, 5 metres up")
+    m.put(29, 33, 4, 4, h=-30, say="the top of the rock, 4 metres up")
     m.put(30, 58, 2, 3, h=-34, ceil=2.2)                                                   # to Red Chimney
     for _ in range(46):                                                                     # the fern wood
         x, y = r.randint(5, 52), r.randint(26, 54)
@@ -136,6 +136,78 @@ def drown():
     return m
 
 
+# ---------- the plan: the rooms by number, what stands where, and how it can be played ----------
+ROOMS = {
+    "mine": [[1, 22, 37, 13, 11], [2, 30, 24, 12, 12], [4, 37, 34, 5, 2], [5, 39, 36, 2, 6], [6, 38, 42, 12, 10], [7, 54, 39, 6, 5], [8, 50, 45, 26, 3], [9, 76, 42, 10, 10],
+             [10, 80, 52, 3, 32], [21, 60, 21, 3, 3], [22, 45, 20, 20, 16], [23, 42, 33, 3, 2]],
+    "low": [[11, 75, 84, 10, 11], [12, 64, 87, 8, 8], [13, 46, 91, 18, 3], [24, 56, 91, 3, 3]],
+    "vale": [[14, 56, 22, 7, 16], [15, 58, 38, 5, 14], [16, 5, 22, 51, 36], [17, 29, 33, 4, 4], [18, 6, 6, 16, 16], [19, 34, 4, 26, 20], [25, 30, 58, 2, 3]],
+    "drown": [[20, 9, 4, 2, 40], [20, 6, 17, 9, 8], [20, 15, 20, 6, 2]],
+}
+MARKS = {
+    "mine": [["hid", 38, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 84, 43], ["hid", 78, 63], ["foe", 47, 23], ["foe", 54, 24], ["foe", 54, 31],
+             ["trap", 39, 40], ["trap", 64, 46], ["trap", 81, 49], ["work", 43, 33], ["work", 58, 21], ["work", 81, 45], ["stair", 30, 34], ["stair", 40, 34],
+             ["ore", 53, 45], ["ore", 58, 47], ["ore", 61, 45], ["ore", 67, 47], ["ore", 72, 45], ["key", 47, 24], ["prize", 61, 22], ["prize", 45, 51], ["prize", 58, 41], ["prize", 42, 43], ["bed", 54, 40]],
+    "low": [["foe", 50, 92], ["trap", 57, 92], ["ore", 57, 91], ["prize", 66, 90]],
+    "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 24, 13], ["trap", 13, 13], ["prize", 11, 13], ["prize", 32, 33], ["bed", 30, 35], ["stair", 62, 30], ["stair", 58, 4], ["stair", 30, 60]],
+    "drown": [["hid", 13, 22], ["hid", 13, 23], ["hid", 12, 24], ["prize", 8, 21], ["prize", 19, 20], ["stair", 10, 43], ["stair", 10, 4]],
+}
+NAMES = {"mine": "The upper level, 12 metres down, with the clearing (0) and the ore track (falling to -20)", "low": "The lower level, 20 metres down", "vale": "The sunken valley, 34 metres down, with the ledge at -20",
+         "drown": "The drowned gallery, floor 37 metres down"}
+CROP = {"mine": (21, 19, 88, 85), "low": (45, 83, 87, 96), "vale": (3, 3, 63, 61), "drown": (5, 3, 22, 45)}
+GLYPH = {"foe": "!", "hid": "?", "trap": "^", "work": "&", "stair": ">", "ore": "$", "key": "k", "prize": "*", "bed": "="}
+PLAY = {
+    "start": 1, "exit": 1, "goal": 26,
+    "state": {"safiya": "alive", "gate": "barred", "key": "no", "box": "down", "planks": "whole", "truck": "up"},
+    "links": [
+        [1, 2, {}], [2, 4, {}], [2, 3, {}], [3, 4, {}], [4, 5, {}], [5, 6, {}], [6, 8, {}], [8, 7, {}], [8, 9, {}], [9, 10, {}], [10, 11, {}], [11, 12, {}], [12, 13, {}], [13, 24, {}], [13, 14, {}],
+        [14, 15, {}], [15, 16, {}], [14, 16, {}], [14, 19, {}, "oneway"], [16, 17, {}], [16, 18, {}], [16, 19, {}], [16, 25, {}], [25, 1, {}], [19, 20, {}], [20, 21, {}], [21, 22, {}], [22, 23, {}],
+        [23, 4, {"gate": "open"}], [1, 26, {"safiya": ["dead", "bought"]}, "oneway"]],
+    "acts": [
+        {"at": 4, "do": "buy peace through the hatch", "if": {"safiya": "alive", "gate": "barred"}, "set": {"safiya": "bought", "gate": "open"}},
+        {"at": 22, "do": "buy peace in the hall", "if": {"safiya": "alive"}, "set": {"safiya": "bought", "gate": "open"}},
+        {"at": 22, "do": "kill Safiya", "if": {"safiya": ["alive", "bought"]}, "set": {"safiya": "dead"}},
+        {"at": 22, "do": "take her key", "if": {"safiya": "dead"}, "set": {"key": "yes"}},
+        {"at": 22, "do": "wind up the box", "if": {"safiya": ["dead", "bought"], "box": "down"}, "set": {"box": "up"}},
+        {"at": 22, "do": "open the box", "if": {"key": "yes", "box": "up"}, "set": {"box": "open"}},
+        {"at": 23, "do": "lift the bar off the gate", "if": {"gate": "barred"}, "set": {"gate": "open"}},
+        {"at": 9, "do": "knock out the chock", "if": {"truck": "up"}, "set": {"truck": "down"}},
+        {"at": 13, "do": "break the planks", "if": {"planks": "whole"}, "set": {"planks": "gone"}}],
+    "needed": [],
+}
+
+
+def plan(maps):
+    levels = [{"name": NAMES[k], "rooms": ROOMS[k], "ways": [], "marks": [[m, x + .5, y + .5] for m, x, y in MARKS[k]]} for k in ROOMS]
+    (HERE / "plan.json").write_text(json.dumps({"dungeons": [{"id": "ninth-shaft", "name": "Ninth Shaft", "levels": levels, **PLAY}]}, indent=1) + "\n")
+
+
+def sheets(maps):
+    """The four levels on one-metre squares, for design.md."""
+    out = []
+    for k, (x0, y0, x1, y1) in CROP.items():
+        m = maps["mine" if k == "low" else k]
+        marks = {(int(x), int(y)): GLYPH[g] for g, x, y in MARKS[k]}
+        num = {}
+        for no, x, y, w, h in ROOMS[k]:
+            t = str(no)
+            for i, c in enumerate(t):
+                num.setdefault((x + w // 2 - (len(t) > 1) + i, y + h // 2), c)
+        L = ["     " + "".join(str(x // 10) if x % 10 == 0 else " " for x in range(x0, x1)), "     " + "".join(str(x % 10) for x in range(x0, x1))]
+        for y in range(y0, y1):
+            row = ""
+            for x in range(x0, x1):
+                c = m.c.get((x, y))
+                near = any((x + i, y + j) in m.c and not m.c[x + i, y + j].get("wall") for i in (-1, 0, 1) for j in (-1, 0, 1))
+                say = (c or {}).get("say", "")
+                row += (marks.get((x, y)) or num.get((x, y)) or ("," if "pool" in c or "water" in say else '"' if say.startswith("ferns") else "/" if "stair" in say or "path" in say or "track" in say else "_" if "planks" in say else "o" if "timbers" in say else ":" if k == "vale" and c["h"] > -33 else ".")) if c and not c.get("wall") else "T" if c and "trunk" in say else "#" if near else " "
+            L.append(f"{y:4} {row}".rstrip())
+        out.append(f"### {NAMES[k]}\n\n```text\n" + "\n".join(L) + "\n```\n")
+    f = HERE / "design.md"
+    if f.exists():
+        f.write_text(re.sub(r"(<!-- maps:start -->\n).*?(<!-- maps:end -->)", lambda q: q[1] + "\n" + "\n".join(out) + "\n" + q[2], f.read_text(), flags=re.S))
+
+
 def main():
     maps = {"mine": mine(), "vale": vale(), "drown": drown()}
     grid = {k: v.out() for k, v in maps.items()}
@@ -148,6 +220,8 @@ def main():
         txt.append(f"{k}\n" + "\n".join(f"  {c}  {v.get('h', '')}  {v.get('say', '')}{' water ' + v['pool'] if 'pool' in v else ''}{' solid' if v.get('wall') else ''}" for c, v in g["legend"].items()))
         rows = g["tiles"].strip("\n").split("\n")
         txt.append("     " + "".join(str(i // 10 % 10) if i % 10 == 0 else " " for i in range(90)) + "\n" + "\n".join(f"{i:4} {r}" for i, r in enumerate(g["tiles"].split("\n")[1:])))
+    plan(maps)
+    sheets(maps)
     (HERE / "maps.txt").write_text("\n\n".join(txt) + "\n")
 
 

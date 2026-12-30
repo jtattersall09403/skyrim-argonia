@@ -53,3 +53,8 @@ Size: a plain, puzzle or stealth dungeon at its proper full size. The Dark Souls
 It comes after, in the same folder, when the engine is ready. You'll be sent the format. What it can do, so that you design for it now without being ruled by it (the design is for the real game, and the paper version follows it as nearly as it can):
 
 The format is `tools/newworld/design_pages/play/FORMAT.md`: the player types whatever they'd do, Claude is the dungeon master, a map from above fills in as they explore, and there are drawings of the room from above and from the side. Everything true about each room has to be written down, because the player will try things you didn't think of.
+
+## Lengths, areas and mechanics
+
+- Read "How long", "Areas that differ from each other" and "Research what you're using" in section 1 of the guide, and do all three. The table of rooms and the list of variants you looked at go in `design.md`.
+- `now: g => "..."` on a room or on the dungeon gives what's true to the eye at this moment. Everything the player can change goes there and not in `look`.

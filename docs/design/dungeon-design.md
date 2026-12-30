@@ -38,7 +38,42 @@ Choose from what this place is, who's in it and what the player has just been th
 - **Different characters solve some things differently,** where that comes naturally. A fire spell and a torch both light the oil. If a room needs a spell, the scroll is in the dungeon, and the spell is on sale somewhere the player has been.
 - **Cover is decided, everywhere.** For each area, decide whether there's anything to get behind, under or on top of, what it stops, whether it lasts, and what it's for. No cover at all is a good answer when you chose it. The room of a major boss has cover made for that fight (sections 9 and 10).
 - **A room with a boss in it is built for that boss.** Its size, height, floor and cover are decided with the fight, before the rooms round it (section 9).
-- **How long.** The highest danger band is always long. The two below it are usually long. Lower ones are a mix, and there are long dungeons from the start of the game to the end.
+- **How long** depends partly on the danger band, and lengths are mixed across the province ("How long, and how lengths are spread", below).
+
+### How long, and how lengths are spread
+
+| Danger band | Length |
+|---|---|
+| Lethal (D5) | Always long |
+| Deadly (D4) and Dangerous (D3) | Usually long. A minor place may be short |
+| Wild (D2) and Settled (D1) | A real mix of short and long |
+
+- **There are long dungeons from the first hours of the game to the last.** Low danger never means short. If everything near the starting towns took ten minutes, the early game would be dull.
+- **Short ones are minor places,** such as a den, a wreck or a small tomb, and they still have something in them worth the walk.
+- **Lengths differ within a band as well.** Two long dungeons in the same band shouldn't both be 25 rooms and an hour. One is a day's expedition, and the next is half that.
+- **They differ from one neighbour to the next.** Somebody who walks across a region meets a short one, a long one and something in between, in no pattern they could guess. Before you settle a length, look in the list (section 13) at the others in this region and in this band, and choose what's missing.
+- **The kind of dungeon matters too.** Section 2 gives the usual length of each kind. Where that's shorter than the band asks for, the band wins: a small puzzle dungeon in Lethal country is a large one, or that place gets another kind.
+- **Length is made of things to do.** Never reach it with corridors, or by using a room twice.
+
+### Areas that differ from each other
+
+**A long dungeon is made of different places.** Thirty rooms that are all roughly the same box with the furniture moved are one room, thirty times. Decide the differences on purpose, before you draw any room.
+
+- **Break it into parts, and give each part a character of its own:** its shape, its height, how you move through it, its light, what's underfoot, what you hear and what you do there. The player should know which part they're in without a map.
+- **Then vary the rooms within a part.** Write a table with a row for each room and a column each for size, height, shape, way through, light, surroundings and what's done there. Read down the columns. Where several rows running say the same, redraw one.
+- **It all has to be somewhere this place would really have.** A fort has a cellar, a yard, a chapel, a roof. Differences that come from what each room was for are easy to believe.
+- **There's no formula for it.** Zelda's dungeons, Dark Souls' levels and Skyrim's best ruins each do it in many ways, and they don't agree with each other. Read several of them room by room in the studies below before you choose, and don't go by a summary, this one included: [Zelda's dungeons](../research/dungeon-design/v2/zelda-dungeons.md), Dark Souls [first half](../research/dungeon-design/v2/ds1-levels-a.md) and [second half](../research/dungeon-design/v2/ds1-levels-b.md), [Skyrim and Morrowind](../research/dungeon-design/v2/skyrim-morrowind.md).
+
+### Research what you're using
+
+**Whatever your dungeon works with, study it yourself before you design with it.** That goes for a puzzle mechanic, a kind of trap, sneaking, a boss's trick or anything else. The lists in this guide are only a beginning.
+
+1. **Find where it's been done well.** Look first in Zelda, Dark Souls and Skyrim. Think of a harder Zelda, closer to Dark Souls, and of a Skyrim that's closer to Dark Souls too. Go beyond the famous example: there's a great deal of variety in those games. Start with our own studies, then search the web, and use another game where it adds something.
+2. **Go through real rooms one at a time.** Write down what each asked the player to do, what the mechanic was joined with, and what made that room different from the last.
+3. **Find out what players disliked,** and why.
+4. **Write down more variants than you need,** twice as many at least. Keep the ones that make the player think or plan in a new way. Drop those that only look different.
+5. **Test each one that's left.** Does it make sense said aloud? Would this place have it? Can our game do it? For the last, quote a source or try it.
+6. **Put the list in the design,** with where each came from and which you dropped. The next designer to use that mechanic starts from yours.
 
 ### Who you're designing for
 
@@ -403,11 +438,11 @@ Three things are true of every one of them:
 2. **The problem keeps changing.** No two rooms ask for the same thing. If you could describe two of them in the same sentence, one goes.
 3. **New things come in along the way that change how sneaking works.** Each one arrives alone, in a room where it's plain what it does. Later it's mixed with the earlier ones. A big dungeon wants six or more of them.
 
-Things of that kind: a floor that creaks, a lamp that somebody carries, lamps you can put out, a dog that smells you, birds that fly up, somebody asleep, somebody who may call out, two guards who can see each other, a bright doorway behind you, rain or a mill that drowns your footsteps, the changing of the guard, a window ledge, a crowd you can walk among, water, a body that will be found, a trap on the quiet way round. Think of others that belong to this place and its people.
+**Which things those are is for you to find,** by the method in section 1, "Research what you're using". A good one makes the player plan in a new way, and somebody could guess what it does before they try it. A bad one is only a different noise to avoid.
 
 **How it does all this is for you to decide, place by place.** A fort might be climbed from the cellar to the roof. A camp spreads outwards round a fire, a ship is crossed from end to end, a temple goes down, a town house is worked round from the garden, and a cave has no floors at all. None of these is the rule. Look at the last few stealth dungeons in the list and do it another way.
 
-Before you draw anything, make a table with a row for each room: what the problem is, what's new in it, which earlier things it's mixed with, how hard it is, where you're safe, and what happens there if you're seen. Read down each column. If one stays the same for three rows, change something.
+The rooms differ as places too, and not only as problems (section 1, "Areas that differ from each other"). Before you draw anything, make a table with a row for each room: what the problem is, what's new in it, which earlier things it's mixed with, how hard it is, where you're safe, and what happens there if you're seen. Read down each column. If one stays the same for three rows, change something.
 
 ### What hides you in our game
 
@@ -913,13 +948,14 @@ checked by a program: every material in every recipe has a source, and nothing c
 
 Then say the sentence of question 1 aloud, to somebody who hasn't read the design. If they'd laugh, or say that it couldn't work like that, the idea is wrong, however well the rest fits together. A thing that flies weighs nothing on the floor below it. Water runs down. People don't live in what they're most afraid of.
 
-**One list for the whole province.** It holds a row for each dungeon. Each row says the kind, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight, how it begins and how its room is used, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read
+**One list for the whole province.** It holds a row for each dungeon. Each row says the kind, the danger band, the region, the length in rooms and minutes, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight, how it begins and how its room is used, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read
 against the list first:
 
 - No mechanic is the main one twice, unless the second is a different size and does something new with it. A pair is never used twice.
 - No boss fight of the same kind in two neighbouring places.
 - No two major bosses whose rooms are used in the same way. If one has pillars that get knocked down, the next has something else.
-- No two neighbours of the same kind, shape and light.
+- No two neighbours of the same kind, shape and light, and no two of the same length.
+- Lengths in each band and each region follow section 1.
 - No habit. If the last three all open with an ambush at the door, or the short way out is always a lever and a gate, this one does it differently.
 - No trick twice. A second foreman who locked his men in isn't a surprise.
 
