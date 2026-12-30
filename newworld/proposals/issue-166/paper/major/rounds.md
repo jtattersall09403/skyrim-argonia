@@ -916,3 +916,159 @@ The building, the story, the night gate and the ninth cup are kept. `design.md`,
 **The bill:** 35 fixed models, 35 switched, 13 scripts and 10 creatures, from 37, 40, 14 and 10.
 
 **Still open.** "Made of known parts" is six things, and the guide allows two. Each has a plainer version. Nobody has measured whether a player can jump 5.5 metres, and if they can, the gap gets longer. How long a blow takes is still a guess.
+
+## Loop 1, round 4: is the design good? (a fresh reader, 2026-12-30)
+
+**It doesn't pass.** The night gate is now a very good puzzle, and most of round 3's faults have gone. But the hall can still be walked round, by running, and on the design's own times it can be done from the first save. The whole of the last boss can be shot from the spring house, where they don't fit. And one arrow into a kettle seems to win the last stage. Three marks are under 8. The cures are small.
+
+**How I read it, and one thing I did wrong.** I read `views.md` alone and wrote a plan for each puzzle. Then I opened `answers.md`, the guide, the owner's words, the record and the design. **I printed the first half of `design.md` in one go, and the designer's comparison table (section 2) was in it, before I'd made my own.** So my table below isn't independent, and nobody should count it as a second opinion that agrees. That section also mentions what round 3's reader counted, and `list.md` describes the bosses. My marks were written before I opened this file or sections 13 to 15 of the design. I ran the plan checker on `plan.json` (no fault, 42,701 states) and everything else on copies.
+
+### How far my first plans got, from the views alone
+
+| Puzzle | What I wrote down | How far it got | What it cost, and was being wrong fun? |
+|---|---|---|---|
+| 1 and 2a. The key | Three reds, grey, walk out, the ring, and come down underneath | **All the way** | Nothing. I never met the wrong answer |
+| 2b. The low door | Melt it again at the top, two blacks, grey | **All the way** | Nothing |
+| 3. The night gate | Sheet hard at 6 with the arm held in it, empty the water by the chain that hangs from the lower ring, low door, road, round door | **It fails at the chain,** which ends nearly five metres over my head. I had seen that the water must go, and I hadn't thought of the raft | Only a look upward, for me. Somebody who forgets the water pays a hundred and fifty metres each way. **Yes, it was fun,** and the answer was better than I expected |
+| 4. The hall, first | Lay it at 12, see the cold trough, go back, pull red, and run | I wrote "it melts under me". `answers.md` says the same. **By the design's own numbers it works** (fault 1) | |
+| 4. The hall, second | Stick the raft at 12, take the sheet down to 6, pull red once, and race the water over the raft | `answers.md` doesn't have it. **It works too, just** (fault 1) | |
+| 5. The lid | Hold the wheel, and gum the axle with the other hand | **All the way** | Nothing. It's rightly called a beat and not a puzzle |
+
+I never found the designed answer to the hall. When I read it I liked it: every wrong plan in the table is one step short, and you can see which step.
+
+**What the views told me that a player wouldn't have known:**
+
+- Part 4 says "You need the trough hot, and you need to be standing in the hall". That's most of the thought, handed over. It also gives the pipe's height and where it runs, and "there's no room for a run at it".
+- Part 2's table says that the sheet "goes where the water goes, a metre deep on top of it", and "ends in a shore on the slope". A player would see that, but only after several pulls.
+- Part 3 says "that opens towards you" of the inner door. Round 3 said that this gives away the water, and it still does.
+- *The other way about:* part 4 says that the horn only holds on old red crust, and never says that the rail has a red ring at each height. A player in the raft shed sees it (section 6, room 14). Add it, or the cold reader is worse off than the player.
+
+### Is it the worked example again?
+
+From every row of the Root Cistern, looked for anywhere in the building. It isn't independent, as I said above.
+
+| Job in the Root Cistern | Where it is here | The same? |
+|---|---|---|
+| One tall space, a liquid at three set heights, a drain, doors at each height | The Split | **Yes** |
+| The last lock: two things that can't both be had, and something you left answers one | The hall and the raft | **Yes** |
+| You arrive high up and look over the liquid to where you're going | The landing | Half. You look across, and you can walk on it |
+| The item is on a miniboss, and beating them gives it to you | Counts-the-Cups | Half. The crank is used on you, and the horn is refused |
+| The item jams something that would spring back: the crank under the falling door | The horn on the lid's axle | Half. *This one isn't in the designer's table* |
+| Something gets up on the emptied floor | The husks | Half |
+| What you did with the machine wakes sleepers | The nest, the Old Drinker | Half |
+| A second guardian in a half-wet room before the last way on | The Old Drinker | Half |
+| The boss: huge, three stages, and the floor turns liquid and back | Listens-Below | Half. The guide asks for the stages |
+| The shape, how it's read, the keys, the timed run, the breaking stones, the sockets worked in the fight, the way out, the people, the last scene | | No |
+
+**Two whole and seven halves.** It's under three, so it isn't a serious fault. There's no room left, though: the next change mustn't add another.
+
+### Following what runs
+
+I followed the marsh water, the cold pipe, the spring, the trough's loop, the drum's water, the plug, the lower river and the molten sap, with the heights. **They all run downhill now, and each has somewhere to go.** When the spring's shut, red does nothing and the trough can't be heated again, and nothing needs either. When the drum's stopped the water goes past. When the Split is emptied the arm drops, the trough sets, and the bottom doors are free.
+
+**One figure is wrong, and it matters.** `answers.md` says that from the chains to the pier takes fourteen seconds. The table of times gives fourteen for the *low door*, 70 metres off. On the plan's squares the pier is **35 metres from the red chain: 6.6 seconds at a run and 4.9 at a sprint.**
+
+**Bolts and doors left open for good.** The round door, the river door, the panel, the wide gate and the low door save nobody a puzzle. **The bronze door does harm:** see fault 2.
+
+### Ways round that I looked for
+
+I added each to a copy of the model. As it stands: 20 moves for the night gate, 16 for the hall and 74 for the whole way.
+
+| Way | Does it work? | The hall, and the whole way | What it leaves out |
+|---|---|---|---|
+| **Sheet hard at 12, the ring, red once (water at 5), red again, and run over the sheet** | **Yes.** "It melts only where hot water touches it. With air between them, nothing happens." The water needs six seconds to climb from 5 to 11, and till then the sheet is a floor. A sprint takes 4.9 | 9, and 51 | The drum, the scrapers' key, the wide gate, sticking the raft |
+| **The same, from the very first save** | **Yes.** Ten moves from the landing, with no horn and no key | 10 | The same |
+| **Run through the molten sap from the ramp to the pier** | **Yes.** "An unseen floor holds you... 2.6 seconds later you're dead... Get off sooner and it stops." The gap is 5.5 metres: one second at a run, and two even at half speed | 5, and 63 | Sticking the raft |
+| **The same from the slope's shore** | **Yes, at a sprint.** Fourteen metres in 2.0 seconds. No gate key either. Four pulls and a dash | | As in the first row |
+| **Raft stuck at 12, sheet molten at 6, red once, and race it over the raft** | **Just.** 38 metres is 5.4 seconds, and the sap closes over the deck at 5.8 | 11, and 69 | Nothing |
+| Night gate: be in the passage behind it when the water drops | No. It's about a hundred metres from the ring, and the plug takes eight seconds | | |
+| Night gate: open the round door before the flood | No. The water shuts it | | |
+| Night gate: reach the hanging chain from the pier, the ramp or the slope | No. It's too far each time | | |
+| Night gate: use the seconds before molten sap kills | No. It's thirty metres to the low door, and the bars are down | | |
+
+**I found no way round the night gate.**
+
+### Rules broken
+
+1. **"A puzzle has to be solved. There's no way round it" (section 1). Serious.** Section 4: "Get off sooner and it stops", and rule 3 with the six seconds of a step. Fault 1.
+2. **"There's nowhere that somebody can stand for the whole fight and shoot" (section 9). Serious.** Section 7: "each opens from the outside for somebody who's been outside", and `model.py`, `["17", "K", {"bronze": 1, "w": 0}]`, which is open both ways while they're awake. Fault 2.
+3. **"When you get to hit back... and for how long" (section 9). Serious.** Section 7, stage three: "It rings again whenever it's hit, and *they* can't tell", beside "Open for 4.5 s". Fault 3.
+4. **"Every timed move is worked out from the plan" (section 14). Moderate.** The fourteen seconds.
+5. **"Made of known parts: one or two in a dungeon" (section 14).** The design counts six, and says so. That's for the other reader.
+
+**Checked one at a time, and kept:** the band and its figures, the length, the short way out, traps that can be spotted, ambushes, who made each trap, nobody shut in, one-way walls, cover decided everywhere, the major boss's own cover, bosses who can't be skipped, stages that differ, an item of our own that changes the machine, keys, no smoke, no draugr, nothing levelled, the record used whole, and the list of other dungeons.
+
+### Does it do what this kind is for?
+
+**Nearly.** The whole building is one machine, the item changes it, and the last fight uses its laws. It isn't a plain yes while the puzzle that everything builds up to can be outrun.
+
+### Every boss, run at and shot at
+
+| Who | Run straight at them | Stand far off and shoot |
+|---|---|---|
+| Counts-the-Cups, 1,200 | 7 metres, 1.5 seconds. Nothing's spoilt | Answered. They cross 16 metres in three seconds, so two arrows (282 from hiding, then 141) or two or three double spells (198). From outside, the door shuts and they heal |
+| The Old Drinker, 1,200 | Fine | Answered. One shot for each dive. From the book room it counts as leaving, and it heals. *Say so for the doorway* |
+| Listens-Below, stage one, 1,900 | 9 metres, 1.7 seconds. **The slope isn't needed.** On the flat a warrior gets seven blows for each round of the four attacks, so four rounds win it | On the slope: answered, six seconds and three arrows. The high nook: answered, since two patches don't fit in it. **From the spring house: no answer.** 37 of its squares see the middle of the knot, from 9 to 19 metres. The doorway is three metres wide and three high, and they're 4.2 and 3.8. Step into line, shoot, step out. Fourteen arrows, 24 seconds |
+| Stage two, 1,900 | Well answered. 22 a second, half speed, and they heal faster than you hurt them | **From the spring house: no answer.** Its sill is above the sap. An archer gains about 40 a second, so 48 seconds behind a door post. **From the top of the slope: weak.** There are 34 metres of slope to walk up and down between spits that you see coming. And on the squares the south corner at x 55 can't be seen from anywhere in the knot, one step from squares that see half of it. A mage with double spells gains 112 a second, which is 17 seconds, if the magicka lasts for thirteen of them |
+| Stage three, 1,900 | Good. Running is what kills you | From the far end: answered, ten seconds and about five arrows. **From the spring house:** they run to the bowstring and stop at the wall. **With a kettle: no answer** (fault 3) |
+
+**Blows from hiding aren't decided.** In stage three, creeping isn't heard at all. The guide gives a first arrow from hiding 282, so if every arrow at somebody blind counts as that, the stage is seven arrows and not fourteen. The design has to say what a blow from hiding does to them, a dagger's above all.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 9 | "Then it's your floor. Or your roof." A pitch pocket between two rings of the wood, and a machine that a plumber made from the same law | Its own law holding in the hall |
+| Pull | 8 | The key in the ceiling, lamplight and counting behind bars, the knife behind the blades, a light that beats quicker each time | A sight of the hall's sleeper from the Split, before you can reach it |
+| The areas | 8 | The level sheet against the slope, the maze of cups, the breach, the tapping room full of sun. The columns of section 5 differ all the way down | The closet, the bar room, the book room and the shed are four small square rooms from one bay |
+| The challenge | 7 | The night gate beat me at its last step but one, and the answer was better than mine. The hall's table of near misses is as good, but two or three of its "no"s aren't true | Fault 1 cured |
+| Enemies and bosses | 7 | Counting to five; a leech whose trough is its road; the shore that sets on their legs; the ear | Faults 2 and 3, and a reason to need the slope in stage one |
+| Traps and surprises | 8 | The shoes that have been moved. The nest that you hatch yourself. The loop of chain and the worn boards | Something in the spring house that isn't a creature |
+| Making sense | 7 | Every height comes from one file, and the water finally goes somewhere. But molten sap both kills and lets you jog through it, and a kettle rings for four seconds and for ever | Faults 1, 3 and 4 |
+| Pace and length | 8 | The quiet stretch that turns on you, and the silence after the lid. The third walk of the road earns its place now | Less to read in the last fight: three stages have fourteen rows |
+| The story and the people | 9 | Why the key's in the ceiling. "Down by the spike. You'll want to hold a light to it." The numbered cups | Nothing that paper can show |
+| The reward and the end | 8 | The last skin as a choice, forty heartbeats, the warm pool that you passed on the first day | A last stage that can't be won with one arrow |
+| Being remembered | 9 | The light sinking away under your feet, and then walking underneath | A hall that people tell each other about because it beat them |
+
+### Faults, worst first
+
+1. **The hall can be outrun. Serious.** The table of ways round has four versions of it. The first is the plan that nearly everybody will try first, so it will be found in a day. `answers.md` answers it with "the sheet melts", and by rule 3 it hasn't yet. *Cure: a small change, and two facts do it.* **A chain has to be held down until the water has arrived, and if you let go it stops there.** Then nobody's running while anything moves, and both races are gone. **And molten sap at rest kills at once,** or within half a second, instead of 2.6. Then put the run into `answers.md` as a wrong try, correct the fourteen seconds, and let both be refused in `model.py` with what the player sees. Look at the wasps again, because the nest catches somebody who's holding a chain.
+2. **The last boss can be shot from the spring house. Serious.** The design says that the door has swung shut and opens from outside. You *are* outside. *Cure: a small change.* The bronze door shuts behind you once you're over the sill and stays shut till they're beaten. Until you're over it, nothing in the knot can be hit. Write the link one way in the model.
+3. **A kettle holds them for ever. Serious.** They hit it, it rings, they hit it again. With the First Tap pulled they don't spin round either, so that's 28 free blows after one arrow. Without it you step sideways after every second blow. *Cure: small.* Their fist flattens it. Three kettles, one opening each, and then you've only your own quiet.
+4. **The kettles are under the gold. Moderate.** They lie on the red floor. In stage two half a metre of sap covers it, heavy things sink, and then it sets. So at stage three they're cast in amber, and so is the foot of the First Tap. *Cure: small.* They hang from the fins, or they're tall enough to stand clear, and the design says how tall.
+5. **Stage two from the top, and stage one on the flat. Moderate.** The south corner gives an archer somewhere to hide, and nothing makes a warrior use the slope. *Cure: small.* Fill the corner in, or let the spit run down the slope. In stage one, let the flat openings give less.
+6. **Blows from hiding on somebody blind. Moderate.** Decide the figure, and count the openings again.
+7. **Small ones.** The horn's red ring on the rail isn't in the views. An arrow is 136 in section 7 and 141 in the guide. The likeness between the crank under the door and the horn on the axle isn't in the table.
+
+### Have the last round's faults gone?
+
+| | Round 3's fault | Now |
+|---|---|---|
+| 1 | Two short answers to the hall, over the boat | **Shut in the model, and not in the words.** The raft's awash, and you can still cross what covers it in one second |
+| 2 | Three fights won from far off | Counts-the-Cups: gone. Stages two and three: gone from the slope's far end as round 3 put it, though stage two is still weak there. **Open again from the spring house** |
+| 3 | The slope trick doesn't fit | Gone. The squares are ten wide as far as x 43, which leaves nearly three metres on each side |
+| 4 | The dry cupboard | Gone |
+| 5 | The spring and the rivers | Gone |
+| 6 | The drop at the slope's foot | Gone |
+| 7 | The small ones | Gone |
+
+**The challenge has been given 6, 6, 6 and now 7.** The guide says to stop polishing after two. I still don't think that the idea is wrong: the night gate comes from the same idea, and it holds. But this is the third round running in which the hall was undone by something nobody had tried, and this time the "no" had a reason beside it and the reason wasn't true. If the hall is open again next round, change the hall and not its rules.
+
+### What to keep
+
+- The night gate, whole, with the bar that lifts, the water beads, the raft on its line and the ninth cup behind you.
+- The hall's designed answer: your raft left under the ceiling that used to carry it.
+- The shoes, the nest, the loop of chain.
+- The shore that sets on them. The gold that climbs and stops where you can see it.
+- One file for every height. The list of refused crossings.
+- Counts-the-Cups, all of it.
+
+### For the guide
+
+- **A reason for a "no" has to be put in seconds.** "The sheet melts" and "it kills you" are true and don't stop anybody. Beside each refusal write how long the player has, and how long the crossing takes at a sprint.
+- **A machine that takes time to move is a race.** For every change that takes more than a second or two, ask where somebody could be when it finishes.
+- **Anything that kills "after so many seconds" is a floor for that long.** Measure how far a sprint goes in it.
+- **When a boss's room has a door that you came in by, say what happens to somebody who fights from the doorway.** Check the boss against the door's width and height.
+- **Look for loops in a boss's habits:** if what they do sets off the thing that made them do it, it never ends.
+- **For a blind or sleeping boss, say what a blow from hiding does.**
+- **The comparison table shouldn't be inside the design.** A reader who's told to read the design whole will see it before making their own, as I did. Put it in a file of its own.
