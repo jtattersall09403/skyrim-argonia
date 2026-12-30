@@ -17,10 +17,12 @@ This guide is for whoever designs one of the fifty to a hundred dungeons of Blac
 
 **Fixed for everyone:** the rules just below, the measured facts, the checks in section 14, and what the owner has said each kind of dungeon is.
 
-**Everything else is a matter of taste, and you decide it afresh for each dungeon.** Where an enemy comes from, which trap goes where, how the boss comes in, what shape the place has, where the quiet moments fall, how it ends. The lists and tables in this guide are there to widen the choice. They aren't sequences to follow, or sets to complete, and something
+**Everything else is a matter of taste, and you decide it afresh for each dungeon.** Where an enemy comes from, which trap goes where, how the boss comes in, what shape the place has, where the quiet moments fall, how much story there is. The lists and tables in this guide are there to widen the choice. They aren't sequences to follow, or sets to complete, and something
 that isn't on them is as good as something that is. Where a number is given for how many or how long, it's what other games or our own examples did, and a reason beats it.
 
 Choose from what this place is, who's in it and what the player has just been through. Then look at the dungeons already designed (section 13). If yours does the same thing in the same way as one of them, do it another way. If every agent who read a paragraph here would build the same room from it, the paragraph is wrong, so say so.
+
+**What we ask is that everything is on purpose.** Most of the tests in this guide are questions to answer, and there's more than one good answer. Can somebody sprint through this? Can they shoot it from the door? Is there anything to hide behind? Yes and no are both fine, as long as you meant it and it's true. A row of swinging blades that a brave player can run through when the gap comes is a good trap. A puzzle that was meant to take ten minutes, and that somebody can run through because nobody checked, is a mistake. Write down which it is.
 
 ### Before you start
 
@@ -50,6 +52,7 @@ A dungeon isn't designed once. It goes round two loops, one of review and one of
 - **Different characters solve some things differently,** where that comes naturally. A fire spell and a torch both light the oil. If a room needs a spell, the scroll is in the dungeon, and the spell is on sale somewhere the player has been.
 - **Cover is decided, everywhere.** For each area, decide whether there's anything to get behind, under or on top of, what it stops, whether it lasts, and what it's for. No cover at all is a good answer when you chose it. The room of a major boss has cover made for that fight (sections 9 and 10).
 - **A room with a boss in it is built for that boss.** Its size, height, floor and cover are decided with the fight, before the rooms round it (section 9).
+- **Most dungeons end simply.** You beat the boss, or get to the last room, and you take the prize and leave. That's how Dark Souls levels and Zelda dungeons end, and it's a good ending. Don't add a choice at the last moment, such as who gets the prize, what becomes of the creature or whom to side with. When a dungeon can end in more than one way, it's because of something the player did or decided earlier, usually in the quest that sent them, and most have only one end.
 - **How long** depends partly on the danger band, and lengths are mixed across the province ("How long, and how lengths are spread", below).
 
 ### How long, and how lengths are spread
@@ -168,6 +171,31 @@ The levels come from cutting a normal Skyrim playthrough into fifths. They're es
 - **A mage runs out of magicka long before a boss runs out of health.** Leave them a way to get it back, such as potions, somewhere to wait, or something in the room that does the hurting.
 - **All these are where to start.** One enemy may hit far harder than the rest, and a crushing ceiling kills anybody. A boss may have twice the health, or half of it with four stages. Go over the figures for danger more often than under. None of the lengths of fights has been timed in the game yet.
 
+### When a quest sends the player there
+
+Some dungeons are only places in the world. Others are where the main quest, a faction's quest or somebody's small errand sends the player, and the main quest is going to be rewritten to send them to more. **Two stories then meet in one place, and each has its own job.** The dungeon's story is what happened here and who's in it now. The quest's story is why you came, and what it means for everything outside.
+
+**Find out first which sort it is.** The place's record and the quests that name it say so.
+
+| Who sends the player | What the quest usually needs from the place | How far it shapes the dungeon |
+|---|---|---|
+| **Nobody** | Nothing | Not at all. It can have a lot of story, or a line of it |
+| **A small quest** | One thing: something to fetch, somebody to find or kill, something to learn | Hardly. Put the thing where this place would have it, usually at the end |
+| **A faction's line** | The same, and often somebody who comes back later, or something that shows what the faction is like | Some. Who's in there, what they want and what's found should belong to that line |
+| **The main quest** | A turn in the big story: somebody met, something learnt or something won that everything after it depends on | A great deal. The main idea, the boss and the best moment should be part of that turn |
+
+**How to go about it:**
+
+1. **Agree a short list of needs before the design begins.** Whoever writes the quest writes down who or what has to be here, what the player must know when they arrive, what they must have or know when they leave, what may differ because of something they did earlier, and what mustn't happen yet. Half a page is enough. It doesn't say what the rooms are.
+2. **The designer decides the rest,** and may ask for the list to change. While the main quest is being rewritten, this goes both ways: a very good dungeon is a reason to change what the quest does there. Settle it before the rooms are drawn, and put it right in the quest, the place's record and the design together.
+3. **Make the quest's moment the dungeon's moment.** The thing you came for is what the boss holds, or what the machine was built to guard, or who the boss is. If the quest's part could be taken out and put in another dungeon with nothing else changed, it hasn't been fitted in yet. For a small errand that's all right.
+4. **Somebody may go in before they've been sent.** Decide what they find. The place can be open and complete, with the quest's thing already in it, and the quest accepts that they have it. Or it's open, and the quest's part only comes in later. Or it's shut until the quest opens it, for a reason they can see. The first is best when it can be done. The last suits the biggest moments of the main quest. Then decide what's there if they come back after they've beaten it.
+5. **It's still a good dungeon for somebody who doesn't care about the quest.** They'll skip the talk. The place, the fights and the puzzles have to be worth it by themselves.
+6. **Don't stop the player to tell the story.** Say it at the door, in the quiet places and at the end. Somebody who comes along with the player, or a voice, is one way, and in most dungeons nobody does. No long speech before a boss either, because they'll hear it every time they die.
+7. **Choices belong to the quest.** If the story branches, it branches because of what the player did before, or in talk afterwards with the people it matters to. What they chose earlier may show here: who's waiting, which side is in the hall, who helps in the last fight. The dungeon doesn't add a choice of its own (section 1).
+8. **Nothing the main quest needs can be missed or lost for good.** Its puzzles can be as hard as any, and have to be solved. But whatever the story depends on can't be sold, destroyed, killed by accident or left behind in a place that has shut.
+9. **The quest goes where the danger is right.** Nothing is set to the player's level, so an early part of the main quest sends them to a dungeon in an easy band, and a late one to a hard band. If the two don't fit, change where the quest goes and not how dangerous the country is.
+
 ## 2. The five kinds
 
 | | Made of | Length | What kills a first-time player, and very roughly how often | Worked example |
@@ -193,8 +221,8 @@ caves, nine have one or two rooms. **So one or two rooms is for wrecks, and almo
 
 ### What to work out, in order
 
-**1. What the place was, and what went wrong.** Two times, at least. It was one thing, and now it's another: a mine that broke into a tomb, a cottage with a smugglers' hall under it, a lighthouse whose
-family went down to the cellar. Skyrim's best small dungeons nearly all have this. Pinewatch is a house on top of a bandit hall. Redwater Den is a drug den on top of the spring
+**1. What the place is.** It can simply be what it looks like: a wolves' den, a working mine, a fort full of bandits. Many are better for having been something else first: a mine that broke into a tomb, a cottage with a smugglers' hall under it, a lighthouse whose
+family went down to the cellar. Several of Skyrim's best small dungeons have this. Pinewatch is a house on top of a bandit hall. Redwater Den is a drug den on top of the spring
 that poisons it. In Frostflow Lighthouse you read a family's end as you go down through it.
 
 **2. Its shape.** Draw it before anything else. These have worked before, with one of each to go and look at. Mix them, or draw another:
@@ -211,7 +239,7 @@ that poisons it. In Frostflow Lighthouse you read a family's end as you go down 
 | The place that falls on you | The way in is gone, and the whole dungeon is the way out | Kagrenzel, Darkfall Cave |
 | A building with many doors | The front, the roof, the drain or the cellar; each makes it a different place | Fort Greymoor |
 
-**3. A change on the way,** wherever it suits. New stone underfoot, new enemies, water where it was dry, darkness, or a drop. If the last room could be swapped with the first and nobody would notice, there's no change.
+**3. Often, a change on the way,** wherever it suits. New stone underfoot, new enemies, water where it was dry, darkness, or a drop. A small den may not need one. In a long place, if the last room could be swapped with the first and nobody would notice, it does.
 
 **4. What each room is for.** Write down what the player *does* in it. No two rooms in a row have the same answer, and "fights two bandits" can be the answer once. A quiet room is an answer as well. Here are some to
 set you going. The best is often one that only this place could have.
@@ -234,17 +262,17 @@ set you going. The best is often one that only this place could have.
 
 **5. The people.** Bandits aren't "bandits". They have a reason to be here and something they want. That could be a trade, a quarrel, a debt, a plan for tomorrow, somebody they're afraid of. It shows in how the place is laid out and in what you overhear. It's the same for beasts: something is nesting, or it's starving, or it was let loose.
 
-**6. The story in the things.** A few finds that add up. One good way is for each to change what the last one meant. In the Pitch Cut: a dead man lying the wrong way; four names crossed out in a
-book; three bodies pointing at a gate; the man who shut it. It can also be told by one object, by a room, by somebody still alive, or by what the enemies are doing. Go easy on notes. A player who reads nothing should still be able to say what happened here.
+**6. The story in the things,** as much or as little as the place wants. Some have a story to piece together, and some are a good fight in a good cave with a line about who lived there. Where there's more to tell, a few finds can add up. One good way is for each to change what the last one meant. In the Pitch Cut: a dead man lying the wrong way; four names crossed out in a
+book; three bodies pointing at a gate; the man who shut it. It can also be told by one object, by a room, by somebody still alive, or by what the enemies are doing. Go easy on notes. If the story matters, a player who reads nothing should still be able to say what happened here.
 
 **7. Traps.** As many as whoever lives here would have, hard to see, and different from each other (section 8). Some places are full of them and a few have none.
 
-**8. What it builds to.** Often a strong opponent, in a room made for them: a boss, the beast, a hard pair. It can also be an escape, a discovery or a choice. It needn't be in the last room.
+**8. What it builds to.** Often a strong opponent, in a room made for them: a boss, the beast, a hard pair. It can also be an escape or a discovery. It needn't be in the last room. Then it's over: no decision to make about the prize or the people (section 1).
 
 **9. The prize, the ore and the way out.** The prize belongs to the story and is worth the walk: a named weapon, a spell, a key to somewhere, a person rescued, a lot of money that is
 somebody's. Then the short way out (section 1). In 13 of the 26 Skyrim dungeons we measured, the way out was less than half as long as the way in. Find one that this place would really have.
 
-**10. Something you could miss,** in most of them: a room, a cave, a ledge, a second end to the story. Nothing points to it.
+**10. Something you could miss,** in most of them: a room, a cave, a ledge, a better weapon. Nothing points to it.
 
 ### By type
 
@@ -281,9 +309,9 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 
 ### How to make one
 
-1. **Choose the mechanic** from section 10, and say in one line what everything here does. "Darts fly down the lane while anything stands on the plate. Stones stop darts."
-2. **Write the last room first.** It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either. Counting the ways it can be set doesn't settle that. These two tests do. Let a program play it at random: if it gets out one time in three, the puzzle solves itself. Then write down the plan that a sensible person would try first. It should fail, near the end, for a reason they can see. **The rooms in the middle have to pass both tests as well,** or most of the dungeon is easy and only its end is hard. Only the first room, which teaches, is let off. Have somebody who hasn't read the answer try each room, working only from what the player sees, and write down how far their first plan got.
-3. **Work backwards.** Each earlier room uses one part of that answer. Change **one** thing at a time: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
+1. **Choose the mechanic,** from section 10 or one of your own, and say in one line what everything here does. "Darts fly down the lane while anything stands on the plate. Stones stop darts."
+2. **Know where it's going before you begin.** Writing the last room first is a good way. It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either. Counting the ways it can be set doesn't settle that. These two tests do. Let a program play it at random: if it gets out one time in three, the puzzle solves itself. Then write down the plan that a sensible person would try first. If it simply works, the room isn't hard. If it fails, they should be able to see why. **The rooms in the middle have to pass both tests as well,** or most of the dungeon is easy and only its end is hard. Only the first room, which teaches, is let off, and an easy one that you put in on purpose for a rest. Have somebody who hasn't read the answer try each room, working only from what the player sees, and write down how far their first plan got.
+3. **Then make the others.** Often each earlier room uses one part of that answer, and one thing changes at a time: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
 4. **Let the first room show the rule without explaining it.** In a dangerous band that will often kill them.
 5. **Never let two rooms have the same answer.** Three plates with three weights is one room. To check, write for each room the one thing the player has to realise. If two of those sentences say the same, it's one room, even if the layout, the route and the settings are all different.
 6. **Put enemies in it who belong to the puzzle:** in the shelter you need, at the winch, on the plate.
@@ -294,7 +322,9 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 
 ### What makes a puzzle hard without making it annoying
 
-- **The first good plan fails late.** This matters more than how many settings there are.
+**There's more than one way to be hard,** and a dungeon full of puzzles that are all hard in the same way is as dull as an easy one. In some, the first good plan fails near the end. In others you can't see at first how two things are connected, or you know the answer and it's difficult to carry out, or everything is in view and one fact doesn't fit. Choose on purpose, and differently from room to room. These have all worked:
+
+- **The first good plan fails late.**
 - **You can see all of it, and still don't know.** Put the parts in one view, so the player argues with it instead of walking about.
 - **There's one piece too few.** Two doors and one weight. Something has to be used twice, or something else has to be a weight.
 - **The obvious order is wrong,** and it's obvious why as soon as it fails.
@@ -387,9 +417,9 @@ to thinking and some to fighting, and each says which.
 - **One idea about the building,** which is also its main puzzle. The Water Temple is a tower whose water you set at three heights. The Forest Temple is a house whose corridors twist. Stone Tower turns upside down. If you can't say it in a line, look for another.
 - **Two or three mechanics that change each other.** Water, and roots that swell when wet. First one alone, then the other, then both in one room, then both during a fight.
 - **Often, a place in the middle that you keep coming back to,** where you can see what you've changed and how far there is to go.
-- **A found item,** about halfway, that opens rooms you've already seen (below).
+- **Nearly always a found item** that opens rooms you've already seen (below). Halfway is usual, and earlier or later can be better.
 - **Keys,** as many as the building needs. Zelda's dungeons have anything from none to eight small ones, and usually one for the boss.
-- **At least one miniboss.** They may guard the found item, or use it on you, or be somewhere you didn't expect a fight at all.
+- **Usually a miniboss,** or two. They may guard the found item, or use it on you, or be somewhere you didn't expect a fight at all.
 - **A boss who fights in several stages,** in a room made for it, and who wants everything the dungeon has taught (section 9).
 - **Traps, ambushes and hard ordinary fights** the whole way. It's a dangerous place that happens to be a puzzle.
 
@@ -423,11 +453,11 @@ them stuck** (section 14). A key can be other things: a severed hand for a bowl,
 
 ### The found item
 
-- It's in the way of something the player has **already tried**. Four such things at least, passed in the first half.
-- It has **four or more later uses, in three or more different ways.** The crank in the Root Cistern opens a gate, drains a well, wets a root from above, and stops a boss.
+- It answers something the player has **already tried and failed at**, and usually several such things.
+- It has **several later uses, in different ways.** Four or more is a good sign. The crank in the Root Cistern opens a gate, drains a well, wets a root from above, and stops a boss.
 - The uses grow. At a distance, against the clock, with the dungeon's other mechanic, in a fight: which of those, and in what order, comes from the item.
 - **It's good in a fight as well,** and it stays good after the dungeon.
-- It must do more than open things. If it only opens things that have its picture on them, choose another. At least two of its uses should change the dungeon's main machine, and at least one should be somewhere that nothing points out.
+- It must do more than open things. If it only opens things that have its picture on them, choose another. The best also change the dungeon's main machine, or have a use somewhere that nothing points out.
 - It can be a thing, a spell with its scrolls, a power (section 11), or knowledge.
 
 There are 28 worked out in [the catalogue](../research/dungeon-design/v2/mechanics.md), part 3. The strongest: a crank that fits every wheel; an ember lantern that melts set sap and shows what the dark hides, and costs you your shield hand; a diver's weighted belt; a cord that burns at an even
@@ -436,7 +466,7 @@ speed, for doing two things at once; a second handle that lets every lever be pu
 ### What goes wrong
 
 - **Walking.** The Water Temple is hated for changing the water a few steps at a time. Any change must be possible within half a minute's walk of where it's needed, and done in five seconds.
-- **A last puzzle that's only long.** The hardest puzzle in a major dungeon has to pass the same tests as a small puzzle dungeon (section 4): the first good plan fails late, and somebody working the controls at random hardly ever gets out.
+- **A last puzzle that's only long.** The hardest puzzle in a major dungeon has to pass the same tests as a small puzzle dungeon (section 4): the first sensible plan doesn't simply work, and somebody working the controls at random hardly ever gets out.
 - **A machine that breaks its own rule.** Go through every state it can be in, and every room it touches, and write what happens there by itself, the first time included. If hot water melts sap, it melts all the sap it reaches.
 - **Not knowing what you changed.** You see it, from where you stand, or you hear it and can look.
 - **Wings that don't touch.** Four errands and a door isn't a dungeon. What you do in one wing has to matter in another.
@@ -460,7 +490,7 @@ Three things are true of every one of them:
 
 1. **It gets harder.** The first rooms let you learn how these people behave. Each stretch asks more than the last, with an easier room here and there to breathe in, and the last ones use everything you've met.
 2. **The problem keeps changing.** No two rooms ask for the same thing. If you could describe two of them in the same sentence, one goes. Test it as you'd test a puzzle: write down what the player has to realise in each room, and compare the sentences.
-3. **New things come in along the way that change how sneaking works.** Each one arrives alone, in a room where it's plain what it does. Later it's mixed with the earlier ones. A big dungeon wants six or more of them.
+3. **New things come in along the way that change how sneaking works.** Each one arrives alone, in a room where it's plain what it does. Later it's mixed with the earlier ones. A big dungeon wants a good many of them.
 
 **Which things those are is for you to find,** by the method in section 1, "Research what you're using". A good one changes where the player stands, when they move or who they deal with first, and somebody could guess what it does before they try it. A bad one is scenery, or a different noise to avoid. "Things that change sneaking", below, is where to begin and not where to stop.
 
@@ -553,7 +583,7 @@ These come from going through Zelda, Dark Souls and Skyrim room by room. [The st
 - rain, which the player can't count on, and the changing of the guard, which is mostly waiting;
 - a crowd to walk among, or clothes to pass as one of them.
 
-**Give each area a reason why killing them quietly one at a time is a risk:** two who watch each other, one who takes more than one cut, a runner. It can still be done, and killing everybody is still a full way through. But players find Skyrim's sneaking dull when a hidden archer empties every room from the same corner.
+**In most areas, give the player a reason why killing them quietly one at a time is a risk:** two who watch each other, one who takes more than one cut, a runner. Now and then, let somebody clear a room that way, because it's fun. It can still be done anywhere, and killing everybody is still a full way through. But players find Skyrim's sneaking dull when a hidden archer empties every room from the same corner.
 
 **Most of these have still to be tried in our game,** and the study says which and in what order. The ones to try first are a hunter who can't see, a moving light, somebody running for a gong, and a floor that makes a noise. If one doesn't work, choose another before you build the room round it.
 
@@ -621,7 +651,7 @@ afraid of fire. A bell that wakes the room you just crept through.
 - **Somebody with the Light Foot perk never sets off a pressure plate.** That's fine for an ordinary trap, because they earned it. A plate that's part of a puzzle is made so that it feels everyone.
 - **Tripwires, hanging lamps and falling rocks work once.** Plates, blades, darts, spears and rams are ready again as soon as nobody's on the plate.
 
-**Things that burn, drown, freeze or poison** aren't blows, so the figures for blows don't fit them. Decide four things: how long before it hurts, how much it takes each second, when it kills outright, and how long you need out of it to recover. Keep the harm even, so that the player can learn it. Somebody can open the menu and drink a potion with time stopped, so slow harm that has to be deadly needs a point where it simply kills. Then add up what a perfect run costs from the door to the way out, and set it beside the health of the three players.
+**Things that burn, drown, freeze or poison** aren't blows, so the figures for blows don't fit them. Anything that kills after so many seconds is safe ground until then: work out how far somebody can sprint across it in that time, and decide whether you want them to. Decide four things: how long before it hurts, how much it takes each second, when it kills outright, and how long you need out of it to recover. Keep the harm even, so that the player can learn it. Somebody can open the menu and drink a potion with time stopped, so slow harm that has to be deadly needs a point where it simply kills. Then add up what a perfect run costs from the door to the way out, and set it beside the health of the three players.
 
 **Water isn't a lock.** Many players will be Argonians, who breathe it. A flooded passage can hide the way, slow people down or have something living in it. It can't be what keeps them out.
 
@@ -694,10 +724,10 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 **How to design one**
 
 1. **Who are they, and why are they here?** One line. The best ones are sad or frightening before they move.
-2. **What do you have to work out?** Say it in one line as well. "Get her to charge into the bell."
+2. **What makes this fight different?** Say it in one line as well. It may be something to work out ("get her to charge into the bell"), or simply how they fight, how hard they press you, or where you are. Many of the best are plain duels.
 3. **The room.** Decide the size from the boss. A duel often wants a circle 20 to 28 metres across. A beast needs at least four times its own length one way and three the other, and a ceiling half as high again as it
    can reach. A crocodile 8 metres long fights in a court 34 metres across. The largest monsters (a 39-metre serpent, a 26-metre kraken) don't come indoors: they have a flooded hall, a sea cave or the open sky, and may show only a part of themselves. Then choose the cover, the floor and the light, by "Using the room" below.
-   **Then run straight at them.** Measure the way on the plan's squares, by program, and count the seconds from where the player comes in to where the boss stands, and say what happens in those seconds. It's the first thing that most fighters try. If reaching the boss ends a stage or spoils their idea, something has to be in the way. **Then don't run at all.** In each stage, stand as far off as the room allows with a bow or a spell, keep still, and say what the boss does about it, in metres and seconds: how long the room is, how far each attack reaches, how fast they come, and how many arrows that is. **Most of the time the answer is that they run at you and hit you,** or walk into cover, and that's all it needs. Don't invent a trick for it. The test is there for a boss who's held in one place, can't see, can't cross something or shoots from a perch, because then nothing comes. A stage that has no answer to that is over for two of the three builds before it begins. **If a stage ends when somebody else dies, do both tests on them as well,** with each build's best blow: a first arrow from hiding, a spell from both hands. Then look for the corner that the boss can't shoot into, because that's where people will take the helper. Say what's under, behind and on top of anything the boss stands on, and what happens there once they've left it.
+   **Then run straight at them.** Measure the way on the plan's squares, by program, and count the seconds from where the player comes in to where the boss stands, and say what happens in those seconds. It's the first thing that most fighters try. If reaching the boss quickly spoils the fight you had in mind, put something in the way. If it's a brave way to win a stage, and you meant it, leave it. **Then don't run at all.** In each stage, stand as far off as the room allows with a bow or a spell, keep still, and say what the boss does about it, in metres and seconds: how long the room is, how far each attack reaches, how fast they come, and how many arrows that is. **Most of the time the answer is that they run at you and hit you,** or walk into cover, and that's all it needs. Don't invent a trick for it. The test is there for a boss who's held in one place, can't see, can't cross something or shoots from a perch, because then nothing comes. A stage that has no answer to that is over for two of the three builds before it begins, so it has to be something you wanted. **If a stage ends when somebody else dies, do both tests on them as well,** with each build's best blow: a first arrow from hiding, a spell from both hands. Then look for the corner that the boss can't shoot into, because that's where people will take the helper, and try the fight from the doorway. Say what's under, behind and on top of anything the boss stands on, and what happens there once they've left it.
 4. **How they come in.** Seen from far off, heard for an hour, already sitting there, taken for somebody else, or out of nowhere. Which of those fits who they are?
 5. **Five to seven attacks.** For each, what it looks like, what to do, and what you get for doing it. They should ask for different things from the player: patience, nerve, moving in, getting away, not drinking just now. Build the set from the body and the weapon, so that no two bosses have the same one.
 6. **When you get to hit back.** After which attacks, and for how long. More than one good opening. Then take their health from the table in section 1, and count: how many blows does each opening give, and so how many openings does the fight need? Count an opening in seconds: how long it lasts, less the time to run in, divided by how often a blow lands ([danger](danger.md)).
@@ -724,7 +754,7 @@ This goes further than Dark Souls did. [Six of its 26 boss rooms](../research/du
 
 **How to design it:**
 
-- **Start from the attacks.** For each one, what in the room could answer it? At least two of the boss's attacks should be much easier for somebody who uses the room well.
+- **Start from the attacks.** For each one, what in the room could answer it? Some of the boss's attacks should be much easier for somebody who uses the room well.
 - **The boss has an answer too.** They break it, go round it, reach over it, set fire to it, or wait on the far side of it. There's nowhere that somebody can stand for the whole fight and shoot. Check every ledge and corner for that.
 - **Decide how long it lasts.** For ever, for one blow each, until the second stage, until the tide. If it gets used up, the player should be able to waste it.
 - **It changes with the stages.** What saved you in the first is gone in the second, or is in the way, or is being used against you.
@@ -1038,7 +1068,7 @@ against the list first:
 - No habit. If the last three all open with an ambush at the door, or the short way out is always a lever and a gate, this one does it differently.
 - No trick twice. A second foreman who locked his men in isn't a surprise.
 
-**Rewards.** Half of what's worth having is off the main path, and something's worth having in each long stretch: a weapon with a name, a spell, ore, a map to somewhere, a merchant who moves to town, a short way back. The best is a thing that changes how you play. Knowing something counts too.
+**Rewards.** The main prize is at the end. Put plenty of the other things worth having off the main path, and some along the way in a long dungeon: a weapon with a name, a spell, ore, a map to somewhere, a merchant who moves to town, a short way back. A thing that changes how you play is always good. So is a sword that's simply better than yours.
 
 ## 14. What has to be written, and how it's checked
 
@@ -1049,7 +1079,7 @@ Nothing is built until all of this is there, in the form the examples use.
 3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
-6. **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
+6. **If a quest sends the player here,** the list of its needs, and where each is met (section 1). **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
 7. **What to build it from,** as the table described in "Can we build it?" just below.
 
 ### Can we build it?
@@ -1104,7 +1134,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 **Then, in this order:**
 
-1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Give it every room's place, floor and ceiling as well (`boxes`), and it fails if two of them run into each other or have less than half a metre between them, or if there's more than one level and you haven't given it any. It also lists the rooms that the quickest way to the end never enters. **A door that opens from one side only is one-way until somebody has opened it.** After that it's open from both sides, for good. So write a bolt, a bar or a ladder let down as a thing with two states, and see whether the puzzles still have to be done once it's open. Only a fall is one-way for ever. **The plan's "no" needs a reason as much as its "yes".** Wherever it refuses a crossing that looks possible, write down what the player would see stopping them. The checker believes what it's told, so a way round the hardest puzzle that you left out will never be found by it. **It doesn't know how long anything takes, either.** For every machine that moves, sprint from each spot where somebody could be standing when they start it, and see whether they're across before it gets there. **Write every fall, and every push off an edge, as a way down,** and look at that list: a fall may cost the player something, and it mustn't be a short cut past half the dungeon. The same goes for a front door. In a stealth dungeon, prove that somebody who sneaks can't take the fighter's short way in. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies. Put anything hidden, asleep or set in the plan as well, so that you can ask whether it was set off before anybody was there to see it.
+1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Give it every room's place, floor and ceiling as well (`boxes`), and it fails if two of them run into each other or have less than half a metre between them, or if there's more than one level and you haven't given it any. It also lists the rooms that the quickest way to the end never enters. **A door that opens from one side only is one-way until somebody has opened it.** After that it's open from both sides, for good. So write a bolt, a bar or a ladder let down as a thing with two states, and see whether the puzzles still have to be done once it's open. Only a fall is one-way for ever. **The plan's "no" needs a reason as much as its "yes".** Wherever it refuses a crossing that looks possible, write down what the player would see stopping them. The checker believes what it's told, so a way round the hardest puzzle that you left out will never be found by it. **It doesn't know how long anything takes, either.** For every machine that moves, sprint from each spot where somebody could be standing when they start it, and see whether they're across before it gets there. **Then decide whether you want that.** Running through when there's a gap can be exactly the fun of a trap, as it is under the blades in Sen's Fortress. But if a puzzle is meant to be solved, running mustn't solve it, so make sure that it can't. In both cases write down that you meant it. **Write every fall, and every push off an edge, as a way down,** and look at that list: a fall may cost the player something, and it mustn't be a short cut past half the dungeon. The same goes for a front door. In a stealth dungeon, prove that somebody who sneaks can't take the fighter's short way in. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies. Put anything hidden, asleep or set in the plan as well, so that you can ask whether it was set off before anybody was there to see it.
 2. **The surprises.** For each one, write what sets it off, where the creature is then, and where the player has to be standing. Check on the plan that all three can be true at once. If light, sight or sound passes between floors, work it out with the heights in, and never one floor at a time.
 3. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
 4. **The two loops** of section 15: the design is reviewed until it passes, and then it's played on paper until it scores at least 9 out of 10 on everything. Nothing below happens before that.
@@ -1149,12 +1179,12 @@ Look it up before you say how sure you are. The places to look are [how things m
 | **Pull** | You always want to see what's next, and you go looking without being told to |
 | **The areas** | They differ in shape, height, light and how you move, and you could draw the place from memory |
 | **The challenge** | The thing this kind of dungeon is about, below, is hard, it's fun, and it keeps changing |
-| **Enemies and bosses** | Each asks for a different answer, you can work out what it is, and the room matters to the fight |
+| **Enemies and bosses** | The fights are good and they differ. You can work out what each asks of you, and the rooms suit them |
 | **Traps and surprises** | They catch you, they differ, and afterwards you can see what you missed |
 | **Making sense** | When you die, get stuck or get past something, you can say why. Nothing contradicts itself |
-| **Pace and length** | It has quiet and loud, it builds, no stretch drags, and it's as long as its danger band asks |
-| **The story and the people** | You know what happened here and who these people are, mostly from what you saw |
-| **The reward and the end** | The prize was worth it, the last part is the best or close to it, and the way out is short |
+| **Pace and length** | No stretch drags, it changes when it should, and it's as long as its danger band asks |
+| **The story and the people** | There's as much story as this place wants, and it works. What there is comes mostly from what you saw |
+| **The reward and the end** | The last part was worth getting to, and so was the prize. It ends cleanly, and the way out is short unless there's a good reason |
 | **Being remembered** | You'd tell a friend about it, and it isn't like any other in the list |
 
 What "the challenge" is, for each kind:

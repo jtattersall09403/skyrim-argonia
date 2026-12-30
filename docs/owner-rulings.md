@@ -2808,3 +2808,15 @@ The rule: Whether a dungeon can be built is part of the dungeon guide and of the
 - **Bosses can't be skipped** (owner, chat, 2026-12-30): "Bosses: getting past one without fighting has to be harder than the fight, or cost you part of the prize" you shouldn't be able to skip them.
 
 The rule: A boss can't be skipped: not crept past, talked round, paid off or run past. The way on, the prize and the way out wait until the boss is beaten; cleverness makes the fight easier. A stealth dungeon's last room is still won by sneaking, as he asked, so whoever is there is a guard and not a boss.
+
+- **Dungeons end simply** (owner, chat, 2026-12-30): "Simplify our requirements in the guide for endings. This sounds just dumb to me ... how do dark souls levels end? How do Zelda dungeons end? Both of those you just best the boss and get a reward. Even Skyrim, mostly if there are multiple endings it's because of choices you made earlier, not some random choice at the end."
+
+The rule: Most dungeons end simply: beat the boss or reach the last room, take the prize, leave. No choice is added at the last moment. Where a dungeon can end in more than one way it comes from what the player did or chose earlier, usually in the quest that sent them.
+
+- **Everything in a dungeon is intentional, and no one shape is forced** (owner, chat, 2026-12-30): "Always obey our golden rule about not forcing one shape everywhere (apart from certain fundamental things like almost always having a shortcut way back at the end) ... It's just that everything should be intentional. If you design a puzzle to not be beaten by simple sprinting, then make sure it can't be. If a puzzle can be beaten by sprinting, was that intentional? Check for anywhere else that we're forcing a single shape on everything when we shouldn't be."
+
+The rule: The guide's tests ask whether something was meant, not for one answer. Sprinting through a trap may be exactly what the designer wants; a puzzle meant to be solved must not be beaten by it. Only a few fundamentals, such as the short way out, hold nearly everywhere.
+
+- **Dungeons that quests send the player to** (owner, chat, 2026-12-30): "some dungeons will be places the main quest sends you to (I am going to reauthor the main quest to send you to more of these) or a faction quest does, or even just some minor questline. So how do we handle that?"
+
+The rule: The dungeon guide says how a dungeon and the quest that sends the player there fit together, by who sends them: nobody, a small quest, a faction or the main quest. The owner will rewrite the main quest to send the player to more dungeons.

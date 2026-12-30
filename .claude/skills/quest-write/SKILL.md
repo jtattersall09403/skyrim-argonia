@@ -93,7 +93,7 @@ reads only the "Local quests" bullet under "Line types" in questlines.md.
 
 A quest that sends the player into a dungeon (a place where somebody had a reason to make puzzles or traps, by that guide's section 1; a
 village's cave gets none) takes its obstacle from that place's own works: read
-[dungeon-design](../../../docs/design/dungeon-design.md), sections 1, 2 and 10, for which of the five kinds it is and what a puzzle there may be made of. Every dungeon that the main
+[dungeon-design](../../../docs/design/dungeon-design.md), sections 1, 2 and 10, for which of the five kinds it is and what a puzzle there may be made of. What the quest and the dungeon each decide, and a choice belonging to the quest and never to the dungeon's last room, is in its section 1, "When a quest sends the player there". Every dungeon that the main
 quest sends the player into has such problems on the quest's path, and its central puzzles have to be solved to go on: they take thought and no
 particular skill, so every build can solve them and no way round is written. A stage says that the way opens when the puzzle is solved. Where a way
 wants a spell, an earlier step of the quest teaches or sells one, and the dungeon has a scroll of it that some other build is better placed to get.

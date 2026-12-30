@@ -109,7 +109,7 @@ the document's own extrapolation, derived from cited lore and never from nothing
 - *A treasure hunt goes through a real dungeon.* Every main quest that sends the player into a dungeon (a place where
   somebody had a reason to make puzzles or traps) gives
   it puzzles that have to be solved to go on, and is long, with many rooms on several levels, in safe country too
-  ([dungeon-design](../../../docs/design/dungeon-design.md), sections 2 and 6). The outline's needs of that place say so, with what the puzzles are about.
+  ([dungeon-design](../../../docs/design/dungeon-design.md), sections 2 and 6). How the quest's needs and the dungeon's design are fitted together is in its section 1, "When a quest sends the player there". The outline's needs of that place say so, with what the puzzles are about.
 - *A title is true of its quest, and no two beside each other are built alike.* A line's titles are written together,
   in one list, as Skyrim's are: a thing (Blood on the Ice), an act (Hitting the Books), a place reached or left (Under
   Saarthal), a person's (Ill Met By Moonlight; Arniel's Endeavor), a single word (Alduin's Wall; Unbound), and only now
