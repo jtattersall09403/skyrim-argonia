@@ -1086,6 +1086,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 - **Low gaps and short falls.** Nobody gets shorter by creeping, so nothing the player has to go through may be lower than 1.8 metres. A fall starts to hurt at about 8.6 metres (section 10 has the figures), so a shorter one needs something at the bottom that does the harm. Both are in [our list of what a small place can promise](../research/skyrim/minor-place-promises.md).
 - **A copied spell or trap that does more than you wanted.** Read everything the original does before you borrow it. Something that freezes a boss may also stop it being hurt.
 - **Seeing outside from inside.** An indoor place can't show the country outside it. A window, a ledge or a roof walk shows a painted sky or a view that we make for it. An indoor place under open sky is rare in Skyrim too, so try one before a dungeon rests on it.
+- **Anything that goes through a loading door.** Nobody can be seen, heard, talked to or shot through one. Two rooms that have to know about each other belong in the same indoor place.
 - **Somebody sitting down** faces the way the chair does. A guard who has to look about does it on his feet.
 - **Saving, loading and leaving halfway through.** Everything that moves has to come back the way it was left.
 - **Too much at once:** how many people fight in one room, how many lights reach one spot, how much is in view across a big hall.

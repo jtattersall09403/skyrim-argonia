@@ -255,3 +255,124 @@ I read them after marking.
 2. **Test a boss by running straight at them.** Section 9 says to check every ledge for somewhere to stand and shoot. It should also say: from where the player comes in, how many seconds is it to the boss, and what happens in them? If a stage can be ended by reaching somebody, time it.
 3. **Compare with the worked examples too, piece by piece.** Section 13 compares a new dungeon with the list, and the examples aren't in it. Put the six examples in the list, with the jobs that people and rooms do in them, such as "a survivor who changes the last fight".
 4. **Say what a quest pays when its boss isn't beaten.** Other quests written before the rule will have the same hole.
+
+## Loop 1, round 2: Can we build it? (the second reader, 30 December 2026)
+
+**Not as it's drawn. Yes, once the changes below are made.** None of them touches the idea, and nothing here needs a plugin of our own. Four things are a plain no as written: talking through the gate, how Meeli sees, the three in the hall not noticing somebody who climbs over the kerb, and going under the hammocks. It also has to wait for two kits that nobody has started, and for the tool that lets one thing work another in the same room.
+
+### What I read, and what I couldn't
+
+I read the whole design, its maps, the first round here, *moving-things*, *engine-extensions* and *minor-place-promises*, and the parts that bear on this of the guide, the measured tables, the blocks, *mechanics*, *puzzle-mechanics*, the kits register and the database. The rooms were compared by hand from the maps. I ran nothing in the game. The game's own files aren't on this machine, so where I say what a record or a script does, it's from our own notes, which are named. The Creation Kit's wiki refused me when I tried to open it, so nothing here rests on it unless one of our notes quotes it. I opened one script outside our files: [Enderal's copy of the mining script](https://git.eddoursul.win/enderal/enderalse/raw/commit/08b2274e434469208fa6f94af74d4d1a4f175e54/source/scripts/mineorescript.psc). Its makers have changed it, so it's a hint about Skyrim's and no more.
+
+Short names: *measured* is `docs/research/dungeon-design/v2/skyrim-measured.md`, *promises* is `docs/research/skyrim/minor-place-promises.md`, *moving* is `docs/research/skyrim/moving-things.md`, and *blocks* is `docs/design/blocks.md`.
+
+### What has to change
+
+1. **The gate, its hatch and J'mhad. No, as written.** The landing is outdoors and the hall is indoors, so the gate is a door that loads. Nobody can talk through one: "NO through a closed load hatch (the other side is another cell). ONLY SO through bars or a grate in the same cell" (*promises*, line 101). The block that the design names (*blocks*, line 126) is a caged person in the same place as the player. For the same reason, the saw in the hall can't be heard on the grass or the landing, and Tiran's hammering on one side can't be heard on the other, unless a second sound is put there. *Cure:* put the foot of the shaft, the landing and the gate in the same indoor place as the mine, with the way in at the head of the stair, and light it from above with painted sky. That's nearly the design's own plainer version, and it also does away with the 12-metre pit in the open ground. The hatch is then a real hole with bars, and he speaks when somebody comes near. The saw on the grass becomes a second sound, which stops for good when the sawing does.
+2. **Nearly everything here works something in the room you're standing in, and we can't do that yet.** The design says that two levers need it. By my count so do the truck, the wall, the alits behind it, the slab, the planks, the box, the saw and waking everybody. Our place layer doesn't write that kind of link (*moving*, lines 76 and 77), and the quest form refuses to switch anything in the place where the player is (`tools/questform/rules.py`, line 1084). So this isn't two levers. It's the first thing to build, and the dungeon stands on it.
+3. **Two of the three kits don't exist.** Imperial Workings and Wild Deep are only "planned", and Xanmeer Stone is "in work" (`newworld/places/kits.jsonl`, lines 4, 10 and 11). The register gives them about 78 and 108 pieces. The table says "Nothing beyond our Wild Deep kit", as if we had it.
+4. **Meeli and the light. No, as written.** "Without one she sees nobody until they're a few metres off" isn't what the game does. By the guide's figures, somebody creeping in plain view is noticed at about 20 metres, and the dark hardly helps anybody who's moving. Nobody here has measured what a held torch adds (`stealth-changes.md`, line 224). I found no source for her shooting at a torch that's been left on the planks, and throwing one needs a mod that we don't hold. *Cure:* she waits as people do in an ambush, and a script wakes her when somebody on the staging has a light in hand, or comes within a few metres. A light made by a spell has to count too. *Plainer:* she shoots at whoever is on the open planks, as the design already says.
+5. **The hall and the kerb. No, as written.** Nobody can creep while climbing (*promises*, section 5), so the player comes over the kerb standing up, about 12 metres from Safiya, in lamplight. The game's own noticing will catch them whether or not the saw is going. *Cure:* the three wait with the game's own ambush script, which keeps them from starting a fight until something wakes them (*measured*, line 886). The saw's script wakes them if somebody comes over in a pause, or gets more than a few metres from the kerb. A blow wakes them too.
+6. **Under the hammocks. No.** Nobody in Skyrim gets shorter by creeping, and an opening has to be 1.8 metres high for player and people alike (*promises*, line 42). These hang at chest height. Tiran can't run under them, and "whoever ducks under them" can't. *Cure:* hammocks with nothing solid in them, which people walk through, or Tiran comes round by the wall. A hammock that's cut down is a swap: hammock and sleeper go, and the sleeper is on the floor.
+7. **The levels don't fit.** The other reader has this, and I got the same answer from the maps. The gallery ends about 32 metres west and 24 north of its well, and the valley's roof is 21 metres above the grass of the clearing. The game wouldn't mind, because indoor places needn't agree with the ground above them. The builder and the old plan in the pay office would. *Cure:* run the gallery east, which is about the same length, and either lower the valley's roof to about 25 metres or move the valley away. Make the lake and the well one water level, because they're one stretch of water.
+8. **The traps' harm isn't what the borrowed traps do.** Falling rock does 20 to 50, by the place's level (*measured*, line 313). Darts do 1 to 3 and some poison (line 293). The design wants 114 to 132. Each trap needs a copy of ours with one fixed figure, which also keeps to the rule that nothing is levelled. For the roof, `TrapRiggedRockFall01` is the better piece: 23 are placed in 12 dungeons, and it's an animation with no harm of its own (line 310). We'd add a volume that hurts.
+9. **The alit needs a record of its own.** *King of the Murkmire*'s has its health set by the player's level, so we need a copy with a fixed level, health and bite. That's small, but the bill says "none new" and stops there.
+
+### Everything unusual, one by one
+
+"After a trial" also covers whatever I couldn't find out. Rows marked * need the same-room tool first (change 2).
+
+| What | Verdict | Why |
+|---|---|---|
+| The truck slides down the track * | Yes after a trial | Scripts slide placed blocks between two marks, and The Wheels of Lull moves a mine cart that way (*moving*, lines 68 and 119). Nobody rides it, which spares us the worst of it. Whether its solid part keeps up with its look is to be seen |
+| The truck kills what's on the rails * | Yes after a trial | At 9 metres a second it crosses a 3-metre volume in a third of a second, and I found no source that says a travelling volume always catches somebody. *Safer:* fixed stretches of track that turn deadly in time with it |
+| The refuge holes save you | Yes | They're outside the volume |
+| The truck is sent by a light, or by somebody running * | Yes after a trial | Asking whether a torch is in hand is itself "to be tried". I found no source for running. *Plainer:* anybody who isn't creeping |
+| Hask's shove | Yes after a trial | Nobody has measured how far a stagger carries somebody. "Goes past you on to the rails" only in the plainer version: he fights in the hole |
+| Pell takes an ankle | Only in the plainer version | Harm, a stagger and a push. There's no hauling against his pull |
+| The push off the stair | Yes after a trial | The audit's figures (lines 702 and 704) are another toolkit's, and they show a stumble and not a fall |
+| Pell on his slung plank, stabbed through the treads or cut down * | Yes after a trial | It's in the room and not in the table. Things that break when struck are common (131 barricades, *measured*, line 494), but a blow that sets something else off is new to us. The ropes break, and he's switched for his body at the bottom |
+| The cups on a string | Yes | A tripwire and a noise, both common |
+| The vein that shakes the wedge * | Yes after a trial | Nothing measured is set off by a vein. In Enderal's copy, mining is an animation that holds the player, stops them creeping and is refused in a fight. If Skyrim's is the same, **the player can't step away when the slab goes**, so it needs a second's warning after they're let go. It would also mean that nobody mines while Meeli is shooting |
+| Hammering the wedge in, or knocking it out * | Yes after a trial | Two things to use, and a swap |
+| The rotten planks, for the player * | Yes after a trial | Rannveig's trap door opens to any creature's weight, but it shuts again after 4 seconds (*measured*, line 471). Swap whole planks for broken ones and leave them |
+| The planks, for an alit | Yes after a trial | It needs walking mesh over the hole. Afterwards an unseen box has to send the next alit, and Corvus, by the beam |
+| Testing the planks with a stone | No | We hold nothing that throws one. The rats' line and the beam are enough |
+| The plank wall goes, and people walk through * | Yes after a trial | Skyrim does it with an unseen box over mesh that's already there (*moving*, lines 69 to 71). We never have |
+| Tiran runs for the gate | Yes | He's simply set in the hall if he gets away. With change 1 he can really run there |
+| Leave to dig | Yes, with care | Gold, skill and peace are blocks. Peace works on a whole side at once, so Pell, the mine's crew, Safiya with Dral, and J'mhad each need a side of their own |
+| The plank ladder | Yes | It's a door for the player only. The design has it ending 4 metres up and also putting you at the foot. Pick one |
+| Sleeping in hammocks | Yes | **We hold hammocks, and the block is written** (*blocks*, "The hammock bed"). It's still to be seen in the game. The bill needn't have a new one |
+| Climbing the shaft, the shelf and the well | Yes after a trial | No climb has been seen in our game (*promises*, line 69). The well's 22 metres costs about 166 stamina, as the design says |
+| The leap into the lake | Yes | *Promises*, line 74. The least depth isn't measured, but this is 6 metres |
+| Alits biting, running and leaping | Yes | They're a dog's body. A leap is among the attacks they have |
+| Alits that hide in the ferns and come out at your side | Only in the plainer version | I found nothing that shows a dog's body doing it. They'd walk set lanes and then run straight in |
+| Alits when you're out of reach on a rock | Yes after a trial | Players say that they back off or run in circles. Our files don't say |
+| The old mother puts only her head in | Yes after a trial | At twice the size she's about 2.4 metres wide and 2.8 high, and the doorway is 2 wide. It isn't in the table |
+| Hiding in ferns | Yes after a trial | Whether a fern blocks a creature's sight isn't in our files. If it doesn't, the thickets need unseen walls that stop sight and nothing else, or a script |
+| Creeping to see feet | Yes after a trial | "The player's eye drops when they creep" has no source |
+| Teeba-Lan, and J'mhad giving up when he comes | Yes | People switched on and off, and our peace block. He needs a way for his feet up out of the well, or he's set in the hall |
+| The drowned gallery | Yes, as one indoor place | Using a door while swimming is unmeasured (*promises*, line 63). If the valley is split off for weight, put the door on the dry sill of the well |
+| The air in it | Yes, with one moved | From the lake's surface to the first air is about 11 metres by my measuring, and the rule is 10. Move it 2 metres nearer. How much our swimming mod slows people is unmeasured |
+| Slaughterfish | Yes | Common |
+| The saw, twenty seconds on and eight off * | Yes after a trial | Things on a timer exist. See change 5 for what it can and can't do |
+| People sawing | Only in the plainer version | A person at each end doing some other work with their hands |
+| Safiya moves to a new place after each bolt | Yes after a trial | We've nothing that shows a person doing this in the middle of a fight. *Plainer:* one place |
+| She takes eight seconds to wind | Yes after a trial | I found no source for setting a reload's length. Time the real one before the fight is balanced on it |
+| "Her elbow comes up", "rests it on the rail" | Only in the plainer version | She has the movements that Skyrim's people have. The sign has to be her voice, or the crossbow coming level |
+| The bird and the crates stop bolts | Yes after a trial | The solid part has to follow the bones, and bolts will go through the gaps. People have to be able to walk round it |
+| A bolt that splits a shield, hooks that pull one down, props that stop a bar | Only in the plainer version | A heavy blow that staggers a blocker |
+| The change at half her health * | Yes after a trial | The block for a yield acts when somebody's beaten down (*blocks*, line 211). Half-way is a small script of its own, which isn't in the bill |
+| She drinks when you step back | Yes after a trial | No source for when a person drinks. The script can do it, with a sound |
+| She yields, and the choice of three | Yes | A block |
+| The box comes up * | Yes | It's switched on when the sound ends |
+| The dart room | Yes | See change 8 for the harm |
+| The pit in the open ground | Drop it | See change 1 |
+| The valley's painted sky | Yes | As long as nobody looks out through a hole |
+
+### People walking where things have changed
+
+There are four places: the plank wall, the rotten planks, the rails after the wreck, and the bird in its frame. The first two need mesh laid from the start and an unseen box, switched on or off. The wreck has to end clear of the only way through, or have a box of its own. An alit that falls stays at the bottom, so nothing the quest needs should go over those planks.
+
+### Saving, and coming back
+
+- Putting the truck at the bottom if somebody loads while it's rolling is right. The script has to do it on loading, and the dead stay dead.
+- The saw's script has to work out afresh whether it's in a pause, and not trust what it remembered.
+- **Coming back later isn't covered.** A place that resets puts back its creatures, doors, traps and what its scripts remember, but not what was switched on or off (*puzzle-mechanics*, line 100). The truck could be at the top again with the wall already broken. *Cure:* mark the place never to reset, and keep every change in the quest.
+
+### How many fight, and how much is in view
+
+The design says that three is the most. I get more. If somebody sends the truck and stays in the cavern, two alits, Corvus and Meeli are all there, and Hask if he's alive: four or five. In the berths, Meeli can be shooting while three wake. The game can carry that. It's the player who may not, so each group should help only its own.
+
+The valley is the heaviest view. I counted 482 squares of tall fern and 34 trunks in about 60 by 55 metres, with a lake, the bones and a pyramid. The ferns have to be big clumps joined into a few models, with nothing solid but the trunks.
+
+### The bill, counted again
+
+| | The design says | I count |
+|---|---|---|
+| Scripts | 2 | **About 5:** the truck, the saw and who it wakes, the vein and its slab, Safiya's half-way change and her marks, and one that wakes somebody when a light is seen. The tool for working things in the same room is on top, and it serves everybody |
+| Models that move | None | **None**, if the planks and the wall are swapped |
+| Models that don't | About 16 | **25 to 30.** Not in the bill: the hatch and its bars, the white rag, the bare-stemmed fern, the rotten planks whole and broken, Pell's plank and ropes, the bird's frame, the half-made crates, the miners' pictures. The hammock comes off |
+| Creatures | None | **None new, one changed:** the alit, and a larger one |
+| Kits | 3, as if held | **2 not started, 1 in work** |
+| Plugins of ours | None | **None** |
+
+**What another dungeon could use:** the truck's script, the saw's, the one that sees a light, every mine model, and both kits. The four birds, Safiya's script and the valley's bones serve only this place.
+
+The place's record and quest 6 (`story/design/quests/lines/merchants.md`) still say that the quartermaster can be bought off. Whoever builds from them will build the wrong thing.
+
+### To be tried first, in this order
+
+1. One thing working another in the same room: a lever that takes away a wall, with somebody walking through afterwards.
+2. The truck: does it kill the player, a person and an alit on a slope, and what does a save half-way down do?
+3. Climbing 22 metres and coming over a kerb beside three people who are woken only by the script.
+4. The planks under an alit, and then a second alit.
+5. The vein: can the player get clear after the stroke that drops the slab?
+6. Safiya: marks between bolts, the real length of a reload, the change at half, and the yield.
+7. Meeli and a light in the hand.
+8. The push on the stair, and Hask's shove.
+9. The mother at a 2-metre doorway, alits with somebody out of reach, and whether ferns hide anybody.
+10. The swim, at the speed our mods really give.
+11. The valley, with all its ferns, for what it costs to draw.
+
+If 1 fails, this dungeon waits. If any other fails, there's a plainer version that keeps the place standing.
