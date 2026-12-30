@@ -39,7 +39,7 @@ A dungeon isn't designed once. It goes round two loops, one of review and one of
 - **Traps can always be spotted, and it's always hard.** Somebody patient who knows how to look could find nearly any trap before it goes off. Most people won't, the first time (section 8). In a dark place, judge that by the light of a torch in the player's hand, and remember that somebody without one is seeing nothing.
 - **Ambushes and enemies owe the player no sign at all.** They know next time. Somewhere that looks safe can be the worst place in the building.
 - **Healing is potions and beds.** A bed is a bonfire. Anyone who runs out loads an earlier save, or leaves, rests and buys more.
-- **Whoever built it had a reason.** Every trap, gate and puzzle was made by the people who built the place or the people who live there now, and it did a job for them.
+- **Whoever built it had a reason.** Every trap, gate and puzzle was made by the people who built the place or the people who live there now, and it did a job for them. Write down what it was used for on an ordinary day, and how they got past it themselves each morning.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
 - **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out, whatever order the player got there in, by a climb nobody expected too. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
 - **An ambush can be very simple.** Somebody round a corner or in a niche is enough. Where they come from is chosen each time (section 9).
@@ -282,11 +282,11 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 2. **Write the last room first.** It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either. Counting the ways it can be set doesn't settle that. These two tests do. Let a program play it at random: if it gets out one time in three, the puzzle solves itself. Then write down the plan that a sensible person would try first. It should fail, near the end, for a reason they can see.
 3. **Work backwards.** Each earlier room uses one part of that answer. Change **one** thing at a time: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
 4. **Let the first room show the rule without explaining it.** In a dangerous band that will often kill them.
-5. **Never let two rooms have the same answer.** Three plates with three weights is one room.
+5. **Never let two rooms have the same answer.** Three plates with three weights is one room. To check, write for each room the one thing the player has to realise. If two of those sentences say the same, it's one room, even if the layout, the route and the settings are all different.
 6. **Put enemies in it who belong to the puzzle:** in the shelter you need, at the winch, on the plate.
 7. **A wrong try costs time or a life, and never the puzzle.** Everything can be put back. That includes a creature the puzzle needs: if the player kills it, another comes.
 8. **Decide what pulls the player on.** Seeing the prize from the door is one way. A sound, a question or a shut door is another. Decide too where the short way out comes up.
-9. **It needn't be a row of rooms.** It can be one great space crossed three times, or seen from every side with the prize in view from the start, as long as each crossing asks something new. A plain row, each room a little harder than the last, soon gets dull.
+9. **It needn't be a row of rooms.** It can be one great space crossed three times, or seen from every side with the prize in view from the start, as long as each crossing asks something new and is crossed in a new way (section 1, "Areas that differ from each other", is for small dungeons too). A plain row, each room a little harder than the last, soon gets dull.
 10. **Keep the handling simple.** Pull, stand, push along a track, light, shoot, carry to a place. Loose objects that must be balanced or turned by hand are for another engine.
 
 ### What makes a puzzle hard without making it annoying
@@ -614,7 +614,7 @@ afraid of fire. A bell that wakes the room you just crept through.
 - **Somebody with the Light Foot perk never sets off a pressure plate.** That's fine for an ordinary trap, because they earned it. A plate that's part of a puzzle is made so that it feels everyone.
 - **Tripwires, hanging lamps and falling rocks work once.** Plates, blades, darts, spears and rams are ready again as soon as nobody's on the plate.
 
-**Things that burn, drown, freeze or poison** aren't blows, so the figures for blows don't fit them. Decide four things: how long before it hurts, how much it takes each second, when it kills outright, and how long you need out of it to recover. Keep the harm even, so that the player can learn it. Somebody can open the menu and drink a potion with time stopped, so slow harm that has to be deadly needs a point where it simply kills.
+**Things that burn, drown, freeze or poison** aren't blows, so the figures for blows don't fit them. Decide four things: how long before it hurts, how much it takes each second, when it kills outright, and how long you need out of it to recover. Keep the harm even, so that the player can learn it. Somebody can open the menu and drink a potion with time stopped, so slow harm that has to be deadly needs a point where it simply kills. Then add up what a perfect run costs from the door to the way out, and set it beside the health of the three players.
 
 **Water isn't a lock.** Many players will be Argonians, who breathe it. A flooded passage can hide the way, slow people down or have something living in it. It can't be what keeps them out.
 
@@ -727,6 +727,8 @@ Breaking a pillar in the middle of a fight is something Skyrim's files allow, an
 **Minibosses** are one good idea each. A strong ordinary enemy in a bad place counts: Havel, at the bottom of a narrow stair. Three attacks and a room are enough. Section 1 has their health.
 
 **Hits land where the body is.** Our combat uses Precision, a mod in which a bite hurts you only if the jaws reach you. Every creature we choose as a boss has to work that way for its bites, claws and tail, the hydra included. Some already do. The rest is work for [the next big session](../phases/next-big-session.md). A boss can still have attacks that cover an area, such as breath, a stamp or a wave, where that's how the attack was designed.
+
+**If there's a way past the boss, it costs something.** A boss may be crept past, tricked or won over, but if that's the easy thing to do, everybody will do it first and the fight might as well not be there. Make it a harder piece of play than the fight, or make it give up part of the prize.
 
 ### Bosses in stages
 
@@ -1030,7 +1032,7 @@ against the list first:
 
 Nothing is built until all of this is there, in the form the examples use.
 
-1. **The seven answers** from section 13, and the dungeon's kind, danger band and length.
+1. **The seven answers** from section 13, and the dungeon's kind, danger band and length. With them go the research (section 1: what you looked at, the variants, where each came from, and what you dropped) and the table of rooms.
 2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands, and whether you can simply walk round it. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
 3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
@@ -1041,11 +1043,12 @@ Nothing is built until all of this is there, in the form the examples use.
 **Then, in this order:**
 
 1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies.
-2. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
-3. **The two loops** of section 15: the design is reviewed until it passes, and then it's played on paper until it scores at least 9 out of 10 on everything. Nothing below happens before that.
-4. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
-5. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
-6. **The owner plays the first of each kind,** and the first of each kind of boss. How a fight feels is theirs to judge. What they say changes the numbers and this guide.
+2. **The surprises.** For each one, write what sets it off, where the creature is then, and where the player has to be standing. Check on the plan that all three can be true at once. If light, sight or sound passes between floors, work it out with the heights in, and never one floor at a time.
+3. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
+4. **The two loops** of section 15: the design is reviewed until it passes, and then it's played on paper until it scores at least 9 out of 10 on everything. Nothing below happens before that.
+5. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
+6. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
+7. **The owner plays the first of each kind,** and the first of each kind of boss. How a fight feels is theirs to judge. What they say changes the numbers and this guide.
 
 **To be tried in the game first,** because many designs rest on them: a lever tied to the gate it moves by our own place builder; a stone that moves on a track with somebody walking behind it; water that rises in a room with people in it; a floor that gives way; a pillar that breaks in the middle of a fight, with people and beasts still finding their way round what's left; whether people and beasts can be led onto a trap; someone rising out of water; a boss who changes at half health; and Shed Skin, if the powers are wanted. For stealth dungeons: how far off guards notice you, how long they search, whether they keep to their timetable after a save, and a floor that makes a noise.
 
