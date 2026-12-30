@@ -26,7 +26,7 @@ Choose from what this place is, who's in it and what the player has just been th
 
 A dungeon isn't designed once. It goes round two loops, one of review and one of play, and it's ready to build when it has come out of both (section 15).
 
-- **Read the place's record, whole.** It says what the place was, who's in it now, what the quests need from it and how its people treat a stranger. The design has to agree with it.
+- **Read the place's record, whole.** It says what the place was, who's in it now, what the quests need from it and how its people treat a stranger. The design has to agree with it. Then find who else wants something from it: the rows for ties and for what places give (`place_tie`, `place_give`) and the quest that sends the player there often hold half of a good prize.
 - **The danger band is `danger_band_id` in that record.** It's how strong the place is inside. If the record calls the loot better than the band, that's a reason to go in and not a second band.
 - **Settle three things early, because everything else is drawn round them:** the length, the shape of the building, and where somebody could climb. A wall that's meant to stop people nearly always has to lean out (section 10), and that changes the building.
 
@@ -68,7 +68,7 @@ A dungeon isn't designed once. It goes round two loops, one of review and one of
 **A long dungeon is made of different places.** Thirty rooms that are all roughly the same box with the furniture moved are one room, thirty times. Decide the differences on purpose, before you draw any room.
 
 - **Break it into parts, and give each part a character of its own:** its shape, its height, how you move through it, its light, what's underfoot, what you hear and what you do there. The player should know which part they're in without a map.
-- **Then vary the rooms within a part.** Write a table with a row for each room and a column each for size, height, shape, way through, light, surroundings and what's done there. Read down the columns. Where several rows running say the same, redraw one.
+- **Then vary the rooms within a part.** Write a table with a row for each room and a column each for size, height, shape, way through, light, surroundings and what's done there. Read down the columns. Where several rows running say the same, redraw one. Straight passages are all one shape, however different the traps in them are. Mines, tombs and sewers fall into this first.
 - **It all has to be somewhere this place would really have.** A fort has a cellar, a yard, a chapel, a roof. Differences that come from what each room was for are easy to believe.
 - **Change how the player moves, and where they're trying to get to, before you change how a room looks.** Up, down, across, round the outside, over a room they've already been through, back the same way after something has changed. That's where most of the variety in the best dungeons comes from. The Undead Burg has no special rule at all, and stays fresh because each stretch is another kind of space: a lane, a roof, a room watched from above, a bridge.
 - **A strange look or a clever rule doesn't do it by itself.** The Tomb of the Giants has its darkness and the Demon Ruins have lava that turns to rock, and people still find them all the same, because the spaces and the enemies in them are.
@@ -867,7 +867,7 @@ Climbing is one of the player's ordinary abilities in our game, everywhere and f
 A ladder you kick down, a pit you drop into, a shaft, a slope you slide down, a ledge over the front door. Dark Souls is full of them, and they're good here as well. But our player can climb the wall beside the ladder, so each of these needs one of two things:
 
 - **A shape that can't be climbed.** This is the usual answer. The wall leans out, there's a lip over the top, or it comes up through a hole in a roof. This works at any height, and hardly any room is as tall as the other answer needs. Choose what this place would have: a mine shaft dug wider at the bottom, a tower with its upper floor sticking out, the undercut bank of a river.
-- **Or height.** Too far for the band's best climber, the stamina-first one, with nothing drunk. Section 1 has the height for each band, beside what each player would have to add. It has to be one climb, with nowhere on it to stand and get stamina back.
+- **Or height.** Too far for the band's best climber, the stamina-first one, with nothing drunk. Section 1 has the height for each band, beside what each player would have to add. It has to be one climb, with nowhere on it to stand and get stamina back. Count whatever has to be got over at the top as part of the height.
 
 A door barred from the far side, a bridge or a lift has no wall to climb, unless there's another way up beside it. Look for one.
 
@@ -1007,7 +1007,7 @@ checked by a program: every material in every recipe has a source, and nothing c
 
 **Its found item is ours.** It's a thing the people of that place would have made and used. Learn from Zelda what an item does for a dungeon, and never bring the item itself: if a player would call it "the hookshot", think again.
 
-Then say the sentence of question 1 aloud, to somebody who hasn't read the design. If they'd laugh, or say that it couldn't work like that, the idea is wrong, however well the rest fits together. A thing that flies weighs nothing on the floor below it. Water runs down. People don't live in what they're most afraid of.
+Then say the sentence of question 1 aloud, to somebody who hasn't read the design. If they'd laugh, or say that it couldn't work like that, the idea is wrong, however well the rest fits together. A thing that flies weighs nothing on the floor below it. Water runs down. People don't live in what they're most afraid of. And anything big in a room got there somehow, so it has to fit through every door, shaft and passage on the way.
 
 **One list for the whole province.** It holds a row for each dungeon. Each row says the kind, the danger band, the region, the length in rooms and minutes, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight, how it begins and how its room is used, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read
 against the list first:
@@ -1027,7 +1027,7 @@ against the list first:
 Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, and the dungeon's kind, danger band and length.
-2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers and prizes. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
+2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands, and whether you can simply walk round it. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
 3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
