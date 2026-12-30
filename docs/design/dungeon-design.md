@@ -528,7 +528,7 @@ Three things to know before using one:
 - **Some big ones can hardly reach you.** The Leviathan is 19 metres long, and its record gives it a reach of 0.9 metres and a blow of 5. Set the reach and the blow for each boss.
 - **Many get stronger as the player does.** Ours never do, so give each a fixed level from its danger band.
 
-The hydra isn't measured yet, because its plugin wasn't on the build machine. Mods built on another company's models are left out.
+The hydra isn't measured yet, because its plugin has to be downloaded again first. Mods built on another company's models are left out.
 
 ## 10. Mechanics, and which go together
 
