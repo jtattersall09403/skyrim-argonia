@@ -38,8 +38,22 @@ def resolve(ix: dict, g: int, want: str, depth: int = 0) -> dict | None:
     return resolve(ix, remap(b, struct.unpack("<I", t)[0]), want, depth + 1) if t else None
 
 
+def traits(ix: dict, g: int, depth: int = 0) -> dict | None:
+    """The record that gives an actor its race: down a list to its first entry, and to the template where the actor takes its traits from it."""
+    b = ix["bases"].get(g)
+    if not b or depth > 12:
+        return None
+    if b["sig"] == "LVLN":
+        return next((t for s, d in b["subs"] if s == "LVLO" and len(d) >= 8 for t in [traits(ix, remap(b, struct.unpack_from("<I", d, 4)[0]), depth + 1)] if t), None)
+    acbs, t = field(b, "ACBS"), field(b, "TPLT")
+    if t and acbs and len(acbs) >= 20 and struct.unpack_from("<H", acbs, 18)[0] & 1:
+        return traits(ix, remap(b, struct.unpack("<I", t)[0]), depth + 1) or b
+    return b
+
+
 def race(ix: dict, g: int) -> str:
-    b = resolve(ix, g, "RNAM")
+    b = traits(ix, g)
+    b = b if b and field(b, "RNAM") else resolve(ix, g, "RNAM")
     r = ix["bases"].get(remap(b, struct.unpack("<I", field(b, "RNAM"))[0])) if b else None
     return (r or {}).get("edid") or "?"
 

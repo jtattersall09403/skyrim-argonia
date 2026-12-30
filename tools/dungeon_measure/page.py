@@ -222,6 +222,33 @@ def section3() -> None:
     put("trigger lost", "Every mesh and texture was read." if not lost else "Meshes and textures that could not be read: " + ", ".join(lost) + ".")
 
 
+def section5() -> None:
+    from tools.dungeon_measure import ambush
+    G = ambush.gather(index.load())
+    R = G["rows"]
+    jsonl("skyrim-measured-ambushes.jsonl", R)
+
+    def far(q):
+        v = sorted(r["m"] for r in q if r["m"] is not None and r["woken_by"] == "walking into an unseen volume")
+        return f"{st.median(v):.1f} ({v[len(v) // 4]:.1f} to {v[3 * len(v) // 4]:.1f}), {len(v)} measured" if v else "none measured"
+
+    def most(q, k, n=4):
+        return ", ".join(f"{a} {b}" for a, b in Counter(r[k] for r in q).most_common(n))
+    packs = Counter(Counter((r["dungeon"], r["by"]) for r in R if r["by"]).values())
+    many = sum(k * v for k, v in packs.items() if k > 1)
+    put("ambush total", f"Of the {G['living']} living creatures placed indoors, {G['foes']} are hostile or wait in ambush, and {len(R)} of those ({100 * len(R) / G['foes']:.0f}%) carry an ambush script, in {len({r['dungeon'] for r in R})} dungeons and other interiors. "
+        f"One trigger wakes one creature {packs[1]} times, two {packs[2]} times, three {packs[3]} times and four or more {sum(v for k, v in packs.items() if k > 3)} times, so {many} creatures wake with company. "
+        f"{sum(1 for r in R if r['delay_s'])} have a delay between the trigger and the waking, of {st.median([r['delay_s'] for r in R if r['delay_s']]):g} s in the middle. {sum(G['outdoors'].values())} more wait outdoors.")
+    put("ambush who", table(["Creature", "Indoors", "Dungeons", "Outdoors", "Where they wait", "What wakes them", "Metres from the edge of the waking volume to the creature: middle (half lie between)"],
+                            [[w, len(q), len({r["dungeon"] for r in q}), G["outdoors"][w], most(q, "waits"), most(q, "woken_by"), far(q)]
+                             for w, _ in Counter(r["who"] for r in R).most_common() for q in [[r for r in R if r["who"] == w]]]))
+    put("ambush where", table(["Where they wait", "Indoors", "Dungeons", "Who", "What wakes them", "Metres from the edge of the waking volume"],
+                              [[w, len(q), len({r["dungeon"] for r in q}), most(q, "who"), most(q, "woken_by", 3), far(q)] for w, _ in Counter(r["waits"] for r in R).most_common() for q in [[r for r in R if r["waits"] == w]]]))
+    L = G["late"]
+    put("ambush late", table(["Creature", "Not there at first", "Brought in by a linked trigger", "By a quest, a script or nothing that is linked"],
+                             [[w, k, sum(1 for r in L if r["who"] == w and r["by"] == "a linked trigger"), sum(1 for r in L if r["who"] == w and r["by"] != "a linked trigger")] for w, k in Counter(r["who"] for r in L).most_common()] + [["All", len(L), sum(1 for r in L if r["by"] == "a linked trigger"), sum(1 for r in L if r["by"] != "a linked trigger")]]))
+
+
 def section8() -> None:
     from tools.dungeon_measure import stealth
     ix = index.load()

@@ -95,3 +95,13 @@ def test_a_turn_about_z_is_clockwise():
 
     from tools.dungeon_measure import visible
     assert np.allclose(visible.turn((0, 0, math.pi / 2)) @ [0, 1, 0], [1, 0, 0], atol=1e-9)
+
+
+def test_the_edge_of_a_turned_box_is_measured_to_its_side():
+    import math
+
+    from tools.dungeon_measure import ambush
+    r = {"pos": (0, 0, 0), "rot": (0, 0, math.pi / 2), "prim": ((70, 700, 70), 1)}
+    assert abs(ambush.edge((770, 0, 0), r) - 1) < 1e-6
+    assert abs(ambush.edge((0, 770, 0), r) - 10) < 1e-6
+    assert ambush.edge((0, 0, 0), r) == 0
