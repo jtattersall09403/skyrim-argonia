@@ -46,7 +46,10 @@ as it stands, whatever its scores, each scene and room with its own:
      on the page` names a study whose `of` in the kit's `studies.json` is spelt otherwise than the scene or room, or a scene not
      added. A place without a reading stands as not scored yet.
 3. **Look at it** in a browser before it is published: `python3 -m http.server -d out/newworld/people-kits`, one scene walked,
-   in by a door and out again, and one page of pictures at a phone's width.
+   in by a door and out again, and one page of pictures at a phone's width. After a change to the walk itself, walk it by
+   touch as well, at the sizes of his phone, an Honor Magic V5 (about 353 by 792 folded and 724 by 784 open, each upright and on its
+   side, and folded while the thumb is on the stick), and by mouse as on his Mac. His rule for both: the full picture, nothing lowered.
+   A headless browser draws in software and takes every core: one at a time, under `nice -n 19`, a minute at most.
 4. **Publish** the calls of `out/newworld/people-kits-publish.json` in their order, each one `publish_files` call in patch mode
    with its `files` and `remove`, the page itself in the last. Then `people_kits published`, so that the next list has only what
    changed. `people_kits drop <kit>` takes a kit off again.
