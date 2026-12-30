@@ -14,3 +14,13 @@ We should have three types of dungeon type places:
 He says three types and lists four; the four bullets are the brief.
 
 Still standing from 2026-12-29: puzzles are essential by default and nothing goes round them; the only thing not allowed is a player completely trapped; a puzzle or trap is made by who built the place or who lives there now; Risen Lotus is not a dungeon; long dungeons run through every danger band; climbing as in Breath of the Wild (stamina decides how far); nothing is levelled to the player; Skyrim's own puzzles are never the model; nothing copied that agents cannot deliver in the game.
+
+## Added the same day (chat, 2026-12-30), his words whole
+
+On health and healing: "'Health works differently from Dark Souls' not really. It never comes back by itself in dark souls either. It only comes back with flasks (we have potions) or at bonfires (we have resting at beds). If you save just before a fight with low health then you won't get stuck, you can load an earlier save, or you could leave the dungeons to rest and stock up on potions and come back. Don't overthink this."
+
+On ambushes and a fifth kind of dungeon: "Ambushes can also literally just be like enemies hidden around corners or in inches and things.
+
+Also I remembered another type of dungeon: stealth puzzles. Find a walkthrough for that level in the wind waker where you lose your sword, quite early, and have to infiltrate a castle. Something a. It like that but you don't lose your weapons. Placement and patrols of guards, enemies, traps, light, perhaps sound-making floors, and other stuff is designed over a whole series of areas and levels such that there is a sequence of movements that works if you get the timing right to sneak through unseen, and can get to the loot/prize in the final room by stealth. If you're caught they attack you and either you fight your way out or reload an earlier save. And if you're a bulky melee build you can just do it your own way and bulldoze in and fight everyone."
+
+("inches" is niches.) On boss rooms, answering "Some monsters won't fit indoors. The giant snake is 40 metres long and the kraken 23, so each needs a hall built around it.": "Yes agreed and just like Zelda and dark souls boss rooms obviously needs to be factored into the design of any places that will have a boss".
