@@ -254,9 +254,6 @@ use st_c2 sprint
 use st_c2 sprint
 use st_c2 sprint
 use bed2
-take shield3
-take shield3
-take shield3
 use bar
 wait 1
 use brake2
@@ -266,180 +263,71 @@ go 22,3
 use st_l
 use st_l
 use st_l
-// the low gallery
-go 24,41 walk
+// the low gallery: the small stone from the rack, then round
+drink health
+go 19,41 run
 winfight
-go 24,41 walk
+go 19,41 run
 winfight
-go 24,41 walk
+go 19,41 run
 winfight
-go 24,41 walk
+go 19,41 run
 winfight
-go 24,41 walk
+go 19,41 run
 winfight
-go 24,41 walk
+go 19,41 run
 winfight
-go 24,41 walk
+go 19,41 run
+winfight
+go 19,41 run
+take egg run
+take egg run
+take egg run
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+use win_l_E run
+wait 5
+winfight
 wait 3
 winfight
-go 24,41 walk
 winfight
-go 24,41 walk
-go 24,41 walk
 winfight
-go 24,41 walk
-go 24,41 walk
+go 24,35 run
 winfight
-go 24,41 walk
-use win_l_S sprint
-wait 5
-go 7,24 walk
+go 24,35 run
 winfight
-go 7,24 walk
+go 24,35 run
 winfight
-go 7,24 walk
+go 24,35 run
 winfight
-go 7,24 walk
+go 24,35 run
 winfight
-go 7,24 walk
+go 24,35 run
 winfight
-go 7,24 walk
+go 24,35 run
 winfight
-go 7,24 walk
-wait 3
+go 24,35 run
 winfight
-go 7,24 walk
+go 24,35 run
 winfight
-go 7,24 walk
-go 7,24 walk
+go 24,35 run
 winfight
-go 7,24 walk
-go 7,24 walk
-winfight
-go 7,24 walk
-use win_l_W sprint
-wait 5
-go 24,7 walk
-winfight
-go 24,7 walk
-winfight
-go 24,7 walk
-winfight
-go 24,7 walk
-winfight
-go 24,7 walk
-winfight
-go 24,7 walk
-winfight
-go 24,7 walk
-wait 3
-winfight
-go 24,7 walk
-winfight
-go 24,7 walk
-go 24,7 walk
-winfight
-go 24,7 walk
-go 24,7 walk
-winfight
-go 24,7 walk
-use win_l_N sprint
-wait 5
-use win_l_N sprint
-wait 5
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-wait 3
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-go 41,24 walk
-winfight
-go 41,24 walk
-go 41,24 walk
-winfight
-go 41,24 walk
-use win_l_E sprint
-wait 5
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-wait 3
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-go 41,24 walk
-winfight
-go 41,24 walk
-go 41,24 walk
-winfight
-go 41,24 walk
-use win_l_E sprint
-wait 5
-go 41,16 walk
-winfight
-go 41,16 walk
-winfight
-go 41,16 walk
-winfight
-go 41,16 walk
-winfight
-go 41,16 walk
-winfight
-go 41,16 walk
-winfight
-go 41,16 walk
-use eye_l_b
-go 24,41 sprint
-winfight
-go 24,41 sprint
-winfight
-go 24,41 sprint
-winfight
-go 24,41 sprint
-winfight
-go 24,41 sprint
-winfight
-go 24,41 sprint
-winfight
-go 24,41 sprint
-wait 3
-winfight
-go 24,41 sprint
-winfight
-go 24,41 sprint
-go 24,41 sprint
-winfight
-go 24,41 sprint
-go 24,41 sprint
-winfight
-go 24,41 sprint
-use win_l_S sprint
-wait 5
-// the closet opens now: the staff, from the south side
+go 24,35 run
+use win_l_S run
+// the closet stands open now: the staff, from the south side
 go 6,37 sprint
 winfight
 go 6,37 sprint
@@ -453,107 +341,264 @@ winfight
 go 6,37 sprint
 winfight
 go 6,37 sprint
-go 2,40 sprint
 winfight
-go 2,40 sprint
+go 6,37 sprint
+go 3,40 run
 winfight
-go 2,40 sprint
+go 3,40 run
 winfight
-go 2,40 sprint
+go 3,40 run
 winfight
-go 2,40 sprint
+go 3,40 run
 winfight
-go 2,40 sprint
+go 3,40 run
 winfight
-go 2,40 sprint
-take rod
+go 3,40 run
+winfight
+go 3,40 run
+winfight
+go 3,40 run
+take rod run
 wait 1
-go 24,41 sprint
+go 6,38 run
 winfight
-go 24,41 sprint
+go 6,38 run
 winfight
-go 24,41 sprint
+go 6,38 run
 winfight
-go 24,41 sprint
+go 6,38 run
 winfight
-go 24,41 sprint
+go 6,38 run
 winfight
-go 24,41 sprint
+go 6,38 run
 winfight
-go 24,41 sprint
-wait 3
+go 6,38 run
 winfight
-go 24,41 sprint
+go 6,38 run
+go 7,24 run
 winfight
-go 24,41 sprint
-go 24,41 sprint
+go 7,24 run
 winfight
-go 24,41 sprint
-go 24,41 sprint
+go 7,24 run
 winfight
-go 24,41 sprint
-use win_l_S sprint
+go 7,24 run
+winfight
+go 7,24 run
+winfight
+go 7,24 run
+winfight
+go 7,24 run
+winfight
+go 7,24 run
+winfight
+go 7,24 run
+winfight
+go 7,24 run
+winfight
+go 7,24 run
+use win_l_W run
 wait 5
-go 16,6 sprint
 winfight
-go 16,6 sprint
+use win_l_W run
+wait 5
 winfight
-go 16,6 sprint
+go 24,7 run
 winfight
-go 16,6 sprint
+go 24,7 run
 winfight
-go 16,6 sprint
+go 24,7 run
 winfight
-go 16,6 sprint
+go 24,7 run
 winfight
-go 16,6 sprint
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+winfight
+go 24,7 run
+use win_l_N run
+wait 5
+winfight
+use win_l_N run
+wait 5
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+winfight
+go 41,24 run
+use win_l_E run
+wait 5
+winfight
+use win_l_E run
+wait 5
+winfight
+// the lane, with the stone dull: the two stiff lizards first
+drink health
+go 36,46 run
+winfight
+go 36,46 run
+winfight
+go 36,46 run
+winfight
+go 36,46 run
+winfight
+go 36,46 run
+winfight
+go 36,46 run
+winfight
+go 36,46 run
+winfight
+go 36,46 run
+winfight
+go 36,46 run
+winfight
+go 36,46 run
+winfight
+go 36,46 run
+hit liz_lane1
+winfight
+hit liz_lane1
+winfight
+hit liz_lane1
+winfight
+hit liz_lane1
+winfight
+hit liz_lane1
+winfight
+hit liz_lane1
+winfight
+hit liz_lane2
+winfight
+hit liz_lane2
+winfight
+hit liz_lane2
+winfight
+hit liz_lane2
+winfight
+hit liz_lane2
+winfight
+hit liz_lane2
+winfight
+go 33,45 run
+winfight
+go 33,45 run
+winfight
+go 33,45 run
+winfight
+go 33,45 run
+use cup_in
+wait 1
+use cup_end sprint
+use cup_end sprint
+use cup_end sprint
 use st_s sprint
 use st_s sprint
 use st_s sprint
-// the sand: quietly
-go 24,13 creep
-go 24,13 creep
-go 24,13 creep
-go 24,13 creep
-go 24,13 creep
-go 24,13 creep
-go 24,13 creep
-go 30,24 creep
-go 30,24 creep
-go 30,24 creep
-go 30,24 creep
-go 30,24 creep
-go 30,24 creep
-go 30,24 creep
-use chest creep
-use chest creep
-wait 2
-go 31,16 creep
-go 31,16 creep
-go 31,16 creep
-go 31,16 creep
-go 31,16 creep
-go 31,16 creep
-go 31,16 creep
-use pin creep
-use pin creep
+// up again for the bolt is not needed: the bolt is on the stair side
+// the great lizard
+drink health
+go 24,30 run
+winfight
+go 24,30 run
+winfight
+go 24,30 run
+winfight
+go 24,30 run
+winfight
+go 24,30 run
+winfight
+winfight
+winfight
+winfight
+winfight
+winfight
+take pin run
+take pin run
+take pin run
+take pin run
+use cage run
+use cage run
+use cage run
+use cage run
+use chest run
+use chest run
+use chest run
+use chest run
+wait 3
+use pinhole run
+use pinhole run
+use pinhole run
+use pinhole run
 wait 15
-use st_back
-use st_back
-use st_back
-use st_up
-use st_up
-use st_up
-go 9,4
+use st_back run
+use st_back run
+use st_back run
+use st_up run
+use st_up run
+use st_up run
+use st_up run
+go 9,4 run
 winfight
-go 9,4
+go 9,4 run
 winfight
-go 9,4
+go 9,4 run
 winfight
-go 9,4
+go 9,4 run
 winfight
-go 9,4
+go 9,4 run
 winfight
-go 9,4
+go 9,4 run
 winfight
-go 9,4
+go 9,4 run

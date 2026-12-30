@@ -5,7 +5,7 @@
    "name": "Sunstone Spire",
    "levels": [
     {
-     "name": "The top step and the Stair of the Haulers, 26 metres above the sand and going down to 18",
+     "name": "The top step and the Stair of the Haulers, 34 metres above the sand and going down to 24",
      "rooms": [
       [
        "1",
@@ -60,7 +60,7 @@
      ]
     },
     {
-     "name": "High gallery, 18 metres above the sand",
+     "name": "High gallery, 24 metres above the sand",
      "rooms": [
       [
        "2",
@@ -146,8 +146,8 @@
       ],
       [
        "foe",
-       40,
-       26
+       39,
+       21
       ],
       [
        "bed",
@@ -167,7 +167,7 @@
      ]
     },
     {
-     "name": "Middle gallery, 12 metres up",
+     "name": "Middle gallery, the garden, 18 metres up",
      "rooms": [
       [
        "4",
@@ -264,11 +264,6 @@
        30
       ],
       [
-       "hid",
-       15,
-       39
-      ],
-      [
        "key",
        28,
        41
@@ -291,7 +286,7 @@
      ]
     },
     {
-     "name": "Low gallery, 6 metres up",
+     "name": "Low gallery, 12 metres up, the sun below its floor",
      "rooms": [
       [
        "6",
@@ -308,66 +303,70 @@
        27
       ],
       [
+       "t",
+       23,
+       33,
+       2,
+       5
+      ],
+      [
+       "x",
+       6,
+       6,
+       10,
+       10
+      ],
+      [
        "5b",
        12,
        44,
-       9,
-       4
+       7,
+       2
+      ],
+      [
+       "6b",
+       20,
+       45,
+       21,
+       3
       ],
       [
        "7",
        0,
-       35,
+       33,
        5,
        7
-      ],
-      [
-       "f",
-       13,
-       0,
-       6,
-       5
       ]
      ],
      "ways": [
       [
        [
-        15,
-        40
-       ],
-       [
-        15,
+        12,
         39
-       ]
-      ],
-      [
-       [
-        12,
-        8
        ],
        [
         12,
-        9
+        40
        ]
       ],
       [
        [
-        36,
-        8
+        39,
+        13
        ],
-       [
-        36,
-        9
-       ]
-      ],
-      [
        [
         40,
-        34
+        13
+       ]
+      ],
+      [
+       [
+        39,
+        43
        ],
        [
         39,
-        34
+        44
        ]
       ]
      ],
@@ -385,7 +384,7 @@
       [
        "work",
        24,
-       41
+       35
       ],
       [
        "work",
@@ -400,17 +399,37 @@
       [
        "trap",
        2,
-       38
+       36
       ],
       [
        "prize",
        1,
-       39
+       37
+      ],
+      [
+       "key",
+       33,
+       44
+      ],
+      [
+       "work",
+       38,
+       42
+      ],
+      [
+       "hid",
+       26,
+       46
+      ],
+      [
+       "hid",
+       23,
+       46
       ],
       [
        "stair",
-       15,
-       2
+       20,
+       46
       ]
      ]
     },
@@ -447,22 +466,22 @@
       ],
       [
        "b",
-       26,
-       20,
-       3,
-       2
+       27,
+       18,
+       2,
+       3
       ],
       [
        "c",
-       15,
-       20,
-       3,
-       2
+       16,
+       19,
+       2,
+       3
       ],
       [
        "d",
-       16,
-       27,
+       17,
+       29,
        3,
        2
       ]
@@ -501,24 +520,24 @@
        40
       ],
       [
+       "work",
+       35,
+       24
+      ],
+      [
        "prize",
        31,
-       24
+       12
       ],
       [
        "foe",
-       24,
-       24
-      ],
-      [
-       "foe",
-       20,
-       30
+       28,
+       17
       ],
       [
        "stair",
-       31,
-       13
+       18,
+       42
       ]
      ]
     }
@@ -530,11 +549,796 @@
     "z": 3,
     "sun": "0,0",
     "middle shield": "lies",
-    "low shield": "rack",
+    "small stone": "rack",
     "bar": 0,
     "boss": "alive",
-    "doors broken": 0
+    "doors broken": 0,
+    "lift": "down",
+    "bolt": 0
    },
+   "boxes": [
+    [
+     "altar",
+     3,
+     -16,
+     14,
+     10,
+     34,
+     44
+    ],
+    [
+     "stair of the haulers",
+     5.0,
+     -5,
+     3.0,
+     4,
+     32.75,
+     37.5
+    ],
+    [
+     "stair of the haulers",
+     8.0,
+     -5,
+     3.0,
+     4,
+     31.5,
+     36.25
+    ],
+    [
+     "stair of the haulers",
+     11.0,
+     -5,
+     3.0,
+     4,
+     30.25,
+     35.0
+    ],
+    [
+     "stair of the haulers",
+     14.0,
+     -5,
+     3.0,
+     4,
+     29.0,
+     33.75
+    ],
+    [
+     "stair of the haulers",
+     17.0,
+     -5,
+     3.0,
+     4,
+     27.75,
+     32.5
+    ],
+    [
+     "stair of the haulers",
+     20.0,
+     -5,
+     3.0,
+     4,
+     26.5,
+     31.25
+    ],
+    [
+     "stair of the haulers",
+     23.0,
+     -5,
+     3.0,
+     4,
+     25.25,
+     30.0
+    ],
+    [
+     "stair of the haulers",
+     26.0,
+     -5,
+     3.0,
+     4,
+     24.0,
+     28.75
+    ],
+    [
+     "way in",
+     27,
+     -1,
+     4,
+     7,
+     24,
+     27
+    ],
+    [
+     "high gallery",
+     6,
+     6,
+     37,
+     5,
+     24,
+     31
+    ],
+    [
+     "high gallery",
+     6,
+     38,
+     37,
+     5,
+     24,
+     31
+    ],
+    [
+     "high gallery",
+     6,
+     11,
+     5,
+     27,
+     24,
+     31
+    ],
+    [
+     "high gallery",
+     38,
+     11,
+     5,
+     27,
+     24,
+     31
+    ],
+    [
+     "middle gallery",
+     6,
+     6,
+     37,
+     5,
+     18,
+     20.8
+    ],
+    [
+     "middle gallery",
+     6,
+     38,
+     37,
+     5,
+     18,
+     20.8
+    ],
+    [
+     "middle gallery",
+     6,
+     11,
+     5,
+     27,
+     18,
+     20.8
+    ],
+    [
+     "middle gallery",
+     38,
+     11,
+     5,
+     27,
+     18,
+     20.8
+    ],
+    [
+     "low gallery",
+     6,
+     6,
+     37,
+     5,
+     12,
+     17
+    ],
+    [
+     "low gallery",
+     6,
+     38,
+     37,
+     5,
+     12,
+     17
+    ],
+    [
+     "low gallery",
+     6,
+     11,
+     5,
+     27,
+     12,
+     17
+    ],
+    [
+     "low gallery",
+     38,
+     11,
+     5,
+     27,
+     12,
+     17
+    ],
+    [
+     "under the terrace",
+     6,
+     6,
+     37,
+     5,
+     0,
+     4.5
+    ],
+    [
+     "under the terrace",
+     6,
+     38,
+     37,
+     5,
+     0,
+     4.5
+    ],
+    [
+     "under the terrace",
+     6,
+     11,
+     5,
+     27,
+     0,
+     4.5
+    ],
+    [
+     "under the terrace",
+     38,
+     11,
+     5,
+     27,
+     0,
+     4.5
+    ],
+    [
+     "hollow and court",
+     11,
+     11,
+     27,
+     27,
+     0,
+     31
+    ],
+    [
+     "door of the upper cell",
+     11,
+     3.5,
+     4,
+     2.5,
+     24,
+     26.4
+    ],
+    [
+     "upper cell",
+     2,
+     0,
+     9,
+     5,
+     24,
+     26.6
+    ],
+    [
+     "stair to the garden",
+     11.0,
+     0,
+     1.75,
+     3,
+     23.25,
+     26.4
+    ],
+    [
+     "stair to the garden",
+     12.75,
+     0,
+     1.75,
+     3,
+     22.5,
+     25.65
+    ],
+    [
+     "stair to the garden",
+     14.5,
+     0,
+     1.75,
+     3,
+     21.75,
+     24.9
+    ],
+    [
+     "stair to the garden",
+     16.25,
+     0,
+     1.75,
+     3,
+     21.0,
+     24.15
+    ],
+    [
+     "stair to the garden",
+     18.0,
+     0,
+     1.75,
+     3,
+     20.25,
+     23.4
+    ],
+    [
+     "stair to the garden",
+     19.75,
+     0,
+     1.75,
+     3,
+     19.5,
+     22.65
+    ],
+    [
+     "stair to the garden",
+     21.5,
+     0,
+     1.75,
+     3,
+     18.75,
+     21.9
+    ],
+    [
+     "stair to the garden",
+     23.25,
+     0,
+     1.75,
+     3,
+     18.0,
+     21.15
+    ],
+    [
+     "door of the garden",
+     25,
+     0,
+     4,
+     6,
+     18,
+     20.6
+    ],
+    [
+     "door of the lower cell",
+     33,
+     43,
+     2,
+     6,
+     18,
+     20.6
+    ],
+    [
+     "lower cell",
+     30,
+     49,
+     9,
+     5,
+     18,
+     20.6
+    ],
+    [
+     "stair to the low gallery",
+     28.38,
+     49,
+     1.62,
+     3,
+     17.25,
+     20.4
+    ],
+    [
+     "stair to the low gallery",
+     26.75,
+     49,
+     1.62,
+     3,
+     16.5,
+     19.65
+    ],
+    [
+     "stair to the low gallery",
+     25.12,
+     49,
+     1.62,
+     3,
+     15.75,
+     18.9
+    ],
+    [
+     "stair to the low gallery",
+     23.5,
+     49,
+     1.62,
+     3,
+     15.0,
+     18.15
+    ],
+    [
+     "stair to the low gallery",
+     21.88,
+     49,
+     1.62,
+     3,
+     14.25,
+     17.4
+    ],
+    [
+     "stair to the low gallery",
+     20.25,
+     49,
+     1.62,
+     3,
+     13.5,
+     16.65
+    ],
+    [
+     "stair to the low gallery",
+     18.62,
+     49,
+     1.62,
+     3,
+     12.75,
+     15.9
+    ],
+    [
+     "stair to the low gallery",
+     17.0,
+     49,
+     1.62,
+     3,
+     12.0,
+     15.15
+    ],
+    [
+     "door of the low gallery",
+     14,
+     43,
+     3,
+     9,
+     12,
+     14.6
+    ],
+    [
+     "closet",
+     1,
+     35,
+     4,
+     6,
+     12.9,
+     15.9
+    ],
+    [
+     "closet door",
+     5,
+     37,
+     1,
+     2,
+     12,
+     15
+    ],
+    [
+     "lane",
+     20,
+     45,
+     21,
+     3,
+     12,
+     15
+    ],
+    [
+     "mouth of the lane",
+     39,
+     43,
+     2,
+     2,
+     12,
+     14.6
+    ],
+    [
+     "winding stair",
+     17.5,
+     43.5,
+     2.5,
+     4.5,
+     0,
+     14.6
+    ],
+    [
+     "wardens' stair",
+     39,
+     52,
+     8,
+     2,
+     18,
+     20.6
+    ],
+    [
+     "wardens' stair",
+     45,
+     -9.0,
+     2,
+     5.25,
+     28.08,
+     31.4
+    ],
+    [
+     "wardens' stair",
+     45,
+     -3.75,
+     2,
+     5.25,
+     27.17,
+     30.48
+    ],
+    [
+     "wardens' stair",
+     45,
+     1.5,
+     2,
+     5.25,
+     26.25,
+     29.57
+    ],
+    [
+     "wardens' stair",
+     45,
+     6.75,
+     2,
+     5.25,
+     25.33,
+     28.65
+    ],
+    [
+     "wardens' stair",
+     45,
+     12.0,
+     2,
+     5.25,
+     24.42,
+     27.73
+    ],
+    [
+     "wardens' stair",
+     45,
+     17.25,
+     2,
+     5.25,
+     23.5,
+     26.82
+    ],
+    [
+     "wardens' stair",
+     45,
+     22.5,
+     2,
+     5.25,
+     22.58,
+     25.9
+    ],
+    [
+     "wardens' stair",
+     45,
+     27.75,
+     2,
+     5.25,
+     21.67,
+     24.98
+    ],
+    [
+     "wardens' stair",
+     45,
+     33.0,
+     2,
+     5.25,
+     20.75,
+     24.07
+    ],
+    [
+     "wardens' stair",
+     45,
+     38.25,
+     2,
+     5.25,
+     19.83,
+     23.15
+    ],
+    [
+     "wardens' stair",
+     45,
+     43.5,
+     2,
+     5.25,
+     18.92,
+     22.23
+    ],
+    [
+     "wardens' stair",
+     45,
+     48.75,
+     2,
+     5.25,
+     18.0,
+     21.32
+    ],
+    [
+     "wardens' stair",
+     17.0,
+     -9,
+     3.75,
+     2,
+     33.38,
+     36.4
+    ],
+    [
+     "wardens' stair",
+     20.75,
+     -9,
+     3.75,
+     2,
+     32.75,
+     35.77
+    ],
+    [
+     "wardens' stair",
+     24.5,
+     -9,
+     3.75,
+     2,
+     32.12,
+     35.15
+    ],
+    [
+     "wardens' stair",
+     28.25,
+     -9,
+     3.75,
+     2,
+     31.5,
+     34.52
+    ],
+    [
+     "wardens' stair",
+     32.0,
+     -9,
+     3.75,
+     2,
+     30.88,
+     33.9
+    ],
+    [
+     "wardens' stair",
+     35.75,
+     -9,
+     3.75,
+     2,
+     30.25,
+     33.27
+    ],
+    [
+     "wardens' stair",
+     39.5,
+     -9,
+     3.75,
+     2,
+     29.62,
+     32.65
+    ],
+    [
+     "wardens' stair",
+     43.25,
+     -9,
+     3.75,
+     2,
+     29.0,
+     32.02
+    ]
+   ],
+   "open": [
+    [
+     "altar",
+     "stair of the haulers"
+    ],
+    [
+     "stair of the haulers",
+     "way in"
+    ],
+    [
+     "way in",
+     "high gallery"
+    ],
+    [
+     "high gallery",
+     "door of the upper cell"
+    ],
+    [
+     "door of the upper cell",
+     "upper cell"
+    ],
+    [
+     "upper cell",
+     "stair to the garden"
+    ],
+    [
+     "door of the upper cell",
+     "stair to the garden"
+    ],
+    [
+     "stair to the garden",
+     "door of the garden"
+    ],
+    [
+     "door of the garden",
+     "middle gallery"
+    ],
+    [
+     "middle gallery",
+     "door of the lower cell"
+    ],
+    [
+     "door of the lower cell",
+     "lower cell"
+    ],
+    [
+     "lower cell",
+     "stair to the low gallery"
+    ],
+    [
+     "stair to the low gallery",
+     "door of the low gallery"
+    ],
+    [
+     "door of the low gallery",
+     "low gallery"
+    ],
+    [
+     "low gallery",
+     "closet door"
+    ],
+    [
+     "closet",
+     "closet door"
+    ],
+    [
+     "low gallery",
+     "mouth of the lane"
+    ],
+    [
+     "mouth of the lane",
+     "lane"
+    ],
+    [
+     "lane",
+     "winding stair"
+    ],
+    [
+     "winding stair",
+     "under the terrace"
+    ],
+    [
+     "lower cell",
+     "wardens' stair"
+    ],
+    [
+     "wardens' stair",
+     "altar"
+    ],
+    [
+     "hollow and court",
+     "high gallery"
+    ],
+    [
+     "hollow and court",
+     "middle gallery"
+    ],
+    [
+     "hollow and court",
+     "low gallery"
+    ],
+    [
+     "hollow and court",
+     "under the terrace"
+    ]
+   ],
    "links": [
     [
      "2N",
@@ -613,7 +1417,8 @@
       "z": [
        0,
        1,
-       3
+       3,
+       4
       ]
      }
     ],
@@ -681,7 +1486,8 @@
       "z": [
        0,
        1,
-       3
+       3,
+       4
       ]
      }
     ],
@@ -718,130 +1524,23 @@
      "6S",
      "6W",
      {
-      "z": [
-       0,
-       1,
-       2
-      ]
-     }
-    ],
-    [
-     "6S",
-     "6W",
-     {
       "z": 3,
       "sun": [
-       "-1,-1",
        "-1,1",
-       "0,-1",
        "0,1",
-       "1,-1",
-       "1,0",
        "1,1"
       ]
      }
     ],
     [
-     "6S",
-     "6W",
-     {
-      "z": 3,
-      "low shield": "a"
-     }
-    ],
-    [
-     "6W",
      "6N",
-     {
-      "z": [
-       0,
-       1,
-       2
-      ]
-     }
-    ],
-    [
-     "6W",
-     "6N",
+     "6E",
      {
       "z": 3,
       "sun": [
        "-1,-1",
        "-1,0",
-       "-1,1",
-       "0,-1",
-       "0,0",
-       "1,-1"
-      ]
-     }
-    ],
-    [
-     "6W",
-     "6N",
-     {
-      "z": 3,
-      "low shield": "b"
-     }
-    ],
-    [
-     "6N",
-     "6E",
-     {
-      "z": 3,
-      "sun": [
-       "1,0",
-       "1,-1",
-       "0,0",
-       "0,-1",
-       "-1,-1"
-      ],
-      "low shield": [
-       "rack",
-       "hand",
-       "a",
-       "b",
-       "d",
-       "exit",
-       "way in"
-      ]
-     }
-    ],
-    [
-     "6E",
-     "6S",
-     {
-      "z": 3,
-      "sun": [
-       "1,-1",
-       "-1,0"
-      ],
-      "low shield": [
-       "rack",
-       "hand",
-       "a",
-       "b",
-       "c",
-       "exit",
-       "way in"
-      ]
-     }
-    ],
-    [
-     "6N",
-     "8 under the terrace",
-     {
-      "z": 3,
-      "sun": [
-       "1,1"
-      ],
-      "low shield": [
-       "rack",
-       "hand",
-       "a",
-       "b",
-       "c",
-       "d",
-       "way in"
+       "-1,1"
       ]
      }
     ],
@@ -860,15 +1559,6 @@
        "1,-1",
        "1,0",
        "1,1"
-      ],
-      "low shield": [
-       "rack",
-       "hand",
-       "a",
-       "b",
-       "c",
-       "d",
-       "exit"
       ]
      }
     ],
@@ -878,18 +1568,38 @@
      {
       "z": 3,
       "sun": [
-       "1,0"
-      ],
-      "low shield": [
-       "rack",
-       "hand",
-       "a",
-       "b",
-       "c",
-       "d",
-       "exit",
-       "way in"
+       "1,1"
       ]
+     }
+    ],
+    [
+     "6S",
+     "6E",
+     {}
+    ],
+    [
+     "6S",
+     "6b the lane",
+     {
+      "small stone": [
+       "dull",
+       "spent"
+      ]
+     }
+    ],
+    [
+     "6b the lane",
+     "8 under the terrace",
+     {
+      "small stone": "lit inside"
+     },
+     "oneway"
+    ],
+    [
+     "6b the lane",
+     "8 under the terrace",
+     {
+      "bolt": 1
      }
     ],
     [
@@ -899,7 +1609,8 @@
       "z": [
        0,
        2,
-       3
+       3,
+       4
       ]
      }
     ],
@@ -920,6 +1631,7 @@
      "8 under the terrace",
      "8 the court",
      {
+      "z": 3,
       "sun": [
        "-1,0",
        "0,0",
@@ -934,6 +1646,7 @@
      "8 under the terrace",
      "8 the court",
      {
+      "z": 3,
       "sun": [
        "-1,-1",
        "0,-1",
@@ -941,6 +1654,18 @@
        "-1,0",
        "0,0",
        "1,0"
+      ]
+     }
+    ],
+    [
+     "8 under the terrace",
+     "8 the court",
+     {
+      "z": [
+       0,
+       1,
+       2,
+       4
       ]
      }
     ],
@@ -958,18 +1683,18 @@
      "8 the court",
      "9",
      {
-      "z": 3
+      "lift": "up"
      },
      "oneway"
     ],
     [
      "8 the court",
-     "the ledge under the lift gate",
+     "hanging on the court wall",
      {},
      "climb"
     ],
     [
-     "the ledge under the lift gate",
+     "hanging on the court wall",
      "8 the court",
      {},
      "oneway"
@@ -1182,126 +1907,6 @@
      },
      "set": {
       "sun": "0,0"
-     }
-    },
-    {
-     "at": "6E",
-     "do": "hang the low shield on the eye of low a",
-     "if": {
-      "low shield": "hand"
-     },
-     "set": {
-      "low shield": "a"
-     }
-    },
-    {
-     "at": "6E",
-     "do": "take the low shield from the eye of low a",
-     "if": {
-      "low shield": "a"
-     },
-     "set": {
-      "low shield": "hand"
-     }
-    },
-    {
-     "at": "6E",
-     "do": "hang the low shield on the eye of low b",
-     "if": {
-      "low shield": "hand"
-     },
-     "set": {
-      "low shield": "b"
-     }
-    },
-    {
-     "at": "6E",
-     "do": "take the low shield from the eye of low b",
-     "if": {
-      "low shield": "b"
-     },
-     "set": {
-      "low shield": "hand"
-     }
-    },
-    {
-     "at": "6E",
-     "do": "hang the low shield on the eye of low c",
-     "if": {
-      "low shield": "hand"
-     },
-     "set": {
-      "low shield": "c"
-     }
-    },
-    {
-     "at": "6E",
-     "do": "take the low shield from the eye of low c",
-     "if": {
-      "low shield": "c"
-     },
-     "set": {
-      "low shield": "hand"
-     }
-    },
-    {
-     "at": "6E",
-     "do": "hang the low shield on the eye of low d",
-     "if": {
-      "low shield": "hand"
-     },
-     "set": {
-      "low shield": "d"
-     }
-    },
-    {
-     "at": "6E",
-     "do": "take the low shield from the eye of low d",
-     "if": {
-      "low shield": "d"
-     },
-     "set": {
-      "low shield": "hand"
-     }
-    },
-    {
-     "at": "6W",
-     "do": "hang the low shield on the eye of low exit",
-     "if": {
-      "low shield": "hand"
-     },
-     "set": {
-      "low shield": "exit"
-     }
-    },
-    {
-     "at": "6W",
-     "do": "take the low shield from the eye of low exit",
-     "if": {
-      "low shield": "exit"
-     },
-     "set": {
-      "low shield": "hand"
-     }
-    },
-    {
-     "at": "6S",
-     "do": "hang the low shield on the eye of low way in",
-     "if": {
-      "low shield": "hand"
-     },
-     "set": {
-      "low shield": "way in"
-     }
-    },
-    {
-     "at": "6S",
-     "do": "take the low shield from the eye of low way in",
-     "if": {
-      "low shield": "way in"
-     },
-     "set": {
-      "low shield": "hand"
      }
     },
     {
@@ -1569,17 +2174,153 @@
      }
     },
     {
+     "at": "6S",
+     "do": "take the small stone",
+     "if": {
+      "small stone": "rack"
+     },
+     "set": {
+      "small stone": "dull"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "fill the small stone at the outer cup",
+     "if": {
+      "small stone": [
+       "dull",
+       "spent"
+      ],
+      "z": 3,
+      "sun": [
+       "-1,-1",
+       "0,-1",
+       "1,-1"
+      ]
+     },
+     "set": {
+      "small stone": "lit outside"
+     }
+    },
+    {
+     "at": "6b the lane",
+     "do": "fill the small stone at the inner cup",
+     "if": {
+      "small stone": [
+       "dull",
+       "spent"
+      ],
+      "z": 3,
+      "sun": [
+       "1,-1"
+      ]
+     },
+     "set": {
+      "small stone": "lit inside"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "the small stone goes dull",
+     "if": {
+      "small stone": [
+       "lit inside",
+       "lit outside"
+      ]
+     },
+     "set": {
+      "small stone": "spent"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "the small stone goes dull",
+     "if": {
+      "small stone": [
+       "lit inside",
+       "lit outside"
+      ]
+     },
+     "set": {
+      "small stone": "spent"
+     }
+    },
+    {
+     "at": "6W",
+     "do": "the small stone goes dull",
+     "if": {
+      "small stone": [
+       "lit inside",
+       "lit outside"
+      ]
+     },
+     "set": {
+      "small stone": "spent"
+     }
+    },
+    {
+     "at": "6N",
+     "do": "the small stone goes dull",
+     "if": {
+      "small stone": [
+       "lit inside",
+       "lit outside"
+      ]
+     },
+     "set": {
+      "small stone": "spent"
+     }
+    },
+    {
+     "at": "6b the lane",
+     "do": "the small stone goes dull",
+     "if": {
+      "small stone": [
+       "lit inside",
+       "lit outside"
+      ]
+     },
+     "set": {
+      "small stone": "spent"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "the small stone goes dull",
+     "if": {
+      "small stone": [
+       "lit inside",
+       "lit outside"
+      ]
+     },
+     "set": {
+      "small stone": "spent"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "draw the bolt that keeps the last slab up",
+     "if": {
+      "bolt": 0
+     },
+     "set": {
+      "bolt": 1
+     }
+    },
+    {
      "at": "2N",
      "do": "haul the sun up from below",
      "if": {
       "z": [
        2,
-       3
+       3,
+       4
       ]
      },
      "set": {
       "z": 1,
-      "sun": "0,0"
+      "sun": "0,0",
+      "lift": "down"
      }
     },
     {
@@ -1625,19 +2366,47 @@
      }
     },
     {
-     "at": "5",
-     "do": "take the shield from the rack",
-     "if": {
-      "low shield": "rack"
-     },
-     "set": {
-      "low shield": "hand"
-     }
-    },
-    {
      "at": "7",
      "do": "take the rod",
      "once": true
+    },
+    {
+     "at": "8 the court",
+     "do": "let the sun down on the sand",
+     "if": {
+      "z": 3
+     },
+     "set": {
+      "z": 4
+     }
+    },
+    {
+     "at": "8 the court",
+     "do": "put the pin in the lift and ride up, with the sun hanging",
+     "if": {
+      "boss": "dead",
+      "z": 3
+     },
+     "set": {
+      "lift": "up",
+      "z": 4
+     }
+    },
+    {
+     "at": "8 the court",
+     "do": "put the pin in the lift and ride up, with the sun down",
+     "if": {
+      "boss": "dead",
+      "z": [
+       0,
+       1,
+       2,
+       4
+      ]
+     },
+     "set": {
+      "lift": "up"
+     }
     },
     {
      "at": "8 under the terrace",
@@ -1820,8 +2589,8 @@
     "take the shield from the dead warden",
     "hang the middle shield on the eye of middle exit",
     "let the sun down to the low gallery",
-    "take the shield from the rack",
-    "hang the low shield on the eye of low b"
+    "take the small stone",
+    "fill the small stone at the inner cup"
    ]
   }
  ]

@@ -105,3 +105,49 @@ There was no earlier round to check against. I read `design.md` whole. I ran a c
 6. **One space crossed three times still has to change how you move.** Section 4, step 9 says that each crossing should ask "something new", and this designer took that to be about the puzzle only. Point from there to "Areas that differ from each other", which reads as though it's for long dungeons.
 7. **The way past a boss should cost something.** The guide allows a boss to be won another way, but doesn't say what stops that from being the first thing that everybody does.
 8. **Check that the research is there before a design goes to review.** It's a rule in section 1, but it isn't in section 14's list of what has to be written, so it's easy to leave out.
+
+## Loop 1, round 1: the rework (2026-12-30)
+
+The high gallery's opening and the garden's puzzle are as they were. The low gallery, the lane, the last fight, the reason for the machine and the end of the ride are new. Every figure comes from `spire.py`, the plan checker or a play of the script.
+
+### The rules that were broken
+
+1. **The same answer twice.** The low gallery no longer has the shield in it. The stone hangs below the floor there, so near is safe and far isn't, and the way out asks for a stone to be lit inside a dark lane. Section 1 has a table with the one thing to realise in each room, and no two are alike.
+2. **No reason for the machine.** Section 1, "What the machine was for". It filled vakka stones. That explains the racks, a winch that pulls to its own side, the hoods, the order of the galleries and the lock.
+3. **No research.** Section 11 has 24 variants for five jobs of the light, each with where it's from, and why 15 were dropped.
+4. **"Met first where it costs least."** That sentence is gone. The first room kills in two seconds like the last. It's still the easiest puzzle, on purpose, because it's four turns long and is over quickly.
+5. **The archer's spot.** The Sunfed never lies in line with an arch, and in the light its wounds close when nobody's within nine metres. The standing stones end in points, and the walls of the court are in the light.
+6. **The small lizards' figures, and the cover.** The figures are in section 2. Every area now says what cover it has, or that it has none and why.
+7. **The lore.** Quoted in section 1, with what's The Elder Scrolls' own, what's from our records and what's new.
+8. **The thorn.** It's in the garden. It stands only where the light never falls, so it's also a true map of the shade for whoever notices.
+9. **Length.** It's 40 to 60 minutes now, with the reason.
+
+### The faults
+
+1. **The last puzzle.** As above. The first sensible plan fills the small stone at the cup on the walk and runs, and the slab comes down in front of it. That's six to eight pulls in. It can't be rushed either: the most reckless player still needs six. An earlier layout of mine fell to one brave run of seven metres, and was thrown away.
+2. **The last room could be strolled through.** The owner has ruled that a boss can't be skipped. The chest and the lift are in a cage that opens only to a pin on the beast's collar. It wakes within three metres, and in every state the lift needs it dead (the checker plays that). The doors, the shade and the last brake make the fight easier and never replace it.
+3. **The two impossible scenes.** The falling lizard is gone. The high gallery's lizard lies where the light falls both with the sun in the middle and in the north, so it's warm however it's reached. Section 4 has a table with what sets off each surprise, where the player is and where the creature is.
+4. **The lift.** It isn't a counterweight to the sun any more. It has a weight of its own, held by the pin. The checker plays the ride, the sun on the sand, the arches after it, and the sun hauled up again.
+5. **No purpose.** As above. The last day can now be read from six burnt attackers, boulders, fingernail marks, three empty pegs and where the sun was left.
+6. **The Sunfed.** The third part is the cleverest use of the sun: you drop it. The figures agree (four blows for each third while it's stiff). The trap is worked out second by second, with about a second and a half to spare, and the body fits: it's through the arch 1.8 seconds after its head and the slab falls at 3.5. Frost cools it only in shade. It has only the attacks that its body has, so the spit, the tail and the rearing up are gone.
+7. **Three floors of one corridor.** A tall painted hall, a low garden among beds, and a broken ring with an arm out over the hollow, lit from below. The lane is a straight dark passage, and the ride goes past all of them.
+8. **The flat proof.** `spire.py` has the heights in it. The upper lattices stand on a solid foot, and it finds no square of either upper walk that the stone reaches from below. In the low gallery the same thing is the puzzle.
+9. **The light's cost.** Section 9 has it for each gallery beside the three players' health. It was too much, so the light now takes 8 a second and not 12.
+
+**The smaller things.** The line about the east wall is gone. The closet is on the map, and in the proof. There are five small lizards and the Sunfed. The lump on the shadow is gone. The staff's point of light shows through a slit that everybody passes.
+
+### Can it be built?
+
+Section 12 has the table. The light is about 730 fixed boxes for the 15 places in the galleries, and more for the sand, worked out beforehand and switched when a winch is turned. Nothing senses brightness and nothing bounces. A box that's about to hurt you asks whether this shield is on your arm, whether you're holding it up, and whether you're facing the stone. A pillar's shade is simply where there's no box. Nobody stands on the stone. The ride has a plainer version, a load door, and nothing depends on it. All the creatures are the Megalania that we have. Five things have to be tried first, and each has a plainer version except levers in their own room, which every dungeon needs.
+
+The plan checker has every room's floor and ceiling now. The first try put the altar two metres too low, and the winding stair up against the low gallery. Both are moved. There's no edge in the building to fall from, so there are no falls to write as links. The quickest way enters every room but the closet.
+
+### The dead
+
+The new ruling lets the dead walk here. I've left them lying. The record has lizards where another ruin would have walking wardens, and everything the light does is about lizards.
+
+### What I'd look at hardest
+
+- Whether a first-timer sees soon enough that the low gallery's light is backwards.
+- Whether luring the Sunfed into the ring feels fair in the game, with one and a half seconds to spare.
+- Trials 1 to 3 of section 12.
