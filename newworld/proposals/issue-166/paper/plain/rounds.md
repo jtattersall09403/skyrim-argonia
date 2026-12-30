@@ -376,3 +376,52 @@ The place's record and quest 6 (`story/design/quests/lines/merchants.md`) still 
 11. The valley, with all its ferns, for what it costs to draw.
 
 If 1 fails, this dungeon waits. If any other fails, there's a plainer version that keeps the place standing.
+
+## Loop 1, round 2: what the designer did about it (30 December 2026)
+
+This answers both readers. `design.md`, the plan and the maps are changed. `plain.js` and `plain.play.txt` are still the round before, and come into line after this passes.
+
+### The rules
+
+1. **The levels fit.** Every space is in `boxes`, from one corner and one height, and the checker finds no fault. The gallery still runs west from the cavern, and the valley has moved so that its lake is at the north-east. The drowned gallery leaves the lake's east wall and runs 34 metres east, under the shaft and the hall, to the foot of the well. The valley's roof is at -8, so it's 26 metres high, with 8 metres of rock between it and the clearing's level. The clearing is a shelf cut into the south side of a hill, as the record asks. There's a drawn section (`ninth-shaft-section.svg`) and a table of heights. The plan on the office wall is true.
+2. **Nobody is paid until she's beaten.** Ore alone gets the price of ore.
+3. **The rooms that can be skipped** are in a table, each with what it costs. The little door in the plank wall is gone. Only the truck opens that wall, so whoever jumps off the staging has to go up the track and meet it. The checker's list is now 2, 8 to 11, 15, 17 to 20 and 28. All of them are meant.
+4. **The length** has its reason in writing: the mine by itself is thirteen rooms, and the record puts three places in one. The time is about forty minutes.
+5. **A whole pickaxe** is stuck in the first vein. It's Meeli's, and that has become a trap.
+
+### The faults
+
+1. **Levels.** Above.
+2. **Running at Safiya.** The steps are now in the far corner from the well, 26 or 30 metres round the bird, which is 5.0 or 5.8 seconds at a run. Dral is at their foot in two. She has one bolt before you get there and one straight down the steps. The platform stands out over its posts, so it can't be climbed. Whoever does get up is pushed off, and the first stage goes on. It ends when Dral falls, or at half her health. The gap between bolts is counted from her walk and rests on no winding time. The bird is as good as a wall eight metres long, and the plan's squares show one safe strip on each side of it, which changes as she walks. In the time a warrior takes to beat Dral there are five bolts, and in the open they'd kill any of the three. There's a likely fight for each of them, with the harm added up.
+3. **The Pitch Cut.** There's a table by jobs. Teeba-Lan is now a bone-cutter at his work, who isn't in trouble, doesn't want rescuing and changes nobody's side. Meeli shoots nobody for stepping out: she shoots when you dig her vein. The last fight turns on Dral. The well and the saw are the one job that's still the same, as you asked.
+4. **The quest's pay.** Above. The record and quest 6 still say otherwise, and I can't change them.
+5. **Slips.** The way back up names Meeli's cliff. Four veins, and the sack is no longer in their table. Safiya's change is set off by somebody falling, which Fort Blackdoor's isn't.
+
+### Can we build it?
+
+| Asked for | Done |
+|---|---|
+| No talk or sound through a loading door | The shaft, mine, hall, valley and well are one indoor place, and the way in is at the head of the stair. The gate has a barred opening. The saw on the grass is a second sound |
+| Links in one room | Named at the top of the section as the thing the dungeon waits for |
+| The kits' state | A table: what's planned, what's in work, and what could go up without them. The valley is the part that can't |
+| Meeli and light | The script that saw a light is gone. Her own lamp goes out |
+| The hall at the kerb | Skyrim's ambush script, and three things that wake them |
+| Hammocks | Our own block, with nothing solid. Tiran goes round by the wall |
+| Trap harm | Copies with one fixed figure, and the roof as a harmless fall with a box under it |
+| The alits | Copies with fixed numbers. The mother stays outdoors, and her size is given |
+| One by one | The truck kills by six lengths of track that turn deadly in time. Ropes are struck. Planks are swapped and stay broken, with a barrier that keeps later comers to the beam. No thrown stones, no feet seen under ferns, no ladder, no lashing of the brake, no second price at the gate. The slab waits until the player is let go. The first air is under ten metres from the lake. The wreck ends clear of the way through |
+| Never resetting | Written down, with what the quest keeps |
+| The bill | 3 scripts, 11 still models (I counted line by line, and most of what went is made of planks, posts, rails, crates and hammocks that we hold), nothing that moves, no new creature, no plugin |
+
+### What each mark's 10 asked for
+
+- **Idea.** The sentence leads with the birds.
+- **Pull.** Through the bars in room 4: one bone as long as a man, with a white 31 on it.
+- **Areas.** They fit, and somebody could draw them.
+- **Challenge, and enemies.** Fault 2 above.
+- **Traps.** The slab's sign is a palm of clean grit on dusty boards. Meeli's vein is new.
+- **Making sense.** The rules above, where the water comes from and goes, how the crew get to the valley if their own wall is shut, and why Safiya comes down.
+- **Pace.** If you've been loud, Corvus is waiting with a crossbow at the end of the squeeze. If Tiran got to the gate, the rope in the drowned gallery has been cut.
+- **Story.** When she's beaten, Teeba-Lan comes up the well to be paid.
+- **Reward.** Her boarding hook for a fighter, and the surveyor's ring, among the dead guards, for a mage.
+- **Remembered.** Fault 3 above.
