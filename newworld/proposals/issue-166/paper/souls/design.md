@@ -62,7 +62,11 @@ And the other half of it: **where they can't hear you, you can't hear them.**
 
 **What they do when they've struck and hit nothing.** They feel about for four seconds with hands or feelers, 3 metres round, 1 metre for a scholar. If that touches you, they have you. Then they go back.
 
-**What helps.** The Orma Shoes make creeping and walking silent, running 4 metres and sprinting 8. A spell or perk that muffles footsteps halves the figure for steps. Neither does anything about blows. Hush makes the figure for its own blows 4 metres. A light costs you nothing with anybody who has no eyes, except the use of a hand.
+**What helps.** The Orma Shoes make creeping and walking silent, running 4 metres and sprinting 8. A spell or perk that muffles footsteps halves the figure for steps. Neither does anything about blows. Hush makes the figure for its own blows 4 metres. 
+
+**What a light costs, and what the dark costs.** Nobody down here but Aurel Vant sees a light. But a torch hisses and spits as it burns, and that's heard at 3 metres, moving or not. Carried down the exact middle of the reading room it's just out of hearing of the two by the south door. Half a metre off the line, it isn't. And nobody can creep up behind a scholar with one in their hand. The lantern in the desk room burns without a sound, and it's what the desk room is worth going into for. In the dark you hear only what's coming and never see it, and walking or running you catch your foot every few metres, which is heard at 14. Creeping, or a hand on the ridge, is safe.
+
+**A thrown torch is a lure.** It goes 14 metres, hisses on the floor for 25 seconds and brings everybody within 11 metres to it. You're left in the dark until you light another.
 
 ## 3. How it's put together
 
@@ -589,6 +593,9 @@ Each entry gives what you see from the door, who's there, what happens, what the
 **2. The slit stair, 3 wide, 12 long, falling 6.** Black from the first step. The warning is on the left-hand slab at chest height. Nobody's here. *Nothing kills you, because the stair is where you find out how dark it is.*
 
 **3. The reading room, an oval 20 by 16, 5 high.** From the bottom step your light reaches the nearest two of nine scholars. They stand against the wall with their faces to it and move their hands along the ridge, very slowly. Water runs off them.
+- *Each of them is somebody.* A torn sleeve, a plait, a red robe with a ring on every finger, a bare skull, a small one: these take hold of you. The one with one hand and the one with the broken jaw can't, and use their rods. The swollen one is slow and falls on you. The tall one with a chain of office, beside the south door, isn't reading. It listens for the rest, and whatever it hears it tells to the whole room in one word.
+- *What the sword gets you:* one of them has your arm, and the others come to the noise of the blows. Two or three blows struck here, and there are hands everywhere.
+- *What quiet gets you:* the middle line. Or throw the torch to the far side, stand still, and hear them find each other: any two who meet at a noise take hold and don't let go for twelve seconds.
 - *What sets it off:* any sound that reaches one. Each goes for the spot at 5 metres a second, arms out. A blow is heard by all nine.
 - *The rings.* The room is an oval, and the Orma used it. There's a ring worn in the floor 6 metres west of the middle, and another 6 metres east. A sound made in one is heard in the other. You hear a scholar breathing at the far ring. The whole last fight rests on this, and nobody says so.
 - *Cover:* none. It's a bare floor, on purpose, because this is where you learn that the cover in this place is quiet.
@@ -752,13 +759,19 @@ It opens only from the vault. From outside there's a grating that won't lift. Af
 
 How to read these: each blow is what it looks like, what beats it, what doesn't, what in the room stops it, and how many blows you get in. "Blows" means good hits. Where three figures are given they're for the health-first player, the stamina-first player and the mage, with what each would carry at level 35 (section 1 of the guide).
 
-### The drowned scholar (28 of them, and 6 on a rope under water). 270 health: 6, 3 or 3 blows
+### The drowned scholar (28 of them, and 6 on a rope under water). 400 health: 9, 5 or 5 blows. The swollen ones have 540, the one with the chain 270
 
-| What they do | How it looks | What beats it | What doesn't | What in the room stops it | You get |
-|---|---|---|---|---|---|
-| The reach | Both arms come out, fingers spread. One second | A quiet step to the side. They go by | Backing off in a straight line: they follow the noise of your feet | A table, a shut door | 2 |
-| The hold, if the reach touches you | Fingers close on your sleeve | Hit them, or roll towards them | Rolling away. They come with you | | 1 |
-| The rod | An iron reading-rod goes up over the shoulder, slowly | Roll late, or parry | Rolling as soon as it moves. It hangs | A low roof: it catches | 2 |
+There are four kinds, and you can see which is which. A sword gets in one good turn at most between their blows. Every blow is heard at 20 metres, and once one has hit or held you, anybody else within reach does 25 as well.
+
+| Who, and what they do | How it looks | What beats it | What half works | What doesn't | What in the room stops it | You get |
+|---|---|---|---|---|---|---|
+| **Two hands.** The reach | Both arms come out, fingers spread. One second | A quiet step to the side. They go by | Cutting at it, or shoving the arms away. It gets your sleeve | Backing off in a straight line: they follow the noise of your feet | A table, a shut door | 1 |
+| The hold, at once if the reach or a stray hand finds you | One hand is shut on your arm, the other's climbing to your neck. You can't go anywhere | A shoulder into the chest, turning in under the thumb, or the wrist cut | Hitting the body. It keeps its hold | Pulling, rolling or running. It comes with you | | 1 |
+| **One hand.** The rod | An iron rod goes up over the shoulder, slowly, and hangs | Wait for it to start down, then sideways, or parry | A shield held up from the start | Moving as soon as it goes up | A low roof: it catches | 1 |
+| The tapping | The end of the rod taps the floor, left, right, left, nearer | Lift your foot, jump, or stand on the rod | Stepping back | Standing still. It takes your legs away | A step or a stair | 1 |
+| **The swollen.** The fall | It leans from the ankles and doesn't stop | Sideways. It's on its face for three seconds | Going back | A shield. The weight comes down all the same | | 1 |
+| The weight, if it falls on you | It lies on your chest, and water runs out of its mouth into yours | Cut it open low down, or roll it off sideways | Hitting its head | Pushing straight up | | 1 |
+| **The chain of office.** The word | It lifts its chin and breathes in. Two seconds | Any blow before the breath's out, or being somewhere else, quietly, when they come | | Waiting. The whole room comes to where it heard you | | 1 |
 
 ### The Lector (area 10). 770 health: 18, 8 or 9 blows. A strong enemy with one idea
 
@@ -873,7 +886,7 @@ Solid cover is scarce on purpose: tables in the sorting room, drain-blocks in th
 
 | | |
 |---|---|
-| Scholar | Level 35, 270 health, 59 a hit after armour (107 before), 1.1 m/s walking a wall, 4.9 m/s to a sound |
+| Scholar | Level 35, 400 health (swollen 540, the chain of office 270), 59 a hit after armour (107 before), 1.1 m/s walking a wall, 4.9 m/s to a sound |
 | Lector | 770 health |
 | Runner | 770 health, 59, spit 20 and then 5 a second for 5 seconds, 6 m/s |
 | Slaughterfish | 60 health, 59 |

@@ -191,6 +191,7 @@ class Game {
   act(verb, id, pace, item) {
     const isFoe = !!this.s.foes[id], t = isFoe ? this.s.foes[id] : this.get(id), s = this.s, r = this.targets(verb);
     if (verb === "shoot") return this.shoot(id, isFoe);
+    if (isFoe && verb === "look" && !this.foeDef[id].friend) { s.act = { type: "do", verb, id, t: 1 }; return true; }
     const reach = (x, y, z) => { const zb = isFoe ? this.z(t.map, t.x, t.y) : this.zbase(t); return isFoe || Math.abs(zb - z) < 2.6 + (verb === "look" ? 1.5 : 0) && this.line(s.map, [x, y, z + 1.4], [t.x, t.y, zb + t.size[2] * .5], id) === true; }, edge = isFoe ? 0 : Math.min(1.4, Math.max(...this.box(t)) / 2 - .2);
     if (Math.hypot(t.x - s.x, t.y - s.y) <= r + Math.max(0, edge) && reach(s.x, s.y, this.z(s.map, s.x, s.y))) { s.act = { type: "do", verb, id, item, t: verb === "look" ? 1 : .6 }; return true; }
     const p = this.way(s.map, [s.x, s.y], [t.x, t.y], { near: r + Math.max(0, edge), ok: reach });
