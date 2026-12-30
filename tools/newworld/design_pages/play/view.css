@@ -1,0 +1,24 @@
+/* the paper game's screen: an app the height of the phone, with the drawing above, the telling below it and the words at the bottom */
+#play{display:none}body.pl #home,body.pl #guide,body.pl #place{display:none}
+body.pl #play{display:flex;flex-direction:column;height:100dvh;overflow:hidden}body.pl{overflow:hidden}
+#play .top{display:flex;gap:2px;align-items:stretch;background:var(--sky);padding:0 6px;overflow-x:auto;flex:none;scrollbar-width:none}
+#play .top button{border:0;background:none;border-radius:0;flex:none;padding:8px 10px;font-size:15px;min-height:46px;border-bottom:3px solid transparent}
+#play .top button[aria-selected=true]{border-color:var(--hot);font-weight:700}#play .top button:disabled{color:var(--dim);cursor:default}
+#play .cover{overflow:auto;padding:24px max(4vw,16px) 60px;flex:1}#play .cover .in{max-width:760px}
+#play .cover h1{margin-bottom:6px}#play .who{display:grid;gap:10px;margin:20px 0}#play .who button{text-align:left;padding:14px 16px}#play .who b{font:700 20px/1.2 Alegreya,serif;display:block;margin-bottom:3px}
+#play .main{display:grid;grid-template-rows:auto 1fr auto;flex:1;min-height:0}
+#play .see{position:relative;background:var(--soft);height:36dvh;min-height:190px;overflow:hidden}#play .see.big{height:62dvh}#play canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#play .kinds{position:absolute;left:8px;top:8px;display:flex;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}#play .kinds button{border:0;border-radius:0;min-height:44px;padding:4px 13px;font-size:15px}
+#play .corner{position:absolute;right:8px;top:8px;display:flex;gap:6px}#play .corner button{padding:4px 12px;min-width:44px}
+#play .pick{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 6px 6px 12px;font:15px/1.3 var(--sans)}#play .pick:empty{display:none}#play .pick span{flex:1 1 130px}#play .pick button{padding:4px 12px}
+#play .foot{position:absolute;left:8px;bottom:8px;font:13px/1.2 var(--sans);color:var(--dim);background:var(--soft);padding:2px 5px;pointer-events:none}
+#play .tell{overflow-y:auto;padding:14px max(4vw,16px) 10px;overscroll-behavior:contain;scroll-padding-top:14px}#play .tell>*{max-width:680px;margin:0 auto 12px}
+#play .tell p{margin:0 0 9px;max-width:none}#play .you{font:500 16px/1.4 var(--sans);color:var(--dim);border-left:3px solid var(--line);padding:1px 0 1px 11px}#play .aside{font:16px/1.4 var(--sans);color:var(--dim)}
+#play .paper{background:var(--soft);padding:14px 16px}#play .paper b{font:700 16px/1.3 var(--sans);display:block;margin-bottom:5px}#play .died{color:var(--hot)}#play .choices{display:grid;gap:8px}#play .choices button{text-align:left}
+#play .say{border-top:1px solid var(--line);background:var(--bg);padding:7px max(2vw,10px) max(8px,env(safe-area-inset-bottom))}#play .say>*{max-width:720px;margin-left:auto;margin-right:auto}
+#play .life{display:flex;gap:14px;font:14px/1.2 var(--sans);margin-bottom:7px;align-items:center}#play .bar1{flex:1;display:grid;gap:3px}#play .bar1 i{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden}#play .bar1 i b{display:block;height:100%;background:var(--ink);transition:width .3s}#play .bar1.h i b{background:var(--hot)}
+#play .in1{display:flex;gap:8px;align-items:flex-end}#play .in1 textarea{resize:none;height:48px;max-height:130px;padding:11px 12px}#play .in1 button{white-space:nowrap;flex:none;background:var(--hot);border-color:var(--hot);color:var(--hotink);height:48px;font-weight:700}#play .in1 button:disabled{opacity:.5}
+#play .quick{display:flex;gap:6px;overflow-x:auto;margin-top:7px;scrollbar-width:none}#play .quick button{flex:none;font-size:15px;padding:6px 12px}
+#play dialog{border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(94vw,680px);max-height:86dvh;padding:18px;border-radius:8px;overflow:auto}#play dialog::backdrop{background:rgb(0 0 0/.5)}#play dialog h2{font-size:27px;margin-bottom:10px}#play dialog .acts{display:grid;gap:8px;margin:12px 0}#play dialog .acts button{text-align:left}#play dialog table{border-collapse:collapse;font:15px/1.4 var(--sans)}#play dialog td,#play dialog th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}#play dialog pre{overflow:auto;font-size:12px;line-height:1.15}#play .x{position:sticky;top:-18px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;margin:-6px 0 8px}#play .x h2{margin:0}
+@media(min-width:900px){#play .main{grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);grid-template-rows:1fr auto}#play .see,#play .see.big{height:auto;grid-row:1/3}#play .tell{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){#play *{transition:none!important}}

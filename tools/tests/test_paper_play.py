@@ -1,0 +1,40 @@
+"""The paper game: every dungeon in it reads clean, can be finished by its own script, and survives random play."""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+PLAY = ROOT / "tools/newworld/design_pages/play"
+PAPER = ROOT / "newworld/proposals/issue-166/paper"
+READY = sorted(p.parent for p in PAPER.glob("*/ready"))
+pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="node is not here")
+
+
+def cli(*a):
+    return subprocess.run(["node", str(PLAY / "cli.js"), *map(str, a)], capture_output=True, text=True, timeout=110)
+
+
+def test_the_yard_reads_clean_and_does_not_crash():
+    assert cli("check", PLAY / "demo.js").returncode == 0
+    r = cli("monkey", PLAY / "demo.js", 4)
+    assert r.returncode == 0, r.stdout
+
+
+def test_a_step_the_referee_orders_is_carried_out_and_a_bad_one_is_a_fault(tmp_path):
+    s = tmp_path / "s.txt"
+    s.write_text("\n".join("do " + json.dumps(x) for x in [
+        {"do": "foe", "id": "man", "act": "kill"}, {"do": "gain", "item": "bean", "name": "A black bean"}, {"do": "nonsense"}, {"do": "win", "text": "Done."}]))
+    r = cli("run", PLAY / "demo.js", s)
+    assert r.returncode == 0 and "FAULT" in r.stdout and "no step 'nonsense'" in r.stdout
+
+
+@pytest.mark.parametrize("d", READY, ids=lambda p: p.name)
+def test_a_ready_dungeon_can_be_finished(d):
+    f = d / f"{d.name}.js"
+    r = cli("check", f)
+    assert r.returncode == 0, r.stdout
+    r = cli("run", f, d / f"{d.name}.play.txt", "-q")
+    assert r.returncode == 0, r.stdout[-800:]

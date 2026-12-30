@@ -10,14 +10,17 @@ His answers are in the page's own database, collection `choices`: `guide`, `hunt
 `quest-<id>` ({choice: new|old, note}), one document a place ({choice: new|old|mix, note, edits: {field: text}}) and `general` ({note}).
 Answers to sections that have left the page (`fixes`, `province`, the other places) stay in the database untouched."""
 import html
+import hashlib
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
 from tools.newworld import outlines, place_record as R
 
 ROOT = Path(__file__).resolve().parents[3]
+HERE = ROOT / "newworld/proposals/issue-166"
 PROP = ROOT / "newworld/proposals/issue-166"
 REPO = "https://github.com/jtattersall09403/skyrim-argonia/blob/claude/adoring-wozniak-vszeep/"
 FIELDS = ["summary", "look", "under", "people", "economy", "history", "dangers"]
@@ -135,11 +138,35 @@ def data():
     return {"guide": guide(), "places": places, "quests": read("quests")["quests"], "hunt": read("hunt"), "moving": moving, "puzzles": puzzles, "settled": SETTLED}
 
 
+def play(out: Path):
+    """The five designs as games played in words: their files beside the page, and the list of what's ready."""
+    src, paper, to = Path(__file__).parent / "play", HERE / "paper", out.parent / "play"
+    to.mkdir(exist_ok=True)
+    for f in ("core.js", "dm.js", "view.js", "view.css"):
+        shutil.copy(src / f, to / f)
+    from tools.newworld import bands
+    (to / "bands.js").write_text(f"window.PAPER_BANDS={json.dumps(bands.play())}")
+    rows = []
+    for i, kind in KINDS.items():
+        game = paper / i / f"{i}.js"
+        ready = game.exists() and (paper / i / "ready").exists()
+        rows.append({"id": i, "kind": kind, "ready": ready})
+        if ready:
+            shutil.copy(game, to / game.name)
+            text = prose((paper / i / "design.md").read_text(encoding="utf-8"), paper / i)
+            (to / f"{i}-design.js").write_text(f"(window.PAPER_DESIGN=window.PAPER_DESIGN||{{}})[{json.dumps(i)}]={json.dumps(text, ensure_ascii=False)}", encoding="utf-8")
+    stamp = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(to.iterdir()))).hexdigest()[:10]
+    return {"list": rows, "v": stamp}
+
+
+KINDS = {"plain": "Plain", "puzzle": "Small puzzle", "souls": "Dark Souls", "major": "Major", "stealth": "Stealth"}
+
+
 def main(argv):
     out = Path(argv[0]) if argv else ROOT / "out/newworld/reauthoring/index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     page = Path(__file__).with_suffix(".html").read_text()
-    out.write_text(page.replace("/*DATA*/null", json.dumps(data(), ensure_ascii=False).replace("<", "\\u003c")))
+    out.write_text(page.replace("/*DATA*/null", json.dumps(data() | {"play": play(out)}, ensure_ascii=False).replace("<", "\\u003c")))
     print(out, out.stat().st_size)
 
 
