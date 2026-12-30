@@ -142,7 +142,7 @@ def play(out: Path):
     """The five designs as games played in words: their files beside the page, and the list of what's ready."""
     src, paper, to = Path(__file__).parent / "play", HERE / "paper", out.parent / "play"
     to.mkdir(exist_ok=True)
-    for f in ("core.js", "dm.js", "view.js", "view.css"):
+    for f in ("core.js", "dm.js", "ink.js", "view.js", "view.css"):
         shutil.copy(src / f, to / f)
     from tools.newworld import bands
     (to / "bands.js").write_text(f"window.PAPER_BANDS={json.dumps(bands.play())}")

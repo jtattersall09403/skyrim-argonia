@@ -2,7 +2,7 @@
 
 **In a sentence.** One burning stone lights the whole place, and a winch only ever pulls it towards you. Its light opens the doors, and it kills whoever stands in it.
 
-This is a proposal. No place record, quest or lore has been changed. The plans are in squares of one metre. `spire.py` holds every wall, door and eye (its figures are in `spire.json`), works out where the light falls, plays every gallery in every order, and writes `plan.json` for the plan checker, which finds no fault. `maps.txt` shows each gallery with the light in each of its places.
+This is a proposal. No place record, quest or lore has been changed. The plans are in squares of one metre. `puzzle.js` is the game to play on paper. `spire.py` holds every wall, door and eye (its figures are in `spire.json`), works out where the light falls, plays every gallery in every order, and writes `plan.json` for the plan checker, which finds no fault. `maps.txt` shows each gallery with the light in each of its places.
 
 ## 1. What it is
 
@@ -35,7 +35,7 @@ They're never told. Each one is met first where it costs least.
 
 **The stone.** It's half a metre across and hangs level with whichever gallery it lights. It can be in three places in the upper two galleries and nine in the lowest, always seven metres apart. The place in the middle is called 0,0 here; the first figure counts east and the second south.
 
-**The light burns.** For half a second nothing happens. Then it takes 88 health a second, and after two seconds in one go you catch fire and die, whatever your level. Two seconds in shade put you right again. So a run of 5 metres costs about 40 health, a sprint of 5 metres costs 18, and nobody runs further than 10. Fire resistance and frost spells don't help. Potions do, but not after the second second. Light through glass, and any other light, doesn't burn.
+**The light burns.** For the first 0.7 of a second nothing happens. Then it takes 88 health a second, and after two seconds in one go you catch fire and die, whatever your level. Two seconds in shade put you right again. So a run of 5 metres costs about 20 health, a sprint of 5 metres costs almost nothing, and nobody runs further than 10. Fire resistance and frost spells don't help. Potions do, but not after the second second. Light through glass, and any other light, doesn't burn.
 
 **A winch pulls the stone one place towards itself.** You turn it for a second, the chain runs, and three seconds later the stone hangs seven metres nearer. It never lets out. Every winch stands behind a stone hood, so you're always safe while you turn it, and that's worth noticing: the wardens expected to be standing next to the sun. When the stone can't come nearer, the winch gives a quarter turn and stops dead.
 
@@ -441,7 +441,7 @@ Section 7.
 
 **What you have to work out.** "Get it into the dark and shut the door behind it."
 
-**How it comes in.** It's been there since you first looked down the hollow, and from each gallery you've seen a little more of it. It doesn't get up until you touch the sand of the court or make a loud noise, or until the light leaves it.
+**How it comes in.** It's been there since you first looked down the hollow, and from each gallery you've seen a little more of it. It doesn't get up until you run on the sand, come within about three metres of it, hurt it, or make a loud noise, or until the light leaves it. So a player who creeps can take the chest and leave on the platform without waking it.
 
 **Its figures.** Nine metres long, two high at the shoulder, level 20. 870 health, a lesser boss: about 30 good blows from a sword, 13 arrows or 15 spells. It runs at 5 metres a second, and it can't turn round quickly under the terrace. At each corner it needs three seconds. It turns for the light after about seven seconds in shade, and stops after ten.
 
@@ -450,8 +450,8 @@ Section 7.
 | Part | What starts it | What's changed |
 |---|---|---|
 | First | You | Two arches, two slabs |
-| Second | A third of its health is gone. It thrashes itself awake | It goes straight through the slab nearest to it, and out. That arch is open for good. There's one slab left, on the other side of the court, and the chain that shuts it is the south one |
-| Third | Two thirds gone | It breaks that one as well. Now nothing shuts. It's afraid of the dark ring, and won't follow you into it at all. You finish it on the sand, by the stones, in what shade there is |
+| Second | A third of its health is gone. It thrashes itself awake | If it's shut in under the terrace, it goes straight through the slab that shut it in, and out. That arch is open for good. There's one slab left, on the other side of the court, and the chain that shuts it is the south one |
+| Third | Two thirds gone | If the other arch has been shut on it, it breaks that one as well, and then nothing shuts. It's afraid of the dark ring, and won't follow you into it at all. You finish it on the sand, by the stones, in what shade there is |
 
 | Attack | What it looks like | What beats it | What doesn't | What in the room stops it | Blows you get in |
 |---|---|---|---|---|---|

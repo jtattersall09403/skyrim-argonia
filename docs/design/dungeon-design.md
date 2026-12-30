@@ -891,6 +891,10 @@ checked by a program: every material in every recipe has a source, and nothing c
 6. What's the prize, and would you walk back for it?
 7. In a puzzle dungeon, a major one or a Dark Souls level: what does the player do here that they don't do in any other? A plain place or a stealth dungeon doesn't need an answer. There, ask what makes it a place worth an evening.
 
+**It belongs to Argonia.** The main idea rests on something true of this province: its peoples, the Hist and its sap, roots, tides, xanmeers, Ayleid and Kothringi ruins, its beasts. Quote the lore it stands on, and say which part is The Elder Scrolls' own, which is from our records and which is new.
+
+**Its found item is ours.** It's a thing the people of that place would have made and used. Learn from Zelda what an item does for a dungeon, and never bring the item itself: if a player would call it "the hookshot", think again.
+
 Then say the sentence of question 1 aloud, to somebody who hasn't read the design. If they'd laugh, or say that it couldn't work like that, the idea is wrong, however well the rest fits together. A thing that flies weighs nothing on the floor below it. Water runs down. People don't live in what they're most afraid of.
 
 **One list for the whole province.** It holds a row for each dungeon. Each row says the kind, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight, how it begins and how its room is used, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read

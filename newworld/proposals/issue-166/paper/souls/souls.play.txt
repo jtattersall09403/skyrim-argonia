@@ -35,6 +35,8 @@ go 5,72 walk
 face W
 take niche1
 take niche1
+wait 4
+wait 4
 go 12,78 walk
 go 12,78 walk
 do {"do":"var","name":"overtread","value":1}

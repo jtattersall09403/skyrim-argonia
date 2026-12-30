@@ -1,0 +1,36 @@
+// Fort Blackdoor crept through from end to end, unseen, with nobody touched. Made by trying each stage at every moment of the round and
+// keeping the first that works, so every 'wait' is somebody standing behind something solid. Coordinates are the squares of geo.js.
+// trunk to trunk, while he watches the road
+go 7,75 creep
+// the second trunk
+go 10,70 creep
+// the third
+go 11,62 creep
+// round the outside of the wall to its lowest part
+wait 8
+go 5,58 creep
+go 5,45 creep
+go 6,44 creep
+// over it, and into the corner of the old barracks
+wait 10
+go 7,44 creep
+go 7,44 creep
+go 17,45 creep
+go 17,45 creep
+// across the wood man's path to the guardhouse
+wait 12
+go 18,42 creep
+go 26,45 creep
+go 26,46 creep
+// down the steps, over the fourth
+wait 2
+do {"do":"var","name":"step","value":1}
+use steps creep
+// the rice store: behind the east stack
+wait 8
+go 43,49 creep
+go 43,49 creep
+go 43,49 creep
+// round its end to the pillar
+wait 16
+wait 1.9

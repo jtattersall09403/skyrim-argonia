@@ -1,0 +1,5 @@
+const st = (o, from, step, say) => Object.fromEntries(o.split("").map((c, i) => [c, { h: Math.round((from + step * i) * 100) / 100, say }]));
+module.exports = {
+  yard: { ",": { say: "burnt ground" }, W: { h: 3, say: "broken wall, 3 m high, its top can be walked" }, l: { h: 1.8, say: "the lowest part of the west wall, 1.8 m" }, "_": { say: "hall floor" }, ":": { say: "strongroom floor" }, o: { say: "spilt oil" }, s: { wall: 1, see: 1, say: "arrow slit" }, P: { h: 5, say: "the lookout's platform, 5 m up" }, ...st("123456", -.5, -.5, "steps down"), ...st("abcdefg", .6, .6, "the strongroom's stair") },
+  under: { b: { loud: 1, say: "loose boards, which creak" }, L: { h: 2.2, say: "stone barrel shelf, 2.2 m up" }, m: { h: 1.5, say: "the shelf broken down into steps" }, n: { h: .8, say: "the shelf broken down into steps" }, "~": { h: -3, pool: "sump", say: "black water" }, v: { h: -3, pool: "sump", ceil: 2.4, say: "a fallen slab of vault lying on the water; the way is underneath" }, k: { h: 2.5, say: "the gallery, 2.5 m up" }, D: { h: -3, pool: "sump", ceil: 2, say: "the drain, full of water" }, V: { h: -3, pool: "sump", say: "the foot of the well" } }
+};

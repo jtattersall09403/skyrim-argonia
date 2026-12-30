@@ -71,7 +71,7 @@ def level(i, name):
         put([(x, y) for x, y in rect(97, 26, 4, 40) if x > 97 or 45 <= y < 48], h=-56, loud=1, say="snail shells")
         put([(97, 45), (97, 46), (97, 47)], h=-56, loud=1, say="the break in the kerb: shells")
         put([(97, 36), (97, 56)], h=-56, say="kerb, by a hole in the wall")
-        put(rect(94, 7, 4, 17) + rect(100, 7, 4, 17), h=-56, loud=1, say="broken tablets")
+        put(rect(94, 8, 4, 14) + rect(100, 8, 4, 14), h=-56, loud=1, say="broken tablets")
         for q in ((41, -29), (73, -29)):
             put(rect(*q, 2, 2), h=-60, say="a ring worn in the floor")
     ox, oy = OFF[name]

@@ -1,0 +1,580 @@
+// The dungeon played to its end by somebody who knows it. Lines are said twice because anything new in sight stops a walk.
+torch
+go 9,3
+use st_top
+use st_top
+use st_top
+go 2,20
+winfight
+go 2,20
+winfight
+go 2,20
+winfight
+go 2,20
+winfight
+go 2,20
+winfight
+go 2,20
+winfight
+go 2,20
+use st_high
+use st_high
+use st_high
+go 24,7
+winfight
+go 24,7
+winfight
+go 24,7
+winfight
+go 24,7
+winfight
+go 24,7
+winfight
+go 24,7
+winfight
+go 24,7
+wait 3
+winfight
+go 24,7
+winfight
+go 24,7
+go 24,7
+winfight
+go 24,7
+go 24,7
+winfight
+go 24,7
+use win_h_N
+wait 7
+use win_h_N
+wait 5
+// east side, past the lizard
+go 40,24 sprint
+winfight
+go 40,24 sprint
+winfight
+go 40,24 sprint
+winfight
+go 40,24 sprint
+winfight
+go 40,24 sprint
+winfight
+go 40,24 sprint
+winfight
+go 40,24 sprint
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+wait 3
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+go 24,41 sprint
+winfight
+go 24,41 sprint
+go 24,41 sprint
+winfight
+go 24,41 sprint
+use win_h_S
+wait 5
+use win_h_S
+wait 5
+go 14,6 sprint
+winfight
+go 14,6 sprint
+winfight
+go 14,6 sprint
+winfight
+go 14,6 sprint
+winfight
+go 14,6 sprint
+winfight
+go 14,6 sprint
+winfight
+go 14,6 sprint
+use st_c1
+use st_c1
+use st_c1
+use bed1
+use brake1
+wait 7
+go 22,3
+go 22,3
+use st_m
+use st_m
+use st_m
+// the middle gallery
+go 7,24 sprint
+winfight
+go 7,24 sprint
+winfight
+go 7,24 sprint
+winfight
+go 7,24 sprint
+winfight
+go 7,24 sprint
+winfight
+go 7,24 sprint
+winfight
+go 7,24 sprint
+wait 3
+winfight
+go 7,24 sprint
+winfight
+go 7,24 sprint
+go 7,24 sprint
+winfight
+go 7,24 sprint
+go 7,24 sprint
+winfight
+go 7,24 sprint
+use win_m_W
+wait 5
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+wait 3
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+go 41,24 sprint
+winfight
+go 41,24 sprint
+go 41,24 sprint
+winfight
+go 41,24 sprint
+use win_m_E
+wait 5
+use win_m_E
+wait 5
+go 29,40 sprint
+winfight
+go 29,40 sprint
+winfight
+go 29,40 sprint
+winfight
+go 29,40 sprint
+winfight
+go 29,40 sprint
+winfight
+go 29,40 sprint
+winfight
+go 29,40 sprint
+take shield2 sprint
+take shield2 sprint
+take shield2 sprint
+take shield2 sprint
+take shield2 sprint
+take shield2 sprint
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+wait 3
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+go 7,24 walk
+winfight
+go 7,24 walk
+go 7,24 walk
+winfight
+go 7,24 walk
+use win_m_W
+wait 5
+use win_m_W
+wait 5
+go 31,6 walk
+winfight
+go 31,6 walk
+winfight
+go 31,6 walk
+winfight
+go 31,6 walk
+winfight
+go 31,6 walk
+winfight
+go 31,6 walk
+winfight
+go 31,6 walk
+use eye_m_exit
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+wait 3
+winfight
+go 41,24 sprint
+winfight
+go 41,24 sprint
+go 41,24 sprint
+winfight
+go 41,24 sprint
+go 41,24 sprint
+winfight
+go 41,24 sprint
+use win_m_E
+wait 5
+use win_m_E
+wait 5
+go 34,42 sprint
+winfight
+go 34,42 sprint
+winfight
+go 34,42 sprint
+winfight
+go 34,42 sprint
+winfight
+go 34,42 sprint
+winfight
+go 34,42 sprint
+winfight
+go 34,42 sprint
+use st_c2
+use st_c2
+use st_c2
+use bed2
+take shield3
+take shield3
+take shield3
+use bar
+wait 1
+use brake2
+wait 7
+go 22,3
+go 22,3
+use st_l
+use st_l
+use st_l
+// the low gallery
+go 24,41 walk
+winfight
+go 24,41 walk
+winfight
+go 24,41 walk
+winfight
+go 24,41 walk
+winfight
+go 24,41 walk
+winfight
+go 24,41 walk
+winfight
+go 24,41 walk
+wait 3
+winfight
+go 24,41 walk
+winfight
+go 24,41 walk
+go 24,41 walk
+winfight
+go 24,41 walk
+go 24,41 walk
+winfight
+go 24,41 walk
+use win_l_S
+wait 5
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+wait 3
+winfight
+go 7,24 walk
+winfight
+go 7,24 walk
+go 7,24 walk
+winfight
+go 7,24 walk
+go 7,24 walk
+winfight
+go 7,24 walk
+use win_l_W
+wait 5
+go 24,7 walk
+winfight
+go 24,7 walk
+winfight
+go 24,7 walk
+winfight
+go 24,7 walk
+winfight
+go 24,7 walk
+winfight
+go 24,7 walk
+winfight
+go 24,7 walk
+wait 3
+winfight
+go 24,7 walk
+winfight
+go 24,7 walk
+go 24,7 walk
+winfight
+go 24,7 walk
+go 24,7 walk
+winfight
+go 24,7 walk
+use win_l_N
+wait 5
+use win_l_N
+wait 5
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+wait 3
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+go 41,24 walk
+winfight
+go 41,24 walk
+go 41,24 walk
+winfight
+go 41,24 walk
+use win_l_E
+wait 5
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+wait 3
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+go 41,24 walk
+winfight
+go 41,24 walk
+go 41,24 walk
+winfight
+go 41,24 walk
+use win_l_E
+wait 5
+go 41,16 walk
+winfight
+go 41,16 walk
+winfight
+go 41,16 walk
+winfight
+go 41,16 walk
+winfight
+go 41,16 walk
+winfight
+go 41,16 walk
+winfight
+go 41,16 walk
+use eye_l_b
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+wait 3
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+go 24,41 sprint
+winfight
+go 24,41 sprint
+go 24,41 sprint
+winfight
+go 24,41 sprint
+use win_l_S
+wait 5
+// the closet opens now: the staff, from the south side
+go 6,37 sprint
+winfight
+go 6,37 sprint
+winfight
+go 6,37 sprint
+winfight
+go 6,37 sprint
+winfight
+go 6,37 sprint
+winfight
+go 6,37 sprint
+winfight
+go 6,37 sprint
+go 2,40 sprint
+winfight
+go 2,40 sprint
+winfight
+go 2,40 sprint
+winfight
+go 2,40 sprint
+winfight
+go 2,40 sprint
+winfight
+go 2,40 sprint
+winfight
+go 2,40 sprint
+take rod
+wait 1
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+wait 3
+winfight
+go 24,41 sprint
+winfight
+go 24,41 sprint
+go 24,41 sprint
+winfight
+go 24,41 sprint
+go 24,41 sprint
+winfight
+go 24,41 sprint
+use win_l_S
+wait 5
+go 16,6 sprint
+winfight
+go 16,6 sprint
+winfight
+go 16,6 sprint
+winfight
+go 16,6 sprint
+winfight
+go 16,6 sprint
+winfight
+go 16,6 sprint
+winfight
+go 16,6 sprint
+use st_s
+use st_s
+use st_s
+// the sand: quietly
+go 24,13 creep
+go 24,13 creep
+go 24,13 creep
+go 24,13 creep
+go 24,13 creep
+go 24,13 creep
+go 24,13 creep
+go 30,24 creep
+go 30,24 creep
+go 30,24 creep
+go 30,24 creep
+go 30,24 creep
+go 30,24 creep
+go 30,24 creep
+use chest creep
+use chest creep
+wait 2
+go 31,16 creep
+go 31,16 creep
+go 31,16 creep
+go 31,16 creep
+go 31,16 creep
+go 31,16 creep
+go 31,16 creep
+use pin creep
+use pin creep
+wait 15
+use st_back
+use st_back
+use st_back
+use st_up
+use st_up
+use st_up
+go 9,4
+winfight
+go 9,4
+winfight
+go 9,4
+winfight
+go 9,4
+winfight
+go 9,4
+winfight
+go 9,4
+winfight
+go 9,4

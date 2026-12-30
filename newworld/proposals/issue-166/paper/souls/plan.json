@@ -203,6 +203,50 @@
      "out",
      {},
      "oneway"
+    ],
+    [
+     "9",
+     "4",
+     {},
+     "climb"
+    ],
+    [
+     "19",
+     "12",
+     {
+      "water": "running"
+     },
+     "climb"
+    ],
+    [
+     "19",
+     "8",
+     {
+      "water": "running"
+     },
+     "climb"
+    ],
+    [
+     "12",
+     "8",
+     {
+      "water": "running"
+     },
+     "climb"
+    ],
+    [
+     "15",
+     "6",
+     {
+      "bar": "shut"
+     },
+     "climb"
+    ],
+    [
+     "26",
+     "1",
+     {},
+     "climb"
     ]
    ],
    "acts": [

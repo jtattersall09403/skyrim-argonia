@@ -92,9 +92,20 @@ A double line is a way that opens from the far side. A dotted line only goes dow
 | The hoist and the bar | The third level (15) to the sorting room (6) and the reading room (3) | Ride the book hoist up from 15, and lift the bar on the inside of the door |
 | The chimney | The hidden bed (13) to the wall walk (7) | Push the slab off the top, from below |
 | The bridge | The sluice house (21) to the fall hall (8) | The same slab that shuts off the water becomes a ledge along the north side of the hole |
-| The dry Throat | All of the second, third and fourth levels | Turn the wheel. It's two climbs of 14 metres with a rim between |
+| The dry Throat | All of the second, third and fourth levels | Turn the wheel. Its edges lean out, so it can't be climbed until the Old Listener breaks them away as it comes up. Then it's two climbs of 14 metres with a rim between |
 
 **Two quick ways down, for people who find them.** The rotten floor in 4 drops you into the sump. And anybody who's knocked over the edge in the fall hall drops 27 metres into deep water and lives. That skips the whole third level. It's found by dying to something else, and after that it's a choice.
+
+**The ways that only work one way,** and why. A climber on this band's stamina has to be stopped by height, over 43 metres, or by shape. Every one of these is shape, because none is tall enough.
+
+| | Drop | What stops a climb back |
+|---|---|---|
+| The edge in the fall hall, down to the rim and to the pool | 14 and 27 m | The stone leans out over the shaft all round, by a metre and a half. The river has cut the wall back underneath |
+| The rotten floor, down to the sump | 16 m | It comes through the middle of a roof, 5 metres from the nearest wall |
+| The hoist shaft | 26 m | It's cut wider at the foot than at the top, so that the cage couldn't rub |
+| The stone rim by the path, down the float shaft | 56 m | A bronze grating with bars a hand apart, held down by the same valve that holds the water |
+
+**If somebody gets up one anyway,** with a potion or a spell, nothing breaks. From the rim or the fall hall they can walk on, or go over the edge again into deep water. Up the rotten floor they're back at the listening ways, with the drip room still open. The wheel is needed whatever they do, because the gate only opens when the water drops, and the wheel can be reached by the chimney behind the fall from anywhere. The checker has played it with all of these climbed, in every order.
 
 ## 4. The plan
 
@@ -559,7 +570,7 @@ Forty-five of them. "K" is what somebody who knows does.
 | 38 | 21, the Keeper | He's chained to the wheel. The room has no wall on the south side | Walks him round the post until the chain's wound up |
 | 39 | 21, the wheel | The roar dies. The hum goes down and down, and stops. You hear water running away under you. Then stone, grinding | Stands still |
 | 40 | 21, the thing in the Throat | It comes up over the far edge, 14 metres from you. The six on the rope are shuffling. It goes to them | Stands still for forty seconds |
-| 41 | The way back down | Everything you ran through has to be done again without a sound. The runners aren't coiled in the quiet patches. They're walking about. Vant has gone | Climbs down the Throat, and doesn't drop |
+| 41 | The way back down | Everything you ran through has to be done again without a sound. The runners aren't coiled in the quiet patches. They're walking about. Vant has gone | Climbs down the Throat where the big one has broken the edge, and doesn't drop |
 | 42 | 22, 23, the shell road | The warning over the last stair has been clawed off. Then 40 metres of snail shells. A stone kerb a foot wide runs down one side with no shells on it. Halfway, it's broken for 3 metres, opposite a hole in the wall | Creeps the kerb, throws a rattle back the way they came, and jumps the gap while it sounds |
 | 43 | 24, the tablet hall | A runner is going along the tops of the shelves over your head. Somebody throws a pot at you, if you've left him alive and angry | Rings the stone at the near end and goes out at the far one |
 | 44 | The quiet walk | Fifty metres of nothing. No trap, nobody, not a sound. Then the fifth niche. The others have all been good to you | Notices that its edge is sharp. Nobody has ever used it twice |
@@ -612,7 +623,8 @@ Each entry gives what you see from the door, who's there, what happens, what the
 - *Cover:* a stone drain-block at each inside corner of the hole, 1 metre high. It stops you sliding, and it stops the six from shoving. It's also where the loose one turns round.
 - *How you die:* you don't, if you go over the edge. You fall 27 metres into 7 metres of water, and lose about 40 health. On the floor, seven of them kill you in ten seconds.
 - *Who knows:* waits in the mouth of the wall walk until the rope has gone by, and follows it at 4 metres to the cells. Or jumps.
-- *Can it be climbed?* The falling water throws off anybody who goes along the north wall. The south side of the hole is dry, and it's 14 metres down to the rim of the organ hall. That's allowed. It's a brave and hidden way that saves the cells and costs you Hush.
+- *Can it be climbed?* No. The edge leans out over the shaft all round, and the falling water throws off anybody who goes along the north wall. When the Old Listener comes up it tears the south edge away, and after that there are holds all the way down.
+- *Light:* a very little grey daylight comes in with the river, enough to show edges. It's the same in the sluice house and the pool. When the water's shut off there's more, straight down the hole in the roof.
 
 **9. The sump, 12 by 12, floor −22.** Ankle-deep water and eleven bodies, each in a Conclave robe. *Who:* three of the eleven. The splash you make landing wakes them, because the roar is thin down here and covers only what's quieter than a run. *Cover:* two heaps of bodies. They stop a grab, and one of the three is in the northern heap. *The way out* is up a 4 metre wall to the wall walk, and you climb it with empty hands. *Who knows:* throws a rattle at the far wall as they land. *You find:* on a body with no eyes painted on its lids, a note cut in lead: "We asked it for silence. It gave us everything but that." It's the only thing written about the spell.
 
@@ -666,11 +678,11 @@ Each entry gives what you see from the door, who's there, what happens, what the
 
 **18. The third landing, 10 by 12.** The gate in the east wall is a slab 3 by 3. It hangs from a stone beam whose other end carries a hollow stone ball, and the ball sits on the water in a well beside it. The water's high, so the ball's up and the gate's down. *All of that can be seen from the landing.* The fourth niche has three rattles in it. *What happens:* nothing. *Cover:* none is needed, and there's a long time to look.
 
-**19. The pool, 15 by 22, 7 deep.** Everything's white and loud, and nothing can hear you or be heard. *Rest, up to your neck.* The slot behind the fall is 2 metres wide. After the wheel, the south bank stands dry and you can climb the Throat from it.
+**19. The pool, 15 by 22, 7 deep.** Everything's white and loud, and nothing can hear you or be heard. *Rest, up to your neck.* The slot behind the fall is 2 metres wide. After the wheel, the south bank stands dry, and you can climb the Throat from it by the broken stone.
 
-**20. The climb, 27 metres, 2 by 2.** It's the most that everybody in this band can be asked for. A warrior does it on what they have, an archer does it easily, and a mage needs 68 stamina more, so there are two potions on the second landing. *What's wrong with it:* at 14 metres there's a slot in the wall with a scholar lying in it, whose arm feels across the chimney for one second in every four. It drags off whatever it touches. You hang still below it, which costs nothing. *Cover:* the north side is out of the arm's reach for somebody who goes sideways, and that's the wet side: a leap there costs a piece of stamina. *How you die:* you don't. You fall into the pool and start again with less stamina.
+**20. The climb, 27 metres, 2 by 2.** It's the most that everybody in this band can be asked for. A health-first player does it on what they have, a stamina-first one does it easily, and a mage is 67 stamina short, so there are two potions on the second landing. *What's wrong with it:* at 14 metres there's a slot in the wall with a scholar lying in it, whose arm feels across the chimney for one second in every four. It drags off whatever it touches. You hang still below it, which costs nothing. *Cover:* the north side is out of the arm's reach for somebody who goes sideways, and that's the wet side: a leap there costs a piece of stamina. *How you die:* you don't. You fall into the pool and start again with less stamina.
 
-**21. The sluice house, 10 by 10, 4 high, with the south side open to the Throat.** A bronze wheel on a stone post, two metres thick, in the middle, a chain on the floor and the Keeper. Section 9 has the fight. The water goes past the open side like a curtain. *What happens when you turn the wheel* is in section 7. *You find:* on the Keeper, a lead plate with his name on it, Orvand Sael, which is worth money in Stormhold, and a ring that gives stamina.
+**21. The sluice house, 10 by 10, 4 high, with the south side open to the Throat.** The room is wider than its mouth, which is 8 metres across, as wide as the fall. A bronze wheel on a stone post, two metres thick, in the middle, a chain on the floor and the Keeper. Section 9 has the fight. The water goes past the open side like a curtain. *What happens when you turn the wheel* is in section 7. *You find:* on the Keeper, a lead plate with his name on it, Orvand Sael, which is worth money in Stormhold, and a ring that gives stamina.
 
 ### Fifth level: silence. Floor −56 to −60
 
@@ -706,7 +718,7 @@ The player holds the wheel for three seconds. All of it can be seen or heard fro
 | 14 to 20 | The hum drops in pitch, breaks up and stops. You can hear yourself |
 | 20 to 40 | The fourth level drains by a metre and a half. Far below, a heavy stone knocks: the float gate has opened |
 | 25 | Stone grinds on stone, a long way down |
-| 34 | Feelers come over the south edge of the hole, 14 metres away. They're longer than you are |
+| 34 | Feelers come over the south edge of the hole, 14 metres away. They're longer than you are. The edge breaks off under it, and that's what makes the Throat climbable |
 | 36 | The head, and then it keeps on coming |
 | 36 to 60 | The six on the rope, and the loose one, have been shuffling round the hall. In the roar nobody heard them. It strikes seven times |
 | 60 to 72 | It listens. It's very close to the bridge |
@@ -720,7 +732,7 @@ If you make a sound, it comes to you, along the ledge, and its first blow takes 
 |---|---|---|
 | Second level | You can do anything, and you can't hear what's coming | The scholars there are dead. It's empty, and anything you do carries to the floor below |
 | Organ hall | You can run | The runners are awake and walking, and you can't |
-| The Throat | The fall. One way, down | A climb both ways, from the second level to the water |
+| The Throat | The fall. One way, down, because the edges lean out | A climb both ways by the broken edge, from the second level to the water. Daylight down it |
 | Fourth level | Under water between the landings | Your head's above water all the way, so wading is heard from 10 metres. There's no loud pool to hide in |
 | The hoist, not oiled | A nuisance | It calls every runner on the third level |
 | Fifth level | Shut | Open |
@@ -738,9 +750,9 @@ It opens only from the vault. From outside there's a grating that won't lift. Af
 
 ## 9. Everybody who fights
 
-How to read these: each blow is what it looks like, what beats it, what doesn't, what in the room stops it, and how many blows you get in. "Blows" means good hits with what a player of level 35 would carry.
+How to read these: each blow is what it looks like, what beats it, what doesn't, what in the room stops it, and how many blows you get in. "Blows" means good hits. Where three figures are given they're for the health-first player, the stamina-first player and the mage, with what each would carry at level 35 (section 1 of the guide).
 
-### The drowned scholar (28 of them, and 6 on a rope under water). About 4 blows
+### The drowned scholar (28 of them, and 6 on a rope under water). 270 health: 6, 3 or 3 blows
 
 | What they do | How it looks | What beats it | What doesn't | What in the room stops it | You get |
 |---|---|---|---|---|---|
@@ -748,7 +760,7 @@ How to read these: each blow is what it looks like, what beats it, what doesn't,
 | The hold, if the reach touches you | Fingers close on your sleeve | Hit them, or roll towards them | Rolling away. They come with you | | 1 |
 | The rod | An iron reading-rod goes up over the shoulder, slowly | Roll late, or parry | Rolling as soon as it moves. It hangs | A low roof: it catches | 2 |
 
-### The Lector (area 10). About 5 blows. A small boss, one idea
+### The Lector (area 10). 770 health: 18, 8 or 9 blows. A strong enemy with one idea
 
 A drowned man over two metres tall, at a desk. He reads aloud, and in the roar you see his mouth move and hear nothing.
 
@@ -760,7 +772,7 @@ A drowned man over two metres tall, at a desk. He reads aloud, and in the roar y
 
 He leaves **Hush**, a mace with its head wrapped in lead and felt. Its blows are heard from 4 metres and not 20.
 
-### The runners (6 of them). About 7 blows
+### The runners (6 of them). 770 health: 18, 8 or 9 blows
 
 Pale brown, 5 metres long. They go at 6 metres a second, which is faster than you run and slower than you sprint. They climb anything.
 
@@ -770,13 +782,13 @@ Pale brown, 5 metres long. They go at 6 metres a second, which is faster than yo
 | The sweep | It lowers its head and spreads its feelers, 3 metres each side | Be more than 3 metres off, or jump | Standing still. This one's for people who stand still | A doorway | 1 |
 | The spit | It coughs, at anything it hears over 6 metres off | Behind something. The spit burns for 5 seconds and stops you getting stamina back | Running straight | Pipes, shelves | None |
 
-**The rhythm of it** is two blows and a quiet step, because your blows are what it aims at. Anybody who stands and trades with one dies, and the others come from 20 metres.
+**The rhythm of it** is two or three blows and a quiet step, because your blows are what it aims at. Anybody who stands and trades with one dies, and the others come from 20 metres.
 
 ### The slaughterfish (4 of them). 1 blow each
 
 They circle once at 3 metres and come in straight. In the water you can't roll. A shield stops one. Get your back to a wall and hit them as they come, or be out of the water.
 
-### The Keeper of the Water (area 21). About 14 blows. A small boss
+### The Keeper of the Water (area 21). 1,450 health: 33, 15 or 17 blows. A lesser boss
 
 **Who.** Orvand Sael, the mage who said the words of the spell. The others chained him to the wheel to hold the water back, and then the water came in. He's been holding it since. He's huge with water, and it runs out of him when he's cut.
 **What you have to work out.** The chain's how he feels where you are, and it's five metres long, and there's a post.
@@ -789,10 +801,10 @@ They circle once at 3 metres and come in straight. In the water you can't roll. 
 | The rod, in both hands | Straight up, and held, and held. Takes 118, a mage's death | In past his elbow, late | Rolling back. That's towards the edge | | 2 |
 | The last thing, below a quarter | He stops, and pulls the chain in hand over hand, and walks at you with a metre of it | Being on the north side | Standing at the open side. He takes you over with him, and you fall into the pool and live, and he's back at the wheel, whole | | 2 |
 
-**Using the room.** Go round the post twice, anticlockwise, and the chain's wound down to 2 metres. He's fast to the post and can't turn: four free blows. Then he understands, and walks back round it, and it takes him five seconds. It works every time, and he starts to follow you round the right way after the first. A mage has the corners, which the chain doesn't reach, for as long as they stand still in them; the haul reaches there once he's felt a step.
+**Using the room.** Go round the post twice, anticlockwise, and the chain's wound down to 2 metres. He's fast to the post and can't turn, and for five seconds you can hit him as you like: about a quarter of his health. Then he understands, and walks back round it, and it takes him five seconds. It works every time, and he starts to follow you round the right way after the first. A mage has the corners, which the chain doesn't reach, for as long as they stand still in them; the haul reaches there once he's felt a step.
 **Nowhere to stand for the whole fight:** the corners are 6 metres from the post, and the haul is 7 metres when he throws from the end of the chain.
 
-### The Old Listener (area 25). About 38 blows. The boss
+### The Old Listener (area 25). 2,300 health in two stages: 52, 24 or 26 blows. The boss
 
 **Who.** The largest centipede in the province's vaults, 12 metres tall when it stands and pale as candle wax. It lay against the last pipe for longer than the Conclave has been dead, because the hum was all it could hear, and it liked it. You turned that off.
 
@@ -849,7 +861,7 @@ They circle once at 3 metres and come in straight. In the water you can't roll. 
 
 **F. The way out.** 1. Ring the fifth stone, with a blow, an arrow or its head. *Wrong tries:* pushing the door behind the weight. Ringing it at the start of the fight, which wastes a quarter of the boss's health and nothing else: the way out still opens.
 
-**What could go round any of these.** The north wall behind the fall can't be climbed because the water throws you off. The gate's slab fills its frame. The chimney's slab moves only from below. Breathing under water, which Argonians can do, helps with the dives and opens nothing. The Throat's south side can be climbed down before the change, and leads to places you could get to anyway.
+**What could go round any of these.** The north wall behind the fall can't be climbed because the water throws you off. The gate's slab fills its frame. The chimney's slab moves only from below. Breathing under water, which Argonians can do, helps with the dives and opens nothing. The Throat can't be climbed before the change, because its edges lean out. Somebody who gets past that with a potion or a spell comes out in places they could get to anyway, and still needs the wheel.
 
 ## 11. Cover, across the whole dungeon
 
@@ -861,12 +873,12 @@ Solid cover is scarce on purpose: tables in the sorting room, drain-blocks in th
 
 | | |
 |---|---|
-| Scholar | Level 35, 300 health, 59 a hit after armour (107 before), 1.1 m/s walking a wall, 4.9 m/s to a sound |
-| Lector | 400 health |
-| Runner | 500 health, 59, spit 20 and then 5 a second for 5 seconds, 6 m/s |
+| Scholar | Level 35, 270 health, 59 a hit after armour (107 before), 1.1 m/s walking a wall, 4.9 m/s to a sound |
+| Lector | 770 health |
+| Runner | 770 health, 59, spit 20 and then 5 a second for 5 seconds, 6 m/s |
 | Slaughterfish | 60 health, 59 |
-| Keeper | 1,000 health, 59 and 118 |
-| Old Listener | 2,700 health, 118 for the fall, 59 for the rest, 6 m/s, reach 7 m lying and 12 standing |
+| Keeper | 1,450 health, 59 and 118 |
+| Old Listener | 2,300 health, 1,150 for each half of the fight, 118 for the fall, 59 for the rest, 6 m/s, reach 7 m lying and 12 standing |
 | Traps | 142: the swinging stone, the fifth niche. The rotten floor, 80. The two tipping treads do nothing themselves |
 | Falls | The sump 80, the pool 40 |
 | Rattles to be found | 4, 3, 6 and 3, which is 16. You can carry 8 |
@@ -903,17 +915,16 @@ Solid cover is scarce on purpose: tables in the sorting room, drain-blocks in th
 
 The worst first.
 
-1. **Climbing takes the bottom out of this kind of dungeon, and the guide doesn't say so.** Section 5 tells you to open short ways back with "a ladder to kick down". Section 10 says that the player can climb any plain wall, and in a Deadly dungeon that's 27 metres. So a kicked-down ladder does nothing, a pit isn't a pit, and every shaft is a stair. I found this out when the Throat, which was meant to be locked until the change, turned out to be an ordinary climb of 14 metres down its dry side. I kept it as a hidden way. The Dark Souls section needs its own paragraph on which short cuts still work when everybody climbs: bars, slabs, lifts and doors do, and ladders, ledges and holes don't.
-2. **It never faces the fact that people can save anywhere.** Dark Souls levels are built on the walk back from the bonfire, which is why short ways back, hidden beds and long quiet stretches matter there. Here the player can save at the door of every room. The guide says "their last save or bed" and moves on. I designed four short ways back and a hidden bed because it asked for them, and I suspect most players will hardly notice. If saves can't be limited, it should say what a short way back is for: the second visit after the change, carrying things out, and healing.
-3. **It gives a figure for how hard everything hits and none for how long anything lasts.** There's no health for an ordinary enemy, a small boss or a boss in any band, and nothing about how much damage a player does. Every "blows" in section 9 here is a guess. Five designers will guess five different things, and a fight's length matters as much as its blows.
-4. **No figures for sound.** What a guard hears is touched on for stealth dungeons only. I had to make up the whole table in section 2, and the level is nothing without it.
-5. **The size of a beast's room is worked out from its length, and the guide's own centipede is measured standing on end.** "Four times its own length by three" gave me a vault of 48 by 36 metres and 18 high. For a creature with that body on the ground, I don't know if that's right or twice too big. It's an enormous dark room, it's where the design is most likely to feel empty, and I'd have gone to about 34 by 26 without the rule.
-6. **"Major boss" isn't defined.** The room of a major boss must have cover made for the fight. Is the boss at the end of a Dark Souls level one? I decided it was.
-7. **"It can always be spotted, and it's always hard" isn't worked out for a place whose builders left signs.** The ridge gives away every Orma trap to somebody who understands it. I like that, but it means that the traps are hard for the first half and easy for the second, unless I break my own system. The guide could say whether learning to read a builder is meant to be a reward.
-8. **It makes you write the same thing three times.** The list of 25 to 50 moments, the room script of section 14 and the boss tables overlap a great deal. The moments are what I designed with. The room script then repeats them with sizes. One table that did both would be shorter and would disagree with itself less.
-9. **The worked example pulls hard.** It says not to copy, and I still ended up with a hidden bed, a barred door opened from inside, a change that joins all the floors through a hole in the middle, and a quiet stretch before the boss. Some of that's the kind of dungeon. Some of it's having read one. A second, very different example would do more than the warning does.
-10. **The plan checker proved less than it looks.** It believed all my links, didn't know that two of them were climbs, and couldn't have told me that a way I'd left out was open. My own first list of ways left out the climb down the Throat. It should at least read heights, and list every pair of areas with a climbable wall between them for the designer to answer.
-11. **Nothing on water.** No swimming speed and no breath, and no reminder that Argonians, in a game set in Argonia, can breathe under water. A dive can't be a lock.
-12. **Nothing on what trained characters bring.** Spells and perks that muffle steps already exist, and they take apart a level built on noise. The guide covers the perk that beats pressure plates and says nothing in general.
-13. **The list of existing dungeons that I was meant to read against doesn't exist yet.** Until it does, "unlike the others" can't be followed.
-14. **"If everybody could build the same room from it, say so."** The passage on ambushes is a good one, but the table of things learnt by dying gives one example for each, and those examples are what will get built.
+1. **The rule on one-way drops came after the design, and it's right.** My Throat was an ordinary climb of 14 metres until the guide said how a drop is kept one way. In this dungeon every one of them had to be done by shape, because nothing indoors is 43 metres tall. The guide could say that plainly: in a Deadly place, height alone will almost never do it.
+2. **The life of a boss is now given in blows, but not how many each opening gives.** 52 blows for a health-first player at two an opening is 26 openings, and nobody has said if that's a good fight or a long one. A figure for openings, or for how long the player waits between them, would settle it.
+3. **No figures for sound.** What a guard hears is touched on for stealth dungeons only. I had to make up the whole table in section 2, and the level is nothing without it.
+4. **The size of a beast's room is worked out from its length, and the guide's own centipede is measured standing on end.** "Four times its own length by three" gave me a vault of 48 by 36 metres and 18 high. For a creature with that body on the ground, I don't know if that's right or twice too big. It's an enormous dark room, it's where the design is most likely to feel empty, and I'd have gone to about 34 by 26 without the rule.
+5. **"Major boss" isn't defined.** The room of a major boss must have cover made for the fight. Is the boss at the end of a Dark Souls level one? I decided it was.
+6. **"It can always be spotted, and it's always hard" isn't worked out for a place whose builders left signs.** The ridge gives away every Orma trap to somebody who understands it. I like that, but it means that the traps are hard for the first half and easy for the second, unless I break my own system. The guide could say whether learning to read a builder is meant to be a reward.
+7. **It makes you write the same thing three times.** The list of 25 to 50 moments, the room script of section 14 and the boss tables overlap a great deal. The moments are what I designed with. The room script then repeats them with sizes. One table that did both would be shorter and would disagree with itself less.
+8. **The worked example pulls hard.** It says not to copy, and I still ended up with a hidden bed, a barred door opened from inside, a change that joins all the floors through a hole in the middle, and a quiet stretch before the boss. Some of that's the kind of dungeon. Some of it's having read one. A second, very different example would do more than the warning does.
+9. **The plan checker believes what it's told.** It now plays the place with every one-way wall climbed, which is a great help, but it only knows the walls I list. It could read the heights and list every pair of areas with a wall between them for the designer to answer.
+10. **Nothing on water.** No swimming speed and no breath, and no reminder that Argonians, in a game set in Argonia, can breathe under water. A dive can't be a lock.
+11. **Nothing on what trained characters bring.** Spells and perks that muffle steps already exist, and they take apart a level built on noise. The guide covers the perk that beats pressure plates and says nothing in general.
+12. **The list of existing dungeons that I was meant to read against doesn't exist yet.** Until it does, "unlike the others" can't be followed.
+13. **"If everybody could build the same room from it, say so."** The passage on ambushes is a good one, but the table of things learnt by dying gives one example for each, and those examples are what will get built.

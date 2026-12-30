@@ -239,7 +239,7 @@ def closet():
     d=load()['storeys']['low'];solid={tuple(c) for c in d['solid']};door={tuple(c) for c in d['rod']['door']};IN={(x,y) for x in range(-5,-1) for y in range(29,35)}
     ok=lambda c:c in door or c in IN or (c in RINGSET and c not in solid) or (6<=c[0]<=30 and 6<=c[1]<=30) or (c in LATC and c not in solid)
     bar={c for c in IN|door if all(ok(k) for k in ray(STN[1,0],c))};top=min(y for x,y in bar if x==-5)
-    return sorted(bar),sorted(c for c in IN if c not in bar and c[1]<top+1 and c[0]<-1),top
+    return sorted(bar),sorted(c for c in IN if c not in bar and c[1]<top),top
 RINGSET=set(RING)
 def sandlit(y,nopen,sopen):
     p=load()['sand'];solid={(x,q) for x in range(5,32) for q in range(5,32) if x in LAT or q in LAT}
@@ -263,7 +263,7 @@ def js():
                 elif c in ds: ch=ds[c]['between'][1].lower()
                 else: ch=Z[c].lower()
                 g[y+K][x+K]=ch
-        P={'high':[(23,-1),(23,-2),(8,-1),(8,-2)],'middle':[(21,-1),(21,-2),(28,37),(28,38)],'low':[(10,37),(10,38),(10,-1),(10,-2)]}[key]
+        P={'high':[(23,-1),(8,-1)],'middle':[(21,-1),(28,37)],'low':[(10,37),(10,-1)]}[key];P=[(x,y+i*(1 if y>0 else -1)) for x,y in P for i in range(4 if y>0 else 3)]
         for x,y in P: g[y+K][x+K]='p'
         if key=='low':
             for x in range(-5,-1):

@@ -1,0 +1,121 @@
+// Ninth Shaft, from the grass and back to it, by what the program does by itself. "go" stops at every new sight, so some lines are repeated.
+torch
+go 34,36
+go 31,30
+go 31,30
+go 35,24 walk
+do {"do":"exchange","result":"clean","strikes":1}
+winfight
+go 40,35
+go 40,35
+use gate
+go 40,38 creep
+look cups
+go 39,41 creep
+go 41,42 creep
+go 49,46 creep
+go 49,46 creep
+go 49,46 creep
+go 49,46 creep
+// the pickaxe wakes the berths
+go 51,46 creep
+go 51,46 creep
+take pickaxe
+use vein1
+go 48,47
+go 48,47
+use chest1
+use chest1
+winfight
+use chest1
+go 56,45
+go 56,45
+use officedoor
+use desk
+use cot
+go 60,46
+look proplamp
+use vein3
+go 75,46
+go 75,46
+go 78,47
+go 78,47
+go 81,51
+go 81,59 walk
+go 81,60 walk
+go 81,60 walk
+go 79,62 sprint
+winfight
+go 79,62
+wait 3
+go 81,84
+go 81,84
+go 81,86
+go 75,92
+go 75,92
+winfight
+go 71,93
+go 71,93
+go 66,93
+take guards
+go 60,93 creep
+go 60,93 creep
+go 55,93 creep
+go 52,93 creep
+shoot alit0
+winfight
+go 48,92
+go 46,92
+// the valley: a leap from the north end of the ledge, and the shore
+look
+go 61,23
+go 61,23
+do {"do":"leap","to":[58,23]}
+go 54,25
+go 54,25
+go 54,25
+look ring
+use hole1
+use hole1
+use hole1
+go 10,24
+go 10,24
+go 7,18
+winfight
+go 7,18
+go 7,18
+use jar
+go 7,18
+wait 2
+go 10,5
+go 10,5
+go 61,24
+go 61,24
+go 60,24
+wait 28
+go 61,26
+go 61,26
+choose 2
+go 61,26
+go 58,27 creep
+go 58,27 creep
+go 58,29 creep
+shoot jmhad
+shoot safiya
+shoot safiya
+shoot safiya
+winfight
+go 50,26
+go 47,24
+go 47,24
+take boxkey
+go 58,25
+use windlass
+use windlass
+use strongbox
+use gate
+use gate
+wait 1
+go 34,36
+go 34,36
+go 34,39

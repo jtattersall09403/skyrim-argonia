@@ -1,0 +1,332 @@
+mine
+  a  -12  
+  b  -39  the hauling well, black water 22.6 metres down water well
+  c  -5.14  timber landing on the stair
+  d  -5.57  timber stair
+  e  -6.0  timber stair
+  f  -6.43  timber stair
+  g  -6.86  timber stair
+  h  -7.29  timber stair
+  i  -7.71  timber stair
+  j  -8.14  timber stair
+  k  -8.57  timber stair
+  l  -8.57  timber landing on the stair
+  m  -34  a stone sill at the foot of the well, just above the water
+  n  -5.14  timber stair
+  o  -17  burnt timbers, 5 metres below the landing
+  p  -9.0  timber stair
+  q  -4.71  timber stair
+  r  -9.43  timber stair
+  s  -4.29  timber stair
+  t  -9.86  timber stair
+  u  -3.86  timber stair
+  v  -10.29  timber stair
+  w  -3.43  timber stair
+  x  -10.71  timber stair
+  y  -3.0  timber stair
+  z  -11.14  timber stair
+  A  -2.57  timber stair
+  B  -11.57  timber stair
+  C  -2.14  timber stair
+  D  -12.0  timber stair
+  E  -1.71  timber landing on the stair
+  F  -1.71  timber stair
+  G  -1.29  timber stair
+  H  -0.86  timber stair
+  I  -0.43  timber stair
+  J  -12  the landing
+  K  0  the top of the stair
+  L  0  wet grass
+  M  -12.25  the ore track, falling one metre in four
+  N  -12.5  the ore track, falling one metre in four
+  O  -12.75  the ore track, falling one metre in four
+  P  -13.0  the ore track, falling one metre in four
+  Q  -13.25  the ore track, falling one metre in four
+  R  -13.5  the ore track, falling one metre in four
+  S  -13.75  the ore track, falling one metre in four
+  T  -14.0  the ore track, falling one metre in four
+  U  -14.25  the ore track, falling one metre in four
+  V  -14.5  the ore track, falling one metre in four
+  W  -15.0  a refuge hole cut in the side wall
+  X  -14.75  the ore track, falling one metre in four
+  Y  -15.0  the ore track, falling one metre in four
+  Z  -15.25  the ore track, falling one metre in four
+  0  -15.5  the ore track, falling one metre in four
+  1  -15.75  the ore track, falling one metre in four
+  2  -16.0  the ore track, falling one metre in four
+  3  -16.25  the ore track, falling one metre in four
+  4  -16.5  the ore track, falling one metre in four
+  5  -16.75  the ore track, falling one metre in four
+  6  -17.0  the ore track, falling one metre in four
+  7  -17.25  the ore track, falling one metre in four
+  8  -17.5  the ore track, falling one metre in four
+  9  -17.75  a refuge hole cut in the side wall
+  $  -17.75  the ore track, falling one metre in four
+  %  -18.0  the ore track, falling one metre in four
+  &  -18.25  the ore track, falling one metre in four
+  *  -18.5  the ore track, falling one metre in four
+  +  -18.75  the ore track, falling one metre in four
+  =  -19.0  the ore track, falling one metre in four
+  ;  -19.25  the ore track, falling one metre in four
+  :  -19.5  the ore track, falling one metre in four
+  ,  -19.75  the ore track, falling one metre in four
+  ?  -20.0  the ore track, falling one metre in four
+  !  -20  
+  <  -20  old planks over a hole, wall to beam
+  >  -20  planks lying on a thick beam
+
+     0         1         2         3         4         5         6         7         8         
+   0  
+   1  
+   2  
+   3  
+   4  
+   5  
+   6  
+   7  
+   8  
+   9  
+  10  
+  11  
+  12  
+  13  
+  14  
+  15  
+  16  
+  17  
+  18  
+  19                                             ######################
+  20                                             #aaaaaaaaaaaaaaaaaaaa#
+  21                                             #aaaaaaaaaaaaaaabbbaa#
+  22                                             #aaaaaaaaaaaaaaabbbaa#
+  23                              ############## #aaaaaaaaaaaaaaabbbaa#
+  24                              #ccdefghijkll# #aaaaaaaaaaaaaaammmaa#
+  25                              #ccdefghijkll# #aaaaaaaaaaaaaaaaaaaa#
+  26                              #nnoooooooopp# #aaaaaaaaaaaaaaaaaaaa#
+  27                              #qqoooooooorr# #aaaaaaaaaaaaaaaaaaaa#
+  28                              #ssoooooooott# #aaaaaaaaaaaaaaaaaaaa#
+  29                              #uuoooooooovv# #aaaaaaaaaaaaaaaaaaaa#
+  30                              #wwooooooooxx# #aaaaaaaaaaaaaaaaaaaa#
+  31                              #yyoooooooozz# #aaaaaaaaaaaaaaaaaaaa#
+  32                              #AAooooooooBB###aaaaaaaaaaaaaaaaaaaa#
+  33                              #CCooooooooDDaaaaaaaaaaaaaaaaaaaaaaa#
+  34                              #EEFGHIoJJJJJaaaaaaaaaaaaaaaaaaaaaaa#
+  35                              #EEFGHIoJJJJJ###aaaaaaaaaaaaaaaaaaaa#
+  36                      #############KK###aa## ######################
+  37                      #LLLLLLLLLLLLL## #aa#
+  38                      #LLLLLLLLLLLLL#  #aa#           ########
+  39                      #LLLLLLLLLLLLL#  #aa#           #aaaaaa#
+  40                      #LLLLLLLLLLLLL#  #aa#           #aaaaaa#
+  41                      #LLLLLLLLLLLLL# ##aa##########  #aaaaaa#              ############
+  42                      #LLLLLLLLLLLLL# #aaaaaaaaaaaa#  #aaaaaa#              #aaaaaaaaaa#
+  43                      #LLLLLLLLLLLLL# #aaaaaaaaaaaa#  #aaaaaa#              #aaaaaaaaaa#
+  44                      #LLLLLLLLLLLLL# #aaaaaaaaaaaa######a###################aaaaaaaaaa#
+  45                      #LLLLLLLLLLLLL# #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#
+  46                      #LLLLLLLLLLLLL# #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#
+  47                      #LLLLLLLLLLLLL# #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#
+  48                      ############### #aaaaaaaaaaaa##########################aaaaaaaaaa#
+  49                                      #aaaaaaaaaaaa#                        #aaaaaaaaaa#
+  50                                      #aaaaaaaaaaaa#                        #aaaaaaaaaa#
+  51                                      #aaaaaaaaaaaa#                        #aaaaaaaaaa#
+  52                                      ##############                        #####MMM####
+  53                                                                                #NNN#
+  54                                                                                #OOO#
+  55                                                                                #PPP#
+  56                                                                                #QQQ#
+  57                                                                                #RRR#
+  58                                                                                #SSS#
+  59                                                                                #TTT#
+  60                                                                                #UUU#
+  61                                                                              ###VVV#
+  62                                                                              #WWXXX#
+  63                                                                              #WWYYY#
+  64                                                                              ###ZZZ#
+  65                                                                                #000#
+  66                                                                                #111#
+  67                                                                                #222#
+  68                                                                                #333#
+  69                                                                                #444#
+  70                                                                                #555#
+  71                                                                                #666#
+  72                                                                                #777###
+  73                                                                                #88899#
+  74                                                                                #$$$99#
+  75                                                                                #%%%###
+  76                                                                                #&&&#
+  77                                                                                #***#
+  78                                                                                #+++#
+  79                                                                                #===#
+  80                                                                                #;;;#
+  81                                                                                #:::#
+  82                                                                                #,,,#
+  83                                                                            #####???####
+  84                                                                            #!!!!!!!!!!#
+  85                                                                            #!!!!!!!!!!#
+  86                                                                ##########  #!!!!!!!!!!#
+  87                                                                #!!!!!!!!#  #!!!!!!!!!!#
+  88                                                                #!!!!!!!!#  #!!!!!!!!!!#
+  89                                                                #!!!!!!!!#  #!!!!!!!!!!#
+  90                                              ###################!!!!!!!!####!!!!!!!!!!#
+  91                                              #!!!!!!!!!!<<<!!!!!!!!!!!!!!!!!!!!!!!!!!!#
+  92                                              #!!!!!!!!!!<<<!!!!!!!!!!!!!!!!!!!!!!!!!!!#
+  93                                              #!!!!!!!!!!>>>!!!!!!!!!!!!!!!!!!!!!!!!!!!#
+  94                                              ###################!!!!!!!!####!!!!!!!!!!#
+  95                                                                ##########  ############
+  96  
+
+vale
+  a  -34  moss
+  b  -35.2  shallows water lake
+  c  -40  the lake water lake
+  d  -32  a stone step of the xanmeer, 2 metres up
+  e  -30  the upper step of the xanmeer
+  f  -34  
+  g  -34  
+  h  -20  the ledge, over the water
+  i  -34  black sand
+  j  -34  ferns higher than a person: nothing is seen through them but under the fronds
+  k  -20  the ledge
+  l  -24  the trunk of a tree fern solid
+  m  -29  the top of the rock, 5 metres up
+  n  -20.58  the cut path down the cliff
+  o  -21.17  the cut path down the cliff
+  p  -21.75  the cut path down the cliff
+  q  -22.33  the cut path down the cliff
+  r  -34.0  the cut path down the cliff
+  s  -22.92  the cut path down the cliff
+  t  -33.42  the cut path down the cliff
+  u  -23.5  the cut path down the cliff
+  v  -32.83  the cut path down the cliff
+  w  -24.08  the cut path down the cliff
+  x  -32.25  the cut path down the cliff
+  y  -24.67  the cut path down the cliff
+  z  -31.67  the cut path down the cliff
+  A  -25.25  the cut path down the cliff
+  B  -31.08  the cut path down the cliff
+  C  -25.83  the cut path down the cliff
+  D  -30.5  the cut path down the cliff
+  E  -26.42  the cut path down the cliff
+  F  -29.92  the cut path down the cliff
+  G  -27.0  the cut path down the cliff
+  H  -29.33  the cut path down the cliff
+  I  -28.75  the cut path down the cliff
+  J  -27.58  the cut path down the cliff
+  K  -28.17  the cut path down the cliff
+  L  -34  
+
+     0         1         2         3         4         5         6         7         8         
+   0  
+   1  
+   2  
+   3    ############################################################
+   4    #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+   5    #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+   6    #aaddddddddddddddddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+   7    #aaddddddddddddddddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+   8    #aaddeeeeeeeeeeeeddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+   9    #aadde##########eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  10    #aadde##########eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  11    #aadde##ffffff##eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  12    #aadde##ffffff#####aaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  13    #aadde##ffffffgggggaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  14    #aadde##ffffffgggggaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  15    #aadde##ffffff#####aaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  16    #aadde##ffffff##eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  17    #aadde##########eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  18    #aadde##########eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  19    #aaddeeeeeeeeeeeeddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  20    #aaddddddddddddddddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+  21    #aaddddddddddddddddaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccccc##
+  22    #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccchhh#
+  23    #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccchhh#
+  24    #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaiiiiiiiiiiiiiiiiiiiiiicccchhh#
+  25    #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaiiiiiiiiiiiiiiiiiiiiiicccchhh#
+  26    #aaaaaaaaaaaaaaaaajjjaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaakkkkkkk#
+  27    #aaaaaaalaaaaaaaaajjjaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaakkkkkkk#
+  28    #aaaaaaaaaaaaaaaaaajalaaaaaaaaaaaaaaaaajjjjjjaaaaaaaakkkkkkk#
+  29    #aaajjjjjjjjjjalaaaaaaaaaaaaaaaaaaaaaaajjjjjjajjjaaaakkkkkkk#
+  30    #aaljjjjjjjjjjaaaaaaaaaaaaaaaaaaajjjaaajajajaajjjaaaakkkkkkk#
+  31    #aaaaajjjjjjjajjjjjlaaaaaaaaaaaaajjjaaajaaajaajjaaaaakkkkkkk#
+  32    #aaajjjlajjjjajjjjjjaaaaaaaaaaaaaajjaaaaaaaaaaaaaaaaakkkkkkk#
+  33    #aaljjjaaaaajjjjjjjaaaaaaammmmaaaaajaaaaaaaaalaaaaaaakkkkkkk#
+  34    #aaajjjjjaaajjjjjjaaaaaaaammmmaaajjaaaaaaaaaaaaaaaaaakkkkkkk#
+  35    #alaajjjjaaaaajaaaaaaaaaaammmmaaajjaaaaaaaaaaaaaaaaaakkkkkkk#
+  36    #aaaajjjjaaaaajjjaalaaaaaammmmaaajaaaaaaaaaaaaaaaaaaakkkkkkk#
+  37    #aaaalaljjaaaajjjjjjjjaaaaaaaaaaaaaaajjjlaaaaaaaaaaaakkkkkkk#
+  38    #aajjjjjjjaaalaajjjjjjaaaaaaaaaaaaaaajjjjaaaaaaaaaaaa#####nn#
+  39    #aajjjjjajaaaajjjajjajaaaaaaaaaaaaaaajjajaaaaaaaaaaaa#   #oo#
+  40    #ajjjjjjaaaaaajjjljjajaaajjjjaaaaaaaajaajaaaaaaaaaaaa#   #pp#
+  41    #aljjjjjaaaaaajajaaaaalaajjjjjjljjaaaaaajjjjjjjaaaaaa#####qq#
+  42    #ajjjjaaaaaaaaaajalaaaajjjjjjjjjjjaaaaaajjjjjjjaaaaaaaarr#ss#
+  43    #ajjjjaaaaaaajjjjjjaaaajjjjjjjajjjjjjaaaaajjjjjjjjljjaatt#uu#
+  44    #aajjjaaaaaaajjjjjjaaaljajjjjjajjjjjjaajjjjjjaajjjjjj##vv#ww#
+  45    #aajajaaajjjjjjjajaaaaajaajjjaajjljjjaajjljjjjjjajjjj##xx#yy#
+  46    #aaaaaaaajjjjjajajlaaalaaaaaajljjjjjaaajjjjjjjjjajjaj##zz#AA#
+  47    #aaaajjjjjlajaaalaaaaaaajjjjajjjjajaaaajajjjjjajaaaaa##BB#CC#
+  48    #aaaaljjjjjaaaaaaaaaaaaajljjaajjjajaaaaaaaaaaaaaaaaaa##DD#EE#
+  49    #aaajjjjjjjaaaalaaaaaaaajaaaaaajaaaaaaaaaaaaaaaaaaaaa##FF#GG#
+  50    #aaajjjjjjaaaaaaaaaaaaaaaaaaaaaaaaaaaaaajjjjaaaaaaaaa##HHIJJ#
+  51    #aaaajjjjjaaajjjjjjjjaaaaaaaaaaaaaajjjaajjjjaaaajjjjj##HHIKK#
+  52    #aaaajajaaaaajjjjjjjjaaaaaaaaaaaaaaljjaaaaajaaaajjjjj########
+  53    #aaaaaaaaaaaaaajjajjaaaaajjjaaaaaaaajjaaaaaaaaaaajajj#
+  54    #aaaaajjjjjaaaaajaaaalaaajjjaaaaaaaaajaaaaaaaaaaaaaaa#
+  55    #aaaaajjjjjaaaaaaaaaaaaaljajaaaaaaaaaaaaaaaaaaaaaaaaa#
+  56    #aaaaaajajaaaaaaaaaaaaaaaaajaaaaaaaaaaaaaaaaaaaaaaaaa#
+  57    #aaaaaajajaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#
+  58    ###########################LL#########################
+  59                              #LL#
+  60                              #LL#
+  61                              ####
+
+drown
+  a  -37.2   water gallery
+  b  -37.2   water gallery
+  c  -37.2   water gallery
+
+     0         1         2         3         4         5         6         7         8         
+   0  
+   1  
+   2  
+   3         ####
+   4         #aa#
+   5         #aa#
+   6         #aa#
+   7         #aa#
+   8         #aa#
+   9         #aa#
+  10         #aa#
+  11         #aa#
+  12         #aa#
+  13         #aa#
+  14         #aa#
+  15         #aa#
+  16      ####aa#####
+  17      #bbbbbbbbb#
+  18      #bbbbbbbbb#
+  19      #bbbbbbbbb#######
+  20      #bbbbbbbbbaaaaaa#
+  21      #bbbbbbbbbaaaaaa#
+  22      #bbbbbbbbb#######
+  23      #bbbbbbbbb#
+  24      #bbbbbbbbb#
+  25      ####aa#####
+  26         #aa#
+  27         #aa#
+  28         #aa#
+  29         #aa#
+  30         #aa#
+  31         #aa#
+  32         #aa#
+  33         #aa#
+  34         #aa#
+  35         #aa#
+  36         #aa#
+  37         #aa##
+  38         #ccc#
+  39         #ccc#
+  40         #ccc#
+  41         #ccc#
+  42         #ccc#
+  43         #ccc#
+  44         #####
+  45  
