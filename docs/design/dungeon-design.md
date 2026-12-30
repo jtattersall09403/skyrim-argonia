@@ -1038,7 +1038,44 @@ Nothing is built until all of this is there, in the form the examples use.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
 6. **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
-7. **What to build it from:** the kits, creatures, sounds and mechanics. Anything that hasn't been seen working in the game is named.
+7. **What to build it from,** as the table described in "Can we build it?" just below.
+
+### Can we build it?
+
+A design we can't build is worth nothing, however good it is to play on paper. The paper version will happily do things that Skyrim can't. So decide this while you design, and never leave it for the builder to find out.
+
+**Write a table of everything the dungeon needs that isn't an ordinary room, door, chest, light or person standing still.** That covers each mechanic, moving part, odd surface, trap, creature, boss stage, special attack, found item and new model. For each one, say:
+
+- **what the player sees and does,** in a line;
+- **how it's done in the game,** step by step, naming the piece, record or script, and where Skyrim or a mod we have already does it;
+- **how sure we are,** from the table below, with the file that says so;
+- **what new things have to be made for it:** models, animations, scripts, sounds;
+- **the plainer version** that keeps the idea if this one fails.
+
+| How sure | What it means | What may rest on it |
+|---|---|---|
+| **We've done it** | We have seen it work in our own game | Anything |
+| **Skyrim does it** | Skyrim or a mod we have does this very thing, and we've read how | Anything, once we've tried it ourselves |
+| **Made of known parts** | Every part is known, but nobody has put them together like this, or it needs a small script or a new model that moves | One or two in a dungeon, each with its plainer version |
+| **Needs our own plugin** | The engine has to be taught something new | Only if several dungeons would use it and the owner agrees. Otherwise use the plainer version |
+| **Nobody knows how** | We looked, and found no way | Nothing. Change the design |
+
+Look it up before you say how sure you are. The places to look are [how things move](../research/skyrim/moving-things.md), [what plugins can add](../research/dungeon-design/engine-extensions.md), [what's in Skyrim and our mods](../research/dungeon-design/v2/skyrim-measured.md), the marks in [the mechanics](../research/dungeon-design/v2/mechanics.md), and [the blocks we've built](blocks.md). If they don't answer it, do the research. "It should be possible" isn't an answer.
+
+**What usually goes wrong,** from those studies:
+
+- **A floor that moves while the player stands on it.** A boat, a raft, a sliding platform and a turning bridge all need a plugin of our own. Skyrim has a floor that rises, and we still have to try riding it. Most of the time you can move the floor while the player watches from somewhere firm, which costs far less.
+- **People and beasts walking on anything that moves.** We found no case of it. Where they can walk is fixed when the room is built, so anything that opens, shuts, floods or falls has to say what they do about it.
+- **Water** in a room can be moved between fixed heights, and Skyrim does it. A current that carries the player isn't known to work, and rivers, lakes and the sea never change height.
+- **Real physics.** Never let a puzzle depend on where a loose thing comes to rest, what it weighs, how it balances or how liquid flows. Give it a few fixed states, and show it moving from one to the next.
+- **Beams of light** are switched on and off. They don't really bounce, and the game can't tell reliably how bright a spot is.
+- **A creature or boss doing something it has no animation for.** Choose from [the ones we've measured](../research/dungeon-design/v2/skyrim-measured.md), and give it only what its body can do. A change of stage is easiest when the next stage is a different body.
+- **Saving, loading and leaving halfway through.** Everything that moves has to come back the way it was left.
+- **Too much at once:** how many people fight in one room, how many lights reach one spot, how much is in view across a big hall.
+
+**Count the whole bill too:** how many new models, moving models and scripts, and which other dungeons could use them. We're making fifty to a hundred of these. Most plain dungeons, stealth dungeons and Dark Souls levels should need nothing that hasn't been done before. A small puzzle dungeon or a major one can usually afford one new thing at its heart. When there are two equally good ideas, take the one we already know how to build.
+
+**This is no reason to be timid.** A few fixed states and one good moving part can make a wonderful puzzle. Nearly all of the 53 mechanics in our catalogue need no change to the engine.
 
 **Then, in this order:**
 
@@ -1063,14 +1100,15 @@ Nothing is built until all of this is there, in the form the examples use.
    - **Is any rule broken?** It goes through the guide's rules and the owner's words one at a time, for this kind of dungeon, and quotes the line of the design that breaks each.
    - **Does it do what this kind of dungeon is for?** A stealth dungeon that's really a row of switches fails, however clever the switches are.
    - **Is it good?** It gives a mark out of 10 for each thing in the table below, as far as a design on the page can show it, with the reason and what would make it a 10.
-3. **The designer reworks it.** Every fault is either put right or answered with a reason. The reviewer may be wrong, and a reason that points to the guide or the owner's words is a good answer. New research is often the right cure, above all when the fault is "dull", "seen before" or "all the same".
-4. **Another fresh agent reviews it.** It reads the design cold and marks it first. Only then is it shown the last round's faults, to check that they've gone.
+3. **A second fresh agent reads it only for whether we can build it.** It takes the table from section 14, "Can we build it?", and tries to prove each row wrong. It opens the files that the row names, and looks in the room script for things the designer left out of the table. For each row it says yes, yes after a trial, only in the plainer version, or no.
+4. **The designer reworks it.** Every fault is either put right or answered with a reason. The reviewer may be wrong, and a reason that points to the guide or the owner's words is a good answer. New research is often the right cure, above all when the fault is "dull", "seen before" or "all the same".
+5. **Other fresh agents review it.** The first reads the design cold and marks it first. Only then is it shown the last round's faults, to check that they've gone. If anything that has to be built has changed, that's read again too.
 
-**It passes** when no rule is broken, no serious fault is left, and everything in the table has at least 9.
+**It passes** when no rule is broken, no serious fault is left, everything in the table has at least 9, and everything it needs can be built. That last one is a yes or a no, and a high mark for anything else doesn't make up for it. A dungeon may pass with something still to be tried in the game, as long as its plainer version is designed as well and would be nearly as good. That trial then comes before anything else is built.
 
 ### Loop 2: play it on paper
 
-1. **Build the version to play on paper.** The player types what they'd do, a dungeon master answers, and a map fills in. It follows the design exactly, at full size. If something turns out not to work, change the design and then the paper version.
+1. **Build the version to play on paper.** The player types what they'd do, a dungeon master answers, and a map fills in. It follows the design exactly, at full size, and it does nothing that the real game couldn't. If something turns out not to work, change the design and then the paper version.
 2. **A fresh agent plays it as a player.** Sonnet is good enough for this. It has never seen the design, and it's told nothing about how the place works, what mark is wanted or what earlier players said. It plays honestly and as far as it can get: exploring, fighting, dying, loading, being clever and being stupid. Use a different character from the last round, and start some rounds from a save further in, so that the second half is played as often as the first.
 3. **It marks the dungeon** out of 10 on each thing in the table, with the turn that shows it, and says what would make it a 10. It lists the faults of the playing tool separately. Those are mended in the tool, and they never count for or against the dungeon.
 4. **The designer reworks it,** and the plan checker runs again. If the change is a large one, such as a new mechanic, a new shape or a different boss, the design goes back through loop 1.
