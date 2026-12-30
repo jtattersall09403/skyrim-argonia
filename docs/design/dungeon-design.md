@@ -454,7 +454,7 @@ best model for letting both kinds of player in.
 Three things are true of every one of them:
 
 1. **It gets harder.** The first rooms let you learn how these people behave. Each stretch asks more than the last, with an easier room here and there to breathe in, and the last ones use everything you've met.
-2. **The problem keeps changing.** No two rooms ask for the same thing. If you could describe two of them in the same sentence, one goes.
+2. **The problem keeps changing.** No two rooms ask for the same thing. If you could describe two of them in the same sentence, one goes. Test it as you'd test a puzzle: write down what the player has to realise in each room, and compare the sentences.
 3. **New things come in along the way that change how sneaking works.** Each one arrives alone, in a room where it's plain what it does. Later it's mixed with the earlier ones. A big dungeon wants six or more of them.
 
 **Which things those are is for you to find,** by the method in section 1, "Research what you're using". A good one changes where the player stands, when they move or who they deal with first, and somebody could guess what it does before they try it. A bad one is scenery, or a different noise to avoid. "Things that change sneaking", below, is where to begin and not where to stop.
@@ -481,9 +481,11 @@ These distances are worked out and not yet tried. The first thing to do is measu
 4. **Draw it in metres,** with the walls, what you can hide behind, the lamps and how far they reach, and every guard's path and stops.
 5. **Give every guard a timetable.** Where they walk, how many seconds they stop, which way they face, and *why* they stop there. A person who stops to read a ledger can be learnt. A person who stops for no reason looks like a machine.
 6. **Mark the places where you're safe for as long as you like.** At least every other hiding place has to be one, or nobody has time to look and think.
-7. **Work out every crossing,** second by second, with the program. Early on, give the player 15 seconds or more to set off in. In the middle give 6 to 10, and at the end 3 to 6. Anything under 3 is luck.
+7. **Work out every crossing,** second by second, with the program. Early on, give the player 15 seconds or more to set off in. In the middle give 6 to 10, and at the end 3 to 6. Anything under 3 is luck. Then read those seconds down the whole list, in the order the player meets the rooms, and make sure that they really do get tighter. A tight room near the start and a slack floor near the end is the commonest fault.
 8. **Keep the waiting short.** A guard's whole round takes under a minute if it can. Give the player something to watch or listen to meanwhile.
-9. **Then read every room again as a fight.** Where would four people come from, and where would you stand?
+9. **Put surprises in.** Careful players shouldn't be able to relax. Somebody steps out of a room that you took to be empty, a sleeper is awake, a trap stands where nobody's on guard, a resting place turns out not to be one. Leave some rooms truly quiet as well, so that they never know which it is (sections 8 and 9).
+10. **Then read every room again as a fight.** Where would four people come from, and where would you stand?
+11. **Say what happens when the prize is missed.** Its owner finds it gone, or never does. Either is fine, if it's decided.
 
 ### How it gets harder
 
@@ -1035,7 +1037,7 @@ against the list first:
 Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, and the dungeon's kind, danger band and length. With them go the research (section 1: what you looked at, the variants, where each came from, and what you dropped) and the table of rooms.
-2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands, and whether you can simply walk round it. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
+2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands, and whether you can simply walk round it. If there's more than one level, draw a section through the whole building as well, with the height of each floor and how thick it is, and check that every room fits under the one above it and that each stair and shaft is as long as you say. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
 3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
