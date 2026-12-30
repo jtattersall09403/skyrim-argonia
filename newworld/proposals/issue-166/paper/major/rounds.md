@@ -1072,3 +1072,125 @@ I added each to a copy of the model. As it stands: 20 moves for the night gate, 
 - **Look for loops in a boss's habits:** if what they do sets off the thing that made them do it, it never ends.
 - **For a blind or sleeping boss, say what a blow from hiding does.**
 - **The comparison table shouldn't be inside the design.** A reader who's told to read the design whole will see it before making their own, as I did. Put it in a file of its own.
+
+
+## Loop 1, round 4: Can we build it? (the second reader, 2026-12-30)
+
+**Not as it's drawn, but it's close.** All nine of the last round's faults have gone. The building, the sheet, the water and the heights can be built, with no plugin of our own. What still has to change is four things around the raft and the chain, and three lines of the table that promise more than we know. Each is a small change on paper.
+
+I read `design.md`, `answers.md`, `views.md`, `heights.py`, `model.py` and `plan.py`. I ran everything on a copy. `plan.py` makes the same `plan.json`, `maps.txt` and `design.md` again, and `model.py` gives the figures in `answers.md`. The plan checker finds no fault in 42,701 states. I've tried nothing in the game. I had finished my own checks before I read the other reader's round 4, and I say where we agree. Numbers in brackets are lines of `design.md`. *Moving*, *measured*, *promises* and *beasts* are the same files as in round 3.
+
+### Have the nine gone?
+
+| | Fault | Now |
+|---|---|---|
+| 1 | Hard sap blocks the doors at the bottom | **Gone.** Every sill down there is at 0.6 in the plan, and the sheet's top is at 0.5. That includes the den, the bar room, the spring house and the hollow |
+| 2 | The boat doesn't fit | **Gone.** By the formula in `plan.py` the walls at the raft stand 11 metres apart, at every height. The pier ends 5.5 metres from the south wall, and the raft is five. Aground at 3.7 matches the slope there. The lip of drips has to stop at the ramp, because half a metre of it would leave no play at all |
+| 3 | One sheet of water can't have this shape | **Gone.** I cut the cleft in two near x 40, and each half can be seen whole from many points, which is what our water tool asks for (`tools/newart/still.py`). I laid the water's boxes over every room. They touch the pier and nothing else, and that's right |
+| 4 | Four heights that couldn't be | **Gone.** Marsh 28, highest water 16.85, spring 0, lower river -9, its bed -13. The fall's shaft is in the plan. The cupboard is gone |
+| 5 | The lobby's door hits the sheet | **Gone.** The door goes from 8 to 10.5, and the sheet's underside is at 11. You can stand upright from there to x 42 |
+| 6 | Pegs aren't a way out | **Gone.** The two slopes out of the river are about 32 degrees, and the lower one starts under water. Ropes are "use it, and the screen's dark" |
+| 7 | The last room is two rooms | **Gone.** It's one room in the text, the model and the plan. The places where you fit and they don't are where the text says: about four metres of slope under a sheet at 18, and three or four under one at 12 |
+| 8 | The backhand | **Gone.** Nothing uses it |
+| 9 | The chute | **Gone.** It's a dark screen |
+
+### New faults, worst first
+
+1. **The raft lying awash stops nobody. The picture can be built, but the harm can't do its job.** Molten sap takes 2.6 seconds to kill, and "get off sooner and it stops" (198). The gap is 5.5 metres. That's 1.0 second at a run and 0.8 at a sprint, and at half speed it's still only 2.1 and 1.6. So you run through the sap, over the raft or beside it, and you're in the hall alive. In the model that's five moves, with no horn. The other reader found the same.
+   One line would also make it worse if a builder followed it: "Somebody on the stuck raft stands above both" (565). The raft's deck is at 11.8, and the sheet round it reaches 12, so they stand *in* the sap. They're only above the boiling water, when the sheet's somewhere else.
+   *Cure:* molten sap that's at rest kills at the first time of asking, which is within half a second. The script asks twice a second already. Correct line 565. Then say why the same sap takes only 22 a second in the last fight (432), because the table says that it's the same script (588).
+2. **You can reach the chain from the sheet at 6 by jumping, and that opens the night gate.** It ends at 10.7. "Nearly five metres over your head" is really 4.7 metres over your feet. Our own checks put a standing eye at 1.7 metres and the player's reach at 2.6 metres from the eye (`tools/questform/worldcheck.py`, 45 to 47). So you reach 10.3 standing, and an ordinary jump of about a metre takes you past 10.7. If you can do that, the night gate drops from 20 moves to 15 and nobody needs to tie the raft (`answers.md` has that row).
+   *Cure: take the hanging chain away.* From the raft on its line, at 9.5, your eye is at 11.2, and the ring itself at 13 is within reach. From the sheet at 6 it's 5.3 metres from your eye, and you'd have to jump 2.7. It's one thing fewer to make. Look at a jumping spell here too (fault 3).
+3. **The gap can probably be jumped.** See the next part.
+4. **The ramp isn't in the plan.** The text has "a stone ramp down into the Split" (335), and cold water at 10.9 is safe only because "the ramp runs down into it" (193). In `plan.py` and `heights.py` the ramp is flat, at 12, and stops at the wall. This matters. With the sheet at 18 and cold water at 10.9, the sheet is a lid over the slope, and the ramp is the only way out. Without it, somebody who gets in is shut in for good. And if it slopes down inside the doorway, molten sap at 12 runs up it into the shed.
+   *Cure:* draw it. For instance, a few steps beside the doorway, outside the wall, from 12 down to about 10, out of line with the pier. Then check the gap, the lip and the plan's water again.
+
+### Can the player jump 5.5 metres?
+
+**Our notes have no measured jump. Everything that they do have says to assume that somebody can.**
+
+- **There's room to run.** The views say that there isn't. On the plan the shed is six metres deep, its doorway is straight in front of the pier, and nothing stands in between: about seven and a half metres.
+- **By sum, a sprint clears it.** A run is 5.3 metres a second and a sprint is 7.1 (the guide, section 14). Mod pages and forum posts give Skyrim's jump as 76 units, which is 1.1 metres ([one of them](https://www.nexusmods.com/skyrimspecialedition/mods/2877), read only as a search summary). At ordinary gravity that's about 0.9 seconds in the air: **4.6 to 5 metres at a run, and 6.2 to 6.7 at a sprint.** It's arithmetic, not a measurement.
+- **They needn't get all the way.** The climbing mod can take hold after a jump, from 1.6 metres off (`puzzle-mechanics.md`, section 4: JumpToAttach, Reach 110).
+- **There's a spell for it.** `mechanics.md` (line 516) says of Slowfall and Hoptoad, "Assume a long jump." Tinur's Hoptoad is sold in Helstrom, the nearest city (`newworld/sources/magic/distribution.json`), and there's a stronger one in the same mod, "Jump 200" for ten seconds (`stack-inventory.md`, 61).
+
+So making the gap longer isn't a safe cure. The whole Split is only eleven metres wide.
+
+*Cure: let something solid close the way, and let the raft open it.* A heavy wooden gate hangs at the pier's end and comes down to 11.8. Its foot rests on the raft's deck. Under a raft that floats loose it pushes the deck down, and stays shut. A raft that's stuck, or set in hard sap, holds it up. It works like the night gate: two settings, asked by the machine's numbers, so it's one more switched model and no new script. It shuts the jump, the loose raft and the boiling swim at once, and only fault 1's cure is left to do for the stuck raft. It needs no measuring. The designer may well find a better one, but it shouldn't depend on a distance.
+
+### What's new since round 3
+
+| What | Verdict | Why |
+|---|---|---|
+| **The raft awash, to look at** | **Yes after a trial** | A still raft inside an orange sheet that nobody can see through. The trial is whether slats a hand under the surface show at all. They must, or nobody will know why it isn't a bridge |
+| **The raft, to swap** | **Yes** | Five still rafts, one switched on. When it's tied, the one at 9.5 has to be switched on while the sheet, which is a metre thick, is passing it. Write that down, or it will pop into sight |
+| **The night gate** | **Yes** | Two settings. The arm at 6 and the gate agree with the heights. Fault 2 is about the chain and not the gate |
+| **The hall** | **Yes,** once faults 1 and 3 are cured | The trough, its pipe at 10.5 and the hot water at 10.9 agree. The strips round the trough are three metres, and the leech is 1.6 wide |
+| **The loop of chain** | **Yes** | A chain that's there and then isn't, and a box that hurts. The chain isn't in the bill |
+| **Counts-the-Cups shuts the door on an archer** | **Yes after a trial,** and not "Known" (580) | They have to stop fighting, walk to a door and shut it while they're being shot. The guide says that a creature that's been hit probably goes back to fighting, and that this gets tried first. *Plainer:* the door slams by itself when an arrow comes from outside, and they're put back at their bed |
+| **The Old Drinker answers a shot** | **Yes,** with a change | "Within three metres of wherever you are" (402) needs more than the four spots of line 581. The ring round the trough is about 38 metres long, so four spots leave you up to five metres away. Use eight |
+| **They stay below the low place and spit** | **Yes after a trial,** and not "Known" (589) | It's the same question as the door: standing still in the middle of a fight. *Plainer:* they walk up and down below it, and the spit comes from the script |
+| **The spit every four seconds** | **Yes after a trial** | The howl can be started by order (*beasts*, `werewolfbeast`: HowlStart, HowlRelease). As an attack it rests for 15 seconds, and the power swipes rest for 10. Set those to nought in our copy |
+| **The run that knocks you flat** | **Yes,** with a change | The blows that knock down are the two sprinting ones, and in the record their chance is nought, so they're never used (*beasts*, `ArgonianBehemothRace`). Switch them on in our copy |
+| **They get well in the gold, and can't when they're out** | **Yes** | The same box and script |
+| **They come to the bowstring** | **Yes after a trial** | It's the ear again, and still the least certain thing here |
+
+**The arithmetic of standing off.** From the knot's middle to the low place under a sheet at 18 is 42 metres, so it takes them seven seconds and not six. It changes nothing. The other figures hold.
+
+### The heights, in the script, the text and the plan
+
+**They agree,** and the two tables in the design are the script's own. Four small things don't:
+
+- The spring's brim is at 0, but the spring house's floor is at 0.6, and the text says "level with the floor" (355). Let the basin lie in a hollow.
+- "The end of the chain is at the height of your head" (`answers.md`). It's 1.2 metres above the raft, which is your waist. Fault 2's cure settles it.
+- The ramp (fault 4).
+- `answers.md` says fourteen seconds from the chains to the pier. The other reader measured about five to seven.
+
+### The six "known parts"
+
+**Only two are really uncertain, and two is what the guide allows.** The other four can be settled or swapped now.
+
+| Part | Is it really uncertain? | What to do now |
+|---|---|---|
+| **The sheet over a slope** | **Yes.** Moving water between set heights is Skyrim's own (*moving*, section 5). Three see-through pieces that meet, and an edge that slides along a slope, are not | **Keep it.** It's the one new thing at the heart of the place |
+| **Going to noises, blind** | **Yes.** Nobody has sent a blinded fighter to a spot in the middle of a fight | **Keep it,** as the second, with its plainer version ready |
+| **Holding somebody** | Only a complete hold is. A slow is ordinary: Skyrim's own traps slow by 50 for three to five seconds (*measured*, 365 to 367) | **Swap it** for the strong slow. They go at a crawl. No puzzle needs more. A glued crab is slowed for good |
+| **The boss's stages** | Partly. A different body for each stage is the guide's own first choice, and the hydra we hold is made of four actors in its records (`bosses.md`, 216). None has been seen working in our game | **Settle the way now:** a new actor each time, hidden by the falling ceiling and by the dark. That's "Skyrim or a mod does it, and we've still to try it". It's the first job in the plan for the next big session, so it isn't a cost of this place |
+| **A person who attacks in a set order** | Yes, if every blow is ordered. The names of the blows are known (*measured*, 1425), and whether the game adds its own isn't | **Swap it.** Let them fight as people do, with no heavy blows of their own. The script counts each cut as it comes, and orders only the fifth. The player hears and learns the same thing |
+| **The Old Drinker's dive** | No. It's one creature switched off and on with a splash over it, and the design's own table already says "Known" (581) | **Take it off the list.** Keep a short trial that its health comes back the same |
+
+If one more has to go, cut the ear and take its plainer version. The kettles still work.
+
+### The bill, against the room script
+
+| | The design | My count | What makes the difference |
+|---|---|---|---|
+| Models that are the place | 35 | **38** | Its list does add up to 35. Missing: a wide gate, which also serves on the landing (1). The slope of rock and the shelf in the lower river (1). The rail with its three red rings, which runs from the bottom to the top and so can't be part of the ramp (1) |
+| Models that are switched or moved | 35 | **37** | It adds up to 35. Missing: the loop of chain (1), and the loaded beam over the chest in the loft (1). The pier's gate would make it 38 |
+| Of those, on Skyrim's moving models | 4 | **4** | |
+| Scripts | 13 | **14** | It adds up to 13. The trough, its sleeper and the loop are down as one. The dive, with its spots, its bubbles and its answer to an arrow, is a script of its own |
+| Records of creatures | 10 | **10** | It adds up |
+| Work on our tools | 1 | **1** | The chain that works something in its own room. Still refused (`tools/questform/rules.py`, 1082 to 1084) |
+| Plugins | 0 | **0** | |
+
+That's within one in ten, and it's an honest bill. *To get back to 35 and 35:* the beam can be the log again. The loop can be the lid's chain, switched off. The rail can be the run of pipes. The rock slope can be a kit piece that we have. The drum is still the first thing to cut if more has to go.
+
+### What to try first
+
+The design's order (615 to 624) is right. Three changes:
+
+1. In trial 2, look at whether the slats show in the orange, and time how soon the sap kills.
+2. In trial 3, measure the jump at a run, at a sprint and with Hoptoad. Do it for every dungeon. Nothing here should wait for it.
+3. Add one: a person and the giant, told to stand or to walk somewhere while they're being shot.
+
+### In the end
+
+**Not buildable as it's drawn.** It is once these are done, and none of them touches the building:
+
+1. Molten sap at rest kills within half a second, and line 565 is put right.
+2. The hanging chain goes, and the ring at 13 stays.
+3. The way from the ramp to the pier is shut by something solid that only a raft that's held can open, and not by a distance.
+4. The ramp is drawn, with its way out of the water, and the plan is run again.
+5. Holding, and the set order, go to their plainer versions. The dive comes off the list. That leaves two known parts.
+6. Lines 580 and 589 say "to be tried", with their plainer versions. The leech gets eight spots, and the giant's rests and sprinting blows are set in our copy.
+7. The bill has the missing lines.
