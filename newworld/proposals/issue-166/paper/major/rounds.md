@@ -768,3 +768,106 @@ This is my own table, made from every row of the Root Cistern before I saw the d
 - **Measure the boss against the narrowest part of the room that its best trick needs,** its width as well as its height.
 - **A spring has one height, and it works both ways.** If it can push water up to a place, that water won't run back down the same pipe.
 - **The designer's view for the cold reader gives away more than they think.** Read each line of it and ask, "Would somebody standing there have noticed this, or have I told them that it matters?"
+
+## Loop 1, round 3: Can we build it? (the second reader, 2026-12-30)
+
+**Not as it's drawn. Yes, once nine things are put right on paper, and it still needs no plugin of our own.** The new building suits the sap better than the well did, and the sheet itself works in a sloping split. What goes wrong is round its edges: the doors it lies against, the boat, the water's own shape, and a few heights. Three of last round's faults are only half gone.
+
+I read `design.md`, `answers.md`, `views.md`, `model.py`, `plan.py` and the maps. I measured the squares with a small program of my own. The plan checker passes (31,416 states), and `plan.py` makes the same files again. I've tried nothing in the game. Numbers in brackets are lines of `design.md`. *Moving* is `docs/research/skyrim/moving-things.md`, *measured* is `docs/research/dungeon-design/v2/skyrim-measured.md`, *promises* is `docs/research/skyrim/minor-place-promises.md`, and *beasts* is `docs/research/dungeon-design/v2/skyrim-measured-beasts.jsonl`.
+
+### Does the sap still work in a sloping split?
+
+**Yes. One shape does for all the heights.** In `plan.py` the Split has the same outline at every height, because its walls go straight up (`split(x)` never asks for a height). Only the slope cuts the sheet shorter as it goes down, and the part that's cut off is inside the wood. I looked for any room that shares a square with that outline, and there's none, so the hidden end never comes out in a stair or a lobby.
+
+| Question | Answer | Verdict |
+|---|---|---|
+| **How many shapes?** | One outline, made into five models: the clear sheet, the first clear sheet with its things, the orange sheet, the black water, and an unseen floor that holds you up in molten sap. The design has the first four and forgets to count the fifth. The water also has to be in pieces (fault 3) | **Yes** |
+| **Where it meets the walls** | The lip of red drips stands out half a metre at each height (150), and that hides the join. It only works if the walls between 5 and 18 metres are plumb, to well under half a metre. A wall that bulges like real wood would show a gap, or cut into the sheet. *Write that down for whoever models it.* Above 19 metres the walls can do what they like | **Yes** |
+| **Where it meets the slope** | A flat thing goes into a slope of 28 degrees and makes a hard, straight line about six metres long. Since the sheet's a metre thick, its underside meets the wood 1.9 metres before its top does, so you'd see a clear wedge. *Cure:* one strip of old red drips, laid across the slope at each resting height. While the sheet moves the line is bare, and steam has to follow it | **Yes after a trial** |
+| **At the top height** | The slope flattens out at exactly 18 metres for the last two metres (x 60 and 61), and the sheet's top is at 18 too. Two surfaces at one height flicker. *Cure:* end the sheet where the slope ends, or set it a finger lower | **Yes** |
+| **Under it** | The water's top (5, 11, 17) is exactly the sheet's underside. Line 529 says that it stops below, but the table of heights (141 to 146) doesn't. *Cure:* take a hand off the water | **Yes** |
+| **At the bottom** | It lies half a metre deep on the red floor. That's where it breaks: see faults 1 and 2 | **Not as drawn** |
+| **Looking down through it** | On arriving you look through the clear sheet at a clear red floor with somebody under it. That's two see-through things in line, and line 529 promises never more than one. *Cure:* the red floor is solid to the eye, with the outline painted in it. The clear one is switched on when you're down there | **Yes after a trial** |
+| **How fast** | Six metres in six seconds is 70 units a second, and Wyrmstooth's flooding room does that (*measured*, 1140). When the sheet has to melt first, two of the six seconds are gone, and it's 105. The drain is about 150. Both speeds are in trial 2 | **Yes after a trial** |
+| **Saving halfway** | As Nchardak does it (*moving*, section 5) | **Yes after a trial** |
+
+### Have round 2's faults gone?
+
+| | Fault | Now |
+|---|---|---|
+| 1 | Openings with no door | **Gone,** but the new doors can't all open (faults 1 and 5 below) |
+| 2 | The pillar's skirts | **Gone** with the pillar |
+| 3 | No way out of the lower river | **Half gone.** There's a shelf with a slope to it. The way up from there is still pegs, or a door that's barred on the far side (fault 6) |
+| 4 | Nothing holds you up in molten sap | **Gone.** The floor's in the design. It isn't in the bill |
+| 5 | What boiling water does | **Gone** |
+| 6 | The harm hits people who are safe | **Gone on paper.** The Split bends, so the zone is several boxes and not one |
+| 7 | A zealot takes your floor away | **Gone** |
+| 8 | Blows that can't be ordered | **Half gone.** The blow with both hands has left the last stage. The backhand is wrong in a new way (fault 8) |
+| Small | The sheet's thickness, the crack, the drain's speed, the zealots, the red places | **Gone.** The boats are five, as it says, but the one at the bottom is inside the slope (fault 2) |
+| Round 1, no. 4 | The boat goes through the walls | **It's back** (fault 2) |
+
+### New faults, worst first
+
+1. **Somebody can be shut in for ever.** Every door at the bottom opens *into* the Split (148). When the sheet's at its lowest, half a metre of hard sap lies against them, and a door can't swing into that. The plan says that it can (`model.py`, line 82). I took those two ways out of the plan and played it again: 16 states are then shut in, all of them in the spring house (17), after the chute. *Cure:* raise the sills of the bronze door and the round door to just above the sheet's top, half a metre and a bit, with a step down to the red floor.
+2. **The boat doesn't fit.** It's 6.5 metres long, and it lies across the Split at x 29 to 31, where the Split is 5.9 metres wide, and 4.9 between the lips. The seven metres in the last reply are from doorway to doorway, and those doorways are only there at 12. At 18 and at 6 both its ends are in the wood. When the sheet's at the bottom the boat is at half a metre, and the slope there is at 2.4, so it's under the ground. *Cure:* cut a straight slot in both walls, three metres wide and half a metre deep, from the slope up to 19 metres, with no lips in it, so that the boat's ends ride in it. Then the gap stays seven metres, and the outline still doesn't change with height. The sills at 12 have to stand out, so that nobody climbs up the slot. For the bottom, let the boat lie tilted on the slope where it is, and lift off again when the sheet comes by.
+3. **One sheet of water can't have this shape.** Our own tool for shaped water needs an outline that can be seen whole from one point, and stops if it can't (`tools/newart/still.py`, 475 to 482). I tried points all over this one, and none sees it all. The part that makes you swim is a plain box in the model (`still.py`, 497). One box round the whole bend would also cover the lobby, the ninth cup and part of the boat shed, and people standing in there would be swimming. *Cure:* three sheets of water that move together, one for the knot and two for the cleft, each with a box that stays inside the walls. **Yes after a trial.**
+4. **Four heights are wrong.**
+   - *The lower river has nowhere to go.* The river outside is at 28, and that's the water level of the whole province. The lower river's at -9, which is 37 metres below it, and the design says only "on, underground" (161). The guide says that has to be answered. The spring goes there too, and yet at the end the river outside is warm (447). Water at -9 can't get up to 28, and neither can a spring that reaches 19. *Cure:* say what takes it, and let the player see the mist somewhere low instead.
+   - *Water won't go back down the spring's pipe.* The spring pushes up to 19, so water at 17 doesn't run back into it when you pull black (127) or grey. *Cure:* an overflow of its own to the lower river. Nothing changes for the player.
+   - *The dry cupboard can't be reached.* The stain, and so the water, stops a metre up the shaft, at about 7.5 metres (`views.md`, part 6). The cupboard's floor is at 13. That's five and a half metres of smooth shaft, straight out of the water, and climbing never starts while you're swimming (*promises*, 71). The shaft is outside the Split's outline as well, so it has no water in it at all. *Cure:* put the cupboard's floor at 8 with a ramp down into the water, and give the shaft a small sheet of water of its own.
+   - *The lower river has no depth.* Its water and its bed are both at -9. The drop to it is thirteen and a half metres, which costs 170 health if the water doesn't break it, and our notes ask for three metres of water at least (*promises*, 74 and 75). *Cure:* put the bed at -12 or lower. The shaft that the fall comes down, from 28 to 11, isn't in the plan either.
+5. **The lobby's door is in the way of the sheet at 12.** The door goes from 9 to 11.5 metres, and the sheet's underside is at 11, so the leaf hits it. Just inside there are 1.7 metres between the slope and the sheet, and nobody gets through less than 1.8. *Cure:* put the lobby at 8, move its door two metres west, and make its stair two metres longer.
+6. **Pegs aren't a way out.** The climbing mod can't be relied on for rungs (*promises*, 71), and pegs are the only way out of the hole under the road (262), and out of the lower river until the den's bar is lifted. The rope up to the boat (`answers.md`, part 5) is the same thing again. *Cure:* rough walls that lean back, which it does climb, or a place that you use, with a dark screen. Sirenroot slides the player along a fixed line, too (*measured*, 1127).
+7. **The last fight's room is two different rooms.** The text has them running up and down the slope and on over the red floor (394). The plan has a drop of three metres between the two, and no way back up (`model.py`, line 81). They can't cross that, and where a creature can walk is fixed when the room is built. *Cure:* the floor cracks and sinks by a hand, and there's no trench. Then the slope belongs in the plan as part of the fight, with the lobby's door shut.
+   There's also a place to stand and shoot, though the design says that there isn't (439). They're 3.8 metres tall at rest. Under a sheet at 12 or at 18 there are nearly four metres of slope at the top where you fit and they don't, and they reach 2.1. *Cure:* they spit at anybody who stands there. And a sheet at 6 doesn't come down because of "the heat" (384): by the design's own third rule only hot water melts it. *Cure:* the wheel won't turn until the sheet's at 12 or higher.
+8. **The backhand is for people in front.** The last stage uses it on whoever is behind them (429), and the last reply says that its record has it so. It doesn't: it's at 0 degrees, straight ahead, with an arc of 50 (*beasts*, `ArgonianBehemothRace`). It isn't one of the three blows that can be started by order, either (*measured*, 1445). *Cure:* set the angle to 180 on our own copy, as the giant's blow to the back is, and try it. *Plainer:* they turn round and use a power swipe.
+9. **The chute is a shaft.** It's two metres by one and ten high, from a floor at 12 to a floor at 0. That fall costs 100 health, and the text says nothing of it (324). *Cure:* a dark screen, or a real slide with room for it in the plan.
+
+**Small ones.** The doorways of the loft, the hall, the lobby and the bar room stop one or two squares short of the Split on the maps. Say what hot water does to wasps that are still alive in the knot. Say where a companion waits, since only you can walk on the sheet. The chains need a model of our own, because Skyrim's pull chain is Nordic.
+
+### Everything else that moves, listens or fights oddly
+
+| What | Verdict | Why, and what the trial is |
+|---|---|---|
+| A chain that works something in its own room | **Yes after a trial** | Our tools still refuse it (`tools/questform/rules.py`, 1108 to 1117). Everything waits for it |
+| The night gate and its arm | **Yes** | Two settings, and the numbers decide |
+| Wasps | **Yes after a trial** | A chaurus hunter in a cocoon is Skyrim's own (*measured*, 890 and 917), and *Cipactli* has the body with the dive. It's 1.1 metres long as it stands, so it's made two and a half times bigger. Try it on the lobby stair, two metres wide and three high |
+| Counts-the-Cups | **Yes after a trial** | Quick cuts and several heavy blows can be started by order for people (*measured*, 1425). Whether they still throw in blows of their own is the trial |
+| The Old Drinker | **Yes.** The dive after a trial | 4.8 by 1.6 metres, in a strip of three. The trough can be about a metre deep, no more, because its pipe is at 10.5 |
+| The crabs, and glueing one | **Yes after a trial** | |
+| The horn on a red place | **Yes** by using the place. The shot is a trial | |
+| The slope that they can't stop on, and the sap that sets on their legs | **Yes after a trial** | Boxes, a stagger and the horn's own hold |
+| One stage changed for the next | **Yes after a trial** | |
+| Going to noises, blind | **Yes after a trial, and still the least certain** | It doesn't trust a creature's hearing, and that's right (`mechanics.md`, 296) |
+| Logs, cord and drum | **Yes after a trial** | A new shape on a moving model |
+| The ceiling, the wall, the worm, the lid, the nest, the voriplasm | **Yes** | Switches |
+| How many fight, and how much is in view | **Yes** | Four at most. The Split is one simple room, 62 metres long |
+
+"Known parts" (554) is six things and not four: add the person who attacks in order, and the dive. Both have a plainer version that's good enough.
+
+### The bill, counted again, room by room
+
+| | The design | My count | What makes the difference |
+|---|---|---|---|
+| New models that are the place | 30 | **37** | Its list does add up to 30. Missing: the taps (1), the clear wall of the bright stretch (1), a small square room for the closet, the book room and the bar room (1), pipes (1), a wooden door and the bronze one (2), and the strip of red drips along the shore (1) |
+| New models that are switched or moved | 30 | **40, or 36** | Its list adds up to 30 too. Missing: the unseen floor in the molten sap (1), two more pieces of water (2), the cupboard's water (1), the nest with a hole in it (1), the hall's lid and chain (1), a pull chain and a bronze ring (2), the First Tap standing in the floor (1), the boat's hanging rope (1). It's 36 if the hall's lid is the spring's, the Tap is the dagger made bigger, the hole in the nest is a dark patch, and the rope is a held one |
+| Of those, on Skyrim's moving models | 3 | **4** | The pull chain |
+| New scripts | 12 | **14** | Missing: holding on for a time (the wheel and the Tap), and going up a rope or a wall by using it |
+| Records of creatures | 11 | **10** | The worm's a still thing |
+| Things to hold or wear | 5, and 5 small | **the same** | |
+| Work on our tools | 1 | **1** | |
+| Plugins | 0 | **0** | |
+
+That's fair, and it's far closer than last time (24 and 32, against 36 and 50). **What another dungeon could use:** the chain, a sheet and water at fixed heights, holding somebody, the stages, going to noises, going up by using a place, and the wasps.
+
+### What to try first, in this order
+
+1. A chain that works something in its own room.
+2. **The sheet over a slope,** with its water in three pieces. *Look* at the line where it meets the slope, with and without the strip of drips, and down through it at the red floor. *Move* it at 70, 105 and 150 units a second. *Stand* on it, and in it. *Swim* at each end of the water, and stand in the lobby next to it. *Save* halfway. If only one trial is ever done, it should be this.
+3. Holding a person, a crab and the giant.
+4. One stage changed for the next. Then the giant on the slope, and the backhand to the back.
+5. The giant, blind, sent to a noise.
+6. A person who attacks in order.
+7. The dive, a wasp on a narrow stair, and a log's shape on a moving trap.
+
+**The plainer version** is still the one from round 2, and it's nearly as good: the sheet fades out at one height and in at the next behind steam, so nobody ever sees its edge slide along the slope.
