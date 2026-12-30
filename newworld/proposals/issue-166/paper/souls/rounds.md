@@ -613,3 +613,126 @@ I read these only after the marks.
 3. **A reason that only the designer knows is half a reason.** For "whoever built it had a reason", ask where the player could find it out.
 4. **A sign has to be tested against the room it's in.** A sound can't warn anybody in a place whose rule is that nothing can be heard.
 5. **Anything that carries things about needs its way drawn,** as a link in the plan, even if the player can never use it.
+
+## Loop 1, round 3: Can we build it? (the second reader, 2026-12-30)
+
+**Yes, once six small things are changed and the plainer hearing is mended.** The big faults of the last check have gone. The rest of the level is ordinary Skyrim work, and no plugin is needed. Two of the design's claims don't hold up. The plainer hearing does work with what Skyrim can do, but as it's written it breaks the last fight and leaves the best moment with nothing in it. And the bill is lower than the last one, but not as low as it says: I count about 23 models and about 14 scripts, where the design says 16 and 6.
+
+**What I read, and what I couldn't.** I read the design and this file, sections 14 and 15 of the guide, *how things move* and *what plugins can add*. In *what's in Skyrim* I read sections 5 and 8 whole, and the tables on traps, mods and bosses. I read parts of *the mechanics*, *the blocks*, *small promises* and *puzzle mechanics*, and I ran the plan checker, which finds no fault. The Creation Kit's own pages refuse us, so what I say of them is from a search engine's summary and is marked "summary". Nothing has been tried in the game. *Measured* is `skyrim-measured.md`.
+
+### The last round's ten changes, checked
+
+| | Now |
+|---|---|
+| 1. The game's own hearing | **Gone** for the spiders, the runners and the Long Sleeper. The fish and the diggers were missed (change 5) |
+| 2. "It has lost you" | **Half gone.** The script now stops the fight. But three blows are still aimed at a place and not at a person (change 2) |
+| 3. Getting out of the water | **Gone.** There are steps everywhere, down past the lower water |
+| 4. Twelve metres tall | **Half gone.** The hall is high enough. The hole behind the clay isn't deep enough, and the head at the open wall isn't in the table (change 3) |
+| 5. The runners | **Gone.** By the plan, every passage they use is 4.5 metres high or more |
+| 6. The crocodile | **Half gone.** A box can't make it bite (change 4) |
+| 7 to 10. Webs, rock between floors, tripping, climbing | **Gone,** all four |
+
+The leech, the bridge, the tunnel, the hands on shoulders, the paralysis and the long dive have gone too.
+
+### The plainer hearing: would it work?
+
+**The parts are real.** 766 of the 1,089 creatures that wait indoors in Skyrim are woken by an unseen box, and while they wait they start no fight (*measured*, section 5). A script can ask whether somebody is creeping, running or sprinting: all three are in the list of [what a script can ask of a person](https://github.com/Rukan/Grimy-Skyrim-Papyrus-Source/blob/master/Actor.psc), which I opened. We've never built it, so it's **yes after a trial**. But the design has seven holes in it.
+
+1. **It isn't a way out if the hard part fails.** A creature that comes to a strip, finds nobody and goes home has to be let out of its fight. That's exactly what the full version needs as well. UESP says that somebody still aggressive may go straight back to fighting (summary of [StopCombat](https://ck.uesp.net/wiki/StopCombat)). We've written that call once, for a duel that ends (*the blocks*, "A fight that ends in a yield"), and I found nothing to say it's been seen working on a beast. So trial 2 tests two things at once, and one of them can sink both versions. *Cure:* split it, and try the letting go first.
+2. **The last fight falls apart.** One row says that once a creature is awake "it's an ordinary fight, until it's dead or you're out of the room". Another says that the Long Sleeper goes back to lie in a ring. The big table says "It never lies down". All three can't be true. If the first is, it never goes near a ring again, and a sword has 52 plain blows to land at five seconds each. *Cure:* one rule for it. After so many seconds with no strip trodden, the fight is stopped and it goes to the further ring.
+3. **The four hung rattles don't do the rattle's job.** A noise hurts it only in the ring where its head is. "Two by each ring at nine metres" are outside both rings. If you stand by one near its face, the noise is in the wrong place. *Cure:* a cord. You pull it nine metres in front of its face, and the rattle shakes in the ring it's lying in.
+4. **The best moment has no strips.** After the wheel you stand still for 38 seconds, and nothing in the plainer version notices if you don't. *Cure:* one box over the whole sluice house, which asks whether you're moving at anything but a creep.
+5. **A box that asks once can be fooled.** Creep over the edge of a strip, then stand up and run. The box has to go on asking while you're inside. There's an event for that, about twice a second (summary of [the script's own page](https://papyrus.bellcube.dev/skyrimse/script/objectreference/)).
+6. **The wheel is felt only by people who go back.** "Everything you walked over on the way down is loud" now, but the way on goes down the climb, through one dive and out by the gate, and none of that has strips. *Cure:* put some on the gate landing and the gate stair.
+7. **Thirteen loose rattles have no use,** and neither has Vant's gift, the easy way out of the sump, the noise that frees Ress, or puzzle K's best answer. The shoes, which are the prize, only let you walk where you could already creep.
+
+### Would Gemin still be good with only that?
+
+**The second, fourth and most of the fifth level would lose nearly nothing,** because the dead, the water, the sitters and the breathing hall never rested on hearing. The Keeper is untouched. The first and third levels would still be good rooms, with one answer each. **As it's written, the end wouldn't be good enough,** and the end is what people remember. With the seven cures I'd call it a good level, though not nearly as good, because it stops being about you.
+
+**There's a better plainer version between the two, and I'd design that one.** The full hearing is three separate things. If one fails, the others needn't go with it.
+
+| Part | If it works by itself |
+|---|---|
+| **How you move.** Not a distance, only a box over each whole room, which asks: creeping, walking or running? | "You walk, and three come down" is back, and so are the shoes, Muffle and heavy armour. It costs one more box to a room |
+| **Throwing.** The lobbed rattle, and a script that knows where it broke | The choice of where to make the noise is back, with puzzle K and the rattle over your shoulder |
+| **Letting go** | The rings, the runners and the shoes' twenty seconds. **Nothing else can stand in for this one** |
+
+So the order of falling back is: distances, then a box to a room, then strips. With the middle one and the throw, I think Gemin would be nearly as good, which is what the guide asks for.
+
+### What has to change
+
+1. **Mend the plainer hearing,** as above, and write its last fight out with its own openings and seconds.
+2. **A blow at a place where nobody is. No, as written.** The bash is beaten by "being 4 quiet metres from your last noise", the runner's head "comes down where it heard you", and a wall stone needs its head to go through it. The list of things that can be asked of this body has a sleep, a stagger and a large recoil, and no blow (`skyrim-measured-beasts.jsonl`, the row for `chaurus`). It strikes when it has somebody to strike at. *Cure:* say in section 11 what section 9 says of the runner: it goes to the spot, and strikes only if you're in reach. For the wall stone, a box: it swings while you're in front of the stone, and the stone goes. An unseen target at the spot is worth a trial.
+3. **The Long Sleeper at the clay.** The hole behind it is drawn 6 metres by 3 (`bore` in `plan.json`), and the body is 3.2 wide and 6.3 long at rest (*measured*, line 1226). Make it 8 deep. There's rock enough to the south. Then "its head comes in at the open side, for 118" isn't in the table. It stands on the hall's floor, and the opening is four metres up, round a corner and over the hole. **Only in the plainer version:** it comes to the corner, turns and spits, or a box in the opening does the harm while its head's near.
+4. **The crocodile's bite. Only in the plainer version.** The table says that a box "sets off one bite". This body's list has turns, a stagger and a recoil, and no bite (the same file, the row for `slaughterfish`). The box itself has to do the 59 and the shove, with a splash and the crocodile lunging if it will. It'll look much the same in black water.
+5. **Things in the script and not in the table.**
+   - *The fish* come to a jump and not to somebody who slips in. The table says only that they're the game's own, and those don't make that difference. They need the same boxes: one down the middle of each dive.
+   - *The diggers* use the game's own ears, and nothing says what the roar does to those. Use the Muffle box from the last check.
+   - *The sitter that strikes at a thrown thing.* The vines are set to answer to the player alone (`skyrim-measured-mods.jsonl`, `ArgoniaVineTrap01`). It's **yes after a trial**: the script that knows where the rattle broke tells the sitter.
+   - *Boards that break under you* are marked "Skyrim does it", with no source. I found none in our lists, and the guide has "a floor that gives way" among the things to be tried. **Yes after a trial.** The plainer version is good.
+   - *The bowl's shelf.* If it's flat, you stop on it and can climb back up to the bowl. Tilt it.
+6. **Where the loading doors go.** There are three interiors, and the design doesn't say where they meet. The bowl is in the first, and the sump under it leads into the second. The slimed tread is three steps above the wall walk, so you'd slide through a loading door. *Cure:* the sump belongs to the first interior, with a low door in its way out. The stair's door goes at the top, so that the roar comes up to meet you. The third door goes just below the water gate.
+
+One more, which costs nothing: **the shouts don't exist for our player** ([decision 0012](../../../../../docs/decisions/0012-vanilla-skyrim-is-quarantined.md), line 22), and nobody can have a companion. Take the three shouts out of sections 3 and 11, and let "helpers" mean raised and called ones. Throw Noise is ours and stays.
+
+### The rest of the table
+
+I agree with every row that isn't named here, as **yes** or **yes after a trial**, as the design marks it. Three need a word.
+
+| What | Verdict | Why |
+|---|---|---|
+| **The sitters** | **Yes after a trial,** and it's "made of known parts", not "Skyrim does it" | The vine trap is real (*measured*, lines 1045 and 1046). But a new neck on it is a moving model, and none of our tools has made one (*how things move*, "Ours"). It can't be hurt as held, and its harm rises with the place's level, 100 to 350, so both have to be set. How far it reaches isn't measured |
+| Water that sinks | **Yes after a trial** | Sinking it doesn't strand anybody now. Nobody has yet swum in moved water of ours |
+| Down for 14 seconds, lying in a ring | **Yes after a trial** | The large recoil and the sleep are both in this body's list. Nobody has seen either at this size |
+
+So there are **three** things made of known parts: the hearing, the last fight and the sitters. The guide allows one or two. Use the held root for the sitters from the start, or accept three and say so. I'd accept it, because the held root is a good plainer version that needs nothing made.
+
+### How many at once, how much in view, and saving
+
+Nothing has changed since the last check, and the figures are fair. The two minutes after the wheel are still the worst time to save, and that's on the list to try.
+
+### The bill, counted again, room by room
+
+| Rooms | In the design's sixteen | Left out |
+|---|---|---|
+| 1 to 3 | The carved slab | The small ring in the floor. Dry frogs and bats, if we hold none |
+| 4, 4b to 4h | | Broken boards. A stone, if a log painted grey won't pass for one "the weight of a cow" |
+| 5 | The rattle, the hung stone (2) | **The horn that's the tip of a leg** |
+| 6, 15 | | The hoist's cage, if we hold none |
+| 7 to 10 | The clay (2) | Loose slate |
+| 11 to 14 | The skin, the shoes | |
+| 16 to 20 | The ball | |
+| 21 | The wheel, the collar | The Keeper's drawing, which can be a fifth painting of the slab |
+| 22 to 24 | The neck, the wall with a hole | **The floor of shells, the floor of broken tablets, and the rag that hangs still** |
+| 25 to 28 | The low shelf (2), the finger-long centipede | **The big ring in the floor.** The crust at the top can be the clay again, made small |
+
+| | The design | I count |
+|---|---|---|
+| New models | 16 | **About 23, and up to 27.** The sixteen are right as far as they go. Seven are certainly missing: the leg tip, two rings, shells, tablets, slate and the still rag. Four more depend on what we hold, and I couldn't settle that from the files |
+| Models that move | 2 | **2.** I agree. A third if the stone in the cleft has to be a real one. The neck is the hard one |
+| Scripts | 6 | **About 14, doing 8 jobs.** The six are heaps and not scripts. *Hearing* is the listener, the noise-maker, the rattle, the shoes and Vant. *The people* is the Keeper and Orle. *The sitters* is the strike and the breath. With touch, the change and the Long Sleeper that's 12. Two more jobs aren't in any of them: **a box that does one thing to whoever's in it** (the slimed tread, the crocodile, the roots), and **a clock that drops things** (the climb) |
+| New skins | 4 | **5,** with the Keeper's drawing |
+| New bodies | None | **None.** About fifteen records is fair |
+| New sounds | 9 | **About 18.** Left out: the Long Sleeper's breath and its rattling plates, the crocodile's breath, the plucked string, wet feet, the crash of shells and skins, the gate far below, the pipe's breath, the gust. In this level the sounds are the signs |
+| Made of known parts | 2 | **3** |
+| Plugins | None | **None** |
+| Owed by our tools | The link from a box to a thing in the same room | The same. It still comes first |
+
+It's honestly about half the last count for models. For scripts, the drop is mostly in how they're grouped.
+
+**The kit is the biggest cost, and the design has it wrong.** It says that the round-cornered passage, the rail and the rest are "Wild Deep". Our register gives Gemin that kit and Ayleid white stone, both still planned. Wild Deep is "natural caverns, with no builder" ([the kits](../../../../../docs/design/kits-audit.md), kit 11), and Gemin was cut by masons, with a rail in every passage. The seven pieces that the design lists aren't enough either. From the rooms I count about 30: two domes, leaning shaft walls, a cleft with toe-holds, a pillared hall, tubes with a fork, the slot with its lip, the kerb and its gap, a wall that leans in for 18 metres, a tunnel that narrows. So it's an Orma set of its own, and nothing else is down to use it.
+
+**What another dungeon could use:** hearing, touch, the box that does one thing, the clock, water that sinks, the rattle, the ringing stone and the clay. The Keeper, the breath and the last fight are Gemin's.
+
+### To be tried first, in this order
+
+1. The link from a box to a thing in the same room.
+2. **Letting go:** a beast in a fight is stopped, made peaceful, walks to a spot, goes home and can be woken again, five times running. *If this fails, the last fight, the runners and the shoes have to be designed again, in either version.*
+3. How somebody moves: a box over one room that knows a creep from a walk from a run. Then the distances.
+4. The rattle: how far it goes, and whether we know where it broke.
+5. The pale centipede moving, lying down, and staggered for fourteen seconds.
+6. The held root, then the neck on it.
+7. Water that sinks, a shove into it, the runner in its passage, and a save halfway through the change.
+
+**Can it be built? Yes, after the six changes.** None of them moves a room, but for the hole behind the clay.
