@@ -68,7 +68,8 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    to outsides, that use most of those parts.
 12. **Every render is held against its study whole and square by square**, by a fresh reader with `tools/closeup.py` in the kit
    repository: the study is cut in twelve squares, each square's thing is named, found in the kit's own picture wherever it stands, and the
-   two are compared enlarged (`docs/studies.md` there, "Hold your render against it"). The tool writes the verdict from that reading, never
+   two are compared enlarged (`docs/studies.md` there, "Hold your render against it"). It scores quality and detail, never likeness:
+   95 per cent of the study's over all is the bar, and what is odd in it or different on purpose is not counted. The tool writes the verdict, never
    the builder, and the hand-over's check refuses a study no reader has gone over so. The lead who judges a hand-over opens the pairs too.
 13. `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
    place will meet writes it in the city's `lessons.md`, from where it joins the shared page.

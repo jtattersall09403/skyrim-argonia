@@ -23,7 +23,7 @@ from it; one with no study of its own is brought to the detail of its kind's. A 
 - Hold the finished view against its study, once it is furnished and again after each cure, by a fresh `reader` that did not furnish it, with
   `tools/closeup.py` from a checkout of the kit repository: `cut <dir> <study> <still>`, then the reader names what each of the study's twelve
   squares shows and where our still shows that thing, `pair <dir>` lays the two side by side enlarged, and the reader judges the whole and every
-  pair. A view is done when the whole is as rich as the study and no square is short. What the study shows that we left out on purpose is not
-  counted, with the reason.
+  pair. A view is done at 95 per cent of the study's quality and detail, over the whole and its squares. Likeness is not scored: what is odd in
+  the study, or that we made otherwise on purpose, is not counted, with the reason.
 - Books: most of a full shelf is the shelf's own. Among them, in every room that has books, stand and lie real ones a player can take, each
   chosen by title for that room (`kits/core/furnish/books.jsonl` in the kit repository lists them by title, sort and value), a variety.
