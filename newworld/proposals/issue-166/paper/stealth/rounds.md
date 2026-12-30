@@ -616,3 +616,121 @@ Somebody who beats the porter and creeps on from there has paid for it. That's a
 - **The comparison should start from every row of the example, and look for that job anywhere in the new dungeon.** This designer matched each row with one room, and the likeness was in another. Two readers and the designer have now each found a different set.
 - **Look for climbs inside as well as outside.** Whenever a room is open through two floors, its walls are a way up.
 - **When something the player moved gives them away, say what happens if they put it back.**
+
+## Round 3: Can we build it? (the second reader)
+
+Read on 30 December 2026, from the third draft of `design.md`. I left the playable files alone.
+
+**Yes, once four things are changed. All four are small, and no room loses its idea.** One of them is a plain no as it's drawn: the gutter under the cells is too low for anybody to get into. The dark rooms are good news. By the best reading there is of the game's own sum, a guard really does overlook somebody who's crouched and still in the dark, and that doesn't depend on the lantern. What the same reading upsets is a number: with Sneak 10, these men would notice too little.
+
+**What I read, and what I did.** I read the design, the rounds, both stealth studies and section 14 of the guide whole. In *what's in Skyrim* I read section 8, and I searched the rest of it and the other files for what bears on what's new. I also read two outside projects' accounts of how the game's program works out noticing: [OpenSky's page](https://github.com/jjgroenendijk/opensky/blob/main/docs/skyrim/ai/detection.md), whole, and the parts on Skyrim and on light in [ByroRedux's](https://github.com/matiaszanolli/ByroRedux/blob/main/docs/engine/sneak-detection.md). Both give the same sum for Skyrim, and ByroRedux names the place in the program where it was read. The pages of Stealth Fixes and Torch NG refused me, so those two are a search engine's summary. `prove.js` gives the design's figures. Then I put the program's sum into a copy of it and ran the crossings again. The plan checker finds no fault in 736 states. Nothing has been tried in our game, so every distance below is a reading and not a measurement.
+
+### The six changes from round 2
+
+| | Has it gone? | What's left |
+|---|---|---|
+| 1. The hammer where he doesn't exist | **Yes** | Nothing |
+| 2. "Right" | **Nearly** | He says it at the corner of the oil, 3.8 seconds after he starts to move. The good moments run from about 2 seconds after he starts to 7, or to 5 with the men three seconds out. So somebody who goes on the word has a little over 4 seconds if everybody's exact, and about 2 if they aren't. The design says "about four". *Cure:* put the line two metres from the chair |
+| 3. The ram | **Yes, after its trial** | Nothing |
+| 4. Somewhere to stand in the hole | **Yes, after its trial** | Nothing |
+| 5. Zeeum-La's stair | **Nearly** | The box for it (`8 stair`) is 2 metres by 1. That's a landing and not a turn, and somebody at the gutter's mouth can see into it. Make it 3 by 2, or switch him on only when the ten seconds of footsteps are over |
+| 6. Who's in which party | **Yes, after its trial** | Seven parties, and I count no more than five men in any of them |
+
+### What has to change
+
+1. **Nobody can get into the gutter. No, as drawn.** It's 1.4 metres high (`plan.json`, "7 gutter", from -6 to -4.6), and the script has the player "on your hands and knees". Nobody in Skyrim gets shorter by creeping, and an opening has to be 1.8 metres high (`docs/research/skyrim/minor-place-promises.md`, lines 40 to 42; the guide says it too, in "Low gaps and short falls"). The mod that would change that isn't one of ours. The side branch to Heedul has the same fault. The plan checker doesn't look for it. *Cure:* put the passage's floor at -3.6 and not -4, with half a metre of stone under it. The gutter is then 1.9 metres high and the passage 2.6. Its mouth is as high as your head and not your waist, and you creep through it and don't crawl. The two flights of steps get .4 longer. The room keeps its shape, its times and its fright.
+2. **Set the men's Sneak again, from the program's sum.** The table of distances in the design is about right for a man of **30**, and not 10. See the next section. *Cure:* say that the metres are what the design rests on, and that the number is found in the first trial. Start that trial at 30 for most of the men indoors, 20 in the offices, and 10 for the two in the vault. Leave the four outdoors at 8.
+3. **The dark corner of the mess isn't dark.** The tallyman's desk lamp stands 4.7 metres from it, on the other side of a wall, and its reach is 9. The design itself says that the game adds up every lamp in reach and doesn't look for shadows. But `prove.js` counts a lamp only if there's "nothing between". *Cure:* give that lamp a reach of 4 metres, and take the "nothing between" out of `lit`. With the shorter lamp, the corner is safe all the way round for a man of 30, and the tallyman's own room doesn't change. I checked the other places where the player stands still in the dark. No other fixed lamp reaches the ones in the rice store.
+4. **The face in the window can't see the trees the way the table says.** The table gives him "a box over the south wall walk". That's enough for the wall. But room 1 says that he can see the trees as well, and a box can't tell whether somebody's behind a trunk. *Cure:* don't use a still figure. Put a real man there, a double of Deetum who never walks, switched on behind the hide for his 17 seconds. Then the game's own eyes do the work in both places, and a model comes off the bill. *Plainer version:* he looks at the wall only, and room 1 loses "one or two".
+
+### Would the guards really behave like that?
+
+**Standing still in the dark: yes, by the program. After a trial, as with everything here.** For somebody crouched and still, the sum has no sound in it, and in full dark sight adds only 15 before distance shrinks it. The player's own skill and the starting figure take off 23. So a man of Sneak 10 never notices them at all, and a man of 30 notices them at about 4 metres. Standing upright and still is different, because the skill counts only for somebody who's crouching. Then it's about 5 metres and 10.
+
+| A player with Sneak 15, in light clothes, indoors | The design (Sneak 10) | The program, Sneak 10 | Sneak 20 | Sneak 30 |
+|---|---|---|---|---|
+| Still, in the dark | 6 m | never | 1.5 | 4.4 |
+| Creeping in the dark, in his view | 12 | 7.6 | 9.3 | 10.8 |
+| Still, well lit | 16 | 10.6 | 11.8 | 12.9 |
+| Creeping, well lit | 17 | 14.3 | 15.1 | 15.8 |
+| Creeping behind him | 5 | never | 2.8 | 5.4 |
+
+"Well lit" is a light level of 80 in my run. **So the risk isn't that the rooms are unfair. It's that they're too easy.** With Sneak 10, somebody can creep right through the rice store without ever stopping, if they start in 33 of its 82 seconds. With 30 they can't do it without being noticed. Being noticed isn't being caught, either. By the same reading, somebody who's crouching has a store of about 100 points that runs down first, at three times the sum each second, unless the sum is over 70. That's several seconds at a distance, and `prove.js` allows about a third of one. So the game will forgive more than the proof does, and the seconds in the table of rooms are the strict ones. A player whose own Sneak is 50 can creep past a man of 30 in the dark at 7.2 metres, so they can walk through the rice store. They've earned that.
+
+**Does a carried lantern light somebody up? Probably, and nobody has shown it.** The program adds up every light that's switched on, with no limit and no shadows (OpenSky). Stealth Fixes says that the player's own torch counts, and even twice (summary). Nothing I found says it of a torch in somebody else's hand. **It matters less than the design fears.** I ran the rooms with the carried lights left out of the sum, and rooms 5 and 7 and the wait in the mess came out the same at Sneak 30. A man who's near enough for his lantern to reach you is near enough to notice you without it.
+
+**Will he carry it?** The game takes torches out by itself when it's dark enough, by one modder's account ([forum](https://stepmodifications.org/forum/topic/14624-realistic-ai-detection-se-by-olivierdoorenbos/)). Others say that a torch in the pocket isn't enough, and that a script has to put it in his hand ([forum](https://forums.nexusmods.com/topic/4841750-le-force-custom-npc-to-wield-torch/), summary). So plan on one line of script for each of the four. **Skyrim's torch isn't a lantern:** its light reaches 512 units, 7.3 metres ([UESP](https://en.uesp.net/wiki/Skyrim:Torch), summary), and the plan needs 4 and 3. A lantern and a candle that somebody can hold are two new things, each with a light of its own. The table says "Nothing". And I found no movement for *lifting* a lantern. He just turns round with it in his hand.
+
+| Room | What it really rests on | Verdict | The plainer version, and is it nearly as good? |
+|---|---|---|---|
+| 5 Rice store | Standing still in the dark, 8 metres in front of him. **Not the lantern** | **Yes after a trial** | The design's is a low heap of sacks at each stop. **That one isn't nearly as good:** it's hiding behind something again, and it's the Cliff of Doors' first room. *Use this one instead:* a still lamp on a hook beside each slate, with a short reach, and he turns round just the same. **Nearly as good.** The dark stays, and so does the look. Only the moving circle goes |
+| 7 The cells | Being seen through iron. The dark hardly comes into it, because solid stone hides you | **Yes after a trial,** with change 1 | A box under each grating that's watched only while he's standing over it. **Just as good.** Add a light under each grating that comes on with it. That's also the surest way to get the barred square on the floor, because a carried light may shine through the stone or cast no bars |
+| 17 to 19 Offices | Walls, and two men's backs. Nobody has to stand still in the dark | **Yes after a trial** | Two or three fixed lamps, and no torch. **Nearly as good.** You lose seeing him come along the walls. The open doors are what the room's about, and they stay. With an ordinary torch of 7.3 metres it still works, but at Sneak 30 the shelves are no good for one second in each of his rounds |
+| 25 The mess | Standing still in the dark, 7 metres or more from him. **Not the candle** | **Yes after a trial,** with change 3 | He carries the mugs and no candle, and the light comes from the stair behind him. **Nearly as good.** The design has none of its own for this |
+| 22 The wall walk | A man in a window, and a lamp that comes on first | **Yes after a trial,** with change 4 | The lamp and the voice. **Good** |
+
+So the four rooms don't hang on one thing, as the design says. **Two rest on standing still in the dark, and two on a light that moves.** If the first fails, rooms 5 and 25 need something to hide behind, and they'd be ordinary. If the second fails, nothing much is lost.
+
+### The timings, by the program's sum
+
+I gave the men the numbers from change 2, three seconds out at every stop.
+
+| | The design | By the program's sum |
+|---|---|---|
+| Rice store, each crossing | 15 or more | 15 or more |
+| Under the gratings, one at a time | 14 or more | 18 or more |
+| Behind the cook (the good one in each trip) | 8 | 9 or 10 |
+| Front hall, benches to pillar | 3 to 7 | 1 to 6, so 25 for the porter and the mender would be fairer |
+| Into the second office, and out | 2 to 9, then up to 21 | 1 to 10, then up to 22 |
+| Wall walk, north, then west | 2 to 28 and 7 to 9, then 9 or 10 | 2 to 29 and 8 or 9, then 9 or 10 |
+| Past the tallyman, and the run | 5 to 7, then 6 | The same |
+| Chair to chest and out | 4 | 4 |
+| **The vault, in one go** | 19 | 25 at the slow stroke. **Never unnoticed at the ordinary one** |
+
+**The vault is the weak one.** A swimmer isn't crouching, by the same reading, so their skill counts for nothing. At the ordinary stroke they make the noise of a run, and Ukaspa hears that from behind at more than 13 metres. With the 100 points counted there are 40 good seconds or more in each round, so most people would get through with the eye half open. By that reading the first pillar is never quite safe to swim to, because Ukaspa's six metres behind it. The design has the trial and the shallow version already. If it's close, build the shallow one.
+
+### What else is new, or isn't in the table
+
+| What | Verdict | Why |
+|---|---|---|
+| Seeing down through a grating | **Yes after a trial** | The game looks for a clear line to three heights on the player's body. Whether iron bars let it through depends on what the piece is made of, for the game. The box is the answer if they don't |
+| Nosaleeth goes backwards up his stair and stays on the fourth step | **Only in the plainer version.** It isn't in the table | I found nothing that makes a man in a fight walk backwards to a spot. *Plainer:* he turns, goes up, and is kept to a small patch of stair |
+| Teelu walks in front of Deetum with his shield up | **Yes after a trial, and expect the plainer version** | In a fight a man follows the fight and not his ordinary orders. There's a special list of orders that can break in (Creation Kit wiki, [packages](https://ck.uesp.net/wiki/Interrupt_Override_Packages), summary). Keeping two metres ahead of somebody with a shield up is more than anybody reports from it. *Plainer:* he leaves the stair and joins in |
+| Wan-Rei puts his lantern down and it stays lit. The jailer's goes out | **Yes after a trial.** Neither is in the table | When the fight starts, a script takes it out of his hand and shows a still one on the floor. *Plainer:* the lamps by the slates |
+| Haj-Deem wakes if you take the rod | **Yes** | A line in script 1. Not in the table |
+| A slow ring on the water behind the second pillar | **Yes after a trial.** Not in the table | An effect that comes and goes. The voice that finishes the song is enough without it |
+| Walking up the fig | **Yes** | It climbs 6 metres in 8, which is about 37 degrees and not thirty. People can walk up to 45 |
+| Vudeelal behind the carpets, the slot in the bunkroom, the hoist and the gangway | **Yes** | A switch, a hole in a wall and still models. Start his three seconds a step inside the door, and not when the room loads |
+| The mug, and hiding behind the chair | **Yes** | Eemeen passes 4 or 5 metres off, and in the proof the chair is good until the leader comes to the door |
+| Saving halfway through | **Yes, after the second trial** | The new parts are switches that ask where a man is. A lantern has to be put back in his hand after a load |
+| How many fight at once, and how much is in view | **Yes** | Five at most, and nothing's bigger than last time |
+
+**If you take the first reader's cure for the front door,** one part of it can't be done as they've put it. The porter can't come to the door because somebody knocks, since nobody hears through a loading door and he doesn't move while his hall isn't loaded. Let the door say its line and open, and have him placed just inside it, bar in hand, before the hall comes into view. Barring it again later is a line in script 1.
+
+### The bill, counted again, room by room
+
+| | The design says | I count |
+|---|---|---|
+| Scripts | Three | **Four.** The window outside needs its own, because the leader's script runs in another interior with him. The first is still a family, and it has gained the rod, the lantern and putting lights in hands. The first and third serve every stealth dungeon |
+| New models that move | None | **None,** if the hide at the window is two still ones, open and shut |
+| New still models | About thirteen | **About twenty.** Coal: the rungs and chute (4). Vault: the ledge (6). Cells: the gutter with its gratings (7). The moss (13) and the hooked rod (13). The burnt beams (14), and the hoist with its gangway (14), which are two. The shelf wall with its slot (16). The wristbands on their nails (18). The fig (21). The roll of lead (22). The painted cart, the tall desk (23). The fallen oven (24). The shaft with its lip, and the loose staple, which he also wears (26). The door's face (28). The chair (29). The lantern and the candle (5, 7, 25). Perhaps five of them are held already. The figure at the window goes, with change 4 |
+| The outside | Four storeys and a tower | **The same,** and still the largest thing here |
+| Sounds | Six | **Nine.** Add the breath in the moss, the snoring, and the chink of coins, unless they're held |
+| Spoken lines | About thirty | **About thirty-five.** Heedul has more than the list allows for |
+| People | Twenty-six and Heedul | **The same,** and one double of Deetum for the window |
+| Kits | `imperial-frontier`, built in part | **The same.** The fort, ruin and drowned sets are still to add (`newworld/places/kits.jsonl`, line 1) |
+| New creatures, or our own plugin | None | **None** |
+
+Beams, shaft, chute, gutter, moss, fig, lantern and candle can be used by any ruin. The chair, the door's face, the lead and the cart are this fort's own.
+
+### To be tried first
+
+The design's list is right, and so is its order. Change these.
+
+1. **Trial 1:** use men of Sneak 10, 20 and 30, and not 0, 8, 10 and 15. Try somebody still, crouched and upright, in the dark at 2, 4, 6 and 8 metres. Then do it with a man who's holding a torch, with the torch taken away, and with a lamp on the other side of a wall. Read the player's light level each time. Write down when the eye opens **and** when he attacks, because those are two different moments.
+2. **With trial 2:** does a man keep the light in his hand all the way round, after a load, and after a fight?
+3. **With trial 1:** the gratings, with a carried light over them. What does the floor below look like?
+4. **With trial 7:** the vault at the ordinary stroke comes first, because that's how people will swim it.
+5. **With trial 10:** Teelu and his shield, and Nosaleeth on his stair.
+
+If standing still in the dark fails, there's still a dungeon here, but rooms 5 and 25 have to be thought about again. If the first two trials fail altogether, there's no stealth dungeon anywhere.
