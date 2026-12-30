@@ -12,13 +12,13 @@ One kind each. Choose one place from your row, whichever gives the best dungeon.
 
 | Kind | Folder | Places to choose from |
 |---|---|---|
-| Plain | `paper/plain/` | Forty Doors (`imperial-ruin-m19-m74`, Wild), Mudmoth (`imperial-ruin-2-m109`, Dangerous), Ninth Shaft (`mine-m17-m112`, Dangerous), Kitsa Burrow (`lilmothiit-ruin-14-m113`, Wild) |
+| Plain | `paper/plain/` | Mudmoth (`imperial-ruin-2-m109`, Dangerous), Ninth Shaft (`mine-m17-m112`, Dangerous), Kitsa Burrow (`lilmothiit-ruin-14-m113`, Wild) |
 | Small puzzle | `paper/puzzle/` | Sunstone Spire (`sunken-ruin-30-m101`), Moonstone Hill (`kothringi-ruin-m14-m71`), Vanua Nen (`ayleid-ruin-m8-m65`), Virtluush (`virtluush`), all Dangerous |
 | Dark Souls level | `paper/souls/` | Fort Chalkmoth (`fort-chalkmoth`, Deadly), Vaults of Gemin (`gemin`, Deadly), Vorannuhl (`velothi-ruin-23-m73`, Lethal), Kaochalit (`kaochalit`, Lethal) |
 | Major | `paper/major/` | Gandranen (`gandranen`, Deadly), Loriasel (`loriasel`, Deadly), Zeshul-Tha Spire (`sunken-ruin-27-m111`, Deadly), Orestheia (`orestheia`, Lethal) |
-| Stealth | `paper/stealth/` | Fort Gysilla (`fort-gysilla`), Ald Sethan (`velothi-ruin-28-m82`), Andalas Manor (`velothi-ruin-24-m84`), Fort Blackdoor (`imperial-ruin-22-m105`), all Dangerous |
+| Stealth | `paper/stealth/` | Ald Sethan (`velothi-ruin-28-m82`), Andalas Manor (`velothi-ruin-24-m84`), Fort Blackdoor (`imperial-ruin-22-m105`), all Dangerous |
 
-(All under `newworld/proposals/issue-166/`.) As soon as you've chosen, append one row to `paper/list.md`: name, kind, main mechanic, boss, how it opens, how it ends, the light. Read the others' rows there before you settle yours and again before you finish, and keep yours unlike theirs and unlike the worked examples.
+(All under `newworld/proposals/issue-166/`.) As soon as you've chosen, append one row to `paper/list.md`: name, kind, what the player does there (a mechanic only for a small puzzle or a major dungeon; never for a plain place or a stealth dungeon), boss, how it opens, how it ends, the light. Read the others' rows there before you settle yours and again before you finish, and keep yours unlike theirs and unlike the worked examples.
 
 ## What binds you
 
@@ -26,6 +26,15 @@ One kind each. Choose one place from your row, whichever gives the best dungeon.
 2. [danger](../../../../docs/design/danger.md), "The bands", for every number.
 3. The owner's writing rules (`story/design/owner-bar.md`, "Writing"): plain English in full sentences, no jargon, "they" for people, no em dashes, British spelling.
 4. It's a proposal. Change no place record, quest, lore, built thing or skill. Write only inside your own folder and your row of `paper/list.md`. Don't commit, don't touch git, post nothing anywhere.
+
+## What the first round got wrong
+
+> Forty doors sounds frankly extremely stupid. And I really am not convinced by any of these smoke mechanics you've proposed, here and before. Ban them. And your example there makes me think you've misunderstood my brief for the stealth dungeons. They don't need those kinds of puzzles. I was clear about what they should be like. Go back to my original message about it. And the library - if the books are flying then they won't weigh down the scales now will they!
+
+- **Plain** means a believable place with no trick: Skyrim's and Morrowind's own mines, caves, delves and forts, done better. No invented rule, no odd habit for its creatures, no single clever idea it all hangs on.
+- **Stealth** means his own words: "Placement and patrols of guards, enemies, traps, light, perhaps sound-making floors, and other stuff is designed over a whole series of areas and levels such that there is a sequence of movements that works if you get the timing right to sneak through unseen, and can get to the loot/prize in the final room by stealth. If you're caught they attack you and either you fight your way out or reload an earlier save. And if you're a bulky melee build you can just do it your own way and bulldoze in and fight everyone." Nothing else is a puzzle there.
+- **No smoke,** anywhere, for anything.
+- **Say your idea aloud in one sentence.** If somebody would laugh at it, or say it couldn't work like that, start again.
 
 ## Stage 1: the design
 
@@ -42,8 +51,4 @@ Size: a plain, puzzle or stealth dungeon at its proper full size. The Dark Souls
 
 It comes after, in the same folder, when the engine is ready. You'll be sent the format. What it can do, so that you design for it now without being ruled by it (the design is for the real game, and the paper version follows it as nearly as it can):
 
-- The player sees a simple 3D view of the room from where they stand, and a map from above that fills in as they explore. They tap where to go, and choose to creep, walk, run or sprint. Time passes only while they act, at the game's real speeds, so patrols, gates, darts and rising water are all timed properly.
-- They see only what is in front of them and in line of sight. Things behind them are heard, not seen.
-- Every object offers the same few actions whatever it is (look closely, use, hit, shoot, take, climb), so the choices never give an answer away. A subtle sign is drawn faintly in the view, and it's up to the player to notice.
-- Fights go blow by blow. The enemy's wind-up is described and shown, and the player answers it: roll left, right, back or in, now or late, block, get behind something, hit, shoot, cast, drink. So write each attack as: what it looks like, what beats it, what doesn't, what in the room stops it, and how many blows you then get in.
-- Nothing is explained. No answer, hint or trap is ever told to the player before they've met it.
+The format is `tools/newworld/design_pages/play/FORMAT.md`: the player types whatever they'd do, Claude is the dungeon master, a map from above fills in as they explore, and there are drawings of the room from above and from the side. Everything true about each room has to be written down, because the player will try things you didn't think of.

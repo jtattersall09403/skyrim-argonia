@@ -132,6 +132,8 @@ Most of the province's dungeons are plain places, and they should be as good as 
 
 Wrecks, caves, mines, dens, forts, smugglers' holes and old tombs. There are no pillar puzzles. The player explores, fights, springs things and finds things. Skyrim and Morrowind are the models, and these are the dungeons players spend most time in.
 
+**A plain place has no trick of its own.** Don't invent a mechanic for it, a rule to learn or a strange habit for its creatures, and don't build it round one clever idea. It's a mine, a cave or a fort that you'd believe in, and it's good because of its shape, its fights, its traps, its finds and what happened there. Levers, bridges, lifts, carts and gates are welcome as parts of the place. If the sentence that describes it sounds like a joke or a game show, begin again.
+
 ### How big
 
 We measured Skyrim's own. A small cave has about seven rooms and five passages, a mine five and five, a vampire lair twenty, a Nordic ruin about 27, and a Dwemer ruin 64. Of 73
@@ -385,6 +387,8 @@ speed, for doing two things at once; a second handle that lets every lever be pu
 
 Forsaken Fortress in The Wind Waker is the model, with one large change: **you keep your weapons.** Guards, light and noise are arranged over a run of areas so that a sequence of moves, made at the right moments, gets you to the end unseen. Working out the sequence is the
 puzzle. If you're caught you aren't put in a cell. They come for you, and you fight your way out or load your save. Somebody in heavy armour can also walk in at the front and kill everyone.
+
+**The puzzle is only this: where everybody is, where they look, and when to move.** It's made of where the guards, the beasts, the traps, the light and the noisy floors have been put, over a whole run of areas and floors, up to the prize in the last room. There's no machinery to work out, no mechanic, no found item that opens the rest, and nothing that has to be set or solved before the way goes on. A locked door may have its key on somebody's belt, and that's as far as it goes. So nothing here stops a fighter, and killing everybody is a full way through. The rule that a puzzle can't be got round is for the other kinds.
 
 [Fourteen levels from other games are taken apart here](../research/dungeon-design/v2/stealth.md), with what each adds. The best model for the chain is the castle courtyards in Ocarina of Time: five small gardens, each of which you can describe in a sentence, and each of which changes one thing. Dishonored is the
 best model for letting both kinds of player in.
@@ -701,7 +705,7 @@ Cover is anything in a room that changes what can reach you: something to get be
 | It breaks | A wattle screen that takes two blows, a rotten pew, a pillar that a big enough beast can knock down |
 | It burns | Barrels of pitch. They stop arrows, until one of the arrows is alight |
 | It moves | A stone on a track, a cart you push, a lift, a beast walking between you and the archer |
-| It comes and goes | Water that rises over it, a gate that lifts, smoke, a cloud across the moon |
+| It comes and goes | Water that rises over it, a gate that lifts, a cloud across the moon |
 | Height | A ledge to get out of reach, and to jump down from with a blade. A stair where only one can come at you |
 | Depth | Under the water, down a hatch, in the ditch, under the table |
 | Somebody else | A shield-bearer you keep between yourself and the bowman |
@@ -776,7 +780,7 @@ The plan checker does the first two and the last by itself. Write each of those 
 
 ### The mechanics
 
-[54 mechanics](../research/dungeon-design/v2/mechanics.md) are written out in the catalogue, each with how it works, how it gets harder, and what it needs. Nineteen need nothing new, 34 need a short script, and one may need more.
+[53 mechanics](../research/dungeon-design/v2/mechanics.md) are written out in the catalogue, each with how it works, how it gets harder, and what it needs. Nineteen need nothing new, 33 need a short script, and one may need more.
 
 | Family | What's in it |
 |---|---|
@@ -817,6 +821,8 @@ They show that these things can be done in our game. Whether one of them suits a
 Pairs to avoid: anything matched by colour, darkness with exact jumps, long swims with fights, loose blocks on scales, and anything where the player leaves the room while it fills.
 
 **Cause and effect are always in sight.** You pull it and you see what moved. If it's far away, something in this room moves as well: a chain, a shaft of light, the water at your feet.
+
+**No smoke.** Smoke is never part of a puzzle, a trap, a fight or a way past anybody: not moved, not let in, not hidden in, not used to drive people out. It may rise from a chimney.
 
 ## 11. Communion powers, an option
 
@@ -883,7 +889,9 @@ checked by a program: every material in every recipe has a source, and nothing c
 4. What does it sound like? And where does the sound stop?
 5. Who's in it, and what do they want?
 6. What's the prize, and would you walk back for it?
-7. What does the player do here that they don't do in any other?
+7. In a puzzle dungeon, a major one or a Dark Souls level: what does the player do here that they don't do in any other? A plain place or a stealth dungeon doesn't need an answer. There, ask what makes it a place worth an evening.
+
+Then say the sentence of question 1 aloud, to somebody who hasn't read the design. If they'd laugh, or say that it couldn't work like that, the idea is wrong, however well the rest fits together. A thing that flies weighs nothing on the floor below it. Water runs down. People don't live in what they're most afraid of.
 
 **One list for the whole province.** It holds a row for each dungeon. Each row says the kind, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight, how it begins and how its room is used, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read
 against the list first:

@@ -30,24 +30,24 @@
      "name": "Crown, 14 metres up",
      "rooms": [
       [
+       6,
+       29,
+       57,
+       8,
+       10
+      ],
+      [
        4,
        30,
        43,
        14,
        14
-      ],
-      [
-       6,
-       33,
-       57,
-       8,
-       10
       ]
      ],
      "marks": [
       [
        "key",
-       37.5,
+       33.5,
        65.5
       ]
      ]
@@ -617,13 +617,6 @@
        29
       ],
       [
-       "22a",
-       58,
-       46,
-       1,
-       2
-      ],
-      [
        16,
        71,
        82,
@@ -1178,6 +1171,84 @@
      {
       "king": 4
      }
+    ],
+    [
+     "3 porch",
+     "3 ledge",
+     {},
+     "climb"
+    ],
+    [
+     "4 porch",
+     "4 ledge",
+     {},
+     "climb"
+    ],
+    [
+     "2 floor",
+     "2 gallery west",
+     {
+      "books": [
+       "E",
+       "W",
+       "R"
+      ]
+     },
+     "climb"
+    ],
+    [
+     "2 floor",
+     "2 gallery north",
+     {
+      "books": [
+       "E",
+       "W",
+       "R"
+      ]
+     },
+     "climb"
+    ],
+    [
+     "2 floor",
+     "2 gallery east",
+     {
+      "books": [
+       "E",
+       "W",
+       "R"
+      ]
+     },
+     "climb"
+    ],
+    [
+     "3 porch",
+     20,
+     {},
+     "climb"
+    ],
+    [
+     "4 porch",
+     21,
+     {},
+     "climb"
+    ],
+    [
+     21,
+     6,
+     {},
+     "climb"
+    ],
+    [
+     "4 ledge",
+     6,
+     {},
+     "climb"
+    ],
+    [
+     1,
+     8,
+     {},
+     "climb"
     ]
    ],
    "acts": [
@@ -1192,7 +1263,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1226,7 +1298,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1260,7 +1333,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1294,7 +1368,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1329,7 +1404,8 @@
       "door7": "open",
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1364,7 +1440,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1398,7 +1475,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1422,40 +1500,6 @@
      }
     },
     {
-     "at": "2 gallery west",
-     "do": "ribbon to the east stand, pans free",
-     "if": {
-      "ribbon": "yes",
-      "books": [
-       "W",
-       "R"
-      ],
-      "tooth": [
-       "away",
-       "held"
-      ]
-     },
-     "set": {
-      "books": "E",
-      "pans": "east down"
-     }
-    },
-    {
-     "at": "2 gallery west",
-     "do": "ribbon to the east stand, pans held",
-     "if": {
-      "ribbon": "yes",
-      "books": [
-       "W",
-       "R"
-      ],
-      "tooth": "in"
-     },
-     "set": {
-      "books": "E"
-     }
-    },
-    {
      "at": 20,
      "do": "ribbon to the east stand, pans free",
      "if": {
@@ -1467,7 +1511,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1503,7 +1548,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1539,7 +1585,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1575,7 +1622,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1600,50 +1648,6 @@
      }
     },
     {
-     "at": 10,
-     "do": "ribbon to the west stand, pans free",
-     "if": {
-      "ribbon": "yes",
-      "pans": [
-       "level",
-       "west down"
-      ],
-      "books": [
-       "C",
-       "E",
-       "R"
-      ],
-      "tooth": [
-       "away",
-       "held"
-      ]
-     },
-     "set": {
-      "books": "W",
-      "pans": "west down"
-     }
-    },
-    {
-     "at": 10,
-     "do": "ribbon to the west stand, pans held",
-     "if": {
-      "ribbon": "yes",
-      "pans": [
-       "level",
-       "west down"
-      ],
-      "books": [
-       "C",
-       "E",
-       "R"
-      ],
-      "tooth": "in"
-     },
-     "set": {
-      "books": "W"
-     }
-    },
-    {
      "at": "2 gallery west",
      "do": "ribbon to the dome stand, pans free",
      "if": {
@@ -1655,7 +1659,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1691,7 +1696,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1727,7 +1733,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1764,7 +1771,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1802,7 +1810,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1840,7 +1849,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -1878,7 +1888,8 @@
       ],
       "tooth": [
        "away",
-       "held"
+       "held",
+       "dropped"
       ]
      },
      "set": {
@@ -2103,8 +2114,18 @@
      },
      "set": {
       "book": "held",
-      "tooth": "held",
+      "tooth": "dropped",
       "pans": "west down"
+     }
+    },
+    {
+     "at": 9,
+     "do": "pick the tooth up off the floor",
+     "if": {
+      "tooth": "dropped"
+     },
+     "set": {
+      "tooth": "held"
      }
     },
     {

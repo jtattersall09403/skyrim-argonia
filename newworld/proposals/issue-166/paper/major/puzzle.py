@@ -28,6 +28,9 @@ links = [
     ["2 floor", 22, {"books": "R", "pans": LEVEL}], [22, 23, {"lift": "laid"}],
     [19, 24, {"king": 4}], [24, 1, {}, "oneway"], ["3 porch", "3 pit", {"king": 4}], ["4 porch", "4 pit", {"king": 4}],
 ]
+# what is built to work one way, as if somebody had got up it all the same
+links += [["3 porch", "3 ledge", {}, "climb"], ["4 porch", "4 ledge", {}, "climb"], ["2 floor", "2 gallery west", {"books": NOTC}, "climb"], ["2 floor", "2 gallery north", {"books": NOTC}, "climb"],
+          ["2 floor", "2 gallery east", {"books": NOTC}, "climb"], ["3 porch", 20, {}, "climb"], ["4 porch", 21, {}, "climb"], [21, 6, {}, "climb"], ["4 ledge", 6, {}, "climb"], [1, 8, {}, "climb"]]
 acts = []
 def act(at, do, cond=None, set=None, add=None, once=False):
     a = {"at": at, "do": do}
@@ -42,7 +45,7 @@ def call(at, to, how, cond=None):
     """Two acts: with the tooth out the pans follow the books, with it in they stay."""
     c = dict(cond or {})
     c.setdefault("books", [x for x in "CEWR" if x != to])
-    act(at, f"{how}, pans free", c | {"tooth": ["away", "held"]}, {"books": to, "pans": P[to]})
+    act(at, f"{how}, pans free", c | {"tooth": ["away", "held", "dropped"]}, {"books": to, "pans": P[to]})
     act(at, f"{how}, pans held", c | {"tooth": "in"}, {"books": to})
 
 # by hand: the reader has to be at the stand. The dome's own stand is under the fall, so it is written where the reader runs to
@@ -54,10 +57,9 @@ call(7, "C", "read the dome stand and run north", {"books": NOTC, "door7": "open
 call(8, "C", "read the dome stand and run south")
 # by the ribbon: the stand has to be in sight and within 26 metres
 R = {"ribbon": "yes"}
-for at in ("2 floor", "2 gallery west"): call(at, "E", "ribbon to the east stand", R | {"books": ["W", "R"]})
+for at in ("2 floor",): call(at, "E", "ribbon to the east stand", R | {"books": ["W", "R"]})
 for at in (20, 9): call(at, "E", "ribbon to the east stand", R)
 for at in (21, "2 gallery east"): call(at, "W", "ribbon to the west stand", R)
-for at in (10,): call(at, "W", "ribbon to the west stand", R | {"pans": [LEVEL, WD]})
 for at in ("2 gallery west", "2 gallery north", "2 gallery east"): call(at, "C", "ribbon to the dome stand", R)
 for at in ("2 gallery west", "2 gallery north", "2 gallery east", "2 floor"): call(at, "R", "ribbon to the roof stand", R | {"book": "hung"})
 # keys and doors
@@ -75,7 +77,8 @@ act(11, "take the tooth", {"tooth": "away"}, {"tooth": "held"})
 act(9, "put the tooth in the wheel", {"tooth": "held", "pans": ED}, {"tooth": "in"})
 for b in "CEWR": act(9, f"pull the tooth out, books at {b}", {"tooth": "in", "books": b}, {"tooth": "held", "pans": P[b]})
 act(21, "let down the roof stand", {"stand": "high"}, {"stand": "low"})
-act(6, "take the last volume", {"book": "no"}, {"book": "held", "tooth": "held", "pans": WD})
+act(6, "take the last volume", {"book": "no"}, {"book": "held", "tooth": "dropped", "pans": WD})
+act(9, "pick the tooth up off the floor", {"tooth": "dropped"}, {"tooth": "held"})
 for g in ("west", "north", "east"): act(f"2 gallery {g}", "hang the last volume on the roof stand", {"book": "held", "stand": "low", "books": "C"}, {"book": "hung"})
 # orders
 act(16, "take CUT", {"cut": "home"}, {"cut": "held"})

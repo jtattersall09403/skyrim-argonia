@@ -1,0 +1,114 @@
+== high
+........X.E..........................  ooooooooXoEo.........oo............oo  ..ooooooXoEoo...o...oo.........oooo..  ...oooooXoEooo......oo.......ooooo...
+..................W....@.............  oooooooooooo....o.W.oo.@..........ooo  ...ooooooooooo....W.oo.@......oooo...  ....oooooooooo....W.o..@.....oooo....
+.....................................  .oooooooooooo...o...oo..........ooo..  ....oooooooooo......o........oooo....  ....oooooooooo......o........oooo....
+.................###.................  ...oooooooooo....###oo.........oo....  ....oooooooooo...###o........oooo...o  .....oooooooooo..###o.......oooo...o.
+................................##...  .....ooooooooo...oooo........ooo##...  .....oooooooooo..oooo.......oooo##.oo  ......ooooooooo..oooo.......ooo.##o..
+.....#:::::::::##::::######::::#.....  .....#:::::::::##::::######::::#....o  .....#:::::::::##::::######::::#..o..  .....#:::::::::##::::######::::#.o...
+##yy##                         #.....  ##yy##                         #.oooo  ##yy##                         #oo...  ##yy##                         #o....
+.....#                         :.....  .....#                         :oo...  o....#                         :o....  ooo..#                         :.....
+E....#                         :#yy##  E....#                         :#yy##  Eoo..#                         :#yy##  Eooo.#                         :#yy##
+.....#                         :.....  o....#                         :ooooo  oooo.#                         :ooooo  .oooo#                         :ooo..
+.....:                         :.....  ooooo:                         :ooooo  ooooo:                         :ooooo  ..ooo:                         :oo..o
+.....:                         :.....  ooooo:            *            :ooooo  ooooo:                         :oo...  o..oo:                         :o..oo
+.....:                         :.....  ooooo:                         :ooooo  ..ooo:                         :....o  oo..o:                         :..ooo
+.....:                         #....E  ooooo:                         #....E  .....:                         #.oooE  .oo..:                         #ooooE
+.....#                         :.....  oo...#                         :oo...  ooo..#                         :ooooo  ..oo.#                         :ooooo
+.....:                         :.....  ....o:                         :ooooo  ooooo:                         :ooooo  ....o:                         :ooo..
+.....:                         :.....  .oooo:                         :ooooo  ..ooo:                         :ooooo  .....:                         :oo...
+.....#                         :.....  oooo.#                         :ooooo  .....#                         :ooooo  oo...#                         :...oo
+.....#                         #.....  o....#                         #.oooo  .....#            *            #.....  oooo.#                         #.oooo
+.....:                         :.....  .....:                         :...oo  ooooo:                         :ooooo  ooooo:                         :ooooo
+.....:                         :.....  ...oo:                         :oo...  ooooo:                         :ooooo  ooooo:                         :ooooo
+.....:                         :.....  ..ooo:                         :ooo..  ooooo:                         :ooooo  ooooo:                         :oo...
+.#...:                         :#....  .#ooo:                         :#.ooo  .#ooo:                         :#..oo  .#ooo:                         :#...o
+.....:                         :.....  .oooo:                         :o..oo  ooooo:                         :oo...  ooooo:                         :ooooo
+.....:                         :.....  ooooo:                         :oo..o  ooooo:                         :ooooo  ooooo:                         :ooooo
+.....:                         :.....  ooooo:                         :ooo..  ooooo:                         :ooooo  ooooo:            *            :ooooo
+.#...:                         :.....  o#ooo:                         :oooo.  .#ooo:                         :ooooo  .#ooo:                         :ooooo
+.....:                         :.....  .oooo:                         :ooooo  .oooo:                         :ooooo  ooooo:                         :ooooo
+.....#                         #.....  ooooo#                         #ooooo  oooo.#                         #.oooo  oo...#                         #...oo
+.....#                         #.....  oooo.#                         #.oooo  ooo..#                         #..ooo  .....#                         #.....
+.....#                         :.....  ooo..#                         :..ooo  oo...#                         :...oo  .....#                         :.....
+.....###:::###:::::####::::::::#..#..  oo...###:::###:::::####::::::::#..#oo  .....###:::###:::::####::::::::#o.#..  .....###:::###:::::####::::::::#.o#..
+.......#....................#........  o......#oo....ooooo....ooooo#oo.....o  .......#oo....ooooo.....oooo#ooo.o...  .......#o.....ooooo.....oooo#.oo.....
+....##.y.........###........y........  o...##.yoo....ooo###....ooooy.oo.....  ....##.yoo...oooo###....ooooy.ooo....  ....##.y.....oooo###.....oooy..ooo...
+.......y....................y........  .......yoo...oooo.......ooooy.ooo....  .......yo....oooo.......ooooy..oo....  .......y....ooooo.........ooy....ooo.
+.......#..........W.........#........  .......#o....oooo.W.....oooo#..oo....  .......#.....oooo.W......ooo#...oo...  .......#...oooooo.W........o#......oo
+.......#...E................#...E....  .......#o..E.oooo.......oooo#..oEo...  .......#...Eooooo........ooo#...Eoo..  .......#...Eoooo...........o#...E...o
+== middle
+...............E...E.....E...........  oo..ooooooo....E.ooEoo...Eoo.........  ..oooooo....oo.EoooEo..ooE..o.....o..  ooooo.....oo..oEoooE.o...E.....oo..oo
+.....................@#..............  .oo..oooooo......oooo@#.ooo........o.  ...ooooo.....o..ooooo@#oo..o.....o...  .ooooo.....oo..ooooo.@#..o....oo..ooo
+.....................................  ..o..oooooo.....ooooo..ooo........o..  o...ooooo....oo.ooooo.ooo.......o...o  ..ooooo.....oo..ooooo.oo.o....oo..ooo
+...............#.....#...............  ..oo.oooooo...o#ooooo#oooo......o...o  oo..oooooo...oo#ooooo#ooo.o....oo..oo  o...oooo.....oo#ooooo#oo.o....oo.oooo
+.....................................  ...o..ooooo...ooooooooooo.o....o..ooo  oooo.ooooo....oooooooooo......oo.oooo  ooo..oooo....ooooooooooo.o...oo..ooo.
+.....#:::::###::::::::::#:###::#.....  ...oo#:::::###::::::::::#:###::#.oooo  ..ooo#:::::###::::::::::#:###::#ooooo  oooo.#:::::###::::::::::#:###::#oooo.
+.....:                         :.....  ....o:                         :ooooo  ...oo:                         :ooooo  ..ooo:                         :ooo..
+.....:                         :.....  .....:                         :ooooo  ....o:                         :oooo.  ....o:                         :oo...
+##yy#:                         :.....  ##yy#:                         :oooo.  ##yy#:                         :oo...  ##yy#:                         :o....
+.....:                         :.....  ooooo:                         :o....  ooooo:                         :o....  ooooo:                         :.....
+.....:                         :#yy##  ..ooo:                         :#yy##  ooooo:                         :#yy##  ooooo:                         :#yy##
+.....:                         :.....  ...oo:                         :o....  ooooo:                         :....o  ooooo:                         :..ooo
+.....:                         #.....  ....o:                         #..ooo  ..ooo:                         #.oooo  ooooo:                         #ooooo
+.....:                         :....E  .....:                         :ooooE  .....:                         :ooooE  ....o:                         :ooooE
+.....#                         :.....  .....#                         :ooooo  .....#                         :ooooo  .....#                         :ooooo
+.....#                         :.....  .....#                         :ooooo  .....#                         :ooooo  .....#                         :ooooo
+.....#                         :.....  .....#                         :ooooo  .....#                         :ooooo  .....#                         :oooo.
+...#.#                         :.#...  ...#.#                         :o#...  ...#.#                         :o#...  ...#.#                         :o#...
+.W.#.#                         :.#.W.  .W.#.#     *                   :o#.W.  .W.#.#            *            :o#.W.  .W.#.#                   *     :o#.W.
+...#.#                         :.#...  ...#.#                         :o#...  ...#.#                         :o#...  ...#.#                         :o#...
+.....:                         #.....  ....o:                         #.....  ..ooo:                         #....o  ooooo:                         #..oo.
+.#...:                         #.....  .#ooo:                         #.....  .#ooo:                         #.....  .#ooo:                         #.....
+.#...:                         #.....  .#ooo:                         #.....  .#ooo:                         #.....  .#ooo:                         #.....
+.....:                         #.....  .oooo:                         #.....  ooooo:                         #.....  ooooo:                         #.....
+.....:                         #.....  ooooo:                         #.....  ooooo:                         #.....  ooooo:                         #.....
+.....#                         :.....  ooooo#                         :o....  oooo.#                         :.....  oooo.#                         :.....
+.....:                         :.....  oooo.:                         :oooo.  oo...:                         :oo...  .....:                         :.....
+.....:                         :.....  ooo..:                         :ooooo  ...oo:                         :oooo.  ..ooo:                         :o....
+.....:                         :....E  oo..o:                         :ooooE  ..ooo:                         :ooooE  ooooo:                         :oo..E
+.....:                         :.....  o..oo:                         :ooooo  ooooo:                         :ooooo  ooooo:                         :ooo..
+.....:                         :.....  ...oo:                         :ooooo  ooooo:                         :ooooo  ooooo:                         :oooo.
+.....#:######::::##:::::::######.....  ..ooo#:######::::##:::::::######.oooo  ooooo#:######::::##:::::::######ooooo  oooo.#:######::::##:::::::######ooooo
+.......#.....................#.......  .ooo...#.....oooo...ooooooo..#....ooo  oooo.o.#.....oooo..ooooooo...#...oooo  ooo....#....oooo...ooooooo...#...oooo
+E......y...............#..##.b.......  Eooo.o.y.....ooooo..ooo#oo##.b......o  Eo..o..y....ooooo..oooo#oo##.b.....oo  E......y...oooo...ooooo#oo##.b...oooo
+.......y.....................b.......  ooo..o.y.....ooooo...oo..oo..b.......  o......y....ooooo..oooo..o...b......o  .......y...oooo...ooooo.oo...b....ooo
+.....#.#..............S......#.......  ooo..#.#......oooo....So..oo.#.......  .....#.#....oooo...oooS..oo..#.......  .....#.#..oooo...oooooS.oo...#....ooo
+.......#....................X#.......  oo.....#......ooooo...ooo..oX#.......  .......#...ooooo...ooooo.oo.X#.......  .......#.oooo....ooooo..oo..X#.....oo
+== low
+......#...X...................#......  ......#oo.X.....o.........oooo#......  ......#o..X....o........oooooo#....o.
+......#...........W...........#......  ......#ooo........W.......oooo#......  ......#oo......o..W.....oooooo#...o..
+......b.......................y......  ......booo................ooooy......  ......booo..............ooooo.y...o..
+......b..........###..........y......  ....o.boooo......###.....oooooy......  ....o.booo......o###....ooooo.y...o..
+......#..............##.......#......  .....o#oooo......oo..##..oooo.#.....o  .....o#oooo......oo..##.ooooo.#..o..o
+.....#::::::#####::#####:::::###.....  .....#::::::#####::#####:::::###...oo  .....#::::::#####::#####:::::###.o..o
+.....#                         #....E  .....#                         #..ooE  .....#                         #...oE
+.....#                         #.....  .....#                         #.oooo  .....#                         #o..oo
+.....#                         :.....  o....#                         :ooooo  oo...#                         :..ooo
+E....#                         :....E  Eo...#                         :ooooE  Eoo..#                         :..ooE
+.....#                         :.....  oooo.#                         :oo...  oooo.#                         :.oooo
+.....:                         :.....  ooooo:                         :....o  ..ooo:                         :.oooo
+.....:                         #.....  ..ooo:                         #.oooo  ...oo:                         #ooooo
+.....:                         :.....  .....:                         :ooooo  oo...:                         :oooo.
+.....#                         :....E  ooo..#                         :ooooE  oooo.#                         :ooo.E
+.....:                         :...#.  ooooo:                         :ooo#.  ooooo:                         :oo.#.
+.....:                         :.....  ooooo:                         :ooooo  ...oo:                         :oo...
+...#.:                         :.#...  ...#o:                         :o#...  ...#.:                         :o#...
+.W.#.#                         :.#.W.  .W.#.#            *            :o#.W.  .W.#.#                         :o#.Wo
+...#.:                         :.#...  ...#o:                         :o#...  o..#o:                         :o#.oo
+.....:                         :.....  ooooo:                         :ooooo  ....o:                         :ooooo
+.....#                         :.....  oo...#                         :ooooo  oo...#                         :ooooo
+.....:                         :.....  ....o:                         :ooooo  ooooo:                         :ooooo
+.....:                         :.....  .oooo:                         :ooooo  ooooo:                         :o....
+.....#                         #.....  oooo.#                         #.oooo  .....#                         #.....
+.....:                         #....E  o....:                         #....E  ooooo:                   *     #....E
+.....:                         #.....  ...oo:                         #.....  ooooo:                         #.....
+.....:                         #.....  .oooo:                         #.....  ooooo:                         #.....
+.....:                         :#yy##  ooooo:                         :#yy##  ooooo:                         :#yy##
+.....:                         :.....  ooooo:                         :o....  ooooo:                         :o....
+.....#                         :.....  ooooo#                         :oo...  ooo..#                         :ooo..
+.....#::####::::::::##:::###:::#.....  ooo..#::####::::::::##:::###:::#ooo..  .....#::####::::::::##:::###:::#ooooo
+.........#...........................  oo...oo..#..oooooooo..ooo....ooo.oooo  .........#.oooooooo...ooo....ooo..ooo
+.........b.......###.................  o...oo...b.oooooo###...ooo....ooo..oo  .........booooooo###.oooo....ooo...oo
+.........b.#.........................  ....o....b.#ooooo......ooo.....oo...o  .........b.#ooo......oooo.....ooo...o
+.........#@.......W..................  ...o.....#@.ooooo.W....oooo....ooo...  .........#@ooo....W.ooooo.....oooo...
+.........#..E........................  ..o......#.oEoooo...o...ooo.....ooo..  .........#ooE.......ooooo.....ooooo..

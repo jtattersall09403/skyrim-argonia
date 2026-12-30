@@ -1,0 +1,1828 @@
+{
+ "dungeons": [
+  {
+   "id": "sunstone-spire",
+   "name": "Sunstone Spire",
+   "levels": [
+    {
+     "name": "The top step and the Stair of the Haulers, 26 metres above the sand and going down to 18",
+     "rooms": [
+      [
+       "1",
+       0,
+       0,
+       14,
+       10
+      ],
+      [
+       "1b",
+       5,
+       10,
+       4,
+       24
+      ],
+      [
+       "2N",
+       2,
+       34,
+       10,
+       5
+      ]
+     ],
+     "ways": [
+      [
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        10
+       ]
+      ],
+      [
+       [
+        7,
+        30
+       ],
+       [
+        7,
+        36
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "stair",
+       7,
+       32
+      ]
+     ]
+    },
+    {
+     "name": "High gallery, 18 metres above the sand",
+     "rooms": [
+      [
+       "2",
+       6,
+       6,
+       37,
+       37
+      ],
+      [
+       "h",
+       11,
+       11,
+       27,
+       27
+      ],
+      [
+       "3",
+       10,
+       0,
+       9,
+       5
+      ],
+      [
+       "c",
+       19,
+       1,
+       14,
+       3
+      ]
+     ],
+     "ways": [
+      [
+       [
+        40,
+        14
+       ],
+       [
+        39,
+        14
+       ]
+      ],
+      [
+       [
+        34,
+        40
+       ],
+       [
+        34,
+        39
+       ]
+      ],
+      [
+       [
+        13,
+        40
+       ],
+       [
+        13,
+        39
+       ]
+      ],
+      [
+       [
+        8,
+        12
+       ],
+       [
+        9,
+        12
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "work",
+       24,
+       7
+      ],
+      [
+       "work",
+       24,
+       41
+      ],
+      [
+       "foe",
+       40,
+       26
+      ],
+      [
+       "bed",
+       12,
+       2
+      ],
+      [
+       "work",
+       17,
+       2
+      ],
+      [
+       "stair",
+       31,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "Middle gallery, 12 metres up",
+     "rooms": [
+      [
+       "4",
+       6,
+       6,
+       37,
+       37
+      ],
+      [
+       "h",
+       11,
+       11,
+       27,
+       27
+      ],
+      [
+       "3b",
+       24,
+       1,
+       7,
+       4
+      ],
+      [
+       "5",
+       30,
+       44,
+       9,
+       5
+      ],
+      [
+       "e",
+       16,
+       45,
+       14,
+       3
+      ]
+     ],
+     "ways": [
+      [
+       [
+        40,
+        16
+       ],
+       [
+        39,
+        16
+       ]
+      ],
+      [
+       [
+        35,
+        40
+       ],
+       [
+        35,
+        39
+       ]
+      ],
+      [
+       [
+        13,
+        40
+       ],
+       [
+        13,
+        39
+       ]
+      ],
+      [
+       [
+        8,
+        14
+       ],
+       [
+        9,
+        14
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "work",
+       41,
+       24
+      ],
+      [
+       "work",
+       7,
+       24
+      ],
+      [
+       "foe",
+       8,
+       30
+      ],
+      [
+       "hid",
+       15,
+       39
+      ],
+      [
+       "key",
+       28,
+       41
+      ],
+      [
+       "work",
+       37,
+       46
+      ],
+      [
+       "key",
+       33,
+       47
+      ],
+      [
+       "stair",
+       17,
+       46
+      ]
+     ]
+    },
+    {
+     "name": "Low gallery, 6 metres up",
+     "rooms": [
+      [
+       "6",
+       6,
+       6,
+       37,
+       37
+      ],
+      [
+       "h",
+       11,
+       11,
+       27,
+       27
+      ],
+      [
+       "5b",
+       12,
+       44,
+       9,
+       4
+      ],
+      [
+       "7",
+       0,
+       35,
+       5,
+       7
+      ],
+      [
+       "f",
+       13,
+       0,
+       6,
+       5
+      ]
+     ],
+     "ways": [
+      [
+       [
+        15,
+        40
+       ],
+       [
+        15,
+        39
+       ]
+      ],
+      [
+       [
+        12,
+        8
+       ],
+       [
+        12,
+        9
+       ]
+      ],
+      [
+       [
+        36,
+        8
+       ],
+       [
+        36,
+        9
+       ]
+      ],
+      [
+       [
+        40,
+        34
+       ],
+       [
+        39,
+        34
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "work",
+       24,
+       7
+      ],
+      [
+       "work",
+       41,
+       24
+      ],
+      [
+       "work",
+       24,
+       41
+      ],
+      [
+       "work",
+       7,
+       24
+      ],
+      [
+       "hid",
+       39,
+       24
+      ],
+      [
+       "trap",
+       2,
+       38
+      ],
+      [
+       "prize",
+       1,
+       39
+      ],
+      [
+       "stair",
+       15,
+       2
+      ]
+     ]
+    },
+    {
+     "name": "The sand",
+     "rooms": [
+      [
+       "8",
+       6,
+       6,
+       37,
+       37
+      ],
+      [
+       "h",
+       11,
+       11,
+       27,
+       27
+      ],
+      [
+       "9",
+       30,
+       12,
+       3,
+       3
+      ],
+      [
+       "a",
+       30,
+       27,
+       3,
+       2
+      ],
+      [
+       "b",
+       26,
+       20,
+       3,
+       2
+      ],
+      [
+       "c",
+       15,
+       20,
+       3,
+       2
+      ],
+      [
+       "d",
+       16,
+       27,
+       3,
+       2
+      ]
+     ],
+     "ways": [
+      [
+       [
+        24,
+        12
+       ],
+       [
+        24,
+        10
+       ]
+      ],
+      [
+       [
+        24,
+        36
+       ],
+       [
+        24,
+        38
+       ]
+      ]
+     ],
+     "marks": [
+      [
+       "work",
+       30,
+       8
+      ],
+      [
+       "work",
+       18,
+       40
+      ],
+      [
+       "prize",
+       31,
+       24
+      ],
+      [
+       "foe",
+       24,
+       24
+      ],
+      [
+       "foe",
+       20,
+       30
+      ],
+      [
+       "stair",
+       31,
+       13
+      ]
+     ]
+    }
+   ],
+   "start": "1",
+   "exit": "1",
+   "goal": "9",
+   "state": {
+    "z": 3,
+    "sun": "0,0",
+    "middle shield": "lies",
+    "low shield": "rack",
+    "bar": 0,
+    "boss": "alive",
+    "doors broken": 0
+   },
+   "links": [
+    [
+     "2N",
+     "2E",
+     {
+      "z": 1,
+      "sun": [
+       "0,-1",
+       "0,0"
+      ]
+     }
+    ],
+    [
+     "2E",
+     "2S",
+     {
+      "z": 1,
+      "sun": [
+       "0,-1"
+      ]
+     }
+    ],
+    [
+     "2S",
+     "2W",
+     {
+      "z": 1,
+      "sun": [
+       "0,1"
+      ]
+     }
+    ],
+    [
+     "2W",
+     "2N",
+     {
+      "z": 1,
+      "sun": [
+       "0,1"
+      ]
+     }
+    ],
+    [
+     "2N",
+     "3",
+     {
+      "z": 1,
+      "sun": [
+       "0,1"
+      ]
+     }
+    ],
+    [
+     "4N",
+     "4E",
+     {
+      "z": 2,
+      "sun": [
+       "-1,0"
+      ],
+      "middle shield": [
+       "lies",
+       "hand",
+       "b",
+       "c",
+       "d",
+       "exit",
+       "way in"
+      ]
+     }
+    ],
+    [
+     "4E",
+     "4S",
+     {
+      "z": [
+       0,
+       1,
+       3
+      ]
+     }
+    ],
+    [
+     "4E",
+     "4S",
+     {
+      "z": 2,
+      "sun": [
+       "1,0"
+      ]
+     }
+    ],
+    [
+     "4E",
+     "4S",
+     {
+      "z": 2,
+      "middle shield": "b"
+     }
+    ],
+    [
+     "4S",
+     "4W",
+     {
+      "z": 2,
+      "sun": [
+       "1,0"
+      ],
+      "middle shield": [
+       "lies",
+       "hand",
+       "a",
+       "b",
+       "d",
+       "exit",
+       "way in"
+      ]
+     }
+    ],
+    [
+     "4W",
+     "4N",
+     {
+      "z": 2,
+      "sun": [
+       "-1,0",
+       "0,0"
+      ],
+      "middle shield": [
+       "lies",
+       "hand",
+       "a",
+       "b",
+       "c",
+       "exit",
+       "way in"
+      ]
+     }
+    ],
+    [
+     "4S",
+     "5",
+     {
+      "z": [
+       0,
+       1,
+       3
+      ]
+     }
+    ],
+    [
+     "4S",
+     "5",
+     {
+      "z": 2,
+      "middle shield": "exit"
+     }
+    ],
+    [
+     "4N",
+     "3",
+     {
+      "z": 2,
+      "sun": [
+       "-1,0",
+       "0,0",
+       "1,0"
+      ],
+      "middle shield": [
+       "lies",
+       "hand",
+       "a",
+       "b",
+       "c",
+       "d",
+       "exit"
+      ]
+     }
+    ],
+    [
+     "6S",
+     "6W",
+     {
+      "z": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     "6S",
+     "6W",
+     {
+      "z": 3,
+      "sun": [
+       "-1,-1",
+       "-1,1",
+       "0,-1",
+       "0,1",
+       "1,-1",
+       "1,0",
+       "1,1"
+      ]
+     }
+    ],
+    [
+     "6S",
+     "6W",
+     {
+      "z": 3,
+      "low shield": "a"
+     }
+    ],
+    [
+     "6W",
+     "6N",
+     {
+      "z": [
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     "6W",
+     "6N",
+     {
+      "z": 3,
+      "sun": [
+       "-1,-1",
+       "-1,0",
+       "-1,1",
+       "0,-1",
+       "0,0",
+       "1,-1"
+      ]
+     }
+    ],
+    [
+     "6W",
+     "6N",
+     {
+      "z": 3,
+      "low shield": "b"
+     }
+    ],
+    [
+     "6N",
+     "6E",
+     {
+      "z": 3,
+      "sun": [
+       "1,0",
+       "1,-1",
+       "0,0",
+       "0,-1",
+       "-1,-1"
+      ],
+      "low shield": [
+       "rack",
+       "hand",
+       "a",
+       "b",
+       "d",
+       "exit",
+       "way in"
+      ]
+     }
+    ],
+    [
+     "6E",
+     "6S",
+     {
+      "z": 3,
+      "sun": [
+       "1,-1",
+       "-1,0"
+      ],
+      "low shield": [
+       "rack",
+       "hand",
+       "a",
+       "b",
+       "c",
+       "exit",
+       "way in"
+      ]
+     }
+    ],
+    [
+     "6N",
+     "8 under the terrace",
+     {
+      "z": 3,
+      "sun": [
+       "1,1"
+      ],
+      "low shield": [
+       "rack",
+       "hand",
+       "a",
+       "b",
+       "c",
+       "d",
+       "way in"
+      ]
+     }
+    ],
+    [
+     "6S",
+     "5",
+     {
+      "z": 3,
+      "sun": [
+       "-1,-1",
+       "-1,0",
+       "-1,1",
+       "0,-1",
+       "0,0",
+       "0,1",
+       "1,-1",
+       "1,0",
+       "1,1"
+      ],
+      "low shield": [
+       "rack",
+       "hand",
+       "a",
+       "b",
+       "c",
+       "d",
+       "exit"
+      ]
+     }
+    ],
+    [
+     "6W",
+     "7",
+     {
+      "z": 3,
+      "sun": [
+       "1,0"
+      ],
+      "low shield": [
+       "rack",
+       "hand",
+       "a",
+       "b",
+       "c",
+       "d",
+       "exit",
+       "way in"
+      ]
+     }
+    ],
+    [
+     "1",
+     "2N",
+     {
+      "z": [
+       0,
+       2,
+       3
+      ]
+     }
+    ],
+    [
+     "1",
+     "5",
+     {
+      "bar": 1
+     }
+    ],
+    [
+     "9",
+     "1",
+     {},
+     "oneway"
+    ],
+    [
+     "8 under the terrace",
+     "8 the court",
+     {
+      "sun": [
+       "-1,0",
+       "0,0",
+       "1,0",
+       "-1,1",
+       "0,1",
+       "1,1"
+      ]
+     }
+    ],
+    [
+     "8 under the terrace",
+     "8 the court",
+     {
+      "sun": [
+       "-1,-1",
+       "0,-1",
+       "1,-1",
+       "-1,0",
+       "0,0",
+       "1,0"
+      ]
+     }
+    ],
+    [
+     "8 under the terrace",
+     "8 the court",
+     {
+      "doors broken": [
+       1,
+       2
+      ]
+     }
+    ],
+    [
+     "8 the court",
+     "9",
+     {
+      "z": 3
+     },
+     "oneway"
+    ],
+    [
+     "8 the court",
+     "the ledge under the lift gate",
+     {},
+     "climb"
+    ],
+    [
+     "the ledge under the lift gate",
+     "8 the court",
+     {},
+     "oneway"
+    ]
+   ],
+   "acts": [
+    {
+     "at": "2N",
+     "do": "high N winch, sun from 0,0",
+     "if": {
+      "z": 1,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "0,-1"
+     }
+    },
+    {
+     "at": "2N",
+     "do": "high N winch, sun from 0,1",
+     "if": {
+      "z": 1,
+      "sun": "0,1"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "2S",
+     "do": "high S winch, sun from 0,-1",
+     "if": {
+      "z": 1,
+      "sun": "0,-1"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "2S",
+     "do": "high S winch, sun from 0,0",
+     "if": {
+      "z": 1,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "0,1"
+     }
+    },
+    {
+     "at": "4N",
+     "do": "hang the middle shield on the eye of middle a",
+     "if": {
+      "middle shield": "hand"
+     },
+     "set": {
+      "middle shield": "a"
+     }
+    },
+    {
+     "at": "4N",
+     "do": "take the middle shield from the eye of middle a",
+     "if": {
+      "middle shield": "a"
+     },
+     "set": {
+      "middle shield": "hand"
+     }
+    },
+    {
+     "at": "4E",
+     "do": "hang the middle shield on the eye of middle b",
+     "if": {
+      "middle shield": "hand"
+     },
+     "set": {
+      "middle shield": "b"
+     }
+    },
+    {
+     "at": "4E",
+     "do": "take the middle shield from the eye of middle b",
+     "if": {
+      "middle shield": "b"
+     },
+     "set": {
+      "middle shield": "hand"
+     }
+    },
+    {
+     "at": "4E",
+     "do": "hang the middle shield on the eye of middle c",
+     "if": {
+      "middle shield": "hand"
+     },
+     "set": {
+      "middle shield": "c"
+     }
+    },
+    {
+     "at": "4E",
+     "do": "take the middle shield from the eye of middle c",
+     "if": {
+      "middle shield": "c"
+     },
+     "set": {
+      "middle shield": "hand"
+     }
+    },
+    {
+     "at": "4W",
+     "do": "hang the middle shield on the eye of middle d",
+     "if": {
+      "middle shield": "hand"
+     },
+     "set": {
+      "middle shield": "d"
+     }
+    },
+    {
+     "at": "4W",
+     "do": "take the middle shield from the eye of middle d",
+     "if": {
+      "middle shield": "d"
+     },
+     "set": {
+      "middle shield": "hand"
+     }
+    },
+    {
+     "at": "4N",
+     "do": "hang the middle shield on the eye of middle exit",
+     "if": {
+      "middle shield": "hand"
+     },
+     "set": {
+      "middle shield": "exit"
+     }
+    },
+    {
+     "at": "4N",
+     "do": "take the middle shield from the eye of middle exit",
+     "if": {
+      "middle shield": "exit"
+     },
+     "set": {
+      "middle shield": "hand"
+     }
+    },
+    {
+     "at": "4N",
+     "do": "hang the middle shield on the eye of middle way in",
+     "if": {
+      "middle shield": "hand"
+     },
+     "set": {
+      "middle shield": "way in"
+     }
+    },
+    {
+     "at": "4N",
+     "do": "take the middle shield from the eye of middle way in",
+     "if": {
+      "middle shield": "way in"
+     },
+     "set": {
+      "middle shield": "hand"
+     }
+    },
+    {
+     "at": "4E",
+     "do": "middle E winch, sun from -1,0",
+     "if": {
+      "z": 2,
+      "sun": "-1,0"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "4E",
+     "do": "middle E winch, sun from 0,0",
+     "if": {
+      "z": 2,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "1,0"
+     }
+    },
+    {
+     "at": "4W",
+     "do": "middle W winch, sun from 0,0",
+     "if": {
+      "z": 2,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "-1,0"
+     }
+    },
+    {
+     "at": "4W",
+     "do": "middle W winch, sun from 1,0",
+     "if": {
+      "z": 2,
+      "sun": "1,0"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "hang the low shield on the eye of low a",
+     "if": {
+      "low shield": "hand"
+     },
+     "set": {
+      "low shield": "a"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "take the low shield from the eye of low a",
+     "if": {
+      "low shield": "a"
+     },
+     "set": {
+      "low shield": "hand"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "hang the low shield on the eye of low b",
+     "if": {
+      "low shield": "hand"
+     },
+     "set": {
+      "low shield": "b"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "take the low shield from the eye of low b",
+     "if": {
+      "low shield": "b"
+     },
+     "set": {
+      "low shield": "hand"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "hang the low shield on the eye of low c",
+     "if": {
+      "low shield": "hand"
+     },
+     "set": {
+      "low shield": "c"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "take the low shield from the eye of low c",
+     "if": {
+      "low shield": "c"
+     },
+     "set": {
+      "low shield": "hand"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "hang the low shield on the eye of low d",
+     "if": {
+      "low shield": "hand"
+     },
+     "set": {
+      "low shield": "d"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "take the low shield from the eye of low d",
+     "if": {
+      "low shield": "d"
+     },
+     "set": {
+      "low shield": "hand"
+     }
+    },
+    {
+     "at": "6W",
+     "do": "hang the low shield on the eye of low exit",
+     "if": {
+      "low shield": "hand"
+     },
+     "set": {
+      "low shield": "exit"
+     }
+    },
+    {
+     "at": "6W",
+     "do": "take the low shield from the eye of low exit",
+     "if": {
+      "low shield": "exit"
+     },
+     "set": {
+      "low shield": "hand"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "hang the low shield on the eye of low way in",
+     "if": {
+      "low shield": "hand"
+     },
+     "set": {
+      "low shield": "way in"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "take the low shield from the eye of low way in",
+     "if": {
+      "low shield": "way in"
+     },
+     "set": {
+      "low shield": "hand"
+     }
+    },
+    {
+     "at": "6N",
+     "do": "low N winch, sun from -1,0",
+     "if": {
+      "z": 3,
+      "sun": "-1,0"
+     },
+     "set": {
+      "sun": "-1,-1"
+     }
+    },
+    {
+     "at": "6N",
+     "do": "low N winch, sun from -1,1",
+     "if": {
+      "z": 3,
+      "sun": "-1,1"
+     },
+     "set": {
+      "sun": "-1,0"
+     }
+    },
+    {
+     "at": "6N",
+     "do": "low N winch, sun from 0,0",
+     "if": {
+      "z": 3,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "0,-1"
+     }
+    },
+    {
+     "at": "6N",
+     "do": "low N winch, sun from 0,1",
+     "if": {
+      "z": 3,
+      "sun": "0,1"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "6N",
+     "do": "low N winch, sun from 1,0",
+     "if": {
+      "z": 3,
+      "sun": "1,0"
+     },
+     "set": {
+      "sun": "1,-1"
+     }
+    },
+    {
+     "at": "6N",
+     "do": "low N winch, sun from 1,1",
+     "if": {
+      "z": 3,
+      "sun": "1,1"
+     },
+     "set": {
+      "sun": "1,0"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "low E winch, sun from -1,-1",
+     "if": {
+      "z": 3,
+      "sun": "-1,-1"
+     },
+     "set": {
+      "sun": "0,-1"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "low E winch, sun from -1,0",
+     "if": {
+      "z": 3,
+      "sun": "-1,0"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "low E winch, sun from -1,1",
+     "if": {
+      "z": 3,
+      "sun": "-1,1"
+     },
+     "set": {
+      "sun": "0,1"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "low E winch, sun from 0,-1",
+     "if": {
+      "z": 3,
+      "sun": "0,-1"
+     },
+     "set": {
+      "sun": "1,-1"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "low E winch, sun from 0,0",
+     "if": {
+      "z": 3,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "1,0"
+     }
+    },
+    {
+     "at": "6E",
+     "do": "low E winch, sun from 0,1",
+     "if": {
+      "z": 3,
+      "sun": "0,1"
+     },
+     "set": {
+      "sun": "1,1"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "low S winch, sun from -1,-1",
+     "if": {
+      "z": 3,
+      "sun": "-1,-1"
+     },
+     "set": {
+      "sun": "-1,0"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "low S winch, sun from -1,0",
+     "if": {
+      "z": 3,
+      "sun": "-1,0"
+     },
+     "set": {
+      "sun": "-1,1"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "low S winch, sun from 0,-1",
+     "if": {
+      "z": 3,
+      "sun": "0,-1"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "low S winch, sun from 0,0",
+     "if": {
+      "z": 3,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "0,1"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "low S winch, sun from 1,-1",
+     "if": {
+      "z": 3,
+      "sun": "1,-1"
+     },
+     "set": {
+      "sun": "1,0"
+     }
+    },
+    {
+     "at": "6S",
+     "do": "low S winch, sun from 1,0",
+     "if": {
+      "z": 3,
+      "sun": "1,0"
+     },
+     "set": {
+      "sun": "1,1"
+     }
+    },
+    {
+     "at": "6W",
+     "do": "low W winch, sun from 0,-1",
+     "if": {
+      "z": 3,
+      "sun": "0,-1"
+     },
+     "set": {
+      "sun": "-1,-1"
+     }
+    },
+    {
+     "at": "6W",
+     "do": "low W winch, sun from 0,0",
+     "if": {
+      "z": 3,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "-1,0"
+     }
+    },
+    {
+     "at": "6W",
+     "do": "low W winch, sun from 0,1",
+     "if": {
+      "z": 3,
+      "sun": "0,1"
+     },
+     "set": {
+      "sun": "-1,1"
+     }
+    },
+    {
+     "at": "6W",
+     "do": "low W winch, sun from 1,-1",
+     "if": {
+      "z": 3,
+      "sun": "1,-1"
+     },
+     "set": {
+      "sun": "0,-1"
+     }
+    },
+    {
+     "at": "6W",
+     "do": "low W winch, sun from 1,0",
+     "if": {
+      "z": 3,
+      "sun": "1,0"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "6W",
+     "do": "low W winch, sun from 1,1",
+     "if": {
+      "z": 3,
+      "sun": "1,1"
+     },
+     "set": {
+      "sun": "0,1"
+     }
+    },
+    {
+     "at": "2N",
+     "do": "haul the sun up from below",
+     "if": {
+      "z": [
+       2,
+       3
+      ]
+     },
+     "set": {
+      "z": 1,
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "3",
+     "do": "let the sun down to the middle gallery",
+     "if": {
+      "z": 1
+     },
+     "set": {
+      "z": 2,
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "5",
+     "do": "let the sun down to the low gallery",
+     "if": {
+      "z": 2
+     },
+     "set": {
+      "z": 3,
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "5",
+     "do": "lift the bar of the wardens' stair",
+     "if": {
+      "bar": 0
+     },
+     "set": {
+      "bar": 1
+     }
+    },
+    {
+     "at": "4S",
+     "do": "take the shield from the dead warden",
+     "if": {
+      "middle shield": "lies"
+     },
+     "set": {
+      "middle shield": "hand"
+     }
+    },
+    {
+     "at": "5",
+     "do": "take the shield from the rack",
+     "if": {
+      "low shield": "rack"
+     },
+     "set": {
+      "low shield": "hand"
+     }
+    },
+    {
+     "at": "7",
+     "do": "take the rod",
+     "once": true
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "north chain, sun from -1,0",
+     "if": {
+      "z": 3,
+      "sun": "-1,0"
+     },
+     "set": {
+      "sun": "-1,-1"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "north chain, sun from 0,0",
+     "if": {
+      "z": 3,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "0,-1"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "north chain, sun from 1,0",
+     "if": {
+      "z": 3,
+      "sun": "1,0"
+     },
+     "set": {
+      "sun": "1,-1"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "north chain, sun from -1,1",
+     "if": {
+      "z": 3,
+      "sun": "-1,1"
+     },
+     "set": {
+      "sun": "-1,0"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "north chain, sun from 0,1",
+     "if": {
+      "z": 3,
+      "sun": "0,1"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "north chain, sun from 1,1",
+     "if": {
+      "z": 3,
+      "sun": "1,1"
+     },
+     "set": {
+      "sun": "1,0"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "south chain, sun from -1,-1",
+     "if": {
+      "z": 3,
+      "sun": "-1,-1"
+     },
+     "set": {
+      "sun": "-1,0"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "south chain, sun from 0,-1",
+     "if": {
+      "z": 3,
+      "sun": "0,-1"
+     },
+     "set": {
+      "sun": "0,0"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "south chain, sun from 1,-1",
+     "if": {
+      "z": 3,
+      "sun": "1,-1"
+     },
+     "set": {
+      "sun": "1,0"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "south chain, sun from -1,0",
+     "if": {
+      "z": 3,
+      "sun": "-1,0"
+     },
+     "set": {
+      "sun": "-1,1"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "south chain, sun from 0,0",
+     "if": {
+      "z": 3,
+      "sun": "0,0"
+     },
+     "set": {
+      "sun": "0,1"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "south chain, sun from 1,0",
+     "if": {
+      "z": 3,
+      "sun": "1,0"
+     },
+     "set": {
+      "sun": "1,1"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "kill the Sunfed in 8 under the terrace",
+     "if": {
+      "boss": "alive"
+     },
+     "set": {
+      "boss": "dead"
+     }
+    },
+    {
+     "at": "8 the court",
+     "do": "kill the Sunfed in 8 the court",
+     "if": {
+      "boss": "alive"
+     },
+     "set": {
+      "boss": "dead"
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "the Sunfed breaks a door",
+     "if": {
+      "boss": "alive",
+      "doors broken": 0
+     },
+     "set": {
+      "doors broken": 1
+     }
+    },
+    {
+     "at": "8 under the terrace",
+     "do": "the Sunfed breaks a door",
+     "if": {
+      "boss": "alive",
+      "doors broken": 1
+     },
+     "set": {
+      "doors broken": 2
+     }
+    }
+   ],
+   "needed": [
+    "haul the sun up from below",
+    "let the sun down to the middle gallery",
+    "take the shield from the dead warden",
+    "hang the middle shield on the eye of middle exit",
+    "let the sun down to the low gallery",
+    "take the shield from the rack",
+    "hang the low shield on the eye of low b"
+   ]
+  }
+ ]
+}

@@ -74,7 +74,7 @@ rect("20", 91, 42, 18, 16, 8); rect("20", 90, 49, 1, 2, 8, "G")
 rect("20", 91, 56, 2, 2, 5.5); rect("20", 93, 56, 1, 2, 6.7, "s"); rect("20", 90, 56, 1, 1, 5.5, "=")
 rect("21", 13, 43, 16, 14, 8); rect("21", 29, 49, 1, 2, 8, "+")
 rect("5", 34, 24, 14, 12, 8); rect("5", 45, 36, 2, 10, 8); rect("5", 47, 44, 3, 2, 8); rect("5", 47, 44, 1, 2, 8, "+")
-rect("6", 33, 59, 8, 8, 14); rect("6", 36, 57, 2, 2, 14)
+rect("6", 29, 59, 8, 8, 14); rect("6", 34, 57, 2, 2, 14)
 way = {}
 way["10 to 5"] = run("5 stair", [(20, 41), (20, 30), (32, 30)], 0, 8)
 way["11 to the north gallery"] = run("11 stair", [(68, 17), (69, 17), (69, 34), (60, 34)], 0, 8); rect("11 stair", 59, 34, 2, 5, 8); rect("11 stair", 59, 38, 2, 1, 8, "+")
@@ -102,20 +102,18 @@ for li in (2, 3, 4):
     
 way["22, the tablet stair"] = 0
 seq = []
-for turn in range(2):
-    for (x0, y0), (x1, y1) in zip(well, well[1:]):
+for turn in (well, well[:3] + [(60, 52)]):      # the second turn is shorter and steeper, and ends beside the way out
+    for (x0, y0), (x1, y1) in zip(turn, turn[1:]):
         k = max(abs(x1 - x0), abs(y1 - y0)); seq += [(x0 + (x1 - x0) * i // k, y0 + (y1 - y0) * i // k) for i in range(k)]
-seq += [(56, 46)]
+seq += [(60, 52)]
 for k, (x, y) in enumerate(seq):
-    h = -16 * k / (len(seq) - 1)
+    h = -k / 3 if k < 24 else -8 - 8 * (k - 24) / (len(seq) - 25)
     for i in (0, 1):
         for j in (0, 1):
-            li = 3 if k < 23 else 5 if k < 27 else 4
+            li = 3 if k < 24 else 4
             cells[li, x + i, y + j] = [round(h, 2), "22", "s"]
 way["22, the tablet stair"] = len(seq) - 1
-rect("22", 58, 48, 4, 4, -16)
-for x in (59, 60):      # the way out of the well goes under the last turn of the stair
-    for y in (52, 53): cells[6, x, y] = [-16, "22", "."]
+rect("22", 56, 48, 6, 4, -16); rect("22", 56, 52, 4, 2, -16)
 rect("22", 56, 60, 11, 15, -16); rect("22", 59, 54, 2, 6, -16)
 rect("22", 58, 58, 4, 2, -16)
 rect("23", 14, 60, 40, 20, -16); rect("23", 54, 68, 2, 4, -16, "+")
@@ -159,7 +157,7 @@ def heap(state):
         for i in range(x0, x0 + 14):
             for j in range(43, 57):
                 top = h
-                if on: top = h + max(0, 6 - max(0, 49 - j))     # six metres deep from the arch southward, sloping down to the north door
+                if on: top = h + min(6, .5 * math.hypot(i + .5 - (83 if x0 == 76 else 37), j + .5 - 43))     # sloping up from the north door, six metres deep at the far side
                 x[near(h), i, j] = round(top, 2)
     return x
 def dist(a, b, state=("C", "level"), jump=1.3, drop=None):

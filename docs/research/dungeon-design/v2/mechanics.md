@@ -6,7 +6,7 @@ Written on 2026-12-30 for the new dungeon guide, on the second and fourth bullet
 
 **The short version**
 
-- Part 1 has 54 mechanics. Agents can deliver 53 of them without new engine work: 19 from records and scripts that already exist, and 34 with a small script of ours. The last, a current that carries a swimmer, may need a plugin.
+- Part 1 has 53 mechanics. Agents can deliver 52 of them without new engine work: 19 from records and scripts that already exist, and 33 with a small script of ours. The last, a current that carries a swimmer, may need a plugin.
 - Part 2 has 28 pairings with a run of rooms for each, and nine pairings to avoid.
 - Part 3 has 28 things a player finds inside a dungeon that open the rest of it.
 - Part 4 recommends four communion powers for puzzles, three new and one changed, used in a minority of dungeons. Shed Skin should be tried first. If it fails its trial, the found things of Part 3 do the job without any powers.
@@ -314,13 +314,9 @@ One job comes before nearly all of it. Our place builder doesn't yet write the l
 - **In the game.** In Skyrim: `TrapExplosiveGas`. It's reported that any flame sets it off, a readied fire spell included.
 - **If made badly.** The player walks in with a torch because their hands were full. That death is fair once, and only once.
 
-### 34. Air that is sent somewhere (Small script)
+### 34. (Taken out)
 
-- **What the player does.** They work lids, flues and flaps to move smoke, bad air or a draught.
-- **Uses.** Simple: clear the smoke from a passage. Harder: the smoke has to go through the guards' room. Hardest: the draught that clears one gallery also turns the vanes that shut a door in another.
-- **Who made it.** The clay peoples' kilns, Fort Gysilla's flue and mines. The working of it is ours.
-- **In the game.** Sets of smoke and harm switched by levers, as in mechanic 12.
-- **If made badly.** Smoke hides the room and nothing else. It has to hurt, move or show something.
+This was smoke and air sent through flues. The owner has banned smoke from every dungeon.
 
 ### 35. Bad air that lies low (Small script)
 
@@ -570,12 +566,12 @@ A good pairing has one mechanic that changes the other. If the two only stand si
 - **What it makes.** The player casts parts of the building.
 - **Rooms.** (1) A warm wall lets go of what was sealed in it. (2) Send heat to a vat, then cool the channel at the right moment so that it sets into a step. (3) Seal a flue with sap to send the heat elsewhere. (4) Cast the missing wheel in its mould and carry it through a hot floor that would melt it. (5) Seal the last door behind you with everything inside awake, knowing the heat comes round again.
 
-### 7. Slaked stone, powder and rain gutters (3, 34)
+### 7. Slaked stone, powder and rain gutters (3)
 
 - **Where.** Jawbone Kiln's lime-burners.
 - **Why together.** Lime dust blinds and burns, and water clears it but makes it boil.
-- **What it makes.** Air to be steered and water that must be used in the right place.
-- **Rooms.** (1) A shaken sack fills the shed with dust and something is in there. (2) Turn the gutter to lay the dust, away from the open pit. (3) Slake the pit under a stuck hoist so that the swelling lifts it. (4) Send the dust to the watchmen's gallery and cross under it. (5) Flood the lower pits from the roof, one gutter after another, always one ahead of the steam.
+- **What it makes.** Water that must be used in the right place, and never in the wrong one.
+- **Rooms.** (1) A shaken sack fills the shed with dust and something is in there. (2) Turn the gutter to lay the dust, away from the open pit. (3) Slake the pit under a stuck hoist so that the swelling lifts it. (4) Carry the wet sacks past an open furnace. (5) Flood the lower pits from the roof, one gutter after another, always one ahead of the steam.
 
 ### 8. A beast and gates in a ring (45, 48)
 
@@ -591,7 +587,7 @@ A good pairing has one mechanic that changes the other. If the two only stand si
 - **What it makes.** The enemy is the tool that opens the floor.
 - **Rooms.** (1) A dropped pot brings something through a wall. (2) Bone on the floor, and the quiet tiles are the weak ones. (3) Throw a noise on to the weak span, then follow it down. (4) Three spans and three drops, one of which leads on. (5) Let it fall and find it's in the room below, awake, with the key.
 
-### 10. Tunes and sent air (30, 34)
+### 10. Tunes and wind (30)
 
 - **Where.** A Kothringi chime-gallery.
 - **Why together.** The wind plays the building. Changing the flaps changes the tune.
@@ -736,7 +732,7 @@ A good pairing has one mechanic that changes the other. If the two only stand si
 | Loose blocks and scales | It asks the engine to know what a thing weighs and where it stopped. |
 | Beams of light and three levels of water | It sounds clever and can't be read. Nobody can tell which of the two is wrong. |
 | Gas and anything with a wait | The player leaves the room while it fills and comes back. |
-| Smoke and insects | The owner has already called it rubbish. The smoke only turns the enemy off. |
+| Smoke, with anything | The owner has banned it. |
 | Disguise and blood doors in every hall | Each is a price for the same thing, so the player pays with the cheaper one. |
 
 # Part 3. Things found inside a dungeon that open the rest of it

@@ -34,8 +34,8 @@ thing("trap", "the glue on the stair head", 34, 30, 8, "lit from the brazier", "
 thing("work", "the bar", 47, 45, 8, "bars the gallery door from this side", "w")
 thing("prize", "the party's strongbox", 46, 25, 8, "", "*")
 # 6
-thing("person", "the maker, dead", 36, 65, 14, "sitting at her desk", "p")
-thing("key", "the last volume", 37, 65, 14, "the book the roof stand lacks", "k")
+thing("person", "the maker, dead", 32, 65, 14, "sitting at her desk", "p")
+thing("key", "the last volume", 33, 65, 14, "the book the roof stand lacks", "k")
 # 7
 many("trap", "reading light", [(53, 33), (67, 30), (53, 27)], 0, "a blue crystal; its beam crosses the room at knee height", "^")
 many("cover", "stone desk", [(x, y) for y in (25, 28, 31) for x in (55, 56, 62, 63, 64)], 0, "chest high", "o")
