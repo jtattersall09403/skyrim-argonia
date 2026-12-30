@@ -1077,6 +1077,9 @@ Look it up before you say how sure you are. The places to look are [how things m
 - **A lever that works something in its own room.** Skyrim does it everywhere, but our own tools can't write it yet. Nearly every dungeon needs it, so it gets built and tried before any of them. Count on it, and list it.
 - **Beams of light** are switched on and off. They don't really bounce, and the game can't tell reliably how bright a spot is.
 - **A creature or boss doing something it has no animation for.** Choose from [the ones we've measured](../research/dungeon-design/v2/skyrim-measured.md), and give it only what its body can do. A change of stage is easiest when the next stage is a different body.
+- **Getting out of water.** The climbing mod doesn't start while somebody is swimming, so every pool that they can fall into has steps, a ramp or a shore.
+- **Creatures that hunt by sound.** The game does have hearing, but by the sum that we have for it, creeping isn't much quieter than walking. If a level rests on exact distances for each noise, that needs a script of our own, and nobody has tried one yet.
+- **A creature too big for the room.** Look up how tall it is as well as how long, and check the lowest ceiling on its way.
 - **Low gaps and short falls.** Nobody gets shorter by creeping, so nothing the player has to go through may be lower than 1.8 metres. A fall starts to hurt at about 8.6 metres (section 10 has the figures), so a shorter one needs something at the bottom that does the harm. Both are in [our list of what a small place can promise](../research/skyrim/minor-place-promises.md).
 - **A copied spell or trap that does more than you wanted.** Read everything the original does before you borrow it. Something that freezes a boss may also stop it being hurt.
 - **Seeing outside from inside.** An indoor place can't show the country outside it. A window, a ledge or a roof walk shows a painted sky or a view that we make for it. An indoor place under open sky is rare in Skyrim too, so try one before a dungeon rests on it.
@@ -1084,7 +1087,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 - **Saving, loading and leaving halfway through.** Everything that moves has to come back the way it was left.
 - **Too much at once:** how many people fight in one room, how many lights reach one spot, how much is in view across a big hall.
 
-**Count the whole bill too:** how many new models, moving models and scripts, and which other dungeons could use them. We're making fifty to a hundred of these. Most plain dungeons, stealth dungeons and Dark Souls levels should need nothing that hasn't been done before. A small puzzle dungeon or a major one can usually afford one new thing at its heart. When there are two equally good ideas, take the one we already know how to build.
+**Count the whole bill too:** how many new models, moving models and scripts, and which other dungeons could use them. Designers have counted two or three times too low so far, so go through the room script line by line. Then bring it down, by using pieces we already have. We're making fifty to a hundred of these. Most plain dungeons, stealth dungeons and Dark Souls levels should need nothing that hasn't been done before. A small puzzle dungeon or a major one can usually afford one new thing at its heart. When there are two equally good ideas, take the one we already know how to build.
 
 **This is no reason to be timid.** A few fixed states and one good moving part can make a wonderful puzzle. Nearly all of the 53 mechanics in our catalogue need no change to the engine.
 

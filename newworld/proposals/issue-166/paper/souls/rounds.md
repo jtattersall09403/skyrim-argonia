@@ -270,3 +270,166 @@ I read these only after the marks.
 4. **Anybody who lives in a dungeon eats.** Section 9 could ask of every living person what they eat and where it comes from.
 5. **A level built on one sense needs a list of what the game already sells against it:** Muffle, the light spells, a Khajiit's eyes, the shouts.
 6. **Names go in the list too.** Two of these five bosses are listeners.
+
+## Loop 1, round 2: Can we build it? (the second reader, 2026-12-30)
+
+**Not as it's drawn. Yes, once ten things are changed, and none of them touches the idea.** Most of Gemin really is ordinary. But the one thing it all rests on, hearing, is marked "Skyrim does it" for creeping and running, and by the sum we have, Skyrim doesn't do it like that. The hearing has to be a script of ours from top to bottom. Two other faults stop the level being finished or fought: nobody can climb out of the water on the fourth level, and the Old Listener is about three metres too tall for the hall it breaks into. No plugin of our own is needed.
+
+**What I read, and what I couldn't.** I read the design whole, section 14 of the guide, *how things move*, *what plugins can add* and *what changes sneaking* whole, and the stealth study's section on how Skyrim's sneaking works. In *what's in Skyrim*, *the mechanics* and *the blocks* I read the parts that bear on this design, and not every line. I also opened [low gaps, falls and climbing](../../../../../docs/research/skyrim/minor-place-promises.md), [puzzle mechanics](../../../../../docs/research/dungeon-design/puzzle-mechanics.md), [the sneaking sum](../../../../../story/lore/topics/skyrim-sneak-detection.md), [the plan for the next big session](../../../../../docs/phases/next-big-session.md) and the paper game's rooms. "Summary" means a search engine's account of a page that I haven't opened. Those are leads, not facts. Nothing here has been tried in the game. Bare line numbers are lines of `design.md`; *measured* is `skyrim-measured.md`.
+
+### What has to change
+
+1. **The game's own hearing doesn't fit the table of distances. No, as written.** Row 1019 says of creeping and running, "Skyrim does it. None needed". I worked UESP's sum with the measured settings, for a listener who can't see and has Sneak 15, against a player with Sneak 15.
+
+   | Weight worn | Standing still | Moving, creeping or walking | Running | The design says |
+   |---|---|---|---|---|
+   | 10 | Not heard | 7.8 m | 14.3 m | Creep 2, walk 7, run 14 |
+   | 25 | Not heard | 11.3 m | 17.4 m | The same |
+   | 60 | Not heard | 16.1 m | 21.3 m | The same |
+
+   - In that sum a creep and a walk make the same noise. Only running is louder. So "creep 2, walk 7" can't come from it.
+   - Armour counts for a great deal, and the design never mentions it. In heavy armour, creeping over the middle of the reading room wakes all three spiders.
+   - No Sneak figure for the listener mends it. At 5, creeping in light clothes is never heard, and in heavy armour it's heard at 12 metres. At 30, somebody standing still is noticed at about 10 metres, by ears alone.
+   - The sum's handling of skill isn't certain (stealth study, section 3), so these are planning figures. The first two points don't depend on it.
+
+   *Cure:* our own script does all the hearing for the blind. Each listener waits without wanting to fight, as Skyrim's ambushers do (*measured*, "How it is built"). A few times a second the script asks how the player is moving and how far off they are, and wakes or sends the listener. Then the table of distances is exactly what happens. Say whether armour counts. **Made of known parts, and it's tried first.**
+
+2. **"It has lost you" isn't something a fighting creature does when we like. Only in the plainer version, until it's tried.** Four enemies rest on it: the drowned who lose you at a quiet step, the runner whose blow lands "where you last made a noise" (863), the bash of the Old Listener, and its going back to a ring. A creature in a fight attacks a person, and I found nothing in our files that makes it attack a place. UESP's page on ending a fight says that somebody still aggressive may go straight back into it (summary of [StopCombat](https://ck.uesp.net/wiki/StopCombat)). We do use that call, for a duel that ends (*the blocks*, 221 to 225). *Cure:* when it loses you, the script ends the fight, makes it peaceful, and sends it to the spot of the last noise or to its ring. When it hears you, it wants to fight again. For the blow at a spot, try an unseen target standing where the noise was. *Plainer version:* it walks to the spot, stops and listens, and only strikes if you're within reach.
+
+3. **Nobody can get out of the water. No, and it shuts people in.** The water is a metre below the edge of the landings (765). After the wheel it's two and a half metres below, and the paper game says "nearly three". Our climbing mod won't start from swimming (`puzzle-mechanics.md`, "From water: refused"), and our own page asks for a ramp or steps out of every pool (`minor-place-promises.md`, 75). The design has none. Before the wheel, nobody gets on to the second landing. After it, whoever jumps down the shaft is in the pool for good, and that's the way on. It isn't in the design's table. *Cure:* worn steps or a ramp down into the water at every landing, at the pool, and at the foot of the slot behind the fall, reaching a metre below the *lower* water. The crocodile then lies beside the middle steps, and the harder ones are at the corners.
+
+4. **The Old Listener is 12 metres tall, not 12 metres long. No, in the fall hall.** *Measured*, line 1226, gives the pale centipede as 3.2 wide, 6.3 long and 11.9 **high**, and line 1173 says that the centipedes stand upright. The guide says "12 m upright" as well. That's the body at rest, and nobody has measured it moving.
+   - The fall hall is 9 metres high. The clay's chamber is 5. It would go through both roofs.
+   - The vault is 18, which is just right for it.
+   - "A noise brings it over the bridge" (813). The bridge is two metres wide, the body is over three, and the sluice house is 4 high.
+   
+   *Cure:* measure it moving first. Then give the fall hall 14 metres or more, or use a smaller copy of it there, seen in the dark by its front half. It never crosses the bridge. A noise makes it turn and strike at the edge.
+
+5. **The runners have the same trouble.** They're 5.2 metres high at rest and 2.8 long (line 1238), and the design has them as "five metres long". The moult passage is 3 metres high and the shoes' room 3.4 in the paper game, and the passage to the hoist is 3. *Cure:* six metres of height wherever a runner goes, or a copy at a little over half the size. The runner under the skins can't be knee deep in them. It can come in from the far end instead.
+
+6. **There's no crocodile that does what this one does. No, as written.** Every crocodile of ours with a measured body moves as a slaughterfish, in water, with a slaughterfish's four bites (`skyrim-measured-beasts.jsonl`; `enemies.md`, 98). It can't rest its chin on a ledge, take hold of somebody, roll or lash its tail. There's one race of land crocodile, which moves as a sabre cat, but nothing uses it and its size isn't readable. *Cure:* it hangs in the water with its eyes out, by the middle steps, and a box there sets off one bite, with a shove back into the water. The roll, the tail and the chin go.
+
+7. **Webs don't burn. No, as written.** The design says "breakable web pieces, with fire over them. Skyrim does it" (1023). *Measured*, line 449: "Webs break, they do not burn", at any blow or spell. *Cure:* that's a script of ours which knows a flame from a blade, and a web piece of ours with flames on it. *Plainer version*, which the design has: the web is cut.
+
+8. **There's no rock between the second and third levels, and the tunnel falls into the organ hall. No, as drawn.** The first reader found this too, and I checked it square by square. The organ hall's roof is at −18, and that's the floor above. The chamber behind the clay is over the hall as well. A straight line from there to the vault goes through the hall, and then brushes the pool's shaft. *Cure:* the hall comes down to 11 metres. The tunnel needn't go anywhere, because nobody travels it: let it fall in behind the Old Listener when it leaves. Then the checker's two climbs through it go too.
+
+9. **Somebody lit by nothing, tripping in the dark, isn't in the table. Yes after a trial.** "You catch your foot every few metres" without a light (106), a hand on the rail is safe, a torch and a lantern go out in water, the pipe walk blows out a flame, and a torch is heard at 3 metres. The game has no such rules that I could find, and the whole place uses them. The script has to ask what the player is holding, whether they have a light spell up or eyes that see in the dark, and whether they're in one of the long boxes beside the rail. It mustn't ask how bright the spot is, because that reading is unreliable (*what plugins can add*, line 43). *Plainer version:* no tripping. Loud rubble lies in fixed places, and you can see it by a light.
+
+10. **Creeping up to a wall and climbing it don't mix.** You can't climb while creeping (`minor-place-promises.md`, 71). So climbing over the swinging stone, up to Vant and out of the sump is done standing up. The table gives a climb "4 to 5 m", and that's fine, because our script decides it. But the climb out of the sump starts in ankle-deep water, and whether the climbing mod starts from wading is unknown (`puzzle-mechanics.md`, "From water"). **Yes after a trial.**
+
+### The hearing, and what hides you
+
+| What | Verdict | Why |
+|---|---|---|
+| A noise brings what hears it | **Yes after a trial** | `CreateDetectionEvent` is what the bone alarm uses. Who comes, and how surely, has never been seen by us (`mechanics.md`, 31). Sending them to a spot as well is the right way |
+| They're blind | **Yes after a trial** | The value exists. One mod's page says that the game forgets it when checking arrows and noises (`stealth-changes.md`, 95). With change 1 it matters less, because they don't fight until our script says so |
+| Knowing that the player struck, blocked, cast or loosed an arrow | **Yes after a trial** | Not in the table. Moving is easy to ask about. These are events, and each has to be caught. The helper mod we hold offers some of them (`puzzle-mechanics.md`, "Spells and hit detection") |
+| The roar and the hum, as Muffle in a box | **Only for the hum** | Muffle quiets movement. In UESP's sum, blows and spells are added separately and it doesn't touch them. That's just what the hum does in the design. The roar hides everything, so it can't be Muffle. With change 1 neither is needed: the script asks where you are |
+| The diggers, who do see and hear | **Yes after a trial** | They use the game's own senses, so in the roar the Muffle box does serve for them. Their fight goes on over the drowned's heads |
+| Muffle, light and thrown-voice spells that the player may already have | **Has to be decided** | Our spell list sells Muffle, Night-Eye and Throw Noise (`PROPOSAL.md` in `docs/research/magic`, 90 and 490). A script of ours ignores all three unless it's told about them |
+| Throwing a rattle or a torch | **Yes after a trial** | Skyrim has no throw. A power that lobs one is made of known parts. How far it can be made to fly, 22 metres or 14, isn't in our files. Grab And Throw isn't in our mods, and would let people throw every pot in the place |
+| The rings in the reading room | **Yes after a trial** | A waiting spider is tied to one spot in the roof (*measured*, "How it is built"). To come down elsewhere it has to be moved, unseen, before it wakes. *Plainer:* two spiders at each spot, and only one of them is ever switched on |
+| The Orma Shoes and Hush | **Yes** | An enchantment and a figure in our own script. For the diggers, whether a quiet weapon counts is a trial |
+
+### Creatures and people
+
+| What | Verdict | Why |
+|---|---|---|
+| Spiders let down from a web 3.4 metres up | **Yes after a trial** | The design has "about 7.9 m up". The 7.9 in the table is how far the spider is from the edge of the box that wakes it, not its height (*measured*, "Creature by creature"). Nobody has measured how long that drop is |
+| Spider's thread that holds your feet | **Yes** | A slow on a spit |
+| The drowned on the Bog Blight's body | **Yes**, with a note | It moves on the draugr's movements (`skyrim-measured-beasts.jsonl`), though the body isn't one. `ecology.md`, 39, allows it. Take off the "Draugr Abilities" it carries |
+| Harmless until they touch you | **Yes after a trial** | A ring carried by each of eleven is heavier than it need be. One script that asks who's within a metre is simpler. See change 2 for letting go again |
+| Six in a line, two metres apart | **Yes after a trial** | Rounds are ordinary. Whether six keep their spacing after a load, or after one dies, isn't known (stealth study, section 3) |
+| Hands on shoulders and walls | **No** | No such movement. The design says so itself, and room 8, the change and the first sentence of the cast still promise it. Say "one close behind another" |
+| "All six turn in and push" | **Yes after a trial** | A shove is a script that knocks the player away. On a slope, at an edge, that's untried |
+| The dead can't open doors | **Yes after a trial** | Not in the table, and the diggers' lives depend on it |
+| Bodies that get up out of ankle-deep water | **Yes after a trial** | It's on the guide's own list |
+| Orle, Tem and Dagh | **Yes after a trial** | People with our combat. A sign followed by a blow from one side is a small script. Tem's hand held out, and the shoulder that carries Orle through a door, aren't movements we have |
+| Wedging Tem's door | **Yes after a trial** | It's in the script (737) and not in the table. Make it a bar you drop |
+| The Keeper, kept to a circle | **Yes after a trial** | How to hold a fighter inside four metres isn't in our files. The shape of the walking mesh is the sure way: an island of it round the post |
+| The foot closing on the chain, the carry with both arms out, pulling the chain in | **Only in the plainer version** | No movements for them. Keep the box on the chain, and make the carry a shoulder charge |
+| The bar rings on the post | **Yes after a trial** | Set it off when they swing with the post between you |
+| They kneel, and you choose | **Yes after a trial** | A fight that ends in a yield is a block of ours. "Point down and draw a line" isn't a movement |
+| Thrown 27 metres into the pool | **Yes after a trial** | Falling into deep water does no harm, so the 40 has to come from a script. How deep is deep enough isn't measured. We have about 7 metres before the wheel and 5.5 after. Being thrown about as a rag and landing in water is the doubt. *Plainer:* a shove and a slide |
+| The leech | **Yes after a trial**, with a different cause | Ours are 1.8 to 4.8 metres and move as a walrus-like horker. None hangs in a slot and swings. Use its model as a still piece that slides out and in. "Drags you off" can take all your stamina, but today the mod only holds you on the wall at nothing. Falling is still to be built (`next-big-session.md`, section 1). *Plainer:* the loose stone |
+| Vant | **Yes after a trial**, and the hop is **no** | Nobody has a hopping walk. He's gone when you come back, and then he's on the mat. His throw is a pot that appears in the air. His splinted leg needs a model |
+| The runner that comes feeling past at two metres | **Yes after a trial** | A walk along a set path. See change 5 for the height |
+| The sitters | **Yes after a trial**, and it's the weakest of the creatures | *Measured* has Falmer and chaurus hunters coming out of wall holes, and none that goes back in. The centipede has the chaurus's movements, not the chaurus hunter's, so the way out of a hole may not fit it. It also stands upright. *Plainer:* a head and neck made as a moving piece of ours that darts and draws back, with a blow in a box. It can't then be fought like a creature, so let it be struck and broken |
+| A body two metres tall inside shelves three high | **Yes after a trial** | With the moving piece, simple: one in each hole |
+
+### The change
+
+| What | Verdict | Why |
+|---|---|---|
+| The fall stops, the bridge comes out, light comes in | **Yes after a trial** | Skyrim and King of the Murkmire do each. Our tools write no moving models yet (*how things move*, 53 to 55 and trial T8) |
+| The fourth level sinks by a metre and a half | **Yes after a trial** | Nchardak's sheet is a square. Ours are a pool of 15 by 22 and three tubes, so several sheets have to move together. Moved water may disagree with where you swim (*how things move*, 167), and here somebody may be in it |
+| The gate and its ball | **Yes after a trial** | Two things moved at once. "Pushing the ball under" lifts it a finger (965): that isn't in the table. Make it a thing you use, with one small movement |
+| The Old Listener kills seven in 28 seconds | **Yes after a trial** | They can have one blow's worth of health. When to turn and which one to take is the creature's own choice. *Plainer:* the design's own |
+| What you do to it there lasts | **Yes** | One figure passed to the vault's one. Use two actors, so nothing is moved between rooms that aren't loaded |
+| The stream by the front steps | **Yes after a trial** | Not in the table. It's outside, so it's a still stream switched on while you're below |
+| Coming back after some weeks | **Has to be decided** | A place resets after 10 or 30 days, and what's switched on isn't put back (`puzzle-mechanics.md`, "Persistence"). Mark Gemin as one that never resets, and keep the change in a quest |
+
+### The last fight
+
+| What | Verdict | Why |
+|---|---|---|
+| Lying with its chin in a ring | **Yes after a trial** | The chaurus's list has a way to go to sleep and to get up (`skyrim-measured-beasts.jsonl`, last rows). Nobody has seen it on this body |
+| The bash, the sides, the spit | **Yes** | All in its attack list (*measured*, 1308). "The head goes back over its own shoulders" for a second and a half isn't. How long any of its blows takes to come hasn't been measured, so the tells are to be written from the game and not before |
+| The charge and the drop | **Only in the plainer version** | It has one lunge. A charge is a run and then that lunge |
+| The thrash, "round and round" | **Only in the plainer version** | It walks a ring of markers with the rattle going. The harm is a box round it |
+| Its reach | **Yes after a trial** | The record says 1.4 metres. It has to be set, and Precision has to be fitted to this body (`next-big-session.md`, section 2) |
+| On its side for ten seconds | **Yes after a trial**, and I expect trouble | UESP lists the chaurus hunter as immune to paralysis (summary), and ours isn't that one. Paralysis turns a body to a loose rag, and this one is a large body at five times its size. *Use from the start:* the stagger and the "large recoil" that the chaurus's list does have, one after another |
+| Two good turns before it comes round | **See the first reader's fault on the seconds** | If the fall becomes staggers, the time can be whatever is needed |
+| Shelves it goes over (919) | **Only in the plainer version** | A creature doesn't step over something 1.2 metres high unless the walking mesh does. Make the mesh run through them. It walks into one, and at that moment the shelf is swapped for pieces |
+| Hung stones and shelves that break | **Yes after a trial** | The guide's own trial of a breaking pillar |
+| Eight seconds and four | **Yes** | A clock in the script |
+| Half health | **Yes after a trial** | One huge blow mustn't carry it past. See `next-big-session.md`, section 3 |
+| It can't follow you into the passage | **Yes after a trial** | Its mesh has to stop at the door. Then it needs its spit |
+| Somebody hanging on the wall for the whole fight | **Has to be decided** | Not mentioned. The vault's walls are 18 metres. Lean them in, or build them of the sort that the climbing mod refuses |
+
+### The rest
+
+| What | Verdict | Why |
+|---|---|---|
+| Threads, cord and plates | **Yes after a trial** | Skyrim's tripwire. Any creature sets it off too, the spiders included |
+| The swinging stone | **Yes** | The ram, with our own figure for harm |
+| The rotten floor and "16 m in two drops" for 80 | **Only in the plainer version** | A fall of 8 metres does nothing, and one of 16 does about 310 (the guide, section 10), which kills two of the three players. So it needs a ledge halfway, and the 80 comes from a box |
+| The slimed tread | **Yes after a trial** | A knock-down on a stair. *Plainer:* the tread that rings |
+| Dive two | **Only with one more pocket** | It's 12 metres from each end to the air. Our own rule is 10 (`minor-place-promises.md`, 36) |
+| The hoist that runners can't follow | **Yes after a trial** | It's a door, so no cork fills anything. The Creation Kit's page is said to let fighters follow only within one fighting zone (summary of [this thread](https://forums.nexusmods.com/topic/855445-enemy-wont-cross-cell-boundary)). Put the sorting room in another interior with a zone of its own |
+| The old way up | **Yes** | It climbs at about 34 degrees, and people can walk 45. The last centipede is a still model, since the smallest one we hold moves as an ice wraith and floats |
+| Saving | **Yes after a trial** | Hard in three places: the 78 seconds after the wheel, the twenty after the shoes, and the last fight. The script asks what state things are in, and never counts on |
+
+**Our own tools can't do the simplest part yet.** Threads, boxes that wake a creature, the wheel, the shoes and the bar all change something in the same room, and our place builder writes no such link (*how things move*, 73 to 77). Every dungeon needs it. It comes before all the trials here.
+
+### How many at once, and how much is in view
+
+Six is the most that fight you. Eight can stand in the fall hall, and seven of them are dying. Nothing in the vault is heavy. The one long view is down the Throat: from the fall hall you see a waterfall, an open side of the organ hall and white water, on three levels. They have to be one interior, and it should be looked at with everything on. The other levels can be two more. That also cuts how much the hearing script has to ask at once.
+
+### The bill, counted again
+
+| | The design says | I count |
+|---|---|---|
+| Models | About 15 | **About 45.** Its own list comes to nearly 30 once broken halves and eight sizes of skin are counted. It leaves out the stone for the ram, the chain and the bar, the cage, the robes, the splint, the rags, the wall with a hole, the roots, the pot, steps into the water, the burning web, three sheets of water and the still centipede |
+| Models that move | 4 | **7 or 8.** The wheel, bridge, gate and shutter, and also the clay coming in, the bowl's floor, the leech, and the sitter if it's a piece |
+| Scripts | 5 | **About 11.** Hearing; touch and the line; light and tripping; the spiders' spots; Orle's sign and Tem's door; the shoes; Vant; the change, with its water; the sitters; the Keeper; the Old Listener |
+| New bodies | None | **None,** but about eight creature records and seven people of ours, each with a fixed level |
+| Things made of known parts | 2 | **About eight.** The guide allows one or two. The plainer versions of the leech, the thrown torch, the burning web, the tripping and the rings upstairs bring it to three: the hearing, the sitters and the last fight |
+| Plugins | None | **None** |
+| Work on our own tools | Not mentioned | The link from a trigger to what it works |
+
+**What another dungeon could use:** the hearing script (every stealth dungeon, and the leviathan in the dark), the touch script, the thrown rattle, water that sinks, clay that something breaks through, and stones that ring. The shoes, the Keeper, the breathing shelves and the last fight are for this place only.
+
+### To be tried first, in this order
+
+1. The link from a trigger to a thing in the same room.
+2. One blind creature under our own hearing script: creep, walk and run past it in cloth and in plate, make a noise elsewhere, let it wake, then let it lose you and go home. **If this fails, there's no Gemin.** *Plainer:* fixed boxes that say what woke whom.
+3. The pale centipede, moving. How high, how wide, how it turns, how long each blow takes to come. Then lying down, staggered ten seconds, and hurt while it is.
+4. The same for the runner, in a passage.
+5. Something that strikes from a hole and goes back.
+6. Water that sinks with somebody in it, and climbing out by steps at both heights.
+7. A blow aimed at a spot where nobody is.
+8. The fall into the pool, thrown and jumped.
+9. A save in the middle of the change.
+
+**Can it be built? No as it stands, and yes when the ten changes are made.** Trial 2 decides whether the level exists. Trial 3 decides the size of two halls and the shape of the last fight, so it should come before the plan is drawn again.
