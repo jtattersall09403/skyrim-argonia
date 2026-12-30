@@ -1,294 +1,433 @@
-// The bank: six zealots, then the split.
+// The bank: four zealots, the cup, and in.
+go 10,20
 go 10,20
 winfight
 winfight
+winfight
+go 19,16
 go 19,16
 winfight
 winfight
-go 20,14
+winfight
+go 22,15
+go 22,15
+winfight
+winfight
+winfight
 winfight
 take cup
 go 22,13
-go 22,12
+go 22,13
 use in
-// The upper road: over the cord, past the hollow.
-go 19,11
+// The upper road: over the cord, the jar left alone, down to the landing.
+go 49,5
+go 49,5
 look wire
-go 24,11
-go 24,11
-go 30,11
-// The tapping room: raise the sheet, set it, drain it, go under it.
-use tred
-use tred
-wait 5
-use tgrey
-wait 5
-use tnone
-wait 5
-go 42,15
-go 42,15
-use tst
-go 3,5
-go 3,5
-use pdoor
-wait 2
-go 9,5
-go 9,5
-go 17,5
-go 17,5
-use utow
-use utow
-// The top landing: hot three times, then cold, and across.
-go 29,38
+go 44,5
+go 44,5
+go 28,6
+go 28,6
+go 10,6
+go 10,6
+go 6,11
+go 6,11
+use down
+// The landing: up to 18, cold, across to the upper ring.
+go 73,38
+go 73,38
 use red
-wait 9
-wait 9
-wait 9
+wait 7
+wait 7
 use red
-wait 9
-wait 9
-wait 9
+wait 7
+wait 7
 use red
-wait 9
-wait 9
-wait 9
+wait 7
+wait 7
 use grey
+wait 7
+wait 7
+go 73,36
+go 73,36
+go 59,26
+go 59,26
+go 46,28
+go 46,28
+use ring19
 wait 9
-wait 9
-wait 9
-use ropeT
-go 44,30
-go 53,38
-go 55,38
-use ed
-use ed
-// The loft, and the key on the hook.
-go 13,8
+// Back and down by the lobby to the round chamber: wasps and the key.
+go 70,36
+go 70,36
+go 58,33
+go 58,33
+go 54,33
+go 54,33
+use lobbyD
+wait 1
+go 44,24
+go 44,24
+go 30,28
+go 30,28
 winfight
 winfight
-go 18,8
 winfight
-do {"do":"happen","text":"They tie the hook down to the bench with a strip of skin."}
-do {"do":"var","name":"hook","value":1}
-take keyA
-take keyA
-use ldoor
-use ldoor
-use ldoor
-// Pull the caught chain while standing on the sheet.
-go 53,38
-go 42,41
-use cut
-wait 9
-wait 9
-wait 9
-use ropeB
-use ropeB
-// North door, down the road, over the false floor.
-go 28,36
-go 28,36
-use d1
+winfight
+wait 6
+winfight
+winfight
+winfight
+winfight
+go 24,29
+go 24,29
+take keyT
+winfight
+winfight
+winfight
+winfight
 wait 2
-go 28,32
-go 34,24
-do {"do":"happen","text":"They find the thin floor with a foot and go round it by the wall."}
-do {"do":"var","name":"skin","value":1}
-go 44,21
-go 44,21
-use slit2
-// Down to the bottom of the road; the logs.
-go 58,30
-go 58,30
-go 58,45
-go 58,45
-do {"do":"happen","text":"They shoot through both ropes, and the logs come down."}
-do {"do":"var","name":"logs","value":1}
-go 52,51
-go 52,51
-go 45,53
-go 45,53
-use rdoor
-use rdoor
-// The bottom: what sank.
-go 16,31
-go 17,31
-go 17,31
 winfight
 winfight
 winfight
-take keyB
-take keyB
-winfight
-use tap
-use sdoor
-use sdoor
-use sdoor
-// The den.
-go 58,42
-go 59,38
-go 62,38
-go 62,38
-go 62,38
-use d2
-wait 2
-go 67,38
-go 68,38
-winfight
-winfight
-go 77,38
-go 78,37
-take hornT
-take hornT
-take poleT
-go 73,31
-go 73,29
-give horn to crack
-go 73,24
-go 73,24
-go 60,24
-go 60,24
-use bdoor
-wait 2
-go 53,24
-go 53,24
-// The drum.
-go 44,21
-go 44,21
-go 44,12
-winfight
-winfight
-go 53,11
-give horn to axle
-go 57,11
-go 60,11
-go 62,11
-go 64,11
-winfight
-winfight
-go 64,11
-take key3
-take key3
-go 57,11
-go 50,11
-go 44,18
-go 44,18
-// Back to the top landing. The sheet is at the top ring, hard, and the well is empty.
-go 34,24
-go 28,32
-go 28,36
+drink health
+// Up again, tie the line, bring the sheet down to 6.
+go 54,31
+go 54,31
+go 58,33
+go 58,33
+go 70,36
+go 70,36
+go 59,26
+go 59,26
+go 46,28
+go 46,28
+use line
+go 73,38
+go 73,38
 use red
-wait 9
-wait 9
-wait 9
+wait 7
+wait 7
 use red
-wait 9
-wait 9
-wait 9
+wait 7
+wait 7
 use red
-wait 9
-wait 9
-wait 9
-use drain
-wait 9
-wait 9
-wait 9
-// Now it's on the bottom, soft and set. Twice hot, then cold: the second ring.
-use red
-wait 9
-wait 9
-wait 9
-use red
-wait 9
-wait 9
-wait 9
+wait 7
+wait 7
+use black
+wait 7
+wait 7
+use black
+wait 7
+wait 7
 use grey
+wait 7
+wait 7
+// Down to the sheet, up the rope, the lower ring, and in at the low door.
+go 70,36
+go 70,36
+go 60,25
+go 60,25
+go 46,26
+go 46,26
+use rope
+use ring13
 wait 9
-wait 9
-wait 9
-use drain
-wait 9
-wait 9
-wait 9
-use red
-wait 9
-wait 9
-wait 9
-use ropeT
-use ropeT
-go 38,44
-give horn to scar1
-give horn to scar2
-go 38,47
-go 38,47
-go 36,52
-look draw
-look book
-take coat
-go 31,53
-go 31,53
-use d3
-wait 2
-go 26,52
-go 19,52
-go 16,52
-winfight
-winfight
-use cord
-use cord
-go 5,56
-use slide
-use slide
-// The bottom again: the well has to be empty for the door.
-go 58,30
-go 44,21
-go 34,24
-go 28,32
-go 28,36
-use drain
-wait 9
-wait 9
-wait 9
-go 28,32
-go 34,24
-go 44,21
-go 58,30
-go 58,45
-go 58,45
-go 52,51
-go 45,53
-use rdoor
-use rdoor
-go 24,27
-go 26,22
-go 26,22
-go 26,22
-use gdoor
-wait 2
-go 29,22
-go 32,21
-give horn to wheel
-go 34,21
-go 36,21
-go 41,22
-go 41,22
-go 41,22
-give horn to mouth
-go 36,21
-go 32,21
-go 29,22
-go 26,22
+go 43,27
+go 43,27
 go 22,22
+go 22,22
+use low6
+// The low road: round the bad floor, the bright stretch, the logs, the bar room.
+go 30,19
+go 30,19
+go 30,13
+go 30,13
+go 25,13
+go 25,13
+go 6,15
+go 6,15
+go 2,31
+go 2,31
+go 2,46
+go 2,46
+go 6,49
+go 6,49
+wait 1
+go 20,49 sprint
+go 20,49
+go 20,49
+use tobar
+go 21,41
+go 21,41
+use rd
+wait 1
+go 24,34
+go 24,34
+go 32,36
+go 32,36
+wait 1
+go 32,40
+go 32,40
+use inner
+wait 1
+go 32,46
+go 32,46
 winfight
 winfight
 winfight
 winfight
-take tap
-take tap
-go 16,10
-go 16,5
+winfight
+winfight
+take hornT
+// Out by the back door, the river, and the drum.
+use rdoor
+go 21,58
+go 21,58
+winfight
+winfight
+winfight
+go 21,58
+go 21,58
+winfight
+winfight
+winfight
+go 21,50
+go 21,50
+go 21,50
+winfight
+winfight
+go 21,49
+go 21,49
+face W
+give horn to pin
+wait 1
+go 2,49 sprint
+go 2,46
+go 2,46
+go 2,37
+go 2,37
+look wire2
+go 2,21
+go 2,21
+go 6,15
+go 6,15
+go 25,13
+go 25,13
+go 28,13
+go 28,13
+go 28,10
+go 28,10
+go 29,6
+go 29,6
+go 25,6
+go 25,6
+give horn to axle
+wait 5
+go 19,6
+go 19,6
+go 15,5
+go 15,5
+take shareT
+take keyK
+go 19,6
+go 19,6
+go 25,6
+go 25,6
+winfight
+winfight
+winfight
+go 29,6
+go 29,6
+winfight
+winfight
+winfight
+go 31,8
+go 31,8
+winfight
+winfight
+winfight
+// Out of the low door, on the sheet, and back up the slope to the landing.
+go 28,10
+go 28,10
+go 28,13
+go 28,13
+go 30,13
+go 30,13
+go 30,19
+go 30,19
+use outL
+go 44,25
+go 44,25
+go 70,25
+go 70,25
+go 70,36
+go 70,36
+go 73,38
+go 73,38
+// The sheet to 12 and hard, the raft's collar stuck there; then the sheet up to 18 and the water out.
+use red
+wait 7
+wait 7
+winfight
+winfight
+winfight
+wait 4
+wait 4
+wait 4
+winfight
+winfight
+winfight
+wait 4
+winfight
+winfight
+use red
+wait 7
+wait 7
+winfight
+winfight
+winfight
+wait 4
+wait 4
+wait 4
+winfight
+winfight
+winfight
+wait 4
+winfight
+winfight
+use grey
+wait 7
+wait 7
+go 70,36
+go 70,36
+go 59,25
+go 59,25
+go 47,28
+go 47,28
+give horn to collar
+go 64,25
+go 64,25
+go 70,36
+go 70,36
+go 73,38
+go 73,38
+use red
+wait 7
+wait 7
+use grey
+wait 7
+wait 7
+winfight
+winfight
+winfight
+wait 6
+winfight
+winfight
+winfight
+go 70,36
+go 70,36
+go 59,25
+go 59,25
+go 46,28
+go 46,28
+use ring19
+wait 9
+// Boiling water at 11 under it, for the trough; through the shed, over the raft, through the bars.
+go 70,36
+go 70,36
+go 73,38
+go 73,38
+use red
+wait 7
+wait 7
+use red
+wait 7
+wait 7
+winfight
+winfight
+winfight
+wait 6
+winfight
+winfight
+winfight
+go 63,37
+go 63,37
+go 54,36
+go 54,36
+use shedD
+wait 1
+go 47,33
+go 47,33
+use g14
+wait 1
+go 47,27
+go 47,27
+go 46,26
+go 46,26
+use bars
+go 46,21
+go 46,21
+go 46,16
+go 46,16
+use bedB
+look book
+// The hall, the Old Drinker, the lid; the crabs.
+go 47,9
+go 47,9
+go 50,9
+go 50,9
+winfight
+winfight
+winfight
+winfight
+wait 1
+winfight
+winfight
+winfight
+winfight
+go 38,9
+go 38,9
+use lid
+winfight
+winfight
+winfight
+winfight
+// The water out, the wheel held, the horn on its axle, and the bronze door.
+use handle
+wait 9
+go 31,17
+go 31,17
+use wheel
+give horn to axle2
+wait 3
+go 28,17
+go 28,17
+use bd
+wait 1
+go 28,25
+go 28,25
+// Listens-Below, three times over.
+winfight
+winfight
+wait 8
+winfight
+winfight
+wait 8
+winfight
+winfight
+wait 8
+winfight
+winfight
+wait 8
+winfight
+winfight
+winfight
+winfight
+go 18,29
+go 18,29
+go 9,29
+go 9,29
+go 4,29
+go 4,29
 use chest
-use chest
-take sapskin
-take sapskin
-use worm
+take skinT
 use worm

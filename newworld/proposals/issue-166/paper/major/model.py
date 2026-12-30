@@ -79,13 +79,13 @@ LINKS = [
     ["4", "S", HARD | CALM], ["4", "U", {"w": [0, 1], "p": HIGH} | CALM], ["U", "K", {"w": 0, "p": HIGH} | CALM],
     ["4", "U", {"boss": 1}, "oneway", SHUTS], ["U", "K", {"boss": 1}],
     ["S", "K", {"p": 0}], ["S", "5", HARD | {"p": 3}], ["S", "6", HARD | {"p": 1, "d1": 1}],
-    ["S", "15", HARD | {"p": 2}], ["S", "14", HARD | {"p": 2, "g2": 1}], ["4", "14", {"g2": 1}],
+    ["S", "15", HARD | {"p": 2}], ["4", "14", {"g2": 1}],
     ["14", "15", {"b": 2, "w": [0, 1, 2], "p": [0, 1, 3]}], ["15", "16", {}],
     ["6", "6b", {}], ["6", "7", {}], ["7", "8", {"drum": 1}], ["6", "9", {}], ["9", "10", {}], ["10", "10b", {}],
     ["10", "23", {}], ["23", "12", {"bara": 1}],
     ["10b", "K", {"bar": 1, "w": 0} | CALM], ["10b", "K", {"bar": 1, "boss": 1}, "oneway", SHUTS],
     ["K", "12", {"p": 1, "w": 0} | CALM],
-    ["16", "17", {"od": 1}, "oneway", "a chute, polished, that comes out through a roof"], ["17", "K", {"bronze": 1, "w": 0}],
+    ["16", "17", {"od": 1}, "oneway", "a chute, polished, that comes out through a roof"], ["17", "K", {"bronze": 1, "w": 0} | CALM], ["17", "K", {"bronze": 1, "boss": 1}, "oneway", SHUTS],
     ["K", "20", {"boss": 2}], ["20", "end", {}],
     ["S", "R", {"b": 4, "p": 1, "soft": 0}], ["R", "S", {"b": 4, "p": 0, "soft": 0}, "oneway", FALL], ["R", "21", {"b": 4}], ["21", "4", {"panel": 1, "w": [0, 1]}],
     ["W", "U", {"w": 1, "hot": 0, "p": HIGH}], ["14", "W", {"g2": 1, "w": 2, "hot": 0, "p": 3}],
@@ -97,28 +97,31 @@ LINKS = [
     ["U", "15", {"w": 0, "p": 3}, "climb"], ["U", "14", {"w": 0, "p": 3, "g2": 1}, "climb"], ["U", "6", {"w": 0, "p": HIGH, "d1": 1}, "climb"], ["U", "21", {"w": 0, "p": 3}, "climb"],
     ["S", "15", {"p": [0, 1], "soft": 0}, "climb"], ["S", "5", {"p": [0, 1, 2], "soft": 0}, "climb"], ["S", "21", {"p": [0, 1], "soft": 0}, "climb"], ["S", "6", {"p": 0, "d1": 1, "soft": 0}, "climb"], ["17", "16", {"od": 1}, "climb"],
 ]
-HOTROOM = {"w": [2, 3], "hot": 1}
-# every crossing that looks possible and that the plan refuses: from, to, when, and what the player sees stopping them
+SAP = "Half a second in it, and you're dead"
+# every crossing that looks possible and that the plan refuses: from, to, when, (what changes on the way), what the player sees stopping them,
+# how long they have, and how long it takes at a sprint of 7.1 metres a second. A sprinting jump is taken as 6.7 metres
 REFUSED = [
-    ("over the raft, loose in the molten sheet at 12", "14", "15", {"p": 2, "soft": 1, "b": 0, "g2": 1}, "The raft's slats lie a hand under the top of the sheet. Orange sap runs between them and over them, a hand deep"),
-    ("over the raft, stuck at 12, with the molten sheet back round it", "14", "15", {"p": 2, "soft": 1, "b": 2, "g2": 1}, "The same. The sap comes up through the slats and closes over them, and you see it do it"),
-    ("over the raft, loose on boiling water under a high sheet", "14", "15", {"w": 2, "p": 3, "b": 0, "g2": 1}, "It isn't there. It's in the sheet, six metres up, and you're looking at its underside"),
-    ("swimming the boiling water", "14", "15", {"w": 2, "hot": 1, "p": 3, "g2": 1}, "It rolls and steams. It kills in under three seconds"),
-    ("swimming the cold water to the hall", "W", "15", {"w": 2, "hot": 0, "p": 3}, "The pier's edge is a metre over your head, and leans out"),
-    ("jumping from the ramp to the pier", "14", "15", {"g2": 1, "w": [0, 1, 2], "p": [0, 1, 3]}, "Five and a half metres, with no run-up on the ramp. To be measured: if a player can jump it, the raft and the gap get longer"),
-    ("over the sheet at 12 while the trough's still hot", "4", "15", {"p": 2, "soft": 1}, "The trough's pipe cools with the water. It's set and clear two seconds after you pull grey, and you're still at the chains"),
-    ("from the raft on its line up to the pier", "R", "15", {"b": 4}, "It hangs two and a half metres lower, and the pier's edge leans out"),
-    ("walking on the unseen floor in the molten sheet", "4", "S", {"soft": 1}, "It takes you to the shins, and you're dead in 2.6 seconds"),
-    ("pulling a ring from the sheet at 6", "S", "S", {"p": 1, "w": 1, "soft": 0, "b": 0}, "There's a ring at 19 and one at 13. A chain hangs from the lower one and ends at 10.7, nearly five metres over your head"),
-    ("under the sheet at 6 from the slope", "4", "K", {"p": 1, "w": 0, "boss": [0, 2]}, "The sheet lies on the slope from wall to wall"),
-    ("the night gate with the sheet high", "K", "12", {"p": HIGH, "w": 0, "boss": [0, 2]}, "It's down. The arm that holds it up has dropped with the water"),
-    ("the river's door to the den from outside", "23", "12", {"bara": 0}, "It has no handle on this side, and you hear the bar knock"),
-    ("the den through the water", "W", "12", {"w": 1, "hot": 0}, "The arm floats, so the gate's up. The door behind it opens towards you, and the water leans on it"),
-    ("round by the round door with water behind it", "10b", "12", {"bar": 1, "w": 1, "p": 1}, "The bar lifts. The door doesn't move, and water beads along its edge"),
-    ("the bronze door from the knot", "K", "17", {"w": 0, "bronze": 0, "boss": 0}, "Its bar's on the far side"),
-    ("the wide gate from the sheet, without its key", "S", "14", {"p": 2, "soft": 0, "g2": 0}, "A flat bronze lock"),
-    ("past the drum", "7", "8", {"drum": 0}, "It fills the passage from wall to wall"),
-    ("down the lid with the sleeper alive", "16", "17", {"od": 0}, "The lid's weight is on the chain round its neck"),
+    ("running over the hard sheet at 12 while the hot water's still on its way up", "4", "15", {"p": 2, "w": 1, "soft": 0}, {"w": 2, "hot": 1, "soft": 1}, "A chain has to be held till the water stops. When you let go the water sinks back, and the chain goes up with a clank", "None: your hand's on the chain", "35 metres, 4.9 s"),
+    ("the same, with the raft stuck and the sheet coming up from 6", "4", "15", {"b": 2, "p": 1, "soft": 1, "g2": 1}, {"w": 2, "p": 2}, "The same", "None", "38 metres, 5.4 s"),
+    ("over the raft, loose in the molten sheet at 12", "14", "15", {"p": 2, "soft": 1, "b": 0, "g2": 1}, {}, "The shed's wide gate hangs half a metre lower than its sill and opens outwards. The sap's leaning on it, and it won't move", "None: the gate's shut", "5.5 metres, 0.8 s"),
+    ("over the raft, stuck at 12, with the molten sheet back round it", "14", "15", {"p": 2, "soft": 1, "b": 2, "g2": 1}, {}, "The same gate, and the same sap leaning on it", "None: the gate's shut", "5.5 metres, 0.8 s"),
+    ("from the slope, through the molten sheet at 12", "4", "15", {"p": 2, "soft": 1}, {}, SAP, "0.5 s", "14 metres, 2 s"),
+    ("jumping from the shed to the pier, over anything or nothing", "14", "15", {"g2": 1, "w": [0, 1, 2], "p": [0, 1, 3]}, {}, "A gate of ironwood stands across the pier's end, down to the water's edge, and bars run down both its sides. It has to be lifted by somebody who's standing at it. You hit it and fall", "None: it's solid", "5.5 metres, 0.8 s. A jump of 6.7 would clear the gap"),
+    ("swimming the boiling water", "14", "15", {"w": 2, "hot": 1, "p": 3, "g2": 1}, {}, "It kills like the sap. And the same gate", "0.5 s", "5.5 metres of swimming, 2 s or more"),
+    ("swimming the cold water to the hall", "W", "15", {"w": 2, "hot": 0, "p": 3}, {}, "The pier's edge is a metre over your head and leans out, and the gate's down", "As long as you like", "It's solid"),
+    ("over the sheet at 12 while the trough's still hot", "4", "15", {"p": 2, "w": 2, "soft": 1}, {}, "Grey has to be held as well, and the trough goes clear before the sheet does. You can see the hall's glow go out", "None", "35 metres, 4.9 s"),
+    ("from the raft on its line up to the pier", "R", "15", {"b": 4}, {}, "It hangs two and a half metres lower, and the gate's down", "As long as you like", "It's solid"),
+    ("on to the unseen floor in the molten sheet", "4", "S", {"soft": 1}, {}, SAP, "0.5 s", "To the low door, 70 metres, 10 s"),
+    ("pulling the lower ring from the sheet at 6", "S", "S", {"p": 1, "w": 1, "soft": 0, "b": 0}, {"w": 0, "hot": 0}, "It's at 13. A jump gets your hand to 11.4. If you got to it with a spell it would only swing: a plug that heavy wants somebody with their feet on something", "As long as you like", "It's out of reach"),
+    ("under the sheet at 6 from the slope", "4", "K", {"p": 1, "w": 0, "boss": [0, 2]}, {}, "The sheet lies on the slope from wall to wall", "As long as you like", "It's solid"),
+    ("the night gate with the sheet high", "K", "12", {"p": HIGH, "w": 0, "boss": [0, 2]}, {}, "It's down. The arm that holds it up has dropped with the water", "It drops in the plug's first second", "From the upper ring, 100 metres round by the landing, 14 s"),
+    ("the river's door to the den from outside", "23", "12", {"bara": 0}, {}, "It has no handle on this side, and you hear the bar knock", "As long as you like", "It's solid"),
+    ("the den through the water", "W", "12", {"w": 1, "hot": 0}, {}, "The arm floats, so the gate's up. The door behind it opens outwards, and the water leans on it", "As long as you like", "It's solid"),
+    ("round by the round door with water behind it", "10b", "12", {"bar": 1, "w": 1, "p": 1}, {}, "The bar lifts. The door doesn't move, and water beads along its edge", "As long as you like", "It's solid"),
+    ("the bronze door from the knot", "K", "17", {"w": 0, "bronze": 0, "boss": 0}, {}, "Its bar's on the far side", "As long as you like", "It's solid"),
+    ("the wide gate from the sheet at 12", "S", "14", {"p": 2, "soft": 0}, {}, "Its foot's set in the gold", "As long as you like", "It's solid"),
+    ("past the drum", "7", "8", {"drum": 0}, {}, "It fills the passage from wall to wall", "None", "3 metres, and it's solid"),
+    ("down the lid with the sleeper alive", "16", "17", {"od": 0}, {}, "The lid's weight is on the chain round its neck", "As long as you like", "It's solid"),
 ]
 ACTS = [
     {"at": "K", "do": "take key A, that fell out of the ceiling", "if": {"fell": 1, "ka": 0, "w": 0, "p": [1, 2, 3]}, "set": {"ka": 1}},
@@ -152,7 +155,7 @@ def steps(at, s, links=LINKS):
             yield "to " + (b if a == at else a), b if a == at else a, s
     for a in AT.get((at, None), []) + AT.get((at, tuple(s[k] for k in WELL)), []):
         if meets(a["if"], s):
-            yield a["do"], at, s | a["set"]
+            yield a["do"], a.get("to", at), s | a["set"]
 
 
 def solve(at, s, goal, links=LINKS):
@@ -205,17 +208,13 @@ if __name__ == "__main__":
     base = [len(solve(*PUZZLES[k])) for k in ("3 the night gate", "4 the hall")]
     whole = solve("1", START, lambda a, t: a == "end")
     print("\nthe whole dungeon:", len(whole), "moves", ", ".join(whole))
-    rows = ["| What looks possible | What stops you, as you see it | If it were let through: moves for the night gate, the hall, and the whole way | What could be left out |", "|---|---|---|---|",
-            f"| *As it stands* | | *{base[0]}, {base[1]}, {len(whole)}* | *Nothing* |"]
-    for name, a, b, c, why in REFUSED:
-        links = LINKS + [[a, b, c]]
-        extra = {"at": a, "do": "pull a ring", "if": c, "set": {"w": 0, "hot": 0}}
-        if a == b:
-            AT[a, None] = AT.get((a, None), []) + [extra]
-        n = [len(solve(*PUZZLES[k], links)) for k in ("3 the night gate", "4 the hall")] + [len(e := solve("1", START, lambda a, t: a == "end", links))]
-        rows.append(f"| {name[0].upper() + name[1:]} | {why}. | {', '.join(map(str, n))} | {'; '.join(x for x in NEEDED if x not in e) or 'Nothing'} |")
-        if a == b:
-            AT[a, None].remove(extra)
+    rows = ["| What looks possible | What stops you, as you see it | How long you have | How long it takes at a sprint | If it were let through: moves for the night gate, the hall, and the whole way | What could be left out |", "|---|---|---|---|---|---|",
+            f"| *As it stands* | | | | *{base[0]}, {base[1]}, {len(whole)}* | *Nothing* |"]
+    for name, a, b, c, change, why, has, takes in REFUSED:
+        AT.setdefault((a, None), []).append({"at": a, "to": b, "do": "to " + b, "if": c, "set": change})
+        n = [len(solve(*PUZZLES[k])) for k in ("3 the night gate", "4 the hall")] + [len(e := solve("1", START, lambda a, t: a == "end"))]
+        rows.append(f"| {name[0].upper() + name[1:]} | {why}. | {has} | {takes} | {', '.join(map(str, n))} | {'; '.join(x for x in NEEDED if x not in e) or 'Nothing'} |")
+        AT[a, None].pop()
     print("\n".join(rows))
     f = Path(__file__).with_name("answers.md")
     d, a, b = f.read_text(), "<!-- refused -->\n", "\n<!-- /refused -->"

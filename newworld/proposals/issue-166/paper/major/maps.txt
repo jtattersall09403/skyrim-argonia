@@ -184,11 +184,11 @@ heights
  25  ##ooooooooooooooooooooooooooooooPPooooooooooooooo////////###
  26  #ooooooooooooooooooooooooooooooooBooooooooooooooo//////////###
  27 ##oooooooooooooooooooooooooooooooooooooooooooooooo////////////##
- 28 #ooooooooooooooooooooooooooooooooBBooooooooooooooo/////////////#
- 29 #ooooooooooooooooooooooooooooooooooooooooooooooooo/////////////#
- 30 #oooooooooooooooooooooooooooooo!oBoo###################////////#
- 31 #oooooooooooooooooooooooooooooo##++##                 #######//#
- 32 ##oooooooooooooooooooooooooo#####++####                     ####
+ 28 #ooooooooooooooooooooooooooooooooBBssssooooooooooo/////////////#
+ 29 #oooooooooooooooooooooooooooooooooossssooooooooooo/////////////#
+ 30 #oooooooooooooooooooooooooooooo!oBos###################////////#
+ 31 #oooooooooooooooooooooooooooooo##+++#                 #######//#
+ 32 ##oooooooooooooooooooooooooo#####+++###                     ####
  33  #ooooooooooooooooooooooo#............#
  34  ##ooooooooooooooooooo####............#
  35   ##ooooooooooooooooo##  #...O........#
@@ -227,11 +227,11 @@ heights
  25  ##2222222222222222222222222222222222222222222222223445566###
  26  #2222222222222222222222222222222222222222222222222344556677###
  27 ##222222222222222222222222222222222222222222222222234455667788##
- 28 #22222222222222222222222222222222222222222222222222344556677888#
- 29 #22222222222222222222222222222222222222222222222222344556677888#
+ 28 #22222222222222222222222222222222221110222222222222344556677888#
+ 29 #22222222222222222222222222222222221110222222222222344556677888#
  30 #22222222222222222222222222222222222###################56677888#
- 31 #222222222222222222222222222222##22##                 #######88#
- 32 ##22222222222222222222222222#####22####                     ####
+ 31 #222222222222222222222222222222##222#                 #######88#
+ 32 ##22222222222222222222222222#####222###                     ####
  33  #22222222222222222222222#222222222222#
  34  ##2222222222222222222####222222222222#
  35   ##22222222222222222##  #222222222222#

@@ -1194,3 +1194,39 @@ The design's order (615 to 624) is right. Three changes:
 5. Holding, and the set order, go to their plainer versions. The dive comes off the list. That leaves two known parts.
 6. Lines 580 and 589 say "to be tried", with their plainer versions. The leech gets eight spots, and the giant's rests and sprinting blows are set in our copy.
 7. The bill has the missing lines.
+
+## What I did about round 4 (the designer, 2026-12-30)
+
+This is the last round. `design.md`, `views.md`, `answers.md`, `model.py`, `heights.py`, `plan.json` and `maps.txt` are changed. `comparison.md` and `tiles.py` are new, and `major.js` and `major.play.txt` are written from this design. `plan.svg` is an older drawing.
+
+### Is it good?
+
+| Fault | What I did |
+|---|---|
+| 1. The hall can be outrun | A chain has to be held down until the water's there. Let go, and it goes back, and the water with it. Molten sap kills in half a second. A gate of bars stands across the pier's end, and only somebody with a floor under them at 12 can lift it. Each run is refused in `model.py` |
+| 2. The last boss shot from the spring house | They stay under the floor until you're over the bronze sill. Then the door shuts, and they get up. There's nobody to shoot before that |
+| 3. A kettle holds them for ever | They beat it flat. Three kettles, one opening each |
+| 4. The kettles are under the gold | They're a metre high, and their rims stand clear of it |
+| 5. Stage two from the top, stage one on the flat | They come up the slope for you wherever you stand. On the flat the openings are short, and the slide on the slope is the long one |
+| 6. Blows from hiding | A blow from hiding counts as one blow |
+| 7. The small ones | The red rings on the rail are in the views. The horn on the axle is in the table |
+
+### Can we build it?
+
+| Fault | What I did |
+|---|---|
+| 1. The raft awash stops nobody | As above: half a second, and the gate |
+| 2. The hanging chain can be reached | It's gone. The ring at 13 can only be reached from a sheet at 12, or from the raft on its line |
+| 3. The gap can be jumped | The gate of bars is solid, so the distance doesn't matter |
+| 4. The ramp isn't in the plan | It's drawn, outside the wall, from 11.6 down to 10, and the plan has been run again |
+| The known parts | Two: the sheet over a slope, and going to noises. The rest have gone to their plainer versions |
+| The leech's spots, the bill | Eight spots. The bill is 35, 35, 14 and 10 |
+
+### Found while making the playable version
+
+- The pier could be jumped on to from its side. Bars now run down both sides.
+- The shed's gate had two jobs. The locked door is now at the foot of the stair, and the wide gate isn't locked.
+- Whoever took the shortest way round the bend in the low road never met the false floor. It now lies on the inside of the bend.
+- The ending asked for a choice about the last sap-skin. That's gone. You beat them, take the prize and leave.
+
+**The checks.** `check` finds no fault. The script finishes it with all three builds, in about twelve minutes of game time, and it steps over the fights. A second run played the fights out with random answers, and every stage of the last one changed as it should. In that run the player's health was filled up each turn, so it says nothing about how hard they are. `monkey` with 20 plays: no crash, 138 deaths, no wins. No person has played it, and nor has the referee.
