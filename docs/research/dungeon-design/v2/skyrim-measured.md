@@ -1,8 +1,8 @@
 # Skyrim's traps, moving pieces and dungeon layouts, measured
 
-Measured from the game's own files on the build machine for the dungeon guide (issue 166): Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm and Dragonborn.esm, with the vanilla script sources read for behaviour. The game was not started. The page adds to three older ones and repeats none of their numbers: [167 dungeons measured](../skyrim-dungeons-measured.md), [moving things](../../skyrim/moving-things.md), and the puzzle mechanics page on the other dungeon branch.
+Measured from the game's own files on the build machine for the dungeon guide (issue 166): Skyrim.esm, Update.esm, Dawnguard.esm, HearthFires.esm and Dragonborn.esm, with the vanilla script sources read for behaviour. Sections 6 and 7 add the mods of our NewWorld profile. The game was not started. The page adds to three older ones and repeats none of their numbers: [167 dungeons measured](../skyrim-dungeons-measured.md), [moving things](../../skyrim/moving-things.md), and the puzzle mechanics page on the other dungeon branch.
 
-Every table is written by `python -m tools.dungeon_measure.page <section>` from an index that `python -m tools.dungeon_measure.index vanilla` makes in about 16 seconds. "Not readable" marks what no file answers. Distances are in metres, at 70 game units to the metre.
+Every table is written by `python -m tools.dungeon_measure.page <section>` from an index that `python -m tools.dungeon_measure.index vanilla` makes in about 16 seconds (`index mods` for section 6; sections 7 and 8 read the plugins directly). "Not readable" marks what no file answers. Distances are in metres, at 70 game units to the metre.
 
 The sections are in the order they were asked for, so section 4 comes first.
 
@@ -219,7 +219,7 @@ Some of these are mines or tombs by what is in them (Halted Stream Camp has 17 o
 | Darkfall Cave | 1 | 30 | 15 | 23 | 7215 | 19 | 12 | 17 | 2 |
 | Yngvild | 2 | 30 | 14 | 23 | 3240 | 27 | 18 | 1 | 0 |
 | Lost Knife Hideout | 2 | 33 | 21 | 25 | 9092 | 10 | 22 | 14 | 6 |
-| Twilight Sepulcher | 2 | 34 | 24 | 16 | 6279 | 23 | 5 | 73 | 0 |
+| Twilight Sepulcher | 2 | 34 | 24 | 16 | 6279 | 23 | 5 | 89 | 0 |
 | Benkongerike | 2 | 37 | 15 | 31 | 4967 | 30 | 24 | 6 | 7 |
 | Brittleshin Pass | 1 | 39 | 20 | 23 | 5854 | 8 | 6 | 4 | 2 |
 | Glacial Crevice | 1 | 45 | 28 | 33 | 11489 | 0 | 18 | 5 | 0 |
@@ -1151,6 +1151,343 @@ Another way to surprise the player is to place the creature switched off and to 
 | cube port | Project AHO | the player uses it with the cube on him; the cube goes in and a button wakes | nobody | no | dimonoidermqcube01, dimonoidermqcube02 | 2 |
 | Welkynd stone that casts | Ayleid resources | a linked trigger; it casts one of nine spells straight ahead, at a marker or at whoever set it off, first after half a second | whoever the spell hits | not disarmed: it has no soul gem to take | samagictrapnosoulgem | 0 |
 | sick Hist set alight | Curse of Cipactli | the player uses it; the burning tree is switched on and screams | nobody | no | ciphtbmhistburnscript | 3 |
+<!-- /table -->
+
+## 7. Boss creatures that we already hold
+
+### What was found
+
+- **Every one of them moves on one of the game's own behaviour graphs.** Karkinos is a mudcrab nearly 20 m wide, Phorcys is a giant 28 m tall, and Ymir, Nyx and Malsato all move as the frost atronach does. A boss of ours made from these creatures therefore fights with moves that the player has met before. What is new must come from its spells, its size, the room and the creatures that fight beside it.
+- **Most of them copy the attack list too.** The table below counts the lists that match one of the game's to the last number. The lists with numbers of their own are the better starting point: the Swamp Leviathan, Swamp Stalker, Wamasu, Megalania, dreughs and giant centipedes put bleeding, venom, lightning, a stagger or a knockdown on single attacks.
+- **The biggest bodies have short reaches.** The Leviathan is 19 m long with a stored reach of 0.9 m and a blow of 5, both taken from the slaughterfish. The Curruid is over 30 m long with a reach of 1.4 m. Set the race's reach and blow afresh before any of these is used.
+- **Best fits for Black Marsh, by body and by attacks of their own:** the Swamp Leviathan (20 m, 1,180 health), the Swamp Stalker (13 m, 630), the Wamasu (10 m, 540), the Dreugh Broodmother (3.6 m tall, 613), the Pale Giant Centipede (12 m, 581), the Ixtaxh Voriplasm (4.7 m, 631), the Megalodon (22 m, 1,255) for open water, and the Histgaunt (5.4 m tall, 945), which has the spriggan's attacks unchanged.
+- **The hydra has a body here but no records.** Its meshes, sounds and one script are held, and its plugin is not on this machine. Its race, health and attacks are not readable. Its skeleton lies in a folder of the frostbite spider's name and the severed head's in one of the chaurus's.
+
+<!-- table:beast count -->
+275 races stand in 35 plugins, 81 of them big or tough enough for a boss by the rule under "How it was measured". 52 of those 81 have an attack list that is one of the game's own to the last number, 27 have a list with numbers of their own, and 2 have none. All 275 are in [skyrim-measured-beasts.jsonl](skyrim-measured-beasts.jsonl).
+<!-- /table -->
+
+### How it was measured
+
+- Every plugin of the NewWorld profile was read for races, the actors that use them, their skins, spells and idle records (`tools/dungeon_measure/beasts.py`). The first table gives the races whose strongest actor has 400 health or more on its record, or whose size class is extra large, or whose body is 8 m or longer in any direction. Creatures that only a spell summons, and those of Dawn of Skyrim, are in the data file and not in the tables.
+- **Size** is the mesh hung on the race's own skeleton at rest, with each bone's scale, then multiplied by the race's height and the strongest actor's scale (`tools/dungeon_measure/skinsize`). A creature at rest does not always stand as it does in play: wings are spread, and the centipedes stand upright.
+- **Health** is the figure on the actor's record. Where the level is "x the player's", the health in play rises with the player, so the figure is only the stored one. "From its template" marks an actor that takes its health from another record.
+- **Blow and reach** are the race's unarmed damage and unarmed reach. The attack table multiplies the blow by each attack's own multiplier. A creature with a blow of 1 to 5 mostly fights with a weapon or by spells, and its weapon is not in the figure.
+- **An attack's event** is the word that sets off the animation in the behaviour graph. How long the animation lasts and when in it the blow lands are in the animation files and were not measured here.
+- "At 90°" gives the side from which the attack comes, clockwise from straight ahead. "Knocks down" and "staggers" mark an attack with a knockdown or a stagger figure above nought.
+- **Not readable:** the sizes of the Kwama Warrior, the fire banekin, the mudcrab merchant of Baan Malur, the Argonian Brute and the first Cipactli race, because the mesh that their record asks for is not on the machine; and of the Cliff Racer and the blood flies, whose record leads to no body.
+
+### The creatures big or tough enough for a boss
+
+<!-- table:beasts -->
+| Creature, strongest actor | Mod | Race and id | Size class | Width x length x height, m | Level | Health on the record | Race's blow | Race's reach, m | Moves as the game's | Attack list the same as |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Karkinos, Great Crab of Lerna | Here There Be Monsters | HTBMKarkinosRace 017E02 | extra large | 19.8 x 14.9 x 16.8 | 0.6 x the player's | 6315 | 5 | 1.7 | mudcrab | DLC2MudcrabSolstheimRace |
+| Phorcys, Old Man of the Sea | Here There Be Monsters | HTBMPhorcys7Race 01BE74 | extra large | 14.8 x 9.1 x 27.8 | 0.4 x the player's | 5569 | 60 | 7.3 | giant | GiantRace |
+| Ymir, Father of Frost | Here There Be Monsters | HTBMYmirRace 01A337 | extra large | 23.3 x 11.2 x 30.7 | 1 x the player's | 5569 | 20 | 2.8 | atronachfrost | AtronachFrostRace |
+| The Curruid | Here There Be Monsters | HTBMCurruid2Race 020A0E | extra large | 19.5 x 33.5 x 21.2 | 0.1 x the player's | 5469 | 55 | 1.4 | chaurus | ChaurusReaperRace |
+| Iku-Turso, the Eternal | Here There Be Monsters | HTBMIkuTursoRace 017E06 | extra large | 27.5 x 50 x 15.8 | 1.1 x the player's | 5469 | 15 | 0.9 | horker | HorkerRace |
+| The Leviathan | Here There Be Monsters | HTBMLeviathanRace 01E9A4 | extra large | 7.7 x 19.3 x 5.5 | 0.6 x the player's | 5325 | 5 | 0.9 | slaughterfish | SlaughterfishRace |
+| Blue Whale | Blue Whales | BlueWhaleRace 000800 | medium | 9.8 x 37.2 x 4.8 | 1 x the player's | 4725 | 5 | 0.9 | slaughterfish | its own |
+| Shade of Vulom | Wyrmstooth | WTVulomDragonPriestRace C2F9A1 | medium | 1.6 x 0.6 x 2.3 | 100 | from its template | 1 | 0.9 | dragonpriest | none |
+| Hydra | Black Marsh and Valenwood | DragonRace3 18BA1C | extra large | 10.7 x 22.4 x 8.2 | 80 | 1721 | 25 | 3.7 | dragon | DLC1UndeadDragonRace |
+| Alpha Dreugh | Journey to Baan Malur | SoM_I5KDreughRace 4506AF | medium | 2.3 x 1.3 x 3.2 | 40 | 1590 | 1 | 0.9 | dragonpriest | none |
+| Prowler | Project AHO | DwaSpCleaner01Race 6C2B0D | large | 3 x 1.6 x 3.8 | 1.5 x the player's | 1390 | 50 | 2.8 | atronachfrost | its own |
+| Prowler | Project AHO | DwaSpCleaner02Race E2F732 | large | 2.7 x 1.6 x 3.3 | 1.5 x the player's | 1390 | 50 | 2.8 | atronachfrost | its own |
+| Prowler | Project AHO | DwaSpCleaner03Race E34839 | large | 4.7 x 2.4 x 5 | 2.5 x the player's | 1390 | 50 | 2.8 | atronachfrost | its own |
+| Megalodon2 | Megalodon | MegalodonRace 000800 | extra large | 11.8 x 22.2 x 7.9 | 1 x the player's | 1255 | 300 | 0.9 | slaughterfish | its own |
+| Griffin | Black Marsh and Valenwood | GriffinRace 1EDE7D | extra large | 16.7 x 13.9 x 4.1 | 35 | 1196 | 25 | 3.7 | dragon | DLC1UndeadDragonRace |
+| Swamp Leviathan | King of the Murkmire | SwampLeviathanRace 000909 | extra large | 3.5 x 20.1 x 9.1 | 1.5 x the player's | 1180 | 60 | 1.1 | sabrecat | its own |
+| Jormungandr, The Midgard Serpent | Here There Be Monsters | HTBMJormungandr3Race 0416C8 | extra large | 15.3 x 73.9 x 18 | 2 x the player's | 1138 | 25 | 3.7 | dragon | DLC1UndeadDragonRace |
+| Blighted Abomination | Journey to Baan Malur | mihaillameraceABOM 03832F | medium | 2 x 1.4 x 2.9 | 62 | 1110 | 1 | 1.4 | draugr | DLC1SoulCairnSkeletonArmorRace |
+| Malsato the Hungry | Moonpath to Elsweyr | Sload_race 054D12 | medium | 4.3 x 5.5 x 6.3 | 2 x the player's | 1059 | 30 | 2.8 | atronachfrost | its own |
+| Betty Swamp Jelly | Curse of Cipactli | CIPHTBMSwampJellyRace 1ABE46 | large | 1.2 x 1.6 x 2.3 | 40 | 1055 | 45 | 3.7 | netch | DLC2NetchRace |
+| Betty Netch | Project AHO | DwaSpNetchRace 38B40C | large | 2.1 x 3.8 x 5.7 | 40 | 1055 | 45 | 3.7 | netch | DLC2NetchRace |
+| Lamia Queen | Lamia Enemies | zzzM150LE_Lamia_Race 000D61 | medium | 1.6 x 1.4 x 2.3 | 1 x the player's | 1001 | 5 | 1.4 | wisp | WispShadeRace |
+| Cabrakan | Curse of Cipactli | CIPHTBMCabrakanRace 3A2180 | large | 8.9 x 9.2 x 13.7 | 36 | 1000 | 100 | 3.6 | dwarvensteamcenturion | DLC1LD_ForgemasterRace |
+| Blighted Brute | Journey to Baan Malur | mihailcorprushunterraza 051852 | medium | 2.4 x 1 x 2.3 | 60 | 988 | 35 | 2.9 | vampirebrute | its own |
+| Histgaunt | Curse of Cipactli | CIPHTBMHistGauntRace 0FA8CB | medium | 5.8 x 3.4 x 5.4 | 28 | 945 | 50 | 1.4 | spriggan | SprigganMatronRace |
+| Tiamat, Chaos of the Sea | Here There Be Monsters | HTBMTiamatHydraRace 0560A8 | extra large | 26 x 50.6 x 25.2 | 5 x the player's | 940 | 45 | 1.4 | frostbitespider | FrostbiteSpiderRaceGiant |
+| Spike-Ox | Curse of Cipactli | CIPHTBMTrike2Race 197A05 | extra large | 1.5 x 7.3 x 2.6 | 38 | 931 | 65 | 1.8 | mammoth | MammothRace |
+| Huitzilopochtli | Curse of Cipactli | CIPHTBMHackwingBossRace 0F0682 | extra large | 25.3 x 20.3 x 6.8 | 10 | 905 | 25 | 3.7 | dragon | DLC1UndeadDragonRace |
+| Sea Draugen | Here There Be Monsters | HTBMSeaWispRace 01A31C | medium | 4.3 x 4.3 x 3.2 | 25 | 816 | 1 | 1.4 | wisp | WispShadeRace |
+| Kukulkan | Curse of Cipactli | CIPHTBMSerpentRace 0AE839 | extra large | 5.3 x 38.7 x 5.5 | 1 x the player's | 800 | 25 | 3.7 | dragon | DLC1UndeadDragonRace |
+| Wild Centaur | Black Marsh and Valenwood | CentaurRace 22CE7A | medium | 2.6 x 5 x 3.4 | 35 | 715 | 0 | 0.9 | boarriekling | DLC2MountedRieklingRace |
+| Sea Draugen | Here There Be Monsters | HTBMDraugenMaleRace 05BC9C | medium | 1.2 x 0.5 x 2 | 1 | 710 | 1 | 1.4 | draugr | DLC1SoulCairnSkeletonArmorRace |
+| Blighted Puker | Journey to Baan Malur | mihailcorpruspukerrace 03D436 | medium | 1.4 x 0.9 x 2.4 | 42 | 710 | 1 | 1.4 | draugr | DLC1SoulCairnSkeletonArmorRace |
+| Revered Daedroth Titan | Journey to Baan Malur | mihaildaedroth_titan_race 000879 | large | 5 x 7.1 x 5 | 1 x the player's | 710 | 60 | 2.1 | werewolfbeast | its own |
+| Xal Reel-ka | King of the Murkmire | ArgonianRaceAncient 496CCE | medium | 0.9 x 1.4 x 1.7 | 4 x the player's | 699 | 10 | 1.4 | character | OrcRaceVampire |
+| Therium | Moonpath to Elsweyr | TheriumRace 063698 | large | 2.1 x 6 x 4.2 | 1 x the player's | 678 | 13 | 1.8 | deer | its own |
+| Blighted Ghoul | Journey to Baan Malur | mihailcorprusghoulraza 05695A | medium | 1.7 x 0.8 x 1.9 | 32 | 661 | 35 | 2.9 | vampirebrute | its own |
+| Vespar | Project AHO | DwaSpVesparRace D40982 | medium | 2.4 x 4.9 x 2.5 | 32 | 636 | 40 | 1.4 | chaurusflyer | DLC1ChaurusHunterRace |
+| Ixtaxh Voriplasm | King of the Murkmire | VoriplasmRace01 000C79 | medium | 3.3 x 4.7 x 2.1 | 1.5 x the player's | 631 | 15 | 0.9 | horker | its own |
+| Swamp Stalker | King of the Murkmire | SwampStalkerRace 00090D | large | 1.5 x 12.7 x 4.3 | 1.3 x the player's | 630 | 45 | 1.1 | sabrecat | its own |
+| Dreugh Broodmother | Mihail's dreughs | mihaillanddreugh_race3 00096F | large | 3.3 x 3.3 x 3.6 | 1 x the player's | 613 | 60 | 1.4 | frostbitespider | its own |
+| Pale Giant Centipede | King of the Murkmire | mihailgiantcentipede_race2 000B2F | medium | 3.2 x 6.3 x 11.9 | 1 x the player's | 581 | 25 | 1.4 | chaurus | its own |
+| Kwama Warrior | Journey to Baan Malur | SOMRKwamaWarriorRace 1C0F8D | medium | not readable | 25 | 580 | 35 | 2.9 | vampirebrute | DLC1GargoyleRace |
+| Saltwater Crocodile | Journey to Baan Malur | mihailcrocodilesraceSALT 372C8F | medium | 2 x 9.4 x 1.4 | 1 x the player's | 575 | 5 | 0.9 | slaughterfish | its own |
+| Vampiric Xal-Krona | King of the Murkmire | ArgonianBehemothRace 03B045 | medium | 4.2 x 5.3 x 3.8 | 3 x the player's | 540 | 20 | 2.1 | werewolfbeast | WerewolfBeastRace |
+| The Kraken | Here There Be Monsters | HTBMKraken2Race 03E0BE | extra large | 26.3 x 20.5 x 12.8 | 2 x the player's | 540 | 45 | 1.4 | frostbitespider | FrostbiteSpiderRaceGiant |
+| Wamasu | King of the Murkmire | WamasuRace 000800 | medium | 2.9 x 10.4 x 3.2 | 1.2 x the player's | 540 | 50 | 1.9 | sabrecat | its own |
+| Big Caesar | Anglerfish | FA06BigCaesarRace 00080F | large | 4.4 x 11.1 x 4.2 | 30 | 525 | 100 | 0.9 | slaughterfish | SlaughterfishRace |
+| River Troll | King of the Murkmire | TrollRiverRace 49187B | medium | 3.7 x 1 x 2.8 | 26 | 500 | 65 | 2.3 | troll | DLC1TrollFrostRaceArmored |
+| Cliff Racer | Journey to Baan Malur | mihailcliffracerrace 372C97 | medium | not readable | 1 x the player's | 496 | 40 | 1.4 | chaurusflyer | its own |
+| Great Mock Turtle | Curse of Cipactli | CIPHTBMTurtleRace 0123CA | extra large | 3.7 x 5.8 x 3 | 0.5 x the player's | 495 | 65 | 1.8 | mammoth | MammothRace |
+| Slyboots | Project AHO | DwaSpSprigganRace 94C530 | medium | 1.5 x 0.5 x 2.3 | 1 x the player's | 465 | 50 | 1.4 | spriggan | SprigganMatronRace |
+| Giant Snail | King of the Murkmire | BW21GiantSnailRace 0009AA | large | 2.1 x 6.9 x 3.3 | 15 | 463 | 25 | 0.6 | horker | its own |
+| Ashen Giant Centipede | King of the Murkmire | mihailgiantcentipede_race 000B12 | medium | 1.4 x 2.8 x 5.2 | 1 x the player's | 463 | 20 | 1.4 | chaurus | its own |
+| Voracious Hunger | Journey to Baan Malur | mihailhungerraceDUPLICATE001 000912 | small | 1.5 x 1.1 x 1.9 | 1 x the player's | 435 | 20 | 1.4 | vampirebrute | its own |
+| Netch Calf | Curse of Cipactli | CIPHTBMSwampJellyCalfRace 1ABE44 | large | 0.6 x 0.8 x 0.8 | 25 | 430 | 35 | 3.7 | netch | DLC2NetchCalfRace |
+| Netch Calf | Project AHO | DwaSpNetchCalfRace 38B40D | large | 0.9 x 2 x 1.9 | 25 | 430 | 35 | 3.7 | netch | DLC2NetchCalfRace |
+| Alpha Drake | Journey to Baan Malur | SoM_00drakerace 450644 | medium | 1.5 x 3.1 x 1.8 | 21 | 427 | 5 | 0.9 | canine | C06WolfSpiritRace |
+| Deepclaw Denmaster | Moonpath to Elsweyr | AnvilPahmarRaceSabretiger 01F352 | medium | 1 x 3.5 x 2 | 33 | 420 | 35 | 1.2 | sabrecat | DLC1SabreCatGlowRace |
+| Sea Dreugh Arcanist | Mihail's dreughs | mihailseadregh_race_BLUE 00085A | medium | 1.3 x 0.9 x 1.2 | 1 x the player's | 415 | 55 | 1.4 | atronachflame | its own |
+| Imga Brute | Moonpath to Elsweyr | anvilImga_SOK 07847D | medium | 5.4 x 1.6 x 4 | 2 x the player's | 406 | 55 | 1.8 | troll | DLC1TrollRaceArmored |
+| Mating Dreugh | Mihail's dreughs | mihaillanddreugh_race 000969 | large | 3 x 2.7 x 2.7 | 1 x the player's | 404 | 45 | 1.4 | frostbitespider | its own |
+| Cabrakan | Curse of Cipactli | CIPHTBMAluxRace 0FA8D7 | small | 7.8 x 5.5 x 10.9 | 16 | 400 | 20 | 2.8 | atronachfrost | AtronachFrostRace |
+| Nyx | Curse of Cipactli | CIPHTBMSloadRace 0181EB | large | 2.5 x 3.2 x 3.7 | 16 | 400 | 20 | 2.8 | atronachfrost | AtronachFrostRace |
+| Drider | Black Marsh and Valenwood | ZSpiderRace 1C4770 | small | 1.5 x 1.8 x 1 | 1.3 x the player's | 400 | 5 | 1.4 | frostbitespider | DLC2ExpSpiderPackmuleRace |
+| Giant Snake Broodmother | King of the Murkmire | mihailgiantsnakerace 000B6D | medium | 12.5 x 90.8 x 12.9 | 1 x the player's | 380 | 30 | 1.3 | icewraith | its own |
+| Tiamat, Chaos of the Sea | Here There Be Monsters | HTBMTiamat3Race 04DEA7 | extra large | 31.6 x 8.2 x 15.8 | 3 x the player's | 367 | 4 | 1.4 | character | OrcRaceVampire |
+| Rootworm | Curse of Cipactli | CIPHTBMRootworm2Race 0F57B2 | medium | 2.4 x 4.1 x 8.9 | 20 | 346 | 20 | 1.4 | chaurus | DLC1_BF_ChaurusRace |
+| Jimasu | King of the Murkmire | JimasuRace 000956 | medium | 2.3 x 8.2 x 2.1 | 1 x the player's | 340 | 20 | 1.9 | sabrecat | its own |
+| Megalania | Megalania | BW21_MegalaniaRace 000800 | medium | 2.3 x 8.2 x 2.1 | 1 x the player's | 290 | 20 | 1.9 | sabrecat | its own |
+| King Spider Crab | Spider Crabs | SpidercrabRace 000800 | small | 12.8 x 13.8 x 10.1 | 1 x the player's | 265 | 25 | 1.7 | mudcrab | DLC2MudcrabSolstheimRace |
+| Soul of the Kraken | Here There Be Monsters | HTBMKrakenSoulRace 04BE43 | extra large | 19.1 x 26 x 14.4 | 2.5 x the player's | 260 | 45 | 1.4 | frostbitespider | FrostbiteSpiderRaceGiant |
+| Hrímþursar | Here There Be Monsters | HTBMIceGiant2Race 059163 | large | 6.8 x 3.8 x 8.1 | 0.55 x the player's | 245 | 20 | 2.8 | atronachfrost | AtronachFrostRace |
+| Hrímþursar | Here There Be Monsters | HTBMIceGiantRace 017E04 | extra large | 5 x 2.4 x 6.6 | 0.55 x the player's | 245 | 20 | 2.8 | atronachfrost | AtronachFrostRace |
+| Akheilos | Here There Be Monsters | HTBMSharkCarcharodonRace 03289D | medium | 6.5 x 18 x 7.5 | 1 x the player's | 225 | 5 | 0.9 | slaughterfish | SlaughterfishRace |
+| Leech | Giant Leeches | BW21_GiantLeechRace 000879 | extra large | 1.6 x 4.8 x 1.2 | 10 | 192 | 20 | 1.1 | horker | its own |
+| Siligonder | Moonpath to Elsweyr | CentipedeRace 02FBE9 | medium | 3.2 x 8 x 4.6 | 1.5 x the player's | 178 | 20 | 1.4 | chaurus | DLC1_BF_ChaurusRace |
+| Cipactli | Curse of Cipactli | CIPHTBMCipactliALTRace 04AA50 | extra large | 36.1 x 47 x 39.2 | 4 x the player's | 155 | 20 | 2.1 | werewolfbeast | WerewolfBeastRace |
+| Spawn of Karkinos | Here There Be Monsters | HTBMKarkinosSpawnRace 01EF13 | extra large | 3.7 x 2.8 x 2.4 | 0.35 x the player's | 120 | 5 | 1.7 | mudcrab | DLC2MudcrabSolstheimRace |
+| Megalanian | Black Marsh and Valenwood | MegaRace 07CDA5 | medium | 5.1 x 16.1 x 5.9 | 3 x the player's | 120 | 35 | 1.2 | sabrecat | DLC1SabreCatGlowRace |
+| Sea Drake | Curse of Cipactli | CIPHTBMSeaDrakeRace 0F57BE | medium | 2.3 x 12.1 x 2.3 | 3 x the player's | 55 | 5 | 0.9 | slaughterfish | SlaughterfishRace |
+<!-- /table -->
+
+### What each can do: the attack lists
+
+<!-- table:beast attacks -->
+| Creatures | Moves as | Attacks: event, multiplier times the race's blow, what else is on the record |
+|---|---|---|
+| Karkinos, Great Crab of Lerna, Spawn of Karkinos | mudcrab | ComboChop 5 (power); LeftChop 5; LSide 5 (at -90°); RightChop 5; RSide 5 (at 90°); AttackStartLungeBite 8 (power) |
+| Phorcys, Old Man of the Sea | giant | power ForwardPowerAttack 90 (power, staggers, Giant Stomp); power Stomp 90 (power, staggers, Giant Stomp); BackAttack 60 (at 180°); ClubAttack1 60 (staggers); ClubAttack2 60 (staggers); HandSwipeAttack 60; bashStart 60 (staggers) |
+| Ymir, Father of Frost, Cabrakan, Nyx, Hrímþursar | atronachfrost | power ForwardPowerAttack_R1 30 (power, staggers); power PowerAttack_L1 30 (power, staggers, Frost Atronach Attack); Attack_L1 20; Attack_R1 20; bashPowerStart 20 (power, staggers); bashStart 20 (staggers) |
+| The Curruid | chaurus | Bite1 55; Bite2 55; ComboChop 82 (power, staggers); LBite4 55 (Chaurus Poison); LeftChop 55 (at 45°, Rattles); LeftSide 55 (at -90°, Rattles); LHeadBash 55 (staggers, at 45°); RBite3 55 (Chaurus Poison); RHeadBash 55 (staggers, at 45°); RightChop 55 (at 45°, Rattles); RightSide 55 (at 90°, Rattles); AttackStartLungeBite 82 (power, staggers, Chaurus Poison) |
+| Iku-Turso, the Eternal | horker | Attack2 15; AttackLeft1 15; AttackLeft2 no blow; AttackRight1 15; ForwardPowerShort 22 (power, staggers); HorkerSwim 15 |
+| The Leviathan, Akheilos, Sea Drake | slaughterfish | LCross 5; LSlash 5; RCorss 5; RUppercut 5 |
+| Blue Whale | slaughterfish | LCross 125 (staggers); LSlash 125 (staggers); RCorss 125 (staggers); RUppercut 125 (staggers) |
+| Shade of Vulom, Alpha Dreugh | dragonpriest | none: it fights by spells alone |
+| Hydra, Griffin, Jormungandr, The Midgard Serpent, Huitzilopochtli, Kukulkan | dragon | plainBite 38 (staggers); plainBiteLeft 38 (staggers); plainBiteRight 38 (staggers); plainTail 38 (staggers, at 180°, Tail Stagger); plainTailLeft 38 (staggers, at -135°, Tail Stagger); plainTailRight 38 (staggers, at 135°, Tail Stagger); plainWingLeft 25 (staggers, at -90°); plainWingRight 25 (staggers, at 90°) |
+| Prowler | atronachfrost | power ForwardPowerAttack_R1 150 (power, knocks down, staggers); power PowerAttack_L1 75 (power, staggers, Giant Stomp); Attack_L1 45; Attack_R1 50 (Fireball); bashPowerStart 75 (power, knocks down, staggers); bashStart 50 (staggers) |
+| Prowler | atronachfrost | power ForwardPowerAttack_R1 125 (power, knocks down, staggers); power PowerAttack_L1 no blow (Giant Stomp); Attack_L1 75; Attack_R1 75; bashPowerStart 100 (power, knocks down, staggers); bashStart 50 (staggers) |
+| Prowler | atronachfrost | power ForwardPowerAttack_R1 75 (power, staggers, Fire Ball); power PowerAttack_L1 75 (power, staggers, Fire Storm); Attack_L1 50 (Fire Ball); Attack_R1 50 (Fire Ball); bashPowerStart 50 (power, staggers, Fire Ball); bashStart 50 (staggers, Fire Ball) |
+| Megalodon2 | slaughterfish | LCross 300 (staggers); LSlash 300 (staggers); RCorss 300 (staggers); RUppercut 300 (knocks down, staggers) |
+| Swamp Leviathan | sabrecat | Attack1 60 (staggers, Spino Bite); Attack2 120 (power, staggers, Spino Bite); AttackLeft1 90 (knocks down, at -70°, Bleeding Damage); AttackLeft2 60 (Bleeding Damage); AttackRight1 90 (knocks down, at 70°, Bleeding Damage); AttackRight2 60 (Bleeding Damage); ForwardPower no blow (power, Yellow Tick); ForwardPowerShort no blow (Yellow Tick) |
+| Blighted Abomination | draugr | plain1HMBackSlash 1 (Black Heart Blight); plain1HMForwardPower 2 (power, staggers, Black Heart Blight); plain1HMPowerChop 2 (power, staggers, Black Heart Blight); plain1HMPowerSlash 2 (power, staggers, Black Heart Blight); plain1HMSwipe 1 (Black Heart Blight); plain1HMX2 1; plain2HMBackSwipe 1; plain2HMForwardPowerChop 2 (power, staggers); plain2HMForwardSwipe 1; plain2HMPowerChop 2 (power, staggers); plain2HMSlash 1; plainGSBackSlash 1; plainGSChop 2 (power, staggers); plainGSForwardPowerB 2 (power, staggers); plainGSX2 1; AttackStartH2HLeft 1; AttackStartH2HRight 1; bashStart 0 (staggers) |
+| Malsato the Hungry | atronachfrost | power ForwardPowerAttack_R1 60 (power, staggers, Storm Atronach Attack); power PowerAttack_L1 120 (power, staggers, Storm Atronach Attack); Attack_L1 60 (Flame Atronach Attack); Attack_R1 60 (Flame Atronach Attack); bashPowerStart 360 (power, staggers); bashStart 30 (staggers) |
+| Betty Swamp Jelly, Betty Netch | netch | plainLeft 45 (Shock Touch); plainPowerStanding 68 (power, staggers); plainRight 45 (Shock Touch) |
+| Lamia Queen | wisp | Attack1 5 (Brain Rot); Attack2 5 (Brain Rot); TouchPush 5 (power, staggers, Brain Rot); bashStart 5 (staggers, Brain Rot) |
+| Cabrakan | dwarvensteamcenturion | plainBack 100 (staggers, at 180°); plainChop 100 (staggers); plainForwardPowerLeft 150 (power, staggers); plainForwardPowerRight 150 (power, staggers); plainForwardPowerRushLeft 150 (power, staggers); plainForwardPowerRushRight 150 (power, staggers); plainLeft 100 (staggers, at -90°); plainRight 100 (staggers, at 90°); plainSlash 100 (staggers); plainStab 100; bashStart 75 (staggers) |
+| Blighted Brute | vampirebrute | power ForwardPowerAttack 192 (power, staggers, Black Heart Blight); power ForwardPowerDash 210 (power, staggers, Black Heart Blight); power Standing 52 (power, staggers); attackL 35; attackR 140 (Black Heart Blight) |
+| Histgaunt, Slyboots | spriggan | L1 50 (Spriggan Poison); PowerAttackForward 75 (power, staggers, Spriggan Poison); PowerAttackForwardShort 75 (staggers, Spriggan Poison); R1 50 (Spriggan Poison); bashStart 50 |
+| Tiamat, Chaos of the Sea, The Kraken, Soul of the Kraken | frostbitespider | plain 45; Bite1 68 (power, staggers, Frostbite Poison); Bite2 68 (power, staggers, Frostbite Poison); ComboChop 45 (power, staggers); LeftChop 45; RightChop 45; AttackStartLungeBite 68 (power, staggers, Frostbite Poison); bashPowerStart 18 (power); bashStart 45 |
+| Spike-Ox, Great Mock Turtle | mammoth | Attack1 65 (staggers); Attack2 65 (staggers); AttackLeft1 65 (staggers, at -90°); AttackRight1 65 (staggers, at 90°); ForwardPower 98 (power, staggers); StandingPower 98 (power, staggers) |
+| Sea Draugen | wisp | Attack1 1; Attack2 1; TouchPush 1 (power, staggers); bashStart 1 (staggers) |
+| Wild Centaur | boarriekling | Attack1 0; AttackLeft1 0; AttackRight1 0; ForwardPowerLarge 0 (power, staggers); ForwardPowerShort 0 (power, staggers); StandingPower 0 (power) |
+| Sea Draugen | draugr | plain1HMBackSlash 1; plain1HMForwardPower 2 (power, staggers); plain1HMPowerChop 2 (power, staggers); plain1HMPowerSlash 2 (power, staggers); plain1HMSwipe 1; plain1HMX2 1; plain2HMBackSwipe 1; plain2HMForwardPowerChop 2 (power, staggers); plain2HMForwardSwipe 1; plain2HMPowerChop 2 (power, staggers); plain2HMSlash 1; plainGSBackSlash 1; plainGSChop 2 (power, staggers); plainGSForwardPowerB 2 (power, staggers); plainGSX2 1; AttackStartH2HLeft 1; AttackStartH2HRight 1; bashStart 0 (staggers) |
+| Blighted Puker | draugr | plain1HMBackSlash 1 (Black Heart Blight); plain1HMForwardPower 2 (power, staggers, Black Heart Blight); plain1HMPowerChop 2 (power, staggers, Black Heart Blight); plain1HMPowerSlash 2 (power, staggers, Black Heart Blight); plain1HMSwipe 1 (Black Heart Blight); plain1HMX2 1 (Black Heart Blight); plain2HMBackSwipe 1; plain2HMForwardPowerChop 2 (power, staggers); plain2HMForwardSwipe 1; plain2HMPowerChop 2 (power, staggers); plain2HMSlash 1; plainGSBackSlash 1; plainGSChop 2 (power, staggers); plainGSForwardPowerB 2 (power, staggers); plainGSX2 1; AttackStartH2HLeft 1; AttackStartH2HRight 1; bashStart 0 (staggers) |
+| Revered Daedroth Titan | werewolfbeast | AttackStartBackHand no blow (power, staggers, StaggerFun); AttackStartDual no blow (power, staggers); AttackStartDualRunning no blow; AttackStartDualSprinting no blow; AttackStartHowlExplode 180 (Daedroth Stagger Attack); plainLeft 120 (Daedroth Stagger Attack); AttackStartLeftPower 180 (power, staggers, Daedroth Stagger Attack); AttackStartLeftRunningPower no blow (power, staggers, StaggerFun); AttackStartLeftSide 120 (at -45°, Daedroth Stagger Attack); AttackStartLeftSprinting no blow (knocks down); plainRight 60 (Daedroth Stagger Attack); plainRightPower 180 (power, staggers, Daedroth Stagger Attack); AttackStartRightRunningPower no blow (power, staggers, StaggerFun); AttackStartRightSide 120 (at 45°, Daedroth Stagger Attack); AttackStartRightSprinting no blow (knocks down) |
+| Xal Reel-ka | character | power 2HMSprint 20 (power, staggers); power 2HWSprint 20 (power, staggers); power MC_1HMLeft 22 (power, staggers, at -90°); power MC_1HMRight 22 (power, staggers, at 90°); power Sprint 20 (power, staggers); power SprintLeftHand 20 (power, staggers); attackPowerStartBackLeftHand 20 (power, staggers); attackPowerStartBackward 20 (power, staggers); attackPowerStartDualWield 15 (power, staggers); attackPowerStartForward 20 (power, staggers); attackPowerStartForwardH2HLeftHand 20 (power, staggers); attackPowerStartForwardH2HRightHand 20 (power, staggers); attackPowerStartForwardLeftHand 20 (power, staggers); attackPowerStartH2HCombo 10 (power); attackPowerStartInPlace 20 (power, staggers); attackPowerStartInPlaceLeftHand 20 (power, staggers); attackPowerStartLeft 20 (power, staggers); attackPowerStartLeftLeftHand 20 (power, staggers); attackPowerStartRight 20 (power, staggers); attackPowerStartRightLeftHand 20 (power, staggers); plain 10; MC 10; MC_1HMLeft 12 (at -90°); MC_1HMRight 12 (at 90°); plainDualWield 10; AttackStartH2HLeft 10; AttackStartH2HRight 10; plainLeftHand 10; plainSprint 10; plainSprintLeftHand 10; bashPowerStart 15 (power, staggers); bashStart 5 (staggers) |
+| Therium | deer | Attack1 65; Attack2 65 (power, staggers); AttackLeft1 65; AttackLeft2 65; AttackRight1 65; AttackRight2 65; ForwardPower 130; ForwardPowerShort 91; SkeeverLungeLong 39; SkeeverLungeMedium 39; SkeeverLungeShort 13; StandingPower 65 |
+| Blighted Ghoul | vampirebrute | power ForwardPowerAttack 52 (power, staggers); power ForwardPowerDash 35 (power, staggers); power Standing 52 (power, staggers); attackL 105 (Black Heart Blight); attackR 105 (Black Heart Blight) |
+| Vespar | chaurusflyer | power GroundDive 60 (power, staggers); power PowerAttack 40 (power); AttackLtoR 40; AttackRtoL 40 |
+| Ixtaxh Voriplasm | horker | Attack2 15 (Voriplasm Colonizing); AttackLeft1 15 (Voriplasm Colonizing); AttackLeft2 15 (Voriplasm Acid); AttackRight1 no blow (Swamp Rot); ForwardPowerShort 15 (power, staggers, Voriplasm Acid); HorkerSwim no blow (Voriplasm Colonizing) |
+| Swamp Stalker | sabrecat | Attack1 45 (staggers, Baryonyx Bite); Attack2 90 (power, staggers, Baryonyx Bite); AttackLeft1 68 (at -70°, Bleeding Damage); AttackLeft2 45 (Bleeding Damage); AttackRight1 68 (at 70°, Bleeding Damage); AttackRight2 45 (Bleeding Damage); ForwardPower no blow (power, Yellow Tick); ForwardPowerShort no blow (Yellow Tick) |
+| Dreugh Broodmother | frostbitespider | plain 60; Bite1 90 (power, staggers); Bite2 90 (power, staggers); ComboChop 120 (power, staggers, Thunderbolt); LeftChop 120 (Land Dreugh Jump Attack); RightChop 120 (Land Dreugh Jump Attack); AttackStartLungeBite 90 (power, staggers, Land Dreugh Jump Attack); bashPowerStart 24 (power); bashStart 60 |
+| Pale Giant Centipede | chaurus | Bite1 50; Bite2 50; ComboChop 62 (power, staggers, Giant Centipede Venom Spit); LBite4 50; LeftChop 50 (at 45°); LeftSide 50 (at -90°); LHeadBash 50 (staggers, at 45°, Centipede Attack); RBite3 50; RHeadBash 50 (staggers, at 45°, Centipede Attack); RightChop 50 (at 45°); RightSide 50 (at 90°); AttackStartLungeBite 38 (power, staggers) |
+| Kwama Warrior | vampirebrute | power ForwardPowerAttack 52 (power, staggers, Absorb Health); power ForwardPowerDash 35 (power, staggers, Absorb Health); power Standing 52 (power, staggers, Absorb Health); attackL 35 (Absorb Health); attackR 35 (Absorb Health) |
+| Saltwater Crocodile | slaughterfish | LCross 370 (Ataxia); LSlash 490; RCorss 370 (Ataxia); RUppercut 490 |
+| Vampiric Xal-Krona | werewolfbeast | AttackStartBackHand 6 (power, staggers, StaggerFun); AttackStartDual 20 (power, staggers, Hist Fever); AttackStartDualRunning 20 (Hist Fever); AttackStartDualSprinting 20 (Hist Fever); AttackStartHowlExplode 20; plainLeft 20 (Hist Fever); AttackStartLeftPower 20 (power, staggers, Hist Fever); AttackStartLeftRunningPower 26 (power, staggers, StaggerFun); AttackStartLeftSide 20 (at -45°, Hist Fever); AttackStartLeftSprinting 40 (knocks down, Hist Fever); plainRight 20 (Hist Fever); plainRightPower 20 (power, staggers, Hist Fever); AttackStartRightRunningPower 26 (power, staggers, StaggerFun); AttackStartRightSide 20 (at 45°, Hist Fever); AttackStartRightSprinting 40 (knocks down, Hist Fever) |
+| Wamasu | sabrecat | Attack1 50 (power, staggers, Storm Atronach Attack); Attack2 50 (power, staggers, Storm Atronach Attack); AttackLeft1 80 (at -90°, Swamp Rot); AttackLeft2 80 (Swamp Rot); AttackRight1 80 (at 90°, Swamp Rot); AttackRight2 no blow (Swamp Rot); ForwardPower no blow (power, Swamp Rot); ForwardPowerShort no blow (power, Swamp Rot) |
+| Big Caesar | slaughterfish | LCross 100; LSlash 100; RCorss 100; RUppercut 100 |
+| River Troll | troll | plainBackwardPower 65 (power); plainForwardPower 98 (power, staggers); plainForwardPowerRush 65 (power); plainLeftA 65; plainLeftB 98 (power, staggers); plainLeftC 65; plainLeftD 65; plainPowerComboA 65 (power); plainPowerComboB 65 (power); plainPowerComboC 65 (power); plainPowerX2 65 (power, staggers); plainRightA 65; plainRightB 65; plainRightC 78; plainRightD 78; plainRightPower 98 (power, staggers); bashStart 65 |
+| Cliff Racer | chaurusflyer | power GroundDive 60 (power, staggers); power PowerAttack 40 (power); AttackLtoR 40; AttackRtoL 40 |
+| Giant Snail | horker | Attack2 25; AttackLeft1 25; AttackLeft2 25; AttackRight1 25; ForwardPowerShort 38 (power, knocks down, staggers, Snail Slime); HorkerSwim 25 |
+| Ashen Giant Centipede | chaurus | Bite1 40; Bite2 40; ComboChop 50 (power, staggers, Giant Centipede Venom Spit); LBite4 40; LeftChop 40 (at 45°); LeftSide 40 (at -90°); LHeadBash 40 (staggers, at 45°, Centipede Attack); RBite3 40; RHeadBash 40 (staggers, at 45°, Centipede Attack); RightChop 40 (at 45°); RightSide 40 (at 90°); AttackStartLungeBite 30 (power, staggers) |
+| Voracious Hunger | vampirebrute | power ForwardPowerAttack 20 (power, staggers, Hunger Drain Fatigue); power ForwardPowerDash 20 (power, staggers); power Standing 20 (Hunger Paralyzing Touch); attackL 20 (Hunger Drain Fatigue); attackR 20 (Hunger Drain Fatigue) |
+| Netch Calf | netch | plainLeft 35 (Shock Touch); plainPowerStanding 52 (power, staggers); plainRight 35 (Shock Touch) |
+| Alpha Drake | canine | Attack1 5; Attack2 5; AttackLeft1 5; AttackLeft2 5; AttackRight1 5; AttackRight2 5; ForwardPower 8 (power, staggers, Rockjoint); ForwardPowerShort 8 (power, staggers, Rockjoint); SkeeverLungeLong 8 (staggers, Rockjoint); SkeeverLungeMedium 5 (Rockjoint); SkeeverLungeShort 8 (staggers, Rockjoint); StandingPower 8 (power, staggers, Rockjoint) |
+| Deepclaw Denmaster, Megalanian | sabrecat | Attack1 52 (power, staggers); Attack2 52 (power, staggers); AttackLeft1 35 (at -90°); AttackLeft2 35; AttackRight1 35 (at 90°); AttackRight2 35; ForwardPower 52 (power, staggers, Witbane); ForwardPowerShort 52 (power, staggers, Witbane) |
+| Sea Dreugh Arcanist | atronachflame | L1 55; PowerAttackForward1 82 (staggers); PowerAttackForward2 82 (staggers); R1 55 (Wall of Water) |
+| Imga Brute | troll | plainBackwardPower 55 (power); plainForwardPower 82 (power, staggers); plainForwardPowerRush 55 (power); plainLeftA 55; plainLeftB 82 (power, staggers); plainLeftC 55; plainLeftD 55; plainPowerComboA 55; plainPowerComboB 55; plainPowerComboC 55; plainPowerX2 55 (power, staggers); plainRightA 55; plainRightB 55; plainRightC 66; plainRightD 66; plainRightPower 82 (power, staggers); bashStart 55 |
+| Mating Dreugh | frostbitespider | plain 45; Bite1 68 (power, staggers); Bite2 68 (power, staggers); ComboChop 45 (power, staggers, Thunderbolt); LeftChop 45 (Land Dreugh Jump Attack); RightChop 45 (Land Dreugh Jump Attack); AttackStartLungeBite 68 (power, staggers, Land Dreugh Jump Attack); bashPowerStart 18 (power); bashStart 45 |
+| Drider | frostbitespider | Bite1 5 (Frostbite Poison); Bite2 5 (Frostbite Poison); ComboChop 3 (power, staggers); LeftChop 2; RightChop 2; AttackStartLungeBite 8 (power, staggers, Frostbite Poison); bashStart 5 |
+| Giant Snake Broodmother | icewraith | power GroundDive 45 (power, staggers, Ice Bite); power PowerAttack 45 (power, staggers, Giant Snake Venom); AttackLtoR 30 (Giant Snake Venom); AttackRtoL 30 (Giant Snake Venom) |
+| Tiamat, Chaos of the Sea | character | power 2HMSprint 8 (power, staggers); power 2HWSprint 8 (power, staggers); power MC_1HMLeft 9 (power, staggers, at -90°); power MC_1HMRight 9 (power, staggers, at 90°); power Sprint 8 (power, staggers); power SprintLeftHand 8 (power, staggers); attackPowerStartBackLeftHand 8 (power, staggers); attackPowerStartBackward 8 (power, staggers); attackPowerStartDualWield 6 (power, staggers); attackPowerStartForward 8 (power, staggers); attackPowerStartForwardH2HLeftHand 8 (power, staggers); attackPowerStartForwardH2HRightHand 8 (power, staggers); attackPowerStartForwardLeftHand 8 (power, staggers); attackPowerStartH2HCombo 4 (power); attackPowerStartInPlace 8 (power, staggers); attackPowerStartInPlaceLeftHand 8 (power, staggers); attackPowerStartLeft 8 (power, staggers); attackPowerStartLeftLeftHand 8 (power, staggers); attackPowerStartRight 8 (power, staggers); attackPowerStartRightLeftHand 8 (power, staggers); plain 4; MC 4; MC_1HMLeft 5 (at -90°); MC_1HMRight 5 (at 90°); plainDualWield 4; AttackStartH2HLeft 4; AttackStartH2HRight 4; plainLeftHand 4; plainSprint 4; plainSprintLeftHand 4; bashPowerStart 6 (power, staggers); bashStart 2 (staggers) |
+| Rootworm, Siligonder | chaurus | Bite1 20; Bite2 20; ComboChop 30 (power, staggers); LBite4 20 (Chaurus Poison); LeftChop 20 (at 45°, Rattles); LeftSide 20 (at -90°, Rattles); LHeadBash 20 (staggers, at 45°); RBite3 20 (Chaurus Poison); RHeadBash 20 (staggers, at 45°); RightChop 20 (at 45°, Rattles); RightSide 20 (at 90°, Rattles); AttackStartLungeBite 30 (power, staggers, Chaurus Poison) |
+| Jimasu | sabrecat | Attack1 20 (power, staggers, Varanid Bite); Attack2 20 (power, staggers, Varanid Bite); AttackLeft1 32 (at -90°, Slash and Tear); AttackLeft2 32 (Slash and Tear); AttackRight1 32 (at 90°, Slash and Tear); AttackRight2 no blow (Yellow Tick); ForwardPower no blow (power, Yellow Tick); ForwardPowerShort no blow (power, Yellow Tick) |
+| Megalania | sabrecat | Attack1 20 (power, staggers, Varanid Bite); Attack2 20 (power, staggers, Varanid Bite); AttackLeft1 32 (at -90°, Slash and Tear); AttackLeft2 32 (Slash and Tear); AttackRight1 32 (at 90°, Slash and Tear); AttackRight2 no blow; ForwardPower no blow (power); ForwardPowerShort no blow (power) |
+| King Spider Crab | mudcrab | ComboChop 25 (power); LeftChop 25; LSide 25 (at -90°); RightChop 25; RSide 25 (at 90°); AttackStartLungeBite 38 (power) |
+| Leech | horker | Attack2 20 (Drain Blood); AttackLeft1 20 (All Diseases); AttackLeft2 no blow (Drain Blood); AttackRight1 20 (All Diseases); ForwardPowerShort 30 (power, staggers, All Diseases); HorkerSwim 20 (All Diseases) |
+| Cipactli | werewolfbeast | AttackStartBackHand 6 (power, staggers, StaggerFun); AttackStartDual 20 (power, staggers); AttackStartDualRunning 20; AttackStartDualSprinting 20; AttackStartHowlExplode 20; plainLeft 20; AttackStartLeftPower 20 (power, staggers); AttackStartLeftRunningPower 26 (power, staggers, StaggerFun); AttackStartLeftSide 20 (at -45°); AttackStartLeftSprinting 40 (knocks down); plainRight 20; plainRightPower 20 (power, staggers); AttackStartRightRunningPower 26 (power, staggers, StaggerFun); AttackStartRightSide 20 (at 45°); AttackStartRightSprinting 40 (knocks down) |
+<!-- /table -->
+
+### Their spells
+
+<!-- table:beast spells -->
+| Creature | Spells, shouts and abilities on its race and actors |
+|---|---|
+| Karkinos, Great Crab of Lerna | Crab claws, Mudcrab abilities |
+| Phorcys, Old Man of the Sea | Giant Stomp, Magic Resistance |
+| Ymir, Father of Frost | Frost Atronach abilities, Frost atronach fx, Wisp abilities |
+| The Curruid | Chaurus Poison, Chaurus effects |
+| Iku-Turso, the Eternal | Horker abilities |
+| Shade of Vulom | Dragon Priest abilities, Ebonyflesh, Ghost Ability, Mayhem, Vulom's Blizzard, Vulom's Drain Life, Vulom's Fire Storm, Vulom's Greater Ward, Vulom's Lightning Storm, Vulom's Raise Dead |
+| Hydra | Chain Lightning, Chaurus Poison, Dragon abilities, Fire Breath, Fire Dragon abilities, Flame Atronach abilities, Frost Breath, Frostbite Poison |
+| Alpha Dreugh | Chain Lightning, Fast Healing, Fire Breath, Fireball, Firebolt, Flames, Frostbite, Healing, Ice Spike, Ice Storm, Icy Spear, Lightning Bolt, Sparks, Steadfast Ward, Stoneflesh |
+| Prowler | Cleaner Abilities, Dwarven resistances |
+| Prowler | Cleaner Abilities, Dwarven resistances |
+| Prowler | Cleaner Abilities, Dwarven resistances |
+| Griffin | Cyclone, Dragon abilities, Flame Atronach abilities, Storm Call |
+| Swamp Leviathan | Resist Disease, Underwater Benefits, Underwater Flurry |
+| Jormungandr, The Midgard Serpent | Dragon Bite, Flame Atronach abilities, Frost Breath, Ice Storm, Jormungandr Abilities, Tail Stagger |
+| Blighted Abomination | Corprus Abilities |
+| Malsato the Hungry | Necro Skeleton Ability |
+| Betty Swamp Jelly | Netch abilities |
+| Betty Netch | Netch abilities |
+| Lamia Queen | Balyna's Balm, Chain Lightning, Ebonyflesh, Egg Mother Spear, Fast Healing, Fireball, Firebolt, Flames, Frostbite, Ice Spike, Ice Storm, Icy Spear, Incinerate, Ironflesh, Lightning Bolt, Lightning Cloak, Oakflesh, Sparks, Stoneflesh, Thunderbolt, zzzM150LE_Lamia_Ab_All, zzzM150LE_Lamia_Ab_Fire, zzzM150LE_Lamia_Ab_Frost, zzzM150LE_Lamia_Ab_Shock |
+| Cabrakan | Ash Breath, Ash Spray, Cyclone, Dwarven centurion abilities, Dwarven resistances, Flame Explosion, Whirlwind Cloak |
+| Blighted Brute | Corprus Abilities |
+| Histgaunt | Burnt Spriggan abilities, Flames |
+| Tiamat, Chaos of the Sea | Chain Lightning, Fast Healing, Frost Cloak, Ghost Ability, Ice Cloak Freeze, Lightning Bolt, Lightning Cloak, Lightning Cloak Drain, Lightning Storm, Steadfast Ward, Steam breath, Stoneflesh, Storm Atronach Attack, Storm Atronach abilities, Summon Sea Draugen, Summon Sea Ghost, Summon Spawn of Jormungandr, Summon Spawn of Karkinos, Summon Spawn of Leviathan, Summon Spawn of Ymir |
+| Spike-Ox | Mammoth abilities |
+| Huitzilopochtli | Dragon Bite, Fire Ball, Fire Dragon abilities, Flame Atronach abilities, Solar Storm, Sunbeam |
+| Sea Draugen | Chill Touch, Ice Storm, Ice Volley, Summon Sea Ghost, Wisp abilities |
+| Kukulkan | Ancient Xanmeer Summon, Dragon Bite, Dragon Disarm, Dragon Unrelenting Force, Dragon abilities, Fire Dragon abilities, Flame Atronach abilities, Venom Spit |
+| Wild Centaur | Riekling Abilities |
+| Sea Draugen | Draugr Abilities |
+| Blighted Puker | Corprus Abilities, Corprus Puke |
+| Revered Daedroth Titan | Fire Breath, Werewolf Abilities |
+| Xal Reel-ka | Conjure Flame Atronach, Conjure Frost Atronach, Conjure Spectral Wamasu, Conjure Storm Atronach, Dread Zombie, Ebonyflesh, Fast Healing, Firebolt, Frostbite, Grand Healing, Greater Ward, Histskin, Ironflesh, Lightning Bolt, Lightning Cloak, Raise Zombie, Resist Disease, Sparks, Waterbreathing |
+| Blighted Ghoul | Corprus Abilities |
+| Ixtaxh Voriplasm | Flame Atronach abilities |
+| Swamp Stalker | Flurry, Resist Disease, Underwater Benefits |
+| Dreugh Broodmother | Dreugh Range Attack, Land Dreugh abilities |
+| Pale Giant Centipede | Giant Centipede Venom Spit, Spriggan abilities |
+| Kwama Warrior | Gargoyle Abilities, Gargoyle Visual FX |
+| Saltwater Crocodile | Mudcrab abilities |
+| Vampiric Xal-Krona | Behemoth Abilities, Resist Frost, Vampire's Servant, Vampiric Drain, Vampiric Strength, Weakness to Fire |
+| The Kraken | Shock Spit |
+| Wamasu | Frost Atronach abilities |
+| Big Caesar | Weakness to Fire |
+| River Troll | River Troll abilities |
+| Cliff Racer | Call Cliff Racer, Chaurus effects |
+| Great Mock Turtle | Mammoth abilities |
+| Slyboots | Drain Life, Flames |
+| Giant Snail | Flame Atronach abilities |
+| Ashen Giant Centipede | Giant Centipede Venom Spit, Spriggan abilities |
+| Voracious Hunger | mihailhungerABentrace_spell, mihailhungerABentrace_spell2 |
+| Netch Calf | Netch abilities |
+| Netch Calf | Netch abilities |
+| Sea Dreugh Arcanist | abilities, Land Dreugh abilities, Sea Witch Healing, Torrent |
+| Imga Brute | Troll abilities |
+| Mating Dreugh | Dreugh Range Attack, Land Dreugh abilities |
+| Cabrakan | Ashspawn Death FX, Firebolt |
+| Nyx | Ashspawn Death FX, Frost Atronach abilities, Frost atronach fx |
+| Drider | Conjure Dremora Lord, Fireball, Frostbite, Frostbite Poison, Lightning Cloak |
+| Giant Snake Broodmother | DLC2TameDragonNoFlyAbility, Dragon abilities |
+| Tiamat, Chaos of the Sea | AbBlizzardCastBodyFX, AbLightningStormCastBodyFX, Chain Lightning, Fast Healing, Frost Atronach abilities, Frost Breath, Frost Cloak, Frost atronach fx, Highborn, Ice Cloak Freeze, Ice Form, Lightning Bolt, Lightning Cloak, Lightning Cloak Drain, Lightning Storm, MQ206AlduinFirestormSpell, Steadfast Ward, Steam breath, Stoneflesh, Storm Atronach Attack, Storm Atronach abilities, Storm Call, Summon Sea Draugen, Summon Sea Ghost, Summon Spawn of Jormungandr, Summon Spawn of Karkinos, Summon Spawn of Leviathan, Summon Spawn of Ymir, Unrelenting Force |
+| Rootworm | Chaurus Poison, Chaurus effects |
+| Jimasu | Lightning Cloak Drain, Megalania abilities, Slash and Tear, Varanid Bite |
+| King Spider Crab | Crab claws, Mudcrab abilities |
+| Soul of the Kraken | Ghost Ability, Shock Spit |
+| Hrímþursar | Frost Atronach abilities, Frost atronach fx |
+| Hrímþursar | Frost Atronach abilities, Frost atronach fx |
+| Leech | Leech Abilities |
+| Siligonder | Chaurus Poison, Chaurus effects |
+| Cipactli | Night Eye, Werewolf Abilities, Werewolf Claws |
+| Spawn of Karkinos | Crab claws, Mudcrab abilities |
+| Megalanian | Frostbite Poison, Slow Time |
+<!-- /table -->
+
+### The idle records of each behaviour
+
+An idle record gives an event that a package or a script can play on the creature: a roar, a stagger, a feeding, a rise from the ground. The full lists are at the end of the data file, one line for each behaviour.
+
+<!-- table:beast moves -->
+| Behaviour | Bosses above that use it | Attack events in the idle records | Other events in the idle records |
+|---|---|---|---|
+| atronachflame | 1 | none | 24 |
+| atronachfrost | 9 | none | 20 |
+| boarriekling | 1 | none | 20 |
+| canine | 1 | none | 30 |
+| character | 2 | attackPowerStart_MC_1HMLeft, attackPowerStart_MC_1HMRight, attackPowerStartBackLeftHand, attackPowerStartDualWield, attackPowerStartForwardH2HLeftHand, attackPowerStartForwardH2HRightHand, attackPowerStartH2HCombo, attackPowerStartInPlaceLeftHand, attackPowerStartLeft, attackPowerStartLeftLeftHand, attackPowerStartRightLeftHand, attackRelease, attackReleaseL, attackStart, attackStart_MC_1HMLeft, attackStart_MC_1HMRight, attackStartDualWield, AttackStartH2HLeft, AttackStartH2HRight, attackStartLeftHand | 661 |
+| chaurus | 5 | attackStop | 27 |
+| chaurusflyer | 2 | none | 22 |
+| deer | 1 | none | 28 |
+| dragon | 5 | none | 64 |
+| dragonpriest | 2 | none | 36 |
+| draugr | 3 | attackRelease, attackStart1HMBackSlash, attackStart1HMPowerChop, attackStart1HMPowerSlash, attackStart1HMSwipe, attackStart1HMX2, attackStart2HMAttackChop, attackStart2HMForwardPowerChop, attackStart2HMPowerChop, attackStart2HMSlash, attackStartGSBackSlash, attackStartGSChop, attackStartGSForwardPowerB, attackStartGSX2, attackStartH2HLeft, attackStartH2HRight, attackStop | 70 |
+| dwarvensteamcenturion | 1 | none | 29 |
+| frostbitespider | 6 | attackStop | 24 |
+| giant | 1 | attackStart_ClubAttack1, attackStart_HandSwipeAttack | 29 |
+| horker | 4 | none | 29 |
+| icewraith | 1 | none | 15 |
+| mammoth | 2 | none | 18 |
+| mudcrab | 3 | none | 20 |
+| netch | 4 | attackStartLeft, attackStartPowerStanding, attackStartRight | 17 |
+| sabrecat | 7 | none | 30 |
+| slaughterfish | 7 | none | 16 |
+| spriggan | 2 | none | 30 |
+| troll | 2 | none | 30 |
+| vampirebrute | 4 | attackStart_attackL, attackStart_attackR | 19 |
+| werewolfbeast | 3 | attackStartLeft, AttackStartLeftPower, AttackStartRightPower | 29 |
+| wisp | 2 | none | 23 |
+<!-- /table -->
+
+### Every other creature of the mods
+
+<!-- table:beast rest -->
+| Mod | Races | Each race, its length in metres and the health on its strongest actor |
+|---|---|---|
+| Anglerfish | 1 | FA06AnglerfishRace (2.8 m, 360) |
+| Black Marsh and Valenwood | 7 | BMNagaRace (2 m, 369); DragonRaceDUPLICATE001 (no actor uses it); DragonRace2 (no actor uses it); ArgonianRaceDUPLICATE001 (no actor uses it); LoathialTribe (no actor uses it); Succubusrace (1.9 m, 0); ZombieRace (2 m, 331) |
+| Bloodmoon dungeons | 1 | BloodmoonMudcrabMerchantRaceNEW (1.9 m, 35) |
+| Curse of Cipactli | 34 | CIPHTBMCrocodileRace (7 m, 360); CIPHTBMSwampRatRace (1.1 m, 15); CIPHTBMLizardRace (2.1 m, 120); CIPHTBMHackwing2Race (4.7 m, 145); CIPHTBMFrogRace (0.8 m, 25); CIPHTBMCipactliRace (no actor uses it); CIPHTBMBrushBoarRace (1.8 m, 210); CIPHTBMMudRunnerRace (2.7 m, 50); CIPHTBMSnakeRace (no actor uses it); CIPHTBMMudSharkRace (1 m, 360); CIPHTBMShineRaceD (2.5 m, 100); CIPHTBMJaguarRace (2.7 m, 150); CIPHTBMCentipedeRace (2.6 m, 10); CIPHTBMMosquitoRace (1.1 m, 45); CIPHTBMMireGauntRace (2.5 m, 195); CIPHTBMBloodFliesRace (size not readable, 70); CIPHTBMDuckbillRace (5.8 m, 50); CIPHTBMDuckBillMaleRace (5 m, 22); CIPHTBMGallimimusRace (2.6 m, 22); CIPHTBMTrikeRace (3.3 m, 22); CIPHTBMDuckbillBabyRace (2.5 m, 15); CIPHTBMSkeletonArgRace (2 m, 50); CIPHTBMWamasuRace (7 m, 137); CIPHTBMBantamGuarRace (0.9 m, 25); mihailvoriplasmrace2 (1.7 m, 113); mihailvoriplasmrace (2.3 m, 136); CIPHTBMRipperEelRace (6 m, 35); mihailwillothewisprace (1.6 m, 60); CIPHTBMBehemothRace (2.5 m, 95); CIPHTBMBogBlightRace (2.1 m, 150); CIPHTBMBogBlightFRace (no actor uses it); mihailsnakeraceRATTLE (4.4 m, 50); mihailsnakerace (4.7 m, 50); mihailsnakeraceVIPER (3.5 m, 50) |
+| Giant Leeches | 3 | BW21_SmallLeechRace (1.8 m, 192); BW21_MediumLeechRace (2.7 m, 192); BW21_LargeLeechRace (3.6 m, 192) |
+| Goliath Groupers | 1 | GoliathGrouperRace (3.2 m, 360) |
+| Gorgons (Medusa) | 1 | GorgonRace (3.2 m, 140) |
+| Here There Be Monsters | 8 | HTBMTiamat2Race (no actor uses it); HTBMTiamatSoul2Race (4.3 m, 231); HTBMSeaTiamatSoulRace (no actor uses it); HTBMSharkRace (7.7 m, 30); HTBMSeaGhost2Race (1.3 m, 95); HTBMLeviathanSpawnRace (4.3 m, 130); HTBMAtaliRace (2.4 m, 75); HTBMDraugenMaleBRace (2.3 m, 120) |
+| Journey to Baan Malur | 34 | ScuttlerRace (no actor uses it); mihailcorprusstalkerrace (no actor uses it); SoM_00guarrace (no actor uses it); DunmerRaceChild (1.3 m, 0); mihailbanekamp_race (no actor uses it); mihailbanekin_raceFIRE (size not readable, 77); mihailhighclannfear_race (2.8 m, 310); SOMRKwamaForagerRaceNEW (4 m, 185); nixoxrace (2.9 m, 355); Som_00DraugrSpiritRacesmm (no actor uses it); nixoxraceMOUNT (2.8 m, 355); mihailguar_race_tiger (no actor uses it); mihailcrocodilesrace (4.7 m, 75); mihailcrabmerchantrace (size not readable, 154); SOMRKwamaForagerRace (no actor uses it); 00OrnadaRace (no actor uses it); 00DesertScorpionRace (no actor uses it); mihailguar_race (2.9 m, 275); mihailbantamguarrace (0.9 m, 25); mihailkagoutiraceDUPLICATE001 (2.1 m, 215); mihailnixhoundrace (1.6 m, 152); GoblinRace (2.2 m, 356); KwamaWorkerRaceNEW (no actor uses it); SOMRKwamaScribRace (no actor uses it); SOMRKwamaWorkerRace (no actor uses it); mihailguar_race_pony (1.2 m, 111); mihailnixhound_race (1.5 m, 160); SoM_00BoarRace (no actor uses it); SoM_00bonehorrorspiderrace (no actor uses it); mihailbanekin_race (no actor uses it); AlitRace (3.1 m, 390); mihailinfantcorprusrace (no actor uses it); mihailcorprussorcererrace (no actor uses it); mihailscamp_race (1.6 m, 171) |
+| King of the Murkmire | 23 | AlitRace (2.1 m, 215); KotuGavaRace (1.4 m, 91); KotuGavaGiantRace (4 m, 253); BW21LargeSnailRace (4.5 m, 166); BW21SnailRace (2.7 m, 30); NagaRace (2.4 m, 339); mihailseaturtle_npc_race (no actor uses it); CrocodileWaterRace (7.8 m, 275); CrocodileSaltWaterRace (no actor uses it); mihailfrog_race (1 m, 25); mihailarachasrace (no actor uses it); mihailarachasraceARMORED (no actor uses it); mihailarachasracePOISON (no actor uses it); mihailarachasraceYOUNG (no actor uses it); mihailarachasraceARMOREDboss (no actor uses it); mihailarachasracePOISONboss (no actor uses it); mihailgiantsnakerace2SMALL (no actor uses it); mihailgiantsnakerace3BIG (no actor uses it); VoriplasmRace02 (1.5 m, 237); mihailguar_race (2.5 m, 170); CrocodileLandRace02 (no actor uses it); ArgonianSkeletonRace (2 m, 160); ArgonianBruteRace (size not readable, 340) |
+| Mihail's dreughs | 2 | mihailseadregh_race_ORANGE (1.2 m, 315); mihaillanddreugh_race2 (no actor uses it) |
+| Mihail's hummingbirds | 1 | mihailhummingbirdrace (0.2 m, 1) |
+| Mihail's kagouti | 1 | mihailkagoutirace (2.3 m, 261) |
+| Mihail's nix hounds | 1 | mihailnixhound_race (1.5 m, 160) |
+| Moonpath to Elsweyr | 3 | Sabretiger_race (no actor uses it); HyenaRace (3 m, 217); anvilGuarRace_SOK (6 m, 220) |
+| Nyhus | 7 | NyhusDraugrRace (2.1 m, 340); SOTWolfRace (2.7 m, 202); DragonRaceDUPLICATE001 (no actor uses it); NyhusZombieRace1 (2.3 m, 120); NyhusTrollRace (2.9 m, 350); MorrowindGuarMountRace (4.4 m, 150); MorrowindGuarRace (3.5 m, 150) |
+| Otters | 1 | OtterRace (3.5 m, 95) |
+| Project AHO | 20 | DwaSpSnippyRace (1.4 m, 290); DwaSpMudcrab01Race (1.2 m, 5); DwaSpMudcrab02Race (1.2 m, 5); DwaSpMudcrab01LgRace (2.5 m, 55); DwaSpMudcrab02LgRace (2.5 m, 55); DwaSpLibSpider01Race (1.6 m, 213); DwaSpLibSpider02Race (1.6 m, 213); DwaSpLibSpider03Race (1.6 m, 213); DwaSpLibSpider04Race (1.6 m, 213); DwaSpLibSpider05Race (1.6 m, 213); DwaSpLibSpider06Race (1.6 m, 213); DwaSpLibSpider07Race (1.6 m, 213); DwaSpDwemerologist01 (1.8 m, 366); DwaSpDwemerologist02 (1.8 m, 367); DwaSpMudcrab03Race (1.9 m, 35); DwaSpJumperRace (4.5 m, 200); DwaSpMagicAnomalyRace (2 m, 316); DwaSpDweSkeleton01Race (2.1 m, 160); DwaSpDweSkeleton02Race (2.1 m, 160); DwaSpDweSkeleton03Race (2.1 m, 160) |
+| Sabertooth Salmon | 1 | SabertoothSalmonRace (3.6 m, 360) |
+| Shroom Beetles | 2 | ShroomBeetleRace (0.9 m, 10); ShroomBeetleRacePet (0.9 m, 10) |
+| Tropical Skyrim | 2 | TheriumRace (3 m, 260); RaptorRace (4.5 m, 149) |
+| Tuna | 2 | BW21BlueFinTunaRace (2.8 m, 360); BW21YellowFinTunaRace (2.2 m, 360) |
+| Wyrmstooth | 1 | WTFaelorWolfRace (2.7 m, 62) |
+<!-- /table -->
+
+### The hydra's body
+
+The scale that its plugin gives the actor is not readable, so these are the sizes at a scale of 1.
+
+<!-- table:hydra -->
+| Mesh of the hydra | Width x length x height, m |
+|---|---|
+| first phase | 2.6 x 5.1 x 2.5 |
+| second phase | 2.6 x 5.1 x 2.5 |
+| third phase | 2.5 x 5.1 x 2.1 |
+| fourth phase | 2.2 x 3.9 x 1.4 |
+| severed head | 1 x 6.3 x 3.1 |
 <!-- /table -->
 
 ## 8. Stealth: what the game's records say about being seen and heard

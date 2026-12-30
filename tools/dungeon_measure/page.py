@@ -280,6 +280,34 @@ def section6() -> None:
     jsonl("skyrim-measured-mods.jsonl", T + P)
 
 
+def section7() -> None:
+    from tools.dungeon_measure import beasts
+    R, _ = beasts.gather()
+    B = sorted((r for r in R if beasts.boss(r)), key=lambda r: (-r["strongest"]["health"], r["race"]))
+    metres = lambda r: " x ".join(f"{x:g}" for x in r["mesh_m"]) if r["mesh_m"] else "not readable"          # noqa: E731
+    put("beasts", table(["Creature, strongest actor", "Mod", "Race and id", "Size class", "Width x length x height, m", "Level", "Health on the record", "Race's blow", "Race's reach, m", "Moves as the game's", "Attack list the same as"],
+                        [[r["strongest"]["name"] or r["name"] or r["strongest"]["edid"], r["mod"], f"{r['race']} {r['id']}", r["size"], metres(r), r["strongest"]["level"], "from its template" if r["strongest"]["borrows"] else r["strongest"]["health"], f"{r['unarmed']:g}", f"{r['reach_m']:g}", r["creature"], r["same_as"] or ("its own" if r["attacks"] else "none")] for r in B]))
+    lists = {}
+    for r in B:
+        lists.setdefault(json.dumps([r["unarmed"], r["attacks"]], sort_keys=True), []).append(r)
+    put("beast attacks", table(["Creatures", "Moves as", "Attacks: event, multiplier times the race's blow, what else is on the record"],
+                               [[", ".join(dict.fromkeys(r["strongest"]["name"] or r["race"] for r in rs)), rs[0]["creature"], "; ".join(beasts.blow(a, rs[0]["unarmed"]) for a in rs[0]["attacks"]) or "none: it fights by spells alone"] for rs in lists.values()]))
+    put("beast spells", table(["Creature", "Spells, shouts and abilities on its race and actors"], [[r["strongest"]["name"] or r["race"], ", ".join(x.strip() for x in r["spells"])] for r in B if r["spells"]]))
+    seen = {r["creature"]: r for r in B}
+    put("beast moves", table(["Behaviour", "Bosses above that use it", "Attack events in the idle records", "Other events in the idle records"],
+                             [[c, sum(r["creature"] == c for r in B), ", ".join(r["idle_attacks"]) or "none", len(r["moves"])] for c, r in sorted(seen.items())]))
+    rest = {}
+    for r in R:
+        if not beasts.boss(r):
+            rest.setdefault(r["mod"], []).append(r)
+    put("beast rest", table(["Mod", "Races", "Each race, its length in metres and the health on its strongest actor"],
+                            [[m, len(rs), "; ".join(f"{r['race']} ({max(r['mesh_m']):g} m, {r['strongest']['health']})" if r["mesh_m"] and r["strongest"] else f"{r['race']} (no actor uses it)" if not r["strongest"] else f"{r['race']} (size not readable, {r['strongest']['health']})" for r in rs)] for m, rs in sorted(rest.items()) if m.lower() not in beasts.SUMMONS]))
+    put("beast count", f"{len(R)} races stand in {len({r['plugin'] for r in R})} plugins, {len(B)} of them big or tough enough for a boss by the rule under \"How it was measured\". {sum(bool(r['same_as']) for r in B)} of those {len(B)} have an attack list that is one of the game's own to the last number, {sum(not r['same_as'] and bool(r['attacks']) for r in B)} have a list with numbers of their own, and {sum(not r['attacks'] for r in B)} have none. All {len(R)} are in [skyrim-measured-beasts.jsonl](skyrim-measured-beasts.jsonl).")
+    put("hydra", table(["Mesh of the hydra", "Width x length x height, m"], [[w, " x ".join(f"{x:g}" for x in z)] for w, z in beasts.hydra()]))
+    idle = {r["creature"]: {"behaviour": r["creature"], "attack_events": r["idle_attacks"], "other_events": r["moves"]} for r in R}
+    jsonl("skyrim-measured-beasts.jsonl", [{k: v for k, v in r.items() if k not in ("idle_attacks", "moves")} for r in R] + [idle[c] for c in sorted(idle)])
+
+
 def section8() -> None:
     from tools.dungeon_measure import stealth
     ix = index.load()

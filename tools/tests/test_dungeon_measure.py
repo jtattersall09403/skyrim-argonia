@@ -105,3 +105,16 @@ def test_the_edge_of_a_turned_box_is_measured_to_its_side():
     assert abs(ambush.edge((770, 0, 0), r) - 1) < 1e-6
     assert abs(ambush.edge((0, 770, 0), r) - 10) < 1e-6
     assert ambush.edge((0, 0, 0), r) == 0
+
+
+def test_an_attack_reads_as_its_blow_and_what_it_adds():
+    from tools.dungeon_measure import beasts
+    a = {"event": "attackStart_AttackLeft1", "mult": 1.5, "power": False, "knockdown": 1.0, "stagger": 0.5, "at_deg": -70, "spell": "Venom"}
+    assert beasts.blow(a, 60) == "AttackLeft1 90 (knocks down, staggers, at -70°, Venom)"
+    assert beasts.blow({**a, "mult": 0.0, "knockdown": 0, "stagger": 0.0, "at_deg": 0}, 60) == "AttackLeft1 no blow (Venom)"
+
+
+def test_an_attack_list_is_the_same_in_any_order_and_with_any_spell():
+    from tools.dungeon_measure import beasts
+    a, b = {"event": "x", "mult": 1.0}, {"event": "y", "mult": 2.0}
+    assert beasts.plain([a, b]) == beasts.plain([b, {**a, "spell": "Venom"}]) != beasts.plain([a, a])
