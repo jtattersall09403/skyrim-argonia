@@ -497,3 +497,122 @@ The third draft is `design.md` as it stands now. The plan, the maps and `prove.j
 **New things that need a trial,** and weren't there last time: standing still in the dark in front of a carried lantern, which four rooms rest on, and looking down through a grating. The first is now part of the first trial. Both have a plainer version.
 
 **Not done yet.** The playable files still describe the first draft, and follow once this passes.
+
+## Round 3: is it good? (fresh reader)
+
+Read on 30 December 2026: the guide, the Cliff of Doors, the owner's words, the place's record, the list and the third draft of `design.md`. I wrote down my marks, my faults and my own table against the Cliff before I opened this file or the designer's table, and I haven't changed a mark since. I ran `prove.js`, the plan checker and some extra crossings of my own on copies. The design's own figures agree with the program.
+
+**Verdict: it doesn't pass yet.** All of round 2's faults have gone but one, and the new rooms (5, 7, 25 and the chair in 29) are the best in it. Two serious faults are left: it still shares three or four jobs with the Cliff of Doors, and somebody who sneaks can go in at the front door and miss the first third. Both cures are small.
+
+### Rules broken
+
+I went through section 1, then 7, traps, enemies, cover, climbing, 13 and 14, and then the owner's words.
+
+1. **"Three or more, and you've built the example again"** (section 13). *Serious.* The design says two. I count four, or three if the hammer and Veelas are taken as one job because they happen in the same room.
+
+   | The job | Cliff of Doors | Fort Blackdoor | The designer's table |
+   |---|---|---|---|
+   | A noise on a beat that covers yours | Gusts of wind | The hammer (24) | Owned up to |
+   | The last room | The boss goes from his seat to the window and back, and you open his chest in that gap | The leader does the same (29) | Owned up to |
+   | The trap on a climb that nobody watches | A loose lintel falls on you. A line of fresh dust gives it away. Go round it | A block falls on you. A bright staple gives it away. Climb round it (26) | "No. A roof beam behind a door. A staple on a cord." It compares the lintel with the beam, and passes over the staple |
+   | The man at the way up who never leaves | Every 48 seconds he turns his back for 14, and you cross seven metres of open floor | Every 83 seconds Veelas puts his face to a door for 11, and you cross seven metres of open floor (24) | "No." It compares him with Nosaleeth, and Veelas isn't in the table |
+
+   Three more are half the same, and I haven't counted them: a man with accounts to check in a store of goods (5), sleepers over a floor that cracks (16), and parties who don't help each other.
+2. **"Try each bolt the player has opened as if it stays open for good"** (REVIEW.md, and section 14 on doors). *Serious.* The front door. See the question below.
+3. **"Any plain wall in the dungeon can be climbed ... so every design has to allow for it"** (section 1), and a wall that anybody can climb is written as an ordinary way (section 10). *Moderate.* The doorway to the blind corridor is six metres up the stable's own east wall, at 13,14. Everybody at this level can climb 22. So from the stable floor you can go straight up to it, and miss Haj-Deem, the ram and the beams (13 and 14). It isn't in "Walls that work one way", and it isn't in `plan.json`.
+4. **"Follow water the whole way, with a height at each point"** (section 1), and the table of heights that section 14 asks for. *Small to moderate.* There's no such table. See below.
+
+**Not counted:** the twenty-six men, which are with the owner.
+
+**Checked and kept:** no machinery and no found item. A full way through for a fighter. A short way out. Nobody shut in. Every trap has something faint to notice. No smoke, nothing levelled, none of the dead that the owner took out, and nothing from the "leave these out" list. Light is now part of it, as the owner asked. The seconds tighten in the order that section 7 wants.
+
+### Can somebody who sneaks go in at the front? (asked by the lead)
+
+**Yes, as it's written.** The design calls the front yard "only for a fighter", and nothing makes that so.
+
+- **Across the yard.** Nobody can creep it while the lookout's alive. But a crouched run from the trunk at 54,48 to the front door takes 6.8 seconds, with 1 to 3 to set off in each time he drinks. From the outside of the ring wall at 47,39 it's 2.4 seconds, with 3 to 7, though he can see you there for the rest of his round. That's in daylight, with the lookout, Nuleem and the face in the window all looking, and every man three seconds out. If the lookout has been killed, and he's alone on a post, there are 6 to 11 seconds at a creep and 12 to 16 at a run.
+- **Through the door.** The room script says that somebody very large lifts the bar. The build table says something else: "a line of speech when it's used, and then it unlocks", or in the plainer version "an unlocked door". So it opens while the porter is at the fire, 13 metres away with his back turned.
+- **Across the hall.** From inside the door to the benches there are 5 to 8 seconds in most rounds, and to the cart 3 to 5. That's about what the hall asks of somebody who came from the kitchen.
+- **And it stays unbarred.** Somebody who's seen, runs off and waits for them to settle can walk back in. Nobody is said to bar it again.
+
+**Is it still long enough?** Only by the count of rooms. The checker's quickest way isn't open to them, because Nosaleeth is behind 20 and Teelu is at the top of the mess stair. I took those two out and ran it again. A sneak who comes in at the front goes through about 20 of the 31 numbered places, against 28 by the hatch. They miss 2 and 4 to 10. Those rooms hold 211 of the 473 seconds of timed crossings, which is 45 in every hundred. So I don't think it would be an hour, and it loses the dark store, the gutter, the kegs and the cook.
+
+**Do they still work their way up from the cellar?** No. They go up from the ground floor. The owner said "possibly" about the hatch and the cellar, so that alone isn't a broken order. But he did ask for difficulty that builds, and this way starts in the middle of it.
+
+**What I'd change.** Keep the front door, and make it always cost a fight.
+
+1. Only the porter opens it. If somebody knocks, he comes to it from wherever he is, lifts the bar and is standing in the doorway, a metre away, with the bar in his hands. If he's dead, nobody answers, and it's barred until it's opened from the inside.
+2. When they've lost you and settle down, he bars it again before he goes back to his round.
+3. Write the bar into `plan.json` as something with two states. Take 3 to 11 out of the sneaking way, and run the checker once for a sneak and once for a fighter. It's fine that the fighter's way is shorter. The design should give both lists.
+
+Somebody who beats the porter and creeps on from there has paid for it. That's a mixed way, and it's a good one.
+
+### Does it do what this kind is for?
+
+**Yes.** Every room asks where people are, where they look and when to move. The new things arrive one at a time and come back mixed: the dark in 5 comes back in 25 with a candle in it, and the shut door in 17 comes back in 29. By the hatch it's 28 places and it builds all the way.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| **The idea** | 9 | "He's been hammering on that door for eleven years, and I came out of it." The dent in the hall and the crack in the ceiling now say why he only tries the door | More of Argonia in the main idea. The door and its hammer could stand anywhere the Legion went. The mud bed, the lilies and the fig are round the edges of it |
+| **Pull** | 9 | The leader leans out in room 1, and the hammer gets louder on every floor | A sight of the inside of the black tower before you're in it, even one line of light |
+| **The areas** | 8 | The gutter, the stable crossed twice, the fig, the dry tower. I could draw it from memory | The middle of the first floor and the second (17 to 19, 23, 25) are still boxes on one level. What's in them has changed, and how you move through them hasn't |
+| **The challenge** | 8 | Standing still in front of the lantern (5), the light through the iron (7), the open doors (17 to 19), leaving the chair (29) | Rules 1 and 2. And one more late room where two earlier ideas are at work together, as they are in 25 |
+| **Enemies and bosses** | 8 | Four strong men who are four different fights, and a leader whose room changes hands at half his health | Say how long somebody who runs straight at him takes from the stair, and what he does in that time |
+| **Traps and surprises** | 8 | Three beds and two snores, the tallyman getting up off the floor, the candle | A trap in the shaft that isn't the lintel again |
+| **Making sense** | 7 | The gangway, the hooked rod and the two empty holes all fit now. "Nobody keeps time" is excellent | The front door, the stable wall, the water and the mug (faults 2 to 5) |
+| **Pace and length** | 7 | By the hatch it's an 8 or a 9: quiet rooms that can't be told from the others, and two breathers well placed | Shut the front way to somebody who sneaks (fault 2) |
+| **The story and the people** | 9 | The wristbands and the twenty-fourth nail, "We signalled Reedmoth for nineteen nights", Veelas talking into the hole | Let a sneak find out about Reesa as fully as a fighter does |
+| **The reward and the end** | 9 | You wait for the hammer to stop, and it doesn't | An answer for the player who puts the mug back (fault 5) |
+| **Being remembered** | 8 | Rooms 7, 16, 28 and 29. Nothing on the list ends like it | Rule 1 |
+
+### Faults, worst first
+
+1. **It's still three or four parts Cliff of Doors** (rule 1). *Serious. Cure: one new part, and perhaps a second.* Leave the hammer and the last room alone, because they carry the story. Change the trap in the shaft to something that isn't a stone falling on a climber. Reesa's death, the staple round Deetum's neck and the two holes all hang on it, so keep a staple that comes away in the hand and look at what it does. If it only drops you, for instance, it isn't the lintel any more. Then look at Veelas. If he's driven somewhere that changes where you go, and doesn't only turn his back while you cross, that's gone as well.
+2. **A sneak can go in at the front door** (rule 2). *Serious. Cure: a small change,* above.
+3. **The stable's wall goes round 13 and 14** (rule 3). *Moderate. Cure: small.* Give the wall under that doorway a lip or a lean that's wide enough, and look at the chimney and the walls beside the landing in the same way. Or allow it, write it into the plan as an ordinary way, and give it a price.
+4. **The water doesn't add up.** *Small to moderate. Cure: a table of heights and two sentences.* See below.
+5. **Somebody will put the mug back.** *Small. Cure: a line.* "What gives you away is the beer. It's on the floor." The first thing that a careful player will think of is to shut the lid and stand the mug on it again. The design doesn't say whether they can or what he does then, and the ending rests on it. Either it can't be done, for a reason they can see, or he finds out another way, a little later.
+6. **The outside of the keep may not stop anybody.** *Small. Cure: a figure.* The course at six metres juts out half a metre. The guide asks for a wide ledge, or a lean of a third of a right angle, because the mod follows a small overhang. On the east side the ledge itself is what they'd be climbing to, and the third office's window opens off it. That would miss the cellars and the ground floor. Nobody can be stuck by it.
+7. **The first two rooms can be walked round.** *Small.* On the map the ring wall has no north side. From outside its north-west end it's 24 seconds at a creep to the hatch, with 28 or more to choose from, and neither the lookout nor the cord comes into it. Close the wall, or say that it's meant.
+8. **Nothing is said about a dagger.** *Small. Cure: a row in the table.* "Killing them quietly" counts only arrows. Many people who sneak will use a blade from behind. Look up what that does at this level, and say which of the men with 170 and 460 it kills at one blow.
+
+### Following what runs
+
+- **The water.** The vault's surface is at -6 and its bed at -9. The cells' gutter comes in at -6, level with it. The cistern's surface is at -6 and its bed at -10. The drain goes under the surface, comes up into air, and climbs in the dry to a ditch at the level of the ground. Three things are missing. *The level of the water in the ditch:* the grating at the top hangs open, so if the ditch stands any higher than the sill, it pours down the steps and fills the cistern. *What a drain is doing going uphill:* it can't have drained a cistern that lies five or six metres below its end. It could have brought water in, or it could have been a way out. *Why the vault stops at exactly the level of its walk* after two hundred years of filling. The drain and its steps aren't in the drawings or in the boxes either.
+- **The hammer.** It starts at the iron door and drives the noise that hides you, Veelas and Eemeen. If the leader's killed, all of that stops at once: Veelas stays at his hole, nobody fetches beer, and the sound goes everywhere. By then the player can fight Veelas for the way in, and the list and the key are on the body or in the chest, so nothing is lost. If he finds the chest empty it never stops, and Veelas stays in his doorway. Both work.
+- **The light.** Each carried one goes wherever its man goes, and is dropped or goes out in a fight. That's written for the jailer and Wan-Rei. It isn't written for Gajul-Tei's torch or Eemeen's candle.
+- **The other bolts.** The slop room's outer door, once it's open, is a short way back from the wall and skips nothing new. The wire, the iron door's bar, and Nosaleeth's door after he's stood up do no harm left open. Only the front door does.
+
+### Round 2's faults, checked afterwards
+
+| Round 2 | Now |
+|---|---|
+| 1 Like the Cliff of Doors | Better, and not gone. The four that the designer changed are truly changed. Round 2 didn't list the staple or Veelas, and I do |
+| 2 Light is never part of it | Gone. Five rooms, five different questions, and a hall with no dark in it |
+| 3 The face at the window | Gone, and it's now one of the best things in the fort |
+| 4 The only way up | Gone. The hoist, the gangway and the hooked rod are all there to be seen |
+| 5 Two things you couldn't do | Gone |
+| 6 The west way is easier | Gone. 9 for a long walk, then 4 |
+| 7 Deetum stands to be shot | Gone |
+| 8 The staples | Gone. All the clues agree |
+| 9 Veelas talks | Gone. He's overheard |
+| 10 Smaller things | Gone |
+
+### What to keep
+
+- The rice store, as it is: nothing to hide behind, and a man looking straight at you.
+- The gutter, the light through the iron, and Heedul's drain.
+- The candle in the mess, and the two ways on from the turret.
+- The chair, "Right", and choosing for yourself the moment that can't be taken back.
+- The bunkroom, the cook, Gajul-Tei and the doors, the stable twice, the fig, and No Answer.
+- The hammer that doesn't stop.
+- Staples that a sneak and a fighter each read differently, whatever the trap turns into.
+
+### For the guide
+
+- **A fighter's way has to be shut to somebody who sneaks, or counted as theirs.** Section 7 asks for a way in at the front, and nobody is told to prove that a sneak can't use it. Ask for the plan checker to be run once for each, and for both lists of rooms.
+- **The comparison should start from every row of the example, and look for that job anywhere in the new dungeon.** This designer matched each row with one room, and the likeness was in another. Two readers and the designer have now each found a different set.
+- **Look for climbs inside as well as outside.** Whenever a room is open through two floors, its walls are a way up.
+- **When something the player moved gives them away, say what happens if they put it back.**
