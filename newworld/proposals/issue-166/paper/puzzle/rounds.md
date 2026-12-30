@@ -746,3 +746,61 @@ I hadn't seen this dungeon before. I read the design and `answers.md` whole, and
 4. **The plainer version of the leap:** it runs in, bites, and runs out. The trial looks at the height of the arch too.
 5. **The basin's rim:** 36 metres, a metre above the sea.
 6. **"Line 304":** it now names the row in the right file.
+
+## Loop 2, round 1: a player (2026-12-30, Archer)
+
+I didn't reach the end. I got as far as the middle gallery, the second of three. It took about 160 turns (counted by hand, so roughly). I died once, used no hints and didn't use the fight control. The background server hit its 30 minute limit at about turn 90. Only my first save survived, so I replayed the upper part (about 30 turns of the 160).
+
+### Puzzles
+
+| Puzzle | First plan, written before trying | How far it got and how it failed | Turns |
+|---|---|---|---|
+| The way in | Don't trust the carved doorway. Jam the open slab with boulders and take the narrow stair. | A barred door at the foot (turn 8). The doorway was safe after all. | about 10 |
+| The high gallery: the stone on its chains | Haul the north chain from behind the hood, open a slab, go through the shade and find a way down. | A slab opened, but the east walk ended at a shut one. I then lit an eye with my blade as a mirror: the glass glittered, nothing moved, and doing it close up killed me. Solved by hauling north twice, then from the south hood,, with no shield or mirror needed. | about 65 |
+| The middle gallery: the two black eyes | Hang the dead man's bronze shield on the hook over the eye with the walking figures, then go down. | The shield fitted and something ground open beyond the east slab, which stayed shut. The second black eye kept glittering. Wet leaf burnt off it, a clay bowl slid off the sill, the stone was lit on it from west, middle and east, and the lever had nothing left. Unsolved. | about 40 |
+
+What I believe where I stopped: both black eyes must be dark at once to open the way down, and the shield covers only one. Something else must shade the other: the stone further off in some direction, a thing on the sill that fits a slope, or the pier with the two worn hollows.
+
+### Marks
+
+| Line | Mark | The turn that shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 9 | 22: the whole gallery lights when the stone climbs out of the hollow | The player told once, by a picture, that eyes work slabs |
+| Pull | 8 | 15: the long pale thing under the stone | Seeing from above where I'm trying to get to |
+| The areas | 7 | 85: the low garden after the high walks | The four high walks are hard to tell apart; give each one landmark |
+| The challenge | 8 | 104 and 128: the wooden shield burns, the bronze one fits the hook | Fewer long laps to see what a haul did |
+| Enemies and bosses | 5 | 30 and 135: two lizards, both beaten by shooting and rolling | A second lizard that can only be beaten with the light or the leaf |
+| Traps and surprises | 6 | 16: the slab shut behind me; 135: a lizard stands up out of the leaf | A sign by the first eye that I could have read afterwards; I never knew what shut that slab for sure |
+| Making sense | 7 | 118: the bead square changes with each haul | A way to tell which bead is which eye, and why a haul sometimes takes effect only later |
+| Pace and length | 5 | 30 to 80 and 140 to 160: sprint, stop in shade, sprint again | Shortcuts that open behind you, and bands of light that ask for a choice and not only a sprint |
+| The story and the people | 7 | 10: the haulers on the bronze panels | One thing that says who the lizards' keepers were |
+| The reward and the end | not marked | not reached | |
+| Being remembered | 8 | 128: hanging the shield over the eye | A 9 once the second eye has an answer I could have worked out |
+
+### The dungeon's faults, worst first
+
+1. The second black eye (turns 130 to 160). After the shield, nothing I could see suggested what else would shade it, and every sensible try failed.
+2. Crossing light is a chore once understood (turns 30 to 80, 140 to 160). The harm is small, so there's no decision, only another sentence about red skin.
+3. Working out which haul lights which eye is slow (turns 55 to 80). The beads are a lovely idea but hard to read in words, and I got the route partly by luck when the stone swung while I was elsewhere.
+4. A mirrored patch makes the glass glitter and never moves a slab, with no sign why (turns 45 to 50).
+5. The two lizards ask for the same answer.
+
+### The playing tool's faults
+
+1. After the server restarted, only the first save of the game was there, though I had saved often.
+2. It described two slates by a yellow eye (turn 30), then said twice it had no record of any (turns 41 and 42). I had been counting on them for shade.
+3. A move to somewhere stops at the first bar of light unless the words say not to stop, so many turns were spent repeating an order.
+4. "From the shade" at turn 50 was ignored: it walked me into full light and I burnt to death.
+5. It said I took a stoppered bottle, and the bottle never showed in What I have. The potion count still read three after I had drunk one (turns 55 and 83).
+6. It said it didn't know what I meant by the pale root it had just described (turn 137), and twice added a line asking me to search or move again after it had answered.
+7. Left and right, and which slab is open, sometimes contradict each other between one sentence and the next.
+8. On the map, labels pile on top of each other (six "Black shape on the floor"), and the scale bar lies across walls.
+
+### What to keep
+
+- One stone that is the light, the danger and the key at once.
+- The wooden shield crumbling to ash, then the bronze one on a dead chest with a grip made for the hook. This was the best moment.
+- The failed tries getting real answers: mud baking off the glass, the bowl sliding off a sloped sill.
+- The square of beads in each hood.
+- The huge pale thing that gets up and follows the light.
+- The haulers' panels, which taught shade and chains without a word.
