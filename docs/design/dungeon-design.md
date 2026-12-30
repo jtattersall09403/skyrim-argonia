@@ -443,7 +443,7 @@ Three things are true of every one of them:
 2. **The problem keeps changing.** No two rooms ask for the same thing. If you could describe two of them in the same sentence, one goes.
 3. **New things come in along the way that change how sneaking works.** Each one arrives alone, in a room where it's plain what it does. Later it's mixed with the earlier ones. A big dungeon wants six or more of them.
 
-**Which things those are is for you to find,** by the method in section 1, "Research what you're using". A good one makes the player plan in a new way, and somebody could guess what it does before they try it. A bad one is only a different noise to avoid.
+**Which things those are is for you to find,** by the method in section 1, "Research what you're using". A good one changes where the player stands, when they move or who they deal with first, and somebody could guess what it does before they try it. A bad one is scenery, or a different noise to avoid. "Things that change sneaking", below, is where to begin and not where to stop.
 
 **How it does all this is for you to decide, place by place.** A fort might be climbed from the cellar to the roof. A camp spreads outwards round a fire, a ship is crossed from end to end, a temple goes down, a town house is worked round from the garden, and a cave has no floors at all. None of these is the rule. Look at the last few stealth dungeons in the list and do it another way.
 
@@ -476,27 +476,65 @@ These distances are worked out and not yet tried. The first thing to do is measu
 Every room changes at least one thing. What you can change: how much there is to hide behind, how many people, how regular they are, whether they can be waited out, what the floor does, how much light there is, whether there's a way overhead or underwater, and what happens if you're heard. The Cliff of Doors goes from big cover to side rooms, to a noisy floor with nobody on it, to a man who won't move.
 That's one road through them, in a short example of eight rooms. A real one is two or three times as long, so it needs more kinds of problem than that. Take a different road, and put the quiet places where this building would have them.
 
-### The parts
+### Things that change sneaking
 
-| Part | What the player has to do | Whose |
+These come from going through Zelda, Dark Souls and Skyrim room by room. [The study](../research/dungeon-design/v2/stealth-changes.md) has 33 of them, with how each gets harder, what was left out and why, and six runs of rooms made from them, each of a different shape. They aren't a set to complete. Most dungeons should have some that aren't here.
+
+**Who's watching**
+
+| Thing | What the player has to do | Where it's been done |
 |---|---|---|
-| Somebody who walks to and fro | Follow, step aside, let them come past | Soldiers, smugglers |
-| Two rounds that don't match | Wait for the moment when both are away | Naga |
-| Somebody who never moves | Draw them off, or find another way | Gates and stairs |
-| Somebody working | Learn their stops | Smugglers, slavers |
-| Somebody asleep | Go slowly, and mind the floor | Anywhere, at the right hour |
-| Somebody with the key on their belt | Take it from behind, or wait until they put it down | Officers, jailers |
-| Two people talking | Listen. They mention a trap, or a quarrel | Rival crews |
-| A lamp | Put it out, and somebody comes to light it | Forts |
-| A moving light | Learn its sweep | Lamp-houses, boats |
-| A floor of bones, shells or reeds | Pick your way over the quiet stones, or cross under a louder noise | Tombs, lairs |
-| A soft floor of mud or moss | A longer way that nobody hears | Argonian halls |
-| A high way over beams or thatch | Climb while nobody's looking, then look down on the room | Barns, forts |
-| Water | Swim under, and come up behind them | Sea caves, flooded cells |
-| Something to throw or ring | Choose where they go, and for how long | Anywhere |
-| Animals and the dead | A blind leviathan hears you and can't see you. A bog blight smells you unless you're carrying rotten meat. Ghost People see in the dark, and come to a lamp | The wild and the old places |
+| A light worked by one man you could reach | Slip under the beam each time, or go out of your way to kill him and end it for the rest of the dungeon | Forsaken Fortress |
+| Somebody walking a ring, with you inside it | Keep moving at their pace, just behind, with nowhere to stop | The castle courtyards in Ocarina of Time |
+| Two rounds of different lengths | Watch until both are away at once, and learn how long that lasts | The castle courtyards |
+| Somebody working, who stops for a reason | Read the person and not the clock: where will the vat or the ledger take them next? | Thief |
+| Two who can see each other | Find the moment when both look away, or the order to kill them in. With three, only one order works | Thief, Dishonored |
+| One pair of eyes down a long straight gallery | Cross from side to side at the gaps, and never walk along it | Dark Souls III, Irithyll |
+| Somebody who won't die of one cut | Go past, or deal first with everybody who'd hear | Our answer to stabbing a building empty |
+| An archer above the ground you need | Work round to him first, or run from cover to cover | Anor Londo |
+| Somebody you hear before you see | Choose where to hide before they come round the corner | Tower of Latria in Demon's Souls |
+| One hunter whose round goes through several rooms | Keep track of them while you're busy with something else. One in a dungeon is enough | Temple of the Ocean King in Phantom Hourglass |
 
-The last row needs small scripts of ours, and has to be tried first. So do the noisy floors, which would copy the way the bone chimes work.
+**What being seen or heard sets off**
+
+| Thing | What the player has to do | Where it's been done |
+|---|---|---|
+| Somebody who runs for the gong | Catch them before they get there. Being seen isn't the end yet | The horn in the Duke's Archives |
+| Somebody whose calling keeps bringing the dead | Get to them first, however far in they are | The bell ringers in Bloodborne |
+| A singer who keeps the creatures quiet | Walk among them while she sings, and don't frighten her into stopping | Shrine of Amana in Dark Souls II |
+| Taking the prize wakes the place | Plan the way out on the way in. There's still a short way out | Skyrim's tombs, the Silent Realms in Skyward Sword |
+
+**Eyes, ears and ground**
+
+| Thing | What the player has to do | Where it's been done |
+|---|---|---|
+| A hunter who can't see | Forget the light, mind the floor, and stand still right in front of it. Put it among people who can see, and one room asks both | Skyrim's Falmer |
+| A gaze that hurts | Spend your health crossing it, from one hiding place to the next | Irithyll's jailers |
+| A noisy floor with quiet stones in it | Take the short loud way or the long quiet one, with somebody above who makes you hurry | Thief, the Temple of the Ocean King |
+| A great noise that comes and goes | Cross the loud ground on the beat, while a mill or the sea covers you | |
+| A trap on the way nobody guards | Look hard just where you meant to hurry | Skyrim |
+| Their own trap | See what they all step round, then go round it as well, or catch one of them on it | Sen's Fortress |
+
+**Where you stand**
+
+| Thing | What the player has to do | Where it's been done |
+|---|---|---|
+| A way across above their heads | Read the whole room from up there. A fall lands you in the middle of it | Yiga hideout, Gerudo Fortress |
+| A drop you can't climb back up | Learn the room below from what you can see of it, then commit | |
+| Ground they can't follow you on to | Be seen, run from refuge to refuge, and wait for them to give up | The gloom hands in Tears of the Kingdom |
+| Something moving to walk behind | Go where it goes, and be ready for when it stops in the open | |
+| Sleepers all round you | Go slowly, and decide whether to start killing | Skyrim |
+
+**Leave these out:**
+
+- a dog that smells you, birds that fly up, or somebody who only *may* call out, because the player can't plan round them;
+- a bright doorway behind you, because the game counts the light that falls on you and nothing behind you;
+- rain, which the player can't count on, and the changing of the guard, which is mostly waiting;
+- a crowd to walk among, or clothes to pass as one of them.
+
+**Give each area a reason why killing them quietly one at a time is a risk:** two who watch each other, one who takes more than one cut, a runner. It can still be done, and killing everybody is still a full way through. But players find Skyrim's sneaking dull when a hidden archer empties every room from the same corner.
+
+**Most of these have still to be tried in our game,** and the study says which and in what order. The ones to try first are a hunter who can't see, a moving light, somebody running for a gong, and a floor that makes a noise. If one doesn't work, choose another before you build the room round it.
 
 ### When it goes wrong
 
