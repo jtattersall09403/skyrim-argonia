@@ -24,6 +24,8 @@ Choose from what this place is, who's in it and what the player has just been th
 
 ### Before you start
 
+A dungeon isn't designed once. It goes round two loops, one of review and one of play, and it's ready to build when it has come out of both (section 15).
+
 - **Read the place's record, whole.** It says what the place was, who's in it now, what the quests need from it and how its people treat a stranger. The design has to agree with it.
 - **The danger band is `danger_band_id` in that record.** It's how strong the place is inside. If the record calls the loot better than the band, that's a reason to go in and not a second band.
 - **Settle three things early, because everything else is drawn round them:** the length, the shape of the building, and where somebody could climb. A wall that's meant to stop people nearly always has to lean out (section 10), and that changes the building.
@@ -1036,9 +1038,76 @@ Nothing is built until all of this is there, in the form the examples use.
 
 1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies.
 2. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
-3. **A cold reader.** Another agent is given the room script with the answers cut out and plays it on paper. They choose what to do before they're told what happens. If they solve the hard room at once, it's too easy and goes back. If they've died and can't say what did it, that's a fault too. This tests the puzzles and whether things make sense. It can't tell us how deadly the place is, and **nobody tries to test how often a player dies**: the figures in section 2 are only there to give an idea, and playing it is what settles it.
+3. **The two loops** of section 15: the design is reviewed until it passes, and then it's played on paper until it scores at least 9 out of 10 on everything. Nothing below happens before that.
 4. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
 5. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
 6. **The owner plays the first of each kind,** and the first of each kind of boss. How a fight feels is theirs to judge. What they say changes the numbers and this guide.
 
 **To be tried in the game first,** because many designs rest on them: a lever tied to the gate it moves by our own place builder; a stone that moves on a track with somebody walking behind it; water that rises in a room with people in it; a floor that gives way; a pillar that breaks in the middle of a fight, with people and beasts still finding their way round what's left; whether people and beasts can be led onto a trap; someone rising out of water; a boss who changes at half health; and Shed Skin, if the powers are wanted. For stealth dungeons: how far off guards notice you, how long they search, whether they keep to their timetable after a save, and a floor that makes a noise.
+
+## 15. The loops: review it, play it, and go round again
+
+**Nobody gets a dungeon right the first time.** Each one goes round two loops before anything is built. The first asks whether the design is good. The second asks whether it's good to play. A dungeon leaves a loop when it passes, and never because it has been round enough times.
+
+### Loop 1: design and review
+
+1. **Research and design.** The designer reads the place's record, does the research (section 1, "Research what you're using") and writes everything in section 14. The plan checker and the times must be clean before anybody else is asked to read it.
+2. **A fresh agent reviews it.** It hasn't seen the dungeon before and isn't told what the designer was thinking. It gets the design, this guide, [the owner's words](../research/dungeon-design/v2/owner-brief.md), the place's record and the list of the other dungeons. It answers three things:
+   - **Is any rule broken?** It goes through the guide's rules and the owner's words one at a time, for this kind of dungeon, and quotes the line of the design that breaks each.
+   - **Does it do what this kind of dungeon is for?** A stealth dungeon that's really a row of switches fails, however clever the switches are.
+   - **Is it good?** It gives a mark out of 10 for each thing in the table below, as far as a design on the page can show it, with the reason and what would make it a 10.
+3. **The designer reworks it.** Every fault is either put right or answered with a reason. The reviewer may be wrong, and a reason that points to the guide or the owner's words is a good answer. New research is often the right cure, above all when the fault is "dull", "seen before" or "all the same".
+4. **Another fresh agent reviews it.** It reads the design cold and marks it first. Only then is it shown the last round's faults, to check that they've gone.
+
+**It passes** when no rule is broken, no serious fault is left, and everything in the table has at least 9.
+
+### Loop 2: play it on paper
+
+1. **Build the version to play on paper.** The player types what they'd do, a dungeon master answers, and a map fills in. It follows the design exactly, at full size. If something turns out not to work, change the design and then the paper version.
+2. **A fresh agent plays it as a player.** Sonnet is good enough for this. It has never seen the design, and it's told nothing about how the place works, what mark is wanted or what earlier players said. It plays honestly and as far as it can get: exploring, fighting, dying, loading, being clever and being stupid. Use a different character from the last round, and start some rounds from a save further in, so that the second half is played as often as the first.
+3. **It marks the dungeon** out of 10 on each thing in the table, with the turn that shows it, and says what would make it a 10. It lists the faults of the playing tool separately. Those are mended in the tool, and they never count for or against the dungeon.
+4. **The designer reworks it,** and the plan checker runs again. If the change is a large one, such as a new mechanic, a new shape or a different boss, the design goes back through loop 1.
+5. **Another fresh agent plays it.**
+
+**It passes** when a fresh player who has got to the end gives at least 9 for everything in the table. Then it's ready to build.
+
+### What it's marked on
+
+| | What a 9 or a 10 means |
+|---|---|
+| **The idea** | It can be said in one sentence, it makes sense, and it belongs to Argonia and to this place |
+| **Pull** | You always want to see what's next, and you go looking without being told to |
+| **The areas** | They differ in shape, height, light and how you move, and you could draw the place from memory |
+| **The challenge** | The thing this kind of dungeon is about, below, is hard, it's fun, and it keeps changing |
+| **Enemies and bosses** | Each asks for a different answer, you can work out what it is, and the room matters to the fight |
+| **Traps and surprises** | They catch you, they differ, and afterwards you can see what you missed |
+| **Making sense** | When you die, get stuck or get past something, you can say why. Nothing contradicts itself |
+| **Pace and length** | It has quiet and loud, it builds, no stretch drags, and it's as long as its danger band asks |
+| **The story and the people** | You know what happened here and who these people are, mostly from what you saw |
+| **The reward and the end** | The prize was worth it, the last part is the best or close to it, and the way out is short |
+| **Being remembered** | You'd tell a friend about it, and it isn't like any other in the list |
+
+What "the challenge" is, for each kind:
+
+- **Plain:** the fights, the traps and finding your way about.
+- **Small puzzle:** the puzzle. Your first good plan failed, and the answer was better than you expected.
+- **Dark Souls:** learning the level by dying in it, and then getting through a stretch that used to kill you.
+- **Major:** the whole building as a puzzle, the found item, and a boss in stages.
+- **Stealth:** reading where everybody is and when to move, over many rooms, with new things that change it.
+
+### What paper can't tell you
+
+How a fight feels in the hand, how fast it is, how often a player dies, whether a jump or a climb works, how it looks, and how it runs. **Nobody marks a dungeon down for those here, and nobody tests how often a player dies.** They're settled in the game, by the agent who walks it and by the owner.
+
+### Keeping the loops honest
+
+- **Always a fresh agent,** for every review and every play. Somebody who has seen it before knows too much.
+- **A mark needs evidence.** "9, very atmospheric" is worth nothing. The line, the room or the turn has to be named.
+- **Never ask for a pass.** The reader is asked what's wrong, and isn't told what the last one gave.
+- **Don't smooth it down.** A complaint that it's hard, that it killed them without a warning or that they were lost isn't a fault by itself. This guide wants those. It's a fault if they couldn't say why, or didn't want to try again.
+- **When the same mark stays low for two rounds, stop polishing.** The idea underneath is probably wrong. Do new research, and change the part itself.
+- **Research whenever you need it.** Any step of either loop can stop for it.
+- **Write down each round** at the end of the design: who read or played it, the marks, the faults, what was changed, and what was left and why.
+- **A fault that isn't only this dungeon's goes into the guide.** If two designers make the same mistake, the guide let them. The same goes for everything the owner says about a dungeon.
+
+When a dungeon has been through both loops it's built, walked in the game and played, as section 14 says.

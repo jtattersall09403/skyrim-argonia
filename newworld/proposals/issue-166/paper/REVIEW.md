@@ -1,0 +1,23 @@
+# Loop 1: reviewing one dungeon's design
+
+You're the fresh reader of section 15 of [the guide](../../../../docs/design/dungeon-design.md). You've never seen this dungeon, and you've no stake in it. Find what's wrong with it, and what would make it excellent.
+
+Read, in this order:
+
+1. The guide, whole. In [the examples](../../../../docs/design/dungeon-examples.md), only the one of this kind.
+2. [The owner's words](../../../../docs/research/dungeon-design/v2/owner-brief.md), whole. They win over the guide.
+3. The place's record (`newworld/story/data/db/place.jsonl` and the other `place_*.jsonl` rows with its id), and `paper/list.md`.
+4. The design: `paper/<kind>/design.md`, whole, and `plan.json` where you need it. Don't read `<kind>.js`: that's the version for playing, and it follows the design.
+
+Mark it first, cold. Only then read `paper/<kind>/rounds.md`, if there is one, and check that the last round's faults have gone.
+
+Write your review into `paper/<kind>/rounds.md`, under a new heading for this round, and touch nothing else (no git, no other file):
+
+- **Rules broken:** each one with the rule, the line of the design that breaks it and how bad it is. Go through the rules one at a time. If none, say how you checked.
+- **Does it do what this kind is for?** Yes or no, and why.
+- **Marks:** every row of the guide's table, out of 10, with the room or line that shows it, and what would make it a 10. Leave out what paper can't tell you. Use the whole scale: a 7 is a good dungeon.
+- **Faults,** worst first, each with what kind of cure it needs (a small change, a new part, or fresh research and into what).
+- **What to keep,** so that the rework doesn't lose it.
+- **For the guide:** anything here that another designer would get wrong too, because the guide let them.
+
+A place being hard, killing people without warning or leaving them lost isn't a fault. Write in plain English, in full sentences. Send back under 150 words: pass or not, the marks, and the three worst faults.
