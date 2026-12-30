@@ -251,3 +251,46 @@ I read the design, the guide, the owner's words, the place's record and the list
 - **Draw the ground outside on the section.** Two lines, the surface and the water, across every plan that goes down. Then daylight that can't be there shows at once.
 - **The tests for a hard puzzle are only in the chapter on small ones.** The major dungeon's last puzzle should have to pass them too.
 - **The test of a found item can be passed by counting.** "Four uses in three ways" let through five shots at five marks. Add: at least two of them change the dungeon's main machine, and at least one is somewhere that nothing marks.
+
+## Loop 1, round 1: what the designer did about each fault (2026-12-30)
+
+The design is the third version now. Room numbers are the same in `design.md` and `plan.json`: 14 is the cutters' gate, 15 the cell, 16 the hall, 17 the slide, 18 the spring house with the spring in it, 20 the hollow, and 21 to 23 the secrets.
+
+### What the reader of "Can we build it?" asked for
+
+| | Asked | Done |
+|---|---|---|
+| 1 | The arch in room 3 | Two metres high, with a sill below the sheet, so that the sheet still lies across it |
+| 2 | The caught chain | It hangs a stride from the pillar, in reach from the sheet at the top. The first pull frees it, and it swings back to the landing: one model off, one on, and the player sees it |
+| 3 | Holding | Not Ash Shell. A slow so strong that nobody can take a step, and a shell for show. In the trials, fourth |
+| 4 | The boat and the vine in a leaning wall | There's a slot now, straight, six metres wide and two deep, worn by the boats. It's in the maps |
+| 5 | Standing in a boat that has been moved | You never do. There are boats that have never moved, at each place it can be, and one is switched on |
+| 6 | The Old Drinker lost with the key in it | It can't die in the sap, and the key appears on the south strip whatever becomes of the body |
+| 7 | The pillar | Closed: skirts from three metres up, each wider than the last, and marked so that the climbing mod won't take hold. It's in the plan as a climb all the same |
+| 8 | Six metres of fall | The harm is a bed of points at the bottom, 237 |
+
+**The rest.** *Done as the reader says:* the round sheet of water is in the bill; plain fades; a set of lights at each ring; the script asks where the player is; saving is never forbidden; the place never resets; day and night by a small script; nothing about followers; leeches stop at the ledge, and it's said; their reach is set for each size; the flame abilities come off the voriplasm, and it's the small one; the worm stands and doesn't bow; Counts-the-Cups' horn is a spell, and they kneel where they stand; no hand on the floor, no head on the pillar, no shake; the drain and the weakness to fire come off the giant; it can't die in the first two stages; "down" counts as well as "a tenth"; Precision decides the reach; slabs and kettles stop a spit and never a hand; the splash is in the bill; the plainer drum is the first choice; no gate whose fall has to be timed; the lever is the first job. *What it looks like* is the second trial, and I've taken most of the clear things out from behind one another: the windows show colour and no shapes, and the giant under the floor is an outline right under its surface. *The jump from rib to rib* is still unmeasured, and says so. *The bill* is the reader's own count, with what's new added: about 24 models of the place, 32 switched, none that move by themselves, 12 scripts, 10 records, no plugins.
+
+### What the reader of the design asked for
+
+| | Fault | Done |
+|---|---|---|
+| 1 | The sap breaks its rule | **Cured by a new part.** Boiled sap is dark red and hot water never melts it. The old floor, the plug, the rinds and all the caulking are boiled. The trough's pipe has a tap that's shut until the player opens it, and it leaves the well at the second ring, above the trough. Section 2 has a table of everything that hot water touches in every state. The plug is opened by what runs out of Listens-Below |
+| 2 | The pillar | Closed, as above. Section 5 has every upright thing, and section 9 asks of each whether somebody could hang on it. All the walls are in the plan now, and somebody who climbs can always finish |
+| 3 | The daylight | The well is a hollow knot whose roof stands up out of the marsh. All the light below ground comes down it, or down a hole in the marsh where part of the river falls in. The ground and the river are drawn on the section |
+| 4 | The hardest puzzle | **New.** The hall wants hot water at the ring where your floor is. The boat has to be left at one ring while the sheet's at another. It's eight moves from the hall, and there's no shorter way. The first good plan fails at the last step. Random play from the hall: none in 60 moves, 0.2% in 120. The one before it: 0.4% in 30, 5% in 60, 21% in 120. The cell no longer gives it away. The research is in section 4 |
+| 5 | The horn is a key | One law: it sticks for good to old red sap, which is all over the root, and for ten seconds to anything else. Seven kinds of use. Two change the well. One is on no mark at all. It's used in all three boss fights in different ways |
+| 6 | One kind of enemy | Two sap-crabs, which want one heavy blow where a leech wants a flank. Two zealots who come down and take the chains. An Old Drinker that goes into the trough and comes out on the other side |
+| 7 | The road three times | Down once, up once. The slide ends beside the round door, with a chain that empties the well |
+| 8 | What it was for | A work floor, in section 2. Every door on to nothing is a gate of it. Counts-the-Cups poured the red floor over Listens-Below as they slept, let the sheet down on top and cut the chain. It's in the scorch marks, a cup in the den, and what they say as they die |
+| 9 | The last fight | The bungs are seen and can be pulled in room 11. The outer ribs are meant, and it says so. The third stage is new: blind, it goes to noises, and you have to be quiet |
+| 10 | The broken steps | Gone. The broken hooks for the boat are in plain sight from the cutters' gate, which you can look through from the start |
+| 11 | Side rewards | The cutters' cupboard, with the sheet at the first ring. The river's bed. The ninth cup. The wheel has "for good" cut into it |
+| 12 | The best moment | Moved to the drain, when the light goes down and you see the bottom |
+| 13 | Small ones | The archer in the split gets one shot. Very big ones are held for 3 seconds, everywhere. The numbers are the same. The hot duct goes up behind the loft |
+
+**The other rules.** *Harm in the band:* false floor 237, logs 237, the First Tap 100, and two leeches in the water under the breach. *Change in five seconds:* each pull is 2 to 4 seconds. *A mage:* cups of raw sap give magicka for health, in the den, the cell, the hall and the last room. *The roof over the boss:* twelve metres or more, or already down. *Armour:* it's said. *The record:* bleeding killed the root, and the spring was the last of it.
+
+**The checker.** No room touches another that isn't joined to it. Every fall is a link. The quickest way never goes into the side hollow, the wormhole, the river or the two secrets, and that's what they're for. It finds no fault in 485,768 states, climbing included, and none of the acts it calls needed can be left out.
+
+**What I didn't do.** The road doesn't change between the two times you walk it, apart from what's in it and what the young worm has done. The playable version is still the first draft, and follows when this has passed.

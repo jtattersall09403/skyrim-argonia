@@ -1,0 +1,294 @@
+// The bank: six zealots, then the split.
+go 10,20
+winfight
+winfight
+go 19,16
+winfight
+winfight
+go 20,14
+winfight
+take cup
+go 22,13
+go 22,12
+use in
+// The upper road: over the cord, past the hollow.
+go 19,11
+look wire
+go 24,11
+go 24,11
+go 30,11
+// The tapping room: raise the sheet, set it, drain it, go under it.
+use tred
+use tred
+wait 5
+use tgrey
+wait 5
+use tnone
+wait 5
+go 42,15
+go 42,15
+use tst
+go 3,5
+go 3,5
+use pdoor
+wait 2
+go 9,5
+go 9,5
+go 17,5
+go 17,5
+use utow
+use utow
+// The top landing: hot three times, then cold, and across.
+go 29,38
+use red
+wait 9
+wait 9
+wait 9
+use red
+wait 9
+wait 9
+wait 9
+use red
+wait 9
+wait 9
+wait 9
+use grey
+wait 9
+wait 9
+wait 9
+use ropeT
+go 44,30
+go 53,38
+go 55,38
+use ed
+use ed
+// The loft, and the key on the hook.
+go 13,8
+winfight
+winfight
+go 18,8
+winfight
+do {"do":"happen","text":"They tie the hook down to the bench with a strip of skin."}
+do {"do":"var","name":"hook","value":1}
+take keyA
+take keyA
+use ldoor
+use ldoor
+use ldoor
+// Pull the caught chain while standing on the sheet.
+go 53,38
+go 42,41
+use cut
+wait 9
+wait 9
+wait 9
+use ropeB
+use ropeB
+// North door, down the road, over the false floor.
+go 28,36
+go 28,36
+use d1
+wait 2
+go 28,32
+go 34,24
+do {"do":"happen","text":"They find the thin floor with a foot and go round it by the wall."}
+do {"do":"var","name":"skin","value":1}
+go 44,21
+go 44,21
+use slit2
+// Down to the bottom of the road; the logs.
+go 58,30
+go 58,30
+go 58,45
+go 58,45
+do {"do":"happen","text":"They shoot through both ropes, and the logs come down."}
+do {"do":"var","name":"logs","value":1}
+go 52,51
+go 52,51
+go 45,53
+go 45,53
+use rdoor
+use rdoor
+// The bottom: what sank.
+go 16,31
+go 17,31
+go 17,31
+winfight
+winfight
+winfight
+take keyB
+take keyB
+winfight
+use tap
+use sdoor
+use sdoor
+use sdoor
+// The den.
+go 58,42
+go 59,38
+go 62,38
+go 62,38
+go 62,38
+use d2
+wait 2
+go 67,38
+go 68,38
+winfight
+winfight
+go 77,38
+go 78,37
+take hornT
+take hornT
+take poleT
+go 73,31
+go 73,29
+give horn to crack
+go 73,24
+go 73,24
+go 60,24
+go 60,24
+use bdoor
+wait 2
+go 53,24
+go 53,24
+// The drum.
+go 44,21
+go 44,21
+go 44,12
+winfight
+winfight
+go 53,11
+give horn to axle
+go 57,11
+go 60,11
+go 62,11
+go 64,11
+winfight
+winfight
+go 64,11
+take key3
+take key3
+go 57,11
+go 50,11
+go 44,18
+go 44,18
+// Back to the top landing. The sheet is at the top ring, hard, and the well is empty.
+go 34,24
+go 28,32
+go 28,36
+use red
+wait 9
+wait 9
+wait 9
+use red
+wait 9
+wait 9
+wait 9
+use red
+wait 9
+wait 9
+wait 9
+use drain
+wait 9
+wait 9
+wait 9
+// Now it's on the bottom, soft and set. Twice hot, then cold: the second ring.
+use red
+wait 9
+wait 9
+wait 9
+use red
+wait 9
+wait 9
+wait 9
+use grey
+wait 9
+wait 9
+wait 9
+use drain
+wait 9
+wait 9
+wait 9
+use red
+wait 9
+wait 9
+wait 9
+use ropeT
+use ropeT
+go 38,44
+give horn to scar1
+give horn to scar2
+go 38,47
+go 38,47
+go 36,52
+look draw
+look book
+take coat
+go 31,53
+go 31,53
+use d3
+wait 2
+go 26,52
+go 19,52
+go 16,52
+winfight
+winfight
+use cord
+use cord
+go 5,56
+use slide
+use slide
+// The bottom again: the well has to be empty for the door.
+go 58,30
+go 44,21
+go 34,24
+go 28,32
+go 28,36
+use drain
+wait 9
+wait 9
+wait 9
+go 28,32
+go 34,24
+go 44,21
+go 58,30
+go 58,45
+go 58,45
+go 52,51
+go 45,53
+use rdoor
+use rdoor
+go 24,27
+go 26,22
+go 26,22
+go 26,22
+use gdoor
+wait 2
+go 29,22
+go 32,21
+give horn to wheel
+go 34,21
+go 36,21
+go 41,22
+go 41,22
+go 41,22
+give horn to mouth
+go 36,21
+go 32,21
+go 29,22
+go 26,22
+go 22,22
+winfight
+winfight
+winfight
+winfight
+take tap
+take tap
+go 16,10
+go 16,5
+use chest
+use chest
+take sapskin
+take sapskin
+use worm
+use worm
