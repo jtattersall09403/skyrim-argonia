@@ -112,3 +112,38 @@ I read the design, the guide, the owner's words, the place's record and the list
 5. **Sound needs figures,** as the designer's own notes say. This table is a good start for them.
 6. **Go over the last fight with everything the player can be carrying.** Lures, prizes from earlier rooms and thrown things all come into it.
 7. **The plan should show where a rule rests on a distance.** The torch line in the reading room was out by half a metre, and nobody would have seen it without measuring.
+
+### What was done about it (the designer, 2026-12-30)
+
+The design is rewritten whole. Two rulings came in from the owner while I was working. The dead may be used again, because they're a key part of what Argonia is, and a boss can't be skipped. I've followed both.
+
+**The rules broken**
+
+1. **The walking dead.** They're back, on one level out of five, by the owner's new word. I built the all-living cast first and compared the two. The mixed one is better, and section 2 of the design says why. The drowned know you by touch alone, so they're the one enemy that being quiet does nothing about, in the one place where you're free to be loud. They also leave something in the hall for the Old Listener to eat. The Lector's gone. The Keeper is alive.
+2. **No draugr.** The drowned are on the Bog Blight's body, which `docs/design/ecology.md` gives for a drowned Argonian.
+3. **Said aloud.** All four are cured: faults 2 to 5.
+4. **The research** is in section 4, with sources, what players disliked, and what I dropped.
+5. **The table of rooms** is in section 6. It showed that the three ways out of area 4 were one corridor three times. They're now a tall cleft, a round bowl and a low pillared hall.
+6. **Openings** are counted for both bosses: about 12 plain or 6 clever for the Old Listener, and 8 or 4 for the Keeper.
+7. **The ending** is new. You climb out on foot through every skin the Old Listener ever shed, from one like a boat to one like a finger.
+8. **No smoke,** anywhere.
+
+**The faults**
+
+1. **The scholars.** Five levels now have five senses: the web, touch, the floor, water and moving air. No level has the same enemy as the last.
+2. **The Old Listener's way up.** It has its own tunnel, from the vault to a clay patch in the fall hall's wall, about 70 metres long. It wakes when the hum stops, at 20 seconds, and breaks in at 40. The tunnel's sheer and leans out. The checker has played it with that climbed both ways, and nothing is lost.
+3. **The raft** is gone. The stream now comes up by the front steps from the moment you turn the wheel.
+4. **The rings** work as they would in a real oval. It lies with its chin in one, and only then does a noise in the other reach it, and hurt it. The fight's better for it.
+5. **Vant** broke his leg on his third day. You see it, tied between two lantern poles. He can only leave by the hoist, if you oil it and lift the bar.
+6. **Rattles and torches.** It goes to the first two things thrown. At the third it comes to where they were thrown from. A torch it puts out, once. The bag holds six, and there are 13 to find.
+7. **The shoes and Hush.** Half of what comes after them doesn't hear, or hears through the floor, the water or the air. Section 3 says what each does to the last boss.
+8. **The Keeper** keeps the water running, because they know what's asleep under it. You can warn them, if you work out how.
+9. **Small things.** The torch line has gone with the scholars: a creep over the middle is out of hearing of every spider, by the plan. The cage's floor fills the hoist's shaft, so the runners can't follow. A rattle goes 22 metres and a torch 14. Lights go out in the dives, and can be lit again on the next landing. The Keeper's chain stops them at the edge, so only you go over, and they're as hurt as you left them.
+
+**The marks that asked for more.** *Pull:* four hints of what's at the bottom, listed in section 5. *Traps:* one of the two tipping treads is now a slimed one, and the other has become a cord on somebody's wrist. *Pace:* from the wheel to the vault is about five and a half minutes, and all of it is new ground.
+
+**No boss can be got past.** The wheel's dragged back while the Keeper stands. The way out, the chest, the tablets and the pack are all behind clay that breaks only when the Old Listener dies against it.
+
+**Can it be built?** The table is in section 15, with the bill. Two things are known parts put together in a new way: the noise script, and the last boss's fight script. Nothing needs a plugin, and nobody rides on anything.
+
+**Where I didn't do what was asked.** The reviewer would have liked one long animal in place of the six in a line. It would have been the third centipede.

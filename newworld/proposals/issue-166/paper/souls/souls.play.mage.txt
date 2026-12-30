@@ -1,4 +1,4 @@
-// The same way for the mage, who has to drink a stamina potion on the long climb and a health potion before it.
+// The Vaults of Gemin, from the path to the pond, using only what the program does by itself.
 // Coordinates are the squares of souls.js (tiles.py says how they come from the design's).
 // "go" stops at every new sight, so some lines are repeated until they get there.
 look warden
@@ -8,7 +8,13 @@ go 19,31 creep
 go 19,31 creep
 go 19,31 creep
 go 19,31 creep
-// the reading room, down the middle, in creeps
+go 19,31 creep
+// the reading room, down the middle, in creeps, over the threads
+go 19,46 creep
+go 19,46 creep
+go 19,46 creep
+go 19,46 creep
+go 19,46 creep
 go 19,46 creep
 go 19,46 creep
 go 19,46 creep
@@ -21,9 +27,14 @@ go 19,46 creep
 go 19,51 creep
 go 19,51 creep
 go 19,51 creep
+go 19,51 creep
 go 6,53 walk
 go 6,53 walk
 go 6,53 walk
+go 6,53 walk
+go 6,53 walk
+go 4,61 walk
+go 4,61 walk
 go 4,61 walk
 go 4,61 walk
 go 4,61 walk
@@ -32,18 +43,32 @@ do {"do":"leap","to":[4,65]}
 go 5,72 walk
 go 5,72 walk
 go 5,72 walk
+go 5,72 walk
+go 5,72 walk
+go 3,78 walk
+go 3,78 walk
+go 3,78 walk
+go 3,78 walk
 face W
 take niche1
 take niche1
-wait 4
-wait 4
+take niche1
+take niche1
+go 12,78 walk
+go 12,78 walk
 go 12,78 walk
 go 12,78 walk
 do {"do":"var","name":"overtread","value":1}
 go 27,78 walk
 go 27,78 walk
+go 27,78 walk
+go 27,78 walk
+go 28,78 walk
 go 28,78 walk
 // the wall walk, along the east side
+go 19,30 run
+go 19,30 run
+go 19,30 run
 go 19,30 run
 go 19,30 run
 go 19,30 run
@@ -57,9 +82,13 @@ go 27,16 run
 go 27,16 run
 go 27,16 run
 go 27,16 run
+go 27,16 run
+go 27,16 run
+go 27,16 run
+go 27,16 run
+go 27,16 run
 // the pool: under the fall, and up
-drink health
-drink health
+go 14,3 run
 go 14,3 run
 go 13,1 run
 choose 1
@@ -69,166 +98,247 @@ torch
 look keeper
 hit keeper
 winfight
+choose 3
 use wheel
-wait 6
-wait 8 
-wait 8 
-wait 9 
-wait 9 
-wait 9 
-wait 9 
-wait 9 
-wait 9 
-wait 9 
-wait 9 
-wait 9 
-wait 9 
-wait 9 
-wait 9 
-drink health
-// along the ledge, and down the broken edges
-go 27,11 creep
-go 27,11 creep
-go 24,12 creep
-go 24,12 creep
-go 24,12 creep
-go 24,12 creep
-go 24,24 creep
-go 24,24 creep
-go 24,24 creep
-go 24,24 creep
-go 24,24 creep
-go 24,24 creep
-go 30,26 creep
-go 30,26 creep
-go 30,26 creep
-go 30,26 creep
-use lip2
-use lip3
-choose 2
-// the drowned level, wading now
-go 24,24 walk
-go 24,24 walk
-go 24,24 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
+wait 8
+wait 8
+wait 8
+wait 8
+wait 8
+wait 8
+wait 8
+wait 8
+wait 8
+wait 8
+wait 8
+wait 8
+wait 8
+// off the edge again, into still water
+go 31,8 creep
+go 31,8 creep
+go 31,15 run
+go 31,15 run
+go 31,15 run
+// the flooded level, with air under the roof now
+go 24,26 walk
+go 24,26 walk
+go 24,26 walk
+go 24,26 walk
+go 24,26 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
+go 24,49 walk
 winfight
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
-go 25,51 walk
+go 24,51 walk
+go 24,51 walk
+go 24,51 walk
+go 24,51 walk
+go 24,51 walk
+go 24,51 walk
 winfight
 torch
-go 29,54 walk
-go 29,54 walk
-go 29,54 walk
-go 29,54 walk
+go 27,54 walk
+go 27,54 walk
+go 27,54 walk
+go 27,54 walk
+go 27,54 walk
+go 27,54 walk
+go 38,54 walk
+go 38,54 walk
+go 38,54 walk
+go 38,54 walk
+go 38,54 walk
+go 38,54 walk
 go 38,54 walk
 go 38,54 walk
 go 38,54 walk
 go 38,54 walk
 winfight
-go 44,54 walk
-go 44,54 walk
-go 44,54 walk
-go 44,54 walk
+go 42,54 walk
+go 42,54 walk
+go 42,54 walk
+go 42,54 walk
+go 42,54 walk
+go 42,54 walk
+go 42,54 walk
+go 42,54 walk
+winfight
 torch
+go 45,51 walk
 go 45,51 walk
 go 45,51 walk
 face N
 take niche4
+take niche4
 go 47,56 walk
 go 47,56 walk
+go 63,56 walk
+go 63,56 walk
+go 63,56 walk
 go 65,56 walk
-go 65,56 walk
-// the shell road, on the kerb
-go 68,111 creep
-go 68,111 creep
-go 68,111 creep
-go 68,95 creep
-go 68,95 creep
-go 68,95 creep
-go 68,95 creep
-do {"do":"hear","text":"THROW rattle","at":[70,110]}
+// the shell road, on the kerb, with no flame
+torch
+go 69,111 creep
+go 69,111 creep
+go 69,111 creep
+go 69,111 creep
+go 69,96 creep
+go 69,96 creep
+go 69,96 creep
+go 69,96 creep
+go 69,96 creep
+go 69,96 creep
+go 69,96 creep
+go 69,96 creep
+// something thrown past the hole, and then the gap
+do {"do":"hear","text":"THROW rattle","at":[72,93]}
 wait 1
-do {"do":"leap","to":[68,91]}
-go 68,75 creep
-go 68,75 creep
-go 68,75 creep
-go 68,75 creep
-go 68,75 creep
+do {"do":"leap","to":[69,91]}
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
+go 69,76 creep
 winfight
-go 68,75 creep
-go 68,75 creep
-go 68,75 creep
 // the tablet hall, by the clear east side
-go 72,71 creep
-go 72,71 creep
-go 72,71 creep
-go 72,71 creep
-go 72,71 creep
-go 80,71 creep
-go 80,71 creep
-go 80,71 creep
-go 80,71 creep
-go 80,54 creep
-go 80,54 creep
-go 80,54 creep
-go 80,54 creep
-go 80,54 creep
+go 70,71 creep
+go 70,71 creep
+go 70,71 creep
+go 70,71 creep
+go 70,71 creep
+go 70,71 creep
+go 70,71 creep
+go 70,71 creep
+go 81,71 creep
+go 81,71 creep
+go 81,71 creep
+go 81,71 creep
+go 81,71 creep
+go 81,71 creep
+go 81,71 creep
+go 81,71 creep
+go 81,71 creep
+go 81,71 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 81,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
+go 69,54 creep
 winfight
-go 80,54 creep
-go 80,54 creep
-go 80,54 creep
-go 80,54 creep
-go 80,54 creep
-go 68,54 creep
-go 68,54 creep
-go 68,54 creep
-go 68,54 creep
-winfight
-go 68,54 creep
-go 68,54 creep
-go 68,54 creep
-go 68,54 creep
-go 68,18 walk
-go 68,18 walk
-go 68,18 walk
-go 68,18 walk
-// the vault
-go 50,18 walk
-go 50,18 walk
-go 50,18 walk
-go 50,18 walk
-go 45,18 walk
-go 45,18 walk
-go 45,18 walk
-go 45,18 walk
-wait 3
-wait 9
+go 69,52 creep
+go 69,52 creep
+go 69,52 creep
+go 69,52 creep
+go 69,52 creep
+go 69,19 walk
+go 69,19 walk
+go 69,19 walk
+go 69,19 walk
+go 69,19 walk
+go 69,19 walk
+go 69,19 walk
+go 69,19 walk
+// the vault: the stone by the near ring, while its head is in the far one
+torch
+go 54,18 creep
+go 54,18 creep
+go 54,18 creep
+go 54,18 creep
+go 54,18 creep
+go 49,18 creep
+go 49,18 creep
+go 49,18 creep
+go 49,18 creep
+go 49,18 creep
+hit stE
+go 16,18 run
+go 16,18 run
+go 16,18 run
+go 16,18 run
+go 16,18 run
 hit listener
 hit listener
 hit listener
-hit listener
 winfight
-go 9,18 walk
 winfight
-go 9,18 walk
-go 9,18 walk
-go 9,18 walk
-hit stW
-wait 1
-use raft
-use raft
+go 6,18 walk
+go 6,18 walk
+go 6,18 walk
+go 6,18 walk
+take ironchest
+go 3,19 walk
+go 3,19 walk
+go 3,19 walk
+take pack
+take ironchest
+go 1,18 walk
+go 1,18 walk
+go 1,18 walk
+// up through the skins
+go 14,3 walk
+go 14,3 walk
+go 14,3 walk
+go 17,15 walk
+go 17,15 walk
+go 17,15 walk
+go 3,19 walk
+go 3,19 walk
+go 3,19 walk
+go 2,30 walk
+go 2,30 walk
+go 2,30 walk
+go 18,33 walk
+go 18,33 walk
+go 18,33 walk
+go 19,26 walk
+go 19,26 walk
+go 19,26 walk
+go 8,25 walk
+go 8,25 walk
+go 8,25 walk
+use crust

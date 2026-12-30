@@ -9,63 +9,100 @@ winfight
 go 40,35
 go 40,35
 use gate
+go 37,37 creep
+go 37,37 creep
+go 40,38 creep
 go 40,38 creep
 look cups
-go 39,41 creep
+go 40,41 creep
 go 41,42 creep
 go 49,46 creep
 go 49,46 creep
 go 49,46 creep
 go 49,46 creep
-// the pickaxe wakes the berths
-go 51,46 creep
-go 51,46 creep
-take pickaxe
+// the pick wakes the berths
+go 50,46 creep
+go 50,46 creep
 use vein1
-go 48,47
-go 48,47
-use chest1
+winfight
+use vein1
+go 44,50
+go 44,50
 use chest1
 winfight
 use chest1
-go 56,45
-go 56,45
-use officedoor
+// along the staging in the dark
+torch
+go 51,46
+go 51,46
+go 53,43
+go 53,43
+go 60,43 creep
+go 60,43 creep
+go 68,43 creep
+go 68,43 creep
+go 74,44
+go 74,44
+go 74,46 creep
+go 74,46 creep
+go 74,48 creep
+go 74,48 creep
+shoot meeli
+shoot meeli
+winfight
+go 73,50
+go 73,50
+take sack
+// nobody's watching now, so the light can come back
+torch
+go 74,44
+go 74,44
 use desk
 use cot
-go 60,46
-look proplamp
-use vein3
-go 75,46
-go 75,46
-go 78,47
-go 78,47
-go 81,51
-go 81,59 walk
-go 81,60 walk
-go 81,60 walk
-go 79,62 sprint
+go 62,43
+go 62,43
+look pineprop
+use vein2
+use pineprop
+use vein2
+go 79,41
+go 79,41
+go 85,42
+go 85,42
+go 90,49
+go 90,49
+go 95,51
+go 95,51
+go 94,54 walk
+go 94,54 walk
+go 87,55 walk
+go 87,55 walk
+go 86,55 walk
+go 83,53 sprint
+do {"do":"exchange","result":"clean","strikes":2}
 winfight
-go 79,62
-wait 3
-go 81,84
-go 81,84
-go 81,86
-go 75,92
-go 75,92
+wait 4
 winfight
-go 71,93
-go 71,93
-go 66,93
+go 72,55
+go 72,55
+winfight
+go 65,52
+go 65,52
+winfight
+go 55,53
+go 55,53
+winfight
 take guards
-go 60,93 creep
-go 60,93 creep
-go 55,93 creep
-go 52,93 creep
-shoot alit0
+go 50,56
+go 50,56
 winfight
-go 48,92
-go 46,92
+go 47,56 creep
+go 47,56 creep
+go 41,56 creep
+go 41,56 creep
+winfight
+go 33,55
+go 30,55
 // the valley: a leap from the north end of the ledge, and the shore
 look
 go 61,23
@@ -75,47 +112,47 @@ go 54,25
 go 54,25
 go 54,25
 look ring
+go 54,14
+go 54,14
+use netbag
 use hole1
-use hole1
-use hole1
-go 10,24
-go 10,24
-go 7,18
+go 9,26
+go 9,26
+go 9,21
+go 7,16
 winfight
-go 7,18
-go 7,18
+go 7,16
+go 7,16
+winfight
 use jar
-go 7,18
-wait 2
-go 10,5
-go 10,5
-go 61,24
-go 61,24
+go 7,16
+go 7,16
+go 12,10
+go 12,10
+go 12,5
+go 12,5
+go 60,24
 go 60,24
 wait 28
-go 61,26
-go 61,26
+go 61,25
 choose 2
-go 61,26
-go 58,27 creep
-go 58,27 creep
-go 58,29 creep
+go 61,25
+go 63,25 creep
+go 63,29 creep
 shoot jmhad
-shoot safiya
-shoot safiya
-shoot safiya
 winfight
-go 50,26
-go 47,24
-go 47,24
-take boxkey
-go 58,25
+winfight
+do {"do":"var","name":"beaten","value":3}
+wait 1
 use windlass
 use windlass
 use strongbox
+go 44,33
+go 44,33
 use gate
 use gate
 wait 1
 go 34,36
 go 34,36
+go 34,39
 go 34,39

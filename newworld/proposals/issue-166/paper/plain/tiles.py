@@ -26,7 +26,7 @@ class Map:
             for i in (-1, 0, 1):
                 for j in (-1, 0, 1):
                     self.c.setdefault((x + i, y + j), {"wall": 1})
-        letters = iter("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$%&*+=;:,?!<>/|^")
+        letters = iter("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$%&*+=;:,?!<>/|^@~_[]{}àéîõü")
         names, legend, rows = {'{"wall": 1}': "#"}, {}, []
         for y in range(self.h):
             r = ""
@@ -45,10 +45,10 @@ class Map:
 
 
 def mine():
-    m = Map(90, 97)
+    m = Map(106, 64)
     m.put(22, 37, 13, 11, h=0, say="wet grass")                                          # the clearing
     m.put(30, 24, 12, 12, h=-17, say="burnt timbers, 5 metres below the landing")         # the shaft
-    # the stair down the inside of it, two wide: 28 steps in 4 flights, a flat square at each corner
+    # the stair down the inside of it, two wide: 28 squares in 4 flights (about 56 treads), a flat square at each corner
     n, h = 0, 0.0
     flights = [[(x, 34, 1, 2) for x in (35, 34, 33, 32)], [(30, 34, 2, 2)], [(30, y, 2, 1) for y in range(33, 25, -1)], [(30, 24, 2, 2)],
                [(x, 24, 1, 2) for x in range(32, 40)], [(40, 24, 2, 2)], [(40, y, 2, 1) for y in range(26, 34)]]
@@ -61,24 +61,41 @@ def mine():
     m.put(34, 36, 2, 1, h=0, say="the top of the stair")
     m.put(37, 34, 5, 2, h=-12, say="the landing")
     m.put(42, 33, 3, 2, h=-12)                                                             # through the gate
-    m.put(45, 20, 20, 16, h=-12)                                                           # the hall
+    m.put(45, 20, 22, 16, h=-12)                                                           # the hall
+    for i in range(5):
+        m.put(46, 20 + i, 2, 1, h=round(-11.4 + .6 * i, 2), say="wooden steps up to the platform")
+    m.put(46, 25, 3, 7, h=-9, say="a timber platform, 3 metres up")
     m.put(60, 21, 3, 3, h=-39, pool="well", ceil=33, say="the hauling well, black water 22.6 metres down")
-    m.put(60, 24, 3, 1, h=-34, ceil=28, say="a stone sill at the foot of the well, just above the water")
-    m.put(39, 36, 2, 6, h=-12)                                                             # the crooked passage
+    m.put(60, 24, 3, 1, h=-33.2, ceil=28, say="a stone sill at the foot of the well, a metre and a half above the water")
+    m.put(60, 23, 1, 1, h=-34.7, ceil=29, say="a step cut in the rock, just under the water")
+    m.put(60, 22, 1, 1, h=-35.3, pool="well", ceil=29, say="a step cut in the rock, under the water")
+    m.put(37, 36, 2, 3, h=-12)                                                             # the crooked passage: south, east, south
+    m.put(39, 37, 3, 2, h=-12)
+    m.put(40, 39, 2, 3, h=-12)
     m.put(38, 42, 12, 10, h=-12)                                                           # the berths
-    m.put(50, 45, 26, 3, h=-12)                                                            # the iron gallery
-    m.put(56, 44, 1, 1, h=-12)
-    m.put(54, 39, 6, 5, h=-12)                                                             # the pay office
-    m.put(76, 42, 10, 10, h=-12)                                                           # the winding floor
-    for i in range(32):
-        m.put(80, 52 + i, 3, 1, h=round(-8 * (i + 1) / 32, 2) - 12, say="the ore track, falling one metre in four")
-    for x, y in ((78, 62), (83, 73)):
-        m.put(x, y, 2, 2, h=round(-8 * (y - 50) / 32, 2) - 12, say="a refuge hole cut in the side wall")
-    m.put(76, 84, 10, 11, h=-20)                                                           # the foot of the track
-    m.put(46, 91, 30, 3, h=-20)                                                            # the lower gallery
-    m.put(64, 87, 8, 8, h=-20)                                                             # the guards' barricade
-    m.put(56, 91, 3, 2, h=-20, say="old planks over a hole, wall to beam")
-    m.put(56, 93, 3, 1, h=-20, say="planks lying on a thick beam")
+    m.put(50, 45, 2, 2, h=-12)                                                             # and out of them
+    for y in range(42, 61):                                                                # the churn, worked out, floor at -20
+        for x in range(52, 70):
+            if abs((x - 60.5) / 9) ** 3 + abs((y - 51) / 9.6) ** 3 <= 1:
+                m.put(x, y, 1, 1, h=-20)
+    lean = dict(h=-12, noclimb=1, say="old staging, 8 metres above the floor of the cavern")
+    m.put(52, 43, 2, 4, **lean)
+    m.put(52, 42, 18, 2, **lean)
+    m.put(70, 42, 2, 2, h=-12)
+    m.put(72, 39, 8, 7, h=-12)                                                             # the pay office
+    m.put(74, 46, 1, 1, h=-11.4, say="rough steps")
+    m.put(74, 47, 1, 1, h=-10.8, say="rough steps")
+    m.put(70, 48, 5, 4, h=-10.2, say="a shelf of rock, 10 metres above the floor of the cavern")
+    for x, y, w, d in ((80, 41, 6, 1), (85, 42, 1, 5), (86, 46, 5, 1), (90, 47, 1, 3), (91, 49, 3, 1)):
+        m.put(x, y, w, d, h=-12, ceil=1.9, say="a crawl of a passage through fallen rock")
+    m.put(94, 47, 10, 11, h=-12)                                                           # the winding floor
+    for i in range(24):
+        m.put(93 - i, 54, 1, 3, h=round(-12 - 8 * (i + 1) / 24, 2), say="the ore track, falling one metre in three")
+    m.put(83, 52, 2, 2, h=round(-12 - 8 * 10 / 24, 2), say="a refuge hole cut in the side wall")
+    m.put(72, 57, 2, 2, h=round(-12 - 8 * 21 / 24, 2), say="a refuge hole cut in the side wall")
+    m.put(30, 54, 22, 3, h=-20)                                                            # the lower gallery
+    m.put(43, 54, 3, 2, h=-20, say="old planks over a hole, wall to beam")
+    m.put(43, 56, 3, 1, h=-20, say="planks lying on a thick beam")
     return m
 
 
@@ -91,6 +108,7 @@ def vale():
     for y in range(4, 24):
         m.put(34, y, 2, 1, h=-35.2, pool="lake", say="shallows")
     m.put(34, 24, 22, 2, h=-34, say="black sand")
+    m.put(53, 12, 4, 3, h=-38, pool="lake", say="a bank under the lake, where a bird went down")
     m.put(56, 26, 7, 12, h=-20, say="the ledge")
     m.put(60, 22, 3, 4, h=-20, say="the ledge, over the water")
     n = 24                                                                                  # the cut path: 24 steps, south down the cleft and back north
@@ -126,54 +144,61 @@ def vale():
 
 
 def drown():
-    m = Map(24, 46)
+    m = Map(24, 38)
     w = dict(pool="gallery")
-    m.put(9, 38, 3, 6, h=-37.2, ceil=2.4, **w)                                             # the mouth
-    m.put(9, 25, 2, 13, h=-37.2, ceil=2.2, **w)                                            # the first length
-    m.put(6, 17, 9, 8, h=-37.2, ceil=3, **w)                                               # the sunk store
-    m.put(15, 20, 6, 2, h=-37.2, ceil=2.2, **w)                                            # the blind branch
-    m.put(9, 4, 2, 13, h=-37.2, ceil=2.2, **w)                                             # to the well
+    m.put(9, 30, 3, 6, h=-37.2, ceil=2.4, **w)                                             # the mouth
+    m.put(9, 23, 2, 7, h=-37.2, ceil=2.2, **w)                                             # the first length
+    m.put(6, 15, 9, 8, h=-37.2, ceil=3, **w)                                               # the sunk store
+    m.put(15, 18, 6, 2, h=-37.2, ceil=2.2, **w)                                            # the blind branch
+    m.put(9, 12, 2, 3, h=-37.2, ceil=2.2, **w)                                             # on to the well, with a bend in it
+    m.put(9, 10, 5, 2, h=-37.2, ceil=2.2, **w)
+    m.put(12, 4, 2, 6, h=-37.2, ceil=2.2, **w)
     return m
 
 
 # ---------- the plan: the rooms by number, what stands where, and how it can be played ----------
 ROOMS = {
-    "mine": [[1, 22, 37, 13, 11], [2, 30, 24, 12, 12], [4, 37, 34, 5, 2], [5, 39, 36, 2, 6], [6, 38, 42, 12, 10], [7, 54, 39, 6, 5], [8, 50, 45, 26, 3], [9, 76, 42, 10, 10],
-             [10, 80, 52, 3, 32], [21, 60, 21, 3, 3], [22, 45, 20, 20, 16], [23, 42, 33, 3, 2]],
-    "low": [[11, 75, 84, 10, 11], [12, 64, 87, 8, 8], [13, 46, 91, 18, 3], [24, 56, 91, 3, 3]],
-    "vale": [[14, 56, 22, 7, 16], [15, 58, 38, 5, 14], [16, 5, 22, 51, 36], [17, 29, 33, 4, 4], [18, 6, 6, 16, 16], [19, 34, 4, 26, 20], [25, 30, 58, 2, 3]],
-    "drown": [[20, 9, 4, 2, 40], [20, 6, 17, 9, 8], [20, 15, 20, 6, 2]],
+    "mine": [[1, 22, 37, 13, 11], [2, 30, 24, 12, 12], [4, 37, 34, 5, 2], [5, 37, 36, 5, 6], [6, 38, 42, 12, 10], [7, 52, 42, 18, 4], [8, 72, 39, 8, 7], [9, 70, 48, 5, 4], [10, 80, 41, 14, 9],
+             [11, 94, 47, 10, 11], [12, 70, 54, 24, 3], [13, 52, 46, 18, 15], [14, 46, 54, 6, 3], [15, 43, 54, 3, 3], [14, 30, 54, 13, 3], [25, 60, 21, 3, 4], [26, 45, 20, 22, 16], [27, 42, 33, 3, 2]],
+    "vale": [[16, 56, 22, 7, 16], [17, 58, 38, 5, 14], [18, 5, 22, 51, 36], [19, 29, 33, 4, 4], [20, 6, 6, 16, 16], [21, 34, 4, 26, 20], [28, 30, 58, 2, 3]],
+    "drown": [[22, 9, 23, 3, 13], [23, 6, 15, 9, 8], [24, 9, 4, 5, 11]],
 }
 MARKS = {
-    "mine": [["hid", 38, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 84, 43], ["hid", 78, 63], ["foe", 47, 23], ["foe", 54, 24], ["foe", 54, 31],
-             ["trap", 39, 40], ["trap", 64, 46], ["trap", 81, 49], ["work", 43, 33], ["work", 58, 21], ["work", 81, 45], ["stair", 30, 34], ["stair", 40, 34],
-             ["ore", 53, 45], ["ore", 58, 47], ["ore", 61, 45], ["ore", 67, 47], ["ore", 72, 45], ["key", 47, 24], ["prize", 61, 22], ["prize", 45, 51], ["prize", 58, 41], ["prize", 42, 43], ["bed", 54, 40]],
-    "low": [["foe", 50, 92], ["trap", 57, 92], ["ore", 57, 91], ["prize", 66, 90]],
+    "mine": [["hid", 38, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 71, 49], ["hid", 102, 49], ["hid", 83, 52], ["foe", 48, 28], ["foe", 55, 32], ["foe", 59, 32], ["foe", 38, 55], ["foe", 34, 54],
+             ["trap", 40, 40], ["trap", 62, 42], ["trap", 96, 55], ["trap", 44, 54], ["work", 43, 33], ["work", 58, 21], ["work", 99, 51], ["stair", 30, 34], ["stair", 40, 34], ["stair", 53, 46],
+             ["ore", 51, 45], ["ore", 61, 42], ["ore", 73, 51], ["ore", 58, 47], ["ore", 48, 54], ["ore", 43, 55], ["key", 48, 27], ["prize", 61, 22], ["prize", 45, 51], ["prize", 76, 41], ["prize", 56, 52], ["bed", 73, 39]],
     "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 24, 13], ["trap", 13, 13], ["prize", 11, 13], ["prize", 32, 33], ["bed", 30, 35], ["stair", 62, 30], ["stair", 58, 4], ["stair", 30, 60]],
-    "drown": [["hid", 13, 22], ["hid", 13, 23], ["hid", 12, 24], ["prize", 8, 21], ["prize", 19, 20], ["stair", 10, 43], ["stair", 10, 4]],
+    "drown": [["hid", 13, 20], ["hid", 13, 21], ["hid", 12, 22], ["hid", 14, 18], ["prize", 8, 19], ["prize", 19, 18], ["stair", 10, 35], ["stair", 12, 4]],
 }
-NAMES = {"mine": "The upper level, 12 metres down, with the clearing (0) and the ore track (falling to -20)", "low": "The lower level, 20 metres down", "vale": "The sunken valley, 34 metres down, with the ledge at -20",
+COVER = {"mine": [(31, 25, 1, 1), (41, 44, 1, 1), (45, 44, 1, 1), (48, 45, 1, 1), (41, 49, 1, 1), (45, 49, 1, 1), (48, 49, 1, 1), (56, 43, 2, 1), (65, 43, 1, 1), (76, 41, 1, 2), (72, 50, 1, 1), (98, 49, 3, 2),
+                  (57, 45, 1, 9), (57, 57, 1, 2), (50, 27, 8, 2), (60, 26, 2, 1), (64, 28, 1, 2), (52, 33, 3, 1), (56, 31, 3, 1)],
+         "vale": [(46, 24, 7, 1)], "drown": [(6, 20, 1, 3)]}
+NAMES = {"mine": "The mine: the clearing (0), the upper level (-12), and the cavern's floor and the lower gallery (-20)", "vale": "The sunken valley, 34 metres down, with the ledge at -20",
          "drown": "The drowned gallery, floor 37 metres down"}
-CROP = {"mine": (21, 19, 88, 85), "low": (45, 83, 87, 96), "vale": (3, 3, 63, 61), "drown": (5, 3, 22, 45)}
-GLYPH = {"foe": "!", "hid": "?", "trap": "^", "work": "&", "stair": ">", "ore": "$", "key": "k", "prize": "*", "bed": "="}
+CROP = {"mine": (21, 19, 105, 62), "vale": (3, 3, 63, 61), "drown": (5, 3, 22, 37)}
+GLYPH = {"foe": "!", "hid": "?", "trap": "^", "work": "&", "stair": ">", "ore": "$", "key": "k", "prize": "*", "bed": "b"}
 PLAY = {
-    "start": 1, "exit": 1, "goal": 26,
-    "state": {"safiya": "alive", "gate": "barred", "key": "no", "box": "down", "planks": "whole", "truck": "up"},
+    "start": 1, "exit": 1, "goal": 29,
+    "state": {"safiya": "up", "paid": "no", "teeba": "rock", "gate": "barred", "key": "no", "box": "down", "planks": "whole", "truck": "up", "door": "shut", "ore": "no"},
     "links": [
-        [1, 2, {}], [2, 4, {}], [2, 3, {}], [3, 4, {}], [4, 5, {}], [5, 6, {}], [6, 8, {}], [8, 7, {}], [8, 9, {}], [9, 10, {}], [10, 11, {}], [11, 12, {}], [12, 13, {}], [13, 24, {}], [13, 14, {}],
-        [14, 15, {}], [15, 16, {}], [14, 16, {}], [14, 19, {}, "oneway"], [16, 17, {}], [16, 18, {}], [16, 19, {}], [16, 25, {}], [25, 1, {}], [19, 20, {}], [20, 21, {}], [21, 22, {}], [22, 23, {}],
-        [23, 4, {"gate": "open"}], [1, 26, {"safiya": ["dead", "bought"]}, "oneway"]],
+        [1, 2, {}], [2, 4, {}], [2, 3, {}], [3, 4, {}], [4, 5, {}], [5, 6, {}], [6, 7, {}], [7, 8, {}], [8, 9, {}], [8, 10, {}], [10, 11, {}], [11, 12, {}], [12, 13, {}],
+        [7, 13, {}, "oneway"], [13, 7, {}, "climb"], [13, 9, {}], [13, 14, {"door": "open"}], [14, 15, {}], [14, 16, {}],
+        [16, 17, {}], [17, 18, {}], [16, 18, {}], [16, 21, {}, "oneway"], [18, 19, {}], [18, 20, {}], [18, 21, {}], [18, 28, {}], [28, 1, {}], [21, 22, {}], [22, 23, {}], [23, 24, {}], [24, 25, {}], [25, 26, {}],
+        [26, 27, {}], [27, 4, {"gate": "open"}], [1, 29, {"safiya": "beaten", "ore": "yes"}, "oneway"]],
     "acts": [
-        {"at": 4, "do": "buy peace through the hatch", "if": {"safiya": "alive", "gate": "barred"}, "set": {"safiya": "bought", "gate": "open"}},
-        {"at": 22, "do": "buy peace in the hall", "if": {"safiya": "alive"}, "set": {"safiya": "bought", "gate": "open"}},
-        {"at": 22, "do": "kill Safiya", "if": {"safiya": ["alive", "bought"]}, "set": {"safiya": "dead"}},
-        {"at": 22, "do": "take her key", "if": {"safiya": "dead"}, "set": {"key": "yes"}},
-        {"at": 22, "do": "wind up the box", "if": {"safiya": ["dead", "bought"], "box": "down"}, "set": {"box": "up"}},
-        {"at": 22, "do": "open the box", "if": {"key": "yes", "box": "up"}, "set": {"box": "open"}},
-        {"at": 23, "do": "lift the bar off the gate", "if": {"gate": "barred"}, "set": {"gate": "open"}},
-        {"at": 9, "do": "knock out the chock", "if": {"truck": "up"}, "set": {"truck": "down"}},
-        {"at": 13, "do": "break the planks", "if": {"planks": "whole"}, "set": {"planks": "gone"}}],
-    "needed": [],
+        {"at": 4, "do": "buy leave to dig through the hatch: the gate stays shut", "if": {"paid": "no", "safiya": "up"}, "set": {"paid": "yes"}},
+        {"at": 19, "do": "take Teeba-Lan home, so that J'mhad won't fight", "if": {"teeba": "rock"}, "set": {"teeba": "home"}},
+        {"at": 26, "do": "beat Safiya and take her key", "if": {"safiya": "up"}, "set": {"safiya": "beaten", "key": "yes"}},
+        {"at": 26, "do": "wind up the box", "if": {"safiya": "beaten", "box": "down"}, "set": {"box": "up"}},
+        {"at": 26, "do": "open the box", "if": {"key": "yes", "box": "up"}, "set": {"box": "open"}},
+        {"at": 27, "do": "lift the bar off the gate", "if": {"gate": "barred", "key": "yes"}, "set": {"gate": "open"}},
+        {"at": 11, "do": "let the truck go", "if": {"truck": "up"}, "set": {"truck": "down", "door": "open"}},
+        {"at": 13, "do": "lift the latch of the little door", "if": {"door": "shut"}, "set": {"door": "open"}},
+        {"at": 14, "do": "lift the same latch from the far side", "if": {"door": "shut"}, "set": {"door": "open"}},
+        {"at": 7, "do": "cut iron from the staging or the passage to it", "if": {"ore": "no"}, "set": {"ore": "yes"}},
+        {"at": 13, "do": "cut iron in the cavern", "if": {"ore": "no"}, "set": {"ore": "yes"}},
+        {"at": 14, "do": "break the planks", "if": {"planks": "whole"}, "set": {"planks": "gone"}}],
+    "needed": ["beat Safiya and take her key"],
 }
 
 
@@ -186,7 +211,8 @@ def sheets(maps):
     """The four levels on one-metre squares, for design.md."""
     out = []
     for k, (x0, y0, x1, y1) in CROP.items():
-        m = maps["mine" if k == "low" else k]
+        m = maps[k]
+        cover = {(x + i, y + j) for x, y, w, d in COVER.get(k, []) for i in range(w) for j in range(d)}
         marks = {(int(x), int(y)): GLYPH[g] for g, x, y in MARKS[k]}
         num = {}
         for no, x, y, w, h in ROOMS[k]:
@@ -200,7 +226,7 @@ def sheets(maps):
                 c = m.c.get((x, y))
                 near = any((x + i, y + j) in m.c and not m.c[x + i, y + j].get("wall") for i in (-1, 0, 1) for j in (-1, 0, 1))
                 say = (c or {}).get("say", "")
-                row += (marks.get((x, y)) or num.get((x, y)) or ("," if "pool" in c or "water" in say else '"' if say.startswith("ferns") else "/" if "stair" in say or "path" in say or "track" in say else "_" if "planks" in say else "o" if "timbers" in say else ":" if k == "vale" and c["h"] > -33 else ".")) if c and not c.get("wall") else "T" if c and "trunk" in say else "#" if near else " "
+                row += (marks.get((x, y)) or num.get((x, y)) or ("C" if (x, y) in cover else "," if "pool" in c or "water" in say else '"' if say.startswith("ferns") else "/" if "stair" in say or "path" in say or "track" in say else "_" if "planks" in say else "o" if "timbers" in say or "cavern" in say and "staging" not in say else "=" if "staging" in say or "platform" in say else "~" if "crawl" in say else ":" if k == "vale" and c["h"] > -33 else ".")) if c and not c.get("wall") else "T" if c and "trunk" in say else "#" if near else " "
             L.append(f"{y:4} {row}".rstrip())
         out.append(f"### {NAMES[k]}\n\n```text\n" + "\n".join(L) + "\n```\n")
     f = HERE / "design.md"
@@ -218,8 +244,7 @@ def main():
     txt = []
     for k, g in grid.items():
         txt.append(f"{k}\n" + "\n".join(f"  {c}  {v.get('h', '')}  {v.get('say', '')}{' water ' + v['pool'] if 'pool' in v else ''}{' solid' if v.get('wall') else ''}" for c, v in g["legend"].items()))
-        rows = g["tiles"].strip("\n").split("\n")
-        txt.append("     " + "".join(str(i // 10 % 10) if i % 10 == 0 else " " for i in range(90)) + "\n" + "\n".join(f"{i:4} {r}" for i, r in enumerate(g["tiles"].split("\n")[1:])))
+        txt.append("     " + "".join(str(i // 10 % 10) if i % 10 == 0 else " " for i in range(106)) + "\n" + "\n".join(f"{i:4} {r}" for i, r in enumerate(g["tiles"].split("\n")[1:])))
     plan(maps)
     sheets(maps)
     (HERE / "maps.txt").write_text("\n\n".join(txt) + "\n")

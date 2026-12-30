@@ -107,3 +107,51 @@ I read the guide, the owner's words, the place's record, the quest that sends th
 7. **Say how long cover should last in a fight.** "For one blow each" is on the list of answers, and here it meant eight seconds. Suggest checking it against how often the boss attacks.
 8. **Allow for a kerb.** The table of climbs should say that the height includes whatever you have to get over at the top.
 9. **Still not answered from the designer's own list:** whether a sleeper dies from one blow, how long a breath lasts and how fast people swim, and what a fall or a climb down costs. Every designer of a flooded or a deep place will have to guess these again.
+
+## Loop 1, round 1: what the designer did about it (30 December 2026)
+
+I also answered the first player's four points, the owner's new rule about bosses, and "Can we build it?", which is a table near the end of `design.md`. Room numbers are the new ones.
+
+### The rules
+
+1. **Research.** There's now a table of what was studied, real mines and games, with links, and what each gave. The truck's likeness to Auriza Hero's Grave is owned up to. The design says what's different here, and which other trucks and roof falls were dropped and why.
+2. **A reason for everything somebody made.** Alits came up through the mine once and ate a man. That's why the crew boarded up the lower gallery, loaded the truck, put a listener in the track and an archer over the cavern. The prop is there because they were digging the richest vein themselves and set it badly.
+3. **The kerb.** The 22 metres now counts it. The sill has been raised, and has steps down into the water, because climbing can't start from swimming.
+4. **Argonians.** The design says what the flooded part is for them: the dark, the fish, and time to search for what others pay for with their breath. A breath is now 10 seconds, as in the game, with air every ten metres, marked by rags on the rope.
+5. **Cover, how a first-time player dies, and the table of rooms.** All there. Cover is on the plan as `C`.
+
+### The faults
+
+1. **The bird.** It came up the well bone by bone and was put together once, with a number on every bone, for a buyer who wants it whole. The noise is old beams being sawn into boards for its crates. The birds still in the valley are the ones nobody would pay for.
+2. **Straight passages.** The iron gallery is gone. In its place is one great round cavern. You cross it at the top on old staging, in the dark, under fire. You see daylight at the bottom of it long before you get there, and you come back into it at floor level by the track. The drum now holds the truck, and its brake can be thrown or tied by the player. The passage to the winding floor is a crooked crack.
+3. **The boss's room.** It's drawn, with its cover. Nothing in it breaks or falls. The bird stops bolts for the whole fight, because she won't shoot through 900 gold. She walks to a new place after each bolt. I worked out from the plan's squares that nobody can shoot at her from anywhere safe. The two at the saw are three metres apart.
+4. **The prize.** 620 gold, her crossbow, and the feathers. The feathers can go to the war-captain at Kaal-Tzel for her own bow, to a dealer, or back on the shelf in the pyramid.
+5. **Paying.** It now buys leave to dig, and nothing else. What it does to everybody in the mine is written down, person by person. The gate stays shut.
+6. **Nobody notices.** When the roof falls or the truck crashes, the sawing stops for a minute. If Tiran gets to the gate, the hall is listening when you come up the well.
+7. **Jumping over the valley.** The second of the three finds is now a bird standing on the lake's bed right under the rope, which everybody swims over. Teeba-Lan calls to you on the ledge, and bringing him home takes one of the three away from the boss. The leap stays, and its splash brings the alits.
+8. **From Red Chimney.** Room 28 says what somebody meets in that order, and how the story reads. The hole's own history agrees with the record.
+9. **Slips.** Mended: treads are counted as treads, there are ten in the crew and one left behind, the hole and the cleft have headings, and the old complaints about the guide are gone.
+
+**The marks' other points.** One of the two strings is gone. The prop's trigger is now your own pick, after a warning. There's living danger on the lower level before the daylight: the two alits that the truck lets in.
+
+### The first player's points
+
+- **Not very hard, because blocking and thrusting won.** Every fight now has at least one attack that a shield makes worse, and most blows leave room for one or two in return. Safiya punishes whoever hits after her first cut. There are more people, and they come from the dark, from behind and from two sides.
+- **Mining was one line a vein.** Each vein is worked in two goes and answers in its own way: one wakes sleepers, one brings down the roof, one has to be reached from on top of the trucks, one is heard by alits.
+- **The passage, landing and gate were muddled.** The landing says there are two ways off it, one at each end. The gate has its own short passage, and the low passage has two clear turns.
+- **The lamp and the carved face.** The lamp holds rainwater and three fronds of different ages, so it looks like what it is: a thing people touch as they pass. The face wears a foreman's cap and is pitted where the miners threw stones at it.
+
+### The boss can't be skipped
+
+Safiya can't be bought, talked round or spared before she's beaten, and the prize and the gate wait for that. What becomes of her afterwards is the player's choice. So "the ways the boss can be talked to", which the review asked to keep, has been changed. Two things only make her fight easier: coming up unheard, and Teeba-Lan.
+
+**This doesn't agree with the quest as it's written.** Quest 6 lets the player buy the quartermaster's peace for 200 gold and be done. I may not change a quest. It needs one line changed: the peace is what she offers once she's beaten.
+
+### Not done, with the reason
+
+- **The hall doesn't send anybody to look** when something crashes. If it did, the player would meet the boss's two helpers one at a time in the mine, and the last fight would be with one person.
+- **The truck with a man in the niche stays,** though it's been seen before. The review and the player both asked to keep the man, and this truck does things that the other doesn't.
+
+### Checked
+
+The plan checker finds no fault in 9,552 states, from the clearing and from Red Chimney, and it fails if the boss can be left out. `check` is clean. `run` wins with all three kinds of player. `monkey` played 20 times with no crash. I also played the hatch, the staging, the berths, the truck, the flooded gallery and the last fight with the dungeon master, and mended what I found.

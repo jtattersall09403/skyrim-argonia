@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).parent
-OFF = {"one": (2, -33), "two": (14, 3), "three": (23, -5), "four": (30, 8), "five": (29, -47)}
+OFF = {"one": (2, -33), "two": (14, 3), "three": (23, -5), "four": (30, 8), "five": (28, -47), "six": (-1, -1)}
 STEPS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKMNOPQRSTUVWXYZ"
 G = json.loads((HERE / "grid.json").read_text())["levels"]
 
@@ -29,8 +29,8 @@ def level(i, name):
         put(rect(12, -32, 22, 18), h=0, say="wet grass and stones")
         stair(19, -14, 3, 12, -.5, -.5, "y")
         stair(13, 44, 18, 3, -7, -.59, "x")
-        put(rect(30, -30, 4, 4), h=0, wall=1, see=1, say="a stone rim and a bronze grating")
-        put(rect(20, 26, 2, 4), h=-6, say="dark wet floor")
+        put(rect(28, -32, 6, 6), h=-.8, say="black water, to the thigh")
+        put(rect(19, 25, 4, 4), h=-6, say="the middle of the bowl, dark and wet")
         put(rect(36, -1, 3, 3), h=-6, say="the hoist's cage")
     if name == "two":
         stair(26, 44, 5, 3, -15.6, -.6, "x")
@@ -40,7 +40,8 @@ def level(i, name):
         put(rect(40, 14, 8, 1), h=-52, wall=1, say="the falling water")
         put(rect(43, 10, 2, 2), h=-52, pool="deep", ceil=38, say="a hole down to water, 27 metres")
         put([(29, 39)], h=-18, say="under the slab, a chimney")
-        put(rect(15, 22, 12, 12), h=-22, say="ankle-deep water and bodies")
+        put(rect(15, 22, 12, 12), h=-22, say="ankle-deep water and bones")
+        put(rect(46, 34, 5, 1), h=-18, wall=1, say="a round patch of pale clay in the wall")
     if name == "three":
         stair(66, 41, 3, 5, -29.6, -.6, "y")
         put(rect(66, 46, 3, 3), h=-32)
@@ -48,7 +49,7 @@ def level(i, name):
         put(rect(40, 14, 8, 14), h=-52, pool="deep", ceil=60, say="the open shaft: 13 metres down to water")
         put(rect(24, 38, 6, 5), h=-25, ceil=2.6, say="a ledge")
         put(rect(60, 32, 16, 3), h=-32, loud=1, say="knee-deep shed skins")
-        put([(68, 35)], h=-32, ceil=1.4, say="a hole in the wall")
+        
         for q in ((38, 34), (47, 31), (53, 37)):
             put(rect(*q, 4, 4), h=-32, say="where the hum can't be heard, until the water is off")
     if name == "four":
@@ -66,7 +67,8 @@ def level(i, name):
             g[(x, y)]["h"] = -56 if y >= 5 else max(-60, -56 - (5 - y) // 4 * .5)
         put([tuple(c) for r in lv["racks"][:3] for c in rect(*r)], h=-53, say="the top of a stone shelf, 3 m up")
         put([tuple(c) for r in lv["racks"][3:] for c in rect(*r)], h=-60)
-        put(rect(33, -30, 1, 4), h=-60, wall=1, say="a bronze door, behind the hanging weight")
+        put(rect(33, -30, 1, 4), h=-60, wall=1, say="a round patch of pale clay in the wall")
+        put(rect(56, -10, 5, 5), h=-60, ceil=5, say="the mouth of a round tunnel")
         stair(92, 63, 5, 3, -53.6, -.6, "x")
         put([(x, y) for x, y in rect(97, 26, 4, 40) if x > 97 or 45 <= y < 48], h=-56, loud=1, say="snail shells")
         put([(97, 45), (97, 46), (97, 47)], h=-56, loud=1, say="the break in the kerb: shells")
@@ -74,6 +76,19 @@ def level(i, name):
         put(rect(94, 8, 4, 14) + rect(100, 8, 4, 14), h=-56, loud=1, say="broken tablets")
         for q in ((41, -29), (73, -29)):
             put(rect(*q, 2, 2), h=-60, say="a ring worn in the floor")
+    if name == "six":
+        import heapq
+        q, best = [(0, 0, y) for y in range(4)], {(0, y): 0 for y in range(4)}
+        while q:
+            d, x, y = heapq.heappop(q)
+            for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+                n = (x + i, y + j)
+                if n in g and (x + i, y) in g and (x, y + j) in g and d + (i * i + j * j) ** .5 < best.get(n, 1e9) - 1e-9:
+                    best[n] = d + (i * i + j * j) ** .5
+                    heapq.heappush(q, (best[n], *n))
+        top = max(best.values())
+        for c, d in best.items():
+            g[c] = {"h": round(-60 + round(d / top * 40) / 40 * 24, 2), "say": "shed skins", "loud": 1}
     ox, oy = OFF[name]
     walls = {(x + i, y + j) for x, y in g for i in (-1, 0, 1) for j in (-1, 0, 1)} - set(g)
     xs, ys = [c[0] for c in g] + [c[0] for c in walls], [c[1] for c in g] + [c[1] for c in walls]

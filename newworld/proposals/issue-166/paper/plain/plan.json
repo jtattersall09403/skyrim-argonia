@@ -5,7 +5,7 @@
    "name": "Ninth Shaft",
    "levels": [
     {
-     "name": "The upper level, 12 metres down, with the clearing (0) and the ore track (falling to -20)",
+     "name": "The mine: the clearing (0), the upper level (-12), and the cavern's floor and the lower gallery (-20)",
      "rooms": [
       [
        1,
@@ -30,9 +30,9 @@
       ],
       [
        5,
-       39,
+       37,
        36,
-       2,
+       5,
        6
       ],
       [
@@ -44,48 +44,90 @@
       ],
       [
        7,
-       54,
-       39,
-       6,
-       5
+       52,
+       42,
+       18,
+       4
       ],
       [
        8,
-       50,
-       45,
-       26,
-       3
+       72,
+       39,
+       8,
+       7
       ],
       [
        9,
-       76,
-       42,
-       10,
-       10
+       70,
+       48,
+       5,
+       4
       ],
       [
        10,
        80,
-       52,
-       3,
-       32
+       41,
+       14,
+       9
       ],
       [
-       21,
-       60,
-       21,
+       11,
+       94,
+       47,
+       10,
+       11
+      ],
+      [
+       12,
+       70,
+       54,
+       24,
+       3
+      ],
+      [
+       13,
+       52,
+       46,
+       18,
+       15
+      ],
+      [
+       14,
+       46,
+       54,
+       6,
+       3
+      ],
+      [
+       15,
+       43,
+       54,
        3,
        3
       ],
       [
-       22,
+       14,
+       30,
+       54,
+       13,
+       3
+      ],
+      [
+       25,
+       60,
+       21,
+       3,
+       4
+      ],
+      [
+       26,
        45,
        20,
-       20,
+       22,
        16
       ],
       [
-       23,
+       27,
        42,
        33,
        3,
@@ -116,43 +158,63 @@
       ],
       [
        "hid",
-       84.5,
-       43.5
+       71.5,
+       49.5
       ],
       [
        "hid",
-       78.5,
-       63.5
+       102.5,
+       49.5
+      ],
+      [
+       "hid",
+       83.5,
+       52.5
       ],
       [
        "foe",
-       47.5,
-       23.5
+       48.5,
+       28.5
       ],
       [
        "foe",
-       54.5,
-       24.5
+       55.5,
+       32.5
       ],
       [
        "foe",
-       54.5,
-       31.5
+       59.5,
+       32.5
+      ],
+      [
+       "foe",
+       38.5,
+       55.5
+      ],
+      [
+       "foe",
+       34.5,
+       54.5
       ],
       [
        "trap",
-       39.5,
+       40.5,
        40.5
       ],
       [
        "trap",
-       64.5,
-       46.5
+       62.5,
+       42.5
       ],
       [
        "trap",
-       81.5,
-       49.5
+       96.5,
+       55.5
+      ],
+      [
+       "trap",
+       44.5,
+       54.5
       ],
       [
        "work",
@@ -166,8 +228,8 @@
       ],
       [
        "work",
-       81.5,
-       45.5
+       99.5,
+       51.5
       ],
       [
        "stair",
@@ -180,9 +242,24 @@
        34.5
       ],
       [
-       "ore",
+       "stair",
        53.5,
+       46.5
+      ],
+      [
+       "ore",
+       51.5,
        45.5
+      ],
+      [
+       "ore",
+       61.5,
+       42.5
+      ],
+      [
+       "ore",
+       73.5,
+       51.5
       ],
       [
        "ore",
@@ -191,23 +268,18 @@
       ],
       [
        "ore",
-       61.5,
-       45.5
+       48.5,
+       54.5
       ],
       [
        "ore",
-       67.5,
-       47.5
-      ],
-      [
-       "ore",
-       72.5,
-       45.5
+       43.5,
+       55.5
       ],
       [
        "key",
-       47.5,
-       24.5
+       48.5,
+       27.5
       ],
       [
        "prize",
@@ -221,74 +293,18 @@
       ],
       [
        "prize",
-       58.5,
+       76.5,
        41.5
       ],
       [
        "prize",
-       42.5,
-       43.5
+       56.5,
+       52.5
       ],
       [
        "bed",
-       54.5,
-       40.5
-      ]
-     ]
-    },
-    {
-     "name": "The lower level, 20 metres down",
-     "rooms": [
-      [
-       11,
-       75,
-       84,
-       10,
-       11
-      ],
-      [
-       12,
-       64,
-       87,
-       8,
-       8
-      ],
-      [
-       13,
-       46,
-       91,
-       18,
-       3
-      ],
-      [
-       24,
-       56,
-       91,
-       3,
-       3
-      ]
-     ],
-     "ways": [],
-     "marks": [
-      [
-       "foe",
-       50.5,
-       92.5
-      ],
-      [
-       "trap",
-       57.5,
-       92.5
-      ],
-      [
-       "ore",
-       57.5,
-       91.5
-      ],
-      [
-       "prize",
-       66.5,
-       90.5
+       73.5,
+       39.5
       ]
      ]
     },
@@ -296,49 +312,49 @@
      "name": "The sunken valley, 34 metres down, with the ledge at -20",
      "rooms": [
       [
-       14,
+       16,
        56,
        22,
        7,
        16
       ],
       [
-       15,
+       17,
        58,
        38,
        5,
        14
       ],
       [
-       16,
+       18,
        5,
        22,
        51,
        36
       ],
       [
-       17,
+       19,
        29,
        33,
        4,
        4
       ],
       [
-       18,
+       20,
        6,
        6,
        16,
        16
       ],
       [
-       19,
+       21,
        34,
        4,
        26,
        20
       ],
       [
-       25,
+       28,
        30,
        58,
        2,
@@ -403,25 +419,25 @@
      "name": "The drowned gallery, floor 37 metres down",
      "rooms": [
       [
-       20,
+       22,
        9,
-       4,
-       2,
-       40
+       23,
+       3,
+       13
       ],
       [
-       20,
+       23,
        6,
-       17,
+       15,
        9,
        8
       ],
       [
-       20,
-       15,
-       20,
-       6,
-       2
+       24,
+       9,
+       4,
+       5,
+       11
       ]
      ],
      "ways": [],
@@ -429,36 +445,41 @@
       [
        "hid",
        13.5,
-       22.5
+       20.5
       ],
       [
        "hid",
        13.5,
-       23.5
+       21.5
       ],
       [
        "hid",
        12.5,
-       24.5
+       22.5
+      ],
+      [
+       "hid",
+       14.5,
+       18.5
       ],
       [
        "prize",
        8.5,
-       21.5
+       19.5
       ],
       [
        "prize",
        19.5,
-       20.5
+       18.5
       ],
       [
        "stair",
        10.5,
-       43.5
+       35.5
       ],
       [
        "stair",
-       10.5,
+       12.5,
        4.5
       ]
      ]
@@ -466,14 +487,18 @@
    ],
    "start": 1,
    "exit": 1,
-   "goal": 26,
+   "goal": 29,
    "state": {
-    "safiya": "alive",
+    "safiya": "up",
+    "paid": "no",
+    "teeba": "rock",
     "gate": "barred",
     "key": "no",
     "box": "down",
     "planks": "whole",
-    "truck": "up"
+    "truck": "up",
+    "door": "shut",
+    "ore": "no"
    },
    "links": [
     [
@@ -508,21 +533,21 @@
     ],
     [
      6,
-     8,
-     {}
-    ],
-    [
-     8,
      7,
      {}
     ],
     [
+     7,
+     8,
+     {}
+    ],
+    [
      8,
      9,
      {}
     ],
     [
-     9,
+     8,
      10,
      {}
     ],
@@ -542,39 +567,47 @@
      {}
     ],
     [
+     7,
      13,
-     24,
-     {}
-    ],
-    [
-     13,
-     14,
-     {}
-    ],
-    [
-     14,
-     15,
-     {}
-    ],
-    [
-     15,
-     16,
-     {}
-    ],
-    [
-     14,
-     16,
-     {}
-    ],
-    [
-     14,
-     19,
      {},
      "oneway"
     ],
     [
+     13,
+     7,
+     {},
+     "climb"
+    ],
+    [
+     13,
+     9,
+     {}
+    ],
+    [
+     13,
+     14,
+     {
+      "door": "open"
+     }
+    ],
+    [
+     14,
+     15,
+     {}
+    ],
+    [
+     14,
+     16,
+     {}
+    ],
+    [
      16,
      17,
+     {}
+    ],
+    [
+     17,
+     18,
      {}
     ],
     [
@@ -584,30 +617,36 @@
     ],
     [
      16,
+     21,
+     {},
+     "oneway"
+    ],
+    [
+     18,
      19,
      {}
     ],
     [
-     16,
-     25,
+     18,
+     20,
      {}
     ],
     [
-     25,
+     18,
+     21,
+     {}
+    ],
+    [
+     18,
+     28,
+     {}
+    ],
+    [
+     28,
      1,
      {}
     ],
     [
-     19,
-     20,
-     {}
-    ],
-    [
-     20,
-     21,
-     {}
-    ],
-    [
      21,
      22,
      {}
@@ -619,6 +658,26 @@
     ],
     [
      23,
+     24,
+     {}
+    ],
+    [
+     24,
+     25,
+     {}
+    ],
+    [
+     25,
+     26,
+     {}
+    ],
+    [
+     26,
+     27,
+     {}
+    ],
+    [
+     27,
      4,
      {
       "gate": "open"
@@ -626,12 +685,10 @@
     ],
     [
      1,
-     26,
+     29,
      {
-      "safiya": [
-       "dead",
-       "bought"
-      ]
+      "safiya": "beaten",
+      "ore": "yes"
      },
      "oneway"
     ]
@@ -639,58 +696,41 @@
    "acts": [
     {
      "at": 4,
-     "do": "buy peace through the hatch",
+     "do": "buy leave to dig through the hatch: the gate stays shut",
      "if": {
-      "safiya": "alive",
-      "gate": "barred"
+      "paid": "no",
+      "safiya": "up"
      },
      "set": {
-      "safiya": "bought",
-      "gate": "open"
+      "paid": "yes"
      }
     },
     {
-     "at": 22,
-     "do": "buy peace in the hall",
+     "at": 19,
+     "do": "take Teeba-Lan home, so that J'mhad won't fight",
      "if": {
-      "safiya": "alive"
+      "teeba": "rock"
      },
      "set": {
-      "safiya": "bought",
-      "gate": "open"
+      "teeba": "home"
      }
     },
     {
-     "at": 22,
-     "do": "kill Safiya",
+     "at": 26,
+     "do": "beat Safiya and take her key",
      "if": {
-      "safiya": [
-       "alive",
-       "bought"
-      ]
+      "safiya": "up"
      },
      "set": {
-      "safiya": "dead"
-     }
-    },
-    {
-     "at": 22,
-     "do": "take her key",
-     "if": {
-      "safiya": "dead"
-     },
-     "set": {
+      "safiya": "beaten",
       "key": "yes"
      }
     },
     {
-     "at": 22,
+     "at": 26,
      "do": "wind up the box",
      "if": {
-      "safiya": [
-       "dead",
-       "bought"
-      ],
+      "safiya": "beaten",
       "box": "down"
      },
      "set": {
@@ -698,7 +738,7 @@
      }
     },
     {
-     "at": 22,
+     "at": 26,
      "do": "open the box",
      "if": {
       "key": "yes",
@@ -709,27 +749,69 @@
      }
     },
     {
-     "at": 23,
+     "at": 27,
      "do": "lift the bar off the gate",
      "if": {
-      "gate": "barred"
+      "gate": "barred",
+      "key": "yes"
      },
      "set": {
       "gate": "open"
      }
     },
     {
-     "at": 9,
-     "do": "knock out the chock",
+     "at": 11,
+     "do": "let the truck go",
      "if": {
       "truck": "up"
      },
      "set": {
-      "truck": "down"
+      "truck": "down",
+      "door": "open"
      }
     },
     {
      "at": 13,
+     "do": "lift the latch of the little door",
+     "if": {
+      "door": "shut"
+     },
+     "set": {
+      "door": "open"
+     }
+    },
+    {
+     "at": 14,
+     "do": "lift the same latch from the far side",
+     "if": {
+      "door": "shut"
+     },
+     "set": {
+      "door": "open"
+     }
+    },
+    {
+     "at": 7,
+     "do": "cut iron from the staging or the passage to it",
+     "if": {
+      "ore": "no"
+     },
+     "set": {
+      "ore": "yes"
+     }
+    },
+    {
+     "at": 13,
+     "do": "cut iron in the cavern",
+     "if": {
+      "ore": "no"
+     },
+     "set": {
+      "ore": "yes"
+     }
+    },
+    {
+     "at": 14,
      "do": "break the planks",
      "if": {
       "planks": "whole"
@@ -739,7 +821,9 @@
      }
     }
    ],
-   "needed": []
+   "needed": [
+    "beat Safiya and take her key"
+   ]
   }
  ]
 }
