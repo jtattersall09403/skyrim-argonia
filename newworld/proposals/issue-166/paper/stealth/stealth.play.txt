@@ -1,36 +1,182 @@
 // Fort Blackdoor crept through from end to end, unseen, with nobody touched. Made by trying each stage at every moment of the round and
 // keeping the first that works, so every 'wait' is somebody standing behind something solid. Coordinates are the squares of geo.js.
-// trunk to trunk, while he watches the road
-go 7,75 creep
-// the second trunk
-go 10,70 creep
-// the third
-go 11,62 creep
-// round the outside of the wall to its lowest part
-wait 8
-go 5,58 creep
-go 5,45 creep
-go 6,44 creep
-// over it, and into the corner of the old barracks
-wait 10
-go 7,44 creep
-go 7,44 creep
-go 17,45 creep
-go 17,45 creep
-// across the wood man's path to the guardhouse
+// tree to tree, while he watches the road
+go 15,53 creep
+go 15,53 creep
+// the next
+go 15,44 creep
+// to the outside of the ring wall
 wait 12
-go 18,42 creep
-go 26,45 creep
-go 26,46 creep
-// down the steps, over the fourth
-wait 2
-do {"do":"var","name":"step","value":1}
-use steps creep
-// the rice store: behind the east stack
-wait 8
-go 43,49 creep
-go 43,49 creep
-go 43,49 creep
-// round its end to the pillar
+wait 11.7
+go 14,27 creep
+// over the cord and up the yard to the hatch
+wait 10
+wait 9.8
+do {"do":"var","name":"cord","value":1}
+go 15,21 creep
+go 21,10 creep
+go 21,10 creep
+use hatch creep
+// down the chute, back under it, and into the store
+go 8,3 creep
+go 8,6 creep
+go 4,6 creep
+go 4,8 creep
+go 4,8 creep
+go 7,11 creep
+// round the stack to the pillar
 wait 16
-wait 1.9
+wait 15.8
+go 1,19 creep
+go 1,19 creep
+// behind the south stack
+go 5,27 creep
+go 5,27 creep
+// along behind it
+go 12,26 creep
+// into the water, to the pillar
+go 13,27 creep
+go 17,24 creep
+go 17,24 creep
+// and out at the far side
+wait 8
+go 26,27 creep
+go 26,27 creep
+go 33,28 creep
+go 33,28 creep
+// the first cell
+wait 34
+wait 33.6
+go 28,24 creep
+go 28,24 creep
+go 30,21 creep
+go 30,21 creep
+go 30,21 creep
+// on to the far cell
+wait 30
+go 30,9 creep
+go 30,9 creep
+// the stair foot
+wait 34
+go 35,4 creep
+go 35,4 creep
+// up, and round the backs of the chimneys
+use cellarstair creep
+go 28,6 creep
+// to the dresser, while he fills a bowl
+go 27,11 creep
+go 27,11 creep
+go 27,11 creep
+go 28,14 creep
+// down behind his back to the barrels
+go 29,23 creep
+// through the door behind him
+wait 18
+wait 6
+go 28,23 creep
+go 27,26 creep
+go 25,27 creep
+go 25,27 creep
+go 25,27 creep
+go 25,24 creep
+go 23,24 creep
+// from pillar to pillar across the hall, to the cart
+go 22,22 creep
+go 14,22 creep
+go 14,20 creep
+go 14,20 creep
+// out to the stable, behind the hay
+go 13,20 creep
+go 12,20 creep
+go 12,20 creep
+go 8,20 creep
+// behind the man with the fork
+go 2,21 creep
+go 2,24 creep
+go 2,24 creep
+// up the stair, over the fourth step
+go 5,27 creep
+go 8,27 creep
+do {"do":"var","name":"step","value":1}
+use guardstair creep
+go 2,24 creep
+// over his head, as far as the chimney
+go 4,21 creep
+go 4,21 creep
+go 4,21 creep
+go 4,14 creep
+// and over to the door
+go 13,14 creep
+go 13,14 creep
+go 14,18 creep
+// the bunkroom, along the nails
+go 16,20 creep
+go 16,20 creep
+go 16,20 creep
+go 16,20 creep
+go 16,21 creep
+go 19,21 creep
+go 19,24 creep
+go 23,24 creep
+go 23,20 creep
+go 28,20 creep
+go 28,23 creep
+go 33,23 creep
+go 33,18 creep
+// behind the man with the lamp to the shelves, and out of the window after him
+go 33,14 creep
+go 33,14 creep
+go 29,9 creep
+go 32,6 creep
+go 32,6 creep
+go 33,4 creep
+go 33,4 creep
+go 38,6 creep
+go 40,6 creep
+go 40,6 creep
+// the ledge
+go 40,26 creep
+use turret creep
+// round the corner of the wall, while both have their backs turned, and behind the crates
+wait 21
+wait 17.7
+go 35,26 creep
+go 35,26 creep
+go 35,26 creep
+go 35,17 creep
+go 35,17 creep
+go 35,17 creep
+go 35,17 creep
+go 33,14 creep
+go 33,14 creep
+go 33,14 creep
+go 31,13 creep
+go 33,11 creep
+go 33,11 creep
+// the hammer starts: run
+wait 42
+wait 35.5
+go 28,6 run
+go 28,6 run
+use slophole run
+// up into the strongroom, over the plank
+go 16,10 creep
+do {"do":"var","name":"plank","value":1}
+use strongstair creep
+take cuirass creep
+go 19,10 creep
+look irondoor creep
+use irondoor creep
+wait 2
+wait 1.6
+// out behind his chair, to the chest and back
+wait 130
+wait 119.6
+wait 98.6
+use irondoor creep
+wait 1
+wait 0.6
+go 20,13 creep
+go 20,13 creep
+go 20,13 creep
+use chest creep

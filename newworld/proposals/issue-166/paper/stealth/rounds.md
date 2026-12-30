@@ -205,3 +205,146 @@ The design's own list is right about what comes first. These are the additions, 
 9. The lamp, the lasting fire, and three men fighting round it.
 
 If the first two fail, there's no stealth dungeon here. Everything after them has a plainer version that keeps its room.
+
+## Round 1: what was done about it (the designer)
+
+The design was drawn again from the section up, and every crossing was proved again. The second draft is `design.md` as it stands now. `prove.js` now gives two figures for each crossing: with the men exact, and with every man up to three seconds early or late at every stop, counting only the moments that still work nine times in ten.
+
+### The first reader's faults
+
+1. **The difficulty.** Put right. With the men three seconds out, the tightest thing each part asks for is now 19 seconds in the trees, 15 in the yard and the rice store, 7 or 15 in the vault, 12 in the cells, 8 behind the cook, 3 to 7 in the hall. The stable is a breather. Then 6 on the beams, no clock in the bunkroom, 1 to 9 in the offices, the ledge as a breather, then 8, 3 to 7, 6 and 4. Counting only the seconds, the offices are about level with the hall. They're harder because nothing in them is safe for ever, both men walk, and one of them comes to look at any door left open.
+2. **The floors.** Put right. They're at -6, 0, 6, 12 and 18, with a metre of stone over every room. The hall no longer stands over the wall walk. The staples are five metres and not eight, because the tower had to stay in proportion. `maps.js` draws the cut and stops if a room doesn't fit. The plan checker's own check of 36 boxes is clean too.
+3. **Nothing catches you out.** Put right, after new research. There are seven surprises, each in a table with what sets it off and where everybody is: a man in the water behind the second pillar, one who comes in while you're resting, one in the moss, a stair door that hits back, a sleeper who's awake, a lamp-man who comes to see why a door's open, and one who comes down for beer on the very noise you were waiting for. Rooms 4, 9, 15, 27 and 28 stay quiet.
+4. **Nobody has looked up the hole.** Put right. Veelas knows. His cousin went up and was killed by the soldiers' trap, and he's afraid he'd be sent next.
+5. **He'd know at once.** Put right, by your second way. He sees the chest, he understands, and he goes back to the door and doesn't stop hitting it. The player hears that from the bottom of the well.
+6. **Rooms that are the same sentence.** Put right. The table has a column for what the player has to realise. The wall walk is now about stopping halfway, or choosing the other way. The offices are about what you leave behind you. The stacks, pillars, lead and crates are set against each other under the table. The hall in one go is given as 3 to 5, or 1 or 2 with the men out, and called a gamble.
+7. **One line, and little to find.** Put right. The second floor has two ways through, each with its own problem. The signaller's bow, No Answer, is on the ledge in the wrong direction, and nothing points to it.
+8. **A fighter's last step.** Put right. Deetum wears an old iron staple that stinks of slops. Veelas, if he's alive, says where to go, and so does Heedul.
+9. **Slips.** Put right. The clean step is gone. The light does nothing but warn you. The ditch is on the outside map, on the north side, where the drain is four metres long.
+
+**The rules.** The plank and the clean step are gone, and each trap now has a different answer. The lamp and oil are no longer called a trap. Nothing was moved closer to Ninth Shaft or the Vaults of Gemin: the barred door and the hammer are as they were.
+
+**The marks under 9.** Idea: the marsh is in the vault, the guardroom and the ledge, and changes how you move in each. Pull: faults 6 and 7. Areas: fault 2, and an outdoors that really is outdoors. Challenge: fault 1, and the lamp-man, who answers what you've done. Enemies: Eemeen crosses the hall and comes back during the finale, Kurza has the shot that takes the lamp from you, and at half his health the room changes and not only the leader. Traps: fault 3. Making sense: faults 2, 4 and 5. Pace: the rests are uneven, the sentries quarrel out loud while you wait, and the wall walk has a halfway place. Four rounds are still over 70 seconds (the yard, the jailer, the cook, the leader). **I left those,** because each has something to hear all the way round, and shortening them would take the seconds away again. Reward: fault 5 and the bow. Being remembered: three beds and two snores is meant to be the middle that somebody tells a friend about.
+**The story** was a 9. The marks in the offices now have a wristband under each one.
+
+### The second reader's nine changes
+
+1. **Floors.** As above. The climbs and falls were worked out again.
+2. **The marsh from inside,** 3. **an interior with a sky,** and 4. **climbers who come out nowhere.** All cured together: the ledge and the wall walk are out in the world now, so the marsh is the marsh, no interior has a sky, and a climber comes out where they climbed to. No painted ring is needed. The price is that men inside can't see the ledge, so it became the breather.
+5. **The tallyman, and Bareeth.** Both work standing.
+6. **The chest that stops the clock.** A third script: kneel and search for five seconds with the clock running, and let go if hit. The tallyman's strongbox is gone, and the money's on him. Picking the jailer's pocket is Skyrim's own theft, and it doesn't pretend to take time.
+7. **The leader after a load.** Nobody is ever moved. The script looks and carries on.
+8. **Who comes down.** Six parties, each helping only its own. It's on the list to be tried.
+9. **Falls.** Six metres costs your place and no health, and the design says so. The wall walk is twelve now, which is about 99 health. The window doesn't kill. Every edge is a link in the plan.
+
+**Timings.** Everything on the way through keeps three starting seconds or more with the men three seconds out, but for the first office, where about one round in three has only one. The wall walk is two crossings, with 7 or 8 at the tightest. The leader's hall has 4.
+
+**Saving.** The quiet comes off if he dies or the player leaves. Veelas follows where the leader is. The cook's door is shut on the way in. Every door between interiors opens where nobody can see you, but for the hall's window.
+
+**The rest of your table.** Taken as you gave it: no kick at the hatch and no spoonfuls, a torch and not a ship's lamp, the cord can't be untied, the soot is the game's own dust, steps at both ends of the water, the ledge at .7, a slot as wide as a hand, 30 seconds of fire, a second sound at the boat stop, the drain rises into air, Heedul stays put, the front door has its row, the spoken lines are counted, and the groom's Sneak is 8. The cellars are built from `imperial-frontier`. That the distances only hold for light clothes, and that the outside has to work by day, are both in the design.
+
+**Left for the trials:** whether a man lying in bed can be awake, whether anybody sees upwards, and a stone falling on somebody who's climbing. Each has its plainer version.
+
+**Not done yet.** This draft hasn't been played. `text.js`, `minds.js`, `stealth.js`, `last.js` and `stealth.play.txt` still describe the first one, and follow once this passes.
+
+## Round 2: is it good? (fresh reader)
+
+Read on 30 December 2026: the guide, the Cliff of Doors, the owner's words, the place's record, the list, the quest that sends a player here, and `design.md` as it stood at 21:02. I ran `prove.js` and the plan checker on a copy, and the design's figures for the crossings agree with what the program gives.
+
+**One thing about how cold this was.** Before I had written my marks down, a command of mine printed the opening of round 1: its rules, its verdict and its first mark (an 8 for the idea). I had read the whole design by then and had my faults, but I can't call this perfectly cold. I wrote the marks down before I read anything else in this file, and I haven't changed them since.
+
+**Verdict: it doesn't pass yet.** It's a good dungeon with an excellent last twenty minutes, and nearly everything from round 1 has gone. What's left is that it is put together too much like our own worked example, it leaves light out altogether, and three places in it contradict themselves.
+
+### Rules broken
+
+I went through section 1, then 7, then traps, enemies, cover, climbing, section 13 and the owner's words, and then his rulings on hostile places.
+
+1. **"Compare it with the worked examples as well, one job at a time. Three or more, and you've built the example again"** (section 13). *Serious.* I count six jobs in common with the Cliff of Doors. The design owns up to one of them, the man who never moves.
+
+   | The job | Cliff of Doors | Fort Blackdoor |
+   |---|---|---|
+   | The first room indoors with a man in it | A man walks between stacks of goods and stops at a ledger | A man walks between stacks of sacks and stops to count them against a slate (5) |
+   | A straight passage | Step into an open grave, let the watcher pass, go on behind him | Step into an open cell, let the jailer pass, go on behind him (7) |
+   | A noise that comes and goes | Gusts of wind cover the bones | The hammer covers the run (24) |
+   | A man at the foot of a stair | He never leaves | He never leaves (20) |
+   | Out of doors, halfway up | A broken ledge with something wrong with it | A broken ledge with something wrong with it (21) |
+   | The last room | The boss goes from table to window and back. Screens to hide behind, one of them good for only part of his round. A chest beside him, and a count of seconds | The leader goes from chair to window to door and back. The same screens, chest and seconds (29) |
+
+   The hammer has become something much better than the wind. Nosaleeth is used differently too, because he can't be passed. The stacks, the cells and the last room are the close ones.
+2. **The owner's list of what a stealth dungeon is made of has light in it** ("guards, enemies, traps, light, perhaps sound-making floors"), and so has section 7. *Serious.* The design says "nothing here depends on them" of darkness, torches and lamps, and "no lights to put out". So in thirty rooms, light is never once part of the problem. The guide does say that darkness hardly helps somebody who's moving. It also says that it brings the distance for somebody standing still down from 18 metres to 10, and no room uses that.
+3. **"Write down how they got past it themselves each morning"** (section 1). *Moderate.* The stair door (13) and the beam (14) are the only way from the ground floor to everything above it. The design never says how twenty men get past a swinging roof beam to fetch their supper. See fault 4.
+4. **A hostile camp's people attack on sight, all of them, and nobody there can be spoken to** (the owner's rulings `S-guards-attack-on-sight` and `D-always-hostile-no-dialogue`). *Moderate.* "If Veelas has been left alive, he's sitting beside it, and he says so. *You want to get in there?*" He's a bandit, and he talks to whoever has just killed his leader. "Knock. *You're early*" is close to it, though a mistake called through a shut door can be kept. The boy who "never fights" goes against "every member fights". Heedul is a captive, and captives are let off.
+5. **"At the end 3 to 6 seconds"** (section 7), on one of the two ways. *Moderate.* See fault 6.
+
+**Not counted as broken, but it needs a yes from the owner.** The record has six bandits and this has twenty-six. His ruling is that a small place holds no more people than Skyrim's places of its kind. Our own measurements give bandit camps 2, 7 and 27 (fewest, middle, most), and set 15 as the most for one of ours (`docs/research/skyrim/people-in-places.md`). A fort that he asked to be many floors high is a good reason to go over. The design should give that reason against that figure.
+
+Checked and kept: no machinery, and no found item. A full way through for a fighter. A short way out that works one way. Nobody shut in: the plan checker is clean. Every trap has something to notice, and none is easy to see. No practice room, no smoke, nothing levelled, and none of the dead that the owner took out. Nothing from the "leave these out" list. Cover is decided room by room, and the leader is a guard and not a boss.
+
+### Does it do what this kind is for?
+
+**Yes.** In nearly every room the question is where people are, where they look and when to move, and nothing has to be set or solved. You start down a hatch and work your way up, as the owner asked. It gets harder, and well over six new things come in along the way, most of them alone. The best of them change who the player has to think about: a cook you need alive, a sleeper who isn't asleep, a man who answers an open door.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| **The idea** | 9 | "He's been hammering on that door for eleven years, and I came out of it." It's one sentence, it's true to the record, and nobody would laugh at it | Say why, in eleven years, he has only ever tried the door. The tower's wall is in his own hall, and there's a pick mark in it downstairs |
+| **Pull** | 8 | The hammer, a door that shrieks before you know why, and a man counting behind a wall | A sight of the leader or of what he guards, early on. The guide asks for one. Now he's only heard until room 28. He leans out of a window every 82 seconds, and the design never lets anybody outside see him do it |
+| **The areas** | 9 | The table of areas. The vault, the scullery, the stable crossed twice, the ledge by the roots, and a dry silent tower: I could draw the place from memory | The offices, the counting room and the mess are three plain boxes in a row of eight rooms, with the ledge and the wall between them. Give one of them a height or a shape |
+| **The challenge** | 8 | The cook's door (10), the open doors (17 to 19), "now I should run" (24), and four seconds at the leader's back (29) | One or two rooms where light is the question, a west way as hard as the north one, and a last room that isn't laid out like the Cliff's |
+| **Enemies and bosses** | 8 | Everybody has a reason for his round, and the lamp and the oil make the last fight about one plain thing | The second half of Deetum's fight (fault 7). And a fighter meets the same thing three times on the way up: one strong man in a narrow place |
+| **Traps and surprises** | 8 | Three beds and two snores. The beer that comes down on the noise you were waiting for. The bright staple | The purse and the pillar are very good. Zeeum-La is the only one who changes a room while you're in it. One more on the way up, after the bunkroom, where the player has learnt to count people |
+| **Making sense** | 7 | Every way of being seen can be named, and "Nobody keeps time" starts each crossing from something the man does | Faults 3, 4, 5, 7 and 8 |
+| **Pace and length** | 8 | Quiet rooms that can't be told from the others, a breather after the hall and another after the offices, and about an hour and a half in a Dangerous place | The shelf is 71 seconds of crawling with nothing to decide and nobody who can hear or see. Halve it, or have something happen on it |
+| **The story and the people** | 9 | The slate, the wristbands and the twenty-fourth nail, the soldiers' folded beds, "We signalled Reedmoth for nineteen nights" | Put the staples right (fault 8). It's a story told in objects, so each has to be right |
+| **The reward and the end** | 9 | The key turning in the grille while the hammer lands behind you, and then a hammer that doesn't stop | Let the player hear it change while they're still in the strongroom, before the key turns, so that they know what it means before they jump |
+| **Being remembered** | 8 | Rooms 16, 28 and 29. Nothing on the list ends like this | Rule 1. Somebody who had played the Cliff of Doors would recognise the first room, the passage and the last one |
+
+### Faults, worst first
+
+1. **It's put together like the Cliff of Doors** (rule 1). *Cure: new parts, in two or three rooms.* The hammer, the cook, the bunkroom and the doors are this fort's own, so the change belongs in the stacks (5), the cells (7) and the last room (29). In 29, keep his round, the door behind his chair and the five seconds. Change what you hide behind and what goes wrong. The two screens are the most borrowed thing in the dungeon.
+2. **Light is never part of it** (rule 2). *Cure: a new part, and fresh research* into how Thief and Dark Souls use a lamp that somebody carries, a lit stretch with dark stops in it, and a man who relights what goes out. By the game's own sum, what the dark is good for is standing still at 10 to 18 metres from somebody. So ask for one room where the only place to wait is a dark one with nothing solid in front of it, and one where the light moves.
+3. **The leader puts his head out over the wall walk, and nobody has reckoned with it.** The great window is at x 18 to 20 on the top floor. The south wall walk is straight below it, and its inner door is at x 22, about eight metres from his face. For 17 seconds in every 82 he has "his head out through the hide" and shouts down. The proof for going that way (22c) has the two sentries and Eemeen in it, and not him. In our game he's in another interior, so somebody on the walk will never see or hear him. So the best sight of him in the dungeon doesn't happen, and a player who has watched him from inside will ask why he never saw them. *Cure: moderate.* Either he only listens at the hide and doesn't look out, or make it true: a shape in the window and a voice, worked by the same script, that somebody on the west way has to wait for. The second would also mend faults 2 and 6 in part, and "Pull".
+4. **The only way up is a sound beam six metres in the air, behind a trap.** Beer barrels, a carved chair, a chest, a room "crammed with stolen things" and a huge old man all went that way. Men coming down to supper push the stair door from above and get the roof beam, by the design's own words ("from either side"). Haj-Deem has only been told to watch the door. *Cure: small, and it could be a good clue.* Give them a hoist or a gangplank that's drawn up at night. And give the trap a hook that they put on and take off, which the player can see.
+5. **Two places say that you can do what you can't.**
+   - *Room 20.* "Somebody who has learnt that every guard turns away in the end stands here for two minutes". Nosaleeth sits ten metres from the only door and faces it, so whoever opens it is seen at once. In the offices outside, "no place is safe for ever", so there's nowhere to watch from. The honest no is one of the best ideas here, and nobody creeping will ever get to have it. *Cure: small.* A grating or a gap in the wall to look through, from somewhere they can stay.
+   - *Room 29.* "One round, no second try." But the plan has "put the bar back" as something you can do, and until you set off for the screen nothing stops you. Really there's as much time as you like up to the screen, and one try after it. *Cure: small.* Say that, because it's better: the player chooses the moment when it can't be undone.
+6. **The west way is easier, just where it should be hardest.** North asks for 2 to 29 seconds, then 7 or 8, then 3 to 7, then 6. West asks for 6 to 9 (one round in six gives 2), then a room where you can wait for ever, then 9. That's the middle's difficulty at the end of the dungeon, and it leaves out the tightest room but one. *Cure: small to moderate.* Shorten the last run from the mess side, or put the window over it (fault 3).
+7. **Deetum stands still to be shot.** If the lamp has been used, at half health he "goes and stands with his back to the iron door and lets you come to him". The design says there's no corner to shoot from all day because Kurza shoots back, and it also tells the player to kill Kurza first. An archer or a mage who does both of those things has an easy target for the second half of the fight, 435 health of it. *Cure: small.* He holds the door only while nobody is shooting at him, or he takes up one of the screens and comes on behind it.
+8. **The staples don't add up.** The trap's staple is bright "where the cord's rubbed", and not because anybody trod on it. Reesa has a staple in his hand at the bottom of the cistern. Deetum's staple was "found in the bucket", and it's "bright on top from being stood on", in a shaft that nobody has climbed since the soldiers left. It's a different staple, bright for a different reason, and it got into a bucket that's never explained. It's the one clue that a fighter depends on. *Cure: small.* One staple came away and Veelas's bucket caught it. Give it the mark of the cord.
+9. **Veelas talks, and shouldn't** (rule 4). *Cure: small.* Let the fighter overhear him talking down the hole before they fight him. He already does that.
+10. **Smaller things.** Haj-Deem is fifteen and asleep, and he can be killed in his bed. Skyrim doesn't let anybody kill a child. Make him a grown young man, or ask the owner. The research table says that our list has 32 entries, and it has 33.
+
+### Round 1's faults, checked afterwards
+
+| Round 1 | Now |
+|---|---|
+| 1 The difficulty | Gone on the main line. It tightens all the way to the front hall, and the first floor asks more than it did. What's left is the west way (fault 6) |
+| 2 The floors don't fit | Gone. The cut, the boxes and the maps agree, and the hall no longer stands over the wall walk |
+| 3 Nothing catches you out | Gone, and well done. Seven surprises, and no two alike |
+| 4 Nobody looked up the hole | Gone. Veelas and his cousin are a better story than a reason would have been. The staples need putting right |
+| 5 He'd know at once | Gone. It's now the best line in the dungeon |
+| 6 Rooms that are the same sentence | Gone inside the dungeon: the four followings and the four hiding places now ask different things. The likeness has moved to the worked example, which round 1 didn't check |
+| 7 One line, little to find | Gone. No Answer is a very good find. The two ways aren't equal yet |
+| 8 A fighter's last step | Gone as a problem, but two of its three clues need changing (faults 8 and 9) |
+| 9 Slips | Gone |
+
+### What to keep
+
+- The hammer, and everything that hangs on it: Veelas, the beer, the run, the door, and the ending where it doesn't stop.
+- Rooms 28 and 29 as a pair. Look for as long as you like, and then you can't.
+- The bunkroom, whole. Three beds and two snores, and the way that's written on the floor is the wrong one.
+- The cook who has to be left alive, and Gajul-Tei, who comes to look at what you left open.
+- The stable crossed twice.
+- Zeeum-La, and the quiet rooms that can't be told from the others.
+- The ledge, the roots, and the bow round the wrong corner.
+- The wristbands, the empty nail, and the captain's letter.
+- The second figure for every crossing, with the men three seconds out.
+
+### For the guide
+
+- **Put the comparison with the worked example into what has to be written** (section 14), as a table of jobs like the one above. The rule is in section 13, and this designer, who was careful, owned up to one job in six. Round 1 didn't check it either.
+- **Section 7 should say what light is for.** It lists light as one of the three things that a stealth dungeon is made of, and then says that darkness hardly helps. A sensible designer reads that and leaves light out. Say which problems it does make, with an example.
+- **Anybody who looks out of a window or over an edge is watching what's below.** Ask for every pair of places that can see each other in the story, even where a loading door means that the game can't show it.
+- **"How they got past it themselves each morning" should be asked of the way up as well as of the traps.** When a ruin has only one way up, everything on the upper floors was carried there.
+- **When there are two ways through, read the seconds down each of them.**

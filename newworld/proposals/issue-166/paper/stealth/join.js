@@ -1,3 +1,3 @@
-/* Joins geo.js, legend.js and text.js into stealth.js, the one file the page reads. */
+/* Joins geo.js, legend.js, minds.js and text.js into stealth.js, the one file the page reads. */
 const fs = require("fs"), d = __dirname, r = f => fs.readFileSync(d + "/" + f, "utf8"), cut = s => s.replace(/^if \(typeof module.*$/m, "");
-fs.writeFileSync(d + "/stealth.js", `var Paper = (typeof globalThis !== "undefined" ? globalThis : window).Paper;\n// Written by join.js from geo.js (the ground and the rounds), legend.js and text.js. Change those.\n(function () {\n${cut(r("geo.js"))}\n${r("legend.js").replace("module.exports =", "const LEGEND =")}\n${r("text.js").replace(/^const timed.*$/m, "").replace(", INK = {}", "")}})();\n`);
+fs.writeFileSync(d + "/stealth.js", `var Paper = (typeof globalThis !== "undefined" ? globalThis : window).Paper;\n// Written by join.js from geo.js (the plan and the rounds), legend.js, minds.js and text.js. Change those.\n(function () {\n${cut(r("geo.js"))}\n${r("legend.js").replace("module.exports =", "const LEGEND =")}\n${r("minds.js")}\n${r(process.env.TMPTEXT || "text.js")}})();\n`);
