@@ -71,8 +71,13 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    two are compared enlarged (`docs/studies.md` there, "Hold your render against it"). It scores quality and detail, never likeness:
    95 per cent of the study's over all is the bar, and what is odd in it or different on purpose is not counted. The tool writes the verdict, never
    the builder, and the hand-over's check refuses a study no reader has gone over so. The lead who judges a hand-over opens the pairs too.
-13. `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
-   place will meet writes it in the city's `lessons.md`, from where it joins the shared page.
+13. `python tools/register.py check <kit>` passes before each push of the kit.
+14. **What others can use is sent the hour it works.** A builder decides its level by `docs/kits.md` in the kit repository: code, painters,
+   methods and checks go to its main with `python tools/shared.py send`, a family's parts stay in the family's folder, and what gives the place its
+   character stays its own. A step of a page or a skill that led a builder wrong is rewritten where it stands. The hand-over's check fails while
+   anything is held back. While kits are built the lead runs a **lesson keeper** (a `deliver` agent) about hourly: it reads
+   `tools/shared.py owed <branch>` and each `lessons.md`, joins two versions of one thing into one on main, and tells the branches what to take. The
+   whole recipe is "How a lesson gets here" in `docs/materials-and-methods.md` there.
 
 ## What the brief orders
 
