@@ -372,6 +372,9 @@ The route has to work for somebody with little skill, light clothes and no spell
 - Cover it with what belongs there: leaves, silt, knee-deep water, a rug, a body, straw, shadow after a bright doorway.
 - Hide the trigger or hide what it sets off. If both are hidden, there's nothing to learn from.
 - Leave a sign that only makes sense afterwards. A clean patch. A groove in the wall. A dead rat. A stain at chest height. Steps worn on one side only, by people who knew.
+- **Change the tripwire most.** Skyrim's is nearly twice as pale as the floor behind it and hangs 27 centimetres up. Ours is the colour of the floor, at a different height each time, and out of the light. Skyrim's stone plate is already almost the colour of its floor, and people find it by its raised square edge. Ours has a
+  broken edge, or lies flush, or is covered. Skyrim's metal plate and bear trap are seen at a glance, so cover those or don't use them ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 3).
+- **Fill the way.** In Skyrim you can nearly always walk round a plate: it covers 1.3 metres of a passage 2.4 metres wide. Make some that go from wall to wall, and have to be jumped.
 - The first time it's a surprise. The second time it's your own fault.
 
 **How to make them different**
