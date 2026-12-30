@@ -140,7 +140,7 @@ silver collar for the relic-hunter, if you'd rather have his gold; and the last 
 **Who made it.** The old Argonians kept water here for a city that's gone. The roots came afterwards. **Length.** Two and a half to three hours. **Deaths expected.** Twenty-five or more.
 **The two mechanics.** *Water:* the inlet wheel fills the well to the top or lets it fall to the middle; the drain empties it. *Roots:* a wet root swells in five seconds, and you can watch it
 do it. A root growing **in a doorway** shuts it when it's wet. A root growing **under a slab** lifts the slab when it's wet. That's all there is to know, and every room uses it.
-**The found thing.** The crank: the bronze handle that's missing from every wheel but one. You walk past four empty sockets before you get it.
+**The found item.** The crank: the bronze handle that's missing from every wheel but one. You walk past four empty sockets before you get it.
 **Keys.** Three small keys that fit any small door, and one great key. The small ones come one at a time with one door in reach, because the water already gives the player enough to choose.
 
 **The well (2).** You come out on the upper ring with the water lapping at your feet. A stair winds round the wall and joins the three rings, and most of it is under water. Sixteen metres down through clear water there's a carved face as big as a house, and roots in
@@ -172,7 +172,7 @@ its mouth. That is where you're going. You can see six doors, and only one of th
 - *5, the great key's hall, 16 by 14.* A second Keeper, faster, with two mauls, on a floor that's half under water. Behind him hangs the **great key**. When you lift it off, the door starts to come down. The crank is a metre and a half of bronze, and it will hold a door up if you wedge it there. Crawl under, and pull it out after you.
 - *The last lock.* The face has a root **in its mouth**, which has to be dry, and a slab in front of it with a root **underneath**, which has to be wet. Both are at the
   bottom of the well. Empty it, and the mouth opens and the slab stays down. Fill it, and the slab lifts under sixteen metres of water with the mouth shut. **The answer** is the spout in the
-  drowned chapel, which pours down the wall onto the slab's root and nowhere else. It runs from a tank that fills only when the well is full, and it empties in forty seconds. So fill the well, shut the inlet, drain it, turn the spout, and run: round the ring, down the stair, past the crab if you left it alive, and under the slab before the root dries.
+  drowned chapel, which pours down the wall onto the slab's root and nowhere else. It runs from a tank that fills only when the well is full, and it empties in twenty seconds. So fill the well, shut the inlet, drain it, turn the spout, and run. It's about seventy metres, thirteen seconds without a stop: round the ring, down the stair, past the crab if you left it alive, and under the slab before the root dries.
   A lever inside lifts the slab from behind, so nobody is shut in between it and the face.
 
 **16, the court, 34 across and 12 high. The boss: the cistern's mother,** a crocodile eight metres long. There are three flat stones to stand on, and a socket at each side.
@@ -188,7 +188,7 @@ Anyone can beat her in the water if they're good enough. The crank is what makes
 **17, the way out.** The crank stays yours: it's a heavy club, and there are three other old waterworks in the province with sockets in the wall. The prize is on the
 mother's nest. A long stair climbs round the outside of the well and comes out behind a false wall in the first room.
 
-**What the found thing did.** It opened the room where you got it, then the drain, the inlet, the channel and the spout. It held up a door, and it changed the last fight. You had walked past four of its sockets before you owned it.
+**What the found item did.** It opened the room where you got it, then the drain, the inlet, the channel and the spout. It held up a door, and it changed the last fight. You had walked past four of its sockets before you owned it.
 **What can't go wrong.** The program played 1805 states of this dungeon, and the end can be reached from every one. It found one fault that reading had missed: a player who was under the slab when the water ran out was shut in. That's why there is a lever inside.
 **What would spoil it.** Walls that can be climbed between the rings. The rings stick out and the walls between them overhang the climber, so nobody can.
 

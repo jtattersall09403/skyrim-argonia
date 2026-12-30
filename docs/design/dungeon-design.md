@@ -280,7 +280,7 @@ them stuck** (section 14). A key can be other things: a severed hand for a bowl,
 - It must do more than open things. If it only opens things that have its picture on them, choose another.
 - It can be a thing, a spell with its scrolls, a power (section 11), or knowledge.
 
-There are 28 worked out in [the catalogue](../research/dungeon-design/v2/mechanics.md), part 3. The strongest: a crank that fits every wheel; an ember lantern that melts set sap and burns webs, and costs you your shield hand; a diver's weighted belt; a cord that burns at an even
+There are 28 worked out in [the catalogue](../research/dungeon-design/v2/mechanics.md), part 3. The strongest: a crank that fits every wheel; an ember lantern that melts set sap and shows what the dark hides, and costs you your shield hand; a diver's weighted belt; a cord that burns at an even
 speed, for doing two things at once; a second handle that lets every lever be pushed as well as pulled; a mask that the statues know.
 
 ### What goes wrong
