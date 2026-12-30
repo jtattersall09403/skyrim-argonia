@@ -678,3 +678,62 @@ The worked examples' table has the two pans and one skin in it now, as the garde
 | Plan checker | No fault, 21,078 states |
 
 Nothing has been tried in the game. What needs it is in section 12, under "To be tried first".
+
+## Loop 1, round 4: the last changes, for both readers (2026-12-30)
+
+**It passes.** No rule is broken, I found no serious fault, no mark is under 8, and it can be built, with the trials that section 12 already lists. Six small faults are left, for the designer to mend on the way into loop 2. The first is one missing figure, and the last part of the fight depends on it.
+
+I hadn't seen this dungeon before. I read the design and `answers.md` whole, and most of `views.md`, then ran `spire.py`, its trap and its ring, and the plan checker, all on a copy. The checker finds no fault in 21,078 states, and `spire.py plan` writes the same `plan.json`. I wrote small programs of my own on the same squares for the leap, the lever and the garden's wrong plan. Nothing has been tried in the game.
+
+### Have the named faults gone?
+
+| The fault | Now | What shows it |
+|---|---|---|
+| **The rule: the last part had no answer to somebody shooting from the dark ring** | **Gone** | The Sunfed gets up, comes and lands on them. `spire.py ring` tries only the squares that see its middle. I tried every dark square that sees any part of its nine metres, with the sun hanging in each of its nine places and lying in each of them. It reaches every one, in 4 to 9 seconds. The staff no longer keeps a wound open in this part (sections 6 and 12) |
+| Why the chains pull, in the low gallery | **Gone** | Two people on opposite sides, each filling the other's racks. It agrees with the rack, which is in the south and lights with the sun in the north |
+| The surprises table put the player at the wrong chain | **Gone** | It's the north chain, three steps west, past the hood |
+| The heap's rule that nobody could find | **Gone** | It wakes for anybody within three metres. The way in from the west to the figures' eye comes no nearer to its head than 4.2 metres |
+| The sap had no source and no end | **Gone,** but for one height (small fault 5) | Rain, an open basin, a pipe that goes down all the way, and a drain |
+| What the garden's mistake costs | **Gone** | My own run of it: 161 metres to the slab that stops you, and 410 in all. That's 274 health running and 204 sprinting, so 149 and 111 more than the right plan |
+| Build: the foot under the lattice | **Gone** | See "the light" below |
+| Build: the trap, half a second late | **Gone** | 8.6 metres on time and 7.2 half a second late, and the lunge covers 6. A second late it's 5.3, and it has you |
+| Build: the last lever killed whoever pulled it | **Gone** | The lever's square (26,23) is dark with the sun anywhere in the north or the middle, before the stone falls and after. The second part always leaves the sun in the north |
+| Build: a lizard cools by its head | **Gone** | Sections 2 and 12, and the text sends you to the far side of the bar of shade |
+
+### Have the changes broken anything?
+
+- **The light on every floor.** No. In the high gallery every square that's lit at a head is lit at the floor, at one metre and at a chest as well. In the garden 9 to 14 squares, behind the bed's kerb, are dark at the floor and lit from a metre up. A head in the bed clears the light by 41 centimetres. From another storey, nobody has to cross more than one lit square.
+- **The garden's best wrong plan.** It's the same plan, and it still fails at the south-east slab, with the way out three metres behind it. The answer is still seven acts, in 65 states, with nobody stuck. Playing at random gets out 7 times in 100 within 20 acts.
+- **The trap's timing.** It holds. The program leaves out the long leap, so I tried that too: at every moment of the chase, let it stop, growl for 1.2 seconds and leap 12 metres. On time, half a second late, half a second lost in turning, or both, it never lands on you. Everything still rests on a speed of 5 metres a second, and section 12 says so.
+- **The new leap: can its body do it?** The body has two leaps in its list, and both are switched off. So it's *yes after a trial*, as section 12 says. Nobody has measured that it can cover 12 metres. It isn't needed, though. If the leap falls short, the beast can run in and bite, and that's an ordinary answer to somebody far off.
+- **Is the leap fair?** Yes. It growls for 1.2 seconds first, it lands where you were standing, and the ring is five metres wide, with room to step along it. It takes 88, and all three players live through one.
+- **The last lever.** It works, and it's a better moment than before: your back is to the stone, you can't see the beast, and you have to listen for it.
+
+### Small faults left
+
+1. **The design never says how fast the Sunfed heals.** It matters now. Its last part has 290 health and it takes four to six seconds to arrive, or up to nine from the far squares. A first arrow from hiding (133) and three more (67 each) make 334. Three spells from both hands make 396. If the healing were slow, somebody quick could kill it before it landed. The paper game heals it by about 43 health a second, which is enough. *Cure:* write that figure into section 6 and the healing row of section 12, and say that it goes on healing while it runs across the light.
+2. **"With the sun in the middle nobody in the dark can see it at all" isn't so,** and neither is "nobody in the ring can see it from the dark" in the first part. `ring` looks only for its middle. Depending on how it lies, 18 to 43 dark squares see its head, tail or side, from 15 metres. With the sun in the north or south it's 65 to 87 and not "about twenty". It reaches them all, so nothing breaks. *Cure:* change the sentences, and let `ring` test the whole body.
+3. **From the far squares it's in the dark for longer than three seconds.** It has to run some way along the ring before it leaps, and coming back can take nearly five with the sun in the north. With the stone on the sand it can take eight, and it's slow after six. That's a fair reward for somebody who draws it deep. *Cure:* say so, and don't promise three seconds everywhere.
+4. **The leap's plainer version is weaker than it need be.** In it the beast stands in the arch and does nothing to the shooter. *Cure:* let it run in, bite and run out. The trial should also look at the height of the arch, which is 4 metres, and not only its width.
+5. **The basin's rim is given as 35 metres,** which is the level of the sea. Section 1 has it above the sea, and section 7 has it over your head. *Cure:* give it the right height.
+6. **"Line 304" in section 12** still points at the wrong file. The body's attacks are in `skyrim-measured-beasts.jsonl`. The last build check said so too.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| **The idea** | 9 | "Its chains only ever pull it towards you", and now the reason holds in all three galleries | A player seeing the wardens' day in one look, without the carvings |
+| **Pull** | 8 | The first haul shuts the slab behind you, and something far below gets up. The slit of light in the west walk | Something across the garden that you want |
+| **The areas** | 8 | The green bed, the ceiling lit from below, the spur, the lane. The two upper galleries are still the same square ring | One side of the high gallery with another shape |
+| **The challenge** | 8 | The garden's slab with the way out behind it, and the lane's door that your own light shuts. The high gallery hardly asks for thought | A second sensible plan in the garden that also fails |
+| **Enemies and bosses** | 8 | Shutting it in by a door that you then lose, and a third part where the dark isn't safe any more. The healing's speed is missing | Fault 1 put right, and a small lizard with a different way of fighting |
+| **Traps and surprises** | 8 | The closet's careful side, the heap that lay under the warden's hand, and the leap into the ring | A surprise on the second round of the garden, before the bed |
+| **Making sense** | 8 | The beads, the bronze lines, and a heap that now obeys a plain rule. A few sentences claim more than the squares show | Faults 2, 3 and 5 |
+| **Pace and length** | 8 | Quiet cells between loud galleries, and four minutes of boss. A wrong plan in the garden is another round of ground you know | Something changed on that second round |
+| **The story and the people** | 9 | The six burnt facing one way, the marks under the slab, six bowls and one of their marks on the collar | |
+| **The reward and the end** | 8 | The staff helps in two parts and doesn't end the third. Then up through the altar, with your shield still hanging below | A use for the mirror shield before you leave |
+| **Being remembered** | 9 | Running home without your only shade, and leading something about for an hour before you meet it | |
+
+### Can it be built?
+
+**Yes, with the trials.** The changes add no new model, script or plugin beyond the bill. I added the bill up by room, and it comes to 14 models and 11 surfaces, as it says. The leap uses the same parts as the beast's run back to the light. Trial 6 comes before the ring is built, because the speed, the leap and the trap all rest on it.
