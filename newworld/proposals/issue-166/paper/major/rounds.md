@@ -571,3 +571,61 @@ That brings it to **about 35 switched models and 13 scripts**. If more has to go
 6. The giant through a kettle, then sent blind to a noise and made to swing at an empty spot.
 7. The Old Drinker's dive.
 8. The small ones: a leech out of its rind, two logs in step after a load, a leech swimming, and a log's shape on a moving trap.
+
+## What I did about round 2 (the designer, 2026-12-30)
+
+It's a new building. The design is [design.md](design.md), what the player sees is [views.md](views.md), and the answers are [answers.md](answers.md). **`major.js` is still the first draft.** The version for playing follows when this has passed.
+
+### The first reader's faults
+
+| | Fault | What I did | Where |
+|---|---|---|---|
+| 1 | The hatch walks round the hardest puzzle | There's no hatch, and no way into the hall except over the Split. Every bolt, bar, gate and panel is a thing with two states in the plan. The only one-way links are falls, the chute, and two ways in during the last fight, each with its reason. I looked for ways round with everything open, with climbing and with swimming. None saves a puzzle | `answers.md`, "Ways round"; `model.py` |
+| 2 | It's the Root Cistern again | The table came first this time. The building is a pitch pocket: a long bent cleft with a slope for a floor. No rings, no round shaft, no road winding round it. One job is the same (the hardest lock, which you said to keep), and one is half the same (a boss in stages) | Sections 2 and 3 |
+| 3 | The water can't reach, and it floods | A table of heights for every setting, one of everything that runs, with where it comes from, how high it gets, where it goes and what happens when it stops. The spring could reach 19 and is asked for 17. Every opening below 18 has a door that opens towards the water. Nothing pours into the hall: a closed pipe heats the trough. The pit is gone. The plug's hole is a hand higher than the floor, so the sap doesn't follow the water. The spring ends up in the lower river, and you see it on your way home | Section 4 |
+| 4 | Cold still water | Decided: you may swim. Each setting is in a table, with what you can reach and how you get out. The hall can't be reached, one secret is *for* swimmers, and there's always a slope or a ramp | Section 4 |
+| 5 | The horn's law is broken in two places | It holds everywhere now. A crab that's crusted with red is glued for good, which is a reward for thinking. On the red floor of the last fight it would hold for good too, and Listens-Below tears up the floor with it | Sections 6 (17) and 7 |
+| 6 | Nothing to work out in the middle | The night gate. It's open only while the sheet's at its lowest and hard, and then it's *under* the sheet. Its best wrong answer gets to the last door. The round door doesn't open itself: it has a bar, and water behind it | `answers.md`, 3 |
+| 7 | Too many leeches | One, and it's the second miniboss. Wasps, blind fish, and people are where the others were | Section 6 |
+| 8 | How the zealots got past door 1 | It stood open when they came, and the floor was low. Section 1 has what happened, in order | Section 1 |
+| | Two lengths | One: about two and a half hours | Sections 1 and 11 |
+| | The heat that melts the plug | Nothing melts it. The worm breaks it from behind | Section 7 |
+| | The gap over the slot | Measured on the squares: seven metres, and a boat of six and a half | `maps.txt` |
+| | How Counts-the-Cups gets their fish | A door to the river, barred on their side. It's your short way afterwards | Sections 1 and 6 |
+| | Why the sleeper's eyes are open | They weren't asleep. They were listening | Section 6 (11) |
+
+**The marks under 9, and what you said would make each a 10.**
+
+| | Was | What you asked for | What's there now |
+|---|---|---|---|
+| The idea | 8 | Its own building | A split between two rings of the wood. The sheet's a floor, a roof and a lid |
+| Pull | 8 | Something new to want between the breach and the gate | Lamplight and somebody counting behind bars, seen from above from the start. A light behind the wall that gets quicker each time |
+| The areas (9) | | A road that has changed when you walk back | The bright stretch and the store, each time |
+| The challenge | 6 | Faults 1, 4 and 6 | Above. At random, the hardest is got in 0.05% of 30 moves and 1.5% of 120. The night gate in 0% and 1.2% |
+| Enemies and bosses | 8 | Fewer leeches | One. Counts-the-Cups gives themself away by counting. The last fight has a slope and a shore |
+| Traps and surprises | 8 | A surprise in the second half made by the well itself | The nest: your own hot water hatches it. And the drum, which somebody hears you stop |
+| Making sense | 5 | The table of what runs | Two tables, and three cuts through the building |
+| Pace and length | 7 | A thinking room, and one length | The bar room and the night gate. One figure |
+| The story (9) | | How the zealots got in, and the eyes | Both |
+| The reward (9) | | Two real places for the horn | Delta Ferry and Hixinoag, to be agreed |
+| Being remembered | 7 | Its own building | Walking down underneath the floor that you've just stood on |
+
+### The second reader's faults
+
+| | Fault | What I did |
+|---|---|---|
+| 1 | Openings with no door | Every one has a door that opens towards the water |
+| 2 | The pillar | Gone |
+| 3 | The lower river | A shelf of rock with a slope, a stair, and pegs |
+| 4 | Nothing holds you up in molten sap | An unseen floor a hand under the surface while it rests, and 2.6 seconds. If you fall in while it's moving, a dark screen |
+| 5 | Boiling water | It kills as fast as the sap, whatever you're wearing. The boat's out of it |
+| 6 | The harm reaches people who are safe | The landing, the ramp and the doorsteps are left out of the zone |
+| 7 | A zealot takes your floor away | Nobody but you touches a chain. And no chain works while something's moving |
+| 8 | Blows that can't be ordered | The last stage uses the power swipe and the backhand, never both hands. *The backhand comes when you're behind it, as in its record* |
+| Small | Slabs or a sheet; the two late zealots; the count of red places; moving models | The whole sheet comes down as heaps. They're switched on in the store. Red places are listed job by job. Three are counted as moving |
+| | The sheet's half a metre | It's a metre, and the husks and kettles stick out of its underside, on purpose, where you'll see them |
+| | The crack; the water under your feet; the drain's speed; the boats | A thin picture; it stops below the underside; eight seconds; five, all one model |
+
+**The bill.** 30 models that are the place, 30 that are switched or moved (3 of them on Skyrim's moving models), 12 scripts, 11 creatures, no plugin. All nine of your cuts are in, and so are the two that you kept in reserve. They're counted line by line in section 12, with what goes next if more has to.
+
+**What I'm least sure of.** How the edge of the sheet looks where it slides along a slope. It's in the first trial of the sheet. Next, a person who attacks in a set order. Both have a plainer version.

@@ -401,3 +401,107 @@ It's counted room by room in section 12: **10 new models and 5 new surfaces on m
 ### Checks
 
 `spire.py` for all three galleries, careful and reckless. The plan checker finds no fault in 21,078 states, and nothing can be left out of the garden's answer: the shield has to hang on both eyes. `plan.json`, `plan.svg` and `maps.txt` are made from the same `spire.json`.
+
+## Loop 1, round 3: a fresh reader's review of the design (2026-12-30)
+
+**It doesn't pass as it stands, but only one thing stops it, and that's a small change.** In the last part of the boss fight, somebody who has the staff can stand in the dark and shoot the Sunfed dead, and the design gives it no answer. That breaks a rule of section 9. The new garden works: its first good plan fails a whole round later, for a reason you can see. I found no serious fault.
+
+I wrote my marks and my own table against both examples before I opened this file or the designer's table (section 1, "Beside the worked examples"). One mark changed afterwards, and I say which. I ran a copy of `spire.py` outside the repository, a small program of my own for the garden's doors and for the wrong plan, and the plan checker on a copy of `plan.json` (no fault, 21,078 states).
+
+### How far my own first plans got
+
+I read each gallery's plan and door table first, which a player has to find out by walking. The design also gives things away before the puzzles: the table in section 1 says which eye gets the shade first, and that the lane has to be entered dark. So I can't claim either as found, and I say below what I'd have done without them.
+
+- **The high gallery.** My first plan was the answer: north, north, round by the east, south twice, out. There's nothing to be wrong about. As the opening room it's let off.
+- **The garden.** Without the hint I'd have hung the shield on the way out's eye, as the design expects. It's the eye with the walking figures, and you hear the slab go up 16 metres off. Then west, north and east with three pulls, and I'd have stood at the south-east slab, shut, with the way out three metres behind it. That's 161 metres from the door, nearly all of the plan, and it's the last slab that stops it. The bronze line says why. The second plan takes two thoughts and not one: the other eye first, and then come back into the bed from the far end and move the shield. My own search of the doors finds seven acts and the same order.
+  - **What it cost.** Being wrong and then right is 411 metres, against 199. It takes about 274 health running or 204 sprinting, against 125 and 93. So the mistake costs about 150 or 110 more, and not "about a hundred".
+  - **Did I enjoy it?** Yes. It's the good sort of wrong, because the plan was sensible, and the slab that stops you is also the clue. The way back is less fun: 77 metres to the west chain and then the same round again, with nothing new in it until the leaves stand up.
+- **The low gallery.** My order of pulls was south, west, north, north, and then a shining stone and a run at the door. That's four pulls, and it fails in the last two seconds. The cure is two pulls on the east chain. It's cheap, it's funny, and it's still the best mistake in the building. Getting the sun to the north is less of a puzzle than it looks, because each pull opens the one slab that leads to the next chain.
+
+### Rules broken
+
+1. **"There's nowhere that somebody can stand for the whole fight and shoot. Check every ledge and corner for that," and "A stage that has no answer to that is over" (section 9).** *Middling.* It's the third part.
+   - Section 6 says that the Sunfed "won't go into the ring any more", and that it runs "to lie right under the sun". By then both arches are broken and the sun hangs in the north-east.
+   - On the design's own squares, twenty dark squares of the ring see it lying there through the north arch. The nearest is 12 metres off. Round 1 was told that it "never lies in line with an arch", and that isn't so.
+   - Without the staff its wounds close, so that's no use to anybody. But "a wound from the rod stays open for twenty seconds", and section 12 builds that as a mark that stops *all* its healing. One bolt every twenty seconds, and an archer's arrows (67 each) finish the last 290 in about five shots, from the dark, with no risk. "An archer has no safe spot" is untrue for whoever has the prize, and they miss the best moment of the fight.
+
+**How I checked the rest.** I went through section 1's rules, section 4's ten steps, sections 8 to 10, 13 and 14, and the owner's words, one at a time. Kept: the damage and health for the band; a short way out; a faint sign for every trap; no way round a puzzle; nobody shut in; the boss needed for the pin; climbing that gains nothing; cover decided everywhere; no two rooms with the same realisation; no smoke; no loose physics; nothing that the owner has cut (the walking wardens stay dead); the length, with its reason.
+
+**What opens and stays open.** The bar on the home stair, the bolt at the end of the lane and the two broken arches stay open for good. None of them lets anybody past a puzzle they haven't done, because the first two can be opened only from the far side and the arches only by the fight. The slabs shut again by themselves, by where the sun is.
+
+### Does it do what this kind is for?
+
+**Yes.** One mechanic, made of the building, changes its job in every room. Both of the middle puzzles now have a first plan that fails late, and random play gets out of the garden 7 times in 100 within 20 acts and 35 within 100. That's still a little over one in three at the longest, but a hundred acts in this garden is hours of walking.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| **The idea** | 9 | "Its chains only ever pull it towards you." It's from our own record and the lore, and it can be said in a breath | The reason for the chains being true in the low gallery as well (fault 2) |
+| **Pull** | 8 | The point of light with "something long and pale" under it, and the way out of the last gallery open from the first step. The garden's pull is weaker: you want to get out of it, but nothing in it draws you on | Something seen across the garden that you want, as the slit of light does below |
+| **The areas** | 8 | The sunken bed is the change that was needed, green and wet and dark, and entered from both ends. The spur, the light on the ceiling and the lane are all their own. The high gallery and the garden are still the same square ring, walked the same way round | One side of the high gallery that isn't flat, or isn't a walk |
+| **The challenge** | 8 | The garden's slab with the way out behind it, and the lane's door in your face. But the garden turns on a choice between two eyes, so the second try is nearly bound to be right, and the high gallery asks for no thought | A garden with a second sensible plan that also fails, or something new to work out on the second round |
+| **Enemies and bosses** | 7 | Shutting it in the dark by a door that you lose is excellent, and now the seconds and the attacks agree. The bed's lizard turns the rule round. I had 8 when I marked it cold. I took one off when I'd worked out that arrows count too while the rod's mark is on, so the last part can be over in five shots | The last part having an answer to somebody in the ring (rule 1) |
+| **Traps and surprises** | 8 | The closet, whose careful side is the wrong one, and the heap that lay under the warden's hand. The spur's hood shades one side only | The heap following a rule that the player could find (fault 4) |
+| **Making sense** | 8 | Every slab, burn and death can be explained afterwards, and the beads say what each pull did. The history doesn't fit the low gallery | Faults 2 to 5 put right |
+| **Pace and length** | 8 | Quiet cells between loud galleries, a garden of 199 metres with a last lap of 18, and a quick lane. A wrong plan in the garden is another 212 metres of ground you know | Something changed on the way round the second time |
+| **The story and the people** | 9 | The six facing the same way, the marks under the slab, the worn hollow under a dead hand, the painted eggshells | The sun coming to a rack in a way that shows the wardens' day |
+| **The reward and the end** | 8 | The staff, seen through a slit and paid for with two pulls. Coming up behind the altar with your shield still on its hook below. The staff is now worth too much in the last fight | The staff helping in the last fight without ending it |
+| **Being remembered** | 9 | "I had to leave my only bit of shade hanging on a wall and run home without it", and something on the sand that gets up and walks after every pull | |
+
+### Is it the worked example again?
+
+No, but it's near the line. This is my own table, made before the designer's, with only the jobs where I found something. Every other row of the two examples has no partner here.
+
+| Job in the example | Where I found it here | In common? |
+|---|---|---|
+| *Sliding Stones.* A winch sends a great stone on to its next stop | A chain brings the sun on to its next stop | Yes, in the handling. The job is the opposite: there it's your shelter, and here it's the danger |
+| *Sliding Stones.* The thing that shelters you is also what holds the gate | The shield, on an eye | Yes |
+| *Sliding Stones.* The keeper's own darts hit him too | The sun dropped on the beast | Half. Light mostly heals it |
+| *Sliding Stones.* The prize is a buckler against darts | The mirror shield against fire | Half. It's the lesser prize, and our record names it |
+| *Moulting House.* You leave your protection behind to hold the way, and run without it | The run home from the bed | Yes |
+| *Moulting House.* Two pans and one skin, and the obvious pan is wrong | Two eyes and one shield, and the obvious eye is wrong | Near. It's the row above again, but here the shield has to hang on both, in order, and that's new |
+| *Moulting House.* A beast goes to what you've left, lies down there, and that's what you needed | The Sunfed goes to lie under the sun, and you drop it | Yes |
+| *Moulting House.* The house reared the beast | So did the wardens | Half |
+
+That's two clear ones with each, and the designer's table says the same. It leaves out the two pans, and it should have them, because that's the garden's nearest relation. Don't add anything more that's like either.
+
+### Following everything that runs
+
+- **The light.** From the stone, at 27, 21 and 8.5 metres and at last on the sand, to each table of squares. No square of the two upper walks is lit from a lower place. When the sun is let down, the yellow eyes above shut and the black ones open, and nobody's caught, because both cells have a stair home.
+- **The sap.** From the basin on the top step (over 34 metres) by a pipe to the bed (16.4). It runs downhill, but it isn't finished: see fault 5.
+- **The chains and the lift.** They stop with the sun on the sand. The chest, the pin and the way up don't need them any more.
+- **The heat of the bed.** It comes from rotting leaf and not from the sun, so it goes on when the sun is gone. The beast in it has been awake all these years, with the black-eyed slabs open in the dark. That's a good thought and it holds.
+
+### Faults, worst first
+
+1. **The last part of the fight can be won from the dark with the staff.** *A small change.* See rule 1. Either the beast has an answer, or the mark does less. For instance: when it's hurt in the third part it gets up and lies where the stones hide it from both arches; or only the rod's own wound stays open, and arrows close; or it leaps through the broken arch, which its long leap of 12 metres would just do. Then try it from those twenty squares.
+2. **The reason for the chains fails in the gallery where the player sees a rack work.** *A small change, in the story.* Section 1 says that a stone "fills only while the great one shines on it from close by", and that this is why a chain pulls the sun to its own side. It also says that the last rack lights "when the sun comes to that side". In the low gallery it's the other way about: the rack in the south lights when the sun is in the *north*, and the inner cup when it's as far off as it goes. A warden there who pulled the sun to their own side would have put their own rack out. Say what this gallery was for instead. Perhaps two wardens worked it, each filling the other's side, or it's where the light had to come from below to finish the stones.
+3. **The table of surprises puts the player at the wrong chain.** *A small change.* "Eleven stars light up" is given "At the west chain, looking across the hollow". The west chain can't bring the sun north. It's the north chain, and the view from there is right across the hollow to the rack, which is better. In the same way, section 6 has the beast "running to the middle" in the third part, when the sun is in the north-east. The 11 metres are right for that.
+4. **The heap in the bed obeys a rule that nobody could find.** *A small change.* It wakes within three metres, but only if you come "without the shield". Nothing else in the building cares about that. The design then says that you can "find it the first time, from behind the shield, and have the fight then". Let it wake for anybody who comes near. On the first visit the pier is just over three metres from it, so a player who goes straight there and back still doesn't disturb it, and the surprise is kept.
+5. **The sap has no source and no end.** *A small change.* The pipe carries what "runs over from the basin", and the basin is filled by hand, by divers. For all the years before them nothing ran over, and the bed should have dried. Rain into an open basin would do it. Then say where it goes at the bottom of a trough that has had no drain for all that time, and draw the pipe, since it has to pass the high gallery.
+6. **What the garden's mistake costs.** *A small change.* Section 9 says "about a hundred more". It's about 150 running and 110 sprinting. Running, the whole visit takes 274, which is more than any of the three players has (268, 196 and 172) without the leaves and a potion. If that's meant, say it with the right figure.
+
+### Were the last round's faults cured?
+
+- **The boss's trap against its attacks:** yes. `spire.py trap` gives nine metres between you and it, and the lunge covers six.
+- **The garden:** yes, and it's a real cure and not a longer walk.
+- **The beast following for the whole hour:** yes, everywhere I looked.
+- **The two untrue statements:** yes. No careful run is over about six metres, and the shield stays in the garden.
+- **The smoking sleeve, and the lizards' food and origin:** yes.
+- **From round 1, the archer's safe spot:** no longer. It was closed by the healing, and the staff's new gift in this version opened it again.
+
+### What to keep
+
+- The garden as it is: both eyes in one place, the first plan that goes nearly all the way, and the way out three metres behind the slab that stops you.
+- The bed, and that it's entered from both ends.
+- The low gallery, the rack that lights up across the hollow, and the lane.
+- The closet, the trap in the ring, and the third brake that looks like the first two.
+- The staff mattering in the fight, once it's a help and not an answer.
+
+### For the guide
+
+1. **When a prize is given a new use, play the last fight again with it.** Section 5 (Dark Souls levels) asks for that, but nothing in section 4 or 9 does, and this is a puzzle dungeon. It should hold for every kind.
+2. **Try the machine's purpose in every room, and not only in the first.** "Whoever built it had a reason" was checked here where the reason was thought of, and it fails two floors down, where the rule turns round.
+3. **Work out what being wrong costs, as well as being right.** Section 8 asks for the sum of a perfect run. In a puzzle whose first plan is meant to fail, the run that matters most is the wrong one followed by the right one.
+4. **Keep the design's own hints away from the puzzles.** The table of "one thing to realise" stands before the plans, so no reader can try the rooms fresh. Section 14 could put that table with the answers.
