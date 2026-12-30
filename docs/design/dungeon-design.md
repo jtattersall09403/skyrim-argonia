@@ -22,12 +22,18 @@ that isn't on them is as good as something that is. Where a number is given for 
 
 Choose from what this place is, who's in it and what the player has just been through. Then look at the dungeons already designed (section 13). If yours does the same thing in the same way as one of them, do it another way. If every agent who read a paragraph here would build the same room from it, the paragraph is wrong, so say so.
 
+### Before you start
+
+- **Read the place's record, whole.** It says what the place was, who's in it now, what the quests need from it and how its people treat a stranger. The design has to agree with it.
+- **The danger band is `danger_band_id` in that record.** It's how strong the place is inside. If the record calls the loot better than the band, that's a reason to go in and not a second band.
+- **Settle three things early, because everything else is drawn round them:** the length, the shape of the building, and where somebody could climb. A wall that's meant to stop people nearly always has to lean out (section 10), and that changes the building.
+
 ### The rules
 
 - **Deadliness comes from the danger band.** Each part of the province has one, from Settled through Wild, Dangerous and Deadly to Lethal, and each step up kills more easily than the one below. What rises: how hard things hit, how strong and how many the enemies are, how many mistakes you can make before you die, and how closely one danger follows another. In Settled country a trap hurts and a bad fight kills. In Lethal country most mistakes do.
   Judge every danger against the player who belongs in that band, never against a new one ("Who you're designing for", below). A new character should find the worst places impossible. They come back when they've trained, and that's the game. Nothing is ever set to the player's level. How hard a **puzzle** is to work out has nothing to do with the band.
 - **There's a short way out at the end.** Nearly every dungeon has one, from where it finishes to the outside or to the front door. It's made to open only from the inside, so that it isn't the way in. Having beaten the place, the player shouldn't have to trudge back through it. Leave it out only for a good reason, and write the reason down. What it is depends on the place: a bar you lift, a bridge you lower, a ledge to drop from, a hole into the sea, a stair behind a false wall. If it's a drop, somebody could try to climb up it, so read "Ways that only work one way" in section 10.
-- **Traps can always be spotted, and it's always hard.** Somebody patient who knows how to look could find nearly any trap before it goes off. Most people won't, the first time (section 8).
+- **Traps can always be spotted, and it's always hard.** Somebody patient who knows how to look could find nearly any trap before it goes off. Most people won't, the first time (section 8). In a dark place, judge that by the light of a torch in the player's hand, and remember that somebody without one is seeing nothing.
 - **Ambushes and enemies owe the player no sign at all.** They know next time. Somewhere that looks safe can be the worst place in the building.
 - **Healing is potions and beds.** A bed is a bonfire. Anyone who runs out loads an earlier save, or leaves, rests and buys more.
 - **Whoever built it had a reason.** Every trap, gate and puzzle was made by the people who built the place or the people who live there now, and it did a job for them.
@@ -201,7 +207,7 @@ that poisons it. In Frostflow Lighthouse you read a family's end as you go down 
 
 **3. A change on the way,** wherever it suits. New stone underfoot, new enemies, water where it was dry, darkness, or a drop. If the last room could be swapped with the first and nobody would notice, there's no change.
 
-**4. What each room is for.** Write down what the player *does* in it. No two rooms in a row have the same answer, and "fights two bandits" can be the answer once. Here are some to
+**4. What each room is for.** Write down what the player *does* in it. No two rooms in a row have the same answer, and "fights two bandits" can be the answer once. A quiet room is an answer as well. Here are some to
 set you going. The best is often one that only this place could have.
 
 - Sneak past or surprise people who are doing something: eating, quarrelling, burying someone, gambling, asleep.
@@ -217,6 +223,8 @@ set you going. The best is often one that only this place could have.
 - Be chased.
 - Climb to something that catches the light.
 - Take the prize off its stand, and deal with what that does.
+
+**If somebody could talk or pay their way in,** let them, when the story says so. Then put something inside that still makes them go in: the money is in there, or the one who takes it wants more than money, or the thing they came for isn't hers to sell.
 
 **5. The people.** Bandits aren't "bandits". They have a reason to be here and something they want. That could be a trade, a quarrel, a debt, a plan for tomorrow, somebody they're afraid of. It shows in how the place is laid out and in what you overhear. It's the same for beasts: something is nesting, or it's starving, or it was let loose.
 
@@ -268,17 +276,19 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 ### How to make one
 
 1. **Choose the mechanic** from section 10, and say in one line what everything here does. "Darts fly down the lane while anything stands on the plate. Stones stop darts."
-2. **Write the last room first.** It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either, so count the ways it can be set: more than twenty, or a wrong one that kills you.
+2. **Write the last room first.** It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either. Counting the ways it can be set doesn't settle that. These two tests do. Let a program play it at random: if it gets out one time in three, the puzzle solves itself. Then write down the plan that a sensible person would try first. It should fail, near the end, for a reason they can see.
 3. **Work backwards.** Each earlier room uses one part of that answer. Change **one** thing at a time: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
 4. **Let the first room show the rule without explaining it.** In a dangerous band that will often kill them.
 5. **Never let two rooms have the same answer.** Three plates with three weights is one room.
 6. **Put enemies in it who belong to the puzzle:** in the shelter you need, at the winch, on the plate.
 7. **A wrong try costs time or a life, and never the puzzle.** Everything can be put back. That includes a creature the puzzle needs: if the player kills it, another comes.
 8. **Decide what pulls the player on.** Seeing the prize from the door is one way. A sound, a question or a shut door is another. Decide too where the short way out comes up.
-9. **Keep the handling simple.** Pull, stand, push along a track, light, shoot, carry to a place. Loose objects that must be balanced or turned by hand are for another engine.
+9. **It needn't be a row of rooms.** It can be one great space crossed three times, or seen from every side with the prize in view from the start, as long as each crossing asks something new. A plain row, each room a little harder than the last, soon gets dull.
+10. **Keep the handling simple.** Pull, stand, push along a track, light, shoot, carry to a place. Loose objects that must be balanced or turned by hand are for another engine.
 
 ### What makes a puzzle hard without making it annoying
 
+- **The first good plan fails late.** This matters more than how many settings there are.
 - **You can see all of it, and still don't know.** Put the parts in one view, so the player argues with it instead of walking about.
 - **There's one piece too few.** Two doors and one weight. Something has to be used twice, or something else has to be a weight.
 - **The obvious order is wrong,** and it's obvious why as soon as it fails.
@@ -549,7 +559,7 @@ Everyone at once is too much. Any one area is a hard, good fight. The rooms give
 
 ### For different characters
 
-The route has to work for somebody with little skill, light clothes and no spells. Skill then buys comfort: you can hurry, or skip a wait. Invisibility, silence, a thrown voice or a good arrow can get you past an area, never past the whole place. Skipping one area is a reward for having thought of it.
+The route has to work for somebody with little skill, light clothes and no spells. Skills and spells that quiet your footsteps count here too, so don't let the whole place rest on noise. Skill then buys comfort: you can hurry, or skip a wait. Invisibility, silence, a thrown voice or a good arrow can get you past an area, never past the whole place. Skipping one area is a reward for having thought of it.
 
 ## 8. Traps
 
@@ -599,6 +609,10 @@ afraid of fire. A bell that wakes the room you just crept through.
 - **Their damage goes up with a level.** Ours doesn't. Each trap gets one figure, from the danger band of the place it's in (section 1). Most of Skyrim's would hardly be felt past Wild country.
 - **Somebody with the Light Foot perk never sets off a pressure plate.** That's fine for an ordinary trap, because they earned it. A plate that's part of a puzzle is made so that it feels everyone.
 - **Tripwires, hanging lamps and falling rocks work once.** Plates, blades, darts, spears and rams are ready again as soon as nobody's on the plate.
+
+**Things that burn, drown, freeze or poison** aren't blows, so the figures for blows don't fit them. Decide four things: how long before it hurts, how much it takes each second, when it kills outright, and how long you need out of it to recover. Keep the harm even, so that the player can learn it. Somebody can open the menu and drink a potion with time stopped, so slow harm that has to be deadly needs a point where it simply kills.
+
+**Water isn't a lock.** Many players will be Argonians, who breathe it. A flooded passage can hide the way, slow people down or have something living in it. It can't be what keeps them out.
 
 **Traps the people use.** Whoever lives with a trap knows about it. They might step round it, run for its lever, wait on the far side of it, or have forgotten one. Watching them can tell you, and it can be turned on them.
 
@@ -850,10 +864,12 @@ Climbing is one of the player's ordinary abilities in our game, everywhere and f
 
 A ladder you kick down, a pit you drop into, a shaft, a slope you slide down, a ledge over the front door. Dark Souls is full of them, and they're good here as well. But our player can climb the wall beside the ladder, so each of these needs one of two things:
 
-- **Height.** Too far for the band's best climber, the stamina-first one, with nothing drunk. Section 1 has the height for each band, beside what each player would have to add. It has to be one climb, with nowhere on it to stand and get stamina back.
-- **Or a shape that can't be climbed.** The wall leans out, there's a lip over the top, or it comes up through a hole in a roof. This works at any height, so it's the one to use where the drop is short, and most drops in a dungeon are. Choose what this place would have: a mine shaft dug wider at the bottom, a tower with its upper floor sticking out, the undercut bank of a river.
+- **A shape that can't be climbed.** This is the usual answer. The wall leans out, there's a lip over the top, or it comes up through a hole in a roof. This works at any height, and hardly any room is as tall as the other answer needs. Choose what this place would have: a mine shaft dug wider at the bottom, a tower with its upper floor sticking out, the undercut bank of a river.
+- **Or height.** Too far for the band's best climber, the stamina-first one, with nothing drunk. Section 1 has the height for each band, beside what each player would have to add. It has to be one climb, with nowhere on it to stand and get stamina back.
 
 A door barred from the far side, a bridge or a lift has no wall to climb, unless there's another way up beside it. Look for one.
+
+**Think about what's at the top of a climb.** One that takes nearly everything somebody has leaves them with no breath and nothing in their hands. If a fight starts there, give them a ledge, some cover or a noise to arrive under, or decide that they'll die of it and learn.
 
 Think about the way down too. Nobody should have to jump off anything as high as the first kind, so give them water, a slope, a rope or a ladder.
 
@@ -983,7 +999,7 @@ checked by a program: every material in every recipe has a source, and nothing c
 4. What does it sound like? And where does the sound stop?
 5. Who's in it, and what do they want?
 6. What's the prize, and would you walk back for it?
-7. In a puzzle dungeon, a major one or a Dark Souls level: what does the player do here that they don't do in any other? A plain place or a stealth dungeon doesn't need an answer. There, ask what makes it a place worth an evening.
+7. In a puzzle dungeon, a major one or a Dark Souls level: what does the player do here that they don't do in any other? A plain place or a stealth dungeon doesn't need an answer. There, ask what makes it a place worth an evening. Question 1 doesn't ask a plain place for a trick either. A good story, a good fight or a good view will do.
 
 **It belongs to Argonia.** The main idea rests on something true of this province: its peoples, the Hist and its sap, roots, tides, xanmeers, Ayleid and Kothringi ruins, its beasts. Quote the lore it stands on, and say which part is The Elder Scrolls' own, which is from our records and which is new.
 
@@ -1018,7 +1034,7 @@ Nothing is built until all of this is there, in the form the examples use.
 
 **Then, in this order:**
 
-1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. It believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies.
+1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies.
 2. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
 3. **A cold reader.** Another agent is given the room script with the answers cut out and plays it on paper. They choose what to do before they're told what happens. If they solve the hard room at once, it's too easy and goes back. If they've died and can't say what did it, that's a fault too. This tests the puzzles and whether things make sense. It can't tell us how deadly the place is, and **nobody tries to test how often a player dies**: the figures in section 2 are only there to give an idea, and playing it is what settles it.
 4. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
