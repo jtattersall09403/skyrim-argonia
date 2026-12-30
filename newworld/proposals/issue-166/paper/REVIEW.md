@@ -21,3 +21,8 @@ Write your review into `paper/<kind>/rounds.md`, under a new heading for this ro
 - **For the guide:** anything here that another designer would get wrong too, because the guide let them.
 
 A place being hard, killing people without warning or leaving them lost isn't a fault. Write in plain English, in full sentences. Send back under 150 words: pass or not, the marks, and the three worst faults.
+
+## Two checks that earlier reviewers missed
+
+- **Is it the worked example again?** Read the example of its kind (`docs/design/dungeon-examples.md`) and make your own table of what the two have in common, one job at a time, before you look at the designer's. Three or more is a serious fault.
+- **Follow everything that runs,** such as water, a machine, air or light, from where it starts to where it ends, with a height at each point. Then stop it, and say what everything that it drove does next.

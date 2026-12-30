@@ -484,3 +484,132 @@ Both of this round's reviews are answered here. The boss is called **the Long Sl
 **The rest of its rows:** a barred door in place of the bridge. The river's own wood in place of the leech. The sitters are a vine trap from King of the Murkmire with a new head. Staggers and not paralysis. Nobody lays a hand on a shoulder. The Keeper's carry is a charge. Orle's shoulder and Tem's open hand are gone. Every dive is ten metres or less from air to air. The hoist goes to another interior. Gemin never resets. Two of the beast, two spiders to a spot, and the link that our own tools owe is on the list.
 
 **What I'd look at hardest next time:** whether the blow every three seconds on something helpless is a fair figure, because the guide has none. And whether the change still feels big enough, now that nobody's made to walk back through the third level after it.
+
+## Loop 1, round 3: the design (a fresh reader, 2026-12-30)
+
+**It doesn't pass yet.** Room by room this is excellent, and all but one of the last round's serious faults have gone. Two things hold it back. Its skeleton is the Tolling Tower's, the guide's own worked example, and nobody has set the two side by side. And the river, which everything here depends on, doesn't hold together when you follow it.
+
+I marked it from the design, the record and the plan before I opened this file. I didn't run the plan checker, because it needs a Python library that isn't on this machine, so "no fault" is the designer's word. Whether it can be built is for the other reader.
+
+### Rules broken
+
+1. **Compare it with the worked example, job by job (section 13, and section 14, item 1). Serious.** The table isn't there. The design never mentions the Tolling Tower. The guide says that with three or more things in common "you've built the example again". I count eight, in fault 1.
+2. **Follow everything big that moves, and say where water comes from and where it goes (section 13). Serious.** See fault 2. The river stops, and then acts as if it hadn't.
+3. **It has to make sense said aloud (section 13). Moderate.** The runners feed the Long Sleeper by a way that doesn't exist (fault 3), and the breathing hall has nothing to make it breathe (fault 4).
+4. **A trap can be spotted (section 8). Moderate.** What falls down the climb is given away by "a knock overhead, where it hits the bars, two seconds before". Section 3 puts the climb in the roar, where "Nothing's heard more than 3 m off but a ringing stone". The bars are at -4, and the climb runs from -45 up to -18. So nobody hears the knock. The heap of broken wood is still a fair sign.
+5. **The design agrees with the record (section 1). Small.** The design says that it keeps "Every level has a niche worn smooth by hands, and a warning is carved at the head of each stair." On the fifth level the only niche is the steward's false one, which "still has a mason's edge". The stair from the drip room to the wall walk has no warning, and the bill has four for five stairs.
+6. **The research goes through real rooms, and two Dark Souls levels are read before designing one (sections 1 and 5). Moderate.** Section 4 is wide and useful on animals and on blind monsters. The only Dark Souls level in it is the Tomb of the Giants, for its darkness. New Londo Ruins, where you drain the water and meet what was under it, is the nearest thing to this level in that game, and it isn't there. Nor does it say which of the 27 things that players learn by dying it uses.
+7. **List every upright thing in the boss's room, and ask if somebody could hang on it (section 10). Small.** The walls are answered. The four hung stones are said to be "clear of the walls", and nothing says what they hang on, or whether that can be climbed.
+
+**Kept, and how I checked.** I went through sections 1, 5, 8, 9, 10, 13 and 14, and the owner's words, one rule at a time.
+
+- *The band.* Health, blows, traps and climbs are the Deadly band's figures, and a mage's two deaths are right now.
+- *The bosses.* Neither can be skipped. The openings are counted in seconds, and I get the same total. (One slip: eight seconds gives three power attacks and seven gives two, when at one every three seconds from arrival both give three.)
+- *The shape.* The way out is short and opens from inside. One-way drops are kept by their shape. Nobody's shut in, going by the links in `plan.json`. There's rock between the floors.
+- *The rest.* Cover is decided for the whole place and for each area. Every trap has a maker. There's a hidden bed. There's no smoke and no draugr. Water isn't a lock. Everybody alive has food.
+
+### Does it do what this kind is for?
+
+**Yes.** You're taught to keep to the rail and then killed for it. You're taught to be quiet, and then something bites you that never cared. The wide steps under the water catch people who trust their eyes, and the second set catches those who thought it was over. This is learning by dying, and what you learn keeps changing.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 9 | "Each thing down here finds you in a way of its own, and you have to work out which." It's true of the whole cast, and it comes from the Orma | A shorter sentence |
+| Pull | 9 | The door with no handle (8), the packing list with the chest ringed in charcoal (10), the gate you can see the whole of and can't open (18), the horn as long as an arm (5) | Something on the fifth level that pulls. After the gate there's only the next corridor |
+| The areas | 8 | The shaft met from the west, the south and behind; the desk hall; the pipes; the pegs. The fourth level is a real place now. The fifth is a 22 m stair, a 40 m passage, a hall of lanes and a 46 m passage before the vault | One room on the fifth level with another shape or another way of moving |
+| The challenge | 8 | The kerb and the gap (23), the fork you choose by hand (dive two), the rail that turns on you (7). But "stand still" or "creep" is the whole answer to the reading room, the shoes, the wheel and the sitter's dart | One of the stand-still moments asks for something else. A way to work out the rings (fault 5) |
+| Enemies and bosses | 8 | The Keeper's chain and post, the runner that hits where you were, and a rattle thrown over your shoulder from nine metres in front of its face. The last boss is held asleep by a noise that you stop, and is stopped by something that rings, as the example's is | Fault 1 cured. The crocodile has one bite and is met twice |
+| Traps and surprises | 8 | The wide steps, the hum that stops when you lift the shoes, the fifth niche. The slimed tread is the Tolling Tower's top step, sign and all | Another trap on that stair. A sign on the climb that can be heard or seen |
+| Making sense | 6 | Each death can be explained, and who eats what is a good table. Then the river, the runners' way in, the breath and the bore all fail when they're followed | Faults 2, 3 and 4 cured |
+| Pace and length | 8 | Silence, roar, hum, water, silence. Five minutes from the wheel to the vault, all of it new. But the last stretch holds a 58-second creep along a kerb and then 40 seconds of nothing | A shorter kerb, or something that changes halfway along it |
+| The story and the people | 8 | "It goes for whoever's louder. Have you got anything to eat?" Ress's candle. The sign over the mouth. The Orma's oath, which explains the whole building, is told to the designer and not to the player | Fault 5 cured |
+| The reward and the end | 9 | The skins, from an empty boat to a finger, and out into the pond you looked at when you came in. Then whoever's on the mat | See who's there before you drop, so that it's the last thing you find out |
+| Being remembered | 7 | "I turned the water off, and it went quiet." I'd tell somebody that. But whoever has played the Tolling Tower has silenced a building before, and Bled Root's boss also ends up blind and goes to whatever it hears | Fault 1 cured |
+
+### Faults, worst first
+
+1. **It's built on the Tolling Tower's bones.** Each of these is good by itself. Together they're the example again.
+
+| The job | The Tolling Tower | Gemin |
+|---|---|---|
+| The way in | A camp with a bed, and a man who won't go in | A mat with a bed, and a warden who won't go in |
+| The one change | You climb to the thing that makes the noise, and stop it for good | The same |
+| What the noise was for | "The bell was hung to hold her too" | "I think it keeps something else quiet" |
+| Who guards it | A huge person who can't hear, "with wax in his ears" | A huge person who can't hear |
+| A trap on a stair | "Every step is worn hollow except the top one" | "It's the only one that isn't hollowed" |
+| Before the last fight | No sound, and nothing "for a whole minute" | The quiet walk: 46 m, 40 seconds, nothing |
+| What stops the last boss | She charges into the bell, it rings, and she stands for three seconds | It puts its head through a ringing stone, and stands swaying for eight |
+| What becomes of the room | Chairs that get used up, and "bare at the end" | Shelves and stones that get used up, and it "ends bare and loud" |
+
+   *Cure: write the table first, then fresh research and two or three changed parts.* Turning off the water is the heart of Gemin, so keep that and move the others. The tread and the wall stones are the easiest to change. The way in is next: the warden could be somewhere else, or could be met on the way out. For the research, read New Londo and one more Dark Souls level room by room, and look for what else a silence could do.
+
+2. **The river doesn't hold together.**
+   - *It brings down what its own bars keep out.* The bars are "a hand apart", "put there to keep branches off the wheel". Then "the river brings branches and stones", big enough to do 142, every nine seconds.
+   - *It comes in below the ground and goes out above it.* It enters at -4, with daylight, when the clearing's at 0 and the hill's at +6. No level is given for the river outside, and the section doesn't draw it. After the wheel it "runs away down some other pipe", and comes up at the front steps, higher than it went in.
+   - *Then it runs down into the dungeon.* The front steps go down six metres to the reading room. "The river you turned off is running down over the front steps," for good, and nothing says where it goes. The first level should fill.
+   - *It still has a current when it has stopped.* The crocodile moves to the gate landing "because that's where the current now goes".
+   - *Its way out at the bottom is only hinted at.* There's a drain at the fork in dive two, and nothing says that a whole river leaves by it.
+
+   *Cure: a small change.* Draw the river outside on the section. Let the wheel send it down the far side of the hill, or into the pond below the path. Give the climb another danger, or say why the bars are broken on the dry side. Give the crocodile another reason to move, such as going where the food now is.
+
+3. **Nothing joins the runners to the den.** They live in the organ hall, and they feed the Long Sleeper "over the clay, through a gap under the roof". The den opens on to the vault and the old way up. The old way up is closed at the top by a crust, and passes no other room on the plan. The gate is shut. So Vant's pack still went somewhere it couldn't go, which was fault 4 last time.
+   - The bore has the same trouble. The Long Sleeper "never had a reason to wake", and it has a tunnel as wide as itself, 42 metres up to the fall hall, with the clay "scratched from behind".
+
+   *Cure: a small change.* Draw the runners' hole, too narrow for a person, from the third level into the old way up. Say who dug the bore, and when. If it turns in its sleep, or woke once when the vaults sank, that's a story worth finding.
+
+4. **Nothing makes the tablet hall breathe.** The air down here moves because the falling water drags it, and that's what makes the hum. You only ever reach the fifth level after the water has stopped. Yet a gust lifts the rags every twelve seconds "because the place breathes", with the crust shut at the far end. It's the best room on the level, and people will ask. *Cure: a small change that could be a gift.* Something down here could be doing it, and the player could find out what in the vault. If so, say what the hall does once the Long Sleeper is dead.
+
+5. **The Orma's reason for all of it never reaches the player.** Section 3 has it: two people, an ear each in a ring, swearing an oath in a silence that nobody could walk in on. Nothing in the room script shows it. It's also the best clue there could be to the last fight, which the design itself isn't sure that anybody will work out. *Cure: a small new part.* The warnings are carved for the hand. So one more carving, somewhere the player has to stand and wait, could show two people lying down, a long way apart, with their ears to the floor.
+
+6. **The fifth level has long stretches.** The kerb is 39 m at a creep, which is 58 seconds for one gap and one sitter. The two empty holes are good for the first ten metres. Then there's the 46 m walk. *Cure: a small change.* Halve the kerb, or break it twice and ask something different the second time.
+
+7. **Small things.**
+   - The water sinks by 1.5 m, and the ball goes down with it. On a plain chain the gate then rises by 1.5 m, and nobody can get through less than 1.8. Say how the chain's rigged.
+   - After the wheel, "the second level's empty but for the diggers". It takes the seven in the fall hall. The one in the wall walk isn't mentioned.
+   - Vant "can't cross the hall" on his broken leg. Then, if the hoist's oiled, he crosses it, down seven metres of wall first. Say who helped him, or let the player do it.
+   - The crocodile is seven metres long. To reach the gate landing it swims through dive two, past Ress.
+   - The bore comes out in the vault's south side (`28v` in the plan), and the room script doesn't say what the player sees there.
+   - The Keeper chained their own neck so that nobody could carry them off. If you spare them they're on the mat at the end. Say how the collar comes off.
+
+### Last round's faults, checked
+
+I read these only after the marks.
+
+| Last round | Now |
+|---|---|
+| Rule 1 and fault 3, no rock between floors | **Gone** |
+| Rule 2, the mage | **Gone** |
+| Rule 3 and fault 2, the seconds of the last fight | **Gone.** The ring it goes to now has a rule that can be learnt |
+| Rule 4, signs in the dark | **Gone,** and very well done. The new danger on the climb has the same trouble (rule 4) |
+| Rule 5, makers and reasons | **Gone** on the page. The player isn't told the biggest one (fault 5) |
+| Rule 6, the game's own spells and shouts | **Gone** |
+| Rule 7, the moments in a line | **Gone** |
+| Fault 1, falling is the best way through | **Gone.** It misses the diggers and the long stair, and leaves you wet at the door of the organ hall |
+| Fault 4, the pack and the chest | **Half gone.** There's a carrier now, and no way for it to go (fault 3) |
+| Fault 5, the fourth level | **Gone.** It's now one of the best |
+| Fault 6, the Keeper's food | **Gone** |
+| Fault 7, the hole in the roof | **Gone** as a way in. The bars bring part of fault 2 |
+| Fault 8, small things | **Gone,** all four |
+| The two listeners' names | **Gone.** The two bosses are still alike in going to a noise, blind |
+
+### What to keep
+
+- The question, "How does it know I'm here?", and an answer for each level.
+- The pegs under the hand, the fork, and the wide steps, both times.
+- The rail that saves you on one level and kills you on the next.
+- The Keeper: the raised hand, the post, the net, and the sign that spares them.
+- Standing still at the open wall while it eats.
+- The kerb's one gap, and the clean fan of floor.
+- The rattle thrown over your shoulder.
+- Vant and Ress, and the packing list.
+- The way out through its skins.
+
+### For the guide
+
+1. **The comparison with the worked example gets skipped.** Two readers before me didn't notice either. Put it in the reviewer's list too, and ask for the table before the second round.
+2. **When something that runs is turned off, ask what else it was driving.** Here it was the air, the current and the food. Write down what each part of the place does the moment after, and an hour after.
+3. **A reason that only the designer knows is half a reason.** For "whoever built it had a reason", ask where the player could find it out.
+4. **A sign has to be tested against the room it's in.** A sound can't warn anybody in a place whose rule is that nothing can be heard.
+5. **Anything that carries things about needs its way drawn,** as a link in the plan, even if the player can never use it.
