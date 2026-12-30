@@ -402,27 +402,41 @@ def trap(late=0.0,turn=0.0,speed=None,stand=None):
             k=5.3*.05;ran+=k;x,y=you;you=(1.0,y-k) if x<=1 and y>1 else (x-k,y) if y>31 and x>1 else (x+k,y)
     return round(near,1),tail,rows
 def ring():
-    """the third part, both arches broken: every dark square of the ring that sees it lying under the sun, and how soon it lands on whoever shoots from there: up in two seconds, the shortest way, and the leap through the arch"""
+    """the third part, both arches broken: every dark square of the ring that sees any of the beast lying under the sun, whichever way it lies, and how soon it lands on whoever shoots from there: up in two seconds, the shortest way, and the leap. Then how long it's in the dark: the dark part of its way in, the growl if it's in the dark for that, the leap, a second to turn, and the shortest way back to the light"""
     p=load()['sand'];st=p['steles'];box=[(4.5,15.5,4.5,5.5),(20.5,31.5,4.5,5.5),(4.5,15.5,30.5,31.5),(20.5,31.5,30.5,31.5),(4.5,5.5,4.5,31.5),(30.5,31.5,4.5,31.5),(23.5,26.5,5.5,8.5)]+[(a[0]-.5,b[0]+.5,a[1]-.5,b[1]+.5) for a,b in st.values()]
     wall=({(x,q) for x in range(5,32) for q in range(5,32) if x in LAT or q in LAT}-{(x,q) for x in range(16,21) for q in LAT})|{(x,q) for a,b in st.values() for x in range(a[0],b[0]+1) for q in range(a[1],b[1]+1)};R=1.2
     def sees(a,b):
         m=int(max(abs(a[0]-b[0]),abs(a[1]-b[1]))*8)+1
-        return not any((round(b[0]+(a[0]-b[0])*i/m),round(b[1]+(a[1]-b[1])*i/m)) in wall for i in range(1,m))
-    for t in STN:
-        u=STN[t];lit=sandlit(*t,True,True);sh=[c for c in RING if c not in lit and sees(c,u)]
-        if not sh: print('sun',t,': nobody in the dark can see it');continue
-        best={(2*u[0],2*u[1]):0};h=[(0,(2*u[0],2*u[1]))]
+        return (round(b[0]),round(b[1])) not in wall and not any((round(b[0]+(a[0]-b[0])*i/m),round(b[1]+(a[1]-b[1])*i/m)) in wall for i in range(1,m))
+    def ways(src,lit):
+        """from src to everywhere at half a metre: how far, and how much of that in the dark"""
+        best={(round(2*x),round(2*y)):(0,0) for x,y in src};h=[(0,0,c) for c in best];heapq.heapify(h)
         while h:
-            d,c=heapq.heappop(h)
-            if d>best[c]: continue
+            d,k,c=heapq.heappop(h)
+            if (d,k)>best[c]: continue
             for a,b,w in NB:
                 n=(c[0]+a,c[1]+b)
-                if -1<=n[0]<=73 and -1<=n[1]<=73 and d+w/2<best.get(n,1e9) and corridor((n[0]/2,n[1]/2),(n[0]/2,n[1]/2),box,R): best[n]=d+w/2;heapq.heappush(h,(d+w/2,n))
-        out=[]
-        for c in sh:
-            g=(min(35.3,max(.7,c[0])),max(.7,min(3.3,c[1])) if c[1]<5 else min(35.3,max(32.7,c[1])));o=min((d for q,d in best.items() if 3<=math.dist((q[0]/2,q[1]/2),g)<=BEAST['leap'] and corridor((q[0]/2,q[1]/2),g,box,R)),default=None)
-            back=min(math.dist(c,q) for q in lit if not(6<=q[0]<=30 and 6<=q[1]<=30));out.append((None if o is None else round(BEAST['up']+o/BEAST['warm']+1.2+.8,1),c,round(.8+1+back/BEAST['warm'],1)))
-        ok=[o for o in out if o[0]];print('sun',t,':',len(sh),'dark squares see it, the nearest',round(min(math.dist(c,u) for c in sh),1),'m off; it lands on',len(ok),'of them,',min(ok)[0],'to',max(ok)[0],'s after the first shot, and is back in the light after at most',max(o[2] for o in ok),'s in the dark')
+                if not(-1<=n[0]<=73 and -1<=n[1]<=73): continue
+                v=(d+w/2,k+(0 if (round(n[0]/2),round(n[1]/2)) in lit else w/2))
+                if n in free and v<best.get(n,(1e9,0)): best[n]=v;heapq.heappush(h,(*v,n))
+        return best
+    free={(x,q) for x in range(-1,74) for q in range(-1,74) if corridor((x/2,q/2),(x/2,q/2),box,R)}
+    for down in (False,True):
+      print('the sun on the sand' if down else 'the sun hanging')
+      for t in STN:
+        u=STN[t];lit=sandlit(*t,True,True,down);dark=[c for c in RING if c not in lit];seen={};n8=[]
+        for k in range(4):
+            dx,dy=math.cos(k*math.pi/4),math.sin(k*math.pi/4);body=[(u[0]+dx*i/2-dy*j,u[1]+dy*i/2+dx*j) for i in range(-9,10) for j in(-1.25,0,1.25)];n8.append(0)
+            for c in dark:
+                d=min((math.dist(c,q) for q in body if sees(c,q)),default=None)
+                if d is not None: n8[-1]+=1;seen[c]=min(d,seen.get(c,99))
+        best=ways([u],lit);back=ways([c for c in lit if (2*c[0],2*c[1]) in free],lit);near=sorted((d,k,q) for q,(d,k) in best.items());out=[];miss=[]
+        for c in seen:
+            g=(min(35.3,max(.7,c[0])),max(.7,min(3.3,c[1])) if c[1]<5 else min(35.3,max(32.7,c[1])));o=next(((d,k,q) for d,k,q in near if 3<=math.dist((q[0]/2,q[1]/2),g)<=BEAST['leap'] and corridor((q[0]/2,q[1]/2),g,box,R)),None)
+            if not o: miss.append(c);continue
+            ln=min(back.items(),key=lambda e:math.dist((e[0][0]/2,e[0][1]/2),g))[1][0]
+            out.append((BEAST['up']+o[0]/BEAST['warm']+1.2+.8,o[1]/BEAST['warm']+(0 if (round(o[2][0]/2),round(o[2][1]/2)) in lit else 1.2)+.8+1+ln/BEAST['warm']))
+        print(' ',t,min(n8),'to',max(n8),'dark squares see some of it, by how it lies, the nearest',round(min(seen.values()),1),'m off; it lands on',len(out),'of',len(seen),'in',round(min(o[0] for o in out),1),'to',round(max(o[0] for o in out),1),'s; in the dark for',round(min(o[1] for o in out),1),'to',round(max(o[1] for o in out),1),'s;',sum(o[1]>3 for o in out),'over 3 s,',sum(o[1]>6 for o in out),'over 6 s')
 THORN=[[0,14],[4,16],[0,22],[4,26],[33,22],[36,25],[28,4],[11,4],[33,24],[1,15],[29,1]]
 def js():
     """the squares of every level and where the light falls, written into puzzle.js between its two marks"""

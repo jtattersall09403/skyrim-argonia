@@ -737,3 +737,12 @@ I hadn't seen this dungeon before. I read the design and `answers.md` whole, and
 ### Can it be built?
 
 **Yes, with the trials.** The changes add no new model, script or plugin beyond the bill. I added the bill up by room, and it comes to 14 models and 11 surfaces, as it says. The leap uses the same parts as the beast's run back to the light. Trial 6 comes before the ring is built, because the speed, the leap and the trap all rest on it.
+
+### What was done about them (2026-12-30)
+
+1. **Healing:** 58 health a second, so a whole third closes in five seconds. That's quicker than the paper game's old 43, because an archer or a mage who kept shooting could have got near the end of the third at 43. Section 6 checks it against each player's best blow, and it says that the healing goes on while it runs across the light. `puzzle.js` has the same figure.
+2. **Who sees it from the dark:** the sentences are put right, and `spire.py ring` now tests its whole length, lying in four directions, with the stone hanging and on the sand. It reaches every square, in 4 to 9 seconds.
+3. **How long it's in the dark:** three seconds near the arch, up to seven further round, and nearly ten with the stone on the sand. Section 6 says so.
+4. **The plainer version of the leap:** it runs in, bites, and runs out. The trial looks at the height of the arch too.
+5. **The basin's rim:** 36 metres, a metre above the sea.
+6. **"Line 304":** it now names the row in the right file.
