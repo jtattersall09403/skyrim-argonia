@@ -27,7 +27,7 @@ Choose from what this place is, who's in it and what the player has just been th
 A dungeon isn't designed once. It goes round two loops, one of review and one of play, and it's ready to build when it has come out of both (section 15).
 
 - **Read the place's record, whole.** It says what the place was, who's in it now, what the quests need from it and how its people treat a stranger. The design has to agree with it. Then find who else wants something from it: the rows for ties and for what places give (`place_tie`, `place_give`) and the quest that sends the player there often hold half of a good prize.
-- **Find out what has already been decided about it.** The record shows what's left, and not what was taken out. Search for the place's id and name in the owner's rulings (`docs/owner-rulings.md`, `docs/rulings-index.jsonl`) and in the review rows (`newworld/proposals/issue-166/*.json`, `province.json` above all). Check everybody and everything that you add against those. What the owner has cut stays cut.
+- **Find out what has already been decided about it.** The record shows what's left, and not what was taken out. Search for the place's id and name in the owner's rulings (`docs/owner-rulings.md`, `docs/rulings-index.jsonl`) and in the review rows (`newworld/proposals/issue-166/*.json`, `province.json` above all). Check everybody and everything that you add against those. What the owner has cut stays cut, unless something they've said since changes it.
 - **The danger band is `danger_band_id` in that record.** It's how strong the place is inside. If the record calls the loot better than the band, that's a reason to go in and not a second band.
 - **Settle three things early, because everything else is drawn round them:** the length, the shape of the building, and where somebody could climb. A wall that's meant to stop people nearly always has to lean out (section 10), and that changes the building.
 
@@ -236,7 +236,7 @@ book; three bodies pointing at a gate; the man who shut it. It can also be told 
 
 **7. Traps.** As many as whoever lives here would have, hard to see, and different from each other (section 8). Some places are full of them and a few have none.
 
-**8. What it builds to.** Often a strong opponent, in a room made for them: a boss, the beast, a hard pair, someone you could have talked to. It can also be an escape, a discovery or a choice. It needn't be in the last room.
+**8. What it builds to.** Often a strong opponent, in a room made for them: a boss, the beast, a hard pair. It can also be an escape, a discovery or a choice. It needn't be in the last room.
 
 **9. The prize, the ore and the way out.** The prize belongs to the story and is worth the walk: a named weapon, a spell, a key to somewhere, a person rescued, a lot of money that is
 somebody's. Then the short way out (section 1). In 13 of the 26 Skyrim dungeons we measured, the way out was less than half as long as the way in. Find one that this place would really have.
@@ -632,7 +632,10 @@ afraid of fire. A bell that wakes the room you just crept through.
 - **Some things are far too strong** for a player who has just met them. They find that out by dying.
 - **Mix the sizes.** One long, hard fight is often worth more than six short ones.
 
-**The walking dead are rare in our province.** The owner found them overused, and most have been taken out of the places that had them. That covers undead, ghosts and the haunted former people of a place, in whatever words. Use them only where the place's record still has them, or where the lore gives the cause and the owner has agreed. Never use a draugr or its body, because it's Nordic. Living people, and creatures that hunt in some strange way of their own, are nearly always the better answer.
+**The dead belong here.** They're at the heart of what Argonia is and of its lore, so use them wherever they suit the place. Give each kind its own reason to walk and its own people: the drowned and the badly buried, the old temples' priests and guards, the Kothringi after the Knahaten Flu, a wraith in a Velothi house. [The walking dead](ecology.md) says which body each people has and what the lore gives as the cause. Two things to keep to:
+
+- **Never a draugr,** or its body, because it's Nordic.
+- **Make each lot of dead its own.** Look at the dungeons already designed. The dead of one shouldn't rise, fight or look like the dead of the next. An Argonian thinks that raising and binding the dead is slavery, so when somebody does it, that matters to the people nearby.
 
 **Ambushes.** Decide each one on its own. Skyrim hardly ever does it with people. Half of its ambushes are draugr, nearly all in wall niches, and no bandit indoors bursts out of a hiding place ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 5). So people who hide will be one of the things that makes ours feel different.
 
@@ -671,7 +674,7 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 | Can't be hurt until you've broken something | Seath | A necromancer kept up by three bound servants, or by a fire you have to put out |
 | Which is the real one | Pinwheel | A priestess whose copies throw no shadow |
 | Get to them | Gwyndolin | A mage across the boiling pans, and three pieces of cover |
-| Get past it | The Hellkite on the bridge (not one of the 26) | A serpent whose body is the walls of the room |
+| Get past it (a danger on the way, never the last boss) | The Hellkite on the bridge (not one of the 26) | A serpent whose body is the walls of the room |
 | Too big to fight whole | Ceaseless Discharge, and the Hydra in the Basin (not one of the 26) | A kraken in a sea cave. Cut the arms when they lie across the rock |
 | A crowd in a small space | Capra Demon | A kennel master in his own yard, and one flight of steps |
 | Somebody whose servants never stop coming | Nito | A grave-keeper. Stay close to them, away from the rest |
@@ -680,7 +683,6 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 | The first one again, much stronger | Stray Demon, Demon Firesage | The thing you heard walking under the floor in the first room |
 | Something you found earlier saves you | Manus | A charm from the second wing that turns the worst of his spells |
 | It rots or burns the ground | Quelaag, Centipede Demon | A wamasu in shallow water. Stand on the stones |
-| The one you could spare | Priscilla | A thing that doesn't fight unless you do |
 
 **How to design one**
 
@@ -693,7 +695,7 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 6. **When you get to hit back.** After which attacks, and for how long. More than one good opening. Then take their health from the table in section 1, and count: how many blows does each opening give, and so how many openings does the fight need?
 7. **Whether it changes,** and when. The boss of a major dungeon always does, in several stages (below). Elsewhere many good fights do and some don't. It could be set off by their health, by the time, by where you are or by something you did. If it changes, it isn't only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
 8. **How the dungeon comes into it.** In a major dungeon, what you've learnt matters here. Elsewhere it may.
-9. **How it's won another way,** where it comes naturally: drained, crushed, talked down, poisoned.
+9. **How a clever player makes it easier,** where it comes naturally: a pool drained, a pillar brought down on them, their food poisoned beforehand. They still have to be beaten.
 10. **What they leave.** Something that was theirs.
 
 **Using the room**
@@ -728,7 +730,7 @@ Breaking a pillar in the middle of a fight is something Skyrim's files allow, an
 
 **Hits land where the body is.** Our combat uses Precision, a mod in which a bite hurts you only if the jaws reach you. Every creature we choose as a boss has to work that way for its bites, claws and tail, the hydra included. Some already do. The rest is work for [the next big session](../phases/next-big-session.md). A boss can still have attacks that cover an area, such as breath, a stamp or a wave, where that's how the attack was designed.
 
-**If there's a way past the boss, it costs something.** A boss may be crept past, tricked or won over, but if that's the easy thing to do, everybody will do it first and the fight might as well not be there. Make it a harder piece of play than the fight, or make it give up part of the prize.
+**A boss can't be skipped.** Nobody creeps past them, talks them out of it, pays them off or runs through to the prize. The way on, the prize and the way out all wait until the boss is beaten, and the room is built so that this makes sense. Being clever still counts, but it goes into the fight: what the player found, learnt or did on the way can make the boss weaker, start the fight better or turn the room against them. Somebody who can be bargained with isn't the boss. In a stealth dungeon the last room is won by sneaking, as the owner asked, so whoever sits there is its hardest guard.
 
 ### Bosses in stages
 

@@ -102,8 +102,6 @@ slower, because the player has to carry them.
 ![Plan](dungeon-plans/tolling-tower.svg)
 
 **In a sentence.** Every forty seconds a bell tolls, and everybody you've killed stands up again.
-**Copy its shape, not its cast.** The walking dead are rare in our province now, and a new dungeon wouldn't be built on them (section 9 of the guide).
-
 **The one rule.** The dead of this tower rise at each toll. **The one change.** You reach the bell and cut it down. It falls through every floor you climbed, and they never rise again.
 **Who.** The Kothringi buried their knights here. A band of hired necromancers has hung a bell of their own making to work the dead as guards; the lore says that
 raising the dead is the worst crime an Argonian knows. The tolling is our invention. **Where.** A Deadly band. **Length.** An hour to an hour and a half. **Deaths, very roughly.** Fifteen, several

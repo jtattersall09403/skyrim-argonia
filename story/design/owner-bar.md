@@ -560,9 +560,9 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   - journal entries: numerals for exact counts, gold amounts and dates summarising what the quest needs ("I need to collect 20 saltrice"), or small numbers under ten in words for the flow.
   The prose linter's B74 knows which kind a line is and fails a digit in a spoken line, apart from a date. Approved text of his (MN04's rootworm lines, his fare-short examples) takes its numbers in words, unchanged otherwise. [B74]
 - **No "the only x for y" and no "the last x before y"** (owner, #166 review page, 2026-12-27): "It's overused and almost always wrong anyway as you always seem to write it without actually checking if it's true." Say where the thing is and what is round it. The same day he said again that "stopped in a day" is banned. [B79, B80]
-- **The dead are used sparingly** (owner, chat, 2026-12-28): "quite a lot of repetition of undead in these places. Or like
-  the ghosts or risen dead of people who used to live there. We can have some of this but it feels overused". A new quest
-  or place gets a living threat or a rarer creature, unless the lore or the main quest calls for the dead there.
+- **The dead are a key theme** (owner, chat, 2026-12-30): "they don't have to be [rare], the dead are a key theme of
+  Argonia identity and lore". Use them where they suit a quest or a place, each with its cause in the lore and a character
+  of its own.
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass. [not a line rule]

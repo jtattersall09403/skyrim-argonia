@@ -2642,7 +2642,7 @@ Asked whether the next update may install the free Virtual Display Driver 25.7.2
 - "Our crocodiles are based on slaughter fish and cannot sit on land/roofs, only in water." The rule: Crocodiles are only ever placed or described in water, never on land, roofs, banks or platforms.
 - "I deleted this as I don't think it is true: "The mound people do not let strangers on their bank". Check all these other reauthored places in the review for factual correctness of claims and edit any that are not backed up." The rule: Every claim in a place's text about a people, a custom, a creature or the wider world is backed by the lore or the records before he sees it, or it is taken out.
 - "Also just get rid of the "what is happening" section everywhere, they are all bad. We will properly author local stories and quests later." (owner, chat, 2026-12-28) The rule: A place's text has no section on what is happening there: no invented local quarrel, loss or mystery. Local stories and quests are authored properly later, as quests.
-- "I'm also noticing there is quite a lot of repetition of undead in these places. Or like the ghosts or risen dead of people who used to live there. We can have some of this but it feels overused currently (overused across the province I mean)" (owner, chat, 2026-12-28) The rule: The dead of a place's former people (undead, ghosts, haunted households, crews, garrisons, bodies on show, however it is worded) are used at few places, where the lore gives the cause or a main quest is about them. A new place gets living people or a rarer creature. A count of them across the province is taken by reading every place whole, never by a word search.
+- **The dead are a key theme** (owner, chat, 2026-12-30): "The walking dead: they're rare" no I changed my mind they don't have to be, the dead are a key theme of Argonia identity and lore. The rule: The dead (undead, ghosts, the former people of a place) don't have to be rare: they are a key theme of Argonia's identity and lore, and are used wherever they suit a place, each with its cause and its own people's body, never a draugr. Places already changed on the issue 166 page keep their records until something about them is changed for its own sake.
 - "Take new but also needs to be nuanced with Gideon and Blackrose's architecture - they need to be distinct from each other but with some noticeable shared visual language/architecture as they all have imperial history. So the imperial bits should read similarly, while their other bits should be different and they should have different silhouettes and identities overall. / Soulrest needs to *feel* like an old capital. / Does the lore actually support Xanmeer here?" (owner, #166 review page, 2026-12-28) The rule: Gideon, Blackrose and Soulrest share one Imperial look (stone, plaster, tile, arches) in their Imperial parts. Their other parts, silhouettes and identities differ. Soulrest feels like an old capital.
 
 ## 2026-12-28: puzzles and long dungeons (chat, and again on 2026-12-29)
@@ -2673,7 +2673,7 @@ The rule: Solving a dungeon's puzzles is necessary to complete the dungeon, leve
 
 ## 2026-12-28: the review of the reauthored places (#166)
 
-"I have finished my review of the reauthored places artifact, with my rulings on everything in the first section" and "I am happy with all your proposals on the undead." The rule: His choice, note and edits on each place of the review page are what is applied to its record. The proposed cut of the undead across the province is approved whole.
+"I have finished my review of the reauthored places artifact, with my rulings on everything in the first section" and "I am happy with all your proposals on the undead." The rule: His choice, note and edits on each place of the review page are what is applied to its record. The cut of the undead on that page was applied to those records on 2026-12-28; the dead need not be rare from 2026-12-30.
 
 ## 2026-12-28: services and finds match what a place lives on (chat)
 
@@ -2804,3 +2804,7 @@ The rule: Every dungeon goes round two loops before it is built: design with res
 - **Whether a dungeon can be built** (owner, chat, 2026-12-30): "I am also concerned about deliverability, e.g. the wax/sap one. Should I be or not? Deliverability should form part of the guide and the first review loop"
 
 The rule: Whether a dungeon can be built is part of the dungeon guide and of the first review loop: the design lists how everything unusual in it is done in the game, how sure we are and the plainer version, and a fresh agent checks that list. A design that needs something we cannot build does not pass.
+
+- **Bosses can't be skipped** (owner, chat, 2026-12-30): "Bosses: getting past one without fighting has to be harder than the fight, or cost you part of the prize" you shouldn't be able to skip them.
+
+The rule: A boss can't be skipped: not crept past, talked round, paid off or run past. The way on, the prize and the way out wait until the boss is beaten; cleverness makes the fight easier. A stealth dungeon's last room is still won by sneaking, as he asked, so whoever is there is a guard and not a boss.
