@@ -191,6 +191,13 @@
        4
       ],
       [
+       "4B",
+       14,
+       38,
+       9,
+       5
+      ],
+      [
        "5",
        30,
        44,
@@ -228,22 +235,22 @@
       ],
       [
        [
+        23,
+        40
+       ],
+       [
+        23,
+        39
+       ]
+      ],
+      [
+       [
         13,
         40
        ],
        [
         13,
         39
-       ]
-      ],
-      [
-       [
-        8,
-        14
-       ],
-       [
-        9,
-        14
        ]
       ]
      ],
@@ -259,14 +266,14 @@
        24
       ],
       [
-       "foe",
-       8,
-       30
+       "hid",
+       21,
+       39
       ],
       [
        "key",
-       28,
-       41
+       9,
+       32
       ],
       [
        "work",
@@ -393,7 +400,7 @@
       ],
       [
        "hid",
-       39,
+       38,
        24
       ],
       [
@@ -511,12 +518,12 @@
      "marks": [
       [
        "work",
-       30,
+       38,
        8
       ],
       [
        "work",
-       18,
+       10,
        40
       ],
       [
@@ -695,18 +702,9 @@
     [
      "middle gallery",
      6,
-     38,
-     37,
-     5,
-     18,
-     20.8
-    ],
-    [
-     "middle gallery",
-     6,
      11,
      5,
-     27,
+     32,
      18,
      20.8
     ],
@@ -715,8 +713,35 @@
      38,
      11,
      5,
-     27,
+     32,
      18,
+     20.8
+    ],
+    [
+     "middle gallery",
+     11,
+     38,
+     3,
+     5,
+     18,
+     20.8
+    ],
+    [
+     "middle gallery",
+     23,
+     38,
+     15,
+     5,
+     18,
+     20.8
+    ],
+    [
+     "the sunken bed",
+     14,
+     38,
+     9,
+     5,
+     16.4,
      20.8
     ],
     [
@@ -731,18 +756,9 @@
     [
      "low gallery",
      6,
-     38,
-     37,
-     5,
-     12,
-     17
-    ],
-    [
-     "low gallery",
-     6,
      11,
      5,
-     27,
+     32,
      12,
      17
     ],
@@ -751,9 +767,36 @@
      38,
      11,
      5,
-     27,
+     32,
      12,
      17
+    ],
+    [
+     "low gallery",
+     11,
+     38,
+     2.5,
+     5,
+     12,
+     17
+    ],
+    [
+     "low gallery",
+     23.5,
+     38,
+     14.5,
+     5,
+     12,
+     17
+    ],
+    [
+     "low gallery",
+     13.5,
+     38,
+     10,
+     5,
+     12,
+     15.4
     ],
     [
      "under the terrace",
@@ -1235,6 +1278,10 @@
    ],
    "open": [
     [
+     "middle gallery",
+     "the sunken bed"
+    ],
+    [
      "altar",
      "stair of the haulers"
     ],
@@ -1332,6 +1379,10 @@
     ],
     [
      "hollow and court",
+     "the sunken bed"
+    ],
+    [
+     "hollow and court",
      "low gallery"
     ],
     [
@@ -1397,7 +1448,8 @@
      {
       "z": 2,
       "sun": [
-       "-1,0"
+       "-1,0",
+       "1,0"
       ],
       "middle shield": [
        "lies",
@@ -1427,22 +1479,12 @@
      "4S",
      {
       "z": 2,
-      "sun": [
-       "1,0"
-      ]
-     }
-    ],
-    [
-     "4E",
-     "4S",
-     {
-      "z": 2,
       "middle shield": "b"
      }
     ],
     [
      "4S",
-     "4W",
+     "4B",
      {
       "z": 2,
       "sun": [
@@ -1460,12 +1502,11 @@
      }
     ],
     [
+     "4B",
      "4W",
-     "4N",
      {
       "z": 2,
       "sun": [
-       "-1,0",
        "0,0"
       ],
       "middle shield": [
@@ -1571,6 +1612,11 @@
        "1,1"
       ]
      }
+    ],
+    [
+     "4N",
+     "4W",
+     {}
     ],
     [
      "6S",
@@ -1766,7 +1812,7 @@
      }
     },
     {
-     "at": "4E",
+     "at": "4B",
      "do": "hang the middle shield on the eye of middle b",
      "if": {
       "middle shield": "hand"
@@ -1776,7 +1822,7 @@
      }
     },
     {
-     "at": "4E",
+     "at": "4B",
      "do": "take the middle shield from the eye of middle b",
      "if": {
       "middle shield": "b"
@@ -1786,7 +1832,7 @@
      }
     },
     {
-     "at": "4E",
+     "at": "4W",
      "do": "hang the middle shield on the eye of middle c",
      "if": {
       "middle shield": "hand"
@@ -1796,7 +1842,7 @@
      }
     },
     {
-     "at": "4E",
+     "at": "4W",
      "do": "take the middle shield from the eye of middle c",
      "if": {
       "middle shield": "c"
@@ -1806,7 +1852,7 @@
      }
     },
     {
-     "at": "4W",
+     "at": "4N",
      "do": "hang the middle shield on the eye of middle d",
      "if": {
       "middle shield": "hand"
@@ -1816,7 +1862,7 @@
      }
     },
     {
-     "at": "4W",
+     "at": "4N",
      "do": "take the middle shield from the eye of middle d",
      "if": {
       "middle shield": "d"
@@ -1826,7 +1872,7 @@
      }
     },
     {
-     "at": "4N",
+     "at": "4B",
      "do": "hang the middle shield on the eye of middle exit",
      "if": {
       "middle shield": "hand"
@@ -1836,7 +1882,7 @@
      }
     },
     {
-     "at": "4N",
+     "at": "4B",
      "do": "take the middle shield from the eye of middle exit",
      "if": {
       "middle shield": "exit"
@@ -2356,7 +2402,7 @@
      }
     },
     {
-     "at": "4S",
+     "at": "4W",
      "do": "take the shield from the dead warden",
      "if": {
       "middle shield": "lies"
@@ -2587,6 +2633,7 @@
     "haul the sun up from below",
     "let the sun down to the middle gallery",
     "take the shield from the dead warden",
+    "hang the middle shield on the eye of middle b",
     "hang the middle shield on the eye of middle exit",
     "let the sun down to the low gallery",
     "take the small stone",

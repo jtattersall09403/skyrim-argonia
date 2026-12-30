@@ -25,9 +25,10 @@ def litmap(solid):
     """solid: set of squares that stop light. {station: set of lit ring squares}"""
     return {st:{c for c in RING if c not in solid and not any(k in solid for k in RAYS[st,c])} for st in STN}
 BURN=8                                         # health a second in the light
-H=1.6                                          # a head above the floor
+H=1.6                                          # a head above the floor: what burns in the upper galleries and on the sand
+CHEST=1.2                                      # in the low gallery the light burns from the chest up, because it comes from under the floor's edge and never lies on the floor
 FLOORS={'altar':34,'high':24,'middle':18,'low':12,'sand':0};HANG={'high':27,'middle':21,'low':8.5,'sand':8.5};DOWN=.5;FOOT=1.6
-def below(d,solid,down=False,h=H):
+def below(d,solid,down=False,h=CHEST):
     """{place: lit squares} for a walk whose floor is above the stone: light only gets to a head if it passes the floor's own level over the hollow.
     down: the stone lies on the sand"""
     dp=FLOORS['low']-DOWN if down else d['below'];cells=RING+[tuple(c) for c in d['tongue']];fl=set(cells)|set(LATC)
@@ -75,6 +76,7 @@ class S:
         s.solid={tuple(c) for c in d['solid']};s.dsq=[{tuple(c) for c in x['sq']} for x in d['doors']]
         alld=set().union(*s.dsq) if s.dsq else set()
         s.cells=RING+[tuple(c) for c in d.get('tongue',[])];L=below(d,s.solid|alld) if d.get('below') else litmap(s.solid|alld)          # a door leaf stops light too: taken as shut for light (they are 2 wide, in the partition)
+        bed={tuple(c) for c in d.get('bed',[])};L={k:v-bed for k,v in L.items()}      # the sunken bed: 1.6 metres down, and the light goes over a head there
         s.lit=L;s.floor0={c for c in s.cells if c not in s.solid and c not in alld}
         s.st=[tuple(x) for x in d['stations']];s.see=[{tuple(c) for c in x['see']} for x in d['doors']]
         s.cf={};s.eyes=[tuple(x['eye']) for x in d['doors']];s.win={k:tuple(v) for k,v in d['win'].items()}
@@ -238,17 +240,20 @@ def building():
     def downy(n,y0,y1,x,w,top,bot,ceil,k=8):
         return [[a[0],x,a[1],w,a[3],a[5],a[6]] for a in down(n,y0,y1,0,0,top,bot,ceil,k)]
     b=[['altar',3,-16,14,10,34,44],*down('stair of the haulers',5,29,-5,4,34,24,3.5),['way in',27,-1,4,7,24,27]]
-    b+=ring('high gallery',24,31)+ring('middle gallery',18,20.8)+ring('low gallery',12,17)+ring('under the terrace',0,4.5)
+    b+=ring('high gallery',24,31)
+    b+=[['middle gallery',6,6,37,5,18,20.8],['middle gallery',6,11,5,32,18,20.8],['middle gallery',38,11,5,32,18,20.8],['middle gallery',11,38,3,5,18,20.8],['middle gallery',23,38,15,5,18,20.8],['the sunken bed',14,38,9,5,16.4,20.8]]
+    b+=[['low gallery',6,6,37,5,12,17],['low gallery',6,11,5,32,12,17],['low gallery',38,11,5,32,12,17],['low gallery',11,38,2.5,5,12,17],['low gallery',23.5,38,14.5,5,12,17],['low gallery',13.5,38,10,5,12,15.4]]
+    b+=ring('under the terrace',0,4.5)
     b+=[['hollow and court',11,11,27,27,0,31]]
     b+=[['door of the upper cell',11,3.5,4,2.5,24,26.4],['upper cell',2,0,9,5,24,26.6],*down('stair to the garden',11,25,0,3,24,18,2.4),['door of the garden',25,0,4,6,18,20.6]]
     b+=[['door of the lower cell',33,43,2,6,18,20.6],['lower cell',30,49,9,5,18,20.6],*down('stair to the low gallery',30,17,49,3,18,12,2.4),['door of the low gallery',14,43,3,9,12,14.6]]
     b+=[['closet',1,35,4,6,12.9,15.9],['closet door',5,37,1,2,12,15],['lane',20,45,21,3,12,15],['mouth of the lane',39,43,2,2,12,14.6],['winding stair',17.5,43.5,2.5,4.5,0,14.6]]
     b+=[["wardens' stair",39,52,8,2,18,20.6],*downy("wardens' stair",-9,54,45,2,29,18,2.4,12),*down("wardens' stair",17,47,-9,2,34,29,2.4)]
-    o=[['altar','stair of the haulers'],['stair of the haulers','way in'],['way in','high gallery'],['high gallery','door of the upper cell'],['door of the upper cell','upper cell'],['upper cell','stair to the garden'],
+    o=[['middle gallery','the sunken bed'],['altar','stair of the haulers'],['stair of the haulers','way in'],['way in','high gallery'],['high gallery','door of the upper cell'],['door of the upper cell','upper cell'],['upper cell','stair to the garden'],
        ['door of the upper cell','stair to the garden'],['stair to the garden','door of the garden'],['door of the garden','middle gallery'],['middle gallery','door of the lower cell'],['door of the lower cell','lower cell'],
        ['lower cell','stair to the low gallery'],['stair to the low gallery','door of the low gallery'],['door of the low gallery','low gallery'],['low gallery','closet door'],['closet','closet door'],['low gallery','mouth of the lane'],['mouth of the lane','lane'],
        ['lane','winding stair'],['winding stair','under the terrace'],['lower cell',"wardens' stair"],["wardens' stair",'altar']]
-    o+=[['hollow and court',g] for g in('high gallery','middle gallery','low gallery','under the terrace')]
+    o+=[['hollow and court',g] for g in('high gallery','middle gallery','the sunken bed','low gallery','under the terrace')]
     return b,o
 def plan():
     """plan.json for the plan checker. Every link is what a door does at each place of the sun, never the answer that was meant.
@@ -274,7 +279,7 @@ def plan():
                 u=(t[0]+D4[w][0],t[1]+D4[w][1])
                 if k(u) in sts: acts.append({'at':no+w,'do':f'{key} {w} winch, sun from {k(t)}','if':{'z':z,'sun':k(t)},'set':{'sun':k(u)}})
     lo=ST['low'];cup=[k(t) for t in [x for x in lo['doors'] if x['name']=='exit'][0]['see']];U,Q,G,LN='8 under the terrace','8 the court','hanging on the court wall','6b the lane'
-    links+=[['6S','6E',{}],['6S',LN,{'small stone':['dull','spent']}],[LN,U,{'small stone':'lit inside'},'oneway'],[LN,U,{'bolt':1}]]
+    links+=[['4N','4W',{}],['6S','6E',{}],['6S',LN,{'small stone':['dull','spent']}],[LN,U,{'small stone':'lit inside'},'oneway'],[LN,U,{'bolt':1}]]
     acts+=[{'at':'6S','do':'take the small stone','if':{'small stone':'rack'},'set':{'small stone':'dull'}},
       {'at':'6S','do':'fill the small stone at the outer cup','if':{'small stone':['dull','spent'],'z':3,'sun':['-1,-1','0,-1','1,-1']},'set':{'small stone':'lit outside'}},
       {'at':LN,'do':'fill the small stone at the inner cup','if':{'small stone':['dull','spent'],'z':3,'sun':cup},'set':{'small stone':'lit inside'}}]
@@ -292,14 +297,14 @@ def plan():
             x,y=map(int,t.split(','))
             if abs(y+dy)<2: acts.append({'at':U,'do':f'{w} chain, sun from {t}','if':{'z':3,'sun':t},'set':{'sun':f'{x},{y+dy}'}})
     acts+=[{'at':q,'do':f'kill the Sunfed in {q}','if':{'boss':'alive'},'set':{'boss':'dead'}} for q in(U,Q)]+[{'at':U,'do':'the Sunfed breaks a door','if':{'boss':'alive','doors broken':n},'set':{'doors broken':n+1}} for n in(0,1)]
-    need=['haul the sun up from below','let the sun down to the middle gallery','take the shield from the dead warden','hang the middle shield on the eye of middle exit','let the sun down to the low gallery','take the small stone','fill the small stone at the inner cup']
+    need=['haul the sun up from below','let the sun down to the middle gallery','take the shield from the dead warden','hang the middle shield on the eye of middle b','hang the middle shield on the eye of middle exit','let the sun down to the low gallery','take the small stone','fill the small stone at the inner cup']
     lv=[{'name':'The top step and the Stair of the Haulers, 34 metres above the sand and going down to 24','rooms':[['1',0,0,14,10],['1b',5,10,4,24],['2N',2,34,10,5]],'ways':[[[7,2],[7,10]],[[7,30],[7,36]]],'marks':[['stair',7,32]]}]
     LN_=lo['lane'];lx,ly=LN_['x'],LN_['y']
     at={'high':('High gallery, 24 metres above the sand','2',[['3',10,0,9,5],['c',19,1,14,3]],[['bed',12,2],['work',17,2],['stair',31,2]]),
-        'middle':('Middle gallery, the garden, 18 metres up','4',[['3b',24,1,7,4],['5',30,44,9,5],['e',16,45,14,3]],[['work',37,46],['key',33,47],['stair',17,46]]),
+        'middle':('Middle gallery, the garden, 18 metres up','4',[['3b',24,1,7,4],['4B',14,38,9,5],['5',30,44,9,5],['e',16,45,14,3]],[['work',37,46],['key',33,47],['stair',17,46]]),
         'low':('Low gallery, 12 metres up, the sun below its floor','6',[['5b',12,44,7,2],['6b',lx[0]+K,ly[0]+K,lx[1]-lx[0]+1,ly[1]-ly[0]+1],['7',0,33,5,7]],[['trap',2,36],['prize',1,37],['key',LN_['cup'][0]+K,LN_['cup'][1]+K],['work',lo['outer']['cup'][0]+K,lo['outer']['cup'][1]+K],['hid',lx[0]+K+6,ly[0]+K+1],['hid',lx[0]+K+3,ly[0]+K+1],['stair',lx[0]+K,ly[0]+K+1]])}
     for key,(nm,no,extra,marks) in at.items():
-        d=ST[key];Z={'N':[no+'N',24,8],'E':[no+'E',41,24],'S':[no+'S',24,41],'W':[no+'W',8,24]}
+        d=ST[key];Z={'N':[no+'N',24,8],'E':[no+'E',41,24],'S':[no+'S',24,41],'W':[no+'W',8,24],**({'B':[no+'B',19,41]} if d.get('bed') else {})}
         ways=[[[a+K,b+K] for a,b in x['sq']] for x in d['doors'] if x['sq']]+([[[a+K,b+K] for a,b in LN_['mouth']]] if key=='low' else [])
         m=[['work',v[0]+K,v[1]+K] for v in d['win'].values()]+[['hid' if l.get('hid') else 'foe',l['at'][0]+K,l['at'][1]+K] for l in d.get('lizards',[])]+([['key',d['stand'][0]+K,d['stand'][1]+K]] if d.get('stand') else [])
         t=d.get('tongue');lv.append({'name':nm,'rooms':[[no,K,K,37,37],['h',K+5,K+5,27,27]]+([['t',t[0][0]+K,t[0][1]+K,2,5],['x',K,K,10,10]] if t else [])+extra,'ways':ways,'marks':m+marks})
@@ -321,7 +326,7 @@ def closet():
     """the warden's closet, three steps up from the walk: the bar of sun that comes up through its doorway with the sun south-east, and what the slab throws back"""
     d=load()['storeys']['low'];solid={tuple(c) for c in d['solid']}|{tuple(c) for x in d['doors'] for c in x['sq']};door={tuple(c) for c in d['rod']['door']};IN={(x,y) for x in range(-5,-1) for y in range(29,35)}
     fl=set(RING)|{tuple(c) for c in d['tongue']}|set(LATC);wall={(x,y) for x in range(-7,0) for y in range(26,38)}-IN-door
-    bar={c for c in IN|door if from_below(STN[tuple(d['rod']['see'][0])],c,d['below'],.9+H if c in IN else H,fl,solid|wall)};top=min((y for x,y in bar if x==-5),default=31)
+    bar={c for c in IN|door if from_below(STN[tuple(d['rod']['see'][0])],c,d['below'],.9+CHEST if c in IN else CHEST,fl,solid|wall)};top=min((y for x,y in bar if x==-5),default=31)
     return sorted(bar),sorted(c for c in IN if c not in bar and c[1]<top),top
 RINGSET=set(RING)
 def sandlit(x0,y0,nopen,sopen,down=False):
@@ -338,6 +343,22 @@ def sandlit(x0,y0,nopen,sopen,down=False):
                 t=i/m;k=(round(c[0]+(a-c[0])*t),round(c[1]+(b-c[1])*t));h=z+(H-z)*t
                 if k!=(a,b) and (k in wall or k in T and h<6 or k in arch and h>4): break
             else: out.add((a,b))
+    return out
+BEAST={'length':9.0,'warm':5.0,'cold':1.5,'slow':6,'stiff':10,'lunge':6.0}      # the Sunfed's figures, set on our own copy of it
+def trap(late=0.0):
+    """the Sunfed's trap second by second, for each door. Second 0 is when you take hold of the chain, `late` seconds after its head came under the arch (a minus: before).
+    Along its way: 0 is the arch, 14 the chain in the corner. The pull holds you for one second, and the slab falls at the fourth"""
+    p=load()['sand'];out=[]
+    for side,(ax,ay),(wx,wy) in(('south',(18,31),p['win']['S']),('north',(18,5),p['win']['N'])):
+        run=abs(wx-ax);turn=run
+        t=0;head=late*BEAST['warm'];dark=max(0,late);you=turn;rows=[];near=99
+        while t<=11:
+            sp=BEAST['warm'] if dark<BEAST['slow'] else BEAST['cold'] if dark<BEAST['stiff'] else 0
+            if abs(t*2-round(t*2))<1e-6: rows.append((round(t,1),round(you-turn,1),round(head,1),round(head-BEAST['length'],1),round(you-head,1)))
+            near=min(near,you-head);t=round(t+.1,1);head+=sp*.1
+            if head>0: dark+=.1
+            you+=.53 if t>1 and you-turn<40 else 0
+        out.append((side,run,'nearest it comes',round(near,1),'tail inside at 4 s:',[r for r in rows if r[0]==4][0][3]>0,rows))
     return out
 def js():
     """the squares of every level and where the light falls, written into puzzle.js between its two marks"""
@@ -394,6 +415,9 @@ if __name__=='__main__':
         for k,d in load()['storeys'].items():
             q=[show(d)]+[show(d,tuple(t)) for t in (d['stations'] if len(d['stations'])==3 else [[0,0],[1,1]])]
             print('==',k);print('\n'.join('  '.join(r) for r in zip(*q)))
+    elif m=='trap':
+        for late in(-2,-1,0,.5,1):
+            for side,run,_,near,_,ok,rows in trap(late): print(side,'chain',run,'m from the arch, head',round(late*5,1),'m past the arch when you take hold: nearest',near,'m; tail inside',ok);late==0 and [print('   ',*r) for r in rows if r[0] in(0,1,2,3,4,6,8,10)]
     elif m=='plan': plan()
     elif m=='js': js()
     else: report()

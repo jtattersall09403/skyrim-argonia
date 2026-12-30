@@ -347,3 +347,57 @@ One at a time, two in the lane, and the Sunfed alone. That's light. What's in vi
 6. The Megalania at both sizes: its speed, how it turns in five metres, both leaps, and how long each attack takes to come.
 7. The trap in the ring, with the figures from 6. *If it fails,* the slab waits for the beast and not for the clock.
 8. The small stone in the hand.
+
+## Loop 1, round 2: what was done about it (2026-12-30)
+
+The idea hasn't changed. The garden is a new puzzle, the boss's trap has been worked out again, everything that was hard to build has gone or has a plainer form, and four things that were too like the guide's own example have gone. `puzzle.js` still plays the version before this one. It's brought into line when the design has passed.
+
+### The design review's faults
+
+1. **The boss's trap and its attacks.** *Cured.* The end of each chain is now in a corner of the ring, 14 metres from its arch. The table in section 6 goes second by second, with the pull taking its full four seconds, the distance between you and the beast, and what each attack could do at that moment. The beast never comes nearer than nine metres if you take hold as its head comes under the arch. The lunge covers six. The long leap goes straight, and you're round the corner. Half a second late still works, and a second late costs you the lunge, and it's said that this is the price of being late. The attacks table has a column for the ring. The second part has its own table of what makes it harder. `spire.py trap` prints the figures for both arches and five moments of starting. The wrong 17 and 68 metres are gone.
+2. **The garden.** *A new puzzle.* There's one shield and there are two black eyes, side by side in a sunken bed. The first plan that anybody makes is to hang the shield on the way out's eye. It works, the way out opens, and three pulls and 109 metres later you're at a shut slab with the way out three metres behind it. The bronze line leads you back to the eye that you left bare. The answer is to hang it on the other eye first, walk the round without it, and move it when you come back into the bed from the other end. Random play gets out 7 times in 100 within 20 acts, 14 within 40 and 35 within 100. It was 13, 36 and 75. That's one in seven and not the one in ten that was hoped for. A version at one in nine exists, and it takes two laps, so I left it. The longest run for a careful player is under six metres, daring fourteen gains nothing, and nobody's ever stuck. **I can't say how far a fresh reader's first plan gets, because I've read the answer.** The program that takes "hang it on the way out's eye at the first chance" fails from there in every order of pulls.
+3. **The beast follows for the whole hour.** *Cured, the better way.* It moves from the first haul and at every pull after it. The seven answers, the high gallery, the surprises table, section 6 and section 12 all say so.
+4. **Two things that weren't so.** The shield never leaves the garden, and section 2 says that now. The six-pull answer has no long run in it. Because the low gallery burns from the chest up now, six pulls is the answer for everybody, with no run over six metres. It passes the closet while that's shut, and **that's meant**: the staff is for whoever turns aside, and costs two more pulls and 68 metres. The lizard round the hood meets both.
+5. **The small rules.** The sleeve browns, glows and hisses. Six painted eggshells lie in the warm bed, and the lizards live on the grubs in it and on each other.
+
+### What would have made each a 10
+
+| | What was asked for | What was done |
+|---|---|---|
+| The idea | Racks that do something | The last full rack stands by the way out of the low gallery. When the sun comes north its eleven stones light up across the hollow, and that's how the player learns what a small stone is for. It replaces the cup on the walk |
+| Pull | The beast moving from the first haul | Done |
+| The areas | A stretch of the garden that isn't a walk round the edge | The sunken bed: down 1.6 metres, green, wet, and dark, with the light going by overhead. You go in from one end the first time and from the other the second |
+| The challenge | A first plan that fails late | Fault 2 |
+| Enemies | Trap and attacks agree, and a small lizard that asks something else | Fault 1. The lizard in the bed lies on warm rotting leaf, and shade doesn't stop it. It has to be brought out on cold stone |
+| Traps | A surprise in the garden that isn't the west lizard | The same one. It stands up out of the leaves the second time you come, when you've no shield. The west lizard is gone |
+| Making sense | The wrong statements | Faults 1, 3, 4 and 5 |
+| Pace | The last lap shorter, or changed | From the bed to the way out is 18 metres. The garden is 199 metres and was 239. The low gallery is 185 and was 248 |
+| The story | Where the small lizards came from, by one thing | The eggshells. One has the mark that's on the Sunfed's collar |
+| The reward | A reason in the last fight to be glad of the staff | A wound from the rod doesn't close in the light for twenty seconds. Every other wound from a distance does |
+| Being remembered | The beast following for the whole hour | Done |
+
+### The table against the guide's own examples
+
+It's in section 1, against both, fourteen jobs long. Before this round there were **five** things in common with the House of Sliding Stones: a heavy thing worked from the wall between stops, gates that shut when it moves on, the chest in sight from the first walk, a shield that turned spells aside, and a way out into the first room. The last three have gone. The chest is under a stone roof, the mirror shield only takes the edge off fire, and you come up behind the altar in the open air. The winches are now the ends of the four chains that our record gives the stone. **Two are left with that example, and two with the Moulting House** (a thing you leave behind, and a beast that goes where something of yours is).
+
+### The build check's nine changes
+
+1. **The light:** a table of squares, asked four times a second by one script, for the player and for every lizard that's awake. No boxes. The two seconds go by the clock, and the harm is a spell put on and taken off.
+2. **The low gallery:** the danger is shown on the panels, the walls and the ceiling, and by a slanting sheet of lit dust. It burns from chest height, 1.2 metres, and the gallery was solved again at that height. The small lizards have a table at one metre, and it differs by six squares at most.
+3. **While the chain runs:** the old squares burn until the stone is halfway, and then the new ones.
+4. **Stiff lizards:** three ways to try, in the reader's order, and none is the one that lets you walk through them. The last resort is a strong slow. A still model for the lane is there only if all three look wrong.
+5. **The trap's times:** fault 1.
+6. **Turning in the ring:** the trap works whether it turns or not. Its speed and level are set on our own copy.
+7. **The leaps and the signs:** the leaps are switched on in our copy, and every sign is now a movement from the body's own list. "Two bites" and "it bites the stone" are gone. The seconds are marked as what we're after.
+8. **Saves and resets:** what loads in the dark starts stiff. The place is marked never to reset, and a quest holds the stone, the shield's eye, the bolt, the bar and the arches.
+9. **The hood lizard** lies on the floor on the hood's sunny side and comes round it. The ride is a loading door after four seconds of sinking light.
+
+**The other verdicts.** Light through an open slab was worked out: it's one or two squares, in the doorway, so the galleries' tables take slabs as shut, and the sand has a table for each state of its arches. The slab waits for whoever is under it. The carried light is a light on the player, as Candlelight is, so nothing is put away and it can't be dropped. Cold lizards stop where they are. One that can't get to you doesn't start a fight. The Sunfed is peaceful until you're on the sand, a called-up creature doesn't stop it healing, no blow takes it past its third, and it can't be paralysed or calmed. Frost, the hot air and the yellow glass are gone. The collar is painted on. The maker of the Megalania has to be asked, and it says so.
+
+### The bill
+
+It's counted room by room in section 12: **10 new models and 5 new surfaces on models we have** (the reader counted about 40), **one that moves by itself** (6), one thing moved by a script (2), **5 scripts** (8) and **6 spells** (9). What brought it down was looking through our lists of held models for each thing by name: a pull chain with a ring, an anchor chain, the vakka stone, levers, a pedestal that fires when its load is lifted, a cage with a gate that opens, planters, Argonian eggs, burnt bodies and a staff. Nobody has looked at them in this place yet, and each that looks wrong adds one.
+
+### Checks
+
+`spire.py` for all three galleries, careful and reckless. The plan checker finds no fault in 21,078 states, and nothing can be left out of the garden's answer: the shield has to hang on both eyes. `plan.json`, `plan.svg` and `maps.txt` are made from the same `spire.json`.
