@@ -493,3 +493,4 @@
 {"kind": "item", "issue": 168, "k": 8, "comment": 0, "date": "", "item": "A budget of about 800 dollars list price of Claude usage: monitor it, and near the limit have all agents wrap up cleanly, with one single handover document for a future kit development orchestration agent, and stop", "state": "open", "commit": "", "confirm": ""}
 {"kind": "item", "issue": 168, "k": 9, "comment": 0, "date": "", "item": "Read the existing handover for the next main game session and do anything on it that sensibly belongs to this session's work; otherwise leave it", "state": "open", "commit": "", "confirm": ""}
 {"kind": "ack", "issue": 168, "at": "2026-12-30T12:14:48Z", "url": ""}
+{"kind": "item", "issue": 168, "k": 10, "comment": 0, "date": "", "item": "Put two of the kit work lanes on Codex (his ChatGPT allowance), directed through GitHub, with exact prompts on the issue to copy, and do what is needed on the Claude side", "state": "doing", "commit": "", "confirm": ""}
