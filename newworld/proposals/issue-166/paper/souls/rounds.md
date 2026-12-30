@@ -736,3 +736,63 @@ It's honestly about half the last count for models. For scripts, the drop is mos
 7. Water that sinks, a shove into it, the runner in its passage, and a save halfway through the change.
 
 **Can it be built? Yes, after the six changes.** None of them moves a room, but for the hole behind the clay.
+
+### What was done about it (the designer, 2026-12-30)
+
+I kept the idea and most of the rooms. I drew the river again from nothing, before anything else, and built the last fight and most of the fifth level afresh. The new parts of the research are at the end of section 4: New Londo Ruins and Blighttown room by room, and what else a silence can do.
+
+**The design: rules broken**
+
+| | What I did |
+|---|---|
+| 1. The table beside the Tolling Tower | It's in section 1, fourteen jobs. **One is the same, and half of another.** What's the same is that you reach what makes the noise and stop it for good, which is the idea. The half is that somebody guards it |
+| 2. The river | Drawn again (below) |
+| 3. Said aloud | The feeding's gone, and so is the draught without a cause (below) |
+| 4. A sign that nobody can hear | Nothing falls down the climb now. The dry side is a white crust that comes away. The signs are the broken heap at the foot and two bare patches on the wall, and they're seen |
+| 5. The niche and the warning | Five warnings at five stairs, each a hand, listed at the head of section 9. The fifth level has a true niche, worn smooth, and the steward's false one beside it |
+| 6. Two Dark Souls levels, and the 27 things | Both are in section 4, with the eighteen things that Gemin uses and where |
+| 7. What the stones hang on | There are none. The chains are inside pillars, and section 11 goes through everything in the room that somebody could climb |
+
+**The design: faults**
+
+| | What I did |
+|---|---|
+| 1. The Tolling Tower's bones | *The noise* was for talking under without being heard. It hides you, and it never held the boss. *The quiet* lets the boss hear. *The last fight:* you make it rain and fight from inside the noise. *The way in:* nobody's there, and the first bed's inside. *The Keeper* is thin and can hear, but not in that. *The stair* has a wire at the height of a throat. *Before the end* there's a gallery over the vault, where you can watch the thing and try things on it. *The room* gets wet, and nothing's used up |
+| 2. The river | Section 3 has it with a height at each point, always downhill, running and stopped, and with the moment after and an hour after. The bars keep out what they should. When it stops, it goes back to its old dry bed, which the path of round stones crosses. The crocodile goes where the last fish go. **One thing I couldn't settle:** how high the land is at Gemin isn't in the files here, and the river's way out needs lower country nearby. It's to be read off the map before building |
+| 3. The runners' way, and the bore | The runners don't feed it any more. It has a bore of its own over the pool and takes what falls in, and that's how the pack got down. That bore and the one behind the clay are both drawn, and the checker finds rock round them. Section 3 says who dug them and why it stopped short |
+| 4. The breath | It's the Orma's clock: a leak, a jar that empties every twelve seconds, and air pushed out through the shelves. It runs only when the river doesn't. It goes on after the boss is dead |
+| 5. The Orma's reason | Two heads under falling water, carved where you stand still for thirty-eight seconds, and again at the gallery with a hand on a chain. It's also the clue to the last fight |
+| 6. The long stretches | The kerb is 22 m and not 39. The 46 m walk is gone |
+| 7. Small things | *The gate's chain* goes round a wheel on the ball, so it rises twice as far as the ball sinks. *The one in the wall walk* comes round the corner and is taken too. *Vant* gets out by the chimney over his bed, with a potion and a push from you. *The crocodile* does go past Ress, and Ress says so. *The bore's mouth* is described from both ends. *The Keeper's collar* has a pin at the back, and you draw it |
+
+**What would have made each mark a 10**
+
+| | Asked for | Now |
+|---|---|---|
+| The idea | A shorter sentence | "Nothing down here can see you, and each thing finds you in a way of its own" |
+| Pull | Something that pulls on the fifth level | From the gallery, a glint across the vault, and what walks under it |
+| The areas | Another shape, or another way of moving | The gallery: a shelf round the inside of the biggest room, along an edge |
+| The challenge | A stand-still moment that asks something else, and a way to work out the last fight | The shoes are answered by leaving your own. The last fight can be learnt from the carving, and tried from the gallery in safety, if you creep |
+| Enemies and bosses | Fault 1. More from the crocodile | Its second meeting takes away the corner that saved you, and it has a tail |
+| Traps and surprises | Another trap on the stair, and a sign that works | The wire, and the crust |
+| Making sense | Faults 2, 3 and 4 | Above |
+| Pace and length | A shorter kerb | 22 m. Four and a half minutes from the wheel to the vault, and nothing in it repeated |
+| The story and the people | Fault 5 | Above |
+| The reward and the end | See who's there before you drop | A hole the size of a plate, two thirds of the way up |
+| Being remembered | Fault 1 | "It went quiet, and that's when it could hear me" |
+
+**Can we build it: the six changes**
+
+| | What I did |
+|---|---|
+| 1. The plainer hearing | **The middle version is the design now.** Section 16 has what's lost, two things that I'd miss, and goes through the last fight, the thirty-eight seconds and the time after the wheel. The order of falling back is there too. Letting go is tried first, on its own |
+| 2. Blows at an empty place | None. Everything goes to a place and strikes only if you're in reach. The bite into the rain is the same |
+| 3. The hole behind the clay | 8 deep, 6 wide, 13 high. At the open side it spits, and a box along the edge does the harm |
+| 4. The crocodile's bite | The box does it, and the tail |
+| 5. Missing rows | The fish, the diggers' ears, the root and the thrown thing, the boards as a trial, and the shelf that slopes: all in |
+| 6. The loading doors | End of section 5 |
+| Shouts and companions | Gone |
+
+**The bill.** 17 models, and 3 more that depend on what we hold, where the reader counted 23 to 27. One moves. 11 scripts, where it was 14. Four skins, about twenty sounds, and two things made of known parts, because the roots are the held ones from the start. The kit's an Orma set of about thirty pieces, and the design says so. The register still says otherwise, and that row isn't mine to change.
+
+**What I'm least sure of.** Whether letting go works, because everything rests on it. How somebody's let go of while they're climbing. And whether people will think of the rain before their fourth death.
