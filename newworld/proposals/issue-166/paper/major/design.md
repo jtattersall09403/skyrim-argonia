@@ -2,7 +2,7 @@
 
 **In a sentence.** The hollow root is full of old sap that behaves like candle wax: hot water melts it and floats it up, cold water sets it hard, and then it's your floor. Or your roof.
 
-This is a proposal. No place record, quest, lore or built thing has been changed. **This is the fourth version, for round 3.** The building is new. What's kept is the sap, the hardest puzzle, the story and the last fight's ear. `rounds.md` answers each fault of round 2.
+This is a proposal. No place record, quest, lore or built thing has been changed. **This is the fifth version, for round 4.** The building, the story and the ninth cup are as they were. The night gate and the hall ask for more, the water all comes from one place, and the last fight has a room that it fits in. `rounds.md` answers each fault of round 3.
 
 **If you're reviewing the puzzles, stop here** and read [views.md](views.md) first. It has what the player sees and no answers. The answers are in [answers.md](answers.md), and from here on this page gives them away.
 
@@ -11,11 +11,12 @@ This is a proposal. No place record, quest, lore or built thing has been changed
 | `plan.svg` | The plan to scale, one drawing for each height |
 | `maps.txt` | Every map on squares of one metre, twice, with what's in it and with its heights. Three cuts through the building from east to west |
 | `plan.py`, `plan.json` | Every room's place, floor and ceiling, for the plan checker |
-| `model.py` | The machine and every door as data. It finds the shortest answer to each puzzle, and how often play at random gets there |
+| `heights.py` | Every height, once. The plan, the model and the tables in section 4 are all made from it |
+| `model.py` | The machine and every door as data, and every crossing that's refused, with what the player sees stopping them. It finds the shortest answer to each puzzle, and what happens if each refusal is let through |
 
 ## 1. What it is
 
-**Place.** `outpost-1-m75`, Bled Root, on a river bank in Murkwood, north-east of Helstrom. **Kind.** Major. It leans to thinking. **Danger band.** Lethal (D5), for a player of about level 50. **Length.** About two and a half hours the first time, and forty minutes for somebody who knows every answer. **Size.** 23 areas. **Deaths, very roughly.** Twenty: half in fights, and the rest in traps and in the sap.
+**Place.** `outpost-1-m75`, Bled Root, on a river bank in Murkwood, north-east of Helstrom. **Kind.** Major. It leans to thinking. **Danger band.** Lethal (D5), for a player of about level 50. **Length.** About two and a half hours the first time, and forty minutes for somebody who knows every answer. **Size.** 22 areas. **Deaths, very roughly.** Twenty: half in fights, and the rest in traps and in the sap.
 
 **What the record says, and what is kept.** All of it.
 
@@ -35,13 +36,13 @@ This is a proposal. No place record, quest, lore or built thing has been changed
 |---|---|
 | **The Elder Scrolls' own** | The Aldmeri Dominion "boiled sap" to make skin-stealers (`hist-and-sap.md`). "A Hist's sap is its soul." Behemoths are Argonians "created by the Hist through consumption of Hist sap"; they "spew corrosive sludge", are "capable of being sentimental or proud", and speak "in simple third-person sentences". A rootworm "swallows travellers whole and carries them along". Giant wasps "the size of ponies" (`fauna-hazards.md`). *Shunatei* is the pain of holding too tightly to what has passed. Too much sap turns a tongue gold for good |
 | **Our records** | The place and everybody in it. Hist-sap resin as "glue, caulk and waterproofing" (`material-culture.md`). Spilt sap draws the leeches of the water round it (`gap-register.md`, QA11; assumed there, and used by the main quest) |
-| **New, to be agreed** | The hot spring. That Hist sap melts and floats, and that boiled sap doesn't melt again. That what's set in it goes on living, very slowly. The horn. That wasps bore in dead roots, and that these are here. That the zealots' leader and the behemoth are the same person. Counts-the-Cups, and what they did. The worm behind the knot |
+| **New, to be agreed** | The hot spring, and that its water comes up again in the marsh. That Hist sap melts and floats, and that boiled sap doesn't melt again. That what's set in it goes on living, very slowly. The horn. That wasps bore in dead roots, and that these are here. That the zealots' leader and the behemoth are the same person. Counts-the-Cups, and what they did. The worm behind the knot |
 
 ### The seven answers
 
 1. **What will somebody tell a friend?** "I made a floor out of amber and stood on it, and pulled the water out from underneath. Then I walked down under it, and it was my ceiling, and there was a face in the ground."
-2. **The best moment, and where.** On the sheet over the knot, the first time, when you pull the ring in the far wall and the water goes out from under your feet. The light sinks with it, down and down, and then you can see the bottom. You can't miss it: nobody can reach a ring except from a floor that's hard.
-3. **What it looks like from the door, how it's lit, and the shape that's only here.** A split: a cleft sixty metres long and seven wide, bent like a slice of melon, with one line of daylight along its roof and a slope for a floor. Across it lies a dead level sheet of gold. *Everything in the place is a level line against a slope.* So you always know how high the sheet is by how far along the slope its shore lies.
+2. **The best moment, and where.** On the sheet, the first time, when you pull the ring by the raft and the water goes out from under your feet. The light sinks with it, down and down, and then you can see the bottom. You can't miss it: nobody can reach a ring except from a floor that's hard.
+3. **What it looks like from the door, how it's lit, and the shape that's only here.** A split: a cleft sixty metres long, eleven wide at its deep end and five at the other, bent like a slice of melon, with one line of daylight along its roof and a slope for a floor. Across it lies a dead level sheet of gold. *Everything in the place is a level line against a slope.* So you always know how high the sheet is by how far along the slope its shore lies.
 4. **What it sounds like, and where the sound stops.** Water behind the wood, all the time. Wood chopping, somewhere. Sap ticks as it sets. The chopping stops when you stop it, and then somebody comes. The water stops when you shut the spring, and that's how you know that you can't undo it.
 5. **Who's in it, and what they want.** Six people outside who want the root left alone. One old gatherer who wants it to be asleep. One enormous person who wants it to be over. Wasps, which want it to be dead: that's what they lay their eggs in.
 6. **The prize, and would you walk back for it?** A horn that sticks people to the ground. The last living sap. Yes, for the horn.
@@ -51,7 +52,7 @@ This is a proposal. No place record, quest, lore or built thing has been changed
 
 - **The taps.** Low on the root they're a metre apart, and higher up they touch. The people who drove them had stopped being careful.
 - **Red sap and gold.** Raw sap is gold. Sap that somebody has boiled is as dark red as a garnet, and it never melts again. The gatherers boiled it, for caulking. Every Argonian knows that you don't do that.
-- **The hot pipes** are newer than everything they go through. When the root ran thin, they led a hot spring into it to loosen the last of the sap, and that finished it.
+- **The hot pipes** are newer than everything they go through. When the root ran thin, they led marsh water through a hot spring and into it, to loosen the last of the sap, and that finished it.
 - **Scorch marks** fan out over the red floor of the knot from a pipe in its north wall. Somebody poured it, from the hall.
 - **Small stools, a frog on the wall, a row of small shoes** set down in pairs. Families lived here. They left walking, on one day.
 - **The sun with a line through it** over the night gate, and a row of small hand marks at a child's height on the post.
@@ -68,6 +69,7 @@ The guide's own major dungeon is the Root Cistern. Round 2 found six or seven of
 
 | Job | The Root Cistern | Bled Root now | The same? |
 |---|---|---|---|
+| **The machine** | A liquid set at three fixed heights in one tall space, with a drain that empties it, and doors at each height | The same, with a floor on top of the liquid | **Yes.** My table left this out last time, and it's the plainest of them all |
 | **The building** | A round well with three rings, and a way winding down round it | A long bent cleft with a slope for a floor, and a round room at its low end. No rings, no ledges. The roads *cross* it, at three heights | **No** |
 | **How the machine is read** | How full the well is | Where the shore lies on the slope. The sheet's a floor, a roof and a lid, and all three are used | **No** |
 | **What you see on arriving** | Down, through clear water, to where you're going | Across, over a shining floor that you can walk on at once, to a door on the other side. What you want is hanging in the ceiling over the knot, and you'll see it from below later | **No** |
@@ -80,7 +82,7 @@ The guide's own major dungeon is the Root Cistern. Round 2 found six or seven of
 | **Small creatures** | Leeches, and a crab at the bottom | Wasps, voriplasm, blind fish. Two crabs. One leech, and it's a miniboss | Partly |
 | **Keys, and the way out** | Three that fit any door. A hoist | Two, each with its own lock. A worm | No |
 
-**One is the same, and one is half the same.** Two is the most that's allowed.
+**Two are the same: the machine and the kind of the hardest lock.** Two is the most that's allowed. The reader of round 3 counts four more as half the same: looking down on arrival, the boss in stages, things that wake when the water moves, and something getting up on the emptied floor. I've left those, because each is done by something that isn't in the Cistern.
 
 ## 3. What was studied, and what was made of it
 
@@ -88,20 +90,20 @@ The guide's own major dungeon is the Root Cistern. Round 2 found six or seven of
 
 | Where | How it's put together | What became of it here |
 |---|---|---|
-| **[Temple of Time, Twilight Princess](../../../../../docs/research/dungeon-design/v2/zelda-dungeons.md)** | A climb, and then the same rooms again on the way down with something new in hand | The low road is walked three times. Each time it's a different road (section 6, room 9) |
+| **[Temple of Time, Twilight Princess](../../../../../docs/research/dungeon-design/v2/zelda-dungeons.md)** | A climb, and then the same rooms again on the way down with something new in hand | The low road is walked again with the horn, and it's a different road (section 6, room 9) |
 | **Snowpeak Ruins** | A home, not a temple. A courtyard in the middle is crossed again and again, and each crossing opens another part | *The heart of it.* The Split is the yard. You cross it over the top, at the middle, at the bottom and underneath. It was people's home, and its doors make sense as a home's doors |
 | **Ancient Cistern** | A huge thing in the middle is lowered on to what you couldn't reach, and raised to get at what's under it | The sheet as a roof, and under it a gate that wants it low |
 | **The Sandship** | One switch changes the whole ship | One machine, in one place, with the whole of it in view |
 | **Goron Mines** | Nearly a line, and nobody minds, because each stretch asks something new | The road isn't a maze. The thinking is about the Split |
 | **[The Great Hollow](../../../../../docs/research/dungeon-design/v2/ds1-levels-a.md)** | The inside of one dead tree. "No architecture at all: a living thing as the level" | A slope, a crack, a knot, a wormhole and a pocket. The only right angles are where the gatherers cut some |
-| **Water Temple, and two essays about it** ([one](https://hapticfeedbackgames.blogspot.com/2014/10/water-temple-analysis-part-1.html), [two](https://icewyrmgames.github.io/examples/the-puzzle-structure-of-ocarina-of-time)) | A block moved at one height is used at another. Its middle looks the same all round, and people get lost | *Kept:* the boat. *Avoided:* here one end is high and bright and the other is deep and red, so you always know which way you're facing |
+| **Water Temple, and two essays about it** ([one](https://hapticfeedbackgames.blogspot.com/2014/10/water-temple-analysis-part-1.html), [two](https://icewyrmgames.github.io/examples/the-puzzle-structure-of-ocarina-of-time)) | A block moved at one height is used at another. Its middle looks the same all round, and people get lost | *Kept:* one thing that's left behind. *Avoided:* here one end is high and bright and the other is deep and red, so you always know which way you're facing |
 | **Stone Tower** | The whole place is turned over to get one thing where you want it | A floor that's a roof when you come back |
 | **Lost Izalith** | A wide floor that burns. The most disliked part of the game | The burning floor is one stage of one fight, and there's dry ground at the edge of it |
 | **Nchardak and the Forgotten Vale, in Skyrim** | Water at numbered heights. Creatures frozen in the wall, some of which break out | How the Split and the wasps would be built |
 
 **What a root is like inside.** It isn't a pipe. It's rings of wood, laid on year by year, dead in the middle and alive at the edge ([heartwood](https://extension.psu.edu/what-is-heartwood-in-trees)). Two of the rings can come apart, along the curve, and foresters call it [ring shake](https://research.fs.usda.gov/treesearch/14696). In resin trees the gap fills: a **pitch pocket** is "a lens-shaped space in the wood", between two rings, with resin in it ([Somerville](https://www.scionresearch.com/__data/assets/pdf_file/0018/59220/NZJFS1021980SOMERVILLE439_444.pdf)). Wood wasps bore into dead wood and lay their eggs there. **So this isn't a well that somebody dug in a root. It's a pitch pocket, sixty metres long, and it was full when the gatherers found it.** That gives it its bend, its tapering ends, its slope, and the sap.
 
-**Variants looked at and dropped.** *Of the building:* three separate shafts joined at the top (nobody could keep three sheets straight). A spiral (it's the well again). A root lying flat with rooms like a train (nothing to look back at). A sheet that stands upright, as a wall (nobody can read which way it moves). *Of the machine:* a mould that sap runs into. Two sheets in one cleft. Pushing a block that's set in the sheet. A lake of molten sap with planks (Izalith's mistake). Racing the sheet up the slope (a clock, with no thought in it). Riding the sheet in the boat (a moving floor under the player). Spraying sap wherever you like. *Of the gate:* a gate that floats up with the water, which would let anybody swim in. A gate that's weighed down by the sheet lying on it, which is the same thought and looks like a lever.
+**Variants looked at and dropped.** *Of the building:* three separate shafts joined at the top (nobody could keep three sheets straight). A spiral (it's the well again). A root lying flat with rooms like a train (nothing to look back at). A sheet that stands upright, as a wall (nobody can read which way it moves). *Of the machine:* a mould that sap runs into. Two sheets in one cleft. Pushing a block that's set in the sheet. A lake of molten sap with planks (Izalith's mistake). Racing the sheet up the slope (a clock, with no thought in it). Riding the sheet on the raft (a moving floor under the player). Spraying sap wherever you like. *Of the gate:* a gate that floats up with the water, which would let anybody swim in. A gate that's weighed down by the sheet lying on it, which is the same thought and looks like a lever.
 
 ## 4. The rules of the sap
 
@@ -119,63 +121,83 @@ You never have to guess: **if you can see through it, you can walk on it.**
 
 ### The machine
 
-**It's six facts, and nothing flows.** Where the water stands (0, 1, 2 or 3 steps). Whether it's hot. Where the sheet is. Whether it's molten. Whether the boat's in the sheet, stuck to the wall at a height, or hanging on its line. Whether the line's tied. Each pull goes from one state to the next, always in the same way, in six seconds or so.
+**It's six facts, and nothing flows.** Where the water stands (0, 1, 2 or 3 steps). Whether it's hot. Where the sheet is. Whether it's molten. Whether the raft is with the sheet, stuck to its rail at a height, or hanging on its line. Whether the line's tied. Each pull goes from one state to the next, always in the same way, in six seconds or so.
 
 | Pull | What it does | Why it can |
 |---|---|---|
-| **Up,** red, on the landing | Boiling water rises one step. If it touches the sheet, the sheet melts and goes up on top of it. When the Split is full the chain's slack | It opens the pipe from the spring |
-| **Down,** black, on the landing | Hot water goes down one step, and a molten sheet goes with it. If the water's cold the chain's slack | It lets the water back by the pipe it came by. Grey shuts that pipe |
-| **Cold,** grey, on the landing | The water that's there turns cold, and a molten sheet sets where it is | River water runs in at the top, the hot runs out by the same pipe, and then both are shut |
-| **The plug,** by a bronze ring in the knot's far wall. There's one above each of the three heights, on one wire | All the water goes, hot or cold. A hard sheet stays | It lifts a bronze plug in the bottom. The gatherers put the rings there so that *nobody could empty the Split except from on top of a sheet that was hard.* That's how they knew that it was |
+| **Up,** red, on the landing | Boiling water rises one step. If it touches the sheet, the sheet melts and goes up on top of it. When the Split is full the chain's slack | It opens the marsh pipe that runs through the hot spring |
+| **Down,** black, on the landing | Hot water goes down one step, and a molten sheet goes with it. If the water's cold the chain won't move | At each height there's a drain in the wall, and in its mouth there's a cage of raw sap. Hot water has melted it. Cold sets it, and then the drain's stopped. *It's the rule of the place, used by a plumber* |
+| **Cold,** grey, on the landing | The water that's there turns cold, and a molten sheet sets where it is | It opens the other marsh pipe, which doesn't go through the spring. The hot runs out by the drain as the cold runs in, till the drain sets |
+| **A ring,** on the wall of the Split | All the water goes, hot or cold. A hard sheet stays | It lifts a bronze plug in the bottom, by a wire down the wall |
 
-**There's a second handle on the plug,** in the spring house, for whoever's down there. If the sap's molten when you pull that one, it comes down with the water, and the last of it sets on the bottom.
+**There are two rings, and not three.** One's a metre above the sheet when that lies at 18, and one's a metre above it at 12. So nobody can empty the Split under people who are working unless they're on the sheet themselves, and it's hard. Below the lower ring hangs a length of chain, and it ends far above the sheet at 6. *That was on purpose as well.* When the floor had been let down for the night, the last cutter pulled it from the raft, stepped off into the ninth cup to say goodnight, and went home by the lobby.
+
+**There's a second handle on the plug,** in the spring house, for whoever's down there. If the sap's molten when you pull that one, it comes down with the water and sets on the red floor.
 
 **No chain works while something is moving.** None can be pulled by anybody but you.
 
-**What it was for.** The gatherers cleaned the sap by it. They melted the day's sap on hot water, and the dirt and the bronze sank out. They floated it to whichever floor was to work it, set it, let the water go to save the heat, and walked out on it with knives. 18 is level with the skin loft, 12 with the hall and the boat's ramp, 6 with the low door and the cup store. At night they let it down to 6 and slept under it, warm, in the den. It wanted two people. You're on your own.
+**The raft.** Slats of ironwood, five metres by two, with a bronze collar at one end that runs up and down a rail in the south wall. So it's always in the same place, and only its height changes. **Ironwood floats with its back just under.** In the clear sheet you see it lying a hand below the surface, and you walk over it on the sheet. When the sheet's molten the sap runs through the slats and over them. It was made like that so that cut blocks would drain on it. *It's a bridge only when there's no sap round it.* It can't drift, tip or turn, and it fits: five metres long, in a place where the ramp and the pier are five and a half apart.
+
+**What it was for.** The gatherers cleaned the sap by all this. They melted the day's sap on hot water, and the dirt and the bronze sank out. They floated it to whichever floor was to work it, set it, let the water go, and walked out on it with knives. 18 is level with the skin loft, 12 with the hall, 6 with the low door and the cup store. At night they let it down to 6 and slept under it, warm, in the den. It wanted three people. You're on your own.
 
 ### The heights, all in one place
 
-Metres above the floor of the knot. The ground outside is at 29, and the river's top is at 28. The roof of the Split is a ridge of dead wood that stands out of the marsh, at 31, and that's where the daylight comes in.
+Metres above the red floor of the knot. These two tables, the plan and the model are all made from `heights.py`.
 
-| Step | Top of the water | Top of the sheet | Where the shore lies | What's level with it | What's shut by the water |
+<!-- heights -->
+| Step | Water stands at | The sheet's underside, and its top | Its shore, metres along | The raft's deck, in it | What the water shuts |
 |---|---|---|---|---|---|
-| 0 | none | 0.5: the last of the sap lies on the red floor | The knot's edge | Everything at the bottom, half a metre up | Nothing |
-| 1 | 5 | 6 | 37 metres along | The low door | The round door, the bronze door, the night gate's inner door |
-| 2 | 11 | 12 | 49 metres along | The hall's doorway, the ramp of the wide gate | And the low door, the lobby's door, and the ninth cup's panel |
-| 3 | 17 | 18 | 60 metres along | The landing, the loft | And the hall's door and the wide gate |
+| 0 | none | 0 and 0.5 | the knot | aground on the slope, at 3.7 | Nothing |
+| 1 | 4.9 | 5 and 6 | 37 | 5.8 | The round door, the bronze door, the den's inner door |
+| 2 | 10.9 | 11 and 12 | 49 | 11.8 | Those, the low door, the lobby's door, the ninth cup's panel |
+| 3 | 16.85 | 16.95 and 17.95 | 60 | 17.75 | Those, the hall's door and the wide gate |
 
-**Every way into the Split below 18 has a door, and every door opens into the Split.** So the water shuts it, and the more there is, the harder. The gatherers built it like that on purpose. When the hall's doorway is open at 12, the water's at 11 or lower.
+| What | Height |
+|---|---|
+| The roof of the Split, the ground, the river outside | 31, 29, 28 |
+| Landing and loft | 18 |
+| Hall, ramp, pier, raft shed, book room | 12 |
+| The trough's top, and the closed pipe under it | 11.8 and 10.5 |
+| The raft on its line, and the ninth cup | 9.5 |
+| The rings, and the end of the chain below the lower one | 19 and 13, and 10.7 |
+| Lobby, low door | 8 and 6 |
+| Sills of every door at the bottom, above the sheet at its lowest | 0.6 |
+| The spring's brim, the lower river, its bed | 0, -9 and -13 |
+<!-- /heights -->
 
-**Every wall of the Split leans in at three places,** where a lip of old red drips stands out half a metre. They mark the three heights. Nobody can climb past one.
+**Every way into the Split below 18 has a door, and every door opens into the Split,** so the water shuts it, and the more there is, the harder. At the bottom the sills are higher than the sheet at its lowest, so sap never lies against those doors, and there's a step down to the red floor.
+
+**A lip of old red drips** runs round every wall at 18, 12 and 6, and stands out half a metre. It hides the edge of the sheet, and nobody can climb past it. The same drips lie across the slope at each height, where the shore comes. Between 5 and 18 the walls are plumb.
 
 ### Following what runs
 
-| What | Comes from | Its highest | Goes where | When it stops |
+**There's one source for everything that rises: the marsh, at 28.** It's eleven metres higher than the water ever has to get, and it only ever runs down. **There's one spring, and it stands at one height:** 0, the brim of its basin. It gives heat, and nothing in this place asks its water to go up.
+
+| What | From | To | Highest it stands | When it's stopped |
 |---|---|---|---|---|
-| **Hot water** | The spring, at -2, in the spring house. By its own pressure it could reach 19 | 17 | Back down its pipe, or out by the plug to the lower river | When you shut the lid. It finds another way out, *into the lower river,* and you'll see that on your way home |
-| **Cold water** | The marsh, at 28, by a pipe down the back wall of the landing | 17 | The same | It never does, and nothing needs it to |
-| **The heat of the trough** | A closed pipe that goes in at 10, under the trough and back. Hot water at 11 or higher goes round in it by itself. *Nothing pours into the hall* | 10.5 | Back to the Split | When the water at 11 is gone, or cold. The trough's hard again in six seconds |
-| **Molten sap** | Rides on the water | 18 | It never goes down the plug. The hole stands a hand higher than the red floor, so the last hand of water stays in the knot, and the sap sets on that | |
-| **The drum's water** | The marsh, by an old wormhole at 8 | 8 | Under the closet's floor, and down an old bore to the lower river | You stop the drum, and it runs on, past it |
-| **The lower river** | The fall in the breach, from 28 | -9 | On, underground. A shelf and a stair come up out of it | Never |
+| **Hot water** | The marsh, at 28, down the back wall of the landing, through a coil of bronze pipe that lies in the spring's basin, and into the bottom of the Split | By the drains in the wall, or by the plug, to the lower river | 16.9 | Red does nothing once the spring's shut: the coil's cold |
+| **Cold water** | The marsh, by a pipe of its own | The same | 16.9 | Nothing needs it to stop |
+| **The spring itself** | Deep rock | It wells up in the basin and runs off over the brim, at 0, down a gutter to the lower river at -9. You see it go | 0 | You screw the lid down. It can't rise, so it pushes: up through the red floor of the knot for as long as the last fight's second stage, and then it breaks out lower down, straight into the lower river. That's easier for it, and it stays there |
+| **The heat of the trough** | A closed loop of pipe, in at 10.5, under the trough and back. Hot water standing at 10.9 goes round in it by itself. *Nothing pours into the hall* | Back | 10.5 | It's cold as soon as the water is. The trough sets two seconds after you pull grey |
+| **Molten sap** | Rides on the water | It never goes down the plug: the hole has a rim a hand higher than the red floor, so the last hand of water stays, and the sap sets on that | 18 | |
+| **The drum's water** | The marsh, by an old wormhole at 8 | Under the closet's floor, down an old bore, to the lower river | 8 | You stop the drum, and the water runs on, past it |
+| **The lower river** | The fall in the breach, from 28, and all of the above | **Down.** The river outside is the level of the whole country, and nothing at -9 can drain to it. It goes into a crack in the bed, a kilometre down, on to the same hot rock that feeds the spring, and comes up again in the marsh as warm pools. That's how hot springs do work: a column of cold water goes down, and a column of hot, which is lighter, is pushed up higher than the place where the cold went in | -9, on a bed at -13 | Never |
 
-**The plug's hole** is in the knot's floor, under the red. Nothing melts there until the last fight, and by then the plug's shut.
+**In the root you can't see where it goes.** At the end you can: the warm pool by the worm's landing place. *Its mist was there on the first day, too.* It isn't the spring that you shut, and nobody says that it is. What you've shut, you hear: the roar stops in the walls, and starts again far off, through the river's door. Anybody who walks home by the breach sees the mist on the black water.
 
-**What an Argonian can do in cold, still water.** Swimming is allowed. I looked at every setting.
+**What an Argonian can do in cold, still water.** Swimming's allowed, in every setting, and it never solves anything.
 
 | Setting | Where you can get in | What you can reach | How you get out |
 |---|---|---|---|
-| Water at 5, sheet at 12 or 18 | The slope | The knot, drowned. Its three doors are pressed shut. The low door's sill is a metre up, and leans out | The slope |
-| Water at 11, sheet at 18 | The ramp | The hall's doorstep, a metre up, leaning out. **The dry cupboard** | The ramp. The slope too, but the sheet's lid is on it |
-| Water at 5, 11 or 17, with the sheet lying on it | Nowhere. It's a lid | | |
-| Boiling, anywhere | | It kills as fast as molten sap, whatever you're wearing and whatever you've drunk. In the boat you're out of it: the keel's a hand above | |
+| Water at 4.9, sheet at 12 or 18 | The slope | The knot, drowned. Its doors are pressed shut | The slope |
+| Water at 10.9, sheet at 18 | The ramp | The pier's edge, a metre up, leaning out | The ramp runs down into it |
+| With the sheet lying on it | Nowhere. It's a lid | | |
+| The lower river | Off the strand | The shelf, the den's river door | A slope of rock, wide enough to walk, from the water back to the strand's foot |
+| Boiling, anywhere | | It kills as fast as molten sap, whatever you're wearing and whatever you've drunk. On the raft, a metre above it, you're only wet | |
 
-**Nobody can be shut in.** Wherever the water stands there's a slope or a ramp out of it.
+**What molten sap does.** An unseen floor holds you, up to the shins, and 2.6 seconds later you're dead, whatever your level. Get off sooner and it stops. The landing, the ramp, the pier and the doorsteps are left out of it. If you fall in while it's moving it's over at once.
 
-**What molten sap does.** An unseen floor holds you, up to the shins, and 2.6 seconds later you're dead, whatever your level. Get off sooner and it stops. The landing, the ramps and the doorsteps are left out of it. If you fall in while it's moving it's over at once.
-
-**What hot water touches, and what happens.** The great sheet and the trough are raw, and melt. The red floor, what the horn has stuck, and the husks round the wasps are boiled or chewed to red, and don't. The dark wall of the bright stretch (9) never touches the water at all.
+**What hot water touches, and what happens.** The great sheet, the trough and the drains' cages are raw, and melt. The red floor, what the horn has stuck, and the husks round the wasps are boiled or chewed to red, and don't. A wasp that you left alive in the knot dies in it. The wall of the bright stretch (9) never touches the water at all.
 
 ## 5. The rooms, compared
 
@@ -188,23 +210,22 @@ The maps use one set of squares: x runs east and y south.
 | 2b | Side hollow | 6 x 6, 4 high | A pot on its side | In, and out if you can | None | Leave it alone, or don't |
 | 3 | Tapping room | 12 x 12, 7 high | A tent of roots | Round it | Full sun through a thousand taps | Look. It's a rest |
 | 4 | Landing | 15 x 7, 4 high | A gallery | You stand and think | The Split's | Set the floor |
-| S | **The Split** | 62 long, 5 to 10 wide, 31 high | A bent slice with a slope | Over it, under it, along it, up it | One line of day, through gold | Everything |
+| S | **The Split** | 62 long, 11 wide for the first eighteen metres of slope and 5 at the top, 31 high | A bent slice with a slope | Over it, under it, along it, up it | One line of day, through gold | Everything |
 | 5 | Skin loft | 19 x 11, 4 high | Low, cut in strips by hanging skins | Pushing through blind | Brown | Find what isn't a skin |
 | 6, 6b | Low road, and the hole | 5 x 8; 6 x 6 | A bend, and a pot under it | Don't fall. Then climb out | None | A trap, a fight in the dark |
 | 7 | Cup store | 18 x 11, 5 high | A maze of crooked lanes | Round corners | Specks | Quiet the first time. Hunted the second |
-| 8 | Closet | 10 x 9, 5 high | A square room behind a drum | One way in | A glow | Turn round |
+| 8 | Closet | 6 x 7, 3 high | A small square room behind a drum. You've been looking into it since you first came | One way in | A glow | Take what you wanted. Turn round |
 | 9 | Bright stretch | 25, then 30 | A long L, 4 high | Straight | The worm's | Nothing. It's a rest |
-| 10, 23 | Breach, lower river | 22 x 16, 24 high | A torn hole with a fall in it | Along a strand, over a drop | Green day from far up | Time it |
-| 10b | Bar room | 9 x 6, 3 high | A lobby | Through | A lamp left burning | Think |
+| 10, 23 | Breach, lower river | 22 x 16, 20 high, and water 4 deep | A torn hole with a fall in it | Along a strand, over a drop | Green day from far up | Time it |
+| 10b | Bar room | 7 x 6, 3 high | A lobby | Through | A lamp left burning | Think |
 | 11 | **The knot** | 23 x 17, 31 high | A round hall, open at one side to the slope | From above first | Through your own ceiling | See who's in the floor |
 | 12 | Den | 16 across, 6 high | Round, four posts | Round posts | Forty lamps in cups | One opponent, counting |
-| 14 | Boat shed | 12 x 7, 3 high | A shed with a ramp | Out over the Split | The Split's | The boat |
-| 15 | Book room | 7 x 7, 3 high | A cell | | A lamp | Read, sleep |
+| 14 | Raft shed | 12 x 6, 3 high | A shed with a ramp down one side | Out over the Split | The Split's | The raft |
+| 15 | Book room | 7 x 6, 3 high, and a pier | A cell | | A lamp | Read, sleep |
 | 16 | Hall | 15 x 10, 9 high | High, with a hole down the middle | Round a trough | Orange from the floor | A sleeper |
 | 17 | Spring house | 13 x 7, 5 high | A furnace | You arrive through the roof | Red | Shut it, for good |
 | 20 | Behind the knot | 10 x 12, 10 high | A chimney with somebody in it | | Its own | |
 | 21 | Ninth cup | 4 x 3, 2 high | A hole you crawl on from | | Gold | A secret |
-| 22 | Dry cupboard | 5 x 4, 2.5 high | A bell of air | Up, out of water | One crack | A secret |
 
 **What the player has to realise.** No two are the same.
 
@@ -212,13 +233,13 @@ The maps use one set of squares: x runs east and y south.
 |---|---|
 | The key | It's a roof as well |
 | The low door | It stays where I left it. I have to fetch it |
-| The night gate | I want to be under it, and I've been standing on it |
+| The night gate | I want to be under it. And then: the floor needn't be what I'm standing on |
 | The cup store | It was quiet because it was loud |
 | The hall | One thing has always come along. It needn't |
-| The ninth cup | It can hang |
-| The dry cupboard | Water isn't everywhere that's below the water |
 | The lid | Before I let go |
 | The last stage | I've been making all the noise |
+
+**How hard they are.** The first two teach, and most people get them. The night gate has nine acts in it and beats the plan that most people make at the very last door. The hall has nine as well. At random, somebody gets the first in 15% of 60 moves, the night gate in 0.2% of 120, and the hall in 0.1% of 120. *There were seven in the last version, and five fell at the first go.* The dry cupboard's gone, and the ninth cup's no longer a puzzle of its own: it's on the way for anybody who looks behind them.
 
 ## 6. The rooms, in the order they're met
 
@@ -247,7 +268,7 @@ A round pipe of dead wood going down, glazed brown-gold, with a basket, a ladle 
 
 **What you see** is in [views.md](views.md), part 1. It's the one place in the dungeon where you stand and think, and nothing ever comes for you there while you do. *Once, that isn't true.*
 
-**The first thing most people do is walk out on the sheet,** because it's there. It's harmless, it leads to the loft, and it takes them over the husks and the key and the red floor with an outline in it.
+**The first thing most people do is walk out on the sheet,** because it's there. It's harmless, it leads to the loft, and it takes them over the raft, the husks and the key.
 
 **The nest.** On the wall of the stair that goes down to the lobby there's a grey paper thing as big as a barrel. It hums. You pass it every time you go down under the sheet. *What there is to notice:* the lobby's door has boiling water behind it whenever the water's at 11 or more, and then that stair's as hot as an oven. After the first time there's a hole in the paper, and the hum's higher. **The next time you do it, with the horn in your pack, two wasps come out,** and up the stair, at whoever's holding the chains. For most people it's the last pull but one of the hardest puzzle. Somebody who burnt the nest when they first saw it met them then, one at a time, on a narrow stair. *The well did it, and you did it to the well.*
 
@@ -259,45 +280,49 @@ A round pipe of dead wood going down, glazed brown-gold, with a basket, a ladle 
 
 ### 6. The low door, the low road, and the hole
 
-The door takes the key from the ceiling. The road bends left at once. Across the bend the zealots covered a wormhole with a skin of sap as thin as a plate, and threw dust on it. It's six metres to the bottom, and that wouldn't hurt, but they've set old bone taps there with the points up: 237. The third voriplasm is down there, in no light at all. *What there is to notice:* a ring of floor one shade paler. Jump it, or go along the wall. Pegs in the wall bring you back up.
+The door takes the key from the ceiling. The road bends left at once. Across the bend the zealots covered a wormhole with a skin of sap as thin as a plate, and threw dust on it. It's six metres to the bottom, and that wouldn't hurt, but they've set old bone taps there with the points up: 237. The third voriplasm is down there, in no light at all. *What there is to notice:* a ring of floor one shade paler. Jump it, or go along the wall. A cutter's rope hangs at the back. Take hold of it and you're at the top, past the hole.
 
 ### 7 and 8. The cup store, the drum and the closet
 
-**The store.** Clay cups by the thousand, stacked mouth down from floor to roof, with crooked lanes between. And a noise: a steady, wet chopping, which you've heard since the landing. **The first time, nothing's here.** The noise is a drum of black wood that fills a short passage to the west, set with bone blades. The river turns it, and it kills. Its axle runs in a bronze cup on this side, with a dark red rim. A child's bed is made up in the south-west corner, behind a wall of cups with no dust on them, with a wooden frog in it. **You can sleep in it.**
+**The store.** Clay cups by the thousand, stacked mouth down from floor to roof, with crooked lanes between. And a noise: a steady, wet chopping, which you've heard since the landing. **The first time, nothing's here.** The noise is a drum of black wood that fills a short passage to the west, set with bone blades. The river turns it, and it kills. Its axle runs in a bronze cup on this side, with a dark red rim. **Through the blades you can see into the closet behind it, and there's something on the wall there:** a knife, no longer than a hand, in a frame of small bones, with a lamp under it. A child's bed is made up in the south-west corner, behind a wall of cups with no dust on them, with drawings of frogs, of a worm with people in it, and of a tall person with their hand on a wall. **You can sleep in it.**
 
-**With the horn** you stick the axle. The chopping stops. *It's the first time that the root has been quiet for three years.* In the closet hides are pegged up, and on a hook is the scrapers' key, flat and bronze.
+**With the horn** you stick the axle. The chopping stops. *It's the first time that the root has been quiet for three years.* In the closet is **the Small Share:** anybody who's held fast takes twice as much from it, so it's made for the horn. And on a hook, the scrapers' key, flat and bronze.
 
-**When you turn round, the store isn't empty.** The two zealots who weren't on the bank have come in after you, over your own floor. They were following the noise, and it stopped. Now there's a spear in one lane and a bow in the other, and they hung their snares here: they know the maze. *What there is to notice:* cups ringing against each other, faintly, before you've come out. **What somebody who knows does.** They knock the lump off the axle again with one of them in the passage. *Or* they come out by the lane on the right and take the bow first.
+**When you turn round, the store isn't empty.** The two zealots who weren't on the bank have come in after you, over your own floor. You've had a sign of them already, in the bright stretch. Now there's a spear in one lane and a bow in the other, and they hung their snares here: they know the maze. *What there is to notice:* cups ringing against each other, faintly, before you've come out. **What somebody who knows does.** They knock the lump off the axle again with one of them in the passage. *Or* they come out by the lane on the right and take the bow first.
 
 **Cover.** Nothing but cover. Theirs, too.
 
 ### 9. The bright stretch
 
-**A rest, three times.** A long L of road. The short arm is dark. On the long arm the left wall is clear as water, and behind it is a light, like a lamp behind a curtain, that swells and sinks about as often as you breathe. There's something in there, upright, taller than you can see. Under the wall is a row of small shoes, set down in pairs.
+**A rest, the first time.** A long L of road. The short arm is dark. On the long arm the left wall is clear as water, and behind it is a light, like a lamp behind a curtain, that swells and sinks about as often as you breathe. There's something in there, upright, taller than you can see. Under the wall is a row of small shoes, set down in pairs.
 
-*The first time* it's slow. *When you come back with the horn* it's quicker, and it's turned from amber to white. *If you come by again after the hall,* it's quicker again. That's all. Nobody tells you anything about it. It's a rootworm, set there the summer the root died, and the sap round it is getting warm because of you.
+*The first time* it's slow. *When you come back with the horn* it's quicker, and it's turned from amber to white. Nobody tells you anything about it. It's a rootworm, set there the summer the root died, and the sap round it is getting warm because of you.
+
+**And the shoes have been moved.** They're in a heap against the wall. Where they stood, a cord as brown as the floor is stretched a hand above it, and there's a log in the roof: 237. *It's the same snare that you stepped over an hour ago,* in the one place where nothing has ever happened. The two from the bank have been through here since you were, and they were in a hurry. *What there is to notice:* the shoes.
+
+*If you come by a third time* there's only the light, and it's quicker again. The walk from the round door to the chains is a hundred and fifty metres, and nobody has to do it more than twice.
 
 ### 10 and 23. The breach, and the lower river
 
 **From the end of the road** you walk into a wind. The outer wall of the root is gone. There's a cavern twenty-two metres wide, with a river falling into it from far up in green daylight, and black water thirteen metres down. What's left of the floor is a strand two metres wide, eighteen metres long. Two ironwood logs swing across it on long ropes, the second two seconds behind the first, every five seconds.
 
-**What it asks.** To wait, and then run: seven metres between the logs is 1.3 seconds. A log takes 237 and staggers you, and that usually means the water. The fall does no harm. **Two blind fish as long as your leg** do, for as long as you're in there. A shelf of rock with a slope comes up out of the water in the south-east, and from it a stair, to a door that's barred on the other side, and pegs up to the strand's foot.
+**What it asks.** To wait, and then run: seven metres between the logs is 1.3 seconds. A log takes 237 and staggers you, and that usually means the water. The fall does no harm. **Two blind fish as long as your leg** do, for as long as you're in there. The water's four metres deep. On the east side a slope of rock comes up out of it, turns back on itself and brings you to the strand's foot, on your own feet. In the south-east there's a shelf with a stair, and a door that's barred on the other side.
 
 **With the horn,** the pin that the second log hangs from has a red rim. Stick it, and that log's still for good. **Cover.** None at all, right after the closed road.
 
 ### 10b. The bar room
 
-A lobby at the foot of the strand, with a lamp burning, a pan of fish bones, and the round door with its bar. **Somebody was here today.** You can hear them, through the wood, counting. It's where the night gate's best wrong answer ends, and where you work out why.
+A lobby at the foot of the strand, with a lamp burning, a pan of fish bones, and the round door with its bar. **Somebody was here today.** You can hear them, through the wood, counting. It's where the night gate's best wrong answer ends. The bar lifts. The door doesn't move, and there's a line of water beads down its edge. You left five metres of it on the other side, holding up your floor, and there's no ring down there. *That's when you look up.*
 
 ### 11. The knot, the first time
 
 You come down the slope, under your own ceiling. The light's gold, and it moves when you do. The floor's as clear and dark as wine. Three husks, three bronze kettles on their sides, and the key.
 
-**The husks** are wasps. They're split along the back by the time you're near enough to see. They come one after another, a few seconds apart, and the third when you've picked up the key. *What there is to notice:* the brown's cracked, and something inside is getting dry.
+**The husks** are wasps. They're split along the back by the time you're near enough to see. They come one after another, a few seconds apart, and the third when you've picked up the key. *What there is to notice:* the brown's cracked, and something inside is getting dry. If you bring hot water in again first, they never get up.
 
 **The First Tap** stands up out of the middle of the floor, a bronze spike as thick as an arm. Touch it and it takes 100. The wood round it is stained in the shape of hands, of more than one size. **And under the floor,** with one hand on the spike and an ear to the ground, somebody is lying who's nearly four metres long. Their eyes are open. *Later you know why: they weren't asleep. They were listening.*
 
-**Cover.** Three fins of wood, as tall as you are and three metres long, that the gatherers cut round and left. They last.
+**Cover.** Three fins of wood, as tall as you are and three metres long, that the gatherers cut round and left. They last. *From above the red floor's only dark. It's from down here that you can see in.*
 
 ### 12. The den. The first miniboss
 
@@ -305,27 +330,29 @@ A round room with four posts and forty lamps, each in a cup, each with a number.
 
 **Afterwards** it's a room you can sleep in, with a short way to the river and the strand. The night gate's still open, because you left the floor low.
 
-### 14. The boat shed
+### 14. The raft shed
 
-The wide gate's lock is flat and bronze, like the scrapers' key. Inside, oars, a stone ramp down into the Split, red drips on everything, and half a row of iron hooks. Both the boat's ends and the wall have old red patches, at all three heights. *They used to stop it drifting while they caulked it.* The gate's open for the rest of the dungeon, unless the water's at 17. **Cover.** A keel on trestles.
+The wide gate's lock is flat and bronze, like the scrapers' key. Inside there's a workbench with a new collar half made, slats in a stack, and a stone ramp down into the Split. The rail runs past it. Where a collar would rest at each height, the rail has a thick dark red ring on it: *they glued the raft when they had to mend it.* So have a hundred other things in this root. **Cover.** The stack.
 
-### 15. The book room
+### 15. The book room, and the pier
 
-The tally book, a bed, a coat. You can come here as soon as you've laid a floor at 12, and most people will, early. The way to the hall is open too.
+The tally book, a bed, a coat. From its door a pier of old wood goes out five metres over the Split, towards the ramp, and stops. You can come here as soon as you've laid a floor at 12, and most people will, early. The way to the hall is open too.
 
 ### 16. The hall. The hardest puzzle, and the second miniboss
 
-A high room, the only one in the root that anybody squared, with a bronze pipe over the trough. That's where they boiled it. Another pipe, dark red inside, goes down through the wall towards the knot. **In the trough lies the Old Drinker,** curled up, as big as a cart. A bronze lid in the south-west corner has a chain on it. You can follow the chain with your eye into the gold, and round its neck.
+A high room, the only one in the root that anybody squared, with a bronze pipe over the trough. That's where they boiled it. Another pipe, dark red inside, goes down through the wall towards the knot. **In the trough lies the Old Drinker,** curled up, as big as a cart. A bronze lid in the south-west corner has a chain on it. You can follow the chain with your eye into the gold, and round its neck. The rest of it lies in a loop across the west end of the floor.
+
+**The loop.** In the fight, the first time that the Drinker goes under, the chain goes with it, all at once, across three metres of floor at the height of your shin: 100, and you're thrown towards the trough. *What there is to notice:* the boards at that end have been worn bright. It isn't a creature and nobody made it. Stand anywhere else.
 
 The puzzle's in `views.md`, part 4. The fight's in section 7. **When it dies,** its weight goes off the chain, and the lid stands open.
 
 ### 17. The spring house
 
-You come down a chute, through the roof, and land in red light. You can't go back up. **Two crabs,** as broad as a door, crusted all over with old red sap, get up on both sides. *What there is to notice from above,* before you jump: clean arcs on the floor where claws have swept.
+You sit down in a polished chute, it's dark for a second, and you're on your feet in red light. You can't go back up. **Two crabs,** as broad as a door, crusted all over with old red sap, get up on both sides. *What there is to notice from above,* before you jump: clean arcs on the floor where claws have swept.
 
 **The horn's own reward.** Red sticks to red for good. One squeeze glues a crab to the floor *for the rest of its life.* It still pinches in front. Somebody who's understood what they're holding has one crab to fight.
 
-The bronze door to the knot has its bar on this side, and it won't move while there's water behind it. Beside it is the plug's second handle. And there's the lid, with "for good" on it. When it's shut, **the roar stops, and you hear your own feet for the first time since you came through the wood.** Nothing needs hot water after that, except the two secrets, and the wheel says so.
+The spring wells up in its basin, level with the floor, over a great coil of bronze pipe, and runs off in a gutter through a hole in the wall. The bronze door to the knot has its bar on this side, and it won't move while there's water behind it. Beside it is the plug's second handle. And there's the lid, with "for good" on it. When it's shut, **the roar stops, and you hear your own feet for the first time since you came through the wood.** Nothing needs hot water after that, and the wheel says so.
 
 ### 20. Behind the knot
 
@@ -333,11 +360,7 @@ Section 8.
 
 ### 21. The ninth cup, a secret
 
-The gatherers' own shrine: nine cups with names, and **a ring of clear amber:** what holds you, holds you half as long.
-
-### 22. The dry cupboard, a secret
-
-Where the children hid. A bell of air that's never been wet. Drawings of frogs, of a worm with people in it, of a tall person with their hand on a wall. And **the Small Share,** a boning knife no longer than a hand: anybody who's held fast takes twice as much from it. It's made for the horn.
+It's behind you when you're standing on the raft to pull the chain, and it's one step. The gatherers' own shrine: nine cups with names, and **a ring of clear amber:** what holds you, holds you half as long. A crawl goes on to a panel with a bar, on your side, and to the lobby. After that you can reach the chain without the raft.
 
 ## 7. The bosses
 
@@ -358,9 +381,11 @@ Where the children hid. A bell of air that's never been wet. Drawings of frogs, 
 | *You hit them on "three" or "four"* | "Was that… One." They start again | It's how a careful player keeps the five from ever coming. It also means that you never get the long opening | 1 s | 1, 0, 1 |
 | *Below a third* | They stop counting aloud. Their lips still move | You know the rhythm by now, or you don't | The same | |
 
-**About eight long openings, or twice as many short ones.** The room: 16 metres, four posts, and they know where every one is. If you leave they don't follow. They go back to one.
+**About eight long openings, or twice as many short ones.** The room: 16 metres, four posts, and they know where every one is. 
 
-**The horn's on their back the whole time, and they never touch it.** When they're down: "Not that. I said I wouldn't, again. I poured it. They were asleep. They didn't feel it." If you've looked into the red floor, you know who. If you haven't, you will.
+**Run straight at them:** seven metres from the inner door, a second and a half. Two quick cuts, and you've spoilt nothing. **Stand off and shoot.** The den's sixteen metres across and they run at your own speed, so inside it you get two arrows, and then a new two each time you've got clear. Nine are wanted. From *outside,* down the passage or in the river stair, the first arrow lands, they walk to the door, two seconds, and shut it and bar it. "One." When they open it again, ten seconds later, or when you knock, they've all their health. You can't shoot anybody through their own front door.
+
+**The horn's on their back the whole time, and they never touch it.** When they're down: "Not that. I said I wouldn't, again. I poured it. They were asleep. They didn't feel it." "Go and look, when you go out. Down by the spike. You'll want to hold a light to it."
 
 ### The Old Drinker
 
@@ -373,17 +398,21 @@ Where the children hid. A bell of air that's never been wet. Drawings of frogs, 
 | It bunches up | **Throws itself** down the strip, 150, and you stagger. Beside the sap, that can be the end | Be at a corner. It goes straight on, and lies there | 4 s | 4, 2, 2 |
 | **It pours itself over the edge, and it's gone** | The sap's still. Then bubbles, on one side. It **comes out** there, all at once, and throws sap three metres in front of it: 150 | Be on the *other* long side. Or stay, a stride behind where the head will be | 4 s | 4, 2, 2 |
 
-**With the horn.** The strip's three metres wide. A lump at its head as it lands from the sap holds it for three seconds. **Seven or eight openings.** **Cover.** Only the trough, and it kills you too. **What it does if you leave:** goes back into the sap, and has its health again.
+**With the horn.** The strip's three metres wide. A lump at its head as it lands from the sap holds it for three seconds. **Seven or eight openings.** **Cover.** Only the trough, and it kills you too. **Stand off and shoot:** there's nowhere. The farthest you can be is across the trough, about twelve metres. It crosses a strip in a second and a half. When it's hurt from beyond four metres it goes under, and four seconds later it comes out within three of wherever you are. So you get one arrow for each dive, and then the long opening, like everybody. **What it does if you leave:** goes back into the sap, and has its health again.
 
 ### Listens-Below
 
 **Who.** The leader of the zealots. They're near four metres tall, with scales gone grey like bark, gold light in the cracks between, and a face that's still a person's. "Quiet. Listens-Below is listening."
 
-**The body.** The Argonian behemoth of King of the Murkmire (`ArgonianBehemothRace`, 4.2 by 5.3 by 3.8 metres, on the werewolf's skeleton). [Its measured attacks](../../../../../docs/research/dungeon-design/v2/skyrim-measured.md) are swipes with either hand, power swipes, a backhand, both hands together, a sprinting blow that knocks you down, and a howl that bursts. Everything below is one of those. The spit is a spell let go at the howl.
+**The body.** The Argonian behemoth of King of the Murkmire (`ArgonianBehemothRace`, on the werewolf's skeleton): 4.2 metres wide, 5.3 long and 3.8 tall, and it reaches 2.1. [Its record](../../../../../docs/research/dungeon-design/v2/skyrim-measured.md) has a swipe with either hand, straight or to that hand's side; a power swipe with either; both hands together; a run that ends in a blow and knocks you flat; and a howl that bursts. *Its backhand goes forwards,* so nothing here uses it behind them. In the last stage they do only the three blows that can be started by order: the plain left, and a power swipe with either hand. The spit is a spell let go at the howl.
 
-**5,700 health,** in three stages of 1,900: 28, 14 or 22 blows each, and two to two and a half minutes. **The room** is the knot and the foot of the slope, forty metres together, under your own sheet. *If your sheet was at 6 when you shut the spring, the heat has already brought it down:* they can't stand under it. **What you have to work out:** first the slope, then the shore, then your own feet.
+**5,700 health,** in three stages of 1,900: 28, 14 or 22 blows each, and two to two and a half minutes.
 
-**How they come in.** You shut the spring, and lift the bar of the bronze door. The red floor's split from wall to wall, and there's a trench where they lay. **They're standing in the middle with their back to you, looking up at your ceiling.** You have as long as you like. When you come nearer than eight metres, they turn round. Every door has swung shut.
+**The room was drawn for them.** The knot is 22 metres by 17. Out of it goes the slope, **eleven metres wide for its first eighteen metres,** and then it narrows to five at the top. They're 4.2 wide, so on the wide part there are more than three metres to go past them on either side. From the west wall to the landing's gate is 62 metres. They run at 6 metres a second (to be set: that's a little more than your run, 5.3, and less than your sprint, 7.1).
+
+**What you have to work out:** first the slope, then the shore, then your own feet.
+
+**How they come in.** You shut the spring, and lift the bar of the bronze door. The red floor's cracked from wall to wall, and has sunk by a hand. **They're standing in the middle with their back to you.** Nine metres. When you come nearer than eight, or shoot, or make a light, they turn round. Every door has swung shut, the lobby's and the landing's too, and each opens from the outside for somebody who's been outside. *If your sheet was at 6 or lower,* they've stood up through it, and it's lying about in pieces.
 
 **Stage one: the slope.** The floor is hard.
 
@@ -392,59 +421,63 @@ Where the children hid. A bell of air that's never been wet. Drawings of frogs, 
 | One shoulder drops | **Swipes,** 100 | Past the other arm | A fin stops you being chased | 1.5 s | 1, 0, 1 |
 | Up on their hind legs, both arms up | **Both hands down,** 150, and you stagger | *Forward,* past the hip | | 3 s | 3, 1, 2 |
 | Down on their knuckles | **Runs** at you, 150, and knocks you flat | Sideways, late | **If they started above you on the slope they can't stop. They go on to the bottom of it, down on their hands** | 2 s on the flat. **5 s from the slope** | 1, 1, 1, or 5, 2, 3 |
-| The throat swells | **Spits,** 100, 12 metres | Behind a fin | | 2.5 s | 2, 1, 1 |
+| The throat swells, and gold runs up it | **Spits,** 100, as far as they can see, and it burns where it lands, three metres across, for eight seconds | Behind a fin, or to the side | On the slope it takes the ground from you | 2.5 s | 2, 1, 1 |
 
-So a clever player goes *up,* lets them follow, and goes past. It's frightening, because up there the ceiling comes down to meet you. About ten openings, and five can be long ones.
+**The trick, with the body in it.** Go up the wide part, ten or twelve metres. They follow. Go past, on the side of the arm that's just swiped: you've three metres. Now you're below them, and they run. Sidestep. *What each attack does to somebody who's halfway through it:* the swipe is what you go past, and it reaches half of that three metres. Both hands down is the best moment to go. The run, when they're below you, is an ordinary run uphill, and they do stop. The spit makes one of the two sides useless, so look which. About ten openings, and five can be long ones.
 
-**Then the floor goes.** They drop to their hands and howl. The heat that you shut in has come up under the knot, and the gold that was lying in the plug's throat comes up with it through the split. It fills the low part, orange, to the knee. Six seconds, and nobody can hurt anybody. "There. It's warm. It was warm like this."
+**Stand off and shoot.** From the knot's middle to anywhere on the slope they need six seconds at most: three arrows. *Under a sheet at 18 there are four metres at the top of the slope where you fit and they don't, and under a sheet at 12 the same, by the lobby's door.* They stop below it and spit, every four seconds. In four metres there's room for one burning patch, and not for a second. You want fourteen arrows, and that's twenty-four seconds and six spits, of which three kill you.
 
-**Stage two: the shore.** The knot is molten. The slope is dry, and there's a doorstep to the north and one to the south, a stride wide. They wade, and it doesn't hurt them. It takes 22 a second from you, at half speed.
+**Then the roof goes.** They rear up, with both arms over their head, and howl. The whole sheet cracks across and comes down round them in a fall of gold. Behind it is the day, right down to the floor. The heat you shut in has come up: boiling water wells out of the split floor, to the knee and no higher, and all that broken gold melts in it. Six seconds, and nobody can hurt anybody. "There. It's warm. It was warm like this."
+
+**Stage two: the shore.** The knot is molten, half a metre deep. The slope is dry. They wade, and it doesn't hurt them. It takes 22 a second from you, at half speed. **While they stand in it the gold climbs up inside the cracks in their scales, and they get well: 40 health a second.** You can see it rise, and you can see it stop when they leave.
 
 | What you see | What they do | The answer | What the room does | Open for | Blows |
 |---|---|---|---|---|---|
+| Somebody within twelve metres of the shore | **They come up out of the sap for you,** running | Go at once, and up. In three seconds they do 18 metres, and you do 16 with 5 or more to start with | **It's running down their legs, and up here it's cool. It clouds, clears and sets.** *You can see through it* | **4.5 s,** stuck in their own floor | 4, 2, 3 |
+| *When it cracks* | A power swipe, 150, and they go back down to the warm | Don't be greedy | | 1 s | 1, 0, 0 |
 | A shoulder drops, from the shallows | **Swipes** at the shore, 100 | Up, two steps | | 1.5 s | 1, 0, 1 |
-| They howl at the sap | **It leaps up** along the shore, 6 metres in, 150 | Get up the slope before it | | 3 s, and they're far off | 0, 1, 2 |
-| The throat swells | **Spits,** and it burns where it lands for eight seconds | Not backwards | It takes a piece of the slope from you | 2.5 s | 1, 1, 1 |
-| **You go up. They come after you, out of the sap** | **It's running down their legs, and up here it's cool.** Three seconds later it clouds, clears and sets. *You can see through it* | You've known this since the landing. Stay just out of reach, and count three | They're stuck, in their own floor | **4.5 s** | 4, 2, 3 |
-| *When it cracks* | A backhand, 100, and they go back down to the warm | Don't be greedy | | 1 s | 1, 0, 0 |
+| They howl at the sap | **It leaps up** along the shore, six metres in, 150 | Up the slope before it | | 3 s, and they're six metres off | 0, 1, 2 |
+| The throat swells | **Spits,** as before | To the side | Two patches side by side fill the narrow part. They don't fill the wide one | 2.5 s | 1, 1, 1 |
 
-About seven of the long ones, or fourteen of the others. **The mistake everybody makes** is to stand high on the slope and shoot. They come up for you, and that's the answer. But if you run *down* past them you're in it. **The horn** holds them three seconds. On the red floor of stage one it's stuck to old red sap, so it would hold for good, and nobody's that strong but them: they tear up a piece of the floor with it, and take 100 from it.
+**Stand off and shoot.** The top of the slope is forty metres from the shore, and *they don't come.* They stay in the warm, spit every four seconds, and get well. An archer does 136 with each arrow, one every 1.7 seconds: 80 a second, less their 40. So it's forty-eight seconds, and twelve spits, on ground five metres wide where each one takes three metres for eight seconds. Three hits kill an archer. *And you can see why it isn't working:* the gold goes down when you hit, and comes up again. What you need is for them to be out of it. So an archer has to come down to within twelve metres of the shore, like everybody, be seen, and run. **The best thing the horn does** is hold them for three seconds more while they're dry. About seven of the long openings, or fourteen of the others.
 
-**Then the light goes out of them.** The roar stops: the spring's found another way out. Your ceiling has been cracking for some time. It comes down, all of it, in a fall of gold that hurts nobody, and there's grey daylight down to the floor. The knot goes hard. **The gold goes out of their eyes, and they were seeing by it.** Eight seconds. "Dark. Quiet now. Listens-Below will listen."
+**Then the light goes out of them.** A roar goes by under the floor, and away. The spring's broken out lower down. The water sinks through the cracks, and the gold clouds, clears and sets. **The gold goes out of their eyes, and they were seeing by it.** Eight seconds. "Dark. Quiet now. Listens-Below will listen."
 
-**Stage three: the ear.** They're blind. They stand quite still, and go to whatever they hear, and hit it.
+**Stage three: the ear.** They're blind. They stand quite still, and *run* to whatever they hear, and hit it.
 
 | What makes a noise | How far they hear it |
 |---|---|
 | Creeping, or standing | Not at all |
 | Walking | 5 metres |
 | Running, a blow that lands, a bowstring, a spell | Everywhere |
-| **Broken sap** underfoot: six wide patches of it, glittering | Everywhere |
+| **Broken sap** underfoot: six wide patches of it, glittering, in the knot and on the slope | Everywhere |
 | **A bronze kettle, struck** with a blade, an arrow, a spell or the horn | Everywhere, and it rings for four seconds over anything else |
 
 | What you see | What they do | The answer | Open for | Blows |
 |---|---|---|---|---|
-| Quite still | **Listen.** They turn to the last noise and come at it, walking | Within reach, creeping. Hit twice, and creep off sideways | 2 s | 2, 1, 1 |
+| Quite still | **Listen.** They turn to the last noise, and run at it | Within reach, creeping. Hit twice, and creep off sideways | 2 s | 2, 1, 1 |
 | A shoulder drops, a long way | **A power swipe,** 150, at where the noise was | Not to be there | 2.5 s | 2, 1, 1 |
-| The arm comes back the way it went | **A backhand,** 100, at whoever hit them from behind | Two blows, never three | 1.5 s | 1, 0, 1 |
-| **A kettle ringing** | **Power swipes,** 150, at the kettle, over and over till it's quiet | Be behind them. It rings again whenever it's hit, and *they* can't tell | 4.5 s | 4, 2, 3 |
-| They walk on broken sap | They hear themselves, and turn round, and swipe at it | Stand on the far side of a patch | 3 s | 3, 1, 2 |
+| *You've hit them three times from the same place* | **They spin round** with a power swipe, 150 | Two, never three | | |
+| **A kettle ringing** | **Power swipes,** at the kettle, over and over till it's quiet | Be behind them. It rings again whenever it's hit, and *they* can't tell | 4.5 s | 4, 2, 3 |
+| They run over broken sap | They hear themselves, stop, and swipe at it | Stand on the far side of a patch | 3 s | 3, 1, 2 |
+
+**Stand off and shoot.** The room is 62 metres from end to end, and they do that in ten seconds. The first arrow tells them where. You've time for three or four more from the far end, and then they're on you, and the last one told them exactly where you are. To get clear you have to stop shooting while they're still two seconds off, and creep, across a slope five metres wide, past somebody who fills four of them. So nobody shoots from the top twice. *From the wide part it's a real way to win:* an arrow, four steps to the side without a sound, and they go by. Or an arrow into a kettle on the far side of the knot, and two into their back. Fourteen arrows are four or five of those.
 
 The kettles are the three that fell out of the ceiling the first time that you melted it. You walked past them to get the key.
 
-**What a clever player does.** In the dark they say, "Pull it out. Listens-Below could not." Take hold of the First Tap and hold on for three seconds. It screeches, so they have to be busy with a kettle. It takes 100. The last of the gold goes out of them, and for the rest of the fight there's no backhand: you can stay behind them. **They still have to be beaten.**
+**What a clever player does.** In the dark they say, "Pull it out. Listens-Below could not." Take hold of the First Tap and hold on for three seconds. It screeches, so they have to be busy with a kettle. It takes 100. The last of the gold goes out of them, and for the rest of the fight they don't spin round: you can stay behind them. **They still have to be beaten.**
 
-**It ends** after ten or eleven openings. "There. There. Now it's finished." They were alive until then. Nothing gets up. **It's quiet. Then, behind the red wall in the west, the light that you've walked past three times starts to beat fast,** and the wall cracks, from the other side.
+**It ends** after ten or eleven openings. "There. There. Now it's finished." They were alive until then. Nothing gets up. **It's quiet. Then, behind the red wall in the west, the light that you've walked past starts to beat fast,** and the wall cracks, from the other side.
 
-**Where somebody could stand and shoot.** The doors are shut. The slope goes up to your sheet, or to the shut gate, and there's nowhere on it that they can't walk. The doorsteps are in reach of a swipe. **If you die** you're back at your last save. The spring's shut, and they're standing there again.
+**If you die** you're back at your last save. The spring's shut, and they're standing there again.
 
 ## 8. The end, and the way out
 
 **The hollow** behind the wall is a chimney ten metres high. A rootworm is standing in it: nearly nine metres of it, as clear as glass, with the light going up and down inside. The wall of the bright stretch is behind it. It's been here for three years, and it's just woken up.
 
-**The prize.** The gatherers' chest: 900 pieces of silver in rolls, with nine names inside the lid and a share beside each, and three potions. The First Tap, a dagger that takes health and gives it to you. Over the chest **the last sap-skin,** as warm as a hand. *It's a choice.* Jaxuul-Em, Heeshu or the apprentice Veexa-Oon, the sap-gatherers at Helstrom, will take it, and that's the hook in our records. Or you can drink it, and you've seen what that did to somebody. (A strong blessing for an hour, and it closes the hook. For the owner to say.)
+**The prize.** The gatherers' chest: 900 pieces of silver in rolls, with nine names inside the lid and a share beside each, and three potions. The First Tap, a dagger that takes health and gives it to you. (It's the spike from the floor, and it isn't as big as it looked.) Over the chest **the last sap-skin,** as warm as a hand. *It's a choice.* Jaxuul-Em, Heeshu or the apprentice Veexa-Oon, the sap-gatherers at Helstrom, will take it, and that's the hook in our records. Or you can drink it, and you've seen what that did to somebody. (A strong blessing for an hour, and it closes the hook. For the owner to say.)
 
-**The way out.** Put a hand on the worm. It's dark. You hear forty slow heartbeats, and roots going past. Then you're on your back in the river mud, in the sun. The river's warm where it wasn't, and mist is standing on it: *that's where the spring has gone.* If any of the zealots are left they've put their spears down. They heard it stop. If you want to walk, the slope's bare, and the doors are open.
+**The way out.** Put a hand on the worm. It's dark. You hear forty slow heartbeats, and roots going past. Then you're on your back in a warm pool among the reeds, in the sun, with mist on the water. *It was there when you came. It's where all that water goes, in the end.* If any of the zealots are left they've put their spears down. They heard it stop. If you want to walk, the slope's bare, and the doors are open.
 
 **The horn, afterwards.** In any fight it holds somebody for four seconds. And wherever people have caulked anything there's old red gum, and it holds for good. Two real places that could use it, both to be agreed: **Delta Ferry** (`delta-ferry`), where "giant leeches are in the tunnel this year": they come in by a split in the clay that somebody once mended, and you can shut it, and the ferry family's walk is dry again. **Hixinoag** (`hixinoag`), five households on one old raft: its hull was caulked by somebody who boiled sap, and the seam that's opening is theirs.
 
@@ -456,7 +489,7 @@ A curved horn lined with sap rubber, held in one hand and squeezed. It throws a 
 |---|---|---|---|
 | Stop something that turns | The drum | By the noise | |
 | Stop something that swings | The second log | No | |
-| **Leave something behind** | **The boat, at any of three heights** | **No** | **Yes** |
+| **Leave something behind** | **The raft, at any of three heights** | **No** | **Yes** |
 | Hold what you have to let go of | The spring's lid | By the broken pawl | Yes, for ever |
 | Glue somebody who's crusted with red | The crabs | No | |
 | Hold somebody | Anybody: 4 seconds. The very big, 3. Half as long each time within twenty seconds | No | |
@@ -473,6 +506,7 @@ On anything that isn't old and red it dries and drops off, and does nothing.
 | 2b | Voriplasm behind you | A fight | Nobody | A clean floor |
 | 4 | **The nest** | A fight at the chains | You, by heating it | It hums. It's in plain sight. After the first heat there's a hole in it |
 | 5 | A skin that isn't | A fight, and it starts with you inside it | Nobody | It doesn't clatter |
+| 9, later | **The same log, in the place where nothing happens** | 237 | The two from the bank. They'd just gone through | The shoes have been moved |
 | 5 | Beam over the chest | 237 | Gatherers. They stood at the end | A gut line where there'd be a hinge |
 | 6 | False floor | 237, then a fight in the dark | Zealots. They went along the wall | A ring one shade paler |
 | 7, 8 | The drum | Kills | Gatherers. They lifted the sluice at night | It's the noise in the room |
@@ -481,6 +515,7 @@ On anything that isn't old and red it dries and drops off, and does nothing.
 | 11 | Three husks | A fight with three, one by one | Nobody | They've split |
 | 11 | The First Tap | 100 | Whoever drove it | Hand-shaped stains |
 | 16 | The Old Drinker | A fight | You | It's asleep in there |
+| 16 | The loop of chain | 100, and thrown at the trough | Nobody. It's the joke of the first winter | Boards worn bright |
 | 17 | Two crabs | A fight, from both sides | Nobody | Swept arcs, seen from above |
 
 **What sets each surprise off, and where everything is.**
@@ -488,6 +523,7 @@ On anything that isn't old and red it dries and drops off, and does nothing.
 | Surprise | Set off by | Where the thing is | Where you are | Can you see it happen? |
 |---|---|---|---|---|
 | The husks fall | The first melt | In the sheet, then on the knot's floor | At the chains, behind an orange sheet | No. You hear them |
+| The snare in 9 | You've got the horn, and you're in the bar room | Across the long arm of the road | Two rooms away | No |
 | The nest | Hot water at 11, for the first time since you got the horn | On the lobby stair, six metres from the chains | At the chains | Yes |
 | The two in the store | You take the key from its hook | One in each lane | In the closet, round two corners | No |
 | The wall in the west | Listens-Below is beaten | Where it's always been | In the knot | Yes, all of it |
@@ -503,32 +539,35 @@ A walk is 1.1 metres a second, a run 5.3, a sprint 7.1.
 | Up or down one step, with everything that moves | 6 | 6 |
 | Cold | | 2 |
 | The plug, from the top | 17 | 8 |
-| All the pulls of the hardest puzzle | | 30, in four goes |
-| From the chains to the plug's ring, over the sheet | 50 | 10 |
+| All the pulls of the hardest puzzle | | 42, in four goes |
+| From the round door back to the chains, when it wouldn't open | 150 | 28 |
+| From the chains to the upper ring, over the sheet | 32 | 6 |
 | From the chains to the low door, down the slope | 70 | 14 |
 | From the low door to the round door | 95 | 18, and the logs |
 | Between the two logs | 7 | 1.3, with two to spare |
-| Along the boat | 6.5 | 1.3 |
+| Along the raft | 5 | 1 |
 | Down the slope, them after you | 20 | 3.8 for you, and less for them |
 
-**How the two and a half hours are made up,** as a guess until it's been played: the bank 15 minutes; the roads and their traps 25; standing at the chains and thinking 35; the three bosses and dying to them 45; the store, the loft, the crabs and the wasps 20; secrets 10. **Loud and quiet:** loud, quiet (3), puzzle, loud (11), quiet (9), loud (10), puzzle, one opponent, quiet (9), loud (7), the hardest puzzle, loud (4), one opponent, loud (17), silence, the end. **The low road is walked three times:** there, back with the horn, and, for most people, once more to try something. It's 95 metres, and it isn't the same twice.
+**How the two and a half hours are made up,** as a guess until it's been played: the bank 15 minutes; the roads and their traps 25; standing at the chains and thinking 35; the three bosses and dying to them 45; the store, the loft, the crabs and the wasps 20; secrets 10. **Loud and quiet:** loud, quiet (3), puzzle, loud (11), quiet (9), loud (10), puzzle, one opponent, quiet (9), loud (7), the hardest puzzle, loud (4), one opponent, loud (17), silence, the end. **The low road is walked twice by somebody who gets the night gate right, and four times by somebody who doesn't:** there, back when the door won't move, there again, and back with the horn. The first two are a hundred and fifty metres each. The last has the snare, the store and the closet on it. That's how the third walk earns its place.
 
 ## 12. Can we build it?
 
-**In short: yes, after eight trials, and with nothing that needs a plugin of our own.** The reader of round 2 said so of the last version. This one has one room with four settings at its heart instead of a well with three rings, and fewer things that move. Nobody ever stands on anything while it moves. Nobody but the player ever walks on the sheet. **None of it has been tried by us yet.**
+**In short: yes, after eight trials, and with nothing that needs a plugin of our own.** Both readers of round 3 said that the machine and the room can be built, and named nine things that had to be put right on paper first. They've been put right here. Nobody ever stands on anything while it moves. Nobody but the player ever walks on the sheet. **None of it has been tried by us yet.**
 
 *Measured* is [what's in Skyrim](../../../../../docs/research/dungeon-design/v2/skyrim-measured.md). *Moving* is [how things move](../../../../../docs/research/skyrim/moving-things.md).
 
 | What the player sees | How it's done | How sure | The plainer version |
 |---|---|---|---|
 | **A chain works something in its own room** | Our quest form refuses this (`tools/questform/rules.py`, 1084), and our place builder writes no such link (*moving*, 73 to 77). It's work on our tools, and every dungeon with a lever needs it | To be tried first | None |
-| **The sheet goes up and down** | One long orange sheet, with no floor in it, is moved by a script between four heights, as Nchardak's water is (`DLC2dunNchardakWaterPlane.psc`; *moving*, 161 to 164). It's made as long as the top height needs. Lower down, its end goes into the wood of the slope, and nobody sees that. So one model does for all four. Six metres in six seconds is 70 units a second, which is the fastest that we've read of anywhere else | **Known parts** | It fades out at one height and in at the next, behind steam |
+| **The sheet goes up and down** | An orange sheet with no floor in it, **in three pieces,** one for the knot and two for the cleft, is moved by a script between four heights, as Nchardak's water is (`DLC2dunNchardakWaterPlane.psc`; *moving*, 161 to 164). It's made as long as the top height needs. Lower down, its end goes into the wood of the slope, and nobody sees that. **For that the walls have to be plumb between 5 and 18 metres, to well under half a metre,** and a lip of drips hides the joint. Where the shore comes at each height a strip of the same drips lies across the slope, and steam follows the edge while it moves. At 18 it lies half a hand below the landing. Six metres in six seconds is 70 units a second, which is the fastest that we've read of anywhere else | **Known parts** | It fades out at one height and in at the next, behind steam |
 | **It's a floor, and then it isn't** | The same clear sheet, with a real floor in it, stands at all four heights, and all but one is switched off. It fades over two seconds. The floor's there before you can reach it | Skyrim does it. To be tried | |
-| **Things in it** | It's a metre thick, and the husks, kettles and key are in the first one only, sticking out of the underside. The boat's a thing of its own | Known | |
-| **It's hot** | An unseen floor a hand under the surface while it rests. A script asks twice a second whether you're in the Split and at that height. The landing, the ramp and the doorsteps are left out by the shape of the zone. Boiling water's the same script. Somebody on the boat stands above both | Known | |
-| **The water** | A sheet of black water moves under it, and stops below the underside. It's black so that there's never more than one clear thing in front of another. Steam lies on it when it's hot | Skyrim does it | |
+| **Things in it** | It's a metre thick, and the husks, kettles and key are in the first one only, sticking out of the underside. The raft's a thing of its own | Known | |
+| **It's hot** | An unseen floor a hand under the surface while it rests. A script asks twice a second whether you're in the Split and at that height. It's several boxes, because a box can't bend, and the landing, the ramp, the pier and the doorsteps lie outside them all. Boiling water's the same script. Somebody on the stuck raft stands above both | Known | |
+| **The water** | Three pieces of black water move under it, and stop a hand below the underside. Its boxes stay inside the walls, and there's none under the den, the shed or the lobby. It's black so that there's never more than one clear thing in front of another. Steam lies on it when it's hot | Skyrim does it | |
 | **The crack under your feet** | A thin picture laid over the floor. The floor isn't changed | Known | |
-| **The boat** | Five boats that never move, all one model: at the bottom, at 6, at 12, at 18, and on its line. One's switched on. *Stuck* is the one at that height, with the lumps switched on, and it stays when the sheet goes. While anything moves it's behind an orange glow | Known | |
+| **The raft** | Five rafts that never move, all one model: aground, at 6, at 12, at 18, and on its line. One's switched on. *Stuck* is the one at that height, with the lump switched on, and it stays when the sheet goes. *Awash* is only where its deck lies: a hand below the sheet's top. While anything moves it's behind an orange glow. Five metres long, where the ramp and the pier are 5.5 apart and the Split is eleven wide | Known | |
+| **Going up a rope, down a chute, off with the worm** | You use the thing, the screen's dark for a second, and you're there. One script for the raft's rope, the rope in the hole, the chute and the worm. *Nobody's asked to climb a rope or a peg* | Known | |
+| **You can see into the red floor only from below** | The red floor is solid to the eye. When you're down there it's changed for a clear one, with the figure under it | Known | It's always dark, with an outline |
 | **The night gate, and the arm** | Two settings each. The gate's asked by the machine's numbers | Known | |
 | **Doors that the water shuts** | A door that asks the machine's numbers, and says why it won't open | Known | |
 | **The trough** | The orange and the clear sheet again, smaller | The same | |
@@ -538,67 +577,74 @@ A walk is 1.1 metres a second, a run 5.3, a sprint 7.1.
 | **Voriplasm as a skin** | It's switched on in the place of a still skin | Known | It drops from the roof |
 | **The two in the store** | Switched on in the lanes while you're round two corners | Known | |
 | **Counts-the-Cups** | A person with a one-handed blade, whose attacks are given in order by a script, with a line for each. *The order's the thing to try.* | To be tried | They count, and the heavy blow comes when it comes, with "five" said at its start |
+| **They shut their door on an archer** | The door's shut by the script that counts, and their health's set to full while it is | Known | |
 | **The Old Drinker's dive** | It rushes at the edge, there's a splash, and it's switched off. Bubbles. A splash, and it's switched on at one of four spots, with the same health. It can't be killed while it's under | Known | |
 | **The crabs** | Skyrim's giant mudcrab with a red skin and a lot of armour. A power attack goes through more of it. *Glued:* a lump, and it's told never to move from the spot | Skyrim does it. The last bit's to be tried | It's held for longer |
 | **The horn on a red place** | Use the place with the horn in your hand. That's certain. A shot that does it from eight metres is a trial | Known, the plain way | |
 | **The horn on somebody** | A slow so strong that they can't take a step, a shell at the feet for show, and half as long the second time. *Not a copy of Ash Shell:* somebody in that can't be hurt | **Known parts** | They go at a crawl |
 | **Listens-Below, three stages** | Three actors with the same body, each with only that stage's attacks. The first two can't die. The next takes its place in the howl | **Known parts** | One actor, who gains attacks |
-| **They can't stop on the slope** | When a run starts from above, and only then, they're made to stagger at the bottom, by a box across the slope's foot | Known | |
+| **They can't stop on the slope** | When a run starts from above, and only then, they're made to stagger at the bottom, by a box across the slope's foot. *The knot and the slope are one room, with no step between them* | Known | |
 | **The sap sets on them** | A box on the dry slope. Three seconds in it, and they're held by the horn's own spell, with a clear shell on their legs. Then they're sent back down | Known | |
-| **The knot goes molten** | The orange sheet, at its lowest height. It's the same model and the same script | Known | |
+| **The knot goes molten** | The orange sheet's piece for the knot, at its lowest height, and the same script. While they're in it they get well, 40 a second, by the same script again | Known | |
+| **They can't be shot from where they don't fit** | A box at the top of the slope and by the lobby. While you're in it they stay where they are, and spit | Known | |
+| **You can go behind them** | They turn, and use a power swipe. The backhand in the record goes forwards | Skyrim does it | |
 | **They go to noises** | They're blind in the record, and *told* where to go: a script notes the last run, blow, shot, patch or kettle. `mechanics.md`, 296, says not to trust a creature's own hearing, so nothing here does | To be tried, and the least sure thing in it | They can see, at half speed. The kettles still turn them |
 | **The ceiling comes down** | While it howls. The sheet's switched off, with dust, and heaps of broken sap are switched on. If you're standing on one, it waits | Known | |
 | **The wall cracks, the worm** | A red wall is switched for a heap. The worm's a still thing with a light in it that swells. You touch it, and the screen's dark | Known | |
-| **Logs, cord, drum** | Skyrim's swinging blade, its mace on a cord, its blades on a rail, with one new log and one drum | Skyrim does it. A new shape on a moving model is to be tried | One log |
+| **Logs, cord, drum** | Skyrim's swinging blade, its mace on a cord, its blades on a rail, with one new log and one drum. The pull chain is ours too, because Skyrim's is a Nordic one | Skyrim does it. A new shape on a moving model is to be tried | One log |
 
-**"Known parts" rests on four things:** the sheet, holding somebody, the boss's stages, and going to noises. The guide allows one or two. The last three are wanted by most bosses in the set, so they won't be made for this. Going to noises has a plainer version that's still a good fight.
+**"Made of known parts" is six things, and not four:** the sheet, holding somebody, the boss's stages, going to noises, a person who attacks in order, and the dive. The guide allows one or two, so *that's a fault that I can't close by writing.* Holding, stages and noises are wanted by most bosses in the set, so they won't be made for this. Each of the six has a plainer version, and with all six of those the place still stands.
 
 ### The whole bill, line by line
 
 | | How many | What |
 |---|---|---|
 | Work on our tools | 1 | The chain and what it works |
-| **New models that are the place** | **30** | Bank: root's end, ridge, shelter 3. Road: straight, bend, hollow, stair 4. Tapping roof 1. The Split: three stretches of wall, slope, lip, roof 6. Knot, red floor, fin 3. Landing 1. Loft, a hanging skin 2. Cup stack 1. Den 1. Boat shed with ramp 1. Hall, trough 2. Spring house, basin 2. Breach, strand 2. Chimney 1. |
-| **New models that are switched or moved** | **30** | Orange sheet, clear sheet, the first sheet with its things, black water, crack, boat, line 7. Arm, gate, bar 3. Trough's two sheets 2. Husk whole, husk split, nest 3. A lump, a shell for feet 2. Drum, log, cord 3. The skin over the hole 1. Kettle, a heap of broken sap 2. The red floor split, the outline under it 2. The red wall 1. Lid of the spring, wheel 2. The worm 1. The last skin 1. |
-| *Of those, on Skyrim's own moving models* | 3 | Drum, log, log on a cord |
-| **New scripts** | **12** | The machine. What's hot. Doors that ask it. The trough and its sleeper. Red places. Holding. Things that come when you're near or when something's changed. Counting. The boss's stages. Its slope and its shore. Its ear. The worm |
-| Records of creatures | 11 | Zealot with a spear, with a bow, voriplasm, wasp, crab, leech, Counts-the-Cups, the giant three times, the worm. The fish are Skyrim's |
+| **New models that are the place** | **35** | Bank: root's end, ridge, shelter 3. Road: straight, bend, hollow, stair, the bright stretch's clear wall 5. Tapping roof 1. The Split: three stretches of wall, slope, lip, roof 6. Knot, red floor, fin 3. Landing 1. **One square bay,** which makes the closet, the book room, the bar room, the lobby, the raft shed and the loft 1. A hanging skin 1. Ramp with its rail, pier 2. Cup stack 1. Den 1. Hall, trough 2. Spring house, basin with its coil 2. Breach, strand 2. Chimney 1. A wooden door, a bronze door 2. A run of taps and pipe 1 |
+| **New models that are switched or moved** | **35** | Orange sheet 3, clear sheet 3, black water 3. The unseen floor 1. The crack 1. Raft 1. Arm, gate, bar 3. The trough's two sheets 2. Husk whole, husk split, nest 3. A lump, a shell for feet 2. Drum, log, cord 3. Kettle, a heap of broken sap 2. The clear red floor, the figure under it 2. The red wall 1. The lid, the wheel 2. Pull chain, ring 2. The worm 1 |
+| *Of those, on Skyrim's own moving models* | 4 | Drum, log, log on a cord, pull chain |
+| **New scripts** | **13** | The machine. What's hot. Doors that ask it. The trough, its sleeper and the loop. Red places. Holding somebody. Things that come when you're near or when something's changed. Counting, and the door. The boss's stages. Its slope and its shore. Its ear. Holding on for a time (the wheel, the First Tap). Going somewhere by using a thing |
+| Records of creatures | 10 | Zealot with a spear, with a bow, voriplasm, wasp, crab, leech, Counts-the-Cups, the giant three times. The fish are Skyrim's. The worm's a still thing |
 | Things to hold or wear | 5, and 5 small | Horn, First Tap, Small Share, ring, apron. Two keys, a jar, the skin, a cup |
 | Plugins of our own | **0** | |
 
-Round 2's reader counted 36, 50, 3, 18 and 12, and asked for 35 and 13. **All nine cuts are taken:** the hump, the running gold, day and night, the crabs' crust, the lying lump, the splashes, the worm's second pose, one log, one heap. So are the cupboard at the first ring and the chest in the river. *More went with the building:* two of the well's rings, the pillar, the vine, the third chain caught on it, the pit of room 3 with its own water, the jet and the pipe, the tap in the hall, the pot, the bungs, the ribs, the slabs, the slide, the great key, the low flagstone, the hatch. **If more has to go:** the drum (a gate that you stick shut), then the nest, then the loft. **Never** the Split, the drain under your feet, or the boat.
+**Round 3's reader counted 37, 40, 14 and 10. This is 35, 35, 13 and 10,** though the sheets are now counted in their three pieces. *What went:* the dry cupboard, with its water. Four square rooms that were four models. *What does two jobs:* one lid, in the hall and on the spring. The First Tap in the floor is the dagger, made bigger. The strip of drips on the slope is the lip, laid flat. The skin over the hole and the last skin are the ones from the loft. The raft's line is a rope that we hold. The nest's hole is a dark patch on it, and the split red floor is the crack, made bigger.
+
+**If more has to go:** the drum (a gate that you stick shut), then the nest, then the loft. **Never** the Split, the drain, or the raft.
 
 **To be tried first, in this order:**
 
 1. A chain that works something in its own room.
-2. **One long sheet and one sheet of water at four heights over a slope.** *Look:* from above, from below, and along it. *Move:* 70 and 105 units a second, and 150 for the drain. Its end sliding along the slope, and whether that edge flickers. *Stand* on the hard one, and in the molten one. *Save* halfway. If only one trial's ever done, it should be this.
-3. Harm that's switched on under somebody.
+2. **One sheet in three pieces, and one of water, at four heights over a slope.** *Look:* from above, from below, and along it, and at the raft lying awash in the orange. *Move:* 70 and 105 units a second, and 150 for the drain. *Stand* on the hard one, in the molten one, and in the lobby while the water's behind its door. *Swim. Save* halfway. If only one trial's ever done, it should be this.
+3. *In the same room:* a gap of five and a half metres, and whether anybody can jump it.
 4. Holding a person, a crab and the giant, while they attack and after a jump.
-5. One stage changed for the next, with one enormous blow, and a save in the middle.
-6. The giant running down a slope and being stopped at the bottom of it. Then blind, and sent to a noise.
-7. The Old Drinker's dive.
-8. A person who attacks in a set order. A wasp in a cleft seven metres wide. One log's shape on a moving trap.
+5. One stage changed for the next, with one enormous blow, and a save in the middle. Then the giant running down the slope, stopped at the bottom of it, and turning on somebody behind.
+6. The giant, blind, sent to a noise.
+7. A person who attacks in a set order.
+8. The Old Drinker's dive. A wasp on a narrow stair, made two and a half times as big as it is. One log's shape on a moving trap.
 
 ## 13. How it was checked
 
-- **The plan checker** finds no fault: 31,416 states, and again with every climb. The end can be reached, nobody can be shut in, and nothing that's called needed can be left out. No two rooms run into each other.
-- **Every bolt, bar and gate is a thing with two states** in the plan. The ways that only go one way are falls, the chute, and the round door and the slope's foot during the last fight. Each has its reason beside it.
-- **It found three things that I hadn't seen.** Somebody who went down the chute with the sheet at the bottom had no way out, and the bronze door now opens on to it. Somebody who left molten sap over the knot was shut in the spring house, and that's why the plug has a second handle that works for molten sap too. A climber who left in the middle of the last fight couldn't get back in, and the round door lets them.
-- **The quickest way through never enters** the side hollow, the loft, the hole, the river, the ninth cup or the cupboard. So five of the ten things worth having are off it.
-- **Nobody has tried the puzzles cold.** The next reader should, from `views.md`.
+- **The plan checker** finds no fault: 42,701 states, and again with every climb. The end can be reached, nobody can be shut in, and nothing that's called needed can be left out. No two rooms run into each other, and the water has boxes of its own that no floor is in the way of.
+- **Every "no" in the plan has a reason that the player can see,** in a list in `model.py`. The program lets each one through in turn and looks for the shortest way again. The table's in `answers.md`. It says which few pictures have to be right, and the raft lying awash is the first of them.
+- **The two short answers to the hall are shut** by one thing: the raft floats with its back under. Loose or stuck, whatever molten sap is round it is also over it.
+- **It found two more things this time.** Somebody who came in over the sheet at its lowest, during the last fight, had no way back. And the trough: if it stayed soft for as long as it takes to run from the chains to the pier, the horn wouldn't be needed at all.
+- **Every height is written once,** in `heights.py`. The plan, the model and the tables here are made from it.
+- **The quickest way through never enters** the side hollow, the loft, the hole, the river or the ninth cup. So four of the nine things worth having are off it, and the ninth cup is one step off it.
+- **Nobody has tried the new night gate or the new hall cold.** The next reader should, from `views.md`.
 - **`major.js`, the version for playing, is still the first draft.** It follows when this has passed.
 
 ## 14. What changed since the last version
 
-- **The building.** A cleft with a slope, where there was a well with rings.
-- **You have the whole machine from the start.** The third chain that was cut is gone.
-- **The middle has a puzzle,** the night gate, and its best wrong answer fails at the last door.
-- **The hatch is gone,** and with it the way round the hardest puzzle. There's no way into the hall but over the Split.
-- **The water has been followed,** on the cut through the building, in every setting, and cold as well as hot.
-- **Counts-the-Cups counts.** They don't use the horn on you, no gate drops, and there's a reason.
-- **One leech.** Wasps, fish and people where the others were.
-- **The last fight** has a slope and a shore instead of kettles, slabs, ribs and bungs.
-- **The second half answers back:** you stop the drum, and somebody hears. You heat the Split, and something hatches. You shut the spring, and somebody wakes.
+- **The boat's a raft on a rail.** It fits, it can't drift, and it lies a hand under whatever carries it. That one fact shuts both of the short ways into the hall.
+- **The night gate wants the raft too.** The best first plan still fails at the last door, but the ring that used to answer it is out of reach. You have to get higher than your own floor.
+- **The dry cupboard's gone,** and the lid's no longer called a puzzle. Its knife hangs behind the drum, where you see it an hour before you can have it.
+- **One spring, at one height.** It only gives heat. All the water in the Split comes from the marsh, and all of it goes to one place, which is named.
+- **Doors at the bottom open over the sheet,** and the lobby's lower.
+- **The Split is eleven metres wide where the giant has to be passed.**
+- **Every boss has an answer to somebody who stands off and shoots.** Counts-the-Cups shuts the door. The giant's gold comes back while they stand in it. In the dark they come to the bowstring.
+- **The same trap again, in the place where nothing happens,** with the shoes moved aside. A loop of chain in the hall.
+- **Counts-the-Cups tells you to go and look.**
 
 ## 15. If the guide got in the way
 
@@ -607,6 +653,8 @@ Round 2's reader counted 36, 50, 3, 18 and 12, and asked for 35 and 13. **All ni
 - **Two-state bolts found real faults, and one that was about to be built.** But then every short way that stays open has to be played with everything else, and the plan grows. The checker took it. A person couldn't. The guide should say plainly that nobody should trust their own reading of this.
 - **A machine that can be left in any state costs more in the last room than anywhere else.** Four of the checker's complaints were about somebody arriving at the bottom with the machine in a state that I hadn't thought of. I'd add a line: *for the last three rooms, write what each looks like in every setting of the machine.*
 - **"Nothing holds back the first half" may be a rule worth having.** All my versions had a part missing until the middle. Giving the player everything at once made the first puzzle better, and I'd only kept the missing part because dungeons have one.
+- **"The plan's no needs a reason" is the best line added since round 2.** I'd go further, and say *let each one through and see what happens.* It took twenty lines, and it told me which three pictures the whole place rests on.
+- **A cure can be one fact instead of five rules.** I'd first shut the short answers one at a time, and the rules piled up. Then I asked for one thing about the raft that would shut them all. The guide could ask for that.
 - **Keeping what the player sees apart from the answers is harder than it sounds.** The key to a map gives away half of them. The guide should say that the player's view needs a map of its own.
 - **Seconds for an opening still rest on how long a blow takes,** and nobody has measured it.
 - **It's long.** A one-page list of questions to ask of a finished design would be used more than any chapter.

@@ -871,3 +871,48 @@ That's fair, and it's far closer than last time (24 and 32, against 36 and 50). 
 7. The dive, a wasp on a narrow stair, and a log's shape on a moving trap.
 
 **The plainer version** is still the one from round 2, and it's nearly as good: the sheet fades out at one height and in at the next behind steam, so nobody ever sees its edge slide along the slope.
+
+
+## What I did about round 3 (the designer, 2026-12-30)
+
+The building, the story, the night gate and the ninth cup are kept. `design.md`, `views.md`, `answers.md`, `plan.json`, `maps.txt` and `plan.svg` are new for round 4, and `heights.py` is a new file. `major.js` and `major.play.txt` are still the first draft, and follow once this passes.
+
+### Is it good?
+
+| Fault | What I did |
+|---|---|
+| 1. Two short answers to the hall | **One fact shuts both.** The boat's now a flat raft on a rail, and it floats with its deck a hand under whatever carries it. Loose or stuck, molten sap that's round it is also over it. The shortest answer is 16 moves. Every crossing that's refused is in a list, with what the player sees, and the program lets each through in turn. The results are in `answers.md`: the raft walked on when it's awash would make it 5 or 11, a jump over the gap 12, and a trough that sets slowly 4 |
+| 2. Standing far off beats three fights | Each boss has an answer in metres and seconds (section 7). Counts-the-Cups shuts the door on an archer in two seconds and starts again with full health. Stage one reaches anybody in six seconds, and spits where it doesn't fit. In stage two the gold gives them back 40 health a second for as long as they stand in it, so twelve spits against you. In stage three they're with you ten seconds after the first arrow, and shooting from the wide part and stepping aside is a real way to win |
+| 3. Stage one's trick doesn't fit the cleft | The Split is eleven metres wide for the first eighteen of the slope. That's three metres and more beside a body of 4.2. What each blow does to somebody halfway past is written down |
+| 4. Nobody can get into the dry cupboard | It's gone. Its knife hangs behind the drum |
+| 5. The spring and the rivers | The spring stands at 0 and only heats a coil. All the water that rises comes from the marsh at 28, and all of it goes to the lower river at -9, which goes down to the hot rock and comes up in the marsh as warm pools. You wake in one. The molten sap can't go down the plug, because its rim is a hand high. Stage two's gold is your own sheet, which falls and melts |
+| 6. The drop at the slope's foot | It's out of the model. The knot and the slope are one room in the last fight |
+| 7. The small things | One width everywhere. An arrow turns them round. The missing row is in the table, and it says "yes, the same" |
+
+### The marks
+
+- **The pull:** the Small Share is in sight behind the drum from the first visit.
+- **Areas, and the pace:** a right answer walks the low road twice. The walk back with the horn has the snare in the place where nothing happens, the drum, the closet and the two in the store.
+- **Challenge:** four puzzles where there were seven. The night gate now needs nine acts: the first good plan fails at the last door, and the next one finds no ring to pull. The hall has four good plans that fail, each one step later than the last, and each where you can see why. `views.md` no longer says how long the line is, which patches are red, where the raft's collar could be stuck, or what a stain means. *I can't say that it beats a reader until one has tried.*
+- **Traps:** the loop of chain in the hall, and the snare by the shoes. Neither's a creature.
+- **Story:** Counts-the-Cups says "Go and look, when you go out. Down by the spike."
+- **Likeness:** two the same, and I've let four halves stand.
+
+### Can we build it?
+
+| Fault | What I did |
+|---|---|
+| 1. Sap blocks the doors at the bottom | Their sills are at 0.6, and the sheet's top is at 0.5 at its lowest |
+| 2. The boat doesn't fit | Five metres, on a rail, where the ramp and the pier are 5.5 apart and the Split is eleven wide |
+| 3. The sheet and the water can't be one piece | Three pieces each. The water's in the plan, and nothing's in its way |
+| 4. Four heights that couldn't be | One table, from one file. The river's bed is at -13, and its fall is in the plan |
+| 5. The lobby | At 8, with a longer stair. The water shuts its door at 11 |
+| 6. Pegs aren't a way out | A slope of rock out of the river that you walk up. The ropes and the chute are "use it, and the screen's dark" |
+| 7. The last room | One room. The floor cracks and sinks a hand, and the doors swing shut and open from outside. Where they don't fit, they spit |
+| 8. The backhand | It isn't used. They turn, and use a power swipe |
+| 9. The chute | You sit down, it's dark, and you're there |
+| The small ones | The water lies a hand below the sheet. The walls are plumb, and it's written down. Drips lie across the slope at each height. The red floor's changed for a clear one when you're down there. Several boxes for the heat. Every doorway reaches the Split. Hot water kills the wasps that you left. The pull chain is ours. *There are no companions in our game,* so nobody has to wait anywhere |
+
+**The bill:** 35 fixed models, 35 switched, 13 scripts and 10 creatures, from 37, 40, 14 and 10.
+
+**Still open.** "Made of known parts" is six things, and the guide allows two. Each has a plainer version. Nobody has measured whether a player can jump 5.5 metres, and if they can, the gap gets longer. How long a blow takes is still a guess.
