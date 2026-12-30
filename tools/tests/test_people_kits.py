@@ -93,7 +93,7 @@ def test_the_page_has_every_score_one_viewer_and_a_kit_without_scores(tmp_path, 
         at = tmp_path / "store" / lane
         (at / "pit").mkdir(parents=True)
         (at / "explorer.js").write_text("// an old one")
-        (at / "pit/scene.json").write_text(json.dumps({"rooms": {"Cave": {"title": "The cave"}}, "views": [{"name": "in it", "room": "Cave"}, {"name": "from afar", "room": None}]}))
+        (at / "pit/scene.json").write_text(json.dumps({"sheets": {}, "rooms": {"Cave": {"title": "The cave"}}, "views": [{"name": "in it", "room": "Cave"}, {"name": "from afar", "room": None}]}))
         (at / "kit.json").write_text(json.dumps({"scenes": [{"id": "pit", "title": "A pit", "line": "", "peoples": [], "pictures": [{"name": n, "real": False, "at": [0, 1]} for n in ("from afar", "in it")]}]}))
     (tmp_path / "store/xanmeer/scores.json").write_text(json.dumps({"pit": {"score": 97, "detail": 95, "other": []}}))
     got = P.data(tmp_path / "store", tmp_path / "out")
@@ -102,3 +102,34 @@ def test_the_page_has_every_score_one_viewer_and_a_kit_without_scores(tmp_path, 
     assert [(p["title"], p.get("score"), p["pass"]) for p in a["places"]] == [("A pit", 97, True), ("The cave", None, False)]
     assert [p["of"] for p in a["pictures"]] == ["pit", "Cave"] and not any(p["pass"] for p in b["places"])
     assert "2 of the twelve kits" in got["lead"] and "None of them is finished" in got["lead"] and "1 of them pass" in got["lead"]
+
+
+def test_a_sheet_worn_in_two_scenes_is_kept_once_and_read_back_the_same(tmp_path):
+    rock, own, bump = b"RIFFrock" * 9, b"RIFFown", b"\xff\xd8bump"
+    for scene, parts in {"a": [rock, bump], "b": [bump, rock, own], "c": [own]}.items():
+        (tmp_path / scene).mkdir()
+        (tmp_path / scene / "sheets.webp").write_bytes(b"".join(parts))
+        at = [sum(map(len, parts[:n])) for n in range(len(parts))]
+        (tmp_path / scene / "scene.json").write_text(json.dumps({"sheets": {str(n): {"c": ["sheets.webp", at[n], len(p), "image/webp"]} for n, p in enumerate(parts)}}))
+    size = P.share(tmp_path)
+    for scene, parts in {"a": [rock, bump], "b": [bump, rock, own], "c": [own]}.items():
+        said = json.loads((tmp_path / scene / "scene.json").read_text())["sheets"]
+        assert [(tmp_path / scene / f).read_bytes()[o:o + n] for f, o, n, _ in (said[str(k)]["c"] for k in range(len(parts)))] == parts
+        assert size[scene] >= sum(map(len, parts))
+    assert sum(f.stat().st_size for f in tmp_path.rglob("sheets*")) == len(rock) + len(own) + len(bump)
+
+
+def test_every_kit_stands_on_one_page_and_is_a_link_on_the_others(tmp_path, monkeypatch):
+    on = [k for q in P.pages() for k in q["kits"]]
+    assert sorted(on) == sorted(P.KITS)
+    rows = [{"page": "one", "link": "https://claude.ai/artifact/1", "kits": ["xanmeer"]}, {"page": "two", "link": "https://claude.ai/artifact/2", "kits": ["ayleid"]}]
+    monkeypatch.setattr(P, "pages", lambda: rows)
+    monkeypatch.setenv("ARGONIA_VIEWER", str(tmp_path))
+    for n in P.VIEWER:
+        (tmp_path / n).write_text("//")
+    for lane in ("xanmeer", "ayleid"):
+        (tmp_path / "store" / lane).mkdir(parents=True)
+        (tmp_path / "store" / lane / "kit.json").write_text(json.dumps({"scenes": []}))
+    (tmp_path / "out").mkdir()
+    got = {k["id"]: k.get("href") for k in P.data(tmp_path / "store", tmp_path / "out", rows[1] )["every"]}
+    assert got["ayleid"] == "#kit-ayleid" and got["xanmeer"] == "https://claude.ai/artifact/1#kit-xanmeer" and got["velothi"] is None and len(got) == len(P.KITS)
