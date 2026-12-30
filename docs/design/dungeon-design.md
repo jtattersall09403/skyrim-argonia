@@ -41,17 +41,27 @@ Choose from what this place is, who's in it and what the player has just been th
 
 ### Who you're designing for
 
-**Never assume the player has 100 health and 100 stamina.** That's a level 1 character in the first minutes of the game. These are the players to design for:
+**Never assume the player has 100 health and 100 stamina.** That's a level 1 character in the first minutes of the game. How somebody builds their character matters as well as their level, so there are three players to design for in each danger band. Plenty of people mix them and fall in between.
 
 <!-- bands:start (python3 -m tools.newworld.bands write) -->
 
-| Danger band | The player to design for | Health | Stamina | An ordinary enemy kills them in | A boss's heavy blow kills in | A trap takes |
-|---|---|---|---|---|---|---|
-| Settled (D1) | About level 5 | 116 | 112 | 8 good hits | 4 | 20% of their health, about 23 |
-| Wild (D2) | About level 15 | 156 | 142 | 6 good hits | 3 | 30% of their health, about 47 |
-| Dangerous (D3) | About level 25 | 196 | 172 | 5 good hits | 3 | 45% of their health, about 88 |
-| Deadly (D4) | About level 35 | 236 | 202 | 4 good hits | 2 | 60% of their health, about 142 |
-| Lethal (D5) | About level 50 | 296 | 247 | 3 good hits | 2 | 80% of their health, about 237 |
+| Danger band | Level | Health first, no magic | Stamina first, no magic | Mage |
+|---|---|---|---|---|
+| Settled (D1) | About 5 | 128 health, 112 stamina, climbs 14 m | 116 health, 124 stamina, climbs 16 m | 112 health, 104 stamina, climbs 13 m |
+| Wild (D2) | About 15 | 198 health, 142 stamina, climbs 19 m | 156 health, 184 stamina, climbs 25 m | 142 health, 114 stamina, climbs 15 m |
+| Dangerous (D3) | About 25 | 268 health, 172 stamina, climbs 23 m | 196 health, 244 stamina, climbs 33 m | 172 health, 124 stamina, climbs 16 m |
+| Deadly (D4) | About 35 | 338 health, 202 stamina, climbs 27 m | 236 health, 304 stamina, climbs 42 m | 202 health, 134 stamina, climbs 17 m |
+| Lethal (D5) | About 50 | 443 health, 247 stamina, climbs 34 m | 296 health, 394 stamina, climbs 55 m | 247 health, 149 stamina, climbs 20 m |
+
+How many hits kill each of them (health first / stamina first / mage):
+
+| Danger band | An ordinary enemy's good hit | A boss's heavy blow | A trap takes |
+|---|---|---|---|
+| Settled (D1) | 9 / 8 / 7 | 5 / 4 / 4 | about 23 health |
+| Wild (D2) | 8 / 6 / 5 | 4 / 3 / 3 | about 47 health |
+| Dangerous (D3) | 7 / 5 / 3 | 5 / 3 / 2 | about 88 health |
+| Deadly (D4) | 6 / 4 / 2 | 3 / 2 / 1 | about 142 health |
+| Lethal (D5) | 5 / 3 / 2 | 3 / 2 / 1 | about 237 health |
 
 <!-- bands:end -->
 
@@ -59,7 +69,7 @@ The levels come from cutting a normal Skyrim playthrough into fifths. They're es
 
 - **A Lethal dungeon kills a level 1 player at the first touch,** and it's a proper challenge for somebody at the end of the game.
 - **Blows are counted after armour.** A player at level 50 in good armour loses perhaps half of what the enemy's record says, so the record has to say about twice as much. The page on danger has both figures.
-- **Characters differ.** A mage at level 50 may have only 200 health and 150 stamina. They'll die faster, and they have other ways to fight.
+- **Set each danger by the middle one, stamina first, and then look at the other two.** A warrior can take a hit or two more. A mage in robes takes nearly as many at the start of the game and about half as many from Dangerous country on, and from Deadly country on, a boss's heavy blow kills them outright. That's all right, because a mage has distance, protective spells, healing and helpers. So give them somewhere to use those: a boss room with cover, or a way to be seen from far off.
 - **These are where to start.** One enemy may hit far harder than the rest, and a crushing ceiling kills anybody. Go over them more often than under.
 
 ## 2. The five kinds
@@ -600,9 +610,9 @@ The hydra isn't measured yet, because its plugin has to be downloaded again firs
 
 Climbing is one of the player's ordinary abilities in our game, everywhere and from the start. It works as in Breath of the Wild: stamina decides how far you get. It's worth using on purpose in some dungeons, and it's in the way in others. Don't put a climb in every one.
 
-**How far they get in one go.** About 14 metres for the player who belongs in Settled country, 19 in Wild, 23 in Dangerous, 27 in Deadly and 34 in Lethal. A mage at the end of the game may only manage 20. These are worked out from the mod's own figures and haven't been tried in the game.
+**How far they get in one go** depends on their build more than anything (section 1 has every figure). By the end of the game an archer or a thief who put stamina first can climb about 55 metres, a warrior who put health first about 34, and a mage about 20. At the start they all manage about 14. These are worked out from the mod's own figures and haven't been tried in the game.
 
-- **A climb that everybody has to make** is no more than 8 metres from one ledge to the next. In Dangerous country and above it can be 12.
+- **A climb that everybody has to make** is no more than 8 metres from one ledge to the next. In Dangerous country and above it can be 12, which even a mage can do.
 - **A higher one is for somebody who has worked at it,** or who has brought potions. Put something good up there: a way round a guard, a chest that shines from below, a hole into the room above, a place to drop on somebody from.
 - **A wall is the same height for everyone.** A new player who can't get up it comes back later.
 

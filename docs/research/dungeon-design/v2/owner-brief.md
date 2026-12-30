@@ -46,3 +46,4 @@ Later the same day, on what he had been told of the plan, each in his words:
 - On bosses in stages: For the most major dungeons (including a selection that we could use in the main quest - I'm going to do some work on it) they should be proper multistage boss fights. I am sure these exist in mods.
 - On creatures for all the country: The 81 big creatures - you said you were filtering to those most appropriate for the marsh - but remember our province isn't literally *all* marsh, it has variety.
 - On climbing: "Does the guide cover climbing?"
+- On builds: "Where the levels come from: they're my estimate from search summaries of guides and player posts, which have the main quest finished at about level 30 to 40 and thorough players ending at 50 to 65. Each level adds 10 points, and I assumed four in ten go to health and three in ten to stamina." Nuance this for mage vs stamina-first (no magic) Vs health-first (no magic) builds

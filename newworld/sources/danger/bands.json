@@ -3,13 +3,28 @@
  "player": {
   "start": 100,
   "per_level": 10,
-  "health_share": 0.4,
-  "stamina_share": 0.3,
-  "least_share": {
-   "health": 0.2,
-   "stamina": 0.1
+  "yardstick": "stamina-first",
+  "builds": {
+   "health-first": {
+    "label": "Health first, no magic",
+    "health": 0.7,
+    "stamina": 0.3,
+    "armour": 1.0
+   },
+   "stamina-first": {
+    "label": "Stamina first, no magic",
+    "health": 0.4,
+    "stamina": 0.6,
+    "armour": 1.0
+   },
+   "mage": {
+    "label": "Mage",
+    "health": 0.3,
+    "stamina": 0.1,
+    "armour": 0.0
+   }
   },
-  "why": "Skyrim starts a character at 100 health, 100 stamina and 100 magicka and gives 10 to one of them at each level. An estimate from players' own accounts and guides, not a measurement of play: docs/design/danger.md, 'The player each band is for'. least_share is a character who put nearly everything elsewhere, a mage above all."
+  "why": "Skyrim starts a character at 100 health, 100 stamina and 100 magicka and gives 10 to one of them at each level. The shares each build puts into health and stamina (the rest is magicka) are our estimate, not a measurement: docs/design/danger.md, 'The player each band is for'. The yardstick is the build in the middle for health, which the dungeon figures are set by. armour is the part of the band's armour_takes_off that the build has: a mage is counted in robes with no protective spell up."
  },
  "armour_why": "armour_takes_off is our working figure for the part of a blow that the armour of the band's gear turns, inside Skyrim's cap of 80%. It is not measured. Magic, gas, fire and falls are taken whole.",
  "bands": [

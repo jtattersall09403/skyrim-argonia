@@ -21,6 +21,14 @@ def test_the_player_grows_band_by_band_and_only_d1s_is_near_a_new_character():
     assert ps[0]["health"] < 125 and ps[1]["health"] > 140 and ps[-1]["health"] > 250
 
 
+def test_each_band_has_three_builds_and_no_trap_takes_a_whole_mage():
+    for b in B.IDS[1:]:
+        war, arc, mage = (B.player(b, w) for w in ("health-first", "stamina-first", "mage"))
+        assert war["health"] > arc["health"] > mage["health"] and arc["stamina"] > war["stamina"] > mage["stamina"]
+        assert B.player(b) == arc and arc["health"] * B.band(b)["dungeon"]["trap_share"] < mage["health"]
+        assert B.climb_m(mage["stamina"]) > 12      # a climb everybody has to make
+
+
 def test_dungeon_dangers_rise_with_the_band_and_d5_kills_a_new_character_at_once():
     for k in ("ordinary", "heavy"):
         n = [B.band(b)["dungeon"]["hits_to_kill"][k] for b in B.IDS[1:]]

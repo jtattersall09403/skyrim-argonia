@@ -245,7 +245,7 @@ The check (`toughness.py check`, in the stage's check) recomputes each actor's b
 numbers: every record measured, its ability its band's, its blow within one attack multiplier of its band's, no D1
 creature over 15, blows rising band on band, no player-level multiplier, template or list. It judges the blows against the
 player each band is for, with their armour ([danger](danger.md), "The player each band is for"), never against 100 health: a
-predator or giant of D2 and over kills that player in two to six blows (four or five for a predator, three for a giant). The one figure for
+predator or giant of D2 and over kills that player in two to six blows (four or five for a predator, three for a giant, counted on the stamina-first build). The one figure for
 a level 1 character is that a D5 predator kills them in one.
 
 ## Animations

@@ -5,7 +5,7 @@
     python3 -m tools.newworld.bands check    every copy and every reader agrees with the specification
 
 A number that differs by danger band is added to bands.json and read from here, never typed again in another file. The
-player of a band (level, health, stamina) is what a trap, a blow, a boss or a climb there is judged against: only D1's
+player of a band (level, health, stamina, by build) is what a trap, a blow, a boss or a climb there is judged against: only D1's
 is near the 100 health and 100 stamina of a new character. Nothing here is read by the game, and nothing in the game
 follows the player's level (docs/decisions/0035).
 """
@@ -45,18 +45,18 @@ def per(group: str, key: str) -> dict:
     return {b: r[group][key] for b, r in _rows().items() if r.get(group) and r[group].get(key) is not None}
 
 
-def pools(level: int) -> dict[str, int]:
-    """A typical character's health and stamina at a level, and the least that a differently made one has."""
-    p = spec()["player"]
-    gained = p["per_level"] * (level - 1)
-    return {"health": round(p["start"] + p["health_share"] * gained), "stamina": round(p["start"] + p["stamina_share"] * gained),
-            "least_health": round(p["start"] + p["least_share"]["health"] * gained),
-            "least_stamina": round(p["start"] + p["least_share"]["stamina"] * gained)}
+def builds() -> dict[str, dict]:
+    return spec()["player"]["builds"]
 
 
-def player(b: str) -> dict:
-    """The player a band is for: level, health, stamina, and the part of a blow that their armour turns."""
-    return {**band(b)["player"], **pools(band(b)["player"]["level"])}
+def player(b: str, build: str | None = None) -> dict:
+    """The player a band is for, of one build (the yardstick's when none is named): level, health, stamina, and the
+    part of a blow that their armour turns."""
+    p, r = spec()["player"], band(b)["player"]
+    w = builds()[build or p["yardstick"]]
+    gained = p["per_level"] * (r["level"] - 1)
+    return {**r, "health": round(p["start"] + w["health"] * gained), "stamina": round(p["start"] + w["stamina"] * gained),
+            "armour_takes_off": r["armour_takes_off"] * w["armour"]}
 
 
 def climb_m(stamina: float) -> float:
@@ -77,26 +77,42 @@ def blow(b: str, kind: str) -> tuple[int, int]:
     return round(lost), round(lost / (1 - p["armour_takes_off"]))
 
 
-def tables() -> str:
-    out = ["| Band | What it's like | Foes' level | The player it's for | Health | Stamina | Can climb in one go |", "|---|---|---|---|---|---|---|"]
-    for b in IDS:
-        r, p = band(b), player(b)
-        if b == "D0":
-            out.append(f"| D0 {r['label']} | {r['about']} | none | anybody | | | |")
-            continue
-        lo, hi = p["levels"]
-        span = f"level {p['level']} ({lo} to {hi})" if hi else f"level {p['level']} ({lo} and up)"
-        out.append(f"| {b} {r['label']} | {r['about']} | {r['foe_level']} | {span} | {p['health']} (a mage perhaps {p['least_health']}) "
-                   f"| {p['stamina']} (a mage perhaps {p['least_stamina']}) | {climb_m(p['stamina']):.0f} m ({climb_m(p['least_stamina']):.0f} m) |")
-    out += ["", "What a dungeon's own dangers take from that player. Damage is given before armour, for blows; a trap's is what the player loses.", "",
-            "| Band | An ordinary enemy's good hit | A heavy hit: a big creature, a boss | A trap that hits squarely |", "|---|---|---|---|"]
+def _hits(b: str, kind: str) -> str:
+    """How many of that hit kill each build in the band, in the builds' order."""
+    out, mid = [], player(b)
+    raw = mid["health"] / band(b)["dungeon"]["hits_to_kill"][kind] / (1 - mid["armour_takes_off"])
+    for w in builds():
+        p = player(b, w)
+        out.append(str(hits_to_kill(raw, b, p["health"], p["armour_takes_off"])))
+    return " / ".join(out)
+
+
+def players_table() -> list[str]:
+    """Each band's player by build: health, stamina and how far one climb goes."""
+    out = ["| Danger band | Level | " + " | ".join(w["label"] for w in builds().values()) + " |", "|---" * (2 + len(builds())) + "|"]
     for b in IDS[1:]:
-        r, p, cells = band(b), player(b), []
+        cells = [f"{p['health']} health, {p['stamina']} stamina, climbs {climb_m(p['stamina']):.0f} m" for p in (player(b, w) for w in builds())]
+        out.append(f"| {band(b)['label']} ({b}) | About {band(b)['player']['level']} | " + " | ".join(cells) + " |")
+    return out
+
+
+def tables() -> str:
+    out = ["| Band | What it's like | Foes' level | The player's level |", "|---|---|---|---|"]
+    for b in IDS:
+        r = band(b)
+        lo, hi = r["player"]["levels"] or (None, None)
+        span = "any" if b == "D0" else f"about {r['player']['level']} ({lo} to {hi})" if hi else f"about {r['player']['level']} ({lo} and up)"
+        out.append(f"| {b} {r['label']} | {r['about']} | {r['foe_level'] or 'none'} | {span} |")
+    out += ["", "The player each is for, by how they build their character.", "", *players_table()]
+    out += ["", "How hard a dungeon's own dangers hit. Each is set by the middle build for health (stamina first), in armour. "
+            "`Damage` is before armour. The last figures are how many such hits kill a health-first player / a stamina-first player / a mage in robes.", "",
+            "| Band | An ordinary enemy's good hit | It kills in | A heavy hit: a big creature, a boss | It kills in | A trap that hits squarely |", "|---|---|---|---|---|---|"]
+    for b in IDS[1:]:
+        r, cells = band(b), []
         for k in ("ordinary", "heavy"):
             lost, raw = blow(b, k)
-            cells.append(f"{r['dungeon']['hits_to_kill'][k]} kill (takes {lost}, damage {raw})")
-        cells.append(f"takes {round(p['health'] * r['dungeon']['trap_share'])}, {round(100 * r['dungeon']['trap_share'])}% of their health")
-        out.append(f"| {b} {r['label']} | " + " | ".join(cells) + " |")
+            cells += [f"damage {raw}, takes {lost}", _hits(b, k)]
+        out.append(f"| {b} {r['label']} | " + " | ".join(cells) + f" | takes {round(player(b)['health'] * r['dungeon']['trap_share'])} |")
     out += ["", "What stands in the country between places, and what a place there pays.", "",
             "| Band | Creatures' blows, against Skyrim's own | Creatures' health | Hostile creatures, against Skyrim's | Most in one cell | Longest foe "
             "| Bands of people: chance in a cell, size, gear | Loot tier |", "|---|---|---|---|---|---|---|---|"]
@@ -111,14 +127,13 @@ def tables() -> str:
 
 
 def guide_table() -> str:
-    """The short table the dungeon guide shows."""
-    out = ["| Danger band | The player to design for | Health | Stamina | An ordinary enemy kills them in | A boss's heavy blow kills in | A trap takes |",
-           "|---|---|---|---|---|---|---|"]
+    """The short tables the dungeon guide shows."""
+    out = players_table()
+    out += ["", "How many hits kill each of them (health first / stamina first / mage):", "",
+            "| Danger band | An ordinary enemy's good hit | A boss's heavy blow | A trap takes |", "|---|---|---|---|"]
     for b in IDS[1:]:
-        r, p = band(b), player(b)
-        k = r["dungeon"]["hits_to_kill"]
-        out.append(f"| {r['label']} ({b}) | About level {p['level']} | {p['health']} | {p['stamina']} | {k['ordinary']} good hits | {k['heavy']} "
-                   f"| {round(100 * r['dungeon']['trap_share'])}% of their health, about {round(p['health'] * r['dungeon']['trap_share'])} |")
+        r = band(b)
+        out.append(f"| {r['label']} ({b}) | {_hits(b, 'ordinary')} | {_hits(b, 'heavy')} | about {round(player(b)['health'] * r['dungeon']['trap_share'])} health |")
     return "\n".join(out)
 
 

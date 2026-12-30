@@ -7,8 +7,8 @@
 1. **There are no constructs.** No bound kind, place fight or quest line has an automaton, golem or centurion
    (`newworld/sources/ecology/bindings.json`, `newworld/story/data/db/place_give.jsonl`, `story/design/quests/lines/`).
    The nearest things are the miregaunt (a walking mass of plants and masonry) and summoned creatures.
-2. **One swing can kill a new character.** The player who belongs in D5 has about 300 health and good armour, and takes five and three
-   of these ([danger](../../../design/danger.md), "The player each band is for"; never judge against 100 health). As built between places, a D5 predator hits for 147 and a D5 giant for 273
+2. **One swing can kill a new character.** The player who belongs in D5 has about 250 to 440 health, by build. One without magic, in good armour, takes five to seven of the first and three or four of
+   the second; a mage in robes takes two ([danger](../../../design/danger.md), "The player each band is for"; never judge against 100 health). As built between places, a D5 predator hits for 147 and a D5 giant for 273
    (`docs/design/ecology.md:232-245`). A dungeon's own placed foes are set by the place's files, not by this rule.
 3. **Health never comes back by itself, stamina comes back fast, and there is no estus flask.** This is the frame for
    every fight (section A).

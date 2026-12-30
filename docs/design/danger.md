@@ -14,24 +14,34 @@ The tables are written from `bands.json` by `python3 -m tools.newworld.bands wri
 
 <!-- bands:start (python3 -m tools.newworld.bands write) -->
 
-| Band | What it's like | Foes' level | The player it's for | Health | Stamina | Can climb in one go |
-|---|---|---|---|---|---|---|
-| D0 Safe | Inside a city or town: guards keep it. | none | anybody | | | |
-| D1 Settled | Busy roads through the calm coast: wildlife and the odd thief. | 1 | level 5 (1 to 10) | 116 (a mage perhaps 108) | 112 (a mage perhaps 104) | 14 m (13 m) |
-| D2 Wild | Countryside away from the roads: predators, bandits and tribal hunters. | 10 | level 15 (10 to 20) | 156 (a mage perhaps 128) | 142 (a mage perhaps 114) | 19 m (15 m) |
-| D3 Dangerous | The deep swamp and the edges of the interior: large predators, outlaw strongholds. | 20 | level 25 (20 to 30) | 196 (a mage perhaps 148) | 172 (a mage perhaps 124) | 23 m (16 m) |
-| D4 Deadly | The interior heartland and the haunted ruins: Hist-guarded land, undead, the worst of the swamp. | 35 | level 35 (30 to 40) | 236 (a mage perhaps 168) | 202 (a mage perhaps 134) | 27 m (17 m) |
-| D5 Lethal | The province's heart and its worst ruins: what few travellers come back from. | 50 | level 50 (40 and up) | 296 (a mage perhaps 198) | 247 (a mage perhaps 149) | 34 m (20 m) |
-
-What a dungeon's own dangers take from that player. Damage is given before armour, for blows; a trap's is what the player loses.
-
-| Band | An ordinary enemy's good hit | A heavy hit: a big creature, a boss | A trap that hits squarely |
+| Band | What it's like | Foes' level | The player's level |
 |---|---|---|---|
-| D1 Settled | 8 kill (takes 14, damage 17) | 4 kill (takes 29, damage 34) | takes 23, 20% of their health |
-| D2 Wild | 6 kill (takes 26, damage 35) | 3 kill (takes 52, damage 69) | takes 47, 30% of their health |
-| D3 Dangerous | 5 kill (takes 39, damage 60) | 3 kill (takes 65, damage 101) | takes 88, 45% of their health |
-| D4 Deadly | 4 kill (takes 59, damage 107) | 2 kill (takes 118, damage 215) | takes 142, 60% of their health |
-| D5 Lethal | 3 kill (takes 99, damage 219) | 2 kill (takes 148, damage 329) | takes 237, 80% of their health |
+| D0 Safe | Inside a city or town: guards keep it. | none | any |
+| D1 Settled | Busy roads through the calm coast: wildlife and the odd thief. | 1 | about 5 (1 to 10) |
+| D2 Wild | Countryside away from the roads: predators, bandits and tribal hunters. | 10 | about 15 (10 to 20) |
+| D3 Dangerous | The deep swamp and the edges of the interior: large predators, outlaw strongholds. | 20 | about 25 (20 to 30) |
+| D4 Deadly | The interior heartland and the haunted ruins: Hist-guarded land, undead, the worst of the swamp. | 35 | about 35 (30 to 40) |
+| D5 Lethal | The province's heart and its worst ruins: what few travellers come back from. | 50 | about 50 (40 and up) |
+
+The player each is for, by how they build their character.
+
+| Danger band | Level | Health first, no magic | Stamina first, no magic | Mage |
+|---|---|---|---|---|
+| Settled (D1) | About 5 | 128 health, 112 stamina, climbs 14 m | 116 health, 124 stamina, climbs 16 m | 112 health, 104 stamina, climbs 13 m |
+| Wild (D2) | About 15 | 198 health, 142 stamina, climbs 19 m | 156 health, 184 stamina, climbs 25 m | 142 health, 114 stamina, climbs 15 m |
+| Dangerous (D3) | About 25 | 268 health, 172 stamina, climbs 23 m | 196 health, 244 stamina, climbs 33 m | 172 health, 124 stamina, climbs 16 m |
+| Deadly (D4) | About 35 | 338 health, 202 stamina, climbs 27 m | 236 health, 304 stamina, climbs 42 m | 202 health, 134 stamina, climbs 17 m |
+| Lethal (D5) | About 50 | 443 health, 247 stamina, climbs 34 m | 296 health, 394 stamina, climbs 55 m | 247 health, 149 stamina, climbs 20 m |
+
+How hard a dungeon's own dangers hit. Each is set by the middle build for health (stamina first), in armour. `Damage` is before armour. The last figures are how many such hits kill a health-first player / a stamina-first player / a mage in robes.
+
+| Band | An ordinary enemy's good hit | It kills in | A heavy hit: a big creature, a boss | It kills in | A trap that hits squarely |
+|---|---|---|---|---|---|
+| D1 Settled | damage 17, takes 14 | 9 / 8 / 7 | damage 34, takes 29 | 5 / 4 / 4 | takes 23 |
+| D2 Wild | damage 35, takes 26 | 8 / 6 / 5 | damage 69, takes 52 | 4 / 3 / 3 | takes 47 |
+| D3 Dangerous | damage 60, takes 39 | 7 / 5 / 3 | damage 101, takes 65 | 5 / 3 / 2 | takes 88 |
+| D4 Deadly | damage 107, takes 59 | 6 / 4 / 2 | damage 215, takes 118 | 3 / 2 / 1 | takes 142 |
+| D5 Lethal | damage 219, takes 99 | 5 / 3 / 2 | damage 329, takes 148 | 3 / 2 / 1 | takes 237 |
 
 What stands in the country between places, and what a place there pays.
 
@@ -53,7 +63,7 @@ More that goes by band, each kept where it is used: how far apart encounters sta
 ## The player each band is for
 
 **Never judge a danger against 100 health and 100 stamina.** That is a level 1 character in the first minutes of the
-game. A thing is judged against the player its band is for, in the second and third columns above. The owner's words
+game. A thing is judged against the player its band is for, in the tables above, and how that player has built their character matters as much as their level. The owner's words
 (chat, 2026-12-30): "D5 should be instant death to a level 1 player, and a decent challenge to a player of equivalent
 level to a Skyrim end-game player."
 
@@ -71,21 +81,32 @@ A playthrough is cut into fifths, and each fifth is given a band:
   quest is usually finished at about level 30 to 40, and players who do most of the game end at 50 to 65. One player was
   level 23 after 30 hours, and an average PC player had put in 75 (Todd Howard, 2012). Early levels go by faster than later ones, so the first
   fifth is the shortest in hours.
-- **Health and stamina** start at 100 each, and each level adds 10 to health, stamina or magicka
-  ([UESP: Attributes](https://en.uesp.net/wiki/Skyrim:Attributes), read as a search summary). A typical character is taken to put four in
-  ten into health and three in ten into stamina. Two real ones that players described: level 22 with 170 health and 140 stamina, where
-  this gives 184 and 163; and level 56 with 350 and 300, where it gives 320 and 265.
-- **People differ.** The figure for a mage is somebody who put nearly everything into magicka. Look at both. A danger
-  that the typical player just survives will kill the mage, and that's all right.
+- **Health and stamina** start at 100 each, magicka too, and each level adds 10 to one of them
+  ([UESP: Attributes](https://en.uesp.net/wiki/Skyrim:Attributes), read as a search summary). Where those points go depends on the build:
+
+| Build | Of every ten points | What it's taken from |
+|---|---|---|
+| Health first, no magic (a warrior) | 7 health, 3 stamina | A [suggested build](https://gamerguides.com/skyrim/guide/character-creation/suggested-builds/legendary-breton-build) with no magicka has about 500 health and 300 stamina at about level 61, which is two to one |
+| Stamina first, no magic (an archer, a thief, a two-handed fighter who lives by power attacks) | 4 health, 6 stamina | Our estimate. Some players put [3 to 2 or more into stamina](https://steamcommunity.com/app/489830/discussions/0/4676423350587062338) until it reaches about 200, and then turn to health, so late in the game this build may have more health and less stamina than the table says |
+| Mage | 6 magicka, 3 health, 1 stamina | Players' advice of [3 magicka to 2 health](https://steamcommunity.com/app/489830/discussions/0/4676423350587062338), with a little for carrying and running |
+
+- **Plenty of players mix them,** and fall between the three.
+- **Which one to design for.** The dungeon figures are set by the build in the middle for health, stamina first. Then look at the
+  other two. A warrior can take one or two more hits. A mage in robes dies in nearly as many at the start, in about half as many from D3, and from D4 a boss's heavy blow kills them outright. That's
+  allowed: they fight from a distance, and have protective spells, healing and helpers. A trap must not be the end of every mage each time, so its figure stays under
+  a mage's full health in every band.
+- **Climbs** go by stamina, so the archer gets far higher than the warrior, and the mage barely higher than at the start. A climb
+  that everybody has to make is set by the mage.
 - **Armour.** Skyrim takes 0.12% off a blow for each point of armour, and 3% more for each piece worn, up to 80%
   ([UESP: Armor Rating](https://en.uesp.net/wiki/Skyrim:Armor_Rating), read as a search summary). How much a band's gear really gives
-  has not been measured. The working figures are 15% in D1, 25, 35, 45, and 55% in D5.
+  has not been measured. The working figures are 15% in D1, 25, 35, 45, and 55% in D5. They're used for both builds without magic, though light armour
+  probably gives less. A mage is counted in robes with no protective spell up, so with none.
 - **None of this is levelled to the player.** The figures are for the designer. A D5 place is the same at level 1 and at level 60
   (decision 0035).
 
 **Is what stands between places right by this?** Yes, and nothing has to change. A D5 predator's blow is 147, which kills a
-level 1 character at once, armour and all. It kills the level 50 player that D5 is for in five blows, and a giant's does
-in three. In D2, D3 and D4 a predator takes four or five. So one creature's blow keeps pace with the player and does not outrun them. What makes the
+level 1 character at once, armour and all. Of the level 50 players that D5 is for, it kills the stamina-first one in five blows, the
+health-first one in seven and a mage in robes in two. A giant's does it in three, four and two. In D2, D3 and D4 a predator takes four or five for the stamina-first player. So one creature's blow keeps pace with the player and does not outrun them. What makes the
 higher bands deadlier is that there are more creatures, bigger ones, and each lives longer. A dungeon's own enemies and
 traps are set harder than that, by the second table. `tools/newworld/ecology/toughness.py` checks the creatures against these players.
 
