@@ -986,6 +986,173 @@ Another way to surprise the player is to place the creature switched off and to 
 | All | 502 | 47 | 455 |
 <!-- /table -->
 
+## 6. What our installed dungeon mods add to the game's own traps and pieces
+
+### What was found
+
+- **The mods mostly reuse the game's own traps.** Eleven of the 16 mods with interiors place no trap or trigger base of their own. King of the Murkmire has the widest set: 11 trap and trigger bases that it places, in Xanmeer or swamp dress.
+- **Only one trap in them hurts in a new way for our setting.** The vine and the Hist root of King of the Murkmire and Curse of Cipactli lash whoever comes near. They run on Dragonborn's tentacle script, for 100 to 350 damage by the level of the place, and they fit Black Marsh as they stand. Hot mud in King of the Murkmire is the game's lava under another look, at 150 at once and 15 a second for 4 s, the same at every level.
+- **The Xanmeer pieces are ready to use.** Dart port, plate, pedestal, lever, puzzle lever, turning pillar, large gate and folding bridge all have Argonian meshes and run on the game's own scripts. The one new idea is the magic barrier that lets the bearer of a Vakka stone pass and shuts again behind him.
+- **Sirenroot has the richest moving pieces, and hardly a base for them.** It is made of buttons and unseen volumes with a script on each placed piece: water that rises to lift the player, water on a timer, cubes that slide into steps, a lever whose handle breaks, gems moved between pedestals and climbs along a fixed line.
+- **Wyrmstooth adds four things worth taking as ideas:** a room that floods, a lake that drains, draugr that keep coming out of fog behind him, and lightning that strikes a chain of points at random.
+- **No mod has a better disarm.** Not one of their traps can be disarmed by hand, and none asks for a skill.
+
+### How it was measured
+
+- Eighteen plugins of the NewWorld profile have dungeons of their own or pieces made for dungeons. All of them were read into one index together with the game, by `python -m tools.dungeon_measure.index mods`, and measured by the same code as sections 1 and 2. A piece counts as the mod's own when its record is in the mod's plugin.
+- **Vigilant, Glenmoril and Beyond Reach are not held.** They are not in the profile, in the mod folders or anywhere else on the build machine, so nothing about them can be read here.
+- Damage steps rise with the level of the place, as in section 1. The dungeon count needs a location with a dungeon keyword, and most mods give their interiors none, so "4 in 0" means four pieces in interiors with no such mark.
+- Most new set-ups in the mods are not new bases. They are plain triggers, buttons and levers with a script of the mod's own on the placed piece. The last table gives those, read from the scripts' sources. The sources of Project AHO and Nyhus are not held: AHO's rows rest on the function and property names in its compiled scripts and say less for it.
+
+### What each mod uses
+
+<!-- table:mods used -->
+| Mod | Interiors of its own | Pieces of the game placed there, the most used | Pieces of its own placed there |
+|---|---|---|---|
+| Black Marsh | 24 | portcullis 21, spears 15, cage door of a bridge 3, lever 3, bear trap 1, tripwire 1 | none |
+| Black Marsh North | 11 | portcullis 8, resonator 6, spinning blade on a rail 3, bone alarm 3, piston 2, pull chain 2 | none |
+| Valenwood | 22 | portcullis 16, oil pool 7, lever 5, retractable bridge 3, hanging oil lamp 3, secret wall 1 | none |
+| Xanmeer tileset | 0 | none | none |
+| Ayleid resources | 0 | none | none |
+| Depths of Skyrim | 6 | lever 2, retractable bridge 2, oil pool 1 | none |
+| King of the Murkmire | 92 | spike bed 69, poison gas 63, flame jet 57, spears 56, poison flower 29, explosive gas 25 | dart port 76, tentacle 27, rotating pillar 20, swinging blade 18, lever 17, button 10, flame jet 9, lava 9 |
+| Sirenroot | 12 | falling rock 53, secret wall 22, pressure plate 4 | button 63, lever 4 |
+| Here There Be Monsters | 1 | none | valve 1 |
+| Curse of Cipactli | 23 | explosive gas 17, bone alarm 10, falling rock 8, tripwire 2, lever 2, retractable bridge 2 | tentacle 4 |
+| Bloodmoon dungeons | 44 | ballista or crossbow trap 3, bone alarm 3, trap door 2, hanging oil lamp 1, oil pool 1, falmer fence gate 1 | none |
+| Solstheim dungeon pack | 16 | falling rock 34, dart port 22, pressure plate 21, spears 13, oil pool 13, spell trap with a soul gem 12 | none |
+| Project AHO | 34 | pressure plate 28, lever 1 | pressure plate 113, valve 5, lever 1 |
+| Caves of Morrowind | 22 | falling rock 33, portcullis 23, lava 21, pull chain 8, trigger volume for a trap 7, resonator 6 | lever 2 |
+| Moonpath to Elsweyr | 15 | none | none |
+| Wyrmstooth | 49 | oil pool 78, flame jet 66, falling rock 66, pressure plate 44, bone alarm 32, lever 19 | claw door ring 11, portcullis 1 |
+| Nyhus | 53 | spears 14, portcullis 8, oil pool 7, lever 6, secret wall 5, pressure plate 4 | button 4 |
+| Journey to Baan Malur | 239 | oil pool 6, spike bed 6, secret wall 5, lever 3, poison gas 2, lava 2 | spike bed 1, lever 1 |
+<!-- /table -->
+
+### Traps and triggers of the mods' own
+
+<!-- table:mod traps -->
+| Kind | Mod | Base | Id | Mesh | Script | What sets it off | Who sets it off, or who is hurt | How it is avoided or disarmed | Ready again | Damage, easiest to hardest | Indoors in dungeons; outdoors |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| swinging blade | Ayleid resources | ccBGS_ARTrapBladeSwinging01 | 000801 | ARTrapSwingingBlade01.nif | bladetrap, traphitbase | not placed indoors | any creature | none unless its lever stops it | yes, or it runs without end | 30, 40, 50, 60, 70, 80 (above level 10, 15, 20, 25, 30) | 0 in 0; 0 |
+| dart port | King of the Murkmire | XanmeerTrapDartPortSingle01 | 056D58 | trapdartportsingle01.nif | darttrap | lever 4, pressure plate 1, weight pedestal 1 | any creature | none; empty the plate or cut the wire's line first | yes | 1 + 3 Poison Damage for 7 s, 1 + 4 Poison Damage for 13 s, 1 + 5 Poison Damage for 13 s, 2 + 5 Poison Damage for 14 s, 2 + 6 Poison Damage for 9 s, 3 + 6 Poison Damage for 9 s (above level 10, 15, 20, 25, 30) | 6 in 1; 0 |
+| dart port | King of the Murkmire | XanmeerTrapDartPortSingle01Child | 056D59 | trapdartportsingle01.nif | none | lever 36, pressure plate 19, weight pedestal 13, nothing linked 2 | any creature | none; empty the plate or cut the wire's line first | yes | its parent port's dart | 70 in 1; 0 |
+| flame jet | King of the Murkmire | XanmeerTrapFlamethrower01 | 06196F | TrapDartPortSingleDwe01.nif | trapflamethrower | lever 8, a scripted volume 1 | any creature | none | yes, 7 s a burst | 40, 40, 40, 40, 40, 40 Flames a second (above level 25, 30, 35, 40, 45) | 9 in 1; 0 |
+| lava | King of the Murkmire | HotMudDamageTrigger | 0E157A | no mesh | dlc1ld_lavatriggerscript | always on; nothing linked 9 | any creature | none | always on | 150 Massive Fire Damage for 1 s + 15 Lingering Fire Damage for 4 s, the same at every level | 9 in 2; 3 |
+| spike bed | King of the Murkmire | AYLDTrapLongSpikes01 | 099567 | ARTrapLongSpikes01.NIF | ccbgs_arspiketrapscript | fallen on | any creature that falls on it | none | always on | 40, 60, 70, 80, 90, 100 (above level 6, 10, 14, 18, 22) | 0 in 0; 0 |
+| swinging blade | King of the Murkmire | XanmeerTrapBladeSwinging01 | 401A17 | TrapBladeSwinging01.nif | bladetrap, traphitbase | trigger volume for a trap 18 | any creature | none unless its lever stops it | yes, or it runs without end | 30, 40, 50, 60, 70, 80 (above level 10, 15, 20, 25, 30) | 18 in 1; 0 |
+| swinging spiked wall | King of the Murkmire | XanmeerTrapWallWood | 406B80 | WallTrapWooden.nif | traphitbase, trapswingingwall | pressure plate 2 | any creature | none | yes | 75, 100, 125, 150, 175, 200 (above level 10, 15, 20, 25, 30) | 2 in 1; 0 |
+| tentacle | King of the Murkmire | ArgoniaVineTrap01 | 07F56E | vinetrap.nif | dlc2trapapotentacle, traphitbase | the player comes near; nothing linked 15 | any creature outside its own faction | none | yes | 100, 150, 200, 250, 300, 350 (above level 30, 38, 46, 54, 62) | 15 in 1; 10 |
+| tentacle | King of the Murkmire | HistRootTrap01 | 0A32D4 | vinetrap.nif | dlc2trapapotentacle, traphitbase | the player comes near; nothing linked 12 | any creature outside its own faction | none | yes | 100, 150, 200, 250, 300, 350 (above level 30, 38, 46, 54, 62) | 12 in 1; 0 |
+| tentacle | Curse of Cipactli | CIPHTBMHistRootTrap | 903FFC | TreeRootTrap.nif | dlc2trapapotentacle, traphitbase | the player comes near; nothing linked 4 | any creature outside its own faction | none | yes | 100, 150, 200, 250, 300, 350 (above level 30, 38, 46, 54, 62) | 4 in 1; 12 |
+| spike bed | Journey to Baan Malur | ccBGS_ARTrapLongSpikes02 | 19B738 | ARTrapLongSpikes01.NIF | ccbgs_arspiketrapscript | fallen on; nothing linked 1 | any creature that falls on it | none | always on | 40, 60, 70, 80, 90, 100 (above level 6, 10, 14, 18, 22) | 1 in 1; 0 |
+| pressure plate | Black Marsh | 01pRESSUREpLATE | 1EED04 | TrapStonePressurePlate02.nif | pressureplate | weight on it | anything on it, a dropped object too. A placed plate can be set to the player only or to skip a faction | Light Foot: its holder does not set it off (chance read from LightFootTriggerPercent, 100) | yes, when nothing stands on it | none of its own | 0 in 0; 1031 |
+| pressure plate | King of the Murkmire | AYLDTrigPressurePlate01 | 099566 | ARTrigPressurePlate01.NIF | ccbgs_arpressureplatescript | weight on it | anything on it, a dropped object too. A placed plate can be set to the player only or to skip a faction | Light Foot: its holder does not set it off (chance read from LightFootTriggerPercent, 100) | yes, when nothing stands on it | none of its own | 0 in 0; 0 |
+| pressure plate | King of the Murkmire | XanmeerTrapPressurePlate | 056D5B | trappressureplate.nif | pressureplate | weight on it | anything on it, a dropped object too. A placed plate can be set to the player only or to skip a faction | Light Foot: its holder does not set it off (chance read from LightFootTriggerPercent, 100) | yes, when nothing stands on it | none of its own | 3 in 1; 0 |
+| weight pedestal | King of the Murkmire | XanmeerTrapPedestal01 | 056D57 | trapnorpedestal01.nif | pressurereleaseplate | the thing on it is lifted off | whoever empties it | none: put a weight back and it is ready again | yes, when a weight lies on it again | none of its own | 1 in 0; 0 |
+| weight pedestal | King of the Murkmire | XanmeerTrapPedestal01KJQ | 4EFAAF | trapnorpedestal01.nif | kajinjatquestpedestalscript | the player uses it with the crystal on him; no weight is felt | the player only |  | no | none of its own | 2 in 1; 0 |
+| pressure plate | Project AHO | DwaSpChTrapPressurePlate01 | 5AC3FA | DwaSpChTrapPressurePlate01.nif | pressureplate | weight on it | anything on it, a dropped object too. A placed plate can be set to the player only or to skip a faction | Light Foot: its holder does not set it off (chance read from LightFootTriggerPercent, 100) | yes, when nothing stands on it | none of its own | 113 in 1; 0 |
+<!-- /table -->
+
+### Moving pieces of the mods' own
+
+<!-- table:mod pieces -->
+| Piece | Mod | Base | Id | Record | Mesh | Script | How it is worked | Can it be undone | Indoors in dungeons; outdoors |
+|---|---|---|---|---|---|---|---|---|---|
+| barricade that is broken down | King of the Murkmire | CypressStockadeBarricade01Activator | 055581 | ACTI | stockadebarricade01.nif | stockadebarricade01activatorscript | struck until its health (125 or 150) is gone | no | 0 in 0; 0 |
+| button | King of the Murkmire | AYLDButton01 | 099564 | ACTI | ARSwitch01.NIF | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 10 in 2; 0 |
+| button | Nyhus | NyhusinAyleidImpButton | 09468F | ACTI | ImpButton01.nif | traplever | pressed by hand | yes | 4 in 0; 0 |
+| button | Sirenroot | ccBGS_ARButton01Siren | 003B93 | ACTI | ARSwitch01.NIF | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 39 in 0; 0 |
+| button | Sirenroot | ccBGS_ARButton01SirenAmethyst | 0960D8 | ACTI | arswitchamethyst01.nif | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 4 in 0; 0 |
+| button | Sirenroot | ccBGS_ARButton01SirenEmerald | 05EDA5 | ACTI | arswitchemerald01.nif | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 5 in 0; 0 |
+| button | Sirenroot | ccBGS_ARButton01SirenHide | 05916E | ACTI | ARSwitch01.NIF | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 0 in 0; 0 |
+| button | Sirenroot | ccBGS_ARButton01SirenInvis | 207AE5 | ACTI | arswitch01nocol.nif | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 2 in 0; 0 |
+| button | Sirenroot | ccBGS_ARButton01SirenRuby | 05EDA3 | ACTI | arswitchruby01.nif | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 4 in 0; 0 |
+| button | Sirenroot | ccBGS_ARButton01SirenRubyInvis | 1F87D5 | ACTI | arswitchrubynocollision01.nif | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 0 in 0; 0 |
+| button | Sirenroot | ccBGS_ARButton01SirenSapphire | 05EDA4 | ACTI | arswitchsapphire01.nif | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 6 in 0; 0 |
+| button | Sirenroot | ccBGS_ARButton01SirenTopaz | 0960DC | ACTI | arswitchtopaz01.nif | ccbgs_arbuttonscript, traplever | pressed by hand | yes | 3 in 0; 0 |
+| cage or cell door | Journey to Baan Malur | ImpJailDoor03 | 0C656C | DOOR | ImpJailDoor01.nif | none | a door: by hand, by key or by lockpick | yes | 0 in 0; 0 |
+| cage or cell door | Journey to Baan Malur | MetalCageLongGate02 | 33BC4A | DOOR | MetalCageLongGate01.nif | none | a door: by hand, by key or by lockpick | yes | 5 in 1; 0 |
+| cage or cell door | Journey to Baan Malur | MorrImpJailDoor01 | 150C6A | DOOR | mwimparchdoorjail01.nif | none | a door: by hand, by key or by lockpick | yes | 8 in 0; 0 |
+| cage or cell door | Journey to Baan Malur | MorrImpJailDoor02 | 150C6B | DOOR | mwimparchdoorjail02.nif | none | a door: by hand, by key or by lockpick | yes | 7 in 0; 0 |
+| claw door ring | Wyrmstooth | WTBarrowDragonKeyholeActivator | 71A8D3 | ACTI | PuzzleDoorKeyHoleIvory.nif | defaultblockfolloweractivation, dunfolgunthurdragonkeyholeactivator | turned by hand; the keyhole takes the claw | the rings yes, the door no | 10 in 1; 0 |
+| claw door ring | Wyrmstooth | WTPuzzleDoorKeyHole | 27979C | ACTI | PuzzleDoorKeyHoleIvory.nif | hallofstorieskeyholescript | turned by hand; the keyhole takes the claw | the rings yes, the door no | 1 in 1; 0 |
+| folding stairs | Ayleid resources | ccbgs_ARPitRetractableStairs02 | 00084D | ACTI | ARPitRetractableStairs02.nif | saplayanimationonactivate | a signal | yes | 0 in 0; 0 |
+| folding stairs | King of the Murkmire | XanmeerTrapPlatformStairs01 | 00B041 | ACTI | TrapNorPlatformStairs01.nif | none | a signal | yes | 2 in 1; 0 |
+| lever | Caves of Morrowind | DweTramLever01 | 351B59 | DOOR | DweLever01.nif | none | pulled by hand | yes, every pull sends its signal again | 2 in 1; 0 |
+| lever | Project AHO | DwaSpChLever02 | 592817 | ACTI | DwaSpChLever02.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 1 in 1; 0 |
+| lever | Journey to Baan Malur | MetalLever01BaanABGate | 41C9F5 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01BaanCGEast | 41C9F6 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01BaanCGWest | 41C9F7 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01BaanDGWest | 431086 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01BaanED | 41C9F0 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01BaanRPBridge | 41C9F3 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01BaanRPGate | 41C9F2 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01BaanSGEast | 412754 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01BaanSGWest | 412755 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01BaanTDGate | 41C9F4 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 0 in 0; 1 |
+| lever | Journey to Baan Malur | MetalLever01NoName | 463CF5 | ACTI | MetalLever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 1 in 1; 0 |
+| lever | King of the Murkmire | XanmeerLever01 | 056D5C | ACTI | lever01.nif | norlever01script, traplever | pulled by hand | yes, every pull sends its signal again | 17 in 2; 0 |
+| lever | Sirenroot | EVGSirenUseLever | 04C1E2 | ACTI | no mesh | none | pulled by hand | yes, every pull sends its signal again | 4 in 0; 0 |
+| lift worked by a lever | Project AHO | DwaSpChFacadeLiftLeverLoadDown | 45CB1A | DOOR | DwaSpChFacadeLiftLeverLoadDown01.nif | none | by hand: the lever is a load door, and the ride is the loading | yes, by the lever at the other end | 3 in 1; 0 |
+| lift worked by a lever | Project AHO | DwaSpChFacadeLiftLeverLoadUp | 45CB1B | DOOR | DwaSpChFacadeLiftLeverLoadUp01.nif | none | by hand: the lever is a load door, and the ride is the loading | yes, by the lever at the other end | 3 in 1; 0 |
+| portcullis | King of the Murkmire | XanmeerPortcullisLarge01 | 0468D9 | ACTI | LargeGate01.nif | default2stateactivator | a signal | yes, each signal turns it over; a placed one can be set to move once only | 5 in 2; 0 |
+| portcullis | Wyrmstooth | WTNorSmallPortGate | 8678BB | ACTI | ImpPortcullisSmall01.nif | norportcullisscript | a signal | yes, each signal turns it over; a placed one can be set to move once only | 1 in 1; 0 |
+| puzzle lever | King of the Murkmire | XanmeerPuzzleLever01 | 0468DA | ACTI | lever01.nif | defaultpillarpuzzlelevernofurn | pulled by hand; opens the way if every pillar is right, else fires up to four things | yes | 5 in 2; 0 |
+| retractable bridge | Ayleid resources | ccBGS_ARRetractableBridge01 | 000800 | ACTI | ARRetractableBridge01.nif | default2stateactivator | a signal | yes | 0 in 0; 0 |
+| retractable bridge | Journey to Baan Malur | BaanCityDrawbridge01 | 3D59B6 | ACTI | drawbridge.nif | default2stateactivator | a signal | yes | 0 in 0; 2 |
+| retractable bridge | King of the Murkmire | XanmeerRetractableBridge01 | 62B2EE | ACTI | skyhavenretractablebridge01.nif | default2stateactivator | a signal | yes | 1 in 1; 0 |
+| rotating pillar | Ayleid resources | ccBGS_ARPuzzlePillar | 00084C | ACTI | ARPuzzlePillar.nif | defaultpuzzlepillarscript | turned by hand to one of three faces | yes | 0 in 0; 0 |
+| rotating pillar | King of the Murkmire | XanmeerPuzzlePillar01 | 056D5D | ACTI | puzzlepillar01.nif | defaultpuzzlepillarnofurn | turned by hand to one of three faces | yes | 20 in 2; 0 |
+| spell barrier | King of the Murkmire | XanmeerMagicBarrier | 611C0D | MSTT | FXDA16BarrierDoor.nif | none | switched off by its quest; the one in the Forebears' Holdout takes a carried key piece | no | 0 in 0; 0 |
+| spell barrier | King of the Murkmire | XanmeerMagicBarrierActivator | 62B2E9 | ACTI | fxXanmeerbarrierdoor.nif | da16barriereffectscript | switched off by its volume, the row below | yes | 7 in 4; 0 |
+| spell barrier | King of the Murkmire | XanmeerMagicBarrierTrigger | 611C08 | ACTI | no mesh | xanmeermagicbarrierscript | the player walks into it with a Vakka stone on him | yes, it comes back when he leaves | 7 in 4; 0 |
+| valve | Project AHO | DwaSpOrganValve01 | B44564 | ACTI | DwePipeValve01.nif | none | turned by hand | yes; a placed one can turn back and forth | 1 in 1; 0 |
+| valve | Project AHO | DwaSpOrganValve02 | B44565 | ACTI | DwePipeValve01.nif | none | turned by hand | yes; a placed one can turn back and forth | 1 in 1; 0 |
+| valve | Project AHO | DwaSpOrganValve03 | B44566 | ACTI | DwePipeValve01.nif | none | turned by hand | yes; a placed one can turn back and forth | 1 in 1; 0 |
+| valve | Project AHO | DwaSpOrganValve04 | B44567 | ACTI | DwePipeValve01.nif | none | turned by hand | yes; a placed one can turn back and forth | 0 in 0; 0 |
+| valve | Project AHO | DwaSpPipeValve | 1AFD9E | ACTI | DwePipeValve01.nif | none | turned by hand | yes; a placed one can turn back and forth | 2 in 0; 0 |
+| valve | Here There Be Monsters | HTBMChaoskampfValve | 01E43F | ACTI | DwePipeValve01.nif | dwepipevalve01script, htbmchaoskampfvalvescript, traplever | turned by hand | yes; a placed one can turn back and forth | 1 in 0; 0 |
+<!-- /table -->
+
+### Set-ups made by a script of the mod's own
+
+<!-- table:mod works -->
+| Set-up | Mod | How it is worked | Who is hurt | What undoes it | Script | Pieces that carry it |
+|---|---|---|---|---|---|---|
+| barrier that lets a stone's bearer through | King of the Murkmire | the player walks into the volume in front of it with one of the listed Vakka stones on him; the barrier goes | nobody | comes back when he leaves the volume | xanmeermagicbarrierscript | 7 |
+| roots that block a way | King of the Murkmire | the player hits them with anything; they draw back and what they block opens | nobody | no | histrootblockerscript | 12 |
+| corrupted amber on a Hist | King of the Murkmire | the player takes the amber; the healed tree is switched on in place of the sick one | nobody | no | corruptedhistamberscript, kotmhuluxinoagcorruptedamberscript | 4 |
+| pedestal that asks for its crystal | King of the Murkmire | the player uses it with the crystal on him and picks an answer | nobody | no | kajinjatquestpedestalscript | 2 |
+| climb along a fixed line | Sirenroot | the player uses a marked spot; his controls are taken and he is slid along two or three points at 125 to 145 units a second | nobody | can be used again; says so when the way is blocked | evgsrvanillatraversalscript | 19 |
+| tremor that drops stones | Sirenroot | the player, or one companion at one point of the story, walks into a volume; the camera shakes for 1 s and the linked fall is let go | whoever stands under the linked falling rock | no, once each | evgsr06quakes | 8 |
+| rising or falling water | Sirenroot | a button, a lever, a gem lifted from its pedestal or a volume; the water plane slides to a marker at 40 to 70 units a second | nobody by the script | no, each once; it is how the player reaches a higher level | evgsr02waterrisescript, evgsr04waterrisescr, evgsr07leverbreak, evgsr08waterrise1, evgsr08waterrisesecond, evgsr09waterraisetop1, evgsrescape02 | 9 |
+| water on a timer | Sirenroot | a button; the door shuts, the water rises, stands for about 17 s and falls again | nobody by the script | ready again after about 30 s | evgsr05watertimer | 1 |
+| button on a timer that shuts its own way | Sirenroot | a button works a linked piece and works it back after a set time | nobody | ready again after the same wait | evgsr03basicwater1 | 4 |
+| pressure ring | Sirenroot | anything that walks into the ring works a linked button from afar | nobody | one kind works once, the other again and again | evgsrbasicactivateringonce, evgsrbasicactivateringmult | 6 |
+| gem pedestal | Sirenroot | the player takes a gem from one pedestal and sets it in another; a door opens | nobody | no | evgsr02sapphire2script, evgsr03placeeemerald, evgsr04topazscript, evgsr05citrineplace, evgsr06takeruby, evgsr07emeraldtake, evgsr08prismatic1 | 9 |
+| lever whose handle breaks | Sirenroot | the lever moves three stone cubes and its handle snaps; a handle taken from another lever mends it | nobody | yes, with the other handle | evgsr08cubeleverss, evgsr08takelever | 2 |
+| stone cubes that slide into steps | Sirenroot | a lever; each cube slides to its marker at 90 to 125 units a second with a chain's noise, and a climbing spot is switched on | nobody by the script | no | evgsr07leverbreak, evgsr07shortcutlever, evgsr08cubeleverss | 3 |
+| soul gems that feed a barrier | Sirenroot | the player takes both gems; each beam dies, then the barrier bursts | nobody | no | evgsr10blacksoulgems | 2 |
+| assassin set behind the player | Sirenroot | a volume switches on a killer at a marker, only while the player is under the place's curse | the player, by the fight | no, once | evgsr05activatesin1 | 1 |
+| lightning at random | Wyrmstooth | always, while the cell is loaded: a bolt every 8 to 10 s at one of a chain of markers | whoever stands at the marker, by the spell | never stops | wtrandomlightningstrikesscript | 10 |
+| draugr that keep coming out of fog | Wyrmstooth | a volume, by chance; fog rises round the player, and after 8 s draugr appear one by one behind him, never more than five at a time | the player, by the fight | ends by itself after half an hour of the game's time or when he leaves | wtdraugrswarmscript | 7 |
+| room that floods | Wyrmstooth | a trigger volume; the roar starts, after 2 s the jet, after 4 s the water rises at 70 units a second | nobody by the script: the player can drown | goes back when the cell loads again | wtrisingwaterscript | 1 |
+| lake that drains | Wyrmstooth | the player sets the lexicon in its stand; the water falls at 60 units a second for 56 s | nobody | no | wtlexiconlakedrain | 1 |
+| sword or claw that is a key | Wyrmstooth | the player sets the thing in its stand or takes it back; the gate opens or shuts with it | nobody | yes, by taking it back | wtbarrowswordinstonemanager, wtrustedclawpedestalscript | 2 |
+| claw plate that opens a hidden wall | Wyrmstooth | the player uses it with the claw on him | nobody | no | wtrefectorykeyholeactivator | 2 |
+| font that casts on the player | Wyrmstooth | the player uses it | nobody: it helps | again and again | wtmagickafontscript | 2 |
+| piece that answers one draugr only | Wyrmstooth | a draugr that the player controls walks into the volume | nobody | no | wtdraugrswitchactivate | 1 |
+| way through a portal | Project AHO | whoever the script allows walks in and is moved to the other end with a flash and a boom | nobody | again and again | dimonoidershipportal | 18 |
+| acid tank | Project AHO | a volume, at one stage of its quest; steam is switched on | one actor of the quest | no | dimonoiderdsq04acidtrigger | 1 |
+| spheres that wake together with their doors | Project AHO | a sphere joins a fight or dies; up to three doors move | nobody by the script | not readable: the script is held compiled only | dimonoiderbhalzarf10 | 14 |
+| pipe valves that change water's heat | Project AHO | a valve; the lamps and meters change, and the water's spell turns from hot to cold | not readable: the script puts a hot, a cold or a plain spell on the player | yes, by the valve | dimonoid25water | 1 |
+| organ whose valves change its pitch | Project AHO | four valves each move a needle; the organ then plays | nobody | yes | dimonoidertonchanger, dimonoiderorgan | 4 |
+| cube port | Project AHO | the player uses it with the cube on him; the cube goes in and a button wakes | nobody | no | dimonoidermqcube01, dimonoidermqcube02 | 2 |
+| Welkynd stone that casts | Ayleid resources | a linked trigger; it casts one of nine spells straight ahead, at a marker or at whoever set it off, first after half a second | whoever the spell hits | not disarmed: it has no soul gem to take | samagictrapnosoulgem | 0 |
+| sick Hist set alight | Curse of Cipactli | the player uses it; the burning tree is switched on and screams | nobody | no | ciphtbmhistburnscript | 3 |
+<!-- /table -->
+
 ## 8. Stealth: what the game's records say about being seen and heard
 
 ### The settings

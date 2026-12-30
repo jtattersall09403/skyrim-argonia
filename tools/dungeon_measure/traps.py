@@ -237,7 +237,7 @@ def rows(ix: dict) -> list[dict]:
         if grp not in ("trap", "trigger", "alarm"):
             continue
         x = got[g] if g in got else None
-        out.append({"id": f"{g & 0xFFFFFF:06X}", "plugin": SOURCE[g >> 24], "edid": b["edid"], "kind": name, "group": grp, "model": b.get("model") or "", "scripts": sorted(b["vmad"] or {}),
+        out.append({"id": f"{g & 0xFFFFFF:06X}", "plugin": ix["order"][g >> 24], "edid": b["edid"], "kind": name, "group": grp, "model": b.get("model") or "", "scripts": sorted(b["vmad"] or {}),
                     "damage": damage(ix, b), "level": dict(x["level"]) if x else {}, "options": {k: v for k, v in x["opts"].items() if v} if x else {},
                     "fired_by": dict(x["by"].most_common()) if x else {}, "placed_indoors": x["in"] if x else 0, "cells": len(x["cells"]) if x else 0,
                     "dungeons": len(x["dungeons"]) if x else 0, "in": sorted(x["dungeons"]) if x else [], "placed_outdoors": x["out"] if x else 0})
