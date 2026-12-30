@@ -86,7 +86,7 @@ A dungeon isn't designed once. It goes round two loops, one of review and one of
 3. **Find out what players disliked,** and why.
 4. **Look for how many different jobs it can do.** The best mechanics change job from room to room. In Sen's Fortress the boulder is a danger, then a clock, then the thing that fills a pit, then a tool you aim. Weak ones only get longer, or come in greater numbers.
 5. **Write down more variants than you need,** twice as many at least. Keep the ones that make the player think or plan in a new way. Drop those that only look different.
-6. **Test each one that's left.** Does it make sense said aloud? Would this place have it? Can our game do it? For the last, quote a source or try it.
+6. **Test each one that's left.** Does it make sense said aloud, and is every word of that true of the rooms as they're drawn? Would this place have it? Can our game do it? For the last, quote a source or try it.
 7. **Put the list in the design,** with where each came from and which you dropped. The next designer to use that mechanic starts from yours.
 
 ### Who you're designing for
@@ -279,7 +279,7 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 ### How to make one
 
 1. **Choose the mechanic** from section 10, and say in one line what everything here does. "Darts fly down the lane while anything stands on the plate. Stones stop darts."
-2. **Write the last room first.** It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either. Counting the ways it can be set doesn't settle that. These two tests do. Let a program play it at random: if it gets out one time in three, the puzzle solves itself. Then write down the plan that a sensible person would try first. It should fail, near the end, for a reason they can see.
+2. **Write the last room first.** It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either. Counting the ways it can be set doesn't settle that. These two tests do. Let a program play it at random: if it gets out one time in three, the puzzle solves itself. Then write down the plan that a sensible person would try first. It should fail, near the end, for a reason they can see. **The rooms in the middle have to pass both tests as well,** or most of the dungeon is easy and only its end is hard. Only the first room, which teaches, is let off. Have somebody who hasn't read the answer try each room, working only from what the player sees, and write down how far their first plan got.
 3. **Work backwards.** Each earlier room uses one part of that answer. Change **one** thing at a time: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
 4. **Let the first room show the rule without explaining it.** In a dangerous band that will often kill them.
 5. **Never let two rooms have the same answer.** Three plates with three weights is one room. To check, write for each room the one thing the player has to realise. If two of those sentences say the same, it's one room, even if the layout, the route and the settings are all different.
@@ -700,7 +700,7 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 6. **When you get to hit back.** After which attacks, and for how long. More than one good opening. Then take their health from the table in section 1, and count: how many blows does each opening give, and so how many openings does the fight need? Count an opening in seconds: how long it lasts, less the time to run in, divided by how often a blow lands ([danger](danger.md)).
 7. **Whether it changes,** and when. The boss of a major dungeon always does, in several stages (below). Elsewhere many good fights do and some don't. It could be set off by their health, by the time, by where you are or by something you did. If it changes, it isn't only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
 8. **How the dungeon comes into it.** In a major dungeon, what you've learnt matters here. Elsewhere it may.
-9. **How a clever player makes it easier,** where it comes naturally: a pool drained, a pillar brought down on them, their food poisoned beforehand. They still have to be beaten.
+9. **How a clever player makes it easier,** where it comes naturally: a pool drained, a pillar brought down on them, their food poisoned beforehand. They still have to be beaten. Go through the boss's attacks one at a time, and say what each does to somebody who's halfway through the trick. A trick that the table of attacks says would get them killed isn't an answer.
 10. **What they leave.** Something that was theirs.
 
 **Using the room**

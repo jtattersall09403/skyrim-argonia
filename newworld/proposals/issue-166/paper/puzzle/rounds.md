@@ -151,3 +151,86 @@ The new ruling lets the dead walk here. I've left them lying. The record has liz
 - Whether a first-timer sees soon enough that the low gallery's light is backwards.
 - Whether luring the Sunfed into the ring feels fair in the game, with one and a half seconds to spare.
 - Trials 1 to 3 of section 12.
+
+## Loop 1, round 2: a fresh reader's review of the design (2026-12-30)
+
+**It doesn't pass yet, but it's close.** The low gallery now has an idea of its own and it's the best room in the building. One serious thing is wrong: the trap that wins the boss fight asks the player to do what the boss's own table of attacks says will get them killed. After that, the garden is easier than it should be, and four statements in the design are untrue by its own files.
+
+I marked it before I opened this file. I read `design.md` whole, `plan.json` and `maps.txt`. I ran a copy of `spire.py` outside the repository, and wrote a small program that walks every state of `plan.json` (climbs left out, 8,826 states). I tried each gallery from its plan and its table of doors before I read its answer.
+
+### How far my own first plans got
+
+I had the plan and the table of what each eye sees, which a player has to work out by walking about. So I had it easier than they will.
+
+- **The high gallery.** My first plan was the answer. The only thing to notice is that the first haul stops in the middle, so the south-east slab is still shut and you have to turn again. For an opening room that's fine.
+- **The garden.** My first plan was the answer, all nine acts, with nothing going wrong. Fetch the shield, carry it north, hang it, go round without it. Once you know that the line runs from the northern eye to the way out, each step is the only useful one.
+- **The low gallery.** My first order of pulls was south, west, north, north, east, east, and it works. It's the short answer, not the one that section 5 gives first. I can't claim the lane as solved. The page tells you that the stone "has to go in dark" before it gives the steps, so I'd read the point before I could find it. From what the player sees, I'd have filled the stone at the cup on the walk and run at the door. That's exactly the late failure that the design wants, and the cure is two pulls away, which is just right.
+
+### Rules broken
+
+**Serious**
+
+1. **"Every timed move is worked out from the plan at the game's own speeds" (section 14), and "For each, what it looks like, what to do" (section 9).** The two answers have to agree, and here they don't. The trap in section 6 has the player turn the winch "as its head comes through the arch, and go on round the ring, west", which is a straight run with the beast behind. The table of attacks says of the charge, 88, "from 6 metres or more", that what doesn't beat it is "Running from it". The lunge "covers six metres" and going back from it fails too. By the design's own timings the beast is about seven metres behind at that moment. Nothing says which attacks it uses in the ring, or how fast the charge is.
+
+**Middling**
+
+2. **"If it gets out one time in three, the puzzle solves itself" (section 4, step 2).** Section 9 says that the random player gets out of the garden "one time in three". My run gives 36 in the hundred within 40 acts and 75 within 100. The rule is written about the last room, and the low gallery passes it at one in ten. But the garden is a third of the dungeon, and it's also the gallery where the first good plan doesn't fail.
+3. **"Nothing contradicts itself" (the table of marks, "Making sense").** See faults 3 and 4.
+
+**Small**
+
+4. **"No smoke. Smoke is never part of a puzzle, a trap, a fight" (section 10, and the owner's ban).** Section 2 says, "At a little over one second your sleeve smokes". It's only a warning, but it's the player's one warning in every room. Let the sleeve brown and glow at the edge, or let it hiss.
+5. **"Everybody who lives there eats and drinks something, and it comes from somewhere" (section 13).** The Sunfed is explained by the sun magicka it lies in. The five small lizards aren't. The wardens kept one, so where did the others come from, and what do they live on in a sealed building?
+
+**Checked and kept.** I went through section 1's rules, section 4's ten steps, and sections 8 to 10, 13 and 14. Deadliness fits the band, and the damage and health come from its table. There's a short way out. Every trap has a sign, and each one is faint. Nobody is shut in. The boss can't be skipped, because the pin needs it dead. Its room was chosen for it, with cover that's used up. Climbing gains nothing. The builders had a reason for everything. No two rooms ask for the same realisation. The research is there, with what was dropped. The length is over the guide's figure and the reason is given.
+
+### Does it do what this kind is for?
+
+**Yes.** It's one mechanic, made of the building, and it changes its job in every room: a thing to send away, a thing to hide from an eye, a thing that's safe when it's near, a thing you carry, and a thing you drop on somebody. The last gallery's first good plan fails in the last two seconds for a reason you can see.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| **The idea** | 9 | "A winch only ever pulls it towards you." It now has a reason too: each side of the hollow had to have its hour with the stone | The racks doing something in a room, so that a player who never reads a relief still guesses what the place was for |
+| **Pull** | 9 | From the first gallery you can see a point of light with "something long and pale" under it. The way out of the first gallery is beside you and shut, and the way out of the last one is ahead of you and open | The beast moving from the very first haul (fault 3) |
+| **The areas** | 8 | The low garden, the broken ring with its spur and the light on the ceiling, the dark lane, and the ride are all different. But three areas are still the same square of 37 metres with a walk five metres wide, and you walk 609 metres of it if you make no mistakes | One stretch of the garden that isn't a walk round the edge: a sunken bed to go through, or a side that's crossed at another height |
+| **The challenge** | 8 | The low gallery and the lane are a 9. The garden is a fine idea that gives way to the first sensible plan | A garden where the first plan fails late (fault 2) |
+| **Enemies and bosses** | 8 | Shutting the beast in the dark, losing each door as you use it, then dropping the sun on it, is a fight that belongs only here. The lizards make shade mean two things. But every enemy has the same body, and the trap and the attacks don't agree | Fault 1 put right, and one small lizard that asks for something other than "back into the shade" |
+| **Traps and surprises** | 9 | The closet catches the careful player, and the grey shape on its wall says so afterwards. The spur's hood shades one side only. The two in the lane are woken by the light you need | A surprise in the garden that isn't the lizard on the west side. It has none |
+| **Making sense** | 7 | The rules are clean, and the beads on the hoods say what each pull changed. Four statements in the design are wrong (faults 1, 3 and 4) | Those put right |
+| **Pace and length** | 8 | Each gallery ends in somewhere quiet, and the lane and the ride are quick. The garden and the low gallery are 239 and 248 metres for somebody who already knows, one straight after the other | The last lap of the garden shorter, or changed by something that has happened since |
+| **The story and the people** | 9 | The six burnt attackers, the marks under the slab, the three pegs and the arm over each face tell it with nothing written | Where the small lizards came from, shown by one thing |
+| **The reward and the end** | 9 | The staff's light in the slit, the mirror shield with its grip bitten off, and the ride up past your own shield on its hook | A reason in the last fight to be glad of the staff, or to be sorry that you haven't got it |
+| **Being remembered** | 9 | "I had to leave my only bit of shade hanging on a wall and run home without it." The light that shuts the door in your face is a second one as good | The beast that follows the sun being true for the whole hour |
+
+### Faults, worst first
+
+1. **The boss's trap and its attacks don't agree.** *A small change, and the times worked out again.* Say which attacks it uses in the ring and why. For instance, it might have no room to rake the sand and charge, or the lunge might be the price of being late. Then put those into the second-by-second table. Two figures in that table are also wrong on the design's own squares. The winch is at 12,34 and the ring's corner is 10 metres from it, and not "17 metres on, at the corner": at 3.5 seconds the player is well round it. From that corner on to the north arch is about 46 metres, and not "68 metres round". The second part of the fight has no table at all, and it's described as the harder one.
+2. **The garden can be solved by going straight forward.** *A new part, and perhaps a little research.* Its idea is right and has to stay. What's missing is a plan that looks right and fails near the end. The black eye on the east wall is meant to be that, but it fails at once and costs a short walk. Look at whether the order can matter, so that hanging the shield too early shuts off the way round. Then run the random player again, and aim for well under one in three.
+3. **The best promise is only kept for one gallery.** *A small change.* The seven answers say, "I was leading it about for an hour before I met it", and area 9 says, "You've been leading it about for an hour." The table of surprises and section 12 have it move only while the player is in the low gallery, which is the last third. Let it move from the first haul, where it can be seen from above, or change the sentence. The first is much better.
+4. **Two things the design says about its galleries aren't so.** *A small change each.*
+   - Section 2 says that somebody who goes back up for the shield "can have it in the low gallery, where it saves them burns and opens nothing". In `plan.json` nobody can. In none of the 8,826 states is the shield in the player's hands anywhere outside the garden, because the garden's way out needs it on the hook whenever the sun is there, and with the sun lower the north of the garden is cut off. Take the sentence out, or open a way.
+   - Area 6 and section 5 say that the six-pull answer needs "two runs of up to fourteen metres". `spire.py` finds six pulls as soon as it's allowed seven metres, and the longest run in the light on that route is 6.8. So the short answer is hardly braver than the long one. It also passes the closet while that's shut, and it meets the lizard on the hood only at the fifth pull. Decide if you want that, because it's the order I took.
+5. **The small rules:** the smoking sleeve, and the small lizards' food and origin. *A small change each.*
+
+### Were the last round's faults cured?
+
+**Yes, nearly all.** The low gallery has its own answer. The machine has a purpose. The research is there. The boss can't be strolled past. The lizards are where the script says, the lift is explained and played by the checker, the light is proved with the heights in, and its cost is added up. The areas are better but not finished, because the outline of the walk is the same three times. The figures for the Sunfed's cold spells now agree with each other. The question about how the trap is closed was answered with a table, and that table has the new faults above.
+
+### What to keep
+
+- All of the low gallery and the lane, and above all how cheap it is to try again after the door shuts in your face.
+- The closet, its slit of light, and the shape on its wall.
+- The garden's idea, the thorn that grows only in the shade, and the walk home without cover.
+- The beads on the hoods.
+- Losing each door as you use it, and the third brake that looks like the first two.
+- The purpose of the machine, and the last day told by things.
+- The ride.
+
+### For the guide
+
+1. **Play the boss's answer against its table of attacks.** Section 9 asks for both and never asks whether they agree. For every trick that beats a boss, go through its attacks one at a time and say what each does to somebody in the middle of the trick.
+2. **Say which rooms the random test is for.** Section 4 gives it for the last room only. In a dungeon of three puzzles the middle one needs a figure too, and the first may be let off.
+3. **A sentence for a friend has to be true.** Question 1 of section 13 could ask for the lines in the room script that make it so.
+4. **When the design says that a player can do something extra, ask the plan checker whether they can.** It's only asked about what's needed, so a promise that nothing depends on is never tested.
