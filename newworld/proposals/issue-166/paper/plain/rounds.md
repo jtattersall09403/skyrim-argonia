@@ -425,3 +425,143 @@ This answers both readers. `design.md`, the plan and the maps are changed. `plai
 - **Story.** When she's beaten, Teeba-Lan comes up the well to be paid.
 - **Reward.** Her boarding hook for a fighter, and the surveyor's ring, among the dead guards, for a mage.
 - **Remembered.** Fault 3 above.
+
+## Loop 1, round 3: a fresh reader's review of the design (30 December 2026)
+
+**It doesn't pass yet.** Every serious fault of the last round has been worked on, and most have gone. The building fits, nobody is paid without beating Safiya, and running at her no longer ends her first stage. Two things keep it back. It still does five or six jobs in the way the Pitch Cut does them, and its best device, a noise that you hear from outside and that covers you at the end, is also Fort Blackdoor's. After those come several places where the smugglers or the truck do something that doesn't make sense. Ten of the eleven marks are under 9.
+
+**How I read it.** I read the guide, its plain example, the owner's words, the place's record, the list and the design. I wrote my marks and faults in a scratch file before I opened this one, and I haven't changed a mark since. The checker finds no fault from either way in (4,908 and 2,160 states). I measured the hall and the drowned gallery again from the design's own squares. I made my table against the Pitch Cut after reading the whole design, so I had already seen the designer's table. I didn't open `plain.js`.
+
+### Rules broken
+
+1. **"Three or more, and you've built the example again" (section 13). Serious.** The table is under fault 1.
+2. **"No trick twice", and "read against the list first" (section 13). Moderate to serious.** The sawing is "from the grass, and louder at the gate", and then it covers you as you come over the kerb. Fort Blackdoor's own design says that its hammer "can be heard from the boat stop", "gets louder on every floor", and "turns out to be how you get in". That's the same device doing the same job, in the same danger band, in two of the first five dungeons. The list says it too ("at the end a run while a hammer hides the noise").
+3. **"Follow everything big that moves... how wide that is" (section 13). Moderate.** The truck's last ten metres don't work. See fault 3.
+4. **"Count the seconds from where the player comes in to where the boss stands" (section 9). Moderate.** It's been done, but the distance is wrong. See fault 4.
+5. **"Read down the columns. Where several rows running say the same, redraw one" (section 1). Small to moderate.** The light column says "Black" for rooms 8, 9, 10, 11 and 12, one after another. Rooms 5, 7 and 13 are black too, with a glow, a small light or bright cracks.
+
+**Checked and kept to.** I went through the rules of section 1 one at a time, and then sections 3, 8, 9, 10, 12 and 13.
+
+- *Danger.* The harm and the health are the band's own figures, and nothing follows the player's level.
+- *The way out* is about 50 metres, and opens only from inside.
+- *Traps.* Each has something faint to notice: the rope ends, the nail, the grit, the nutshells, the trodden line on the beam, the bare floor.
+- *Nobody is shut in,* from either way in, for a climber too.
+- *The boss can't be skipped.* The 200 gold buys iron and quiet and nothing else.
+- *Climbing.* The well is the 22 metres allowed, and a mage needs 42 stamina more, which the potions below it give.
+- *One-way drops.* The staging leans out, and the design says what follows if somebody gets up it.
+- *Water isn't a lock.* I measured 8 metres from the mouth of the gallery to the first air, 9.1 to the second, 7.5 to the third and 6 to the well.
+- *Cover* is decided in every room.
+- *Ore.* Four veins of iron, one of them richer, and gold in the hole.
+- *The rest.* There's no smoke and no odd rule. The length has its reason in writing.
+
+### Does it do what this kind is for?
+
+**Yes.** It's a mine you'd believe in, held up by its shape, its fights, its traps, its finds and what happened there. It has no gimmick, and nobody would laugh at the sentence.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| **The idea** | 8 | Birds as tall as houses, shot in a valley under a mine, and thieves selling the bones. It belongs to Soulrest and to nobody else | A shorter sentence. At the moment it has four parts, and the last two are the route |
+| **Pull** | 8 | The numbered bone through the bars (room 4), the thin daylight far down in the cavern (7), the finger to the lips (16) | A reason to go into the fern wood that can be seen from the ledge. The leap is more tempting than anything down there |
+| **The areas** | 8 | The cavern along its top and then across its floor, the valley, the rope under water, the well. They fit, so you could draw them | Light, or a different surface underfoot, somewhere in rooms 8 to 12 |
+| **The challenge** | 8 | The four ways through the berths (6), going past the vein or digging it (7), the beam and the alit (15) | The wood asking for more than two alits in lanes. It's the largest space here and has the least in it to work out |
+| **Enemies and bosses** | 8 | Each of the crew wants a different answer. Dral falling and Safiya coming down is a fine change | The run at her timed from the real distance, and Dral where he'd really be in time |
+| **Traps and surprises** | 9 | Hask in the hole you ran to (12), somebody else's vein (7), the silence in the squeeze (10) | The truck's end made possible, since it's the biggest surprise of all |
+| **Making sense** | 7 | Most things have a good reason. The hall that has just talked to you and doesn't care, and the watchman who breaks the wall that keeps him alive, don't | Fault 2 and fault 3 put right |
+| **Pace and length** | 8 | Loud and quiet are well mixed as far as the ledge, and the squeeze can go wrong now | For whoever leaps, something between the ledge and the well besides fish |
+| **The story and the people** | 8 | The guards, then the bird under the rope, then the number on every bone, each changing the last. The *Pelican*, and why she comes down | Teeba-Lan's ending reaching everybody. It hangs on a visit to a rock that the best jump in the place goes straight past |
+| **The reward and the end** | 8 | The first gate from behind, three owners for the feathers, "That's a whole one" | An ending that isn't also the Pitch Cut's |
+| **Being remembered** | 7 | The valley and the bird are only here. The noise that covers you, the unpaid man on the rock and the barrier by the front door are somewhere else as well | Faults 1 and 2 of the rules above |
+
+### Faults, worst first
+
+1. **It's still the Pitch Cut in too many places. Serious. It needs a new part in two or three jobs, and fresh ideas for them.** This is my own table:
+
+   | The job | In the Pitch Cut | Here | The same? |
+   |---|---|---|---|
+   | The living person you find | A man on a shelf four metres up, with the beast below him. The boss has done him out of his wages, and he goes up and settles with him at the end | A man on a rock four metres up, with the beasts below him. The boss hasn't paid him, and he comes up and settles with her at the end | Yes. The mood has changed. The height, the beasts, the debt and the last scene haven't |
+   | Getting behind the boss | Straight up from the lowest part into the room behind the barrier, and the noise matters | The same | Yes |
+   | How it ends | You open the barrier that you saw from the wrong side near the start, and the front door is seconds away | The same | Yes |
+   | The sound of the place | People singing at their work, heard from the second room, gone by the sixth | People sawing at their work, heard from the grass, gone on the lower level | Yes |
+   | The daring short cut | Jump off the ledge into the dark of the great shaft, and miss the middle | Jump off the staging into the dark of the great cavern, and miss the middle | Yes |
+   | The richest ore | Behind the props | Holding up a slab with a prop under it | Nearly |
+   | Who shoots first | An archer in a light across a great drop | An archer by a light across a great drop | Half. What sets her off is new, and good |
+   | The boss's weapon | A bow, from cover | A crossbow, from a platform | Half |
+   | What changes the last fight | The rescued man | Dral falling | No |
+
+   The designer's table counts one, and a "cousin". It compares moods where it should compare jobs. *Cure:* don't touch the well, because it's the best climb in the place. Change Teeba-Lan and the ending. He could be somewhere else, doing something else, and want something that isn't wages. The ending could use what only this place has. The bird has to go out by that gate and up that stair, for instance, and nobody has yet asked what the player does about that. Then give either the sawing or the jump another job.
+
+2. **The hall has met you, and carries on as if it hadn't. Serious for making sense. A few lines, and perhaps one good new scene.**
+   - J'mhad speaks to you at the bars, and Safiya may come as well. You refuse to pay, or she refuses you. Then you walk ten metres and find a man sewing with his back to you and two asleep. The hall saws on, and is "warned" only if Tiran gets to the gate. But "nobody who has seen the hall goes home and talks about it" is her one rule. So what does she do about somebody who has just looked in? She may think that the berths will deal with you. She may send word, or stop the saw and listen for a minute. Any of them would do, but it has to be written.
+   - **The sawing stops when the truck goes, and the design never says that it starts again.** For the slab it does: "a minute later it starts again". Everybody has to send the truck, so this happens in every game, and the climb up the well needs the saw. Say how long it stops, and why the crew go back to work when their own alarm has just gone off. The truck is only let go on something that has come up from the valley.
+   - **Corvus breaks the wall that keeps him alive.** The wall is there because an alit ate a man. If you've paid, he and Hask attack you for throwing the brake, because it "lets the alits in". If you haven't, he throws it himself, at one person with a torch. Give him a reason, such as panic, or believing that the truck will stop short. Hask could curse him for it.
+   - **A crate round a bird that's going to be taken down.** They're building the crate up round the standing bird, and "when it's done the bird comes apart, goes out by the gate". The gate is two metres wide and the bird is eight long. So the crate has to be taken apart as well, and nobody has said why they'd build it there. One line could mend it: each side is being made and numbered to fit, like the bones.
+
+3. **The truck can't end where it's said to. Moderate. A small change to the drawing.** "It fills the tunnel", which is three metres wide. It goes through the plank wall into a gallery three metres wide, and "ends against the rock on the north side of the gap, clear of the way through". If it's as wide as the tunnel, it blocks the gallery. The alit that then attacks you was asleep right against the far side of that wall, in the truck's way. The design doesn't say either whether the truck kills somebody who's standing on the cavern floor in front of it: only the track has deadly lengths. *Cure:* make the truck about 1.8 metres wide, with the rails to one side of the track, and say where a person can't squeeze past. Widen the gap, or have the truck strike its edge and slew into the cavern. Put the alit two or three metres off to the side. Give the cavern floor its own deadly lengths.
+
+4. **The run at Safiya is shorter than the design says. Moderate. Work out the table again, and perhaps move Dral.** On the design's own squares, the shortest way from the south side of the kerb to the foot of the steps is 18 to 19 metres by the south and 21.5 to 23.5 by the north. The design says 26 and 30. That's 3.4 or 3.5 seconds at a run and 2.6 at a sprint, where it says 5.0 and 3.7. Dral is there between 1 and 2.5 seconds. It's worse for somebody who came up under the saw, because nobody stirs until they're three metres from the kerb. They have about 15 metres left, which is 2.1 seconds at a sprint, so they can beat him to the steps. The push still stands, and the first stage still doesn't end, so this isn't last round's fault again. But the claim that he's always in the way is false, and so is the time of the second bolt.
+
+5. **The leap takes away the best country in the dungeon. Moderate. A small change.** The ledge is the best moment. The most exciting thing to do there is to jump, it hurts nobody, and it lands you at the rope. Whoever does it misses the wood, the rock, the pyramid, the gloves, the second bed and Teeba-Lan, and with him the last scene. The table says that all this is meant. I'd still give the leaper a reason to look back once they're ashore, such as something of Teeba-Lan's by the rope, or the washing seen from below.
+
+6. **Black, black, black. Small to moderate.** Rooms 8 to 12 need one light of their own. The pay office is the obvious place, or the winding floor.
+
+7. **Small slips.**
+   - Teeba-Lan is owed "a hundred for each bird", and "he has done eight". If Safiya's dead he takes one hundred. If she's alive she says that the hundred was for a whole one. Say which bargain was made.
+   - The strongbox hangs at the bottom of the well, where the player climbs out of the water. Say whether it can be seen or got at from below, and what somebody good with locks can do.
+   - The design doesn't say what five alits, one of them huge, have lived on in a closed valley. The lake has fish, so a line about it would do.
+
+### The two checks
+
+**Is it the worked example again?** Yes, in five jobs, with one more nearly and two by half. See fault 1.
+
+**Everything that runs, from start to end, and what happens when it stops:**
+
+| What | Where it goes, with heights | When it stops |
+|---|---|---|
+| Water | Rain on the hill (+4 to +7), through three holes in the roof (-8), to the lake (-34.6). The lake, the gallery and the well stand at that one height. The spill goes down through cracks in the limestone. It only runs down, and nothing is driven by it. **It works** | Nothing to stop. The mine at -20 is 14 metres above it and stays dry |
+| Air | Out of the valley, along the lower gallery (-20), through the gaps in the plank wall, up the cavern and the passages (-12), and out of the shaft (0), smelling of leaves. **It works** | It isn't stopped. When the wall breaks, more comes. A line about the draught would be a nice touch |
+| Daylight | Through the holes (-8) to the valley and the ledge (-20), then along the gallery to the wall. Thin lines before it breaks, a square of day after. **It works.** The cavern ought to look different after the truck, and nobody says so | At night there's none. The way isn't lost, but the lines in the cavern are what shows it |
+| The truck | From the winding floor (-12), down 24 metres of track to -20, across 18 metres of floor, through the wall. **It fails at the end** (fault 3) | The cable and the drum drive nothing else. The wall goes, an alit wakes, Corvus comes down and the saw stops. All of that is written, except when the saw begins again |
+| The saw | Two people at the trestle (-12), heard on the grass (0) by the stair, at the gate, faintly in the cavern, and down the well | The slab stops it for a minute. The truck stops it for nobody knows how long. A warning stops it for good. When it stops for good, the sound on the grass stops too, which is right |
+| The chain and the box | From the water at the foot of the well to the kerb (-11.2), by the windlass, in half a minute | Nothing else hangs on it |
+
+### The last round's faults
+
+I read them after marking.
+
+| Last round | Now |
+|---|---|
+| The levels don't fit | Gone. Every space has a box, the checker passes them, and there's a section |
+| Running at Safiya ends her first stage | The fault is gone. The distances in its cure are wrong (fault 4) |
+| The Pitch Cut's skeleton | **Not gone.** Teeba-Lan no longer turns the fight, and Meeli has a new reason to shoot. But the new last scene, where he comes up to be paid, brings back a likeness that had been cut |
+| The quest pays somebody who skips the boss | Gone from the design. The quest and the record are known about |
+| Openings not counted | Gone. The sums for each stage come out right |
+| Length, and the pickaxe | Gone |
+| Rooms 8 to 10 too quiet | Gone. Corvus at the end of the squeeze is very good |
+| The slab's sign too plain | Gone. The clean grit is just right |
+| Slips | Gone |
+
+**"Being remembered" was 8 and is 7,** for the same reason as last time. The guide says to stop polishing when a mark stays low for two rounds, and to do new research and change the part.
+
+### What to keep
+
+- The valley, and the ledge at the end of the black gallery.
+- The cavern along its top and then across its floor.
+- Meeli's secret vein, and the light that goes out.
+- The squeeze, where voices ahead mean that they don't know about you, and silence means that they do.
+- Hask: "There's only room for one."
+- The grit under the slab, the beam, and the alit that goes through the planks.
+- The bird on the bed of the lake, and the number on every bone.
+- The cut rope, as the first sign that they know.
+- Safiya, Dral and the *Pelican*. She comes down for the one man who never blamed her.
+- The push, which answers the run without ending anything.
+- The three owners of the feathers.
+
+### For the guide
+
+1. **Compare jobs, and leave moods out of it.** The designer's table says "a bone-cutter who isn't in trouble" and calls it different, though he sits at the same height, over the same danger, with the same debt, and has the same last scene. Section 13 should ask for where they are, what's round them, what they're owed and what they do at the end. It should also ask about the sound of the place, the daring short cut and the first locked thing.
+2. **Put "what covers or announces the player" in the list of dungeons.** Two of the first five have a noise that's heard from outside and hides you at the end, and nothing in the list's columns would show it.
+3. **When a talk happens at a closed gate, say what both sides do next.** Another designer will put somebody friendly at the bars and forget that the whole place now knows the player is there.
+4. **When something stops that the player needs later, say when it starts again.** Section 1 asks what stops with it. It doesn't ask that.
+5. **Measure a run on the plan's squares, by program.** Here it was 7 metres out, and the whole table of seconds rests on it.

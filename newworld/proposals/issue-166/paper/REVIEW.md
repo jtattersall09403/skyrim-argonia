@@ -26,3 +26,6 @@ A place being hard, killing people without warning or leaving them lost isn't a 
 
 - **Is it the worked example again?** Read the example of its kind (`docs/design/dungeon-examples.md`) and make your own table of what the two have in common, one job at a time, before you look at the designer's. Three or more is a serious fault.
 - **Follow everything that runs,** such as water, a machine, air or light, from where it starts to where it ends, with a height at each point. Then stop it, and say what everything that it drove does next.
+- **Try each hatch, bolt and gate the player has opened as if it stays open for good.** If the plan calls it one way, ask what shuts it again.
+
+Run our tools with `~/.argonia/venv/bin/python`, from the root of the repository. The ordinary `python3` lacks what they need.
