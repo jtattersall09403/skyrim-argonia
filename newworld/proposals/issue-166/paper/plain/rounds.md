@@ -155,3 +155,103 @@ Safiya can't be bought, talked round or spared before she's beaten, and the priz
 ### Checked
 
 The plan checker finds no fault in 9,552 states, from the clearing and from Red Chimney, and it fails if the boss can be left out. `check` is clean. `run` wins with all three kinds of player. `monkey` played 20 times with no crash. I also played the hatch, the staging, the berths, the truck, the flooded gallery and the last fight with the dungeon master, and mended what I found.
+
+## Loop 1, round 2: a fresh reader's review of the design (30 December 2026)
+
+**It doesn't pass yet, but it's close.** This is a very good mine. Three faults are serious: the levels don't fit together, a sensible player can run straight past the best half of the boss fight, and the design still lets somebody be paid for the job without beating her. A fourth is that too much of the skeleton belongs to the guide's own example of a plain dungeon. Seven of the eleven marks are under 9, so the table doesn't pass either.
+
+I read the guide, its plain example, the owner's words, the place's record and its ties, the list and the design. I marked it before I opened this file. I ran the plan checker (no fault, 9,552 states) and I worked out the lines of sight in the hall from the plan's squares.
+
+### Rules broken
+
+1. **"Draw a section through the whole building as well", and "Check that every room fits under the one above it" (section 14). Serious.** There's no section. The plan checker says so itself: "there's more than one level and no `boxes`, so nothing shows that the floors fit together". They don't fit. The design says that north is up and every square is a metre, so the sheets can be laid over each other:
+   - **The drowned gallery doesn't reach the well.** The lower gallery comes out at the ledge, which fixes the valley against the mine: 62, 30 on the valley's sheet is 30, 55 on the mine's. The lake's `>` at 58, 4 is then at 26, 29 on the mine's sheet. The gallery runs about 31 metres north from there and 2 east, so it ends near 28, -2. The hauling well is at 61, 22. It misses by about 33 metres east to west and 24 north to south.
+   - **The valley stands where the clearing is.** Its floor is at -34 and its roof is "55 high", so the roof is 21 metres above the grass at the shaft. The east side of the lake then lies under the west side of the clearing, which is open to the sky at height 0. The record asks for a hillside, and the design never mentions one.
+2. **"A boss can't be skipped... The way on, the prize and the way out all wait until the boss is beaten" (section 9), and the owner's "you shouldn't be able to skip them". Serious, and small to mend.** Under "Paying": "They can stop at six pieces of ore and take Nuxal-Tei's 100 gold". So the place's quest can be finished and paid by somebody who never met her. The design says the opposite in three other places: 100 gold is for when "the quartermaster is left there as a buyer", which only happens after she's beaten; the plan's goal needs her beaten; and "For the guide" says "the peace comes after she's beaten".
+3. **"If yours does the same thing in the same way as one of them, do it another way" (section 1), and "No agent copies one" (the examples). Moderate to serious.** See fault 3. It's the likeness to the Pitch Cut.
+4. **What must be written about a boss: "how many openings that makes" (sections 9 and 14). Small.** The table gives the blows for each opening, and the text gives 30, 13 or 15 blows in all. Nobody has put the two together for each stage. Doing it would have shown fault 2.
+5. **The plain kind's length, "10 to 40 minutes", and eight to fifteen rooms for an ordinary mine (sections 2 and 3). Small.** This has 28 numbered rooms and takes 40 minutes to an hour. Dangerous country usually wants a long one, so I think it's right. The guide lets a reason beat the number, but the reason has to be written down.
+6. **"There's a pickaxe" in a mine (section 12). Small.** The only one mentioned is "half a pick handle". The quest has the player buy one in Soulrest, but somebody who walks in off the road can't dig.
+
+**Checked and kept to:** the band's damage, health and climbs (the well is exactly the 22 metres allowed, kerb and all). Every trap has something faint to notice. No trap or gate is without a reason. Nobody can be shut in, from either way in. The way out is short and opens only from inside. Water isn't a lock, and an Argonian has been thought about. Cover is decided in every room. Iron and gold belong to Cape Percar. There's no smoke, and nothing is set to the player's level. No trick or odd rule has been invented. The truck's times on the track are right: I worked them out again at 1.2 and 2.4 seconds.
+
+### Does it do what this kind is for?
+
+**Yes.** It's a mine you'd believe in, and it's carried by its shape, its people, its traps and what happened there. Nothing in it sounds like a game show. Nearly every room asks for something different, and the story can be read by somebody who opens no book.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| **The idea** | 8 | It says itself in one breath, and it rests on Soulrest's burnt mines and the wraxu, which are nobody else's | The sentence leads with the birds. At present the first two thirds of it could be any mine |
+| **Pull** | 9 | The sawing from the grass, the shut gate, the thin lines of daylight far down in the cavern (room 7), the hand lifted on the rock (room 16) | Something in the hall that's glimpsed through the hatch in room 4: one bone as long as a man, with a number painted on it |
+| **The areas** | 9 | The table of rooms holds up when you read down it. The cavern crossed at the top and then at the bottom, the valley, the rope under water and the well are all moved through differently | Levels that really fit, so that somebody could draw it from memory and be right |
+| **The challenge** | 8 | The staging in the dark, the four ways through the berths, the vein that brings the roof down, the climb in time with the saw | The end as good as the middle. The last fight is where it drops (fault 2) |
+| **Enemies and bosses** | 7 | Pell, Meeli, Hask and the old mother each want a different answer, and the room gives it. Safiya's second stage is good. Her first can be over in one bolt | A reason why nobody can just run at her, and a use for the bird that every kind of player needs |
+| **Traps and surprises** | 9 | The man in the refuge hole, the rats' line along the beam, the feathers missing from the middle of the floor, and a roof you bring down yourself | A fainter sign for the slab. A pale new prop among black ones, with a broken pick beside it, will be noticed at a walk |
+| **Making sense** | 7 | The bird, the crates, the truck and the listener now all have good reasons. The levels don't meet, and the 100 gold contradicts the rest | Rules 1 and 2 mended |
+| **Pace and length** | 8 | Loud and quiet are well mixed as far as the valley. Rooms 8, 9 and 10 are a rest, an archer who can't fight, and another rest. Rooms 21 to 25 have only fish between the player and the top of the well | One thing in rooms 8 to 10 that could go wrong |
+| **The story and the people** | 9 | The guards behind the trucks, the pictures, the bird under the rope and the numbers on the bones, each changing the last. "I'm a thief. I'm not that sort" | Teeba-Lan says or does something when he and Safiya are in the same room. She left him to die, and he sits on a crate and says nothing |
+| **The reward and the end** | 8 | You unbar the first gate from behind. The feathers have three owners to choose from, and one of them gives a named bow | The best thing here for a fighter or a mage. The gloves are for sneaking, and the bow and the crossbow are for archers |
+| **Being remembered** | 8 | The well under the saw and the bird beside it. Nothing else in the list has a valley inside it | Less of the Pitch Cut in its bones (fault 3) |
+
+### Faults, worst first
+
+1. **The levels don't fit together. Serious. A new drawing, and some moved rooms.** The figures are under rule 1. In the game the mine, the valley and the gallery could be separate places joined by doors, and nobody would fall through a wall. But the design makes a promise that depends on it: the plan in the pay office shows a dotted line from the "new find" to the well beside the gate, and working out that you'll come up behind the gate is one of the pleasures here. *Cure:* write `boxes` for every room, all from one corner, and let the checker prove it. Turn the gallery to run east from the lake for most of its length, or move the lake's mouth to its east side. Give the valley a lower roof or a hill over it, and say which. Then draw one section from the grass to the bottom of the well.
+
+2. **Anybody can run at Safiya and miss her whole first stage. Serious. A small change to the room, and some thinking about the fight.** The first stage ends "at half her health, or when somebody reaches her". It's about 14 metres from the well to the foot of her steps, along the north wall, and five more to the top. That's under four seconds at a run, and she takes eight to wind. Dral and J'mhad stand ten metres to the south on the far side of the bird, so they aren't in the way. The first thing any fighter tries against a woman with a crossbow is to run at her. It works, for the price of one bolt or none. Then the bird, the walking, the three firing places and the crates have done nothing, and those are "what you have to work out". She still has all her health and two helpers, so the fight isn't easy, but it's an ordinary one. *Possible cures:* put the steps where the run to them passes both of the others and all three firing places. Or have steps that she hauls up or kicks away, so that the way up has to be made or found. Or let the first stage end only at half her health, with something she does to whoever gets up there. Whatever it is, the face of the platform can be climbed in two seconds, so it needs an answer too. Then write out a likely fight for each of the three players, bolt by bolt. One line needs mending as well: the warrior goes "along the south side of the bird and up the steps", and the steps are at the north end.
+
+3. **It has the Pitch Cut's skeleton. Moderate to serious. A new part in one or two places, not a new dungeon.** Taken together, these are the same choices in the same jobs:
+
+   | In the Pitch Cut | Here |
+   |---|---|
+   | An archer across a great dark drop shoots as you step out on the ledge | Meeli, across the cavern from the staging |
+   | One of the crew, left for dead, sits on a shelf above a beast that keeps him there | Teeba-Lan, on the rock above the alits |
+   | You bring him up with you, and that turns the last fight against the boss who left him | Teeba-Lan again |
+   | You come up a shaft into the boss's store from below, and the noise of it warns them | The well, and the saw |
+   | The last one behind the gate has a bow and shoots from cover | Safiya's first stage |
+
+   Any one of these would be nothing. Five are a pattern, and the owner reads both. Teeba-Lan is the one to change, because he does two of the five. *Cure:* keep him, and change why he's there and what he's worth. He may not want to go home. He may have been put there to do something, or be hiding from the crew and not from the alits. Leave the well alone.
+
+4. **The quest pays somebody who skips the boss. Serious as a rule, and one sentence to mend.** Say that Nuxal-Tei pays nothing until Safiya is beaten, and that the ore alone gets thanks or the price of the ore. The quest's own text (`merchants.md`, quest 6) still sells her peace for 200 gold, and somebody who's allowed to has to change it.
+
+5. **Small slips.**
+   - The table of one-way things says that "the way back up is the track". It's also up Meeli's cliff, which the same table says everybody can climb.
+   - "Four veins of three pieces each" is followed by a table with five rows. One of them is the sack.
+   - Two of the five bosses in the list, Safiya and the man at Fort Blackdoor, are people who change to another weapon at half their health in Dangerous country. They're far apart on the map, so it breaks no rule, but the province shouldn't get a habit from its first five.
+
+### The last round's faults
+
+I read them after marking.
+
+| Last round | Now |
+|---|---|
+| The bird couldn't have got in, and the sold ones were still there | Gone, and the numbers on the bones are better than what was asked for |
+| A string of straight passages | Gone. The cavern is now the best thing in the mine |
+| The boss's room not drawn, and its cover gone in eight seconds | Drawn, and the lines of sight are nearly as the design says (I took the crates as 1.6 metres high): away from the platform, north of the bird can be hit only from the north end, and most of the south from the other two. The mage's safe corner has gone. The run along the north wall, which was mentioned then as a line of sight, is still open, and it's now fault 2 |
+| A thin prize, and the feathers unused | Gone |
+| Paying | Mostly gone. Each person's part is written down. The 100 gold is what's left of it |
+| Nobody notices anything | Gone. The saw stopping is very good |
+| The valley can be jumped over | Gone. The bird under the rope sees to it |
+| Coming in from Red Chimney | Gone |
+| Slips, research, cover, the reason for each trap, the kerb, Argonians | All gone |
+
+### What to keep
+
+- The saw: from the grass, gone below, overhead in the well, and silent when something falls.
+- The cavern crossed in the dark at the top, and the daylight at the bottom of it.
+- Pell under the stair, and cutting his ropes.
+- The berths, and Tiran running for the gate.
+- Hask in the refuge hole, with "There's only room for one".
+- The wedge under the slab, and the alit going through the planks.
+- The bird on the lake's bed under the rope, and the numbers painted on the one in the hall.
+- The white rags where there's air.
+- Safiya as a person, and the three owners of the feathers.
+- She won't shoot through the bird. It's a lovely idea for a boss, so make people need it.
+
+### For the guide
+
+1. **Make `boxes` a must for more than one level.** The checker only mentions that they're missing and still says "no fault". Two rounds went by without anybody noticing that the well and its tunnel are 40 metres apart. It should fail.
+2. **Test a boss by running straight at them.** Section 9 says to check every ledge for somewhere to stand and shoot. It should also say: from where the player comes in, how many seconds is it to the boss, and what happens in them? If a stage can be ended by reaching somebody, time it.
+3. **Compare with the worked examples too, piece by piece.** Section 13 compares a new dungeon with the list, and the examples aren't in it. Put the six examples in the list, with the jobs that people and rooms do in them, such as "a survivor who changes the last fight".
+4. **Say what a quest pays when its boss isn't beaten.** Other quests written before the rule will have the same hole.

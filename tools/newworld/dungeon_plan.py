@@ -21,7 +21,7 @@ was meant, and give an act to each creature the puzzle needs being killed. It kn
 
 `boxes` proves that the building fits together: [[name, x, y, w, h, floor, top], ...] for every room, shaft and passage of every level, in metres, all measured from
 one corner of the building and one height. `top` is the highest point of the ceiling. Two of them must have at least half a metre of wall, floor or rock between them, unless
-`open` names the pair ([[name, name], ...]) because they're one space or a doorway, stair or hole joins them. The check also prints the rooms that the quickest way to the end never enters: write every fall and every
+`open` names the pair ([[name, name], ...]) because they're one space or a doorway, stair or hole joins them. A dungeon with more than one level fails without them (the guide's worked examples are marked `example` and are let off). The check also prints the rooms that the quickest way to the end never enters: write every fall and every
 push off an edge as a link, and look at what it skips."""
 import json
 import sys
@@ -145,6 +145,8 @@ def faults(d):
     if "start" not in d:
         return clashes(d)
     nexts, out = explore(d), clashes(d)
+    if "boxes" not in d and len(d.get("levels", [])) > 1 and not d.get("example"):
+        out.append("there's more than one level and no `boxes`, so nothing shows that the floors fit together")
     ok = finishing(d, nexts)
     if not ok:
         return [*out, "the end can't be reached"]
@@ -245,8 +247,6 @@ def main(argv):
         print(d["id"], "; ".join(out) if out else "no fault" + (f", {len(explore(d, climbing=True))} states played" if "start" in d else ", drawn only"))
         if "start" in d and (miss := skipped(d)):
             print("  the quickest way to the end never enters:", ", ".join(map(str, miss)))
-        if "boxes" not in d and len(d.get("levels", [])) > 1:
-            print("  there's more than one level and no `boxes`, so nothing shows that the floors fit together")
     return bad and 1
 
 

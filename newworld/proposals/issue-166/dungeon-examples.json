@@ -2,7 +2,7 @@
  "about": "The example dungeons of docs/design/dungeon-examples.md: their plans in metres and the play that tools/newworld/dungeon_plan.py proves. None of them is a place in the game.",
  "dungeons": [
   {
-   "id": "pitch-cut",
+   "id": "pitch-cut", "example": true,
    "name": "The Pitch Cut",
    "start": 1,
    "exit": 1,
@@ -421,7 +421,7 @@
    "needed": []
   },
   {
-   "id": "stone-lanes",
+   "id": "stone-lanes", "example": true,
    "name": "The House of Sliding Stones",
    "start": 1,
    "exit": 1,
@@ -825,7 +825,7 @@
    ]
   },
   {
-   "id": "moulting-house",
+   "id": "moulting-house", "example": true,
    "name": "The Moulting House",
    "start": 1,
    "exit": 1,
@@ -1194,7 +1194,7 @@
    ]
   },
   {
-   "id": "tolling-tower",
+   "id": "tolling-tower", "example": true,
    "name": "The Tolling Tower",
    "start": 1,
    "exit": 1,
@@ -1814,7 +1814,7 @@
    ]
   },
   {
-   "id": "root-cistern",
+   "id": "root-cistern", "example": true,
    "name": "The Root Cistern",
    "start": 1,
    "exit": 1,
@@ -2779,7 +2779,7 @@
    ]
   },
   {
-   "id": "cliff-of-doors",
+   "id": "cliff-of-doors", "example": true,
    "name": "The Cliff of Doors",
    "start": 1,
    "exit": 10,
