@@ -190,6 +190,38 @@ def section2() -> None:
                             ("portcullis", "secret wall", "retractable bridge", "cage door of a bridge", "folding stairs", "trap door", "rotating wall", "moving water", "Dwemer wall that rises", "bridge, stair or hall that unfolds", "platform that slides or turns", "piece that breaks and falls")]))
 
 
+def section3() -> None:
+    from tools.dungeon_measure import visible
+    from tools.dungeon_measure.kinds import kind
+    ix = index.load()
+    T = visible.most_used(ix)
+    R = visible.measure(ix, [b for b, _, _ in T])
+    rows = []
+
+    def mid(q, k, form="{:.1f}", spread=True):
+        v = sorted(x[k] for x in q if x.get(k) is not None)
+        if not v:
+            return "none measured"
+        lo, m, hi = v[len(v) // 4], st.median(v), v[3 * len(v) // 4]
+        return form.format(m) + (f" ({form.format(lo)} to {form.format(hi)})" if spread and len(v) > 3 else "")
+    data, seen = [], []
+    for b, i, o in T:
+        q, e = R[b], ix["bases"][b]["edid"]
+        z = R["size"][b]
+        rows.append([e, kind(ix["bases"][b])[1], f"{i}; {o}", " x ".join(map(str, z)) if z else "not readable", f"{mid(q, 'own_l', '{:.0f}', False)} on {mid(q, 'round_l', '{:.0f}', False)}" if any("apart" in x for x in q) else "outdoors only", mid(q, "apart")])
+        if q:
+            seen.append([e, mid(q, "light", "{:.2f}"), mid(q, "ambient", "{:.2f}", False), mid(q, "floor_light", "{:.2f}", False), f"{100 * st.mean(x['darker'] for x in q if 'darker' in x):.0f}%" if any("darker" in x for x in q) else "none measured",
+                         mid(q, "lamp_m"), mid(q, "way_m") if kind(ix["bases"][b])[1] in visible.FLOOR else "", mid(q, "danger_m"), sum(1 for x in q if "danger_m" in x)])
+        data += [{"base": e, **{k: round(v, 3) if isinstance(v, float) else v for k, v in x.items() if k != "at"}, "ref": f"{x['at'] & 0xFFFFFF:06X}"} for x in q]
+    jsonl("skyrim-measured-triggers.jsonl", data)
+    put("trigger looks", table(["Trigger", "Kind", "Placed in dungeons; outdoors", "Size, cm (wide x deep x high)", "Lightness, 0 to 100: its own, on its surroundings'", "Difference in colour: middle (half lie between)"], rows))
+    put("trigger light", table(["Trigger", "Light where it stands: middle (half lie between)", "Of that, the even light of the cell", "Light on the middle bit of floor in the same cells", "Share of the cell's floor that is darker than its spot", "Metres to the nearest lamp", "Metres the walkable way is wide there", "Metres to the nearest trap it fires", "Of them linked to a trap"], seen))
+    wire = [x for b, _, _ in T for x in R[b] if "height_cm" in x]
+    put("wire height", f"The wire stands {mid(wire, 'height_cm', '{:.0f}')} cm above the floor under it, over {len(wire)} placed wires.")
+    lost = R["lost"]
+    put("trigger lost", "Every mesh and texture was read." if not lost else "Meshes and textures that could not be read: " + ", ".join(lost) + ".")
+
+
 def section8() -> None:
     from tools.dungeon_measure import stealth
     ix = index.load()
