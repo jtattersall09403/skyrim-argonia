@@ -59,16 +59,18 @@ This starts from every row of the Tolling Tower and looks for that row's job any
 | 6. The chapel: one man behind two fighters, who raises them again | Merrit Orle, behind two people who do what her hand says | Half: somebody at the back gives the orders. There you kill him first. Here you put the lamp out, and nobody can read her hand |
 | 7. The rope hall: weights that hang still for ten seconds in forty | The tablet hall: a draught for four seconds in twelve | Half: it's a crossing on a beat |
 | 9. The ringers' quarters: four people off duty. One takes you from behind, you can shut the door on them all, and there's a list | Three people at work with their backs to you, who can't hear. They're tied together by a cord, and they sit in the dark while the dead go by | No |
+| 5. The outer ledge again: a prize at the far end and a bad board | The bowl: a bag on the far side of rotten boards | Half: nobody shoots |
 | 10. The loft stair: every step's worn but the last, and you fall among people who wake | The bowl: old boards over a hole, and you fall among the dead, who get up | Half: a floor goes, and you live |
 | 11. The Ringer, a huge man with wax in his ears, who swings while the bell stuns you | The Keeper, a thin old warden whose own chain pulls the wheel | Half: somebody minds the noise |
 | Coming down: a man stands in the niche opposite the one you remember | The crocodile's at the only steps you can reach. The corner that saved you is out of the water | Half: something waits where you don't expect it |
 | 12 to 14. A bare passage, nothing for a minute, and one man who asks if it's over | A gallery over the vault. You watch the boss walk, and it can reach you | No |
 | 15. What the end of the noise does to the last boss: nobody has rung the bell that held her | It could always walk about. Now it can hear you | Half: the noise was what kept it off you |
 | 15. What stops her: she charges into the bell and stands stunned | Nothing that it runs into. You stand in the rain, where it can't hear you, or you get the rain on its back | No |
-| 15. The chairs are used up. The room starts safe and ends bare | The floor starts dry and ends ankle-deep, and wet feet are loud | No |
+| 15. The same, moved to another boss | The Keeper reaches for you, their chain stops them, and they're down for 6 seconds | Half: you stand far off, not behind something, and the river falters |
+| 15. The chairs are used up. The room starts safe and ends bare | The floor starts dry and ends ankle-deep, and wet feet are loud | Half: both rooms get worse as you use them |
 | The way out: a grave slab by the camp | Up through every skin the thing ever shed, to a pond | No |
 
-**One is the same, six are half the same, and the rest aren't.** Last round there were three the same. The diggers had a room, a door and a list, and now they have a cord and a lamp. The Keeper's bar used to ring on the post, and now it's the river that falters.
+**One is the same, nine are half the same, and the rest aren't.** Last round there were three the same. The diggers had a room, a door and a list, and now they have a cord and a lamp. The Keeper's bar used to ring on the post, and now it's the river that falters.
 
 **One more likeness, with another example.** The Bled Root's boss ends up blind and goes to noises, and the Lodger is blind and goes to noises from the start. What you do about it isn't alike.
 
@@ -150,7 +152,7 @@ Where they can't hear you, you can't hear them.
 | A Khajiit's eyes, and Night-Eye | Welcome. Nothing down here is hidden by the dark alone |
 | Invisibility | Nothing to the blind. It gets you past Vant and past the diggers |
 | Throw Noise, which is a spell of ours | A noise at the spot. Upstairs it's a rattle that never runs out, and it should feel clever. In the vault it counts as a thrown thing, with what follows (section 11) |
-| Things raised or called up | Each counts as somebody walking, all the time, and they're eaten for it. In the vault one of them is the best lure there is, once |
+| Things raised or called up | Each counts as somebody walking, all the time, and they're eaten for it. In the vault it's a lure, and it counts as one of the two that work, along with anything thrown |
 | Breathing under water, which Argonians do | No hurry in the dives. It opens nothing |
 | Slow falling | The two holes cost less. They still only go down |
 
@@ -940,7 +942,7 @@ Forty-four, on the way that most people will take. **D** marks where a good play
 | 43 **D** | Vault | Four holes in the roof, four chains, and the Lodger. Four or five deaths. When it's beaten it goes for the hole it came in by | You hit it in the quiet, or you stand still and shoot | Makes it rain |
 | 44 | The old way up | Its skins, each smaller than the last | | Walks out into the evening |
 
-**Read down it.** The deaths are spaced: three on the first level, one on the stair, three on the second, two on the third, two under water, the Keeper, and then five in the last quarter hour, which is where a place like this should be hardest. There's never more than three moments between one danger and the next, but for 26 to 29, which is the rest before the water. The same lesson's never asked twice in the same way: 12 punishes you for believing that the first level's lesson was over, 13 takes back what 2 taught, 25 can't be answered by standing still, 39 needs more than the corner that saved you at 30, 40 what 3 taught.
+**Read down it.** The deaths are spaced: three on the first level, one on the stair, four on the second, two on the third, two under water, the Keeper, and then six in the last quarter hour, which is where a place like this should be hardest. There's never more than three moments between one danger and the next, but for 26 to 29, which is the rest before the water. The same lesson's never asked twice in the same way: 12 punishes you for believing that the first level's lesson was over, 13 takes back what 2 taught, 25 can't be answered by standing still, 39 needs more than the corner that saved you at 30, 40 what 3 taught.
 
 ## 9. The room script
 
@@ -1238,15 +1240,15 @@ It isn't for long: the wheel slips by one tooth, the fall outside goes thin, and
 
 1. **Stand in the rain.** The clank brings the Lodger. You've stepped into the water. It gets to the edge, on the side towards the middle of the room, and stops there, and leans in to feel for you, and the water runs into it. For ten seconds it stands at the edge and shudders, with its head and its neck in the shower and within a sword's length. You can hit it from in there. Each blow tells it where that one came from, and a second later its jaws come down on that spot with a hiss. It's twelve metres long and the shower's ten across, so there's nowhere in there that it can't get to. **Strike, and step.**
 2. **Get it underneath first.** That's the clever one. Make a noise on the dry floor under a mouth, a rattle or yourself, and be at the chain when it comes to that. Pull. The rain goes into every hole along its back at once, and it clamps shut from end to end and lies there choking for nine seconds before it can crawl out. Nobody tells you. You've seen that it won't come through falling water, and you've been throwing rattles since the first level.
-3. **Set off a shower with nobody in it,** from across the room. This is what an archer tries first. It comes to the clank, puts its head through the water once, finds nobody, and stands there listening. It isn't held, because it's only the rain on something it's *reaching for* that it puts up with. You can hit it once. It turns its head to where that came from. You can hit it twice. Then it comes down the line.
+3. **Set off a shower with nobody in it,** from across the room. This is what an archer tries first. It comes to the clank, puts its head through the water once, finds nobody, and stands there listening. It isn't held, because it's only the rain on something it's *reaching for* that it puts up with. Hit it, and it comes down the line at you.
 
 **What does it do about somebody who stands off and shoots?** It has an answer in each stage, and it's the same body doing what it always does.
 
 | | From the dry, as far off as the room allows | What you have to do |
 |---|---|---|
-| **First half** | An arrow or a spell in its side tells it where you are as surely as a shout. The first turns its head. The second brings it, at six metres a second: from thirty metres off, five seconds. Past ten metres it spits down the line first | Be somewhere else, quietly. Creep across its line and not along it: five seconds is three metres and a bit, which is just enough. One arrow each time, or two, and then it's up to you again |
-| **Second half** | One is enough. **The whistling stops,** and that's all the warning there is: it's coming with its breath held, and you can't hear where. It goes past, stands, and has to blow for three seconds | Step off the line when the whistle stops, and shoot it while it blows |
-| **The one good way for a bow** | A rattle under a mouth, and an arrow into the plate of its chain. You needn't be within twenty metres of it | It works twice. After that it has learnt about rattles, and somebody has to be the noise |
+| **First half** | An arrow or a spell in its side tells it where you are as surely as a shout. It comes, every time, from the first one, at six metres a second: from thirty metres off, five seconds. Past ten metres it spits down the line first | Be somewhere else, quietly. Five seconds of creeping is three metres and a bit, and its bash needs four, so creeping isn't enough by itself. Shoot from beside a pillar and put it between you, or wait till the head starts to fall, and run. One arrow each time, and you pay for every one |
+| **Second half** | It comes again, and now you can't hear where. **The whistling stops,** and that's all the warning there is: it's coming with its breath held, and you can't hear where. It goes past, stands, and has to blow for three seconds | Step off the line when the whistle stops, and shoot it while it blows |
+| **The one good way for a bow** | A rattle under a mouth, and an arrow into the plate of its chain. You needn't be within twenty metres of it | While it's choking it can't tell where anything comes from. It works twice, counting anything you call up. After that it has learnt, and somebody has to be the noise |
 
 So nobody can stand still. An archer who wants four arrows at a time gets wet like anybody else.
 
@@ -1255,7 +1257,7 @@ So nobody can stand still. An archer who wants four arrows at a time gets wet li
 | **Stand in the rain.** First half | 10 s | A sword: 4 power attacks, 8 blows. A bow or a spell: 4 |
 | **Stand in the rain.** Second half: it comes in, and has to come out and blow | 5 s | A sword: 2 power attacks, 4 blows. A bow or a spell: 2 |
 | **Rain on its back,** either half | 9 s, less a second to get there | A sword: 3 power attacks, 6 blows. A bow or a spell: 3 |
-| A shower with nobody in it. First half only. In the second it doesn't stop for one | Until the second hit | A bow or a spell: 2, and it's on its way to you |
+| A shower with nobody in it. First half only. In the second it doesn't stop for one | Until the first hit | A bow or a spell: 1, and it's on its way to you |
 
 | Blow | How it looks, or sounds | What beats it | What doesn't | In the room | You get |
 |---|---|---|---|---|---|
@@ -1275,9 +1277,9 @@ So nobody can stand still. An archer who wants four arrows at a time gets wet li
 
 | | A sword (52 blows) | A bow (24) | Fire (26) |
 |---|---|---|---|
-| First half: standing in the rain | Twice, 16 | Twice, 8 | Once, 4 |
+| First half: standing in the rain | Twice, 16 | Twice, 8 | Twice, 7 |
 | First half: rain on its back | Once, 6 | Once, 3 | Twice, 6 |
-| First half: plain | 4 | 1 | 3 |
+| First half: plain | 4 | 1 | 0 |
 | Second half: standing in the rain, and the blowing after | Three times, 12 | Three times, 6 | Twice, 4 |
 | Second half: rain on its back | Once, 6 | Once, 3 | Twice, 6 |
 | Second half: plain | 8 | 3 | 3 |
@@ -1316,12 +1318,12 @@ The clock starts at the foot of the stair. Everybody has crept down it, 28 secon
 | Clock | What happens | Arrows | Health |
 |---|---|---|---|
 | 0:00 | **The clever idea first.** From the middle of the room, thirteen metres off, shoots the plate of the south-east chain. It comes, puts its head through the water, and stands there | | 236 |
-| 0:07 | One arrow. The head swings round. Two. It comes: two seconds for thirteen metres. They'd begun to creep when the second one left the string, and that's a metre and a half. The bash | 2 | 118 |
-| 0:15 | They stand still, and it goes home. Drinks. That was a mouth and a potion for two arrows, and they won't do it again | 2 | 236 |
-| 0:50 | The north-east pillar, by hand, and into the rain with the bow. It leans in, and at that range nobody misses. Four arrows, a step after each | 6 | 236 |
+| 0:07 | One arrow. It comes: two seconds for thirteen metres. They'd begun to creep as it left the string, and that's a metre and a half. The bash | 1 | 118 |
+| 0:15 | They stand still, and it goes home. Drinks. That was a mouth and a potion for one arrow, and they won't do it again | 1 | 236 |
+| 0:50 | The north-east pillar, by hand, and into the rain with the bow. It leans in, and at that range nobody misses. Four arrows, a step after each | 5 | 236 |
 | 1:04 | Out at the far side | | |
-| 1:30 | **Their own way.** Fifteen metres from the north-west mouth, a rattle under it. The head goes down. An arrow into the plate. It rains on its back. Three arrows, and they're creeping before it's out | 9 | 236 |
-| 2:00 | The south-east again, by hand. Three more, and the third is **half** | 12 | 177 |
+| 1:30 | **Their own way.** Fifteen metres from the north-west mouth, a rattle under it. The head goes down. An arrow into the plate. It rains on its back. Three arrows, and they're creeping before it's out | 8 | 236 |
+| 2:00 | The south-east again, by hand. Four more, and the fourth is **half** | 12 | 177 |
 | 2:05 | It whistles. It comes in after them. They go out by the pillar and stand still | | |
 | 2:09 | It backs out and blows. Two arrows from six metres | 14 | 177 |
 | 2:45, 3:20 | The same at the south-west and the north-east | 18 | 118 |
@@ -1329,7 +1331,7 @@ The clock starts at the foot of the stair. Everybody has crept down it, 28 secon
 | 3:55 | The second rattle, the north-west mouth, from twenty metres | 21 | 236 |
 | 4:10 to 4:45 | Nothing left but the dark. One arrow from thirty metres. The whistle stops. Into the doorway of the stair, and it goes by like a cart. It blows, and that's one more. Again | 24 | 177 |
 
-*How this player dies:* standing where they are after the second arrow, twice. A bow does as much from inside the rain as a sword does, and it hates being there, and that's the fight.
+*How this player dies:* standing where they are after an arrow, twice. A bow does as much from inside the rain as a sword does, and it hates being there, and that's the fight.
 
 **The mage: robes, 202 health, fire at 90, 26 spells.** The snap does 107 and anything heavy kills. So this player has to have it underneath, and has to be the noise.
 
@@ -1338,29 +1340,31 @@ The clock starts at the foot of the stair. Everybody has crept down it, 28 secon
 | 0:00 | A light on the end of the stair, which nothing down here can see. Creeps to 15 metres from the south-east mouth | | 202 |
 | 0:15 | A rattle under it. A spark at the plate. It chokes. Three | 3 | 202 |
 | 0:26 | Is already creeping, along the wall | | |
-| 0:55 | Calls something up under the north-east mouth, and stands at the pillar. It walks about, and it's heard. The Lodger comes and takes it. Pull. Three | 6 | 202 |
+| 0:55 | Calls something up under the north-east mouth, and stands at the pillar. It walks about, and it's heard. That's the second lure, and the last. The Lodger comes and takes it. Pull. Three | 6 | 202 |
 | 1:35 | The north-west pillar, and into the rain, with a ward in the other hand. Four spells. One snap lands on the ward and breaks it | 10 | 202 |
-| 1:50 to 2:20 | Three from the dry, one at a time, from as far off as the room allows, creeping across its line after each. The spit gets one of them | 13 | 160 |
-| 2:20 | **Half.** Drinks two, standing still | | 202 |
-| 2:50 | The second rattle, the south-west mouth, from twenty metres | 16 | 202 |
-| 3:20 | **No lure left.** Walks to the south-east mouth, which has been dry for a while, claps their hands once under it, and creeps to the pillar: five metres, seven seconds. It's there in four, and it stands listening for four more. The hand's on the chain as its head comes up. Three | 19 | 202 |
-| 3:55, 4:30 | Two showers: in, out at the far side when the whistle stops, and two spells while it blows. The second time they're a step late | 23 | 95 |
-| 4:45 to 5:15 | Drinks. Three from the dry. Every one of them is answered, and every time the whistle stops they have to have left already | 26 | 95 |
+| 2:05 | The south-west mouth, the same way. Three spells, and the third is **half.** The second snap gets them | 13 | 95 |
+| 2:15 | Drinks two, standing still | | 202 |
+| 2:50 | **No lure left, so they're the noise.** The south-east mouth has filled again. When it's at the far end of its round they throw a spark at the floor from two and a half metres in front of the pillar, which is as loud as a run, and creep back to the chain: under four seconds. It's there in five and a half, with its head down where they were. Pull. Three | 16 | 202 |
+| 3:35 | The same at the north-east | 19 | 202 |
+| 4:10, 4:45 | Two showers: in, out at the far side when the whistle stops, and two spells while it blows. The second time they're a step late | 23 | 95 |
+| 5:00 to 5:30 | Drinks. Three from the dry, from beside a pillar. Every one of them is answered, and every time the whistle stops they have to have left already | 26 | 95 |
 
 *How this player dies:* one mistake, each time.
+
+**The quickest anybody can do it.** An arrow from hiding is worth two, and so is a spell from both hands. Six of either is half of it. From the dry each one brings it, so that's six answers to live through. With both hands, a mage's two lures finish the first half in about a minute. Then there's no lure left for the second half, and that's a fair trade.
 
 **Somebody who runs straight down the stair at it.** It hears the first step. The stair's 19 metres, three and a half seconds at a run, and the furthest it can be is about five seconds away. So it's at the foot of the stair as you are, or its head's beside you while you're still on it, and there's no room on a stair to step aside. A mage dies there. The other two take the bash and live, and fight it in the dark on a dry floor where every blow brings the next: seven or eight blows, and then the third heavy one. That's the first death for most people, and it teaches the right thing.
 
 **How it answers you.**
-- *Thrown things.* It goes to the first two. At the third it starts, and stops, and its head comes round to where the thing was thrown from. A thrown voice counts as one of them.
+- *Thrown things.* It goes to the first two. At the third it starts, and stops, and its head comes round to where the thing was thrown from. A thrown voice counts as one of them, and so does anything raised or called up.
 - *The shoes, Muffle and Hush.* On the dry floor they let you walk where others creep. In the wet they get you back to where everybody else started. Hush lets a careful player strike once in the dry and step away.
 - *Light and eyes.* Use what you like. It can't see you, and you'll want to see it.
 - *Potions and food.* Silent. It's the best thing about the first half.
-- *Something raised or called.* It goes for whoever's louder. That buys you fifteen seconds.
-- *The stair and the gallery.* It can stand up to the gallery, and it does. Shot from there twice, it goes to the far end and gets back all it's lost in that half.
+- *Something raised or called.* It goes for whoever's louder, so that buys you a few seconds. It counts with the thrown things: the third lure of any kind brings it to you.
+- *The stair and the gallery.* It can stand up to the gallery, and it does. The first shot from there brings it, and its head comes up over the edge. At the second it goes to the far end and gets back all it's lost in that half.
 - *Leaving.* Up the stair, or through the bore and into the pool. It gets back all it's lost in that half.
 
-**How it dies.** It doesn't die where you beat it. When it has nothing left it stops fighting, all at once. It turns its head away from you and goes, slowly for something that size, with its legs out of step, to the east end of the room and the patch of clay. It feels all over the clay with both feelers. It came in by that hole when it was as long as a finger, and it stopped it up behind it. Then it puts its head down and goes into it, once, and the clay cracks from top to bottom and falls in, and it lies down across the foot of it with its head in the den. The whistling goes on a little longer. It takes six seconds if you'd beaten it at the far end. You can hit it if you want to. It makes no difference.
+**How it dies.** It doesn't die where you beat it. When it has nothing left it stops fighting, all at once. It turns its head away from you and goes, slowly for something that size, with its legs out of step, to the east end of the room and the patch of clay. It feels all over the clay with both feelers. It came in by that hole when it was as long as a finger, and it stopped it up behind it. Then it puts its head down and goes into it, once, and the clay cracks from top to bottom and falls in, and it lies down across the foot of it with its head in the den. The whistling goes on a little longer. It takes about fifteen seconds if you'd beaten it at the far end. You can hit it if you want to. It makes no difference.
 
 **Why nobody gets past.** There's nothing in the room to take. The way out and everything worth having are behind the clay at the east end, which can't be broken by hand. There's a gap over the top of it, five metres up and as high as your knee, and something glints in there.
 
@@ -1460,7 +1464,7 @@ Files named here: *moving* is `docs/research/skyrim/moving-things.md`; *engine* 
 
 **One box to a room is the design and not the fall-back,** and the last build reader agreed with it, after four changes that are made here.
 
-**How it works.** The game's own hearing isn't used for the blind at all. Each of them waits without wanting to fight, as Skyrim's ambushers do (766 of the 1,089 creatures that wait indoors in Skyrim are woken by an unseen box: *measured*, section 5). Each room with something blind in it has one unseen box over the whole of it. While you're inside, the box measures about twice a second **how far you've moved since it last asked,** and asks whether you're sneaking. Less than half a metre while sneaking is a creep. Anything further is a walk, a run or a sprint, by the distance. That tells the two speeds of creeping apart (0.67 and 3.17 metres a second, *measured*), it works for swimming, and it doesn't use the game's own "are they running?", which is said to be wrong for somebody going backwards ([IsRunning](https://ck.uesp.net/wiki/IsRunning_-_Actor), summary). It takes off a row for the shoes or Muffle, adds one for heavy armour, for crashing floors and for wet ones, and compares that with what the room's set to. If you're too loud, it sends what lives there to where you are at that moment. A blow, a spell or an arrow counts as a run. Those can't be asked about, because they're over in a moment, so a second small script catches each as it happens. Whatever you've raised or called counts as walking.
+**How it works.** The game's own hearing isn't used for the blind at all. Each of them waits without wanting to fight, as Skyrim's ambushers do (766 of the 1,089 creatures that wait indoors in Skyrim are woken by an unseen box: *measured*, section 5). Each room with something blind in it has one unseen box over the whole of it. While you're inside, the box measures about twice a second **how far you've moved since it last asked,** and asks whether you're sneaking. It divides that by the time since it last asked, in case it asks late. Less than a metre a second while sneaking is a creep. Anything further is a walk, a run or a sprint, by the distance. That tells the two speeds of creeping apart (0.67 and 3.17 metres a second, *measured*), it works for swimming, and it doesn't use the game's own "are they running?", which is said to be wrong for somebody going backwards ([IsRunning](https://ck.uesp.net/wiki/IsRunning_-_Actor), summary). It takes off a row for the shoes or Muffle, adds one for heavy armour, for crashing floors and for wet ones, and compares that with what the room's set to. If you're too loud, it sends what lives there to where you are at that moment. A blow, a spell or an arrow counts as a run. Those can't be asked about, because they're over in a moment, so a second small script catches each as it happens. Whatever you've raised or called counts as walking.
 
 - **One setting for each room:** quiet, hum, or roar. The wheel changes the setting of every room that the river or the hum was in, all at once. **The moult passage and the shoes' niche have one of their own:** roar while the pipes blow, and quiet as soon as the shoes are lifted. So the skins can crash all they like on the way in.
 - **Who's sent.** In the reading room, all three. In the organ hall, the nearest two. The hall has four boxes: the whole of it, at hum, and the three still patches, at quiet.
@@ -1531,7 +1535,7 @@ Files named here: *moving* is `docs/research/skyrim/moving-things.md`; *engine* 
 | **1. It stands at the edge of the rain** | It's never let out of the fight, because a creature that's being hit goes back to fighting whatever we've told it. It's held where it is at the edge, on the side towards the middle of the room, and given a stagger every three seconds for ten seconds, which this body has (`skyrim-measured-beasts.jsonl`) | Try: held, staggered, and hit every three seconds, for ten | None | The stagger alone, wherever it happens to be |
 | It snaps into the rain | No script can make this body bite on order. So a small box does it, where your last blow came from, a second later: 59, a hiss and a splash. If you've moved, nothing | Skyrim does it. Try | None | No snap. It's the only thing lost |
 | **2. It chokes, with the rain on its back** | The stagger and the large recoil, one after another, for nine seconds | Try nine seconds of them | None | Six seconds |
-| 3. It comes at whoever shoots it from the dry | It's in the fight, and nothing's holding it. It does this by itself. We only put it off for the first hit, with one stagger | Skyrim does it | None | None needed |
+| 3. It comes at whoever shoots it from the dry | It's in the fight, and nothing's holding it. It does this by itself, from the first hit | Skyrim does it | None | None needed |
 | It comes in after you, second half | The stagger stops for four seconds, and the creature does what it does. Then it's given five seconds of staggers with a whistle | Skyrim does it. Try | None | It waits outside |
 | The shower | Several of the game's falls to one mouth, made smaller, because the held ones are 29 metres tall and between 1.8 and 7 wide. Each mouth has its own clock of 20 and 40 seconds, and never more than two run at once | Try it from inside and out | None | One narrow fall, and splashes round it |
 | A chain set off by an arrow or a spell | The plate's a thing that can be hit. For spells it wants the helper mod that we hold, and "hit the thing" is a block we haven't built (*puzzles*, lines 84 and 97) | Try | None | The chain answers only to a hand. The bow's good way goes, and an archer stands in the rain |

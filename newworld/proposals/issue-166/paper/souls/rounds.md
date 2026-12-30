@@ -1135,3 +1135,128 @@ The design is rewritten where these two readings named it, and the playable vers
 **The playable version.** All eight maps, the creatures and the last fight follow this design. The reader of its rules finds no fault. Three scripts win: `souls.play.txt` with a sword, `souls.play.archer.txt` with a bow and `souls.play.mage.txt` with fire. Each opens the last fight in its own way, and the first of them wins with all three players. Twenty random plays don't break it. I also played the start of the last fight in words with the live teller, once with the bow and once with fire. *What the scripts don't show:* they skip each fight once it has opened, so how hard the blows are is for the players to say.
 
 **One fault that only playing found.** The lamps in the cells came back on the moment the last of the dead was past, and nobody could follow them in. They now stay out for six seconds more, in the design as well.
+
+## Loop 1, round 5: for both readers (a fresh reader, 2026-12-30)
+
+**It doesn't pass yet, and one sentence stands in the way.** Four of the five faults named last round have gone. The fifth, somebody who stands off and shoots, is cured in the second half of the last fight and only half cured in the first. An archer who shoots once, waits for the Lodger to lose them and shoots again never has to move until half its health is gone. The cure is to take away the free first hit, so that it simply comes, which is also what the creature does in our game without being told. Everything else that I found is small, and it can all be built, after the trials that the design lists.
+
+**How I checked.** I read the guide's sections 9, 13, 14 and 15 and its rules, both review sheets, the Tolling Tower, and the design whole, before I opened this file. I didn't read `souls.js`. The designer's table is printed inside the design, near the top, so I had seen it before I made mine and I can't call mine blind. The guide asks for it in a file of its own, `comparison.md`. I ran the plan checker (no fault, 4,632 states) and ran `make_plan.py` on a copy. It gave back the same plan, squares, maps and drawings, and all four runs of water passed. The distances in the vault below are measured on the plan's own squares.
+
+### The faults that were named
+
+| Fault | Has it gone? | What shows it |
+|---|---|---|
+| Somebody who stands off and shoots | **Half gone. Serious** | Second half: gone. "One is enough", and it comes with its breath held. First half: "The first turns its head. The second brings it." See fault 1 |
+| The river couldn't get out | **Gone** | In `plan.json` the river is 13 pieces, from -1.5 at the pond to -47 at the drain, and none is higher than the one before. The quay has its own channel now, boxes `18w` and `18v`, bed at -50 and surface at -45, between dive three and dive two. The false spring is gone, and it all goes down a hole that nobody has found the bottom of. Stopped, it brims at -0.8 and runs east to the marsh at -1.5. The rain leaves at -62.5 into the same hole |
+| Three jobs the same as the Tolling Tower | **Gone** | I count one, the change, which is the idea. The cells and the Keeper's post are both new. My table is below |
+| Creeping fast beat every quiet room | **Gone** | Section 3 has "Walk, creep fast" in one row, heard. The box measures how far you've gone, and half a second is 0.34 m at the slow creep and 1.6 m at the fast one, so half a metre parts them. The reading room is 16 m and 24 seconds again, and the gallery 22.5 m and 34 |
+| The build check's eight changes | **Gone, all eight** | Below |
+
+**The eight, one at a time.** 1. The Lodger is never let out of the fight. It's held at the edge and staggered. 2. A box does the snap into the rain. 3. It doesn't go round the showers, the mouths are 19 m by 12 apart, three pillars stand on the side towards the wall, and the fourth chain is in the stair. 4. Its round keeps two metres off the gallery, and the scene waits for a measurement. 5. Fast creeping, as above. 6. The moult passage has a setting of its own. 7. The organ hall sends the nearest two, and has four boxes. 8. Blows, the arrow on the plate, raised things, the blade, the shutter and the bowls all have a row or a box, and the dead runner is whole.
+
+### My table, from every row of the Tolling Tower
+
+| The job there | Who or what does it in Gemin | The same? |
+|---|---|---|
+| The rule: the dead rise at each toll | Nothing sees, and each kind has one sense | No |
+| Climb to what makes the noise, end it for good, come down into the quiet | The wheel | **Yes.** It's the idea |
+| Causeway: two rise behind you | Spiders out of the roof, if you walk | No |
+| Gate hall: they get up again after you've won | Three rise in the sump, if you splash. Nothing gets up twice | No |
+| Round stair: a coffin pushed down it, and somebody in the niche | A wire. A niche with a blade in it, three levels lower | No |
+| Urn gallery: a living man among the dead | You're the living one, behind the six | No. It's turned round |
+| Outer ledge: a prize at the far end, a bad board, an archer | The bowl: a bag on the far side, and rotten boards between. Nobody shoots | Half. The designer looks for it only at Vant's shelf |
+| Chapel: one at the back who runs two fighters | Merrit Orle | Half |
+| Rope hall: cross on a beat, wait behind the post, do the rest in the next gap | The tablet hall and its shelf-ends | Half |
+| Ringers' quarters: four off duty | Three at work, tied by a cord, blind to each other in the dark | No |
+| Loft stair: the floor goes, you live, and you wake people | The bowl again | Half |
+| The Ringer minds the noise | The Keeper | Half |
+| Coming down: a danger has changed its place | The crocodile | Half, and better here |
+| The quiet passage, and one man in it | The gallery and the bench | No |
+| What the end of the noise does to the last boss | It can hear you now | Half |
+| She charges, the fixed thing in the middle stops her, and she stands helpless | **The Keeper** lunges, the chain on the post stops them, and they're down for 6 seconds | Half. The designer's row asks only about the Lodger, as it did last round. What you do is different (stand far off, not behind something), and what happens to the river is Gemin's own |
+| Chairs that get used up | Dry floor that gets used up | Half. Both rooms get worse the more you use them. The designer says no |
+| Two knights rise at half | Nobody comes | No |
+| The way out by the camp | Up through its skins, to the pond | No |
+
+**One is the same and nine are half.** The designer says one and six. It's a new dungeon either way, and the three extra rows should go into the table.
+
+### The last fight, played through three times with best blows
+
+**Sword (91 for a power attack).** It works from the first second to the last. The creeps between the pillars are the right length (13 m in 19 seconds, 15 m in 22). It reaches any shower in under seven seconds, out of twenty. The seven showers come from full bowls, the blows add up to 26 and 26, and each loss of health is right. The tightest place is the second half. You go out at the far side of the shower and it backs out on the near side, so you run ten metres back through the rain, which takes two of your five seconds. Two power attacks still fit, just.
+
+**Bow (98, and 197 for an arrow from hiding).** As the designer plays it, it works, and all the figures are right. **But the best way to play it isn't there.**
+- Stand by a pillar and loose one arrow. Its head turns. It isn't coming, because that takes a second hit.
+- If it spits, the pillar stops the spit. Keep still. After four seconds it has lost you, and by nine it has gone home.
+- Loose another. That's 12 arrows and two minutes for the whole of the first half. If each one counts as an arrow from hiding, it's six arrows and one minute. You've made no noise and taken no harm, and no rain has fallen.
+- The same works from the gallery, where it also takes two hits to send it away.
+
+**Mage (90, and 198 from both hands).** The designer's own mage does this at 1:50: "three from the dry, one at a time", ten seconds apart. Thirteen of those are the first half. With both hands it's six. Two more things are wrong for this player.
+- *Both hands were left out.* Three spells on a choking Lodger are 594, so the two rattles alone finish the first half in under a minute.
+- *The clap at 3:20 kills them.* They clap under the mouth and creep for the pillar, and "it's there in four". In four seconds they've gone 2.7 metres, and the bash needs four. From the farthest point of its round it takes 5.6 seconds, and that's 3.8 metres.
+
+**Running straight at it** is answered, and so is standing still in the second half.
+
+**Can our game do each thing in it?**
+
+| | |
+|---|---|
+| It comes when it's hit | **Yes, by itself.** The thing that takes work is the pause after the first hit |
+| It goes to a noise, loses you, goes home | After a trial (letting go) |
+| Held at the edge and staggered while it's hit, then nine seconds of choking | After a trial. The plainer version is written and is good |
+| The snap, the wet floor, the rain that hides you | Yes. They're boxes and sheets of water. Try them |
+| A chain set off by an arrow or a spell | After a trial. If it fails, use a hand |
+| Holding its breath | Yes. The whistle is switched off, and then it attacks |
+| **A clap** | **No, as written.** The player has no clap, and there's no row for one. A jump or a swing makes the noise just as well |
+| **Something called up that stays under the mouth** | After a trial, and there's no row for it. What you call up follows you, so it may be standing beside you at the pillar |
+| It goes to the clay and dies there | After a trial. The plainer version is good |
+
+### Faults, worst first
+
+1. **The first half still has no answer to one shot at a time. Serious, and the cure is small.** It breaks section 9: "There's nowhere that somebody can stand for the whole fight and shoot", and "in each stage, stand as far off as the room allows". The design also disagrees with itself. The table of rules says that when something hits it, "it comes, at 6 metres a second, to where you were". The table of stages says that the first hit only turns its head, and then "One arrow each time, or two, and then it's up to you again". *Cure:* the first hit brings it, always, in both halves, and from the gallery and the stair as well. Nothing else is needed. The second half stays different, because there you can't hear it come. Then take the pause out of section 16, and correct the bow's 0:07, the mage's 1:50 and the third way of using the rain.
+2. **Something called up can be used again and again. Moderate.** Section 3 calls it "the best lure there is, once", and nothing makes it once. Thrown things stop working at the third, but a mage can call something up under a fresh mouth every forty seconds, and has it choking every time. *Cure:* count called things together with thrown ones.
+3. **The clap. Moderate.** Make it a jump, and either start when it's at the far end of its round or make the noise a few metres nearer the pillar. The bow has a smaller case of the same thing: five seconds of creeping is 3.35 metres, which the design calls "just enough", and the bash is beaten at four.
+4. **Count the best blows.** Play the bow with 197 for the first arrow and the mage with 198, and say how long each half lasts then.
+5. **Small figures.**
+   - The crocodile is 6 metres from where you throw, or 7 at the very end of the channel, and not twelve. It's seven metres long, so say that it goes right into the mouth of dive two.
+   - Dying, it goes 46 metres "slowly" in six seconds, which is faster than it runs.
+   - The spit takes 42 from the mage and has no figure anywhere.
+   - "Three on the second" level should be four deaths, and "five in the last quarter hour" should be six.
+   - The ear should divide by the time since it last asked. If it asks late, after 0.8 seconds, a slow creep has gone more than half a metre.
+
+**Did the changes break anything else?** I looked for it in the river, the gate, the cells, the Keeper and the way out, and found nothing. In the cells, the lamps are out for ten seconds and you follow three metres behind the last of the dead. That leaves about three seconds for the 12 metres to the stair, and a run takes 2.3. The Keeper can reach a body in every corner of the room, just. Nobody can miss the Keeper, the wheel or the Lodger.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 9 | Five senses and one silence, and it's all the Orma's | Playing it |
+| Pull | 8 | The door with no handle, the empty square in the dust, and now a glint you really can see | Something to want on the third level that isn't off the main way |
+| The areas | 9 | The shaft from four sides, the tubes, and the quay, which is a better room with a river in it | Playing it |
+| The challenge | 8 | Walking in as the seventh of the dead. The crocodile's second place | The last fight as hard for a bow as for a sword |
+| Enemies and bosses | **7** | The Keeper's chain is the best thing that has changed, and the diggers are close behind. But two of the three builds can win half the last fight standing still | Fault 1, and then it's an 8 or a 9 |
+| Traps and surprises | 9 | The wire, the white crust, the niche with a mason's edge | Playing it |
+| Making sense | 8 | The water holds at every height, running and stopped. The Lodger's two tables disagree | Faults 1 and 3 |
+| Pace and length | 8 | The bench gives a breath before the fight | A first half that can't be over in a minute |
+| The story and the people | 9 | The river falters, and the Keeper would sooner be hit than let it stop | Playing it |
+| The reward and the end | 9 | It goes back to the hole it came in by. Then the skins, and the river in its old bed | Playing it |
+| Being remembered | 8 | "I turned the water off, and that's when it could hear me." The cells are nobody else's now | |
+
+**Does it pass?** No. One rule is broken, one serious fault is left, and one mark is under 8, and all three are the same fault. **Can it be built?** Yes, after the trials, once the clap is something that the player can do. When fault 1 is mended, only the last fight needs reading again.
+
+### For the guide
+
+1. **When somebody stands off, test one shot at a time as well as many.** Say what the boss does after the first, and what happens if the player then waits until it's calm.
+2. **If a boss can lose the player, every shot after that may be a shot from hiding,** which does double. Count the fight that way too.
+3. **Every sound the player is asked to make has to be something that the game lets them do.**
+
+### What was done about it (the designer, 2026-12-30)
+
+All of this is in `design.md`, and faults 1 to 3 are in `souls.js` as well.
+
+1. **The first hit always brings it.** That goes for both halves, and for the gallery and the stair. The pause after the first hit is gone from every table and from section 16. The bow's 0:07 and the mage's first half are written again, and the openings still add up to 24 and 26.
+2. **Called things count with thrown ones.** Two lures of any kind work, and the third brings it to you.
+3. **The clap is gone.** The mage throws a spark at the floor, two and a half metres in front of the pillar, when it's at the far end of its round. That's under four seconds of creeping, and it takes five and a half to come.
+4. **The best blows** have a paragraph after the three playthroughs.
+5. **The small figures.** The last walk takes about fifteen seconds, the deaths are counted again, and the ear divides by the time. The comparison has the two missing rows, and says one the same and nine half. *Not done:* the crocodile's distance, and a row for the spit's 42.
+
+**The ending** asks for no choice. You beat it, take the prize and leave by the old way up. The Keeper's fate is settled halfway through, and only decides who's on the bank.
