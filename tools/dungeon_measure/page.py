@@ -90,6 +90,83 @@ def section4() -> None:
                                   sum(n for h, n in w["hull"].items() if "Boards" in h), w["living"], w["chests"], w["inside_doors"]] for w in W]))
 
 
+def steps(r: dict) -> str:
+    """A base's damage in words: six steps, or one figure."""
+    from tools.dungeon_measure.traps import SAID
+    if r.get("edid") in SAID:
+        return SAID[r["edid"]]
+    if (r.get("edid") or "").endswith("Child"):
+        return "its parent port's dart"
+    if "ExpSpider" in (r.get("edid") or ""):
+        return "none of its own: one spider comes out"
+    out = []
+    for d in r["damage"]:
+        v = [str(x) for x in d["steps"] if x not in (None, "")]
+        if not v:
+            continue
+        tail = re.sub(r"^[\d.]+", "", v[0])
+        if len(v) > 1 and all(re.sub(r"^[\d.]+", "", x) == tail for x in v):
+            v = [re.match(r"[\d.]+", x)[0] for x in v[:-1]] + [v[-1]]
+        v = [x.replace(" + leaves fire: ", ", then the fire it leaves: ") for x in v]
+        out.append((f"{d['what'] if d['what'] == 'as it breaks' else 'then'}: " if len(r["damage"]) > 1 else "") + ", ".join(v) + (f" (above level {', '.join(map(str, d['above']))})" if d["above"] and len(v) > 1 else "" if "own level" in v[0] else ", the same at every level"))
+    return "; ".join(out) or "none in its records or script"
+
+
+def section1() -> None:
+    from tools.dungeon_measure import traps
+    ix = index.load()
+    R = traps.rows(ix)
+    jsonl("skyrim-measured-traps.jsonl", R)
+    put("trap sum", ", ".join(f"{sum(1 for r in R if r['group'] == g)} {w}" for g, w in (("trigger", "trigger bases"), ("trap", "trap bases"), ("alarm", "noise trap bases")))
+        + f"; {sum(1 for r in R if not r['placed_indoors'] + r['placed_outdoors'])} of them are placed nowhere.")
+    live = [r for r in R if r["placed_indoors"] + r["placed_outdoors"]]
+
+    def cols(r):
+        return [r["edid"], f"{r['id']} {r['plugin'].split('.')[0]}", r["model"].split("\\")[-1] or "no mesh", ", ".join(r["scripts"]) or "none"]
+
+    def placed(r):
+        return f"{r['placed_indoors']} in {r['dungeons']}; {r['placed_outdoors']}"
+    out = []
+    for r in live:
+        if r["group"] == "trigger":
+            odd = next((traps.APART[s] for s in r["scripts"] if s in traps.APART), None)
+            out.append(cols(r) + (list(traps.TRIGGERS[r["kind"]]) if not odd else [odd, "", "", ""]) + [placed(r)])
+    put("triggers", table(["Base", "Id", "Mesh", "Script", "Set off by", "Who sets it off", "How it is avoided or disarmed", "Ready again", "Indoors in dungeons; outdoors"], out))
+    out = []
+    for r in live:
+        if r["group"] == "trap":
+            by = [f"{k} {n}" for k, n in r["fired_by"].items() if k != "nothing linked"]
+            lone = r["fired_by"].get("nothing linked", 0)
+            how = traps.HOW.get(r["kind"], "")
+            how = "; ".join(x for x in [how, ", ".join(by[:5]), f"nothing linked {lone}" if lone and not how else ""] if x)
+            magic = r["kind"].startswith("spell")
+            out.append([r["kind"]] + cols(r) + [how or "not placed indoors", "by the spell, next table" if magic else steps(r), placed(r)])
+    put("traps", table(["Kind", "Base", "Id", "Mesh", "Script", "What fires it, and how many of the placed ones", "Damage, easiest to hardest", "Indoors in dungeons; outdoors"], out))
+    m = [r for r in R if r["kind"].startswith("spell")]
+    n = Counter()
+    for r in m:
+        n.update({k: v for k, v in r["options"].items() if k in traps.CASTS})
+    fam = {d["what"]: d for d in m[0]["damage"]}
+    put("spells", table(["Spell", "Damage, easiest to hardest", "Placed indoors"], [[c, steps({"damage": [fam[c.replace(" ", "")]]}), n[c]] for c in traps.CASTS]))
+    kinds = sorted({r["kind"] for r in live if r["group"] == "trap"})
+    out = []
+    for k in kinds:
+        q = [r for r in live if r["kind"] == k]
+        said = {"yes, the level of the place" for r in q for x in r["damage"] if x["above"]} | {"yes, the player's own level" for r in q for x in r["damage"] if "own level" in str(x["steps"][0])}
+        out.append([k, *traps.TRAPS[k], " and ".join(sorted(said)) or "no", sum(r["placed_indoors"] for r in q), len(set().union(*(r["in"] for r in q)))])
+    put("behaviour", table(["Kind", "Who is hurt", "How it is avoided or disarmed", "Ready again", "Damage follows the level", "Placed indoors", "Dungeons"], out))
+    by = Counter()
+    for r in live:
+        if r["group"] == "trap" and r["kind"] not in traps.HOW:
+            by.update(r["fired_by"])
+    put("fired by", table(["What fires it", "Placed traps"], [[k, v] for k, v in by.most_common()]))
+    lv = Counter()
+    for r in live:
+        for k, v in r["level"].items():
+            lv[k] += v
+    put("trap level", f"Of the placed traps, {sum(lv.values())} have a TrapLevel of their own (" + ", ".join(f"{n} at {k}" for k, n in sorted(lv.items())) + "); every other one uses its script's.")
+
+
 def section8() -> None:
     from tools.dungeon_measure import stealth
     ix = index.load()

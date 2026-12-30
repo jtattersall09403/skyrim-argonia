@@ -130,13 +130,13 @@ class Site:
                 out[min(near)[1]] = {"name": "barred door", "shut": True, "key": 0, "bar": g}
         return out
 
-    def openers(self, g: int) -> list[int]:
-        """The refs a player can work that end by activating `g`."""
+    def openers(self, g: int, deep: int = 6) -> list[int]:
+        """The refs a player can work that end by activating `g`, at most `deep` links back."""
         seen, todo, out = {g}, [(g, 0)], []
         while todo:
             x, d = todo.pop()
             for a in self.into.get(x, ()):
-                if a in seen or d > 6:
+                if a in seen or d > deep:
                     continue
                 seen.add(a)
                 r = self.refs.get(a)

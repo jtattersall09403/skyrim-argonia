@@ -1,8 +1,10 @@
 """The dungeon measuring's own parts, on made-up data: no game file is read."""
+import struct
+
 import numpy as np
 import pytest
 
-from tools.dungeon_measure import describe, page, rooms
+from tools.dungeon_measure import describe, page, rooms, traps
 from tools.dungeon_measure.kinds import kind
 
 
@@ -55,3 +57,22 @@ def test_put_fills_only_between_the_marks(tmp_path, monkeypatch):
     monkeypatch.setattr(page, "PAGE", p)
     page.put("x", "new")
     assert p.read_text() == "before\n<!-- table:x -->\nnew\n<!-- /table -->\nafter\n"
+
+
+def test_a_fire_that_asks_the_players_level_reads_as_steps():
+    def effect(mag, lo, hi):
+        c = [("CTDA", struct.pack("<B3xfHHIIIIi", op << 5, v, 80, 0, 0, 0, 2, 0x14, -1)) for op, v in ((3, lo), (4, hi)) if v]
+        return {"sig": "MGEF", "edid": "e", "name": "Fire", "vmad": {}, "subs": c}, mag
+    fx = [effect(5, 0, 6), effect(9, 6, 0)]
+    subs = [("SPIT", bytes(36))]
+    for i, (_, mag) in enumerate(fx):
+        subs += [("EFID", struct.pack("<I", 10 + i)), ("EFIT", struct.pack("<fII", mag, 0, 2))]
+    bases = {1: {"sig": "SPEL", "edid": "s", "name": None, "vmad": {}, "subs": subs}, 10: fx[0][0], 11: fx[1][0]}
+    assert traps.nums({"bases": bases}, 1) == "5/9 Fire for 2 s (by the player's own level: above 6)"
+
+
+def test_a_traps_six_steps_come_from_its_script():
+    p = {**{f"lvldamage{i}": i * 10 for i in range(1, 7)}, **{f"lvlthreshold{i}": i for i in range(1, 6)}}
+    b = {"sig": "ACTI", "edid": "T", "vmad": {"beartrap": p}, "subs": []}
+    r = {"edid": "T", "damage": traps.damage({"bases": {}}, b)}
+    assert page.steps(r) == "10, 20, 30, 40, 50, 60 (above level 1, 2, 3, 4, 5)"
