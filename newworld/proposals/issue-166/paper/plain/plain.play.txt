@@ -205,16 +205,11 @@ winfight
 wait 6
 winfight
 wait 2
-do {"do":"var","name":"beaten","value":3}
-wait 7
 go 59,25
 go 59,25
 go 59,25
 use windlass
 use strongbox
-use windlass
-choose 1
-wait 1
 go 46,34
 go 46,34
 go 46,34

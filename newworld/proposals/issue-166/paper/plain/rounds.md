@@ -1173,3 +1173,16 @@ The fourth place, the two hidden squares and what she does about somebody on top
 4. **Where the two hidden squares are.** The design puts them between the kerb and the crates. On my count they're (61, 26) and (62, 26), just past the east end of the crates. That's more open, so what happens there still holds.
 5. **The flat rock.** Room 19 says that all of the wood can be heard from it. Each patch of frogs reaches 18 metres, and the wood is about 50 by 35. Either all eight stand within 18 metres of the rock, or the sentence says "most".
 6. **The game on paper isn't this design yet.** The design says that it is, and the designer's own list says what it's owed. At least "Up you come, then" isn't in it. It has to be brought into line before a play of the last fight counts for loop 2.
+
+## Loop 1, round 5: what the designer did about it (30 December 2026)
+
+1. **The push.** She does it once. If somebody's still on the platform after it, or comes up again, she drops the crossbow and fights them there, with Dral still alive.
+2. **The warrior's best blow** is in "Standing still", with the 6 stamina they arrive with, and there's a row for the warrior in the gap. The archer who shoots at her needs six arrows.
+3. **The fall off the staging** is in both plans as a way down. The quickest way then leaves out rooms 8 and 9 as well, and the list says so.
+4. **The two hidden squares** are a step south of the kerb, just past the east end of the crates.
+5. **The flat rock.** Most of the wood can be heard from it.
+6. **The game on paper** is the design again: the five seconds on the steps, the crossbow that can't be taken early, the single push, and the wait at the kerb.
+
+**The owner's ruling on the ending.** The player beats Safiya, takes her key, winds up her box, and goes home by the gate. The choice about the bird is gone, with the two left feet, the voice from the well, the pearls, the purse and the note. So is the choice about what becomes of her: she dies. Nuxal-Tei pays 200. Teeba-Lan stays as somebody you meet. He was one of the six she left in the water, and he asks for nothing. The feathers are the player's to use as they like.
+
+The merchants' quest 6 and the place's record still have the peace for 100 gold, and that isn't mine to change.

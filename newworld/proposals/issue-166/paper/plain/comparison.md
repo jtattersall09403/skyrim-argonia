@@ -7,9 +7,9 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | The job | In the Pitch Cut | Here | The same? |
 |---|---|---|---|
 | The living person you find: where, and what's round them | On a shelf four metres up, with the beast below him | Sitting on the lowest dry step of the sill at the foot of the well, with his feet in the water, right under the boss, where everybody has to pass. Nothing threatens him | No |
-| What they're owed, and what they want | His wages, and to get out | Nothing: he's paid every week. He wants the last bird put back in the lake, and for a year he's been the reason that it hasn't been sold | No |
-| What they do at the end | Goes up and settles with the boss | You never see him come up. He calls up the well when it's quiet, and asks you to send the bird down to him | No |
-| How it ends | You open the barrier, and the front door is there | The front gate opens too, which the guide asks of everybody. But first there's a bird eight metres long to decide about, and it can only leave by that gate or by that well | No |
+| What they're owed, and what they want | His wages, and to get out | Nothing: he's paid every week, and he asks for nothing | No |
+| What they do at the end | Goes up and settles with the boss | Nothing. You never see him come up | No |
+| How it ends | You open the barrier, and the front door is there | You beat the boss, wind up her box, and open the front gate from inside, which the guide asks of everybody | Nearly |
 | The sound of the place | People singing at their work, heard from the second room, gone by the sixth | Frogs, heard from the top because they're at the bottom. They're louder the further you go, and in the valley you live by listening to them | No |
 | Getting behind the boss | Straight up from the lowest part into the room behind the barrier | The same | **Yes.** It's the best climb in the place, and it stays |
 | The daring short cut | A jump off the ledge into the dark of the great shaft, which misses the middle | There isn't one. Under the staging lies the lower staging, which burned and fell, and a fall on to that costs half of a warrior's health. The other way down is a climb of ten metres in the open, from the archer's own shelf, and it's worth nothing until you've dealt with her | No |
@@ -19,4 +19,4 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | The boss's weapon | A bow, from cover | A crossbow, from a platform in the open | Half |
 | What changes the last fight | The rescued man | The fall of Dral, her carpenter | No |
 
-That makes two the same, one nearly, and two by half.
+That makes two the same, two nearly, and two by half.

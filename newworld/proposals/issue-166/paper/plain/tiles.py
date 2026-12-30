@@ -193,7 +193,7 @@ GLYPH = {"foe": "!", "hid": "?", "trap": "^", "work": "&", "stair": ">", "ore": 
 STATE = {"safiya": "up", "paid": "no", "gate": "barred", "key": "no", "box": "down", "planks": "whole", "wall": "whole", "corvus": "alive", "pick": "no", "ore": "no"}
 LINKS = [
     [1, 3, {}], [3, 2, {}], [3, 4, {}], [4, 5, {}], [5, 6, {}], [6, 7, {}], [7, 8, {}], [8, 9, {}], [8, 10, {}], [10, 11, {}], [11, 12, {}], [12, 13, {}],
-    [9, 13, {}], [13, 7, {}, "climb"], [13, 14, {"wall": "broken"}], [14, 15, {}], [14, 16, {}],
+    [9, 13, {}], [13, 7, {}, "climb"], [7, 13, {}, "oneway", "a fall of 8 metres on to burnt timbers, about 130 health"], [13, 14, {"wall": "broken"}], [14, 15, {}], [14, 16, {}],
     [16, 17, {}], [17, 18, {}], [16, 18, {}], [16, 21, {}, "oneway", "a leap of 14 metres into deep water"], [18, 19, {}], [18, 20, {}], [18, 21, {}], [18, 28, {}], [21, 22, {}], [22, 23, {}], [23, 24, {}], [24, 25, {}], [25, 26, {}],
     [4, 27, {}], [26, 27, {"gate": "open"}], [1, 29, {"safiya": "beaten", "ore": "six"}, "oneway", "finished"]]
 ACTS = [
