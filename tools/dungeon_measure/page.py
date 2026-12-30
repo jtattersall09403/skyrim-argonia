@@ -1,0 +1,203 @@
+"""The measured page's tables, written into it from the index, so that its numbers can be made again.
+
+    python -m tools.dungeon_measure.page 4        fills every table of section 4 and writes its data files
+The page's words are by hand; only what stands between <!-- table:NAME --> and <!-- /table --> is replaced."""
+from __future__ import annotations
+
+import json
+import re
+import statistics as st
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from tools.dungeon_measure import count, describe, index, sites
+
+OUT = Path(__file__).resolve().parents[2] / "docs" / "research" / "dungeon-design" / "v2"
+PAGE = OUT / "skyrim-measured.md"
+
+
+def table(head: list[str], rows: list[list]) -> str:
+    esc = [[str(c).replace("|", "/") for c in r] for r in rows]
+    return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(r) + " |" for r in esc])
+
+
+def put(name: str, text: str) -> None:
+    s = PAGE.read_text()
+    new, n = re.subn(rf"(<!-- table:{re.escape(name)} -->\n).*?(\n?<!-- /table -->)", lambda m: m.group(1) + text + "\n<!-- /table -->", s, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"the page has {n} places for table {name}")
+    PAGE.write_text(new)
+
+
+def jsonl(name: str, rows: list[dict]) -> None:
+    (OUT / name).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
+def walks() -> list[dict]:
+    ix = index.load()
+    by = {v["edid"]: c for c, v in ix["cells"].items()}
+    notes = json.loads(Path(__file__).with_name("notes.json").read_text())
+    got, words = [], []
+    for name, what, cells in sites.WALKS:
+        n = notes.get(name) or {}
+        d = describe.rows(ix, name, what, [by[c] for c in cells], n.get("start"))
+        got.append(d)
+        words.append(describe.text(d, n.get("note", "")))
+    head = ("# Twenty-seven vanilla dungeons, each walked from its door\n\nWritten by `python -m tools.dungeon_measure.page 4`; how to read it, "
+            "and what the simulation cannot see, is in [the measured page](skyrim-measured.md), section 4.\n\n")
+    (OUT / "skyrim-measured-walks.md").write_text(head + "\n".join(words))
+    return got
+
+
+def section4() -> None:
+    ws = walks()
+    rows = []
+    for d in ws:
+        F = [f for x in d["walk"] for f in x["foes"] if f["state"] != "dead"]
+        c = Counter(f["state"] for f in F)
+        e = d["end"]
+
+        def q(a, d=d):
+            return sum(len(x[a]) for x in d["walk"])
+        locks = sum(1 for x in d["walk"] for v in x["ways"] if v.get("lock"))
+        rows.append([d["name"], d["kind"], len(d["cells"]), f"{d['rooms']} ({d['big_rooms']})", d["passages"], len(F), f"{c['ambush']} / {c['asleep']} / {c['patrol']}",
+                     f"{q('triggers')} / {q('traps')}", q("controls"), locks, e["in_m"] if e else "none marked",
+                     "none marked" if not e else "no way found" if e["out_m"] is None else f"{e['out_m']}{'' if e['out_by_the_way_in'] else ', another door'}"])
+    put("walks", table(["Dungeon", "Kind", "Cells", "Rooms (big)", "Passages", "Living foes", "In ambush / asleep / on patrol", "Triggers / traps with none", "Levers, chains, buttons", "Locks", "Last boss or boss chest, m in", "Shortest way out from it, m"], rows))
+    ends = [d["end"] for d in ws if d["end"] and d["end"]["out_m"] is not None]
+    half = sum(1 for e in ends if e["out_m"] < e["in_m"] / 2)
+    other = sum(1 for e in ends if not e["out_by_the_way_in"])
+    put("back", f"Of the {len(ends)} walks that end at a marked boss or boss chest, {half} have a way out less than half as long as the way in, and in {other} the shortest way out is by another door than the one the player came in by.")
+
+    ix = index.load()
+    all_ = [count.dungeon(ix, n, k, c) for n, (k, c) in sorted(sites.dungeons(ix).items())]
+    jsonl("skyrim-measured-rooms.jsonl", all_)
+    K = defaultdict(list)
+    for r in all_:
+        K[r["kind"]].append(r)
+    order = ["wreck or ship", "mine", "cave", "Falmer hive", "vampire lair", "fort", "Nordic ruin", "Dwemer ruin", "other"]
+    put("kinds", table(["Kind", "Counted", "Middle count of rooms", "Middle count of big rooms", "Middle count of passages", "One or two rooms", "One or two spaces in all, passages too", "One cell only"],
+                       [[k, len(K[k]), *(f"{st.median(r[a] for r in K[k]):g}" for a in ("rooms", "big", "passages")), sum(r["rooms"] <= 2 for r in K[k]),
+                         sum(r["rooms"] + r["passages"] <= 2 for r in K[k]), sum(len(r["cells"]) == 1 for r in K[k])] for k in order]))
+    for tag, k in (("wrecks", "wreck or ship"), ("mines", "mine"), ("caves", "cave")):
+        put(tag, table(["Place", "Cells", "Rooms", "of them big", "Passages", "Floor, m2", "Room markers", "Foes", "Triggers and traps", "Ore veins"],
+                       [[r["name"], len(r["cells"]), r["rooms"], r["big"], r["passages"], r["m2"], r["markers"], r["foes"], r["traps"] + r["triggers"], r["ore"]]
+                        for r in sorted(K[k], key=lambda r: (r["rooms"], r["passages"]))]))
+    W = count.wrecks(ix)
+    put("outdoor wrecks", table(["Wreck", "Hull pieces", "Loose boards", "Living people or creatures", "Chests", "Doors to an inside"],
+                                [[w["location"], sum(n for h, n in w["hull"].items() if "Boards" not in h),
+                                  sum(n for h, n in w["hull"].items() if "Boards" in h), w["living"], w["chests"], w["inside_doors"]] for w in W]))
+
+
+def steps(r: dict) -> str:
+    """A base's damage in words: six steps, or one figure."""
+    from tools.dungeon_measure.traps import SAID
+    if r.get("edid") in SAID:
+        return SAID[r["edid"]]
+    if (r.get("edid") or "").endswith("Child"):
+        return "its parent port's dart"
+    if "ExpSpider" in (r.get("edid") or ""):
+        return "none of its own: one spider comes out"
+    out = []
+    for d in r["damage"]:
+        v = [str(x) for x in d["steps"] if x not in (None, "")]
+        if not v:
+            continue
+        tail = re.sub(r"^[\d.]+", "", v[0])
+        if len(v) > 1 and all(re.sub(r"^[\d.]+", "", x) == tail for x in v):
+            v = [re.match(r"[\d.]+", x)[0] for x in v[:-1]] + [v[-1]]
+        v = [x.replace(" + leaves fire: ", ", then the fire it leaves: ") for x in v]
+        out.append((f"{d['what'] if d['what'] == 'as it breaks' else 'then'}: " if len(r["damage"]) > 1 else "") + ", ".join(v) + (f" (above level {', '.join(map(str, d['above']))})" if d["above"] and len(v) > 1 else "" if "own level" in v[0] else ", the same at every level"))
+    return "; ".join(out) or "none in its records or script"
+
+
+def section1() -> None:
+    from tools.dungeon_measure import traps
+    ix = index.load()
+    R = traps.rows(ix)
+    jsonl("skyrim-measured-traps.jsonl", R)
+    put("trap sum", ", ".join(f"{sum(1 for r in R if r['group'] == g)} {w}" for g, w in (("trigger", "trigger bases"), ("trap", "trap bases"), ("alarm", "noise trap bases")))
+        + f"; {sum(1 for r in R if not r['placed_indoors'] + r['placed_outdoors'])} of them are placed nowhere.")
+    live = [r for r in R if r["placed_indoors"] + r["placed_outdoors"]]
+
+    def cols(r):
+        return [r["edid"], f"{r['id']} {r['plugin'].split('.')[0]}", r["model"].split("\\")[-1] or "no mesh", ", ".join(r["scripts"]) or "none"]
+
+    def placed(r):
+        return f"{r['placed_indoors']} in {r['dungeons']}; {r['placed_outdoors']}"
+    out = []
+    for r in live:
+        if r["group"] == "trigger":
+            odd = next((traps.APART[s] for s in r["scripts"] if s in traps.APART), None)
+            out.append(cols(r) + (list(traps.TRIGGERS[r["kind"]]) if not odd else [odd, "", "", ""]) + [placed(r)])
+    put("triggers", table(["Base", "Id", "Mesh", "Script", "Set off by", "Who sets it off", "How it is avoided or disarmed", "Ready again", "Indoors in dungeons; outdoors"], out))
+    out = []
+    for r in live:
+        if r["group"] == "trap":
+            by = [f"{k} {n}" for k, n in r["fired_by"].items() if k != "nothing linked"]
+            lone = r["fired_by"].get("nothing linked", 0)
+            how = traps.HOW.get(r["kind"], "")
+            how = "; ".join(x for x in [how, ", ".join(by[:5]), f"nothing linked {lone}" if lone and not how else ""] if x)
+            magic = r["kind"].startswith("spell")
+            out.append([r["kind"]] + cols(r) + [how or "not placed indoors", "by the spell, next table" if magic else steps(r), placed(r)])
+    put("traps", table(["Kind", "Base", "Id", "Mesh", "Script", "What fires it, and how many of the placed ones", "Damage, easiest to hardest", "Indoors in dungeons; outdoors"], out))
+    m = [r for r in R if r["kind"].startswith("spell")]
+    n = Counter()
+    for r in m:
+        n.update({k: v for k, v in r["options"].items() if k in traps.CASTS})
+    fam = {d["what"]: d for d in m[0]["damage"]}
+    put("spells", table(["Spell", "Damage, easiest to hardest", "Placed indoors"], [[c, steps({"damage": [fam[c.replace(" ", "")]]}), n[c]] for c in traps.CASTS]))
+    kinds = sorted({r["kind"] for r in live if r["group"] == "trap"})
+    out = []
+    for k in kinds:
+        q = [r for r in live if r["kind"] == k]
+        said = {"yes, the level of the place" for r in q for x in r["damage"] if x["above"]} | {"yes, the player's own level" for r in q for x in r["damage"] if "own level" in str(x["steps"][0])}
+        out.append([k, *traps.TRAPS[k], " and ".join(sorted(said)) or "no", sum(r["placed_indoors"] for r in q), len(set().union(*(r["in"] for r in q)))])
+    put("behaviour", table(["Kind", "Who is hurt", "How it is avoided or disarmed", "Ready again", "Damage follows the level", "Placed indoors", "Dungeons"], out))
+    by = Counter()
+    for r in live:
+        if r["group"] == "trap" and r["kind"] not in traps.HOW:
+            by.update(r["fired_by"])
+    put("fired by", table(["What fires it", "Placed traps"], [[k, v] for k, v in by.most_common()]))
+    lv = Counter()
+    for r in live:
+        for k, v in r["level"].items():
+            lv[k] += v
+    put("trap level", f"Of the placed traps, {sum(lv.values())} have a TrapLevel of their own (" + ", ".join(f"{n} at {k}" for k, n in sorted(lv.items())) + "); every other one uses its script's.")
+
+
+def section8() -> None:
+    from tools.dungeon_measure import stealth
+    ix = index.load()
+    r = stealth.records()
+    S = r["settings"]
+    put("settings", table(["Setting", "Value", "Plugin that wins"], [[e, v[-1][1], v[-1][0]] for e, v in sorted(S.items()) if not e.startswith("fMove")]))
+    lost = stealth.exe_only(set(S))
+    put("exe settings", f"{len(lost)} settings on detection, stealth and searching stand by their names in SkyrimSE.exe and in no record. Their values are not readable from the files: " + ", ".join(f"`{x}`" for x in lost) + ".")
+    say = {"NPC_Default_MT": "Weapon away", "NPC_1HM_MT": "One-handed weapon drawn", "NPC_Bow_MT": "Bow in hand", "NPC_BowDrawn_MT": "Bow drawn back", "NPC_Sneaking_MT": "Sneaking", "NPC_Sprinting_MT": "Sprinting",
+           "AIControlledNPC_Sprinting_MT": "Sprinting, moved by the game", "Falmer_Default_MT": "Falmer", "DraugrDefault_MT": "Draugr", "SpiderDefault_MT": "Frostbite spider", "ChaurusDefault_MT": "Chaurus", "Wolf_Default_MT": "Wolf"}
+    sp = r["speed"]["player"]
+    put("speeds", table(["Movement", "Record", "Walk: base x multiplier = units a second", "Run: base x multiplier = units a second", "Walk, m/s", "Run, m/s"],
+                        [[say[e], e, f"{m['forward walk']} x {sp}% = {m['forward walk'] * sp / 100:.1f}", f"{m['forward run']} x {sp}% = {m['forward run'] * sp / 100:.1f}", f"{m['forward walk'] * sp / 7000:.2f}", f"{m['forward run'] * sp / 7000:.2f}"]
+                         for e in say for _, m in [r["moves"][e]]]))
+    g = r["guards"]
+    put("guards", f"The player's speed multiplier is {sp}. Of the {sum(g.values())} records whose name ends in Guard, " + ", ".join(f"{n} have {k}" for k, n in g.most_common()) + ".")
+    where, out = stealth.noise(ix)
+    rows = sorted(where.items(), key=lambda x: -sum(x[1][0].values()))
+    put("noise", table(["Interior", "Dungeon and kind", "Vertical", "Horizontal"],
+                       [[ix["cells"][c]["edid"], f"{d[0]}, {d[1]}" if d else ix["cells"][c]["name"] or "", n["TrapBoneAlarmVertical"], n["TrapBoneAlarmHorizontal"]] for c, (n, d) in rows]))
+    tot = Counter()
+    for n, _ in where.values():
+        tot += n
+    put("noise sum", f"{sum(tot.values())} noise traps stand in {len(where)} interiors ({tot['TrapBoneAlarmVertical']} vertical, {tot['TrapBoneAlarmHorizontal']} horizontal), and {sum(out.values())} outdoors (" + ", ".join(f"{n} in {w}" for w, n in out.most_common()) + ").")
+
+
+def main(*a: str) -> None:
+    for x in a or ("4",):
+        globals()[f"section{x}"]()
+        print("section", x, "written")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

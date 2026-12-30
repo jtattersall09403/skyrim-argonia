@@ -226,6 +226,216 @@ Some of these are mines or tombs by what is in them (Halted Stream Camp has 17 o
 | Ansilvund | 2 | 53 | 24 | 44 | 5528 | 33 | 52 | 135 | 2 |
 <!-- /table -->
 
+## 1. Every trap and every trigger
+
+### What was found
+
+- **Traps do not pick sides.** Any living creature in the way is hurt, not only the player, and most triggers answer to any creature or to a dropped object. Of the traps and triggers placed indoors, 110 are set to the player alone, and 86 of those are the tentacles of Apocrypha.
+- **Almost every damage figure follows a level.** A trap has six steps of damage and five levels at which it goes up a step. For most traps the level is the one the engine works out for the place where the trap stands, inside the limits of the place's encounter zone. For burning oil, for the fire a hanging lamp leaves and for exploding gas, the effect's own condition asks the level of the player himself. Only lava, steam and the first burst of a lamp or an oil pool do the same damage to everybody.
+- **The hard hitters are the walls, rams and skulls.** A spiked wall takes 75 health at the easiest step and 200 at the hardest (100 to 275 in Dwemer ruins). Spears take 10 to 26, small rocks 10 to 25, a dart 1 to 3, with a poison of 3 to 6 that lasts 7 to 14 seconds.
+- **Each trigger has its own trap.** Pressure plates and weight pedestals mostly fire darts and spears, tripwires drop rocks and swing the Falmer spiked walls, and trigger volumes and pull chains start the swinging blades.
+- **Few traps can be disarmed.** Picking the lock takes a tension trigger off. Taking the soul gem ends a spell trap. A bear trap snaps shut when it is worked by hand, a poison flower can be picked, and a crossbow can be taken out of its frame. Past all the others the player steps round the trigger, sets it off from afar, or has the Light Foot perk.
+- **Light Foot is certain.** The script rolls a chance, and the record behind that chance (LightFootTriggerPercent) stands at 100. It covers pressure plates, fire plates and bear traps, not tripwires.
+- **Rocks, tripwires, tension triggers and hanging lamps work once.** Plates, blades, darts, spears and rams are ready again as soon as the plate is empty.
+
+<!-- table:trap sum -->
+17 trigger bases, 76 trap bases, 2 noise trap bases; 12 of them are placed nowhere.
+<!-- /table -->
+
+### How it was measured
+
+Every base record whose name or script is a trap's was listed, and each script's source was read. The damage steps are the script properties of the base record (LvlDamage1 to 6, LvlThreshold1 to 5) or, where a trap fires a weapon, spell, hazard or explosion, that record's own figures. Placed ones are counted in the interiors of all five plugins, test cells left out; "in dungeons" counts the dungeons of section 4's list. What fires a trap is found by following activate parents, links and script properties back from it to the first thing a player can work or tread on. One trap can have more than one, so these counts add up to more than the placed traps. The whole list, unplaced bases too, is in [skyrim-measured-traps.jsonl](skyrim-measured-traps.jsonl).
+
+The level steps read as: the first figure up to the first level, the second above it, and so on. The property TrapLevel (0 easy, 1 medium, 2 hard, 3 very hard) is given to the engine with the question; it is 1 in the trap scripts and 2 in the bear trap's. The four settings that share those names are fLeveledActorMultEasy 0.33, Medium 0.67, Hard 1.0 and VeryHard 1.25. How the engine joins them to the level is not readable from the files. The script that lights an oil pool also has six explosions to choose from, but only the first is filled in on the record.
+
+Two of Bethesda's own slips stand in the records and are copied here as they are: the poison gas has a TrapLevel of 35, where the script knows 0 to 3, and the flame pillar's fourth level is 30 after a third of 35.
+
+<!-- table:trap level -->
+Of the placed traps, 27 have a TrapLevel of their own (2 at 0, 7 at 1, 12 at 2, 2 at 3, 4 at 35); every other one uses its script's.
+<!-- /table -->
+
+### Triggers
+
+<!-- table:triggers -->
+| Base | Id | Mesh | Script | Set off by | Who sets it off | How it is avoided or disarmed | Ready again | Indoors in dungeons; outdoors |
+|---|---|---|---|---|---|---|---|---|
+| TrapStonePressurePlate02 | 01A4BB Skyrim | TrapStonePressurePlate02.nif | pressureplate | weight on it | anything on it, a dropped object too. A placed plate can be set to the player only or to skip a faction | Light Foot: its holder does not set it off (chance read from LightFootTriggerPercent, 100) | yes, when nothing stands on it | 138 in 34; 5 |
+| TrapPressurePlateMetal01 | 06F8EC Skyrim | TrapPressurePlateMetal01.nif | pressureplate | weight on it | anything on it, a dropped object too. A placed plate can be set to the player only or to skip a faction | Light Foot: its holder does not set it off (chance read from LightFootTriggerPercent, 100) | yes, when nothing stands on it | 70 in 28; 6 |
+| TrapPressurePlateDwe01 | 06FBEF Skyrim | TrapPressurePlateDwe01.nif | pressureplate | weight on it | anything on it, a dropped object too. A placed plate can be set to the player only or to skip a faction | Light Foot: its holder does not set it off (chance read from LightFootTriggerPercent, 100) | yes, when nothing stands on it | 57 in 10; 7 |
+| DLC2dunKolbjornPressureTile | 020D26 Dragonborn | NorTrapFirePlateSafe01.nif | dlc2dunkolbjornpressuretilescript | puzzle tile: the player only; counts for 16 s after he steps on it |  |  |  | 25 in 1; 0 |
+| TrapPressurePlateSkyhaven02 | 06D2F2 Skyrim | TrapPressurePlateSkyhaven02.nif | dunkarthspireplatepuzzlescript | puzzle plate: casts a spell on whoever treads on it until the puzzle is solved; Light Foot spares the player |  |  |  | 0 in 0; 20 |
+| TrapPressurePlateSkyhaven01 | 06D2E3 Skyrim | TrapPressurePlateSkyhaven01.nif | dunkarthspireplatepuzzlescript | puzzle plate: casts a spell on whoever treads on it until the puzzle is solved; Light Foot spares the player |  |  |  | 0 in 0; 18 |
+| TrapPressurePlateSkyhaven05 | 06D358 Skyrim | TrapPressurePlateSkyhaven05.nif | dunkarthspireplatepuzzlescript | puzzle plate: casts a spell on whoever treads on it until the puzzle is solved; Light Foot spares the player |  |  |  | 0 in 0; 17 |
+| TrapPressurePlateSkyhaven03 | 06D2F5 Skyrim | TrapPressurePlateSkyhaven03.nif | dunkarthspireplatepuzzlescript | puzzle plate: casts a spell on whoever treads on it until the puzzle is solved; Light Foot spares the player |  |  |  | 0 in 0; 13 |
+| dunArcherPressurePlate | 0CAB40 Skyrim | TrapPressurePlateMetal01.nif | dunarcherpressureplatescript | archery target of one quest: hit by an arrow |  |  |  | 0 in 0; 4 |
+| TrapStonePressurePlate01 | 01D9F9 Skyrim | TrapStonePressurePlate01.nif | pressureplate | weight on it | anything on it, a dropped object too. A placed plate can be set to the player only or to skip a faction | Light Foot: its holder does not set it off (chance read from LightFootTriggerPercent, 100) | yes, when nothing stands on it | 3 in 2; 0 |
+| TrapPressurePlateSkyhaven04 | 06D2F6 Skyrim | TrapPressurePlateSkyhaven04.nif | dunkarthspireplatepuzzlescript | puzzle plate: casts a spell on whoever treads on it until the puzzle is solved; Light Foot spares the player |  |  |  | 0 in 0; 1 |
+| TrapTriggerHinge | 0AE4E0 Skyrim | TrapHingeTrigger01.nif | traptriggerhinge | its lock breaks, it is hit, or anyone but the player opens the door or lid | the player only through a broken lock or a blow; any other creature by opening | opening it unlocked, or picking its lock, disarms it | no: once, until the cell resets | 45 in 33; 4 |
+| TrapTriggerBox | 07617A Skyrim | no mesh | traptriggerbase | walked into | anything that enters, unless set to the player only | none | yes, when it is empty | 57 in 25; 7 |
+| TrapTripwire01 | 022F54 Skyrim | TrapTripwire01.nif | tripwire | walked into, hit, or worked by hand | anything that touches it, a creature or a thrown object | none by hand: working it fires it. Step over it, or set it off from afar with an arrow | no: once, until the cell resets | 63 in 40; 20 |
+| TrapNorPressurePedestal01 | 075D2B Skyrim | TrapNorPedestal01.nif | pressurereleaseplate | the thing on it is lifted off | whoever empties it | none: put a weight back and it is ready again | yes, when a weight lies on it again | 69 in 28; 3 |
+<!-- /table -->
+
+### Traps, base by base
+
+"For 7 s" after a figure is how long the effect lasts at that strength. "Indoors in dungeons" gives how many are placed inside, and in how many dungeons. "As it breaks" is the burst when it is struck or lit. Placed ones that start switched off are counted too.
+
+<!-- table:traps -->
+| Kind | Base | Id | Mesh | Script | What fires it, and how many of the placed ones | Damage, easiest to hardest | Indoors in dungeons; outdoors |
+|---|---|---|---|---|---|---|---|
+| ballista or crossbow trap | TrapDweBallista | 06D912 Skyrim | BowTrap.nif | trapdweballista | lever 7, valve 4, pressure plate 2; nothing linked 9 | 80, 150, 175, 200, 225, 250 (above level 3, 6, 10, 15, 20) | 22 in 8; 3 |
+| ballista or crossbow trap | DLC1TrapCrossbow | 0037E2 Dawnguard | PlainCrossbowTrap01.nif | dlc1trapcrossbow | pressure plate 5, tripwire 3 | 10, 15, 20, 25, 30, 35 (above level 15, 20, 25, 30, 35) | 8 in 2; 0 |
+| battering ram | TrapBatteringRam01 | 02C15A Skyrim | BatteringRam01.nif | batteringtrap, traphitbase | pressure plate 23, tripwire 2, a scripted volume 2, trigger volume for a trap 1, tension trigger on a door or lid (chest) 1; nothing linked 1 | 50, 75, 100, 125, 150, 175 (above level 10, 15, 20, 25, 30) | 28 in 18; 3 |
+| beam that casts a spell | DLC1TrapSpotLight | 0037F4 Dawnguard | LightTrap01.nif | dlc1trapspotlight | nothing linked 1 | 10, 15, 20, 25, 30, 35 Trap Sunlight a second (above level 15, 20, 25, 30, 35) | 1 in 0; 0 |
+| bear trap | BearTrap01 | 07144D Skyrim | BearTrap01.nif | trapbear, traphitbase | stepped on | 20, 25, 30, 35, 40, 45 (above level 6, 10, 14, 18, 22) | 95 in 23; 77 |
+| dart port | TrapDartPortSingle01Child | 02079F Skyrim | TrapDartPortSingle01.nif | none | pressure plate 220, puzzle 46, puzzle lever 42, tripwire 42, weight pedestal 26; nothing linked 26 | its parent port's dart | 504 in 38; 13 |
+| dart port | TrapDartPortSingle02Child | 0207A0 Skyrim | TrapDartPortSinglewithHead01.nif | none | pressure plate 93, tension trigger on a door or lid (chest) 30, pull chain 24, weight pedestal 18, lever 5; nothing linked 2 | its parent port's dart | 149 in 14; 0 |
+| dart port | TrapDartPortSingle01 | 0141EE Skyrim | TrapDartPortSingle01.nif | darttrap | pressure plate 50, tripwire 7, puzzle lever 6, weight pedestal 5, puzzle 5; nothing linked 14 | 1 + 3 Poison Damage for 7 s, 1 + 4 Poison Damage for 13 s, 1 + 5 Poison Damage for 13 s, 2 + 5 Poison Damage for 14 s, 2 + 6 Poison Damage for 9 s, 3 + 6 Poison Damage for 9 s (above level 10, 15, 20, 25, 30) | 103 in 36; 2 |
+| dart port | TrapDartPortSingle02 | 0173FC Skyrim | TrapDartPortSinglewithHead01.nif | darttrap | pressure plate 23, tension trigger on a door or lid (chest) 9, furniture 8, weight pedestal 5, pull chain 4; nothing linked 4 | 1 + 3 Poison Damage for 7 s, 1 + 4 Poison Damage for 13 s, 1 + 5 Poison Damage for 13 s, 2 + 5 Poison Damage for 14 s, 2 + 6 Poison Damage for 9 s, 3 + 6 Poison Damage for 9 s (above level 10, 15, 20, 25, 30) | 50 in 21; 3 |
+| dart port | TrapDartPortSingleDwe01Child | 0D5C41 Skyrim | TrapDartPortSingleDwe01.nif | none | pressure plate 5; nothing linked 2 | its parent port's dart | 7 in 1; 6 |
+| dart port | TrapDartPortSingleDwe01 | 0D5C40 Skyrim | TrapDartPortSingleDwe01.nif | darttrap | pressure plate 1 | 2, 2, 3, 3, 4, 5 + 1 Poison Damage for 7 s (above level 25, 30, 35, 40, 45) | 1 in 1; 2 |
+| deadly volume | DLC2ApocryphaKillPlayerTrig | 0376E3 Dragonborn | no mesh | dlc2apocryphakillplayertrigscript | walked into | kills the player at once | 29 in 3; 12 |
+| deadly volume | DB10FireDamageTriggerBox | 0FBFF0 Skyrim | no mesh | db10firetrigger | walked into | 15 for 2 s, then 2 for 4 s, the same at every level | 35 in 0; 0 |
+| deadly volume | DLC2ApoKillTrig | 035678 Dragonborn | no mesh | dlc2apokilltrigscript | walked into | kills at once whoever enters, or the one actor it is set to | 18 in 4; 0 |
+| deadly volume | dunCGFireDamageTriggerBox | 10E4B1 Skyrim | no mesh | duncgfiretriggerscript | walked into | 5 for 2 s, then 1 for 4 s, the same at every level | 0 in 0; 16 |
+| deadly volume | bwcLightDamageTrigger | 04275B Skyrim | no mesh | bwclightdamagescript | walked into | 5% or 20% of the player's full health each half second | 16 in 1; 0 |
+| exploding spider egg | DLC2ExpSpiderFireEggCloak | 017078 Dragonborn | ExpSpiderSackFire.nif | dlc2explodingspidereggscript | come near without sneaking, or hit it | none of its own: one spider comes out | 11 in 2; 0 |
+| exploding spider egg | DLC2ExpSpiderFireEggJumping | 01448D Dragonborn | ExpSpiderSackFire.nif | dlc2explodingspidereggscript | come near without sneaking, or hit it | none of its own: one spider comes out | 9 in 1; 1 |
+| exploding spider egg | DLC2ExpSpiderFrostEggJumping | 026D51 Dragonborn | ExpSpiderSackFrost.nif | dlc2explodingspidereggscript | come near without sneaking, or hit it | none of its own: one spider comes out | 2 in 1; 2 |
+| explosive gas | TrapExplosiveGas | 082E18 Skyrim | FXGasTrap01.nif | trapexplosivegas | fire, a lit torch or a drawn flame spell comes near | 5 + 5/6/7/8/9/10 Fire Damage for 2 s (by the player's own level: above 6, 10, 14, 18, 22) | 48 in 5; 0 |
+| falling debris | DLC1_BF_FallingDebrisTRIG | 006D1E Dawnguard | no mesh | dlc1_bf_fallingdebristrigscript | walked under, in one boss fight | none in its records or script | 0 in 0; 10 |
+| falling debris | DLC1_BF_FallingDebrisControllerTRIG | 006D1C Dawnguard | no mesh | dlc1_bf_fallingdebriscontrollerscript | walked under, in one boss fight | none in its records or script | 0 in 0; 1 |
+| falling rock | TrapFallingRockSm01 | 079922 Skyrim | TrapFallingRockSm01.nif | physicstrap, physicstraphit | tripwire 171, pressure plate 22, a scripted volume 21, trigger volume for a trap 13, lever 12; nothing linked 118 | 10, 13, 15, 18, 22, 25 (above level 6, 10, 14, 18, 22) | 345 in 25; 51 |
+| falling rock | TrapFallingRockSm01_Rock | 074C8C Skyrim | TrapFallingRockSm01.nif | physicstrap, physicstraphit | trigger volume for a trap 3; nothing linked 2 | 10, 13, 15, 18, 22, 25 (above level 6, 10, 14, 18, 22) | 5 in 2; 93 |
+| falling rock | TrapRiggedRockFall01 | 07901B Skyrim | RiggedRockFall01.nif | trapriggedrockfall | pressure plate 3, tripwire 3, a scripted volume 1; nothing linked 16 | none by script or record: it is an animation | 23 in 12; 0 |
+| falling rock | TrapFallingRockSm01_CaveGBoulder | 0F39BF Skyrim | TrapFallingRockSm01.nif | physicstrap, physicstraphit | trigger volume for a trap 15 | 10, 13, 15, 18, 22, 25 (above level 6, 10, 14, 18, 22) | 15 in 1; 6 |
+| falling rock | TrapFallingRockLg01_Rock | 074C8B Skyrim | TrapFallingRockLg01.nif | physicstrap, physicstraphit | trigger volume for a trap 17; nothing linked 1 | 20, 26, 30, 36, 44, 50 (above level 6, 10, 14, 18, 22) | 18 in 2; 3 |
+| falling rock | TrapFallingRockLg01 | 079923 Skyrim | TrapFallingRockLg01.nif | physicstrap, physicstraphit | tripwire 2, trigger volume for a trap 1; nothing linked 9 | 20, 26, 30, 36, 44, 50 (above level 6, 10, 14, 18, 22) | 12 in 4; 3 |
+| fire plate | TrapNorFirePlate01 | 070B9B Skyrim | NorTrapFirePlate01.nif | trapfireplate | stepped on | 13, 16, 19, 21, 26, 30 Fire hazard for 2 s (above level 10, 15, 20, 25, 30) | 97 in 7; 0 |
+| fire plate | DLC2VahloksTombTrapPlate | 0323EA Dragonborn | NorTrapFirePlate01.nif | dlc2vahlokstombtrapplatescript | stepped on | 13, 16, 19, 21, 26, 30 Fire hazard for 2 s (above level 10, 15, 20, 25, 30) | 33 in 1; 0 |
+| fire plate | DLC2ToldarsTombPuzzlePlate | 01AD4C Dragonborn | NorTrapFirePlate01.nif | dlc2toldarstombpuzzleplatescript | stepped on; a scripted volume 9 | none of its own | 9 in 1; 0 |
+| fire plate | DLC2ToldarsTombPuzzlePlateMasterTRIG | 01AD4D Dragonborn | no mesh | dlc2toldarstombpuzzleplatmasterscript | stepped on | lights one of six hazards placed beside it, above level 15, 25, 35, 45, 55 | 1 in 1; 0 |
+| flame jet | TrapNorFlamethrower | 07C26B Skyrim | TrapDartPortSingle01.nif | trapflamethrower | pressure plate 20, pull chain 13, pull bar 8, tension trigger on a door or lid (chest) 7, weight pedestal 6; nothing linked 2 | 8, 12, 16, 20, 24, 28 Flames a second (above level 10, 15, 25, 30, 35) | 58 in 19; 5 |
+| flame jet | TrapDweFlamethrower | 0864FC Skyrim | TrapDartPortSingleDwe01.nif | trapflamethrower | puzzle 16, button 9, pressure plate 6, trigger volume for a trap 4; nothing linked 7 | 12, 20, 24, 28, 28, 28 Flames a second (above level 25, 30, 35, 40, 45) | 38 in 6; 0 |
+| flame pillar | TrapDweFlamePillar01 | 07507D Skyrim | TrapDweFirePillar01.nif | trapdweflamepillar, trapdweflamepillarhit | trigger volume for a trap 8, puzzle 2 | 8 + 10 Burning for 3 s, 8 + 15 Burning for 3 s, 8 + 17 Burning for 3 s, 8 + 19 Burning for 3 s, 8 + 21 Burning for 3 s, 8 + 23 Burning for 3 s (above level 25, 30, 35, 30, 45) | 8 in 2; 0 |
+| floor that opens over a shaft | DweShaftTrap01 | 06B83D Skyrim | DweShaftTrap01.nif | none | a scripted volume 1; nothing linked 2 | none by script: the fall hurts | 3 in 3; 0 |
+| hanging oil lamp | TrapFallingOilLamp01 | 090EFC Skyrim | OilTrap01.nif | trapfallingoillampcollayer | hit, or let down by a trigger; tripwire 9, pressure plate 6, weight pedestal 3, pull bar 1 | as it breaks: 20 + 3 Burning for 5 s, the same at every level; then: 20, then the fire it leaves: 13/20/19/21/25/30 Fire hazard for 2 s (by the player's own level: above 6, 10, 14, 18, 22) | 132 in 31; 7 |
+| infected bones | DLC1TrapInfectedBones | 0037EA Dawnguard | HangingSpikeTrap01.nif | dlc1trapinfectedbones | brushed against | 15, 20, 25, 30, 35, 40 (above level 20, 25, 30, 35, 40) | 11 in 2; 0 |
+| lava | DLC1LD_LavaDamageTrigger | 015340 Dawnguard | no mesh | dlc1ld_lavatriggerscript | always on | 150 Massive Fire Damage for 1 s + 15 Lingering Fire Damage for 4 s, the same at every level | 1 in 1; 0 |
+| leaning trap | LeanToTrap01 | 04E882 Skyrim | LeanToTrap01.nif | default2stateactivator | tripwire 10, lever 1; nothing linked 1 | none by script or record: it is an animation | 11 in 8; 13 |
+| mace or skull on a chain | TrapMace01 | 01B3C0 Skyrim | TrapMace01.nif | macetrap, physicstraphit | tripwire 7, tension trigger on a door or lid (door) 2, tension trigger on a door or lid (chest) 2, pressure plate 1; nothing linked 2 | 40, 50, 60, 70, 80, 90 (above level 3, 6, 10, 15, 20) | 14 in 11; 5 |
+| mace or skull on a chain | TrapSkullRam01 | 07A886 Skyrim | TrapSkullRam01.nif | macetrap, physicstraphit | pressure plate 2, tripwire 1, weight pedestal 1 | 75, 100, 125, 150, 175, 200 (above level 6, 10, 14, 18, 22) | 4 in 4; 1 |
+| oil pool | TrapOilPool01 | 0862CC Skyrim | OilTrapPuddle01.nif | trapoilpool | fire touches it | as it breaks: 20, the same at every level; then: 8, then the fire it leaves: 13/20/19/21/25/30 Fire hazard for 2 s (by the player's own level: above 6, 10, 14, 18, 22) | 713 in 35; 38 |
+| oil pool | BFXTrapOilPoolPermanent01 | 0F02D6 Skyrim | OilTrapPuddle01.nif | trapoilpool | fire touches it | 8, then the fire it leaves: 13/20/19/21/25/30 Fire hazard for 2 s (by the player's own level: above 6, 10, 14, 18, 22) | 29 in 0; 0 |
+| piston | TrapDwePipePiston01 | 09557E Skyrim | TrapPipePiston01.nif | trapdwepiston | pressure plate 17, lever 6; nothing linked 13 | none by script: it pushes | 30 in 6; 0 |
+| piston | DwePipe1wayPistonAnim01 | 026C36 Dragonborn | DwePipe1wayPistonAnim01.nif | dlc2dwepistonscript | puzzle 17; nothing linked 8 | none by script: it pushes | 25 in 2; 0 |
+| poison flower | DLC1TrapPoisonBloom01 | 007CDA Dawnguard | PoisonPlant01.nif | dlc1trappoisonbloom | come near | none of its own: it lets out the gas below | 0 in 0; 15 |
+| poison flower | DLC1TrapPoisonBloomGas | 00F3C0 Dawnguard | FXPoisonGaswithONOFF.nif | trappoisongas | come near | as it breaks: 2, the same at every level; then: 5, 7, 9, 11, 13, 15 Poison Gas for 6 s (above level 10, 15, 20, 25, 30) | 0 in 0; 6 |
+| poison gas | TrapPoisonGas | 09F290 Skyrim | FXPoisonGaswithONOFF.nif | trappoisongas | always on; pressure plate 4 | as it breaks: 2, the same at every level; then: 50 + 15 Poison Gas for 3 s, 20 Poison Gas for 3 s, 25 Poison Gas for 3 s, 30 Poison Gas for 3 s, 35 Poison Gas for 3 s, 40 Poison Gas for 3 s (above level 10, 15, 20, 25, 30) | 4 in 0; 0 |
+| rising platform with spikes | TrapNorPlatform01 | 07325C Skyrim | TrapNorPlatform01.nif | hazardbase, trapnorplatform | trigger volume for a trap 3, a scripted volume 2, pull bar 1, pull chain 1; nothing linked 3 | 45, 70, 80, 90, 100, 110 (above level 10, 15, 20, 25, 30) | 9 in 7; 0 |
+| spears | TrapSpear01 | 05B8F4 Skyrim | SpikeTrap01.nif | speartrap, traphitbase | pressure plate 140, weight pedestal 63, tension trigger on a door or lid (chest) 47, tension trigger on a door or lid (door) 19, pull bar 18; nothing linked 3 | 10, 14, 17, 20, 23, 26 (above level 6, 10, 14, 18, 22) | 324 in 30; 5 |
+| spears | TrapSpearDwemer01 | 060960 Skyrim | SpikeTrapDwemer.nif | speartrap, traphitbase | pressure plate 44, tension trigger on a door or lid (door) 32, button 22, lever 3 | 20, 26, 30, 33, 36, 39 (above level 25, 30, 35, 40, 45) | 79 in 4; 3 |
+| spears | TrapSpearFalmer01 | 06095F Skyrim | SpikeTrapFalmer.nif | speartrap, traphitbase | pressure plate 13 | 14, 17, 20, 23, 26, 30 (above level 15, 20, 25, 30, 35) | 13 in 2; 13 |
+| spell trap with a soul gem | TrapMagicCasterBase01 | 08ADCC Skyrim | TrapMagicCasterBase01.nif | magictrap | trigger volume for a trap 13, pressure plate 3, tension trigger on a door or lid (door) 1; nothing linked 5 | by the spell, next table | 21 in 10; 5 |
+| spell trap with a soul gem | TrapMagicCasterBase02 | 07E5A2 Skyrim | TrapMagicCasterBase02.nif | magictrap | trigger volume for a trap 9, pressure plate 1; nothing linked 1 | by the spell, next table | 11 in 7; 5 |
+| spike bed | TrapWoodSpikeBed01 | 073265 Skyrim | TrapWoodSpikeBed01.nif | hazardbase | fallen on | 40, 60, 70, 80, 90, 100 (above level 6, 10, 14, 18, 22) | 25 in 8; 8 |
+| spinning blade on a rail | TrapDweThresher | 06C0F1 Skyrim | SpinningRailBlade01.nif | trapdwethresher, traphitbase | lever 7, pressure plate 7, trigger volume for a trap 6, valve 4, pull bar 3; nothing linked 5 | 40, 60, 100, 130, 160, 190 (above level 3, 6, 10, 15, 20) | 36 in 9; 3 |
+| steam | DLC1LD_SteamDamageTrigger | 015341 Dawnguard | no mesh | dlc1ld_steamtriggerscript | always on | 8 Steam Damage for 2 s + 2 Lingering Steam Damage for 3 s + 10 Steam Construct Healing for 2 s, the same at every level | 12 in 1; 0 |
+| swinging blade | TrapBladeSwinging01 | 01CDD0 Skyrim | TrapBladeSwinging01.nif | bladetrap, traphitbase | trigger volume for a trap 56, pull chain 37, pressure plate 32, lever 24, a scripted volume 13; nothing linked 1 | 30, 40, 50, 60, 70, 80 (above level 10, 15, 20, 25, 30) | 118 in 22; 0 |
+| swinging blade | TrapBladeSwinging01DustFX | 0F8C9B Skyrim | TrapBladeSwinging01DustFX.nif | bladetrap, traphitbase | lever 7, tripwire 3, pressure plate 2 | 30, 40, 50, 60, 70, 80 (above level 10, 15, 20, 25, 30) | 7 in 3; 0 |
+| swinging spiked wall | TrapWallWood | 0C6440 Skyrim | WallTrapWooden.nif | traphitbase, trapswingingwall | pressure plate 38, pull bar 2, lever 2, pull chain 1, tripwire 1; nothing linked 1 | 75, 100, 125, 150, 175, 200 (above level 10, 15, 20, 25, 30) | 42 in 31; 0 |
+| swinging spiked wall | TrapWallFalmer | 090573 Skyrim | WallTrapFalmer.nif | traphitbase, trapswingingwall | tripwire 15 | 80, 125, 150, 175, 200, 225 (above level 15, 20, 25, 30, 35) | 15 in 12; 10 |
+| swinging spiked wall | TrapWallDwe | 090571 Skyrim | WallTrapDwemer.nif | traphitbase, trapswingingwall | pressure plate 9, lever 3, valve 1; nothing linked 2 | 100, 175, 200, 225, 250, 275 (above level 25, 30, 35, 40, 45) | 12 in 6; 1 |
+| swinging spiked wall | TrapWallRiekling | 03409C Dragonborn | RieklingwallTrap.nif | traphitbase, trapswingingwall | tripwire 4 | 80, 125, 150, 175, 200, 225 (above level 15, 20, 25, 30, 35) | 4 in 2; 0 |
+| tentacle | DLC2TrapApoTentacle | 02BBC2 Dragonborn | ApoTentacleTrap01.nif | dlc2trapapotentacle, traphitbase | the player comes near | 100, 150, 200, 250, 300, 350 (above level 30, 38, 46, 54, 62) | 86 in 6; 12 |
+| tentacle | DLC2TrapApoTentacleNoTrigger | 035A63 Dragonborn | ApoTentacleTrap02.nif | dlc2trapapotentacle, traphitbase | the player comes near | 100, 150, 200, 250, 300, 350 (above level 30, 38, 46, 54, 62) | 0 in 0; 59 |
+<!-- /table -->
+
+#### The nine spells of the soul gem trap
+
+<!-- table:spells -->
+| Spell | Damage, easiest to hardest | Placed indoors |
+|---|---|---|
+| firebolt | 15, 25, 30, 35, 40, 45 Firebolt (above level 10, 15, 20, 25, 30) | 9 |
+| fireball | 30, 50, 60, 70, 80, 90 Fireball (above level 10, 15, 20, 25, 30) | 2 |
+| flames | 8, 12, 16, 20, 24, 28 Flames a second (above level 10, 15, 20, 25, 30) | 5 |
+| lightning bolt | 30, 40, 50, 60, 70, 80 Lightning Bolt (above level 10, 15, 20, 25, 30) | 6 |
+| chain lightning | 25, 35, 40, 45, 50, 55 Chain Lightning (above level 10, 15, 20, 25, 30) | 0 |
+| sparks | 15, 25, 30, 35, 40, 45 Sparks a second (above level 10, 15, 20, 25, 30) | 3 |
+| ice spike | 25, 35, 45, 55, 65, 75 Ice Spike + 50 Slow for 3 s (above level 10, 15, 20, 25, 30) | 2 |
+| frostbite | 10, 20, 25, 30, 35, 40 Frostbite a second + 50 Slow a second (above level 10, 15, 20, 25, 30) | 4 |
+| ice storm | 40, 60, 70, 80, 90, 100 Ice Storm + 50 Slow for 5 s (above level 10, 15, 20, 25, 30) | 1 |
+<!-- /table -->
+
+### Traps, kind by kind
+
+<!-- table:behaviour -->
+| Kind | Who is hurt | How it is avoided or disarmed | Ready again | Damage follows the level | Placed indoors | Dungeons |
+|---|---|---|---|---|---|---|
+| ballista or crossbow trap | any creature | the Dawnguard crossbow can be taken out of its trap; the Dwemer ballista: none | no: ends when its shots are spent | yes, the level of the place | 30 | 10 |
+| battering ram | any creature | none | yes | yes, the level of the place | 28 | 18 |
+| beam that casts a spell | any creature | none | yes | yes, the level of the place | 1 | 0 |
+| bear trap | any creature | work it by hand: it snaps shut and hurts no one. Light Foot walks over it | no: worked by hand it opens again | yes, the level of the place | 95 | 23 |
+| dart port | any creature | none; empty the plate or cut the wire's line first | yes | yes, the level of the place | 814 | 50 |
+| deadly volume | DLC2ApocryphaKillPlayerTrig kills the player at once, DLC2ApoKillTrig kills whoever enters or the one actor it is set to, bwcLightDamageTrigger takes 5 or 20 in the hundred of the player's full health each half second, the two fire boxes burn any creature | none | always on | no | 98 | 8 |
+| exploding spider egg | no damage of its own: a spider comes out | sneak past it | no: once | no | 22 | 2 |
+| explosive gas | whatever stands near | put the torch and the flame spell away, or light it from afar | no: once, until the cell resets | yes, the player's own level | 48 | 5 |
+| falling debris | whatever stands under it | none | yes | no | 0 | 0 |
+| falling rock | any creature the rock strikes while it moves fast | none | no: once, until the cell resets | yes, the level of the place | 418 | 29 |
+| fire plate | whatever stands in the flame | Light Foot | yes: burns while stood on and 1 s after | yes, the level of the place | 140 | 8 |
+| flame jet | any creature | none | yes, 7 s a burst | yes, the level of the place | 96 | 24 |
+| flame pillar | any creature | none | yes | yes, the level of the place | 8 | 2 |
+| floor that opens over a shaft | nobody by script: the fall hurts | none | not readable | no | 3 | 3 |
+| hanging oil lamp | whatever stands where it bursts | none; shoot it down from afar | no: once, until the cell resets | yes, the player's own level | 132 | 31 |
+| infected bones | any creature | none; walk round it | yes | yes, the level of the place | 11 | 2 |
+| lava | any creature | none | always on | no | 1 | 1 |
+| leaning trap | nobody by script: it tips over by its animation | none | no | no | 11 | 8 |
+| mace or skull on a chain | any creature | none | no: once, until the cell resets | yes, the level of the place | 18 | 15 |
+| oil pool | whatever stands in the flame | none; light it from afar | no: burns 30 s and is gone | yes, the player's own level | 742 | 35 |
+| piston | nobody by script: it pushes | none | yes | no | 55 | 6 |
+| poison flower | whatever stands in the gas | pick the flower within its first 2 s: it gives the ingredient | no: once | yes, the level of the place | 0 | 0 |
+| poison gas | whatever stands in it | the Clear Skies shout clears it for 5, 10 or 15 s | always on | yes, the level of the place | 4 | 0 |
+| rising platform with spikes | any creature driven into it | none | yes, after 2.5 s | yes, the level of the place | 9 | 7 |
+| spears | any creature | none | yes, or it runs without end | yes, the level of the place | 416 | 35 |
+| spell trap with a soul gem | any creature | take the soul gem, or knock it out with an arrow or a spell | yes, while the gem is in it | yes, the level of the place | 32 | 16 |
+| spike bed | any creature that falls on it | none | always on | yes, the level of the place | 25 | 8 |
+| spinning blade on a rail | any creature | none unless its lever stops it | yes, or it runs without end | yes, the level of the place | 36 | 9 |
+| steam | any creature | none | always on | no | 12 | 1 |
+| swinging blade | any creature | none unless its lever stops it | yes, or it runs without end | yes, the level of the place | 125 | 23 |
+| swinging spiked wall | any creature | none | yes | yes, the level of the place | 73 | 51 |
+| tentacle | any creature outside its own faction | none | yes | yes, the level of the place | 86 | 6 |
+<!-- /table -->
+
+### What fires the placed traps
+
+This leaves out the kinds that need no trigger of their own (bear traps, oil, gas, fire plates, tentacles and the like).
+
+<!-- table:fired by -->
+| What fires it | Placed traps |
+|---|---|
+| pressure plate | 782 |
+| tripwire | 282 |
+| nothing linked | 261 |
+| trigger volume for a trap | 164 |
+| weight pedestal | 124 |
+| tension trigger on a door or lid (chest) | 121 |
+| lever | 111 |
+| pull chain | 96 |
+| puzzle | 90 |
+| tension trigger on a door or lid (door) | 80 |
+| pull bar | 50 |
+| puzzle lever | 48 |
+| a scripted volume | 42 |
+| button | 33 |
+| furniture | 29 |
+| valve | 22 |
+| a chest | 7 |
+<!-- /table -->
+
+A trap with nothing linked runs by itself from the start, stands dead as scenery, or is started by a quest or another script.
+
+Two dungeons also throw furniture about by a script on a quest's own list of things (the haunted house in Markarth and Halted Stream Camp's ghosts). That script is on no base record, so those objects are not in the tables.
+
 ## 8. Stealth: what the game's records say about being seen and heard
 
 ### The settings

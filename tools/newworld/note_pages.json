@@ -5,6 +5,7 @@
     {"name": "Kit trials, as they stand", "page": "kit-trials", "slug": "f4a0f43d-e6d7-4748-b283-37f4dc42b377", "source": "tools/newworld/design_pages/kit_trials.py"},
     {"name": "Map markers for Black Marsh", "page": "map-markers", "slug": "aeccaa9e-c5ce-4738-8918-d7ca59262261", "source": "~/.argonia/scratch/map-markers (map-marker lane)"},
     {"name": "Helstrom's map, drawn by hand", "page": "local-map", "slug": "f6bccb20-a773-4761-a0b9-750366f7347a", "source": "tools/newworld/design_pages/local_map.py"},
-    {"name": "Reauthored places, before and after (issue 166)", "page": "reauthoring", "slug": "9b2b7fd4-0605-4ada-9ec6-f935c41845e6", "source": "tools/newworld/design_pages/reauthoring.py", "answers": "its own collection `choices`, one document a place, read with db_list: {choice: new|old|mix, note, edits}; `fixes`.no and `general`.note; no batches"}
+    {"name": "Reauthored places, before and after (issue 166)", "page": "reauthoring", "slug": "9b2b7fd4-0605-4ada-9ec6-f935c41845e6", "source": "tools/newworld/design_pages/reauthoring.py", "answers": "its own collection `choices`, one document a place, read with db_list: {choice: new|old|mix, note, edits}; `fixes`.no and `general`.note; no batches"},
+    {"name": "The kits of Black Marsh, one for every people (issue 168)", "page": "people-kits", "slug": "08118fe6-3f44-488e-a37b-9bf383ddd62d", "source": "tools/newworld/design_pages/people_kits.py", "answers": "its own collection `notes`, read with db_list: `scene-*` and `kit-*` {note, verdict}, `spot-*` {kit, scene, spot, note}, `done` {at}; no batches"}
   ]
 }

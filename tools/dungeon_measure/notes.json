@@ -1,0 +1,96 @@
+{
+ "White River Watch": {
+  "start": 0,
+  "note": "A bandit lookout inside a hill. The tunnel climbs 23 m from the lower mouth to a second door high above, so the way out is not the way in. Ulfr the Blind sits by the lower door, and two more bandits, whose record calls them alarm bandits, are absent until a script brings them in."
+ },
+ "Embershard Mine": {
+  "start": 0,
+  "note": "A tripwire in the first passage drops eight rocks. A raised bridge bars the way at 101 m, and the levers that work it are at 144 m and 164 m, round the loop. The bandits' last rooms lead to a second outside door, which cuts the way out by more than half."
+ },
+ "Halted Stream Camp": {
+  "start": 0,
+  "note": "A small mine that goes down 20 m. A pressure plate in the first passage drops eight rocks. The forge room at the bottom has oil on the floor, a plate that swings a mace, and a key lying out. Past the boss a tripwire hangs across the way to a second outside door."
+ },
+ "Bleak Falls Barrow": {
+  "start": 0,
+  "note": "The order of the teaching is this: bandits, three turning pillars with their darts, a wounded spider on the ceiling with Arvel the Swift beside it, the first draugr that wake, blades on a pull chain, a cavern with a troll, the claw door, the boss in his coffin by the word wall, then a pull bar, a hidden wall, and a ledge with a drop to a back door."
+ },
+ "Alftand": {
+  "start": 0,
+  "note": "The player goes from ice tunnels to Dwemer halls, where spiders and spheres come out of wall pipes and ports, pistons stand by the ledges and a plate works five spears near locked chests; then through the Falmer who live below; then out by a door into a small shaft world, AlftandWorld, where a centurion waits in ambush, Sulla Trebatius and Umana stand, and the lock to Blackreach and a lift to the surface are. That last fight is outdoors in the records, so the walk below stops at its door. The third cell (792 m2) opens only from the surface, not from the other two."
+ },
+ "Mzinchaleft": {
+  "start": 0,
+  "note": "Three cells. Bandits live in the upper halls, and Dwemer machines come out of the walls behind them. Levers and a button raise the gates to the Falmer levels. A centurion waits in its frame in the last cell, before the boss chest, and a lift 18 m from that chest goes up to the surface near the front door."
+ },
+ "Kagrenzel": {
+  "start": 0,
+  "note": "One trick made into a dungeon. The first hall holds a trigger that opens the floor, and the player falls 507 m. The rest is a Falmer cave he has to walk out of by a door into another cave, Stony Creek."
+ },
+ "Fellglow Keep": {
+  "start": 0,
+  "note": "A keep worked from the cellar up. The player passes caged vampires, with a lever for each of the four cages, climbs through the mages' rooms, and meets the Caller, who is absent until called, in the hall at the top. The front doors stand 41 m from the last chest."
+ },
+ "Faldar's Tooth": {
+  "start": 1,
+  "note": "The most trapped of the three forts: tripwires with rocks and a mace, four plates with spears and spiked walls, bear traps, a chest with a tension trigger, and wolves behind doors that a cage key opens."
+ },
+ "Fort Greymoor": {
+  "start": 0,
+  "note": "Two short cells, each with doors of its own to the yard, so there is no single path. The records place 16 bandits outdoors near the fort; inside there is one sleeping woman and the dead. The cellar has a tripwire with a mace, bear traps and a sewer hole out."
+ },
+ "Brinehammer": {
+  "start": 0,
+  "note": "A broken hull with three doors, two rooms and two passages, home to four mudcrabs. It is the smallest wreck with an inside."
+ },
+ "Haemar's Shame": {
+  "start": 0,
+  "note": "Two cells of cave. The second climbs to a door of its own, 28 m from the boss chest, behind a gate that a pull chain on the inner side opens."
+ },
+ "White Ridge Barrow": {
+  "start": 0,
+  "note": "Two cells of barrow taken over by spiders, with eggs that explode on the floor. Merilar Rendas has the key to her own cages. The dragon priest Dukaan comes out of his coffin at the word wall. A ladder leads out above, 278 m from the end."
+ },
+ "Broken Oar Grotto": {
+  "note": "A cavern with a camp round it. The main floor is one space of 3,270 m2, and the player reaches the camp over retractable bridges worked by levers. Oil pools lie near hanging lamps in three places. The captain sleeps in the last passage. The player goes back the way he came."
+ },
+ "Swindler's Den": {
+  "note": "A run of caves with bandits in nearly every room, 13 m down and back up. The only trap is a pair of bear traps. Kematu and his Alik'r warriors stand in the last three rooms, past the bandits. The player goes back the way he came."
+ },
+ "Soljund's Sinkhole": {
+  "note": "A mine that breaks into a Nordic tomb. The player leaves the mine by a fall of 13 m, which he cannot climb, and below it the pieces are Nordic: wall niches with waiting draugr, dart ports and a plate that works six spears. The tomb's end comes out above the fall."
+ },
+ "Dustman's Cairn": {
+  "note": "Two cells that make a loop. The hidden wall in the second room opens by a lever just behind it, which the player reaches more than a kilometre later. Five of the Silver Hand are absent until called, in the room after the lever that works the portcullises. Draugr wake from niches and coffins all round the last chamber, with its word wall, and the player goes from there straight back to the front door."
+ },
+ "Ustengrav": {
+  "note": "Two cells. The large halls lead to three gates with a puzzle script of their own, which the simulation could not open (it went round them). Then come floor plates that spout fire, 74 in three rooms, with 63 safe plates laid among them. A lever near the end opens a hidden wall by the first rooms and saves 956 m."
+ },
+ "Shimmermist Cave": {
+  "note": "Falmer and chaurus in two cells of ice cave, with one Falmer that waits in a hole in the wall. The end is one large cavern with the boss and a Dwemer centurion that sits still. The player goes back the way he came."
+ },
+ "Chillwind Depths": {
+  "note": "Spiders come first, three of them from the ceiling, then Falmer. Thirteen of the 27 living creatures lie in wait. A plate works nine spears. Two short falls near the end drop the player back towards the start, and the boss's chest is 60 m from the front door."
+ },
+ "Gloomreach": {
+  "note": "Two cells of Falmer tunnels with one trap, a tripwire that works a spiked wall. The boss stands in a side branch of the second cell. The player goes back the way he came."
+ },
+ "Dainty Sload": {
+  "note": "A whole ship, not a wreck: six rooms and seven passages, 8 m from top to bottom, with five corsairs, three of whom wait and get up when the player is 7 to 12 m away. The way back is the way in."
+ },
+ "Icerunner": {
+  "note": "A wrecked ship in five rooms and seven passages. Two marauders stand in each of the first three fights, and one of each pair waits in ambush. The boss chest is at the bottom of the hold."
+ },
+ "Movarth's Lair": {
+  "note": "Two spiders at the mouth, thralls beyond them, then a hall with a throne where the master vampire sits, and the smaller rooms with the prizes behind it. There are no traps. The player goes back the way he came."
+ },
+ "Bloodlet Throne": {
+  "note": "A plate at the door works two flame jets. In two rooms a gargoyle waits as a statue. Death hounds stand behind gates that a lever by the master vampire opens, and once everything is open the way out is a fifth of the way in."
+ },
+ "Nchardak": {
+  "note": "Four cells and one puzzle: the player sets control cubes on pedestals, and the pedestals work moving water, bridges, folding stairs and water gates. Of the 30 living enemies 29 wait in a wall pipe, a port, a frame or the floor."
+ },
+ "Frossel": {
+  "note": "A riekling ice cave: some rieklings burst from the snow, two bristlebacks stand in rooms of their own, and one tripwire works a spiked wall. The rider waits in the largest cavern (870 m2) with seven more rieklings who sit."
+ }
+}

@@ -63,7 +63,10 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    and parts, then all three levels raised together in rounds.
 10. **Compare it with its design** once the kit has laid the place out:
    `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`.
-11. `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
+11. **A kit for a people, before any of its places is built**: `docs/identities/README.md` in the kit repository is the whole recipe. Its
+   builder reads every place of that people in full, writes the parts they ask for, and builds the fewest complete scenes, insides joined
+   to outsides, that use most of those parts.
+12. `python tools/register.py check <kit>` passes before each push of the kit. A builder who solves something another
    place will meet writes it in the city's `lessons.md`, from where it joins the shared page.
 
 ## What the brief orders
@@ -78,7 +81,9 @@ Two rules hold for every kit, and the kit's own tools stop whatever breaks them.
 - **A space is finished before the next one is begun.** Its shell, furniture, dressing and loose things are made together; the brief
   lists the spaces in the order they are built and has no step that builds shells to be furnished later. The builder places furniture by
   relation and chooses each loose thing by its id from the kit's list of held things. When what we can lay changes, write that list
-  again: `python -m tools.places.placing held <kit repository>`.
+  again: `python -m tools.places.placing held <kit repository>`. The measure of every other piece we hold, its name, id, kind and size in
+  metres, is `kits/core/furnish/measures.jsonl` there, so that a shelf or a niche is made to the size of what will lie in it; write it again
+  with `python -m tools.places.placing.measures <kit repository>`. A cloud session has the measures and never the models.
 
 The kit's exporter, room viewer, register check and hand-over refuse a covering laid by hand, a space that stands bare and a model
 over the cost of its kind, and the intake runs the hand-over's check.
