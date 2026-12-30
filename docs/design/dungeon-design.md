@@ -424,7 +424,7 @@ them stuck** (section 14). A key can be other things: a severed hand for a bowl,
 - It has **four or more later uses, in three or more different ways.** The crank in the Root Cistern opens a gate, drains a well, wets a root from above, and stops a boss.
 - The uses grow. At a distance, against the clock, with the dungeon's other mechanic, in a fight: which of those, and in what order, comes from the item.
 - **It's good in a fight as well,** and it stays good after the dungeon.
-- It must do more than open things. If it only opens things that have its picture on them, choose another.
+- It must do more than open things. If it only opens things that have its picture on them, choose another. At least two of its uses should change the dungeon's main machine, and at least one should be somewhere that nothing points out.
 - It can be a thing, a spell with its scrolls, a power (section 11), or knowledge.
 
 There are 28 worked out in [the catalogue](../research/dungeon-design/v2/mechanics.md), part 3. The strongest: a crank that fits every wheel; an ember lantern that melts set sap and shows what the dark hides, and costs you your shield hand; a diver's weighted belt; a cord that burns at an even
@@ -433,6 +433,8 @@ speed, for doing two things at once; a second handle that lets every lever be pu
 ### What goes wrong
 
 - **Walking.** The Water Temple is hated for changing the water a few steps at a time. Any change must be possible within half a minute's walk of where it's needed, and done in five seconds.
+- **A last puzzle that's only long.** The hardest puzzle in a major dungeon has to pass the same tests as a small puzzle dungeon (section 4): the first good plan fails late, and somebody working the controls at random hardly ever gets out.
+- **A machine that breaks its own rule.** Go through every state it can be in, and every room it touches, and write what happens there by itself, the first time included. If hot water melts sap, it melts all the sap it reaches.
 - **Not knowing what you changed.** You see it, from where you stand, or you hear it and can look.
 - **Wings that don't touch.** Four errands and a door isn't a dungeon. What you do in one wing has to matter in another.
 - **Three hours of thinking and one fight,** or the reverse.
@@ -891,7 +893,7 @@ Think about the way down too. Nobody should have to jump off anything as high as
 - They may meet the boss first, or find the prize before the story that explains it. That's fine.
 - **What isn't fine is a dungeon that can no longer be finished.** Wherever they come out, they can go on or get back, without another climb, because the potion has been drunk.
 
-**How to check it.** List every tall wall, pit and shaft that's meant to work one way, and pretend each one has been climbed, at every point in the dungeon. For each, ask:
+**How to check it.** List every upright thing, and not only the walls: pillars, ropes, chains, statues, trees. In a boss's room, ask of each whether somebody could hang on it for the whole fight. Then take every tall wall, pit and shaft that's meant to work one way, and pretend each one has been climbed, at every point in the dungeon. For each, ask:
 
 1. Can they get from there to the end, or out, with an empty bottle?
 2. Is anything they need now behind them, on the far side of something that opens only once?
@@ -1037,7 +1039,7 @@ against the list first:
 Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, and the dungeon's kind, danger band and length. With them go the research (section 1: what you looked at, the variants, where each came from, and what you dropped) and the table of rooms.
-2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands, and whether you can simply walk round it. If there's more than one level, draw a section through the whole building as well, with the height of each floor and how thick it is, and check that every room fits under the one above it and that each stair and shaft is as long as you say. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
+2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands, and whether you can simply walk round it. If there's more than one level, draw a section through the whole building as well, with the height of each floor and how thick it is, and the line of the ground and the water outside. No daylight comes in below that line. Check that every room fits under the one above it and that each stair and shaft is as long as you say. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
 3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
@@ -1086,7 +1088,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 **Then, in this order:**
 
-1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies.
+1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies. Put anything hidden, asleep or set in the plan as well, so that you can ask whether it was set off before anybody was there to see it.
 2. **The surprises.** For each one, write what sets it off, where the creature is then, and where the player has to be standing. Check on the plan that all three can be true at once. If light, sight or sound passes between floors, work it out with the heights in, and never one floor at a time.
 3. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
 4. **The two loops** of section 15: the design is reviewed until it passes, and then it's played on paper until it scores at least 9 out of 10 on everything. Nothing below happens before that.
