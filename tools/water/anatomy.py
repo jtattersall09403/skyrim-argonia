@@ -165,6 +165,22 @@ def hull(sp) -> dict:
     return {"min": P.min(0).round().tolist(), "max": P.max(0).round().tolist()}
 
 
+def swim_box(n: nif.Nif, b) -> dict:
+    """The box a water plane's own phantom fills, in the model's units: what is under water because of this plane."""
+    sp, M = n.get(b["Shape"]), np.eye(4)
+    while sp is not None and sp.type == "bhkTransformShape":
+        M = M @ np.array([[sp["Transform"][f"m{r}{c}"] for c in "1234"] for r in "1234"], float)
+        sp = n.get(sp["Shape"])
+    if sp is not None and sp.type == "bhkConvexVerticesShape":
+        V = np.asarray(sp["Vertices"], float)[:, :3] @ M[:3, :3].T + M[:3, 3]
+        return {"min": (V.min(0) * UNITS_A_METRE).round().tolist(), "max": (V.max(0) * UNITS_A_METRE).round().tolist()}
+    if sp is None or sp.type != "bhkBoxShape":
+        return {"made_of": sp.type if sp else None}
+    d = np.array([sp["Dimensions"][k] for k in "xyz"], float)
+    c, h = M[:3, 3], np.abs(M[:3, :3]) @ d
+    return {"min": ((c - h) * UNITS_A_METRE).round().tolist(), "max": ((c + h) * UNITS_A_METRE).round().tolist()}
+
+
 def above(n: nif.Nif, i: int, kind: str) -> bool:
     while i is not None:
         if n.blocks[i].type == kind:
@@ -252,7 +268,7 @@ def anatomy(data: bytes) -> dict:
             out["collision"].append({"layer": LAYER.get(b["Havok Filter"]["Layer"], b["Havok Filter"]["Layer"]), "shape": sp.type if sp else None,
                                      "motion": b["Rigid Body Info"].get("Motion System"), **hull(sp)})
         elif b.type == "bhkSimpleShapePhantom":
-            out["collision"].append({"layer": b["Havok Filter"]["Layer"], "shape": "phantom"})
+            out["collision"].append({"layer": b["Havok Filter"]["Layer"], "shape": "phantom", **swim_box(n, b)})
         elif b.type == "BSXFlags":
             out["bsx"] = b["Integer Data"]
         elif b.type in ("NiStringExtraData",):

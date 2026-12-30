@@ -21,7 +21,6 @@ OUT = Path(__file__).resolve().parents[2] / "out" / "water"
 GAME = ["Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm"]
 BASES = {"ACTI", "MSTT", "STAT", "FURN", "LIGH", "SOUN", "TXST", "HAZD", "ADDN", "TREE", "FLOR", "DOOR", "CONT", "MISC", "TACT", "ASPC",
          "EXPL", "PROJ", "GRAS", "SCRL", "IDLM", "SNDR", "SOPM", "SCOL"}
-MODELS = {"DNAM"}
 SKIP_NAV = {"NAVM", "LAND", "INFO", "DIAL", "NPC_", "PACK", "QUST"}
 
 
@@ -56,7 +55,8 @@ def read(path: Path, out: Path) -> dict:
             cells.append({"id": r.key, "edid": r.edid, "world": worlds.get(w) if w else None, "flags": int.from_bytes(d[:2], "little"),
                           "xy": list(struct.unpack_from("<2i", xy)) if xy else None, "h": struct.unpack("<f", h)[0] if h else None,
                           "water": key(p, r.sub("XCWT")), "sound": key(p, r.sub("XCAS")), "music": key(p, r.sub("XCMO")),
-                          "region_noise": r.zstr("XNAM"), "env": r.zstr("XWEM"), "image": key(p, r.sub("XCIM"))})
+                          "region_noise": r.zstr("XNAM"), "env": r.zstr("XWEM"), "image": key(p, r.sub("XCIM")),
+                          "current": list(struct.unpack_from("<3f", r.sub("XWCU"))) if r.sub("XWCU") and len(r.sub("XWCU")) >= 12 else None})
         elif s == "REFR":
             d = r.sub("DATA")
             b = r.ref("NAME")
