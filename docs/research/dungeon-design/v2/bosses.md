@@ -1,6 +1,6 @@
 # Bosses and minibosses for the dungeon guide
 
-**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, or cheap failure is what the sources say, and isn't ours. Three things are ours: how easily a place kills follows its danger band, a trap can always be spotted though it's very hard, and nearly every dungeon ends with a short one-way way out.
 
 **Settled since this was written (owner, chat, 2026-12-30):** the combat we have is fine for boss people, who are hard, high-level people with good gear or spells, so what is said below of a gap there is not acted on. All 26 bosses of Dark Souls 1 are good models except the Bed of Chaos, whatever the rankings quoted below say.
 

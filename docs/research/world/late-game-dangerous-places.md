@@ -401,7 +401,7 @@ note (`docs/design/d5-places.md`) follow them.
    a boss.
 4. **Variety from who lives there now** (the Dunmer strongholds, section 2.5): the same kind of ruin held by beasts,
    by the dead, by raiders or by a tribe plays as a different place.
-5. **Danger the player learns by dying to it** (owner, chat, 2026-12-30): what kills them needs no sign beforehand. A place may show
+5. **Danger the player learns by dying to it** (owner, chat, 2026-12-30): what kills them needs no sign beforehand, a trap apart, which can always be spotted by something very faint. A place may show
    something of itself on the approach (stone hunters in the reeds, bones on the poles, a lamp gone dark), because it is a sight and tells
    its story, never as a warning that is owed.
 6. **Nothing levelled** (0035): the foes are of the lethal band, from our ecology's creature list and the region's

@@ -1,6 +1,6 @@
 # How Dark Souls 1's levels work
 
-**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, or cheap failure is what the sources say, and isn't ours. Three things are ours: how easily a place kills follows its danger band, a trap can always be spotted though it's very hard, and nearly every dungeon ends with a short one-way way out.
 
 Evidence for [the dungeon guide](../../design/dungeon-design.md), gathered from the web on 2026-12-28.
 
@@ -130,7 +130,7 @@ Evidence for [the dungeon guide](../../design/dungeon-design.md), gathered from 
 
 **World-state machine, New Londo:** a lever behind a key door drains the water: "After draining the water from the ruins, the elevators in both buildings will become operational." ([tool], https://darksouls.wikidot.com/new-londo-ruins).
 
-**Rule:** traps kill, and are learnt by it; let them hurt foes; let at least one be a machine the player can turn to their own use; a big lever should change the map.
+**Rule:** traps kill, and can be spotted beforehand only by something very faint; let them hurt foes; let at least one be a machine the player can turn to their own use; a big lever should change the map.
 
 ## 11. Pacing and relief
 

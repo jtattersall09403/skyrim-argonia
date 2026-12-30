@@ -1,6 +1,6 @@
 # Dungeon mechanics, pairings, found things and communion powers
 
-**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, or cheap failure is what the sources say, and isn't ours. Three things are ours: how easily a place kills follows its danger band, a trap can always be spotted though it's very hard, and nearly every dungeon ends with a short one-way way out.
 
 Written on 2026-12-30 for the new dungeon guide, on the second and fourth bullets of [the owner's brief](owner-brief.md): puzzle-box dungeons and major dungeons. It is a store of ideas to design from. Nothing here is a promise about a particular place, and where a place is named it is as an example of where the idea would fit.
 

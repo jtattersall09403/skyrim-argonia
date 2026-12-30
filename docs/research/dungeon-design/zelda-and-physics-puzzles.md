@@ -1,6 +1,6 @@
 # Puzzles and physics traps: what Zelda, Half-Life 2, Dark Messiah and Arx do
 
-**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, or cheap failure is what the sources say, and isn't ours. Three things are ours: how easily a place kills follows its danger band, a trap can always be spotted though it's very hard, and nearly every dungeon ends with a short one-way way out.
 
 Evidence for [the dungeon guide](../../design/dungeon-design.md), gathered from the web on 2026-12-28. What our own game can do is
 [moving things](../skyrim/moving-things.md)'s to say.

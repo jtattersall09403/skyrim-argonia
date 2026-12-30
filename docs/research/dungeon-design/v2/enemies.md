@@ -1,6 +1,6 @@
 # Enemy catalogue for the dungeon guide (2026-12-30)
 
-**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, or cheap failure is what the sources say, and isn't ours. Three things are ours: how easily a place kills follows its danger band, a trap can always be spotted though it's very hard, and nearly every dungeon ends with a short one-way way out.
 
 ## Findings first
 
@@ -66,7 +66,7 @@ met first where watched: owner-brief.md, 2026-12-30), `story/lore/topics/fauna-h
 | Lock-on | True Directional Movement target lock on the right stick click, with eight-way movement | [N:51614]; `mods/dependencies.json` `true-directional-movement` |
 | Hit volumes | Precision: hits land where the weapon or jaw actually is, for creatures too (our own file, one block per body type) | [N:72347]; `docs/research/mods/skyrim-combat-traversal.md:35` |
 | Water | Foes follow into water and fight; player and foes attack and cast while swimming. Water slows by depth; full heavy armour sinks | [N:137744], [N:192032] |
-| Climbing | FreeClimb: walls, wall running, leap catches, mantling ([N:193552]). Falling at zero stamina is **as planned**, not yet built (`docs/phases/climbing-stamina.md`) | |
+| Climbing | FreeClimb: walls, wall running, leap catches, mantling ([N:193552]). Falling at zero stamina is **as planned**, not yet built (`docs/phases/next-big-session.md`) | |
 
 A dodge's stamina cost and its untouchable time are the mod's shipped values in `tk-dodge.toml`; our files change only
 the key.
@@ -894,7 +894,7 @@ that step trialled once. Times are seconds.
 6. **Say in the guide that riposte rooms need people or undead** (finding 4).
 
 Covered: `docs/design/` (ecology, danger, underground, dungeon-design sections 5, 6, 11), `docs/phases/`
-(nw-03b-ecology-creatures, nw-magic rows, climbing-stamina), `newworld/sources/ecology/`, `newworld/sources/precision/`,
+(nw-03b-ecology-creatures, nw-magic rows, next-big-session), `newworld/sources/ecology/`, `newworld/sources/precision/`,
 `newworld/sources/magic/`, `newworld/story/data/db/` (place_give, place_encounter, danger_band),
 `story/design/quests/lines/` (searched), `story/lore/topics/` (fauna-hazards, ecology-encounters-loot),
 `mods/dependencies.json`, `docs/research/mods/`, `skse/ArgoniaDodgeBuffer/`, UESP base pages, Nexus mod pages.

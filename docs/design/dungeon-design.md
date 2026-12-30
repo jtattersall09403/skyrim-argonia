@@ -2,7 +2,9 @@
 
 **Design every dungeon on the assumption that the player will die in it, a lot.** They go back to their last save or bed, or an earlier one, play the stretch again, get further, and die to the next thing. That's how the player learns the place, and it's the game we're making, in every kind of dungeon in this guide. Dark Souls is built on it.
 
-So when you're choosing between a version that kills most people the first time and a gentler one, take the one that kills them. Don't soften a trap, give an ambush away, leave out a danger or make a safe practice room because somebody might die. If a good player would walk through your dungeon at the first attempt, it isn't finished.
+**How easily it kills them comes from its danger band.** A dungeon in calm country kills now and then, and one in the worst of the marsh kills all the time. Within its band, when you're choosing between a harder version and a gentler one, take the harder. Don't soften a trap, give an ambush away, leave out a danger or make a safe practice room because somebody might die.
+
+**Puzzles are different.** They're fun and difficult in every band, the calmest included.
 
 This guide is for whoever designs one of the fifty to a hundred dungeons of Black Marsh. It covers five kinds of dungeon, and each is made in its own way. Beside it are
 [the examples](dungeon-examples.md), one worked through room by room for each kind, and the catalogues in
@@ -22,10 +24,12 @@ Choose from what this place is, who's in it and what the player has just been th
 
 ### The rules
 
-- **Danger comes from where the dungeon is.** Each part of the province has a danger band and a dungeon hits as hard as its band. A new character should find the
-  worst places impossible. They come back when they've trained, and that's the game. Nothing is ever set to the player's level.
-- **Playing a stretch again is part of the design.** Put the dangers in a row, so that a player who dies at the fourth has to get past the first three again, and does it better each time. A long, hard way back to a boss is good. What makes it good is that there's something to do on it, and that they get faster at it. A short cut, when they open one, is a prize.
-- **Nothing has to be shown beforehand.** A trap, an ambush or an enemy can kill the player with no sign at all. They know next time. Danger can be worse than it looks, and somewhere that looks safe can be the worst place in the building.
+- **Deadliness comes from the danger band.** Each part of the province has one, from Settled through Wild, Dangerous and Deadly to Lethal, and each step up kills more easily than the one below. What rises: how hard things hit, how strong and how many the enemies are, how many mistakes you can make before you die, and how closely one danger follows another. In Settled country a trap hurts and a bad fight kills. In Lethal country most mistakes do.
+  A new character should find the worst places impossible. They come back when they've trained, and that's the game. Nothing is ever set to the player's level. How hard a **puzzle** is to work out has nothing to do with the band.
+- **Playing a stretch again is part of the design.** Put the dangers in a row, so that a player who dies at the fourth has to get past the first three again, and does it better each time. This is about going back in after a death. It's never about walking out at the end.
+- **There's a short way out at the end.** Nearly every dungeon has one, from where it finishes to the outside or to the front door. It opens only from the inside, so nobody can use it to skip the dungeon. Having beaten the place, the player shouldn't have to trudge back through it. Leave it out only for a good reason, and write the reason down. What it is depends on the place: a bar you lift, a bridge you lower, a ledge to drop from, a hole into the sea, a stair behind a false wall.
+- **Traps can always be spotted, and it's always hard.** Somebody patient who knows how to look could find nearly any trap before it goes off. Most people won't, the first time (section 8).
+- **Ambushes and enemies owe the player no sign at all.** They know next time. Somewhere that looks safe can be the worst place in the building.
 - **Healing is potions and beds.** A bed is a bonfire. Anyone who runs out loads an earlier save, or leaves, rests and buys more.
 - **Whoever built it had a reason.** Every trap, gate and puzzle was made by the people who built the place or the people who live there now, and it did a job for them.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
@@ -39,13 +43,13 @@ Choose from what this place is, who's in it and what the player has just been th
 
 ## 2. The five kinds
 
-| | Made of | Length | What kills a first-time player | Worked example |
+| | Made of | Length | What kills a first-time player, and very roughly how often | Worked example |
 |---|---|---|---|---|
-| **Plain places** | People and beasts, traps, levers, a good shape and a story | 10 to 40 minutes, 5 to 30 rooms | 5 to 10 deaths, to people round corners and traps they didn't see | [The Pitch Cut](dungeon-examples.md#1-a-plain-dungeon-the-pitch-cut) |
-| **Small puzzle dungeons** | One or two mechanics that grow harder in every room | 20 to 45 minutes, 5 to 9 rooms | 10 to 20, to the puzzle itself and to whoever is in it | [The House of Sliding Stones](dungeon-examples.md#2-a-small-puzzle-dungeon-the-house-of-sliding-stones), [The Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) |
-| **Dark Souls levels** | A long route, written step by step, learnt by dying | 1 to 2 hours, 12 to 25 areas | 30 or more, to everything | [The Tolling Tower](dungeon-examples.md#4-a-dark-souls-level-the-tolling-tower) |
-| **Major dungeons** | A building that is itself a puzzle, with keys, a found item and bosses | 2 to 4 hours, 17 to 30 rooms | 40 or more, to fights, traps and wrong ideas | [The Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) |
-| **Stealth dungeons** | Guards, light and noise, arranged so that a sequence of moves gets you to the end | 30 to 60 minutes, 5 to 10 areas | 10 to 20, to being seen and what happens next | [The Cliff of Doors](dungeon-examples.md#6-a-stealth-dungeon-the-cliff-of-doors) |
+| **Plain places** | People and beasts, traps, levers, a good shape and a story | 10 to 40 minutes, 5 to 30 rooms | People round corners, and traps they didn't see. A few times | [The Pitch Cut](dungeon-examples.md#1-a-plain-dungeon-the-pitch-cut) |
+| **Small puzzle dungeons** | One or two mechanics that grow harder in every room | 20 to 45 minutes, 5 to 9 rooms | The puzzle itself, and whoever is in it. 5 to 10 times | [The House of Sliding Stones](dungeon-examples.md#2-a-small-puzzle-dungeon-the-house-of-sliding-stones), [The Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) |
+| **Dark Souls levels** | A long route, written step by step, learnt by dying | 1 to 2 hours, 12 to 25 areas | Everything. About 15 times | [The Tolling Tower](dungeon-examples.md#4-a-dark-souls-level-the-tolling-tower) |
+| **Major dungeons** | A building that is itself a puzzle, with keys, a found item and bosses | 2 to 4 hours, 17 to 30 rooms | Fights, traps and wrong ideas. About 20 times | [The Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) |
+| **Stealth dungeons** | Guards, light and noise, arranged so that a sequence of moves gets you to the end | 30 to 60 minutes, 5 to 10 areas | Being seen, and what happens next. 5 to 10 times | [The Cliff of Doors](dungeon-examples.md#6-a-stealth-dungeon-the-cliff-of-doors) |
 
 Most of the province's dungeons are plain places, and they should be as good as the rest. The others are rarer, so each can be a thing people talk about.
 
@@ -107,7 +111,7 @@ book; three bodies pointing at a gate; the man who shut it. It can also be told 
 **8. What it builds to.** Often a strong opponent, in a room made for them: a boss, the beast, a hard pair, someone you could have talked to. It can also be an escape, a discovery or a choice. It needn't be in the last room.
 
 **9. The prize, the ore and the way out.** The prize belongs to the story and is worth the walk: a named weapon, a spell, a key to somewhere, a person rescued, a lot of money that is
-somebody's. Then the way out, which shouldn't be a dull walk back. In 13 of the 26 Skyrim dungeons we measured, the way out was less than half as long as the way in. It might be a bar you lift, a bridge you lower, a ledge to jump from, a hole into the sea. It might be the same way back, changed by what you did.
+somebody's. Then the short way out (section 1). In 13 of the 26 Skyrim dungeons we measured, the way out was less than half as long as the way in. Find one that this place would really have.
 
 **10. Something you could miss,** in most of them: a room, a cave, a ledge, a second end to the story. Nothing points to it.
 
@@ -140,7 +144,7 @@ None is assigned to a place. There are thirty more in [the catalogue](../researc
 
 ## 4. Small puzzle dungeons
 
-A place that looks like a ruin and works like a box. It has one mechanic, or two that change each other, and five to nine rooms that each make it harder. Breath of the Wild's shrines are built like this. Ours are harder. The first room can kill you, there's no practice, and it never turns out that the rule was something else.
+A place that looks like a ruin and works like a box. It has one mechanic, or two that change each other, and five to nine rooms that each make it harder. Breath of the Wild's shrines are built like this. Ours are harder. There's no practice room, and it never turns out that the rule was something else.
 
 Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward for having found the way there, 15 take away your gear and make you fight with what's in the room, and 7 teach a move. We make the first sort, and now and then the third: a fight where the room itself is the weapon, though you keep your own things.
 
@@ -149,11 +153,11 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 1. **Choose the mechanic** from section 10, and say in one line what everything here does. "Darts fly down the lane while anything stands on the plate. Stones stop darts."
 2. **Write the last room first.** It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either, so count the ways it can be set: more than twenty, or a wrong one that kills you.
 3. **Work backwards.** Each earlier room uses one part of that answer. Change **one** thing at a time: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
-4. **Let the first room show the rule without explaining it.** Usually it does that by killing them.
+4. **Let the first room show the rule without explaining it.** In a dangerous band that will often kill them.
 5. **Never let two rooms have the same answer.** Three plates with three weights is one room.
 6. **Put enemies in it who belong to the puzzle:** in the shelter you need, at the winch, on the plate.
 7. **A wrong try costs time or a life, and never the puzzle.** Everything can be put back. That includes a creature the puzzle needs: if the player kills it, another comes.
-8. **Decide what pulls the player on.** Seeing the prize from the door is one way. A sound, a question or a shut door is another. Decide too how they leave.
+8. **Decide what pulls the player on.** Seeing the prize from the door is one way. A sound, a question or a shut door is another. Decide too where the short way out comes up.
 9. **Keep the handling simple.** Pull, stand, push along a track, light, shoot, carry to a place. Loose objects that must be balanced or turned by hand are for another engine.
 
 ### What makes a puzzle hard without making it annoying
@@ -168,7 +172,7 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 
 ### The other sort: a small dungeon made of traps
 
-Some of these have no puzzle to work out. They are a run of traps and ambushes that you learn by dying, like a short Sen's Fortress. The same method works. There's one kind of danger, and it changes in every room. The end answers it in some way:
+Some of these have no puzzle to work out. They are a run of traps and ambushes that you learn by dying, like a short Sen's Fortress, and they belong in the more dangerous bands. The same method works. There's one kind of danger, and it changes in every room. The end answers it in some way:
 you reach the thing that makes it, or turn it on somebody, or outrun it. In Elden Ring's Auriza Hero's Grave a chariot runs you down on a slope. You learn the niches. Later there are more of them, and a niche has somebody in it. Near the end you find a way to make them smash into each other. That's a whole dungeon.
 
 ## 5. Dark Souls levels
@@ -183,7 +187,8 @@ The player goes through a place that has been arranged against them, dies, and g
 4. **Write it as a list of moments,** 25 to 50 of them, in order, with distances. Each says what's there, what kills you, and what somebody who knows does about it. The table in the Tolling Tower is the form.
 5. **Shape the deaths.** Some come one on top of another, and some come just when the player has relaxed. A quiet stretch is worth more when they've learnt not to trust it. Where they fall is part of the character of the level, so don't use the same rhythm as another one.
 6. **Think about hiding a bed.** People remember Sen's Fortress for the one over the edge of the balcony.
-7. **Then go through your list and kill the player on purpose.** For each moment, ask what they'll do the first time. That's where the danger goes.
+7. **Then go through your list and try to kill the player on purpose,** as hard as the danger band allows. For each moment, ask what they'll do the first time. That's where the danger goes.
+8. **Give them a short way out** from the last fight, separate from the short ways back that open during the level.
 
 ### What the player learns by dying
 
@@ -267,7 +272,7 @@ Most of the Zelda dungeons in [the catalogue](../research/dungeon-design/v2/zeld
 7. The last wing, where both mechanics and the found item are in the same rooms, with somebody trying to stop you.
 8. The boss's key, at the end of the hardest puzzle.
 9. A door you've been looking at since the start.
-10. The boss, the prize, and a quick way out.
+10. The boss, the prize, and a short way out that opens only from this end.
 
 ### The keys, traced through two dungeons
 
@@ -377,12 +382,21 @@ The route has to work for somebody with little skill, light clothes and no spell
 
 [Every trap and trigger in Skyrim and Morrowind](../research/dungeon-design/v2/skyrim-morrowind.md) is in the catalogue, sections 1 and 2, with what sets it off and how it's beaten. All of them can be used. What changes is that ours are **hard to see**.
 
+**It must be possible to spot a trap before it goes off, and very hard to.** That goes for nearly all of them. Decide for each trap what there is to notice, and write it down. Then make it as faint as you can while it's still really there. Some of the ways:
+
+- A mark so slight that you'd only see it if you were looking: a hair-thin wire in poor light, a plate that sits a finger's width wrong, one clean flagstone.
+- A clue somewhere else: a stain on the far wall, a drawing two rooms back, a dead man in the wrong place, something overheard.
+- Something that shows itself only to people who wait. Blades that swing once in a while across an empty passage can be seen by anyone who stands still for a few seconds before crossing.
+- A sound, a draught or a smell of oil that stops making sense when you think about it.
+
+If most players would notice it at a walk, it's too easy to see. If nobody could, however carefully they looked, give it something. This is about traps. People waiting in ambush need nothing.
+
 **How to hide one**
 
 - Put it where people aren't looking. The top step. Just inside a door, when there's something to look at in the room. Under the only loot. Round a corner you take while running away.
 - Cover it with what belongs there: leaves, silt, knee-deep water, a rug, a body, straw, shadow after a bright doorway.
-- The trigger can be hidden, or what it sets off, or both.
-- If you leave a sign, let it be one that only makes sense afterwards. A clean patch. A groove in the wall. A dead rat. A stain at chest height. Steps worn on one side only, by people who knew.
+- The trigger can be hidden, or what it sets off, or both, as long as something faint gives one of them away.
+- The best signs are ones that most people only understand afterwards. A clean patch. A groove in the wall. A dead rat. A stain at chest height. Steps worn on one side only, by people who knew.
 - **Change the tripwire most.** Skyrim's is nearly twice as pale as the floor behind it and hangs 27 centimetres up. Ours should be harder to see: by its colour, its height, the light on it, or what's in front of it. Skyrim's stone plate is already almost the colour of its floor, and people find it by its raised square edge. Ours needs
   that edge hidden somehow: broken, flush, or covered. Skyrim's metal plate and bear trap are seen at a glance, so cover those or don't use them ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 3).
 - **Fill the way.** In Skyrim you can nearly always walk round a plate: it covers 1.3 metres of a passage 2.4 metres wide. Make some that go from wall to wall, and have to be jumped.
@@ -409,7 +423,7 @@ afraid of fire. A bell that wakes the room you just crept through.
 
 - **They hurt anybody,** and any creature or dropped object sets off most of them. So people and beasts can be led into them, and a thrown pot can test a plate.
 - **Many are weak.** One dart does 1 to 3 damage and poisons you for a few seconds. Spears take 10 to 26, small rocks 10 to 25, a battering ram 50 to 175, and spiked walls 75 to 275. Where a design says that darts kill you in a few steps, those are darts of our own with their own figure.
-- **Their damage goes up with a level.** Ours doesn't. Each trap gets one figure, from the danger of the place it's in.
+- **Their damage goes up with a level.** Ours doesn't. Each trap gets one figure, from the danger band of the place it's in.
 - **Somebody with the Light Foot perk never sets off a pressure plate.** That's fine for an ordinary trap, because they earned it. A plate that's part of a puzzle is made so that it feels everyone.
 - **Tripwires, hanging lamps and falling rocks work once.** Plates, blades, darts, spears and rams are ready again as soon as nobody's on the plate.
 
@@ -490,6 +504,8 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 10. **What they leave.** Something that was theirs.
 
 **Minibosses** are one good idea each. A strong ordinary enemy in a bad place counts: Havel, at the bottom of a narrow stair. Three attacks and a room are enough.
+
+**Hits land where the body is.** Our combat uses Precision, a mod in which a bite hurts you only if the jaws reach you. Every creature we choose as a boss has to work that way for its bites, claws and tail, the hydra included. Some already do. The rest is work for [the next big session](../phases/next-big-session.md). A boss can still have attacks that cover an area, such as breath, a stamp or a wave, where that's how the attack was designed.
 
 **Creatures to use.** We already hold most of the marsh's monsters: crocodiles and Cipactli, haj motas and wamasu, miregaunts, rootworms, giant leeches and snakes, dreugh, medusas, a kraken, and the hydra that ends the main quest. Many are by Skinwalker21, whose hydra that is, and others by the same author would suit us and aren't in our list of mods yet: the Marsh Leviathans for a flooded temple, a pack of raptors, giant snails to block a passage, and plesiosaurs for a deep lake. [Twenty-five bosses from those and from people](../research/dungeon-design/v2/bosses.md)
 are sketched in the catalogue, section 5. Mods built on another company's models are left out.
@@ -611,7 +627,7 @@ against the list first:
 - No mechanic is the main one twice, unless the second is a different size and does something new with it. A pair is never used twice.
 - No boss fight of the same kind in two neighbouring places.
 - No two neighbours of the same kind, shape and light.
-- No habit. If the last three all open with an ambush at the door, or all end with a short cut back to the start, this one doesn't.
+- No habit. If the last three all open with an ambush at the door, or the short way out is always a lever and a gate, this one does it differently.
 - No trick twice. A second foreman who locked his men in isn't a surprise.
 
 **Rewards.** Half of what's worth having is off the main path, and something's worth having in each long stretch: a weapon with a name, a spell, ore, a map to somewhere, a merchant who moves to town, a short way back. The best is a thing that changes how you play. Knowing something counts too.
@@ -622,16 +638,17 @@ Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, and the dungeon's kind, danger band and length.
 2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers and prizes.
-3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; how a first-time player dies there, or why this room is a rest; what they have to play again when they do; what somebody who knows does; what you find. With distances and seconds wherever something moves.
-4. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
-5. **Each boss and miniboss** as in section 9, with the table of attacks.
-6. **What to build it from:** the kits, creatures, sounds and mechanics. Anything that hasn't been seen working in the game is named.
+3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; how a first-time player could die there, or why this room is a rest; what they have to play again when they do; what somebody who knows does; what you find. With distances and seconds wherever something moves.
+4. **The short way out,** or the reason there isn't one.
+5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
+6. **Each boss and miniboss** as in section 9, with the table of attacks.
+7. **What to build it from:** the kits, creatures, sounds and mechanics. Anything that hasn't been seen working in the game is named.
 
 **Then, in this order:**
 
 1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. It draws the plan as well. It believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies.
 2. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
-3. **A cold reader.** Another agent is given the room script with the answers cut out and plays it on paper. They choose what to do before they're told what happens. If they come through a stretch that was meant to kill them, or solve the hard room at once, it's too easy and goes back. If they've died and can't say what did it, that's a fault too.
+3. **A cold reader.** Another agent is given the room script with the answers cut out and plays it on paper. They choose what to do before they're told what happens. If they solve the hard room at once, it's too easy and goes back. If they've died and can't say what did it, that's a fault too. This tests the puzzles and whether things make sense. It can't tell us how deadly the place is, and **nobody tries to test how often a player dies**: the figures in section 2 are only there to give an idea, and playing it is what settles it.
 4. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
 5. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
 6. **The owner plays the first of each kind,** and the first of each kind of boss. How a fight feels is theirs to judge. What they say changes the numbers and this guide.

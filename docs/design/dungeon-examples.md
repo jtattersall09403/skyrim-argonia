@@ -13,7 +13,7 @@ at 1.1 metres a second, runs at 5.3 and sprints at 7.1 ([measured](../research/d
 ![Plan](dungeon-plans/pitch-cut.svg)
 
 **In a sentence.** Pitch-boilers dug too far and broke into an old tomb, and their foreman barred the gate with his own people on the wrong side.
-**Where.** A low danger band, in peat country. They boil pitch and dig bog iron. **Length.** About twenty minutes. **Deaths expected.** Five to ten, most of them in rooms 1, 3, 4, 5 and 7.
+**Where.** A low danger band, in peat country. They boil pitch and dig bog iron. **Length.** About twenty minutes. **Deaths, very roughly.** A few, because the band is low.
 **Looks and sounds.** The first half is black timber, dripping pitch and orange lamps. The second is grey stone and ankle-deep water, with no lamps. The boilers sing at their work, and
 you can hear it from room 2. By room 6 it has stopped.
 
@@ -41,7 +41,7 @@ The shaft's walls overhang, so nobody climbs from the water to the store.
 ![Plan](dungeon-plans/stone-lanes.svg)
 
 **In a sentence.** The walls spit darts, and the only cover is a stone as big as a cart that runs on a track.
-**Who made it.** The old Argonians, whose floor plates and darts are in the lore. The tracks and winches are our invention. **Length.** Half an hour. **Deaths expected.** Ten to twenty.
+**Who made it.** The old Argonians, whose floor plates and darts are in the lore. The tracks and winches are our invention. **Where.** A Dangerous band. **Length.** Half an hour. **Deaths, very roughly.** Five to ten.
 **The rules, which nobody tells you.** Some floors are one big plate, and darts fly along them for as long as anybody stands there. The darts come every half-second, from floor to ceiling, and nobody lives through more than a few steps of it. They can't go through a stone. A turn of a winch sends a stone to the next
 place on its track at one metre a second, a little slower than you walk.
 
@@ -70,7 +70,7 @@ a man who uses one against you. It's one idea all through, and every room change
 
 **In a sentence.** You can step out of your own skin and leave it standing there, and everything in this house was built to look for you.
 **The power.** Shed Skin. Your skin stands where you leave it, with your shape and your weight, until you leave another or it's broken. **Who made it.** An
-old tribe that tested its young here before they went out alone. **Length.** Twenty-five minutes. **Deaths expected.** Ten or more.
+old tribe that tested its young here before they went out alone. **Where.** A Dangerous band. **Length.** Twenty-five minutes. **Deaths, very roughly.** Five to ten.
 
 1. **The pool, 12 by 10.** An old root lies in the water. Touch it, and you lie down and get up out of your own skin. Nobody explains any more than that. The gate is up only while something stands on the plate, which is at the other end of the room.
    Leave the skin there. As it settles, a crocodile comes out of the pool, takes the skin for you and breaks it in three seconds. The gate is ten metres away, and running takes two.
@@ -97,7 +97,7 @@ slower, because the player has to carry them.
 **In a sentence.** Every forty seconds a bell tolls, and everybody you've killed stands up again.
 **The one rule.** The dead of this tower rise at each toll. **The one change.** You reach the bell and cut it down. It falls through every floor you climbed, and they never rise again.
 **Who.** The Kothringi buried their knights here. A band of hired necromancers has hung a bell of their own making to work the dead as guards; the lore says that
-raising the dead is the worst crime an Argonian knows. The tolling is our invention. **Length.** An hour to an hour and a half. **Deaths expected.** Thirty or more, and five
+raising the dead is the worst crime an Argonian knows. The tolling is our invention. **Where.** A Deadly band. **Length.** An hour to an hour and a half. **Deaths, very roughly.** Fifteen, several
 of them to the last fight. **Beds.** One in the camp outside and one hidden on the second level.
 **Sound.** The bell is heard everywhere, from the road onwards. Inside, you find yourself counting.
 
@@ -107,12 +107,12 @@ of them to the last fight. **Beds.** One in the camp outside and one hidden on t
 | 2. The gate hall, 14 by 14 | Three dead knights at a table | You beat all three and look round the room. The bell tolls. They are behind you | Kills one, runs for the stair, and lets the others be |
 | 3. The round stair, 9 up | Two metres wide, no rail on the inside | At the second turn someone pushes a stone coffin down it | Steps into the niche. There's a knight in the niche, so he has to be killed first, on the turn before |
 | 4. The urn gallery, 26 by 4 | Six curtained niches a side. The dead lie in some | They rise all together at the toll. **One is a living man with a knife**, and he comes out as you pass the third on the right, bell or no bell | Runs it in the forty seconds, and stops once, for him |
-| 5. The outer ledge, 20 by 3, open sky | A knight's body with a good shield, at the far end | An archer opposite, a loose board in the middle, and the archer waits until you bend down | Goes for the archer first, by the climb under the ledge |
+| 5. The outer ledge, 20 by 3, open sky | A knight's body with a good shield, at the far end | An archer opposite, a loose board in the middle (the only one with no moss on it), and the archer waits until you bend down | Goes for the archer first, by the climb under the ledge |
 | 6. The raiser's chapel, 14 by 11 | A necromancer behind two fighters, with a hand bell | He rings it, and doesn't wait for the big one. You can't win while he lives | Goes through the middle and kills him. The fighters then stay down. The lever here lifts the bar on the camp's door: **the first short way back** |
 | 7. The rope hall, 18 by 18 | The bell's rope comes down through it. Beams the width of a foot, over a drop. Three stone weights hang from the same rope | The weights swing across the beams for thirty seconds after each toll, and hang still for ten. Crossing takes sixteen at a walk, and running on them throws you off. A crossbow on the far side makes you hurry | Goes nine metres in one gap, stands behind the king post, and does the rest in the next |
 | 8. The dry closet, 8 by 6 | Nothing points to it. Look over the edge of the last beam and there's a floor | | **The hidden bed** |
 | 9. The ringers' quarters, 12 by 10 | Four living people, off duty: two asleep, one eating, one behind the cupboard | The one behind the cupboard | Creeps in and takes the sleepers, or shuts the door on them all. There is a list of who rings when, and one name on it is a child's |
-| 10. The loft stair, 5 by 14 | Clean, straight, nobody | The top step gives way, and you land ten metres down **on the ringers' beds**. You live, and wake them | Jumps it |
+| 10. The loft stair, 5 by 14 | Clean, straight, nobody. Every step is worn hollow except the top one | The top step gives way, and you land ten metres down **on the ringers' beds**. You live, and wake them | Jumps it |
 | 11. The loft, a ring 20 across | The bell. The Ringer, a huge man with wax in his ears and the clapper for a hammer | Each toll staggers everybody but him, and that is when he swings | Rolls on the toll. When he's down, cuts the rope |
 | Coming down | The bell goes through every floor, and through the gate hall into the vault. Its broken frame jams in the last hole. You climb down through the others | The dead lie still. The **living** are waiting instead: one stands in the niche opposite the one you remember | Trusts nothing that he learnt on the way up |
 | 12 to 14. Under the tower | A stair down from the gate hall to a dark hall in knee-deep water, a long passage and a small bare room. There's no bell, and no sound at all | Nothing, for a whole minute. One man sits against the wall, and he only wants to know if it's over | |
@@ -129,6 +129,8 @@ for an hour. All times are first figures.
 | The thrown spear, below half health | She plants her feet | Sideways. It comes back to her hand | Nothing, if you were far away |
 | The knights' chairs, once, at half | She strikes the bell herself. Two of her knights rise | They're weak. Kill them by her chairs, away from her | They don't come back |
 
+**The way out.** Behind her chair a bolted door opens on a short stair, which comes up through a grave slab on the causeway beside the camp. It opens only from below.
+
 She can be parried. The best place to fight her is near the bell and the worst is by the wall. **What it is worth:** her spear, which strikes the undead harder; her
 silver collar for the relic-hunter, if you'd rather have his gold; and the last bell-ringer's name, which matters in the village.
 
@@ -137,7 +139,7 @@ silver collar for the relic-hunter, if you'd rather have his gold; and the last 
 ![Plan](dungeon-plans/root-cistern.svg)
 
 **In a sentence.** A well 22 metres across, with water that you can set at three heights, and living roots that swell when they're wet.
-**Who made it.** The old Argonians kept water here for a city that's gone. The roots came afterwards. **Length.** Two and a half to three hours. **Deaths expected.** Forty or more.
+**Who made it.** The old Argonians kept water here for a city that's gone. The roots came afterwards. **Where.** A Lethal band. **Length.** Two and a half to three hours. **Deaths, very roughly.** Twenty.
 **The two mechanics.** *Water:* the inlet wheel fills the well to the top or lets it fall to the middle; the drain empties it. *Roots:* a wet root swells in five seconds, and you can watch it
 do it. A root growing **in a doorway** shuts it when it's wet. A root growing **under a slab** lifts the slab when it's wet. That's all there is to know, and every room uses it.
 **The found item.** The crank: the bronze handle that's missing from every wheel but one. You walk past four empty sockets before you get it.
@@ -147,7 +149,7 @@ do it. A root growing **in a doorway** shuts it when it's wet. A root growing **
 its mouth. That is where you're going. You can see six doors, and only one of them is open.
 
 **First part: the well is full.**
-- *3, the spillway, 14 by 8.* Water from the full well runs over the floor. Something big moves under it: a plate on the bottom drops a ram across the way. There are two sockets in the wall and no handles.
+- *3, the spillway, 14 by 8.* Water from the full well runs over the floor. Something big moves under it. A plate on the bottom drops a ram across the way, and the water runs a little smoother over it. There are two sockets in the wall and no handles.
 - *4, the channel hall, 18 by 12.* Two spear-carrying Naga, one on each side of a dry stone channel. The **first small key** is on the one who runs away. A slab at the end won't move. The root under it is dry.
 - *6, the keeper's walk, 16 by 8,* behind the small door on the other side. Two skeletons with mauls, in a passage too narrow to go round them.
 - *7, the wheel room.* The one wheel that still has its handle. Someone is behind it. Shut the inlet, look through the slot in the wall, and watch the well fall eight metres. Doors come up out of the water, and the
@@ -157,7 +159,7 @@ its mouth. That is where you're going. You can see six doors, and only one of th
 - *8, the drowned chapel, 16 by 12.* Mud, pews and a crocodile between the pews. A stone spout high on the wall, with a socket under it.
 - *9, the vestry, 12 by 12.* Leeches in the ceiling. The **second small key** is on a hook above a pool, and you see the ceiling in the pool if you look.
 - *10, the pens, 12 by 10,* behind the other small door. The people who live here now keep two bog dogs. They let them out as the door opens.
-- *11, the gallery of plates, 16 by 12.* Darts, two plates you can see and one you can't, and an archer who knows where all three are.
+- *11, the gallery of plates, 16 by 12.* Darts, two plates that are hard to see and a third that's harder, given away only by old dart scars on the wall opposite, and an archer who knows where all three are.
 - *12, the basin, 20 by 18. The miniboss.* The gate drops behind you. The Keeper is a dead Naga three metres tall, and **he's using the crank as a club**. He swings it twice overhead and
   once along the ground. It sticks when he hits stone. Take it from him. The gate has a root under it and the root is dry. There's a socket in the wall. Fit
   the crank and turn it: the basin floods, the gate lifts, and the five things that were asleep in the mud wake up.
@@ -166,7 +168,7 @@ its mouth. That is where you're going. You can see six doors, and only one of th
 - *The drain, on the middle ring.* You passed this socket on the way to the pens. Empty the well, and the face stands
   clear. Down on the floor a spider crab gets up from among the bones.
 - *13, the silt hall, 12 by 16.* Mud to the knee and two mounds that breathe.
-- *14, the root cellar, 14 by 12.* The **third small key**, held in a root. Hit the scarred one. It lets go of the key and of the ceiling net at the same time.
+- *14, the root cellar, 14 by 12.* The **third small key**, held in a root. Hit the scarred one. It lets go of the key and of the ceiling net at the same time. The net is hung with silt and looks like more root, unless you follow the scarred one up.
 - *Now the slab in room 4.* Its root is dry, and only a **full** well feeds the channel. Shut the drain, go up the stair to the spillway, and use the crank on both sockets: one opens the inlet from here, so there's no walk back to the wheel, and the other opens the channel. The well fills, the channel
   runs, the root drinks, the slab goes up, and the small door is behind it.
 - *5, the great key's hall, 16 by 14.* A second Keeper, faster, with two mauls, on a floor that's half under water. Behind him hangs the **great key**. When you lift it off, the door starts to come down. The crank is a metre and a half of bronze, and it will hold a door up if you wedge it there. Crawl under, and pull it out after you.
@@ -186,7 +188,7 @@ its mouth. That is where you're going. You can see six doors, and only one of th
 She can be beaten in the water by somebody very good. Everybody else will die there until they think of the crank.
 
 **17, the way out.** The crank stays yours: it's a heavy club, and there are three other old waterworks in the province with sockets in the wall. The prize is on the
-mother's nest. A long stair climbs round the outside of the well and comes out behind a false wall in the first room.
+mother's nest. Behind it is the old workmen's hoist. Turn the crank in its socket and it lifts you straight up to a false wall in the first room, which opens only from this side.
 
 **What the found item did.** It opened the room where you got it, then the drain, the inlet, the channel and the spout. It held up a door, and it changed the last fight. You had walked past four of its sockets before you owned it.
 **What can't go wrong.** The program played 1805 states of this dungeon, and the end can be reached from every one. It found one fault that reading had missed: a player who was under the slab when the water ran out was shut in. That's why there is a lever inside.
@@ -198,7 +200,7 @@ mother's nest. A long stair climbs round the outside of the well and comes out b
 
 **In a sentence.** Two crews of smugglers share four rows of old tombs in a sea cliff, and each watches the other more closely than it watches the water.
 **Who's here.** Ten people. The sea crew has the cave and the lowest row. The upper crew has the top two rows, and has blocked the stair between them with grave slabs because it doesn't trust the others. Hackwings nest in the rows between.
-**Length.** About six minutes for somebody who makes no mistake, and forty minutes or so for everybody else. **Deaths expected.** Ten to twenty: the lintel, the birds, and every time somebody sees you in the wrong place.
+**Where.** A Dangerous band. **Length.** About six minutes for somebody who makes no mistake, and forty minutes or so for everybody else. **Deaths, very roughly.** Five to ten: the lintel, the birds, and every time somebody sees you in the wrong place.
 **The prize.** The upper boss's chest, in the last room.
 
 Times assume a new character in light clothes with no spells, who creeps at 0.67 metres a second. Guards walk at 1.14. How far off a guard notices you is worked out from the game's formula, and hasn't been tried in the game yet.
@@ -208,7 +210,7 @@ Times assume a new character in light clothes with no spells, who creeps at 0.67
 | 1. The arch, 8 by 6 | Nobody. They watch for boats | Swim under the arch, ten metres in one breath, and come up behind a moored hull. Look at the hall for as long as you like | You found the way they don't watch |
 | 2. The bale hall, 26 by 16 | A loader walks the far side, stops eight seconds at a ledger, and walks back: 54 seconds in all | Three stacks of bales in a line, with two gaps. Creep from one to the next while his back is turned | The gaps are the puzzle. His strongbox is right beside the ledger, if you're greedy |
 | 3. Row one, a passage 28 by 2.5 | A watcher walks the whole length, listens for fourteen seconds, and comes back: 65 seconds | There are open graves off the passage. Follow him to the second, let him pass you, and next time follow him to the third | Standing in a doorway doesn't hide you. Standing beside it does |
-| 4. The broken ledge, 12 long | A sleeping hackwing, and a loose lintel | Creep, then stand and climb six metres to row two. The lintel falls on anyone who walks under it, so go round its outer edge | The first death most players have here, and no guard was needed |
+| 4. The broken ledge, 12 long | A sleeping hackwing, and a loose lintel | Creep, then stand and climb six metres to row two. The lintel falls on anyone who walks under it, and a thin line of fresh stone dust on the ledge is all that says so. Go round its outer edge | The first death most players have here, and no guard was needed |
 | 5. The bones, a passage 24 by 3 | Three hackwings asleep over a floor of old bones | Wind comes through the open doors for ten seconds and drops for twelve. The grave cloths lift as it starts. Cross one stretch of bones in each gust, and stand on the bare slab between | Nobody to watch. You're timing the building |
 | 6. The stair man, 18 by 12 | One man under a lamp at the foot of the stair, facing you. He never moves | His own crew hung grave bronze down the old shaft, so that nobody could climb it unheard. The cord is behind the first coffin. Pull it, and he goes to look for fourteen seconds. Creep along the coffins and cross seven metres of open floor. You have four seconds to spare | Waiting won't work. Use his alarm against him |
 | 7. The top row, 28 by 2.5 | A walker, 75 seconds round, and two more behind a shut door who will hear you hurry | Row one again, with smaller gaps. This time you go the opposite way to him | What you learnt in 3, done properly |
