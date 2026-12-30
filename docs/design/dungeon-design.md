@@ -509,6 +509,15 @@ are sketched in the catalogue, section 5. Mods built on another company's models
 | The dead | Blood for a door, the dead who rise and what lays them down, seeing a place as it was |
 | People | Being taken for somebody else |
 
+**What the mods we have already give us** ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 6):
+
+- **King of the Murkmire** has Argonian versions of a dart port, a plate, a pedestal, levers, a turning pillar, a large gate and a folding bridge, all working on the game's own scripts. It also has a barrier that lets through whoever carries a certain stone and shuts again behind them.
+- **It and Curse of Cipactli** have vines and Hist roots that lash whoever comes near. They suit Black Marsh as they are, though they hit very hard (100 to 350), so give them a figure of their own.
+- **Sirenroot** has water that rises and lifts the player, water on a timer, blocks that slide into steps, and a lever whose handle breaks off.
+- **Wyrmstooth** has a room that floods, a lake that drains, and lightning that strikes one of a set of points at random.
+
+They show that these things can be done in our game. Whether one of them suits a dungeon is still decided for that dungeon.
+
 **Two go together when one changes the other.** Side by side in a room, they're only two puzzles. The eight strongest pairs, of [the 28 that are worked out with rooms](../research/dungeon-design/v2/mechanics.md):
 
 | Pair | What happens between them |
