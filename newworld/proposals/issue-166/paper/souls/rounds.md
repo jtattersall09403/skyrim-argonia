@@ -943,3 +943,151 @@ I read these only after the marks.
 3. **Water needs its own boxes in the plan.** The checker looks for rooms that run into each other. It doesn't ask whether water at one height can get through a floor at another.
 4. **Whatever the player is meant to see in the dark needs a distance and a light beside it.**
 5. **If a boss's death opens something, say where it dies.** The checker opens the way whatever happens.
+
+## Loop 1, round 4: Can we build it? (the second reader, 2026-12-30)
+
+**Yes, once eight things are changed, and no plugin is needed.** Last round's faults have nearly all gone. One box to a room is the right way to do the hearing. But as it's written, two of its rules break rooms that were good, and the last fight asks the creature for something that it probably won't do: ignore the person who's hitting it. **The river's way out doesn't work.** I found the height of the land, and Gemin stands a metre and a half above the only water level there is. That costs a few sentences and no building.
+
+**What I read, and what I couldn't.** I read the design, "Can we build it?" in section 14 of the guide, *how things move*, *what plugins can add* and the two earlier build checks whole. In *what's in Skyrim*, *small promises*, *puzzle mechanics*, *the mechanics* and *the blocks* I read only the parts that bear on this. I ran the plan checker (no fault, 4,872 states) and measured the vault on the plan's own squares. The Creation Kit's pages refuse us, so what I say of them is from a search engine's account and is marked "summary". Nothing has been tried in the game. *Measured* is `skyrim-measured.md`, and bare line numbers are lines of `design.md`.
+
+### The height of the land, and the river's way out
+
+**It is in our data.** `tools/cloud_data/land/outpost-m11-m63.npz` holds the world's own heights for the country round Risen Lotus, 470 metres away, and Gemin is inside that window. It covers about 1.6 by 1.5 kilometres. I checked that I was reading it the right way up: the 30-metre hill that `forms.jsonl` puts 170 metres north of Gemin is just there.
+
+| | Metres above the water |
+|---|---|
+| The ground at Gemin's own spot | **1.5** |
+| The bank that the entrance is cut into, just north of it | 9.4 |
+| The nearest water, 27 m to the east | 0 |
+| The highest ground in the window, about 750 m to the south-west | 63 |
+| The lowest ground in the window, which is a river bed | -4 |
+| Every sea, lake and river in the province | 0. There's one water height (`terrain_build.jsonl`; `province-silhouettes.md`, line 109) |
+
+**So the outlet doesn't work. No, as written.** The clearing is the design's nought, so the drain at -52 is about 50 metres *below the sea*. There's no lower country for a spring to come out in, near or far. Drawing the fourth level nearer the surface, as line 188 suggests, doesn't help either: even the first level's floor, at -6, is under the water outside.
+
+- *What it costs to build:* nothing. Nothing flows in the game, and an indoor place can be as deep as we like. Only the sentences are false.
+- *Cure:* take out the spring (lines 184, 188 and 291). Say that the water goes down a hole that has no bottom, that every river for miles stands higher than this one falls, and that nobody knows where it goes. The Orma's own drain needs the same answer, because it had the same trouble. Whether that's good enough as a story is for the designer and the other reader.
+
+**The rest of the river holds together inside.** I worked it out. A channel a metre wide that falls one metre in 61 does carry about seven tonnes a second. The current in the tubes comes to 0.4 metres a second, as it says. Two metres of water over the drain's sill is about what a river that size needs.
+
+**Outside, three things don't fit the ground.**
+
+1. *The old bed runs the wrong way and too low.* It goes west, to -2.2. That's 0.7 metres under the marsh's own water, so it would never have been dry. And the land to the west rises to about three metres. The low ground and the stream are to the east.
+2. *The whole clearing is back to front.* Our record says that the entrance faces south (`place_terrain_need.jsonl`, 180 degrees), and the bank stands to the north of it. The design has you walking south into the hill. Turn the outside drawing half round. The old bed then runs east, to the real stream. The inside needn't change.
+3. *The pond stands half a metre above the only water height.* Put it at -1.5, or lay a sheet of our own there. The bed that fills has to be a laid sheet in any case, a little above the marsh. **Yes after a trial.**
+
+### Last round's six changes, checked
+
+| | Now |
+|---|---|
+| 1. The plainer hearing | **Gone.** The middle version is the design, and letting go is tried by itself. It has new holes (below) |
+| 2. Blows at an empty place | **Half gone.** The runners are right. The bite into the rain has it again (change 2) |
+| 3. The hole behind the clay, and the head at the open side | **Gone.** It's 8 by 6 by 13 on the plan, and a box does the harm |
+| 4. The crocodile's bite | **Gone.** The box does it |
+| 5. Things in the script and not in the table | **Gone** for all five. There are new ones (change 8) |
+| 6. The loading doors | **Gone.** They're at the end of section 5 |
+| Shouts and companions | **Gone** |
+
+### What has to change
+
+1. **A creature that's being hit goes back to fighting. No, as written.** While you stand in the rain the Lodger is "let out of the fight" (1404), and you strike it every three seconds. In Skyrim's own ambushers a blow is one of the four things that wake them (*measured*, "How it is built"). One modder reports that a stray blow restarted a fight even with aggression at nought ([a thread on fleeing bosses](https://forums.nexusmods.com/topic/8302333-le-how-to-make-a-boss-flee/page/2), summary). So the first blow from inside the rain is likely to end the rain's whole purpose.
+   - *Cure:* don't let it out of the fight at all while it rains. The Creation Kit has a list of orders that a creature follows *instead of* fighting, once it's in a fight, and its page says that somebody travelling under one doesn't attack on the way ([AI Packages Tab](https://ck.uesp.net/wiki/AI_Packages_Tab), summary). "Go round the shower" is that sort of order. **Yes after a trial,** and it's a second trial beside letting go.
+   - *Plainer version:* it stands at the edge and staggers while it rains.
+
+2. **The bite into the rain can't be ordered. Only in the plainer version.** This body can be asked for a stagger, a recoil and a sleep. No blow is on its list (`skyrim-measured-beasts.jsonl`, the row for `chaurus`). It's the crocodile's fault again. *Cure:* a small box does the harm where your last blow came from, a second later, with a hiss and a splash. The same goes for "it comes in after you".
+
+3. **It can't go round the showers. No, as drawn.** The body is 3.2 wide, 6.3 long and 11.9 high at rest (*measured*, line 1226).
+   - The second mouth is six metres from the gallery's edge. Its shower, five metres each way, falls on the corner of the gallery. The gallery's floor is 12 metres up, so a body 11.9 metres tall can't pass beneath it once the floor has any thickness.
+   - Each pillar stands five metres from the middle, which is right on the edge that it walks along.
+   - The mouths are 8.4 metres from the wall. Going round outside a pillar needs 8.7, and the walls lean in above that.
+   - The two mouths at each end are 12 metres apart. With both raining there are two metres between them.
+   
+   *Cure:* it goes to and fro along the side that faces the middle of the room, and not all the way round. That's about 22 metres of path in ten seconds, which it can walk. Move the two eastern mouths five metres west, and put the pillars on the side towards the wall.
+
+4. **The gallery has the same trouble.** "It goes by underneath" (1051), and all of the gallery is over the vault's floor: 52 squares of one part and 28 of the other. Keep its path two metres out from the gallery's edge. Then decide what's seen. If it moves as tall as it stands at rest, its head goes by level with your feet the whole time, and it never "stands up". Nobody has measured it moving. *Write that scene after trial 5.*
+
+5. **Creeping has two speeds, and one of them breaks the level.** Sneaking at a walk is 0.67 metres a second, and sneaking at a run is **3.17** (*measured*, the table of speeds). The design only knows the first. A box that asks "are they creeping?" gets yes to both. Then the reading room takes 5 seconds and not 24, the gallery 7 and not 34, and quiet costs nothing.
+   - Asking "are they running?" isn't safe either. It's said to fail when somebody runs backwards, and to say yes to somebody standing still ([IsRunning](https://ck.uesp.net/wiki/IsRunning_-_Actor) and [a thread](https://forums.nexusmods.com/topic/1087349-isrunning-function-seems-to-be-unreliable-need-help), summaries).
+   - *Cure:* the box measures how far you've moved since it last asked, and also asks whether you're sneaking. A fast creep counts as a walk. That's simpler and surer, and it works for swimming too.
+
+6. **The table of noises breaks the moult passage. No, as written.** Line 108 says that a step on shed skin is **heard** where the hum is. Room 14 says that "every step's a crash, which the hum hides", and moments 24 and 25 depend on it. By the table, a runner comes at your first step and the shoes' puzzle never happens. *Cure:* the moult passage has a setting of its own. It's roar while the pipes blow, and quiet when the shoes come off.
+
+7. **One box to a room wakes the whole room.** That's right for the spiders. In the organ hall it sends all three runners at once, at 770 health each, for one running step. The script says "the two nearest" for a gourd, and nothing for a step. *Cure:* the box sends the nearest one or two. The hall also needs three more boxes, for the still patches.
+
+8. **Things in the script and not in the table.**
+   - *Knowing that you struck, cast or shot.* The hearing counts each as a run. Moving can be asked about, but these are events that have to be caught, and trial 3 leaves them out. The first build check said so too. **Yes after a trial.**
+   - *A chain set off by an arrow or a spell.* The archer's and the mage's whole fight rests on it. For spells it needs the helper mod we hold, and "hit the thing" is a block that we haven't built (`puzzle-mechanics.md`, lines 84 and 97). **Yes after a trial.** *Plainer:* the chain answers only to a hand.
+   - *What raised and called things do.* They "make noise like anybody else" (138), but the box only asks about you. *Cure:* anything that you've raised counts as walking.
+   - *The blade in the false niche.* It's in the script (1047) and nowhere else. A box can do the 142, with a blade that drops. **Yes.**
+   - *The dead runner "in two halves"* is a new model. Leave it whole.
+   - *The shutter over the lip,* and the bowls over the other three mouths. Neither is on the plan or in the table. There's room for both.
+
+### The last fight, row by row
+
+| What | Verdict | Why |
+|---|---|---|
+| It goes to a clank or a rattle | **Yes after a trial** | This is letting go, trial 2 |
+| It stays at the edge while you hit it | **Yes after a trial,** and not as written | Change 1 |
+| It bites into the rain, and comes in | **Only in the plainer version** | Change 2 |
+| It goes round the shower | **Only in the plainer version** | Change 3: to and fro on one side |
+| Nine seconds of choking | **Yes after a trial** | The stagger and the large recoil are both on its list. Nobody has seen nine seconds of them |
+| Getting it underneath, with you five metres off | **Yes after a trial** | Its front reaches 3.2 metres from its middle. If it comes to rest facing you, its head is under two metres away. Its reach has to be set with that in mind |
+| The rain | **Yes after a trial.** The design says that Skyrim does it | The held falls in our lists are 29 metres tall and 1.8 to 7 wide. One of them is a curtain, and not ten metres of rain. It takes several to a mouth, made smaller. How it looks from inside decides whether anybody understands it |
+| The floor gets wet | **Yes after a trial** | A shower is about 1.5 centimetres over the whole floor, and six come to about 9. That's just ankle-deep |
+| Half health, once | **Yes after a trial** | One great blow mustn't carry it past |
+| A save in the middle of a shower | **Yes after a trial** | Each mouth has its own clock |
+
+**The seconds add up.** I get 52 blows, 24 and 26, and about five minutes. They hold only if it stays at the edge, so everything hangs on change 1.
+
+**If trials 2 and 2b both fail,** the fight isn't lost. The rain on its back needs neither, because a staggering creature can be hit without being let go. Build the fight on that, with the rattle and the chain, and make the choking longer.
+
+### The rest of the table
+
+I agree with every other row, as the design marks it. Letting go of somebody who's climbing is still the least certain of the small ones, and its plainer version is good. The roots are the held ones with a changed copy of their script, which is the right choice. The drowned, the Keeper, the dives, the gate, the clock and the way out need nothing new from us but trials.
+
+**How many at once.** Six at most, once change 7 is made. **How much in view.** The view down the shaft is still the heavy one. In the vault, never more than two showers at a time. **Saving.** The worst times are the 78 seconds after the wheel, the hum after the shoes, and a shower.
+
+### The bill, counted again, room by room
+
+| Rooms | In the design's 17 | What I add |
+|---|---|---|
+| 1 to 3 | The carved slab | *Dry frogs, if we hold none* |
+| 4 | | *Broken boards. A stone, if the log won't pass* |
+| 5 | The rattle, the horn, the wire | |
+| 6, 15 | | *The hoist's cage* |
+| 7 to 10 | The clay, whole and broken | |
+| 11 to 14 | The skin, the shoes | |
+| 16 to 20 | The ball, the white crust | |
+| 21 | The wheel, the collar | *The Keeper's bar, "as long as you are"* |
+| 22 to 24 | The shells, the broken tablets, the still rag | **The runner in two halves.** *The blade in the niche* |
+| 25 to 28 | The pillar, the finger-long centipede | |
+| The way out | | **The painted view through the hole** |
+
+| | The design | I count |
+|---|---|---|
+| New models | 17, and 3 that depend on what we hold | **19, and up to 25.** The 17 are right. Two are certainly missing, and three more depend on what we hold (the frogs, the bar and the blade), beside the design's own three. Leave the dead runner whole and it's 18 |
+| Models that move by themselves | 1 | **1.** The shutter, the ball and the gate are only shifted by a script. The chain can be Skyrim's own plain one (`GenPullChain01`), set into the pillar |
+| Scripts | 11 | **About 14, doing those 11 jobs.** The ear is three: the box, the one that catches your blows, and the one on the creature that lets go. The Lodger is two: the creature, and a mouth with its chain and its clock |
+| New skins | 4 | **About 6.** The crocodile "pale as a root" is one, and the people in the painted view are at least one more |
+| New sounds | About 20 | **About 25.** Left out: the clay breaking, the shutter, water running back, the choking, the cough before the spit |
+| New bodies | None | **None.** About fifteen records is fair |
+| Made of known parts | 2 | **2.** I agree. That's what the guide allows |
+| The kit | About 30 pieces | **About 30,** and the two leaning slabs at the door aren't in its list. It's still the biggest cost |
+| Plugins | None | **None** |
+| Owed by our own tools | The link from a box to a thing in the same room | **The same.** The builder still only reads such links |
+
+**What another dungeon could use:** the ear, the rattle, touch, the one-thing box, the clock, water that sinks, and the mouth that rains.
+
+### To be tried first, in this order
+
+1. The link from a box to a thing in the same room.
+2. **Letting go,** five times running. *If it fails, the runners have to be designed again.*
+   - **2b. The same creature, kept walking along its markers while somebody hits it every three seconds.** *If this fails, the last fight goes over to choking alone.*
+3. The ear: how far you've moved, at both speeds of creeping, forwards and backwards. Then a swing, a spell and an arrow.
+4. The rattle: how far it goes, and where it broke.
+5. The pale centipede moving: how tall, how wide, how it turns. Then nine seconds of staggers.
+6. One shower, seen from inside and outside, with an arrow setting off its chain.
+7. The root with our questions, letting go of a climber, a shove into water, and water that sinks.
+8. A save in the middle of the change, and in the middle of a shower.
+
+**Can it be built? Yes, after the eight changes.** Two mouths and four pillars move, the clearing turns round, and no other room does. Trial 2b is new, and it decides what the last fight is.
