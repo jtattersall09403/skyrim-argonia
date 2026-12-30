@@ -58,3 +58,7 @@ The format is `tools/newworld/design_pages/play/FORMAT.md`: the player types wha
 
 - Read "How long", "Areas that differ from each other" and "Research what you're using" in section 1 of the guide, and do all three. The table of rooms and the list of variants you looked at go in `design.md`.
 - `now: g => "..."` on a room or on the dungeon gives what's true to the eye at this moment. Everything the player can change goes there and not in `look`.
+
+## What the paper game is for
+
+It's a rough test, so that the owner can judge the dungeon's design. They'll use their imagination for the fights. Put the time into the dungeon. When they say something about one of these dungeons, first ask what it means for the guide, and change the guide for it as well as the dungeon.
