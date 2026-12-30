@@ -872,6 +872,12 @@ def room_files(folder: Path) -> list:
         placed = [{"mesh": p["key"], "type": kind, "slot": p.get("id") if kind == "DOOR" else None, "yaw": p["turn"],
                    "position": [v * UNITS for v in p.get("pos") or p["position"]], "scale": p.get("scale", 1)}
                   for kind, rows in (("STAT", placed), ("DOOR", rec["doors"])) for p in rows]
+    elif rec.get("ref_frame"):                 # said outright: metres, turns counter-clockwise (the kits' rule); the game's own turn the other way
+        if rec["ref_frame"] != "metres-ccw":
+            raise SystemExit(f"{folder.name}: its ref_frame is {rec['ref_frame']!r}; metres-ccw is the one this reads")
+        street = {d["slot"] for d in rec["doors"]}
+        placed = [{"type": "STAT", "scale": 1, **p, "position": [v * UNITS for v in p["position"]], "yaw": -float(p["yaw"])} for p in placed
+                  if not p.get("thing") and (p.get("type") != "DOOR" or p.get("slot") in street or ".gate-" in (p.get("slot") or ""))]
     elif "metres" in rec.get("turns", ""):     # in metres, with the furniture beside the shell and the leaves of its cells:
         street = {d["slot"] for d in rec["doors"]}          # the furnishing is placed from furnish.json, an inner opening stays open, a cell's gate is hung
         placed = [{**p, "position": [v * UNITS for v in p["position"]]} for p in placed

@@ -65,7 +65,8 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`.
 11. **A kit for a people, before any of its places is built**: `docs/identities/README.md` in the kit repository is the whole recipe. Its
    builder reads every place of that people in full, writes the parts they ask for, and builds the fewest complete scenes, insides joined
-   to outsides, that use most of those parts.
+   to outsides, that use most of those parts. Its kit folders and its show stand together in `folders` of its register row, or no check
+   reads the kit's own code.
 12. **Every render is held against its study whole and square by square**, by a fresh reader with `tools/closeup.py` in the kit
    repository: the study is cut in twelve squares, each square's thing is named, found in the kit's own picture wherever it stands, and the
    two are compared enlarged (`docs/studies.md` there, "Hold your render against it"). It scores quality and detail, never likeness:
@@ -76,7 +77,8 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    methods and checks go to its main with `python tools/shared.py send`, a family's parts stay in the family's folder, and what gives the place its
    character stays its own. A step of a page or a skill that led a builder wrong is rewritten where it stands. The hand-over's check fails while
    anything is held back. While kits are built the lead runs a **lesson keeper** (a `deliver` agent) about hourly: it reads
-   `tools/shared.py owed <branch>` and each `lessons.md`, joins two versions of one thing into one on main, and tells the branches what to take. The
+   `tools/shared.py owed <branch>` and each `lessons.md`, joins two versions of one thing into one on main, proves that what stands comes out the same,
+   keeps an old address answering where a lane still calls it, and tells each branch in one comment which files to take. The
    whole recipe is "How a lesson gets here" in `docs/materials-and-methods.md` there.
 
 ## What the brief orders
