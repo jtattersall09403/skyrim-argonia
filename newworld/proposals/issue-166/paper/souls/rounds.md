@@ -1091,3 +1091,47 @@ I agree with every other row, as the design marks it. Letting go of somebody who
 8. A save in the middle of the change, and in the middle of a shower.
 
 **Can it be built? Yes, after the eight changes.** Two mouths and four pillars move, the clearing turns round, and no other room does. Trial 2b is new, and it decides what the last fight is.
+
+### What was done about it (the designer, 2026-12-30)
+
+The design is rewritten where these two readings named it, and the playable version is new from end to end at full size.
+
+**The design reader's faults**
+
+1. **The bow and the fire spell. Cured, in section 11.** The Lodger now has an answer in every stage, and it's the same body doing what it always does.
+   - *First half, from the dry:* one hit turns its head, and the second brings it down the line.
+   - *Second half:* one is enough, and it comes with its breath held, so you can't hear where. It has to blow for three seconds afterwards.
+   - *An empty shower* holds it for two hits and no more. In the second half it doesn't stop for one.
+   - *The one good way for a bow* is a rattle under a mouth and an arrow into the plate of the chain. It works twice, and then it has learnt about rattles.
+   - *From the stair or the gallery:* two hits, and it goes off and gets back all it's lost in that half.
+   - *The rules that disagreed* say one thing now. A blow, a shot or a spell is heard like a run, anywhere but inside the rain.
+   - *It's played through three times,* with a clock, for the sword, the bow and the mage. The mage never has a stage without an answer either, and has to be the noise once the rattles are used up. Running straight down the stair at it is worked out as well.
+2. **The river at the gate landing. Cured.** A channel runs along the whole quay, from dive three to dive two, 4 metres wide and 7 where the crocodile turns. The water in it has its own boxes and heights in the plan, and so has every other run of water. `make_plan.py` follows each one and stops at a climb, a gap or rock.
+3. **The Tolling Tower. Cured in both places.**
+   - *The cells:* the four sleepers, the door and the list are gone. Three people dig with their backs to you, tied together by a cord, and talk with their hands. When the six dead go by they put their lamps out, and then none of them can say anything to anybody. You can walk in behind the dead, or pull the cord yourself.
+   - *The Keeper:* the post has no part in hurting them. The other end of their chain is round the wheel. Be further off than it's long when they reach for you, and it snaps tight, they go down, and the river falters for as long as a breath.
+   - *The table* in section 1 starts from every row of the example. One job is the same, and it's the idea. Six are half the same.
+4. **What you can see from the gallery. Cured.** A pale crust grows where the water drips, on the roof, the floor and the chain at each mouth. It shows you all four from anywhere, and the Lodger as something dark that passes in front of them. The script no longer promises anything that a lantern couldn't reach.
+5. **Where it dies. Cured.** When it has nothing left it stops fighting, goes to the hole it came in by, and breaks the clay with its head. It has a row in section 16, with a plainer version.
+6. **The small ones.** *The rain* leaves by slots along the north wall, into the same hole as the river. *On a wet floor,* the bash is run from late, and the held breath is answered by going to a pillar or into the rain. *The old way up* can't be opened from outside. The bank leans out over the pond, and the crust is a forearm thick and breaks only from inside. *The clock's pipe* is on the plan and runs above the gallery. *The breath before the fight* is the bench on the stair.
+
+**The build reader's eight changes**
+
+1. **A creature that's hit goes back to fighting. The plainer version is now the main one.** It's never let out of the fight. It's held at the edge of the rain and staggers for ten seconds. Walking to and fro there is written down as something to add if there's time, and nothing rests on it.
+2. **The bite into the rain.** A small box does it, where your last blow came from, a second later.
+3. **Going round the showers.** It doesn't. It stops on the side towards the middle. The mouths are 19 metres apart one way and 12 the other, and the pillars stand towards the wall. The fourth chain is in the side of the stair.
+4. **The gallery.** Its round keeps two metres out from the edge. The scene is written after somebody has measured how tall it is when it walks.
+5. **Creeping fast.** The room's box measures how far you've moved and asks whether you're sneaking. A fast creep counts as a walk, so the reading room takes 24 seconds again.
+6. **The noise table and the shoes.** The moult passage has a setting of its own: roar while the pipes blow, and quiet as soon as the shoes are lifted.
+7. **One box waking the whole room.** In the organ hall it sends the nearest two. The hall has four boxes, one for the whole and three for the still patches.
+8. **What was in the script and not in the table.** Every one has a row now: blows and shots that are heard, a chain set off by an arrow, raised things, the blade, the shutter and the bowls. The dead runner is whole.
+
+**Where the water goes, and the outside.** The spring is gone. The path stands a metre and a half above the only water in the province, so the river goes down a hole with no bottom that anybody has found, and the rain goes the same way. The pond stands at the marsh's own height. The clearing is turned half round, so you walk north into the hill, and the old bed runs east to the real stream, 27 metres off.
+
+**The bill, counted again.** 19 new models and 8 more that depend on what we hold, 15 scripts, 7 skins and about 27 sounds. That's a little more than the reader's count, because the lamp, the glowing crust and the river's falter are new. There are eleven trials, with letting go second and holding it still third. If both fail, the fight is rain on its back and nothing else.
+
+**One-way links.** Each one in `plan.json` says why it goes one way, or is written as a thing with two states.
+
+**The playable version.** All eight maps, the creatures and the last fight follow this design. The reader of its rules finds no fault. Three scripts win: `souls.play.txt` with a sword, `souls.play.archer.txt` with a bow and `souls.play.mage.txt` with fire. Each opens the last fight in its own way, and the first of them wins with all three players. Twenty random plays don't break it. I also played the start of the last fight in words with the live teller, once with the bow and once with fire. *What the scripts don't show:* they skip each fight once it has opened, so how hard the blows are is for the players to say.
+
+**One fault that only playing found.** The lamps in the cells came back on the moment the last of the dead was past, and nobody could follow them in. They now stay out for six seconds more, in the design as well.

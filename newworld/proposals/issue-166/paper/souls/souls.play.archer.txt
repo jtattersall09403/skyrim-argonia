@@ -1,0 +1,210 @@
+// The Vaults of Gemin, for the archer (stamina-first). As souls.play.txt, but the last room is opened from a distance:
+// a rattle under a mouth, and an arrow into the plate that its chain hangs from.
+torch
+go 25,66 walk
+go 25,54 creep
+go 25,54 creep
+// the reading room, straight across at a creep, over the threads
+go 25,39 creep
+go 25,39 creep
+go 25,39 creep
+go 25,34 creep
+go 25,34 creep
+go 26,31 walk
+go 26,31 walk
+go 26,31 walk
+go 38,30 walk
+go 38,30 walk
+go 38,23 walk
+// past the wide stone by the toe-holds
+use toeholds
+go 38,12 walk
+go 39,5 walk
+go 39,5 walk
+take niche1
+take niche1
+take niche1
+take niche1
+go 33,5 walk
+go 23,5 walk
+go 23,5 walk
+// under the wire
+go 19,5 creep
+go 19,5 creep
+go 15,5 walk
+// the wall walk, down the west side
+go 36,4 run
+go 36,15 run
+go 36,15 run
+go 36,15 run
+go 36,15 run
+// the fall hall: over the edge, on purpose
+go 28,20 run
+go 28,20 run
+// the pool, its stair, and up
+go 21,37 run
+torch
+go 21,29 run
+go 21,29 run
+go 21,18 run
+go 30,10 walk
+go 29,15 walk
+go 29,15 walk
+// the organ hall: no light, along the north wall
+torch
+go 29,18 creep
+go 29,18 creep
+go 46,18 creep
+go 47,11 walk
+go 47,11 walk
+torch
+go 47,1 walk
+go 47,1 walk
+// the first dive, by the rail
+go 29,6 creep
+go 18,6 walk
+go 18,6 walk
+go 11,7 walk
+go 11,7 walk
+torch
+go 12,11 walk
+go 12,11 walk
+take satchel4
+go 9,8 walk
+go 9,8 walk
+// the second dive, from air to air
+go 9,13 creep
+go 9,13 creep
+go 11,19 creep
+go 11,23 creep
+wait 3
+wait 1
+go 10,28 creep
+go 10,28 creep
+go 10,28 creep
+go 9,31 creep
+go 9,31 creep
+wait 3
+wait 1
+look ress
+go 9,40 creep
+go 9,42 creep
+go 9,42 creep
+go 7,49 walk
+torch
+go 4,54 walk
+go 4,54 walk
+take niche4
+take niche4
+// the third, by the north wall, behind the rail
+go 10,55 creep
+go 14,54 creep
+go 14,54 creep
+go 14,54 creep
+go 22,54 creep
+go 29,55 creep
+go 29,55 creep
+torch
+// the climb, by the black side, with a rest on the ledge
+use wall
+choose 1
+choose 3
+choose 1
+// the Keeper
+look keeper
+use wheel
+winfight
+choose 3
+use wheel
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 9
+wait 3
+// down the hole into still water
+go 25,35 creep
+go 25,34 walk
+go 21,55 walk
+go 21,55 walk
+go 16,55 walk
+go 15,52 walk
+// something breathes at the foot of the wide steps: send it to the other end
+do {"do":"hear","text":"THROW rattle","at":[15,42]}
+wait 2
+go 8,49 run
+go 1,49 walk
+go 25,2 walk
+go 24,5 walk
+go 24,5 walk
+go 24,10 creep
+// the break in the kerb: something thrown past the hole, and over while it draws back in
+do {"do":"hear","text":"THROW rattle","at":[22,15]}
+do {"do":"leap","to":[24,14]}
+go 24,23 creep
+go 21,25 creep
+go 21,25 creep
+// the tablet hall: down the clear lane at a creep, with no light
+go 21,40 creep
+go 21,40 creep
+go 21,40 creep
+go 21,40 creep
+go 21,40 creep
+go 26,42 creep
+go 26,42 creep
+go 26,42 creep
+go 26,42 creep
+go 3,49 creep
+go 7,54 creep
+go 7,54 creep
+go 7,54 creep
+go 9,56 creep
+go 28,57 creep
+go 28,57 creep
+// the last room, from thirteen metres off: a rattle under the north-west mouth, and an arrow into the plate of its chain
+go 28,43 creep
+go 28,43 creep
+do {"do":"hear","text":"THROW rattle","at":[17,39]}
+wait 4
+do {"do":"shoot","id":"chain2"}
+winfight
+wait 9
+wait 4
+go 44,44 walk
+go 44,44 walk
+go 50,45 walk
+go 50,45 walk
+torch
+take ironchest
+face 51,43
+take tablets3
+take pack
+go 52,44 walk
+go 15,14 walk
+go 16,3 walk
+go 5,2 walk
+go 5,2 walk
+go 20,14 walk
+go 5,17 walk
+go 5,17 walk
+go 2,4 walk
+go 2,4 walk
+go 9,2 walk
+go 9,2 walk
+go 10,11 walk
+go 10,11 walk
+go 10,14 walk

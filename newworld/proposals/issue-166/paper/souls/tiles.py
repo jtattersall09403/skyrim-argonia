@@ -2,119 +2,160 @@
 
     ~/.argonia/venv/bin/python newworld/proposals/issue-166/paper/souls/tiles.py
 
-A square of the design at (x, y) is the paper game's (x - OX, y - OY). Each stair is drawn on both of the levels it joins."""
+A square of the design at (x, y) is the paper game's (x - OX, y - OY). Each stair is drawn on both of the levels it joins.
+The gallery, its stair and the bore are drawn on the vault's map, because the vault is seen from them."""
+import heapq
 import json
 from pathlib import Path
 
 HERE = Path(__file__).parent
-OFF = {"one": (2, -33), "two": (14, 3), "three": (23, -5), "four": (30, 8), "five": (28, -47), "six": (-1, -1)}
-STEPS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKMNOPQRSTUVWXYZ"
+NAMES = ["one", "two", "three", "four", "five", "vault", "six", "seven"]
+STEPS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKMNOPQRSTUVWXYZ0123456789!$%&*+,-/:;<=>?@^_|"
 G = json.loads((HERE / "grid.json").read_text())["levels"]
+ROOF = -45.5                                     # of the flooded tubes
 
 
 def rect(x, y, w, h):
     return [(i, j) for i in range(x, x + w) for j in range(y, y + h)]
 
 
+def squares(i, *areas):
+    return [tuple(c) for r in G[i]["rooms"] if not areas or r["area"] in areas for c in r["squares"]]
+
+
 def level(i, name):
-    lv, g = G[i], {}
-    for r in lv["rooms"]:
-        for x, y in r["squares"]:
-            g[(x, y)] = {"h": {"5": -6.5}.get(r["area"], r["z"] if not isinstance(r["z"], str) else lv["z"])}
-    put = lambda cells, **p: [g.__setitem__(c, dict(p)) for c in cells]
-    def stair(x, y, w, h, z0, dz, along):
+    g = {}
+
+    def put(cells, **p):
+        for c in cells:
+            g[c] = dict(p)
+
+    def flight(x, y, w, h, z, dz, along, **p):
         for a, b in rect(x, y, w, h):
-            g[(a, b)] = {"h": round(z0 + dz * ((a - x) if along == "x" else (b - y)), 2), "say": "stairs"}
+            g[(a, b)] = {"h": round(z + dz * ((a - x) if along == "x" else (b - y)), 2), "say": "steps", **p}
+
     if name == "one":
-        put(rect(12, -32, 22, 18), h=0, say="wet grass and stones")
-        stair(19, -14, 3, 12, -.5, -.5, "y")
-        stair(13, 44, 18, 3, -7, -.59, "x")
-        put(rect(28, -32, 6, 6), h=-.8, say="black water, to the thigh")
-        put(rect(19, 25, 4, 4), h=-6, say="the middle of the bowl, dark and wet")
-        put(rect(36, -1, 3, 3), h=-6, say="the hoist's cage")
+        put(squares(0), h=-6)
+        put(squares(0, "1"), h=0, say="grass and stones")
+        put(rect(82, 94, 16, 6), h=-.6, say="a dry stream bed")
+        put(rect(76, 96, 6, 6), h=-3.5, pool="pond", say="black water")
+        flight(88, 72, 3, 12, -6, .5, "y")
+        put(squares(0, "5"), h=-7)
+        flight(79, 23, 18, 3, -17.8, .6, "x")
+        put(rect(97, 23, 1, 3), h=-7.2)
+        put(rect(102, 30, 2, 1), h=-6.5)
+        put(rect(71, 68, 3, 3), h=-6, say="the hoist's cage")
+        put(rect(102, 39, 2, 1), h=-6, say="a floor stone from wall to wall")
+        put(rect(88, 41, 4, 4), h=-6, say="old black boards")
     if name == "two":
-        stair(26, 44, 5, 3, -15.6, -.6, "x")
-        stair(66, 23, 3, 23, -18, -.6, "y")
-        hole = rect(40, 14, 8, 14)
-        put(hole, h=-52, pool="deep", ceil=43, say="the open shaft: 27 metres down to water")
-        put(rect(40, 14, 8, 1), h=-52, wall=1, say="the falling water")
-        put(rect(43, 10, 2, 2), h=-52, pool="deep", ceil=38, say="a hole down to water, 27 metres")
-        put([(29, 39)], h=-18, say="under the slab, a chimney")
-        put(rect(15, 22, 12, 12), h=-22, say="ankle-deep water and bones")
-        put(rect(46, 34, 5, 1), h=-18, wall=1, say="a round patch of pale clay in the wall")
+        put(squares(1), h=-18)
+        put(squares(1, "9"), h=-22, say="ankle-deep water and bodies")
+        flight(41, 24, 3, 20, -30, .6, "y")
+        put(rect(62, 42, 8, 13), h=-52, pool="deep", ceil=48, noclimb=1, say="the open shaft: 27 metres down to water")
+        put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, noclimb=1, say="falling water, over the same shaft")
+        put(squares(1, "21"), h=-14)
+        flight(58, 54, 3, 6, -17.4, .6, "y")
+        put(rect(60, 34, 6, 1), h=-18, wall=1, say="a patch of pale clay in the wall")
     if name == "three":
-        stair(66, 41, 3, 5, -29.6, -.6, "y")
-        put(rect(66, 46, 3, 3), h=-32)
-        stair(34, 44, 3, 18, -32.4, -.6, "y")
-        put(rect(40, 14, 8, 14), h=-52, pool="deep", ceil=60, say="the open shaft: 13 metres down to water")
-        put(rect(24, 38, 6, 5), h=-25, ceil=2.6, say="a ledge")
-        put(rect(60, 32, 16, 3), h=-32, loud=1, say="knee-deep shed skins")
-        
-        for q in ((38, 34), (47, 31), (53, 37)):
-            put(rect(*q, 4, 4), h=-32, say="where the hum can't be heard, until the water is off")
+        put(squares(2), h=-32)
+        put(squares(2, "13"), h=-25, say="a ledge")
+        put(squares(2, "14"), h=-32, loud=1, say="knee-deep shed skins")
+        put(rect(28, 33, 6, 7), h=-32, loud=1, say="shed skins")
+        put(rect(29, 35, 3, 3), h=-32, say="swept floor before the niche")
+        flight(73, 10, 3, 16, -41.6, .6, "y")
+        put(rect(62, 42, 8, 13), h=-52, pool="deep", ceil=60, noclimb=1, say="the open shaft: 13 metres down to water")
+        for x, y in ((67, 31), (58, 34), (52, 28)):
+            put(rect(x, y, 4, 4), h=-32, say="where the dust lies still")
+        put(rect(72, 68, 1, 1), h=-32, say="the hoist's cage")
     if name == "four":
-        stair(34, 57, 3, 5, -41, -.6, "y")
-        stair(79, 63, 18, 3, -44.5, -.6, "x")
-        for r in ((41, 64, 10, 3), (53, 30, 4, 28), (59, 62, 10, 3)):
-            put(rect(*r), h=-49, pool="deep", ceil=5.8, say="a flooded passage, its roof at -46")
-        put(rect(53, 42, 4, 4), h=-49, pool="deep", ceil=6.5, say="air above the water")
-        put(rect(38, 12, 15, 22), h=-52, pool="deep", ceil=40, say="the pool")
-        put(rect(43, 10, 2, 2), h=-52, pool="deep", ceil=37, say="a slot behind the fall, the foot of the chimney")
-        put(rect(43, 9, 2, 1), h=-18, ceil=3, say="the top of the chimney")
-        put([(38 + i, 33) for i in range(15)], h=-46.2, pool="deep", ceil=12, say="a stone shelf under the water, bare once it has dropped")
+        put(squares(3), h=-44)
+        tube = {"h": -50, "pool": "deep", "ceil": 4.5, "say": "a flooded tube, its roof at -45.5"}
+        put(rect(57, 5, 10, 3) + rect(47, 14, 4, 28) + rect(52, 55, 10, 3) + rect(42, 18, 5, 2), **tube)
+        put(rect(49, 24, 2, 2) + rect(47, 32, 2, 2), h=-50, pool="deep", ceil=6.3, say="air above the water")
+        put([(47, 33)], h=-46.2, pool="deep", ceil=2.5, say="a stone shelf under the water")
+        put(rect(48, 42, 7, 12) + rect(48, 54, 4, 4), h=-50, pool="deep", ceil=10, say="deep moving water")
+        put(rect(54, 5, 3, 4), h=-50, pool="deep", ceil=10, say="deep water")
+        put(rect(57, 36, 15, 18), h=-52, pool="deep", ceil=48, say="the pool")
+        put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, say="white water, at the foot of the climb")
+        wet = {"pool": "deep"}
+        flight(67, 5, 5, 3, -47, .6, "x", ceil=7, noclimb=1, **wet)
+        flight(49, 5, 5, 2, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
+        flight(49, 8, 5, 1, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
+        flight(47, 9, 2, 5, -44.6, -.6, "y", ceil=7, noclimb=1, **wet)
+        flight(48, 48, 5, 3, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
+        put(rect(48, 56, 1, 2), h=-44.6, say="narrow steps", ceil=5, noclimb=1, **wet)
+        put(rect(49, 56, 1, 2), h=-45.2, say="the last of the narrow steps", ceil=5, noclimb=1, **wet)
+        flight(63, 56, 5, 1, -47, .6, "x", ceil=40, noclimb=1, **wet)
+        put(rect(68, 56, 2, 1), h=-44.2, ceil=40, say="a wet ledge at the foot of the wall")
+        flight(59, 36, 3, 5, -44.6, -.6, "y", ceil=40, noclimb=1, **wet)
+        flight(59, 19, 3, 17, -34.4, -.6, "y")
+        put(rect(40, 49, 2, 3), h=-44.3, say="under the gate")
+        for c in g:                              # nobody climbs out of the water but by steps
+            if g[c]["h"] == -44 and g[c].get("say") != "steps":
+                g[c]["noclimb"] = 1
     if name == "five":
-        for x, y in g:
-            g[(x, y)]["h"] = -56 if y >= 5 else max(-60, -56 - (5 - y) // 4 * .5)
-        put([tuple(c) for r in lv["racks"][:3] for c in rect(*r)], h=-53, say="the top of a stone shelf, 3 m up")
-        put([tuple(c) for r in lv["racks"][3:] for c in rect(*r)], h=-60)
-        put(rect(33, -30, 1, 4), h=-60, wall=1, say="a round patch of pale clay in the wall")
-        put(rect(56, -10, 5, 5), h=-60, ceil=5, say="the mouth of a round tunnel")
-        stair(92, 63, 5, 3, -53.6, -.6, "x")
-        put([(x, y) for x, y in rect(97, 26, 4, 40) if x > 97 or 45 <= y < 48], h=-56, loud=1, say="snail shells")
-        put([(97, 45), (97, 46), (97, 47)], h=-56, loud=1, say="the break in the kerb: shells")
-        put([(97, 36), (97, 56)], h=-56, say="kerb, by a hole in the wall")
-        put(rect(94, 8, 4, 14) + rect(100, 8, 4, 14), h=-56, loud=1, say="broken tablets")
-        for q in ((41, -29), (73, -29)):
-            put(rect(*q, 2, 2), h=-60, say="a ring worn in the floor")
-    if name == "six":
-        import heapq
-        q, best = [(0, 0, y) for y in range(4)], {(0, y): 0 for y in range(4)}
+        put(squares(4, "22", "23", "24", "24a"), h=-50)
+        flight(28, 49, 14, 3, -50, .3, "x")
+        put(rect(24, 49, 3, 23), h=-50, loud=1, say="snail shells")
+        put(rect(27, 52, 1, 20), h=-50, say="a stone kerb, a foot wide")
+        put(rect(27, 59, 1, 3), h=-50, loud=1, say="the break in the kerb: shells")
+        put(rect(10, 75, 4, 15) + rect(16, 75, 4, 15), h=-50, loud=1, say="broken tablets")
+        put([tuple(c) for r in G[4]["racks"] for c in rect(*r)], h=-47, say="the top of a hollow stone shelf, 3 m up")
+    if name == "vault":
+        put(squares(5, "25"), h=-62)
+        for c in [c for c in g if c[0] < 34 and c[1] > 90 or c[0] < 58 and c[1] > 108 or c[0] < 38 and c[1] > 102]:
+            g.pop(c)
+        for x, y in ((64, 104), (45, 104), (45, 92), (64, 92)):
+            put([c for c in rect(x - 3, y - 3, 7, 7) if c in g and (c[0] - x) ** 2 + (c[1] - y) ** 2 < 11], h=-62, light=.3, say="pale glowing crust, under a rain-mouth")
+        put(rect(76, 96, 5, 4), h=-62)
+        put(rect(76, 96, 1, 4), h=-62, wall=1, say="a bank of pale clay")
+        put(squares(4, "26a", "26b"), h=-50, say="the gallery")
+        put(squares(4, "26c"), h=-50, say="the bench, behind a corner of rock")
+        flight(38, 109, 20, 3, -50.6, -.6, "x")
+        flight(57, 80, 4, 8, -57.2, -.6, "y", loud=1)
+        flight(57, 54, 4, 26, -41.6, -.6, "y")
+        put(rect(29, 91, 1, 1), h=-50)
+    if name in ("six", "seven"):
+        cells = squares(i, *(("b1", "b2", "b3") if name == "six" else ("b4", "b5", "b6", "b7", "b8")))
+        put(cells)
+        ends = [(81, y) for y in range(96, 100)] if name == "six" else [(84, y) for y in range(84, 88)]
+        q, best = [(0, *c) for c in ends], {c: 0 for c in ends}
         while q:
             d, x, y = heapq.heappop(q)
-            for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
-                n = (x + i, y + j)
-                if n in g and (x + i, y) in g and (x, y + j) in g and d + (i * i + j * j) ** .5 < best.get(n, 1e9) - 1e-9:
-                    best[n] = d + (i * i + j * j) ** .5
-                    heapq.heappush(q, (best[n], *n))
-        top = max(best.values())
+            for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+                n, w = (x + a, y + b), d + (a * a + b * b) ** .5
+                if n in g and (x + a, y) in g and (x, y + b) in g and w < best.get(n, 1e9) - 1e-9:
+                    best[n] = w
+                    heapq.heappush(q, (w, *n))
+        z0, z1, top = (-62, -38, max(best.values())) if name == "six" else (-38, 3, max(best.values()))
+        rate = min(.42, (z1 - z0) / top)
         for c, d in best.items():
-            g[c] = {"h": round(-60 + round(d / top * 40) / 40 * 24, 2), "say": "shed skins", "loud": 1}
-    ox, oy = OFF[name]
-    walls = {(x + i, y + j) for x, y in g for i in (-1, 0, 1) for j in (-1, 0, 1)} - set(g)
-    xs, ys = [c[0] for c in g] + [c[0] for c in walls], [c[1] for c in g] + [c[1] for c in walls]
-    assert min(xs) == ox and min(ys) == oy, (name, min(xs), min(ys))
-    common = max((json.dumps(v, sort_keys=True) for v in g.values()), key=[json.dumps(v, sort_keys=True) for v in g.values()].count)
-    legend, chars, pool = {}, {common: "."}, iter(STEPS)
-    legend["."] = json.loads(common)
-    rows = []
-    for y in range(oy, max(ys) + 1):
+            g[c] = {"h": round((z0 if name == "six" else z1 - rate * top) + round(d / top * 60) / 60 * rate * top, 2), "say": "shed skins"}
+    walls = {(x + a, y + b) for x, y in g for a in (-1, 0, 1) for b in (-1, 0, 1)} - set(g)
+    ox, oy = min(c[0] for c in walls), min(c[1] for c in walls)
+    for v in g.values():                    # a hair less than the design, so that a step of 0.6 is never counted as more
+        v.update({"h": round(v["h"] * .999, 4)} if "h" in v else {})
+    keys = [json.dumps(v, sort_keys=True) for v in g.values()]
+    common = max(set(keys), key=lambda k: (keys.count(k), k))
+    legend, chars, pool, rows = {".": json.loads(common)}, {common: "."}, iter(STEPS), []
+    for y in range(oy, max(c[1] for c in walls) + 1):
         row = ""
-        for x in range(ox, max(xs) + 1):
-            if (x, y) in g:
-                k = json.dumps(g[(x, y)], sort_keys=True)
-                if k not in chars:
-                    chars[k] = "~" if "pool" in g[(x, y)] and "~" not in legend else next(pool)
-                    legend[chars[k]] = g[(x, y)]
-                row += chars[k]
-            else:
+        for x in range(ox, max(c[0] for c in walls) + 1):
+            if (x, y) not in g:
                 row += "#" if (x, y) in walls else " "
+                continue
+            k = json.dumps(g[(x, y)], sort_keys=True)
+            if k not in chars:
+                chars[k] = "~" if "pool" in g[(x, y)] and "~" not in legend else next(pool)
+                legend[chars[k]] = g[(x, y)]
+            row += chars[k]
         rows.append(row.rstrip())
-    return {"tiles": "\n".join(rows), "legend": legend}
+    return {"off": [ox, oy], "tiles": "\n".join(rows), "legend": legend}
 
 
-out = {n: level(i, n) for i, n in enumerate(OFF)}
+out = {n: level(i, n) for i, n in enumerate(NAMES)}
 p = HERE / "souls.js"
 t, a, b = p.read_text(), "/* tiles:start, written by tiles.py */", "/* tiles:end */"
-block = "\nconst OFF = " + json.dumps(OFF) + ";\nconst GRID = {" + ",\n".join(f"{n}: {{ legend: {json.dumps(v['legend'])},\n  tiles: `\n{v['tiles']}` }}" for n, v in out.items()) + "};\n"
+block = "\nconst OFF = " + json.dumps({n: v["off"] for n, v in out.items()}) + ";\nconst GRID = {" + ",\n".join(f"{n}: {{ legend: {json.dumps(v['legend'])},\n  tiles: `\n{v['tiles']}` }}" for n, v in out.items()) + "};\n"
 p.write_text(t[:t.index(a) + len(a)] + block + t[t.index(b):])
-print({n: len(v["legend"]) for n, v in out.items()})
+print({n: (v["off"], len(v["legend"])) for n, v in out.items()})
