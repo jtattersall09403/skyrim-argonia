@@ -44,24 +44,12 @@ go 24,7
 go 24,7
 winfight
 go 24,7
-use win_h_N
+use win_h_N sprint
 wait 7
-use win_h_N
+use win_h_N sprint
 wait 5
 // east side, past the lizard
-go 40,24 sprint
 winfight
-go 40,24 sprint
-winfight
-go 40,24 sprint
-winfight
-go 40,24 sprint
-winfight
-go 40,24 sprint
-winfight
-go 40,24 sprint
-winfight
-go 40,24 sprint
 go 24,41 sprint
 winfight
 go 24,41 sprint
@@ -86,26 +74,17 @@ go 24,41 sprint
 go 24,41 sprint
 winfight
 go 24,41 sprint
-use win_h_S
+use win_h_S sprint
 wait 5
-use win_h_S
+use win_h_S sprint
 wait 5
-go 14,6 sprint
 winfight
-go 14,6 sprint
-winfight
-go 14,6 sprint
-winfight
-go 14,6 sprint
-winfight
-go 14,6 sprint
-winfight
-go 14,6 sprint
-winfight
-go 14,6 sprint
-use st_c1
-use st_c1
-use st_c1
+go 14,4 sprint
+go 14,4 sprint
+go 14,4 sprint
+use st_c1 sprint
+use st_c1 sprint
+use st_c1 sprint
 use bed1
 use brake1
 wait 7
@@ -139,7 +118,7 @@ go 7,24 sprint
 go 7,24 sprint
 winfight
 go 7,24 sprint
-use win_m_W
+use win_m_W sprint
 wait 5
 go 41,24 sprint
 winfight
@@ -165,9 +144,9 @@ go 41,24 sprint
 go 41,24 sprint
 winfight
 go 41,24 sprint
-use win_m_E
+use win_m_E sprint
 wait 5
-use win_m_E
+use win_m_E sprint
 wait 5
 go 29,40 sprint
 winfight
@@ -212,9 +191,9 @@ go 7,24 walk
 go 7,24 walk
 winfight
 go 7,24 walk
-use win_m_W
+use win_m_W sprint
 wait 5
-use win_m_W
+use win_m_W sprint
 wait 5
 go 31,6 walk
 winfight
@@ -254,9 +233,9 @@ go 41,24 sprint
 go 41,24 sprint
 winfight
 go 41,24 sprint
-use win_m_E
+use win_m_E sprint
 wait 5
-use win_m_E
+use win_m_E sprint
 wait 5
 go 34,42 sprint
 winfight
@@ -271,9 +250,9 @@ winfight
 go 34,42 sprint
 winfight
 go 34,42 sprint
-use st_c2
-use st_c2
-use st_c2
+use st_c2 sprint
+use st_c2 sprint
+use st_c2 sprint
 use bed2
 take shield3
 take shield3
@@ -312,7 +291,7 @@ go 24,41 walk
 go 24,41 walk
 winfight
 go 24,41 walk
-use win_l_S
+use win_l_S sprint
 wait 5
 go 7,24 walk
 winfight
@@ -338,7 +317,7 @@ go 7,24 walk
 go 7,24 walk
 winfight
 go 7,24 walk
-use win_l_W
+use win_l_W sprint
 wait 5
 go 24,7 walk
 winfight
@@ -364,35 +343,9 @@ go 24,7 walk
 go 24,7 walk
 winfight
 go 24,7 walk
-use win_l_N
+use win_l_N sprint
 wait 5
-use win_l_N
-wait 5
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-wait 3
-winfight
-go 41,24 walk
-winfight
-go 41,24 walk
-go 41,24 walk
-winfight
-go 41,24 walk
-go 41,24 walk
-winfight
-go 41,24 walk
-use win_l_E
+use win_l_N sprint
 wait 5
 go 41,24 walk
 winfight
@@ -418,7 +371,33 @@ go 41,24 walk
 go 41,24 walk
 winfight
 go 41,24 walk
-use win_l_E
+use win_l_E sprint
+wait 5
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+wait 3
+winfight
+go 41,24 walk
+winfight
+go 41,24 walk
+go 41,24 walk
+winfight
+go 41,24 walk
+go 41,24 walk
+winfight
+go 41,24 walk
+use win_l_E sprint
 wait 5
 go 41,16 walk
 winfight
@@ -458,7 +437,7 @@ go 24,41 sprint
 go 24,41 sprint
 winfight
 go 24,41 sprint
-use win_l_S
+use win_l_S sprint
 wait 5
 // the closet opens now: the staff, from the south side
 go 6,37 sprint
@@ -513,7 +492,7 @@ go 24,41 sprint
 go 24,41 sprint
 winfight
 go 24,41 sprint
-use win_l_S
+use win_l_S sprint
 wait 5
 go 16,6 sprint
 winfight
@@ -528,9 +507,9 @@ winfight
 go 16,6 sprint
 winfight
 go 16,6 sprint
-use st_s
-use st_s
-use st_s
+use st_s sprint
+use st_s sprint
+use st_s sprint
 // the sand: quietly
 go 24,13 creep
 go 24,13 creep

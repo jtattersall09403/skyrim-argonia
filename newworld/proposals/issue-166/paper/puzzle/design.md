@@ -35,18 +35,23 @@ They're never told. Each one is met first where it costs least.
 
 **The stone.** It's half a metre across and hangs level with whichever gallery it lights. It can be in three places in the upper two galleries and nine in the lowest, always seven metres apart. The place in the middle is called 0,0 here; the first figure counts east and the second south.
 
-**The light burns.** For the first 0.7 of a second nothing happens. Then it takes 88 health a second, and after two seconds in one go you catch fire and die, whatever your level. Two seconds in shade put you right again. So a run of 5 metres costs about 20 health, a sprint of 5 metres costs almost nothing, and nobody runs further than 10. Fire resistance and frost spells don't help. Potions do, but not after the second second. Light through glass, and any other light, doesn't burn.
+**The light burns.** It takes 12 health a second from the first moment, the same every second. At a little over one second your sleeve smokes, and after two seconds in one go you catch fire and die, whatever your level. Two seconds in shade put you right again. So a run of 5 metres costs about 11 health, a sprint of 5 metres about 8, and nobody runs further than 10. Fire resistance and frost spells don't help. Potions do, but not after the second second. Light through glass, and any other light, doesn't burn.
 
 **A winch pulls the stone one place towards itself.** You turn it for a second, the chain runs, and three seconds later the stone hangs seven metres nearer. It never lets out. Every winch stands behind a stone hood, so you're always safe while you turn it, and that's worth noticing: the wardens expected to be standing next to the sun. When the stone can't come nearer, the winch gives a quarter turn and stops dead.
 
-**The doors have eyes.** Each door is a bronze slab as wide as a passage, and a line of bronze runs along the floor and up the wall from it to its eye, a glass as big as a fist under a small stone hood, 2.3 metres up. The hood is why an eye sees the stone in some places and not in others.
+**The doors have eyes.** Each door is a bronze slab as wide as a passage, and a line of bronze runs along the floor and up the wall from it to its eye, a glass as big as a fist under a small stone hood, 2.3 metres up. The hood is why an eye sees the stone in some places and not in others. The hood opens towards those places and no others, and anybody who stands under it can see which.
+
+**The wardens could see how their eyes stood.** On the back of every winch's hood, facing whoever turns it, a square as wide as a hand is cut in the stone, with a glass bead where each eye of that gallery is. A bead glows while the light is on its eye. It doesn't show which slab an eye belongs to: only the bronze lines do. So you can see at once what a turn has done, and with the way a hood opens you can work out what the next one will do.
+
+**The way down is marked.** The slab that leads to the next gallery has a frame of small carved figures, all walking downward, like the figures on the first stair. It can be seen across the hollow. From the upper walks the lower ones and the chest on the sand can be seen through the lattice.
+
 - **A yellow eye's door is open while the light is on the eye.**
 - **A black eye's door is open while it isn't.**
 - The slab drops in half a second. If you're under it, that's 88 health, and you're thrown clear on the side you came from. *The sign:* the floor under every slab is scored by its edge, and at the first one there's a dried forearm on the far side, cut off square.
 
 **The warden's shield.** Bronze, waxed black behind, a metre high. Held up towards the stone it makes shade as big as you are, but only at a walk, with nothing else in your hands. There's a hook over every eye, and the shield's grip fits it. Hung there, it keeps that eye dark. So the shield can shade you or it can shade an eye, and never both. Other shields don't have the grip, and heat through in a second. The shield can't be lost: if you leave the building without it, it's back on its peg.
 
-**The lizards are cold-blooded.** In the light they're fast. After six seconds in shade they slow to a walk. After ten they stop, wherever they are, stiff as wood, and any blow does three times the harm. Three seconds of light wakes them. They won't chase you far into the dark: at about seven seconds they turn round and go back to the light. The light doesn't hurt them.
+**The lizards are cold-blooded.** In the light they're fast, and the hide of a small one is so hard and hot that a blow does half its work. After three seconds in shade a small one slows to a walk, after about four it turns back for the light to warm itself, and after seven it stops, wherever it is, stiff as wood, and any blow does three times the harm. Three seconds of light wake it. So you don't fight one where it lies, on a floor that burns you: you back five metres or more into a shadow and let it follow, or stand between it and the light, or turn a winch and take the light off it. The Sunfed is so big that it cools more slowly: six seconds, seven and ten.
 
 **What isn't there.** No timer, no count of moves, nothing to reset. The machinery goes anywhere it could go before. In every gallery, from every state you can get into, you can still get out (section 9).
 
