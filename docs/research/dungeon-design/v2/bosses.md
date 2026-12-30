@@ -1,5 +1,7 @@
 # Bosses and minibosses for the dungeon guide
 
+**Settled since this was written (owner, chat, 2026-12-30):** the combat we have is fine for boss people, who are hard, high-level people with good gear or spells, so what is said below of a gap there is not acted on. All 26 bosses of Dark Souls 1 are good models except the Bed of Chaos, whatever the rankings quoted below say.
+
 ## Findings first
 
 1. **Dark Souls 1 has 26 bosses** (Ornstein and Smough as one). 7 of them are people in shape (Pinwheel, Ornstein and Smough, Priscilla, Gwyndolin, Four Kings, Artorias, Gwyn). 6 of those are near player size; the Four Kings are not. Quelaag (woman on a spider) and Manus (a primeval human turned monster) are half cases. Sizes are from memory [M].

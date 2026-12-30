@@ -35,15 +35,15 @@
   {
    "id": "powers",
    "q": "Do you want communion powers in dungeons?",
-   "text": "They'd be learnt from an old root, sit on the shout button and be ready again in seconds. I suggest four or five of them over the whole province, beside found things.",
+   "text": "They'd be learnt from an old root, sit on the shout button and be ready again in seconds. I suggest four or five of them over the whole province, beside found items.",
    "opts": [
     [
      "both",
-     "Yes, beside found things"
+     "Yes, beside found items"
     ],
     [
      "none",
-     "No, found things only"
+     "No, found items only"
     ]
    ],
    "note": true

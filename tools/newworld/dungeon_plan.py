@@ -14,12 +14,13 @@ A file is {"dungeons": [...]}. Each dungeon has `levels` (what is drawn, in metr
 
 The player walks every link and does every act in every order. Three things are proved: the goal can be reached; it can still be reached from every
 state that play can get into (so nobody is ever trapped, and no order of keys or levers ruins the game); and each act named in `needed`
-cannot be left out (so nothing goes round it). It knows nothing of climbing, swimming or strength: a way that those open is written as a link."""
+cannot be left out (so nothing goes round it). It is only as true as its links: write each from what the machinery does, never from the answer that
+was meant, and give an act to each creature the puzzle needs being killed. It knows nothing of climbing, swimming or strength: a way that those open is written as a link."""
 import json
 import sys
 from pathlib import Path
 
-KINDS = {"foe": "enemy", "hid": "hidden enemy", "trap": "trap", "work": "lever or wheel", "key": "key or found thing", "prize": "prize", "bed": "bed"}
+KINDS = {"foe": "enemy", "hid": "hidden enemy", "trap": "trap", "work": "lever or wheel", "stair": "stair or lift", "ore": "ore", "key": "key or found item", "prize": "prize", "bed": "bed"}
 
 
 def meets(cond, s):
@@ -104,6 +105,7 @@ def svg(d):
     boxes = []
     for lv in d["levels"]:
         rs = [(r[1] - r[3], r[2] - r[3], r[1] + r[3], r[2] + r[3]) if len(r) == 4 else (r[1], r[2], r[1] + r[3], r[2] + r[4]) for r in lv["rooms"]]
+        rs += [(x, y, x, y) for w in lv.get("ways", []) for x, y in w]
         boxes.append((min(r[0] for r in rs), min(r[1] for r in rs), max(r[2] for r in rs), max(r[3] for r in rs)))
         wide = max(wide, boxes[-1][2] - boxes[-1][0])
     for lv, (x1, y1, x2, y2) in zip(d["levels"], boxes):
@@ -118,6 +120,8 @@ def svg(d):
                 g.append(f'<rect class="rm" x="{r[1] + dx:g}" y="{r[2] + dy:g}" width="{r[3]:g}" height="{r[4]:g}"/>')
         for r in lv["rooms"]:
             at = (r[1] + r[3] * .75, r[2] - r[3] * .75 - .6) if len(r) == 4 else (r[1] + .2, r[2] - .8)
+            if str(r[0])[-1:].isalpha():   # a niche or a side room: drawn, not numbered
+                continue
             g.append(f'<text class="no" x="{at[0] + dx:g}" y="{at[1] + dy:g}">{r[0]}</text>')
         for kind, x, y in lv.get("marks", []):
             g.append(mark(kind, x + dx, y + dy))
@@ -137,7 +141,7 @@ def svg(d):
     style = ('<style>.rm{fill:var(--bg,#fff);stroke:var(--ink,#14211e);stroke-width:.5}.way{fill:none;stroke:var(--rock,#8fa596);stroke-width:2.2}'
              'text{font-family:var(--sans,sans-serif);fill:var(--ink,#14211e)}.lv{font-size:2.7px;font-weight:700}.no{font-size:2.6px;font-weight:700}'
              '.ky{font-size:2.3px}.f{fill:var(--hot,#a83a16)}.h{fill:var(--bg,#fff);stroke:var(--hot,#a83a16);stroke-width:.5}.k{fill:var(--ink,#14211e)}'
-             '.bar{fill:none;stroke:var(--ink,#14211e);stroke-width:.4}</style>')
+             '.s{fill:none;stroke:var(--ink,#14211e);stroke-width:.4}.bar{fill:none;stroke:var(--ink,#14211e);stroke-width:.4}</style>')
     return (f'<svg class="plan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {wide:g} {y + 2:g}" role="img" aria-label="Plan of {d["name"]}">'
             f'{style}{"".join(body)}</svg>')
 
@@ -153,6 +157,10 @@ def mark(kind, x, y):
         return f'<rect class="k" x="{x - .8:g}" y="{y - .8:g}" width="1.6" height="1.6"/>'
     if kind == "key":
         return f'<path class="k" d="M{x:g} {y - 1.2:g}l1.2 1.2l-1.2 1.2l-1.2 -1.2z"/>'
+    if kind == "stair":
+        return f'<path class="s" d="M{x - 1.1:g} {y + 1:g}v-.7h.75v-.7h.75v-.7h.75"/>'
+    if kind == "ore":
+        return f'<path class="s" d="M{x - .9:g} {y:g}h1.8M{x - .45:g} {y - .8:g}l.9 1.6M{x + .45:g} {y - .8:g}l-.9 1.6"/>'
     if kind == "bed":
         return f'<rect class="k" x="{x - 1.2:g}" y="{y - .5:g}" width="2.4" height="1"/>'
     return f'<path class="k" d="M{x:g} {y - 1.4:g}l.42 .95h1l-.75 .75l.3 1.1l-.97 -.6l-.97 .6l.3 -1.1l-.75 -.75h1z"/>'
