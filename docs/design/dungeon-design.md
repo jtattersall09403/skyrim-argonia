@@ -369,9 +369,9 @@ to thinking and some to fighting, and each says which.
 
 - **One idea about the building,** which is also its main puzzle. The Water Temple is a tower whose water you set at three heights. The Forest Temple is a house whose corridors twist. Stone Tower turns upside down. If you can't say it in a line, look for another.
 - **Two or three mechanics that change each other.** Water, and roots that swell when wet. First one alone, then the other, then both in one room, then both during a fight.
-- **A place in the middle that you keep coming back to,** where you can see what you've changed and how far there is to go.
+- **Often, a place in the middle that you keep coming back to,** where you can see what you've changed and how far there is to go.
 - **A found item,** about halfway, that opens rooms you've already seen (below).
-- **Keys.** Two to six small ones, and one for the boss.
+- **Keys,** as many as the building needs. Zelda's dungeons have anything from none to eight small ones, and usually one for the boss.
 - **At least one miniboss.** They may guard the found item, or use it on you, or be somewhere you didn't expect a fight at all.
 - **A boss who fights in several stages,** in a room made for it, and who wants everything the dungeon has taught (section 9).
 - **Traps, ambushes and hard ordinary fights** the whole way. It's a dangerous place that happens to be a puzzle.
