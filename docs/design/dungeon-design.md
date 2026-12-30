@@ -62,18 +62,23 @@ Choose from what this place is, who's in it and what the player has just been th
 - **Break it into parts, and give each part a character of its own:** its shape, its height, how you move through it, its light, what's underfoot, what you hear and what you do there. The player should know which part they're in without a map.
 - **Then vary the rooms within a part.** Write a table with a row for each room and a column each for size, height, shape, way through, light, surroundings and what's done there. Read down the columns. Where several rows running say the same, redraw one.
 - **It all has to be somewhere this place would really have.** A fort has a cellar, a yard, a chapel, a roof. Differences that come from what each room was for are easy to believe.
-- **There's no formula for it.** Zelda's dungeons, Dark Souls' levels and Skyrim's best ruins each do it in many ways, and they don't agree with each other. Read several of them room by room in the studies below before you choose, and don't go by a summary, this one included: [Zelda's dungeons](../research/dungeon-design/v2/zelda-dungeons.md), Dark Souls [first half](../research/dungeon-design/v2/ds1-levels-a.md) and [second half](../research/dungeon-design/v2/ds1-levels-b.md), [Skyrim and Morrowind](../research/dungeon-design/v2/skyrim-morrowind.md).
+- **Change how the player moves, and where they're trying to get to, before you change how a room looks.** Up, down, across, round the outside, over a room they've already been through, back the same way after something has changed. That's where most of the variety in the best dungeons comes from. The Undead Burg has no special rule at all, and stays fresh because each stretch is another kind of space: a lane, a roof, a room watched from above, a bridge.
+- **A strange look or a clever rule doesn't do it by itself.** The Tomb of the Giants has its darkness and the Demon Ruins have lava that turns to rock, and people still find them all the same, because the spaces and the enemies in them are.
+- **Decide how the parts join.** The Forest Temple keeps bringing you back to one hall. The Undead Burg folds round until its far end opens beside its beginning. Broken Oar Grotto is one great cave seen from many heights. The drowned city of New Londo is walked again after the water has gone. Each gives something and risks something.
+- **Think about whether it changes character part of the way through.** The way up becomes the way down, a hunter is caught and has to escape, cramped rooms open on to daylight, a friendly house turns nasty. Not every dungeon needs it.
+- **There's no formula for it.** [The study of variety inside dungeons](../research/dungeon-design/v2/variety-within.md) goes through about thirty of them area by area, and lists kinds of space, ways to join them and ways a place can turn into another. Read several whole before you choose, the ones that break the pattern too, and don't go by a summary, this one included. The rooms are in more detail in [Zelda's dungeons](../research/dungeon-design/v2/zelda-dungeons.md), Dark Souls [first half](../research/dungeon-design/v2/ds1-levels-a.md) and [second half](../research/dungeon-design/v2/ds1-levels-b.md), and [Skyrim and Morrowind](../research/dungeon-design/v2/skyrim-morrowind.md).
 
 ### Research what you're using
 
 **Whatever your dungeon works with, study it yourself before you design with it.** That goes for a puzzle mechanic, a kind of trap, sneaking, a boss's trick or anything else. The lists in this guide are only a beginning.
 
 1. **Find where it's been done well.** Look first in Zelda, Dark Souls and Skyrim. Think of a harder Zelda, closer to Dark Souls, and of a Skyrim that's closer to Dark Souls too. Go beyond the famous example: there's a great deal of variety in those games. Start with our own studies, then search the web, and use another game where it adds something.
-2. **Go through real rooms one at a time.** Write down what each asked the player to do, what the mechanic was joined with, and what made that room different from the last.
+2. **Go through real rooms one at a time.** Write down what each asked the player to do, what the mechanic was joined with, and what made that room different from the last. The study of variety has [ten questions to ask](../research/dungeon-design/v2/variety-within.md#how-a-designer-researches-a-mechanic-of-their-own), and thirteen mechanics already gone through this way.
 3. **Find out what players disliked,** and why.
-4. **Write down more variants than you need,** twice as many at least. Keep the ones that make the player think or plan in a new way. Drop those that only look different.
-5. **Test each one that's left.** Does it make sense said aloud? Would this place have it? Can our game do it? For the last, quote a source or try it.
-6. **Put the list in the design,** with where each came from and which you dropped. The next designer to use that mechanic starts from yours.
+4. **Look for how many different jobs it can do.** The best mechanics change job from room to room. In Sen's Fortress the boulder is a danger, then a clock, then the thing that fills a pit, then a tool you aim. Weak ones only get longer, or come in greater numbers.
+5. **Write down more variants than you need,** twice as many at least. Keep the ones that make the player think or plan in a new way. Drop those that only look different.
+6. **Test each one that's left.** Does it make sense said aloud? Would this place have it? Can our game do it? For the last, quote a source or try it.
+7. **Put the list in the design,** with where each came from and which you dropped. The next designer to use that mechanic starts from yours.
 
 ### Who you're designing for
 
@@ -293,8 +298,8 @@ The player goes through a place that has been arranged against them, dies, and g
 
 ### How to make one
 
-1. **One rule that changes how you move or fight in here,** in a sentence. The dead get up at every bell. You can't see the floor. You have to be cursed to hurt them. Levels without one are the ones players call samey.
-2. **One change that the player makes and can see.** The bell falls. The water drains. The bridge turns. It makes a place they know into a different one. When it comes is up to you, and there can be more than one.
+1. **One rule that changes how you move or fight in here,** in a sentence. The dead get up at every bell. You can't see the floor. You have to be cursed to hurt them. A few good levels have none, and then every stretch has to be a different kind of space.
+2. **Usually, a change that the player makes and can see.** The bell falls. The water drains. The bridge turns. It makes a place they know into a different one. When it comes is up to you, and there can be more than one.
 3. **Draw the route as a line that crosses itself.** Short ways back open from the far side. A barred door, a lift that's called from the top and a lowered bridge do that at any height. A ladder to kick down, a pit or a shaft does it only if the wall beside it is too high to climb or leans out. Section 10 has the heights.
 4. **Write it as a list of moments,** 25 to 50 of them, in order, with distances. Each says what's there, what kills you, and what somebody who knows does about it. The table in the Tolling Tower is the form.
 5. **Shape the deaths.** Some come one on top of another, and some come just when the player has relaxed. A quiet stretch is worth more when they've learnt not to trust it. Where they fall is part of the character of the level, so don't use the same rhythm as another one.
@@ -349,7 +354,7 @@ There are 27 kinds in Dark Souls, with the rooms, in [the catalogue](../research
 | Great Hollow and Ash Lake | Climbing down inside a tree, then a beach with nothing on it | Coming out into all that space | After the tightest place, the emptiest. Found only by people who doubted a wall |
 | Tomb of the Giants | Dark | The eyes | You carry a lantern or a shield, and never both |
 | New Londo Ruins | A drowned town with two states | Draining it, and what was under the water | The lever that everything has been leading to |
-| Demon Ruins, Lost Izalith | Lava, and too many of the same thing | | A warning. No rule, no change, the same enemies in rows |
+| Demon Ruins, Lost Izalith | Lava, and too many of the same thing | | A warning. The lava cools and makes new ground, and it doesn't help, because the spaces are alike and the same enemies stand in rows |
 | The Abyss, the Kiln | Almost nothing, and one fight | Stepping off into the dark | An arena can be the whole level, if the way to it was long |
 | Sanctuary Garden | One beast in a pool, before you've seen anything else | It's on you in a minute | A boss as the front door |
 | Royal Wood, Oolacile Township | A town where everybody changed | Someone is calling from inside a wall | Neighbours become monsters. Casters above and behind |
