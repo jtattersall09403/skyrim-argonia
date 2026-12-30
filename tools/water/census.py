@@ -37,7 +37,6 @@ def read(path: Path, out: Path) -> dict:
     bases, cells, watr, snd = [], [], [], []
     ids, base_of, cell_of, pos, extra = [], [], [], [], []
     seen: dict[str, int] = {}
-    world = None
     worlds: dict[int, str] = {}
     for r in p.records():
         s = r.sig
