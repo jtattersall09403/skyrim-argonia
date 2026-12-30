@@ -629,3 +629,142 @@ It's a new building. The design is [design.md](design.md), what the player sees 
 **The bill.** 30 models that are the place, 30 that are switched or moved (3 of them on Skyrim's moving models), 12 scripts, 11 creatures, no plugin. All nine of your cuts are in, and so are the two that you kept in reserve. They're counted line by line in section 12, with what goes next if more has to.
 
 **What I'm least sure of.** How the edge of the sheet looks where it slides along a slope. It's in the first trial of the sheet. Next, a person who attacks in a set order. Both have a plainer version.
+
+## Loop 1, round 3: is the design good? (a fresh reader, 2026-12-30)
+
+**It doesn't pass.** The new building is much the best version so far, and most of round 2's faults have gone. But the hardest puzzle has a shorter answer that the design's own words allow. Two of the last boss's three stages can be won from far off without being touched. The answer to the other stage needs the player to get past somebody who fills the cleft. And nobody can get into the dry cupboard. Three of the eleven marks are under 8 because of these and the water, and the cures are mostly small.
+
+**How I read it.** I read `views.md` alone and wrote a plan for each puzzle. Then I opened `answers.md`, and then the guide, the owner's words, the record and the design. I left out section 2 of the design. I wrote my marks and my own comparison before I opened section 2 or this file. One thing wasn't quite cold: the design's sections 12 to 14 say a little about what round 2 asked for. I ran the plan checker (no fault, 31,416 states). I also ran the solver in `model.py` on a copy, with one link added at a time.
+
+### How far my first plans got, from the views alone
+
+| Puzzle | What I'd have tried first | How far it got | What it cost, and was being wrong fun? |
+|---|---|---|---|
+| 1. First sight | Walk out on the sheet, try the key and the ring, come back, pull red | As the design expects | Nothing. A good opening |
+| 2a. The key | Melt it, set it at the top, walk to the ring, pull it, come down underneath | **All the way.** I saw that letting it down would bury the key | Nothing. The wrong answer (seeing the key through your new floor) would have been fun, and I'd have liked to fall for it |
+| 2b. The low door | Fetch the sheet from 18, bring it down to 6 | **All the way** | Nothing |
+| 3. The night gate | Sheet hard at 6, pull the ring from on top, the low door, the road, the round door | **All the way,** the ring included. "A second door that opens towards you" told me that the water had to go | Nothing. The best wrong answer is a very good one, and the views give it away |
+| 4. The hall | Steam at 11, and walk over on the floating boat. If it tips, stick the boat at 12 first, then red, then black, and walk over | **I don't know, and the design doesn't say.** Neither try is in `answers.md`. See fault 1 | |
+| 5. The ninth cup | 18 less eight and a half is nine and a half, so tie the boat and take the sheet to 6 | **All the way** | Nothing. A lovely answer. Giving the line's length makes it a sum |
+| 6. The dry cupboard | A high sheet, cold water under it, swim up into the trapped air | Into the shaft. I'd written down, "climbing doesn't start in water: how do I get out?" There's no answer (fault 4) | |
+| 7. The lid | Turn, let go, use the horn on the axle | It fails once, and the reason is plain | One turn of the wheel. Yes, it was fun |
+
+So a careful reader of the views gets five of the seven at the first go. A reader argues longer than a player does, and everything is laid out on one page here, so this is harsher than play would be. But the guide wants the first good plan to fail late, and for me it only did so once.
+
+### Is it the worked example again?
+
+This is my own table, made from every row of the Root Cistern before I saw the designer's.
+
+| Job in the Root Cistern | Where I found it here | The same? |
+|---|---|---|
+| One tall space in the middle, with a liquid set at three fixed heights and a drain that empties it, and doors at each height | The Split: 6, 12 and 18, and the plug | **Yes** |
+| The hardest lock: one place needs two settings that can't both be had, and something left behind answers one of them | The hall and the boat | **Yes.** Every reader has said to keep it |
+| You arrive at the top and look down through something clear, 16 metres, to where you're going | You arrive at 18, and the red floor is below, with a face in it that you see from the sheet | I wrote "yes" when I was cold. **Half,** now that I've read the designer's reasons: you look across first, and what you want hangs above |
+| The boss: a huge creature in three stages, and the floor turns to liquid between two of them | Listens-Below | Half. The guide asks for the stages |
+| Changing the water wakes what was asleep in the mud | The husks, the nest, the Old Drinker | Half |
+| On the emptied bottom, a crab gets up from among the bones | The first walk on the red floor, and the wasps | Half |
+| Three low stones that stop her tail | Three fins that stop a chase and a spit | A small likeness |
+| A lever inside, so that nobody's shut in | The plug's second handle | A small likeness |
+| The item and how it's won, the keys, both minibosses, how the player fights, the way out, the sound, the light, the people | | No |
+
+**Two are the same, and four are half the same.** That's under the guide's three, so I don't count it as a serious fault. It's close, though. The designer's table leaves out the plainest likeness of all: it compares "how the machine is read", and never says that both are a liquid at three heights with a drain. That row should go in. The slope, the walk underneath and the people make it feel like another place.
+
+### Following what runs
+
+| What | Where it goes wrong |
+|---|---|
+| **The hot spring** (at -2, and could reach 19) | The red chain opens its pipe, and it rises to 17. That works. The black chain "lets the water back by the pipe it came by" (line 127). A spring that can push up to 19 won't take water back from 17. It would go on filling. It needs another way out |
+| **The same spring, in its own room** | It comes up in an open basin, in a room whose floor is at 0. Nothing says what stops a spring that could reach 19 from filling that room, whenever the red chain is shut |
+| **The spring, once the lid is shut** | It goes "into the lower river" at -9 (line 156). The end says that the river outside is warm and has mist on it, and "that's where the spring has gone" (line 447). That river stands at 28. Water that could reach 19 and went to -9 can't warm it |
+| **The lower river** | "On, underground", from -9. The guide says to say where water below the province's level really goes. It doesn't |
+| **Molten sap** | "It never goes down the plug" (line 159). Then the floor of stage two is "the gold that was lying in the plug's throat" (line 399). Both can't be true. The sheet over your head is where all the sap is |
+| **The dry cupboard's air** | Its light is "one crack" (line 207). A crack in the roof would let the air out, and it would fill |
+| The cold water, the trough's closed pipe, the drum's water, the plug | Followed, and they work. *Stop the drum:* the water runs past. *Empty the Split:* the trough sets, and the doors are free |
+
+**Hatches, bolts and gates, left open for good.** I went through the low door, the round door, the river door, the wide gate, the bronze door, the lid's chute and the ninth cup's panel. None of them saves a puzzle once it's open. The hatch of round 2 is gone.
+
+### Rules broken
+
+1. **A puzzle has to be solved, with no way round it (section 1). Serious.** Line 528, "Somebody on the boat stands above both", and the views, "one end by the wide gate's ramp and the other by the hall's doorstep, wherever the sheet is". See fault 1.
+2. **"In each stage, stand as far off as the room allows with a bow or a spell... There's nowhere that somebody can stand for the whole fight and shoot" (section 9). Serious.** Lines 411 and 439, and stage three's table. See fault 2.
+3. **Anything big has to fit where it goes, and the boss's room is built for the boss (sections 9 and 13). Serious.** Line 397 against the squares in `maps.txt`. See fault 3.
+4. **Getting out of water: "every pool that they can fall into has steps, a ramp or a shore" (section 14). Serious for the room, though it's a secret.** `answers.md`, "Swim down the wall, into the shaft and up". See fault 4.
+5. **Follow water the whole way, with a height at each point (section 1). Moderate.** The table above.
+6. **Write each link from what the machinery does, "never from the answer you had in mind" (section 14). Moderate.** `model.py` refuses the boat whenever the sheet is molten at 12, and gives no reason. It also gives, as the reason for a one-way link at the slope's foot in the last fight, "a drop of three metres... the red floor there has gone". Stages one and two are fought up and down that very place.
+7. **What's said in one place is true in the others (section 14). Small.** The Split is "about six wide" in the views, "seven" in the seven answers, "5 to 10" in the table, and four or five on the squares.
+
+**Checked one at a time, and kept:** the danger band and its figures; the length; the short way out; traps that can be spotted and are hard to; ambushes; beds and potions; who made each trap and how they got past; nobody shut in (the checker, with climbs); cover decided everywhere; a stage-by-stage boss with cover in the first stage, a tool in the last, and a reason for bareness in the second; bosses who can't be skipped; an item of our own with more than four uses, two of which change the machine; changes near enough and quick enough to the chains; no smoke (it's steam, and it hides nothing that matters); no draugr; nothing levelled; no copied item; the record used whole, with its seven zealots, three voriplasm, chest, skin and snares; nothing in the owner's rulings or the review rows that says otherwise.
+
+### Does it do what this kind is for?
+
+**Yes, nearly.** The building is one machine, you think about it from the first landing to the last fight, and the item changes it. What stops a plain yes is that the puzzle everything builds up to may take two pulls, and that the boss's best ideas can be stood back from.
+
+### Every boss, run at and shot at
+
+| Who | Run straight at them | Stand far off and shoot |
+|---|---|---|
+| Counts-the-Cups | Fine. Two cuts, a thrust and the five | **No answer.** "If you leave they don't follow. They go back to one." So shoot from the passage, or from the river door. Nine arrows, about 15 seconds |
+| The Old Drinker | Fine. It bites and drinks | Answered. It goes under and comes out beside you, and if you leave it heals |
+| Listens-Below, stage one | About two seconds from the bronze door. They turn at eight metres, and nothing is spoilt | Answered. They run at you, and up on the slope you've nowhere to go. *But* before they turn "you have as long as you like". Say that an arrow turns them as well |
+| Stage two | Punished, as it should be: 22 a second at half speed | **No answer.** The slope is about 37 metres long. The spit goes 12, and the wave comes 6 metres in. With your sheet at 18 or already down, you can stand 30 metres up it (about 25 with the sheet at 12). They come out for you, and three seconds later their own floor holds them for four and a half. The design gives no speed for them. At a player's run that's 16 metres, so they never arrive. "They come up for you, and that's the answer" is what the archer wanted |
+| Stage three | Good. They hear you run, and swing | **No answer.** They *walk* to the noise. The knot and the slope are over 50 metres from end to end. An archer needs 14 arrows, and that's 24 seconds. At the design's own walk of 1.1 metres a second they've come 26 metres. Then you run past, and do it again |
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 9 | "Then it's your floor. Or your roof." One sentence, true, and only here. A pitch pocket between two rings of the wood is a fine place for it | The spring's water making sense from end to end |
+| Pull | 8 | A key in a ceiling, lamplight and counting behind bars, a boat in glass, a light behind a wall that beats quicker each time | Something in the closet or the breach that you'd want for itself. From the store to the hall you're mostly fetching a key |
+| The areas | 8 | The slope against the level sheet; the maze of cups; the breach; the tapping room full of sun. The table in section 5 differs down every column | The low road is walked three times, and on the third walk only the beat of a light has changed. Give the third walk something to do |
+| The challenge | 6 | The night gate and its best wrong answer are excellent. The ninth cup is lovely. But the hall may be two pulls long, and five of the seven fell to my first plan | Fault 1 cured, and less said in the views about the inner door and the length of the line |
+| Enemies and bosses | 6 | Somebody who counts, a leech whose trough is its road, a boss caught by your own rule about sap. The best set of ideas yet. But three of the five fights have no answer to a bow, and the slope trick doesn't fit in the cleft | Faults 2 and 3 cured |
+| Traps and surprises | 8 | The nest that your own hot water hatches. The quiet after the drum. The skin that doesn't clatter | One more surprise in the hall or the spring house that isn't a creature |
+| Making sense | 6 | "If you can see through it, you can walk on it" holds everywhere. The spring, the river, the plug's gold and the cupboard don't | The table of what runs put right |
+| Pace and length | 8 | The rests at 3 and 9, and the silence after the lid. The two and a half hours add up | A shorter third walk of the low road |
+| The story and the people | 9 | The key's in the ceiling because somebody put it there, for a reason that breaks your heart. The scorch marks, the shoes, cup 4,031 | Counts-the-Cups saying one thing that sends you to look into the red floor before the end |
+| The reward and the end | 8 | The horn, the skin as a choice, forty heartbeats in the dark | The last two stages being fights for all three builds |
+| Being remembered | 8 | Standing on the floor while the light sinks away under it, and then walking underneath | A hardest puzzle that people tell each other about because it beat them |
+
+### Faults, worst first
+
+1. **The hall has a shorter answer that nobody has ruled out.** Stick the boat at 12. *Red:* boiling water and the sheet go to the top, and the boat stays. *Black:* boiling water stands at 11, and the sheet comes back to 12, molten, round the boat. The trough is hot, and the boat reaches from the ramp to the doorstep. Walk over it. There's no cold, no ring and no second floor. I let that one crossing be open in a copy of the model. The answer drops from 18 moves to 13, and from ten pulls to seven, only two of them after the sticking. **It may be worse than that.** With the boat loose, *red, red, red, black* brings the same boiling water to 11 with the boat floating at 12, and "wherever the sheet is" its ends touch both sides. That takes 7 moves and no horn at all. The build table's own line says that somebody on the boat is safe from both.
+   *Cure: a small change, but it has to be a true one that the player can see.* A loose boat could tip and throw you, and the views should show it rocking when it floats. For the boat that's stuck, the sheet has to bury it or burn it: for example, it's stuck low, and the molten sap comes in over its side. Then put both tries in `answers.md`. They'd be the best wrong answers in the dungeon.
+2. **Stages two and three are beaten by standing far off, and so is Counts-the-Cups.** *Cure: small changes, but design each one.* In stage two, something has to reach the upper slope, or make it a bad place to stay. The ceiling is already "cracking for some time", so its pieces could fall wherever somebody stands still. In stage three, let them *run* at a bowstring, or throw what they tore up at it. In the den, they could shut the inner door, or go back to full health as the leech does.
+3. **Stage one's answer doesn't fit in the cleft.** The way to win is to go up the slope, "let them follow, and go past". The body is 4.2 metres wide by the measured list. On the squares, the cleft above the knot is four or five metres wide. There's no room to pass, and it may not fit up there at all. *Cure: a small change to the plan.* Make the first 20 metres of the slope at least ten metres wide, and narrow it above that. It would look better as well, and it would keep the giant off the top.
+4. **Nobody can get into the dry cupboard.** The water stops a metre up the shaft, at about seven and a half metres. The room's floor is at 13. The shaft is "too smooth to climb", and climbing never starts from water. So you float in the dark with the prize five metres above you. *Cure: small.* Put the ledge just above the waterline, with a slope up to it, or give the children a ladder that starts under the water. Take away the crack of light.
+5. **The spring and the rivers don't obey their heights.** See the table. *Cure: small.* Give the black chain a drain of its own to the lower river. Give the basin an overflow that you can see. Bring the spring out somewhere lower than 19 that you pass on the way home. Say where the lower river comes out. Take stage two's gold from the sheet.
+6. **The plan says that the slope's foot has fallen away in the last fight, and the text fights over it.** *Cure: small.* If it's there only to keep a climber out, give another reason.
+7. **Small ones.** The four widths of the Split. An arrow before they turn round. The row that's missing from the comparison.
+
+### Have the last round's faults gone?
+
+| | Fault | Now |
+|---|---|---|
+| 1 | The hatch walks round the hardest puzzle | The hatch has gone. **Another way round has come in,** by the boat itself (fault 1) |
+| 2 | It's the Root Cistern again | Gone, though it's close. Two whole likenesses, and one of them isn't in the designer's table |
+| 3 | The water can't reach, and it floods | Mostly gone. Every opening has a door, and nothing pours into the hall. The spring's way back and its way out are still wrong |
+| 4 | Cold, still water | Gone. Every setting is decided, and there's a shore or a ramp each time. Only the cupboard's far end is missing |
+| 5 | The horn's law | Gone. Gluing a crab for good is a real reward |
+| 6 | Nothing to work out in the middle | Gone. The night gate is the best thing that's been added |
+| 7 | Too many leeches | Gone |
+| 8 | The small ones | Gone, except where the spring goes |
+
+**The challenge was given 6 in both earlier rounds, and it's 6 again.** The guide says to stop polishing then. I don't think that the idea is wrong. In the last two rounds the hardest puzzle has been undone by one thing that its designer hadn't tried, and not by being dull. What needs to change is the check: every place where a link is refused in `model.py` should have a reason beside it that a player could see.
+
+### What to keep
+
+- The slope against the level sheet, and that you always know how high it is.
+- The key in the ceiling, and the ring that you can only pull while you stand on a hard floor.
+- The night gate, with its bar that lifts and its door that won't move.
+- The boat that you leave behind, and the line that goes tight with a crack.
+- Somebody who counts. The kettles. Sap that sets on the boss's own legs.
+- The nest, and the quiet after the drum.
+- Counts-the-Cups, the whole story of who poured it, and the worm in the wall.
+
+### For the guide
+
+- **A checker's "no" needs a reason as much as its "yes".** Section 14 says to write each link from what the machinery does. It should also say: *wherever the plan refuses a crossing that looks possible, write what the player would see stop them.* This is the second round running in which the hardest puzzle has had a way round, and this time the checker was told "no" and believed it.
+- **"Where could somebody stand and shoot?" should be answered in metres and seconds,** for each stage: how long the room is, how far each attack reaches, how fast the boss comes, and how many arrows that is. This design has a paragraph on it, and the paragraph is wrong.
+- **Measure the boss against the narrowest part of the room that its best trick needs,** its width as well as its height.
+- **A spring has one height, and it works both ways.** If it can push water up to a place, that water won't run back down the same pipe.
+- **The designer's view for the cold reader gives away more than they think.** Read each line of it and ask, "Would somebody standing there have noticed this, or have I told them that it matters?"
