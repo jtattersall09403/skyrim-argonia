@@ -565,3 +565,143 @@ I read them after marking.
 3. **When a talk happens at a closed gate, say what both sides do next.** Another designer will put somebody friendly at the bars and forget that the whole place now knows the player is there.
 4. **When something stops that the player needs later, say when it starts again.** Section 1 asks what stops with it. It doesn't ask that.
 5. **Measure a run on the plan's squares, by program.** Here it was 7 metres out, and the whole table of seconds rests on it.
+
+## Loop 1, round 3: Can we build it? (the second reader, 30 December 2026)
+
+**Not quite as it's written. Yes, once the eight things below are changed.** All of them can be mended in the text or with pieces we know, and none touches the idea. It needs no plugin of our own and nothing that carries a player. The dungeon still waits for two things that aren't its fault: the tool that lets one thing work another in the same room, and the Wild Deep kit for the valley. Most of the last check's faults have really gone. One hasn't been touched: the movements that Safiya gives her attacks away with.
+
+### What I did
+
+I read the design whole, the maps, `plan.json`, `tiles.py`, the last check and the designer's answer to it. I opened the lines that the design quotes in our own files. The plan checker passes both plans (4,908 and 2,160 states, no fault), and its list of rooms left out is the one in the design. It doesn't know about sight, sound, what the truck kills, or where Corvus is standing, so it couldn't have found most of what follows. I ran nothing in the game, and the game's own files aren't on this machine. Short names are as in the last check, and *climbing* is `docs/research/mods/climb-anything.md`.
+
+### Has each of the last faults gone?
+
+| Last check's fault | Now |
+|---|---|
+| 1. Talk and sound through a loading door | **Gone,** for the door: it's one indoor place. What's left is change 5 (who comes to the bars) and change 4 (sound inside one place) |
+| 2. Things working each other in one room | **Gone as a fault of the design.** It's named first, as what the dungeon waits for. But see "How sure" below |
+| 3. The kits | **Gone.** The table says what waits for what. The register agrees with it |
+| 4. Meeli and light | **Gone.** The light in the player's hand no longer matters |
+| 5. The hall and the kerb | **Gone,** with the ambush script. It stays third on the list to try |
+| 6. Under the hammocks | **Gone** |
+| 7. The levels | **Gone.** The checker finds no two spaces running into each other. The three pockets of air are 8, 8 and about 5 metres apart by `tiles.py`, and the last is 6 from the well, so the rule of 10 holds |
+| 8. The traps' harm | **Gone,** with fixed figures. Something still has to give the slab, the hook, the hole and the shaft one fixed harm each, and the bill doesn't say what |
+| 9. The alit's own record | **Gone.** Two copies are in the bill |
+| Safiya's signs ("her elbow comes up", "rests it on the rail") | **Not gone.** Change 6 |
+| How long a crossbow takes to wind | **Not gone.** Change 7 |
+| A few of the smaller ones: stones thrown on planks, the plank ladder, feet seen under ferns, resetting, people sawing | **Gone** |
+| How many fight at once | **Gone.** Each group helps only its own |
+
+### What has to change
+
+1. **The truck doesn't kill anybody on the cavern floor.** The six deadly lengths lie over the track, which is 24 metres long on the plan. The truck then crosses the whole end of the cavern, from square 70 to square 52. That's another 18 metres and two more seconds, and nothing there is deadly. Somebody standing on the rails at the bottom is passed through or shoved. *Cure:* carry the lengths on to the wall, which is four or five more. Each is deadly for nearly half a second and not a third: a sixth of the slope is 4.2 metres, at 9 metres a second. Say too where the wreck lies. The gallery is three metres wide and the truck fills a tunnel three metres wide, so it can't go through the gap and also end clear of it. It has to be swapped for a wreck on the cavern side, north of the gap, behind the dust.
+2. **Anybody can climb the bird, and that spoils the fight.** The climbing mod takes any solid thing that stays still and is steeper than about 45 degrees (*climbing*, lines 17 to 35), and nothing about a made-up crate stops it. The bird is solid to 4.6 metres, with boards round its legs. On top of it Dral, J'mhad and, in the second stage, Safiya with a cutlass can't reach anybody, because people never climb (*promises*, line 71). The design's own table of walls leaves the bird out. *Cure:* choose one. Give the crate's outside a kind of solid that the mod refuses, as it does small gates and fences, and try whether bolts still stop on it. Or make the boards lean out at the top. Or let Safiya pick up the crossbow again whenever somebody is up there, and say so.
+3. **The mine can see the valley.** The design says that it can't, "round the ledge". But the gallery is a straight tunnel at squares 54 to 56, the ledge lies straight across its end, and beyond the ledge is the open air of the valley. It has to be seen, because the speck of daylight is the point. So the ferns, the lake and the bones may all be drawn from anywhere in the gallery and, once the wall is down, from the end of the cavern. The walls that hide one part of a big indoor place from another aren't something we've ever made either: "a large dungeon is the case to measure from Skyrim.esm first" (`docs/research/modding-skills/README.md`, line 125). *Cure:* hang a bright mist or a sheet of light across the gallery's mouth, or put a bend in it just before the ledge, and add those walls to the list of things to try.
+4. **The saw can't be heard as the design tells it, from one sound.** The one looping sound that we've measured fades with distance: it's full within 2 metres and silent past 30 (*promises*, section 4). I found nothing in our files that says rock muffles anything. From the trestle it's 13 metres to the staging, 18 to the landing, 23 to the cavern floor, 24 to the foot of the well, 26 to 28 to the lower gallery and 27 to the sunk store. The design wants it faint at 23, loud at 24 and gone at 26. *Cure:* three or four small sounds with a short reach, in the hall, over the landing, down the well and at the top of the cavern, all switched by the saw's script. It's cheap, but it has to be said, because the player's timing in the well rests on it.
+5. **Safiya at the bars isn't in the table, and half of what she does there has no way to be done.** J'mhad "will fetch Safiya". She then sells leave, gives the word, and buys stolen goods. The block is for a held person who stands still, speaks first when somebody is within about 3.7 metres, and can't be aimed at (*blocks*, lines 32 and 102). She's also meant to be on her platform, waiting for her ambush. *Cure:* one of each of them is placed at the gate and another in the hall, and they're switched when somebody comes near the well. Or J'mhad does all the selling and only her voice is heard, which is cheaper and better. Say as well what stops an arrow going in through the bars. **"A third of their worth" here, and "half" later, can't be set for one person** by anything I found. Prices come from the player's own Speech, between two figures that hold for the whole game (`docs/research/skyrim/native-map.md`, lines 377 and 378). *Cure:* give her ordinary prices, and more gold to spend once she's beaten.
+6. **Safiya's attacks aren't in the table at all.** The last check said that she only has the movements that Skyrim's people have, and that the sign must be her voice or the crossbow coming level. The table of attacks still has her elbow, a crossbow rested on a rail and swung along, both hands across her chest, a hook held out to the left, three running steps with crossed arms, and biting a cork. I found no source for any of them. *Cure:* a row in "Can we build it?" for each attack, with a movement that people already have (a level bow, a bash, a one-handed blow, a two-weapon blow, a running heavy blow), and a word from her before each.
+7. **The time between bolts does depend on how fast a crossbow winds.** The design says that none of it does. That's true only if she has wound it by the time she's walked 3.5 metres, which is 3.2 seconds, and if she can wind while she walks. Nobody has measured either. If winding is slower, or roots her to the spot, every sum in the fight changes. *Cure:* put it in trial 6, and take back the sentence. I found no source for her stopping to walk after exactly one shot, either.
+8. **If you've been loud and then jump off the staging, nobody throws the brake.** When it's been loud, Corvus is at the end of the squeeze and not behind the drum. Whoever dug Meeli's vein and jumped is just that person. They come up the track from the bottom, and the design has him throwing it when they're eight metres up. *Cure:* the box on the track switches him to the drum, or he goes back there when somebody lands on the cavern floor. Nobody is stuck, because the player can still climb up and throw it themselves.
+
+Two smaller ones:
+
+- **The barrier over the hole mustn't stop the player.** The table says that it "keeps everybody to the beam". The unseen box that our builder places is solid to people (`tools/places/build.py`, line 84), so nobody could get into the hole for the gold, and whoever fell in couldn't get out over the edge. It has to change only where beasts and people walk. The beam also has to be wider than a foot for them: 41 units, about 60 centimetres, for a person (*promises*, section 7), and more for an alit.
+- **The rails aren't Skyrim's.** What Skyrim's mine set calls rails are handrails. The rails for trucks that we hold (straight, sloping, curved, broken, and an end) are in the Black Marsh mod's set (`registry-bmv.jsonl`, `philscaves/rails`). They're held, so the bill doesn't change.
+
+### Everything unusual, one by one
+
+"†" waits for the same-room tool. "After a trial" also covers what I couldn't find out.
+
+| What | Verdict | Why |
+|---|---|---|
+| The shaft's daylight, and the valley's | Yes after a trial | The guide wants an indoor place under open sky tried before a dungeon rests on it. Nothing says what it looks like at midnight, when the grass outside is dark and the stair is in sunshine. *Plainer:* light that suits day or night in the shaft |
+| Pell's hook † | Yes after a trial | A harm, a stagger and a push. How far somebody goes isn't measured |
+| Pell cut down † | Yes after a trial | It needs a rope that can be struck and that sets something else off. We hold ropes, but not one that breaks. He vanishes and is lying below at once, which may show. It isn't on the list to try |
+| The cups †, the wedge †, the plank wall †, the cut rope † | Yes | A wire, a thing to use, and swaps |
+| J'mhad speaking through the bars | Yes | A held person speaking first has been proved in our game (`proven.json`, `ref.held`). See change 5 for the rest |
+| Leave to dig, and the word | Yes | Gold, skill and peace are proved. The word is only told: peace does the work |
+| Sleepers in hammocks | Yes | The block is written, and still to be seen in the game |
+| Tiran running, and hammering | Yes † | He's switched off in the place where the player is, so let him really run to the landing before he goes |
+| Meeli's vein puts out her light † | Yes after a trial | As the design says |
+| The slab † | Yes after a trial | Somebody has to count to the second piece, wait for the player to be let go, and then count a second and a half. That's a script, and it isn't in the bill |
+| Corvus in one of two places † | Yes | With change 8 |
+| The truck † | Yes after a trial | With change 1. Try also somebody who's already standing in a length when it turns deadly |
+| Hask's push, and Safiya's | Yes after a trial | As the design says. "Turn aside from it and she stumbles" is one more movement without a source |
+| The rotten planks, and an alit after them † | Yes after a trial | With the barrier as above |
+| The alits in the ferns | Only in the plainer version | Whether ferns hide anybody isn't known. The design's plainer version loses the creeping from thicket to thicket. Unseen walls that stop only sight, one for each clump, would keep it |
+| Alits sent back when somebody's out of reach † | Yes after a trial | Something has to know that the player is on the rock, the pyramid or a trunk. That's a small script, and it isn't in the bill |
+| The old mother: only her head comes in | Yes after a trial | She's kept out by her width. Whether she can bite through a 2-metre opening isn't known, and it isn't on the list to try |
+| The leap, the drowned gallery, the fish, the darts | Yes | As before |
+| The climb up the well | Yes after a trial | 22 metres costs 166 stamina, as the design says. No climb has been seen in our game |
+| The saw and who it wakes † | Yes after a trial | With change 4. It also has to stop for a minute, stop for good, and have a "warned" state with the lantern covered |
+| Safiya's marks, and coming down | Yes after a trial | Changes 6 and 7 |
+| The bird stops bolts | Yes after a trial | Change 2 |
+| She yields | Yes | The block is written, but it isn't among the proved ones |
+| The box, Teeba-Lan † | Yes | Switched on |
+
+**How sure.** The design marks five things "We've done it" that we haven't: Tiran's running, Corvus in two places, Teeba-Lan, the cut rope and the yield. What's proved is switching somebody on **away from the player**. In the player's own place it's refused, which the design says itself at the top of the section. They should read "Skyrim does it".
+
+### People walking where things have changed
+
+The wall is right: the way is there from the start, with a box in it. The planks need the change above. The rails are clear if the wreck is swapped in north of the gap. In the hall there are two metres or more round the bird on the plan, and people can get round it.
+
+### Saving halfway
+
+Every change is kept by the quest and the place never resets, which is right. Three more have to be written down: a save during the second and a half before the slab falls, a save while Safiya is between two marks, and a save in the half-minute while the windlass turns.
+
+### How much is in view
+
+It's now one indoor place about 136 metres by 61 with everything in it, and change 3 means that its heaviest part shows from the gallery. Trial 10 should be done from the gallery and the ledge as well as from the ferns. If it's too heavy, split it at the well's dry sill, as the last check said. The cost is that the saw over the well becomes a second sound.
+
+### The bill, counted again, room by room
+
+| | The design says | I count |
+|---|---|---|
+| Scripts | 3 | **6.** The truck, the saw and Safiya, and three small ones: the vein that counts to two and waits, a push in a chosen direction (Pell, Hask and Safiya share it), and the one that calls the alits off. If no trap that we can copy does one fixed harm, a seventh does that for the slab, the hook, the hole and the shaft |
+| Models that move | None | **None** |
+| Models that stand still | 11 | **19, or 23** if nothing we hold will do for the last four |
+| Creatures | None new, two copies | **The same** |
+| Copied records | One (the darts), and two alits | **About seven:** those three, a rope that breaks, the ring, her crossbow, and the fixed harms |
+| Sounds | Not in the bill | **One recording,** used in four or five places, and a voice for each of Safiya's attacks |
+| Plugins of ours | None | **None** |
+
+Where the models are:
+
+| Rooms | In the design's bill | Missing from it |
+|---|---|---|
+| 1 | The headframe. It can be put together from Skyrim's mine scaffold (`places-southwest.md`, line 107), with a wheel and a painted beam added | |
+| 3, 4 | The boathook. A numbered bone | *Perhaps:* a rope that breaks |
+| 6 | | *Perhaps:* Bassus's capstan bar. *Perhaps:* the feathered arrows, which our record promises |
+| 8, 13 | The miners' pictures and the office plan, counted as one | **1:** they're two pictures |
+| 11 to 13 | The drum. The truck, whole and wrecked | **1:** the brake lever, which has to be a thing of its own to be used |
+| 18 | | **2:** big clumps of fern. They're made of held ferns, but a joined clump is a new model |
+| 19, 26 | | **1:** a bundle of quills, tied. The black feathers are the same one in silk, and the war-captain's bow hangs on it |
+| 20 | | **2:** the wraxu's nest with eggs and broken shell, which the place's record lists as a piece of its own, and a carved bird's head for the darts. The register's list for the Xanmeer kit doesn't mention one. *Perhaps:* the Wraxu Gloves |
+| 21, 23 | The wraxu standing, and lying down | **1:** broken wraxu bones, which the record also lists. They're the heaps in the valley and what's in the nets |
+| 26 | The bird in its crate. The boarding hook | |
+
+That's 11 and 8, which is 19, and four that depend on what we hold.
+
+**To bring it down again:** draw both pictures on one sheet. Use a held nest with wraxu shell laid in it. Let the darts come from Skyrim's plain ports, with the birds carved on the wall beside them. Give Bassus a held club or staff. Put the brake on a held lever. That brings it to about 15. It's still a lot for a plain place, and it's fair only because the birds are why anybody comes.
+
+**What another dungeon could use:** the truck and its script, the saw's script, the vein, the push, calling beasts off, the drum, the lever and the fern clumps. The birds, the quills, the nest and Safiya's script serve only this place.
+
+### To be tried first
+
+The design's list is in the right order. Add to it:
+
+- **To 2:** the truck over the cavern floor, and somebody already standing in a length.
+- **To 6:** how long she takes to wind, whether she can do it walking, and whether she stops after one bolt.
+- **To 7:** Pell's hook on the stair, and a rope that's struck.
+- **To 8:** the mother at a 2-metre doorway.
+- **To 10:** the valley seen from the gallery, with walls that hide one part from another, and the sunlit rooms at midnight.
+- **New:** somebody on top of the bird, with a crate that the climbing mod refuses and bolts don't go through.
+- **New:** the saw's three or four sounds, heard from the landing, the staging, the gallery and the foot of the well.
+
+If the first fails, the dungeon waits. For each of the others there's a plainer version.
+
+### For the guide
+
+- **Walk every solid thing in a boss's room through the climbing mod,** the thing in the middle above all. A design that lists its walls forgets what it put there for cover.
+- **A sound needs a distance in metres** to every room that's meant to hear it, and to every room that isn't.
+- **"We've done it" means done in the same room as the player,** if that's where it happens.
