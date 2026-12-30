@@ -234,3 +234,116 @@ I had the plan and the table of what each eye sees, which a player has to work o
 2. **Say which rooms the random test is for.** Section 4 gives it for the last room only. In a dungeon of three puzzles the middle one needs a figure too, and the first may be let off.
 3. **A sentence for a friend has to be true.** Question 1 of section 13 could ask for the lines in the room script that make it so.
 4. **When the design says that a player can do something extra, ask the plan checker whether they can.** It's only asked about what's needed, so a promise that nothing depends on is never tested.
+
+## Loop 1, round 2: Can we build it? (the second reader, 2026-12-30)
+
+**Not as it's drawn. Yes, once nine things are changed, and none of them touches the idea.** The heart of it is sound: a stone with a few fixed places, a table of which squares each place burns, and doors that read the same table. Skyrim has burning light that works nearly this way. What fails is how some of it is done. The light can't be 730 boxes, the low gallery has no light on its floor to show the danger, and the call that stiffens the lizards also lets you walk through them. The trap that wins the boss fight has the player bitten while they're still at the winch, and the last ride isn't needed. No plugin of our own is needed.
+
+**What I read, and what I couldn't.** I read the design whole, section 14 of the guide, *how things move* and *what plugins can add* whole. In *what's in Skyrim*, *the mechanics* and *the blocks* I read the parts that bear on this design, and not every line. I also opened [puzzle mechanics](../../../../../docs/research/dungeon-design/puzzle-mechanics.md), [low gaps, falls and climbing](../../../../../docs/research/skyrim/minor-place-promises.md), [the creature catalogue](../../../../../docs/research/dungeon-design/v2/enemies.md), [the audit of modding notes](../../../../../docs/research/modding-skills/AUDIT.md), and the public source of two mods that we have: [Papyrus Extender](https://github.com/powerof3/PapyrusExtenderSSE/blob/master/src/Papyrus/Functions/Actor.cpp) and [True Directional Movement](https://github.com/ersh1/TrueDirectionalMovement/blob/master/src/DirectionalMovementHandler.cpp). That's today's source, and our installed copies may differ. I ran `spire.py` on a copy. The game's files aren't on this machine, and the Creation Kit's pages refused me. "Summary" means a search engine's account of a page that I haven't opened. Those are leads, not facts. Nothing here has been tried in the game. Bare line numbers are lines of `design.md`.
+
+### What has to change
+
+1. **The burning light: one question asked often, and not 730 boxes. No, as written.** Three things are against the boxes (678).
+   - The player is standing still at a winch when the new set comes on round them. The Creation Kit's page says that when a box comes back it "may" send "entered" for "some or all" of what's inside, and that "entered" and "left" can come in the wrong order (summary of [OnTriggerEnter](https://ck.uesp.net/wiki/OnTriggerEnter_-_ObjectReference); also `AUDIT.md`, 650). So somebody could stand in the sun unhurt, or burn in the shade.
+   - The same wiki asks for boxes at least 128 units thick each way, which is 1.8 metres (`puzzle-mechanics.md`, 12). Many of these are one metre.
+   - The lizards already need a number "from the square it's on" (688). So the design has two ways of asking the same thing.
+
+   *Cure:* one script asks where the player is about four times a second, turns that into a square, and looks it up in the table for the stone's place. It does the same for each lizard that's awake. The boxes go. It must count the two seconds by the clock and not by its own beats, because one measured note has short waits stretching to between half a second and a second in a heavy game (`AUDIT.md`, 688, measured in VR). With the design's beats of half a second, somebody could die anywhere from one and a half seconds to over two. The harm itself is better as a spell that's put on and taken off, so that it runs smoothly. **Yes after a trial.** The plainer version (Skyrim's own script on boxes) has the first two faults as well, so it isn't a safe thing to fall back on for the switching.
+
+2. **In the low gallery the floor is never lit. Only in the plainer version.** The design shows danger by "bright floor and wall pieces cut to the same boxes" (679). There the light comes up past the edge of the floor. I asked `spire.py` how many squares are lit at different heights:
+
+   | Height above the floor | Squares lit, over the nine places |
+   |---|---|
+   | 5 cm | none |
+   | Half a metre | 58 to 66 |
+   | One metre | 152 to 181 |
+   | A head, 1.6 m (what burns you) | 175 to 278 |
+
+   So there's nothing to paint on the floor, and in a good many squares only your head is in the light. A player looking at their feet sees shade and burns. *Cure:* show it on what the light does touch, which is the walls, the panels and the ceiling, and hang a slanting sheet of lit dust whose lower edge is the edge of the light. Then burn from chest height and not from the top of the head, or move the edge of the harm in by a square. This has to be looked at in the game before the gallery is built, because the whole puzzle is reading that light. In the upper two galleries the bright pieces are fine.
+
+3. **For three seconds after every pull, nothing burns anywhere.** "Both the old set and the new are off" while the stone moves (680). That's 16 metres at a run and 21 at a sprint, through anything. I let a player do that after every pull in the proof, and no gallery got any shorter: still 3, 9 and 8 pulls or acts, or 6 in the low one for the reckless player. But it takes away the trap on the spur (451), and gives three free seconds on the sand. *Cure:* the old squares burn until the stone is halfway, and the new ones from then on. With change 1 that's one line.
+
+4. **`FreezeActor` makes a ghost of the lizard. No, by that road.** I read what it does. Its first kind switches the creature's thinking off, and also sets "no character collisions" and stops its body recording knocks. So by its own code you'd walk straight through the two in the lane that "fill it" (477). It does nothing at all if the creature's body isn't loaded. Whether something frozen like that can be hurt and die, I couldn't find out. A measured note says that a body can vanish if its thinking is switched back on after it has died (`AUDIT.md`, 710). *What to try, in this order:* the call's second kind, which holds the body rigid as paralysis does and may be nearer to "stiff as wood". Then thinking switched off with `EnableAI`, and nothing else. Then a slow so strong that it can't take a step, with its blows taken away. That last one doesn't look like a statue, but it's solid and it can be hurt. The design's own plainer version, paralysis, drops it as a loose rag (`AUDIT.md`, 667), so "facing you, one foot off the ground" is lost. For the lane, use a still model of a lizard that's switched for the live one, or that breaks when it's killed. **Yes after a trial.**
+
+5. **The Sunfed's trap doesn't add up. No, as timed.** The rules say that you turn a winch for a second and the stone hangs in its new place three seconds after that (85), and that every pull takes four seconds (668). The table has the stone arriving at 3.5 and the player "9 metres on" after 1.8 seconds, which leaves no time for the turning (546 to 553). The winch is about four metres from the near side of the arch. At the design's own 5 metres a second, the beast's head gets there in under a second, while you still have both hands on the winch. *Cure:* turn it when the beast is about ten metres short of the arch. Then it's nearly three seconds from you when you start. You're about nine metres round when it gets to the winch, its tail is through at about 3.8 seconds, and the slab falls at 4 to 4.5. That's half a second to spare, and it can only be settled by trying it. Or put the winch 12 metres along from the arch. The first reader has a fault with the same trap, so do both together.
+
+6. **"It can't turn round in the ring" isn't something the game does for us.** Nothing in our files says that a creature is stopped from turning by walls nearer than its own length. The catalogue only says that sabre cats turn slowly and are very fast (`enemies.md`, 336). It may well turn on the spot with its tail through the wall. If it does, the 68 metres round to the other arch (552) are gone, and it goes back to the slab and stands there. That's no loss, because it stiffens at ten seconds either way. *Cure:* write the fight so that both are all right. **And its speed has no source.** The table's "1 x the player's" is its **level**, not its speed (*measured*, 1254; the design reads it as speed at 704). The sabre cat's own run may be about 8 metres a second, going by another project's notes (summary of [this](https://github.com/Ggargur/skyforge/pull/255)), and that's faster than a sprint. So set the speed ourselves, for the small ones and the big one. The level has to be fixed too, or it grows with the player.
+
+7. **The leaps are switched off on that body, and none of the signs is known to exist. Only in the plainer version.** The Megalania's list has both leaps with no harm, a chance of nought and a rest of 999 seconds (`skyrim-measured-beasts.jsonl`, line 14). So the lunge and the charge have to be switched on in a copy of ours, and what they look like on this body has to be seen first. How long any attack takes to come wasn't measured (*measured*, 1176). So "0.9 seconds", "its tail goes stiff", "rakes the sand twice with one claw", "the mouth stays open" and "the other shoulder lifts" (575 to 581) are wishes. Its list of other movements is: a growl and run, a warning, a stagger, two sizes of recoil, lying down and looking left and right, sitting, feeding and turning (line 304). From those: the warning before the charge, the large recoil when it hits a stone, and the stagger with a circle of harm for the thrash. "Two bites, one after the other" and "it bites the stone" aren't in it. Write the signs from the game, after watching each attack.
+
+8. **After a save, the statues are awake.** "Each lizard's coldness starts at nothing" when the room loads (711). Nothing is warm. So somebody who saves in the lane comes back to two lizards that can move for seven seconds. *Cure:* one that loads in the dark starts stiff. **And a place resets** after 10 days, or 30 once it's cleared: creatures, doors and what a script remembers go back, and what's switched on or off doesn't (`puzzle-mechanics.md`, 88 and 100). Then the stone and its light would disagree. Mark this dungeon as one that never resets, and keep the stone's place, the bolt, the broken arches and the bar in a quest.
+
+9. **The lizard on the hood has no way to be there. Only in the plainer version.** Row 695 says "ambush packages, Skyrim does it". Of the 1,089 creatures that ambush indoors, the only ones that come from above are spiders, out of a waiting place made for them (*measured*, 875 and 889 and the table after it). I found nothing for a creature on a ledge with no walking mesh. *Cure:* a still model lies on the hood. When it's due, that's switched off and a live one is switched on behind the hood and comes round it. Or it lies along the foot of the wall, which the catalogue suggests (`enemies.md`, 294) and which its body can do.
+
+### The light, the shade and the machinery
+
+| What | Verdict | Why |
+|---|---|---|
+| Light that burns, and shade that doesn't | **Yes after a trial**, by change 1 | `bwcLightDamageTrigger` in the Twilight Sepulcher takes 5 or 20 in the hundred each half second (*measured*, 301) |
+| The shade looks like shade | **Yes after a trial**, and it's the one I'd look at first after change 1 | One light has to reach over 30 metres. Our files don't say whether a light that casts no shadow stops at a panel. If it doesn't, the safe side of a panel is as bright as the rest. *Plainer:* a weak even glow for the place, a small shadow-casting light at the stone, and the bright pieces doing the work. No spot in Skyrim has more than four shadow-casting lights (`skyrim-asset-methods.md`, 236) |
+| Light through a door that has just opened | **Has to be decided** | `spire.py` takes every slab as shut for the light, even when it's open. On the sand the arches do change it, so the sand needs a set for each place *and* each state of the arches, the broken ones too |
+| **The shield held up** | **Yes after a trial** | Asking for "is blocking" is marked as unproven in our notes (`AUDIT.md`, 703). What helps: our third-person mod turns the player to where the camera points while they block, by default. So you point the camera at the stone and walk sideways or backwards, not seeing where you're going. When you've locked on to a lizard, that's switched off and you face the lizard, so the light gets you. That's a lovely fight, but the player has to be able to see why. Whether holding it up slows you to a walk with our combat mods isn't in our files. If it doesn't, the garden's crossing is easier than it reads. *Plainer:* the design's own |
+| The shield on a hook | **Yes** | One thing taken, one switched on, a number changed |
+| **The small stone in the hand** | **Yes after a trial** | Swapping it for a torch of ours puts it in the left hand and puts away a shield, a bow or a two-hander. Nothing says so in the design. The twelve seconds must start when it's in the hand. The slab should ask whether they *have* the lit stone, not whether they're holding it, or somebody puts it away and walks through. It has to be a thing that can't be dropped or sold. *Plainer:* the design's own, and it's nearly as good |
+| The slabs | **Yes after a trial** | Skyrim's gates (*moving things*, section 2). The walking mesh with a box that comes and goes is that page's trial T2 |
+| **A slab that falls on you takes 88 and throws you to one side** (95) | **Only in the plainer version** | Not in the table. A gate doesn't do it by itself. Use a circle of harm under it, and move the player to a marker on the side they came from |
+| A slab that lands on the beast's back, stops, and comes down later (555) | **Only in the plainer version** | Not in the table. It would be a third position. Have the slab wait until there's nobody under it |
+| The stone and its chains | **Yes** | Moved between fixed markers (*moving things*, 68 and 117). Give it no solid part, since nobody can touch it. The chains can't stretch or swing while it moves, so they're hidden by the flash and come back at the end: 16 places and four chains, 64 pieces |
+| The winch, brakes, cups and bolt in their own room | **Yes after a trial**, and it comes before all the others | Our quest form refuses it (`tools/questform/rules.py`, about 1084) and our place builder writes no such link (*moving things*, 73 to 77) |
+| The beads | **Yes** | Switched with the slabs |
+| The rod's mirror | **Yes after a trial** | It comes on round somebody who's already there, which is change 1 again |
+| The mirror shield that "turns back one spell in three" (485) | **Only in the plainer version**, until somebody finds one | Not in the table. A chosen new enchantment is a new piece of work for our tools (`minor-place-promises.md`, 56). Use one that Skyrim already puts on a shield |
+| A staff that throws fire and also lights (467) | **Fire yes. Light after a trial** | The second half isn't in the table |
+| The ticking that follows the lit wall (628) | **Yes after a trial** | One set of sounds for each place, switched like the lights |
+| Doors on the top step, in water to the waist | **Yes** | Skyrim has them (`minor-place-promises.md`, 63) |
+
+**Floors that move under somebody.** There's only one, the lift. Moving the player and the platform together with the controls off is a fall-back that nobody has tried (*moving things*, 267), and forum posts report that the solid part of a moved thing is left behind and that riders slip (summary of [this thread](https://www.gamesas.com/getting-collisions-move-with-translateto-t260961.html)). It comes at the very end, 24 metres up, and a save in the middle is the worst place for one. The design rests nothing on it. **Only in the plainer version**, unless trial T3a on the rising floor goes well. The dark screen can come after four seconds of light sinking past the bars.
+
+### The creatures
+
+| What | Verdict | Why |
+|---|---|---|
+| The small ones at half size | **Yes** | A little over a metre high and four long, so they fit everywhere. Their reach, speed, bite and level are all ours to set, on a copy |
+| They go back to the light when they're cold | **Yes after a trial** | A creature that's fighting doesn't go for a walk because it has an errand. Our own held people needed a flag to ignore the fight (`blocks.md`, 102). *Plainer:* it stops where it is |
+| Blows do half in the light and triple when it's stiff | **Yes after a trial** | Known parts. One great blow on a stiff Sunfed can take more than a third, so the script has to stop it at each third |
+| They keep to their own walks | **Yes after a trial** | The slab's box has to turn them back. What one does when it sees you across the hollow and there's no way round isn't in the design |
+| The Sunfed following the stone about, seen from above | **Yes after a trial** | It has to be peaceful until you're on the sand, or it starts a fight with somebody two floors up. Skyrim's ambushers wait that way, with their wish to fight at nought (*measured*, "How it is built"). It's far below you and it's the best cheap thing in the place |
+| It lies down and gets up | **Yes** | In its list of movements |
+| It heals in the light, the hot air round it, going to the spot under the sun | **Yes after a trial** | As the design says. "Nobody within nine metres" has to say whether a summoned creature counts. If it does, a mage sends one in and shoots from the dark |
+| It breaks a slab | **Yes after a trial** | One piece switched for another. The box that shuts the walking mesh has to go at the same moment |
+| The stone let down on it | **Yes** | A circle of harm |
+| Frost that takes a second off (587) | **Yes after a trial** | Not in the table. It's one more thing to catch, and it could go |
+| Paralysis and calm, which the player may have | **Has to be decided** | Both are in our spell list (`puzzle-mechanics.md`, 36 to 41). Either ends the fight without the light. Make the Sunfed proof against them |
+| The collar | **Yes after a trial** | It has to be fitted to this skeleton. *Plainer:* paint it into the Sunfed's own skin |
+| Bites that land where the jaw is | **Yes** | Our file for that has a block for big lizards (`newworld/sources/precision/blocks.json`, "Big cats and lizards"). Try it at the size used |
+| Where the Megalania comes from | **Has to be asked** | Copying its record into ours needs its maker's word before we publish (`mods/dependencies.json`, "megalania"). That's true wherever we use it, not only here |
+
+### How many fight, and how much is in view
+
+One at a time, two in the lane, and the Sunfed alone. That's light. What's in view is heavier: three galleries and the sand, all through lattice, in one indoor place, always. I found no figure to say whether it's too much. Make the lattice in long pieces, and don't put loose things on the far walks. Changing over about 60 bright pieces at once is also untried, and the flash covers it.
+
+### The bill, counted again
+
+| | The design says | I count |
+|---|---|---|
+| New models | 14 | About 40. Not counted by the design: bright pieces for wall and ceiling as well as floor, the sheet of lit dust, the lattice and its foot, racks with holes, hooks, brakes, the bolt, the bronze lines, the closet's plate and polished slab, the staff, the second shield and the burnt one, the cage, its gate and its glass, the standing stones, the beds with ash and thorn, about ten reliefs, burnt bodies and dried wardens, two still lizards, the pin. Some may be found among what we hold |
+| Of those, models that move by themselves | 4 | 6: winch, slab, brake, bolt, cage gate, closet plate. None of our tools has written one yet (*moving things*, 53 to 55) |
+| Moved by script | In the four | 2: the stone, and the lift if it's kept |
+| Scripts | 3 | About 8: the stone and its doors; the burning and the shield; the small stone and its cups; hot and cold for the lizards; the Sunfed's three parts; the hook; what's under a falling slab; the closet. A ninth for the lift |
+| Spells and effects | 5 | About 9 |
+| Creatures | None new | None new, but two copies of ours, small and large, each with its own speed, reach, level and attacks |
+| Plugins | None | None |
+| Work on our own tools | One | The lever in its own room |
+
+**What another dungeon could use:** the lever (nearly all of them), the winch, slab and eye (any old temple), the harm read from a table (steam, cold, falling water), the shield on a hook, and hot and cold for any lizard. The stone, the small stone and the Sunfed's fight are for this place only. The guide allows one or two things "made of known parts". There are four here: the burning table with the shield, the carried stone, the stiff lizards, and the ride. Take the plainer version of the ride. If the carried stone takes its plainer version too, two are left, and they are the dungeon.
+
+### To be tried first, in this order
+
+1. A winch that moves a stone and shuts a slab in the same room, by our own builder. Save in the middle of a pull.
+2. The table: stand still while the light changes round you, walk along an edge, die at two seconds, and do it again when the game is busy.
+3. The shield, facing it and not, in first and third person, with and without a lock on a lizard. Measure how fast you walk.
+4. How the light looks: one panel in the high gallery, and ten metres of the low one lit from below. Ask somebody who hasn't read this where it's safe.
+5. A lizard stiffened each of the ways in change 4: is it solid, can it be hurt, does it die properly, and is it the same after a load?
+6. The Megalania at both sizes: its speed, how it turns in five metres, both leaps, and how long each attack takes to come.
+7. The trap in the ring, with the figures from 6. *If it fails,* the slab waits for the beast and not for the clock.
+8. The small stone in the hand.
