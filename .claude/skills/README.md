@@ -17,6 +17,9 @@ follows, not a function called with arguments.
   second job, or drifts, is reworked: split, merged or re-routed. Before a rewrite lands, grep `tools/tests` and
   `tooling/tests` for the skill's path and folder and run every test that reads it (`make land GATE_BASE=origin/main`
   picks them); a rewrite that changes what such a test asserts changes the test in the same commit.
+- **Taste is left open.** A skill fixes the owner's rules, measured facts and checks. For a matter of taste it gives the questions to decide and a wide range
+  of examples, said to be examples: never one way of doing it, an order to follow or a set to complete. Variety comes from comparing with what is
+  already made.
 - **A clean recipe.** Each skill reads simply as how to do the thing correctly: never a patchwork, never a history of
   feedback or decisions; internally consistent, nothing important from before lost when it is rewritten.
 

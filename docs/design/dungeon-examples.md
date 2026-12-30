@@ -1,7 +1,7 @@
 # Dungeons worked through
 
 One finished design for each kind of dungeon in [dungeon-design](dungeon-design.md), and a second small puzzle dungeon that shows a communion
-power at work. **None of these is a place in the game.** They show how much a design has to say. No agent copies one: a tower with a bell in it, or stones on tracks, is already taken.
+power at work. **None of these is a place in the game.** They show how much a design has to say. No agent copies one: a tower with a bell in it, or stones on tracks, is already taken. The same goes for how they're put together. Where the enemies hide, when the bell falls, how each one ends: those were choices for that place, and yours will be different.
 
 The plans are drawn and tested from one file, `newworld/proposals/issue-166/dungeon-examples.json`, by
 `tools/newworld/dungeon_plan.py`. The program goes through every order in which a player could pull the levers, use the keys and kill the creatures that a puzzle needs. In all of these the end

@@ -9,6 +9,17 @@ This guide is for whoever designs one of the fifty to a hundred dungeons of Blac
 
 ## 1. What holds for all of them
 
+### What's fixed, and what's yours to choose
+
+**Fixed for everyone:** the rules just below, the measured facts, the checks in section 14, and what the owner has said each kind of dungeon is.
+
+**Everything else is a matter of taste, and you decide it afresh for each dungeon.** Where an enemy comes from, which trap goes where, how the boss comes in, what shape the place has, where the quiet moments fall, how it ends. The lists and tables in this guide are there to widen the choice. They aren't sequences to follow, or sets to complete, and something
+that isn't on them is as good as something that is. Where a number is given for how many or how long, it's what other games or our own examples did, and a reason beats it.
+
+Choose from what this place is, who's in it and what the player has just been through. Then look at the dungeons already designed (section 13). If yours does the same thing in the same way as one of them, do it another way. If every agent who read a paragraph here would build the same room from it, the paragraph is wrong, so say so.
+
+### The rules
+
 - **Danger comes from where the dungeon is.** Each part of the province has a danger band and a dungeon hits as hard as its band. A new character should find the
   worst places impossible. They come back when they've trained, and that's the game. Nothing is ever set to the player's level.
 - **Trying again is quick.** For each hard moment, write down how long it takes to get back to it from the last quiet spot where somebody would save. Aim for under a minute. In a big level the way back is part of the difficulty, and a short cut is what makes it bearable.
@@ -16,10 +27,9 @@ This guide is for whoever designs one of the fifty to a hundred dungeons of Blac
 - **Whoever built it had a reason.** Every trap, gate and puzzle was made by the people who built the place or the people who live there now, and it did a job for them.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
 - **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
-- **The simplest ambush is somebody standing where you don't look:** behind the door, round the corner, in a niche, under the stairs, on a beam. Use that first and most. Anything
-  that rises out of water or drops from a ceiling is an extra, for a special moment.
+- **An ambush can be very simple.** Somebody round a corner or in a niche is enough. Where they come from is chosen each time (section 9).
 - **Climbing works as in Breath of the Wild.** Stamina decides how high you get. Nearly anyone can climb 8 metres; 12 takes more; 25 is for somebody who has worked at
-  it. Give a dungeon one good climb, to a ledge, a short cut or a hidden thing. A wall that mustn't be climbed overhangs the climber or has a ceiling over it.
+  it. Think about whether this dungeon wants a climb, and what would be worth climbing to. Many won't. A wall that mustn't be climbed overhangs the climber or has a ceiling over it.
 - **Different characters solve some things differently,** where that comes naturally. A fire spell and a torch both light the oil. If a room needs a spell, the scroll is in the dungeon, and the spell is on sale somewhere the player has been.
 - **A room with a boss in it is built for that boss.** Its size, height, floor and cover are decided with the fight, before the rooms round it (section 9).
 - **How long.** The highest danger band is always long. The two below it are usually long. Lower ones are a mix, and there are long dungeons from the start of the game to the end.
@@ -51,7 +61,7 @@ caves, nine have one or two rooms. **So one or two rooms is for wrecks, and almo
 family went down to the cellar. Skyrim's best small dungeons nearly all have this. Pinewatch is a house on top of a bandit hall. Redwater Den is a drug den on top of the spring
 that poisons it. In Frostflow Lighthouse you read a family's end as you go down through it.
 
-**2. Its shape.** Draw it before anything else. These are the shapes that work, with one of each to go and look at:
+**2. Its shape.** Draw it before anything else. These have worked before, with one of each to go and look at. Mix them, or draw another:
 
 | Shape | What it does for the player | Look at |
 |---|---|---|
@@ -65,10 +75,10 @@ that poisons it. In Frostflow Lighthouse you read a family's end as you go down 
 | The place that falls on you | The way in is gone, and the whole dungeon is the way out | Kagrenzel, Darkfall Cave |
 | A building with many doors | The front, the roof, the drain or the cellar; each makes it a different place | Fort Greymoor |
 
-**3. A change halfway.** New stone underfoot, new enemies, water where it was dry, darkness, or a drop. If a player who was blindfolded in the last third would think they were still in the first, there's no change.
+**3. A change on the way,** wherever it suits. New stone underfoot, new enemies, water where it was dry, darkness, or a drop. If the last room could be swapped with the first and nobody would notice, there's no change.
 
-**4. What each room is for.** Write down what the player *does* in it. No two rooms in a row have the same answer, and "fights two bandits" can be the answer once. Here is a
-stock to start from. Eight or nine of them make a dungeon.
+**4. What each room is for.** Write down what the player *does* in it. No two rooms in a row have the same answer, and "fights two bandits" can be the answer once. Here are some to
+set you going. The best is often one that only this place could have.
 
 - Sneak past or surprise people who are doing something: eating, quarrelling, burying someone, gambling, asleep.
 - Come in above a room, and choose who to shoot, what to drop, or whether to go down at all.
@@ -84,29 +94,27 @@ stock to start from. Eight or nine of them make a dungeon.
 - Climb to something that catches the light.
 - Take the prize off its stand, and deal with what that does.
 
-**5. The people.** Bandits aren't "bandits". Give the band a trade, a leader who's a person, a quarrel and a plan for tomorrow. Two of them have names. One could be talked to. What they say
-while you listen in the dark is about each other. It's the same for beasts: something is nesting, or it's starving, or it was let loose.
+**5. The people.** Bandits aren't "bandits". They have a reason to be here and something they want. That could be a trade, a quarrel, a debt, a plan for tomorrow, somebody they're afraid of. It shows in how the place is laid out and in what you overhear. It's the same for beasts: something is nesting, or it's starving, or it was let loose.
 
-**6. The story in the things.** Three to five finds, in the order that a player comes on them, each of which changes what the last one meant. In the Pitch Cut: a dead man lying the wrong way; four names crossed out in a
-book; three bodies pointing at a gate; the man who shut it. One short note is worth having, and three aren't. A player who reads nothing should still be able to say what happened here.
+**6. The story in the things.** A few finds that add up. One good way is for each to change what the last one meant. In the Pitch Cut: a dead man lying the wrong way; four names crossed out in a
+book; three bodies pointing at a gate; the man who shut it. It can also be told by one object, by a room, by somebody still alive, or by what the enemies are doing. Go easy on notes. A player who reads nothing should still be able to say what happened here.
 
-**7. Traps.** Three to six, of at least three kinds, and hard to see (section 8). One gets used twice: once on you, and once by you.
+**7. Traps.** As many as whoever lives here would have, hard to see, and different from each other (section 8). Some places are full of them and a few have none.
 
-**8. A strong opponent at or near the end,** with a room made for them. It needn't be a boss. It may be the beast, or a hard pair, or someone you could have talked to.
+**8. What it builds to.** Often a strong opponent, in a room made for them: a boss, the beast, a hard pair, someone you could have talked to. It can also be an escape, a discovery or a choice. It needn't be in the last room.
 
 **9. The prize, the ore and the way out.** The prize belongs to the story and is worth the walk: a named weapon, a spell, a key to somewhere, a person rescued, a lot of money that is
-somebody's. Then a short way out. In 13 of the 26 Skyrim dungeons we measured, the way out was less than half as long as the way in. A bar you lift, a bridge you lower, a ledge to jump from, a rock that
-swings aside, a hole into the sea.
+somebody's. Then the way out, which shouldn't be a dull walk back. In 13 of the 26 Skyrim dungeons we measured, the way out was less than half as long as the way in. It might be a bar you lift, a bridge you lower, a ledge to jump from, a hole into the sea. It might be the same way back, changed by what you did.
 
-**10. Something you could miss.** A locked room, an underwater side cave, a ledge, a second end to the story. About one player in three should find it, and nothing points to it.
+**10. Something you could miss,** in most of them: a room, a cave, a ledge, a second end to the story. Nothing points to it.
 
 ### By type
 
 - **Mines** have ore in them, the ore of their region, in veins the player can work (section 12). They also have a reason for stopping: a flood, a fire, a strike, something they dug into. The working parts are the
   fun: carts, hoists, props you can knock out, pumps, powder.
-- **Wrecks** can be one hull. The interest is that it's lying wrong. A deck is a wall and a door is a hatch. Half is drowned, and what the ship was carrying matters more than who's in it now. There's usually a second, drier part above.
+- **Wrecks** can be one hull. The interest is that it's lying wrong. A deck is a wall and a door is a hatch. Half is drowned, and what the ship was carrying matters more than who's in it now. 
 - **Caves** are lived in by something, and it uses them. There's a way it comes and goes, a place it eats, a place it sleeps. The player who works that out can choose where to meet it.
-- **Forts and hideouts** are buildings. They have a kitchen, a latrine, stores, somewhere warm, and somewhere the leader sleeps. More than one way in, always.
+- **Forts and hideouts** are buildings. They have a kitchen, a latrine, stores, somewhere warm, and somewhere the leader sleeps. Think about how else you could get in.
 - **Old tombs** without puzzles are about what's still in them and who came to rob them. The robbers got as far as they got, and you find each of them.
 - **Dens and lairs** may be short, but there's still one thing to discover in them beyond the owner.
 
@@ -125,7 +133,7 @@ None is assigned to a place. There are thirty more in [the catalogue](../researc
 9. An alchemist's cave where the gardens have been left to themselves. Every room is a plant that does something to you, and every one is worth money.
 10. A sinkhole village. The houses went down whole in one night. Lamps are still lit in some of them.
 11. A hunting lodge of rich outsiders, with trophies, cages, and a hedge maze. The trophies at the end of the hall aren't animals.
-12. A quarry where the workers found a face in the rock, and dug round it, and then stopped working, and then stopped leaving.
+12. A quarry where the workers found a face in the rock, and dug round it, and stopped work, and never left.
 
 ## 4. Small puzzle dungeons
 
@@ -138,11 +146,11 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 1. **Choose the mechanic** from section 10, and say in one line what everything here does. "Darts fly down the lane while anything stands on the plate. Stones stop darts."
 2. **Write the last room first.** It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either, so count the ways it can be set: more than twenty, or a wrong one that kills you.
 3. **Work backwards.** Each earlier room uses one part of that answer. Change **one** thing at a time: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
-4. **Make room one dangerous, with the whole rule in it.** The player dies of it and now knows it. Nobody explains.
+4. **Let the first room show the rule without explaining it.** It can kill the player, and often should. It can also just let them watch it happen to something else.
 5. **Never let two rooms have the same answer.** Three plates with three weights is one room.
 6. **Put enemies in it who belong to the puzzle:** in the shelter you need, at the winch, on the plate.
 7. **A wrong try costs time or a life, and never the puzzle.** Everything can be put back. That includes a creature the puzzle needs: if the player kills it, another comes.
-8. **Show the prize early,** through bars or across a gap, and finish beside the way in.
+8. **Decide what pulls the player on.** Seeing the prize from the door is one way. A sound, a question or a shut door is another. Decide too how they leave.
 9. **Keep the handling simple.** Pull, stand, push along a track, light, shoot, carry to a place. Loose objects that must be balanced or turned by hand are for another engine.
 
 ### What makes a puzzle hard without making it annoying
@@ -157,8 +165,8 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 
 ### The other sort: a small dungeon made of traps
 
-Some of these have no puzzle to work out. They are a run of traps and ambushes that you learn by dying, like a short Sen's Fortress. The same method works. There's one kind of danger, it changes in every room, and near the end you
-reach **the thing that makes it**, and stop it or turn it on somebody. In Elden Ring's Auriza Hero's Grave a chariot runs you down on a slope. You learn the niches. Later there are more of them, and a niche has somebody in it. Near the end you find a way to make them smash into each other. That's a whole dungeon.
+Some of these have no puzzle to work out. They are a run of traps and ambushes that you learn by dying, like a short Sen's Fortress. The same method works. There's one kind of danger, and it changes in every room. The end answers it in some way:
+you reach the thing that makes it, or turn it on somebody, or outrun it. In Elden Ring's Auriza Hero's Grave a chariot runs you down on a slope. You learn the niches. Later there are more of them, and a niche has somebody in it. Near the end you find a way to make them smash into each other. That's a whole dungeon.
 
 ## 5. Dark Souls levels
 
@@ -167,16 +175,16 @@ The player goes through a place that has been arranged against them, dies, and g
 ### How to make one
 
 1. **One rule that changes how you move or fight in here,** in a sentence. The dead get up at every bell. You can't see the floor. You have to be cursed to hurt them. Levels without one are the ones players call samey.
-2. **One change that the player makes and can see.** The bell falls. The water drains. The bridge turns. It comes about two thirds of the way through, and it makes a place they know into a different one.
-3. **Draw the route as a line that crosses itself.** Two or three short ways back that open from the far side: a barred door, a lift, a ladder to kick down. The bed is at the start, and by the end it's one minute from the boss.
+2. **One change that the player makes and can see.** The bell falls. The water drains. The bridge turns. It makes a place they know into a different one. When it comes is up to you, and there can be more than one.
+3. **Draw the route as a line that crosses itself.** Short ways back open from the far side: a barred door, a lift, a ladder to kick down, a hole you can now climb. Know how far each hard fight is from a bed, and mean it.
 4. **Write it as a list of moments,** 25 to 50 of them, in order, with distances. Each says what's there, what kills you, and what somebody who knows does about it. The table in the Tolling Tower is the form.
-5. **Space the deaths.** Two hard moments, then one where you're only walking. After a long climb, a view. Before the boss, a quiet stretch.
-6. **Hide one bed,** a look over an edge away from the path. People remember Sen's Fortress for that.
+5. **Space the deaths.** Hard stretches need easier ones between them. Where they fall is part of the character of the level, so don't use the same rhythm as another one.
+6. **Think about hiding a bed.** People remember Sen's Fortress for the one over the edge of the balcony.
 7. **Then go through your list and kill the player on purpose.** For each moment, ask what they'll do the first time. That's where the danger goes.
 
 ### What the player learns by dying
 
-There are 27 kinds in Dark Souls, with the rooms, in [the catalogue](../research/dungeon-design/v2/ds1-levels-a.md), section 15. A level should use at least eight. The most useful to us:
+There are 27 kinds in Dark Souls, with the rooms, in [the catalogue](../research/dungeon-design/v2/ds1-levels-a.md), section 15. A level uses many of them, and a different selection from the last one. The right-hand column is one example each, not the way to do it:
 
 | What you learn | In Dark Souls | In our game |
 |---|---|---|
@@ -239,13 +247,13 @@ to thinking and some to fighting, and each says which.
 - **A place in the middle that you keep coming back to,** where you can see what you've changed and how far there is to go.
 - **A found item,** about halfway, that opens rooms you've already seen (below).
 - **Keys.** Two to six small ones, and one for the boss.
-- **At least one miniboss,** who guards the found item and often uses it on you.
+- **At least one miniboss.** They may guard the found item, or use it on you, or be somewhere you didn't expect a fight at all.
 - **A boss,** fought in a room made for it, that wants everything the dungeon has taught.
 - **Traps, ambushes and hard ordinary fights** the whole way. It's a dangerous place that happens to be a puzzle.
 
-### The order that works
+### An order that works
 
-Most of the Zelda dungeons in [the catalogue](../research/dungeon-design/v2/zelda-dungeons.md) do most of this.
+Most of the Zelda dungeons in [the catalogue](../research/dungeon-design/v2/zelda-dungeons.md) do most of this. It's a good skeleton to argue with. Some of the best temples break it, so move, double or drop any part when the building gives you a reason.
 
 1. A way in that's hard already.
 2. The middle place. Most of its doors are shut, and you can see why.
@@ -275,7 +283,7 @@ them stuck** (section 14). A key can be other things: a severed hand for a bowl,
 
 - It's in the way of something the player has **already tried**. Four such things at least, passed in the first half.
 - It has **four or more later uses, in three or more different ways.** The crank in the Root Cistern opens a gate, drains a well, wets a root from above, and stops a boss.
-- The first use gets you out of the room you found it in. The second is at a distance or against the clock. The third works together with the dungeon's other mechanic. The last is in the boss fight.
+- The uses grow. At a distance, against the clock, with the dungeon's other mechanic, in a fight: which of those, and in what order, comes from the item.
 - **It's good in a fight as well,** and it stays good after the dungeon.
 - It must do more than open things. If it only opens things that have its picture on them, choose another.
 - It can be a thing, a spell with its scrolls, a power (section 11), or knowledge.
@@ -322,8 +330,8 @@ These distances are worked out and not yet tried. The first thing to do is measu
 
 ### How it gets harder
 
-One slow worker and plenty to hide behind. Then take away what you hide behind, and give side rooms. Then no guard at all, and a floor that makes a noise. Then somebody who never moves, so waiting won't help and you have to make him move. Then two of those at once. Last, somebody important, in the room with
-the prize. Put a quiet place halfway. Every area changes one thing.
+Every area changes one thing. What you can change: how much there is to hide behind, how many people, how regular they are, whether they can be waited out, what the floor does, how much light there is, whether there's a way overhead or underwater, and what happens if you're heard. The Cliff of Doors goes from big cover to side rooms, to a noisy floor with nobody on it, to a man who won't move.
+That's one road through them. Take a different one, and put the quiet places where this building would have them.
 
 ### The parts
 
@@ -349,14 +357,14 @@ The last row needs small scripts of ours, and has to be tried first. So do the n
 
 ### When it goes wrong
 
-- **One glance isn't the end.** The one who saw you comes first. Kill them quickly and quietly and it may stop there.
-- **The rest of that area comes next,** from places you've already seen. The whole building doesn't come, unless somebody reaches a bell or a horn. You can stop them on the way, or break it beforehand.
-- **Afterwards they search, and then go back to their rounds.** The dead stay dead.
-- **A way back out is always open,** and by the end there's a short one.
+- **One glance isn't the end.** There's a moment to put it right.
+- **Who comes, how many and from where depends on who they are.** Trained soldiers close the doors and send for help. Smugglers grab the goods and run. A rival crew stays where it is and listens. One coward hides. Decide it for this place, and let a player who has watched them be able to guess.
+- **Afterwards they settle again,** in whatever way suits them. The dead stay dead.
+- **There's always a way back out.**
 
 ### For a fighter
 
-Everyone at once is too much. Any one area is a hard, good fight. Each room has a place worth standing in, and each has somebody worth killing first, such as an archer on a stair or a man running for a bell. Killing everyone brings something of its own, like a key off a body that saves you a climb. Expect a fighter to die more often than somebody sneaking, and to finish sooner.
+Everyone at once is too much. Any one area is a hard, good fight. The rooms give a fighter something to use as well: ground worth holding, somebody worth killing first, something to break or push. Think about what killing everyone brings that sneaking doesn't. Expect a fighter to die more often than somebody sneaking, and to finish sooner.
 
 ### For different characters
 
@@ -371,13 +379,13 @@ The route has to work for somebody with little skill, light clothes and no spell
 - Put it where people aren't looking. The top step. Just inside a door, when there's something to look at in the room. Under the only loot. Round a corner you take while running away.
 - Cover it with what belongs there: leaves, silt, knee-deep water, a rug, a body, straw, shadow after a bright doorway.
 - Hide the trigger or hide what it sets off. If both are hidden, there's nothing to learn from.
-- Leave a sign that only makes sense afterwards. A clean patch. A groove in the wall. A dead rat. A stain at chest height. Steps worn on one side only, by people who knew.
-- **Change the tripwire most.** Skyrim's is nearly twice as pale as the floor behind it and hangs 27 centimetres up. Ours is the colour of the floor, at a different height each time, and out of the light. Skyrim's stone plate is already almost the colour of its floor, and people find it by its raised square edge. Ours has a
-  broken edge, or lies flush, or is covered. Skyrim's metal plate and bear trap are seen at a glance, so cover those or don't use them ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 3).
+- Leave a sign that only makes sense afterwards, a different one each time. A clean patch. A groove in the wall. A dead rat. A stain at chest height. Steps worn on one side only, by people who knew.
+- **Change the tripwire most.** Skyrim's is nearly twice as pale as the floor behind it and hangs 27 centimetres up. Ours should be harder to see: by its colour, its height, the light on it, or what's in front of it. Skyrim's stone plate is already almost the colour of its floor, and people find it by its raised square edge. Ours needs
+  that edge hidden somehow: broken, flush, or covered. Skyrim's metal plate and bear trap are seen at a glance, so cover those or don't use them ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 3).
 - **Fill the way.** In Skyrim you can nearly always walk round a plate: it covers 1.3 metres of a passage 2.4 metres wide. Make some that go from wall to wall, and have to be jumped.
 - The first time it's a surprise. The second time it's your own fault.
 
-**How to make them different**
+**How to make them different.** Each of these asks the player for something else. The traps are examples, and there are many more in the catalogue.
 
 | The player's answer | Traps that ask it |
 |---|---|
@@ -391,7 +399,7 @@ The route has to work for somebody with little skill, light clothes and no spell
 | Wait | Vents that blow in turn, a stone that rolls past every twenty seconds |
 | Do it in another order | A chest that bars the door you haven't been through yet |
 
-**Two at once.** This is where they become good. A tripwire at the end of a stair that an archer makes you run down. Darts along a plank bridge. A pit just past the thing you jumped. A rope that drops you a floor, into the room where the dogs are. Oil on the floor, and the one person who isn't
+**Two at once.** This is where they become good. For instance: a tripwire at the end of a stair that an archer makes you run down. Darts along a plank bridge. A pit just past the thing you jumped. A rope that drops you a floor, into the room where the dogs are. Oil on the floor, and the one person who isn't
 afraid of fire. A bell that wakes the room you just crept through.
 
 **What Skyrim's own traps do** ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 1), and what we change:
@@ -402,26 +410,34 @@ afraid of fire. A bell that wakes the room you just crept through.
 - **Somebody with the Light Foot perk never sets off a pressure plate.** That's fine for an ordinary trap, because they earned it. A plate that's part of a puzzle is made so that it feels everyone.
 - **Tripwires, hanging lamps and falling rocks work once.** Plates, blades, darts, spears and rams are ready again as soon as nobody's on the plate.
 
-**Traps the people use.** The people who live there walk round it, and if you watch, you'll see them do it. They run for the lever when they see you. They'll be on the far side of the blades. They can be pushed.
+**Traps the people use.** Whoever lives with a trap knows about it. They might step round it, run for its lever, wait on the far side of it, or have forgotten one. Watching them can tell you, and it can be turned on them.
 
 ## 9. Enemies, minibosses and bosses
 
 ### Ordinary enemies
 
-[64 creatures and peoples](../research/dungeon-design/v2/enemies.md) are in the catalogue, with what each does, where it hides, and what it's good with. It ends with twenty ways to open a fight. A dungeon has a small cast, four to six kinds, and one that belongs to it alone.
+[64 creatures and peoples](../research/dungeon-design/v2/enemies.md) are in the catalogue, with what each does, where it hides, and what it's good with. It ends with twenty ways to open a fight. A dungeon has a small cast that belongs together, and something in it that you don't meet next door.
 
 - **Put people together who need each other.** A shield in front and a caster on the stairs. Someone who runs at you and someone who waits for you to step back. One alone, who runs for help.
 - **Use the ground.** The same two spearmen are a different fight on a stair, in water, behind a table and in the dark.
 - **Not everyone has seen you.** Some are asleep, eating, facing away, on the other side of a grille.
-- **Some fights should be avoided.** One thing that's far too strong and can be got round.
-- **Mix the sizes.** One that takes three minutes is worth more than six that take thirty seconds.
+- **Some fights can be avoided,** and a few should be.
+- **Mix the sizes.** One long, hard fight is often worth more than six short ones.
 
-**Ambushes.** The plain sort is best: somebody round a corner, in a niche, behind the door, on a beam. Skyrim hardly ever does it with people. Half of its ambushes are draugr, nearly all in wall niches, and no bandit indoors bursts out of a hiding place ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 5). So people who hide will be one of the things that makes ours feel different.
+**Ambushes.** Decide each one on its own. Skyrim hardly ever does it with people. Half of its ambushes are draugr, nearly all in wall niches, and no bandit indoors bursts out of a hiding place ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 5). So people who hide will be one of the things that makes ours feel different.
 
-- **How it's made.** The person waits without starting a fight. An unseen box across the way wakes them when the player walks in. It's the way Skyrim does it, and it works.
-- **Where the box is decides what sort of ambush it is.** Skyrim's draugr wake about four metres from the player. Put the box past the hiding place, and they come out behind you. Put it at the loot, and they come when your hands are full.
-- **Leave a way for careful people.** A box doesn't care whether you're sneaking. Let some of them be seen or heard first, by a foot, a cough or a shadow, and killed where they stand.
-- **Vary it.** One alone, then two from different sides, then one you were meant to see so that you'd miss the other. Now and then a niche is empty.
+What there is to decide, and some of the answers:
+
+- **From where?** In front, behind, the side, above, below, out of the water, through a wall or a window, from across a gap, from among people you took for friends or for dead.
+- **With what?** A blade, a bow or a spell from somewhere you can't reach yet, a shove, a net, a dog, a bell, a trap they set off, a door shut behind you.
+- **What sets it off?** Where you are, what you touch or take, a noise, a fight already going on, the light going out, turning back, waiting too long.
+- **Who, and how many?** That comes from who lives here and what they're like. A patient hunter, a frightened cook and three drunk guards don't do it the same way.
+- **Could the player have known?** Sometimes there's a sign, and somebody careful gets in first. Sometimes there isn't.
+- **Should there be one at all?** A dungeon can have none, or be made of them.
+
+There's no order to put them in and no set to get through. Look at how the nearest dungeons on the list do it, and at the last few in this one, and choose what those didn't do and what this room suggests.
+
+*How it's built.* The person waits without starting a fight, and an unseen box wakes them when the player walks into it. A sneaking player sets the box off too, so where somebody careful should be able to get in first, use a different trigger. A thing taken, a lever or a blow can wake them as well.
 
 There are no machines or golems in Black Marsh. The nearest is the miregaunt, a walking heap of bog and masonry.
 
@@ -432,7 +448,7 @@ A long dungeon has a boss. A major dungeon has a miniboss as well, and may have 
 **People make good bosses, and we have what we need for them.** A boss who is a person is a hard, high-level fighter in the best armour in the building, with a good weapon, and spells, potions or scrolls. Our combat already gives them blocks, stagger and parries. What makes one different from another is
 who they are, what they carry, who's with them, and the room. Of the 119 bosses our places already plan, more than half are people.
 
-**Dark Souls' bosses are the models,** all of them except the Bed of Chaos. [Each one is in the catalogue](../research/dungeon-design/v2/bosses.md) with its arena, its attacks, and what it asks of you. These are the kinds:
+**Dark Souls' bosses are the models,** all of them except the Bed of Chaos. [Each one is in the catalogue](../research/dungeon-design/v2/bosses.md) with its arena, its attacks, and what it asks of you. These are the kinds, with one idea for each to show what's meant:
 
 | Kind of fight | In Dark Souls | What we might do with it |
 |---|---|---|
@@ -460,15 +476,15 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 
 1. **Who are they, and why are they here?** One line. The best ones are sad or frightening before they move.
 2. **What do you have to work out?** Say it in one line as well. "Get her to charge into the bell."
-3. **The room.** Decide the size from the boss. A duel wants a circle 20 to 28 metres across. A beast needs at least four times its own length one way and three the other, and a ceiling half as high again as it
+3. **The room.** Decide the size from the boss. A duel often wants a circle 20 to 28 metres across. A beast needs at least four times its own length one way and three the other, and a ceiling half as high again as it
    can reach. A crocodile 8 metres long fights in a court 34 metres across. The largest monsters (a 40-metre serpent, a 23-metre kraken) don't come indoors: they have a flooded hall, a sea cave or the open sky, and may show only a part of themselves. Then choose the cover, the floor and the light. Every pillar is there for a reason.
-4. **How they come in.** You see them before the fight: across the room, on a throne, through a window two rooms earlier, or by hearing them walk under you for an hour.
-5. **Five to seven attacks.** For each, what it looks like, what to do, and what you get for doing it. One is slow and huge. One comes a beat later than you think. One stops you hiding far away, and one stops you drinking.
-6. **When you get to hit back.** After which attacks, and for how long. Two or three good openings, not one.
-7. **A change,** at half health or so. Something about the fight is different, and not only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
-8. **How the dungeon helps.** At least one thing you learnt or found on the way matters here.
+4. **How they come in.** Seen from far off, heard for an hour, already sitting there, taken for somebody else, or out of nowhere. Which of those fits who they are?
+5. **Five to seven attacks.** For each, what it looks like, what to do, and what you get for doing it. They should ask for different things from the player: patience, nerve, moving in, getting away, not drinking just now. Build the set from the body and the weapon, so that no two bosses have the same one.
+6. **When you get to hit back.** After which attacks, and for how long. More than one good opening.
+7. **Whether it changes,** and when. Many good fights do and some don't. It could be set off by their health, by the time, by where you are or by something you did. If it changes, it isn't only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
+8. **How the dungeon comes into it.** In a major dungeon, what you've learnt matters here. Elsewhere it may.
 9. **How it's won another way,** where it comes naturally: drained, crushed, talked down, poisoned.
-10. **What they leave.** Their weapon, or something made from them.
+10. **What they leave.** Something that was theirs.
 
 **Minibosses** are one good idea each. A strong ordinary enemy in a bad place counts: Havel, at the bottom of a narrow stair. Three attacks and a room are enough.
 
@@ -537,7 +553,7 @@ those could be changed to work the same way, weaker and always ready.
 
 **Every mine has ore in it, and every material that any gear in our game needs can be got somewhere in the province.** Where it's found makes sense: the kind of ground, who has worked it, and what the region's own people make.
 
-**In a mine.** Skyrim's mines have between 1 and 22 veins, and most have three to eight. Ours have at least four, of the ore that belongs to that region, with one richer vein near the end or behind something. Veins are where people were digging: at the face, by the carts. There's a pickaxe. In a flooded or burnt mine there's
+**In a mine.** Skyrim's mines have between 1 and 22 veins, and most have three to eight. Ours have at least four, of the ore that belongs to that region, and one of them is richer and harder to reach. Veins are where people were digging: at the face, by the carts. There's a pickaxe. In a flooded or burnt mine there's
 still ore, because that's why anyone goes back. Quarries give stone, clay, flint and salt. Tombs and Ayleid ruins give worked metal and old ingots.
 
 **Where each comes from.** Our place records name most of these already. The rest are proposals that fit the ground, marked with a star, to be checked against the lore when the list is made.
@@ -577,12 +593,13 @@ checked by a program: every material in every recipe has a source, and nothing c
 6. What's the prize, and would you walk back for it?
 7. What does the player do here that they don't do in any other?
 
-**One list for the whole province.** It holds a row for each dungeon. Each row says the kind, what the player mostly *does*, the mechanic, the found item, the boss and its kind of fight, the shape, the light, the best moment and the prize. A new dungeon is read
+**One list for the whole province.** It holds a row for each dungeon. Each row says the kind, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight and how it begins, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read
 against the list first:
 
 - No mechanic is the main one twice, unless the second is a different size and does something new with it. A pair is never used twice.
 - No boss fight of the same kind in two neighbouring places.
 - No two neighbours of the same kind, shape and light.
+- No habit. If the last three all open with an ambush at the door, or all end with a short cut back to the start, this one doesn't.
 - No trick twice. A second foreman who locked his men in isn't a surprise.
 
 **Rewards.** Half of what's worth having is off the main path, and something's worth having in each long stretch: a weapon with a name, a spell, ore, a map to somewhere, a merchant who moves to town, a short way back. The best is a thing that changes how you play. Knowing something counts too.
