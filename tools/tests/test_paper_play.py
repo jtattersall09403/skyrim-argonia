@@ -43,6 +43,19 @@ def test_somebody_sent_to_look_nowhere_does_not_lock_the_game():
     assert r.returncode == 0, r.stderr[-600:]
 
 
+def test_what_a_blow_or_a_fight_cuts_short_is_said():
+    js = f"""const P = globalThis.Paper = require({json.dumps(str(PLAY / 'core.js'))}), {{Table}} = require({json.dumps(str(PLAY / 'dm.js'))});
+      require({json.dumps(str(PLAY / 'demo.js'))}); const B = {json.dumps(bands.play())}, D = Object.values(P.dungeons)[0];
+      const fight = () => {{ const g = new P.Game(D, "health-first", B), t = new Table(g, null); g.place("man", "a", [3, 11]); g.wake("man"); g.out = []; return [g, t]; }};
+      const said = g => g.out.some(o => o.how === "stopped");
+      let [g, t] = fight(); t.carryOut([{{do: "use", id: "lev"}}]); if (!g.s.fight) throw Error("no fight"); if (!said(g)) throw Error("the lever was dropped without a word");
+      for (let n = 0; n < 40 && !g.s.fight.now; n++) g.run(.4); if (!g.s.fight.now) throw Error("no blow"); g.out = [];
+      t.carryOut([{{do: "exchange", result: "hit"}}, {{do: "use", id: "lev"}}]); if (!said(g)) throw Error("the blow dropped the lever without a word");
+      D.now = () => "The yard is on fire."; if (!t.refereeSees("x").includes("The yard is on fire.")) throw Error("the referee isn't told");"""
+    r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr[-600:]
+
+
 @pytest.mark.parametrize("d", READY, ids=lambda p: p.name)
 def test_a_ready_dungeon_can_be_finished(d):
     f = d / f"{d.name}.js"

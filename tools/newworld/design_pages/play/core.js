@@ -198,7 +198,7 @@ class Game {
     if (!p) { if (verb === "look" && !isFoe) { s.act = { type: "do", verb: "far", id, t: .5 }; return true; } this.out.push({ text: "You can't get to it from here.", how: "no" }); return false; }
     s.act = { type: "go", path: p.path, pace: pace || "run", then: { type: "do", verb, id, item, t: verb === "look" ? 1 : .6 } }; return true;
   }
-  finish(a) {
+  finish(a) { this.ended = (this.ended || 0) + 1;
     const s = this.s, id = a.id, isFoe = !!s.foes[id];
     if (isFoe) { const f = s.foes[id], d = this.foeDef[id]; s.face = Math.atan2(f.y - s.y, f.x - s.x); if (this.fire(a.verb, id, a.item) !== undefined || this.has(a.verb, id)) return; if (a.verb === "hit") return this.strikeFirst(id, "hit"); this.say(a.verb === "look" ? d.look || d.name + "." : "They don't answer."); return; }
     const t = this.get(id); if (t.gone) return; s.face = Math.atan2(t.y - s.y, t.x - s.x) || s.face; if (a.verb === "look") s.looked[id] = 1;
@@ -222,7 +222,7 @@ class Game {
     const h = isFoe ? ((this.foeDef[id].size || [0, 0, 1.8])[2]) * .6 : t.size[2] * .5, z = (isFoe ? this.z(t.map, t.x, t.y) + t.fly : this.zbase(t)) + h, l = this.line(s.map, [s.x, s.y, this.eye()], [t.x, t.y, z], id);
     s.face = Math.atan2(t.y - s.y, t.x - s.x); mage ? s.mg -= 12 : this.drop("arrows"); s.act = { type: "shot", id, isFoe, ok: l === true, by: l.id, t: .8 }; return true;
   }
-  shotLands(a) { const mage = this.build === "mage"; if (!a.ok) { if (a.by) { this.fire("shoot", a.by, mage ? "fire" : "arrow"); } return this.say("It strikes something on the way."); }
+  shotLands(a) { this.ended = (this.ended || 0) + 1; const mage = this.build === "mage"; if (!a.ok) { if (a.by) { this.fire("shoot", a.by, mage ? "fire" : "arrow"); } return this.say("It strikes something on the way."); }
     if (a.isFoe) return this.strikeFirst(a.id, "shoot"); const had = this.has("shoot", a.id); const r = this.fire("shoot", a.id, mage ? "fire" : "arrow"); if (had && r !== false) return; const t = this.get(a.id); if (t.life) { this.set(a.id, { life: t.life - 1 }); if (t.life <= 1) return this.smash(a.id); } this.say("You hit it. Nothing comes of it."); }
   one(k) { const w = this.bands.worth && this.bands.worth[this.d.band]; return w ? Math.max(.25, w[this.build] / (4 * w["health-first"])) * k : k / 2; }
   strikeFirst(id, how) { const f = this.s.foes[id], sneaky = f.state !== "hunt"; this.wound(id, this.one(sneaky ? (how === "hit" ? 3 : 2) : 1), how, sneaky && f.sus < .35); if (f.life > 0) this.out.push({ text: `${how === "hit" ? "The blow" : this.build === "mage" ? "The fire" : "The arrow"} hits ${this.callIt(id)}, who stays standing.`, how: "good" }); if (f.life > 0) { this.wake(id); this.shout(id); } else if (how === "hit") this.noise(3); }
