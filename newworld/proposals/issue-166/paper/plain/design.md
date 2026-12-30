@@ -4,7 +4,7 @@
 
 **Kind.** A plain place: an old iron mine with smugglers in it. **Where.** `mine-m17-m112`, on Cape Percar in Mudmire. **Danger band.** Dangerous (D3), so it's made for somebody of about level 25. **Length.** About forty minutes for somebody who looks about, which is the top of the guide's range for a plain place. Somebody who knows it takes about fifteen.
 
-**In a sentence.** The last giant birds in Black Marsh were shot in a sunken valley at the bottom of this mine, and you go down through the smugglers who are selling the bones and come up a well into their hall, under the bird.
+**In a sentence.** The last giant birds in Black Marsh were shot in a valley at the bottom of this mine, and the thieves who live here now are selling the bones.
 
 **Why it's longer than an ordinary mine.** The guide gives a mine eight to fifteen rooms. This one's mine has thirteen, and that part is ordinary. Our record of the place also puts a valley under it, a lake with a strongbox in it, a pyramid and a passage to another mine. Those make ten more. Each of the three parts is moved through in its own way: on foot in the dark, on foot in daylight, and under water. The numbers go up to 28 because the shaft counts as three and the gate has its own.
 
@@ -13,8 +13,8 @@
 1. **What somebody tells a friend.** "There's a valley at the bottom of the mine with skeletons in it as tall as houses. Then I climbed twenty metres up a well while they were sawing over my head, and came out beside the last one."
 2. **The best moment.** The end of the lower gallery (rooms 14 to 16). After twenty minutes of black rock you walk out into daylight, fourteen metres above a green valley with a lake in it, and the birds are standing in the water.
 3. **How it looks from the door.** A black three-legged frame in a ring of tree ferns, on a shelf cut into the side of a hill, with a white nine painted on its beam. The mine is lit by a few ship's lanterns and is otherwise black. The valley has slanting daylight. The shape that's only here is the bird: ribs like a boat's, a neck six metres long, and black quills as long as an arm.
-4. **How it sounds.** Somebody is sawing, twenty seconds at a time with a pause between. You hear it from the grass, and louder at the gate. In the great cavern it comes faintly through the rock. On the lower level it's gone, and there's only water and a slow wet snore. At the bottom of the well it's right over your head. When something big falls down in the mine, it stops.
-5. **Who's in it.** Ten smugglers who want to sell the last whole skeleton and be gone before it's talked about. A bone-cutter who works for them by the piece and hasn't been paid. Five alits who want to be let alone in their valley.
+4. **How it sounds.** Frogs. They're singing in the valley, 34 metres down, and the draught brings it up through the whole mine. You hear it from the top of the stair, in a place where there shouldn't be any. At every fork the way with the frogs in it is the way down. They stop when something goes past them, and all of them stop when something big falls. The other sound is a saw, and it belongs to the hall: you hear it at the gate, and then not again until you're at the bottom of the well.
+5. **Who's in it.** Ten smugglers who want to sell the last whole skeleton and be gone before it's talked about. A diver who works for them, and is seeing to it that they can't. Five alits who want to be let alone in their valley.
 6. **The prize.** What's in the quartermaster's box: 620 gold, jewels, moon sugar, and the offering of black feathers that was stolen from the pyramid. The war-captain at Kaal-Tzel gives her own bow to whoever brings those feathers back. There's something for each sort of player: her crossbow for an archer, her boarding hook for a fighter, the surveyor's ring for a mage, and the Wraxu Gloves for whoever creeps.
 7. **A plain place needs no answer to the seventh.** What makes it worth an evening is that it keeps opening: a stair, a dormitory, a great worked-out cavern, a valley, a lake, a drowned tunnel, and then the gate you couldn't get through at the start, from the other side.
 
@@ -22,23 +22,25 @@
 
 **From our records.** The Empire's Soulrest concession sank this shaft for iron, on slave labour, into the side of a hill. The miners broke through into a sunken valley where a last flock of wraxu had lived through the Great Burn. The guards shot all of them for their feathers. In 3E 427 the tribes rose, burned the works and killed the guards. In 4E 201 smugglers under a quartermaster use the dry levels and sell the bones. The rainwater lamp, the feather arrows by the beds, the gloves in the pyramid, the strongbox under water, the skeletons round the lake and the passage to Red Chimney are all in the place's record.
 
-**New here.** The names and habits of the crew, the guards' shooting stand on the rock, the row of overturned trucks, the pictures the miners scratched, and Teeba-Lan.
+**New here.** The names and habits of the crew, the guards' shooting stand on the rock and the pay they hid there, the row of overturned trucks, the pictures the miners scratched, and Teeba-Lan.
 
 **The hill.** The clearing is a shelf cut into its south face. Behind it and to the west the ground stands six to nine metres higher, and the valley lies under that. The valley's three holes come out on the hill's back, choked with tree ferns. Nobody outside can see down them.
 
 **The water.** Rain comes through the holes and drips from the roof. The lake, the drowned gallery and the well are one water, so they stand at one height, 34.6 metres down. What's over goes away through cracks in the limestone, as it does in the Forest of Dean.
 
-**How the bird got into the hall.** Seven skeletons have been sold, sawn small. The buyer in Gideon wants the last good one whole, for 900 gold. It came out of the valley by the rope and the well, one bone at a time, and no bone is wider than the well. In the hall they've put it together once in a timber frame and painted a number on every bone, so that his people can do it again. Now they're sawing old mine beams into boards and building its crate up round it. That's the noise. When it's done the bird comes apart, goes out by the gate and up the stair. The skeletons still standing in the valley are the ones that nobody would pay for: broken, green, or shot to pieces.
+**How the bird got into the hall.** Seven skeletons have been sold, sawn small. The buyer in Gideon wants the last good one whole, for 900 gold. It came out of the valley by the rope and the well, one bone at a time, and no bone is wider than the well. In the hall they've put it together once in a timber frame and painted a number on every bone, so that his people can do it again. Dral, who was a ship's carpenter, is making its crate round it the way a hull is made, to the shape of what goes inside: each side is cut and fitted in its place and numbered like the bones. When it's done the crate and the bird both come apart, go out by the gate a piece at a time, and up the stair. The sawing is Dral and J'mhad cutting old mine beams into boards. The skeletons still standing in the valley are the ones that nobody would pay for: broken, green, or shot to pieces.
 
-**Why everybody sits where they sit.** Alits came up out of the valley once, by the lower gallery and the track, and ate a man. So the crew nailed the end of the lower gallery shut, and since then they go down to the valley only by the well and the rope. They set a man in the track to listen. They stood a loaded truck at the top to let go on whatever came up, and put an archer over the cavern. The man in the hole is safe there from his own side's truck as long as he has it to himself. Pell watches the stair because people come down it.
+**Why it hasn't gone yet.** It stands crooked, and Safiya has been over the list four times and can't find out why. It has two left feet. Teeba-Lan, the only one of them who can breathe under water, carried every bone of it through the drowned gallery, and he brought the wrong foot on purpose. The right one is under a stone on the bottom of the lake. He comes from that coast. He was told the birds were going to be buried, and by the time he knew better there was one left. He's no fighter. But the buyer won't pay for a bird that isn't whole, and so it's still here.
+
+**Why everybody sits where they sit.** The guards' pay chest stands on top of a rock in the valley, and you can see it from the ledge. A man called Rudd went out for it. The alits followed him home, up the lower gallery, and ate him by the trucks. So the crew nailed the end of the gallery shut, and since then they go down to the valley only by the well and the rope. They set a man in the track to listen, stood a loaded truck at the top to let go on whatever came up, and put an archer over the cavern. They spiked a baulk of timber across the rails in front of the wall, to stop the truck there. Nobody has ever tried whether it does. The man in the hole is safe there from his own side's truck as long as he has it to himself. Pell watches the stair because people come down it.
 
 **What they were before.** They were the crew of a ship called the *Pelican*. When it went down, Safiya cut the boat loose with six still in the water, because the seven in it would have drowned as well. Dral, the ship's carpenter, was in the boat. He has never said anything about it, and she has never forgotten that he hasn't.
 
 **How a player can work out the story without reading anything.** Three finds, and each changes what the last one meant. All three lie where everybody passes.
 
 1. Five guards lie dead behind overturned trucks in the cavern, facing the way in from the mine. It looks like a massacre. The pictures on the wall behind them show a man standing by a bird that he comes up to the knee of, then men with crossbows and birds lying down, and then a long line of little men going up a stair. The people who killed the guards let the miners go.
-2. A bird stands on the bottom of the lake, right under the smugglers' rope, with its neck stretched up to the air and bolts in its back. It walked in to get away from them. On the flat rock, for whoever goes there, are the slots they shot through and their bundles of quills, tied and counted, that nobody ever sold.
-3. In the hall there's a bird in a frame with a number on every bone. It's the same trade again. "They were dead when I got here," says Safiya.
+2. A bird stands on the bottom of the lake, right under the smugglers' rope, with its neck stretched up to the air and bolts in its back. It walked in to get away from them. On the flat rock, for whoever goes there, are the slots they shot through, their bundles of quills, tied and counted, that nobody ever sold, and what they were paid for it.
+3. In the hall there's a bird in a frame with a number on every bone. It's the same trade again. "They were dead when I got here," says Safiya. Somebody who looks at its feet sees that they're both left feet, and that one of the numbers is in another hand.
 
 **The quest.** Nuxal-Tei of the Topal Bay Company pays nothing until Safiya is beaten. Then it's 200 gold if the smugglers are finished, and 100 if she's left there as a buyer of stolen goods. The Company also wants six pieces of iron ore. Somebody who brings the ore and hasn't beaten her gets the price of ore for it, and is told that the job isn't done. The mine has four veins of three pieces each, and three more in a sack.
 
@@ -64,18 +66,23 @@
 
 **A roof fall: what was dropped.** A wire that pulls out a prop, because the cups already use a string. A fall when somebody walks underneath, because nothing in the mine would set that off. What was kept is a fall that you cause yourself, by digging.
 
-**Read beside the Pitch Cut,** the guide's own plain dungeon, one job at a time:
+**Read beside the Pitch Cut,** the guide's own plain dungeon, by jobs. The last round's reader counted five the same, and two or three by half. This is the count now:
 
-| The job | In the Pitch Cut | Here |
-|---|---|---|
-| Who shoots first, and why | An archer across a drop, as you step out on the ledge | Meeli, when you put a pick into her vein. Somebody who doesn't dig is never shot at from there |
-| Who's found alive | One of the crew, left for dead on a shelf above the beast | A bone-cutter at his work, who isn't in trouble and doesn't want to be rescued |
-| What changes the last fight | You bring him up, and he goes for the foreman | The fall of Dral, her carpenter. Whom you talk to beforehand changes nobody's side |
-| How you get behind the boss | Up a hoist into the store, and it creaks | Up a well into the hall, and they stop sawing |
-| What the boss does | Turns a table over and shoots from behind it | Shoots from a platform in the open, then comes down for somebody |
-| How it ends | You lower a bridge to the front door | You unbar the front gate |
+| The job | In the Pitch Cut | Here | The same? |
+|---|---|---|---|
+| The living person you find: where, and what's round them | On a shelf four metres up, with the beast below him | Sitting on the sill at the foot of the well with his feet in the water, right under the boss, where everybody has to pass. Nothing threatens him | No |
+| What they're owed, and what they want | His wages, and to get out | Nothing: he's paid every week. He wants the last bird put back in the lake, and for a year he's been the reason that it hasn't been sold | No |
+| What they do at the end | Goes up and settles with the boss | Never comes up. He calls up the well when it's quiet, and asks you to send the bird down to him | No |
+| How it ends | You open the barrier, and the front door is there | The front gate opens too, which the guide asks of everybody. But first there's a bird nine metres long to decide about, and it can only leave by that gate or by that well | No |
+| The sound of the place | People singing at their work, heard from the second room, gone by the sixth | Frogs, heard from the top because they're at the bottom. They're louder the further you go, and in the valley you live by listening to them | No |
+| Getting behind the boss | Straight up from the lowest part into the room behind the barrier | The same | **Yes.** It's the best climb in the place, and it stays |
+| The daring short cut | A jump off the ledge into the dark of the great shaft, which misses the middle | A jump off the staging into the dark of the cavern. It misses three rooms, and you meet the truck from below | **Yes,** as far as the jump |
+| The richest ore | Behind the props | Under a slab with a prop | Nearly |
+| Who shoots first | An archer in a light across a great drop | A miner by a light across a great drop, whose vein you've put a pick into. Somebody who doesn't dig is never shot at from there | Half |
+| The boss's weapon | A bow, from cover | A crossbow, from a platform in the open | Half |
+| What changes the last fight | The rescued man | The fall of Dral, her carpenter | No |
 
-One job is the same, the way up from below, and the last is a cousin of it.
+**The saw, beside Fort Blackdoor's hammer.** That hammer is heard from the boat stop, gets louder on every floor, and hides your noise at the end. This saw is heard at one gate and in one well. It doesn't hide you. It takes two people to pull it, so while it's going two of the three in the hall have both hands on it. When it stops, one of them comes and looks down the well. And the only person in the mine who's on your side can talk to you only while it's going.
 
 ## The plan
 
@@ -125,7 +132,7 @@ The clearing is at 0, the upper level at -12, and the cavern's floor and the low
   21                        #.............&.,,,....#
   22                        #.===...........,*,....#
   23         ############## #.===...........25,....#
-  24         #////////?///# #.===...........,,,....#
+  24         #////////?///# #.===...........,,!....#
   25         #/C//////////# #.===..................#
   26         #//oooooooo//# #.=k=..CCCCCCCC........#
   27         #//oooooooo//# #.==!..CCCCCCCC.CC.....#
@@ -134,8 +141,8 @@ The clearing is at 0, the upper level at -12, and the cavern's floor and the low
   30         #//oooo2ooo//# #.===...............C..#
   31         #//oooooooo//# #.===..................#
   32         #//oooooooo//###..==..................#
-  33         #//oooooooo//.&...==...!CCC!..........#
-  34         #>/////o...>.27...==..................#
+  33         #//oooooooo//.&...==..................#
+  34         #>/////o...>.27...==!CCC!.............#
   35         #//////o..4..###..==..................#
   36 #############//#..#### #..==...################
   37 #.............##.....# #.......#
@@ -155,8 +162,8 @@ The clearing is at 0, the upper level at -12, and the cavern's floor and the low
   51                 #.......*....##.....C............ooo$o#      ####       #.....&....#
   52                 ###############....*C............######      #?.#       #....11....#
   53      ##########################.....C..13........#############..#########..........#
-  54      #.........!......_^_..$.....................////////////////////////..........#
-  55      #.......14.......$5_..1!....................///////////12///////////..^.......#
+  54      #.........!......_^_.!$.....................////////////////////////..........#
+  55      #.......14.......$5_..14....................///////////12///////////..^.......#
   56      #................___........................////////////////////////..........#
   57      ###########################....C...........###..####################..........#
   58                                #....C...........# #..#                  ############
@@ -196,7 +203,7 @@ The ledge is at -20. Square (x, y) here is (x - 36, y + 19) in the building.
   24 #..........................................CCCCCCC...,,,,,,,
   25 #....................................................,,,,,,,
   26 #................."""................................:::::::
-  27 #.......T........."""........................!.......:::::::
+  27 #.......T........."""........................!.......:::::b:
   28 #..................".T.................""""""........:::::::
   29 #..."""""""""".T...........!...........""""""."""....:::::::
   30 #..T""""""""""..................."""...".".".."""....::16::>
@@ -204,7 +211,7 @@ The ledge is at -20. Square (x, y) here is (x - 36, y + 19) in the building.
   32 #..."""T.""""."""""".............."".................:::::::
   33 #..T""".....""""""".......:::*.....".........T.......:::::::
   34 #..."""""...""""""........::::...""..................:::::::
-  35 #.T..""""....."...........:b9:...""..................:::::::
+  35 #.T..""""....."...........:*9:...""..................:::::::
   36 #....""""....."""..T......::::..."...................:::::::
   37 #....T.T""....""""""""..............."""T............:::::::
   38 #.."""""""...T..""""""...............""""............:::::::
@@ -270,25 +277,25 @@ It runs east from the lake, under the shaft and the hall, to the well.
 | 4. The landing | 5 by 2 | -12 | A shelf with a gate at one end and a hole at the other | A lantern | An iron gate | Talk |
 | 5. The low passage | 2 wide, 2 high | -12 | Two sharp turns | Black, then a glow | Rock, mud | An alarm to find |
 | 6. The berths | 12 by 10, 2.6 high | -12 | A low room full of hammocks | One lantern | Ship's things | Creeping, killing sleepers, or fighting three |
-| 7. The staging | 2 wide, 24 long, round two sides of the cavern | -12 | A plank walk along the top of a great hole | Black, and one small light across it | Ore on one side, nothing on the other | Digging, and what comes of it |
-| 8. The pay office | 8 by 7, 2.6 high | -12 | A square room with a desk | Black | Scorched boards | A rest, with a bed |
+| 7. The staging | 2 wide, 24 long, round two sides of the cavern | -12 | A plank walk along the top of a great hole | Black, and one small light across it. Frogs, a long way down | Ore on one side, nothing on the other | Digging, and what comes of it |
+| 8. The pay office | 8 by 7, 2.6 high | -12 | A square room with a desk | Black, and the floor is white | Forty years of pay slips, over your ankles | A rest, with a bed |
 | 9. The shelf | 5 by 4 | -10.2 | A balcony over the cavern | Black | Open rock | Taking an archer from behind |
 | 10. The squeeze | 1 wide, 15 long, 1.9 high | -12 | A crooked crack | Black | Fallen rock | Listening, and a bolt round the last corner |
-| 11. The winding floor | 10 by 11, 5 high | -12 | A machine room round a drum | Black | An iron drum, a truck | A choice about a brake |
+| 11. The winding floor | 10 by 11, 5 high | -12 | A machine room round a drum | One thread of daylight, straight down on to the drum, and moss where it falls | An iron drum, a truck | A choice about a brake |
 | 12. The ore track | 3 wide, 24 long, 2.6 high | -12 to -20 | Steeply down between rails | Black | Scraped rock, two holes | Getting out of the way |
-| 13. The cavern floor | 18 across, egg-shaped, 15 high | -20 | A great round pit, crossed from side to side | Black, with bright cracks in the west | Pick marks, trucks, pictures | Looking back up. An alit |
+| 13. The cavern floor | 18 across, egg-shaped, 15 high | -20 | A great round pit, crossed from side to side | Black, with bright cracks in the west. After the truck, a square of grey day that reaches the row of trucks | Pick marks, trucks, pictures | Looking back up. An alit |
 | 14. The lower gallery | 3 wide, 25 long, 2.8 high | -20 | Straight towards daylight | A far square of day | Sound props, wheel ruts | Passing a sleeper |
 | 15. The planks, and the hole | 3 by 3, and 8 deep | -20, and -28 | Boards over a hole | The same | The same | Finding the beam. A climb out |
-| 16. The ledge | 7 by 13, and a point to the north | -20 | A balcony over the valley | Bright | Pale cliff, tree crowns | Looking. A leap |
+| 16. The ledge | 7 by 13, and a point to the north | -20 | A balcony over the valley | Bright | Pale cliff, tree crowns, a bed left from before the wall | Looking. A leap |
 | 17. The cut path | 2 wide | -20 to -34 | Steps down a cleft, that turn back on themselves | Dim | Wet rock | Getting down unseen |
-| 18. The fern wood | about 50 by 35, 26 high | -34 | Lanes between thickets | Green day | Ferns, trunks | Being hunted |
-| 19. The flat rock | 4 by 4 | -30 | A top you climb to | Bright | A log wall | A person. A view |
+| 18. The fern wood | about 50 by 35, 26 high | -34 | Lanes between thickets | Green day, and loud with frogs | Ferns, trunks | Hearing where something isn't |
+| 19. The flat rock | 4 by 4 | -30 | A top you climb to | Bright | A log wall | A chest. A view |
 | 20. The little pyramid | 16 by 16. The room is 6 by 6, 3 high | -34 | Stepped stone, with one passage in | Bright, then black | Carved birds | Something huge asleep. Darts |
 | 21. The lake, and the black shore | 28 by 20 | -34, and 6 deep | Open water | Bright | Cliffs, bones | Swimming over a bird |
 | 22. The drowned gallery | 2 to 3 wide, 14 long | -37 | A flooded tunnel with a rope | Nearly black | Iron rings | Counting breaths |
 | 23. The sunk store | 7 by 9 | -37 | A wide flooded room | Nearly black | Nets of bone | Fish |
 | 24. The bend | 2 wide, 13 long | -37 | The tunnel, turning twice | A yellow stain ahead | Fresh pick marks | The last air, and a rope that may be cut |
-| 25. The hauling well | 3 by 3, 22 high | -33 to -12 | Straight up | Lamplight at the top | Wet black rock | A climb in time with a saw |
+| 25. The hauling well | 3 by 3, 22 high | -33 to -12 | Straight up | Lamplight at the top | Wet black rock | A person. A climb in time with a saw |
 | 26. The hall | 22 by 16 with a corner 7 by 4, 8 high | -12, with a platform at -9 | A long room round a giant bird | Lanterns, sawdust | Crates, a trestle | The boss |
 | 27. Inside the gate | 3 by 2 | -12 | A short passage | Lamplight | An iron gate | The way home |
 | 28. The cleft to Red Chimney | 2 wide | -34 | A low way out to the south | Black | Limestone | Another way in |
@@ -302,7 +309,7 @@ No two rooms in a row have the same shape.
 | 2, the burnt timbers | Yes. It's a search | 30 gold |
 | 8, 9, 10 and 11: the office, the shelf, the squeeze and the winding floor | Yes, for whoever dares to jump eight metres into the dark | The bed, 60 gold, the plan, the sack of ore and Meeli's back. They meet the truck from below, with the nearer hole behind them, and Corvus comes down after it unhurt |
 | 15, the hole | Yes. It's a trap with gold in it | Four pieces of gold ore |
-| 17, 18, 19 and 20: the path, the ferns, the rock and the pyramid | Yes, for whoever leaps | Teeba-Lan and what he knows, the second bed, the gloves, and the shelf for the feathers. The two alits come to the shore, which is where they come out for air if they turn back |
+| 17, 18, 19 and 20: the path, the ferns, the rock and the pyramid | Yes, for whoever leaps | The guards' pay, the quills, the gloves, and the shelf for the feathers. They can see the chest from the water, and nobody has to have been this way to meet Teeba-Lan or to have a say about the bird. The two alits come to the shore, which is where they come out for air if they turn back |
 | 28, the cleft | Yes. It's the back way out | Nothing |
 
 **One short cut has been closed.** There used to be a little door in the plank wall between the cavern and the gallery, so that somebody who jumped off the staging had nothing more to do with the truck. The wall is now nailed shut, and only the truck breaks it. A fall down the shaft isn't a short cut either: from the top it's 17 metres on to burnt points, which is more than any of the three players has, and from the lower flights it ends five metres under the landing.
@@ -321,6 +328,7 @@ No two rooms in a row have the same shape.
 | The flat rock | 4 | Everybody. Alits can't | It's shelter |
 | The hauling well | 22, counting the kerb | A warrior, with 6 stamina to spare. An archer easily. A mage with one potion | This is the way on. Two stamina potions lie in the sunk store below it |
 | Safiya's platform | 3, and its floor stands out a metre over its posts | Nobody, except by its steps | See the fight |
+| The bird in its crate | 4.6. The boards lean out as they go up, because the ribs are wider than the legs | Nobody without a trick. If somebody does get up, she shoots at them from wherever she is, in either stage: see the fight | Nobody can fight from up there |
 | The valley's roof | 26 | Nobody. It leans in from every side to the holes | The valley can't be entered or left by the sky |
 
 **Nobody can be stuck.** The plan checker passes it from the clearing (`plan.json`) and from the cleft (`plan-from-red-chimney.json`), and again with every tall wall climbed. The front way leaves out coming round overland to the cleft, because that means getting through all of Red Chimney first.
@@ -331,7 +339,7 @@ No two rooms in a row have the same shape.
 
 ### 1. The clearing
 
-**From the edge.** A shelf of grass cut into the hill, tree ferns all round it, and the headframe. The mouth of the shaft is boarded over between the frame's legs, and black shows through the gaps. Beside it a stair goes down through a doorway cut in the bank. Warm air comes up it and smells of leaves. So does the sound of sawing. By the doorway is a stone lamp full of rainwater, with a green frond, a yellow one and a brown one laid across it.
+**From the edge.** A shelf of grass cut into the hill, tree ferns all round it, and the headframe. The mouth of the shaft is boarded over between the frame's legs, and black shows through the gaps. Beside it a stair goes down through a doorway cut in the bank. Warm air comes up it and smells of leaves, and a long way down in it there are frogs. By the doorway is a stone lamp full of rainwater, with a green frond, a yellow one and a brown one laid across it.
 **What happens.** Nothing. It's a rest, and the only daylight for a while.
 **What there is to notice.** Boots have trodden the grass to the stair.
 **The lamp does nothing, and looks it.** People of the coast lay a frond on it as they pass, for the ones who went down. The fronds of three ages say so.
@@ -352,53 +360,63 @@ The old lower stair fell in here when the works burned. Beams stand on end, burn
 
 ### 4. The landing
 
-A lantern, a shut gate, and at the other end the hole where the passage starts. The gate has a barred opening in it at the height of a face.
-**What you see through the bars.** Lamplight, sawdust in the air, and a crate with its lid off. In it, on straw, lies one bone as long as a man, with a white 31 painted on it.
-**What happens.** J'mhad comes to the bars and speaks first. He'll fetch Safiya for anybody who talks about money. See "Paying, and who can be talked to". **Cover.** The gate's own recess.
+A lantern, a shut gate, and at the other end the hole where the passage starts. The gate has a grating in it at the height of a face, of iron strap with holes that two fingers would go through. Sawing comes from behind it. The frogs come from the other way.
+**What you see through the grating.** Lamplight, sawdust in the air, and a crate with its lid off. In it, on straw, lies one bone as long as a man, with a white 31 painted on it.
+**What happens.** Nothing, to somebody who only looks. Try the gate and it rattles, and J'mhad comes. He's friendly, he does all the talking, and he stands to one side of the grating while he does it. A woman's voice behind him says what things cost. From then on the hall knows that somebody's out here, and this is what each side does about it.
+
+| What you did | What they do |
+|---|---|
+| Left the gate alone | Nothing. Nobody knows you've come |
+| Paid for leave to dig | "Sing out Pelican." They think you're in the mine with a pick, and they go on sawing |
+| Talked, and didn't pay | J'mhad wishes you good morning. As you turn away he puts a hand on a tarred string beside the gate and pulls it three times, and some way off tin cups clink three times. That's the berths told. Then they go back to the saw and wait for two pulls, which would mean that it's been dealt with. If the two pulls haven't come by the time you see the valley, Safiya stops the saw and has the rope cut, and they listen at the well |
+
+**What there is to notice.** The string, through the grating. The three clinks.
+**What somebody who knows does.** They keep their hands off the gate. Or they talk, beat the berths, and pull the string twice themselves. Orvo knows about the two pulls and will say so, if he's the last one left and hurt. **Cover.** The gate's own recess.
 
 ### 5. The low passage
 
-**The trap: a string of cups.** After the second turn, two metres before the berths, tarred twine is stretched from wall to wall at the height of a shin. It pulls a string of tin cups, and everybody in the berths is on their feet two seconds later.
+**The trap: a string of cups.** It's the same string. After the second turn, two metres before the berths, it crosses from wall to wall at the height of a shin. It pulls a row of tin cups, and everybody in the berths is on their feet two seconds later.
 **What there is to notice.** A nail low in the wall with a few turns of twine round it.
 **Cover.** The two corners. Somebody who thinks of going back into them can take three people one at a time.
 
 ### 6. The berths
 
-**From the way in.** Six black props, four hammocks hung between them at chest height, and two of them full. A man on a stool under a lantern sews sailcloth with his back to you.
+**From the way in, if nobody's been told.** Six black props, four hammocks hung between them at chest height, and two of them full. A man on a stool under a lantern sews sailcloth with his back to you.
+**If the string was pulled three times.** No lantern. Two hammocks are empty, and they're still swinging. Bassus stands against the wall just inside, on the left, with the bar up over his shoulder. Tiran is on the right behind a prop. Orvo is at the far end with a hand over the lantern, and uncovers it when the bar comes down.
 **Who's there.** Orvo, awake, with a hatchet and an iron-plated sewing palm. Bassus, asleep, who is big and swings a capstan bar. Tiran, asleep, hardly twenty, quick with two knives and frightened.
-**What happens.** That's the player's choice. They can creep round by the north and east walls and touch nobody, kill the sleepers in their hammocks, take Orvo first and quietly, or walk in and fight three at once.
+**What happens.** If they're asleep, that's the player's choice. They can creep round by the north and east walls and touch nobody, kill the sleepers in their hammocks, take Orvo first and quietly, or walk in and fight three at once. If they're waiting, the way through is to send something in first: a light on the floor, an arrow at the first prop. The bar comes down on nothing, and that's when to go in.
 **What a shield does.** It isn't the answer. Orvo's heavy blow knocks it aside. Bassus's bar comes through it. Tiran goes round by the wall and comes at your back.
 **Tiran.** Tell him to go and leave him room, or put the other two down, and he runs. He never hurts whoever let him by. But he hammers on the gate and shouts, and then the hall is listening when you come up the well.
 **Cover.** The props stop Bassus's bar dead. The hammocks hide whoever is behind them, and stop nothing.
-**How a first-time player dies.** They hit the string and stand in the doorway behind their shield.
-**What you find.** Ninety gold in a stocking, twelve arrows fletched with wraxu feathers, and Orvo, who will tell what he knows if he's the last one left and hurt.
+**How a first-time player dies.** They talk at the gate, walk in out of the passage and never see the bar. Or they hit the string and stand in the doorway behind their shield.
+**What you find.** Ninety gold in a stocking, twelve arrows fletched with wraxu feathers, and Orvo, who will tell what he knows if he's the last one left and hurt: the word, the two pulls, and what happens when somebody tries to climb up to Safiya.
 
 ### 7. The staging
 
-**What you see.** Without a light, boards that ring hollow, and cold air from below. A plank walk two metres wide goes round the top of a cavern that no torch reaches across. Daylight shows in thin lines far down in the west: that's where you're going, and it takes a good while to get there. On the far side, a little above you, there's one small yellow light behind a boulder. Somebody is over there, tapping at something.
+**What you see.** Without a light, boards that ring hollow, warm air from below, and the frogs, which have an echo now. A plank walk two metres wide goes round the top of a cavern that no torch reaches across. Daylight shows in thin lines far down in the west: that's where you're going, and it takes a good while to get there. On the far side, a little above you, there's one small yellow light behind a boulder. Somebody is over there, tapping at something.
 **The iron.** The first vein is five metres in, and a good pick with a new handle is stuck in it. It's the only whole one in the mine.
 **The trap: somebody else's vein.** Meeli was put on that shelf to watch the cavern for alits. She has been digging on her own account for a month, and nobody else in the crew knows about it. She takes no notice of footsteps on the staging, because the crew use it. The first stroke of a pick is something else. The tapping stops. The light goes out. Two seconds later there's an arrow. After that she shoots at anybody on the open planks for as long as she lives.
 **What there is to notice.** The tapping, the light, and a pick with a new handle in a mine that closed long ago.
-**What else puts her light out.** The cups, or somebody coming within a few metres of her shelf, or landing on the cavern floor.
+**What else puts her light out.** The cups, the roof coming down, or somebody landing on the cavern floor.
 **What works.** Go by without digging, and take her from behind (room 9). Dig, and run for the nearest tub. Shoot back at where the light was. Or don't come this way for iron at all until she's dead.
 
 | Vein, three pieces each | What's different about it |
 |---|---|
 | By the way in | It's Meeli's. The first stroke also wakes anybody still asleep in the berths |
-| Half-way along, the richest | It holds up a slab. The first piece comes out easily, and a prop creaks. With the second the roof comes down, a second and a half after the stroke |
+| Half-way along, the richest | There are two bands, one over the other, and the upper one holds up a slab. The lower gives one piece easily, and a prop creaks. A stroke in the upper brings the roof down a second and a half later |
 | Over the trucks, in the cavern | It's three metres up and can only be reached from on top of the trucks, in full view of her shelf |
 | In the lower gallery | It lies behind the plank wall. The sleeper further on hears every stroke |
 
 **What there is to notice about the slab.** Everything on this staging is under a grey skin of old dust. On the boards below the slab there's a little cone of clean grit, no bigger than a hand, and the wedge under the prop isn't home.
 **What somebody who knows does.** They knock the wedge in, and dig in peace. Or they dig, and are three metres off by the time it lands.
-**When the roof comes down, the sawing stops.** It's the first time it has. A minute later it starts again. The hall took it for the old mine falling in, and sent nobody.
+**When the roof comes down, the frogs stop.** All of them, all at once, and it's the first time that it's been quiet since the grass. After a minute one starts, and then the rest. That's how somebody learns what frogs do, before they need it. The hall is behind 14 metres of rock and takes it for the old mine falling in.
 **The edge.** It's eight metres to the floor of the cavern, which hurts nobody. The rock leans out over the floor, so there's no coming back up it. What that leaves out is in the table above.
 **Cover.** Two ore tubs and the corner. Each stops an arrow from the shelf.
 **How a first-time player dies.** They go on digging to see what the light meant.
 
 ### 8. The pay office
 
-**A rest, with a bed.** A cot, a desk with 60 gold and a tally book, and an empty rack of pigeonholes. An old plan on the wall shows a dotted line from "new find" at the bottom of the mine to the hauling well beside the gate. Somebody has written "drains to here. Floods." Whoever looks at it knows how they'll get behind the gate. It isn't needed. **Cover.** The desk, and the corner of the way in.
+**A rest, with a bed.** A cot, a desk with 60 gold and a tally book, and an empty rack of pigeonholes. What was in the rack is on the floor: forty years of pay slips, white, over your ankles, and they rustle. A path has been kicked through them from the door to the cot, and none to the crack in the east wall. An old plan on the wall shows a dotted line from "new find" at the bottom of the mine to the hauling well beside the gate. Somebody has written "drains to here. Floods." Whoever looks at it knows how they'll get behind the gate. It isn't needed. **Cover.** The desk, and the corner of the way in.
 
 ### 9. The shelf
 
@@ -415,17 +433,19 @@ A crack through a roof fall, a metre wide and just high enough to stand in, with
 
 ### 11. The winding floor
 
-**What you see.** An iron winding drum taller than a person, with a cable on it. The cable goes to a truck heaped with rock at the head of a slope, and a long brake lever is all that holds it.
+**What you see.** A thread of daylight as thick as an arm comes down through an old wire hole in the roof, all the way from the hill, and falls on an iron winding drum taller than a person. There's moss on the drum where it falls. A cable goes from the drum to a truck heaped with rock at the head of a slope, and a long brake lever is all that holds it. The frogs come up the slope.
 **Who's there.** Corvus Pell, the brother of the man under the stair, on his heels behind the drum with a mallet and a loaded crossbow. He has seen your light and he keeps still.
 **What happens.** Go round the drum, and you fight him. Start down the track, and he lets you go eight metres and throws the brake. Kill him, and you can throw it yourself, with nobody in front of it but his friend. **It has to go,** one way or the other: only the truck breaks the wall at the bottom.
+**Why he'd throw it at all,** when the wall is what keeps him alive: there's the baulk across the rails at the bottom, and he believes in it.
+**If you've been loud and jumped off the staging,** he was at the end of the squeeze. He hears you land, and goes back to his drum.
 **What there is to notice.** Nutshells on the floor behind the drum, some of them wet. A truck in a dead mine has no reason to be loaded.
 **Cover.** The drum stops a bolt. So does the truck, while it's there.
 **How a first-time player dies.** Not here. Eight metres further on.
 
 ### 12. The ore track
 
-**What you see.** Two rails, slick sleepers, and rock scraped smooth between the height of a knee and a shoulder. A square hole is cut in the right-hand wall some way down, and another in the left near the bottom.
-**The trap: the truck.** Something clanks behind you and iron wheels start to turn. It does 9 metres a second, it fills the tunnel, and it kills anybody.
+**What you see.** Two rails, slick sleepers, and rock scraped smooth between the height of a knee and a shoulder. The tunnel is three metres wide. A square hole is cut in the right-hand wall some way down, and another in the left near the bottom.
+**The trap: the truck.** Something clanks behind you and iron wheels start to turn. It does 9 metres a second. It's 1.8 metres wide and runs down the middle, with 60 centimetres on either side, and what's heaped on it sticks out over those. Anybody in the tunnel with it is killed.
 
 | Where they go, from eight metres down | How far | At a sprint | The truck gets there in |
 |---|---|---|---|
@@ -434,22 +454,24 @@ A crack through a roof fall, a metre wide and just high enough to stand in, with
 
 Somebody who jumped off the staging comes at it from the bottom. Eight metres up, he throws it. The second hole is six metres behind them, which is 0.9 seconds, and the truck takes 1.8.
 
-**There's a man in the first hole.** Hask has listened there for alits for two weeks, and he has worked out what happens to whoever isn't in it. "There's only room for one," he says, and puts both hands on your chest. Turn aside, and he goes past you on to the rails.
+**There's a man in the first hole.** Hask has listened there for alits for two weeks, and he has worked out what happens to whoever isn't in it. He knows about the baulk as well. "It won't hold!" he shouts up the track when the wheels start. "You'll have the wall down, you fool!" Then you're in his hole. "There's only room for one," he says, and puts both hands on your chest. Turn aside, and he goes past you on to the rails.
 **How a first-time player dies.** They look back to see what the noise is. Or they get into the hole and are pushed out of it.
-**After.** The truck crosses the end of the cavern floor and goes through the plank wall. It ends against the rock on the north side of the gap, clear of the way through. The sawing stops. Something breathes in on the far side of the wall, and comes. Corvus comes down the track to see what he's caught.
+**What the truck does at the bottom.** It comes out of the tunnel and goes straight on across the cavern floor for 18 metres, two seconds more, and kills whoever is within a metre of the rails, all the way. It goes over the baulk without slowing, hits the wall with two tonnes behind it, and the planks go down flat. The truck slews to the north, and when the dust clears it's lying on its side against the rock at squares 53 to 55, 50 to 52, two metres clear of the way through.
+**After.** The frogs have stopped. In that quiet something breathes in on the far side of the wall, and comes. A square of grey daylight lies across the cavern floor as far as the row of trucks. Warm air blows through it. Corvus comes down the track to see what he's caught, and sees the wall.
+**What the hall does.** They felt it through the floor. The saw stops, and J'mhad goes to the gate and listens. The rule was that Corvus sends word if anything comes up. Nobody comes, and nothing scratches. Between them and the mine there's an iron gate, and Safiya would sooner finish and be gone than stand about. After two minutes she says "Well? It won't cut itself", and they start again. Somebody who fights nobody and leaps can be at the foot of the well in under a minute. Then it's still quiet up there, the lamplight still comes down, and Teeba-Lan holds up the flat of his hand: wait.
 **Cover.** The two holes.
 
 ### 13. The cavern floor
 
 **What you see.** The bottom of the great hole. Pick marks go up the walls out of sight, and the staging is a line against the dark. A row of trucks lies on its side with five dead guards behind it, and thorn darts between the bones of their necks. The miners' pictures cover the south wall. The surveyor who sat with the guards has a silver ring with a nine cut in it. It gives back magicka half as fast again, and it's the best thing here for a mage.
-**The living danger.** One alit, asleep against the far side of the plank wall until the wall comes down on it. It arrives across the rails while the player is looking at what the truck did.
-**What there is to notice about the wall.** New planks nailed from this side, daylight between them, and the planks at the bottom scratched white from the other side.
+**The living danger.** One alit, asleep in the gallery three metres behind the wall, until the wall comes down in front of its nose. It arrives across the rails while the player is looking at what the truck did.
+**What there is to notice about the wall.** New planks nailed from this side, daylight and frogs between them, and the planks at the bottom scratched white from the other side. Two metres in front of it a baulk is spiked across the rails with four nails.
 **Cover.** The row of trucks is chest-high. It stops arrows from the shelf for whoever keeps west of it, and an alit can't get over it. Standing on it is safe from it.
 **How a first-time player dies.** They stop to look at the pictures while something is coming through the hole behind them.
 
 ### 14. The lower gallery
 
-A speck of daylight a long way off, with something brown heaped in front of it, breathing. That's the second alit, beyond the planks. The crash made it lift its head and put it down again, because things have always fallen in this mine. It gets up when somebody treads on the planks or comes within ten metres. The gallery is three metres wide, and it can only come straight. **Cover.** None, but for the hole. **How a first-time player dies.** They run for the light.
+A white square of daylight a long way off, too bright to see anything in, with something brown heaped in front of it, breathing. That's the second alit, beyond the planks. The crash made it lift its head and put it down again, because things have always fallen in this mine. It gets up when somebody treads on the planks or comes within ten metres. The gallery is three metres wide, and it can only come straight. **Cover.** None, but for the hole. **How a first-time player dies.** They run for the light.
 
 ### 15. The planks, and the hole under them
 
@@ -462,9 +484,10 @@ A speck of daylight a long way off, with something brown heaped in front of it, 
 
 ### 16. The ledge
 
-**What you see.** The valley. Three holes in the roof, slanting light, the lake under the north end of the ledge, bones standing in the water, a pyramid, a flat rock with a thread of washing on it.
-**What calls you across it.** On the rock somebody is sawing at a bone with a small saw. They look up, see you, and put a finger to their lips.
-**Three ways down.** The cut path, which is out of sight and comes out behind ferns. The cliff, which is slow. Or a leap from the north end, fourteen metres into six metres of water, which hurts nobody. The splash brings the two hunting alits to the shore.
+**What you see.** For a moment only white. Then the valley. Three holes in the roof, slanting light, the lake under the north end of the ledge, bones standing in the water, a pyramid, and the loudest frogs you've ever heard. In the middle a flat rock sticks up out of the ferns, and on top of it there's a chest with brass bands, shining in the sun.
+**What calls you across it.** The chest. Somebody has scratched a drawing of it on the wall here, and a drawing of a man with no head beside it.
+**What you find.** The bed where the crew's watchman slept, before there was a wall. It's the second bed.
+**Three ways down.** The cut path, which is out of sight and comes out behind ferns. The cliff, which is slow. Or a leap from the north end, fourteen metres into six metres of water, which hurts nobody. The splash stops every frog in the valley, and brings the two hunting alits to the shore.
 **Cover.** None. Nothing down there can reach it.
 
 ### 17. The cut path
@@ -474,24 +497,18 @@ About 48 steps in a cleft, with one turn. **Cover.** The turn. Nobody in the val
 ### 18. The fern wood
 
 **Who's there.** Two hunting alits. They walk the lanes. When they've seen somebody they come from wherever they are, and the thickets hide them until they're six or eight metres off.
+**What there is to hear.** Frogs, in eight places in the wood, all the time. Frogs stop when something big goes by, here as anywhere. So there's always a hole in the noise, and it moves, and that's where the alit is. If there are two holes, you know where both are. If the frogs beside you stop and you haven't moved, get behind a trunk. Somebody who runs makes a hole of their own, and then can't tell the difference. Somebody who creeps doesn't. Round the pyramid's door there are no frogs at all, and there never have been while she sleeps there.
+**What they live on.** Frogs, and fish from the shallows.
 **The ground.** The thickets are taller than a person, and nobody sees through them, so a player who creeps from one to the next can cross the wood without a fight.
 **Cover.** The trunks stop a rush. The flat rock, the pyramid's top and deep water are out of their reach. Nobody can stay there and shoot for ever, because once they've been hit from above they go in among the ferns and stay there.
-**How a first-time player dies.** They watch the lane that the first one is coming down.
+**How a first-time player dies.** They watch the lane that the first one is coming down, and it has gone quiet behind them.
 
 ### 19. The flat rock
 
-**What you find.** The guards' shooting stand: a log wall with slots in it, boxes of rusted bolts, and bundles of quills. One is sound and worth money. There's a bedroll, which is the second bed.
-**Teeba-Lan.** An Argonian from Soulrest who cuts bone for a living. He isn't one of the crew, and he isn't in trouble. He sleeps up here because alits can't climb, and he works here because it's dry. Safiya pays by the piece, a hundred for each bird. He has done eight, and she has told him "when it's sold" since the first. He wants the money to buy back his mother's boat. He won't leave without it, and he doesn't want rescuing.
-**What he's worth, to somebody who sits down with him.**
-
-- The way to the well. "Hand on the rope. Where there's a rag, there's air."
-- The wood. The two in the ferns drink at the north end when the light's off the water. The big one doesn't get up unless she's trodden on.
-- Safiya. "She won't come down off that platform. I've seen her sleep on it. She'd come down for Dral, I think. She wouldn't for me."
-- Two stamina potions, for whatever's in your pack that he can eat.
-- The feathers. He found them, and he told her to leave them where they were.
-
-He keeps back the fish unless he's asked.
+**What you find.** The guards' shooting stand: a log wall with slots in it, boxes of rusted bolts, and bundles of quills. One is sound and worth money. The chest is what they were paid for it: 240 gold and two garnets, in little bags with a man's number on each. They hid it here from one another, and they all died in the cavern on the same day. It isn't locked.
+**What it's for.** From up here all of the wood can be heard at once. It's the best place to learn where the alits walk before going on to the pyramid.
 **Cover.** The log wall. That's what it's for.
+**How a first-time player dies.** On the way back.
 
 ### 20. The little pyramid
 
@@ -520,16 +537,27 @@ He keeps back the fish unless he's asked.
 
 ### 25. The hauling well
 
-**What you see.** Black water, a stone sill with steps cut down into it, a greased chain, and a square of lamplight a long way up with somebody sawing over it.
+**What you see.** Black water, a stone sill with steps cut down into it, a greased chain, and a square of lamplight a long way up with somebody sawing over it. On the sill, an arm's length from you, somebody is sitting with their feet in the water.
+**Teeba-Lan.** An Argonian from Soulrest, thin and green, with a bone saw on his belt. He's the crew's diver, and he slings whatever goes up on the chain. He doesn't shout. He puts a finger to his lips and waits for the saw. **He talks only while they're sawing,** and stops in the middle of a word when they stop. In four spells of it he says:
+
+- "They saw, we talk. They stop, you hush. The one-eared one comes and looks down."
+- "Two on the saw, and her on the platform with her list. She'd come down for Dral, I think. She wouldn't for me."
+- "She's looking for what's wrong with it. It's got two left feet. I ought to know. I carried it."
+- "When you're finished up there, don't let it go out by the gate. Send it down to me. It came out of that lake."
+
+He wants nothing for this and has nothing to give. He won't fight, he won't go up, and he's not in any trouble.
+**If they've been warned,** nobody is sawing, so he can't say anything. The lantern up there is covered. He looks at you, points up, and holds up three fingers. That's the last sign that they know.
+**If somebody hurts him** he's gone into the water without a splash, and the chain shakes. That's a warning too.
+**The box.** It hangs four metres down at the end of the chain, and anybody who dives sees it: iron straps, and a brass lock that opens only to her key. "It's locked," he says. "I've looked." It can't be lifted from below.
 **The climb.** 22 metres from the sill to the top of the kerb takes 15 seconds and 166 stamina. The chain can't be climbed, and it rattles.
-**The sound.** The saw goes for twenty seconds and stops for eight. Whoever comes over the top while it's going isn't noticed until they strike or go more than three metres from the kerb. In a pause they are.
-**If the hall was warned,** nobody's sawing. A voice up there says "Listen." They're all three turned towards the well.
+**The saw.** It goes for twenty seconds and stops for eight. While it's going, Dral and J'mhad stand face to face with both hands on it and their weapons against the trestle, and it takes them a second to let go. In a pause J'mhad walks over, leans on the kerb and looks down, and whoever's in the top half of the well is seen. The climb takes fifteen of the twenty seconds. Whoever comes over the top while it's going isn't noticed until they strike, or go more than three metres from the kerb.
+**If the hall was warned,** nobody's sawing. All three are turned towards the well with their weapons in their hands, and somebody up there says "Listen."
 **Cover.** None, and none is needed until the top. There's a crate three metres from the kerb.
-**How a first-time player dies.** They start when the saw stops, because it's quiet.
+**How a first-time player dies.** They start when the saw stops, because that's when nobody seems to be working.
 
 ### 26. The hall
 
-The boss is here, and the next part is about her. When it's over, the windlass takes half a minute to bring up the box.
+The boss is here, and the next part is about her. When it's over, the windlass takes half a minute to bring up the box. Then there's the bird. See "And then the bird". **Something that's easily missed:** its feet.
 
 ### 27. Inside the gate, and the short way out
 
@@ -539,18 +567,18 @@ Her key takes off the chain, and the beam lifts. Outside is the landing you stoo
 
 Low, black and 300 metres long. It comes up in the hole under the lowest of Red Chimney's eleven floors, which a family there opened and has never explored.
 
-**Coming in that way.** Somebody meets the valley first, with the alits between them and everything. The bones in the water come before anybody has told them about birds. The gallery ends at a wall of planks nailed from the other side, so they go on by the rope. They reach the hall from below as everybody does, and Safiya is just as hard. Teeba-Lan can still tell them how it all lies. Then the gate opens from the inside on to a landing they've never seen, and the mine is a cellar to be searched from the top, with the berths, the truck and the guards in it. The pictures then explain the bones, where otherwise the bones explain the pictures. Nothing on that way depends on having been in the mine. They need six pieces of ore, and the only pick is on the staging, so Nuxal-Tei's errand still takes them there.
+**Coming in that way.** Somebody meets the valley first, with the alits between them and everything. The bones in the water come before anybody has told them about birds, and the frogs have been getting louder for 300 metres. The gallery ends at a wall of planks nailed from the other side, so they go on by the rope. They reach the hall from below as everybody does, and Safiya is just as hard. Teeba-Lan tells them how it all lies. Then the gate opens from the inside on to a landing they've never seen, and the mine is a cellar to be searched from the top, with the berths, the truck and the guards in it. The pictures then explain the bones, where otherwise the bones explain the pictures. Nothing on that way depends on having been in the mine. They need six pieces of ore, and the only pick is on the staging, so Nuxal-Tei's errand still takes them there.
 
 ## Paying, and who can be talked to
 
 **Safiya is the boss, and nobody gets past her.** She can't be bought, talked round or frightened off, at the gate or in the hall. Nobody who has seen the hall goes home and talks about it. That's her one rule, and her reason is that the bird is worth 900 gold and a rope. And nobody outside pays for anything short of it: Nuxal-Tei's purse stays shut until she's beaten.
 
-**What can be bought, at the bars.** Leave to dig. It costs 200 gold and a decent case (Speech of 50 in the game). Then:
+**What can be bought, at the grating.** Leave to dig. It costs 200 gold and a decent case (Speech of 50 in the game). J'mhad does the selling, and Safiya is only a voice behind him. "How much has it got?" she says. Then:
 
-- she gives you a word to sing out, "Pelican", and everybody between the gate and the track lets you by: the berths, Meeli, Corvus and Hask. Meeli watches you dig her vein, and doesn't like it;
-- she buys stolen goods through the bars at a third of their worth;
+- you're given a word to sing out, "Pelican", and everybody between the gate and the track lets you by: the berths, Meeli, Corvus and Hask. Meeli watches you dig her vein, and doesn't like it;
+- J'mhad buys stolen goods through the grating, at the price any trader would give;
 - Pell under the stair has met you already. He goes for everybody who comes down, and she says so without shame;
-- the wall stays shut. "You dig this side of it." Whoever throws the brake lets the alits in, and Corvus and Hask turn on them for it;
+- the wall stays shut. "You dig this side of it." Corvus believes in his baulk, but he isn't going to have anybody else try it, and he and Hask turn on whoever throws the brake;
 - the gate stays shut, and the three in the hall are as deadly as ever: "You paid for the iron. You didn't pay for this."
 
 So somebody of level 25, with 200 gold in their pocket, can buy a quiet walk through the first half of the mine and come out with iron. For the rest they still have the prop, the planks, the alits, the fish and the climb to deal with, and Safiya at the end of it.
@@ -561,43 +589,49 @@ So somebody of level 25, with 200 gold in their pocket, can buy a quiet walk thr
 
 **Who she is.** A Redguard of fifty who was a ship's quartermaster and runs this place like a ship. She isn't cruel. She's a thief who once cut a boat loose from people who were swimming towards it, and was right to.
 
-**How she comes in.** You hear her at the gate at the start. When you come up the well she's on a platform beyond the bird's skull with a lantern and a list. Dral, sixty, the ship's carpenter, and J'mhad are at a trestle south of the bird, one on each end of a saw.
+**How she comes in.** You hear her voice at the gate at the start. When you come up the well she's on a platform beyond the bird's skull with a lantern and a list, going over the numbers for the fifth time. Dral, sixty, the ship's carpenter, and J'mhad are at a trestle south of the bird, one on each end of a saw, and Dral's end is by the foot of her steps.
 
 **What you have to work out.** Two things. She won't shoot through the bird, and she walks, so you have to keep going round it. And she won't come down for anything but Dral.
 
 **The room.** On the sheet, `=` is her platform, and every `C` is something that stops a bolt.
 
-- **The bird** stands across the middle of the hall, eight metres long, with its half-built crate boarded up round its legs and straw sewn into its ribs. From the floor to twice the height of a person it's as good as a wall. Its tail is towards the well and its head is towards her.
+- **The bird** stands across the middle of the hall, eight metres long, with its half-built crate boarded up round its legs and straw sewn into its ribs. From the floor to more than twice the height of a person it's as good as a wall. The boards lean out as they go up, so nobody climbs it. Its tail is towards the well and its head is towards her.
 - **Her platform** is three metres up at the west end, ten metres long, and stands out a metre over its posts. Nobody climbs that. The steps are at its south end, and their foot is in the far corner of the hall from the well.
-- **She has three places** on it: the north end, the middle and the south end. After each bolt she walks to another. At a walk that's three and a half metres, 3.2 seconds, or seven metres, 6.4 seconds. Then she takes about a second to aim. So there's a bolt every four to seven and a half seconds, and you can see where the next will come from. None of that depends on how fast a crossbow winds.
-- **What she can see,** worked out on the plan's own squares with the heights in. From the north end she reaches 84 of the 108 squares north of the bird and 24 of the 177 south of it. From the south end it's 14 and 152. From the middle it's about half of each. Close in against the bird's side, only the end of the platform on that side reaches you. **So there are two strips that are safe, one along each side of the bird, and each stops being safe when she walks to its end.** Between them it's about eight metres round the tail, a second and a half at a run.
-- **Nobody can shoot at her from safety.** The squares that she can never hit are behind the crates and under the platform, and she can't be seen from any of them.
+- **She has three places** on it: the north end, the middle and the south end. After each bolt she walks to another. At a walk that's three and a half metres, 3.2 seconds, or seven metres, 6.4 seconds. Then she takes about a second to aim. So there's a bolt every four to seven and a half seconds, and you can see where the next will come from. That's if she has wound the crossbow by the time she gets there. How long that takes, and whether she can do it walking, has still to be measured: it's in trial 6, and the plainer version keeps the same times.
+- **What she can see,** worked out on the plan's own squares with the heights in. From the north end she reaches 84 of the 108 squares north of the bird and 27 of the 172 south of it. From the south end it's 13 and 154. From the middle it's 54 and 106. Close in against the bird's side, only the end of the platform on that side reaches you. **So there are two strips that are safe, one along each side of the bird, and each stops being safe when she walks to its end.** Between them it's nine metres round the tail, 1.7 seconds at a run, or seven round the head, right under her.
+- **Nobody can shoot at her from safety.** There are 51 squares that she can never hit. They're behind the crates, against the bird, and in the corner by the gate, and she can't be seen from any of them.
 
-**Running straight at her.** This is what most fighters try first, so here it is in seconds.
+**Running straight at her.** This is what most fighters try first, so here it is in seconds. The distances are the shortest ways on the plan's own squares, found by a program.
 
-| Seconds | What happens |
-|---|---|
-| 0 | You come off the kerb. The steps are 26 metres away by the south side, past the trestle, or 30 by the north side, under her eyes. That's 5.0 or 5.8 seconds at a run, 3.7 or 4.3 at a sprint |
-| 1.5 | Her first bolt. On the south side the bird may stop it, if she was at the north end or the middle |
-| 1 to 2.5 | Dral lets go of the saw and walks to the foot of the steps. It's six metres. The steps are two metres wide, and so is he, with the maul |
-| 5 | You're at the foot of the steps with Dral in front of you, J'mhad's boathook behind you, and no bird |
-| 5.7 to 9 | Her second bolt, straight down the steps |
+| Seconds | Somebody who came over in a pause | Somebody who came up under the saw |
+|---|---|---|
+| 0 | All three see them at the kerb. The foot of the steps is 19 metres away by the south side, or 23 by the north, under her eyes | They've got three metres from the kerb before anybody looks up. It's 15 metres from there |
+| 1 | Dral has let go of the saw | The same |
+| 1.5 | Her first bolt. On the south side the bird stops it, if she's at the north end. If she's in the middle, it stops it for whoever keeps close in | The same |
+| 2.0 | Dral is on the bottom step with the maul. His end of the saw is four metres from it. The steps are two metres wide, and so is he | The same |
+| 2.2 to 3.5 | They're there: 2.6 at a sprint, 3.5 at a run, 3.3 and 4.4 by the north | 2.2 at a sprint, 2.9 at a run |
+| 5.7 to 9 | Her second bolt, straight down the steps, with Dral in front of them and J'mhad's boathook behind | The same |
 
-Somebody may still get past him. **Then she doesn't come to blows. She puts the crossbow across your chest and pushes,** two seconds after you reach her. You've had time for two blows. You land three metres down by the bird's head, staggering, with Dral coming. It's Hask's push again: turn aside from it and she stumbles, and that's three more blows before she's away to the other end of the platform. **None of it ends the first stage.** It's a dear way of taking a little of her health.
+So he's always there first, but against somebody who sprints from under the saw it's by a fifth of a second. Somebody may still get past him. **Then she doesn't come to blows. She puts the crossbow across your chest and pushes,** two seconds after you reach her. You've had time for two blows. You land three metres down by the bird's head, staggering, with Dral coming. It's Hask's push again: turn aside from it and she has bashed at nothing, and that's three more blows before she's away to the other end of the platform. **None of it ends the first stage.** It's a dear way of taking a little of her health.
 
 **Her health.** 870 in all, counted after armour. That's 30 sword blows from a warrior, 13 arrows from an archer or 15 spells from a mage. Dral has 255: 9, 4 or 5. J'mhad has 170, and nobody has to finish him.
 
 **When it changes.** When Dral falls. She says his name. She puts the crossbow down on the boards, carefully, and comes down the steps with a cutlass in one hand and an iron boarding hook in the other. It takes her five seconds and she doesn't hurry. J'mhad throws his boathook away and sits down against the wall. She left six people in the water once, and this time she's come down. It also changes if she has lost half her health before that, and then Dral fights on beside her, which is worse for you.
 
-| Attack | Stage | What it looks like | What to do | What a shield does | How long you have, and the blows in it |
+**Somebody on top of the bird.** The boards lean out, so nobody should get there. If somebody does, all three of her places can see the top of it, so in the first stage she has never had an easier shot. In the second she says "Come down off that", walks back up her steps and takes up the crossbow again until they do.
+
+**What she does, and how you know.** Before each she says something, and it's always the same thing. The movements are ones that people in Skyrim already have.
+
+| Attack | Stage | What you see and hear | What to do | What a shield does | How long you have, and the blows in it |
 |---|---|---|---|---|---|
-| Bolt | 1 | Her elbow comes up level with her shoulder | Get the bird in between, or dive aside late | Half the harm | Dral's yours alone for 3 to 6 seconds, while she walks |
-| Leading shot | 1 | She rests it on the rail and swings it along a little ahead of you | Stop dead, or turn back | The same | The same |
-| The push | 1 | Both hands on the crossbow, held across her | Turn aside | It pushes you just the same | 2 before it. 2.5 seconds and 3 more if she misses |
-| Cut and back-cut | 2 | The cutlass goes back over her right shoulder | Get past the first, and wait for the second before you hit | Stops the first, and is knocked aside by the second | 1 after the first, which is a mistake. Or 1.8 seconds and 2 after the second |
-| Hook and thrust | 2 | The hook goes out to her left, with the cutlass drawn back | Step to her right | The worst answer there is: the hook is a heavy blow and knocks it aside | 2.5 seconds, 3 blows |
-| Both at once | 2 | Three running steps with her arms crossed in front of her | Go to one side of her, late, or put a corner of the bird's crate in her way | Stops one of the two | 2.5 seconds, 3 blows |
-| Drink | 2 | She steps back twice and bites a cork, once in the fight | Go in at once, or shoot | Nothing | 2.5 seconds, 3 blows, or she has a quarter of her strength back |
+| Bolt | 1 | The crossbow comes level. "There you are." | Get the bird in between, or move across her as she says it | Half the harm | Dral's yours alone for 3 to 6 seconds, while she walks |
+| The push | 1 | She bashes with the crossbow. "Off my deck!" | Turn aside | It pushes you just the same | 2 before it. 2.5 seconds and 3 more if she misses |
+| Cut and back-cut | 2 | Two blows of the cutlass, one after the other. "One. Two." | Get past the first, and wait for the second before you hit | Stops the first, and is knocked aside by the second | 1 after the first, which is a mistake. Or 1.8 seconds and 2 after the second |
+| The hook | 2 | A heavy blow with the hook. "Give me that." | Step to her right | The worst answer there is: it knocks it aside | 2.5 seconds, 3 blows |
+| Both at once | 2 | A running heavy blow with both weapons. "Dral!" | Go to one side of her, late, or put a corner of the bird's crate in her way | Stops one of the two | 2.5 seconds, 3 blows |
+| Drink | 2 | She backs off and stands still. "Wait." Once in the fight | Go in at once, or shoot | Nothing | 2.5 seconds, 3 blows, or she has a quarter of her strength back |
+
+**All of that, against each trick.** The bird stops the bolt and the running blow, and does nothing about the other four. Standing on the steps in the second stage makes the running blow useless and leaves no room to get past the back-cut. The crates by the well stop a bolt, and Dral's maul comes over them. Keeping Dral alive and shooting at her from the far corner costs three bolts for every seven arrows, which nobody has the health for.
 
 A sword blow is counted at 0.8 seconds, which has still to be timed.
 
@@ -619,9 +653,17 @@ A sword blow is counted at 0.8 seconds, which has still to be timed.
 |---|---|
 | You kill her | Nuxal-Tei pays 200. The rest are gone within the hour |
 | They're all out of here today | Nuxal-Tei pays 200. She takes the chain off the gate herself, and puts her hand on the bird's shin as she goes by |
-| She stays, and buys what you bring her | Nuxal-Tei pays 100. She buys at half of what a thing's worth, which is better than she offers at the bars |
+| She stays, and buys what you bring her | Nuxal-Tei pays 100. She pays what any trader would, and she has a good deal more gold to do it with than J'mhad had |
 
-**And then Teeba-Lan comes up the well,** dripping, with his saw on his back. He doesn't look at you. If she's alive, he says "Eight." She says "I told you a hundred for a whole one." He looks at the bird over her head. "That's a whole one," he says. There's a long pause, and she counts it out. If she's dead, he looks at the bird, takes one hundred gold from the box, counts it on the floor where you can see it, and goes home. Whoever never went to his rock never sees him.
+**And then the bird.** With nobody sawing the hall is very quiet. Then the chain rattles in the well, three times. "Is it you," says a voice at the bottom, "or her?" Teeba-Lan doesn't come up. He asks you to send it down to him. The bird can only leave by that gate or by that well, and it's yours to say which.
+
+| What you do | What comes of it |
+|---|---|
+| Send it down the well | Dral's pegs knock out, and it goes down on the chain the way it came, 206 pieces, one after another. The next time you're there the hall is empty. In the lake, beside the one that drowned, a bird is standing in the shallows with its own two feet and white numbers coming off its bones. He leaves three pearls on the sill |
+| Sell it | The gentleman in Gideon owes 450 more for a whole one. His carter looks at it for a long time, counts the toes, and gives you 200 |
+| Leave it where it is | It stands there in its frame with a lamp on it for as long as the game lasts |
+
+If Safiya's alive she has something to say about each. Of the first it's "That's nine hundred gold you're putting down a hole." And when she's told about the feet she laughs, for the only time, until it hurts her side.
 
 **What she leaves.** Her crossbow, and her boarding hook: a one-handed axe in all but name, light, and it staggers whoever it hits with a heavy blow, which is the best thing here for a fighter. In the box: 620 gold, two bags of jewels, four bricks of moon sugar, two potions of waterbreathing, and a long bundle of black feathers with red clay on the quills, wrapped by itself in silk. She was offered 300 for it and never sold it. "They were put there for somebody. I'm a thief. I'm not that sort."
 
@@ -646,6 +688,18 @@ Every one of them asks for something different, and holding up a shield is a poo
 
 **What an alit does.** It has a dog's body in the game and it bites, so everything it does here is a bite, a run and a leap.
 
+## What runs, and what happens when it stops
+
+| What | From where to where, with heights | When it stops |
+|---|---|---|
+| Water | Rain on the hill (+4 to +7), through the three holes (-8), into the lake, the drowned gallery and the well, which are one water at -34.6. The spill goes down through cracks in the limestone | It doesn't. The mine at -20 is 14 metres above it, and dry |
+| Air | Out of the valley, along the lower gallery (-20), through the gaps in the wall, up the cavern and the passages (-12), up the shaft and out (0). It's warm, so it rises | It doesn't. When the wall's gone there's three times as much, and the cavern smells of leaves |
+| The frogs' noise | The same way as the air | After something heavy falls, for a minute. In the wood, wherever something big is going by. By the pyramid's door, always |
+| Daylight | Through the holes (-8) to the valley (-34) and the ledge (-20), and along the gallery to the wall. Down the wire hole from the hill to the drum (-12). Between the boards into the shaft | At night. Then the cracks in the wall are black, and the frogs still say which way it is. After the truck there's a square of day on the cavern floor |
+| The truck | The winding floor (-12), 24 metres of track to -20, 18 metres of cavern floor, the wall. 1.8 metres wide, in 4.7 seconds | It hits the wall and slews north. Nothing else hangs on the cable. What follows is in room 12 |
+| The saw | At the trestle (-12). Heard on the landing and down the well (-33) | Every twenty seconds, for eight. For two minutes after the truck. For good, if they've been warned or the fight has begun |
+| The chain | From the bottom of the well (-39) to the windlass (-12) | Nothing else hangs on it. It brings up the box, and takes down the bird |
+
 ## The numbers, in one place
 
 The damage and health figures are the guide's for Dangerous country, and none of them follows the player's level.
@@ -659,106 +713,122 @@ The damage and health figures are the guide's for Dangerous country, and none of
 | Darts | 1.3 times a trap, 114 |
 | The fall into the hole | About 70, from what stands at the bottom. By the guide's own figures the fall alone does nothing, since it's under 8.6 metres |
 | The fall from the north flight | About 130, for the same reason |
-| The truck | Kills. 9 metres a second |
+| The truck | Kills. 9 metres a second, over 24 metres of track and 18 of cavern floor: 4.7 seconds in all |
 | Breath | 10 seconds, and never more than 10 metres from air to air |
-| Saw | 20 seconds on, 8 off |
+| Saw | 20 seconds on, 8 off. After the truck it stops for 2 minutes |
+| Frogs | A patch goes quiet when something big is within 5 metres, and for 10 seconds after. All of them, for a minute, when something heavy falls |
 | Safiya's walk between places | 3.5 or 7 metres at 1.1 metres a second, and a second to aim |
 | Ore | 4 veins of 3, and a sack of 3 |
 | Gold ore | 4 pieces |
-| Gold before the hall | 30, 90, 60 and 40 |
+| Gold before the hall | 30, 90, 60, 40 and 240 |
 | Leave to dig | 200 |
 
 ## Can we build it?
 
 **What the whole dungeon stands on.** Nearly everything here is set off by something else in the same room: the brake sends the truck, the truck breaks the wall, the wall wakes an alit, a pick puts out a light. Skyrim does that everywhere. Our own place builder can't write such a link yet: switching something in the room where the switch is gets refused (*moving*, lines 76 and 77, and `tools/questform/rules.py`, lines 1108 to 1117). **That tool comes first, and this dungeon waits for it.** It's the same tool every dungeon in the guide needs.
 
-**The mine, the hall, the valley and the well are one indoor place.** Nobody can talk, be heard or be seen through a loading door (*promises*, line 101), and nobody has measured whether one can be used while swimming (*promises*, line 63). The way in is at the head of the stair. The shaft isn't dug in the open ground.
+**The mine, the hall, the valley and the well are one indoor place.** Nobody can talk, be heard or be seen through a loading door (*promises*, line 101), and nobody has measured whether one can be used while swimming (*promises*, line 63). The way in is at the head of the stair. The shaft isn't dug in the open ground. If it's too much to draw at once, it splits at the well's dry sill, and the saw over the well becomes a sound of its own.
 
-The table has everything that isn't an ordinary room, door, chest, light or person standing still. The files named are [what's in Skyrim and our mods](../../../../../docs/research/dungeon-design/v2/skyrim-measured.md) (*measured*), [how things move](../../../../../docs/research/skyrim/moving-things.md) (*moving*), [the blocks we've built](../../../../../docs/design/blocks.md) (*blocks*), [what a small place can promise](../../../../../docs/research/skyrim/minor-place-promises.md) (*promises*), and our [audit of what modders have measured](../../../../../docs/research/modding-skills/AUDIT.md) (*audit*).
+The table has everything that isn't an ordinary room, door, chest, light or person standing still. The files named are [what's in Skyrim and our mods](../../../../../docs/research/dungeon-design/v2/skyrim-measured.md) (*measured*), [how things move](../../../../../docs/research/skyrim/moving-things.md) (*moving*), [the blocks we've built](../../../../../docs/design/blocks.md) (*blocks*), [what a small place can promise](../../../../../docs/research/skyrim/minor-place-promises.md) (*promises*), [how the climbing mod works](../../../../../docs/research/mods/climb-anything.md) (*climbing*), and our [audit of what modders have measured](../../../../../docs/research/modding-skills/AUDIT.md) (*audit*).
 
 | What the player sees and does | How it's done in the game | How sure | New things to make | The plainer version |
 |---|---|---|---|---|
-| **The shaft, lit from above** | A tall room with boards across its top, painted sky and shafts of light over the gaps. Outside, the headframe stands on a boarded square with a stair door beside it | **Skyrim does it** | The headframe, which our record asks for | None needed |
-| **Sawing, from the grass** | A second sound placed outside, switched off for good when the hall's stops for good | **Skyrim does it** | One recording of a saw, used in both places | None needed |
-| **The gate and the man behind it** | A gate that never opens from this side, with a barred opening and an unseen barrier. J'mhad is a few metres off in the same place and speaks first, by nearness, which is one of our blocks (*blocks*, lines 102 and 126) | **We've done it** (the talk). **Skyrim does it** (a bar lifted from its own side: 32 placed, *measured*, line 472) | Nothing | None needed |
-| **Leave to dig** | Gold taken and a skill asked for (*blocks*: `take_gold`, `skill_at_least`, `make_peace`). The people are on four sides of their own, so that each group can be let off or turned by itself: Pell; the mine; Safiya and Dral; J'mhad | **We've done it** | Nothing | None needed |
-| **Pell's hook** | An unseen box on the open half of the north flight does one fixed harm and a stagger, and wakes Pell, who waits on his plank and is moved to the stair two treads below | **Skyrim does it** (*measured*, line 875, for the waking) | A boathook, held as a spear is, for Pell and J'mhad | He's standing on the stair round the corner |
-| **He goes down the shaft if a rope is cut** | The rope is a thing that can be struck. Then the plank and Pell are switched off, and he and the plank are lying at the bottom | **Skyrim does it** | Nothing. Planks and rope that we hold | You can't |
+| **The shaft, lit from above** | A tall room with boards across its top, and shafts of light over the gaps. The light is a pale grey that would do for a cloudy day or a moon, because an indoor place doesn't know what time it is. Outside, the headframe stands on a boarded square with a stair door beside it | **Skyrim does it.** How it looks at midnight is **to be tried** | The headframe, which our record asks for: Skyrim's mine scaffold with a wheel and a painted beam added | None needed |
+| **The saw, heard where it should be and nowhere else** | The one looping sound we've measured is full within 2 metres and silent past 30 (*promises*, section 4), and nothing says that rock muffles it. So there are three small ones with a short reach: at the trestle, reaching 15 metres; behind the gate, reaching 6; and halfway up the well, reaching 14. The saw's script switches all three. In a straight line from the trestle it's 13 metres to the landing, 14 to the berths, 12 to 19 to the staging, 20 to the cavern floor, 23 to 31 to the lower gallery, 25 to the foot of the well and 28 to the sunk store. The berths and the west end of the staging are inside the trestle's reach, so its sound is **to be tried** there first | **Made of known parts** | One recording of a saw | The trestle's sound is made shorter, and the hall is a little quiet at its east end |
+| **The frogs, and where they stop** | One recording, in twelve places: two in the shaft, one in the cavern behind the wall, one in the gallery, and eight in the wood. Each of the eight has an unseen box over it that answers to an alit, or to a player who isn't creeping, and switches that sound off, and on again ten seconds after it's empty. The slab, the truck and the splash switch all of them off for a minute | **Skyrim does it** (one thing switching another). What the ear makes of it is **to be tried** | One recording of frogs | They only stop for the slab and the truck. The wood is then two alits in the ferns |
+| **The gate, and the man behind it** | A gate that never opens from this side, with a close grating in it. The grating is one solid piece, so an arrow stops on it, and the crate stands behind it in the light. J'mhad at the gate is a second copy of him, held still a few metres off, who speaks when the gate is tried (*blocks*, lines 32, 102 and 126: his reach is about 3.7 metres). Safiya is only a voice. The copy goes when anybody comes near the well, and the one at the saw is there from the start, on his own ambush | **Skyrim does it** (a held person speaking first is proved in our game, and a bar lifted from its own side has 32 placed, *measured*, line 472) | Nothing | He's heard and not seen |
+| **Three pulls on the string** | Leaving him without paying sets the berths to their other arrangement: the same three people, placed a second time, waiting with Skyrim's ambush script. The lantern is off. Two pulls by the player is a cord that can be used. If it hasn't been by the time the player reaches the ledge, the hall is set to "warned" | **Skyrim does it** | Nothing | They wake up, and come |
+| **Leave to dig** | Gold taken and a skill asked for (*blocks*: `take_gold`, `skill_at_least`, `make_peace`). The people are on four sides of their own, so that each group can be let off or turned by itself: Pell; the mine; Safiya and Dral; J'mhad. Prices are the game's ordinary ones, because one person can't be given their own (`docs/research/skyrim/native-map.md`, lines 377 and 378). Once she's beaten, Safiya has more gold to trade with | **We've done it** (gold, skill and peace) | Nothing | None needed |
+| **Pell's hook** | An unseen box on the open half of the north flight does one fixed harm and a push towards the edge, and wakes Pell, who waits on his plank and is moved to the stair two treads below | **Skyrim does it** (*measured*, line 875, for the waking) | A boathook, held as a spear is, for Pell and J'mhad | He's standing on the stair round the corner |
+| **He goes down the shaft if a rope is untied** | The rope's end at the rail post is a thing that's used. Then the plank and Pell are switched off, and he and the plank are lying at the bottom. The boards of the stair hide him while it happens | **Skyrim does it.** Whether the change shows is **to be tried** | Nothing. Planks and rope that we hold | You can't |
 | **The cups on a string** | Skyrim's tripwire (282 placed) with a sound, and three people woken (*measured*; *moving*, section 7). The cups are tankards hung on a cord | **Skyrim does it** | Nothing | Skyrim's own hanging bones |
 | **Hammocks** | Two of the held hammocks as beds, by our own block (*blocks*, "The hammock bed"). They stop nothing. Nobody ducks under them | **We've done it** | Nothing | Bedrolls |
-| **Tiran runs** | He flees when hurt or told to, and is then switched off here and on by the gate | **We've done it** | Nothing | He only gives up |
+| **Tiran runs** | He flees when hurt or told to, and really runs to the landing. The hammering on the gate is a sound and his voice when he gets there | **Skyrim does it** | Nothing | He only gives up |
 | **Meeli's light, and her arrows** | Her lamp is a light that's switched off. She waits with Skyrim's own ambush script (*measured*, line 886) and is woken by the first use of any vein on the staging, by the cups, and by two unseen boxes. She never leaves the shelf | **Skyrim does it.** The vein as the switch is to be tried | Nothing | She's woken by an unseen box in front of the vein |
-| **Taking out ore** | Skyrim's own iron vein, three pieces. The pick is a pickaxe stuck in it that can be picked up | **Skyrim does it** | Nothing | None needed |
-| **The slab** | The second use of that vein starts a second and a half, then Skyrim's own rigged rockfall plays, which does no harm by itself (`TrapRiggedRockFall01`, *measured*, line 310), and an unseen box under it does one fixed harm. The wedge is a thing you use, and it switches the box and the fall off. Somebody working a vein is held in the movement for a moment, so the delay is counted from when they're let go | **Skyrim does it,** once the vein has been tried as a switch | Nothing. The grit is a held heap, very small | It's let go by an unseen box beside the vein |
-| **Corvus in one of two places** | Two of him are placed, and one is switched on, by whether anybody has been loud | **We've done it** (people switched on and off) | Nothing | He's always behind the drum |
-| **The truck** | The truck is one placed thing that a script slides along three marks at a steady speed. Skyrim slides placed blocks by script, and the makers of The Wheels of Lull moved a mine cart the same way (*moving*, lines 68 and 119). The killing isn't done by the truck. The track is cut into six lengths, and an unseen box over each is deadly for the third of a second in which the truck is there. At the end it's swapped for the wreck. If a save is loaded while it rolls, it's at the bottom | **Made of known parts** | One script. The truck, whole and wrecked. Rails and timbers are Skyrim's, which we hold | A fall of rock down the slope from the same lever, with the same six boxes behind it |
+| **Taking out ore** | Skyrim's own iron vein, three pieces. The rich one is two veins, one over the other, so nothing has to count strokes. The pick is a pickaxe stuck in the first that can be picked up | **Skyrim does it** | Nothing | None needed |
+| **The slab** | The first use of the upper vein starts a second and a half, then Skyrim's own rigged rockfall plays, which does no harm by itself (`TrapRiggedRockFall01`, *measured*, line 310), and the small script that does one fixed harm goes off under it. The wedge is a thing you use, and it switches both off. Somebody working a vein is held in the movement for a moment, so the delay is counted from when they're let go. Loaded from a save in that second and a half, it has fallen | **Skyrim does it,** once the vein has been tried as a switch | Nothing. The grit is a held heap, very small | It's let go by an unseen box beside the vein |
+| **Corvus in one of two places** | Two of him are placed, and one is switched on, by whether anybody has been loud. It's done when the player goes into the squeeze from the office. Landing on the cavern floor switches him to the drum, 30 metres away behind rock | **Skyrim does it** | Nothing | He's always behind the drum |
+| **The truck** | One placed thing, 1.8 metres wide, that a script slides along four marks at a steady speed. Skyrim slides placed blocks by script, and the makers of The Wheels of Lull moved a mine cart the same way (*moving*, lines 68 and 119). The killing isn't done by the truck. Its way is cut into ten lengths, six on the track, each the whole width of the tunnel, and four across the cavern floor, each 2.8 metres wide. Each is deadly for the half second in which the truck is in it, and also to somebody who was standing there already. At the end a burst of rock dust covers it, and it's swapped for the wreck on the north side. If a save is loaded while it rolls, it's at the bottom | **Made of known parts** | One script. The truck, whole and wrecked. Rails for trucks are in the Black Marsh mod's set, which we hold (`registry-bmv.jsonl`, `philscaves/rails`). The brake is a held lever | A fall of rock down the slope from the same lever, with the same ten lengths behind it |
 | **The plank wall** | Planks we hold, laid as a wall, and the same planks laid broken. One lot is switched off and the other on when the truck arrives. The way through is in the walking mesh from the start, and an unseen box stops everybody until then (*moving*, lines 69 to 71) | **Skyrim does it** | Nothing | None needed |
-| **Hask's push, and Safiya's** | A bash that staggers. The hole and the edge of the platform are close enough that a staggered person goes over or stands on the rails. A push added by script is known to move somebody (*audit*, line 702: which way round it's called) and is the better version if the trial likes it | **Skyrim does it** (the bash). The push is **to be tried** | Nothing | He just fights in the hole, and you can't get in. She bashes, and walks away to the other end |
+| **Hask's push, and Safiya's** | A bash that staggers, which people already do. The small script that Pell's hook uses adds a push in a set direction. A push by script is known to move somebody (*audit*, line 702: which way round it's called). How far they go is what has to be found out | **Skyrim does it** (the bash). The push is **to be tried** | One small script, shared by Pell, Hask, Safiya, the slab, the hole and the foot of the shaft: a fixed harm, and a push if one's wanted | He just fights in the hole, and you can't get in. She bashes, and walks away to the other end |
 | **The staging** | Boards and posts from the scaffold pieces of Skyrim's mines. The drop is 8 metres, which hurts nobody by the guide's own figures | **Skyrim does it** | Nothing | None needed |
-| **The rotten planks** | Whole planks swapped for broken ones by an unseen box that answers to people and beasts, and left broken. The walking mesh goes across, and an unseen barrier then keeps everybody to the beam. What stands at the bottom has a box that hurts. Skyrim's nearest is a trap door that any creature's weight opens (*measured*, line 471) | **Skyrim does it,** and what the alit does about it is to be tried first | Nothing. Planks we hold | It breaks only under the player, and the alit comes by the beam |
+| **The rotten planks** | Whole planks swapped for broken ones by an unseen box that answers to people and beasts, and left broken. The beam is 90 centimetres wide. The walking mesh goes across, and afterwards only the mesh is closed, along everything but the beam. Nothing solid is put there, so the player can still climb down for the gold and out again. What stands at the bottom has the small script's fixed harm. Skyrim's nearest is a trap door that any creature's weight opens (*measured*, line 471) | **Skyrim does it,** and what the alit does about it is **to be tried** | Nothing. Planks we hold | It breaks only under the player, and the alit comes by the beam |
 | **The alits** | *King of the Murkmire*'s, with a dog's body that bites, 2.1 metres. It's a copy of ours with one fixed level, health and bite. The mother is the same one at twice the size, about 2.4 metres wide and 2.8 high. Her nest is outdoors in the valley, and the passage is 2 metres wide, so she stays out of it | **Skyrim does it** | Two copied records | None needed |
-| **The alits in the ferns** | They walk set lanes, and attack when they've noticed somebody. What the ferns do to that is to be tried. When somebody's out of reach they're sent back to two spots among the ferns | **Skyrim does it** | Nothing. The ferns are held ones, joined into a few big clumps, and only the trunks are solid | They only walk and attack |
+| **The alits in the ferns** | They walk set lanes, and attack when they've noticed somebody. Each clump has an unseen wall in it that stops only sight, so the player can creep from one to the next. When somebody's on the rock, the pyramid or a trunk, a small script sends them back to two spots among the ferns | **To be tried,** the sight above all | One small script, for any beast that can't climb. Two clumps of fern, joined from held ferns, used many times. Only the trunks are solid | They walk and attack, and the ferns are only to look at |
+| **The mother at the door** | She's too wide for the passage. Whether she can bite somebody two metres inside it is **to be tried** | **Skyrim does it** | Her nest is a held one with the shell of the wraxu's eggs in it, broken pieces of a held egg | She sleeps further from the door, and somebody in the passage is safe |
+| **The daylight at the end of the gallery** | A sheet of white light hangs across the mouth, so nothing of the valley is seen, or drawn, until the player walks through it. Behind it, walls that hide one part of the place from another. We've never made those: "a large dungeon is the case to measure from Skyrim.esm first" (`docs/research/modding-skills/README.md`, line 125) | **To be tried** | Nothing | A bend in the gallery just before the ledge |
 | **The leap into the lake** | Six metres of water. A fall into deep enough water does no harm (*promises*, line 74) | **Skyrim does it** | Nothing | The cut path |
-| **Teeba-Lan at work, and in the hall** | He does a piece of work with his hands on the rock. When she's beaten he's switched off there and on by the kerb, and walks to her for four lines | **We've done it** | Nothing. The small saw is Skyrim's (`Saw01`) | He's sitting on a crate when you turn round |
-| **The dart room** | A plate and dart ports (504 placed, *measured*, line 291). The darts are a copy with one fixed harm, because Skyrim's own do 1 to 3 (line 293) | **Skyrim does it** | One copied record. The birds' heads come with the pyramid's kit | None needed |
+| **Teeba-Lan on the sill** | He sits still, held, a metre and a half above the water. Four lines, one for each time the saw starts, said by the saw's script while the player is on the sill. If he's hit he's switched off in a splash, and the chain sounds. At the end he's only a voice, and one question with three answers | **Skyrim does it** | Nothing | He says all of it at once, in a whisper |
+| **The bird sent down, sold or left** | Whichever is chosen, nothing changes while the player is there. When they've gone, the bird in the hall is switched off, and for the first answer the standing one is switched on in the shallows, with chalky numbers | **We've done it** (things changed while the player is away) | A second colouring of the standing bird | He asks for the skull only |
+| **The dart room** | A plate and Skyrim's plain dart ports (504 placed, *measured*, line 291), set in the wall beside the carved birds. The darts are a copy with one fixed harm, because Skyrim's own do 1 to 3 (line 293) | **Skyrim does it** | One copied record | None needed |
 | **The drowned gallery** | A flooded passage in the same place as the valley and the well, all at one height of water, with the roof raised over three places. No dive is more than 10 metres, which is the rule for 10 seconds of breath (*promises*, lines 28 to 35) | **Skyrim does it.** How fast our swimming mods let somebody go is to be tried | Nothing. The rags are strips of linen we hold | A fourth place with air |
-| **The rope that's been cut** | The last length is switched off, and a short frayed one on | **We've done it** | Nothing | It's never cut |
+| **The rope that's been cut** | The last length is switched off, and a short frayed one on, before the player gets there | **Skyrim does it** | Nothing | It's never cut |
 | **The climb up the well** | FreeClimb, on plain rock. It won't start from swimming, so the sill has steps down into the water (*promises*, line 75) | **Skyrim does it,** with a mod we have. No climb has been seen in our own game yet, so this one is to be tried first (*promises*, line 70) | Nothing | A ledge half-way up |
-| **The saw, and coming over the kerb** | One script switches the sound on for twenty seconds and off for eight. All three wait with Skyrim's own ambush script (*measured*, line 886), so they do nothing until they're woken. Three things wake them: somebody in the kerb's box during a pause, somebody three metres from the kerb, or a blow. On loading a save the script works out afresh whether it's in a pause | **Made of known parts** | One script | They're woken by the second and third only, and the sound is one long recording |
+| **The saw, and coming over the kerb** | One script switches the sound on for twenty seconds and off for eight. All three wait with Skyrim's own ambush script (*measured*, line 886), so they do nothing until they're woken. Three things wake them: somebody in the top half of the well, or in the kerb's box, during a pause; somebody three metres from the kerb; or a blow. The same script holds the two minutes after the truck, and "warned", when the sound is off for good and the lantern over the well with it. On loading a save it works out afresh which of these it's in | **Made of known parts** | One script | They're woken by the second and third only, and the sound is one long recording. J'mhad's walk to the kerb is only heard |
 | **Two people sawing** | Each stands at one end of a trestle doing a piece of work that Skyrim's people do with their hands. The saw lies in the cut. The sawdust and the sound do the rest | **Skyrim does it** | Nothing. `SawHorse01`, `Saw01` and Skyrim's sawdust are all held | One planes and one packs |
-| **Safiya on her platform** | A crossbow, and three marks. After each shot she's sent to another. She can't leave the platform until the change | **Skyrim does it.** Sending somebody to a mark in the middle of a fight is to be tried | One script, which does this and the next row. Dawnguard's crossbow under her own name | She stays at one mark for the whole of stage one, the south, and only the north side of the bird is safe |
-| **She comes down for Dral** | When he dies, or she has half her health, the script takes the crossbow, gives her the cutlass and hook, says the line and lets her use the steps. She drinks once, with a sound, by the script | **Skyrim does it** | In the script above. A boarding hook, which is a war axe with another look | Sword only |
-| **The bird stops bolts** | It's solid from the floor to 4.6 metres because of the crate boards round its legs and the straw sewn into its ribs. What's solid follows the boards and the ribs. There are two metres or more to walk in all round it | **Skyrim does it** | The bird in its crate: see the bill | None needed |
-| **She's beaten and doesn't die** | A fight that ends in a yield, and a choice of three (*blocks*, lines 159 and 211) | **We've done it** | Nothing | None needed |
-| **The windlass brings up the box** | A lever, a sound, and half a minute later the box is there on the kerb where it wasn't | **Skyrim does it** | Nothing. It's the winding drum again, at a third of the size | The box is on the floor behind the platform |
+| **Safiya on her platform** | A crossbow, and three marks. After each shot she's sent to another. She can't leave the platform until the change. How long she takes to wind, whether she can do it walking, and whether she can be stopped after one shot haven't been measured | **To be tried** | One script, which does this and the next two rows. Dawnguard's crossbow under her own name | She's sent to the next mark every six seconds, whether she has shot or not. Or she stays at the south one, and only the north side of the bird is safe |
+| **She comes down for Dral** | When he dies, or she has half her health, the script takes the crossbow, gives her the cutlass and hook, says the line and lets her use the steps. Saved in between, she's in whichever stage was reached. If somebody's in the box over the top of the bird, the script sends her back up with the crossbow | **Skyrim does it** | In the script above. A boarding hook, which is a war axe with another look | Sword only |
+| **Her bolt** | An ordinary shot. "There you are" | **Skyrim does it.** The line before the shot is **to be tried,** for this and all five below | In the script | The words come when they come |
+| **Her push** | A bash with the crossbow, and the small script's push. "Off my deck!" | As for Hask | Nothing | A bash |
+| **Cut and back-cut** | Two ordinary one-handed blows. "One. Two." | **Skyrim does it** | Nothing | None needed |
+| **The hook** | A heavy blow with the left hand, which knocks a shield aside as any heavy blow does. "Give me that" | **Skyrim does it** | Nothing | None needed |
+| **Both at once** | A running heavy blow with two weapons. "Dral!" | **Skyrim does it** | Nothing | None needed |
+| **The drink** | The script sends her back a few steps and stops her fighting for two and a half seconds, with the sound of a bottle. "Wait." If she isn't hit in that time she has a quarter of her health again | **Skyrim does it** | In the script | She doesn't drink |
+| **The bird stops bolts, and can't be climbed** | It's solid from the floor to 4.6 metres because of the crate boards round its legs and the straw sewn into its ribs. The climbing mod takes anything solid and still that's steeper than about 45 degrees (*climbing*, lines 17 to 35), so the boards lean outwards by half a metre as they go up, as the staging's rock does. There are two metres or more to walk in all round it | **To be tried,** with the staging and the platform, which lean in the same way | The bird in its crate: see the bill | The boards are given the kind of solid that the mod refuses, as it does small gates and fences |
+| **She's beaten and doesn't die** | A fight that ends in a yield, and a choice of three (*blocks*, lines 159 and 211) | **Skyrim does it.** The block is written, and hasn't been seen in the game yet | Nothing | None needed |
+| **The windlass brings up the box** | A lever, a sound, and half a minute later the box is there on the kerb where it wasn't. Loaded from a save in that half minute, it's up | **Skyrim does it** | Nothing. It's the winding drum again, at a third of the size | The box is on the floor behind the platform |
 | **The valley's sky** | A big cave room, 26 metres high, with shafts of light under three painted skies. The holes are never looked out of | **Skyrim does it** | Nothing beyond the kit | Two holes |
 
 **The whole bill, counted line by line.**
 
 | | How many | Which |
 |---|---|---|
-| Scripts | **3** | The truck: a thing that slides along marks and ends as something else, with deadly lengths that switch on and off in time. The saw: a sound that goes on and off, and a box that's only listening in between. Safiya: her marks, and what makes her come down. Everything else is one thing switching another, which is the tool named at the top |
+| Scripts | **5** | The truck: a thing that slides along marks, with deadly lengths that switch on and off in time. The saw: three sounds that go on and off, a box that's only listening in between, and Teeba-Lan's lines. Safiya: her marks, her words, and what makes her come down. Two small ones that any dungeon can use: one fixed harm with a push, and beasts sent away from somebody they can't reach. A sixth, for the second and a half before the slab falls, if the same-room tool can't wait |
 | Models that move | **None** | |
-| Models that stand still | **11** | *For the place's own record:* the headframe with its painted beam; the wraxu standing, and lying down. *For the valley's story:* the wraxu in its crate and frame with its numbers, and one numbered bone. *For the mine:* the truck whole and wrecked, and the winding drum. *To hold:* the boathook and the boarding hook. *Flat pictures:* the miners' drawings, and the plan on the office wall, counted as one |
+| Models that stand still | **13** | *For the place's own record (4):* the headframe with its painted beam; the wraxu standing, and lying down; the numbered bone. *In the hall (1):* the wraxu in its crate and frame. *For the mine (4):* the truck, whole and wrecked; the winding drum; and one sheet with the miners' pictures on it and the office plan. *To hold (2):* the boathook and the boarding hook. *For the valley (2):* two joined clumps of held ferns |
 | Creatures | **None new** | Two copies of the alit with fixed numbers |
+| Copied records | **6** | The two alits, the dart, the surveyor's ring, her crossbow, and the arrows with black feathers |
+| Recordings | **2** | A saw, and frogs. And a voice for each of Safiya's six lines |
 | Plugins of ours | **None** | |
 
-**What was brought down.** The reader counted 25 to 30 models and five scripts. Gone altogether: the plank ladder, the little door, the propped slab as a model of its own, a fern with a bare stem, a hammock of ours, a trestle, a windlass, a hatch, a string of cups, and the script that saw a light in somebody's hand. Taken from what we hold: the planks whole and broken, the plank wall, the staging, the rails, the half-made crates (the held crates with a lid off), the rags, and the shooting stand's logs.
+**What was brought down.** The last reader counted 6 scripts and 19 to 23 models. The two pictures are on one sheet. The brake is a held lever. The nest is a held one with shell in it. The darts come out of Skyrim's plain ports. Bassus swings a held staff. The black quills and the bundle in silk are held feathers. The gloves are a held pair, coloured. The rope under the stair is untied, so nothing has to break. The heaps of broken bone in the valley and in the nets are the lying bird and the numbered bone, half buried and turned about. The rich vein is two veins, so no script has to count.
 
-**What other dungeons can use.** The truck and its script, the saw's script, the drum and the boathook. The birds, their crate and Safiya's script serve only this place.
+**What other dungeons can use.** The truck and its script, the saw's script, the two small scripts, the drum, the fern clumps and the boathook. The birds, their crate and Safiya's script serve only this place.
 
 **What has to wait for the kits.** The register of kits (`newworld/places/kits.jsonl`) has Imperial Workings (line 10) and Wild Deep (line 11) as planned, and not begun. Xanmeer Stone (line 4) is in work.
 
 | Kit | What here waits for it | Can it go up without? |
 |---|---|---|
-| Imperial Workings | The brick and timber of rooms 3 to 12, the gate and its bars, and 27 | Yes. Skyrim's own mine timbers, scaffolds and rails are held, and they're plain timber |
+| Imperial Workings | The brick and timber of rooms 3 to 12, the gate and its grating, and 27 | Yes. Skyrim's own mine timbers, scaffolds and rails are held, and they're plain timber |
 | Wild Deep | The cavern, the valley, the drowned gallery, the well | In part. The cavern, the tunnels and the well can be built of held cave pieces. The valley can't be itself without this kit |
 | Xanmeer Stone | The pyramid | Yes. It's a small one, and the pieces made so far may do |
 
-**Leaving and coming back.** The place is marked never to reset. A place that resets puts back its creatures and its traps and forgets half of what was switched ([*puzzle mechanics*](../../../../../docs/research/dungeon-design/puzzle-mechanics.md), line 100), so the truck could be at the top again with the wall already broken. Everything that changes here is kept by the quest and changes once: the wall, the slab, the planks, the ropes, the box, the gate, who's been let off, and which stage Safiya is in. Saved half-way, each is found in one state or the other. The dead stay dead.
+**Leaving and coming back.** The place is marked never to reset. A place that resets puts back its creatures and its traps and forgets half of what was switched ([*puzzle mechanics*](../../../../../docs/research/dungeon-design/puzzle-mechanics.md), line 100), so the truck could be at the top again with the wall already broken. Everything that changes here is kept by the quest and changes once: the wall, the slab, the planks, the ropes, the box, the gate, who's been let off, which stage Safiya is in, and what was said about the bird. Saved half-way, each is found in one state or the other: the slab down, the truck at the bottom, the box up, Safiya at the nearest of her three marks. The dead stay dead. Somebody who goes away for a month in the middle finds the hall still sawing, because the bird still isn't right.
 
 **Too much at once.** Each group helps only its own. The most who can fight together are three: the berths, the hall, and at the bottom of the track an alit, Corvus and Hask, if somebody has left both of them alive and waits. Meeli makes a fourth only for somebody who has dug her vein and jumped. In the valley the ferns are the heaviest thing to draw, so they're a few big joined clumps. The mine and the valley can't see each other round the ledge, the hall sees neither, and walls that hide one from the other are set there.
 
 **To be tried first, in this order:**
 
 1. One thing working another in the same room: a lever that takes away a wall, and somebody walking through it afterwards.
-2. The truck: the six deadly lengths in time with it, for the player, a person and an alit, and a save half-way down.
-3. Climbing 22 metres and coming over a kerb beside three people who are woken only by the script.
+2. The truck: the ten deadly lengths in time with it, for the player, a person and an alit, on the track and on the cavern floor, for somebody who was already standing in one, and a save half-way down.
+3. Climbing 22 metres and coming over a kerb beside three people who are woken only by the script. And three things that shouldn't be climbed, because they lean out: the staging, the platform and the bird's boards.
 4. The planks under an alit, and somebody coming after it by the beam.
 5. A vein as a switch, and whether the player can get clear in a second and a half.
-6. Safiya: the marks between bolts, coming down when Dral dies, and the yield.
-7. The bash at an edge, with and without the push.
-8. The alits in the ferns: what they notice, and what they do about somebody out of reach.
-9. The swim, at the speed our mods really give.
-10. The valley with all its ferns, for what it costs to draw.
+6. Safiya: how long she winds, whether she can walk while she does it, whether she stops after one bolt, the marks, the line before each attack, coming down when Dral dies, and the yield.
+7. The push: a bash at an edge, Pell's hook on the stair, and Pell gone when the rope is untied.
+8. The alits in the ferns: what they notice through a wall that stops only sight, what they do about somebody out of reach, and the mother at a two-metre doorway.
+9. The two sounds: the saw from the landing, the berths, the staging and the foot of the well, and whether somebody with their eyes shut can say where the frogs have stopped.
+10. The swim, at the speed our mods really give.
+11. The valley with all its ferns, for what it costs to draw: from the wood, from the ledge, and from the gallery with the sheet of light and the hiding walls. The shaft and the valley at midnight.
 
 If the first fails, the dungeon waits. For the rest, the last column of the table says what's done.
 
-**The game on paper.** `plain.js` and `plain.play.txt` are still the round before this one. They're brought into line when this design has passed.
+**The game on paper.** `plain.js` and `plain.play.txt` are this design.
 
 ## For the guide
 
 - **A story quest can let the player skip the boss.** Quest 6 of the merchants' line and this place's record both still say that the quartermaster can be bought off for 200 gold, and that the Company pays 100 for it. Here the 200 buys leave to dig, and nobody pays until she's beaten. Those texts need the same change by somebody who's allowed to make it, and other quests that use a dungeon should be read for it.
 - **A boss's stage can hang on somebody else.** If the first stage ends when a helper falls, running at the boss or shooting from far off doesn't skip it, and the change says something about who they are.
-- **Time a boss's shots by the walk between them.** How long a crossbow takes to wind hasn't been measured. A walk of known length has.
-- **Check the boss's cover from every place they shoot from.** It takes a few lines of code on the plan's own squares.
+- **Check the boss's cover from every place they shoot from,** and measure the run at them in the same few lines of code, on the plan's own squares.
+- **A sound can lead the way.** Put what's making it at the end, and let the draught carry it. Then every fork has an answer that nobody had to write on a wall, and the player has learnt to listen before they need to.
+- **The one friend in the place is worth more where everybody passes.** Off the road, only some players have the ending.

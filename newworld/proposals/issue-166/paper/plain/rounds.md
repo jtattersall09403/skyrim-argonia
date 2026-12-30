@@ -705,3 +705,50 @@ If the first fails, the dungeon waits. For each of the others there's a plainer 
 - **Walk every solid thing in a boss's room through the climbing mod,** the thing in the middle above all. A design that lists its walls forgets what it put there for cover.
 - **A sound needs a distance in metres** to every room that's meant to hear it, and to every room that isn't.
 - **"We've done it" means done in the same room as the player,** if that's where it happens.
+
+## Loop 1, round 3: what the designer did about it (30 December 2026)
+
+This answers both readers. `design.md`, the plan, the maps, `plain.js` and `plain.play.txt` are all changed, and they agree with one another.
+
+### The first reader's faults
+
+1. **The Pitch Cut.** The table in the design now goes by jobs. Three of them have new parts:
+   - *The living person.* Teeba-Lan is off the rock for good. He's the crew's diver, he's paid every week, and he sits on the sill at the foot of the well with his feet in the water, where everybody has to pass him. He wants one thing, which is the last bird back in the lake. He carried up a wrong foot on purpose, and that's why the bird stands crooked and hasn't been sold. He never comes up.
+   - *The sound of the place.* It's frogs, singing in the valley, and the draught carries it up through the whole mine. The way with frogs in it is the way down. They stop when something big goes by, and that's how you hear where the alits are.
+   - *The end.* When Safiya is beaten, a voice at the bottom of the well asks for the bird. You send it down, sell it or leave it.
+
+   The well is as it was. The way out by the gate stays, since the guide asks for one. The jump is still the same job, and the design says so.
+   - *Fort Blackdoor's noise.* Ours covers nobody's footsteps, and it isn't heard from outside. It holds two people's hands for twenty seconds and lets them go for eight. In the pauses one of them comes and looks down the well.
+2. **The hall that has met you.** There's a table of what both sides do. If you leave the gate alone, nobody knows about you. If you pay, you get the word and they go on sawing. If you talk and don't pay, J'mhad pulls a string three times. The berths put out their lantern and wait for you in the dark, and the hall waits for two pulls back. If those haven't come by the time you see the valley, the saw stops, the lantern's covered and the rope is cut. You can pull the string twice yourself.
+   - *Sawing again.* Two minutes after the truck, and why.
+   - *Corvus and his wall.* He believes that a baulk across the rails will stop the truck. Hask knows better, and shouts it.
+   - *The crate.* It's made in numbered pieces, as the bird is.
+3. **The truck.** It's 1.8 metres wide in a tunnel of 3. It runs 24 metres of track and 18 of cavern floor in 4.7 seconds, and kills whoever is within a metre of the rails all the way. The wall goes down flat, and the wreck lies on its side north of the gap, two metres clear of it. The alit sleeps three metres behind the wall.
+4. **The run at Safiya.** Measured by a program on the plan's own squares: 19 metres from the kerb by the south, 23 by the north, 15 for somebody who came up under the saw. Dral's end of the saw is now four metres from the foot of her steps, so he's there in 2.0 seconds. A sprinter from under the saw takes 2.2. The design says that somebody may still get past him, and what happens then.
+5. **The leap.** From the ledge you can see a brass-banded chest on the flat rock, and a drawing of it on the wall with a headless man beside it. It can be seen from the lake as well. Teeba-Lan is now where the leaper goes too, so nobody misses him.
+6. **Black, black, black.** The pay office has a floor of white pay slips. The winding floor has a thread of daylight, with moss where it falls. After the truck there's a square of day on the cavern floor.
+7. **Slips.** The hundred for each bird is gone with the old Teeba-Lan. The box hangs four metres down in the well, can be seen by whoever dives, and opens only to her key. The alits live on frogs and fish.
+
+### What had to change to build it
+
+| Asked for | Done |
+|---|---|
+| 1. The truck on the cavern floor | Ten deadly lengths, six on the track and four on the floor, and a wreck that's swapped in north of the gap |
+| 2. Climbing the bird | The boards lean out as they go up, so nobody climbs it. If somebody gets there by a trick, all three of her places can see the top. In the second stage she says "Come down off that", goes back up and takes the crossbow again |
+| 3. The mine sees the valley | A sheet of white light across the gallery's mouth, and walls that hide one part from another, which go on the list to try |
+| 4. One saw in too many places | Three small sounds with a short reach. The mine no longer needs it, since it has the frogs |
+| 5. Safiya at the bars | J'mhad does all the selling, and she's only a voice. The bars are a grating that no arrow goes through. Prices are the game's own |
+| 6. Her attacks | Six, each a movement that people already have, each with its own words |
+| 7. Winding | The claim that nothing depends on it is gone, and it's in the trials |
+| 8. Loud, and then jumped | Landing on the cavern floor sends Corvus back to the drum |
+| The barrier over the hole | It closes only where people and beasts walk. The beam is 90 centimetres wide |
+| The rails | Named as the Black Marsh mod's |
+| "We've done it" | Five rows put right |
+| Saving halfway | The slab, Safiya between two places, and the windlass are written down |
+| **The bill** | **5 scripts, 13 still models,** nothing that moves, no new creature, 6 copied records, 2 recordings, no plugin. There's a sixth script only if the same-room tool can't count a second and a half |
+
+### The paper game
+
+`plain.js` is written again to this design. `check` finds no fault. The script finishes it as the fighter, the archer and the mage. I also ran eight short scripts for what the main one doesn't do: talking and not paying, two pulls and no pulls, climbing in the wrong half of the saw, the slab, being loud and then meeting Corvus, jumping and coming up the track from below, falling through the planks, and running up to Safiya. Then I played five turns with the real dungeon master, at the gate and against Safiya. The random player went through it 84 times without a crash.
+
+**Not mine to change.** The place's record and quest 6 still sell the quartermaster's peace for 200 gold. It's in "For the guide".

@@ -185,18 +185,23 @@
       ],
       [
        "foe",
-       52.5,
-       33.5
-      ],
-      [
-       "foe",
-       56.5,
-       33.5
-      ],
-      [
-       "foe",
        49.5,
-       55.5
+       34.5
+      ],
+      [
+       "foe",
+       53.5,
+       34.5
+      ],
+      [
+       "foe",
+       62.5,
+       24.5
+      ],
+      [
+       "foe",
+       47.5,
+       54.5
       ],
       [
        "foe",
@@ -406,9 +411,14 @@
        33.5
       ],
       [
-       "bed",
+       "prize",
        30.5,
        35.5
+      ],
+      [
+       "bed",
+       61.5,
+       27.5
       ],
       [
        "stair",
@@ -1097,7 +1107,8 @@
      7,
      13,
      {},
-     "oneway"
+     "oneway",
+     "the rock under the staging leans out over the floor"
     ],
     [
      9,
@@ -1146,7 +1157,8 @@
      16,
      21,
      {},
-     "oneway"
+     "oneway",
+     "a leap of 14 metres into deep water"
     ],
     [
      18,
@@ -1212,7 +1224,8 @@
       "safiya": "beaten",
       "ore": "six"
      },
-     "oneway"
+     "oneway",
+     "finished"
     ]
    ],
    "acts": [

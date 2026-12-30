@@ -1,158 +1,226 @@
 // Ninth Shaft, from the grass and back to it, by what the program does by itself. "go" stops at every new sight, so some lines are repeated.
 torch
 go 34,36
+go 34,36
+go 34,36
 go 31,30
 go 31,30
+go 31,30
+go 35,24 walk
+go 35,24 walk
 go 35,24 walk
 do {"do":"exchange","result":"clean","strikes":1}
 winfight
 go 40,35
 go 40,35
-use gate
+go 40,35
+// the gate is only looked through
+look gate
 go 37,37 creep
 go 37,37 creep
+go 37,37 creep
+go 40,38 creep
 go 40,38 creep
 go 40,38 creep
 look cups
 go 40,41 creep
+go 40,41 creep
+go 40,41 creep
+go 41,42 creep
+go 41,42 creep
 go 41,42 creep
 go 49,46 creep
 go 49,46 creep
 go 49,46 creep
-go 49,46 creep
-// the pick wakes the berths
-go 50,46 creep
-go 50,46 creep
-use vein1
-winfight
-use vein1
-go 44,50
-go 44,50
-use chest1
-winfight
-use chest1
-// along the staging in the dark
-torch
-go 51,46
-go 51,46
-go 53,43
-go 53,43
+go 53,43 creep
+go 53,43 creep
+go 53,43 creep
+go 54,43 creep
+go 54,43 creep
+go 54,43 creep
+// the pick, and not a stroke with it until the archer's dead
+take goodpick
 go 60,43 creep
 go 60,43 creep
+go 60,43 creep
+look pineprop
+use pineprop
+go 68,43 creep
 go 68,43 creep
 go 68,43 creep
 go 74,44
-go 74,44
-go 74,46 creep
-go 74,46 creep
-go 74,48 creep
-go 74,48 creep
-shoot meeli
-shoot meeli
-winfight
-go 73,50
-go 73,50
-take sack
-// nobody's watching now, so the light can come back
-torch
 go 74,44
 go 74,44
 use desk
+go 74,46 creep
+go 74,46 creep
+go 74,46 creep
+go 74,48 creep
+go 74,48 creep
+go 74,48 creep
+go 73,49 creep
+go 73,49 creep
+go 73,49 creep
+hit meeli
+winfight
+go 73,50
+go 73,50
+go 73,50
+take sack
+go 74,44
+go 74,44
+go 74,44
 use cot
 go 62,43
 go 62,43
-look pineprop
+go 62,43
 use vein2
-use pineprop
-use vein2
+use vein3
+go 79,41
 go 79,41
 go 79,41
 go 85,42
 go 85,42
-go 90,49
-go 90,49
+go 85,42
+go 90,48
+go 90,48
+go 90,48
+go 91,49
+go 91,49
+go 91,49
+go 95,51
 go 95,51
 go 95,51
 go 94,54 walk
 go 94,54 walk
+go 94,54 walk
 go 87,55 walk
 go 87,55 walk
+go 87,55 walk
+go 86,55 walk
+go 86,55 walk
 go 86,55 walk
 go 83,53 sprint
 do {"do":"exchange","result":"clean","strikes":2}
 winfight
-wait 4
+wait 5
 winfight
+go 72,55
 go 72,55
 go 72,55
 winfight
 go 65,52
 go 65,52
+go 65,52
 winfight
-go 55,53
-go 55,53
+go 58,55
+go 58,55
+go 58,55
 winfight
+go 55,48
+go 55,48
+go 55,48
 take guards
 go 50,56
 go 50,56
+go 50,56
 winfight
 go 47,56 creep
 go 47,56 creep
+go 47,56 creep
+go 41,56 creep
 go 41,56 creep
 go 41,56 creep
 winfight
 go 33,55
+go 33,55
+go 33,55
+winfight
+go 33,55
+go 33,55
+go 33,55
 go 30,55
+go 30,55
+go 30,55
+go 27,55
+go 27,55
+go 27,55
 // the valley: a leap from the north end of the ledge, and the shore
-look
 go 61,23
 go 61,23
-do {"do":"leap","to":[58,23]}
+go 61,23
+do {"do":"leap","to":[57,23]}
 go 54,25
 go 54,25
 go 54,25
 look ring
 go 54,14
 go 54,14
+go 54,14
 use netbag
+go 59,6
+go 59,6
+go 59,6
 use hole1
-go 9,26
-go 9,26
-go 9,21
-go 7,16
+// the rags are where the air is
+go 34,25
+go 34,25
+go 34,25
+go 45,27
+go 45,27
+go 45,27
 winfight
-go 7,16
-go 7,16
-winfight
+go 45,27
+go 45,27
+go 45,27
 use jar
-go 7,16
-go 7,16
-go 12,10
-go 12,10
-go 12,5
-go 12,5
-go 60,24
-go 60,24
-wait 28
+go 45,27
+go 45,27
+go 45,27
+go 52,23
+go 52,23
+go 52,23
+go 58,21
+go 58,21
+go 58,21
+// the well
+go 61,24
+go 61,24
+go 61,24
+wait 20
+wait 9
+wait 19
+wait 8.5
 go 61,25
 choose 2
 go 61,25
-go 63,25 creep
-go 63,29 creep
-shoot jmhad
+go 61,25
+go 61,25
+go 60,28 creep
+go 60,28 creep
+go 60,28 creep
+shoot dral
 winfight
+wait 6
 winfight
+wait 2
 do {"do":"var","name":"beaten","value":3}
+wait 7
+do {"do":"var","name":"bird","value":1}
 wait 1
-use windlass
+go 59,25
+go 59,25
+go 59,25
 use windlass
 use strongbox
 go 44,33
 go 44,33
-use gate
+go 44,33
 use gate
 wait 1
 go 34,36
 go 34,36
+go 34,36
+go 34,39
 go 34,39
 go 34,39
