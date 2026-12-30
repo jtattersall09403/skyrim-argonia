@@ -796,3 +796,150 @@ I kept the idea and most of the rooms. I drew the river again from nothing, befo
 **The bill.** 17 models, and 3 more that depend on what we hold, where the reader counted 23 to 27. One moves. 11 scripts, where it was 14. Four skins, about twenty sounds, and two things made of known parts, because the roots are the held ones from the start. The kit's an Orma set of about thirty pieces, and the design says so. The register still says otherwise, and that row isn't mine to change.
 
 **What I'm least sure of.** Whether letting go works, because everything rests on it. How somebody's let go of while they're climbing. And whether people will think of the rain before their fourth death.
+
+## Loop 1, round 4: the design (a fresh reader, 2026-12-30)
+
+**It doesn't pass yet, and it's close.** The rain is a fine idea for a last fight, and the river now runs downhill nearly the whole way. Three serious faults are left. An archer or a mage can stand still and shoot the Lodger, and nothing answers them. The river has no way across the gate landing as it's drawn. And three parts of the worked example are still here, two of which the designer's table doesn't list. All three can be cured without touching the idea.
+
+I wrote my marks, my faults and my own table into a separate file before I opened this one or the designer's table. I ran the plan checker: no fault, 4,872 states. Whether it can be built is for the other reader.
+
+### Rules broken
+
+1. **"There's nowhere that somebody can stand for the whole fight and shoot" (section 9, "Using the room"). Serious.** Section 11 says that "an archer who sets off a chain from across the room can stand in the dry and shoot it in the side, and it goes on feeling round an empty shower." Nothing the Lodger does answers that. See fault 1.
+2. **Follow water the whole way, with a height at each point (section 1). Serious.** The river can't get from dive three to dive two. See fault 2.
+3. **Compare it with the worked example, one job at a time (section 13). Serious.** I count three jobs the same and five half the same. See fault 3.
+4. **It has to make sense said aloud (section 13). Moderate.** The gallery shows the player things that their light can't reach (fault 4).
+5. **Nobody can be left stuck, and the way out waits on the boss (sections 1 and 9). Moderate.** The clay "breaks when the thing dies against it", and nothing makes it die there (fault 5).
+6. **"Then run straight at them" (section 9, step 3). Small.** Nobody has worked out what happens to a fighter who runs down the vault stair and at the Lodger. The stair is 19 m long, so the noise starts a good while before the floor does.
+
+**Kept, and how I checked.** I went through sections 1, 5, 8, 9, 10, 13 and 14 and the owner's words, one rule at a time.
+
+- *The band.* The health, blows, traps and climbs are the Deadly band's. The openings add up to 52, 24 and 26 blows.
+- *The bosses.* Neither can be skipped by anybody who goes in by the front.
+- *Doors left open for good.* I took each as open for ever: the hoist's bar, the sluice house door, the chimney's slab, Tem's bar and the water gate. None of them lets anybody miss the Keeper or the wheel, and nobody is shut in.
+- *Traps.* Each has a maker, a reason and something faint to notice.
+- *The rest.* There's a short way out, a hidden bed, no smoke and no draugr. Cover is decided everywhere. Everything alive eats. Water isn't a lock. The dead are allowed again, and these are Gemin's own.
+
+### The two things that run, followed step by step
+
+**The river, running.**
+
+| Point | Height | Does it hold? |
+|---|---|---|
+| Pond, bars, channel, lip | -1, -1.5, -3 to -4, -4 | Yes. The channel is drawn, with rock all round it |
+| The fall, and the pool | -4 to -45 | Yes |
+| Slots, foot of the climb, dive three | -45 at the surface | Yes. The speed of about 0.4 m a second fits the size of the tubes |
+| **The gate landing** | **The floor is at -44 and the water at -45** | **No. It's a solid quay, 10 m by 16. Dive three ends at its west side and dive two begins at its south side, about 13 m apart, and no water is drawn between them** |
+| Dive two, the fork, the drain | -45, over a sill at -47 | Yes, once the water gets there |
+| The crack and the spring | -52 and down | Yes, if the land is low enough, which the design says has to be checked |
+
+**The river, stopped.** The pond spills west into its old bed, at -1, -1.4 and -2.2, and stays clear of the front steps. The channel stands full and feeds the rain. The hum, the draught, the green light, the current and the fish all stop, and each has an hour after. The ball sinks two metres and lifts the gate three. All of that holds, except that the pool and the climb can't empty through a quay with no water in it.
+
+**The rain.** Twenty tonnes a shower spread over the vault is about nine centimetres after six showers, so "over your ankles" is right. It then leaves "through slots under the west wall", at -62. The river's table stops at -52, and the note about the map asks only for country 52 metres lower. The rain needs country more than 62 metres lower, or somewhere else to go.
+
+**The last fight, for somebody with a sword.** You pull the chain and step in. The Lodger is with you in eight seconds at the most, and feels its way round for ten, inside twenty seconds of rain. You strike and step. In the second half it comes in for four seconds and has to get out and blow. The seconds and the blows fit. This works, and it's good.
+
+**The last fight, for somebody with a bow or a fire spell.** It stops working at the first shot (fault 1).
+
+### Does it do what this kind is for?
+
+**Yes.** The rail saves you, then kills you, then saves you under the water. The corner that was safe from the crocodile is out of reach the second time. Quiet is right on the first level, useless on the second, and wrong in the last room. You learn all of it by dying, and it keeps changing.
+
+### Marks
+
+| | Mark | What shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 9 | "Nothing down here can see you, and each thing finds you in a way of its own." True of every creature in it, and it comes from the Orma | The player finding out what the noise was for before the vault, by using it |
+| Pull | 8 | The door with no handle (8), the gate you can see the whole of (18), the packing list ringed in charcoal (10) | The glint across the vault has to be something they can see (fault 4) |
+| The areas | 9 | The shaft from four sides, the desk hall, the tubes you swim by hand, and now a shelf round the biggest room in the place | A gate landing with water in it, which would be a better room as well |
+| The challenge | 8 | The shoes (14), the draught in the tablet hall (24), the crocodile's two sets of steps | A last fight that's as hard for a bow as for a sword |
+| Enemies and bosses | 7 | The Keeper, Orle's hand, and the rain from inside it. The archer's answer to the Lodger is to stand still, and its second half isn't written for anybody outside the rain | Fault 1 cured |
+| Traps and surprises | 9 | The wire is the best trap here: it waits for people who are glad to stand up. The white crust, the two niches | Nothing needed on paper |
+| Making sense | 7 | Section 3 answers nearly everything. The quay, the gallery's light and the clay don't stand up when they're followed | Faults 2, 4 and 5 cured |
+| Pace and length | 8 | Silence, roar, hum, water, silence. Four and a half minutes from the wheel to the vault, all of it new | A breath between the gallery and the fight |
+| The story and the people | 9 | "I think the river's only keeping it from knowing that we're here." Ress's candle, the sign over the mouth, the Keeper's drawing | Nothing needed on paper |
+| The reward and the end | 8 | The skins, down to one no longer than a finger, and the river back in its old bed | The clay breaking as something you see happen (fault 5) |
+| Being remembered | 7 | "It went quiet, and that's when it could hear me." I'd tell somebody that. But the cells and the Keeper's post are the example's | Fault 3 cured |
+
+### Faults, worst first
+
+1. **An archer or a mage never has to move. Serious.**
+   - *The first half.* Stand in the middle of the vault, about 13 metres from each chain. Shoot one. The Lodger goes to the shower and turns its side to you for ten seconds, which the design counts as four arrows. Half its health is 12 arrows, so three showers do it. There are four mouths, and each is full again in 40 seconds. Standing still makes no noise, so the wet floor doesn't matter either.
+   - *The second half isn't written for them.* The table gives a bow two arrows each time "it comes in after you, and has to come out and blow". With nobody in the rain, nothing says whether it goes in.
+   - *The rule disagrees with itself.* Section 3 says that loosing an arrow in a quiet room is heard, and section 16 switches the hearing off only for whoever is in the rain. Section 11 says that the Lodger is deaf at the edge. When you shoot the chain, the clank and the bow are both heard, and nothing says which it goes to.
+
+   *Cure: a small change.* Give it an answer that belongs to it. For instance, it feels where the arrow came from, as it already does with a blow from inside, and the second one brings it down that line. Or it learns to leave an empty shower alone. Then write the second half for somebody outside the rain, and keep one good way for a bow.
+
+2. **The river stops at the gate landing. Serious, because the gate depends on it.** The heights are in the table above. Until water passes there, the pool can't drain, the ball can't sink, and nothing flows against you in dive two. Three other things need the same water:
+   - The crocodile and the last fish have to get from dive two to dive three.
+   - The player throws something "into the water at the far end of the quay", and the crocodile goes to it. The only other water drawn is a separate pool at the end of dive two.
+   - "There's air over all of it" describes a stretch of water that isn't on the plan.
+
+   *Cure: a small change.* Draw a channel along the quay from one tube to the other, wide enough for a crocodile seven metres long to turn in, with both sets of steps on it. Give it a box, so that the checker knows. The section's blue line is only drawn straight across, so it hides this.
+
+3. **Three parts are still the Tolling Tower's. Serious by our own count, and quick to cure.** I started from every row of the example and looked for its job anywhere in Gemin.
+
+| The job | The Tolling Tower | Gemin | The same? | In the designer's table? |
+|---|---|---|---|---|
+| The one change | Climb to what makes the noise and end it for good, then come down into the quiet | The same | **Yes** | Yes, and kept on purpose |
+| The living, in the middle of the dead | Four people off duty in their quarters. One is out of sight and takes you from behind. You can shut the door on them. A list gives you a piece of the story | Four diggers in the cells, one of them away. One is behind a door and takes you from behind. You can bar her door. A list on the wall gives you a piece of the story | **Yes** | **No** |
+| A boss who hits the solid thing in the middle | "Put the bell between you. She hits it, it rings, and she stands for three seconds" | The Keeper: "The bar hits stone and it rings up their arms, for 6 seconds". The charge is answered by "having the post between you" | **Yes.** It's moved from the last boss to the one before | **No.** The row asks only about the last boss |
+| Who minds the noise | A huge man who can't hear for wax | A thin warden who can't hear for the fall | Half | Yes |
+| What ending the noise does to the last boss | The bell "was hung to hold her too" | "The river's only keeping it from knowing that we're here" | Half. It isn't held, but the noise is still what kept it off you | Yes, as no |
+| A floor that goes | The top step. You live, and land among people who wake | The bowl. You live, and land among the dead, who get up | Half. It's common in these games | **No** |
+| A crossing on a beat | Ten seconds in forty. Stop behind the post, and do the rest in the next gap | Four seconds in twelve. One gap to cross, and two more by way of the shelf-ends to reach the niches | Half | **No** |
+| The second time through | The man is in the niche opposite the one you remember | The crocodile is at the steps you now have to use | Half. Gemin's is better, because the safe place has gone | **No** |
+| The way in, the rule, the stair, the row of dead, who shoots first, the last fight, the room, the last scene | | | No | Yes, for most of them |
+
+   *Cure: change two parts.* Keep the change, because it's the idea. *The Keeper:* give the post another job. They're on a chain that's fixed to it, and nothing here uses that against them except the end of the charge. *The cells:* people who live in a roar and talk with their hands could be met in a way that no other dungeon has. They needn't be asleep behind a door with a list on the wall. Look at how other games let you surprise people who can't hear you, and then add both rows to the table.
+
+4. **The gallery is where you learn the last fight, and you can't see it. Moderate.** The player's light reaches 8 metres. The gallery is 12 metres above the floor, and section 6 says that the light "doesn't reach the floor". Yet the script has "In your light, four pillars with a chain in each", the Lodger going by "pale, twelve metres of it", and a glint that's more than 40 metres off. Somebody with a lantern sees none of them. So they can't aim at a chain, and the sight of the prize is lost. The archer in the vault has the same trouble. *Cure: a small change.* Something faint in the vault itself: a glow on the wet round each mouth, or something pale that grows where the water drips. It has to be weak enough to keep the dark.
+
+5. **Nothing makes the Lodger die against the clay. Moderate.** The way out and the whole prize are behind it, and two of the four mouths are more than 36 metres from it. If it dies there, the clay stands. The checker opens the way as soon as it's dead, so it can't find this, and section 16 has no row for it. *Cure: a small change.* Write its last few seconds. It could make for the way it came in by when it was small, and break the clay with its head as it dies. That would be a sad end, and a good one. Then add the row.
+
+6. **Small things.**
+   - *The rain has no way out that's low enough.* The vault's drain is at -62.
+   - *Two answers don't work in the wet.* The bash is beaten by "being 4 quiet metres from your last noise" and the held breath by "moving, quietly". On a wet floor a creep counts as a walk, so without the shoes nobody can do either. Say what they do then.
+   - *The old way up, from the top.* Section 5 says that whoever climbs in comes down "behind the clay with no way through it, and climb out again". Behind the clay is the den, with the chest in it. Say that the crust can't be opened from outside, or that they've earned it.
+   - *The clock's pipe.* A leak at -4 feeds a jar behind the tablet hall, about 40 metres away, and nothing on the plan joins them.
+   - *Bled Root's boss* also ends up blind and goes to noises. The design says so itself. The two aren't neighbours, so I don't count it.
+
+### Last round's faults, checked
+
+I read these only after the marks.
+
+| Last round | Now |
+|---|---|
+| Rule 1 and fault 1, the Tolling Tower's bones | **Half gone.** Of the eight, one is left whole and two in half. The last fight, the way in, the stair and the last quiet walk are new. Two likenesses that nobody had listed are still there (fault 3) |
+| Rule 2 and fault 2, the river | **Nearly gone.** The bars, the outside, the old bed, the current, the front steps and the drain are all right now. One break is left, at the gate landing |
+| Rule 3 and fault 3, the runners' way and the bore | **Gone.** The pack's way is drawn, and the bore has a digger and a reason |
+| Rule 4, a sign that nobody can hear | **Gone.** The broken crust and the bare patches are seen |
+| Rule 5, the niche and the warning | **Gone.** There are five of each |
+| Rule 6, real levels | **Gone.** New Londo and Blighttown are there, and the eighteen things that kill you |
+| Rule 7, what the stones hang on | **Gone.** There are none |
+| Fault 4, the hall's breath | **Gone.** The Orma's clock is a good answer. It only wants its pipe |
+| Fault 5, the Orma's reason | **Gone.** The two heads are carved where you have to stand still |
+| Fault 6, the long stretches | **Gone** |
+| Fault 7, small things | **Gone,** but for the crocodile. It can pass Ress, and it can't pass the quay |
+
+### What to keep
+
+- The question, "How does it know I'm here?", and the five answers.
+- The rain as somewhere to stand, the clank that calls the thing over, and getting it underneath first.
+- The floor that gets louder the more you use the rain.
+- The two heads under falling water.
+- The wire on the stair, for people who are glad to stand up.
+- Leaving your own boots in place of the shoes.
+- The pegs, the fork, and both meetings with the crocodile.
+- The draught that hides you, and the clock behind it.
+- Standing still at the open wall while it eats.
+- Vant, Ress, and drawing the Keeper's pin.
+- The way out through its skins.
+
+### For the guide
+
+1. **Play the last fight once as each of the three players, from the first second to the last.** The openings add up here for a bow, and the fight behind them isn't there. A total of blows doesn't show that.
+2. **The comparison has to start from the example's rows.** This designer listed the likenesses that the last reader had found. The two still here were in the example all along. A job that has moved from one boss to another, or one room to another, still counts.
+3. **Water needs its own boxes in the plan.** The checker looks for rooms that run into each other. It doesn't ask whether water at one height can get through a floor at another.
+4. **Whatever the player is meant to see in the dark needs a distance and a light beside it.**
+5. **If a boss's death opens something, say where it dies.** The checker opens the way whatever happens.
