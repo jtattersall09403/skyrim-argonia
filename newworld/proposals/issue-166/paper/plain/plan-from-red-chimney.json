@@ -230,7 +230,7 @@
       ],
       [
        "work",
-       43.5,
+       45.5,
        33.5
       ],
       [
@@ -1104,13 +1104,6 @@
      {}
     ],
     [
-     7,
-     13,
-     {},
-     "oneway",
-     "the rock under the staging leans out over the floor"
-    ],
-    [
      9,
      13,
      {}
@@ -1206,13 +1199,13 @@
      {}
     ],
     [
-     26,
+     4,
      27,
      {}
     ],
     [
+     26,
      27,
-     4,
      {
       "gate": "open"
      }
@@ -1316,7 +1309,7 @@
      }
     },
     {
-     "at": 27,
+     "at": 26,
      "do": "take off the chain and lift the bar",
      "if": {
       "gate": "barred",

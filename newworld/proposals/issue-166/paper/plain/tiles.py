@@ -63,16 +63,19 @@ def mine():
             m.put(*sq, h=h, say="timber stair" if len(f) > 1 else "timber landing on the stair")
     m.put(34, 36, 2, 1, h=0, say="the top of the stair")
     m.put(37, 34, 5, 2, h=-12, say="the landing")
-    m.put(42, 33, 3, 2, h=-12)                                                             # through the gate
+    m.put(42, 33, 3, 2, h=-12)                                                             # the recess, with the gate at its far end
     m.put(45, 20, 22, 16, h=-12)                                                           # the hall
     m.put(45, 36, 7, 4, h=-12)                                                             # and its south-west corner, where the steps start
     for i in range(5):
         m.put(47, 36 - i, 2, 1, h=round(-11.4 + .6 * i, 2), say="wooden steps up to the platform")
-    m.put(46, 22, 3, 10, h=-9, noclimb=1, say="a timber platform, 3 metres up, standing out a metre over its posts")
+    m.put(45, 22, 4, 10, h=-9, noclimb=1, say="a timber platform, 3 metres up, boarded in underneath, with the boards leaning out")
+    m.put(45, 20, 4, 2, wall=1)                                                            # rock, between the platform and the north wall
     m.put(60, 21, 3, 3, h=-39, pool="well", ceil=33, say="the hauling well, black water 22.6 metres down")
-    m.put(60, 24, 3, 1, h=-33.2, ceil=28, say="a stone sill at the foot of the well, a metre and a half above the water")
-    m.put(60, 23, 1, 1, h=-34.7, ceil=29, say="a step cut in the rock, just under the water")
-    m.put(60, 22, 1, 1, h=-35.3, pool="well", ceil=29, say="a step cut in the rock, under the water")
+    m.put(60, 24, 1, 1, h=-33.2, ceil=28, say="a stone sill at the foot of the well, a metre and a half above the water")
+    m.put(61, 24, 1, 1, h=-33.7, ceil=28, say="the sill, going down in steps")
+    m.put(62, 24, 1, 1, h=-34.2, ceil=28, say="the lowest dry step of the sill")
+    m.put(62, 23, 1, 1, h=-34.7, ceil=29, say="a step cut in the rock, just under the water")
+    m.put(62, 22, 1, 1, h=-35.2, pool="well", ceil=29, say="a step cut in the rock, under the water")
     m.put(37, 36, 2, 3, h=-12)                                                             # the crooked passage: south, east, south
     m.put(39, 37, 3, 2, h=-12)
     m.put(40, 39, 2, 3, h=-12)
@@ -81,7 +84,7 @@ def mine():
     for y in range(42, 61):                                                                # the churn, worked out, floor at -20
         for x in range(52, 70):
             if abs((x - 60.5) / 9) ** 3 + abs((y - 51) / 9.6) ** 3 <= 1:
-                m.put(x, y, 1, 1, h=-20)
+                m.put(x, y, 1, 1, h=-20, **({"say": "burnt timbers, some of them on end: the lower staging, where it fell"} if y < 53 else {}))
     lean = dict(h=-12, noclimb=1, say="old staging, 8 metres above the floor of the cavern")
     m.put(52, 43, 2, 4, **lean)
     m.put(52, 42, 18, 2, **lean)
@@ -174,13 +177,13 @@ ROOMS = {
 }
 MARKS = {
     "mine": [["hid", 38, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 71, 49], ["hid", 102, 49], ["hid", 83, 52], ["foe", 48, 27], ["foe", 49, 34], ["foe", 53, 34], ["foe", 62, 24], ["foe", 47, 54], ["foe", 36, 54],
-             ["trap", 40, 40], ["trap", 62, 42], ["trap", 96, 55], ["trap", 44, 54], ["work", 43, 33], ["work", 58, 21], ["work", 99, 51], ["work", 64, 42], ["stair", 30, 34], ["stair", 40, 34], ["stair", 26, 55],
+             ["trap", 40, 40], ["trap", 62, 42], ["trap", 96, 55], ["trap", 44, 54], ["work", 45, 33], ["work", 58, 21], ["work", 99, 51], ["work", 64, 42], ["stair", 30, 34], ["stair", 40, 34], ["stair", 26, 55],
              ["ore", 55, 42], ["ore", 61, 42], ["ore", 73, 51], ["ore", 58, 47], ["ore", 48, 54], ["ore", 43, 55], ["key", 47, 26], ["prize", 61, 22], ["prize", 45, 51], ["prize", 76, 41], ["prize", 56, 52], ["bed", 73, 39]],
     "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 24, 13], ["trap", 13, 13], ["prize", 11, 13], ["prize", 32, 33], ["prize", 30, 35], ["bed", 61, 27], ["stair", 62, 30], ["stair", 61, 5], ["stair", 30, 60]],
     "drown": [["hid", 41, 21], ["hid", 42, 27], ["hid", 45, 22], ["hid", 43, 24], ["prize", 41, 28], ["prize", 42, 14], ["stair", 26, 24], ["stair", 59, 21]],
 }
 COVER = {"mine": [(31, 25, 1, 1), (41, 44, 1, 1), (45, 44, 1, 1), (48, 45, 1, 1), (41, 49, 1, 1), (45, 49, 1, 1), (48, 49, 1, 1), (56, 43, 2, 1), (65, 43, 1, 1), (76, 41, 1, 2), (72, 50, 1, 1), (98, 49, 3, 2),
-                  (57, 45, 1, 9), (57, 57, 1, 2), (51, 26, 8, 2), (60, 27, 2, 1), (64, 29, 1, 2), (50, 34, 3, 1)],
+                  (57, 45, 1, 9), (57, 57, 1, 2), (51, 26, 8, 2), (59, 26, 2, 2), (46, 32, 1, 1), (64, 29, 1, 2), (50, 34, 3, 1)],
          "vale": [(46, 24, 7, 1)], "drown": [(40, 27, 1, 2)]}
 NAMES = {"mine": "The mine, at 0, -12 and -20", "vale": "The sunken valley, at -34", "drown": "The drowned gallery, at -37"}
 NOTES = {"mine": "The clearing is at 0, the upper level at -12, and the cavern's floor and the lower gallery at -20.", "vale": "The ledge is at -20. Square (x, y) here is (x - 36, y + 19) in the building.",
@@ -190,9 +193,9 @@ GLYPH = {"foe": "!", "hid": "?", "trap": "^", "work": "&", "stair": ">", "ore": 
 STATE = {"safiya": "up", "paid": "no", "gate": "barred", "key": "no", "box": "down", "planks": "whole", "wall": "whole", "corvus": "alive", "pick": "no", "ore": "no"}
 LINKS = [
     [1, 3, {}], [3, 2, {}], [3, 4, {}], [4, 5, {}], [5, 6, {}], [6, 7, {}], [7, 8, {}], [8, 9, {}], [8, 10, {}], [10, 11, {}], [11, 12, {}], [12, 13, {}],
-    [7, 13, {}, "oneway", "the rock under the staging leans out over the floor"], [9, 13, {}], [13, 7, {}, "climb"], [13, 14, {"wall": "broken"}], [14, 15, {}], [14, 16, {}],
+    [9, 13, {}], [13, 7, {}, "climb"], [13, 14, {"wall": "broken"}], [14, 15, {}], [14, 16, {}],
     [16, 17, {}], [17, 18, {}], [16, 18, {}], [16, 21, {}, "oneway", "a leap of 14 metres into deep water"], [18, 19, {}], [18, 20, {}], [18, 21, {}], [18, 28, {}], [21, 22, {}], [22, 23, {}], [23, 24, {}], [24, 25, {}], [25, 26, {}],
-    [26, 27, {}], [27, 4, {"gate": "open"}], [1, 29, {"safiya": "beaten", "ore": "six"}, "oneway", "finished"]]
+    [4, 27, {}], [26, 27, {"gate": "open"}], [1, 29, {"safiya": "beaten", "ore": "six"}, "oneway", "finished"]]
 ACTS = [
     {"at": 4, "do": "buy leave to dig through the bars: the gate stays shut", "if": {"paid": "no", "safiya": "up"}, "set": {"paid": "yes"}},
     {"at": 7, "do": "take Meeli's pick out of the vein", "if": {"pick": "no"}, "set": {"pick": "yes"}},
@@ -202,7 +205,7 @@ ACTS = [
     {"at": 26, "do": "beat Safiya and take her key", "if": {"safiya": "up"}, "set": {"safiya": "beaten", "key": "yes"}},
     {"at": 26, "do": "wind up the box", "if": {"safiya": "beaten", "box": "down"}, "set": {"box": "up"}},
     {"at": 26, "do": "open the box", "if": {"key": "yes", "box": "up"}, "set": {"box": "open"}},
-    {"at": 27, "do": "take off the chain and lift the bar", "if": {"gate": "barred", "key": "yes"}, "set": {"gate": "open"}},
+    {"at": 26, "do": "take off the chain and lift the bar", "if": {"gate": "barred", "key": "yes"}, "set": {"gate": "open"}},
     {"at": 7, "do": "cut six pieces of iron from the staging", "if": {"ore": "no", "pick": "yes"}, "set": {"ore": "six"}},
     {"at": 13, "do": "cut six pieces of iron in the cavern and the gallery", "if": {"ore": "no", "pick": "yes"}, "set": {"ore": "six"}},
     {"at": 14, "do": "the planks break under an alit, or under you", "if": {"planks": "whole"}, "set": {"planks": "broken"}}]

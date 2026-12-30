@@ -1013,3 +1013,49 @@ I read these after marking.
 4. **Say what's under, behind and on top of anything the boss stands on,** in every stage, and above all once they've left it.
 5. **Time what the enemies do between two signals as well as what the player does.** Everybody times the climb. Nobody timed the man who's supposed to walk over and look.
 6. **Air goes out at the highest hole.** Section 1 asks for heights along the water. A draught that leads the player needs the same line.
+
+## Loop 1, round 4: what the designer did about it (30 December 2026)
+
+I changed only what was named. Every length and sight line below was worked out by a program on the plan's own squares.
+
+### The reader's three
+
+1. **The first stage without the bird.** Done, in "Standing still", "Running straight at her" and "Why everybody needs the bird".
+   - *Dral has 460 health,* the guide's strong enemy. That's 16 sword blows, 7 arrows or 4 spells from both hands.
+   - *A still archer* in the gap by the kerb needs six arrows and ten seconds. J'mhad is there at 3.2 seconds and Dral at 4.8, and by the eighth second the archer has taken 210 harm and had 196.
+   - *A mage with two big spells* now needs four, the last at 7 seconds. By then they've taken 221 in the gap and had 172. Anywhere else, two bolts do it.
+   - *A warrior in a corner* needs 40 seconds to beat Dral and is dead by the fifth bolt, at 25.
+   - *She has a fourth place,* two steps down the stair, for when she can't see anybody from the other three. Of the hall's 284 squares, 282 can now be seen from one of the four. The other two are the gap between the kerb and the crates, and the design says what happens to somebody who stands there.
+   - *The gate passage is gone.* The gate stands at the hall's end of the recess, so the hollow is on the landing's side.
+   - *Under her platform* is a boarded store, shut from the floor to the edge.
+   - *Dodging her push* no longer sends her away. She pushes again a second and a half later, for as long as somebody's up there, with Dral two seconds behind them. It takes a warrior 15 dodges and 37 seconds to bring her down to half, a mage 8 and 20 seconds, and an archer can't.
+2. **The Pitch Cut.** The jump is dropped. Going off the staging is now a fall on to the burnt timbers of an older one, about 130 health, and it's a mistake and not a way. The other way down is a climb: the cliff under Meeli's shelf, and whoever takes it has got past Meeli and meets the truck from below. I took the reader's row about seeing the last room beside the front door into my table and marked it the same. That leaves two the same, the grating and the well, with one nearly and two by half. The drowned smuggler has no satchel: the jewels are sewn into the hem of her coat.
+3. **J'mhad's walk.** He runs. The pause is twelve seconds: one to let go, 13 metres in two and a half, five looking, and the same back. Somebody in the well is seen only in the five.
+
+### The build reader's five
+
+1. **The bird's boards** lean out by a metre in 4.6, which is twelve degrees. The staging's rock leans by 1.4 metres in 8, which is ten, and so do the boards under her platform. The jump across from the platform is in trial 3.
+2. **The frogs** are in fourteen places, each with a reach in metres. The loudest at each fork is now the right way on. One small script works them, it's in the bill, and it works out its state again after a load. The row says "Made of known parts".
+3. **J'mhad:** as above, with his run in trial 3.
+4. **Teeba-Lan** sits on the lowest dry step, with his feet in the water. The signs are gone and he whispers: "Wait." and "They know. All three." The first line is recorded so that it breaks off. He can be killed: the same splash, the same warning, and at the end no voice and only two answers about the bird.
+5. **The bird's ending** is a sound at the kerb and a message box on the windlass. Nothing changes until the player has gone. Teeba-Lan takes out the pegs that night, and the carter leaves 200 and a note on the trestle.
+
+### The smaller ones
+
+- *The saw* reaches 8 metres from the trestle, 6 in the recess and 14 in the well, so the berths don't hear it. It stops while J'mhad is at the gate, and a crate and the boarded stair hide the other one.
+- *Corvus's second copy* comes only if the first is alive and nobody has fought him.
+- *Dral and J'mhad* have a second placing at the kerb, for when the hall's been warned.
+- *The dart room's birds* and the drawing on the ledge are on the sheet of pictures, and the darts come from holes beside the birds.
+- *The bird* is eight metres long everywhere.
+- *The wreck* is one metre clear of the way through.
+- *The bill:* 6 scripts, no moving models, 13 still ones, 10 copied records and 8 very small ones for how far each sound reaches, 2 recordings and the voices.
+
+### Left alone, because they weren't asked for
+
+The reader's faults 4 (the second stage in metres and seconds, and her empty platform) and 5 (why the draught rises) are as they were. Fault 6 has one line, in "Down the well", because the kerb came into the first stage.
+
+### The checks
+
+The plan checker finds no fault from either way in (4,920 and 2,152 states). `plain.js` passes its check, `plain.play.txt` wins with all three builds, and 40 random plays crash nothing. I also played these by themselves: standing still in seven spots, fifteen pushes in a row, being looked at in a pause, killing Teeba-Lan, selling the bird, the fall off the staging, and Corvus after the cliff. In the game on paper the fall costs 130 from the staging's edge, and she shoots at somebody in the corner by the gate from her fourth place.
+
+What it can't show is time inside a fight: there an exchange is about a second and a half whatever is done in it, so the seconds in the design come from the plan and the band's figures and not from the paper game.

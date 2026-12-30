@@ -1,8 +1,8 @@
 mine
   a  -12  
   b  -39  the hauling well, black water 22.6 metres down water well
-  c  -9  a timber platform, 3 metres up, standing out a metre over its posts
-  d  -35.3  a step cut in the rock, under the water water well
+  c  -9  a timber platform, 3 metres up, boarded in underneath, with the boards leaning out
+  d  -35.2  a step cut in the rock, under the water water well
   e  -34.7  a step cut in the rock, just under the water
   f  -5.14  timber landing on the stair
   g  -5.57  timber stair
@@ -15,70 +15,73 @@ mine
   n  -8.57  timber stair
   o  -8.57  timber landing on the stair
   p  -33.2  a stone sill at the foot of the well, a metre and a half above the water
-  q  -5.14  timber stair
-  r  -17  burnt timbers, 5 metres below the landing
-  s  -9.0  timber stair
-  t  -4.71  timber stair
-  u  -9.43  timber stair
-  v  -4.29  timber stair
-  w  -9.86  timber stair
-  x  -3.86  timber stair
-  y  -10.29  timber stair
-  z  -3.43  timber stair
-  A  -10.71  timber stair
-  B  -3.0  timber stair
-  C  -11.14  timber stair
-  D  -2.57  timber stair
-  E  -11.57  timber stair
-  F  -9.0  wooden steps up to the platform
-  G  -2.14  timber stair
-  H  -12.0  timber stair
-  I  -9.6  wooden steps up to the platform
-  J  -1.71  timber landing on the stair
-  K  -1.71  timber stair
-  L  -1.29  timber stair
-  M  -0.86  timber stair
-  N  -0.43  timber stair
-  O  -12  the landing
-  P  -10.2  wooden steps up to the platform
-  Q  -10.8  wooden steps up to the platform
-  R  0  the top of the stair
-  S  -11.4  wooden steps up to the platform
-  T  0  wet grass
-  U  -12  a crawl of a passage through fallen rock
-  V  -12  old staging, 8 metres above the floor of the cavern
-  W  -20  
-  X  -11.4  rough steps
-  Y  -10.8  rough steps
-  Z  -10.2  a shelf of rock, 10 metres above the floor of the cavern
-  0  -15.33  a refuge hole cut in the side wall
-  1  -20  old planks over a hole, wall to beam
-  2  -20.0  the ore track, falling one metre in three
-  3  -19.67  the ore track, falling one metre in three
-  4  -19.33  the ore track, falling one metre in three
-  5  -19.0  the ore track, falling one metre in three
-  6  -18.67  the ore track, falling one metre in three
-  7  -18.33  the ore track, falling one metre in three
-  8  -18.0  the ore track, falling one metre in three
-  9  -17.67  the ore track, falling one metre in three
-  $  -17.33  the ore track, falling one metre in three
-  %  -17.0  the ore track, falling one metre in three
-  &  -16.67  the ore track, falling one metre in three
-  *  -16.33  the ore track, falling one metre in three
-  +  -16.0  the ore track, falling one metre in three
-  =  -15.67  the ore track, falling one metre in three
-  ;  -15.33  the ore track, falling one metre in three
-  :  -15.0  the ore track, falling one metre in three
-  ,  -14.67  the ore track, falling one metre in three
-  ?  -14.33  the ore track, falling one metre in three
-  !  -14.0  the ore track, falling one metre in three
-  <  -13.67  the ore track, falling one metre in three
-  >  -13.33  the ore track, falling one metre in three
-  /  -13.0  the ore track, falling one metre in three
-  |  -12.67  the ore track, falling one metre in three
-  ^  -12.33  the ore track, falling one metre in three
-  @  -20  planks lying on a thick beam
-  ~  -19.0  a refuge hole cut in the side wall
+  q  -33.7  the sill, going down in steps
+  r  -34.2  the lowest dry step of the sill
+  s  -5.14  timber stair
+  t  -17  burnt timbers, 5 metres below the landing
+  u  -9.0  timber stair
+  v  -4.71  timber stair
+  w  -9.43  timber stair
+  x  -4.29  timber stair
+  y  -9.86  timber stair
+  z  -3.86  timber stair
+  A  -10.29  timber stair
+  B  -3.43  timber stair
+  C  -10.71  timber stair
+  D  -3.0  timber stair
+  E  -11.14  timber stair
+  F  -2.57  timber stair
+  G  -11.57  timber stair
+  H  -9.0  wooden steps up to the platform
+  I  -2.14  timber stair
+  J  -12.0  timber stair
+  K  -9.6  wooden steps up to the platform
+  L  -1.71  timber landing on the stair
+  M  -1.71  timber stair
+  N  -1.29  timber stair
+  O  -0.86  timber stair
+  P  -0.43  timber stair
+  Q  -12  the landing
+  R  -10.2  wooden steps up to the platform
+  S  -10.8  wooden steps up to the platform
+  T  0  the top of the stair
+  U  -11.4  wooden steps up to the platform
+  V  0  wet grass
+  W  -12  a crawl of a passage through fallen rock
+  X  -12  old staging, 8 metres above the floor of the cavern
+  Y  -20  burnt timbers, some of them on end: the lower staging, where it fell
+  Z  -11.4  rough steps
+  0  -10.8  rough steps
+  1  -10.2  a shelf of rock, 10 metres above the floor of the cavern
+  2  -15.33  a refuge hole cut in the side wall
+  3  -20  
+  4  -20  old planks over a hole, wall to beam
+  5  -20.0  the ore track, falling one metre in three
+  6  -19.67  the ore track, falling one metre in three
+  7  -19.33  the ore track, falling one metre in three
+  8  -19.0  the ore track, falling one metre in three
+  9  -18.67  the ore track, falling one metre in three
+  $  -18.33  the ore track, falling one metre in three
+  %  -18.0  the ore track, falling one metre in three
+  &  -17.67  the ore track, falling one metre in three
+  *  -17.33  the ore track, falling one metre in three
+  +  -17.0  the ore track, falling one metre in three
+  =  -16.67  the ore track, falling one metre in three
+  ;  -16.33  the ore track, falling one metre in three
+  :  -16.0  the ore track, falling one metre in three
+  ,  -15.67  the ore track, falling one metre in three
+  ?  -15.33  the ore track, falling one metre in three
+  !  -15.0  the ore track, falling one metre in three
+  <  -14.67  the ore track, falling one metre in three
+  >  -14.33  the ore track, falling one metre in three
+  /  -14.0  the ore track, falling one metre in three
+  |  -13.67  the ore track, falling one metre in three
+  ^  -13.33  the ore track, falling one metre in three
+  @  -13.0  the ore track, falling one metre in three
+  ~  -12.67  the ore track, falling one metre in three
+  _  -12.33  the ore track, falling one metre in three
+  [  -20  planks lying on a thick beam
+  ]  -19.0  a refuge hole cut in the side wall
 
      0         1         2         3         4         5         6         7         8         9         0     
    0  
@@ -100,48 +103,48 @@ mine
   16  
   17  
   18  
-  19                                             ########################
-  20                                             #aaaaaaaaaaaaaaaaaaaaaa#
-  21                                             #aaaaaaaaaaaaaaabbbaaaa#
-  22                                             #acccaaaaaaaaaaadbbaaaa#
-  23                              ############## #acccaaaaaaaaaaaebbaaaa#
-  24                              #ffghijklmnoo# #acccaaaaaaaaaaapppaaaa#
-  25                              #ffghijklmnoo# #acccaaaaaaaaaaaaaaaaaa#
-  26                              #qqrrrrrrrrss# #acccaaaaaaaaaaaaaaaaaa#
-  27                              #ttrrrrrrrruu# #acccaaaaaaaaaaaaaaaaaa#
-  28                              #vvrrrrrrrrww# #acccaaaaaaaaaaaaaaaaaa#
-  29                              #xxrrrrrrrryy# #acccaaaaaaaaaaaaaaaaaa#
-  30                              #zzrrrrrrrrAA# #acccaaaaaaaaaaaaaaaaaa#
-  31                              #BBrrrrrrrrCC# #acccaaaaaaaaaaaaaaaaaa#
-  32                              #DDrrrrrrrrEE###aaFFaaaaaaaaaaaaaaaaaa#
-  33                              #GGrrrrrrrrHHaaaaaIIaaaaaaaaaaaaaaaaaa#
-  34                              #JJKLMNrOOOOOaaaaaPPaaaaaaaaaaaaaaaaaa#
-  35                              #JJKLMNrOOOOO###aaQQaaaaaaaaaaaaaaaaaa#
-  36                      #############RR#aa#### #aaSSaaa################
-  37                      #TTTTTTTTTTTTT##aaaaa# #aaaaaaa#
-  38                      #TTTTTTTTTTTTT##aaaaa# #aaaaaaa#                  ##########
-  39                      #TTTTTTTTTTTTT#####aa# #aaaaaaa#                  #aaaaaaaa#
-  40                      #TTTTTTTTTTTTT#   #aa# #########                  #aaaaaaaa#######
-  41                      #TTTTTTTTTTTTT# ###aa##############################aaaaaaaaUUUUUU#
-  42                      #TTTTTTTTTTTTT# #aaaaaaaaaaaa##VVVVVVVVVVVVVVVVVVaaaaaaaaaa#####U#
-  43                      #TTTTTTTTTTTTT# #aaaaaaaaaaaa##VVVVVVVVVVVVVVVVVVaaaaaaaaaa#   #U#
-  44                      #TTTTTTTTTTTTT# #aaaaaaaaaaaa##VVWWWWWWWWWWWWWWW###aaaaaaaa#   #U#
-  45                      #TTTTTTTTTTTTT# #aaaaaaaaaaaaaaVVWWWWWWWWWWWWWWW###aaaaaaaa#   #U######
-  46                      #TTTTTTTTTTTTT# #aaaaaaaaaaaaaaVVWWWWWWWWWWWWWWWW####X######   #UUUUUU# ############
-  47                      #TTTTTTTTTTTTT# #aaaaaaaaaaaa##WWWWWWWWWWWWWWWWWW####Y#        ######U# #aaaaaaaaaa#
-  48                      ############### #aaaaaaaaaaaa##WWWWWWWWWWWWWWWWWWZZZZZ#             #U###aaaaaaaaaa#
-  49                                      #aaaaaaaaaaaa##WWWWWWWWWWWWWWWWWWZZZZZ#             #UUUUaaaaaaaaaa#
-  50                                      #aaaaaaaaaaaa##WWWWWWWWWWWWWWWWWWZZZZZ#             #####aaaaaaaaaa#
-  51                                      #aaaaaaaaaaaa##WWWWWWWWWWWWWWWWWWZZZZZ#      ####       #aaaaaaaaaa#
-  52                                      ###############WWWWWWWWWWWWWWWWWW######      #00#       #aaaaaaaaaa#
-  53                           ##########################WWWWWWWWWWWWWWWWWW#############00#########aaaaaaaaaa#
-  54                           #WWWWWWWWWWWWWWWW111WWWWWWWWWWWWWWWWWWWWWWWW23456789$%&*+=;:,?!<>/|^aaaaaaaaaa#
-  55                           #WWWWWWWWWWWWWWWW111WWWWWWWWWWWWWWWWWWWWWWWW23456789$%&*+=;:,?!<>/|^aaaaaaaaaa#
-  56                           #WWWWWWWWWWWWWWWW@@@WWWWWWWWWWWWWWWWWWWWWWWW23456789$%&*+=;:,?!<>/|^aaaaaaaaaa#
-  57                           ###########################WWWWWWWWWWWWWWWW###~~####################aaaaaaaaaa#
-  58                                                     #WWWWWWWWWWWWWWWW# #~~#                  ############
-  59                                                     ##WWWWWWWWWWWWWW## ####
-  60                                                      ###WWWWWWWWWW###
+  19                                                 ####################
+  20                                              ####aaaaaaaaaaaaaaaaaa#
+  21                                             #####aaaaaaaaaaabbbaaaa#
+  22                                             #ccccaaaaaaaaaaabbdaaaa#
+  23                              ############## #ccccaaaaaaaaaaabbeaaaa#
+  24                              #ffghijklmnoo# #ccccaaaaaaaaaaapqraaaa#
+  25                              #ffghijklmnoo# #ccccaaaaaaaaaaaaaaaaaa#
+  26                              #ssttttttttuu# #ccccaaaaaaaaaaaaaaaaaa#
+  27                              #vvttttttttww# #ccccaaaaaaaaaaaaaaaaaa#
+  28                              #xxttttttttyy# #ccccaaaaaaaaaaaaaaaaaa#
+  29                              #zzttttttttAA# #ccccaaaaaaaaaaaaaaaaaa#
+  30                              #BBttttttttCC# #ccccaaaaaaaaaaaaaaaaaa#
+  31                              #DDttttttttEE# #ccccaaaaaaaaaaaaaaaaaa#
+  32                              #FFttttttttGG###aaHHaaaaaaaaaaaaaaaaaa#
+  33                              #IIttttttttJJaaaaaKKaaaaaaaaaaaaaaaaaa#
+  34                              #LLMNOPtQQQQQaaaaaRRaaaaaaaaaaaaaaaaaa#
+  35                              #LLMNOPtQQQQQ###aaSSaaaaaaaaaaaaaaaaaa#
+  36                      #############TT#aa#### #aaUUaaa################
+  37                      #VVVVVVVVVVVVV##aaaaa# #aaaaaaa#
+  38                      #VVVVVVVVVVVVV##aaaaa# #aaaaaaa#                  ##########
+  39                      #VVVVVVVVVVVVV#####aa# #aaaaaaa#                  #aaaaaaaa#
+  40                      #VVVVVVVVVVVVV#   #aa# #########                  #aaaaaaaa#######
+  41                      #VVVVVVVVVVVVV# ###aa##############################aaaaaaaaWWWWWW#
+  42                      #VVVVVVVVVVVVV# #aaaaaaaaaaaa##XXXXXXXXXXXXXXXXXXaaaaaaaaaa#####W#
+  43                      #VVVVVVVVVVVVV# #aaaaaaaaaaaa##XXXXXXXXXXXXXXXXXXaaaaaaaaaa#   #W#
+  44                      #VVVVVVVVVVVVV# #aaaaaaaaaaaa##XXYYYYYYYYYYYYYYY###aaaaaaaa#   #W#
+  45                      #VVVVVVVVVVVVV# #aaaaaaaaaaaaaaXXYYYYYYYYYYYYYYY###aaaaaaaa#   #W######
+  46                      #VVVVVVVVVVVVV# #aaaaaaaaaaaaaaXXYYYYYYYYYYYYYYYY####Z######   #WWWWWW# ############
+  47                      #VVVVVVVVVVVVV# #aaaaaaaaaaaa##YYYYYYYYYYYYYYYYYY####0#        ######W# #aaaaaaaaaa#
+  48                      ############### #aaaaaaaaaaaa##YYYYYYYYYYYYYYYYYY11111#             #W###aaaaaaaaaa#
+  49                                      #aaaaaaaaaaaa##YYYYYYYYYYYYYYYYYY11111#             #WWWWaaaaaaaaaa#
+  50                                      #aaaaaaaaaaaa##YYYYYYYYYYYYYYYYYY11111#             #####aaaaaaaaaa#
+  51                                      #aaaaaaaaaaaa##YYYYYYYYYYYYYYYYYY11111#      ####       #aaaaaaaaaa#
+  52                                      ###############YYYYYYYYYYYYYYYYYY######      #22#       #aaaaaaaaaa#
+  53                           ##########################333333333333333333#############22#########aaaaaaaaaa#
+  54                           #333333333333333344433333333333333333333333356789$%&*+=;:,?!<>/|^@~_aaaaaaaaaa#
+  55                           #333333333333333344433333333333333333333333356789$%&*+=;:,?!<>/|^@~_aaaaaaaaaa#
+  56                           #3333333333333333[[[33333333333333333333333356789$%&*+=;:,?!<>/|^@~_aaaaaaaaaa#
+  57                           ###########################3333333333333333###]]####################aaaaaaaaaa#
+  58                                                     #3333333333333333# #]]#                  ############
+  59                                                     ##33333333333333## ####
+  60                                                      ###3333333333###
   61                                                        ############
   62  
   63  
