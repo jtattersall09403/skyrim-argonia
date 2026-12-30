@@ -433,3 +433,54 @@ Six is the most that fight you. Eight can stand in the fall hall, and seven of t
 9. A save in the middle of the change.
 
 **Can it be built? No as it stands, and yes when the ten changes are made.** Trial 2 decides whether the level exists. Trial 3 decides the size of two halls and the shape of the last fight, so it should come before the plan is drawn again.
+
+### What was done about it (the designer, 2026-12-30)
+
+Both of this round's reviews are answered here. The boss is called **the Long Sleeper** now. Only the design, the plan and the maps have changed. The playable version is still the second design, and follows when this one has passed. Section numbers are the new ones.
+
+**What was asked**
+
+| | What was done |
+|---|---|
+| Boxes, falls, and the short cut | `plan.json` has 147 boxes and no fault, with 4,248 states played. Every fall and shove is a link. The quickest way through never enters the sump, the sorting room, the hoist's foot, Vant's ledge, the moult passage or the pool. [section.svg](section.svg) shows the building from two sides |
+| A plainer hearing | Section 16: zones and noisy floors, all set by hand, with what's the same and what's lost. Every room keeps its puzzle. What goes is your own footstep, and making a noise wherever you like |
+| The bill | 16 new models where the reader counted about 45, two that move where there were 7 or 8, six scripts where there were 11, and two things made of known parts where there were eight. Four new skins and the kit's own pieces are listed apart, so that nothing's hidden |
+
+**The design review**
+
+| | What was done |
+|---|---|
+| Rule 1 and fault 3, no rock | The organ hall is 11 m high, with 3 m of rock over it. The beast's bore falls in behind it and is nobody's way. The old way up is placed, from the den to a bank by the pond. Section 7 has the thickness between floors, the water's height and the ground |
+| Rule 2, the mage | Put right. The second ordinary hit, and the first heavy one |
+| Rule 3 and fault 2, the seconds | Section 11 counts every opening in seconds. It says how long the beast takes to lose you (4 seconds), which ring it goes to (the one further from the last noise) and how long it lies there (about 20). A rattle is thrown over your shoulder from nine metres in front of its face |
+| Rule 4, signs for a hand | The rail goes on under the water, with pegs that knock closer together as air gets nearer. It leads you away from the crocodile, which you hear breathing. The first hairs of the roots are on your face a body's length before the rest |
+| Rule 5, makers | The Conclave's steward hung the stone and cut the fifth niche, and the clerks had toe-holds. Section 3 says what the Orma used the gate, the hum, the shoes, the climb and the vault for |
+| Rule 6, the game's own things | A table in section 3, and a line for each in the last fight |
+| Rule 7, the moments | Forty-four, in section 8, with the deaths marked |
+| Fault 1, falling is the best way | You land in a pool whose only way out is a stair to the door of the organ hall. The climb is somewhere else, past the gate. So a fall misses the diggers and the long stair, and everybody sees the shut gate before the wheel |
+| Fault 4, the pack and the chest | The runners feed the Long Sleeper in its sleep, over the top of the clay, through a gap as high as your knee |
+| Fault 5, the fourth level | New research on cave divers, Sirenroot and the Water Temple. Three dives with one hand: learn the pegs, choose a fork by them, trust them. There's a living person in a pocket of air |
+| Fault 6, the Keeper's food | A net in the edge of the falling water, and fish bones. Section 3 has who eats what, for everybody |
+| Fault 7, the hole in the roof | Stone bars a hand apart, 14 m up. The list of the five says what light there is |
+| Fault 8 | No harm from deep water. A shelf halfway down the bowl. What you see from the hall when it bursts in. Walls that lean in. The three in the sump are still there |
+| The chest, wanted beforehand | It's ringed in charcoal on the packing list in the diggers' room |
+| The idea's sentence | "The animals and the dead down here can't see" |
+
+**The build check's ten changes**
+
+| | What was done |
+|---|---|
+| 1. Hearing | All ours, for everything blind. Heavy armour adds half as much again |
+| 2. It's lost you | The script stops the fight and sends it to the last noise, then home. A runner only strikes there if you're in reach |
+| 3. Out of the water | Steps at every landing, the pool and the foot of the climb, a metre below the lower water |
+| 4. Twelve metres tall | The fall hall is 14 m high, and it's seen standing. It never crosses to you: its head comes in at the open side. Measured moving first, all the same |
+| 5. Runners | Seven tenths of the size, 3.6 m, in passages of 4.5. One comes in from the far end |
+| 6. The crocodile | It hangs by the wide steps. One bite and a shove |
+| 7. Webs | They're cut |
+| 8. The hall and the tunnel | As above |
+| 9. Tripping | Gone. Loud slate in fixed places, never by the rail |
+| 10. Climbing | Standing up. The climb out of the sump starts from a dry step |
+
+**The rest of its rows:** a barred door in place of the bridge. The river's own wood in place of the leech. The sitters are a vine trap from King of the Murkmire with a new head. Staggers and not paralysis. Nobody lays a hand on a shoulder. The Keeper's carry is a charge. Orle's shoulder and Tem's open hand are gone. Every dive is ten metres or less from air to air. The hoist goes to another interior. Gemin never resets. Two of the beast, two spiders to a spot, and the link that our own tools owe is on the list.
+
+**What I'd look at hardest next time:** whether the blow every three seconds on something helpless is a fair figure, because the guide has none. And whether the change still feels big enough, now that nobody's made to walk back through the third level after it.
