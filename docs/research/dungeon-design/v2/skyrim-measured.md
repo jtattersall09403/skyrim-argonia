@@ -436,6 +436,336 @@ A trap with nothing linked runs by itself from the start, stands dead as scenery
 
 Two dungeons also throw furniture about by a script on a quest's own list of things (the haunted house in Markarth and Halted Stream Camp's ghosts). That script is on no base record, so those objects are not in the tables.
 
+## 2. Every interactive piece
+
+### What was found
+
+- **Four plain controls do nearly all the work.** The dungeons have 192 levers, 202 pull chains, 65 pull bars and 49 buttons. What they open is mostly gates (343 indoors), hidden walls (99), turning walls (34) and bridges that fold away (48).
+- **The control stands close to what it opens.** The nearest lever, chain or plate is a middle 6 m from its gate and 3 m from its hidden wall, so the player sees or hears the result. Bridges and turning walls are worked from about 8 m.
+- **Almost everything can be worked again.** Gates, bridges and levers go back when they are worked a second time. Coffin lids, broken webs, cocoons and collapsed columns do not.
+- **Nothing that moves hurts by itself.** No script on a gate, bridge or wall deals damage. Danger near them is a separate trap.
+- **The great showpieces are one-offs.** The cubes and moving water of Nchardak, the turning tower of Fahlbtharz, the rising walls of Kagrumez and the crystals of Kilkreath each stand in one or two dungeons, most of them with a script written for that place. No base in the game turns a whole room: a turning room is a floor or wall piece with other pieces fixed to it.
+- **A Dwemer lift is a door.** Its lever is a load door, and the ride is the loading screen.
+- **Webs break, they do not burn.** A web across a way has 10 health (the loose strips have 1), and any blow or spell takes it down. Nothing in its record asks for fire.
+
+### How it was measured
+
+The same way as section 1: every door, activator, piece of furniture and moving static whose name or script marks it as a piece that moves, is worked or breaks. "A signal" is the game's own way for one thing to work another: an activate parent, a link or a script. Weapon racks, shrines, crafting stations, ore veins and the triggers of one quest are left out. The falling rocks, oil, gas, hanging lamps, spears and noise traps of the list are in section 1. A piece's damage is given there; nothing in this section hurts by its own script. Health is what the record gives a piece that can be broken. The whole list is in [skyrim-measured-pieces.jsonl](skyrim-measured-pieces.jsonl).
+
+### Pieces, kind by kind
+
+<!-- table:pieces -->
+| Piece | How it is worked | Who else can work it | Can it be undone | Placed indoors | Dungeons | Outdoors |
+|---|---|---|---|---|---|---|
+| lever | pulled by hand | anyone: the script asks for nobody in particular | yes, every pull sends its signal again | 192 | 73 | 65 |
+| pull chain | pulled by hand | anyone: the script asks for nobody in particular | yes, it springs back | 202 | 57 | 13 |
+| pull bar | pulled by hand | anyone: the script asks for nobody in particular | yes, it springs back | 65 | 25 | 2 |
+| button | pressed by hand | anyone: the script asks for nobody in particular | yes | 49 | 19 | 3 |
+| valve | turned by hand | anyone: the script asks for nobody in particular | yes; a placed one can turn back and forth | 12 | 4 | 0 |
+| puzzle lever | pulled by hand; opens the way if every pillar is right, else fires up to four things | anyone: the script asks for nobody in particular | yes | 6 | 4 | 0 |
+| portcullis | a signal | nobody by hand | yes, each signal turns it over; a placed one can be set to move once only | 1035 | 87 | 162 |
+| secret wall | a signal, or by hand where it is a door | as its lever | yes, a scripted one | 99 | 44 | 4 |
+| retractable bridge | a signal | nobody by hand | yes | 48 | 22 | 8 |
+| cage door of a bridge | a door: opened by hand | anyone | yes | 48 | 20 | 10 |
+| folding stairs | a signal | nobody by hand | yes | 8 | 8 | 1 |
+| trap door | by hand or by a signal: all but one are door records. The one in Rannveig's Fast opens when it is trodden on | anyone who may use the door; any creature's weight in Rannveig's Fast | yes; Rannveig's shuts 4 s after the last foot leaves it | 35 | 24 | 6 |
+| door bar | lifted by hand, from its own side only | anyone: the script asks for nobody in particular | yes, it can be dropped again when the door is shut | 32 | 21 | 5 |
+| rotating wall | a signal | nobody by hand | not readable: it has no script, only an animation in its mesh | 34 | 10 | 0 |
+| water gate | its own pedestal in Nchardak | nobody else | yes, and it seals itself when the water covers it | 8 | 1 | 1 |
+| web across the way | any blow or spell: it has 1 or 10 health | anyone who strikes it | no, until the cell resets | 133 | 29 | 7 |
+| falmer fence gate | a door: opened by hand | anyone | yes | 39 | 15 | 8 |
+| rotating pillar | turned by hand to one of three faces | anyone | yes | 52 | 11 | 6 |
+| claw door ring | turned by hand; the keyhole takes the claw | the keyhole can be set to the player only | the rings yes, the door no | 102 | 13 | 0 |
+| rune floor plate | appears when the plate before it is reached, goes 2 s later unless it is on the right path | nobody else | yes, after 4 s | 64 | 1 | 0 |
+| resonator | struck by a weapon, an arrow or a spell | anyone who strikes it | a Dragonborn one yes, by a second blow; Arkngthamz's Dwemer pipe shuts itself or stays open | 19 | 3 | 0 |
+| cube pedestal | a carried cube or gem is set in it | the player only for the gems; not in a fight | yes, the cube or gem can be taken back | 37 | 2 | 1 |
+| moving water | a signal | nobody by hand | yes; Nchardak's has numbered heights, and what it covers cannot be worked | 8 | 3 | 0 |
+| crystal or light puzzle | by hand at its pedestal; the light then runs to the next | anyone | no | 26 | 1 | 6 |
+| brazier puzzle | not readable from the base: it has no script, its quest works it | not readable | not readable | 5 | 1 | 0 |
+| safe floor plate | trodden on: it only sinks | anyone | yes | 80 | 3 | 0 |
+| spell stone | a spell of its own school cast on it | anyone who casts it | no | 4 | 1 | 4 |
+| coffin lid that opens | a signal, most often from the sleeper inside | nobody by hand | no, until the cell resets | 418 | 42 | 17 |
+| lift worked by a lever | by hand: the lever is a load door, and the ride is the loading | anyone who may use the door | yes, by the lever at the other end | 26 | 13 | 19 |
+| platform that slides or turns | a signal; other pieces are fixed to it and move with it | nobody by hand | some | 12 | 2 | 0 |
+| Dwemer wall that rises | a signal | nobody by hand | yes | 35 | 1 | 0 |
+| bridge, stair or hall that unfolds | a signal; one rope bridge breaks | nobody by hand | yes, those of Apocrypha | 80 | 7 | 0 |
+| piece that breaks and falls | a signal | nobody by hand | no | 11 | 4 | 0 |
+| spell barrier | switched off by its quest; the one in the Forebears' Holdout takes a carried key piece | nobody by hand | no | 5 | 1 | 9 |
+| barricade that is broken down | struck until its health (125 or 150) is gone | anyone who strikes it | no | 0 | 0 | 131 |
+| cocoon that bursts | struck, or by a signal | anyone who strikes it | no | 31 | 5 | 56 |
+| ice that breaks off a frozen creature | a signal, or its 100 health is gone | anyone who strikes it | no | 34 | 1 | 22 |
+| cage or cell door | a door: by hand, by key or by lockpick | anyone | yes | 231 | 49 | 21 |
+| socket for a carried thing | the carried thing is set in it | anyone, unless set to the player only | yes, unless set to stay | 43 | 8 | 0 |
+| statue puzzle struck by the right weapon | struck by a blade, an arrow or a spell, each statue its own | anyone who strikes it | a wrong blow turns it back | 3 | 1 | 0 |
+| torch taken from the wall | by hand: gives a torch, and takes one back | anyone | yes | 274 | 36 | 35 |
+| font that heals or restores | by hand, once a visit | the player | yes, when the cell loads again | 155 | 7 | 7 |
+| shackle or wall chain | by hand, a door in the records | anyone | yes | 89 | 21 | 3 |
+| plant that shuts when touched | touched or struck | anyone | yes, when nobody touches it | 7 | 1 | 114 |
+<!-- /table -->
+
+### What opens the ways, and how far off it stands
+
+The counts are of placed pieces, so a gate of six poles counts six times.
+
+<!-- table:gates -->
+A portcullis of the PortGatePole family is built from single poles, so its 792 indoor pieces are 107 gates (poles within 2.6 m of each other counted as one gate). The other 243 pieces are 236 gates.
+<!-- /table -->
+
+<!-- table:opened by -->
+| Piece | What sends the signal, and to how many of them | Metres to the nearest lever, chain, button, plate or wire that works it: middle (half lie between) |
+|---|---|---|
+| portcullis | lever 295, pull chain 259, nothing linked 241, a scripted volume 91, button 53, weight pedestal 38, valve 36 | 6 (4 to 9), 703 measured |
+| secret wall | pull chain 37, nothing linked 26, pull bar 16, lever 16, a scripted volume 6, button 3, a creature 3 | 3 (3 to 4), 65 measured |
+| retractable bridge | lever 20, puzzle 7, a scripted volume 6, nothing linked 4, pull chain 4, valve 3, button 2 | 8 (4 to 11), 31 measured |
+| cage door of a bridge | nothing linked 48 | none linked |
+| folding stairs | nothing linked 4, lever 2, puzzle 1, pull bar 1 | 12 (9 to 13), 3 measured |
+| trap door | nothing linked 16, lever 5, a scripted volume 5, pull chain 5, pull bar 4, puzzle 2, tension trigger on a door or lid (chest) 1 | 6 (3 to 8), 14 measured |
+| rotating wall | pull chain 14, lever 9, pull bar 4, pressure plate 4, weight pedestal 2, nothing linked 1 | 8 (6 to 11), 33 measured |
+| moving water | nothing linked 5, puzzle 3, a creature 1 | none linked |
+| platform that slides or turns | nothing linked 12 | none linked |
+| Dwemer wall that rises | puzzle 33, lever 2 | 2 (1 to 2), 2 measured |
+| bridge, stair or hall that unfolds | nothing linked 63, a scripted volume 17 | none linked |
+| piece that breaks and falls | nothing linked 5, a scripted volume 4, furniture 1, puzzle 1 | none linked |
+<!-- /table -->
+
+### Pieces, base by base
+
+<!-- table:piece bases -->
+| Piece | Base | Id | Record | Mesh | Script | Health | Indoors in dungeons; outdoors |
+|---|---|---|---|---|---|---|---|
+| lever | NorLever01 | 021513 Skyrim | ACTI | NorLever01.nif | norlever01script, traplever |  | 99 in 40; 15 |
+| lever | MetalLever01 | 04D77E Skyrim | ACTI | MetalLever01.nif | norlever01script, traplever |  | 47 in 22; 20 |
+| lever | DweLever01 | 08F3F9 Skyrim | ACTI | DweLever01.nif | norlever01script, traplever |  | 30 in 12; 15 |
+| lever | DweLever02 | 08F3FA Skyrim | ACTI | DweLever02.nif | norlever01script, traplever |  | 6 in 5; 9 |
+| lever | SimpleLever | 071269 Skyrim | ACTI | MetalLever01.nif | none |  | 6 in 1; 1 |
+| lever | dunRobbersGorgePollPullLever | 0BECF5 Skyrim | ACTI | no mesh | dunrobbersgorge_pollpulllever |  | 0 in 0; 3 |
+| lever | CWWhiteDBridgeInvisLever | 071CBE Skyrim | ACTI | InvisibleCollision01.nif | wrdrawbridge01script |  | 0 in 0; 2 |
+| lever | soljundLever | 05EBE8 Skyrim | ACTI | NorLever01.nif | soljundmasterscript |  | 2 in 1; 0 |
+| lever | DLC1VCCandleStickLever | 01A3BF Dawnguard | ACTI | CasCandleStickLever01.nif | default2stateactivator, traplever |  | 1 in 1; 0 |
+| lever | DLC2ExpSpiderCraftingLever | 01705F Dragonborn | ACTI | expspidercraftinglever.nif | dlc2expspidercraftingscript, norpullbar01script |  | 1 in 1; 0 |
+| pull chain | NorPullChain01 | 098665 Skyrim | ACTI | NorPullChain01.nif | norpullbar01script, traplever |  | 145 in 37; 6 |
+| pull chain | GenPullChain01 | 026858 Skyrim | ACTI | GenPullChain01.nif | norpullbar01script, traplever |  | 51 in 18; 1 |
+| pull chain | DLC1FalmerPullChain01 | 007F4D Dawnguard | ACTI | FalmerPullChain.nif | norpullbar01script, traplever |  | 2 in 1; 6 |
+| pull chain | GenPullChain01NoName | 0C6386 Skyrim | ACTI | GenPullChain01.nif | norpullbar01script, traplever |  | 2 in 1; 0 |
+| pull chain | defaultPuzzlePullChain01NoFurn | 0F13B4 Skyrim | ACTI | NorPullChain01.nif | defaultpillarpuzzlepullbarnofurn, traplever |  | 1 in 1; 0 |
+| pull chain | DA16MiasmaPullChain | 0EA53C Skyrim | ACTI | GenPullChain01.nif | norpullbar01script, traplever |  | 1 in 1; 0 |
+| pull bar | NorPullBar01 | 098668 Skyrim | ACTI | NorPullBar01.nif | norpullbar01script, traplever |  | 55 in 21; 2 |
+| pull bar | GenPullBar01 | 026826 Skyrim | ACTI | GenPullBar01.nif | norpullbar01script, traplever |  | 9 in 4; 0 |
+| pull bar | DLC1DBDunNorPullBarSacrifice | 0173A1 Dragonborn | ACTI | NorPullBar01.nif | defaultnofavoronload, dlc1dbdunnorpullbarsacrificescript, norpullbar01script, traplever |  | 1 in 1; 0 |
+| button | DweButton01 | 01BA5A Skyrim | ACTI | DweButton01.nif | defaultdwebuttonscript, traptriggerbase |  | 32 in 8; 3 |
+| button | ImpButton01 | 052E9B Skyrim | ACTI | ImpButton01.nif | traplever |  | 16 in 10; 0 |
+| button | TrapStoneButton | 069E4B Skyrim | ACTI | TrapStonePressurePlate01.nif | defaultbuttonscript, traplever |  | 1 in 1; 0 |
+| valve | DwePipeValve01 | 09405D Skyrim | ACTI | DwePipeValve01.nif | dwepipevalve01script, traplever |  | 10 in 3; 0 |
+| valve | DLC1LD_BthalftValves | 015FBC Dawnguard | ACTI | DwePipeValve01.nif | dwepipevalve01script, traplever |  | 2 in 1; 0 |
+| puzzle lever | defaultPuzzleLever01NoFurn | 0F13AC Skyrim | ACTI | NorLever01.nif | defaultpillarpuzzlelevernofurn |  | 5 in 4; 0 |
+| puzzle lever | dunSkuldafnPuzzleLever | 0AB238 Skyrim | ACTI | NorLever01.nif | dunskuldafnpuzzlecontrolscript |  | 1 in 1; 0 |
+| portcullis | PortGatePole01 | 0587CA Skyrim | ACTI | PortGatePole01.nif | default2stateactivator |  | 375 in 20; 17 |
+| portcullis | PortGatePoleDwemer | 018425 Skyrim | ACTI | PortGatePoleDwemer01.nif | default2stateactivator |  | 127 in 5; 60 |
+| portcullis | NorPortcullis | 023A32 Skyrim | ACTI | NorPortcullisGate01.nif | default2stateactivator |  | 137 in 40; 13 |
+| portcullis | PortGatePole06 | 0587D7 Skyrim | ACTI | PortGatePole06.nif | default2stateactivator |  | 76 in 6; 50 |
+| portcullis | PortGatePole05 | 0587D4 Skyrim | ACTI | PortGatePole05.nif | default2stateactivator |  | 120 in 6; 5 |
+| portcullis | NorPortcullisLarge01 | 03E726 Skyrim | ACTI | PortcullisLarge01.nif | default2stateactivator |  | 35 in 20; 3 |
+| portcullis | PortGatePole02 | 0587CE Skyrim | ACTI | PortGatePole02.nif | default2stateactivator |  | 25 in 3; 8 |
+| portcullis | ApoParArchGates01 | 02A74B Dragonborn | ACTI | ApoParArchGates01.nif | default2stateactivator |  | 30 in 6; 1 |
+| portcullis | PortGatePole03 | 0587D0 Skyrim | ACTI | PortGatePole03.nif | default2stateactivator |  | 26 in 3; 0 |
+| portcullis | PortGatePole04 | 0587D2 Skyrim | ACTI | PortGatePole04.nif | default2stateactivator |  | 24 in 1; 0 |
+| portcullis | PortGatePole01Slow | 01841E Skyrim | ACTI | PortGatePoleSlow01.nif | default2stateactivator |  | 19 in 1; 0 |
+| portcullis | ImpSmallPortGateNew | 06D024 Skyrim | ACTI | ImpPortcullisSmall01.nif | default2stateactivator |  | 8 in 3; 1 |
+| portcullis | ImpSmallPortGate | 06D023 Skyrim | ACTI | ImpPortcullisSmall01.nif | norportcullisscript |  | 7 in 5; 1 |
+| portcullis | CasPortcullis | 0189FF Dawnguard | ACTI | CasExtMainTowerGate01.nif | default2stateactivator |  | 8 in 2; 0 |
+| portcullis | ImpPortGateFortExt | 0587DA Skyrim | ACTI | PortImpGate01.nif | default2stateactivator |  | 2 in 2; 2 |
+| portcullis | ImpSmallPortGateExpanded | 06D025 Skyrim | ACTI | ImpPortcullisSmallExtended01.nif | none |  | 3 in 2; 0 |
+| portcullis | dunbluepalaceSkeeverGate | 05307A Skyrim | ACTI | no mesh | dunbluepalaceskeevergatescript |  | 3 in 0; 0 |
+| portcullis | dunUstenPuzGate01 | 03B2E1 Skyrim | ACTI | NorPortcullisGate01.nif | dunustenpuzgatescript |  | 3 in 1; 0 |
+| portcullis | DIntGate01 | 003D68 Dawnguard | ACTI | DIntGate01.nif | default2stateactivator |  | 3 in 0; 0 |
+| portcullis | soljundsPortcullis | 05EBE5 Skyrim | ACTI | NorPortcullisGate01.nif | default2stateactivator |  | 1 in 1; 0 |
+| portcullis | DLC1CasMainPortcullis | 01A31C Dawnguard | ACTI | CasExtMainTowerGate01.nif | dlc1_2stateactivatorwithglobal |  | 0 in 0; 1 |
+| portcullis | DweKagrumezGate03 | 02C01F Dragonborn | DOOR | DweKagrumezGate03.nif | none |  | 1 in 1; 0 |
+| portcullis | DweKagrumezGate02 | 02C01E Dragonborn | DOOR | DweKagrumezGate02.nif | none |  | 1 in 1; 0 |
+| portcullis | DweKagrumezGate01 | 02C01D Dragonborn | DOOR | DweKagrumezGate01.nif | none |  | 1 in 1; 0 |
+| secret wall | NorSecRmSmDoorSm01 | 024207 Skyrim | ACTI | NorSecRmSmDoorSm01.nif | norportcullisscript |  | 57 in 27; 1 |
+| secret wall | CaveGSecretDoor01 | 06F703 Skyrim | DOOR | CaveGSecretDoor01.nif | none |  | 21 in 16; 3 |
+| secret wall | SERuinsHallBGDoorSecretAltar01 | 0121AD Dawnguard | ACTI | SERuinsHallBGDoorSecretAltar01.nif | dlc1dunpitcherpuzzlescript |  | 4 in 1; 0 |
+| secret wall | RifRmSmSecretCabinetPanel01 | 0C0306 Skyrim | DOOR | RifRmSmSecretCabinetPanel01.nif | none |  | 3 in 0; 0 |
+| secret wall | RifRmSmBaseWallSecretDoor01 | 0AB46B Skyrim | DOOR | RifRmSmBaseWallSecretDoor01.nif | none |  | 2 in 0; 0 |
+| secret wall | SERuinsHallBGDoorSecret01 | 0121AA Dawnguard | ACTI | SERuinsHallBGDoorSecret01.nif | none |  | 2 in 1; 0 |
+| secret wall | DLC2MineSecretDoor01NONAME | 01AD53 Dragonborn | DOOR | CaveGSecretDoor01.nif | none |  | 2 in 1; 0 |
+| secret wall | dunRiftenJailSecretDoorActivator | 0E8220 Skyrim | ACTI | no mesh | none |  | 1 in 0; 0 |
+| secret wall | MS12SecretDoorActivateTrigger | 0C4F2C Skyrim | ACTI | no mesh | none |  | 1 in 1; 0 |
+| secret wall | NocturnalsSecretDoor01 | 0A3462 Skyrim | ACTI | NocturnalsSecretDoor01.nif | none |  | 1 in 1; 0 |
+| secret wall | NorSecRmSmDoorSm02 | 0B7464 Skyrim | ACTI | NorSecRmSmDoorSm02.nif | none |  | 1 in 1; 0 |
+| secret wall | TGSecretDoor01 | 0EB832 Skyrim | DOOR | TGSecretDoor01.nif | none |  | 1 in 0; 0 |
+| secret wall | MS11SecretCabinetDoor01 | 0D57EC Skyrim | DOOR | RifRmSmSecretCabinetDoor01.nif | none |  | 1 in 0; 0 |
+| secret wall | MQDelphineSecretDoor | 099066 Skyrim | DOOR | RifRmSmSecretCabinetDoor01.nif | none |  | 1 in 0; 0 |
+| secret wall | RifRmSmSecretCabinetDoor01 | 0C0305 Skyrim | DOOR | RifRmSmSecretCabinetDoor01.nif | none |  | 1 in 0; 0 |
+| retractable bridge | NorRetractableBridge01 | 042EC6 Skyrim | ACTI | NorRetractableBridge01.nif | default2stateactivator |  | 22 in 14; 3 |
+| retractable bridge | NorRetractableBridge01NONAVCUT | 1051E4 Skyrim | ACTI | NorRetractableBridge01.nif | default2stateactivator |  | 15 in 6; 0 |
+| retractable bridge | DweRetractableBridge01NONAVCUT | 09314D Skyrim | ACTI | DweRetractableBridge01.nif | default2stateactivator |  | 11 in 3; 0 |
+| retractable bridge | SkyHavenRetractableBridge01NotObstacle | 0DAE04 Skyrim | ACTI | SkyHavenRetractableBridge01.nif | default2stateactivator |  | 0 in 0; 2 |
+| retractable bridge | WRDrawBridge01 | 06A166 Skyrim | ACTI | WRDrawBridge01.nif | none |  | 0 in 0; 2 |
+| retractable bridge | SkyHavenRetractableBridge01 | 06D3A8 Skyrim | ACTI | SkyHavenRetractableBridge01.nif | default2stateactivator |  | 0 in 0; 1 |
+| cage door of a bridge | NorBridgeCageExSm01 | 034451 Skyrim | DOOR | NorBridgeCageExSm01.nif | none |  | 46 in 19; 10 |
+| cage door of a bridge | NorBridgeCageExSm01NoName | 094A5C Skyrim | DOOR | NorBridgeCageExSm01.nif | none |  | 2 in 1; 0 |
+| folding stairs | TrapNorPlatformStairs | 0E1AA2 Skyrim | ACTI | TrapNorPlatformStairs01.nif | hazardbase, trapnorplatform |  | 2 in 2; 0 |
+| folding stairs | DLC2TrapNorPlatformStairs | 03A9C0 Dragonborn | ACTI | TrapNorPlatformStairs01.nif | hazardbase, trapnorplatform |  | 2 in 2; 0 |
+| folding stairs | DLC2DweRetractableStairs01 | 0173B7 Dragonborn | ACTI | DweRetractableStairs01.nif | dlc2dweretractablestairscript |  | 2 in 2; 0 |
+| folding stairs | TrapNorPlatformStairs01Stone | 104559 Skyrim | ACTI | TrapNorPlatformStairs01.nif | none |  | 0 in 0; 1 |
+| folding stairs | TrapNorPlatformStairs01 | 0B87C6 Skyrim | ACTI | TrapNorPlatformStairs01.nif | none |  | 1 in 1; 0 |
+| folding stairs | DweRetractableStairs01 | 01686C Dawnguard | ACTI | DweRetractableStairs01.nif | none |  | 1 in 1; 0 |
+| trap door | NorShaftTrapDoorSmallerTriggered | 068931 Skyrim | DOOR | Ruins_TrapDoorSmaller01.nif | none |  | 9 in 9; 0 |
+| trap door | NorShaftTrapDoorSmaller | 01BC2A Skyrim | DOOR | Ruins_TrapDoorSmaller01.nif | none |  | 9 in 9; 0 |
+| trap door | NorShaftTrapDoor | 02C947 Skyrim | DOOR | Ruins_TrapDoor01.nif | none |  | 6 in 5; 3 |
+| trap door | NorShaftTrapDoor01 | 0A343F Skyrim | DOOR | NorShaftTrapDoor01.nif | none |  | 4 in 2; 2 |
+| trap door | NorShaftTrapDoorTriggered | 068930 Skyrim | DOOR | TrapDoorALT01.nif | none |  | 5 in 5; 1 |
+| trap door | dunRannveigsFastTrapDoor | 0A88C1 Skyrim | ACTI | no mesh | dunrannveigsfasttrapdoorscript |  | 2 in 1; 0 |
+| door bar | DoorDeadBolt01 | 077281 Skyrim | ACTI | DoorDeadBolt01.nif | doorbar |  | 28 in 19; 5 |
+| door bar | DoorDeadBoltDbl01 | 10C1C0 Skyrim | ACTI | DoorDeadBoltDbl01.nif | doorbar |  | 2 in 2; 0 |
+| door bar | SarcophagusDeadBolt01 | 0A3446 Skyrim | ACTI | SarcophagusDeadBolt01.nif | none |  | 2 in 1; 0 |
+| rotating wall | NorRotatingDoor | 023912 Skyrim | ACTI | NorRotatingDoor01.nif | none |  | 28 in 9; 0 |
+| rotating wall | NorRotatingDoor01NOPORT | 0E8E40 Skyrim | ACTI | NorRotatingDoor01NOPORT.nif | none |  | 6 in 2; 0 |
+| water gate | DLC2dunNchardakDoorSeal | 01D4BC Dragonborn | DOOR | DLC2DwemerWaterGate.nif | dlc2dunnchardakdoorseal |  | 8 in 1; 1 |
+| web across the way | FXSpiderwebHitStripACT | 061501 Skyrim | ACTI | FXSpiderwebHitStrip01.nif | none | 1 | 73 in 10; 2 |
+| web across the way | FXspiderWebKitDestructible | 0EC3DE Skyrim | ACTI | FXspiderWebKitDoorSpecial.nif | none | 10 | 46 in 25; 4 |
+| web across the way | FXspiderWebKitDoorSpecial | 01FC42 Skyrim | MSTT | FXspiderWebKitDoorSpecial.nif | none |  | 9 in 3; 0 |
+| web across the way | FXspiderWebKitActorDestructible | 05301C Skyrim | ACTI | FXspiderWebKitDoorSpecial.nif | webdestructiblescript | 10 | 2 in 1; 1 |
+| web across the way | DLC2FXspiderWebKitDestructibleNoObs | 03A9A9 Dragonborn | ACTI | FXspiderWebKitDoorSpecial.nif | none | 10 | 2 in 1; 0 |
+| web across the way | MS13FXspiderWebKitDestructible | 08B317 Skyrim | ACTI | FXspiderWebKitDoorSpecial.nif | ms13webdestructiblescript | 10 | 1 in 1; 0 |
+| falmer fence gate | FalmerBigFenceGate01 | 099D48 Skyrim | DOOR | FalmerBigFenceGate01.nif | none |  | 39 in 15; 8 |
+| rotating pillar | NorDefaultPuzzlePillar01NoFurn | 0F13AE Skyrim | ACTI | RuinsPuzzlePillar01.nif | defaultpuzzlepillarnofurn |  | 25 in 5; 0 |
+| rotating pillar | NorDefaultPuzzlePillar01 | 0AA8CE Skyrim | ACTI | RuinsPuzzlePillar01.nif | defaultpuzzlepillarscript |  | 10 in 3; 3 |
+| rotating pillar | RuinsPuzzlePillar01 | 01717B Skyrim | ACTI | RuinsPuzzlePillar01.nif | dunhalldirpuzzlepillar |  | 11 in 3; 0 |
+| rotating pillar | NorDefaultPuzzlePillarPullBar01NoFurn | 0F13B5 Skyrim | ACTI | RuinsPuzzlePillar01.nif | defaultpuzzlepillarpullbarnofurn |  | 3 in 1; 0 |
+| rotating pillar | SkyHavenPuzzlePillar01 | 06D38A Skyrim | ACTI | SkyHavenPuzzlePillar01.nif | dunkarthspirepillarpuzzle |  | 0 in 0; 3 |
+| rotating pillar | dunSkluldafnPuzzlePillar01 | 0AB23E Skyrim | ACTI | RuinsPuzzlePillar01.nif | dunskuldafnpuzzlepillar01script |  | 2 in 1; 0 |
+| rotating pillar | dunSkluldafnPuzzlePillar01TwoStage | 0AB239 Skyrim | ACTI | RuinsPuzzlePillar01.nif | dunskuldafnpuzzlepillartwostage |  | 1 in 1; 0 |
+| claw door ring | PuzzleDoorBase01 | 04E2B3 Skyrim | ACTI | PuzzleDoorBase01.nif | none |  | 17 in 13; 0 |
+| claw door ring | RuinsPuzzleDoorFX | 052172 Skyrim | MSTT | RuinsPuzzleDoorFX.nif | none |  | 16 in 11; 0 |
+| claw door ring | dunFolgunthurDragonKeyholeActivator | 0ABAA5 Skyrim | ACTI | PuzzleDoorKeyHoleIvory.nif | dunfolgunthurdragonkeyholeactivator |  | 6 in 1; 0 |
+| claw door ring | PuzzleDoorSmallWheel01 | 04E2AE Skyrim | ACTI | PuzzleDoorSmallWheel01.nif | hallofstoriesdiskscript |  | 6 in 3; 0 |
+| claw door ring | PuzzleDoorSmallWheel04 | 066B23 Skyrim | ACTI | PuzzleDoorSmallWheel04.nif | none |  | 5 in 5; 0 |
+| claw door ring | PuzzleDoorMediumWheel04 | 066B22 Skyrim | ACTI | PuzzleDoorMediumWheel04.nif | none |  | 5 in 5; 0 |
+| claw door ring | PuzzleDoorLargeWheel04 | 066B21 Skyrim | ACTI | PuzzleDoorLargeWheel04.nif | none |  | 5 in 5; 0 |
+| claw door ring | PuzzleDoorLargeWheel01 | 04E2B1 Skyrim | ACTI | PuzzleDoorLargeWheel01.nif | hallofstoriesdiskscript |  | 5 in 3; 0 |
+| claw door ring | PuzzleDoorMediumWheel01 | 04E2B0 Skyrim | ACTI | PuzzleDoorMediumWheel01.nif | hallofstoriesdiskscript |  | 5 in 2; 0 |
+| claw door ring | PuzzleDoorKeyHole01Emerald | 04DACB Skyrim | ACTI | PuzzleDoorKeyHoleEmerald.nif | hallofstorieskeyholescript |  | 4 in 1; 0 |
+| claw door ring | PuzzleDoorLargeWheel03 | 05B35D Skyrim | ACTI | PuzzleDoorLargeWheel03.nif | hallofstoriesdiskscript |  | 3 in 3; 0 |
+| claw door ring | PuzzleDoorKeyHole01Ivory | 04DAC8 Skyrim | ACTI | PuzzleDoorKeyHoleIvory.nif | hallofstorieskeyholescript |  | 2 in 2; 0 |
+| claw door ring | PuzzleDoorSmallWheel05 | 071233 Skyrim | ACTI | PuzzleDoorSmallWheel05.nif | hallofstoriesdiskscript |  | 2 in 2; 0 |
+| claw door ring | PuzzleDoorMediumWheel05 | 071231 Skyrim | ACTI | PuzzleDoorMediumWheel05.nif | none |  | 2 in 2; 0 |
+| claw door ring | PuzzleDoorMediumWheel03 | 05B35C Skyrim | ACTI | PuzzleDoorMediumWheel03.nif | hallofstoriesdiskscript |  | 2 in 2; 0 |
+| claw door ring | PuzzleDoorSmallWheel03 | 05B35B Skyrim | ACTI | PuzzleDoorSmallWheel03.nif | hallofstoriesdiskscript |  | 2 in 2; 0 |
+| claw door ring | PuzzleDoorMediumWheel02 | 050554 Skyrim | ACTI | PuzzleDoorMediumWheel02.nif | none |  | 2 in 2; 0 |
+| claw door ring | PuzzleDoorLargeWheel02 | 050553 Skyrim | ACTI | PuzzleDoorLargeWheel02.nif | none |  | 2 in 2; 0 |
+| claw door ring | PuzzleDoorKeyHole01 | 04E2B2 Skyrim | ACTI | PuzzleDoorKeyHole01.nif | hallofstorieskeyholescript |  | 2 in 2; 0 |
+| claw door ring | PuzzleDoorKeyHole01Coral | 04DACC Skyrim | ACTI | PuzzleDoorKeyHoleCoral.nif | hallofstorieskeyholescript |  | 1 in 1; 0 |
+| claw door ring | PuzzleDoorKeyHole01Sapphire | 04DACA Skyrim | ACTI | PuzzleDoorKeyHoleSapphire.nif | hallofstorieskeyholescript |  | 1 in 1; 0 |
+| claw door ring | PuzzleDoorKeyHole01Diamond | 04DAC9 Skyrim | ACTI | PuzzleDoorKeyHoleDiamond.nif | hallofstorieskeyholescript |  | 1 in 1; 0 |
+| claw door ring | PuzzleDoorKeyHole01Ruby | 04DAC7 Skyrim | ACTI | PuzzleDoorKeyHoleRuby.nif | hallofstorieskeyholescript |  | 1 in 1; 0 |
+| claw door ring | PuzzleDoorKeyHole01Glass | 04DAC6 Skyrim | ACTI | PuzzleDoorKeyHoleGlass.nif | hallofstorieskeyholescript |  | 1 in 1; 0 |
+| claw door ring | PuzzleDoorKeyHole01Iron | 095576 Skyrim | ACTI | PuzzleDoorKeyHoleIron.nif | hallofstorieskeyholescript |  | 1 in 1; 0 |
+| claw door ring | PuzzleDoorKeyHole01Ebony | 08CDCC Skyrim | ACTI | PuzzleDoorKeyHoleEbony.nif | hallofstorieskeyholescript |  | 1 in 1; 0 |
+| claw door ring | PuzzleDoorLargeWheel05 | 07122F Skyrim | ACTI | PuzzleDoorLargeWheel05.nif | none |  | 1 in 1; 0 |
+| claw door ring | PuzzleDoorSmallWheel02 | 050555 Skyrim | ACTI | PuzzleDoorSmallWheel02.nif | none |  | 1 in 1; 0 |
+| rune floor plate | DLC2RunePlatform01 | 0170C5 Dragonborn | ACTI | RunePlatform01.nif | dlc2dunfloorpathpuzzlescript |  | 64 in 1; 0 |
+| resonator | DweSteamTrigger01 | 0141A5 Dawnguard | ACTI | DweSteamTrigger01.nif | dwesteamtrigger01script |  | 9 in 2; 0 |
+| resonator | DLC2dunFahlbtharResonator | 020626 Dragonborn | ACTI | DweSteamTrigger01.nif | dlc2dunfahlbtharzresonatorscript |  | 6 in 1; 0 |
+| resonator | DLC2DweKineticResonator01 | 0173CB Dragonborn | ACTI | DweSteamTrigger01.nif | dlc2dwekineticresonatorscript |  | 4 in 1; 0 |
+| cube pedestal | DLC2dunNchardakExtrudePedestal | 028110 Dragonborn | ACTI | DLC2DweControlCube02.nif | dlc2dunnchardakpedestalscript |  | 13 in 1; 1 |
+| cube pedestal | DLC2dunNchardakHoldPedestal | 0173BA Dragonborn | ACTI | DLC2DweControlCube.nif | dlc2dunnchardakpedestalscript |  | 10 in 1; 0 |
+| cube pedestal | DLC2DweKagrumezControlGemAct01Green | 02146D Dragonborn | ACTI | KagrumezControlGemAct01.nif | none |  | 9 in 1; 0 |
+| cube pedestal | DLC2dunNchardakHoldBoilerPedestal | 02AF45 Dragonborn | ACTI | DLC2DweControlCube.nif | dlc2dunnchardakpedestalscript |  | 4 in 1; 0 |
+| cube pedestal | DLC2DweKagrumezControlGemAct01 | 02145B Dragonborn | ACTI | KagrumezControlGemAct01.nif | none |  | 1 in 1; 0 |
+| moving water | DLC2dunKolbjornWater | 01DBC1 Dragonborn | ACTI | Water1024.nif | none |  | 3 in 1; 0 |
+| moving water | DLC2dunNchardakAnimWater01 | 019A1A Dragonborn | ACTI | Water1024.nif | dlc2dunnchardakwaterplane |  | 3 in 1; 0 |
+| moving water | DLC2HrothmundAnimWater01 | 02BED4 Dragonborn | ACTI | Water1024.nif | none |  | 2 in 1; 0 |
+| crystal or light puzzle | dunKilkreathCrystal | 0C4F00 Skyrim | ACTI | Crystalholder.nif | none |  | 19 in 1; 6 |
+| crystal or light puzzle | dunKilkreathCrystalPedestal | 0C4DE5 Skyrim | ACTI | CrystalPedestal.nif | dunkilkreathcrystalpedastalscript |  | 7 in 1; 0 |
+| brazier puzzle | CasCoffinPuzzleBrazier01 | 003E87 Dawnguard | ACTI | CasCoffinPuzzleBrazier01.nif | none |  | 5 in 1; 0 |
+| safe floor plate | TrapNorFirePlateSafe01 | 070B9C Skyrim | ACTI | NorTrapFirePlateSafe01.nif | pressureplate |  | 80 in 3; 0 |
+| spell stone | dunLabyrinthianMazeTabletAlteration | 1006F9 Skyrim | ACTI | MagicStoneAlteration01.nif | dunlabyrinthianmazetabletscript |  | 1 in 1; 1 |
+| spell stone | dunLabyrinthianMazeTabletIllusion | 1006F8 Skyrim | ACTI | MagicStoneIllusion01.nif | dunlabyrinthianmazetabletscript |  | 1 in 1; 1 |
+| spell stone | dunLabyrinthianMazeTabletRestoration | 1006F1 Skyrim | ACTI | MagicStoneRestoration01.nif | dunlabyrinthianmazetabletscript |  | 1 in 1; 1 |
+| spell stone | dunLabyrinthianMazeTabletDestruction | 1006F0 Skyrim | ACTI | MagicStoneDestruction01.nif | dunlabyrinthianmazetabletscript |  | 1 in 1; 1 |
+| coffin lid that opens | NorSarcophagusVertTop001 | 06BDD3 Skyrim | ACTI | Sarcophagus_TopVert01.nif | norsarcophagustopanim01script |  | 339 in 35; 12 |
+| coffin lid that opens | NorSarcophagusTopAnim01 | 048DEC Skyrim | ACTI | NorSarcophagusTopAnim01.nif | norsarcophagustopanim01script |  | 79 in 22; 5 |
+| lift worked by a lever | DweFacadeLiftLeverLoadUp01 | 061517 Skyrim | DOOR | DweFacadeLiftLeverLoadUp01.nif | none |  | 12 in 9; 6 |
+| lift worked by a lever | DweFacadeLiftLeverLoadDown01_MinUse | 0CD6BF Skyrim | DOOR | DweFacadeLiftLeverLoadDown01.nif | none |  | 2 in 2; 9 |
+| lift worked by a lever | DweFacadeLiftLeverLoadDown01 | 036ADB Skyrim | DOOR | DweFacadeLiftLeverLoadDown01.nif | none |  | 7 in 6; 3 |
+| lift worked by a lever | DLC2DweFacadeLiftLeverLoadUp01 | 020754 Dragonborn | DOOR | DLC2DweFacadeLiftLeverLoadUp01.nif | none |  | 3 in 3; 0 |
+| lift worked by a lever | DweFacadeLiftLeverLoadUp01_MinUse | 0D3972 Skyrim | DOOR | DweFacadeLiftLeverLoadUp01.nif | none |  | 1 in 1; 1 |
+| lift worked by a lever | DLC2DweFacadeLiftLeverLoadDown01 | 020753 Dragonborn | DOOR | DLC2DweFacadeLiftLeverLoadDown01.nif | none |  | 1 in 1; 0 |
+| platform that slides or turns | DLC2dunFahlbtharzRotateHelper90CWNew | 03CF85 Dragonborn | ACTI | RotateHelper90CW01.nif | none |  | 5 in 1; 0 |
+| platform that slides or turns | DLC2dunTranlatePlatform2State | 03D1CC Dragonborn | ACTI | TransPlatform01.nif | default2stateactivator |  | 3 in 1; 0 |
+| platform that slides or turns | DLC2dunFahlbtharzRotateHelper180CW | 01DD18 Dragonborn | ACTI | RotateHelper180CW.nif | none |  | 2 in 1; 0 |
+| platform that slides or turns | DLC2dunFahlbtharzRotateHelper180CW_Slow | 03CF84 Dragonborn | ACTI | RotateHelper180CWSlow.nif | none |  | 1 in 1; 0 |
+| platform that slides or turns | DLC2dunFahlbtharzTranlatePlatform | 028DDB Dragonborn | ACTI | TransPlatform01.nif | none |  | 1 in 1; 0 |
+| Dwemer wall that rises | DLC2DwePtnWallAnim01 | 021471 Dragonborn | ACTI | DwePtnWallAnim01.nif | dlc2dwewallanimscript |  | 25 in 1; 0 |
+| Dwemer wall that rises | DLC2DwePtnWallAnim02 | 021472 Dragonborn | ACTI | DwePtnWallAnim02.nif | dlc2dwewallanimscript |  | 8 in 1; 0 |
+| Dwemer wall that rises | DweKagrumezWallR | 021484 Dragonborn | ACTI | DweKagrumezWallR.nif | none |  | 1 in 1; 0 |
+| Dwemer wall that rises | DweKagrumezWallsL | 021482 Dragonborn | ACTI | DweKagrumezWallsL.nif | none |  | 1 in 1; 0 |
+| bridge, stair or hall that unfolds | ApoBendingBridge01 | 02A755 Dragonborn | ACTI | ApoBendingBridge01.nif | default2stateactivator |  | 65 in 3; 0 |
+| bridge, stair or hall that unfolds | ApoPlatBStairAnim01 | 02A756 Dragonborn | ACTI | ApoPlatBStairAnim01.nif | default2stateactivator |  | 8 in 4; 0 |
+| bridge, stair or hall that unfolds | ApoExtendingHallway01 | 02AA6E Dragonborn | ACTI | ApoExtendingHallway01.nif | dlc2apoextendinghallscript |  | 6 in 3; 0 |
+| bridge, stair or hall that unfolds | VQ07ScaffoldBridge01 | 010A4F Dawnguard | ACTI | VQ07ScaffoldBridge01-S0.nif | dlc1darkfallcavebridgescript | 1 | 1 in 1; 0 |
+| piece that breaks and falls | DweDesColumn01Intact | 015C28 Dawnguard | ACTI | DweDesColumn01Intact.nif | dlc1arkngthamzdestructionscript | 100 | 4 in 1; 0 |
+| piece that breaks and falls | CaveGBoulderDes01Intact | 016114 Dawnguard | ACTI | CaveGBoulderDes01Intact.nif | dlc1arkngthamzdestructionscript | 100 | 2 in 1; 0 |
+| piece that breaks and falls | SldJailWallCollapse01 | 05ABC0 Skyrim | ACTI | SldJailWallCollapse01.nif | none |  | 1 in 0; 0 |
+| piece that breaks and falls | CG01DestroyedBridge | 0C895F Skyrim | ACTI | CG01DestroyedBridge.nif | none |  | 1 in 1; 0 |
+| piece that breaks and falls | DweCollapsingBalcony01 | 0BDDC1 Skyrim | ACTI | DweCollapsingBalcony01.nif | default2stateactivator |  | 1 in 1; 0 |
+| piece that breaks and falls | HelgenCollapseTrigger | 0BACC7 Skyrim | ACTI | no mesh | helgenhallcollapsescript |  | 1 in 1; 0 |
+| piece that breaks and falls | DLC2DweDestructableColumn | 01B2E2 Dragonborn | ACTI | DweDesColumn01Intact.nif | none | 100 | 1 in 1; 0 |
+| spell barrier | CasStoneBarrier01 | 004119 Dawnguard | ACTI | CasStoneBarrier01.nif | default2stateactivator |  | 0 in 0; 4 |
+| spell barrier | MGEyeBarrierSmall | 10F817 Skyrim | ACTI | MGEyeBarrierSmall.nif | none |  | 3 in 0; 0 |
+| spell barrier | AAAMGEyeBarrierSmall | 0E152D Skyrim | MSTT | MGEyeBarrierSmallTall.nif | none |  | 2 in 1; 1 |
+| spell barrier | MG07LabyrinthianMorokeiBarrier | 0F7567 Skyrim | ACTI | FXLabyrinthianBarrier.nif | mg07labyrinthianbarrierscript |  | 0 in 0; 2 |
+| spell barrier | MGEyeBarrierLarge | 10F818 Skyrim | ACTI | MGEyeBarrierLarge.nif | none |  | 0 in 0; 1 |
+| spell barrier | DLC1ForebearsBarrierControl | 003B94 Dawnguard | ACTI | CasStoneBarrierSocket01.nif | dlc1vq03barrierpylonscript |  | 0 in 0; 1 |
+| barricade that is broken down | StockadeBarricade01Activator | 071E62 Skyrim | ACTI | StockadeBarricade01.nif | stockadebarricade01activatorscript | 125 | 0 in 0; 115 |
+| barricade that is broken down | StockadeBarricade01ActivatorLight_SN | 046EC6 Skyrim | ACTI | StockadeBarricade01.nif | stockadebarricade01activatorscript | 150 | 0 in 0; 16 |
+| cocoon that bursts | ChaurusCocoon | 01AADC Dawnguard | ACTI | ChaurusCocoon.nif | dlc1chauruscocoonscript | 10000000 | 31 in 5; 56 |
+| ice that breaks off a frozen creature | DLC1FalmerTempleIceChaurusPose01 | 01240B Dawnguard | ACTI | DLC1CharusFrozenInIcePose01.nif | dlc1_bf_icechunkscript | 100 | 13 in 1; 0 |
+| ice that breaks off a frozen creature | DLC1FalmerTempleIceFalmerPose01 | 01240C Dawnguard | ACTI | DLC1Falmer_VampFrozenPose01.nif | dlc1_bf_icechunkscript | 100 | 10 in 1; 0 |
+| ice that breaks off a frozen creature | DLC1CharusFrozenInIcePose01 | 016127 Dawnguard | ACTI | DLC1CharusFrozenInIcePose01.nif | dlc1_bf_icechunkscript | 100 | 0 in 0; 8 |
+| ice that breaks off a frozen creature | DLC1FalmerTempleIceFalmerPose02 | 01240D Dawnguard | ACTI | DLC1Falmer_VampFrozenPose02.nif | dlc1_bf_icechunkscript | 100 | 6 in 1; 0 |
+| ice that breaks off a frozen creature | DLC1FalmerTempleIceFalmerPose03 | 01240E Dawnguard | ACTI | DLC1Falmer_VampFrozenPose03.nif | dlc1_bf_icechunkscript | 100 | 5 in 1; 0 |
+| ice that breaks off a frozen creature | DLC1Falmer_VampFrozenPose02 | 015FD5 Dawnguard | ACTI | DLC1Falmer_VampFrozenPose02.nif | dlc1_bf_icechunkscript | 100 | 0 in 0; 5 |
+| ice that breaks off a frozen creature | DLC1Falmer_VampFrozenPose01 | 015FD4 Dawnguard | ACTI | DLC1Falmer_VampFrozenPose01.nif | dlc1_bf_icechunkscript | 100 | 0 in 0; 5 |
+| ice that breaks off a frozen creature | DLC1Falmer_VampFrozenPose03 | 015FD7 Dawnguard | ACTI | DLC1Falmer_VampFrozenPose03.nif | dlc1_bf_icechunkscript | 100 | 0 in 0; 4 |
+| cage or cell door | ImpJailDoor01 | 040BB2 Skyrim | DOOR | ImpJailDoor01.nif | none |  | 140 in 34; 5 |
+| cage or cell door | MetalCageLongGate01 | 0CE0AB Skyrim | DOOR | MetalCageLongGate01.nif | none |  | 18 in 5; 8 |
+| cage or cell door | MetalCageDoor01 | 0AA043 Skyrim | DOOR | MetalCageDoor01.nif | none |  | 18 in 9; 2 |
+| cage or cell door | ImpJailDoor01PRISONER | 0AA785 Skyrim | DOOR | ImpJailDoor01.nif | defaultprisonerdoorscript |  | 19 in 8; 0 |
+| cage or cell door | ImpJailDoor02 | 0163F0 Skyrim | DOOR | ImpJailDoor02.nif | none |  | 16 in 3; 0 |
+| cage or cell door | WRJailDoor01 | 0A7613 Skyrim | DOOR | WRJailDoor01.nif | none |  | 6 in 0; 0 |
+| cage or cell door | ImpWallcage01 | 052E9D Skyrim | DOOR | ImpWallcage01.nif | none |  | 4 in 4; 1 |
+| cage or cell door | ImpJailDoor01NoSearch | 0FE52E Skyrim | DOOR | ImpJailDoor01.nif | none |  | 4 in 1; 0 |
+| cage or cell door | FarmhouseJailDoor01 | 0EC563 Skyrim | DOOR | FarmhouseJailDoor01.nif | none |  | 3 in 0; 0 |
+| cage or cell door | SJailDoor02Load | 0E3E3F Skyrim | DOOR | SDoorJail02Load.nif | none |  | 1 in 0; 1 |
+| cage or cell door | ImpJailDoorNoName | 06AE73 Skyrim | DOOR | ImpJailDoor01.nif | none |  | 0 in 0; 2 |
+| cage or cell door | MetalCageDoor01NoName | 10AA96 Skyrim | DOOR | MetalCageDoor01.nif | none |  | 0 in 0; 1 |
+| cage or cell door | RifRmSmBaseWallGrate01Act | 0E8218 Skyrim | DOOR | RifRmSmBaseWallGrate01.nif | none |  | 1 in 0; 0 |
+| cage or cell door | ImpJailDoor01MinUse | 0C0088 Skyrim | DOOR | ImpJailDoor01.nif | none |  | 0 in 0; 1 |
+| cage or cell door | RifRmSmBaseWallGrate01 | 0AB469 Skyrim | DOOR | RifRmSmBaseWallGrate01.nif | none |  | 1 in 0; 0 |
+| socket for a carried thing | ApoScryeTrigger01 | 029EE8 Dragonborn | ACTI | ApoScryeTrigger01.nif | dlc2defaultslotteditemactivatorscript |  | 35 in 6; 0 |
+| socket for a carried thing | CR12UnderforgeEmptyTotemSlot | 0EC19D Skyrim | ACTI | no mesh | cr12totemslotscript |  | 3 in 0; 0 |
+| socket for a carried thing | DLC2DweDynamoTrigger01 | 02865C Dragonborn | ACTI | DweDynamoTrigger01.nif | dlc2defaultslotteditemactivatorscript |  | 3 in 1; 0 |
+| socket for a carried thing | SarcophagusSkullLock01 | 0A3440 Skyrim | ACTI | SarcophagusSkullLock01.nif | sarcophagusskulllock01script |  | 2 in 1; 0 |
+| statue puzzle struck by the right weapon | DLC1DBDunMageStatue | 01737D Dragonborn | ACTI | CombatPuzzle01.nif | dlc1dunstatuehitscript |  | 1 in 1; 0 |
+| statue puzzle struck by the right weapon | DLC1DBDunArcherStatue | 01737C Dragonborn | ACTI | CombatPuzzle01.nif | dlc1dunstatuehitscript |  | 1 in 1; 0 |
+| statue puzzle struck by the right weapon | DLC1DBDunMeleeStatue | 01737A Dragonborn | ACTI | CombatPuzzle01.nif | dlc1dunstatuehitscript |  | 1 in 1; 0 |
+| torch taken from the wall | RemovableTorchSconce01 | 09151E Skyrim | ACTI | RemovableTorchSconce01.nif | removabletorchsconce01script |  | 274 in 36; 35 |
+| font that heals or restores | ApoHeadScone03ACT | 03D442 Dragonborn | ACTI | ApoHeadScone03Ani.nif | dlc2apofontactscript |  | 47 in 5; 2 |
+| font that heals or restores | ApoHeadScone02ACT | 03D441 Dragonborn | ACTI | ApoHeadScone02Ani.nif | dlc2apofontactscript |  | 40 in 5; 4 |
+| font that heals or restores | ApoMouthSconce03ACT | 03D43A Dragonborn | ACTI | ApoMouthSconce03Ani.nif | dlc2apofontactscript |  | 35 in 6; 0 |
+| font that heals or restores | ApoMouthSconce02ACT | 03D440 Dragonborn | ACTI | ApoMouthSconce02Ani.nif | dlc2apofontactscript |  | 33 in 6; 0 |
+| font that heals or restores | ApoHeadScone03 | 03A4BC Dragonborn | MSTT | ApoHeadScone03.nif | none |  | 0 in 0; 1 |
+| shackle or wall chain | ImperialWallShackle01 | 06F791 Skyrim | DOOR | ImperialWallShackle01.nif | none |  | 89 in 21; 3 |
+| plant that shuts when touched | Caveworm3Group | 0037D8 Dawnguard | ACTI | Caveworm3Group.nif | dlc1cavewormtriggerscript |  | 4 in 1; 37 |
+| plant that shuts when touched | DLC1CavewormTriggerControl | 0074C8 Dawnguard | ACTI | no mesh | dlc1cavewormtriggercontrolscript |  | 2 in 1; 34 |
+| plant that shuts when touched | CavewormSmall | 0037D9 Dawnguard | ACTI | CavewormSmall.nif | dlc1cavewormtriggerscript |  | 1 in 1; 23 |
+| plant that shuts when touched | CavewormLarge | 0037DA Dawnguard | ACTI | CavewormLarge.nif | dlc1cavewormtriggerscript |  | 0 in 0; 20 |
+<!-- /table -->
+
 ## 8. Stealth: what the game's records say about being seen and heard
 
 ### The settings
