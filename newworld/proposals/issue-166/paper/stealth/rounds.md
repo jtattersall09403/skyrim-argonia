@@ -449,3 +449,51 @@ The design's list is right, and in the right order. Add these to it.
 6. **New:** a man on a round who says a line at a stop and doesn't lose his place.
 
 If the first two of the design's trials fail, there's no stealth dungeon here. Each of the others has a plainer version that keeps its room.
+
+## Round 2: what was done about it (the designer)
+
+The third draft is `design.md` as it stands now. The plan, the maps and `prove.js` were changed first, and every figure below comes from the program. It now works out light: a man of Sneak 10 indoors notices somebody standing still at 16 metres if they're lit and at 6 if they aren't, and lanterns move with whoever carries them. Outdoors everything is run in full daylight. Nothing has been tried in the game.
+
+### The first reader's faults
+
+1. **The Cliff of Doors.** Put right. There were six jobs the same, and there are two: a noise that comes and goes, and the last guard's round with the seconds at the chest. The table is in the design, under "Against the Cliff of Doors". What went: the stacks (5) are a bare dark floor and a man with a lantern. The cells (7) are a gutter under the jailer's feet. The screens (29) are gone, and all there is to hide behind is the chair he's sitting in. The ledge (21) isn't broken, and you walk up a tree from it. Nosaleeth (20) leans on the only door. In 29 I kept his round, the door behind his chair and the five seconds. What goes wrong there is new: Eemeen puts the leader's beer on the chest, and it's the moved mug that tells him.
+2. **Light.** Put right, in five places, each a different question: 5, 7, 17 to 19, 22 and 25. They're in a table of their own. Room 5 is the one you asked for, with nothing solid in front. Rooms 7, 17 and 25 are where the light moves. In the last room there's no dark at all.
+3. **The face at the window.** Made true. Outside there's a still figure with a lamp behind it, and a voice, 17 seconds in every 82. It's in the proof for the trees, for both ways along the wall walk. It spoils about every other round for the west way.
+4. **How they get up.** A hoist on the landing, and a gangway that's hauled in from the far side. Haj-Deem's job is to hold the roof beam back with a hooked rod when somebody knocks twice. The player can see all three.
+5. **Two impossible claims.** Put right. There's a slot in the far corner of the bunkroom, where you're safe for ever, that looks at Nosaleeth. In 29 you have as long as you like as far as the chair, and one try after it.
+6. **The west way.** Read down both ways, with the men three seconds out. North: 2 to 28, then 7, then 5, then 6. West: 9 for a walk of 35 seconds, then 4 from the first blow for a run twice as long, with Eemeen coming in on it.
+7. **Deetum stands still.** Gone. If the lamp's used or Kurza's dead, Teelu walks in front of him with the shield. If both are dead, he comes at you and doesn't stop.
+8. **The staples.** Put right. It's the staple that Reesa pulled out. It fell in Veelas's bucket, and it has the ring that the cord wore round it. The two empty holes are beside the trap. Reesa has the cord on his wrist and no staple.
+9. **Who talks.** Veelas doesn't, to the player. He can be overheard before the fight. Tsleeixth runs for the jailer and comes back with a knife, so everybody fights. *"You're early"* stays, through a shut door.
+10. **Smaller things.** Haj-Deem is twenty-two, and Tsleeixth and Heedul are twenty. The list has 33.
+
+**Twenty-six.** The reason is in the design against the record's six, our fifteen, and Skyrim's 2, 7 and 27, with five who could go at the least cost.
+
+### The marks under 10
+
+- *Idea.* He tried the wall once, and the ceiling cracked. The tower holds the rest up, with his own hall on it.
+- *Pull.* You see him lean out before you've crossed the field.
+- *Areas.* The counting room has a whole painted cart in it. The mess is dark, with a stripe of light and an open stair.
+- *Challenge.* Faults 1, 2 and 6.
+- *Enemies.* Fault 7. The four strong ones on the way up are now four different fights, in a table under "Walking in at the front". Pasheeus fights with somebody coming in behind you, and Nosaleeth goes backwards up his stair.
+- *Traps and surprises.* One more after the bunkroom, and it changes the room while you're in it: the tallyman gets up from behind a heap of carpets.
+- *Making sense.* Faults 3, 4, 5, 7 and 8.
+- *Pace.* The shelf is 27 seconds and not 71, and one of the sleepers turns over under you.
+- *Story.* Fault 8.
+- *Reward.* The hammer doesn't stop while you're still in the strongroom with the key in your hand.
+- *Being remembered.* Fault 1.
+
+### The second reader's six changes
+
+1. **The hammer.** It's a sound of its own everywhere below the top two floors, outside and at the boat, with one switch for all of them. The design says that it isn't him.
+2. **"Right".** He says it at the corner of the oil, when he's two or three seconds away from the chair. From there it's about four seconds.
+3. **The ram.** Script 1 sets it off each time anybody opens the door. It's called "made of known parts".
+4. **The hole.** There's a stone lip a metre deep, with a roof. You shoot from it and step back.
+5. **Zeeum-La.** One turn of stair, which is in the boxes, ten seconds of feet, and he isn't switched on until the box at the gutter's mouth has been crossed.
+6. **Parties.** Seven. The bunkroom is its own. Allies only.
+
+**The rest.** The doors shut themselves behind the men too. Overheard lines are each said by one man at a stop. Swimming is to be tried at both speeds, and the wade is there if it fails. The moss heap keeps still. Skyrim's own barred door is used. The slots can be seen through and nothing else. There are steps up in the drain. Light Foot, the window, the mess door and the map's wrong mark are corrected. The proof now runs on from the beam into the corridor (7 to 10, or 5 to 7 with the men out) and from the office out on to the ledge. The bill has the kits as they really stand, and your trials are in the list.
+
+**New things that need a trial,** and weren't there last time: standing still in the dark in front of a carried lantern, which four rooms rest on, and looking down through a grating. The first is now part of the first trial. Both have a plainer version.
+
+**Not done yet.** The playable files still describe the first draft, and follow once this passes.

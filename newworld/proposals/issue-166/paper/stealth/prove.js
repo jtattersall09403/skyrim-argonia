@@ -3,10 +3,12 @@
      JIT=3 node prove.js [name]      the same with every stop of every man up to 3 seconds longer or shorter (default 3; JIT=0 leaves it out)
      SAFE=name node prove.js         a map of who can see what in that room, for finding hiding places
    Somebody is noticed when a man has a clear line to them inside his 190 degrees and near enough, or hears them creep near enough behind him or through a wall.
-   The distances are the Sneak study's sum: for a man of Sneak 10 indoors 17 m in view, 5 behind, 1.5 through a wall. Of Sneak 8 indoors 16, 4 and 1.
-   Outdoors every distance is 2.1 times as far: of Sneak 8, 33, 4.5 and 3. Standing still makes no noise. Men take .6 seconds to turn. */
+   The distances are the Sneak study's sum (docs/research/dungeon-design/v2/stealth.md, section 3), for light clothes. A man of Sneak 10, indoors:
+     creeping, lit 17 m; standing still, lit 16; creeping in the dark 12; STANDING STILL IN THE DARK 6 (the sum says 4); creeping behind him 5; through a wall 1.5; standing still behind anything, never.
+   Of Sneak 8 indoors a metre less. Outdoors it's reckoned as broad daylight: 40 m in view, 4.5 behind, 3 through a wall.
+   Lit means inside the reach of a lamp, or of the lantern somebody's carrying, with nothing between. Men take .6 seconds to turn. */
 "use strict";
-const { geometry, ROUNDS, BOXES, TRUNKS, DOORS } = require("./geo.js"), LEG = require("./legend.js"), G = geometry(), RUNS = require("./crossings.js");
+const { geometry, ROUNDS, BOXES, TRUNKS, DOORS, LAMPS } = require("./geo.js"), LEG = require("./legend.js"), G = geometry(), RUNS = require("./crossings.js");
 const DT = .2, CREEP = .67, WALK = 1.14, SWIM = 1.1, RUN = 3.2, DIR = { E: 0, SE: 45, S: 90, SW: 135, W: 180, NW: 225, N: 270, NE: 315 };
 let seed = 7; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 /* ---------- the ground ---------- */
@@ -27,8 +29,8 @@ function way(m, from, to, who) { // eight ways, nobody cuts a corner
 const wayC = new Map(), wayOf = (m, a, b, who) => { const k = [m, Math.floor(a[0]), Math.floor(a[1]), Math.floor(b[0]), Math.floor(b[1]), who].join(); if (!wayC.has(k)) wayC.set(k, way(m, a, b, who)); return wayC.get(k); };
 /* ---------- the men ---------- */
 class World {
-  constructor(who, o) { this.t = 0; this.o = o || {}; this.jit = 0; this.v = {}; this.men = {}; const all = new Set(who); if (who.some(i => ["slops", "dice2"].includes(i))) all.add("leader");
-    for (const id of all) { const r = { ...ROUNDS[id], ...(this.o.rounds || {})[id] }; this.men[id] = { id, map: r.map, x: r.at[0] + .5, y: r.at[1] + .5, face: DIR[r.face || (r.patrol ? r.patrol[0].face : "S")], turn: null, patrol: r.patrol, i: 0, w: r.patrol ? r.patrol[0].wait : 0, still: !r.patrol, sneak: r.sneak || 10, out: r.map === "field" || r.out, asleep: r.state === "asleep", at: r.at, home: DIR[r.face || "S"] }; } }
+  constructor(who, o) { this.t = 0; this.o = o || {}; this.jit = 0; this.v = {}; this.men = {}; const all = new Set(who); if (who.some(i => ["slops", "dice2", "beer"].includes(i))) all.add("leader");
+    for (const id of all) { const r = { ...ROUNDS[id], ...(this.o.rounds || {})[id] }; this.men[id] = { id, map: r.map, x: r.at[0] + .5, y: r.at[1] + .5, face: DIR[r.face || (r.patrol ? r.patrol[0].face : "S")], turn: null, patrol: r.patrol, i: 0, w: r.patrol ? r.patrol[0].wait : 0, still: !r.patrol, gone: r.gone, sneak: r.sneak || 10, torch: r.torch, ez: r.ez, out: r.map === "field" || r.out, asleep: r.state === "asleep", at: r.at, home: DIR[r.face || "S"] }; } }
   clone() { const c = Object.create(World.prototype); Object.assign(c, this, { v: { ...this.v }, men: Object.fromEntries(Object.entries(this.men).map(([k, m]) => [k, { ...m, path: m.path && m.path.slice() }])) }); return c; }
   go(m, to, dt) { if (!m.path || m.goal !== to.join()) { m.goal = to.join(); m.path = (wayOf(m.map, [m.x, m.y], [to[0] + .5, to[1] + .5], true) || []).slice(1); } let n = WALK * dt; while (n > 0 && m.path.length) { const [px, py] = m.path[0], dx = px - m.x, dy = py - m.y, r = Math.hypot(dx, dy); if (r > .01) m.want = Math.atan2(dy, dx) * 180 / Math.PI; if (r <= n) { m.x = px; m.y = py; n -= r; m.path.shift(); } else { m.x += dx / r * n; m.y += dy / r * n; n = 0; } } return !m.path.length; }
   tick(dt) { this.t += dt; const L = this.men.leader, v = this.v;
@@ -37,14 +39,23 @@ class World {
     const C = this.men.cook; if (C && Math.hypot(C.x - 26.5, C.y - 27.5) < 1) this.v.cookdoor = this.t;
     this.hammer = L && L.i % L.patrol.length === 4 && L.w > 0;
     const S = this.men.slops; if (S) { if (this.hammer) { v.hs = (v.hs || 0) + dt; } else v.hs = 0; const late = 1 + (this.jit ? .5 : 0); if (v.hs > late || !this.hammer && v.sOut && (v.sIn = (v.sIn || 0) + dt) < late) { v.sOut = 1; if (this.go(S, [34, 4], dt)) S.want = 0; } else { if (v.sOut && !this.hammer) { if (this.go(S, S.at, dt)) { S.want = 180; v.sOut = 0; v.sIn = 0; } } } }
-    const D = this.men.dice2; if (D) { if (this.hammer && !v.d) { v.d = 1; } if (v.d === 1 && this.go(D, [16, 22], dt)) { v.d = 2; v.dt = 22 + (this.jit ? (rnd() * 2 - 1) * this.jit : 0); D.gone = 1; } else if (v.d === 2 && (v.dt -= dt) < 0) { v.d = 3; D.gone = 0; } else if (v.d === 3 && this.go(D, D.at, dt)) { v.d = 4; D.want = 270; } else if (v.d === 4 && !this.hammer) v.d = 0; }
+    const off = L && L.i % L.patrol.length === 3;   // he has just left the window, and Eemeen goes down for the beer before the noise starts
+    const D = this.men.dice2; if (D) { if (off && !v.d) { v.d = 1; } if (v.d === 1 && this.go(D, [16, 22], dt)) { v.d = 2; v.dt = 24 + (this.jit ? (rnd() * 2 - 1) * this.jit : 0); D.gone = 1; } else if (v.d === 2 && (v.dt -= dt) < 0) { v.d = 3; D.gone = 0; } else if (v.d === 3 && this.go(D, [24, 15], dt)) { v.d = 5; D.want = 0; v.dt = 3; } else if (v.d === 5 && (v.dt -= dt) < 0) v.d = 6; else if (v.d === 6 && this.go(D, D.at, dt)) { v.d = 4; D.want = 270; } else if (v.d === 4 && !off) v.d = 0; }
+    const B = this.men.beer; if (B) { if (off && !v.b) { v.b = 1; v.bt = 17 + (this.jit ? (rnd() * 2 - 1) * this.jit : 0); } if (v.b === 1 && (v.bt -= dt) < 0) { v.b = 2; B.gone = 0; B.face = B.want = 0; } else if (v.b === 2 && this.go(B, [18, 13], dt)) { v.b = 3; B.want = 270; v.bt = 8; } else if (v.b === 3 && (v.bt -= dt) < 0) v.b = 4; else if (v.b === 4 && this.go(B, B.at, dt)) { v.b = 5; B.gone = 1; } else if (v.b === 5 && !off) v.b = 0; }
   }
   /* a door is open while somebody is in it, and the cook's swings to 15 seconds after him */
   shut(map, x, y) { const o = new Set(); for (const [dm, dx, dy] of DOORS) if (dm === map) { const near = (a, b) => Math.hypot(a - dx - .5, b - dy - .5) < 1; if (near(x, y) || Object.values(this.men).some(m => m.map === map && !m.gone && near(m.x, m.y))) continue; if (dm === "ground" && dx === 26 && this.t - (this.v.cookdoor ?? -99) < 15) continue; o.add(map + dx + "," + dy); } return o; }
+  lit(map, x, y) { const z = H(map, x, y); for (const [, m, lx, ly, r] of LAMPS) if (m === map && Math.hypot(lx + .5 - x, ly + .5 - y) < r && line(map, [lx + .5, ly + .5, 2.3 + Math.max(0, z)], [x, y, z + 1.2], true)) return true; for (const m of Object.values(this.men)) if (m.torch && m.map === map && !this.away(m) && Math.hypot(m.x - x, m.y - y) < m.torch) return true; return false; }
+  away(m) { return m.gone || m.w > 0 && m.patrol && m.patrol[m.i % m.patrol.length].gone; }
   /* who notices somebody at x, y? */
-  sees(id, map, x, y, how) { const m = this.men[id]; if (m.gone || m.w > 0 && m.patrol && m.patrol[m.i % m.patrol.length].gone || m.map !== map && !(m.id === "groom" && map === "first") || m.asleep && how.still) return false; const up = id === "groom" && map === "first", z = H(map, x, y) + (how.up ? 1.5 : .9), ez = (up ? -6 : H(m.map, m.x, m.y)) + 1.6, r = Math.hypot(x - m.x, y - m.y, up ? 6 : 0), f = (m.out ? 2.1 : 1), [far, near, wall] = m.out ? [33, 4.5, 3] : m.sneak <= 8 ? [16, 4, 1] : [17, 5, 1.5];
-    if (m.asleep) return !how.still && r < 1.5; if (r > far) return false; shutNow = this.shut(map, x, y); const clear = line(map, [m.x, m.y, ez], [x, y, z], up); if (clear) { const a = Math.abs(((Math.atan2(y - m.y, x - m.x) * 180 / Math.PI - m.face + 540) % 360) - 180); if (a <= 95) return true; }
-    if (how.still || this.hammer && (map === "third" || map === "top")) return false; return r < (clear ? near : wall) * (how.fast ? 2 : 1); }
+  sees(id, map, x, y, how) { const m = this.men[id]; if (this.away(m)) return false;
+    if (map === "gutter") { if (id !== "jailer") return false; const r = Math.hypot(x - m.x, y - m.y), iron = [...Array(5)].some((_, k) => G.gutter[Math.floor(y + (k - 2) * .15)][Math.floor(x)] === "g"); return iron ? r < 5 && (!how.still || r < 4) : !how.still && r < 1.5; }   // from above he sees and hears only through the iron
+    if (m.map !== map && !(m.id === "groom" && map === "first") || m.asleep && how.still) return false;
+    const up = id === "groom" && map === "first", z = H(map, x, y) + (how.up ? 1.5 : .9), ez = m.ez || (up ? -6 : H(m.map, m.x, m.y)) + 1.6, r = Math.hypot(x - m.x, y - m.y, up ? 6 : m.ez || 0), less = m.sneak <= 8 ? 1 : 0;
+    if (m.asleep) return !how.still && r < 1.5;
+    const [far, near, wall] = m.out ? [40, 4.5, 3] : [(this.lit(map, x, y) || up ? how.still ? 16 : 17 : how.still ? 6 : 12) - less, 5 - less, 1.5 - less / 2];
+    if (r > far) return false; shutNow = this.shut(map, x, y); const clear = line(map, [m.x, m.y, ez], [x, y, z], up); if (clear) { const a = Math.abs(((Math.atan2(y - m.y, x - m.x) * 180 / Math.PI - m.face + 540) % 360) - 180); if (a <= 95) return true; }
+    if (how.still || m.ez || this.hammer && (map === "third" || map === "top")) return false; return r < (clear ? near : wall) * (how.fast ? 2 : 1); }
 }
 /* ---------- one crossing ---------- */
 function walk(run, W, trace) { let [x, y] = [run.from[0] + .5, run.from[1] + .5], bad = 0, t0 = W.t; const map = run.map, who = run.who;

@@ -42,6 +42,11 @@
        7.5
       ],
       [
+       "foe",
+       43.5,
+       34.5
+      ],
+      [
        "work",
        43.5,
        34.5
@@ -69,7 +74,7 @@
      ]
     },
     {
-     "name": "The cellars (-6)",
+     "name": "The cellars (-6, and the cells at -4)",
      "rooms": [
       [
        4,
@@ -118,8 +123,8 @@
      "marks": [
       [
        "foe",
-       8.5,
-       15.5
+       10.5,
+       13.5
       ],
       [
        "foe",
@@ -335,8 +340,8 @@
       ],
       [
        "foe",
-       36.5,
-       25.5
+       37.5,
+       17.5
       ],
       [
        "foe",
@@ -455,6 +460,11 @@
       ],
       [
        "foe",
+       19.5,
+       25.5
+      ],
+      [
+       "foe",
        28.5,
        5.5
       ],
@@ -544,8 +554,8 @@
       ],
       [
        "prize",
-       21.5,
-       16.5
+       24.5,
+       14.5
       ],
       [
        "prize",
@@ -622,8 +632,35 @@
      2,
      2,
      22,
+     -4,
+     -1
+    ],
+    [
+     "7 gutter",
+     27,
+     7,
+     2,
+     18,
      -6,
-     -3
+     -4.6
+    ],
+    [
+     "7 branch",
+     29,
+     14,
+     2,
+     1,
+     -6,
+     -4.6
+    ],
+    [
+     "7 to the stair foot",
+     29,
+     7,
+     6,
+     1,
+     -6,
+     -4.6
     ],
     [
      "7 south",
@@ -640,8 +677,8 @@
      17,
      4,
      3,
-     -6,
-     -3
+     -4,
+     -1
     ],
     [
      "7 cell 2",
@@ -649,8 +686,8 @@
      13,
      4,
      3,
-     -6,
-     -3
+     -4,
+     -1
     ],
     [
      "7 cell 3",
@@ -658,8 +695,8 @@
      9,
      4,
      3,
-     -6,
-     -3
+     -4,
+     -1
     ],
     [
      8,
@@ -677,7 +714,16 @@
      4,
      1,
      -6,
-     -3
+     -1
+    ],
+    [
+     "8 stair",
+     37,
+     0,
+     2,
+     1,
+     -6,
+     -1
     ],
     [
      30,
@@ -920,6 +966,30 @@
     [
      "7 south",
      7
+    ],
+    [
+     "7 south",
+     "7 gutter"
+    ],
+    [
+     "7 gutter",
+     "7 branch"
+    ],
+    [
+     "7 branch",
+     "7 cell 2"
+    ],
+    [
+     "7 gutter",
+     "7 to the stair foot"
+    ],
+    [
+     "7 to the stair foot",
+     8
+    ],
+    [
+     8,
+     "8 stair"
     ],
     [
      7,
@@ -1179,55 +1249,64 @@
      14,
      12,
      {},
-     "oneway"
+     "oneway",
+     "a six metre fall off a beam"
     ],
     [
      21,
      3,
      {},
-     "oneway"
+     "oneway",
+     "a six metre fall off the ledge"
     ],
     [
      22,
      3,
      {},
-     "oneway"
+     "oneway",
+     "a twelve metre fall off the wall"
     ],
     [
      22,
      2,
      {},
-     "oneway"
+     "oneway",
+     "a twelve metre fall off the wall"
     ],
     [
      29,
      22,
      {},
-     "oneway"
+     "oneway",
+     "a six metre drop from the window, whose stone hood stops anybody reaching up from below"
     ],
     [
      27,
      30,
      {},
-     "oneway"
+     "oneway",
+     "a 24 metre drop down the well, whose walls lean in"
     ],
     [
      26,
      30,
      {},
-     "oneway"
+     "oneway",
+     "a fall down the well, whose walls lean in"
     ],
     [
      24,
      30,
      {},
-     "oneway"
+     "oneway",
+     "a fall through the slop hole into the well"
     ],
     [
      24,
      22,
      {},
-     "oneway"
+     "oneway",
+     "a door bolted on the inside"
     ],
     [
      30,
@@ -1259,7 +1338,8 @@
      {
       "list": "yes"
      },
-     "oneway"
+     "oneway",
+     "leaving with the list ends it"
     ]
    ],
    "acts": [
