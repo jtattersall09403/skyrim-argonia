@@ -15,7 +15,7 @@ SIZE = {0: "small", 1: "medium", 2: "large", 3: "extra large"}
 # not creatures to fight: boats that are built as creatures, the small birds and the pack that only changes the world's weather and beasts of the game
 LEAVE = ("sail", "scriptfreeshipsailing", "tropical skyrim -- birds")
 WHOSE = {"BirbWalker21_Leeches.esp": "Giant Leeches", "BirbWalker21_Megalania.esp": "Megalania", "FA06Anglerfish.esp": "Anglerfish", "GoliathGrouper.esp": "Goliath Groupers", "mihaildreughbundle.esp": "Mihail's dreughs", "mihailkagouti.esp": "Mihail's kagouti",
-         "Nyhus.esp": "Nyhus", "wyrmstooth.esp": "Wyrmstooth", "mihailnixcreatures.esp": "Mihail's nix hounds", "mihailhummingbird.esp": "Mihail's hummingbirds", "Medusas ENG.esp": "Gorgons (Medusa)", "LamiaEnemies.esp": "Lamia Enemies", "Dwarfsphere.esp": "Project AHO", "moonpath.esp": "Moonpath to Elsweyr", "Tuna.esp": "Tuna",
+         "Nyhus.esp": "Nyhus", "Wyrmstooth.esp": "Wyrmstooth", "Journey to Baan Malur.esp": "Journey to Baan Malur", "mihailnixcreatures.esp": "Mihail's nix hounds", "mihailhummingbird.esp": "Mihail's hummingbirds", "Medusas ENG.esp": "Gorgons (Medusa)", "LamiaEnemies.esp": "Lamia Enemies", "Dwarfsphere.esp": "Project AHO", "moonpath.esp": "Moonpath to Elsweyr", "Tuna.esp": "Tuna",
          "CavesofMorrowind.esp": "Caves of Morrowind", "VendesMorrowindSolstheimDungeons.esp": "Bloodmoon dungeons", "Here There Be Monsters - Curse of Cipactli.esp": "Curse of Cipactli", "Black Marsh.esm": "Black Marsh and Valenwood", "Black Marsh North.esp": "Black Marsh and Valenwood", "Valenwood.esp": "Black Marsh and Valenwood"}
 
 

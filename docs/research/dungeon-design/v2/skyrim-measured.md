@@ -219,7 +219,7 @@ Some of these are mines or tombs by what is in them (Halted Stream Camp has 17 o
 | Darkfall Cave | 1 | 30 | 15 | 23 | 7215 | 19 | 12 | 17 | 2 |
 | Yngvild | 2 | 30 | 14 | 23 | 3240 | 27 | 18 | 1 | 0 |
 | Lost Knife Hideout | 2 | 33 | 21 | 25 | 9092 | 10 | 22 | 14 | 6 |
-| Twilight Sepulcher | 2 | 34 | 24 | 16 | 6279 | 23 | 5 | 73 | 0 |
+| Twilight Sepulcher | 2 | 34 | 24 | 16 | 6279 | 23 | 5 | 89 | 0 |
 | Benkongerike | 2 | 37 | 15 | 31 | 4967 | 30 | 24 | 6 | 7 |
 | Brittleshin Pass | 1 | 39 | 20 | 23 | 5854 | 8 | 6 | 4 | 2 |
 | Glacial Crevice | 1 | 45 | 28 | 33 | 11489 | 0 | 18 | 5 | 0 |
@@ -1189,9 +1189,9 @@ Another way to surprise the player is to place the creature switched off and to 
 | Iku-Turso, the Eternal | Here There Be Monsters | HTBMIkuTursoRace 017E06 | extra large | 27.5 x 50 x 15.8 | 1.1 x the player's | 5469 | 15 | 0.9 | horker | HorkerRace |
 | The Leviathan | Here There Be Monsters | HTBMLeviathanRace 01E9A4 | extra large | 7.7 x 19.3 x 5.5 | 0.6 x the player's | 5325 | 5 | 0.9 | slaughterfish | SlaughterfishRace |
 | Blue Whale | Blue Whales | BlueWhaleRace 000800 | medium | 9.8 x 37.2 x 4.8 | 1 x the player's | 4725 | 5 | 0.9 | slaughterfish | its own |
-| Shade of Vulom | wyrmstooth | WTVulomDragonPriestRace C2F9A1 | medium | 1.6 x 0.6 x 2.3 | 100 | from its template | 1 | 0.9 | dragonpriest | none |
+| Shade of Vulom | Wyrmstooth | WTVulomDragonPriestRace C2F9A1 | medium | 1.6 x 0.6 x 2.3 | 100 | from its template | 1 | 0.9 | dragonpriest | none |
 | Hydra | Black Marsh and Valenwood | DragonRace3 18BA1C | extra large | 10.7 x 22.4 x 8.2 | 80 | 1721 | 25 | 3.7 | dragon | DLC1UndeadDragonRace |
-| Alpha Dreugh | journey-to-baan-malur | SoM_I5KDreughRace 4506AF | medium | 2.3 x 1.3 x 3.2 | 40 | 1590 | 1 | 0.9 | dragonpriest | none |
+| Alpha Dreugh | Journey to Baan Malur | SoM_I5KDreughRace 4506AF | medium | 2.3 x 1.3 x 3.2 | 40 | 1590 | 1 | 0.9 | dragonpriest | none |
 | Prowler | Project AHO | DwaSpCleaner01Race 6C2B0D | large | 3 x 1.6 x 3.8 | 1.5 x the player's | 1390 | 50 | 2.8 | atronachfrost | its own |
 | Prowler | Project AHO | DwaSpCleaner02Race E2F732 | large | 2.7 x 1.6 x 3.3 | 1.5 x the player's | 1390 | 50 | 2.8 | atronachfrost | its own |
 | Prowler | Project AHO | DwaSpCleaner03Race E34839 | large | 4.7 x 2.4 x 5 | 2.5 x the player's | 1390 | 50 | 2.8 | atronachfrost | its own |
@@ -1199,13 +1199,13 @@ Another way to surprise the player is to place the creature switched off and to 
 | Griffin | Black Marsh and Valenwood | GriffinRace 1EDE7D | extra large | 16.7 x 13.9 x 4.1 | 35 | 1196 | 25 | 3.7 | dragon | DLC1UndeadDragonRace |
 | Swamp Leviathan | King of the Murkmire | SwampLeviathanRace 000909 | extra large | 3.5 x 20.1 x 9.1 | 1.5 x the player's | 1180 | 60 | 1.1 | sabrecat | its own |
 | Jormungandr, The Midgard Serpent | Here There Be Monsters | HTBMJormungandr3Race 0416C8 | extra large | 15.3 x 73.9 x 18 | 2 x the player's | 1138 | 25 | 3.7 | dragon | DLC1UndeadDragonRace |
-| Blighted Abomination | journey-to-baan-malur | mihaillameraceABOM 03832F | medium | 2 x 1.4 x 2.9 | 62 | 1110 | 1 | 1.4 | draugr | DLC1SoulCairnSkeletonArmorRace |
+| Blighted Abomination | Journey to Baan Malur | mihaillameraceABOM 03832F | medium | 2 x 1.4 x 2.9 | 62 | 1110 | 1 | 1.4 | draugr | DLC1SoulCairnSkeletonArmorRace |
 | Malsato the Hungry | Moonpath to Elsweyr | Sload_race 054D12 | medium | 4.3 x 5.5 x 6.3 | 2 x the player's | 1059 | 30 | 2.8 | atronachfrost | its own |
 | Betty Swamp Jelly | Curse of Cipactli | CIPHTBMSwampJellyRace 1ABE46 | large | 1.2 x 1.6 x 2.3 | 40 | 1055 | 45 | 3.7 | netch | DLC2NetchRace |
 | Betty Netch | Project AHO | DwaSpNetchRace 38B40C | large | 2.1 x 3.8 x 5.7 | 40 | 1055 | 45 | 3.7 | netch | DLC2NetchRace |
 | Lamia Queen | Lamia Enemies | zzzM150LE_Lamia_Race 000D61 | medium | 1.6 x 1.4 x 2.3 | 1 x the player's | 1001 | 5 | 1.4 | wisp | WispShadeRace |
 | Cabrakan | Curse of Cipactli | CIPHTBMCabrakanRace 3A2180 | large | 8.9 x 9.2 x 13.7 | 36 | 1000 | 100 | 3.6 | dwarvensteamcenturion | DLC1LD_ForgemasterRace |
-| Blighted Brute | journey-to-baan-malur | mihailcorprushunterraza 051852 | medium | 2.4 x 1 x 2.3 | 60 | 988 | 35 | 2.9 | vampirebrute | its own |
+| Blighted Brute | Journey to Baan Malur | mihailcorprushunterraza 051852 | medium | 2.4 x 1 x 2.3 | 60 | 988 | 35 | 2.9 | vampirebrute | its own |
 | Histgaunt | Curse of Cipactli | CIPHTBMHistGauntRace 0FA8CB | medium | 5.8 x 3.4 x 5.4 | 28 | 945 | 50 | 1.4 | spriggan | SprigganMatronRace |
 | Tiamat, Chaos of the Sea | Here There Be Monsters | HTBMTiamatHydraRace 0560A8 | extra large | 26 x 50.6 x 25.2 | 5 x the player's | 940 | 45 | 1.4 | frostbitespider | FrostbiteSpiderRaceGiant |
 | Spike-Ox | Curse of Cipactli | CIPHTBMTrike2Race 197A05 | extra large | 1.5 x 7.3 x 2.6 | 38 | 931 | 65 | 1.8 | mammoth | MammothRace |
@@ -1214,32 +1214,32 @@ Another way to surprise the player is to place the creature switched off and to 
 | Kukulkan | Curse of Cipactli | CIPHTBMSerpentRace 0AE839 | extra large | 5.3 x 38.7 x 5.5 | 1 x the player's | 800 | 25 | 3.7 | dragon | DLC1UndeadDragonRace |
 | Wild Centaur | Black Marsh and Valenwood | CentaurRace 22CE7A | medium | 2.6 x 5 x 3.4 | 35 | 715 | 0 | 0.9 | boarriekling | DLC2MountedRieklingRace |
 | Sea Draugen | Here There Be Monsters | HTBMDraugenMaleRace 05BC9C | medium | 1.2 x 0.5 x 2 | 1 | 710 | 1 | 1.4 | draugr | DLC1SoulCairnSkeletonArmorRace |
-| Blighted Puker | journey-to-baan-malur | mihailcorpruspukerrace 03D436 | medium | 1.4 x 0.9 x 2.4 | 42 | 710 | 1 | 1.4 | draugr | DLC1SoulCairnSkeletonArmorRace |
-| Revered Daedroth Titan | journey-to-baan-malur | mihaildaedroth_titan_race 000879 | large | 5 x 7.1 x 5 | 1 x the player's | 710 | 60 | 2.1 | werewolfbeast | its own |
+| Blighted Puker | Journey to Baan Malur | mihailcorpruspukerrace 03D436 | medium | 1.4 x 0.9 x 2.4 | 42 | 710 | 1 | 1.4 | draugr | DLC1SoulCairnSkeletonArmorRace |
+| Revered Daedroth Titan | Journey to Baan Malur | mihaildaedroth_titan_race 000879 | large | 5 x 7.1 x 5 | 1 x the player's | 710 | 60 | 2.1 | werewolfbeast | its own |
 | Xal Reel-ka | King of the Murkmire | ArgonianRaceAncient 496CCE | medium | 0.9 x 1.4 x 1.7 | 4 x the player's | 699 | 10 | 1.4 | character | OrcRaceVampire |
 | Therium | Moonpath to Elsweyr | TheriumRace 063698 | large | 2.1 x 6 x 4.2 | 1 x the player's | 678 | 13 | 1.8 | deer | its own |
-| Blighted Ghoul | journey-to-baan-malur | mihailcorprusghoulraza 05695A | medium | 1.7 x 0.8 x 1.9 | 32 | 661 | 35 | 2.9 | vampirebrute | its own |
+| Blighted Ghoul | Journey to Baan Malur | mihailcorprusghoulraza 05695A | medium | 1.7 x 0.8 x 1.9 | 32 | 661 | 35 | 2.9 | vampirebrute | its own |
 | Vespar | Project AHO | DwaSpVesparRace D40982 | medium | 2.4 x 4.9 x 2.5 | 32 | 636 | 40 | 1.4 | chaurusflyer | DLC1ChaurusHunterRace |
 | Ixtaxh Voriplasm | King of the Murkmire | VoriplasmRace01 000C79 | medium | 3.3 x 4.7 x 2.1 | 1.5 x the player's | 631 | 15 | 0.9 | horker | its own |
 | Swamp Stalker | King of the Murkmire | SwampStalkerRace 00090D | large | 1.5 x 12.7 x 4.3 | 1.3 x the player's | 630 | 45 | 1.1 | sabrecat | its own |
 | Dreugh Broodmother | Mihail's dreughs | mihaillanddreugh_race3 00096F | large | 3.3 x 3.3 x 3.6 | 1 x the player's | 613 | 60 | 1.4 | frostbitespider | its own |
 | Pale Giant Centipede | King of the Murkmire | mihailgiantcentipede_race2 000B2F | medium | 3.2 x 6.3 x 11.9 | 1 x the player's | 581 | 25 | 1.4 | chaurus | its own |
-| Kwama Warrior | journey-to-baan-malur | SOMRKwamaWarriorRace 1C0F8D | medium | not readable | 25 | 580 | 35 | 2.9 | vampirebrute | DLC1GargoyleRace |
-| Saltwater Crocodile | journey-to-baan-malur | mihailcrocodilesraceSALT 372C8F | medium | 2 x 9.4 x 1.4 | 1 x the player's | 575 | 5 | 0.9 | slaughterfish | its own |
+| Kwama Warrior | Journey to Baan Malur | SOMRKwamaWarriorRace 1C0F8D | medium | not readable | 25 | 580 | 35 | 2.9 | vampirebrute | DLC1GargoyleRace |
+| Saltwater Crocodile | Journey to Baan Malur | mihailcrocodilesraceSALT 372C8F | medium | 2 x 9.4 x 1.4 | 1 x the player's | 575 | 5 | 0.9 | slaughterfish | its own |
 | Vampiric Xal-Krona | King of the Murkmire | ArgonianBehemothRace 03B045 | medium | 4.2 x 5.3 x 3.8 | 3 x the player's | 540 | 20 | 2.1 | werewolfbeast | WerewolfBeastRace |
 | The Kraken | Here There Be Monsters | HTBMKraken2Race 03E0BE | extra large | 26.3 x 20.5 x 12.8 | 2 x the player's | 540 | 45 | 1.4 | frostbitespider | FrostbiteSpiderRaceGiant |
 | Wamasu | King of the Murkmire | WamasuRace 000800 | medium | 2.9 x 10.4 x 3.2 | 1.2 x the player's | 540 | 50 | 1.9 | sabrecat | its own |
 | Big Caesar | Anglerfish | FA06BigCaesarRace 00080F | large | 4.4 x 11.1 x 4.2 | 30 | 525 | 100 | 0.9 | slaughterfish | SlaughterfishRace |
 | River Troll | King of the Murkmire | TrollRiverRace 49187B | medium | 3.7 x 1 x 2.8 | 26 | 500 | 65 | 2.3 | troll | DLC1TrollFrostRaceArmored |
-| Cliff Racer | journey-to-baan-malur | mihailcliffracerrace 372C97 | medium | not readable | 1 x the player's | 496 | 40 | 1.4 | chaurusflyer | its own |
+| Cliff Racer | Journey to Baan Malur | mihailcliffracerrace 372C97 | medium | not readable | 1 x the player's | 496 | 40 | 1.4 | chaurusflyer | its own |
 | Great Mock Turtle | Curse of Cipactli | CIPHTBMTurtleRace 0123CA | extra large | 3.7 x 5.8 x 3 | 0.5 x the player's | 495 | 65 | 1.8 | mammoth | MammothRace |
 | Slyboots | Project AHO | DwaSpSprigganRace 94C530 | medium | 1.5 x 0.5 x 2.3 | 1 x the player's | 465 | 50 | 1.4 | spriggan | SprigganMatronRace |
 | Giant Snail | King of the Murkmire | BW21GiantSnailRace 0009AA | large | 2.1 x 6.9 x 3.3 | 15 | 463 | 25 | 0.6 | horker | its own |
 | Ashen Giant Centipede | King of the Murkmire | mihailgiantcentipede_race 000B12 | medium | 1.4 x 2.8 x 5.2 | 1 x the player's | 463 | 20 | 1.4 | chaurus | its own |
-| Voracious Hunger | journey-to-baan-malur | mihailhungerraceDUPLICATE001 000912 | small | 1.5 x 1.1 x 1.9 | 1 x the player's | 435 | 20 | 1.4 | vampirebrute | its own |
+| Voracious Hunger | Journey to Baan Malur | mihailhungerraceDUPLICATE001 000912 | small | 1.5 x 1.1 x 1.9 | 1 x the player's | 435 | 20 | 1.4 | vampirebrute | its own |
 | Netch Calf | Curse of Cipactli | CIPHTBMSwampJellyCalfRace 1ABE44 | large | 0.6 x 0.8 x 0.8 | 25 | 430 | 35 | 3.7 | netch | DLC2NetchCalfRace |
 | Netch Calf | Project AHO | DwaSpNetchCalfRace 38B40D | large | 0.9 x 2 x 1.9 | 25 | 430 | 35 | 3.7 | netch | DLC2NetchCalfRace |
-| Alpha Drake | journey-to-baan-malur | SoM_00drakerace 450644 | medium | 1.5 x 3.1 x 1.8 | 21 | 427 | 5 | 0.9 | canine | C06WolfSpiritRace |
+| Alpha Drake | Journey to Baan Malur | SoM_00drakerace 450644 | medium | 1.5 x 3.1 x 1.8 | 21 | 427 | 5 | 0.9 | canine | C06WolfSpiritRace |
 | Deepclaw Denmaster | Moonpath to Elsweyr | AnvilPahmarRaceSabretiger 01F352 | medium | 1 x 3.5 x 2 | 33 | 420 | 35 | 1.2 | sabrecat | DLC1SabreCatGlowRace |
 | Sea Dreugh Arcanist | Mihail's dreughs | mihailseadregh_race_BLUE 00085A | medium | 1.3 x 0.9 x 1.2 | 1 x the player's | 415 | 55 | 1.4 | atronachflame | its own |
 | Imga Brute | Moonpath to Elsweyr | anvilImga_SOK 07847D | medium | 5.4 x 1.6 x 4 | 2 x the player's | 406 | 55 | 1.8 | troll | DLC1TrollRaceArmored |
@@ -1459,21 +1459,21 @@ An idle record gives an event that a package or a script can play on the creatur
 | Goliath Groupers | 1 | GoliathGrouperRace (3.2 m, 360) |
 | Gorgons (Medusa) | 1 | GorgonRace (3.2 m, 140) |
 | Here There Be Monsters | 8 | HTBMTiamat2Race (no actor uses it); HTBMTiamatSoul2Race (4.3 m, 231); HTBMSeaTiamatSoulRace (no actor uses it); HTBMSharkRace (7.7 m, 30); HTBMSeaGhost2Race (1.3 m, 95); HTBMLeviathanSpawnRace (4.3 m, 130); HTBMAtaliRace (2.4 m, 75); HTBMDraugenMaleBRace (2.3 m, 120) |
+| Journey to Baan Malur | 34 | ScuttlerRace (no actor uses it); mihailcorprusstalkerrace (no actor uses it); SoM_00guarrace (no actor uses it); DunmerRaceChild (1.3 m, 0); mihailbanekamp_race (no actor uses it); mihailbanekin_raceFIRE (size not readable, 77); mihailhighclannfear_race (2.8 m, 310); SOMRKwamaForagerRaceNEW (4 m, 185); nixoxrace (2.9 m, 355); Som_00DraugrSpiritRacesmm (no actor uses it); nixoxraceMOUNT (2.8 m, 355); mihailguar_race_tiger (no actor uses it); mihailcrocodilesrace (4.7 m, 75); mihailcrabmerchantrace (size not readable, 154); SOMRKwamaForagerRace (no actor uses it); 00OrnadaRace (no actor uses it); 00DesertScorpionRace (no actor uses it); mihailguar_race (2.9 m, 275); mihailbantamguarrace (0.9 m, 25); mihailkagoutiraceDUPLICATE001 (2.1 m, 215); mihailnixhoundrace (1.6 m, 152); GoblinRace (2.2 m, 356); KwamaWorkerRaceNEW (no actor uses it); SOMRKwamaScribRace (no actor uses it); SOMRKwamaWorkerRace (no actor uses it); mihailguar_race_pony (1.2 m, 111); mihailnixhound_race (1.5 m, 160); SoM_00BoarRace (no actor uses it); SoM_00bonehorrorspiderrace (no actor uses it); mihailbanekin_race (no actor uses it); AlitRace (3.1 m, 390); mihailinfantcorprusrace (no actor uses it); mihailcorprussorcererrace (no actor uses it); mihailscamp_race (1.6 m, 171) |
 | King of the Murkmire | 23 | AlitRace (2.1 m, 215); KotuGavaRace (1.4 m, 91); KotuGavaGiantRace (4 m, 253); BW21LargeSnailRace (4.5 m, 166); BW21SnailRace (2.7 m, 30); NagaRace (2.4 m, 339); mihailseaturtle_npc_race (no actor uses it); CrocodileWaterRace (7.8 m, 275); CrocodileSaltWaterRace (no actor uses it); mihailfrog_race (1 m, 25); mihailarachasrace (no actor uses it); mihailarachasraceARMORED (no actor uses it); mihailarachasracePOISON (no actor uses it); mihailarachasraceYOUNG (no actor uses it); mihailarachasraceARMOREDboss (no actor uses it); mihailarachasracePOISONboss (no actor uses it); mihailgiantsnakerace2SMALL (no actor uses it); mihailgiantsnakerace3BIG (no actor uses it); VoriplasmRace02 (1.5 m, 237); mihailguar_race (2.5 m, 170); CrocodileLandRace02 (no actor uses it); ArgonianSkeletonRace (2 m, 160); ArgonianBruteRace (size not readable, 340) |
 | Mihail's dreughs | 2 | mihailseadregh_race_ORANGE (1.2 m, 315); mihaillanddreugh_race2 (no actor uses it) |
 | Mihail's hummingbirds | 1 | mihailhummingbirdrace (0.2 m, 1) |
 | Mihail's kagouti | 1 | mihailkagoutirace (2.3 m, 261) |
 | Mihail's nix hounds | 1 | mihailnixhound_race (1.5 m, 160) |
 | Moonpath to Elsweyr | 3 | Sabretiger_race (no actor uses it); HyenaRace (3 m, 217); anvilGuarRace_SOK (6 m, 220) |
+| Nyhus | 7 | NyhusDraugrRace (2.1 m, 340); SOTWolfRace (2.7 m, 202); DragonRaceDUPLICATE001 (no actor uses it); NyhusZombieRace1 (2.3 m, 120); NyhusTrollRace (2.9 m, 350); MorrowindGuarMountRace (4.4 m, 150); MorrowindGuarRace (3.5 m, 150) |
 | Otters | 1 | OtterRace (3.5 m, 95) |
 | Project AHO | 20 | DwaSpSnippyRace (1.4 m, 290); DwaSpMudcrab01Race (1.2 m, 5); DwaSpMudcrab02Race (1.2 m, 5); DwaSpMudcrab01LgRace (2.5 m, 55); DwaSpMudcrab02LgRace (2.5 m, 55); DwaSpLibSpider01Race (1.6 m, 213); DwaSpLibSpider02Race (1.6 m, 213); DwaSpLibSpider03Race (1.6 m, 213); DwaSpLibSpider04Race (1.6 m, 213); DwaSpLibSpider05Race (1.6 m, 213); DwaSpLibSpider06Race (1.6 m, 213); DwaSpLibSpider07Race (1.6 m, 213); DwaSpDwemerologist01 (1.8 m, 366); DwaSpDwemerologist02 (1.8 m, 367); DwaSpMudcrab03Race (1.9 m, 35); DwaSpJumperRace (4.5 m, 200); DwaSpMagicAnomalyRace (2 m, 316); DwaSpDweSkeleton01Race (2.1 m, 160); DwaSpDweSkeleton02Race (2.1 m, 160); DwaSpDweSkeleton03Race (2.1 m, 160) |
 | Sabertooth Salmon | 1 | SabertoothSalmonRace (3.6 m, 360) |
 | Shroom Beetles | 2 | ShroomBeetleRace (0.9 m, 10); ShroomBeetleRacePet (0.9 m, 10) |
 | Tropical Skyrim | 2 | TheriumRace (3 m, 260); RaptorRace (4.5 m, 149) |
 | Tuna | 2 | BW21BlueFinTunaRace (2.8 m, 360); BW21YellowFinTunaRace (2.2 m, 360) |
-| journey-to-baan-malur | 34 | ScuttlerRace (no actor uses it); mihailcorprusstalkerrace (no actor uses it); SoM_00guarrace (no actor uses it); DunmerRaceChild (1.3 m, 0); mihailbanekamp_race (no actor uses it); mihailbanekin_raceFIRE (size not readable, 77); mihailhighclannfear_race (2.8 m, 310); SOMRKwamaForagerRaceNEW (4 m, 185); nixoxrace (2.9 m, 355); Som_00DraugrSpiritRacesmm (no actor uses it); nixoxraceMOUNT (2.8 m, 355); mihailguar_race_tiger (no actor uses it); mihailcrocodilesrace (4.7 m, 75); mihailcrabmerchantrace (size not readable, 154); SOMRKwamaForagerRace (no actor uses it); 00OrnadaRace (no actor uses it); 00DesertScorpionRace (no actor uses it); mihailguar_race (2.9 m, 275); mihailbantamguarrace (0.9 m, 25); mihailkagoutiraceDUPLICATE001 (2.1 m, 215); mihailnixhoundrace (1.6 m, 152); GoblinRace (2.2 m, 356); KwamaWorkerRaceNEW (no actor uses it); SOMRKwamaScribRace (no actor uses it); SOMRKwamaWorkerRace (no actor uses it); mihailguar_race_pony (1.2 m, 111); mihailnixhound_race (1.5 m, 160); SoM_00BoarRace (no actor uses it); SoM_00bonehorrorspiderrace (no actor uses it); mihailbanekin_race (no actor uses it); AlitRace (3.1 m, 390); mihailinfantcorprusrace (no actor uses it); mihailcorprussorcererrace (no actor uses it); mihailscamp_race (1.6 m, 171) |
-| nyhus | 7 | NyhusDraugrRace (2.1 m, 340); SOTWolfRace (2.7 m, 202); DragonRaceDUPLICATE001 (no actor uses it); NyhusZombieRace1 (2.3 m, 120); NyhusTrollRace (2.9 m, 350); MorrowindGuarMountRace (4.4 m, 150); MorrowindGuarRace (3.5 m, 150) |
-| wyrmstooth | 1 | WTFaelorWolfRace (2.7 m, 62) |
+| Wyrmstooth | 1 | WTFaelorWolfRace (2.7 m, 62) |
 <!-- /table -->
 
 ### The hydra's body
