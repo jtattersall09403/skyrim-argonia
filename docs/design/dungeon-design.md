@@ -416,6 +416,13 @@ afraid of fire. A bell that wakes the room you just crept through.
 - **Some fights should be avoided.** One thing that's far too strong and can be got round.
 - **Mix the sizes.** One that takes three minutes is worth more than six that take thirty seconds.
 
+**Ambushes.** The plain sort is best: somebody round a corner, in a niche, behind the door, on a beam. Skyrim hardly ever does it with people. Half of its ambushes are draugr, nearly all in wall niches, and no bandit indoors bursts out of a hiding place ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 5). So people who hide will be one of the things that makes ours feel different.
+
+- **How it's made.** The person waits without starting a fight. An unseen box across the way wakes them when the player walks in. It's the way Skyrim does it, and it works.
+- **Where the box is decides what sort of ambush it is.** Skyrim's draugr wake about four metres from the player. Put the box past the hiding place, and they come out behind you. Put it at the loot, and they come when your hands are full.
+- **Leave a way for careful people.** A box doesn't care whether you're sneaking. Let some of them be seen or heard first, by a foot, a cough or a shadow, and killed where they stand.
+- **Vary it.** One alone, then two from different sides, then one you were meant to see so that you'd miss the other. Now and then a niche is empty.
+
 There are no machines or golems in Black Marsh. The nearest is the miregaunt, a walking heap of bog and masonry.
 
 ### Bosses
