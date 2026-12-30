@@ -72,7 +72,7 @@ The materials rest on the lore's own pages (`story/lore/topics/material-culture.
 to one place's mass is our extrapolation, and each design's grounding says so.
 
 **The families** (the last column of the table page's rows) are what a place is made of and how it stands up. Since the
-minor places were rewritten most of them have a family of their own (a giant's tooth, a hill of books, a bell on the sea
+minor places were rewritten most of them have a family of their own (a giant's tooth, a dome split over its shelves, a bell on the sea
 bed), and the shared ones are small: living root, bone and shell, sculpted earth, terraced stone and wreck timber are the
 largest. The plain stilt village is the baseline that the others are different from.
 

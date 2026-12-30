@@ -157,8 +157,8 @@
 {"place_id":"fort-willowmoth","seq":2,"kind":"piece","piece":"a brick wall split by a root, with a gap to walk through"}
 {"place_id":"fort-willowmoth","seq":3,"kind":"piece","piece":"the Willow Shield, a round shield with bark on its rim"}
 {"place_id":"gandranen","seq":0,"kind":"piece","piece":"half dome, split"}
-{"place_id":"gandranen","seq":1,"kind":"piece","piece":"slope of books, in sections"}
-{"place_id":"gandranen","seq":2,"kind":"piece","piece":"tunnel of pressed books, straight, bent and forked"}
+{"place_id":"gandranen","seq":1,"kind":"piece","piece":"slope of fallen dome, in sections"}
+{"place_id":"gandranen","seq":2,"kind":"piece","piece":"book stack: a vaulted aisle of shelves, straight, turning and forked, whole and collapsed"}
 {"place_id":"gandranen","seq":3,"kind":"piece","piece":"tomb hall, finished and half cut"}
 {"place_id":"gaweja","seq":0,"kind":"piece","piece":"thick curved wall in four lengths and five floors"}
 {"place_id":"gaweja","seq":1,"kind":"piece","piece":"buttress fin"}

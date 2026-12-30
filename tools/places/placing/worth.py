@@ -6,6 +6,7 @@
 One line a thing: its id, name, kind, weight and value as its own plugin gives them, and for a weapon its class (`anim`), damage,
 speed, reach and the keyword of its type. Names and numbers only: no shape, picture, path or script of a game file."""
 import json
+import re
 import struct
 import sys
 from collections import defaultdict
@@ -40,6 +41,36 @@ def worth(sig: str, sub) -> dict:
     return {}
 
 
+SKILLS = {6: "one-handed", 7: "two-handed", 8: "archery", 9: "block", 10: "smithing", 11: "heavy armour", 12: "light armour", 13: "pickpocket",
+          14: "lockpicking", 15: "sneak", 16: "alchemy", 17: "speech", 18: "alteration", 19: "conjuration", 20: "destruction", 21: "illusion",
+          22: "restoration", 23: "enchanting"}
+SHELVES = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "King of the Murkmire.esp", "Valenwood.esp",
+           "Apocalypse - Magic of Skyrim.esp")
+
+
+def book(name: str, model: str, data: bytes, scripted: bool) -> dict | None:
+    """A book as a shelf wants it: its title, what sort it is and what reading it teaches. None for a letter, a note, a recipe, a deed, a
+    dead man's journal and every book a script hangs on: they belong to one story."""
+    if len(data) < 16 or scripted or not name or re.search(r"[<Ã]|\(Page", name) or data[1] == 255 or re.search(r"\b(note|letter|recipe|journal|diary|deed|charter|contract|orders?|map|log|ledger|test|missive|message|memo)\b", name + " " + Path(model.replace("\\", "/")).stem, re.I):
+        return None
+    flags, teaches = data[0], struct.unpack_from("<i", data, 4)[0]
+    v, w = struct.unpack_from("<If", data, 8)
+    out = dict(title=name, sort="spell tome" if flags & 4 else "skill book" if flags & 1 else "book", value=v, weight=round(w, 2))
+    return out | ({"teaches": SKILLS[teaches]} if flags & 1 and teaches in SKILLS else {})
+
+
+def books(d: Path, plugin_path) -> int:
+    """`books.jsonl`: every book of the game and our mods that may stand on any shelf, by its title."""
+    out = []
+    for plugin in SHELVES:
+        for r in Plugin.stream(plugin_path(plugin), {"BOOK"}).records():
+            if r.own and (b := book(r.name or "", r.zstr("MODL") or "", r.sub("DATA") or b"", bool(r.sub("VMAD")))):
+                out.append(dict(id=f"{plugin}:{r.formid & 0xFFFFFF:06X}", **b))
+    out.sort(key=lambda r: (r["sort"], r["title"], r["id"]))
+    (d / "books.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in out), encoding="utf-8")
+    return len(out)
+
+
 def main(argv: list) -> int:
     from tools.newworld.place.place import plugin_path
     d = Path(argv[0]) / "kits/core/furnish"
@@ -63,6 +94,7 @@ def main(argv: list) -> int:
     out.sort(key=lambda r: (r["kind"], r["name"], r["id"]))
     (d / "worth.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in out))
     print(len(out), "of", len(want), "held loose things weighed and priced", *lost, sep="\n")
+    print(books(d, plugin_path), "books that may stand on any shelf")
     return 0
 
 

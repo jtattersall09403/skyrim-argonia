@@ -386,9 +386,9 @@
 {"place_id":"fort-willowmoth","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: against the barrack wall by the forge)"}
 {"place_id":"fort-willowmoth","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bunk in the barracks, under a root)"}
 {"place_id":"gandranen","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (skill-book: spell tomes and books that teach Alteration, Enchanting and Illusion, on the shelves under the dome)"}
-{"place_id":"gandranen","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: an Adept Alteration tome, half out of the tunnel wall)"}
-{"place_id":"gandranen","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant centipedes in the book tunnels)"}
-{"place_id":"gandranen","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the packs of the three dead brothers in a side tunnel, with scrolls, soul gems and gold)"}
+{"place_id":"gandranen","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: an Adept Alteration tome, alone on a reading stand in the stacks)"}
+{"place_id":"gandranen","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant centipedes in the book stacks)"}
+{"place_id":"gandranen","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the packs of the three dead brothers in a side aisle, with scrolls, soul gems and gold)"}
 {"place_id":"gandranen","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Naga skeletons with mauls, the Fenlord's raised slaves, in the tomb halls)"}
 {"place_id":"gandranen","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Fenlord, an undead king, on a white throne at the end of the last hall)"}
 {"place_id":"gandranen","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Fenlord's stone chest behind the throne, with glass arms and gold)"}

@@ -20,3 +20,10 @@ from it; one with no study of its own is brought to the detail of its kind's. A 
   fetched beside its prompt. Never one `run_model` an image: each answer costs about 20k tokens. Studies are working files outside the repository, never committed.
 - Read each in enlarged tiles and write what it shows as relations, never as places (a generated picture bends the room): which group stands on which
   wall, what stands beside what and on what, what faces the door or the fire. Those relations go into the lists.
+- Hold the finished view against its study, once it is furnished and again after each cure, by a fresh `reader` that did not furnish it, with
+  `tools/closeup.py` from a checkout of the kit repository: `cut <dir> <study> <still>`, then the reader names what each of the study's twelve
+  squares shows and where our still shows that thing, `pair <dir>` lays the two side by side enlarged, and the reader judges the whole and every
+  pair. A view is done when the whole is as rich as the study and no square is short. What the study shows that we left out on purpose is not
+  counted, with the reason.
+- Books: most of a full shelf is the shelf's own. Among them, in every room that has books, stand and lie real ones a player can take, each
+  chosen by title for that room (`kits/core/furnish/books.jsonl` in the kit repository lists them by title, sort and value), a variety.

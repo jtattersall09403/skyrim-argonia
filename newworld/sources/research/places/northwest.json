@@ -37,7 +37,7 @@
     },
     {
      "aspect": "people",
-     "text": "Argonians beside the largest and oldest Dunmer minority in Argonia, descended from a colonial population, about a fifth of the city. The western quarter was where the Argonians who worked for the Dunmer lived, and the memory is still live. Townsfolk meet outsiders with pragmatism; they have always had to live with them. Several Vicecanons sit at once, one for each people. The Hist tree stands in the town square in the middle of a pool of its sap, ringed by ancient pillars and a low stone wall. It is open to the public and guarded. Dunmer households honour their ancestors and follow a discreet habit of worship shaped by the Tribunal. The Argonian custom of grave-stakes and the Ayleid-compound mortuary are found side by side.",
+     "text": "Argonians beside the largest and oldest Dunmer minority in Argonia, descended from a colonial population, about a fifth of the city. The western quarter was where the Argonians who worked for the Dunmer lived, and the memory is still live. Townsfolk meet outsiders with pragmatism; they have always had to live with them. Several Vicecanons sit at once, one for each people. The Hist tree stands in the town square in the middle of a pool of its sap, ringed by ancient pillars and a low stone wall. It is open to the public and guarded. Dunmer households honour their ancestors and follow a discreet habit of worship shaped by the Tribunal. The Argonian custom of grave-stakes and the Ayleid-compound mortuary are found side by side. Some of the porters who carry loads up the ravine are working off an Owing, days of labour for a wrong, and their debt has been sold twice.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3428,7 +3428,7 @@
   {
    "id": "gandranen",
    "name": "Gandranen",
-   "what": "library burst open by its own books",
+   "what": "library overfull with its own books",
    "status": "ruined",
    "held_by": "The Fenlord and his dead",
    "population": 0,
@@ -3439,7 +3439,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": "Lore:Gandranen Ruins",
    "aliases": [],
-   "summary": "The library at Gandranen draws books to itself from every land and every age. Its maker died without ending the spell. The shelves filled and then the floors. At last the dome split down one side. Books have been sliding out into the swamp ever since.",
+   "summary": "The library at Gandranen draws books to itself from every land and every age. Its maker died without ending the spell. The shelves filled and then the floors. At last the dome split down one side. The swamp is taking the stone back, and new books still turn up on the shelves.",
    "name_from": {
     "from": "map"
    },
@@ -3447,12 +3447,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Half a white dome stands on a reed island with a hillside of books against it, as high as the break. Ferns grow on the lower part. A path has been trodden up the slope to a gap at the top, where the shelves still stand. Wet pages lie in the reeds a long way out.",
+     "text": "Half a white dome stands on a reed island. The other half lies before it as a slope of white stone and earth, grown over with ferns. A trodden path climbs the slope to the gap. Under the dome the shelves still stand, two galleries high, with books in drifts at their feet. A few wet ones lie among the fallen stones.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Tunnels as high as a door go down through pressed books, then scrolls, then clay tablets. Behind the tablets is the door of a Fenlord's tomb. His raised slaves are still cutting halls for him there. Their hammers can be heard from the door.",
+     "text": "White vaulted book stacks go down under the dome in three levels, the first for books, the next for scrolls and the last for clay tablets. Where shelves have given way, a narrow path is trodden between the heaps. Behind the tablets is the door of a Fenlord's tomb. His raised slaves are still cutting halls for him there. Their hammers can be heard from the door.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3462,7 +3462,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Books slide out into the swamp every day. Most are ruined, but spell tomes seem to resist the damp.",
+     "text": "New books turn up on the shelves every day. Damp ruins most of them, but spell tomes seem to resist it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3472,7 +3472,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Giant centipedes nest in the tunnels. The Fenlord sits in the tomb with the slaves whom he raised.",
+     "text": "Giant centipedes nest in the stacks. The Fenlord sits in the tomb with the slaves whom he raised.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3508,18 +3508,18 @@
     },
     {
      "kind": "spell-tome",
-     "detail": "an Adept Alteration tome, half out of the tunnel wall",
+     "detail": "an Adept Alteration tome, alone on a reading stand in the stacks",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "giant centipedes in the book tunnels",
+     "detail": "giant centipedes in the book stacks",
      "count": 4,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "the packs of the three dead brothers in a side tunnel, with scrolls, soul gems and gold",
+     "detail": "the packs of the three dead brothers in a side aisle, with scrolls, soul gems and gold",
      "count": 1
     },
     {
@@ -3550,14 +3550,14 @@
     "kits": [
      {
       "kit": "ayleid-white",
-      "part": "the dome, the tunnels through the books and the tomb halls"
+      "part": "the dome, the book stacks and the tomb halls"
      }
     ],
-    "interiors": "A sprawl of book tunnels in three layers, with bare white halls under them.",
+    "interiors": "Vaulted book stacks on three levels, with bare white halls under them.",
     "pieces": [
      "half dome, split",
-     "slope of books, in sections",
-     "tunnel of pressed books, straight, bent and forked",
+     "slope of fallen dome, in sections",
+     "book stack: a vaulted aisle of shelves, straight, turning and forked, whole and collapsed",
      "tomb hall, finished and half cut"
     ]
    },
