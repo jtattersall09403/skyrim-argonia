@@ -1,6 +1,8 @@
 """The page of the kits for every people: its publish calls stay inside one call's limits, only what changed is sent, and a
 walk's files hold nothing that is not our own (issue 168)."""
 import json
+import os
+import subprocess
 
 import pytest
 
@@ -53,3 +55,50 @@ def test_the_sheets_of_a_scene_take_a_pictures_name(tmp_path):
     (tmp_path / "scene.json").write_text('{"sheets": {"a": {"c": ["sheets.bin", 0, 12, "image/webp"]}}}')
     P.named(tmp_path)
     assert (tmp_path / "sheets.webp").exists() and '["sheets.webp", 0' in (tmp_path / "scene.json").read_text() and not (tmp_path / "sheets.bin").exists()
+
+
+def _git(at, *words):
+    subprocess.run(["git", "-C", str(at), "-c", "user.name=a", "-c", "user.email=a@b", *words], check=True, capture_output=True)
+
+
+def test_a_place_has_its_latest_readings_score_and_a_verdict_alone_has_none(tmp_path):
+    d = tmp_path / "docs/identities/red-clay/studies"
+    (d / "close").mkdir(parents=True)
+    _git(tmp_path, "init", "-q")
+    rows = [{"of": ["hill"], "close": "close/hill.json"}, {"of": ["Burrow"], "close": "close/burrow.json"}, {"of": ["Burrow"], "close": "close/last room.json"},
+            {"of": ["Hall - the school"], "close": "close/Hall - the school.json"}, {"of": ["Hall"], "close": "close/Hall.json"}, {"of": ["bath"], "verdict": "equal"}, {"of": ["gone"], "close": "close/hill.json"}]
+    (d / "studies.json").write_text(json.dumps(rows))
+    say = lambda name, whole, *squares: (d / "close" / name).write_text(json.dumps({"whole": {"score": whole}, "squares": [{"score": q} for q in squares]}))
+    say("burrow.json", 70, 70)
+    say("Hall - the school.json", 60, 60)
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-qm", "1", "--date", "2026-12-30T10:00:00Z")
+    say("hill.json", 95, 96, None, 97)
+    say("last room.json", 90, 80, 91)
+    say("Hall.json", 96, 96)
+    _git(tmp_path, "add", "-A")
+    subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=a", "-c", "user.email=a@b", "commit", "-qm", "2"], check=True, capture_output=True, env={**os.environ, "GIT_COMMITTER_DATE": "2036-12-30T11:00:00Z"})
+    got = P.readings("red-clay", ["hill", "Burrow", "Hall", "bath"], tmp_path)
+    assert {k: (v["score"], v["detail"], P.passes(v)) for k, v in got.items()} == {"hill": (95, 96, True), "Burrow": (90, 86, False), "Hall": (96, 96, False)}
+    assert [o["score"] for o in got["Burrow"]["other"]] == [70] and [o["part"] for o in got["Hall"]["other"]] == ["the school"]
+
+
+def test_the_page_has_every_score_one_viewer_and_a_kit_without_scores(tmp_path, monkeypatch):
+    monkeypatch.setenv("ARGONIA_VIEWER", str(tmp_path / "v"))
+    (tmp_path / "v").mkdir()
+    for n in P.VIEWER:
+        (tmp_path / "v" / n).write_text("//")
+    monkeypatch.setattr(P, "STORE", tmp_path / "store")
+    for lane in ("xanmeer", "ayleid"):
+        at = tmp_path / "store" / lane
+        (at / "pit").mkdir(parents=True)
+        (at / "explorer.js").write_text("// an old one")
+        (at / "pit/scene.json").write_text(json.dumps({"rooms": {"Cave": {"title": "The cave"}}, "views": [{"name": "in it", "room": "Cave"}, {"name": "from afar", "room": None}]}))
+        (at / "kit.json").write_text(json.dumps({"scenes": [{"id": "pit", "title": "A pit", "line": "", "peoples": [], "pictures": [{"name": n, "real": False, "at": [0, 1]} for n in ("from afar", "in it")]}]}))
+    (tmp_path / "store/xanmeer/scores.json").write_text(json.dumps({"pit": {"score": 97, "detail": 95, "other": []}}))
+    got = P.data(tmp_path / "store", tmp_path / "out")
+    assert sorted(str(f.relative_to(tmp_path / "out")) for f in (tmp_path / "out").rglob("*.js")) == ["x/explorer.js", "x/water.js"]
+    a, b = (k["scenes"][0] for k in got["kits"])
+    assert [(p["title"], p.get("score"), p["pass"]) for p in a["places"]] == [("A pit", 97, True), ("The cave", None, False)]
+    assert [p["of"] for p in a["pictures"]] == ["pit", "Cave"] and not any(p["pass"] for p in b["places"])
+    assert "2 of the twelve kits" in got["lead"] and "None of them is finished" in got["lead"] and "1 of them pass" in got["lead"]
