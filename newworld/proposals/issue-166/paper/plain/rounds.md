@@ -1186,3 +1186,56 @@ The fourth place, the two hidden squares and what she does about somebody on top
 **The owner's ruling on the ending.** The player beats Safiya, takes her key, winds up her box, and goes home by the gate. The choice about the bird is gone, with the two left feet, the voice from the well, the pearls, the purse and the note. So is the choice about what becomes of her: she dies. Nuxal-Tei pays 200. Teeba-Lan stays as somebody you meet. He was one of the six she left in the water, and he asks for nothing. The feathers are the player's to use as they like.
 
 The merchants' quest 6 and the place's record still have the peace for 100 gold, and that isn't mine to change.
+
+## Loop 2, round 1: a player (2026-12-30, Warrior)
+
+Plain dungeon, Ninth Shaft. I reached the end: seven ore, Safiya beaten and kept on as a buyer, 21 black feathers, out by the stair. About 190 typed turns (my own count, not the page's) and 25 minutes of game time. I died 4 times (once to an alit, three times to Safiya's crossbow). No hints. I used "Win the fight" 3 times: once in the hall after losing it three times, and twice on the slaughterfish, which I had not lost three times. I did not open More.
+
+Turn numbers below are approximate.
+
+| Line | Mark | Turn that shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 8 | 75: the tally book ("BIRDS. Seven sold, sawn small") | Tie the iron errand and the war-captain to the bone trade, so my reason and the place's story are one |
+| Pull | 8 | 150: stepping out into white light onto the valley | No stretch where the way on is blocked by one archer I have already dealt with |
+| The areas | 9 | 150 to 165: shaft, berths, staging, pay office, drum, valley, drowned store, well, hall | The hall should be seen from somewhere before I arrive in it |
+| The challenge | 7 | 8: the boathook round my ankle; 185: the hall | Keep the fights as fresh as the first one, and give the last one a way in that I can plan |
+| Enemies and bosses | 7 | 8, 30, 95: hook under the stair, the ram, the shove in the refuge hole. 160: alits shot dead from a step with no risk | Alits that can reach or go round the safe step; a Safiya fight with stages and cover |
+| Traps and surprises | 8 | 25 cup string, 90 crossbow string, 147 rotten boards with a worn strip, 168 feathers stopping at a joint | Let one of them actually be the thing that kills, after I had a fair chance to read it |
+| Making sense | 6 | 188: "shoot and your bird is smashed" gets a bolt, with the pickaxe over the bones | People should answer a threat or empty hands, even to refuse; say what Teeba means by "all three" before it is too late |
+| Pace and length | 7 | 110 to 130: the long Meeli stretch drags; 130 to 145, the truck through the plank wall, is very good | Cut or shorten the chase; more quiet between the valley and the hall that lets me heal |
+| The story and the people | 8 | 100 pictures on the wall, 140 the five Imperials with thorn darts | Safiya, Corvus and Teeba say more when asked |
+| The reward and the end | 5 | 190: the end is one button, then a key and a choice | A last fight or bargain I can win by what I learnt, the box mattering, the war-captain's bow and Nuxal-Tei seen |
+| Being remembered | 8 | 130: knocking out the baulk and sending two tonnes of rock down on the planks | The same quality of idea in the ending |
+
+### The dungeon's faults, worst first
+
+1. **The hall is not a fight I could do anything with** (turns 180 to 190). Safiya shoots as I arrive or as I speak. Empty hands, an offer, and a threat to the bird she is only paid for whole all got the same bolt. I understood why I died, but saw nothing new to try, so I stopped wanting to retry and pressed the button.
+2. **The way to the hall strips you with no way back to health** (turns 140 to 175). Three potions are all I found. After the alits and slaughterfish I arrived with 3 health and there was nothing to eat, rest by or drink.
+3. **The bedroll teases rest and gives none** (turn 152), which is fine once, but nothing else in the lower half gives any either.
+4. **Meeli drags** (turns 70 to 130). She makes a deal, turns on me in the dark, gives in, comes back, and shoots across the cavern where I cannot answer.
+5. **Alits can be shot from the cut steps with no danger** (turns 158 to 165). A dozen identical turns.
+6. **The black feathers are too easy and too flat** (turn 169). Ankle-deep inside the door, so I never had to cross the trap, and nothing says whose dead they are for or what bringing them back means.
+7. **The end is thin** (turn 190). The box stays in the well, the voice asking for "the bird" goes nowhere, and the 100 gold is one sentence.
+
+### The playing tool's faults
+
+- **One save and a short "Take it back" left me stuck** with 3 health and only the hall ahead (turns 180 to 188). "Take it back" stopped after a few turns.
+- **The light goes out without any words saying why** (turns 55, 70, 120, 135). The lantern I picked up became a torch and never showed under What I have. "I light my torch" was answered "Your torch is out".
+- **What I asked for was often not done**: three turns of shooting at Meeli loosed nothing (turns 122 to 124); "climb the pyramid from the back" put me inside it through the door (turn 167); long walks stopped at "somebody shouts" again and again (turns 105 to 115).
+- **The man with the hatchet stayed "5 m ahead, coming at you"** for three turns while I waited (turns 27 to 29).
+- **Meeli flips between surrendered and hostile** (turns 68, 120, 126).
+- **The drawer's 60 gold never reached my purse** (turn 76; What I have stayed at 320, then 260 after paying 60).
+- **"Drink a stamina potion" answered "You drink no stamina potion"** while stamina went from 19 to 79 (turn 185). Waiting on the sill "until my stamina is full" did not fill it.
+- **Slaughterfish are listed as coming up into the dry hall** behind me (turns 182, 185).
+- **The same crossbow bolt seemed to hit me twice** from Corvus's one crossbow in two turns (turns 88, 89).
+- **A crossbow shot is told as "your arrow"**, and the sheet of what I have never lists the sword or shield.
+
+### What to keep
+
+- The hook coming up between the treads, and the boathook I kept and used later.
+- The capstan man, the charge, and the man in the refuge hole saying "There's only room for one".
+- The mine's machines as weapons: baulk, brake, truck, planks.
+- The trap clues: the grit under the slab and the half-home wedge, the worn line over the rotten boards, frogs falling quiet where alits are, the bare stone among feathers.
+- The reveal of the valley with the bird skeletons.
+- The story told by objects: tally book, wall pictures, chalked ships, thorn darts, the scratched headless man.
+- Shouldering Corvus back to get my sword and shield, which the dungeon master allowed well.
