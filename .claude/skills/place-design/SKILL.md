@@ -68,7 +68,7 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
 
 What moves is for the player to use. A moving part is designed here, with the layout, whatever the kind of place, and it earns its making by what the
 player gets through it: a height, a depth, a shorter way, a prize, or the way about a place that could not be lived in
-without it (lifts in a city down an old shaft). The design settles what it does, how the player learns it safely before it matters, what it opens and
+without it (lifts in a city down an old shaft). The design settles what it does, how the player learns what it does, what it opens and
 how it is put back. The best of them are broken, mended in a quest, and then used: what a quest can do of that is quest-write, rule 7c. A thing that moves
 and is only looked at is rare. It is something that the lore and the local people would have
 ([things that move, by people](../../../story/lore/topics/moving-things.md)), made of the parts, and inside the limits, of
@@ -78,7 +78,8 @@ and is only looked at is rare. It is something that the lore and the local peopl
 
 A delve, ruin, cave, mine, tomb, wreck, fort cellar or lair, and the part of a settlement under it that is one, is designed by
 [dungeon-design](../../../docs/design/dungeon-design.md), read whole with the worked example of its kind. Choose the kind first (its section 2), follow
-that kind's own section, then write what its section 14 lists: the plan drawn to scale, the room script, the puzzles' answers and the bosses. These stand in the
+that kind's own section, then write what its section 14 lists: the plan drawn to scale, the room script, the puzzles' answers and the bosses. It is designed so that the player dies in it
+often and learns it by playing stretches again. These stand in the
 place's `design.md` and pass the plan checker before a room is laid; `place-kit-rooms` builds from it. The yardsticks and the steps below are for where people live.
 
 ## The yardsticks

@@ -16,9 +16,10 @@ never scale to the player [OB shape; TJ A].
    solution that is not killing, a remedy that is a trade [TJ M].
 5. **A way that is not a fight** whenever the creature is above the band the player is likely to be ready for: the
    people who feed it faced, the bait taken away, a keeper paid [TJ M].
-6. **A weak sample of the threat**, placed on the way, that the player meets unprepared and survives; it teaches the
-   habit [TJ M].
-7. **Warn, then let the player choose**: remains and people's fear before the lair [TJ P3].
+6. **The habit is learnt by meeting it**: on the way or in the lair, the player meets the threat unprepared, may well
+   die to it, and comes back knowing what it does [TJ M; OB bar].
+7. **The lair need not announce itself**: remains and people's fear belong to the story where they would be there;
+   what waits inside can still be worse than anybody said [OB bar].
 
 ## CONTAMINATION
 
@@ -37,10 +38,10 @@ never scale to the player [OB shape; TJ A].
 
 1. **Rumour, route, gate, prize, return**, each a stage [TJ M].
 2. **Preparation hints from three sources**: someone who went before, the threshold itself (the remains of an earlier
-   party, a body to search), and a trader who will not sell without a warning [TJ M; TJ P3].
+   party, a body to search), and a trader who knows the place [TJ M]. They need not know the worst of it.
 3. **Choose ground whose approach hides the goal**: a large landmark at the far end, something midway that blocks the
    view, small obstacles for tempo; never the goal in a straight line from the start [TJ P8; TJ A].
-4. **The point of no return is flagged twice**: in a line before, and by the place itself [TJ M].
+4. **The point of no return is flagged twice** (a matter of the story's choices, not of danger): in a line before, and by the place itself [TJ M].
 5. **Failure is not only death**: a thing lost, a way closed, a person left behind [TJ M].
 6. **The return changes something** in the world or in a person [TJ M].
 7. **Leads chain**: each find names where the next can be found, because players read out of order [TJ P7; TJ M].
@@ -55,7 +56,7 @@ sight [TJ D; OB talk].
 ## Anti-patterns
 
 A creature whose only clue is its location; a contamination cured by fetching one named thing with no cause shown;
-a warning that is only the word "dangerous"; danger with no earlier sign; a twist made by reversing a person's
+a warning that is only the word "dangerous"; a danger softened so that nobody dies to it; a twist made by reversing a person's
 earlier true statement; a hidden timer; dialogue that repeats the journal [TJ A].
 
 ## Record additions (`shapeData`)

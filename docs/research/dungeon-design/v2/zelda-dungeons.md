@@ -1,5 +1,7 @@
 # Zelda's major dungeons: what they are made of
 
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+
 Research for the new dungeon guide (owner, 2026-12-30, [owner-brief](owner-brief.md), fourth bullet). Gathered 2026-12-30.
 [zelda-and-physics-puzzles](../zelda-and-physics-puzzles.md) covers Nintendo's method (chemistry engine, three solutions, goal seen
 first, reset) and is not repeated here. The one live doc to edit with this is [dungeon-design](../../../design/dungeon-design.md).

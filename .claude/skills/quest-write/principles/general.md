@@ -133,8 +133,9 @@ else is rewritten, never scripted [MW §1; MW §6.10; OB shape]. Each dramatic j
     event that did not happen [MW §6.2; ES P3; OB shape].
 27. **Urgency is told and found, never timed**: say in a line why this matters now, and let the state the player
     finds show it [ES P13; QL P10].
-28. **Danger is fixed and warned of**: two independent signs before any place above the band around it (a person's
-    fear, remains, a body) [TJ P11; TJ P3].
+28. **Danger is fixed, and the player learns it by dying**: a place, a trap or an enemy may kill them with no sign
+    beforehand, and they come back from a save knowing it. People may talk of a danger where they would, as part of the
+    story; no quest owes the player a warning, and nothing is softened to spare them [OB bar].
 29. **A shortcut is flagged** in its prompt, so it is never taken by accident and never strands the player [ES P7].
 30. **No pointless lock**: a lock has a reason in the story and a key that someone carries [ES P8].
 31. **A talked route settles the matter itself**: a persuasion ends the problem in the line, never with a promise

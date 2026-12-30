@@ -59,7 +59,7 @@ reads this first; a new ruling is added here the day it is made, as well as to o
   different skill (#50, as restated 2026-12-29). "Different builds being able to complete main" (OR 2026-11-12).
 - A puzzle is essential by default, in the main quest too: solving it is the only way forward. "we can and very often should make it so that the only way to
   progress is to solve a puzzle". No way round is added. The rare exception is a puzzle that is
-  itself a secret, unsignposted and hard way past something else, such as a hard fight. Plain places (wrecks, caves, mines, dens) need no puzzle. A player dying and reloading is wanted, everywhere (OR 2026-12-30). A puzzle exists only where somebody had a
+  itself a secret, unsignposted and hard way past something else, such as a hard fight. Plain places (wrecks, caves, mines, dens) need no puzzle. Danger everywhere is designed for a player who dies a lot, goes back to a save and learns by playing the stretch again; nothing owes them a warning (OR 2026-12-30). A puzzle exists only where somebody had a
   reason to make it. If solving it tells the player something about what they came for, fine; the point is that it has to be solved. The one fault is a player who is trapped, "stuck in a room with a key-only
   door to get out and no way to get to the key" (OR 2026-12-29).
 - A build is a mix of melee (of several kinds), ranged, stealth and magic, or one of them alone; stealth is always

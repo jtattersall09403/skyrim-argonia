@@ -1,5 +1,7 @@
 # Dark Souls 1 as a set of puzzles: what lies beyond loops and shortcuts
 
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+
 Gathered 2026-12-29 for the rewrite of docs/design/dungeon-design.md. Loops, shortcuts, sightlines, verticality and trap tells are already in docs/research/dungeon-design/dark-souls.md and are not repeated here.
 
 **Quote marks.** [raw] = the words are in a page I downloaded and read in full. [tool] = the words came back from the fetch tool's reader, which quotes short passages; check before printing. [snippet] = seen only in a search summary, page not read. "Rule we could use" lines are my reading, not a quotation. Room facts come mostly from the Dark Souls wikidot wiki (fan-written, so room facts, not design intent).

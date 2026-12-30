@@ -1,5 +1,7 @@
 # Stealth infiltrations
 
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+
 Research for the fifth kind of dungeon in [the owner's brief](owner-brief.md): a chain of guarded areas with a sequence of movements that gets a patient player to the prize unseen, and which a heavy fighter can take by force.
 
 **How sure each statement is.** A web link means that page says it. *[measured]* means it was read from the game's files, in [skyrim-measured.md](skyrim-measured.md), section 8. *[code reading]* means one or both of two outside projects worked it out from the game's program, and nobody has watched it happen in ours. *[calculated]* is our arithmetic on those figures. *[to be tried]* is an idea nobody has run. Distances use 70 game units to the metre.
@@ -298,10 +300,9 @@ A method for an agent with a plan, a table and a small program.
 
 **Being caught.** They attack, and you fight your way out or load a save.
 
-- Only the one who saw you comes at first. Leave a few seconds before the next, so that a quick kill can still save the attempt.
+- They attack, and somebody who came to sneak will usually die.
 - Put likely mistakes where a fight is worth having: a doorway, a stair, a ledge.
-- Keep the way back open always, and open a short way out by the end.
-- Put a safe pause between areas, so that a save there costs no more than about two minutes.
+- Nobody is shut in for ever.
 
 **The heavy fighter's way.** The same rooms, read again.
 

@@ -29,7 +29,7 @@ re-authored record keeps what those quests need there (listed under "Kept for th
 | **Sawbeak Cliff** (Chixathe Mesa) | **The Rookery**: a cliff full of old river holes where the hackwings of the mesa roost. The way goes up inside it, not down. | the holed white face and the birds on its sills | an open shaft with three turns of ledge, from a pool to a hole of sky; the dry river bed behind the pool | hackwings; a feathered serpent on the top ledge | a greatsword made from a hackwing's beak (a named unique) | a climb upward inside a cliff |
 | **Winged Rock** (Chixathe Mesa) | **The Dead Warband's Wings**: a rock stack off the mesa's edge that a Sarpa warband hung with the wings of all its dead. Naga robbers have killed the warband and hold its camp. First sight from the road below: two vast wings, and the bodies of a stone caravan's guards on feathered poles. | the shelf, the tents and the poles; then the rope bridge over the gorge to the stack | none | Naga archers and spearmen on the shelf and the stack; their leader at the shrine | the dead chief's feather mantle (a named unique) | short and in the open: the gorge and the bridge are the fight's turn |
 
-Every record says what the player sees first on the approach and how the place's story is read from what is placed there, with no quest (rules 1 and 5 of the research's section 9).
+Every record says what the player sees first on the approach (as a sight, not a warning owed) and how the place's story is read from what is placed there, with no quest (rules 1 and 5 of the research's section 9).
 
 ## Kept for the quests
 

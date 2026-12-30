@@ -1,5 +1,7 @@
 # Enemy catalogue for the dungeon guide (2026-12-30)
 
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+
 ## Findings first
 
 1. **There are no constructs.** No bound kind, place fight or quest line has an automaton, golem or centurion

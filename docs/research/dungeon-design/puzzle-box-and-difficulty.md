@@ -1,5 +1,7 @@
 # Puzzle-box dungeons, hard-but-fair puzzles, several solutions: research for the dungeon guide rewrite
 
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+
 Date 2026-12-29. Scope: parts A to D of the brief. Not repeated: BOTW chemistry, 4-step teaching, three solutions, puzzle families, TOTK temples' fault (all in docs/research/dungeon-design/zelda-and-physics-puzzles.md).
 
 ## How sources are marked

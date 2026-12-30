@@ -1,5 +1,7 @@
 # How Dark Souls 1's levels work
 
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+
 Evidence for [the dungeon guide](../../design/dungeon-design.md), gathered from the web on 2026-12-28.
 
 ## Read this first
@@ -128,7 +130,7 @@ Evidence for [the dungeon guide](../../design/dungeon-design.md), gathered from 
 
 **World-state machine, New Londo:** a lever behind a key door drains the water: "After draining the water from the ruins, the elevators in both buildings will become operational." ([tool], https://darksouls.wikidot.com/new-londo-ruins).
 
-**Rule:** every trap has a visible tell and teaches in a safe first meeting; let it hurt foes; let at least one be a machine the player can turn to their own use; a big lever should change the map.
+**Rule:** traps kill, and are learnt by it; let them hurt foes; let at least one be a machine the player can turn to their own use; a big lever should change the map.
 
 ## 11. Pacing and relief
 
@@ -152,7 +154,7 @@ Evidence for [the dungeon guide](../../design/dungeon-design.md), gathered from 
 
 **Also:** after the warp unlocks in Anor Londo the areas spread out and the joined world weakens (Lucas, [raw]; Fontes, [tool]). Frame-rate drops in Blighttown's lift areas drew complaint (Wikipedia Blighttown, [raw]). No developer statement found on Izalith being rushed; a WhatCulture page claims it ([snippet]).
 
-**Rule:** no wide empty hazard floors, no darkness that hides the footing without a fair light, no long walk back to a boss, no precision jump on the way there, hints for every secret that matters, and as much care in the last third as the first.
+**Rule:** no wide empty hazard floors, no way back that is long and empty, and as much care in the last third as the first.
 
 ## Measurable numbers found
 

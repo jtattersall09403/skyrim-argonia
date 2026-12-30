@@ -394,15 +394,16 @@ note (`docs/design/d5-places.md`) follow them.
    it from two or three things placed by hand that they can miss: a body, a carving, a broken tool, a stack of
    offerings (Smith and Worch, section 5.3; Kogoruhn's coin symbol, section 2.3). No speech explains it.
 2. **Above and below.** Most places have a part above ground and a part below (Kogoruhn, Vemynal), because our
-   footprints are small. The part above warns and tests; the part below holds the boss and the prize. The way out
+   footprints are small. The part above tests; the part below holds the boss and the prize. The way out
    is shorter than the way in: a back door, a rope, a hole into the water, opened from inside.
 3. **Each place a different shape and a different way in** (the five citadels, section 2.2): a climb, a descent, a
    swim, a maze, a short straight run, a place that is only safe by day. Two places never share a shape, a foe set or
    a boss.
 4. **Variety from who lives there now** (the Dunmer strongholds, section 2.5): the same kind of ruin held by beasts,
    by the dead, by raiders or by a tribe plays as a different place.
-5. **Danger the player can read before it kills them** (section 5.5): every place shows its danger on the approach (stone
-   hunters in the reeds, bones on the poles, a lamp gone dark), so a first death is a lesson.
+5. **Danger the player learns by dying to it** (owner, chat, 2026-12-30): what kills them needs no sign beforehand. A place may show
+   something of itself on the approach (stone hunters in the reeds, bones on the poles, a lamp gone dark), because it is a sight and tells
+   its story, never as a warning that is owed.
 6. **Nothing levelled** (0035): the foes are of the lethal band, from our ecology's creature list and the region's
    people, and the boss is a set piece placed by hand.
 7. **One named, fixed reward at the end, of the place's own culture and ground** (section 3, item 1; the D5 row of

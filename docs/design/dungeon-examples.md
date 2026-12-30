@@ -13,7 +13,7 @@ at 1.1 metres a second, runs at 5.3 and sprints at 7.1 ([measured](../research/d
 ![Plan](dungeon-plans/pitch-cut.svg)
 
 **In a sentence.** Pitch-boilers dug too far and broke into an old tomb, and their foreman barred the gate with his own people on the wrong side.
-**Where.** A low danger band, in peat country. They boil pitch and dig bog iron. **Length.** About twenty minutes. **Deaths expected.** Two or three, most of them in rooms 3 and 5.
+**Where.** A low danger band, in peat country. They boil pitch and dig bog iron. **Length.** About twenty minutes. **Deaths expected.** Five to ten, most of them in rooms 1, 3, 4, 5 and 7.
 **Looks and sounds.** The first half is black timber, dripping pitch and orange lamps. The second is grey stone and ankle-deep water, with no lamps. The boilers sing at their work, and
 you can hear it from room 2. By room 6 it has stopped.
 
@@ -41,7 +41,7 @@ The shaft's walls overhang, so nobody climbs from the water to the store.
 ![Plan](dungeon-plans/stone-lanes.svg)
 
 **In a sentence.** The walls spit darts, and the only cover is a stone as big as a cart that runs on a track.
-**Who made it.** The old Argonians, whose floor plates and darts are in the lore. The tracks and winches are our invention. **Length.** Half an hour. **Deaths expected.** Eight to twelve.
+**Who made it.** The old Argonians, whose floor plates and darts are in the lore. The tracks and winches are our invention. **Length.** Half an hour. **Deaths expected.** Ten to twenty.
 **The rules, which nobody tells you.** Some floors are one big plate, and darts fly along them for as long as anybody stands there. The darts come every half-second, from floor to ceiling, and nobody lives through more than a few steps of it. They can't go through a stone. A turn of a winch sends a stone to the next
 place on its track at one metre a second, a little slower than you walk.
 
@@ -70,7 +70,7 @@ a man who uses one against you. It's one idea all through, and every room change
 
 **In a sentence.** You can step out of your own skin and leave it standing there, and everything in this house was built to look for you.
 **The power.** Shed Skin. Your skin stands where you leave it, with your shape and your weight, until you leave another or it's broken. **Who made it.** An
-old tribe that tested its young here before they went out alone. **Length.** Twenty-five minutes. **Deaths expected.** Six to ten.
+old tribe that tested its young here before they went out alone. **Length.** Twenty-five minutes. **Deaths expected.** Ten or more.
 
 1. **The pool, 12 by 10.** An old root lies in the water. Touch it, and you lie down and get up out of your own skin. Nobody explains any more than that. The gate is up only while something stands on the plate, which is at the other end of the room.
    Leave the skin there. As it settles, a crocodile comes out of the pool, takes the skin for you and breaks it in three seconds. The gate is ten metres away, and running takes two.
@@ -97,7 +97,7 @@ slower, because the player has to carry them.
 **In a sentence.** Every forty seconds a bell tolls, and everybody you've killed stands up again.
 **The one rule.** The dead of this tower rise at each toll. **The one change.** You reach the bell and cut it down. It falls through every floor you climbed, and they never rise again.
 **Who.** The Kothringi buried their knights here. A band of hired necromancers has hung a bell of their own making to work the dead as guards; the lore says that
-raising the dead is the worst crime an Argonian knows. The tolling is our invention. **Length.** An hour to an hour and a half. **Deaths expected.** Twenty or more, and five
+raising the dead is the worst crime an Argonian knows. The tolling is our invention. **Length.** An hour to an hour and a half. **Deaths expected.** Thirty or more, and five
 of them to the last fight. **Beds.** One in the camp outside and one hidden on the second level.
 **Sound.** The bell is heard everywhere, from the road onwards. Inside, you find yourself counting.
 
@@ -137,7 +137,7 @@ silver collar for the relic-hunter, if you'd rather have his gold; and the last 
 ![Plan](dungeon-plans/root-cistern.svg)
 
 **In a sentence.** A well 22 metres across, with water that you can set at three heights, and living roots that swell when they're wet.
-**Who made it.** The old Argonians kept water here for a city that's gone. The roots came afterwards. **Length.** Two and a half to three hours. **Deaths expected.** Twenty-five or more.
+**Who made it.** The old Argonians kept water here for a city that's gone. The roots came afterwards. **Length.** Two and a half to three hours. **Deaths expected.** Forty or more.
 **The two mechanics.** *Water:* the inlet wheel fills the well to the top or lets it fall to the middle; the drain empties it. *Roots:* a wet root swells in five seconds, and you can watch it
 do it. A root growing **in a doorway** shuts it when it's wet. A root growing **under a slab** lifts the slab when it's wet. That's all there is to know, and every room uses it.
 **The found item.** The crank: the bronze handle that's missing from every wheel but one. You walk past four empty sockets before you get it.
@@ -183,7 +183,7 @@ its mouth. That is where you're going. You can see six doors, and only one of th
 | Drained, by the crank | Slow, with armour on her back. She sweeps with her tail, always to the side she isn't looking at, and snaps twice | Stay behind the shoulder. After the second snap she rests her jaw on the floor |
 | Below half | She breaks the wall and the water comes back every forty seconds, for good | Choose which socket to be at when it does. Turning it takes two seconds, and she knows where you're going |
 
-Anyone can beat her in the water if they're good enough. The crank is what makes it fair.
+She can be beaten in the water by somebody very good. Everybody else will die there until they think of the crank.
 
 **17, the way out.** The crank stays yours: it's a heavy club, and there are three other old waterworks in the province with sockets in the wall. The prize is on the
 mother's nest. A long stair climbs round the outside of the well and comes out behind a false wall in the first room.
@@ -198,7 +198,7 @@ mother's nest. A long stair climbs round the outside of the well and comes out b
 
 **In a sentence.** Two crews of smugglers share four rows of old tombs in a sea cliff, and each watches the other more closely than it watches the water.
 **Who's here.** Ten people. The sea crew has the cave and the lowest row. The upper crew has the top two rows, and has blocked the stair between them with grave slabs because it doesn't trust the others. Hackwings nest in the rows between.
-**Length.** About six minutes for somebody who makes no mistake, and forty minutes or so for everybody else. **Deaths expected.** A few to falls and to the birds, and more each time a fight goes wrong.
+**Length.** About six minutes for somebody who makes no mistake, and forty minutes or so for everybody else. **Deaths expected.** Ten to twenty: the lintel, the birds, and every time somebody sees you in the wrong place.
 **The prize.** The upper boss's chest, in the last room.
 
 Times assume a new character in light clothes with no spells, who creeps at 0.67 metres a second. Guards walk at 1.14. How far off a guard notices you is worked out from the game's formula, and hasn't been tried in the game yet.

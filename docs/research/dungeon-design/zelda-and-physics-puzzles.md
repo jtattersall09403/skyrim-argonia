@@ -1,5 +1,7 @@
 # Puzzles and physics traps: what Zelda, Half-Life 2, Dark Messiah and Arx do
 
+**Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, cheap failure or a short way back is what the sources say, and isn't ours.
+
 Evidence for [the dungeon guide](../../design/dungeon-design.md), gathered from the web on 2026-12-28. What our own game can do is
 [moving things](../skyrim/moving-things.md)'s to say.
 
@@ -42,7 +44,7 @@ Marks: quotes are copied from the page fetched. "[snippet]" means only a search 
 - Rule: whatever looks movable moves, and whatever does not move shows why.
 - Machinery: one look-to-behaviour vocabulary (rope = fixed, crack = breakable) used in every dungeon of every culture.
 
-## 3. Teach safely, test, combine, twist
+## 3. Teach, test, combine, twist
 
 - Koichi Hayashida (Nintendo), interviewed by Christian Nutt, https://www.gamedeveloper.com/design/the-structure-of-fun-learning-from-i-super-mario-3d-land-i-s-director :
   "First, you have to learn how to use that gameplay mechanic, and then the stage will offer you a slightly more complicated scenario in which you have to use it. And then the next step is something crazy happens that makes you think about it in a way you weren't expecting. And then you get to demonstrate, finally, what sort of mastery you've gained over it."
@@ -52,7 +54,7 @@ Marks: quotes are copied from the page fetched. "[snippet]" means only a search 
 - Game Developer report of the same talk, https://www.gamedeveloper.com/design/post-gdc-physical-gameplay-in-i-half-life-2-i- : "their testing showed that the learning rate diminished if the player was put under any type of pressure during training time or, even worse, exposed to any sort of peril or even combat situations." And of the first gravity gun areas: "enemies were relatively weak, and there were lots of items to encourage testing the gun's performance."
 - Justin Reeve on Breath of the Wild, https://www.gamedeveloper.com/design/breath-of-the-wild-s-montessori-method : "Inviting players to experiment with different possibilities through harmless trial and error, these all typify the Montessori approach to learning. Players even get their lost hearts back at the end."
 - Example: Owa Daim shrine, one tool (stop time on an object) used on a turning slab, then on a rolling boulder while climbing, then to launch a boulder out of the way (https://zelda.fandom.com/wiki/Owa_Daim_Shrine , wiki editors).
-- Rule: each dungeon takes one mechanism, shows it where failing costs nothing, tests it, combines it with an older one or with danger, then turns it round once.
+- Rule: each dungeon takes one mechanism, shows it, tests it, combines it with an older one or with danger, then turns it round once.
 - Machinery: a room order; no special engine work.
 
 ## 4. More than one answer, and improvised answers
@@ -124,7 +126,7 @@ Marks: quotes are copied from the page fetched. "[snippet]" means only a search 
 - Lost objects: reset switches (Mirro Shaz, Kamatukis, above).
 - Cheap failure: section 3 (Montessori article; Stelly's slide "ok to experiment or fail").
 - Valve's last slide: "Plan for failure cases and be sure to ask, \"is this failing as a result of desirable gameplay?\"" Listed failures: "Objects stuck in each other / Not settling / Valid for physics invalid for game design / Simulator explodes".
-- Rule: show the goal before the means, confirm each step with sound and motion, give every loseable object a reset, and cost a failed try only seconds.
+- Rule: show the goal before the means, confirm each step with sound and motion, and give every loseable object a reset.
 - Machinery: camera or layout sight line to the goal; respawn point per key object; reset lever; a sound and a visible change per trigger.
 
 ## 11. Half-Life 2, Dark Messiah, Arx Fatalis
