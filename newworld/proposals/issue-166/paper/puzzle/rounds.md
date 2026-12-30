@@ -505,3 +505,131 @@ That's two clear ones with each, and the designer's table says the same. It leav
 2. **Try the machine's purpose in every room, and not only in the first.** "Whoever built it had a reason" was checked here where the reason was thought of, and it fails two floors down, where the rule turns round.
 3. **Work out what being wrong costs, as well as being right.** Section 8 asks for the sum of a perfect run. In a puzzle whose first plan is meant to fail, the run that matters most is the wrong one followed by the right one.
 4. **Keep the design's own hints away from the puzzles.** The table of "one thing to realise" stands before the plans, so no reader can try the rooms fresh. Section 14 could put that table with the answers.
+
+## Loop 1, round 3: Can we build it? (the second reader, 2026-12-30)
+
+**Not yet. Three things in it can't work as written, and each has a small cure.** The stone kerb under the lattice blocks the light and the view that the two upper galleries depend on. In the boss's trap the beast gets closer than the table says, so being half a second late is punished. And whoever pulls the last lever burns to death by the design's own rule. The new garden can be built once the kerb is dealt with. Of the nine faults from the last build check, seven have gone, and two have come back in another place. The bill is about twice what the design says for models: **20 new models and 9 new surfaces**, not 10 and 5. No plugin of ours is needed.
+
+**What I read, and what I couldn't.** I read `design.md`, `spire.py`, `maps.txt` and *how things move* whole, and in the other files named in the guide the parts that this design leans on. I ran `spire.py`, its trap and the plan checker on copies (no fault, 21,078 states, and the same `plan.json` comes out). I wrote small programs on the same squares, and the figures below come from those. I looked up every held piece in `story/data/sources/assets/`. That gives a name, a size and a record type and **no picture**, and the game's files aren't on this machine. So I can say that a piece exists and is the right size, and not that it looks right. Nothing here has been tried in the game.
+
+### What has to change
+
+1. **The kerb under the lattice. No, as written.** Section 3 stands the lattice of the high gallery and the garden on a solid foot 1.6 metres high, so that the stone can't reach a head from below. But the stone hangs only three metres above those floors, so the foot also shades the walk behind it from the stone's own light. I took every square that `spire.py` calls lit in the two galleries, and asked how much of it is lit at each height:
+
+   | Height above the floor | High gallery | Garden |
+   |---|---|---|
+   | The floor | 0 in 100 | 0 in 100 |
+   | 1 metre, the back of a small lizard | 9 | 12 |
+   | 1.2 metres, a chest | 40 | 42 |
+   | 1.6 metres, a head | 100 | 100 |
+
+   So four things that the design needs aren't there:
+   - No light falls on either floor. The bright pieces "laid on the squares that are lit", the hard bars of shade and the worn hollow "in the light" beside the warden have nothing to make them. It's the low gallery's old fault, two floors up. The last check called the bright pieces there "fine", and that was wrong.
+   - A lizard one metre high is hardly ever in the light, so the one in the high gallery would be stiff when you meet it.
+   - An eye at 1.7 metres can't look down over the foot. From one metre behind the lattice, the lowest thing you can see in the middle of the hollow is 24 metres above the sand. So "far below there's a white-gold point" and the beast that "gets up, walks until it's under the light again" can't be seen from the high gallery or the garden.
+   - It can't be mended by moving the eye. If the stone's light can't reach your head, your eye can't see the stone.
+
+   *Cure:* take the foot away, except along the sunken bed. There it has to stay, one metre high, or the light slants down on to the head of somebody standing in the trough. The tables are already worked out as if it weren't there, so no puzzle changes. When you arrive, the stone is low and in the middle, and even without a foot it reaches no square of the high walk. It matters only to somebody who goes back up later. With the stone at the garden's level, 427 to 640 of the high walk's 640 squares are lit from below. With it at the low gallery's level, 112 of the garden's are. Those need tables of their own, which `below()` can already make.
+
+   **The beast is still hard to see.** Without the foot you have to stand within about a metre of the lattice to see the sand. The chains are on the outer wall, about four metres from it. *Cure:* let the beast wait three or four seconds before it gets up, so that somebody who has just pulled can walk over and look, and put a shaded place at the lattice near each chain.
+
+2. **The trap in the ring. Yes after a trial, once the chain is moved.** `spire.py trap` measures along the ring, as if the beast ran to the chain and then turned the corner. A beast that wants you cuts the corner while you're still running back out of it. I let one 2.5 metres wide take the shortest clear way at 5 metres a second:
+
+   | When you take hold | Nearest, by the design | Nearest, cutting the corner |
+   |---|---|---|
+   | As its head comes under the arch | 9 m | 6.8 m |
+   | Half a second late | 6.5 m, "the lunge just misses" | 5.1 m, and the lunge covers 6 |
+   | A second late | 4 m | 3.3 m |
+
+   On time it still works. Half a second late it doesn't, and neither does losing half a second in turning round (5.1 metres). *Cure:* put the end of the chain just round the corner, on the west wall (squares 2,32 to 2,30). Then the figures are 9.0, 7.2 and 5.4, which is what the design wants. Do the same in the north-east. The beast's speed must really be 5: at 6 metres a second it comes to 3.5. The tail is through the arch in good time either way. Two smaller things. Light comes in at the open arch and lies about five metres along the ring to the west, so the beast's cold starts about a second later than the table says. And the north arch is open in the first part as well, so the warning to stop at 40 metres belongs to both parts.
+
+3. **The last lever kills whoever pulls it. No, as placed.** The table in "The third part" has the player leave the shade at about second 3, pull at 5.5 and be back in shade at 7. That's more than three seconds of light, and two seconds in one go is death. The lever isn't "three metres" from the shade of stone A either. With the sun in the north-east, where the second part leaves it, the nearest shade is 5.8 metres off. That's 2.2 seconds there and back at a run and 1.6 at a sprint, before any pulling. *Cure:* put the lever in the shade behind A, at 26,23. That square is dark with the sun in the north-east and in the east.
+
+4. **A lizard cools by where its head is, and not its middle.** In the garden you're told to back up to "the first bar of shade on the walk, three metres past the slab". It's there, and it's three metres wide. The lizard is four metres long and stops with its middle about three metres from you, so in most places its middle is still in the light and it never cools. *Cure:* the script asks for the square under its head. The Sunfed's figures are written that way already. **Yes after a trial** (trial 5).
+
+### Have the last nine faults gone?
+
+| | Fault | Now |
+|---|---|---|
+| 1 | 730 boxes for the light | **Gone.** One table and one script |
+| 2 | Nothing lit on the floor to show the danger | **Gone from the low gallery**, which has the dust and burns from the chest. **There in the upper two** (change 1) |
+| 3 | Three free seconds after every pull | **Gone.** The old squares burn until the stone is halfway |
+| 4 | Frozen lizards that you walk through | **Gone.** Three ways to try, and none is that one |
+| 5 | The trap's times | **Better, and not finished** (change 2) |
+| 6 | Turning in the ring, and a speed with no source | **Gone.** It works either way, and we set the speed and the level |
+| 7 | Leaps switched off, signs that don't exist | **Gone, with one thing to watch.** The leaps are switched on in our copy. The body's list has a growl and run, a warning, two combat idles, a stagger and two recoils (`skyrim-measured-beasts.jsonl`, 304, and not line 304 of `skyrim-measured.md`, where the design points). "It crouches", "steps onto one front foot" and "its head draws back" aren't in it. They may be how the attacks themselves begin, and trial 6 shows that |
+| 8 | Statues awake after a save, and the place resetting | **Gone** |
+| 9 | The lizard on the hood, and the ride | **Gone.** It lies on the floor, and the lift is a loading door |
+
+### The garden, piece by piece
+
+| What | Verdict | Why |
+|---|---|---|
+| Two black eyes and one shield | **Yes** | A thing given and taken back, and a number in the table. The doors do what the text says in all 65 states, and nobody is stuck |
+| The eyes on the pier are lit from all three places | **Yes** | At 2.3 metres they clear any kerb. The hung shield just fits under a roof of 2.8 |
+| The bed is dark for a player | **Yes, with a kerb of one metre along the bed** | Without any kerb the light comes down to 17.3 metres at the foot of the pier, and a head there is at 18. With one metre it passes over, and still reaches the eyes |
+| The slab between the bed and the walk, with a lizard coming through after you | **Yes after a trial** | The walking mesh with a box that comes and goes, trial T2 of *how things move* |
+| The lizard under the leaves | **Yes, moved a little** | It's at 15,33 and four metres long, in a trough nine metres long whose steps start at 16. It would lie on the steps and against the slab. Put its middle near 13,33, and keep its nose three metres from both eyes |
+| "Knee-deep" leaf over it | **Only in the plainer version** | The held leaves are flat sheets with no thickness (`rtleaves01`, 4.9 by 2.8 metres, 4 cm). Heap them over a held mound, or it lies in plain sight |
+| Crossing 14 metres behind the shield | **Yes after a trial** | Trial 3, as before |
+| Stone beds down both sides of a walk five metres wide | **Yes** | The held planter is 2 by 2.5 metres and 1.05 high. Two of them leave one metre between, so they can't face each other where a lizard has to pass |
+
+### The pieces we already have
+
+| The design wants | What's in our lists | Would it do? |
+|---|---|---|
+| Pull chain with a ring | `genpullchain01`, 1.2 metres, worked by hand | **Yes.** It's kept in the Nordic folder, so somebody has to look at it (decision 0006) |
+| Long chains to the stone | `shipanchorchain01`, 2.9 metres long and **6 to 8 cm thick** | **Only made larger.** At its own size it's a thread across 27 metres. About 74 metres of chain hang in each place, so it's some 380 pieces at its own size and 130 at three times |
+| The sun, the small stones, the beads | `vakkastone`, 20 cm wide and half a metre tall | **Yes** |
+| Lever | The design doesn't say which. King of the Murkmire has one of its own, `XanmeerLever01` | **Yes.** Use that one |
+| Pedestal that fires when its load is lifted | `XanmeerTrapPedestal01`, 1.3 metres tall | **Yes.** A two-metre staff on top of it touches a three-metre roof, so sink it |
+| Panels | `xanmeer_room_wallpartition`, 3.6 by 3.7 metres | **Yes** |
+| Standing stones | `xanmeer_room_wallcornercolumn`. It's the **inside corner of a wall**, 1.8 metres wide and 3.8 tall | **No.** Use the free-standing `xanmeer_room_columnfull` at 1.6 times its size: 3.5 wide and 6 tall, a little fatter than the plan's. It has a flat top, and that's all right while the sun hangs, because the top is in the light. With the sun on the sand somebody could stand up there and shoot, so it still needs a point |
+| The cage and its gate | `metalcage01`, 2.9 metres square and 4 tall, and `metalcagedoor01`, a door | **Yes.** It just takes the chest and a player. It's named as metal and not bronze |
+| Planters, dead shrub, ash, a bed | All there | **Yes.** The shrub is 5.6 metres across, so it has to be made smaller |
+| Eggs | `dragoneggs1` to `5`, whole, 34 by 44 cm | **No.** The design wants six *broken* shells. There's no broken egg in the lists |
+| The nest | `creaturenest01hay`, with no size and no record | **Unknown.** Nobody has ever placed it |
+| Snake statue for the spout | `snakestatue01`, **10.8 metres tall** | **Yes**, at a tenth of its size |
+| Burnt bodies | Five, in the base game | **Yes** |
+| A staff for the rod | `argstaff`, a bone staff of 1.6 metres | **Yes**, with the stone joined on |
+| A shield to repaint | No piece is named. There's no bronze or Argonian one | **Has to be chosen** |
+| The burn-plant, Xal-Vakka | Not in the design's list. There's an `aloe01` with no size | **Has to be looked at** |
+
+### Everything else that moves, glows or fights
+
+| What | Verdict | Why |
+|---|---|---|
+| The table, asked four times a second | **Yes after a trial** | Trial 2. A run covers 1.3 metres between two questions, so the edge is a metre or so soft |
+| Hard shadows from bright pieces | **Yes after a trial** | The bars run slantwise, and squares of a metre make a staircase of them. Lay long wedges along each ray, not squares. The three galleries come to 644 pieces on their squares, and at most 64 belong to one place of the sun |
+| The sheet of dust | **Yes after a trial** | Trial 4 |
+| Being held for a second while you haul | **Yes after a trial** | **It isn't in the design's table.** The held pull chain doesn't hold anybody. The player's controls have to go off and on again, and a save in that second has to give them back. Add it to trial 1 |
+| A slab that waits for whoever is under it | **Yes after a trial** | Known parts |
+| The lift, the cage, the pin | **Yes** | A loading door, and a key |
+| The staff's mark that stops the healing | **Yes** | One condition. The other reader's fault about shooting from the ring changes what it stops, and either way is as easy to build |
+| No blow takes the Sunfed past its third | **Yes after a trial** | A script hears of a blow after it has landed. Hold its health up from below and don't try to catch the blow |
+| Two lizards in the lane, the Sunfed alone | **Yes** | Never more than two at once |
+| Three galleries and the sand in one view | **Nobody has measured it** | With trial 4, as the design says |
+
+### The bill, counted again
+
+| | The design | I count | What's missing from the design's count |
+|---|---|---|---|
+| New models | 10 | **20** | A second slab: two metres wide in the galleries, five by four in the arches, and one can't be stretched into the other. The frame of walking figures. The low gallery's eye, in a round hole with no hood. The altar's slab. A broken eggshell. Two dead wardens, one seated with a shield across their knees and one with an arm over their face, because a new surface doesn't pose a body. The pin on its ring. The bent slab, because a flat leaf doesn't bend. One flat mark for the grey shape, the nail marks and the scored floors |
+| New surfaces | 5 | **9** | The grey shape moves to the models. Add the painted wall and its bleached half, the six black staves, the burnt round shield, the mirror shield with its bitten grip, and the dish with the lizard and the tooth marks |
+| Models that move by themselves | 1 | **2** | The second slab |
+| Things moved by a script | 1 | 1 | |
+| Scripts | 5 | **7** | The shield on its eye. The small stone, with its rack, cups and slab |
+| Spells and effects | 6 | **9** | The hard and the soft hide are two. The hold, after the slow. The Sunfed's proof against paralysis and calm |
+| Creatures | two copies | two copies | |
+| Plugins | none | none | |
+| Work on our own tools | one | one | The lever in its own room (`tools/questform/rules.py`, 1084) |
+
+By room, the ten extra models are: the altar's slab in 1; the frame and one warden in 2; the eggshell and the other warden in 4; the round eye in 6; the flat mark in 7; and the arch's slab, the bent slab and the pin in 9. A still lizard for the lane would be one more, and so would points for the standing stones.
+
+**How to bring it down.** Six can go without hurting a puzzle: lay both wardens down as ordinary bodies and drop the poses, cover the broken slab with held rubble, leave the eggs whole and empty, carve the walking figures into the slab's own surface, and use the held bronze mural (`mural01`, 3 by 1.7 metres) with a new surface for the relief. That's 14 models and about 11 surfaces.
+
+**What another dungeon could use:** as the design lists, and both slabs.
+
+### To be tried first
+
+The design's seven trials are the right ones in the right order. Add to 1: the second that the player is held. Add to 4: long wedges and not squares, and whether you can see the beast from the lattice. Add to 5: cooling by the head. Do 7 with the chain in its new place.
