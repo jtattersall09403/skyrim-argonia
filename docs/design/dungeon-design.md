@@ -494,7 +494,7 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 1. **Who are they, and why are they here?** One line. The best ones are sad or frightening before they move.
 2. **What do you have to work out?** Say it in one line as well. "Get her to charge into the bell."
 3. **The room.** Decide the size from the boss. A duel often wants a circle 20 to 28 metres across. A beast needs at least four times its own length one way and three the other, and a ceiling half as high again as it
-   can reach. A crocodile 8 metres long fights in a court 34 metres across. The largest monsters (a 40-metre serpent, a 23-metre kraken) don't come indoors: they have a flooded hall, a sea cave or the open sky, and may show only a part of themselves. Then choose the cover, the floor and the light. Every pillar is there for a reason.
+   can reach. A crocodile 8 metres long fights in a court 34 metres across. The largest monsters (a 39-metre serpent, a 26-metre kraken) don't come indoors: they have a flooded hall, a sea cave or the open sky, and may show only a part of themselves. Then choose the cover, the floor and the light. Every pillar is there for a reason.
 4. **How they come in.** Seen from far off, heard for an hour, already sitting there, taken for somebody else, or out of nowhere. Which of those fits who they are?
 5. **Five to seven attacks.** For each, what it looks like, what to do, and what you get for doing it. They should ask for different things from the player: patience, nerve, moving in, getting away, not drinking just now. Build the set from the body and the weapon, so that no two bosses have the same one.
 6. **When you get to hit back.** After which attacks, and for how long. More than one good opening.
@@ -507,8 +507,28 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 
 **Hits land where the body is.** Our combat uses Precision, a mod in which a bite hurts you only if the jaws reach you. Every creature we choose as a boss has to work that way for its bites, claws and tail, the hydra included. Some already do. The rest is work for [the next big session](../phases/next-big-session.md). A boss can still have attacks that cover an area, such as breath, a stamp or a wave, where that's how the attack was designed.
 
-**Creatures to use.** We already hold most of the marsh's monsters: crocodiles and Cipactli, haj motas and wamasu, miregaunts, rootworms, giant leeches and snakes, dreugh, medusas, a kraken, and the hydra that ends the main quest. Many are by Skinwalker21, whose hydra that is, and others by the same author would suit us and aren't in our list of mods yet: the Marsh Leviathans for a flooded temple, a pack of raptors, giant snails to block a passage, and plesiosaurs for a deep lake. [Twenty-five bosses from those and from people](../research/dungeon-design/v2/bosses.md)
-are sketched in the catalogue, section 5. Mods built on another company's models are left out.
+**Creatures to use.** We already have 81 creatures that are big or tough enough for a boss. [They're all measured](../research/dungeon-design/v2/skyrim-measured.md), in section 7: how big, how much health, every attack and what it does. These suit the marsh best and have attacks of their own:
+
+| Creature | Size | What it brings |
+|---|---|---|
+| Swamp Leviathan | 20 m long, 9 m high | Bites that stagger you, claws from either side that knock you down and make you bleed |
+| Swamp Stalker | 13 m long | The same family, smaller and lower |
+| Wamasu | 10 m long | Lightning in its bite, rot in its claws |
+| Dreugh Broodmother | 3.6 m tall | Leaping blows, and a thunderbolt |
+| Pale Giant Centipede | 12 m, standing upright | Attacks from every side, and spat venom |
+| Voriplasm | 4.7 m long | A mass of slime with acid that clings to you |
+| Histgaunt | 5.4 m tall | Poison and fire. Its attacks are the spriggan's, unchanged |
+| Megalodon | 22 m long | Open water only |
+
+There are also giant snails, giant leeches, raptors, a snake 39 metres long and a kraken 26 metres across. [Twenty-five bosses from these and from people](../research/dungeon-design/v2/bosses.md) are sketched in the catalogue, section 5.
+
+Three things to know before using one:
+
+- **They all move like a creature the player knows.** The kraken moves like a frostbite spider, and the Leviathan like a slaughterfish. So what makes the fight new has to come from the room, its size, its spells and whoever fights beside it.
+- **Some big ones can hardly reach you.** The Leviathan is 19 metres long, and its record gives it a reach of 0.9 metres and a blow of 5. Set the reach and the blow for each boss.
+- **Many get stronger as the player does.** Ours never do, so give each a fixed level from its danger band.
+
+The hydra isn't measured yet, because its plugin wasn't on the build machine. Mods built on another company's models are left out.
 
 ## 10. Mechanics, and which go together
 

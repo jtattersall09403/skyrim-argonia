@@ -67,12 +67,12 @@ of the creature's race and by the name of the attack. An attack that no block na
 
 | Creature | Read from `measured.json` and `blocks.json`, 2026-12-30 |
 |---|---|
-| Hydra (`hydra-skinwalker`, main quest 18: four phases and the severed heads) | **Not there.** Its race, attacks and skeleton have not been measured. Do this one first |
+| Hydra (`hydra-skinwalker`, main quest 18: four phases and the severed heads) | **Not there.** Its meshes, sounds and one script are on the build machine and its plugin, `Hydra.esp`, was not found there on 2026-12-30 ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 7), though main quest 18 cites its records. Find or fetch the plugin again first (`hydra-skinwalker` in `mods/dependencies.json`), then measure its race, attacks and skeletons. Its skeleton lies in a folder of the frostbite spider's name and the severed head's in one of the chaurus's. Do this one first |
 | Kraken; kraken and leviathan young | their bodies have a block (`spider`; `fish`) |
 | Crocodiles, wamasu, miregaunts, rootworm, giant snake, leeches, snails, lamia, swamp leviathan | their bodies have a block |
-| Anything taken from a mod we do not hold yet (the Marsh Leviathans, raptors and others named in the dungeon guide) | not measured until the mod is in |
+| Anything taken from a mod we do not hold yet (plesiosaurs, for instance) | not measured until the mod is in |
 
-Having a block is not proof that it fits. Several creatures share one, and a boss is often made bigger.
+Having a block is not proof that it fits. Several creatures share one, and a boss is often made bigger. Section 7 of the same page gives each big creature's size, attack names, blow and stored reach, 81 of them. Some reaches are far too short for the body: the Leviathan is 19 m long with a reach of 0.9 m and a blow of 5, copied from the slaughterfish. For each boss set the race's reach and blow by hand, and try from how far off it starts an attack.
 
 ### The work
 
@@ -80,7 +80,8 @@ Having a block is not proof that it fits. Several creatures share one, and a bos
 2. Measure each one's race, attack names and skeleton. `precision measure` reads placed kinds, so give it a way to take named quest and dungeon creatures as well.
 3. For each attack, say whether it is a blow of the body or an area attack. Give the blows their bones in a block. Leave area attacks out and list them in the block's `about`, so that nobody adds them later as a gap.
 4. Where a boss shares body part data with an ordinary creature and needs other bones, give it its own copy of the data, as the giant snake has.
-5. `precision write`, then `precision check`.
+5. Where a boss's level is a multiple of the player's (many are, in the same section), give it a fixed one from its danger band ([0035](../decisions/0035-nothing-is-levelled-against-the-player.md)).
+6. `precision write`, then `precision check`.
 
 ### Tried in the game before it is called done
 
