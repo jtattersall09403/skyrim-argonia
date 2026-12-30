@@ -226,6 +226,20 @@ def mod_plugins() -> list[Path]:
     return out
 
 
+PLACED = ["Black Marsh.esm", "Black Marsh North.esp", "Valenwood.esp", "XanmeerResources.esp", "CCAyliedRuinsResources.esp", "DepthsOfSkyrim.esp",
+          "King of the Murkmire.esp", "evgSIRENROOT.esm", "Here There Be Monsters.esp", "Here There Be Monsters - Curse of Cipactli.esp",
+          "VendesMorrowindSolstheimDungeons.esp", "SolsthDungeonPack.esp", "Dwarfsphere.esp", "CavesofMorrowind.esp", "moonpath.esp",
+          "Wyrmstooth.esp", "Nyhus.esp", "Journey to Baan Malur.esp"]          # the profile's plugins with dungeons of their own, or pieces for them
+
+
+def found() -> dict[str, Path]:
+    """Plugin name in lower case -> its file: the mod folders of the profile, the assets kept apart, then the game's Data folder."""
+    out = {f.name.lower(): f for f in DATA.iterdir() if f.suffix.lower() in (".esm", ".esp", ".esl")}
+    out.update({f.name.lower(): f for f in (HOME / "games" / "skyrimse" / "newworld-assets").glob("*/*.es[mpl]")})
+    out.update({f.name.lower(): f for f in mod_plugins()})
+    return out
+
+
 def masters(p: Path) -> list[str]:
     from tools.argonia_world import esm
     return esm.Plugin.stream(p, set()).masters
@@ -243,7 +257,23 @@ def main(which: str = "vanilla") -> None:
         with (CACHE / "vanilla.pkl").open("wb") as f:
             pickle.dump(ix, f, 4)
         return
-    raise SystemExit(which)
+    have, order = found(), list(VANILLA)
+
+    def add(n: str) -> None:
+        if n.lower() in (o.lower() for o in order):
+            return
+        if n.lower() not in have:
+            print("not held:", n)
+            return
+        for m in masters(have[n.lower()]):
+            add(m)
+        order.append(have[n.lower()].name)
+    for n in PLACED:
+        add(n)
+    print(order)
+    ix = build([have[n.lower()] for n in order], order)
+    with (CACHE / "mods.pkl").open("wb") as f:
+        pickle.dump(ix, f, 4)
 
 
 if __name__ == "__main__":

@@ -766,6 +766,106 @@ A portcullis of the PortGatePole family is built from single poles, so its 792 i
 | plant that shuts when touched | CavewormLarge | 0037DA Dawnguard | ACTI | CavewormLarge.nif | dlc1cavewormtriggerscript |  | 0 in 0; 20 |
 <!-- /table -->
 
+## 3. How easy the 30 most used triggers are to see
+
+### What was found
+
+- **The tripwire is the easiest trigger to see.** Its rope is only 2 cm thick, but it is nearly twice as light as the floor behind it (41 against 23 of 100), and its difference in colour, 22, is the largest of all 30. It hangs 27 cm up, across a way about 2 m wide.
+- **The stone plate is the hardest.** Its difference in colour from the floor is 2, about the least an eye can pick out. The player finds it by its shape: a square slab 1.3 m wide, with a raised rim.
+- **The metal plate and the bear trap are plain to see.** Both differ from the floor by about 10, and both are lighter than it. The Dwemer plate, at 8, is darker than its floor.
+- **Triggers are not put in the dark.** Every common trigger stands in about the same light as the rest of its dungeon: 49% to 56% of the floor in the same cells is darker than the spots of the tripwires, stone plates and metal plates. The nearest lamp is 4 to 5 m away. Levers and pull bars stand in better light than most of their dungeon.
+- **The danger is close.** The nearest trap that a wire or a plate fires is about 4 m from it, and 6 m for the Dwemer plate, so the player sees what is happening before or as it arrives.
+- **A plate can be walked round.** The way is about 2.4 m wide where a stone plate lies, and the plate covers 1.3 m of it.
+- **To make ours harder to spot than vanilla's,** the wire has the most room to change: its colour first, then its height and the light on it. The stone plate is already close to the limit by colour, so only its rim and outline are left to hide.
+
+### How it was measured
+
+- **Which 30.** The triggers and hand controls that Skyrim, Dawnguard and Dragonborn place most often, indoors and out together. Invisible trigger volumes are left out, for they have nothing to see, and so are pieces with no mesh.
+- **Size.** The mesh as it is drawn, in centimetres (70 game units to the metre). A mesh with an arm or a rope is measured with it.
+- **Colour.** Points were laid over the trigger's surfaces and over every static piece within 1.4 m of it, about one each 23 cm. Each point took the colour of its texture there and the vertex colour painted on the mesh. The two averages were compared in CIE Lab, where lightness runs from 0 (black) to 100 (white). The difference in colour counts lightness and hue together: about 2 is the least that a person sees side by side, 5 is plain when looked for, and 10 or more is seen at a glance. For plates and wires the surroundings are the floor alone. The colour is that of the surface before light falls on it, so it does not count bumps, shine or shadow.
+- **Light.** The cell's ambient colour, plus every lamp that starts lit and reaches the spot, each fading evenly to nothing at its radius. Walls between the lamp and the spot are not looked at, so these are upper figures. A light of 1 shows a texture at its full colour. The exact fall of a lamp's light in the game's shader is not readable from the records.
+- **The danger.** The straight distance from the trigger to the nearest trap that its links fire, in the same cell. A bear trap or a fire plate is itself the danger.
+- **Width of the way.** Twice the distance from the middle of the trigger to the nearest edge of the walking mesh, given only for triggers that lie on the floor. The mesh stops short of the walls, so the real gap is a little wider. A plate in a corner reads as narrower than its corridor.
+- One row for each placed trigger is in [skyrim-measured-triggers.jsonl](skyrim-measured-triggers.jsonl).
+
+<!-- table:trigger lost -->
+Every mesh and texture was read.
+<!-- /table -->
+
+### Size and colour
+
+<!-- table:trigger looks -->
+| Trigger | Kind | Placed in dungeons; outdoors | Size, cm (wide x deep x high) | Lightness, 0 to 100: its own, on its surroundings' | Difference in colour: middle (half lie between) |
+|---|---|---|---|---|---|
+| TrapBoneAlarmVertical | bone alarm | 113; 65 | 43 x 29 x 289 | 31 on 24 | 10.1 (6.8 to 13.0) |
+| BearTrap01 | bear trap | 95; 77 | 116 x 74 x 10 | 30 on 24 | 9.8 (8.2 to 10.9) |
+| NorPullChain01 | pull chain | 145; 6 | 47 x 32 x 127 | 38 on 28 | 10.6 (9.2 to 12.2) |
+| TrapStonePressurePlate02 | pressure plate | 138; 5 | 133 x 134 x 21 | 28 on 29 | 2.1 (1.4 to 3.4) |
+| NorLever01 | lever | 99; 15 | 90 x 44 x 108 | 40 on 28 | 14.7 (12.7 to 17.0) |
+| TrapNorFirePlate01 | fire plate | 97; 0 | 183 x 183 x 7 | 31 on 30 | 2.9 (2.5 to 4.2) |
+| TrapTripwire01 | tripwire | 63; 20 | 278 x 6 x 55 | 41 on 23 | 21.9 (19.1 to 23.9) |
+| TrapNorFirePlateSafe01 | safe floor plate | 80; 0 | 183 x 183 x 7 | 33 on 29 | 5.2 (2.7 to 6.4) |
+| TrapPressurePlateMetal01 | pressure plate | 70; 6 | 93 x 93 x 10 | 31 on 23 | 10.5 (7.8 to 11.8) |
+| TrapNorPressurePedestal01 | weight pedestal | 69; 3 | 103 x 101 x 134 | 26 on 28 | 4.7 (3.4 to 6.0) |
+| MetalLever01 | lever | 47; 20 | 90 x 44 x 108 | 16 on 24 | 8.7 (6.5 to 11.3) |
+| TrapPressurePlateDwe01 | pressure plate | 57; 7 | 90 x 90 x 7 | 28 on 36 | 7.8 (5.1 to 9.1) |
+| NorPullBar01 | pull bar | 55; 2 | 42 x 30 x 43 | 24 on 27 | 6.4 (5.2 to 8.3) |
+| GenPullChain01 | pull chain | 51; 1 | 26 x 34 x 124 | 26 on 22 | 7.2 (5.7 to 9.2) |
+| TrapTriggerHinge | tension trigger on a door or lid | 45; 4 | 25 x 31 x 64 | 30 on 28 | 5.5 (4.4 to 7.0) |
+| DweLever01 | lever | 30; 15 | 90 x 44 x 108 | 19 on 34 | 19.1 (11.6 to 20.4) |
+| DweButton01 | button | 32; 3 | 63 x 71 x 111 | 18 on 29 | 15.2 (14.4 to 21.5) |
+| DLC2VahloksTombTrapPlate | fire plate | 33; 0 | 183 x 183 x 7 | 31 on 35 | 4.1 (2.9 to 5.4) |
+| DLC2dunKolbjornPressureTile | pressure plate | 25; 0 | 183 x 183 x 7 | 33 on 33 | 3.5 (3.5 to 3.6) |
+| TrapBoneAlarmHorizontal | bone alarm | 5; 17 | 405 x 25 x 89 | 35 on 26 | 10.0 (10.0 to 15.0) |
+| TrapPressurePlateSkyhaven02 | pressure plate | 0; 20 | 90 x 90 x 7 | outdoors only | none measured |
+| TrapPressurePlateSkyhaven01 | pressure plate | 0; 18 | 90 x 90 x 7 | outdoors only | none measured |
+| TrapPressurePlateSkyhaven05 | pressure plate | 0; 17 | 90 x 90 x 7 | outdoors only | none measured |
+| ImpButton01 | button | 16; 0 | 55 x 55 x 13 | 20 on 25 | 5.8 (3.6 to 9.0) |
+| DweLever02 | lever | 6; 9 | 108 x 44 x 90 | 19 on 31 | 17.6 (14.7 to 19.9) |
+| TrapPressurePlateSkyhaven03 | pressure plate | 0; 13 | 90 x 90 x 7 | outdoors only | none measured |
+| DwePipeValve01 | valve | 10; 0 | 109 x 109 x 126 | 17 on 26 | 13.0 (11.2 to 15.3) |
+| GenPullBar01 | pull bar | 9; 0 | 43 x 24 x 43 | 28 on 25 | 5.7 (4.2 to 8.3) |
+| DLC2ToldarsTombPuzzlePlate | fire plate | 9; 0 | 183 x 183 x 7 | 31 on 34 | 2.2 (1.4 to 2.6) |
+| DLC1FalmerPullChain01 | pull chain | 2; 6 | 42 x 40 x 130 | 20 on 23 | 6.5 |
+<!-- /table -->
+
+<!-- table:wire height -->
+The wire stands 27 (19 to 38) cm above the floor under it, over 63 placed wires.
+<!-- /table -->
+
+### Light, width of the way and the distance to the danger
+
+<!-- table:trigger light -->
+| Trigger | Light where it stands: middle (half lie between) | Of that, the even light of the cell | Light on the middle bit of floor in the same cells | Share of the cell's floor that is darker than its spot | Metres to the nearest lamp | Metres the walkable way is wide there | Metres to the nearest trap it fires | Of them linked to a trap |
+|---|---|---|---|---|---|---|---|---|
+| TrapBoneAlarmVertical | 0.44 (0.26 to 0.67) | 0.18 | 0.41 | 54% | 4.7 (3.1 to 6.2) |  | none measured | 0 |
+| BearTrap01 | 0.37 (0.23 to 0.56) | 0.20 | 0.35 | 51% | 4.5 (3.0 to 6.2) | 1.6 (0.9 to 2.6) | none measured | 0 |
+| NorPullChain01 | 0.48 (0.27 to 0.62) | 0.23 | 0.36 | 58% | 3.3 (1.9 to 5.0) |  | 4.1 (3.2 to 5.9) | 15 |
+| TrapStonePressurePlate02 | 0.40 (0.23 to 0.57) | 0.23 | 0.32 | 56% | 4.2 (2.8 to 5.7) | 2.4 (1.6 to 3.6) | 4.1 (2.9 to 5.5) | 138 |
+| NorLever01 | 0.55 (0.32 to 0.76) | 0.23 | 0.36 | 62% | 3.4 (1.8 to 4.7) |  | 4.8 (3.7 to 7.4) | 14 |
+| TrapNorFirePlate01 | 0.20 (0.19 to 0.41) | 0.19 | 0.30 | 41% | 7.0 (4.7 to 10.2) | 2.2 (1.5 to 3.6) | none measured | 0 |
+| TrapTripwire01 | 0.32 (0.25 to 0.54) | 0.22 | 0.35 | 49% | 4.7 (3.6 to 7.1) | 2.1 (1.6 to 2.8) | 4.2 (3.0 to 9.5) | 62 |
+| TrapNorFirePlateSafe01 | 0.24 (0.19 to 0.44) | 0.19 | 0.30 | 45% | 6.6 (4.1 to 8.5) | 2.1 (1.2 to 3.2) | none measured | 0 |
+| TrapPressurePlateMetal01 | 0.33 (0.23 to 0.52) | 0.23 | 0.32 | 52% | 4.5 (2.7 to 6.3) | 2.6 (1.9 to 4.0) | 4.0 (3.4 to 5.1) | 59 |
+| TrapNorPressurePedestal01 | 0.45 (0.27 to 0.67) | 0.23 | 0.34 | 59% | 3.7 (2.8 to 5.6) |  | 3.5 (2.8 to 5.6) | 20 |
+| MetalLever01 | 0.49 (0.37 to 0.66) | 0.14 | 0.32 | 68% | 3.3 (2.6 to 4.2) |  | 1.9 | 3 |
+| TrapPressurePlateDwe01 | 0.36 (0.17 to 0.53) | 0.14 | 0.38 | 47% | 6.4 (4.9 to 10.9) | 2.8 (1.7 to 4.0) | 6.0 (4.0 to 7.9) | 50 |
+| NorPullBar01 | 0.73 (0.52 to 1.00) | 0.23 | 0.36 | 79% | 1.6 (0.8 to 2.9) |  | 3.1 (3.0 to 5.4) | 8 |
+| GenPullChain01 | 0.41 (0.26 to 0.67) | 0.22 | 0.32 | 59% | 3.3 (2.0 to 4.2) |  | none measured | 0 |
+| TrapTriggerHinge | 0.43 (0.29 to 0.64) | 0.23 | 0.36 | 60% | 3.4 (2.2 to 5.5) |  | 2.9 (2.1 to 3.9) | 43 |
+| DweLever01 | 0.52 (0.31 to 0.73) | 0.14 | 0.37 | 67% | 4.9 (3.0 to 7.6) |  | 2.3 (1.2 to 6.1) | 11 |
+| DweButton01 | 0.42 (0.26 to 0.77) | 0.14 | 0.34 | 59% | 3.7 (2.5 to 9.7) |  | 7.0 (6.4 to 9.8) | 8 |
+| DLC2VahloksTombTrapPlate | 0.64 (0.60 to 0.68) | 0.23 | 0.44 | 77% | 8.7 (7.1 to 9.7) | 2.0 (1.7 to 2.4) | none measured | 0 |
+| DLC2dunKolbjornPressureTile | 0.41 (0.33 to 0.44) | 0.23 | 0.36 | 55% | 7.3 (6.8 to 8.6) | 7.6 (6.1 to 8.9) | none measured | 0 |
+| TrapBoneAlarmHorizontal | 0.64 (0.57 to 0.88) | 0.23 | 0.41 | 75% | 2.3 (2.1 to 3.2) |  | none measured | 0 |
+| ImpButton01 | 0.42 (0.30 to 0.65) | 0.23 | 0.40 | 51% | 3.9 (2.9 to 6.5) |  | none measured | 0 |
+| DweLever02 | 0.50 (0.34 to 0.88) | 0.15 | 0.50 | 54% | 3.5 (2.9 to 8.2) |  | 3.9 | 3 |
+| DwePipeValve01 | 0.49 (0.18 to 0.56) | 0.16 | 0.38 | 46% | 3.4 (2.7 to 7.0) |  | 7.3 (4.5 to 8.0) | 5 |
+| GenPullBar01 | 0.51 (0.24 to 0.77) | 0.21 | 0.40 | 60% | 2.8 (1.1 to 6.3) |  | 3.7 (3.5 to 4.1) | 4 |
+| DLC2ToldarsTombPuzzlePlate | 0.41 (0.35 to 0.47) | 0.23 | 0.44 | 47% | 10.4 (9.2 to 10.6) | 2.9 (2.6 to 3.1) | 2.3 (2.3 to 2.3) | 9 |
+| DLC1FalmerPullChain01 | 0.67 | 0.04 | 0.04 | 97% | 0.5 |  | none measured | 0 |
+<!-- /table -->
+
 ## 8. Stealth: what the game's records say about being seen and heard
 
 ### The settings

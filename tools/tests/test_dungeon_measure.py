@@ -76,3 +76,22 @@ def test_a_traps_six_steps_come_from_its_script():
     b = {"sig": "ACTI", "edid": "T", "vmad": {"beartrap": p}, "subs": []}
     r = {"edid": "T", "damage": traps.damage({"bases": {}}, b)}
     assert page.steps(r) == "10, 20, 30, 40, 50, 60 (above level 1, 2, 3, 4, 5)"
+
+
+def test_a_colour_far_from_its_floor_reads_as_far():
+    import numpy as np
+
+    from tools.dungeon_measure import visible
+    assert abs(visible.lab(np.ones(3))[0] - 100) < 0.5
+    assert abs(visible.lab(np.zeros(3))[0]) < 0.5
+    got = visible.light_at(np.zeros(3), np.full(3, 0.1), [(np.array([100.0, 0, 0]), np.ones(3), 200.0), (np.array([900.0, 0, 0]), np.ones(3), 200.0)])
+    assert abs(got["light"] - 0.6) < 1e-6 and got["lamps"] == 1
+
+
+def test_a_turn_about_z_is_clockwise():
+    import math
+
+    import numpy as np
+
+    from tools.dungeon_measure import visible
+    assert np.allclose(visible.turn((0, 0, math.pi / 2)) @ [0, 1, 0], [1, 0, 0], atol=1e-9)
