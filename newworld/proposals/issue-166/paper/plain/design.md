@@ -451,7 +451,7 @@ Walking is 1.1 metres a second, creeping 0.67, running 5.3 and sprinting 7.1. A 
 **Who's there.** Nobody, as far as you can see. She's behind the double doors. If you don't make her come out, she doesn't. **Everything in the Broad can be looked at first,** and people who have learnt to be careful will do it: houses 31, 37, 34 and 38 open, and the store doesn't.
 **What happens.** You knock on door 40. The knocker is loud. (Opening the door, or hitting the bricks behind it, does just as well.) For two seconds there's nothing. Then something knocks back, behind you, twice, from the double doors. They open.
 **What else wakes her.** Being hit in the hall, or fire on the silk. A fight with small spiders doesn't.
-**Four small spiders** are behind doors 29, 32, 35 and 39, which look jammed. They come out when she calls them, and not before.
+**Four small spiders** are behind doors 29, 30, 35 and 39, which look jammed. They come out when she calls them, and not before.
 **Cover, the fight, and the deaths:** section 7.
 **What you find.** Her, and what's behind the bricks.
 
@@ -521,7 +521,7 @@ Nobody can be shut in. The way back up the shaft is open the whole time: the gap
 
 **Who she is, in one line.** The oldest spider in the street, and she's so big now that the double doors of the common hall are the only ones she still fits.
 **What you have to work out, in one line.** Go in at one door and come out at another, while she's still busy with the first.
-**The body.** A leg-span of six metres, a body five metres long with the legs folded, pale grey, with white dust in the hairs. Level 20 and no higher, 1,000 health. A blow on the abdomen counts for half as much again. At 40 to a blow, that's about 25 blows, or 17 to the abdomen. How much a level 25 player's blow really takes isn't in our files, so this has to be set by playing.
+**The body.** A leg-span of six metres, a body five metres long with the legs folded, pale grey, with white dust in the hairs. Level 20 and no higher, 870 health, which is the guide's figure for a lesser boss in Dangerous country. That's 30 ordinary blows from a warrior (29 each), 13 from an archer (67) or 15 from a mage (60). A blow on the abdomen counts for half as much again. The openings in the table below are in a warrior's blows. In the same time an archer or a mage gets one for every two of them, and each counts for double.
 **The room.** The Broad is more than four times her length one way, and three times the other. The ceiling is nine metres, and she can reach about five.
 
 **How she comes in.** As in room 15. The double doors take her two and a half seconds to open. You're 13 metres away with your back to them.
@@ -537,9 +537,9 @@ Nobody can be shut in. The way back up the shaft is open the whole time: the gap
 | **The skirt.** When you've been under her for two seconds, all eight feet begin to tap in turn, round in a ring. Then she drops on her belly. Takes 65 | Leaving, any way, by the time the tapping has gone once round (1.2 seconds) | One more blow | Nothing | 4 blows to the head while she gets up |
 | **The caller.** You've shut a door on her. She taps on it, three or four times, politely. Then a leg comes through it, and then she sweeps the room as far as three metres in | Not being there. Or stay against the back wall and hit the leg | Standing behind the door. Shooting through it | The hole in the back wall | About four seconds to drink, reload or cast. If you've gone round and come out of the other door, 6 blows to the abdomen while her leg is in the hole |
 
-**Where she can be hurt most.** A person who never uses the doors gets two blows at a time, 12 times over. Somebody who uses them gets six.
+**Where she can be hurt most.** A warrior who never uses the doors gets two blows at a time, 15 times over. Somebody who uses them gets six to the abdomen, which counts as nine.
 
-**The change, at half her health.** She backs off to the double doors and drums on the paving with all her front feet. All down the street, something drums back. Doors 29, 32, 35 and 39 open, and there's a small spider behind each. It takes four seconds, and nobody can be hurt while it lasts. After it, two things are different.
+**The change, at half her health.** She backs off to the double doors and drums on the paving with all her front feet. All down the street, something drums back. Doors 29, 30, 35 and 39 open, and there's a small spider behind each. It takes four seconds, and nobody can be hurt while it lasts. After it, two things are different.
 
 - **She has learnt the trick.** When you shut a door on her now she taps on it, goes up the wall without a sound, and waits upside down over the *other* door with that sign on it. If you come out as you did before, she drops on you for 65. What there is to notice: the tapping stops too soon, and then a little white dust falls past the doorway you're about to walk out of. If you wait three seconds she comes down, on her back, and takes four seconds to turn over: 6 blows. Or go out by the door you came in by.
 - **There are four more open doors,** and they're no good. Behind each is a cupboard a metre and a half deep with rock at the back. The small spiders were folded up in them. Anybody who runs into one in a hurry has shut themselves in with nowhere to go.
@@ -565,16 +565,16 @@ There's nowhere to stand for the whole fight. From the painter's room you're saf
 
 ## 8. The other enemies
 
-At 40 a blow. All of them have fixed levels.
+A warrior's ordinary blow takes 29, an archer's arrow 67 and a mage's spell 60, by the guide's table for Dangerous country. An ordinary enemy there has 170 health and a strong one 460. The last column is in a warrior's blows. All of them have fixed levels.
 
 | Enemy | Health, level | What it does, and what it looks like | What beats it | What doesn't | What stops it | Blows you get |
 |---|---|---|---|---|---|---|
-| **Small spider** (10, the size of a dog) | 60, level 12 | It shivers, then jumps four metres at your face: 26 | A step to the side. A shield. Hitting it in the air | Backing away in a line | Any shut door | 1 or 2, and 2 kill it |
-| **The Lodger** (door 17) | 240, level 20 | *Grab:* front legs open wide like arms, then both close. 39. *Bite:* the head goes down first and then forward. 39, and poison, 5 a second for six seconds | Grab: roll back. Bite: roll left or right, late | Grab: rolling left or right, because the arms are as wide as the lane. Bite: rolling back | A shut door for six seconds. The whip. The smoke door | Grab 3. Bite 2 |
-| **The Snuffer** | 240, level 20 | *Out of the dark:* it runs from ten metres off and hits once, 39, and goes back into the dark. *Drop:* from the ceiling, if you stand still. The lamp nearest you goes out half a second before | Keep a lamp lit behind you. Step aside when it's two metres away. Turn round and walk toward it | Waiting. Chasing it | The smoke door, once and for all | 1 each time it passes. 3 if you've lit a lamp: it stops at the edge of the light |
-| **The Spinner** | 200, level 20 | *Thread:* it tucks its tail under and clicks. Stuck for 1.5 seconds. On the ground it only bites | Get out from under it. Roll sideways at the click. Shoot it down | A shield | The steps. The corner at the foot of the steps | 4 when it has fallen |
-| **The Runner** | 240, level 20 | *Rush:* it goes low, and its back legs scrape, then it covers eight metres. 39 and you stagger. *Three quick:* left, right, left, 26 each | Rush: roll left or right. Three quick: block, then hit | Rush: a shield. Three quick: rolling back, because it follows | A doorway. The bottom step, which it stumbles on | Rush 3. Three quick 2 |
-| **Hackwing** (2) | 120, level 10 | *Swoop:* it folds, drops and comes up from below. 26 | On the stub, a shield or a step aside. An arrow while it circles | Hanging on the wall | The wall at your back | 1 |
+| **Small spider** (10, the size of a dog) | 55, level 12 | It shivers, then jumps four metres at your face: 26 | A step to the side. A shield. Hitting it in the air | Backing away in a line | Any shut door | 1 or 2, and 2 kill it |
+| **The Lodger** (door 17) | 460, level 20 | *Grab:* front legs open wide like arms, then both close. 39. *Bite:* the head goes down first and then forward. 39, and poison, 5 a second for six seconds | Grab: roll back. Bite: roll left or right, late | Grab: rolling left or right, because the arms are as wide as the lane. Bite: rolling back | A shut door for six seconds. The whip. The smoke door | Grab 3. Bite 2 |
+| **The Snuffer** | 170, level 20 | *Out of the dark:* it runs from ten metres off and hits once, 39, and goes back into the dark. *Drop:* from the ceiling, if you stand still. The lamp nearest you goes out half a second before | Keep a lamp lit behind you. Step aside when it's two metres away. Turn round and walk toward it | Waiting. Chasing it | The smoke door, once and for all | 1 each time it passes. 3 if you've lit a lamp: it stops at the edge of the light |
+| **The Spinner** | 170, level 20 | *Thread:* it tucks its tail under and clicks. Stuck for 1.5 seconds. On the ground it only bites | Get out from under it. Roll sideways at the click. Shoot it down | A shield | The steps. The corner at the foot of the steps | 4 when it has fallen |
+| **The Runner** | 170, level 20 | *Rush:* it goes low, and its back legs scrape, then it covers eight metres. 39 and you stagger. *Three quick:* left, right, left, 26 each | Rush: roll left or right. Three quick: block, then hit | Rush: a shield. Three quick: rolling back, because it follows | A doorway. The bottom step, which it stumbles on | Rush 3. Three quick 2 |
+| **Hackwing** (2) | 75, level 10 | *Swoop:* it folds, drops and comes up from below. 26 | On the stub, a shield or a step aside. An arrow while it circles | Hanging on the wall | The wall at your back | 1 |
 
 **Why they're never all the same fight.** One is behind a door, one behind you, two are a pair, and one is asleep. In each case the thing in the room that beats it is different: another door, the slab, the steps, a street of houses.
 
@@ -630,7 +630,7 @@ There are none. The nearest thing is getting into the store, and its answer is t
 
 **What was missing**
 
-1. **It says how many blows kill the player and nothing about how many kill an enemy.** There's no figure for what a level 25 player's blow takes, for how much health an ordinary enemy or a boss should have in each band, or for how long a boss fight should last. I made up 40 a blow and 1,000 health. Every "blows you get" in this document rests on that guess, and so does every other designer's.
+1. **It said how many blows kill the player and nothing about how many kill an enemy.** This is mended: the guide now has both tables, and the health in sections 7 and 8 comes from them.
 2. **It doesn't tell you to read the place's record first,** or what to do when the record has already decided things. Mine fixed the boss, the number of spiders, the prize, where the prize is, and how many doors open. The brief told me to read it. The guide should, as its first step, and it should say which of those a designer may add to.
 3. **Falls, swimming and holding your breath aren't in it.** A dungeon in a shaft needs to know what an eight metre fall takes. I wrote "88, if it can be made so".
 4. **It doesn't say which band to use when a place has two.** The brief and the province's list call this place Wild. Its danger record says Wild outside and Dangerous inside, and the guide only says "the danger band of the place it's in". That's 47 health for a trap or 88. I took the harder.
