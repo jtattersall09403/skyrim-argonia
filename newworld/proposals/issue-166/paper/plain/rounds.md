@@ -1050,12 +1050,126 @@ I changed only what was named. Every length and sight line below was worked out 
 - *The wreck* is one metre clear of the way through.
 - *The bill:* 6 scripts, no moving models, 13 still ones, 10 copied records and 8 very small ones for how far each sound reaches, 2 recordings and the voices.
 
-### Left alone, because they weren't asked for
+### The reader's faults 4, 5 and 6, done afterwards
 
-The reader's faults 4 (the second stage in metres and seconds, and her empty platform) and 5 (why the draught rises) are as they were. Fault 6 has one line, in "Down the well", because the kerb came into the first stage.
+- *4, the second stage from far off.* She runs at them. The furthest corner is 28 metres from the foot of the steps, 5.2 seconds. That's worth two arrows of the 13 an archer needs, or two big spells of the seven a mage needs. In the five seconds on the steps nothing hurts her and she hurts nobody. She follows anybody on to her empty platform and drops off it after them, and her crossbow can't be picked up until she's beaten.
+- *5, the draught.* The wind goes in at the holes on the hill's back and comes out at the stair on the sheltered side.
+- *6, back down the well.* Nobody follows, and everybody keeps the health they had. In the first stage it's then as if they'd been warned. In the second she waits three metres from the kerb and lets the player get both feet on the floor.
+
+The table beside the Pitch Cut is now in `comparison.md`.
+
+**What `plain.js` would have to change.** I've left it alone, because a player is on it.
+
+- `down`: five seconds in which a blow on Safiya does nothing.
+- `bigbow`: it can be taken as soon as she puts it down. It should refuse until `v.beaten`.
+- The hall's truth and Safiya's: she runs at anybody far off, follows them up the steps, drops off the platform after them, and waits by the kerb for somebody who comes back up the well, with "Up you come, then."
+- The well: in the middle of the fight Teeba-Lan says nothing, and in the second stage Safiya is moved to the kerb. In the first stage Dral and J'mhad are.
+
+Nothing in it gives a reason for the draught, so that needs no change. `plain.play.txt` needs none either.
 
 ### The checks
 
 The plan checker finds no fault from either way in (4,920 and 2,152 states). `plain.js` passes its check, `plain.play.txt` wins with all three builds, and 40 random plays crash nothing. I also played these by themselves: standing still in seven spots, fifteen pushes in a row, being looked at in a pause, killing Teeba-Lan, selling the bird, the fall off the staging, and Corvus after the cliff. In the game on paper the fall costs 130 from the staging's edge, and she shoots at somebody in the corner by the gate from her fourth place.
 
 What it can't show is time inside a fight: there an exchange is about a second and a half whatever is done in it, so the seconds in the design come from the plan and the band's figures and not from the paper game.
+
+## Loop 1, round 5: the last changes, for both readers (30 December 2026)
+
+**It passes the first loop.** Every fault that was named has gone. No rule is broken in a way that stops it, no serious fault is left, nothing is under 8, and it can be built with the trials it lists. Six small things are left for the designer to mend on the way into loop 2.
+
+**How I read it.** I read the design whole and compared it with the Pitch Cut before I opened `comparison.md`. I had already opened the round 4 sections by the time I wrote my table down, so it isn't as cold as a first reader's. I measured the hall with a program of my own on the squares in `tiles.py`, with the lean of the boards in it. The plan checker finds no fault from either way in (4,920 and 2,152 states). Nothing was tried in the game. I looked in `plain.js` only for the four changes that the designer says it's owed.
+
+### The first reader's faults
+
+| Fault | Gone? | What proves it |
+|---|---|---|
+| 1. The first stage can be finished without the bird | **Yes** | It's played below, for each build |
+| 2. Three jobs the same as the Pitch Cut's | **Yes.** I count two | The table below |
+| 3. J'mhad's walk doesn't fit the pause | **Yes** | One second to let go, 2.5 to run, 5 looking, 2.5 back, and one to take hold again: 12. I make his run between 13.5 and 14.5 metres to a square's middle, against the design's 13.3 |
+| 4. The second stage isn't measured, and two things aren't decided | **Yes** | She runs at you. I measure 18.8 metres to the south-east corner and 26.8 to the north-east, against 20 and 28. The five seconds on the steps and her empty platform are both settled |
+| 5. The draught | **Yes** | The wind goes in at the holes on the hill's back and comes out on the sheltered side. It no longer leans on warm air |
+| 6. Back down the well | **Yes** | Both stages are written, and everybody keeps the health they had |
+
+### The build reader's five
+
+| Change | Made? | What proves it |
+|---|---|---|
+| 1. The lean | **Yes** | A metre in 4.6 is 12.3 degrees, and 1.4 metres in 8 is 9.9. The climbing mod lets go at 8.6. The jump from the platform is in trial 3 |
+| 2. The frogs | **Yes** | Six places in the mine and eight in the wood, each with a reach. The script is in the bill, and the row says "Made of known parts". The one halfway down the track is about 17.7 metres from the middle of the winding floor and reaches 18, so it only just gets there. Trial 9 is about that |
+| 3. J'mhad | **Yes** | As above, and his run is in trial 3 |
+| 4. Teeba-Lan | **Yes** | He whispers and makes no signs. His step is at -34.2 and the water at -34.6, so his feet are in it. The first line is recorded broken off. If he's killed it's the same splash and the same warning, and there are two answers left about the bird |
+| 5. The bird's ending | **Yes** | A sound at the kerb, a message box on the windlass, and nothing changes until the player has left. The carter is a purse and a note |
+
+The smaller ones have been made too: the saw's three short reaches, the second Corvus, the second placing at the kerb, the carved birds on the sheet, the bird's eight metres and the wreck's one metre.
+
+### Beside the Pitch Cut
+
+| The job | Here | The same? |
+|---|---|---|
+| The last room shown early, across something you can't cross, and opened from inside | The grating, the bone, and the gate | **Yes** |
+| Up from the lowest place into the leader's room, from behind | The hauling well | **Yes** |
+| The richest ore behind bad props | A slab with a prop under it | Partly |
+| An archer across a great drop | Meeli, and only if you dig | Partly |
+| Somebody who sets off what fills the passage | Corvus and the truck | Partly |
+| One of the crew, found alive below the last room | Teeba-Lan. He's safe, he's owed nothing, and you never see him come up | Partly |
+| The leader shoots from cover | She shoots from an open platform, and then comes down | Partly |
+| The jump into the dark that misses the middle | A fall on to burnt timbers for 130 health, and Meeli shoots two seconds later. At full health that leaves a warrior 138, an archer 66 and a mage 42, and her arrow is 66, or 101 to a mage. Only the warrior lives through both without a potion | No. It's a mistake now |
+| A drowned man's satchel | Jewels in a hem | No |
+| The lookout behind the door, the fire, the beast, the sound, the bargain, the last scene | Each is something else | No |
+
+That's two, which is under the guide's three. The designer's table has the same two.
+
+### The first stage, played as each build
+
+Dral has 460 health, and the stage ends when he falls or when she has lost 435. J'mhad gets to the kerb at 3.2 seconds and Dral at 4.8, and each lands a blow every three seconds. An arrow or a spell takes two seconds, and a sword blow 0.8. Of 284 squares, I also find two that none of her four places can see.
+
+| Who | Best blows | What happens |
+|---|---|---|
+| **Archer, standing still in the gap by the kerb** | 133 from hiding, then 67s. Six arrows, the last at 10 seconds | They've taken 39, 66, 39 and 66, which is 210, by 8 seconds, and had 196. Dral has about 60 left. **It fails** |
+| **Archer, shooting at her instead** | 133 and then 67s. That's six arrows, the last at 10 seconds, and not the seven that the design counts | The same two men kill them by 8 seconds, and she needn't fire at all. **It fails** |
+| **Mage, standing still in the gap** | Four spells from both hands, the last at 7 seconds | 60, 101 and 60 is 221 by 7 seconds, and they had 172. The fourth spell and the blow that kills them come at the same moment, but the two blows before it break spells off. **It fails,** and a healing potion could turn it |
+| **Mage in the open** | The same | One bolt and one maul is 202. Dead at 5 seconds. **It fails** |
+| **Warrior in the gap** (the design leaves this out) | 58 a power attack, so eight | 315 harm by 11 seconds, and they had 268. From 4.8 to 11 seconds isn't time enough for eight heavy blows with Dral shoving. **It fails** |
+| **Warrior in a corner** | Two blows to each miss of the maul. With ordinary blows that's 40 seconds. If both could be power attacks it's 20 | The bolts alone kill at the fifth, between 21.5 and 25 seconds. One touch of the hook makes it the fourth, at 20. With ordinary blows **it fails.** With nothing but power attacks it's **level,** and see below |
+| **Warrior who runs at her** | 15 ordinary blows, one to a push: 37 seconds. Or 8 power attacks: about 20 | They have to turn aside from every push, with Dral's maul behind them on boards four metres wide. If it works, she comes down with Dral still up, which is the harder fight. **It isn't a way round** |
+
+**The warrior's power attack isn't in the design, and it should be.** It asks for each build's best blow, and the guide's figure is 58. It doesn't open the stage up, for a good reason that the design could give in one line: the well has just cost them 166 of their 172 stamina. They arrive with 6. To fight like that they have to drink one of the potions from the sunk store, and then they're spending something to stand in the open. That's fair.
+
+**With the bird** the design's three likely fights add up. The warrior ends with 97 health, the archer needs six arrows and the mage four spells with 11 health left. The bird saves each of them one bolt or more, and for a mage one bolt is most of their life.
+
+**The well as a trick.** An archer can put 267 into Dral, jump before he arrives, and climb back. He keeps the harm. But they come up in front of two men and a crossbow, and pay another 166 stamina. It's clever and it costs something, so let it stand.
+
+### Has the fight become too complicated?
+
+**What the player meets hasn't. Some of what's written has.** Somebody who knows nothing sees a woman with a crossbow up on a platform, an old man with a maul coming at them, and one huge thing to get behind. They hide from the bolts, they kill the man who's hitting them, and she comes down. Nobody has to work out a rule for that, because the man in front of you is the one you'd fight anyway. The cover is good: it's big, it's plain to see, she can walk round it, and each side is safe for a few seconds. The answer to standing far off is the ordinary one in both stages. In the first, Dral and J'mhad come and hit you. In the second, she does.
+
+**One part is a trick, and it should go: the push that never ends.** A fighter who has got past Dral and up the steps has done something brave and natural. What they meet is a woman who does them no harm and pushes every second and a half, fifteen times. That's a rule to be worked out, and it'll look silly. *A simpler way:* she pushes once. If they're still there, or come up again, she drops the crossbow, draws the cutlass and the hook, and fights them where they stand, with Dral coming up behind. That's her second stage come early, with him still alive, which the design already calls the worse fight. It needs no new movement and takes a rule out of her script.
+
+The fourth place, the two hidden squares and what she does about somebody on top of the bird are only answers in case. Players will hardly notice them, so they do no harm. Don't add any more.
+
+### Marks
+
+| | Mark | What shows it |
+|---|---|---|
+| **The idea** | 9 | The last giant birds, shot in a valley under the mine, and thieves selling the bones |
+| **Pull** | 9 | Frogs coming up a mine shaft, the bone with a 31 on it, the chest on the rock |
+| **The areas** | 9 | A plank walk over a pit and then its floor, a white floor of pay slips, the valley, the rope under water, the well |
+| **The challenge** | 8 | The berths, the beam and the alit, and listening for the hole in the noise. The swim is still the plainest part |
+| **Enemies and bosses** | 8 | The first stage now needs the bird or a price paid, and her coming down for Dral is the best thing in the fight. The endless push keeps it from a 9 |
+| **Traps and surprises** | 9 | Hask in the hole that you ran to, Meeli's vein, the silence in the squeeze |
+| **Making sense** | 9 | J'mhad's run, the draught and the well all hold now, and nearly everybody has a reason |
+| **Pace and length** | 8 | Loud and quiet are well mixed. Whoever leaps has little between the ledge and the well |
+| **The story and the people** | 9 | Guards, bird, two left feet, all on the way. Dral and the *Pelican* |
+| **The reward and the end** | 8 | The feathers with three owners, and "Is it you, or her?" The way into the last room is still the Pitch Cut's |
+| **Being remembered** | 8 | The bird in the hall, the frogs, and the voice from the well |
+
+**Can it be built?** Yes, with its trials, and after the same-room tool and the Wild Deep kit. The bill agrees with the rows: 6 scripts, no moving models, 13 still ones and no plugin of ours.
+
+### Small things to mend on the way into loop 2
+
+1. **The push.** Make it one, and then she fights, as above.
+2. **The warrior's best blow.** Put 58 into "Standing still" and "Running straight at her", with the 6 stamina they arrive with, and add the warrior in the gap. Correct the archer who shoots at her from seven arrows to six, if the first is from hiding.
+3. **The fall off the staging isn't in the plan.** The guide wants every fall written as a way down. I added it to a copy, and both plans still pass. The quickest way then misses rooms 8 and 9 as well, so the list of what's left out should say so.
+4. **Where the two hidden squares are.** The design puts them between the kerb and the crates. On my count they're (61, 26) and (62, 26), just past the east end of the crates. That's more open, so what happens there still holds.
+5. **The flat rock.** Room 19 says that all of the wood can be heard from it. Each patch of frogs reaches 18 metres, and the wood is about 50 by 35. Either all eight stand within 18 metres of the rock, or the sentence says "most".
+6. **The game on paper isn't this design yet.** The design says that it is, and the designer's own list says what it's owed. At least "Up you come, then" isn't in it. It has to be brought into line before a play of the last fight counts for loop 2.
