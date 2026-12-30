@@ -179,7 +179,7 @@ Read with any of them, before the first list: [what the run settles](references/
 Each room is written from its own profile, never a neighbour's: its kind, whose it is, its users' culture, their wealth. The words a list may use are
 the kit's shape table (`kits/core/furnish/table.json`) with the pieces made for the city itself (`made/<city>.json` beside it) and ours (`tools/places/placing/words.json`, `words_dressing.json`): each is a held or a made
 piece with its measured size, in the make of whose house it stands in. Held or made is settled piece by piece by
-[when a piece is worth making](../../../docs/design/skyrim-asset-methods.md): loose things are always held ones, the mods' Argonian pieces come first for
+[when a piece is worth making](../../../docs/design/skyrim-asset-methods.md): a loose thing is an item a player can take, nearly always a held one, the mods' Argonian pieces come first for
 Argonian people, and a held piece that looks right is used. Nothing we add looks Nordic, whatever its name
 (four of the Saxhleel amulets are ancient Nord ones): the command refuses it in a list, by word or by id. A carried building keeps the pieces its maker
 gave it, and a loose Nordic piece in a carried place stays when nearly fine or gets an easy swap. Look at what it refuses: a thing with nothing Nordic about it is

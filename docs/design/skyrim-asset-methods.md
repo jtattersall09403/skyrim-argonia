@@ -8,8 +8,11 @@ same eye is undone.
 **When a piece is worth making** (owner, chat, 2026-12-23: "I'm not saying build everything ourselves, or always use
 owned assets if they exist, I'm saying something smarter in between"). Piece by piece, in this order:
 
-1. A loose thing a player picks up, eats, reads, wields or wears (garlic, a cup, a book, a sword) is the held one,
-   never remodelled.
+1. A loose thing that looks as if a player could take it is an item he can take, and nearly always the held one (garlic,
+   a cup, a book, a sword). A new item is made now and then: its own small model, weight and value within those of like
+   items, its row in the item database. A new weapon is made only on purpose and works as one held weapon (class, grip,
+   length, reach, speed, damage). No armour or clothes are made. Hung herbs, garlic, fish and game are harvested where
+   they hang, as Skyrim's own are; tools and rope that hang may be part of the room.
 2. Where the people are Argonian, the mods' Argonian pieces, weapons and armour come first.
    A Hist tree is always one of the Hist models we hold, never a kit's: a kit build marks its spot, footprint and
    height, and our intake stands the held tree there (owner, chat, 2026-12-23).
