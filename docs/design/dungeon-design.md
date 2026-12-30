@@ -488,7 +488,7 @@ These come from going through Zelda, Dark Souls and Skyrim room by room. [The st
 | Somebody walking a ring, with you inside it | Keep moving at their pace, just behind, with nowhere to stop | The castle courtyards in Ocarina of Time |
 | Two rounds of different lengths | Watch until both are away at once, and learn how long that lasts | The castle courtyards |
 | Somebody working, who stops for a reason | Read the person and not the clock: where will the vat or the ledger take them next? | Thief |
-| Two who can see each other | Find the moment when both look away, or the order to kill them in. With three, only one order works | Thief, Dishonored |
+| Two who can see each other | Find the moment when both look away, or the order to kill them in. With three, only one order works | |
 | One pair of eyes down a long straight gallery | Cross from side to side at the gaps, and never walk along it | Dark Souls III, Irithyll |
 | Somebody who won't die of one cut | Go past, or deal first with everybody who'd hear | Our answer to stabbing a building empty |
 | An archer above the ground you need | Work round to him first, or run from cover to cover | Anor Londo |
