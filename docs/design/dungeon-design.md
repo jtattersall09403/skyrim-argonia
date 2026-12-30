@@ -27,6 +27,7 @@ Choose from what this place is, who's in it and what the player has just been th
 A dungeon isn't designed once. It goes round two loops, one of review and one of play, and it's ready to build when it has come out of both (section 15).
 
 - **Read the place's record, whole.** It says what the place was, who's in it now, what the quests need from it and how its people treat a stranger. The design has to agree with it. Then find who else wants something from it: the rows for ties and for what places give (`place_tie`, `place_give`) and the quest that sends the player there often hold half of a good prize.
+- **Find out what has already been decided about it.** The record shows what's left, and not what was taken out. Search for the place's id and name in the owner's rulings (`docs/owner-rulings.md`, `docs/rulings-index.jsonl`) and in the review rows (`newworld/proposals/issue-166/*.json`, `province.json` above all). Check everybody and everything that you add against those. What the owner has cut stays cut.
 - **The danger band is `danger_band_id` in that record.** It's how strong the place is inside. If the record calls the loot better than the band, that's a reason to go in and not a second band.
 - **Settle three things early, because everything else is drawn round them:** the length, the shape of the building, and where somebody could climb. A wall that's meant to stop people nearly always has to lean out (section 10), and that changes the building.
 
@@ -317,7 +318,8 @@ The player goes through a place that has been arranged against them, dies, and g
 5. **Shape the deaths.** Some come one on top of another, and some come just when the player has relaxed. A quiet stretch is worth more when they've learnt not to trust it. Where they fall is part of the character of the level, so don't use the same rhythm as another one.
 6. **Think about hiding a bed.** People remember Sen's Fortress for the one over the edge of the balcony.
 7. **Then go through your list and try to kill the player on purpose,** as hard as the danger band allows. For each moment, ask what they'll do the first time. That's where the danger goes.
-8. **Give them a short way out** from the last fight, separate from the short ways back that open during the level.
+8. **Play the last fight again with everything they could be carrying:** the prizes from earlier rooms, whatever can be thrown, a full bag of the thing that distracts. A prize may change how the second half is played. It mustn't switch the level off.
+9. **Give them a short way out** from the last fight, separate from the short ways back that open during the level.
 
 ### What the player learns by dying
 
@@ -629,6 +631,8 @@ afraid of fire. A bell that wakes the room you just crept through.
 - **Not everyone has seen you.** Some are asleep, eating, facing away, on the other side of a grille.
 - **Some things are far too strong** for a player who has just met them. They find that out by dying.
 - **Mix the sizes.** One long, hard fight is often worth more than six short ones.
+
+**The walking dead are rare in our province.** The owner found them overused, and most have been taken out of the places that had them. That covers undead, ghosts and the haunted former people of a place, in whatever words. Use them only where the place's record still has them, or where the lore gives the cause and the owner has agreed. Never use a draugr or its body, because it's Nordic. Living people, and creatures that hunt in some strange way of their own, are nearly always the better answer.
 
 **Ambushes.** Decide each one on its own. Skyrim hardly ever does it with people. Half of its ambushes are draugr, nearly all in wall niches, and no bandit indoors bursts out of a hiding place ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 5). So people who hide will be one of the things that makes ours feel different.
 
@@ -1007,7 +1011,7 @@ checked by a program: every material in every recipe has a source, and nothing c
 
 **Its found item is ours.** It's a thing the people of that place would have made and used. Learn from Zelda what an item does for a dungeon, and never bring the item itself: if a player would call it "the hookshot", think again.
 
-Then say the sentence of question 1 aloud, to somebody who hasn't read the design. If they'd laugh, or say that it couldn't work like that, the idea is wrong, however well the rest fits together. A thing that flies weighs nothing on the floor below it. Water runs down. People don't live in what they're most afraid of. And anything big in a room got there somehow, so it has to fit through every door, shaft and passage on the way.
+Then say the sentence of question 1 aloud, to somebody who hasn't read the design. If they'd laugh, or say that it couldn't work like that, the idea is wrong, however well the rest fits together. A thing that flies weighs nothing on the floor below it. Water runs down. People don't live in what they're most afraid of. **Follow everything big that moves,** a beast, a flood or a falling weight, as carefully as you'd follow the player: its way, how wide that is, and how many seconds it takes. Say where water comes from, where it goes, and what stops it running out at the bottom. And anything big in a room got there somehow, so it has to fit through every door, shaft and passage on the way.
 
 **One list for the whole province.** It holds a row for each dungeon. Each row says the kind, the danger band, the region, the length in rooms and minutes, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight, how it begins and how its room is used, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read
 against the list first:
