@@ -124,7 +124,7 @@ The levels come from cutting a normal Skyrim playthrough into fifths. They're es
 | **Small puzzle dungeons** | One or two mechanics that grow harder in every room | 20 to 45 minutes, 5 to 9 rooms | The puzzle itself, and whoever is in it. 5 to 10 times | [The House of Sliding Stones](dungeon-examples.md#2-a-small-puzzle-dungeon-the-house-of-sliding-stones), [The Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) |
 | **Dark Souls levels** | A long route, written step by step, learnt by dying | 1 to 2 hours, 12 to 25 areas | Everything. About 15 times | [The Tolling Tower](dungeon-examples.md#4-a-dark-souls-level-the-tolling-tower) |
 | **Major dungeons** | A building that is itself a puzzle, with keys, a found item and bosses | 2 to 4 hours, 17 to 30 rooms | Fights, traps and wrong ideas. About 20 times | [The Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) |
-| **Stealth dungeons** | Guards, light and noise, arranged so that a sequence of moves gets you to the end | 30 to 60 minutes, 5 to 10 areas | Being seen, and what happens next. 5 to 10 times | [The Cliff of Doors](dungeon-examples.md#6-a-stealth-dungeon-the-cliff-of-doors) |
+| **Stealth dungeons** | Guards, light and noise, arranged so that a sequence of moves gets you to the end | An hour or more, 15 to 30 rooms in several levels or parts | Being seen, and what happens next. 5 to 10 times | [The Cliff of Doors](dungeon-examples.md#6-a-stealth-dungeon-the-cliff-of-doors) |
 
 Most of the province's dungeons are plain places, and they should be as good as the rest. The others are rarer, so each can be a thing people talk about.
 
@@ -393,6 +393,22 @@ puzzle. If you're caught you aren't put in a cell. They come for you, and you fi
 [Fourteen levels from other games are taken apart here](../research/dungeon-design/v2/stealth.md), with what each adds. The best model for the chain is the castle courtyards in Ocarina of Time: five small gardens, each of which you can describe in a sentence, and each of which changes one thing. Dishonored is the
 best model for letting both kinds of player in.
 
+### How big, and how it builds
+
+**It's a full dungeon.** Expect 15 to 30 rooms and outdoor spaces, in several levels or several distinct parts, with a real distance between where you get in and the prize. Five rooms in a row is one stretch of a stealth dungeon.
+
+Three things are true of every one of them:
+
+1. **It gets harder.** The first rooms let you learn how these people behave. Each stretch asks more than the last, with an easier room here and there to breathe in, and the last ones use everything you've met.
+2. **The problem keeps changing.** No two rooms ask for the same thing. If you could describe two of them in the same sentence, one goes.
+3. **New things come in along the way that change how sneaking works.** Each one arrives alone, in a room where it's plain what it does. Later it's mixed with the earlier ones. A big dungeon wants six or more of them.
+
+Things of that kind: a floor that creaks, a lamp that somebody carries, lamps you can put out, a dog that smells you, birds that fly up, somebody asleep, somebody who may call out, two guards who can see each other, a bright doorway behind you, rain or a mill that drowns your footsteps, the changing of the guard, a window ledge, a crowd you can walk among, water, a body that will be found, a trap on the quiet way round. Think of others that belong to this place and its people.
+
+**How it does all this is for you to decide, place by place.** A fort might be climbed from the cellar to the roof. A camp spreads outwards round a fire, a ship is crossed from end to end, a temple goes down, a town house is worked round from the garden, and a cave has no floors at all. None of these is the rule. Look at the last few stealth dungeons in the list and do it another way.
+
+Before you draw anything, make a table with a row for each room: what the problem is, what's new in it, which earlier things it's mixed with, how hard it is, where you're safe, and what happens there if you're seen. Read down each column. If one stays the same for three rows, change something.
+
 ### What hides you in our game
 
 - **Something solid, and a guard's back.** These do nearly all the work. By the game's own formula somebody creeping in plain view is noticed at about 20 metres, and behind a guard at about 11. With a wall between you it's 4.
@@ -407,7 +423,7 @@ These distances are worked out and not yet tried. The first thing to do is measu
 
 1. **Say who guards what, and from whom.** People face the danger they expect. What's behind them is the way in.
 2. **Put the prize in the last room,** with a sight of it, or of whoever owns it, from an earlier one.
-3. **Write a sentence for each area,** 5 to 10 of them: "cross behind the bales while he's at the ledger". If it needs two sentences, it's two areas.
+3. **Write a sentence for each room**: "cross behind the bales while he's at the ledger". If it needs two sentences, it's two areas.
 4. **Draw it in metres,** with the walls, what you can hide behind, the lamps and how far they reach, and every guard's path and stops.
 5. **Give every guard a timetable.** Where they walk, how many seconds they stop, which way they face, and *why* they stop there. A person who stops to read a ledger can be learnt. A person who stops for no reason looks like a machine.
 6. **Mark the places where you're safe for as long as you like.** At least every other hiding place has to be one, or nobody has time to look and think.
@@ -417,8 +433,8 @@ These distances are worked out and not yet tried. The first thing to do is measu
 
 ### How it gets harder
 
-Every area changes one thing. What you can change: how much there is to hide behind, how many people, how regular they are, whether they can be waited out, what the floor does, how much light there is, whether there's a way overhead or underwater, and what happens if you're heard. The Cliff of Doors goes from big cover to side rooms, to a noisy floor with nobody on it, to a man who won't move.
-That's one road through them. Take a different one, and put the quiet places where this building would have them.
+Every room changes at least one thing. What you can change: how much there is to hide behind, how many people, how regular they are, whether they can be waited out, what the floor does, how much light there is, whether there's a way overhead or underwater, and what happens if you're heard. The Cliff of Doors goes from big cover to side rooms, to a noisy floor with nobody on it, to a man who won't move.
+That's one road through them, in a short example of eight rooms. A real one is two or three times as long, so it needs more kinds of problem than that. Take a different road, and put the quiet places where this building would have them.
 
 ### The parts
 

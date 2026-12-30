@@ -216,6 +216,8 @@ mother's nest. Behind it is the old workmen's hoist. Turn the crank in its socke
 
 ![Plan](dungeon-plans/cliff-of-doors.svg)
 
+**This is one stretch, not a whole dungeon.** It shows how to write each room and time each crossing. A real stealth dungeon has two or three times as many rooms, and more kinds of problem. Section 7 of the guide says how big, and how it builds.
+
 **In a sentence.** Two crews of smugglers share four rows of old tombs in a sea cliff, and each watches the other more closely than it watches the water.
 **Who's here.** Ten people. The sea crew has the cave and the lowest row. The upper crew has the top two rows, and has blocked the stair between them with grave slabs because it doesn't trust the others. Hackwings nest in the rows between.
 **Where.** A Dangerous band. **Length.** About six minutes for somebody who makes no mistake, and forty minutes or so for everybody else. **Deaths, very roughly.** Five to ten: the lintel, the birds, and every time somebody sees you in the wrong place.
