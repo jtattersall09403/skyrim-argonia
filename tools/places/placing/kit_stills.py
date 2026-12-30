@@ -19,10 +19,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tools.places import kit_intake
+
 ROOT = Path(__file__).resolve().parents[3]
 MAIN = Path.home() / "skyrim-argonia"
 BASE = Path.home() / ".argonia/scratch/kit-stills"
 DERIVED = Path.home() / ".argonia/derived"
+EYES = 3            # of one room: a picture each
 
 
 def bare(folder: Path) -> str | None:
@@ -37,13 +40,42 @@ def bare(folder: Path) -> str | None:
     return None
 
 
-def placements(record: dict) -> list:
-    """The pieces a room is built of, as the intake reads them, from the room's own refs."""
+def said(record: dict) -> dict:
+    """The record with what its rows are written in said outright. A room of a show of scenes often says it only in words;
+    its bounds, always metres, tell: a piece may stand out of them, never several rooms' length away (the explorer's own rule)."""
+    P, b = [r["position"][:3] for r in record.get("refs") or [] if r.get("position")], record.get("bounds")
+    far = max((abs(v) for p in P for v in p), default=0)
+    game = b and far > 2.5 * max(abs(v) for v in (*b["lo"], *b["hi"])) + 12
+    return record if record.get("ref_frame") or not b or game else {**record, "ref_frame": "metres-ccw"}
+
+
+def placements(folder: Path) -> list:
+    """The pieces a room is built of, in the game's units and turns, as the intake reads them from the room's own refs."""
+    record = said(json.loads((folder / "room.json").read_text()))
+    record["refs"] = [{**r, "mesh": r.get("mesh") or r["key"]} for r in record.get("refs") or []]
+    for r in record["refs"]:
+        r.pop("key", None)
     return [dict(mesh=r["mesh"], type=r.get("type", "STAT"), position=r["position"], yaw=r.get("yaw", r.get("turn", 0.0)) or 0.0, scale=r.get("scale", 1.0) or 1.0, slot=r.get("slot"))
-            for r in record.get("refs") or []]
+            for r in kit_intake.in_game(record)]
 
 
-def stage(city: str, place: str, kit: Path, rooms: list) -> tuple[Path, dict]:
+def eyes(kit: Path, city: str, room: str) -> list:
+    """The views the kit's own scenes give of the room (scenes.json), as the drawing asks for them: in the game's units, by name."""
+    f = kit / "cities" / city / "scenes.json"
+    views = [v for s in (json.loads(f.read_text())["scenes"] if f.exists() else []) for v in s.get("views") or [] if v.get("room") == room]
+    return [dict(name=v["name"], eye=[round(c * kit_intake.UNITS, 1) for c in v["eye"]], to=[round(c * kit_intake.UNITS, 1) for c in v["look"]], shown=[]) for v in views[:EYES]]
+
+
+def models_of(draft: Path, city: str) -> str:
+    """The name the kit's models go by, which is their folder's: a show of scenes (show-xanmeer) keeps its kit's own (Xanmeer)."""
+    top = draft / "Data/meshes/Argonia"
+    if not top.is_dir():
+        raise SystemExit(f"{top} is not there: take the kit's export first")
+    there = sorted(d.name.lower() for d in top.iterdir() if d.is_dir())
+    return city if city in there or len(there) != 1 else there[0]
+
+
+def stage(city: str, models: str, place: str, kit: Path, rooms: list) -> tuple[Path, dict]:
     """The tree and the environment everything runs in: a checkout of this commit, the kit's rooms beside its models, and
     a models folder of its own in which every other folder is a link to ours."""
     top = BASE / city
@@ -51,9 +83,12 @@ def stage(city: str, place: str, kit: Path, rooms: list) -> tuple[Path, dict]:
     if not tree.exists():
         top.mkdir(parents=True, exist_ok=True)
         subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "-q", "--detach", str(tree), "HEAD"], check=True)
+    else:                               # its code is this commit's, not the one of the last time
+        now = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        subprocess.run(["git", "-C", str(tree), "checkout", "-q", "--force", "--detach", now], check=True)
     derived.mkdir(exist_ok=True)
     for d in DERIVED.iterdir():
-        if d.name != f"argonia-{city}" and not (derived / d.name).exists():
+        if d.name != f"argonia-{models}" and not (derived / d.name).exists():
             (derived / d.name).symlink_to(d)
     ours, theirs = tree / "out/places/bundles", [p for p in (MAIN / "out/places/bundles").iterdir() if not p.name.startswith((".", "draft.")) and (p / "bundle.json").exists()]
     ours.mkdir(parents=True, exist_ok=True)
@@ -72,21 +107,33 @@ def stage(city: str, place: str, kit: Path, rooms: list) -> tuple[Path, dict]:
         (export / "rooms" / n / "survey").mkdir(exist_ok=True)
         f = export / "rooms" / n / "survey/placements.json"
         if not f.exists():
-            f.write_text(json.dumps(placements(json.loads((export / "rooms" / n / "room.json").read_text()))))
+            f.write_text(json.dumps(placements(export / "rooms" / n)))
+        if e := eyes(kit, city, n):
+            (export / "rooms" / n / "eyes.json").write_text(json.dumps(e))
     venv = Path(os.environ.get("ARGONIA_KIT", Path.home() / "codex-city-kit-builder")) / ".venv"
     if not (kit / ".venv").exists():
         (kit / ".venv").symlink_to(venv)
-    src = kit / "work" / city.title() / "src"
+    src = kit / "work" / models.title() / "src"
     if not src.exists():                # the kit's room reader, which only a staged build has and which is one for every place
         src.parent.mkdir(parents=True, exist_ok=True)
         src.symlink_to(next(iter(sorted(venv.parent.glob("work/*/src/clearance.py")))).parent)
     return tree, dict(os.environ, ARGONIA_DERIVED=str(derived), ARGONIA_KIT=str(kit), ARGONIA_BUILT=str(tree / "built-store"))
 
 
-TAKE = """import sys
+TAKE = """import json, sys
 from pathlib import Path
-from tools.places import kit_intake as k
+from tools.places import kit_intake as k, kit_plants
 export, place, city, *rooms = sys.argv[1:]
+for n in rooms:                         # a plant no held one serves is left out of the drawing and said
+    f = Path(export, "rooms", n, "room.json")
+    rec, stay = json.loads(f.read_text()), []
+    for p in rec.get("plants") or []:
+        try:
+            kit_plants.rows([p], place, n)
+            stay.append(p)
+        except SystemExit as e:
+            print(f"{n}: drawn without a plant: {e}")
+    f.write_text(json.dumps({**rec, "plants": stay}))
 (k.ROOT / "newworld/places" / place).mkdir(parents=True, exist_ok=True)
 (k.ROOT / "newworld/places" / place / "people.jsonl").touch()
 outside = k.ROOT / "newworld/places" / place / "spaces/exterior"
@@ -96,6 +143,28 @@ for n, lacks in k.rooms_only(Path(export), place, rooms, "Skyrim.esm/WhiterunAmr
     print(n, "staged" + (f", without {', '.join(lacks)}" if lacks else ""))
 k.ensure_bundle(f"src.kit.{place}", k.ROOT / "out/places/bundles")
 """
+
+
+def gather(city: str, place: str, kit: Path, rooms: list) -> list:
+    """Each room's stills and what each shows, side by side in `pictures/` for a page to take: <room>-<n>.jpg and pictures.json.
+    Returns the rooms with none."""
+    out, none = BASE / city / "pictures", []
+    out.mkdir(exist_ok=True)
+    f = out / "pictures.json"
+    all_of = json.loads(f.read_text()) if f.exists() else {}
+    for n in rooms:
+        for old in out.glob(f"{n}-*.jpg"):
+            old.unlink()
+        made, named = Path.home() / ".argonia/scratch/furnish" / place / n, eyes(kit, city, n)
+        all_of[n] = []
+        for k, v in enumerate(named or [dict(name="in the room")] * 2, 1):
+            if (made / f"view{k}.jpg").exists():
+                shutil.copy(made / f"view{k}.jpg", out / f"{n}-{k}.jpg")
+                all_of[n].append(dict(file=f"{n}-{k}.jpg", name=v["name"]))
+        if not all_of[n]:
+            none.append(n)
+    f.write_text(json.dumps(all_of, indent=1))
+    return none
 
 
 def hang(city: str, place: str, names: list, said: str | None = None) -> int:
@@ -123,13 +192,17 @@ def main(argv: list) -> int:
     rooms = [n for n in rooms if n not in refused]
     if not rooms:
         return 1
-    tree, env = stage(city, place, kit, rooms)
+    models = models_of(draft, city)
+    tree, env = stage(city, models, place, kit, rooms)
     export = kit / "work/stills"
     py = str(Path.home() / ".argonia/venv/bin/python") if (Path.home() / ".argonia/venv/bin/python").exists() else sys.executable
-    subprocess.run([py, "-c", TAKE, str(export), place, city, *rooms], cwd=tree, env=env, check=True)
+    subprocess.run([py, "-c", TAKE, str(export), place, models, *rooms], cwd=tree, env=env, check=True)
     names = ",".join(rooms)
-    got = subprocess.run([py, "-m", "tools.places.placing", "rooms", place, "--from", str(export / "rooms"), "--rooms", names, "--draw", names, "--held"], cwd=tree, env=env)
-    return got.returncode or bool(refused)
+    got = subprocess.run([py, "-m", "tools.places.placing", "rooms", place, "--from", str(export / "rooms"), "--rooms", names, "--draw", names, "--held", "--again"], cwd=tree, env=env)
+    none = gather(city, place, kit, rooms)
+    for n in none:
+        print(f"{n}: no picture of it was made")
+    return bool(none or refused or got.returncode)
 
 
 if __name__ == "__main__":

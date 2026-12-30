@@ -13,9 +13,24 @@ def test_a_bare_space_is_not_drawn(tmp_path):
     assert say(things=[dict(id="b", role="bed")], no_loose="under water") is None
 
 
-def test_a_rooms_pieces_are_read_from_its_own_refs():
-    rec = dict(refs=[dict(id="a", mesh="ARGCbHutInside", type="STAT", slot=None, position=[0, 0, 0], yaw=.5)])
-    assert kit_stills.placements(rec) == [dict(mesh="ARGCbHutInside", type="STAT", position=[0, 0, 0], yaw=.5, scale=1.0, slot=None)]
+def test_a_rooms_pieces_are_read_from_its_own_refs(tmp_path):
+    ref = dict(id="a", mesh="ARGCbHutInside", type="STAT", slot=None, position=[1, 2, 0], yaw=.5)
+    read = lambda **rec: (tmp_path / "room.json").write_text(json.dumps(dict(doors=[], **rec))) and kit_stills.placements(tmp_path)
+    game = [dict(mesh="ARGCbHutInside", type="STAT", position=[1, 2, 0], yaw=.5, scale=1.0, slot=None)]
+    assert read(refs=[ref]) == game                                                          # nothing says otherwise: the game's units
+    metres = dict(bounds=dict(lo=[-3, -3, 0], hi=[3, 3, 3]))
+    assert read(refs=[ref], **metres) == [dict(game[0], position=[70, 140, 0], yaw=-.5)]      # a show of scenes, told by its bounds
+    far = dict(ref, position=[200, 140, 0])
+    assert read(refs=[far], **metres) == [dict(game[0], position=[200, 140, 0])]
+
+
+def test_a_show_of_scenes_goes_by_its_kits_own_folder_and_views(tmp_path):
+    (tmp_path / "Data/meshes/Argonia/WovenFloating").mkdir(parents=True)
+    assert kit_stills.models_of(tmp_path, "show-woven-floating") == "wovenfloating"
+    city = tmp_path / "cities/show-x"
+    city.mkdir(parents=True)
+    (city / "scenes.json").write_text(json.dumps(dict(scenes=[dict(views=[dict(name="out", eye=[0, 0, 0], look=[1, 1, 1]), dict(name="in", room="Hut", eye=[1, 0, 2], look=[0, 1, 1])])])))
+    assert kit_stills.eyes(tmp_path, "show-x", "Hut") == [dict(name="in", eye=[70, 0, 140], to=[0, 70, 70], shown=[])]
 
 
 def test_an_editors_id_is_read_as_words():

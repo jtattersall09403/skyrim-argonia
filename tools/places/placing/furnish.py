@@ -81,7 +81,7 @@ class Drawn:
 
     def __init__(self, rays, solids):
         self.solid = None      # the game's own solid of the room, asked as `cast` is; none where the room has none
-        self.rays, self.solids = rays, solids
+        self.rays, self.solids, self.memo = rays, solids, {}       # memo: what put.py has worked out once of the bare room
         self.reach = np.einsum("nij,nj->ni", np.abs(solids.R), solids.h) + 1e-6 if hasattr(solids, "R") and len(solids.R) else None
 
     def cast(self, o, d, most=30.0):
@@ -1149,8 +1149,8 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
                counts=full["counts"], walking=full["walking"].get("own") or [], containers=holds, fullness=full["fullness"]["floors"],
                seconds=round(time.time() - t0, 1), parts=parts, solve=full["seconds"], proof_rounds=full["proof_rounds"], peak_gb=full["peak_gb"], seen=drawn.get("seen"),
                shots=drawn.get("shots") or [], loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith((".cord", ".frame"))))
-    if must:        # a room is never left half laid
-        (out / "ops.json").unlink(missing_ok=True)
+    if must and (out / "ops.json").exists():        # a room is never left half laid: what did stand is only for a still of a kit in the making (rooms --held)
+        (out / "ops.json").rename(out / "short.json")
     (out / "taken.json").write_text(json.dumps(got, indent=1))
     (out / "back.txt").write_text("".join(f"{i}: {w}\n" for i, w in back.items()))
     return got

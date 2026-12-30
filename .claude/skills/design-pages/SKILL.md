@@ -19,8 +19,39 @@ its published copy: a scratch folder is deleted by the tidy, and a page without 
 - A page made of many files (the kit trials: `python3 -m tools.newworld.design_pages.kit_trials`) has its pictures beside it. An
   artifact holds at most 512 files, so a builder packs a section's pictures into one fragment file the page fetches as the reader
   nears it, and writes `publish.json` (the files to send and the old files to remove) beside its out folder.
+- The page of the kits for every people (issue 168) is made by adding a kit at a time: below.
 - Pictures we did not make are reference only: they stay on the build VM (`~/.argonia/state/<page>/refs`), never in the repository,
   and the builder's manifest in the repository lists each one's source, author and licence.
+
+## A kit onto the kits' page
+
+The page is `tools/newworld/design_pages/people_kits.py`. A kit goes on it the hour its scenes pass:
+
+1. **Its session has pushed its export** (`python tools/export.py push show-<kit>` in the kit repository), made at the commit
+   whose scenes passed, with the scenes he should see marked `"review": true` in `scenes.json`. The scene's first view is its
+   picture on the page, and each room has at least two views.
+2. **Add it**, one command, about four minutes a scene:
+   `~/.argonia/venv/bin/python -m tools.newworld.design_pages.people_kits add <kit>`. It fetches the export and checks it by
+   hash, packs each scene for the 3D walk, draws its pictures in their designed light, opens every door both ways, draws the
+   rooms from the same views with the game's own furniture (`placing stills`), and makes the page again with every kit added so
+   far. `--scenes a,b` chooses the scenes; `--checkout DIR` takes a checkout that has the kit built where no export is pushed.
+   - It stops at a fault of a scene and puts nothing on the page: the cure is in `docs/explorer.md` of the kit repository.
+   - What it says of a room's furniture (a bed with no place, a thing that would fall) goes back to the kit's session
+     (`place-kit-session`); the picture is drawn with what does stand.
+   - `NOTE: ... has moved since its export` means the page would show the older state. Where only its rooms' furnishing and records changed, `--latest` takes the branch's
+     records with the export's models; where models changed, the session pushes a new export.
+3. **Look at it** in a browser before it is published: `python3 -m http.server -d out/newworld/people-kits`, one scene walked,
+   in by a door and out again, and one page of pictures at a phone's width.
+4. **Publish** the calls of `out/newworld/people-kits-publish.json` in their order, each one `publish_files` call in patch mode
+   with its `files` and `remove`, the page itself in the last. Then `people_kits published`, so that the next list has only what
+   changed. `people_kits drop <kit>` takes a kit off again.
+
+What is the game's own is on the page in pictures alone. The 3D walk holds the kit's own models and our own stand-ins for held
+furniture, and `add` refuses a scene file with any other sheet in it. His words on the page are plain: a scene's `title` and
+`line` are read by him, so a word of ours in them is cured in the kit's `scenes.json`.
+
+He submits by kit or all together: the documents `done-<kit>` and `done` of the page's collection `notes` say when, and what he
+has written by then is acted on at once.
 
 ## Give it notes
 
@@ -34,6 +65,7 @@ A new page gets its row in `note_pages.json` in the same commit.
 ## Publish it
 
 1. The first time, publish the page and declare the `db` and `user` capabilities (`declare_capabilities` with
-   `{"db": {}, "user": {}}`, which also gives a page with no runtime contract the current one).
+   `{"db": {}, "user": {}}`, which also gives a page with no runtime contract the current one). An artifact that exists already
+   is given them before the page that uses them is published.
 2. Every later round is a new version of the same artifact, over its live version. A page of many files is sent from its out folder
    with `publish_files` in patch mode, naming only the files its `publish.json` lists.

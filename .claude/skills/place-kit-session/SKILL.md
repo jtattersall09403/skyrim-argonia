@@ -140,7 +140,10 @@ and export the session has pushed:
 
     python -m tools.places.placing stills <city> <place> --kit <checkout with the export> --rooms A,B
 
-It places and draws the rooms with their real pieces and changes no place; open each still, and send what is wrong back (A fault goes
+It places and draws the rooms with their real pieces and changes no place, from the views the kit's `scenes.json` gives of each
+room (three at most, or two of its own choosing), and leaves them with what each shows in `~/.argonia/scratch/kit-stills/<city>/pictures`.
+A show of scenes is drawn the same way, its own name given for the place: `stills show-<kit> show-<kit>`. A room where a needed piece
+finds no place is drawn with what does stand, and says which. Open each still, and send what is wrong back (A fault goes
 back to the kit). No picture of a game's piece goes into the kit repository.
 
 ## A fault goes back to the kit

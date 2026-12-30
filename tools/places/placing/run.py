@@ -513,14 +513,15 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         out.mkdir(parents=True, exist_ok=True)
         # strokes only when every required thing is placed and proved: a room is never left half laid
         same: set = set()
-        ops = _ops(place, room, owner, rid, {k: v for k, v in refs.items() if k in good}, by_raw, old, same, layout,
-                   _filed, lay) if verdict == "clear" else []
+        stood = _ops(place, room, owner, rid, {k: v for k, v in refs.items() if k in good}, by_raw, old, same, layout, _filed, lay)
+        ops = stood if verdict == "clear" else []
         full.update(ops=str(out / "ops.json") if verdict == "clear" else None,
                     placed=sum(o["op"] == "ref.add" for o in ops), unchanged=len(same))
         if verdict == "clear":
             (out / "ops.json").write_text(json.dumps(ops, indent=1))
-        else:
+        else:                   # what did stand, for a still of a kit in the making alone (rooms --held)
             (out / "ops.json").unlink(missing_ok=True)
+            (out / "short.json").write_text(json.dumps(stood, indent=1))
         (out / "solved.json").write_text(json.dumps(full, indent=1))
     return full
 
