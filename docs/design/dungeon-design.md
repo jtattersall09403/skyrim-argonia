@@ -44,7 +44,7 @@ Choose from what this place is, who's in it and what the player has just been th
 
 | Danger band | Length |
 |---|---|
-| Lethal (D5) | Always long |
+| Lethal (D5) | Always long, except a small puzzle dungeon that's deadly enough to belong there |
 | Deadly (D4) and Dangerous (D3) | Usually long. A minor place may be short |
 | Wild (D2) and Settled (D1) | A real mix of short and long |
 
@@ -52,7 +52,7 @@ Choose from what this place is, who's in it and what the player has just been th
 - **Short ones are minor places,** such as a den, a wreck or a small tomb, and they still have something in them worth the walk.
 - **Lengths differ within a band as well.** Two long dungeons in the same band shouldn't both be 25 rooms and an hour. One is a day's expedition, and the next is half that.
 - **They differ from one neighbour to the next.** Somebody who walks across a region meets a short one, a long one and something in between, in no pattern they could guess. Before you settle a length, look in the list (section 13) at the others in this region and in this band, and choose what's missing.
-- **The kind of dungeon matters too.** Section 2 gives the usual length of each kind. Where that's shorter than the band asks for, the band wins: a small puzzle dungeon in Lethal country is a large one, or that place gets another kind.
+- **The band is about danger first.** What it mainly sets is how deadly a place is and how tough its enemies are. Length comes after that. So a small puzzle dungeon can stand in Lethal country at its usual size, as long as it's as deadly as that country should be: wrong answers that kill, terrible things living in it, or both.
 - **Length is made of things to do.** Never reach it with corridors, or by using a room twice.
 
 ### Areas that differ from each other
