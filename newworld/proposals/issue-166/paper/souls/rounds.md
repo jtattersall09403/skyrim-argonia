@@ -1260,3 +1260,70 @@ All of this is in `design.md`, and faults 1 to 3 are in `souls.js` as well.
 5. **The small figures.** The last walk takes about fifteen seconds, the deaths are counted again, and the ear divides by the time. The comparison has the two missing rows, and says one the same and nine half. *Not done:* the crocodile's distance, and a row for the spit's 42.
 
 **The ending** asks for no choice. You beat it, take the prize and leave by the old way up. The Keeper's fate is settled halfway through, and only decides who's on the bank.
+
+## Loop 2, round 1: a player (2026-12-30, Warrior)
+
+I did not reach the end. I stopped after 203 turns with 8 deaths and no hints (the page offers none). I used "Win the fight" twice in one fight (the fall hall, turns 112 and 116) after losing it four times. I did not use the testing button that refills health.
+
+Where I stopped, and what I believed: the stone gate on the landing opens if the floating ball goes down. My weight sinks it one hand (turn 176). The Keeper's signs say that turning their wheel drains the water and frees something under the floor (turn 201), so the ball needs more weight, perhaps the Orc's basket of stone (turn 203). I could see no way to carry it there short of the whole water route, at 12 health.
+
+### Deaths
+
+| Turn | What killed me | Could I say why? | What I did differently |
+|---|---|---|---|
+| 68 | The basket man hit me from behind while I stood still to let the dead take the woman | Yes. He is alive and can see | Kept the smugglers from surrounding me |
+| 94 | The broad woman's pick as I ran past her | Yes. No health left | Tried dark, then distance |
+| 104 | The drowned man on the wall walk; I traded blows at 42 health | Yes | Went wide round him |
+| 110 | The basket man while I backed towards the block | Yes | Used "Win the fight" soon after |
+| 118 | The walking woman in the smugglers' doorway | Yes. I left her alive | Shot her first, side-stepped her lunge |
+| 145 | A centipede, after "something breaks on the floor at your feet, dropped from above" | **No.** Looking up showed nothing (turn 146) | Threw rattles to draw them off |
+| 191 | The Keeper's overhead blow after I leant to their ear a second time | Partly. The carving seemed to ask for it | Opened the bronze door instead |
+| 196 | The Keeper as I held out a fish | **No.** I thought I was outside their reach | Stayed in the doorway |
+
+### Marks
+
+| Line | Mark | Turn that shows it | What would make it a 10 |
+|---|---|---|---|
+| The idea | 9 | 201: a chained warden signs under the roar that the water holds the old one down | Say earlier and once more clearly what was drowned here |
+| Pull | 8 | 29: two drips, one in time and one not, and a plucked note | A reason to go back to the left way and the bronze door that I feel before I find the door's other side |
+| The areas | 9 | 47, 143, 182: the sloping hall, the humming pipes, the black and white shaft | The reading room and the cells are plainer than the rest |
+| The challenge | 7 | 147 to 154: rattles and soft steps got me through a hall that killed me, at 12 health | Somewhere to heal or restart strong, so later deaths teach the place and not only "one touch kills" |
+| Enemies and bosses | 7 | 15, 56, 149, 199: flame on thread, the cord that steers the dead, noise, a Keeper who hides behind the post | In the fall hall the dead's touch cancels my move again and again (turns 101 to 112); let a move finish or say how to avoid it |
+| Traps and surprises | 8 | 42: drops hanging in the air at throat height; 32: polished toe-holds beside an unworn slab | Give the thing that drops in the organ hall something I can see |
+| Making sense | 6 | 145, 195: I could not say why | Make the Keeper's reach and the falling clatter plain after the fact |
+| Pace and length | 6 | 101 to 125: about 25 turns of one hall | Fewer bodies in that fight, or a save spot past it sooner |
+| The story and the people | 8 | 91: the broad woman signs that the drowned woman is behind me; 165: Ress asks after Merrit | Have a smuggler willing to talk before anybody draws steel; I never learnt what became of Vant |
+| The reward and the end | 5 | 192: the bronze door drops me into the fall hall, a fine shortcut; the prize I never saw | I did not reach the end, so this mark is low on evidence |
+| Being remembered | 9 | 158 to 163: swimming blind, reading the pegs closing up under my palm | Already something I would tell a friend |
+
+### The dungeon's faults, worst first
+
+1. Health has no way back once the three potions are gone, and the first room took all three (turns 9 to 21). I was at 12 health from turn 117 to the end, about 85 turns, and the bedrolls hold no food or medicine (turn 194).
+2. The clatter "dropped from above" in the organ hall comes with no sign before or after (turns 144, 148). It killed me and I could not say why.
+3. The carving of two heads almost touching invites me to lean in, and the Keeper then attacks (turns 186, 190). Feeding them does not change it.
+4. The fall hall fight is too crowded to learn cleanly: a line of six, a walker, a caller and two diggers. The sign that the cord steers the dead is good, but I mostly experienced "a wet hand touches you, you stop".
+5. The floating gate has no second clue about where more weight comes from. The clay patch takes a mace blow and tells me nothing (turn 126).
+
+### The playing tool's faults
+
+- Turns 186, 195, 197: the Keeper grabs me where the words put me outside the worn half circle, or moves me inside it when I ask to stay in the doorway.
+- Turn 55: asking to run back to the passage I came by took me to a dead-end lip over a flooded room.
+- Turns 65 and 66: I jump down into the flooded room, and next turn I am back at the edge with the room four metres below.
+- Turn 100: "I can't take you any further up than the north end of the wall walk in this playtest", after I had gone up and down that stair. It cut off the whole upper level.
+- Turns 7 and 25: a stone bench runs along the reading room wall, then "There are no benches".
+- Turns 172, 178, 179: the narrow steps "rise", then only go down, then I am "standing at the top".
+- Turns 97, 141, 150 to 153: two-part orders are refused or half done.
+- The climb speaks of "they" and "their arms" instead of "you". Turn 160 has a garbled line ("You light the torch's way along the stone rail").
+- Turn 199: "You step behind the post" when I was shooting from the doorway.
+- "Merrit Orle" is named at turn 116 before I had heard the name.
+- "What I have" still says twelve arrows in its first line and calls me "their".
+- At the start, my first "open souls" ran before the server was up, so I saw and pressed Warrior on the plain dungeon's opening screen. I left it at once.
+
+### What to keep
+
+- The rail: unbroken, rubbed, dipped, then pegs that close up towards air (turns 42, 158 to 164).
+- The wire shown only by its drops, and the slab with toe-holds beside it (turns 32, 42).
+- Rattles found early as odd loot and needed much later against the centipedes (turns 40, 149).
+- The Keeper's conversation in gestures, with them peering round the post (turns 200 to 202).
+- The shaft where the dry knobbed side is the false one and Ress's hint and the fallen slabs both say so (turns 166, 182).
+- The bronze door seen from one side in the first hour and opened from the other (turn 192).
