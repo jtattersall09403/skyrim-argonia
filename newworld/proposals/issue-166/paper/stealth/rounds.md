@@ -348,3 +348,104 @@ Checked and kept: no machinery, and no found item. A full way through for a figh
 - **Anybody who looks out of a window or over an edge is watching what's below.** Ask for every pair of places that can see each other in the story, even where a loading door means that the game can't show it.
 - **"How they got past it themselves each morning" should be asked of the way up as well as of the traps.** When a ruin has only one way up, everything on the upper floors was carried there.
 - **When there are two ways through, read the seconds down each of them.**
+
+## Round 2: Can we build it? (the second reader)
+
+Read on 30 December 2026, from the second draft of `design.md`. The playable files are out of date on purpose, and I left them alone.
+
+**Yes, once six things are changed. They're all small, and none of them touches a room's idea.** The nine faults of round 1 have gone, or nearly. The new ones are mostly in what was added: the door that hits back, the man on the stair, the hole, and a hammer that's heard in places where the man who swings it doesn't exist. Everything still rests on the same two measurements that nobody has taken: how far off a guard notices, and what his round does after a load.
+
+**What I read, and what I did.** I read the design, *how things move*, *what plugins can add*, the stealth study and *what changes sneaking* whole. In *what's in Skyrim*, *the mechanics*, *the blocks* and *what a small place can promise* I read or searched only the parts that bear on this design. I ran `prove.js` on a copy, and its figures match the table of rooms. Then I ran changed copies: by day, with doors left open, with the leader slow to get up, and with the stretches between crossings that the proof leaves out. The plan checker finds no fault in 736 states. Nothing has been tried in the game.
+
+### The nine changes from round 1
+
+| | Has it gone? | What's left |
+|---|---|---|
+| 1. Floors that run through each other | **Yes** | The stair that Zeeum-La comes down isn't in the 36 boxes (change 5 below) |
+| 2. The marsh seen from the ledge | **Yes.** The ledge and the wall walk are out in the world | Two men have to walk a wall 12 metres up, outdoors. That's a trial |
+| 3. An interior with a sky | **Yes.** There isn't one any more | Nothing |
+| 4. A climber who comes out nowhere | **Yes** | Using the window's hide while hanging from a wall is a trial |
+| 5. Men who turn in their chairs | **Yes.** Both stand | Nothing |
+| 6. The five seconds at the chest | **Yes, after a trial** | As the design says |
+| 7. The leader moved after a load | **Yes** | Nothing |
+| 8. Who comes to whose help | **Nearly** | The first floor's party has six in it (change 6) |
+| 9. Falls | **Yes** | One line about the window is wrong (small slips) |
+
+### What has to change
+
+1. **The hammer can't be heard where it's said to be. No, as written.** The leader is in the top interior. Nobody can be heard through a loading door (the guide, section 14), and a person whose interior isn't loaded does nothing at all (`docs/research/skyrim/quest-form-engine-facts.md`, line 90). So in the field, the yard, the cellars, the ground floor, the first floor, the ledge and the wall walk there's no hammer. The table gives it "a sound, near and far", and a second one only at the boat stop. *Cure:* a sound of its own in each of the two lower interiors and outside, which plays eleven seconds of blows and then seventy of silence. All of them go off when he dies, and change to blows without a stop once he has seen the chest. It needs no new script if they're switched together. The design should also say that it isn't his real round until the player is on the top two floors. Nothing below there is timed by it, so no room breaks.
+2. **"I have to go while he's still getting up" gets the player caught. No, as written.** I started the player at each second in turn. While the leader is still at his chair, they're heard 1.8 seconds after leaving the screen, about 3.5 metres from him. The good moments begin when he steps away, and there are six of them with everybody exact. A man takes a while to get out of a chair, and nobody has timed it. If it's two seconds, somebody who goes on "Right" itself is caught, and so is somebody who goes a second later. *Cure:* he says "Right" as he takes his first step, from a marker beside the chair. Then change the line in the table of rooms and in the script of room 29. The idea stays: waiting until he's at the window is still too late.
+3. **The door that hits back isn't set off the way the table says. Only with a line of script.** Skyrim's trigger for a door goes off when *anybody but the player* opens it. The player sets it off only by breaking the lock or hitting it, and opening it unlocked disarms it (*what's in Skyrim*, line 273). None of the 28 battering rams in Skyrim's dungeons is set off by a door. One is set off by a chest (line 288). *Cure:* script 1 is on the door already in spirit. Let it set off the ram each time the door is opened, by anybody. That also gives "it's anybody's trap", because the ram is ready again and the door's own trigger works only once. Call it "made of known parts". The trial in the design's list stays.
+4. **There's nowhere to stand inside the hole. No, as written.** "Use the hole, and you're standing on the staples", like our hatch. But our hatch puts people on a floor (`docs/design/blocks.md`, "A room below a hatch"). Here they'd arrive in the air, with nineteen metres below them. The staples are only for show, and the climbing mod has to be started by hand. The other answer to the bright staple fails for the same reason: nobody can shoot while they climb, because the mod refuses a drawn weapon (`stealth.md`, "Climbing"), and nobody can "flatten themselves in the slop hole" if it's a door. *Cure:* a stone lip a metre deep inside the hole, under a bit of roof. They arrive on it, look up, and can shoot from it and stand back while the block goes by.
+5. **Zeeum-La has no stair to come down. Only in the plainer way.** Fourteen seconds at his pace is 16 metres. The stair is one square, at 37,1, with the scullery's floor three and a half metres over the room. It's also a loading door, so the rest of it is in another interior. *Cure:* he waits round one turn, a few steps up. The corner sets off ten seconds of footsteps and humming, which is only a sound, and then he walks in. The player can't tell the difference. Somebody who comes down from the scullery first will arrive beside him, so either he isn't there until the corner has been passed, or that's a fight and the design says so.
+6. **The first floor has six in one party, and the bill says never more than five in a fight.** They're the three in the bunkroom, the two in the offices and Nosaleeth. "When it goes wrong" treats them as two groups, and the table makes them one. *Cure:* make the bunkroom its own party. Then say exactly how the parties stand to each other: a man's record can say that he helps friends *and* allies (`stealth.md`, "Help"), and the parties here are called friendly. So the setting has to be allies only, with only his own party as allies.
+
+### The timings
+
+**They hold.** With every man three seconds out, my run gives the same figures as the design's, within a second or two.
+
+| What I tried | What came of it |
+|---|---|
+| Outdoors by day, with the four men outside seeing 38 metres and then 42 | The yard and all three crossings of the wall walk lose a second at most. At 38 the trees don't change. By the study's sum, 33 metres is about what a fairly dim light gives, and full daylight gives 38 to 42. **Work by day is as good as proved,** if the sum is right |
+| The office doors all standing open | It still works. Into the second office, 10 at best and 1 at worst, and out again, 1 to 16. So the plainer version really is one |
+| Over the beam *and* on into the corridor | 5 to 7, and not 6 or 7. The doorway at 13,14 isn't safe: Rupah can see it from below |
+| Out of the third office's window, as far as the ledge | 1 to 19, and not 1 to 21 |
+| Cart to stable, stable to the stair door, landing, corridor, counting-room door | All fine. None of these was in the proof |
+
+**What it still can't show.** The men turn in six tenths of a second. In the game somebody has to turn, leave a fire or get out of a chair, and the game may look only every one to two seconds. The design's second trial covers that.
+
+### What was added, and what else I found
+
+| What | Verdict | Why |
+|---|---|---|
+| Ukaspa in the water | **Yes after a trial** | Argonians can fight in water with the mods we have (`minor-place-promises.md`, 1b). The ledge under him is what makes it work |
+| Swimming past the boy | **Yes after a trial** | The design has the player swim at 1.1 metres a second. That's the slow stroke. The ordinary one is 5.3 (same page, section 2), and nobody can creep in water. So most people will go through at five times that speed, making the noise of a run. Try both. The plainer version, wading knee deep, is good |
+| Haj-Deem under the moss | **Yes after a trial** | A still heap over a sleeper. Look for moss that goes through his face, and for "the moss goes up and down": a still heap doesn't. It needs the plainer sign, the wet cup and the breath |
+| Chuna, who's only pretending | **Yes after a trial** | As the design says. The plainer version, sitting on his bunk in the dark, is nearly as good |
+| Gajul-Tei and the open doors | **Yes after a trial** | Marking a door that the player opened is easy. But the proof has every door shut behind *every* man, and the only thing we've read says that people leave doors open (round 1). So script 1 has to shut them after the men too, here and between the counting room and the slop room. Say so in the table |
+| Eemeen and the beer | **Yes after a trial** | The same question as Veelas, and all in one interior |
+| Veelas and the quiet | **Yes after a trial** | As in round 1. Six seconds at a run holds with everybody in the proof |
+| **What the men say to each other** (the porter and the mender, the sentries, the boy's song) | **Yes after a trial.** It isn't in the table | Our own block for people who are overheard holds both of them still at one spot while they talk (`blocks.md`, "An overheard scene"). These men are walking. Each line should be said by one man as he reaches a stop, with no conversation behind it. *Plainer version:* only those who stand still talk |
+| The wall walk, outdoors | **Yes after a trial** | Two men walking on top of something we've built, twelve metres over other ground that people walk on |
+| The roots across the gap | **Yes after a trial** | The mod climbs roots, but refuses jagged shapes and anything under about ten units wide (`minor-place-promises.md`, section 5). Make them thick, with a simple shape to hold. The plainer version is a stride |
+| The bright staple | **Yes after a trial,** with change 4 | The box has to reach the wall that's really climbed, because the staples are only for show |
+| The slot in the iron door | **Yes** | Let it be open to look at and solid to everything else. Then he can't notice anybody through it |
+| The bar | **Yes, and cheaper than the design says** | Skyrim has one: `DoorDeadBolt01`, 28 of them in 19 dungeons, lifted from its own side and dropped again when the door's shut (*what's in Skyrim*, lines 472 and 621). Two new models can go |
+| Kurza and the lamp | **Yes after a trial** | The lamp comes down if it's hit or let go. The plainer version is good |
+| He sees the chest, and doesn't stop hitting | **Yes after a trial** | From the well it's his real hammer, in the same interior. From the ditch and the boat it's the sounds of change 1 |
+| The drain | **Yes after a trial** | The cistern's water is at -6 and the ditch is up at the ground. Somebody has to climb about five metres between the two, and nothing says where. Put steps in the dry part |
+| How much is in view | **Yes** | Nothing indoors is bigger than before. The outside is one keep |
+
+### Small slips
+
+- **The Light Foot perk doesn't spare anybody the cord.** It covers plates and bear traps, "not tripwires" (*what's in Skyrim*, line 238). The row in "What somebody could bring against it" is wrong.
+- **Nobody can be pushed out of the hall's window.** It's a loading door, so it has to be used. Take "or somebody's push" away for that edge. And the men on the wall walk haven't seen the fight, because they're in the world and it isn't.
+- **"Every one opens on somewhere nobody can see you" isn't quite true of the mess.** For about three seconds in seventy-six, Eemeen can see that door.
+- **The map marks 38,6 in the third office as safe for ever.** The design says that nothing in the offices is, and the proof agrees with the design.
+- **From outside, the keep is four storeys and not three.** The hall's walls, its hides and its window stand on top of the wall walk's level and can be seen from there.
+
+### The bill, counted again
+
+| | The design says | I count |
+|---|---|---|
+| Scripts | Three | **Three.** But the first now does boards, cord, soot, five or more doors that shut themselves, the marked doors, the ram, the moss and the front door. It's really a small family. The first and third serve every stealth dungeon |
+| New models that move | None | **None** |
+| New still models | About ten | **About eleven.** Take away the bar. Add the lip in the hole and the ledge under the water |
+| The outside | Three floors and a tower | **Four storeys and a tower,** and a wall that people walk on. It's the largest single thing here |
+| Kits | `imperial-frontier`, "it's built" | **Built in part.** Its walls, castle and undercroft are. Its fort set (40 pieces), ruin set (about 90) and drowned set (30) are still "to add" (`newworld/places/kits.jsonl`, line 1). A burnt keep with a flooded vault wants some of all three. Every Imperial ruin would use them. See first what Fort Thornmoth and Giovesse already give |
+| Sounds | Three | **Five or six:** the hammer near, far, and without a stop, the hinge, the board, and the footsteps on the stair |
+| Spoken lines | About twenty | **About twenty-five** |
+| New creatures, or our own plugin | None | **None** |
+
+### To be tried first
+
+The design's list is right, and in the right order. Add these to it.
+
+1. With trial 2: how long a man takes to get out of a chair, and whether a word can be tied to his first step.
+2. With trial 5: a door that shuts itself behind a man on a round, and a ram set off by a door that the player opens.
+3. With trial 7: swimming at the ordinary speed as well as the slow one.
+4. With trial 8: arriving on the lip, starting to climb from it, and the roots.
+5. **New:** two men on rounds along the top of a wall, outdoors.
+6. **New:** a man on a round who says a line at a stop and doesn't lose his place.
+
+If the first two of the design's trials fail, there's no stealth dungeon here. Each of the others has a plainer version that keeps its room.
