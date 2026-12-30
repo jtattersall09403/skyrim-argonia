@@ -1,6 +1,8 @@
-"""The plan checker finds the three faults it is for, and the guide's own examples have none."""
+"""The plan checker finds the faults it is for, a climber's among them, and the guide's own examples have none."""
 import json
 from pathlib import Path
+
+import pytest
 
 from tools.newworld import dungeon_plan as D
 
@@ -22,3 +24,26 @@ def test_a_way_round_a_trap_for_ever_and_no_way_at_all_are_found():
 def test_the_examples_can_be_played():
     for d in json.loads((ROOT / "newworld/proposals/issue-166/dungeon-examples.json").read_text())["dungeons"]:
         assert not D.faults(d), d["id"]
+
+
+def test_a_determined_climber_may_break_the_order_but_is_never_left_stuck():
+    over = GATE | {"links": GATE["links"] + [[1, 3, {}, "climb"]]}
+    assert not D.faults(over)      # past the lever by a hard climb: allowed, and the lever is still needed by everybody else
+    pit = GATE | {"links": GATE["links"] + [[1, 9, {}, "climb"]]}
+    assert "climbs" in D.faults(pit)[0]
+    assert D.faults(pit | {"links": pit["links"] + [[9, 2, {}, "climb"]]})      # out only by another climb, and the potion is drunk
+    assert not D.faults(pit | {"links": pit["links"] + [[9, 2, {}, "oneway"]]})
+
+
+def test_a_climber_who_leaves_a_needed_thing_behind_is_found():
+    late = {"id": "l", "name": "L", "start": 1, "goal": 4, "state": {"key": 0}, "levels": [],
+            "links": [[1, 2, {}], [2, 3, {"key": 1}, "oneway"], [3, 4, {"key": 1}]],
+            "acts": [{"at": 2, "do": "take the key", "set": {"key": 1}}], "needed": ["take the key"]}
+    assert not D.faults(late)
+    assert D.faults(late | {"links": late["links"] + [[1, 3, {}, "climb"]]})
+    assert not D.faults(late | {"links": late["links"] + [[1, 3, {}, "climb"], [3, 2, {}, "oneway"]]})
+
+
+def test_a_link_of_an_unknown_kind_is_refused():
+    with pytest.raises(ValueError):
+        D.faults(GATE | {"links": GATE["links"] + [[1, 3, {}, "clmb"]]})

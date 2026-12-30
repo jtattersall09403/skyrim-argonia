@@ -121,3 +121,4 @@ The hydra of main quest 18 is designed as four actors, each switched on as the l
 5. The player leaves the room, or is thrown out of it, in each stage. What's broken stays broken in the stage they left, and is whole again only in a save from before the fight.
 6. The player stands on, behind and under each piece of cover for a minute, in each stage: the boss still has something to do about it.
 7. The boss's health bar shows each stage's own health.
+8. How long each stage takes, beside the figures in [danger](../design/danger.md), "How long a fight lasts". First measure what one blow of a sword, an arrow and a spell takes off with our combat mods on, because those figures are Skyrim's own. What's found is corrected in `newworld/sources/danger/bands.json`.

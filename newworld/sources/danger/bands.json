@@ -27,6 +27,71 @@
   "why": "Skyrim starts a character at 100 health, 100 stamina and 100 magicka and gives 10 to one of them at each level. The shares each build puts into health and stamina (the rest is magicka) are our estimate, not a measurement: docs/design/danger.md, 'The player each band is for'. The yardstick is the build in the middle for health, which the dungeon figures are set by. armour is the part of the band's armour_takes_off that the build has: a mage is counted in robes with no protective spell up."
  },
  "armour_why": "armour_takes_off is our working figure for the part of a blow that the armour of the band's gear turns, inside Skyrim's cap of 80%. It is not measured. Magic, gas, fire and falls are taken whole.",
+ "one_way": {
+  "spare_m": 1,
+  "why": "A wall that is meant to work one way is as high as the band's stamina-first player climbs in one go with no potion, rounded up, and this much more. The margin is ours. The climb is arithmetic from FreeClimb's own figures and hasn't been tried in the game."
+ },
+ "player_blows": {
+  "per_skill": 0.005,
+  "per_perk": 0.2,
+  "heavy": {
+   "health-first": 2,
+   "stamina-first": 2,
+   "mage": 2.2
+  },
+  "weapon": {
+   "health-first": "sword",
+   "stamina-first": "bow"
+  },
+  "says": {
+   "health-first": [
+    "a swing of the sword",
+    "a power attack"
+   ],
+   "stamina-first": [
+    "a fully drawn arrow",
+    "the first arrow, from hiding"
+   ],
+   "mage": [
+    "a fire spell",
+    "the same spell from both hands"
+   ]
+  },
+  "why": "Sources and what is ours: docs/design/danger.md, 'How long a fight lasts'. The sword and the bow are Skyrim's own of the band's loot tier, measured, in newworld/sources/stock/power.json. arrow and spell are UESP's figures. skill, perks, tempered (points of damage added at the grindstone) and spell_perk are our estimate of a player who has kept their gear up."
+ },
+ "fight": {
+  "blows_of": "health-first",
+  "stages": 3,
+  "kinds": {
+   "ordinary": "An ordinary enemy",
+   "strong": "A strong one, a miniboss",
+   "lesser_boss": "A lesser boss",
+   "major_stage": "Each stage of a major boss"
+  },
+  "seconds_a_blow": {
+   "ordinary": {
+    "health-first": 3,
+    "stamina-first": 4,
+    "mage": 3
+   },
+   "strong": {
+    "health-first": 4,
+    "stamina-first": 6,
+    "mage": 5
+   },
+   "lesser_boss": {
+    "health-first": 5,
+    "stamina-first": 8,
+    "mage": 7
+   },
+   "major_stage": {
+    "health-first": 5,
+    "stamina-first": 8,
+    "mage": 7
+   }
+  },
+  "why": "All of this is ours, to be changed when fights are timed in the game. Each band's fight says how many ordinary blows of the health-first player's sword kill each kind, and the health follows from that. seconds_a_blow is the fight's length shared out over the blows that land: walking round, dodging, blocking and waiting for an opening are in it."
+ },
  "bands": [
   {
    "id": "D0",
@@ -72,12 +137,26 @@
     ],
     "armour_takes_off": 0.15
    },
+   "gear": {
+    "skill": 25,
+    "perks": 1,
+    "tempered": 0,
+    "arrow": 8,
+    "spell": 25,
+    "spell_perk": 0
+   },
    "dungeon": {
     "hits_to_kill": {
      "ordinary": 8,
      "heavy": 4
     },
     "trap_share": 0.2
+   },
+   "fight": {
+    "ordinary": 5,
+    "strong": 14,
+    "lesser_boss": 26,
+    "major_stage": 20
    },
    "creatures": {
     "damage": 1.0,
@@ -113,12 +192,26 @@
     ],
     "armour_takes_off": 0.25
    },
+   "gear": {
+    "skill": 45,
+    "perks": 2,
+    "tempered": 1,
+    "arrow": 10,
+    "spell": 25,
+    "spell_perk": 0.25
+   },
    "dungeon": {
     "hits_to_kill": {
      "ordinary": 6,
      "heavy": 3
     },
     "trap_share": 0.3
+   },
+   "fight": {
+    "ordinary": 5,
+    "strong": 15,
+    "lesser_boss": 28,
+    "major_stage": 22
    },
    "creatures": {
     "damage": 1.0,
@@ -157,12 +250,26 @@
     ],
     "armour_takes_off": 0.35
    },
+   "gear": {
+    "skill": 60,
+    "perks": 3,
+    "tempered": 3,
+    "arrow": 16,
+    "spell": 40,
+    "spell_perk": 0.5
+   },
    "dungeon": {
     "hits_to_kill": {
      "ordinary": 5,
      "heavy": 3
     },
     "trap_share": 0.45
+   },
+   "fight": {
+    "ordinary": 6,
+    "strong": 16,
+    "lesser_boss": 30,
+    "major_stage": 24
    },
    "creatures": {
     "damage": 1.4,
@@ -201,12 +308,26 @@
     ],
     "armour_takes_off": 0.45
    },
+   "gear": {
+    "skill": 80,
+    "perks": 4,
+    "tempered": 6,
+    "arrow": 18,
+    "spell": 60,
+    "spell_perk": 0.5
+   },
    "dungeon": {
     "hits_to_kill": {
      "ordinary": 4,
      "heavy": 2
     },
     "trap_share": 0.6
+   },
+   "fight": {
+    "ordinary": 6,
+    "strong": 17,
+    "lesser_boss": 32,
+    "major_stage": 26
    },
    "creatures": {
     "damage": 2.0,
@@ -245,12 +366,26 @@
     ],
     "armour_takes_off": 0.55
    },
+   "gear": {
+    "skill": 100,
+    "perks": 5,
+    "tempered": 10,
+    "arrow": 20,
+    "spell": 60,
+    "spell_perk": 0.5
+   },
    "dungeon": {
     "hits_to_kill": {
      "ordinary": 3,
      "heavy": 2
     },
     "trap_share": 0.8
+   },
+   "fight": {
+    "ordinary": 6,
+    "strong": 18,
+    "lesser_boss": 34,
+    "major_stage": 28
    },
    "creatures": {
     "damage": 2.8,

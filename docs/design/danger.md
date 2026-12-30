@@ -43,6 +43,26 @@ How hard a dungeon's own dangers hit. Each is set by the middle build for health
 | D4 Deadly | damage 107, takes 59 | 6 / 4 / 2 | damage 215, takes 118 | 3 / 2 / 1 | takes 142 |
 | D5 Lethal | damage 219, takes 99 | 5 / 3 / 2 | damage 329, takes 148 | 3 / 2 / 1 | takes 237 |
 
+What one good blow of each player does, an ordinary one and then a heavy one:
+
+| Danger band | Health first, no magic: a swing of the sword, then a power attack | Stamina first, no magic: a fully drawn arrow, then the first arrow, from hiding | Mage: a fire spell, then the same spell from both hands |
+|---|---|---|---|
+| Settled (D1) | 9, then 19 | 20, then 40 | 25, then 55 |
+| Wild (D2) | 15, then 31 | 34, then 69 | 31, then 69 |
+| Dangerous (D3) | 29, then 58 | 67, then 133 | 60, then 132 |
+| Deadly (D4) | 45, then 91 | 98, then 197 | 90, then 198 |
+| Lethal (D5) | 69, then 138 | 141, then 282 | 90, then 198 |
+
+How much health to give each kind of enemy, how many good ordinary blows that is (health first / stamina first / mage), and how long it takes:
+
+| Danger band | An ordinary enemy | A strong one, a miniboss | A lesser boss | Each stage of a major boss | A major boss of 3 stages, in all |
+|---|---|---|---|---|---|
+| Settled (D1) | 45 health, 5 / 3 / 2 blows, 5 to 15 seconds | 130 health, 15 / 7 / 6 blows, 30 to 60 seconds | 240 health, 27 / 12 / 10 blows, 1 to 2 minutes | 185 health, 21 / 10 / 8 blows, 1 to 2 minutes | 555 health, 3 to 5 minutes |
+| Wild (D2) | 75 health, 5 / 3 / 3 blows, 10 to 15 seconds | 230 health, 16 / 7 / 8 blows, 40 to 65 seconds | 430 health, 29 / 13 / 14 blows, 1.5 to 2.5 minutes | 330 health, 22 / 10 / 11 blows, 1.5 to 2 minutes | 990 health, 4 to 5.5 minutes |
+| Dangerous (D3) | 170 health, 6 / 3 / 3 blows, 10 to 20 seconds | 460 health, 16 / 7 / 8 blows, 40 to 65 seconds | 870 health, 30 / 13 / 15 blows, 1.5 to 2.5 minutes | 690 health, 24 / 11 / 12 blows, 1.5 to 2 minutes | 2070 health, 4 to 6 minutes |
+| Deadly (D4) | 270 health, 6 / 3 / 3 blows, 10 to 20 seconds | 770 health, 18 / 8 / 9 blows, 45 to 70 seconds | 1450 health, 33 / 15 / 17 blows, 2 to 3 minutes | 1150 health, 26 / 12 / 13 blows, 1.5 to 2 minutes | 3450 health, 4.5 to 6.5 minutes |
+| Lethal (D5) | 410 health, 6 / 3 / 5 blows, 10 to 20 seconds | 1200 health, 18 / 9 / 14 blows, 55 to 70 seconds | 2300 health, 34 / 17 / 26 blows, 2.5 to 3 minutes | 1900 health, 28 / 14 / 22 blows, 2 to 2.5 minutes | 5700 health, 5.5 to 7.5 minutes |
+
 What stands in the country between places, and what a place there pays.
 
 | Band | Creatures' blows, against Skyrim's own | Creatures' health | Hostile creatures, against Skyrim's | Most in one cell | Longest foe | Bands of people: chance in a cell, size, gear | Loot tier |
@@ -97,13 +117,46 @@ A playthrough is cut into fifths, and each fifth is given a band:
   a mage's full health in every band.
 - **Climbs** go by stamina, so the archer gets far higher than the warrior, and the mage barely higher than at the start. A climb
   that everybody has to make may be as high as the health-first player gets unaided, which the mage reaches with one potion or spell. The guide
-  has the figures by band ([dungeon-design](dungeon-design.md), section 1).
+  has the figures by band ([dungeon-design](dungeon-design.md), section 1). A wall that's meant to work one way is a little higher than the stamina-first player of the band climbs with
+  nothing drunk. Somebody with potions still gets up it, and that's allowed.
 - **Armour.** Skyrim takes 0.12% off a blow for each point of armour, and 3% more for each piece worn, up to 80%
   ([UESP: Armor Rating](https://en.uesp.net/wiki/Skyrim:Armor_Rating), read as a search summary). How much a band's gear really gives
   has not been measured. The working figures are 15% in D1, 25, 35, 45, and 55% in D5. They're used for both builds without magic, though light armour
   probably gives less. A mage is counted in robes with no protective spell up, so with none.
 - **None of this is levelled to the player.** The figures are for the designer. A D5 place is the same at level 1 and at level 60
   (decision 0035).
+
+## How long a fight lasts
+
+The tables above give the damage of the player's blows in each band and the health to put on a dungeon's enemies. They are counted in this order: first the damage of one good blow, then how many of those a fight should take, and then the health.
+
+**The damage of a blow.** Skyrim multiplies a weapon's damage by its skill and its perks: (base + what the grindstone adds) x (1 + skill / 200) x (1 + perks)
+([UESP: Base Damage](https://en.uesp.net/wiki/Skyrim:Base_Damage)). The UESP pages in this section were read as search summaries on 2026-12-30, because the site refused the pages themselves.
+
+| Figure | Where it's from |
+|---|---|
+| The sword and the bow of each band | Measured from Skyrim's own records: the weapon of the band's loot tier, iron, steel, elven, glass and ebony (`newworld/sources/stock/power.json`) |
+| Arrows: 8, 10, 16, 18 and 20 | UESP. [Iron, steel and elven](https://content1.uesp.net/wiki/Skyrim_talk:Archery), [glass](https://en.uesp.net/wiki/Skyrim:Bolt) and ebony. That an arrow is added to the bow before the multiplying is one editor's sum on a talk page |
+| Perks: 20% for each of five ranks | [UESP: Armsman](https://en.uesp.net/wiki/Skyrim:Armsman) |
+| A power attack does twice the damage | [UESP: Damage](https://en.uesp.net/wiki/Skyrim:Damage). The summary showed the row of the table without its heading |
+| An arrow from hiding does twice the damage | [UESP: Sneak](https://en.m.uesp.net/wiki/Skyrim:Sneak). A perk makes it three times, and that isn't counted |
+| Fire spells: 25 (Firebolt), 40 (Fireball), 60 (Incinerate) | [UESP: Destruction Spells](https://en.uesp.net/wiki/Skyrim:Destruction_Spells). Two perks add 25% and then 50% |
+| A spell from both hands does 2.2 times as much, for 2.8 times the magicka | [UESP: Magic Overview](https://en.uesp.net/wiki/Skyrim:Magic_Overview) |
+| The skill, perks and tempering of each band's player | Our estimate. Skill 25, 45, 60, 80 and 100. One perk rank to five. Tempering of 0, 1, 3, 6 and 10 points, between a mod author's "+1 for Fine up to +10 for Legendary" |
+
+**How many blows, and how long.** These are ours. They're set by the sword of the health-first player, whose blows are the smallest, and the other two need fewer but land them more slowly. A blow every 3 seconds or so lands on an ordinary enemy, and one every 5 on a boss. For the archer against a boss it's 8 seconds and for the mage 7, because they have to get away first. No fight has been timed.
+
+**What there is to compare it with.**
+
+- The hydra at the end of our main quest has 2,750, 2,000, 1,250 and 500 health in its four stages, 6,500 in all, before its severed heads. A major boss of a Lethal place has a little less by the table.
+- Creatures in the mods we hold, [measured](../research/dungeon-design/v2/skyrim-measured.md): a River Troll of level 26 has 500 health, a griffin of level 35 has 1,196 and the Alpha Dreugh, level 40, has 1,590.
+- Skyrim's own dragon priests of level 50 have 1,490 ([UESP](https://en.uesp.net/wiki/Skyrim:Dragon_Priest)).
+
+**What isn't in it.** Difficulty is counted as Adept, where [the player's damage isn't changed](https://www.nexusmods.com/skyrim/mods/13198?tab=docs). Whether the combat mods we play with change the damage of a blow hasn't been measured. Neither has how often a blow lands. Both are in [the plan for the next big session](../phases/next-big-session.md). Enchantments, poisons, bleeding and helpers shorten a fight, and missing lengthens it.
+
+**None of it follows the player's level.** Somebody who comes back at level 50 to a Settled place finds it easy, and that's what the levels are for.
+
+## What stands between places
 
 **Is what stands between places right by this?** Yes, and nothing has to change. A D5 predator's blow is 147, which kills a
 level 1 character at once, armour and all. Of the level 50 players that D5 is for, it kills the stamina-first one in five blows, the

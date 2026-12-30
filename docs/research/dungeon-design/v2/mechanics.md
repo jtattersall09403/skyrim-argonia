@@ -514,7 +514,7 @@ Check every room against these before it's built.
 
 | The player can | What it breaks | What to do |
 |---|---|---|
-| Climb any fixed, steep wall as far as stamina lasts | Ledges, gates in low walls, pits | Close the ceiling, use an overhang, make the wall higher than any stamina, or make it an animated piece, which FreeClimb refuses |
+| Climb any fixed, steep wall as far as stamina lasts | Ledges, gates in low walls, pits | Where it would skip a puzzle: close the ceiling, use an overhang, or make it an animated piece, which FreeClimb refuses. Where it only breaks the order: make it taller than the band's best climber, and check that somebody who gets up it with potions can still finish ([the guide](../../../design/dungeon-design.md), section 10) |
 | Walk on water, swim fast, breathe water | Pools as barriers | The barrier is a grille or a height, not the water |
 | Lift small things from afar with Telekinesis | Stones behind bars, plates | A lid or a close grille, or let it be the answer |
 | Slowfall and Hoptoad | Drops and gaps | Assume a long jump. Drops lead only where a fall may lead |

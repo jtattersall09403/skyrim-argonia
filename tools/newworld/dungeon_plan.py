@@ -8,14 +8,16 @@ A file is {"dungeons": [...]}. Each dungeon has `levels` (what is drawn, in metr
 
     "levels": [{"name": "...", "rooms": [[no, x, y, w, h] or [no, cx, cy, r]], "ways": [[[x, y], [x, y]]], "marks": [[kind, x, y]]}]
     "state":  {"water": "high", "keys": 0}
-    "links":  [[a, b, {condition}], [a, b, {condition}, "oneway"]]
+    "links":  [[a, b, {condition}], [a, b, {condition}, "oneway"], [a, b, {condition}, "climb"]]
     "acts":   [{"at": room, "do": name, "if": {condition}, "set": {name: value}, "add": {"keys": 1}, "once": true}]
     a condition is {name: value, name: [values], name: {"min": n}}
 
 The player walks every link and does every act in every order. Three things are proved: the goal can be reached; it can still be reached from every
 state that play can get into (so nobody is ever trapped, and no order of keys or levers ruins the game); and each act named in `needed`
-cannot be left out (so nothing goes round it). It is only as true as its links: write each from what the machinery does, never from the answer that
-was meant, and give an act to each creature the puzzle needs being killed. It knows nothing of climbing, swimming or strength: a way that those open is written as a link."""
+cannot be left out (so nothing goes round it). A "climb" is a way from a to b that is built to be too high, and that somebody with potions and patience gets up anyway. When there is one the dungeon is played
+a second time with every climb open, in every order. From each state a climber can get into, the goal has to be reachable **without another climb**, because the potion is
+drunk; and `needed` is asked only of a player who doesn't climb, because breaking the order that way is allowed. It is only as true as its links: write each from what the machinery does, never from the answer that
+was meant, and give an act to each creature the puzzle needs being killed. It knows nothing of swimming or strength, or of a wall that anybody can climb: a way that those open is written as an ordinary link."""
 import json
 import sys
 from pathlib import Path
@@ -34,12 +36,21 @@ def meets(cond, s):
     return True
 
 
+def climbs(d, at, s, done):
+    """Where a determined climber gets to from here, by the walls that are built to stop them."""
+    for a, b, cond, *how in d["links"]:
+        if a == at and "climb" in how and meets(cond, s):
+            yield b, s, done
+
+
 def moves(d, at, s, done, without=None):
-    for a, b, cond, *one in d["links"]:
-        if meets(cond, s):
+    for a, b, cond, *how in d["links"]:
+        if how and how[0] not in ("oneway", "climb"):
+            raise ValueError(f"link {a} to {b}: '{how[0]}' isn't oneway or climb")
+        if "climb" not in how and meets(cond, s):
             if a == at:
                 yield b, s, done
-            elif b == at and not one:
+            elif b == at and not how:
                 yield a, s, done
     for a in d["acts"]:
         if a["at"] == at and a["do"] != without and a["do"] not in done and meets(a.get("if"), s):
@@ -49,8 +60,9 @@ def moves(d, at, s, done, without=None):
             yield at, t, done | {a["do"]} if a.get("once") else done
 
 
-def explore(d, without=None):
-    """Every state that play can reach, each with the states it leads to."""
+def explore(d, without=None, climbing=False):
+    """Every state that play can reach, each with the states it leads to. With `climbing`, the states a determined climber
+    reaches are there too, but no climb is among the ways on: a climber has to be able to finish without a second one."""
     first = (d["start"], d["state"], frozenset())
     ident = lambda n: (n[0], tuple(sorted(n[1].items())), n[2])
     seen, todo, nexts = {ident(first): first}, [first], {}
@@ -59,6 +71,10 @@ def explore(d, without=None):
         nexts[ident(n)] = out = []
         for m in moves(d, *n, without):
             out.append(ident(m))
+            if ident(m) not in seen:
+                seen[ident(m)] = m
+                todo.append(m)
+        for m in climbs(d, *n) if climbing else ():
             if ident(m) not in seen:
                 seen[ident(m)] = m
                 todo.append(m)
@@ -91,6 +107,12 @@ def faults(d):
     lost = sorted((n for n in nexts if n not in ok), key=str)
     if lost:
         out.append(f"{len(lost)} of {len(nexts)} states can never finish, the first at {lost[0][0]} with {dict(lost[0][1])}")
+    elif any("climb" in link[3:] for link in d["links"]):
+        nexts = explore(d, climbing=True)
+        ok = finishing(d, nexts)
+        lost = sorted((n for n in nexts if n not in ok), key=str)
+        if lost:
+            out.append(f"somebody who climbs can be left with no way to finish, in {len(lost)} of {len(nexts)} states, the first at {lost[0][0]} with {dict(lost[0][1])}")
     for name in d.get("needed", []):
         if not any(a["do"] == name for a in d["acts"]):
             out.append(f"needed act '{name}' isn't an act")
@@ -176,7 +198,7 @@ def main(argv):
             continue
         out = faults(d)
         bad += bool(out)
-        print(d["id"], "; ".join(out) if out else "no fault" + (f", {len(explore(d))} states played" if "start" in d else ", drawn only"))
+        print(d["id"], "; ".join(out) if out else "no fault" + (f", {len(explore(d, climbing=True))} states played" if "start" in d else ", drawn only"))
     return bad and 1
 
 

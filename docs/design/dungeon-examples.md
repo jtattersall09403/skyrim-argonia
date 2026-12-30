@@ -5,7 +5,7 @@ power at work. **None of these is a place in the game.** They show how much a de
 
 The plans are drawn and tested from one file, `newworld/proposals/issue-166/dungeon-examples.json`, by
 `tools/newworld/dungeon_plan.py`. The program goes through every order in which a player could pull the levers, use the keys and kill the creatures that a puzzle needs. In all of these the end
-can always be reached, and no essential step of a puzzle can be left out. The guards in the last one were walked second by second in a second program. Distances are in metres. The speeds are the game's own, from its files: a person walks
+can always be reached, and no essential step of a puzzle can be left out. It can also play somebody who gets up a wall that was meant to be too high. None of these six needs that, because every wall that matters here leans out. The guards in the last one were walked second by second in a second program. Distances are in metres. The speeds are the game's own, from its files: a person walks
 at 1.1 metres a second, runs at 5.3 and sprints at 7.1 ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 8). Every other time is a first figure, to be changed when it is tried.
 
 ## 1. A plain dungeon: the Pitch Cut
@@ -125,6 +125,8 @@ of them to the last fight. **Beds.** One in the camp outside and one hidden on t
 | 12 to 14. Under the tower | A stair down from the gate hall to a dark hall in knee-deep water, a long passage and a small bare room. There's no bell, and no sound at all | Nothing, for a whole minute. One man sits against the wall, and he only wants to know if it's over | |
 | 15. The vault, a ring 26 across and 10 high | The bell lies cracked in the middle, where it fell. The knight-captain gets up from her chair | Below | |
 
+**The outside of the tower.** It's 28 metres from the ground to the loft and 19 from the ledge, and an archer in a Deadly band can climb 42. So each floor sticks out a metre and a half beyond the one below, all the way round, and nobody gets up from the causeway or from the ledge to the loft. The climb under the ledge goes along the wall and not up it.
+
 **Cover on the way up.** The causeway has none, so you run it. On the round stair it's one niche, with somebody in it. The urn gallery's curtains hide them and not you. On the outer ledge you can hang below the edge, out of the archer's sight. In the chapel the pews stop the necromancer's bolts and shut you in
 with his two fighters. In the rope hall the king post is the only thing on the beams that stops a crossbow bolt, and it's also the only place to wait. The loft has nothing at all, because the bell is all round you.
 
@@ -237,6 +239,8 @@ Times assume a new character in light clothes with no spells, who creeps at 0.67
 top row it's three and the boss. After they've searched and found nothing, they go back to their rounds. The dead stay dead, so the next try is easier.
 
 **Cover.** It gets thinner all the way: bales as high as your head, then open graves, then a row of coffins to creep along, then three screens with an armed man between them. The broken ledge has none, because the danger there isn't somebody looking.
+
+**The face of the cliff.** The six metres from the broken ledge to row two are the only part that can be climbed. Above and below them the rock leans out over the sea, or somebody could go straight up to the boss's window and miss three areas.
 
 **For somebody who would rather fight.** All ten at once would kill anybody of the right level. They come as four and then six, and in every room there's a place to stand. In the bale hall it's the gap between two stacks, where they reach you two at a time. On row one, catch the watcher before he gets
 to the stair, or he fetches the rest. The stair man has a bow and the high ground, and the coffins cover you for eleven metres before you have to charge. The top row is the big fight, in a passage where two can't pass. The boss is last, among his own screens.

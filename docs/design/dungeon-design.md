@@ -26,15 +26,15 @@ Choose from what this place is, who's in it and what the player has just been th
 
 - **Deadliness comes from the danger band.** Each part of the province has one, from Settled through Wild, Dangerous and Deadly to Lethal, and each step up kills more easily than the one below. What rises: how hard things hit, how strong and how many the enemies are, how many mistakes you can make before you die, and how closely one danger follows another. In Settled country a trap hurts and a bad fight kills. In Lethal country most mistakes do.
   Judge every danger against the player who belongs in that band, never against a new one ("Who you're designing for", below). A new character should find the worst places impossible. They come back when they've trained, and that's the game. Nothing is ever set to the player's level. How hard a **puzzle** is to work out has nothing to do with the band.
-- **There's a short way out at the end.** Nearly every dungeon has one, from where it finishes to the outside or to the front door. It opens only from the inside, so nobody can use it to skip the dungeon. Having beaten the place, the player shouldn't have to trudge back through it. Leave it out only for a good reason, and write the reason down. What it is depends on the place: a bar you lift, a bridge you lower, a ledge to drop from, a hole into the sea, a stair behind a false wall.
+- **There's a short way out at the end.** Nearly every dungeon has one, from where it finishes to the outside or to the front door. It's made to open only from the inside, so that it isn't the way in. Having beaten the place, the player shouldn't have to trudge back through it. Leave it out only for a good reason, and write the reason down. What it is depends on the place: a bar you lift, a bridge you lower, a ledge to drop from, a hole into the sea, a stair behind a false wall. If it's a drop, somebody could try to climb up it, so read "Ways that only work one way" in section 10.
 - **Traps can always be spotted, and it's always hard.** Somebody patient who knows how to look could find nearly any trap before it goes off. Most people won't, the first time (section 8).
 - **Ambushes and enemies owe the player no sign at all.** They know next time. Somewhere that looks safe can be the worst place in the building.
 - **Healing is potions and beds.** A bed is a bonfire. Anyone who runs out loads an earlier save, or leaves, rests and buys more.
 - **Whoever built it had a reason.** Every trap, gate and puzzle was made by the people who built the place or the people who live there now, and it did a job for them.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
-- **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
+- **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out, whatever order the player got there in, by a climb nobody expected too. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
 - **An ambush can be very simple.** Somebody round a corner or in a niche is enough. Where they come from is chosen each time (section 9).
-- **The player can climb.** Any plain wall in the dungeon can be climbed as far as their stamina lasts, so every design has to allow for it, and some should use it (section 10).
+- **The player can climb.** Any plain wall in the dungeon can be climbed as far as their stamina lasts, so every design has to allow for it, and some should use it. A drop, a pit or a ladder kicked down works one way only if it's tall enough or leans out. With potions somebody will still get up it now and then. That's allowed, and the dungeon can still be finished when they do (section 10).
 - **Different characters solve some things differently,** where that comes naturally. A fire spell and a torch both light the oil. If a room needs a spell, the scroll is in the dungeon, and the spell is on sale somewhere the player has been.
 - **Cover is decided, everywhere.** For each area, decide whether there's anything to get behind, under or on top of, what it stops, whether it lasts, and what it's for. No cover at all is a good answer when you chose it. The room of a major boss has cover made for that fight (sections 9 and 10).
 - **A room with a boss in it is built for that boss.** Its size, height, floor and cover are decided with the fight, before the rooms round it (section 9).
@@ -58,11 +58,21 @@ The highest climb, from one ledge to the next, that everybody may have to make:
 
 | Danger band | Metres | What a mage has to add, by potion or spell |
 |---|---|---|
-| Settled (D1) | 14 | 7 stamina |
-| Wild (D2) | 18 | 25 stamina |
+| Settled (D1) | 14 | 6 stamina |
+| Wild (D2) | 18 | 24 stamina |
 | Dangerous (D3) | 22 | 42 stamina |
-| Deadly (D4) | 27 | 68 stamina |
+| Deadly (D4) | 27 | 67 stamina |
 | Lethal (D5) | 33 | 94 stamina |
+
+How high a wall, a pit or a shaft has to be to work one way, in one climb with nowhere to stand on it, and how much stamina each player would have to add to get up it anyway:
+
+| Danger band | Metres | Health first, no magic | Stamina first, no magic | Mage |
+|---|---|---|---|---|
+| Settled (D1) | 17 | 19 stamina | 7 stamina | 27 stamina |
+| Wild (D2) | 26 | 52 stamina | 10 stamina | 80 stamina |
+| Dangerous (D3) | 35 | 85 stamina | 13 stamina | 133 stamina |
+| Deadly (D4) | 43 | 111 stamina | 9 stamina | 179 stamina |
+| Lethal (D5) | 56 | 157 stamina | 10 stamina | 255 stamina |
 
 How many hits kill each of them (health first / stamina first / mage):
 
@@ -74,6 +84,26 @@ How many hits kill each of them (health first / stamina first / mage):
 | Deadly (D4) | 6 / 4 / 2 | 3 / 2 / 1 | about 142 health |
 | Lethal (D5) | 5 / 3 / 2 | 3 / 2 / 1 | about 237 health |
 
+What one good blow of each player does, an ordinary one and then a heavy one:
+
+| Danger band | Health first, no magic: a swing of the sword, then a power attack | Stamina first, no magic: a fully drawn arrow, then the first arrow, from hiding | Mage: a fire spell, then the same spell from both hands |
+|---|---|---|---|
+| Settled (D1) | 9, then 19 | 20, then 40 | 25, then 55 |
+| Wild (D2) | 15, then 31 | 34, then 69 | 31, then 69 |
+| Dangerous (D3) | 29, then 58 | 67, then 133 | 60, then 132 |
+| Deadly (D4) | 45, then 91 | 98, then 197 | 90, then 198 |
+| Lethal (D5) | 69, then 138 | 141, then 282 | 90, then 198 |
+
+How much health to give each kind of enemy, how many good ordinary blows that is (health first / stamina first / mage), and how long it takes:
+
+| Danger band | An ordinary enemy | A strong one, a miniboss | A lesser boss | Each stage of a major boss | A major boss of 3 stages, in all |
+|---|---|---|---|---|---|
+| Settled (D1) | 45 health, 5 / 3 / 2 blows, 5 to 15 seconds | 130 health, 15 / 7 / 6 blows, 30 to 60 seconds | 240 health, 27 / 12 / 10 blows, 1 to 2 minutes | 185 health, 21 / 10 / 8 blows, 1 to 2 minutes | 555 health, 3 to 5 minutes |
+| Wild (D2) | 75 health, 5 / 3 / 3 blows, 10 to 15 seconds | 230 health, 16 / 7 / 8 blows, 40 to 65 seconds | 430 health, 29 / 13 / 14 blows, 1.5 to 2.5 minutes | 330 health, 22 / 10 / 11 blows, 1.5 to 2 minutes | 990 health, 4 to 5.5 minutes |
+| Dangerous (D3) | 170 health, 6 / 3 / 3 blows, 10 to 20 seconds | 460 health, 16 / 7 / 8 blows, 40 to 65 seconds | 870 health, 30 / 13 / 15 blows, 1.5 to 2.5 minutes | 690 health, 24 / 11 / 12 blows, 1.5 to 2 minutes | 2070 health, 4 to 6 minutes |
+| Deadly (D4) | 270 health, 6 / 3 / 3 blows, 10 to 20 seconds | 770 health, 18 / 8 / 9 blows, 45 to 70 seconds | 1450 health, 33 / 15 / 17 blows, 2 to 3 minutes | 1150 health, 26 / 12 / 13 blows, 1.5 to 2 minutes | 3450 health, 4.5 to 6.5 minutes |
+| Lethal (D5) | 410 health, 6 / 3 / 5 blows, 10 to 20 seconds | 1200 health, 18 / 9 / 14 blows, 55 to 70 seconds | 2300 health, 34 / 17 / 26 blows, 2.5 to 3 minutes | 1900 health, 28 / 14 / 22 blows, 2 to 2.5 minutes | 5700 health, 5.5 to 7.5 minutes |
+
 <!-- bands:end -->
 
 The levels come from cutting a normal Skyrim playthrough into fifths. They're estimates, and [the page on danger](danger.md) says where they come from. It's also the one place where the bands are defined, and this table is copied from it.
@@ -81,7 +111,10 @@ The levels come from cutting a normal Skyrim playthrough into fifths. They're es
 - **A Lethal dungeon kills a level 1 player at the first touch,** and it's a proper challenge for somebody at the end of the game.
 - **Blows are counted after armour.** A player at level 50 in good armour loses perhaps half of what the enemy's record says, so the record has to say about twice as much. The page on danger has both figures.
 - **Set each danger by the middle one, stamina first, and then look at the other two.** A warrior can take a hit or two more. A mage in robes takes nearly as many at the start of the game and about half as many from Dangerous country on, and from Deadly country on, a boss's heavy blow kills them outright. That's all right, because a mage has distance, protective spells, healing and helpers. So give them somewhere to use those: a boss room with cover, or a way to be seen from far off.
-- **These are where to start.** One enemy may hit far harder than the rest, and a crushing ceiling kills anybody. Go over them more often than under.
+- **Give enemies the health in the last table,** so that a fight lasts as long as it should. It's counted after armour, like the blows. If an enemy's armour turns a third of a blow, put a third less health on its record. The blows are only the ones that land, and the times have the walking round, the dodging and the waiting in them.
+- **An ordinary enemy is quick and dangerous.** A major boss is long. In every band a stage lasts a minute or more for somebody who makes no mistakes, and a first-time player will spend far longer on it, over many tries.
+- **A mage runs out of magicka long before a boss runs out of health.** Leave them a way to get it back, such as potions, somewhere to wait, or something in the room that does the hurting.
+- **All these are where to start.** One enemy may hit far harder than the rest, and a crushing ceiling kills anybody. A boss may have twice the health, or half of it with four stages. Go over the figures for danger more often than under. None of the lengths of fights has been timed in the game yet.
 
 ## 2. The five kinds
 
@@ -114,7 +147,7 @@ that poisons it. In Frostflow Lighthouse you read a family's end as you go down 
 
 | Shape | What it does for the player | Look at |
 |---|---|---|
-| A ring that ends above where you came in | You drop down beside the door and see how it fitted together | Swindler's Den, Shimmermist Cave |
+| A ring that ends above where you came in | You drop down beside the door and see how it fitted together. The drop is too high to climb on the way in, or leans out | Swindler's Den, Shimmermist Cave |
 | One great room crossed at several heights | Every level shows you the ones you've been on and the ones you haven't | Embershard Mine, Ustengrav |
 | Down a shaft, and out at the bottom | Each floor is a decision to go on | Urshilaku Burial Caverns in Morrowind |
 | In at the foot of a hill and out at the top | You come out in daylight, somewhere new | Volskygge |
@@ -225,7 +258,7 @@ The player goes through a place that has been arranged against them, dies, and g
 
 1. **One rule that changes how you move or fight in here,** in a sentence. The dead get up at every bell. You can't see the floor. You have to be cursed to hurt them. Levels without one are the ones players call samey.
 2. **One change that the player makes and can see.** The bell falls. The water drains. The bridge turns. It makes a place they know into a different one. When it comes is up to you, and there can be more than one.
-3. **Draw the route as a line that crosses itself.** Short ways back open from the far side: a barred door, a lift, a ladder to kick down, a hole you can now climb.
+3. **Draw the route as a line that crosses itself.** Short ways back open from the far side. A barred door, a lift that's called from the top and a lowered bridge do that at any height. A ladder to kick down, a pit or a shaft does it only if the wall beside it is too high to climb or leans out. Section 10 has the heights.
 4. **Write it as a list of moments,** 25 to 50 of them, in order, with distances. Each says what's there, what kills you, and what somebody who knows does about it. The table in the Tolling Tower is the form.
 5. **Shape the deaths.** Some come one on top of another, and some come just when the player has relaxed. A quiet stretch is worth more when they've learnt not to trust it. Where they fall is part of the character of the level, so don't use the same rhythm as another one.
 6. **Think about hiding a bed.** People remember Sen's Fortress for the one over the edge of the balcony.
@@ -247,7 +280,7 @@ There are 27 kinds in Dark Souls, with the rooms, in [the catalogue](../research
 | Leave it alone | The egg carriers in Quelaag's Domain | The sick man in the corner, who screams if he's touched |
 | The price of the prize | The dragon in the Valley of Drakes | A good shield at the end of a ledge that an archer watches |
 | Where the floor isn't | Blighttown's planks | Boards over the shaft; the nailed ones hold |
-| Falling isn't always death | Sen's tar pit, the Depths holes | You land somewhere worse, with something in it, and a way back up |
+| Falling isn't always death | Sen's tar pit, the Depths holes | You land somewhere worse, with something in it. The way back is a long one, or a climb |
 | Turn it on them | The boulders, once you reach the machine | Let the cage down on the people below |
 | You're supposed to run | The Asylum Demon, the first time | Something you can't hurt yet, and a gate you can reach |
 | Where the safe place is | The balcony bonfire in Sen's | Over the edge, or behind the cupboard |
@@ -539,7 +572,7 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
    can reach. A crocodile 8 metres long fights in a court 34 metres across. The largest monsters (a 39-metre serpent, a 26-metre kraken) don't come indoors: they have a flooded hall, a sea cave or the open sky, and may show only a part of themselves. Then choose the cover, the floor and the light, by "Using the room" below.
 4. **How they come in.** Seen from far off, heard for an hour, already sitting there, taken for somebody else, or out of nowhere. Which of those fits who they are?
 5. **Five to seven attacks.** For each, what it looks like, what to do, and what you get for doing it. They should ask for different things from the player: patience, nerve, moving in, getting away, not drinking just now. Build the set from the body and the weapon, so that no two bosses have the same one.
-6. **When you get to hit back.** After which attacks, and for how long. More than one good opening.
+6. **When you get to hit back.** After which attacks, and for how long. More than one good opening. Then take their health from the table in section 1, and count: how many blows does each opening give, and so how many openings does the fight need?
 7. **Whether it changes,** and when. The boss of a major dungeon always does, in several stages (below). Elsewhere many good fights do and some don't. It could be set off by their health, by the time, by where you are or by something you did. If it changes, it isn't only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
 8. **How the dungeon comes into it.** In a major dungeon, what you've learnt matters here. Elsewhere it may.
 9. **How it's won another way,** where it comes naturally: drained, crushed, talked down, poisoned.
@@ -573,7 +606,7 @@ This goes further than Dark Souls did. [Six of its 26 boss rooms](../research/du
 
 Breaking a pillar in the middle of a fight is something Skyrim's files allow, and a few of its own places do it. We haven't tried it. It's in [the plan for the next big session](../phases/next-big-session.md), and if it fails, the boss's room is changed.
 
-**Minibosses** are one good idea each. A strong ordinary enemy in a bad place counts: Havel, at the bottom of a narrow stair. Three attacks and a room are enough.
+**Minibosses** are one good idea each. A strong ordinary enemy in a bad place counts: Havel, at the bottom of a narrow stair. Three attacks and a room are enough. Section 1 has their health.
 
 **Hits land where the body is.** Our combat uses Precision, a mod in which a bite hurts you only if the jaws reach you. Every creature we choose as a boss has to work that way for its bites, claws and tail, the hydra included. Some already do. The rest is work for [the next big session](../phases/next-big-session.md). A boss can still have attacks that cover an area, such as breath, a stamp or a wave, where that's how the attack was designed.
 
@@ -591,7 +624,7 @@ What can change between one stage and the next. Choose what fits who they are:
 
 What makes the stages good:
 
-- **Each one is a fight in itself,** with its own attacks, its own openings and its own health. A boss who only gets faster hasn't changed.
+- **Each one is a fight in itself,** with its own attacks, its own openings and its own health (section 1 has a figure for each band). The stages needn't be equal. A boss who only gets faster hasn't changed.
 - **The change is a moment.** It's seen and heard, and it takes a few seconds in which nobody can hurt anybody.
 - **The last isn't always the hardest.** It can be short and savage, or sad.
 - **The player isn't told how many there are.**
@@ -713,7 +746,33 @@ Climbing is one of the player's ordinary abilities in our game, everywhere and f
 | A way down | A shaft you climb down in stretches, because the fall would kill you |
 | In a fight | Somewhere to get out of the beast's reach, for as long as your stamina lasts |
 
-**When a wall mustn't be climbed,** because it would skip a puzzle: put a ceiling or a wide ledge over it, or make it lean out over the climber by a third of a right angle or more. The mod can follow a small overhang, so a slight lean isn't enough. The plan checker knows nothing about climbing, so look at every wall between two places that a puzzle keeps apart, and write in as a way any that can be climbed.
+**When a wall would skip a puzzle,** close it properly. Put a ceiling or a wide ledge over it, or make it lean out over the climber by a third of a right angle or more. The mod can follow a small overhang, so a slight lean isn't enough. Height alone won't do here, because a potion beats it.
+
+### Ways that only work one way
+
+A ladder you kick down, a pit you drop into, a shaft, a slope you slide down, a ledge over the front door. Dark Souls is full of them, and they're good here as well. But our player can climb the wall beside the ladder, so each of these needs one of two things:
+
+- **Height.** Too far for the band's best climber, the stamina-first one, with nothing drunk. Section 1 has the height for each band, beside what each player would have to add. It has to be one climb, with nowhere on it to stand and get stamina back.
+- **Or a shape that can't be climbed.** The wall leans out, there's a lip over the top, or it comes up through a hole in a roof. This works at any height, so it's the one to use where the drop is short, and most drops in a dungeon are. Choose what this place would have: a mine shaft dug wider at the bottom, a tower with its upper floor sticking out, the undercut bank of a river.
+
+A door barred from the far side, a bridge or a lift has no wall to climb, unless there's another way up beside it. Look for one.
+
+Think about the way down too. Nobody should have to jump off anything as high as the first kind, so give them water, a slope, a rope or a ladder.
+
+**Somebody will still get up a tall one,** with potions, with spells, or by coming back stronger. They've paid for it in time and money, and they've earned it. So:
+
+- Don't punish it. No unseen wall, no guard who appears because they cheated, no door that stays shut because they came the wrong way.
+- They may meet the boss first, or find the prize before the story that explains it. That's fine.
+- **What isn't fine is a dungeon that can no longer be finished.** Wherever they come out, they can go on or get back, without another climb, because the potion has been drunk.
+
+**How to check it.** List every tall wall, pit and shaft that's meant to work one way, and pretend each one has been climbed, at every point in the dungeon. For each, ask:
+
+1. Can they get from there to the end, or out, with an empty bottle?
+2. Is anything they need now behind them, on the far side of something that opens only once?
+3. If they kill the boss, take the prize or meet the person here first, does everything that was waiting for something earlier still happen?
+4. If they pull this lever before that one, does either stop working?
+
+The plan checker does the first two and the last by itself. Write each of those walls as a link of the kind `"climb"`, from the bottom to the top, and it plays the whole dungeon again with every one of them open, in every order. It fails if a climber can get anywhere that the end can't be reached from. For the third, write the boss's death, or the meeting, as an act, and make the way on depend on it. A wall that anybody in the band can climb isn't one of these. Write it as an ordinary way.
 
 ### The mechanics
 
@@ -843,16 +902,16 @@ against the list first:
 Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, and the dungeon's kind, danger band and length.
-2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers and prizes.
+2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers and prizes. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
 3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
-6. **Each boss and miniboss** as in section 9, with the table of attacks. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
+6. **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
 7. **What to build it from:** the kits, creatures, sounds and mechanics. Anything that hasn't been seen working in the game is named.
 
 **Then, in this order:**
 
-1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. It draws the plan as well. It believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies.
+1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. It believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies.
 2. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
 3. **A cold reader.** Another agent is given the room script with the answers cut out and plays it on paper. They choose what to do before they're told what happens. If they solve the hard room at once, it's too easy and goes back. If they've died and can't say what did it, that's a fault too. This tests the puzzles and whether things make sense. It can't tell us how deadly the place is, and **nobody tries to test how often a player dies**: the figures in section 2 are only there to give an idea, and playing it is what settles it.
 4. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
