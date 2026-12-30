@@ -633,3 +633,48 @@ By room, the ten extra models are: the altar's slab in 1; the frame and one ward
 ### To be tried first
 
 The design's seven trials are the right ones in the right order. Add to 1: the second that the player is held. Add to 4: long wedges and not squares, and whether you can see the beast from the lattice. Add to 5: cooling by the head. Do 7 with the chain in its new place.
+
+## Loop 1, round 3: what was done about it (2026-12-30)
+
+The idea, the garden and its wrong plan, the low gallery, the lane and the closet are as they were. `spire.py` was run again after every change to the building, and `puzzle.js` now plays this version at full size.
+
+### The design review
+
+1. **Shooting from the ring in the last part.** *Cured in two ways.* The beast now answers. It gets up, comes to the broken arch by the shortest way, growls, and makes its long leap in at whoever shot it. That lands four to six seconds after the first shot. `spire.py ring` tries it from every dark square that can see the beast, in all nine places of the sun, and it lands on every one. It's back in the light within three seconds, so the cold doesn't slow it. And in that part the staff's mark no longer keeps a wound open, so nothing done from further off than nine metres lasts. The staff still helps in the first two parts. I tried the first of the reader's ideas, a place to lie where the stones hide it from both arches, and there isn't one.
+2. **The reason for the chains.** *Cured.* A chain can pull and can't push, so there are four. Upstairs whoever hauled filled their own racks. In the low gallery the edge of the floor turns that round, and it took two people, on opposite sides of the hollow.
+3. **The surprises table.** *Cured.* The eleven stars are at the north chain. The hood is in the way of whoever is hauling, so the row says where to stand: three steps west, past its end. Section 6 has the beast running to lie under the sun, wherever that is.
+4. **The heap.** *Cured.* It wakes for anybody within three metres of its head. Somebody who comes from the west and stays at the eyes is more than four metres from it.
+5. **The sap.** *Cured.* Rain, an open basin, a pipe with its heights, and a drain that drips into the ring.
+6. **What the mistake costs.** *Cured.* The right figures, 150 at a run and 110 at a sprint, and that the leaves or a potion are needed at a run. That's meant.
+
+The worked examples' table has the two pans and one skin in it now, as the garden's nearest relation.
+
+**Hints before the puzzles.** What the player sees is in `views.md`, and the answers, the wrong tries and the one thing to realise in each room are in `answers.md`. The top of `design.md` sends a reader to the first before it gives anything away.
+
+### The build check
+
+1. **The foot under the lattice.** *Gone,* but for a kerb of 1.2 metres along the sunken bed. Everything was worked out again. The light at a head is the same square for square, and now it lies on the floor as well. Every puzzle has the answer, the metres and the random play that it had. Without the foot, a stone in another storey can throw some light up or down into a walk, so there are tables for that too, and each eye has a sill that keeps it out. The longest run it forces on anybody is one metre. After each pull there's a dark spot at the lattice within ten metres, and the beast waits four seconds before it gets up.
+2. **The trap.** *Both chains moved,* to just round their corners. The beast cuts the corner in `spire.py trap` now. On time it gets no nearer than 8.6 metres. Half a second late it's 7.2, and the lunge falls short. A second late it's 5.3, and the lunge has you.
+3. **The last lever.** *Moved* to the shade behind stone A. Nobody has to leave the shade to pull it. The table of seconds is new.
+4. **Cooling by the head.** *Done,* and the text says to go to the far side of the first bar of shade.
+
+**The smaller ones.** The lizard's middle is at 13,33. The leaf is heaped over a mound. The planters don't face each other where a lizard passes. The levers are King of the Murkmire's own. The anchor chain is at three times its size. The pedestal is sunk. The warden's shield has a held piece to start from. The second of hauling holds the player and gives them back. The Sunfed's health is held up from below at each third. The bright pieces are long wedges. The standing stones are the free-standing column with a point on it, three metres square on the plan, and the fight and the shade were worked out again with them.
+
+**The bill.** All six cuts are taken, the corner column and the eggs are replaced, and it's **14 new models and 11 new surfaces**, counted room by room in section 12. The eggs are six clay bowls, one for each lizard.
+
+**One-way links.** Each one in `plan.json` says why. The checker finds no fault and has nothing to say about them.
+
+### The game on paper
+
+`puzzle.js` was rewritten where it still played the old version: the chains, the sunken bed with its two black eyes, the rack of eleven stones, the sheet of dust, the light from other storeys, the ring, the leap through the arch, the last lever and the way out behind the altar. It tells the player what can be seen and heard, and never what it means. Three things differ from the design because it's on paper. The light changes all at once when the stone stops, and not halfway. Whoever has the staff uses their own shots for it. And "Win the fight" passes over all of what's left of the boss.
+
+| Check | Result |
+|---|---|
+| `check` | No fault |
+| `run`, health-first, stamina-first and mage | Won, 440 seconds each. The script does the first trap in the ring by play and passes over the rest of the fight |
+| `monkey`, 20 plays | No crash |
+| `test_paper_play.py` | 7 passed |
+| The leap from the ring, and the last lever behind stone A | Each played by hand from a state set up for it, and each did what section 6 says |
+| Plan checker | No fault, 21,078 states |
+
+Nothing has been tried in the game. What needs it is in section 12, under "To be tried first".

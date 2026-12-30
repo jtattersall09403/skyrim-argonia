@@ -1,9 +1,10 @@
 """Sunstone Spire on squares of a metre, and the proof of its three galleries.
-  spire.json holds each gallery: walls and stones, doors with their eyes, winches, places of the sun, where you come in and go out.
+  spire.json holds each gallery: walls and stones, doors with their eyes, chains, places of the sun, where you come in and go out.
   python spire.py            prints each gallery's answer with the runs in the light, what's open at each place, wrong tries, and random play
-  python spire.py maps       the plans in letters      python spire.py plan   writes plan.json      python spire.py js   writes spire.data.js
+  python spire.py maps       the plans in letters      python spire.py plan   writes plan.json      python spire.py js   writes the squares and the light into puzzle.js
+  python spire.py trap       the fight's trap, second by second      python spire.py ring   the leap at somebody who shoots from the ring
 A place of the sun is (x,y), each -1, 0 or 1: 7 metres east and south for each step."""
-import heapq,json,random,sys
+import heapq,json,math,random,sys
 from collections import deque
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -27,7 +28,7 @@ def litmap(solid):
 BURN=8                                         # health a second in the light
 H=1.6                                          # a head above the floor: what burns in the upper galleries and on the sand
 CHEST=1.2                                      # in the low gallery the light burns from the chest up, because it comes from under the floor's edge and never lies on the floor
-FLOORS={'altar':34,'high':24,'middle':18,'low':12,'sand':0};HANG={'high':27,'middle':21,'low':8.5,'sand':8.5};DOWN=.5;FOOT=1.6
+FLOORS={'altar':34,'high':24,'middle':18,'low':12,'sand':0};HANG={'high':27,'middle':21,'low':8.5,'sand':8.5};DOWN=.5;KERB=1.2          # the one kerb: along the sunken bed
 def below(d,solid,down=False,h=CHEST):
     """{place: lit squares} for a walk whose floor is above the stone: light only gets to a head if it passes the floor's own level over the hollow.
     down: the stone lies on the sand"""
@@ -46,18 +47,50 @@ def eyes_low(d):
     solid={tuple(c) for c in d['solid']}|{tuple(c) for x in d['doors'] for c in x['sq']};fl=set(RING)|{tuple(c) for c in d['tongue']}|set(LATC);out={}
     for n,e in [(x['name'],x['eye']) for x in d['doors'] if x['name']!='way in']+[('rod',d['rod']['eye']),('outer cup',d['outer']['cup'])]: out[n]=sorted(st for st in STN if from_below(STN[st],tuple(e),d['below'],1.2,fl,solid))
     return out
-def slant():
-    """light between storeys: does the stone, hanging where it lights one walk, reach a head on a walk above it? The lattice of the high and middle walks stands on a solid foot 1.6 metres high"""
-    bad=0
-    for up,lo in(('high','middle'),('high','low'),('high','sand'),('middle','low'),('middle','sand')):
-        z,f=HANG[lo],FLOORS[up]
-        for st in STN:
-            for c in RING:
-                p=STN[st]
-                for i in range(1,200):
-                    t=i/200;x,y=p[0]+(c[0]-p[0])*t,p[1]+(c[1]-p[1])*t
-                    if not(5.5<x<30.5 and 5.5<y<30.5): bad+=(z+(f+H-z)*t)>f+FOOT;break
-    return bad
+OPEN={'high':(24,31),'middle':(18,20.8)}
+def across(key,z,h=H):
+    """{place: squares of an upper walk that a stone hanging z metres above the sand lights, `h` metres above the floor}. The light has to come in between the floor (or the bed's kerb) and the roof"""
+    d=load()['storeys'][key];solid={tuple(c) for c in d['solid']}|{tuple(c) for x in d['doors'] for c in x['sq']};lo,hi=OPEN[key];out={}
+    for st,p in STN.items():
+        out[st]=set()
+        for c in RING:
+            if c in solid: continue
+            t=next(i/800 for i in range(1,801) if i==800 or not(5.5<p[0]+(c[0]-p[0])*i/800<30.5 and 5.5<p[1]+(c[1]-p[1])*i/800<30.5));x,y=p[0]+(c[0]-p[0])*t,p[1]+(c[1]-p[1])*t
+            if lo+(KERB if d.get('bed') and 7.5<x<16.5 and y>30 else 0)<z+(lo+h-z)*t<hi and not any(k in solid for k in RAYS[st,c]): out[st].add(c)
+    return out
+def risk(key,L,p,q):
+    """the longest run in the light that can't be avoided on the way from p to q"""
+    f=S(load()['storeys'][key]).floor0
+    for D in(0,1,2,3,4,5,6,8,10,14):
+        best={p:0};h=[(0,p)]
+        while h:
+            e,c=heapq.heappop(h)
+            for a,b,w in NB:
+                n=(c[0]+a,c[1]+b)
+                if n not in f or(a and b and((c[0]+a,c[1]) not in f or(c[0],c[1]+b) not in f)): continue
+                g=e+w if n in L else 0
+                if g<=D and g<best.get(n,99): best[n]=g;heapq.heappush(h,(g,n))
+        if q in best: return D
+def levels():
+    """the light with the heights in, now that the lattice has no foot"""
+    for key in OPEN:
+        d=load()['storeys'][key];s=S(d);bed={tuple(c) for c in d.get('bed',[])}
+        for h in(0,1,CHEST,H):
+            L=across(key,HANG[key],h);print(key,'lit',h,'m above the floor, of what is lit at a head:',{t:f'{len(L[t]-bed)} of {len(s.lit[t])}' for t in s.st})
+        if bed: print('the bed: the light passes a head there by, metres at its lowest:',round(min(21-(21-18-KERB)*max(abs(c[0]-p[0]),abs(c[1]-p[1]))/12.5*1.0-(16.4+H) for c in bed for p in[STN[t] for t in s.st]),2))
+    for key,z,ts,p,q in(('high',HANG['middle'],[(-1,0),(0,0),(1,0)],(23,1),(18,1)),('high',HANG['low'],list(STN),(23,1),(18,1)),('high',DOWN,list(STN),(23,1),(18,1)),('middle',HANG['high'],[(0,-1),(0,0),(0,1)],(28,36),(28,33)),('middle',HANG['low'],list(STN),(28,36),(28,33)),('middle',DOWN,list(STN),(28,36),(28,33))):
+        L=across(key,z);print(key,'with the stone at',z,': squares lit',{t:len(L[t]) for t in ts},'| longest run you must make from the door to what you came for',max(risk(key,L[t],p,q) for t in ts))
+def lookout():
+    """after each pull, how far it is from the chain to a dark square against the lattice, where the sand can be seen"""
+    for key,d in load()['storeys'].items():
+        s=S(d)
+        for w,(x,y) in d['win'].items():
+            r=[]
+            for st in s.st:
+                if (st[0]-D4[w][0],st[1]-D4[w][1]) not in s.st: continue
+                f,lit=s.area(st,s.opens(st,None));k={'N':4,'S':32,'W':4,'E':32}[w]
+                r.append(min(round(((a-x)**2+(b-y)**2)**.5,1) for a,b in f if (a,b) not in lit and (b if w in 'NS' else a)==k and (g:=(a,b+(1 if w=='N' else -1)) if w in 'NS' else (a+(1 if w=='W' else -1),b)) in LATC and g not in s.solid))
+            print(key,w,'to a dark place at the lattice, metres:',r)
 def boxes(lit):
     """how many upright boxes cover these squares, taken greedily"""
     L=set(lit);n=0
@@ -277,17 +310,17 @@ def plan():
         for w in d['win']:
             for t in map(tuple,d['stations']):
                 u=(t[0]+D4[w][0],t[1]+D4[w][1])
-                if k(u) in sts: acts.append({'at':no+w,'do':f'{key} {w} winch, sun from {k(t)}','if':{'z':z,'sun':k(t)},'set':{'sun':k(u)}})
+                if k(u) in sts: acts.append({'at':no+w,'do':f'{key} {w} chain, sun from {k(t)}','if':{'z':z,'sun':k(t)},'set':{'sun':k(u)}})
     lo=ST['low'];cup=[k(t) for t in [x for x in lo['doors'] if x['name']=='exit'][0]['see']];U,Q,G,LN='8 under the terrace','8 the court','hanging on the court wall','6b the lane'
-    links+=[['4N','4W',{}],['6S','6E',{}],['6S',LN,{'small stone':['dull','spent']}],[LN,U,{'small stone':'lit inside'},'oneway'],[LN,U,{'bolt':1}]]
+    links+=[['4N','4W',{}],['6S','6E',{}],['6S',LN,{'small stone':['dull','spent']}],[LN,U,{'small stone':'lit inside'},'oneway','the slab comes down behind you when the small stone goes dull. Once the bolt on the stair side is drawn it stays up, and that is the next link, open both ways'],[LN,U,{'bolt':1}]]
     acts+=[{'at':'6S','do':'take the small stone','if':{'small stone':'rack'},'set':{'small stone':'dull'}},
       {'at':'6S','do':'fill the small stone at the outer cup','if':{'small stone':['dull','spent'],'z':3,'sun':['-1,-1','0,-1','1,-1']},'set':{'small stone':'lit outside'}},
       {'at':LN,'do':'fill the small stone at the inner cup','if':{'small stone':['dull','spent'],'z':3,'sun':cup},'set':{'small stone':'lit inside'}}]
     acts+=[{'at':q,'do':'the small stone goes dull','if':{'small stone':['lit inside','lit outside']},'set':{'small stone':'spent'}} for q in('6S','6E','6W','6N',LN,U)]
     acts.append({'at':U,'do':'draw the bolt that keeps the last slab up','if':{'bolt':0},'set':{'bolt':1}})
-    links+=[['1','2N',{'z':[0,2,3,4]}],['1','5',{'bar':1}],['9','1',{},'oneway']]
+    links+=[['1','2N',{'z':[0,2,3,4]}],['1','5',{'bar':1}],['9','1',{},'oneway','it is a loading door out of the lift: the slab behind the altar shuts and is part of the carving again, and there is no handle on the outside']]
     up=[t for t in ALL if t[-2:]!='-1'];dn=[t for t in ALL if t[-2:]!=',1']
-    links+=[[U,Q,{'z':3,'sun':up}],[U,Q,{'z':3,'sun':dn}],[U,Q,{'z':[0,1,2,4]}],[U,Q,{'doors broken':[1,2]}],[Q,'9',{'lift':'up'},'oneway'],[Q,G,{},'climb'],[G,Q,{},'oneway']]
+    links+=[[U,Q,{'z':3,'sun':up}],[U,Q,{'z':3,'sun':dn}],[U,Q,{'z':[0,1,2,4]}],[U,Q,{'doors broken':[1,2]}],[Q,'9',{'lift':'up'},'oneway','the gate of the cage shuts by itself when the pin is turned, and the next thing is the screen going dark'],[Q,G,{},'climb'],[G,Q,{},'oneway','it is letting go and dropping back on the sand. The way up is the climb just before it in this list']]
     acts+=[{'at':'2N','do':'haul the sun up from below','if':{'z':[2,3,4]},'set':{'z':1,'sun':'0,0','lift':'down'}},{'at':'3','do':'let the sun down to the middle gallery','if':{'z':1},'set':{'z':2,'sun':'0,0'}},
       {'at':'5','do':'let the sun down to the low gallery','if':{'z':2},'set':{'z':3,'sun':'0,0'}},{'at':'5','do':"lift the bar of the wardens' stair",'if':{'bar':0},'set':{'bar':1}},
       {'at':'4'+ST['middle']['standzone'],'do':'take the shield from the dead warden','if':{'middle shield':'lies'},'set':{'middle shield':'hand'}},{'at':'7','do':'take the rod','once':True},
@@ -321,7 +354,7 @@ def report():
         for l,p,q,st,sh,r in o: print('   ',l,p,'->',q,'sun',st,sh,r[0],'m, in the light:',r[1])
         print('   acts',a['n'],'states',a['states'],'stuck',len(a['dead']),{D:(lambda t:t and (t['n'],len(t['dead'])))(S(d,D).solve()) for D in(3,4,5,6,7,8,10,14.2)},'random',{c:randomplay(d,c) for c in(20,40,100)})
         m=sum(sum(r[1]) for *_,r in o);print('   light on a perfect run',round(m,1),'m:',round(m/5.3*BURN),'health running,',round(m/7.1*BURN),'sprinting; walked',round(sum(r[0] for *_,r in o)),'m; boxes',{t:boxes(s.lit[t]) for t in s.st})
-    print('low eyes and cups see',eyes_low(load()['storeys']['low']));print('squares of a higher walk that the stone reaches from below:',slant())
+    print('low eyes and cups see',eyes_low(load()['storeys']['low']));levels();lookout()
 def closet():
     """the warden's closet, three steps up from the walk: the bar of sun that comes up through its doorway with the sun south-east, and what the slab throws back"""
     d=load()['storeys']['low'];solid={tuple(c) for c in d['solid']}|{tuple(c) for x in d['doors'] for c in x['sq']};door={tuple(c) for c in d['rod']['door']};IN={(x,y) for x in range(-5,-1) for y in range(29,35)}
@@ -344,27 +377,59 @@ def sandlit(x0,y0,nopen,sopen,down=False):
                 if k!=(a,b) and (k in wall or k in T and h<6 or k in arch and h>4): break
             else: out.add((a,b))
     return out
-BEAST={'length':9.0,'warm':5.0,'cold':1.5,'slow':6,'stiff':10,'lunge':6.0}      # the Sunfed's figures, set on our own copy of it
-def trap(late=0.0):
-    """the Sunfed's trap second by second, for each door. Second 0 is when you take hold of the chain, `late` seconds after its head came under the arch (a minus: before).
-    Along its way: 0 is the arch, 14 the chain in the corner. The pull holds you for one second, and the slab falls at the fourth"""
-    p=load()['sand'];out=[]
-    for side,(ax,ay),(wx,wy) in(('south',(18,31),p['win']['S']),('north',(18,5),p['win']['N'])):
-        run=abs(wx-ax);turn=run
-        t=0;head=late*BEAST['warm'];dark=max(0,late);you=turn;rows=[];near=99
-        while t<=11:
-            sp=BEAST['warm'] if dark<BEAST['slow'] else BEAST['cold'] if dark<BEAST['stiff'] else 0
-            if abs(t*2-round(t*2))<1e-6: rows.append((round(t,1),round(you-turn,1),round(head,1),round(head-BEAST['length'],1),round(you-head,1)))
-            near=min(near,you-head);t=round(t+.1,1);head+=sp*.1
-            if head>0: dark+=.1
-            you+=.53 if t>1 and you-turn<40 else 0
-        out.append((side,run,'nearest it comes',round(near,1),'tail inside at 4 s:',[r for r in rows if r[0]==4][0][3]>0,rows))
-    return out
+BEAST={'length':9.0,'wide':2.5,'warm':5.0,'cold':1.5,'slow':6,'stiff':10,'lunge':6.0,'leap':12.0,'up':2.0}      # the Sunfed's figures, set on our own copy of it
+def corridor(a,b,rects,r):
+    n=max(2,int(math.dist(a,b)*10))
+    return all(math.hypot(max(x0-x,0,x-x1),max(y0-y,0,y-y1))>=r for i in range(n+1) for x,y in[(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n)] for x0,x1,y0,y1 in rects)
+def trap(late=0.0,turn=0.0,speed=None,stand=None):
+    """the Sunfed's trap, second by second, at the south arch. The north one is the same turned round. Second 0 is when you take hold of the chain, `late` seconds after its head came under the arch (a minus: before);
+    `turn` is time lost before you run. It goes for you by the shortest way a body 2.5 wide can take, so it cuts the corner. The pull holds you for one second, and the slab falls at the fourth"""
+    p=load()['sand'];R=BEAST['wide']/2;rects=[(4.5,15.5,20,31.5),(20.5,31.5,20,31.5)];lit=sandlit(1,0,True,True)
+    way=[(4.5-R*math.cos(math.radians(a)),31.5+R*math.sin(math.radians(a))) for a in range(0,91,15)]+[(15.6,31.5+R),(16.2,31.5+R)]
+    b=(18.0,31.5);you=start=stand or tuple(p['win']['S']);t=-late;dark=gone=0;tail=None;rows=[];near=99;ran=0
+    while t<13.01:
+        if abs(t*2-round(t*2))<.01 and t>-.01: rows.append((round(t,1),round(ran,1),round(gone,1),round(math.dist(b,you),1)))
+        if t>=-.01: near=min(near,math.dist(b,you))
+        v=(speed or BEAST['warm']) if dark<BEAST['slow'] else BEAST['cold'] if dark<BEAST['stiff'] else 0;m=v*.05
+        dark=0 if t<4 and (round(b[0]),round(b[1])) in lit else dark+.05
+        while m>1e-9:
+            g=next((w for w in [you]+way if math.dist(b,w)>.02 and corridor(b,w,rects,R-.06)),you);L=math.dist(b,g)
+            if L<.02: break
+            k=min(m,L);b=(b[0]+(g[0]-b[0])*k/L,b[1]+(g[1]-b[1])*k/L);gone+=k;m-=k
+        if tail is None and gone>=BEAST['length']+1: tail=round(t+.05,1)
+        t+=.05
+        if t>1+turn and ran<40:                                # round the corner, then up the west side a metre from the wall; at the top it turns east
+            k=5.3*.05;ran+=k;x,y=you;you=(1.0,y-k) if x<=1 and y>1 else (x-k,y) if y>31 and x>1 else (x+k,y)
+    return round(near,1),tail,rows
+def ring():
+    """the third part, both arches broken: every dark square of the ring that sees it lying under the sun, and how soon it lands on whoever shoots from there: up in two seconds, the shortest way, and the leap through the arch"""
+    p=load()['sand'];st=p['steles'];box=[(4.5,15.5,4.5,5.5),(20.5,31.5,4.5,5.5),(4.5,15.5,30.5,31.5),(20.5,31.5,30.5,31.5),(4.5,5.5,4.5,31.5),(30.5,31.5,4.5,31.5),(23.5,26.5,5.5,8.5)]+[(a[0]-.5,b[0]+.5,a[1]-.5,b[1]+.5) for a,b in st.values()]
+    wall=({(x,q) for x in range(5,32) for q in range(5,32) if x in LAT or q in LAT}-{(x,q) for x in range(16,21) for q in LAT})|{(x,q) for a,b in st.values() for x in range(a[0],b[0]+1) for q in range(a[1],b[1]+1)};R=1.2
+    def sees(a,b):
+        m=int(max(abs(a[0]-b[0]),abs(a[1]-b[1]))*8)+1
+        return not any((round(b[0]+(a[0]-b[0])*i/m),round(b[1]+(a[1]-b[1])*i/m)) in wall for i in range(1,m))
+    for t in STN:
+        u=STN[t];lit=sandlit(*t,True,True);sh=[c for c in RING if c not in lit and sees(c,u)]
+        if not sh: print('sun',t,': nobody in the dark can see it');continue
+        best={(2*u[0],2*u[1]):0};h=[(0,(2*u[0],2*u[1]))]
+        while h:
+            d,c=heapq.heappop(h)
+            if d>best[c]: continue
+            for a,b,w in NB:
+                n=(c[0]+a,c[1]+b)
+                if -1<=n[0]<=73 and -1<=n[1]<=73 and d+w/2<best.get(n,1e9) and corridor((n[0]/2,n[1]/2),(n[0]/2,n[1]/2),box,R): best[n]=d+w/2;heapq.heappush(h,(d+w/2,n))
+        out=[]
+        for c in sh:
+            g=(min(35.3,max(.7,c[0])),max(.7,min(3.3,c[1])) if c[1]<5 else min(35.3,max(32.7,c[1])));o=min((d for q,d in best.items() if 3<=math.dist((q[0]/2,q[1]/2),g)<=BEAST['leap'] and corridor((q[0]/2,q[1]/2),g,box,R)),default=None)
+            back=min(math.dist(c,q) for q in lit if not(6<=q[0]<=30 and 6<=q[1]<=30));out.append((None if o is None else round(BEAST['up']+o/BEAST['warm']+1.2+.8,1),c,round(.8+1+back/BEAST['warm'],1)))
+        ok=[o for o in out if o[0]];print('sun',t,':',len(sh),'dark squares see it, the nearest',round(min(math.dist(c,u) for c in sh),1),'m off; it lands on',len(ok),'of them,',min(ok)[0],'to',max(ok)[0],'s after the first shot, and is back in the light after at most',max(o[2] for o in ok),'s in the dark')
+THORN=[[0,14],[4,16],[0,22],[4,26],[33,22],[36,25],[28,4],[11,4],[33,24],[1,15],[29,1]]
 def js():
     """the squares of every level and where the light falls, written into puzzle.js between its two marks"""
     SP=load();W=N+2*K;out={'maps':{},'lit':{}}
     bits=lambda L:format(sum(1<<(y*N+x) for x,y in L),'x')
     for key,d in SP['storeys'].items():
+        bed={tuple(b) for b in d.get('bed',[])};STEP={8:'1',9:'2',16:'1',15:'2'}
         Z=names(d);g=[['#']*W for _ in range(W)];solid={tuple(c) for c in d['solid']};ds={tuple(c):x for x in d['doors'] for c in x['sq']};tong={tuple(c) for c in d.get('tongue',[])};rub={tuple(c) for c in d.get('rubble',[])}
         for x in range(N):
             for y in range(N):
@@ -375,7 +440,9 @@ def js():
                 elif c in solid: ch='#'
                 elif c in LATC: ch=':'
                 elif c in ds: ch=ds[c]['between'][1].lower()
-                else: ch=Z[c].lower()
+                elif c in bed: ch='4' if c in((8,35),(8,36)) else '2' if c==(16,35) else '3' if c==(16,36) else STEP.get(x,'3')      # the sunken bed and its steps; the pier's steps are at its west end
+                elif c not in Z: ch='b'
+                else: ch='w' if key=='middle' and y>=31 and x<8 else Z[c].lower()
                 g[y+K][x+K]=ch
         P={'high':[(23,-1),(8,-1)],'middle':[(21,-1),(28,37)],'low':[(10,37)]}[key];P=[(x,y+i*(1 if y>0 else -1)) for x,y in P for i in range(3 if key=='low' else 4 if y>0 else 3)]
         for x,y in P: g[y+K][x+K]='p'
@@ -388,11 +455,16 @@ def js():
                 for y in range(l['y'][0],l['y'][1]+1): g[y+K][x+K]='a'
             for x,y in l['mouth']: g[y+K][x+K]='a'
         out['maps'][key]='\n'.join(''.join(r) for r in g);s=S(d);out['lit'][key]={f'{a},{b}':bits(s.lit[a,b]) for a,b in map(tuple,d['stations'])}
+        if key in OPEN:                          # and a stone that hangs in another gallery, or lies on the sand
+            for i,z in enumerate((27,21,8.5,DOWN),1):
+                if z!=HANG[key]:
+                    for t,L in across(key,z).items():
+                        if L-bed: out['lit'][key][f'z{i}:{t[0]},{t[1]}']=bits(L-bed)
         if key=='low':
             for t,L in below(d,s.solid|set().union(*s.dsq),True).items(): out['lit'][key][f'd{t[0]},{t[1]}']=bits(L)
         out.setdefault('doors',{})[key]=[{k:x[k] for k in('name','sq','eye','see','black')} for x in d['doors'] if not(key=='low' and x['name']=='exit')]+([{'name':'rod','sq':d['rod']['door'],'eye':d['rod']['eye'],'see':d['rod']['see'],'black':False}] if 'rod' in d else [])
         out.setdefault('win',{})[key]=d['win']
-    d=SP['storeys']['low'];out['lane']={**d['lane'],'outer':d['outer'],'see':[x for x in d['doors'] if x['name']=='exit'][0]['see']}
+    d=SP['storeys']['low'];out['lane']={**d['lane'],'see':[x for x in d['doors'] if x['name']=='exit'][0]['see']}
     p=SP['sand'];g=[['#']*W for _ in range(W)]
     for x in range(N):
         for y in range(N): g[y+K][x+K]='u' if not(5<=x<=31 and 5<=y<=31) else '#' if x in LAT or y in LAT else 'c'
@@ -404,7 +476,7 @@ def js():
     out['maps']['sand']='\n'.join(''.join(r) for r in g);out['lit']['sand']={f'{x},{y},{int(n)},{int(q)}':bits(sandlit(x,y,n,q)) for x in(-1,0,1) for y in(-1,0,1) for n in(True,False) for q in(True,False)}
     for x in(-1,0,1):
         for y in(-1,0,1): out['lit']['sand'][f'd{x},{y}']=bits(sandlit(x,y,True,True,True))
-    m=S(SP['storeys']['middle']);out['thorn']=[[0,14],[4,16],[0,21],[4,26],[9,32],[17,32],[28,32],[33,22],[36,23],[28,4],[11,4],[33,11]]
+    m=S(SP['storeys']['middle']);out['thorn']=THORN
     assert not any((x,y) in m.lit[t] for x,y in out['thorn'] for t in m.st)   # thorn is left only where no light ever falls
     out['sand']={k:p[k] for k in('win','eyes','brake','stair','lift','chest')}
     b,m,top=closet();out['closet']={'bar':b,'thrown':m,'top':top}
@@ -416,8 +488,11 @@ if __name__=='__main__':
             q=[show(d)]+[show(d,tuple(t)) for t in (d['stations'] if len(d['stations'])==3 else [[0,0],[1,1]])]
             print('==',k);print('\n'.join('  '.join(r) for r in zip(*q)))
     elif m=='trap':
-        for late in(-2,-1,0,.5,1):
-            for side,run,_,near,_,ok,rows in trap(late): print(side,'chain',run,'m from the arch, head',round(late*5,1),'m past the arch when you take hold: nearest',near,'m; tail inside',ok);late==0 and [print('   ',*r) for r in rows if r[0] in(0,1,2,3,4,6,8,10)]
+        for late in(-2,-1.5,-1,0,.5,1):
+            n,tail,rows=trap(late);print('take hold',late,'s after its head is under the arch: nearest',n,'m; its tail is inside at second',tail)
+            if late==0: print('   second, you have run, its head has come, between you');[print('   ',*r) for r in rows if r[0] in(0,1,2,3,4,6,7,8,9,10,11,12,13)]
+        print('half a second lost in turning',trap(0,.5)[0],'| at 6 m/s',trap(0,0,6)[0],'| with the chain where it was, 4,34:',[trap(x,0,None,(4,34))[0] for x in(0,.5,1)])
+    elif m=='ring': ring()
     elif m=='plan': plan()
     elif m=='js': js()
     else: report()

@@ -267,7 +267,7 @@
       ],
       [
        "hid",
-       21,
+       19,
        39
       ],
       [
@@ -467,30 +467,30 @@
       [
        "a",
        30,
-       27,
+       26,
        3,
-       2
+       3
       ],
       [
        "b",
-       27,
+       26,
        18,
-       2,
+       3,
        3
       ],
       [
        "c",
        16,
        19,
-       2,
+       3,
        3
       ],
       [
        "d",
-       17,
-       29,
+       18,
+       27,
        3,
-       2
+       3
       ]
      ],
      "ways": [
@@ -518,18 +518,18 @@
      "marks": [
       [
        "work",
-       38,
-       8
+       41,
+       9
       ],
       [
        "work",
-       10,
-       40
+       7,
+       39
       ],
       [
        "work",
-       35,
-       24
+       32,
+       29
       ],
       [
        "prize",
@@ -1639,7 +1639,8 @@
      {
       "small stone": "lit inside"
      },
-     "oneway"
+     "oneway",
+     "the slab comes down behind you when the small stone goes dull. Once the bolt on the stair side is drawn it stays up, and that is the next link, open both ways"
     ],
     [
      "6b the lane",
@@ -1671,7 +1672,8 @@
      "9",
      "1",
      {},
-     "oneway"
+     "oneway",
+     "it is a loading door out of the lift: the slab behind the altar shuts and is part of the carving again, and there is no handle on the outside"
     ],
     [
      "8 under the terrace",
@@ -1731,7 +1733,8 @@
      {
       "lift": "up"
      },
-     "oneway"
+     "oneway",
+     "the gate of the cage shuts by itself when the pin is turned, and the next thing is the screen going dark"
     ],
     [
      "8 the court",
@@ -1743,13 +1746,14 @@
      "hanging on the court wall",
      "8 the court",
      {},
-     "oneway"
+     "oneway",
+     "it is letting go and dropping back on the sand. The way up is the climb just before it in this list"
     ]
    ],
    "acts": [
     {
      "at": "2N",
-     "do": "high N winch, sun from 0,0",
+     "do": "high N chain, sun from 0,0",
      "if": {
       "z": 1,
       "sun": "0,0"
@@ -1760,7 +1764,7 @@
     },
     {
      "at": "2N",
-     "do": "high N winch, sun from 0,1",
+     "do": "high N chain, sun from 0,1",
      "if": {
       "z": 1,
       "sun": "0,1"
@@ -1771,7 +1775,7 @@
     },
     {
      "at": "2S",
-     "do": "high S winch, sun from 0,-1",
+     "do": "high S chain, sun from 0,-1",
      "if": {
       "z": 1,
       "sun": "0,-1"
@@ -1782,7 +1786,7 @@
     },
     {
      "at": "2S",
-     "do": "high S winch, sun from 0,0",
+     "do": "high S chain, sun from 0,0",
      "if": {
       "z": 1,
       "sun": "0,0"
@@ -1913,7 +1917,7 @@
     },
     {
      "at": "4E",
-     "do": "middle E winch, sun from -1,0",
+     "do": "middle E chain, sun from -1,0",
      "if": {
       "z": 2,
       "sun": "-1,0"
@@ -1924,7 +1928,7 @@
     },
     {
      "at": "4E",
-     "do": "middle E winch, sun from 0,0",
+     "do": "middle E chain, sun from 0,0",
      "if": {
       "z": 2,
       "sun": "0,0"
@@ -1935,7 +1939,7 @@
     },
     {
      "at": "4W",
-     "do": "middle W winch, sun from 0,0",
+     "do": "middle W chain, sun from 0,0",
      "if": {
       "z": 2,
       "sun": "0,0"
@@ -1946,7 +1950,7 @@
     },
     {
      "at": "4W",
-     "do": "middle W winch, sun from 1,0",
+     "do": "middle W chain, sun from 1,0",
      "if": {
       "z": 2,
       "sun": "1,0"
@@ -1957,7 +1961,7 @@
     },
     {
      "at": "6N",
-     "do": "low N winch, sun from -1,0",
+     "do": "low N chain, sun from -1,0",
      "if": {
       "z": 3,
       "sun": "-1,0"
@@ -1968,7 +1972,7 @@
     },
     {
      "at": "6N",
-     "do": "low N winch, sun from -1,1",
+     "do": "low N chain, sun from -1,1",
      "if": {
       "z": 3,
       "sun": "-1,1"
@@ -1979,7 +1983,7 @@
     },
     {
      "at": "6N",
-     "do": "low N winch, sun from 0,0",
+     "do": "low N chain, sun from 0,0",
      "if": {
       "z": 3,
       "sun": "0,0"
@@ -1990,7 +1994,7 @@
     },
     {
      "at": "6N",
-     "do": "low N winch, sun from 0,1",
+     "do": "low N chain, sun from 0,1",
      "if": {
       "z": 3,
       "sun": "0,1"
@@ -2001,7 +2005,7 @@
     },
     {
      "at": "6N",
-     "do": "low N winch, sun from 1,0",
+     "do": "low N chain, sun from 1,0",
      "if": {
       "z": 3,
       "sun": "1,0"
@@ -2012,7 +2016,7 @@
     },
     {
      "at": "6N",
-     "do": "low N winch, sun from 1,1",
+     "do": "low N chain, sun from 1,1",
      "if": {
       "z": 3,
       "sun": "1,1"
@@ -2023,7 +2027,7 @@
     },
     {
      "at": "6E",
-     "do": "low E winch, sun from -1,-1",
+     "do": "low E chain, sun from -1,-1",
      "if": {
       "z": 3,
       "sun": "-1,-1"
@@ -2034,7 +2038,7 @@
     },
     {
      "at": "6E",
-     "do": "low E winch, sun from -1,0",
+     "do": "low E chain, sun from -1,0",
      "if": {
       "z": 3,
       "sun": "-1,0"
@@ -2045,7 +2049,7 @@
     },
     {
      "at": "6E",
-     "do": "low E winch, sun from -1,1",
+     "do": "low E chain, sun from -1,1",
      "if": {
       "z": 3,
       "sun": "-1,1"
@@ -2056,7 +2060,7 @@
     },
     {
      "at": "6E",
-     "do": "low E winch, sun from 0,-1",
+     "do": "low E chain, sun from 0,-1",
      "if": {
       "z": 3,
       "sun": "0,-1"
@@ -2067,7 +2071,7 @@
     },
     {
      "at": "6E",
-     "do": "low E winch, sun from 0,0",
+     "do": "low E chain, sun from 0,0",
      "if": {
       "z": 3,
       "sun": "0,0"
@@ -2078,7 +2082,7 @@
     },
     {
      "at": "6E",
-     "do": "low E winch, sun from 0,1",
+     "do": "low E chain, sun from 0,1",
      "if": {
       "z": 3,
       "sun": "0,1"
@@ -2089,7 +2093,7 @@
     },
     {
      "at": "6S",
-     "do": "low S winch, sun from -1,-1",
+     "do": "low S chain, sun from -1,-1",
      "if": {
       "z": 3,
       "sun": "-1,-1"
@@ -2100,7 +2104,7 @@
     },
     {
      "at": "6S",
-     "do": "low S winch, sun from -1,0",
+     "do": "low S chain, sun from -1,0",
      "if": {
       "z": 3,
       "sun": "-1,0"
@@ -2111,7 +2115,7 @@
     },
     {
      "at": "6S",
-     "do": "low S winch, sun from 0,-1",
+     "do": "low S chain, sun from 0,-1",
      "if": {
       "z": 3,
       "sun": "0,-1"
@@ -2122,7 +2126,7 @@
     },
     {
      "at": "6S",
-     "do": "low S winch, sun from 0,0",
+     "do": "low S chain, sun from 0,0",
      "if": {
       "z": 3,
       "sun": "0,0"
@@ -2133,7 +2137,7 @@
     },
     {
      "at": "6S",
-     "do": "low S winch, sun from 1,-1",
+     "do": "low S chain, sun from 1,-1",
      "if": {
       "z": 3,
       "sun": "1,-1"
@@ -2144,7 +2148,7 @@
     },
     {
      "at": "6S",
-     "do": "low S winch, sun from 1,0",
+     "do": "low S chain, sun from 1,0",
      "if": {
       "z": 3,
       "sun": "1,0"
@@ -2155,7 +2159,7 @@
     },
     {
      "at": "6W",
-     "do": "low W winch, sun from 0,-1",
+     "do": "low W chain, sun from 0,-1",
      "if": {
       "z": 3,
       "sun": "0,-1"
@@ -2166,7 +2170,7 @@
     },
     {
      "at": "6W",
-     "do": "low W winch, sun from 0,0",
+     "do": "low W chain, sun from 0,0",
      "if": {
       "z": 3,
       "sun": "0,0"
@@ -2177,7 +2181,7 @@
     },
     {
      "at": "6W",
-     "do": "low W winch, sun from 0,1",
+     "do": "low W chain, sun from 0,1",
      "if": {
       "z": 3,
       "sun": "0,1"
@@ -2188,7 +2192,7 @@
     },
     {
      "at": "6W",
-     "do": "low W winch, sun from 1,-1",
+     "do": "low W chain, sun from 1,-1",
      "if": {
       "z": 3,
       "sun": "1,-1"
@@ -2199,7 +2203,7 @@
     },
     {
      "at": "6W",
-     "do": "low W winch, sun from 1,0",
+     "do": "low W chain, sun from 1,0",
      "if": {
       "z": 3,
       "sun": "1,0"
@@ -2210,7 +2214,7 @@
     },
     {
      "at": "6W",
-     "do": "low W winch, sun from 1,1",
+     "do": "low W chain, sun from 1,1",
      "if": {
       "z": 3,
       "sun": "1,1"
