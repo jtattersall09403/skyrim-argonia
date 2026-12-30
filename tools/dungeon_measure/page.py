@@ -249,6 +249,37 @@ def section5() -> None:
                              [[w, k, sum(1 for r in L if r["who"] == w and r["by"] == "a linked trigger"), sum(1 for r in L if r["who"] == w and r["by"] != "a linked trigger")] for w, k in Counter(r["who"] for r in L).most_common()] + [["All", len(L), sum(1 for r in L if r["by"] == "a linked trigger"), sum(1 for r in L if r["by"] != "a linked trigger")]]))
 
 
+def section6() -> None:
+    from tools.dungeon_measure import modded, pieces, traps
+    ix = index.load("mods")
+    ours = set(modded.SHORT)
+    say = modded.SHORT
+    U = modded.used(ix)
+    put("mods used", table(["Mod", "Interiors of its own", "Pieces of the game placed there, the most used", "Pieces of its own placed there"],
+                           [[say[u["plugin"]], u["interiors"], ", ".join(f"{k} {n}" for k, n in u["game"].most_common(6)) or "none", ", ".join(f"{k} {n}" for k, n in u["own"].most_common(8)) or "none"] for u in U]))
+    T = [r for r in traps.rows(ix) if r["plugin"] in ours]
+    placed = lambda r: f"{r['placed_indoors']} in {r['dungeons']}; {r['placed_outdoors']}"          # noqa: E731
+    out = []
+    for r in sorted(T, key=lambda r: (r["group"], list(say).index(r["plugin"]), r["kind"], r["edid"])):
+        trig = r["group"] == "trigger"
+        how = traps.TRIGGERS[r["kind"]] if trig else ("", *traps.TRAPS[r["kind"]]) if r["kind"] in traps.TRAPS else ("", "", "", "")
+        by = ", ".join(f"{k} {n}" for k, n in r["fired_by"].items())
+        fires = how[0] if trig else "; ".join(x for x in (traps.HOW.get(r["kind"], ""), by) if x) or "not placed indoors"
+        odd = next((modded.OTHERWISE[x] for x in r["scripts"] if x in modded.OTHERWISE), None)
+        if odd:
+            fires, how = odd[0], ("", "the player only", "", odd[1])
+        out.append([r["kind"], say[r["plugin"]], r["edid"], r["id"], r["model"].split("\\")[-1] or "no mesh", ", ".join(r["scripts"]) or "none", fires, how[1], how[2], how[3], "none of its own" if trig else steps(r) or "not readable", placed(r)])
+    put("mod traps", table(["Kind", "Mod", "Base", "Id", "Mesh", "Script", "What sets it off", "Who sets it off, or who is hurt", "How it is avoided or disarmed", "Ready again", "Damage, easiest to hardest", "Indoors in dungeons; outdoors"], out))
+    P = [r for r in pieces.gather(ix)[0] if r["plugin"] in ours]
+    put("mod pieces", table(["Piece", "Mod", "Base", "Id", "Record", "Mesh", "Script", "How it is worked", "Can it be undone", "Indoors in dungeons; outdoors"],
+                            [[r["piece"], say[r["plugin"]], r["edid"], r["id"], r["record"], r["model"].split("\\")[-1] or "no mesh", ", ".join(r["scripts"]) or "none", *next((modded.OTHERWISE[x] for x in r["scripts"] if x in modded.OTHERWISE), (pieces.KNOWN[r["piece"]][0], pieces.KNOWN[r["piece"]][2])), placed(r)]
+                             for r in sorted(P, key=lambda r: (r["piece"], r["plugin"], r["edid"]))]))
+    n = modded.scripted(ix)
+    put("mod works", table(["Set-up", "Mod", "How it is worked", "Who is hurt", "What undoes it", "Script", "Pieces that carry it"],
+                           [[what, say[p], how, hurt, undo, ", ".join(k), sum(n[p][x] for x in k)] for p, what, k, how, hurt, undo in modded.WORKS]))
+    jsonl("skyrim-measured-mods.jsonl", T + P)
+
+
 def section8() -> None:
     from tools.dungeon_measure import stealth
     ix = index.load()

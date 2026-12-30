@@ -45,7 +45,7 @@ RULES = [
     ("trap", "spike bed", r"WoodSpikeBed|LongSpikes", None),
     ("trap", "rising platform with spikes", r"NorPlatform01", None),
     ("trap", "floor that opens over a shaft", r"DweShaftTrap", None),
-    ("trap", "tentacle", r"ApoTentacle", None),
+    ("trap", "tentacle", r"ApoTentacle|VineTrap|HistRootTrap", None),
     ("trap", "infected bones", r"InfectedBones", None),
     ("trap", "poison flower", r"PoisonBloom", None),
     ("trap", "exploding spider egg", r"ExpSpider.*Egg", None),

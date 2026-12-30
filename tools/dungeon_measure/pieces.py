@@ -132,7 +132,7 @@ def gather(ix: dict) -> tuple[list[dict], dict, dict]:
     rows = []
     for g, p in want.items():
         b, x = B[g], n[g]
-        rows.append({"id": f"{g & 0xFFFFFF:06X}", "plugin": traps.SOURCE[g >> 24], "edid": b["edid"], "piece": p, "record": b["sig"], "model": b.get("model") or "", "scripts": sorted(b["vmad"] or {}),
+        rows.append({"id": f"{g & 0xFFFFFF:06X}", "plugin": ix["order"][g >> 24], "edid": b["edid"], "piece": p, "record": b["sig"], "model": b.get("model") or "", "scripts": sorted(b["vmad"] or {}),
                      "health": health(b), "placed_indoors": x["in"], "dungeons": len(x["dungeons"]), "in": sorted(x["dungeons"]), "placed_outdoors": x["out"]})
     rows.sort(key=lambda r: (list(KNOWN).index(r["piece"]), -r["placed_indoors"] - r["placed_outdoors"]))
     return rows, by, far
