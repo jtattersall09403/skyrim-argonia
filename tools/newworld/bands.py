@@ -64,6 +64,18 @@ def climb_m(stamina: float) -> float:
     return max(0.0, (stamina - CLIMB_TOP) / CLIMB_PER_S * CLIMB_SPEED / METRE)
 
 
+def must_climb_m(b: str) -> int:
+    """The highest climb, ledge to ledge, that everybody may have to make in a band: what its health-first player does
+    on their own stamina, so that a mage needs help with it."""
+    return int(climb_m(player(b, "health-first")["stamina"]))
+
+
+def help_needed(b: str) -> int:
+    """How much more stamina that climb asks of the band's mage, from a potion or a spell."""
+    metres = must_climb_m(b) - climb_m(player(b, "mage")["stamina"])
+    return max(0, math.ceil(metres * METRE / CLIMB_SPEED * CLIMB_PER_S))
+
+
 def hits_to_kill(raw: float, b: str, health: float | None = None, armour: float | None = None) -> int:
     """How many blows of that size kill the band's player, in their armour (or a given health and armour)."""
     p = player(b)
@@ -129,6 +141,9 @@ def tables() -> str:
 def guide_table() -> str:
     """The short tables the dungeon guide shows."""
     out = players_table()
+    out += ["", "The highest climb, from one ledge to the next, that everybody may have to make:", "",
+            "| Danger band | Metres | What a mage has to add, by potion or spell |", "|---|---|---|"]
+    out += [f"| {band(b)['label']} ({b}) | {must_climb_m(b)} | {help_needed(b)} stamina |" for b in IDS[1:]]
     out += ["", "How many hits kill each of them (health first / stamina first / mage):", "",
             "| Danger band | An ordinary enemy's good hit | A boss's heavy blow | A trap takes |", "|---|---|---|---|"]
     for b in IDS[1:]:

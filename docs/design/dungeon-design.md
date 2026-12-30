@@ -36,6 +36,7 @@ Choose from what this place is, who's in it and what the player has just been th
 - **An ambush can be very simple.** Somebody round a corner or in a niche is enough. Where they come from is chosen each time (section 9).
 - **The player can climb.** Any plain wall in the dungeon can be climbed as far as their stamina lasts, so every design has to allow for it, and some should use it (section 10).
 - **Different characters solve some things differently,** where that comes naturally. A fire spell and a torch both light the oil. If a room needs a spell, the scroll is in the dungeon, and the spell is on sale somewhere the player has been.
+- **Cover is decided, everywhere.** For each area, decide whether there's anything to get behind, under or on top of, what it stops, whether it lasts, and what it's for. No cover at all is a good answer when you chose it. The room of a major boss has cover made for that fight (sections 9 and 10).
 - **A room with a boss in it is built for that boss.** Its size, height, floor and cover are decided with the fight, before the rooms round it (section 9).
 - **How long.** The highest danger band is always long. The two below it are usually long. Lower ones are a mix, and there are long dungeons from the start of the game to the end.
 
@@ -52,6 +53,16 @@ Choose from what this place is, who's in it and what the player has just been th
 | Dangerous (D3) | About 25 | 268 health, 172 stamina, climbs 23 m | 196 health, 244 stamina, climbs 33 m | 172 health, 124 stamina, climbs 16 m |
 | Deadly (D4) | About 35 | 338 health, 202 stamina, climbs 27 m | 236 health, 304 stamina, climbs 42 m | 202 health, 134 stamina, climbs 17 m |
 | Lethal (D5) | About 50 | 443 health, 247 stamina, climbs 34 m | 296 health, 394 stamina, climbs 55 m | 247 health, 149 stamina, climbs 20 m |
+
+The highest climb, from one ledge to the next, that everybody may have to make:
+
+| Danger band | Metres | What a mage has to add, by potion or spell |
+|---|---|---|
+| Settled (D1) | 14 | 7 stamina |
+| Wild (D2) | 18 | 25 stamina |
+| Dangerous (D3) | 22 | 42 stamina |
+| Deadly (D4) | 27 | 68 stamina |
+| Lethal (D5) | 33 | 94 stamina |
 
 How many hits kill each of them (health first / stamina first / mage):
 
@@ -525,7 +536,7 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 1. **Who are they, and why are they here?** One line. The best ones are sad or frightening before they move.
 2. **What do you have to work out?** Say it in one line as well. "Get her to charge into the bell."
 3. **The room.** Decide the size from the boss. A duel often wants a circle 20 to 28 metres across. A beast needs at least four times its own length one way and three the other, and a ceiling half as high again as it
-   can reach. A crocodile 8 metres long fights in a court 34 metres across. The largest monsters (a 39-metre serpent, a 26-metre kraken) don't come indoors: they have a flooded hall, a sea cave or the open sky, and may show only a part of themselves. Then choose the cover, the floor and the light. Every pillar is there for a reason.
+   can reach. A crocodile 8 metres long fights in a court 34 metres across. The largest monsters (a 39-metre serpent, a 26-metre kraken) don't come indoors: they have a flooded hall, a sea cave or the open sky, and may show only a part of themselves. Then choose the cover, the floor and the light, by "Using the room" below.
 4. **How they come in.** Seen from far off, heard for an hour, already sitting there, taken for somebody else, or out of nowhere. Which of those fits who they are?
 5. **Five to seven attacks.** For each, what it looks like, what to do, and what you get for doing it. They should ask for different things from the player: patience, nerve, moving in, getting away, not drinking just now. Build the set from the body and the weapon, so that no two bosses have the same one.
 6. **When you get to hit back.** After which attacks, and for how long. More than one good opening.
@@ -533,6 +544,34 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 8. **How the dungeon comes into it.** In a major dungeon, what you've learnt matters here. Elsewhere it may.
 9. **How it's won another way,** where it comes naturally: drained, crushed, talked down, poisoned.
 10. **What they leave.** Something that was theirs.
+
+**Using the room**
+
+**The room of every major boss has cover designed for that one fight,** and working out how to use it is a large part of working out the fight. If you want to leave it out, write down why. For smaller bosses and strong opponents, decide as you would anywhere (section 10), and nothing at all is a good answer there too.
+
+This goes further than Dark Souls did. [Six of its 26 boss rooms](../research/dungeon-design/v2/cover.md) have real cover, seven more have height or a ledge to use, and the rest are bare. But the ones with something in them show how different it can be:
+
+| Fight | What's in the room | What becomes of it |
+|---|---|---|
+| Ornstein and Smough | Big pillars that stop lightning and a charge, keep the two of them apart, and give you time to drink | Both of them knock the pillars down. The stumps still stop some attacks, and others go over them |
+| Gwyn | Stone pillars that stop his leaps | They last, and he walks round |
+| Gwyndolin | Pillars down a long corridor. You run from one to the next | They last, but he moves further back each time you get there |
+| Asylum Demon, Taurus Demon | A ledge or a tower to drop on him from | He jumps up after you, or breaks it |
+| Father Gascoigne, in Bloodborne | Gravestones that his axe sticks in and his gun can't shoot through | He goes straight through them once he turns into a beast |
+| Waterblight Ganon, in Breath of the Wild | Nothing, until you raise blocks of ice from the water | His spear hits the ice, and that's your opening |
+| Mytha, in Dark Souls 2 | A pool of poison that heals her | You can drain it before the fight, if you've understood the windmill outside |
+
+**How to design it:**
+
+- **Start from the attacks.** For each one, what in the room could answer it? At least two of the boss's attacks should be much easier for somebody who uses the room well.
+- **The boss has an answer too.** They break it, go round it, reach over it, set fire to it, or wait on the far side of it. There's nowhere that somebody can stand for the whole fight and shoot. Check every ledge and corner for that.
+- **Decide how long it lasts.** For ever, for one blow each, until the second stage, until the tide. If it gets used up, the player should be able to waste it.
+- **It changes with the stages.** What saved you in the first is gone in the second, or is in the way, or is being used against you.
+- **Something for each sort of player.** Somewhere for a mage to cast from for a few seconds, somewhere a warrior can fight with their back safe, something for an archer to climb.
+- **The player works it out for themselves.** Nobody tells them. The boss's own attacks can show them: the spear that sticks in the post, the tail that stops at the stone.
+- **Not the same as the last one.** Different in kind, in how long it lasts and in what it's for. Read the list of dungeons (section 13).
+
+Breaking a pillar in the middle of a fight is something Skyrim's files allow, and a few of its own places do it. We haven't tried it. It's in [the plan for the next big session](../phases/next-big-session.md), and if it fails, the boss's room is changed.
 
 **Minibosses** are one good idea each. A strong ordinary enemy in a bad place counts: Havel, at the bottom of a narrow stair. Three attacks and a room are enough.
 
@@ -564,16 +603,16 @@ What makes the stages good:
 
 **Eight to choose from,** for major dungeons and the main quest. None is fixed to a place yet, and which of them the main quest takes is the owner's choice.
 
-| Boss | Country | The stages |
-|---|---|---|
-| **The Fenlord,** a drowned king | Swamp, old halls | He fights sitting down, with a reach that covers the steps. He stands, and his court stands with him. The hall floods to the knee and he comes through the water, fast, without his crown |
-| **A Naga war-chief and the beast they ride** | River country | Rider and beast together. Whichever you kill first, the other goes on: a wild animal with nobody holding it, or a duel on foot with a glass spear |
-| **The stone giant,** Cabrakan, 14 metres tall | Dry mesa, quarries, the oldest Xanmeers | It walks and you run, and bring pillars down on its knees. It falls through the floor and you go after it. It fights the last stage sitting, with its arms, in the dark |
-| **The great hackwing,** 25 metres across | Jungle canopy, a temple roof | It strikes from the air, and you fight from cover. It loses a wing and holds the roof on foot. The roof goes, and it's in the room below with you |
-| **The griffin of the mesa,** 14 metres long | Cliffs and dry uplands | On the cliff path, where it's only passing. At the nest, on an edge. In the cave behind it, where it can't open its wings |
-| **The kraken** | Sea caves, wrecks, the drowned spires | Its arms come over the deck and you cut them. It pulls the ship under. You face the head, on what's left of the hull |
-| **The one who raises the dead** | Any tomb or tower | A mage behind bodyguards. The mage dies, and what they were raising gets up anyway. It puts on the mage's body for the last stage |
-| **The great crab,** Karkinos, 20 metres across | Reefs and tide flats | It's the island you're standing on. The tide goes out and you're under it. The shell breaks, and what's inside is small, quick and frightened |
+| Boss | Country | The stages | How the room is used |
+|---|---|---|---|
+| **The Fenlord,** a drowned king | Swamp, old halls | He fights sitting down, with a reach that covers the steps. He stands, and his court stands with him. The hall floods to the knee and he comes through the water, fast, without his crown | At first you hide from his reach behind the side walls of the steps. Then the hall's pillars, though his court comes round both sides of them. In the flood the long tables float, and stop him for as long as they last |
+| **A Naga war-chief and the beast they ride** | River country | Rider and beast together. Whichever you kill first, the other goes on: a wild animal with nobody holding it, or a duel on foot with a glass spear | A landing full of mooring posts. The beast can't get between them, so it breaks them, and the posts you lost in the first stage are the ones you'd have wanted against the spear |
+| **The stone giant,** Cabrakan, 14 metres tall | Dry mesa, quarries, the oldest Xanmeers | It walks and you run, and bring pillars down on its knees. It falls through the floor and you go after it. It fights the last stage sitting, with its arms, in the dark | The pillars hide you, and they're also the only things that hurt its knees. Each one you use up is one less to hide behind. Below, the cover is whatever fell down with you |
+| **The great hackwing,** 25 metres across | Jungle canopy, a temple roof | It strikes from the air, and you fight from cover. It loses a wing and holds the roof on foot. The roof goes, and it's in the room below with you | Stone crests along the roof, and it tears one off each time it passes. With a wing gone, it can't reach under the stumps. Below, the fallen beams make a cage that you can get into and it can't |
+| **The griffin of the mesa,** 14 metres long | Cliffs and dry uplands | On the cliff path, where it's only passing. At the nest, on an edge. In the cave behind it, where it can't open its wings | Hollows in the cliff, a run apart, with the wind between them. At the nest, a dead tree to hold on to when it beats its wings. In the cave there are ledges, and you want to be above it |
+| **The kraken** | Sea caves, wrecks, the drowned spires | Its arms come over the deck and you cut them. It pulls the ship under. You face the head, on what's left of the hull | The mast, the deckhouse and the hatch, and each arm that comes down takes one of them. You can go below, where it's flooding. At the end there's only what floats |
+| **The one who raises the dead** | Any tomb or tower | A mage behind bodyguards. The mage dies, and what they were raising gets up anyway. It puts on the mage's body for the last stage | Coffins stop the bolts, and that's where the dead get up from. The more of them you wake, the less there is that's safe to stand behind |
+| **The great crab,** Karkinos, 20 metres across | Reefs and tide flats | It's the island you're standing on. The tide goes out and you're under it. The shell breaks, and what's inside is small, quick and frightened | The spines on its back, when it tries to scrape you off. Then its own legs, which move. In the last stage it's the one that hides, among the pieces of its shell, and you have to get it out |
 
 The [Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) has one worked out in full.
 
@@ -604,7 +643,42 @@ Three things to know before using one:
 
 The hydra isn't measured yet, because its plugin has to be downloaded again first. Mods built on another company's models are left out.
 
-## 10. Mechanics, and which go together
+## 10. Cover, climbing and mechanics
+
+### Cover
+
+Cover is anything in a room that changes what can reach you: something to get behind, on top of, under or inside. It decides how a fight goes as much as who's in it. **Think about it for the whole dungeon at once,** and then for each area. It doesn't have to be everywhere. What matters is that somebody decided.
+
+**For the whole dungeon.** Go through it from the door to the end and say where a player has something to hide behind and where they haven't. Is there a reason for the change? A place can start full of cover and lose it. It can teach the player to trust one kind of shelter, and then put somebody behind it. If every room has four pillars, nobody has decided anything.
+
+**For each area, answer these:**
+
+- **Is there any?** If there isn't, what does that do to the player, and is it what you want?
+- **What is it, in this place?** It belongs to the people who built or use the room. A bandit's cover is tables, carts and barrels. A tomb's is coffins and niches. A cave's is roots, boulders and water.
+- **What does it stop, and what gets past?** Arrows, a charge, a sweep, fire, a look. A rail stops a rush and no arrows. A curtain stops a look and nothing else. A pillar stops a bolt, and a spear comes round it.
+- **How long does it last?** For ever, for one blow, until somebody sets fire to it, until the tide comes in.
+- **Who else uses it?** The archer behind the cart, the man waiting on the other side of the pillar, the snake that lives in the barrel.
+- **What does it cost to use?** You can't see. You can be cornered. It's on the wrong side of the room. It's where the trap is.
+
+**Kinds of it,** to widen the choice:
+
+| Kind | For instance |
+|---|---|
+| It stays | A stone pillar, a coffin, a boulder, a bend in the passage |
+| It breaks | A wattle screen that takes two blows, a rotten pew, a pillar that a big enough beast can knock down |
+| It burns | Barrels of pitch. They stop arrows, until one of the arrows is alight |
+| It moves | A stone on a track, a cart you push, a lift, a beast walking between you and the archer |
+| It comes and goes | Water that rises over it, a gate that lifts, smoke, a cloud across the moon |
+| Height | A ledge to get out of reach, and to jump down from with a blade. A stair where only one can come at you |
+| Depth | Under the water, down a hatch, in the ditch, under the table |
+| Somebody else | A shield-bearer you keep between yourself and the bowman |
+| You make it | A table you turn over, a door you shut, a body, a wall of ice |
+| It lies | The niche with somebody in it. The pillar that's the trigger. The one safe corner, which is where everybody goes |
+
+**Where it's left out on purpose.** A bridge with an archer at the end. An empty floor in front of something huge. The last ten metres to the door. Those work best straight after somewhere with plenty.
+
+Stealth dungeons are made of cover, and section 7 has more about it. There, what matters is being seen. Here it's being hit.
+
 
 ### Climbing
 
@@ -612,14 +686,17 @@ Climbing is one of the player's ordinary abilities in our game, everywhere and f
 
 **How far they get in one go** depends on their build more than anything (section 1 has every figure). By the end of the game an archer or a thief who put stamina first can climb about 55 metres, a warrior who put health first about 34, and a mage about 20. At the start they all manage about 14. These are worked out from the mod's own figures and haven't been tried in the game.
 
-- **A climb that everybody has to make** is no more than 8 metres from one ledge to the next. In Dangerous country and above it can be 12, which even a mage can do.
-- **A higher one is for somebody who has worked at it,** or who has brought potions. Put something good up there: a way round a guard, a chest that shines from below, a hole into the room above, a place to drop on somebody from.
+- **Don't make a climb easy so that everybody can do it bare-handed.** People have ways to go higher, and working out that they need one is part of the climb. A stamina potion can be drunk on the wall. The mods we play with have two spells that raise stamina for a minute, by 35 and by 70, which is about 5 and 10 metres more. Clothes, food and blessings can do it too.
+- **So a climb that everybody has to make** can be as high as the warrior of that danger band gets with nothing: 14 metres in Settled country, rising to 33 in Lethal (the table in section 1). A mage needs one potion or one spell to do it. Then make it harder with whatever is on the wall (below).
+- **It can be higher still,** if the dungeon holds what's needed: a cache of potions, a scroll, a ledge that has to be found.
+- **Nobody can be left at the bottom for good.** If somebody drops into a place and can't climb out without a potion they haven't got, there has to be another way out, or the way to go on has to be there.
+- **A higher one that leads to something extra** can be as high as you like. Put something good up there: a way round a guard, a chest that shines from below, a hole into the room above, a place to drop on somebody from.
 - **A wall is the same height for everyone.** A new player who can't get up it comes back later.
 
 **How it works** (some of it is [still to be made](../phases/next-big-session.md), and we design as if it were):
 
 - Stamina goes while they move, and holding still costs nothing. None comes back until they stand on something. At nothing they fall, and are hurt as the game's own falls hurt.
-- They can leap sideways or upwards for a piece of their stamina, pull themselves over an edge, and drink a potion while they hang.
+- They can leap sideways or upwards for a piece of their stamina, pull themselves over an edge, and drink a potion while they hang. A spell that adds stamina has to be cast before they start, because their hands are full.
 - They can't climb with a weapon drawn, while creeping, or straight out of deep water. So whoever climbs arrives with nothing in their hands.
 - They can climb anything solid that stays still and is steeper than about 45 degrees: stone, timber, roots, a tree, a wrecked hull. They can't climb anything that moves, such as a lift, a gate or a boss.
 
@@ -749,11 +826,12 @@ checked by a program: every material in every recipe has a source, and nothing c
 6. What's the prize, and would you walk back for it?
 7. What does the player do here that they don't do in any other?
 
-**One list for the whole province.** It holds a row for each dungeon. Each row says the kind, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight and how it begins, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read
+**One list for the whole province.** It holds a row for each dungeon. Each row says the kind, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight, how it begins and how its room is used, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read
 against the list first:
 
 - No mechanic is the main one twice, unless the second is a different size and does something new with it. A pair is never used twice.
 - No boss fight of the same kind in two neighbouring places.
+- No two major bosses whose rooms are used in the same way. If one has pillars that get knocked down, the next has something else.
 - No two neighbours of the same kind, shape and light.
 - No habit. If the last three all open with an ambush at the door, or the short way out is always a lever and a gate, this one does it differently.
 - No trick twice. A second foreman who locked his men in isn't a surprise.
@@ -766,10 +844,10 @@ Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, and the dungeon's kind, danger band and length.
 2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers and prizes.
-3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
+3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
-6. **Each boss and miniboss** as in section 9, with the table of attacks.
+6. **Each boss and miniboss** as in section 9, with the table of attacks. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
 7. **What to build it from:** the kits, creatures, sounds and mechanics. Anything that hasn't been seen working in the game is named.
 
 **Then, in this order:**
@@ -781,4 +859,4 @@ Nothing is built until all of this is there, in the form the examples use.
 5. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
 6. **The owner plays the first of each kind,** and the first of each kind of boss. How a fight feels is theirs to judge. What they say changes the numbers and this guide.
 
-**To be tried in the game first,** because many designs rest on them: a lever tied to the gate it moves by our own place builder; a stone that moves on a track with somebody walking behind it; water that rises in a room with people in it; a floor that gives way; whether people and beasts can be led onto a trap; someone rising out of water; a boss who changes at half health; and Shed Skin, if the powers are wanted. For stealth dungeons: how far off guards notice you, how long they search, whether they keep to their timetable after a save, and a floor that makes a noise.
+**To be tried in the game first,** because many designs rest on them: a lever tied to the gate it moves by our own place builder; a stone that moves on a track with somebody walking behind it; water that rises in a room with people in it; a floor that gives way; a pillar that breaks in the middle of a fight, with people and beasts still finding their way round what's left; whether people and beasts can be led onto a trap; someone rising out of water; a boss who changes at half health; and Shed Skin, if the powers are wanted. For stealth dungeons: how far off guards notice you, how long they search, whether they keep to their timetable after a save, and a floor that makes a noise.

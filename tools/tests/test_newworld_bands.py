@@ -26,7 +26,8 @@ def test_each_band_has_three_builds_and_no_trap_takes_a_whole_mage():
         war, arc, mage = (B.player(b, w) for w in ("health-first", "stamina-first", "mage"))
         assert war["health"] > arc["health"] > mage["health"] and arc["stamina"] > war["stamina"] > mage["stamina"]
         assert B.player(b) == arc and arc["health"] * B.band(b)["dungeon"]["trap_share"] < mage["health"]
-        assert B.climb_m(mage["stamina"]) > 12      # a climb everybody has to make
+        assert B.climb_m(war["stamina"]) >= B.must_climb_m(b)
+        assert 0 < B.help_needed(b) <= 100      # one potion or spell, never none: the mage has to bring something
 
 
 def test_dungeon_dangers_rise_with_the_band_and_d5_kills_a_new_character_at_once():

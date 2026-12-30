@@ -40,14 +40,14 @@ A version of our own, from the same source. The code is GPL-3.0-only, so ours is
 
 1. A 100-stamina character on a tall wall: the height at which they fall, beside the arithmetic (about 12 m with the pull over the top; 200 stamina, about 27 m).
 2. A rest on a ledge in the middle gives the stamina back.
-3. A stamina potion drunk on the wall.
+3. A stamina potion drunk on the wall. How much each strength gives in our game, and over how long: Apothecary changes the game's own, and its records haven't been read for this. Magic Expanded's two spells (Fortify Stamina 35 and 70 for 60 seconds) cast before a climb: does the stamina they add carry the climber further, and what happens when the spell ends on the wall?
 4. Running out with a corner, an overhang and a leap in hand; no grab again in the fall.
 5. Indoors as well as out. No climb has been tried in an interior.
 6. Saving and loading on a wall.
 
 ### What it touches
 
-- Places and quests that ask for a climb are read again for height: any climb that a quest leans on is no more than 8 m between ledges, or has another way. Known: Fort Gysilla's curtain wall and the council house's stilts (Thieves' line), the hull and
+- Places and quests that ask for a climb are read again for height: any climb that a quest leans on is no higher between ledges than its danger band allows ([dungeon-design](../design/dungeon-design.md), section 1), or has another way. Known: Fort Gysilla's curtain wall and the council house's stilts (Thieves' line), the hull and
   the summit cairn (Pirates' line), the curtain wall by night (Chainbreakers' line).
 - `docs/controls.md`, the help text and `docs/research/skyrim/minor-place-promises.md`, section 5.
 - [dungeon-design](../design/dungeon-design.md), section 10, is written for the new way already, with a height for the player of each danger band ([danger](../design/danger.md)). When the real heights are measured, correct `climb_m` in `tools/newworld/bands.py` and write both pages again.
@@ -109,7 +109,8 @@ The hydra of main quest 18 is designed as four actors, each switched on as the l
 1. **Make the two blocks once:** a second actor brought in as the first dies, with something to cover the change; and one actor who gains an attack at half health. Use the quest form's own words for it if they reach, and add to them if they don't.
 2. When Hydra is downloaded again (section 2), read how it changes from one stage to the next.
 3. Open Vigilant and Unslaad and read how their bosses are made, before anybody says what they do. Study only, unless their terms allow more.
-4. Then the bosses of the designs he has signed off.
+4. **Cover that breaks in a fight.** Each major boss's room is used on purpose in its fight, and some of what's in it is knocked down ([dungeon-design](../design/dungeon-design.md), "Using the room"). Skyrim has breakable columns to start from: `DweDesColumn01Intact` and `CaveGBoulderDes01Intact`, health 100, in Dawnguard and Dragonborn ([measured](../research/dungeon-design/v2/skyrim-measured.md)). Prove one: a boss's blow breaks it, an arrow and a spell stop at it until then, and people and beasts walk round it while it stands and through where it was afterwards.
+5. Then the bosses of the designs he has signed off.
 
 ### Tried in the game before it is called done
 
@@ -117,5 +118,6 @@ The hydra of main quest 18 is designed as four actors, each switched on as the l
 2. One enormous blow in the first stage doesn't skip the second or leave a boss that can't die.
 3. A save made and loaded in every stage, and in the middle of each change.
 4. The player dies in the last stage and loads a save from before the fight: everything is back as it was, the room too.
-5. The player leaves the room, or is thrown out of it, in each stage.
-6. The boss's health bar shows each stage's own health.
+5. The player leaves the room, or is thrown out of it, in each stage. What's broken stays broken in the stage they left, and is whole again only in a save from before the fight.
+6. The player stands on, behind and under each piece of cover for a minute, in each stage: the boss still has something to do about it.
+7. The boss's health bar shows each stage's own health.

@@ -96,7 +96,8 @@ A playthrough is cut into fifths, and each fifth is given a band:
   allowed: they fight from a distance, and have protective spells, healing and helpers. A trap must not be the end of every mage each time, so its figure stays under
   a mage's full health in every band.
 - **Climbs** go by stamina, so the archer gets far higher than the warrior, and the mage barely higher than at the start. A climb
-  that everybody has to make is set by the mage.
+  that everybody has to make may be as high as the health-first player gets unaided, which the mage reaches with one potion or spell. The guide
+  has the figures by band ([dungeon-design](dungeon-design.md), section 1).
 - **Armour.** Skyrim takes 0.12% off a blow for each point of armour, and 3% more for each piece worn, up to 80%
   ([UESP: Armor Rating](https://en.uesp.net/wiki/Skyrim:Armor_Rating), read as a search summary). How much a band's gear really gives
   has not been measured. The working figures are 15% in D1, 25, 35, 45, and 55% in D5. They're used for both builds without magic, though light armour

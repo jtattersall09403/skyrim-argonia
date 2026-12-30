@@ -33,6 +33,9 @@ you can hear it from room 2. By room 6 it has stopped.
 **The turn.** The man on the shelf is the fourth name. He has been there eight days, because the beast is between him and the hoist. When it's dead he asks to come up with you. If you let him, he goes for the foreman with his bare hands,
 and you can help or watch. If you go up alone, the foreman offers you half of the strongbox to forget what you've seen. The box holds a good short sword and four packets of wages with names on them. Two of the families live in the nearest village.
 
+**Cover.** The ledge has none, on purpose: the archer drives you onto the stair, and the stair is where the crate is. In the boiling hall there are barrels, and they're full of pitch, so they stop arrows and they burn. The gas gallery has
+nothing to stand behind that won't be on fire. In the tomb it's the stone bed, which the centipede goes round, and the channel, which it doesn't like to turn beside. The foreman turns his table over and shoots from behind it, and the strongbox is the only thing on your side of the room that will stop an arrow.
+
 **Why it's worth having, with no puzzle in it.** Nearly every room asks for something different. You see the end from the second room. There's a fire that you can start, an enemy who can be made to kill himself, a dangerous other way for people who jump, ore to come back for, and a choice about somebody you've come to dislike.
 The shaft's walls overhang, so nobody climbs from the water to the store.
 
@@ -61,6 +64,8 @@ place on its track at one metre a second, a little slower than you walk.
    stuck in the floor. A lane of darts runs down one side of the room, and it hits him as well as you.
 7. **The prize, 12 by 10.** A buckler of stone-scale that turns arrows and darts for as long as you walk and don't run. A winch here lifts the bars, and you step out into the hall where you started.
 
+**Cover** is the whole dungeon. There's one kind, it moves, and everybody else wants it too. The guardroom is the only place where you don't need it.
+
 **How it grows harder.** First there's a plate, then a stone to walk behind, then a stone with somebody to fight. Then there are two stones and an order, a stone that won't wait, and
 a man who uses one against you. It's one idea all through, and every room changes one thing about it.
 
@@ -86,6 +91,8 @@ old tribe that tested its young here before they went out alone. **Where.** A Da
    Two heads watch the plate, and here they spit every second. A skin on it lasts four seconds, and even a sprint takes five. **The answer:** let the beast come to the skin. It eats, lies down on the plate and
    sleeps, and it weighs more than you do. You have twenty seconds, less however long it puts up with the darts.
 6. **The prize, 14 by 10.** This is where the grown ones came out. The skins of everyone who passed are hanging here, and one is much too big. The power stays yours.
+
+**Cover.** There isn't any to stand behind, in any room. The skin is your cover, because it's what gets hit in your place, and you have to decide where to leave it before you need it.
 
 **The same house without a power.** Take the root away, and put clay figures as heavy as a person on stands by the door. Everything still works. It's
 slower, because the player has to carry them.
@@ -118,6 +125,9 @@ of them to the last fight. **Beds.** One in the camp outside and one hidden on t
 | 12 to 14. Under the tower | A stair down from the gate hall to a dark hall in knee-deep water, a long passage and a small bare room. There's no bell, and no sound at all | Nothing, for a whole minute. One man sits against the wall, and he only wants to know if it's over | |
 | 15. The vault, a ring 26 across and 10 high | The bell lies cracked in the middle, where it fell. The knight-captain gets up from her chair | Below | |
 
+**Cover on the way up.** The causeway has none, so you run it. On the round stair it's one niche, with somebody in it. The urn gallery's curtains hide them and not you. On the outer ledge you can hang below the edge, out of the archer's sight. In the chapel the pews stop the necromancer's bolts and shut you in
+with his two fighters. In the rope hall the king post is the only thing on the beams that stops a crossbow bolt, and it's also the only place to wait. The loft has nothing at all, because the bell is all round you.
+
 **The knight-captain.** She is a person, a head taller than you, with a long spear and a silver shield. The bell was hung to hold her too, and nobody has rung it
 for an hour. All times are first figures.
 
@@ -130,6 +140,9 @@ for an hour. All times are first figures.
 | The knights' chairs, once, at half | She strikes the bell herself. Two of her knights rise | They're weak. Kill them by her chairs, away from her | They don't come back |
 
 **The way out.** Behind her chair a bolted door opens on a short stair, which comes up through a grave slab on the causeway beside the camp. It opens only from below.
+
+**Using the room.** The bell is as high as your chest and never breaks. It stops the charge and the thrown spear, and her thrusts come over the top of it. Six stone chairs stand round the wall. A chair stops one charge or one spear and is gone, and two of them have knights in. So the wall is safe at the start and bare at the end,
+and you finish at the bell.
 
 She can be parried. The best place to fight her is near the bell and the worst is by the wall. **What it is worth:** her spear, which strikes the undead harder; her
 silver collar for the relic-hunter, if you'd rather have his gold; and the last bell-ringer's name, which matters in the village.
@@ -177,13 +190,16 @@ its mouth. That is where you're going. You can see six doors, and only one of th
   drowned chapel, which pours down the wall onto the slab's root and nowhere else. It runs from a tank that fills only when the well is full, and it empties in twenty seconds. So fill the well, shut the inlet, drain it, turn the spout, and run. It's about seventy metres, thirteen seconds without a stop: round the ring, down the stair, past the crab if you left it alive, and under the slab before the root dries.
   A lever inside lifts the slab from behind, so nobody is shut in between it and the face.
 
-**16, the court, 34 across and 12 high. The boss: the cistern's mother,** a crocodile eight metres long. There are three flat stones to stand on, and a socket at each side. It's a fight in three stages, and each has its own health, so what you did in the last one is done.
+**16, the court, 34 across and 12 high. The boss: the cistern's mother,** a crocodile eight metres long. There are three flat stones that come up to your chest, and a socket at each side, set back in a niche. It's a fight in three stages, and each has its own health, so what you did in the last one is done.
 
 | Stage | What she does | What you do |
 |---|---|---|
 | **1. The wave.** Flooded to the waist | You see only the wave. She takes long straight runs, then rolls | Stand on a stone. She comes up to take you off it, with her throat showing for two seconds. When she's had enough she goes to the bottom and stays there, and the court is quiet. Nothing more happens until you drain it |
 | **2. On the floor.** Drained, by the crank | Slow, with armour on her back. She sweeps with her tail, always to the side she isn't looking at, and snaps twice. Each time she's hurt badly she puts herself between you and the nest | Stay behind the shoulder. After the second snap she rests her jaw on the floor |
 | **3. The broken wall.** She goes through the wall of the court and is gone for five seconds | She comes back with the water, through the hole, and it returns every forty seconds for good. She fights as in the first stage while it's high and as in the second while it's low, and two of her young come in with every wave | Choose which socket to be at when it does. Turning it takes two seconds, and she knows where you're going |
+
+**Using the room.** The three stones do a different job in each stage. In the wave they're the only places to stand, and she takes you off them. On the drained floor they're walls: her tail stops at one, and her jaws come over it. When she breaks through, blocks from the wall lie across the court and stop the first rush
+of each wave. She smashes a stone or a block every time she misses you against it, so it's worth choosing which. The niches never break. They're too narrow for her and just right for her young, and you have to stand in one to turn the crank.
 
 A very good player can finish the first stage quickly. After that nobody gets further until they think of the crank.
 
@@ -219,6 +235,8 @@ Times assume a new character in light clothes with no spells, who creeps at 0.67
 
 **If you're seen.** They come for you. The one who saw you is first, and if you kill him quickly it may end there. Otherwise his own crew comes, and the other crew doesn't. In the bale hall that's three more and the sea is behind you. On the
 top row it's three and the boss. After they've searched and found nothing, they go back to their rounds. The dead stay dead, so the next try is easier.
+
+**Cover.** It gets thinner all the way: bales as high as your head, then open graves, then a row of coffins to creep along, then three screens with an armed man between them. The broken ledge has none, because the danger there isn't somebody looking.
 
 **For somebody who would rather fight.** All ten at once would kill anybody of the right level. They come as four and then six, and in every room there's a place to stand. In the bale hall it's the gap between two stacks, where they reach you two at a time. On row one, catch the watcher before he gets
 to the stair, or he fetches the rest. The stair man has a bow and the high ground, and the coffins cover you for eleven metres before you have to charge. The top row is the big fight, in a passage where two can't pass. The boss is last, among his own screens.
