@@ -66,24 +66,7 @@
 
 **A roof fall: what was dropped.** A wire that pulls out a prop, because the cups already use a string. A fall when somebody walks underneath, because nothing in the mine would set that off. What was kept is a fall that you cause yourself, by digging.
 
-**Read beside the Pitch Cut,** the guide's own plain dungeon, by jobs. The last round's reader counted three the same: the climb up the well, a jump off the staging, and the last room shown beside the front door. The jump is gone. This is the count now:
-
-| The job | In the Pitch Cut | Here | The same? |
-|---|---|---|---|
-| The living person you find: where, and what's round them | On a shelf four metres up, with the beast below him | Sitting on the lowest dry step of the sill at the foot of the well, with his feet in the water, right under the boss, where everybody has to pass. Nothing threatens him | No |
-| What they're owed, and what they want | His wages, and to get out | Nothing: he's paid every week. He wants the last bird put back in the lake, and for a year he's been the reason that it hasn't been sold | No |
-| What they do at the end | Goes up and settles with the boss | You never see him come up. He calls up the well when it's quiet, and asks you to send the bird down to him | No |
-| How it ends | You open the barrier, and the front door is there | The front gate opens too, which the guide asks of everybody. But first there's a bird eight metres long to decide about, and it can only leave by that gate or by that well | No |
-| The sound of the place | People singing at their work, heard from the second room, gone by the sixth | Frogs, heard from the top because they're at the bottom. They're louder the further you go, and in the valley you live by listening to them | No |
-| Getting behind the boss | Straight up from the lowest part into the room behind the barrier | The same | **Yes.** It's the best climb in the place, and it stays |
-| The daring short cut | A jump off the ledge into the dark of the great shaft, which misses the middle | There isn't one. Under the staging lies the lower staging, which burned and fell, and a fall on to that costs half of a warrior's health. The other way down is a climb of ten metres in the open, from the archer's own shelf, and it's worth nothing until you've dealt with her | No |
-| The last room, shown at the start | You see it lit, across something that you can't cross, and you open that from inside at the end | You look through the grating of a gate at one bone in a crate, hear the boss's voice, and open the gate from inside at the end | **Yes.** It stays, because the frogs, the saw and the voice behind the gate all start from it |
-| The richest ore | Behind the props | Under a slab with a prop | Nearly |
-| Who shoots first | An archer in a light across a great drop | A miner by a light across a great drop, whose vein you've put a pick into. Somebody who doesn't dig is never shot at from there | Half |
-| The boss's weapon | A bow, from cover | A crossbow, from a platform in the open | Half |
-| What changes the last fight | The rescued man | The fall of Dral, her carpenter | No |
-
-That makes two the same, one nearly, and two by half.
+**Read beside the guide's own plain dungeon, by jobs.** The table is in [comparison.md](comparison.md). Whoever's reviewing this should make their own before they open it.
 
 **The saw, beside Fort Blackdoor's hammer.** That hammer is heard from the boat stop, gets louder on every floor, and hides your noise at the end. This saw is heard at one gate and in one well. It doesn't hide you. It takes two people to pull it, so while it's going two of the three in the hall have both hands on it. When it stops, one of them comes and looks down the well. And the only person in the mine who's on your side can talk to you only while it's going.
 
@@ -638,7 +621,25 @@ So he's always there first, but against somebody who sprints from under the saw 
 
 **Her health.** 870 in all, counted after armour. That's 30 sword blows from a warrior, 13 arrows from an archer or 15 spells from a mage. Dral has 460, which is what the guide gives a strong enemy: 16 blows, 7 arrows or 8 spells, or 6 arrows if the first is from hiding, or 4 spells from both hands. J'mhad has 170, and nobody has to finish him.
 
-**When it changes.** When Dral falls. She says his name. She puts the crossbow down on the boards, carefully, and comes down the steps with a cutlass in one hand and an iron boarding hook in the other. It takes her five seconds and she doesn't hurry. J'mhad throws his boathook away and sits down against the wall. She left six people in the water once, and this time she's come down. It also changes if she has lost half her health before that, and then Dral fights on beside her, which is worse for you.
+**When it changes.** When Dral falls. She says his name. She puts the crossbow down on the boards, carefully, and comes down the steps with a cutlass in one hand and an iron boarding hook in the other. It takes her five seconds and she doesn't hurry. **In those five seconds nothing hurts her, and she hurts nobody,** so standing at the foot of the steps wins no free blows. It's the time to drink, or to get to where you want to be. J'mhad throws his boathook away and sits down against the wall. She left six people in the water once, and this time she's come down. It also changes if she has lost half her health before that, and then Dral fights on beside her, which is worse for you.
+
+**Far off, in the second stage.** She runs at you and hits you. From the foot of the steps it's 20 metres to the south-east corner, which is 3.7 seconds at a run, and 28 to the north-east one, 5.2 seconds. That's the furthest anybody can get from her.
+
+| Who stands still there | What they get in before she arrives | What comes after |
+|---|---|---|
+| An archer | Two arrows, 134 of her 870. In the north-east the bird hides her for the first part of her run, so it's two there as well | A blow every three seconds, 39 and 66 by turns. They're dead at the fourth, about ten seconds after she gets there. They've landed seven arrows in all, and need 13 |
+| A mage | Two spells from both hands, 264 | 60 and 101 by turns, with no armour. They're dead at the third blow, seven seconds after she gets there. They need seven of those spells, and her blows break them off |
+
+So distance is worth two shots, and the rest have to be earned at the bird's corners.
+
+**Her empty platform.** She comes up the steps after anybody who goes there. There's no cover on it, and it's 15 metres from the foot of the steps to its far end, so it's worth less than a corner of the floor. If they drop off the edge, three metres and no harm, she drops off after them. Her crossbow lies on the boards and can't be picked up until she's beaten.
+
+**Back down the well, in the middle of the fight.** Anybody can jump, or be shoved, and the water does no harm. Nobody follows. Everybody up there keeps the health they had, and so do you, apart from what you drink. What's waiting when you've climbed the 22 metres again depends on when you left:
+
+- *In the first stage* it's as if they'd been warned. Dral and J'mhad stand at the kerb and she has the crossbow on it. The bird's tail is three metres away.
+- *In the second* she's there herself, three metres back from the kerb, with Dral beside her if he's still on his feet. She lets you get both feet on the floor. "Up you come, then," she says. She once cut a boat loose from people in the water, and she isn't going to do it twice.
+
+Teeba-Lan doesn't talk while it's going on.
 
 **Somebody on top of the bird.** The boards lean out, so nobody should get there. If somebody does, all of her places can see the top of it, so in the first stage she has never had an easier shot. In the second she says "Come down off that", walks back up her steps and takes up the crossbow again until they do.
 
@@ -717,7 +718,7 @@ Every one of them asks for something different, and holding up a shield is a poo
 | What | From where to where, with heights | When it stops |
 |---|---|---|
 | Water | Rain on the hill (+4 to +7), through the three holes (-8), into the lake, the drowned gallery and the well, which are one water at -34.6. The spill goes down through cracks in the limestone | It doesn't. The mine at -20 is 14 metres above it, and dry |
-| Air | Out of the valley, along the lower gallery (-20), through the gaps in the wall, up the cavern and the passages (-12), up the shaft and out (0). It's warm, so it rises | It doesn't. When the wall's gone there's three times as much, and the cavern smells of leaves |
+| Air | Out of the valley, along the lower gallery (-20), through the gaps in the wall, up the cavern and the passages (-12), up the shaft and out (0). The wind does it. It goes in at the three holes on the hill's back (+4 to +7) and comes out at the stair, on the sheltered side. It smells of leaves because it has come through the wood | On a still day there's hardly any, and the frogs are heard all the same. When the wall's gone there's three times as much, and the cavern smells of leaves |
 | The frogs' noise | The same way as the air | After something heavy falls, for a minute. In the wood, wherever something big is going by. By the pyramid's door, always |
 | Daylight | Through the holes (-8) to the valley (-34) and the ledge (-20), and along the gallery to the wall. Down the wire hole from the hill to the drum (-12). Between the boards into the shaft | At night. Then the cracks in the wall are black, and the frogs still say which way it is. After the truck there's a square of day on the cavern floor |
 | The truck | The winding floor (-12), 24 metres of track to -20, 18 metres of cavern floor, the wall. 1.8 metres wide, in 4.7 seconds | It hits the wall and slews north. Nothing else hangs on the cable. What follows is in room 12 |
@@ -792,7 +793,7 @@ The table has everything that isn't an ordinary room, door, chest, light or pers
 | **Two people sawing** | Each stands at one end of a trestle doing a piece of work that Skyrim's people do with their hands. The saw lies in the cut. The sawdust and the sound do the rest | **Skyrim does it** | Nothing. `SawHorse01`, `Saw01` and Skyrim's sawdust are all held | One planes and one packs |
 | **Safiya on her platform** | A crossbow, and four marks, one of them on the stair. After each shot she's sent to another from which the player can be seen, and stays if there's none. The script asks Skyrim for a clear line from each mark, and that is **to be tried**. She can't leave the platform until the change. How long she takes to wind, whether she can do it walking, and whether she can be stopped after one shot haven't been measured | **To be tried** | One script, which does this and the next two rows. Dawnguard's crossbow under her own name | She's sent to the next mark every six seconds, whether she has shot or not |
 | **Her platform** | Skyrim's scaffold floor with our held planks nailed round it, leaning out ten degrees. It's shut, and there's no floor inside | **Skyrim does it** | Nothing | None needed |
-| **She comes down for Dral** | When he dies, or she has half her health, the script takes the crossbow, gives her the cutlass and hook, says the line and lets her use the steps. Saved in between, she's in whichever stage was reached. If somebody's in the box over the top of the bird, the script sends her back up with the crossbow | **Skyrim does it** | In the script above. A boarding hook, which is a war axe with another look | Sword only |
+| **She comes down for Dral** | When he dies, or she has half her health, the script takes the crossbow, gives her the cutlass and hook, says the line and lets her use the steps. For the five seconds that takes, the script lets nothing hurt her, and that's **to be tried**. Saved in between, she's in whichever stage was reached. She follows somebody up on to the platform by the steps, and off its edge by a drop link, which Skyrim's own dungeons have for their people (`skyrim-dungeons-measured.md`, line 69). If the player goes down the well, the script puts her by the kerb and keeps her health as it was. If somebody's in the box over the top of the bird, the script sends her back up with the crossbow | **Skyrim does it** | In the script above. A boarding hook, which is a war axe with another look | Sword only |
 | **Her bolt** | An ordinary shot. "There you are" | **Skyrim does it.** The line before the shot is **to be tried,** for this and all five below | In the script | The words come when they come |
 | **Her push** | A bash with the crossbow, and the small script's push. "Off my deck!" It comes one second after somebody is within reach of her on the platform, and again a second and a half after each miss, for as long as they're there. She isn't sent to another mark until they're off it | As for Hask | Nothing | A bash, as often |
 | **Cut and back-cut** | Two ordinary one-handed blows. "One. Two." | **Skyrim does it** | Nothing | None needed |
@@ -839,7 +840,7 @@ The table has everything that isn't an ordinary room, door, chest, light or pers
 3. Climbing 22 metres and coming over a kerb beside three people who are woken only by the script. J'mhad letting go of the saw, his run to the kerb and back, and taking the saw up again, all inside 12 seconds. And three things that shouldn't be climbed, because they lean out by ten degrees or more: the staging, the platform and the bird's boards. A jump from her platform across to the top of the bird.
 4. The planks under an alit, and somebody coming after it by the beam.
 5. A vein as a switch, and whether the player can get clear in a second and a half.
-6. Safiya: how long she winds, whether she can walk while she does it, whether she stops after one bolt, the four marks and how the script knows which of them can see the player, the line before each attack, coming down when Dral dies, and the yield.
+6. Safiya: how long she winds, whether she can walk while she does it, whether she stops after one bolt, the four marks and how the script knows which of them can see the player, the five seconds in which nothing hurts her, whether she drops off the platform after somebody, the line before each attack, coming down when Dral dies, and the yield.
 7. The push: a bash at an edge, Pell's hook on the stair, and Pell gone when the rope is untied. Teeba-Lan hit on his step, and whether the splash hides him going.
 8. The alits in the ferns: what they notice through a wall that stops only sight, what they do about somebody out of reach, and the mother at a two-metre doorway.
 9. The two sounds. The saw from the landing, the berths and the foot of the well. The frogs from the landing, the pay office, the squeeze and the winding floor: which way they seem to be. In the wood, how far each patch should reach, and whether somebody with their eyes shut can say where they've stopped.
