@@ -11,7 +11,7 @@
 
 What was added waits in ~/.argonia/state/people-kits/<kit>. The page is out/newworld/people-kits, and beside it people-kits-publish.json:
 `calls`, each the `files` and `remove` of one publish_files call, the page itself in the last. Of the game's things only pictures are on it
-(`rooms-*.bin`); the files of the 3D walk are the kit's own models and our own stand-ins, which `add` checks. The names and ideas of
+(`rooms-*.jpg`); the files of the 3D walk are the kit's own models and our own stand-ins, which `add` checks. The names and ideas of
 the peoples are read from newworld/sources/styles/identities.json and KITS below. His notes are in the page's own database, collection
 `notes`: `scene-<kit>-<scene>` and `kit-<kit>` ({note, verdict: up|down}), `spot-*` ({kit, scene, spot, note}; `deleted` ones are gone),
 `done-<kit>` and `done` ({at}: he has submitted), read with db_list."""
@@ -114,6 +114,14 @@ def pack(files: list, to: Path) -> list:
     return rows
 
 
+def named(scene: Path) -> None:
+    """The scene's sheets, pictures one after another too, under a picture's name: the publisher refuses a picture called .bin."""
+    f, said = scene / "sheets.bin", scene / "scene.json"
+    if f.exists():
+        f.rename(f.with_suffix(".webp" if f.read_bytes()[:4] == b"RIFF" else ".jpg"))
+        said.write_text(said.read_text().replace('"sheets.bin"', f'"{next(scene.glob("sheets.*")).name}"'))
+
+
 def thumbs(files: list, to: Path) -> None:
     """The pictures small, one under another in one file: the row he chooses from is there before the pictures are."""
     from PIL import Image, ImageOps
@@ -155,12 +163,13 @@ def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True
         shutil.copytree(packed / s["id"], dst / s["id"])
         if bad := ours(dst / s["id"]):
             raise SystemExit(f"{s['id']}: the walk's files hold what is not our own: {bad[:5]}")
+        named(dst / s["id"])
         pics = [(v["name"], packed / "pictures" / f"{s['id']}-{n}.jpg", False) for n, v in enumerate(s["views"], 1)]
         pics = [p for p in pics if p[1].exists()]
         shutil.copy(pics[0][1], dst / f"first-{s['id']}.jpg")
-        named = {v["name"]: v.get("room") for v in s["views"]}
-        held = [(p["name"], STILLS / city / "pictures" / p["file"], True) for r in s.get("rooms") or [] for p in real.get(r) or [] if p["name"] in named or p["name"] == "in the room"]
-        where = pack([p[1] for p in pics], dst / f"pictures-{s['id']}.bin"), pack([p[1] for p in held], dst / f"rooms-{s['id']}.bin")
+        views = {v["name"] for v in s["views"]}
+        held = [(p["name"], STILLS / city / "pictures" / p["file"], True) for r in s.get("rooms") or [] for p in real.get(r) or [] if p["name"] in views or p["name"] == "in the room"]
+        where = pack([p[1] for p in pics], dst / f"pictures-{s['id']}.jpg"), pack([p[1] for p in held], dst / f"rooms-{s['id']}.jpg")
         thumbs([p[1] for p in [*pics, *held]], dst / f"thumbs-{s['id']}.jpg")
         out.append({k: s[k] for k in ("id", "title", "line", "peoples")} | {"pictures": [{"name": n, "real": r, "at": a} for (n, _, r), a in zip([*pics, *held], [*where[0], *where[1]], strict=True)]})
         if rooms and (none := [r for r in s.get("rooms") or [] if not real.get(r)]):
@@ -188,7 +197,7 @@ def data(store: Path, out: Path) -> dict:
             continue
         got, base = json.loads((src / "kit.json").read_text()), f"x/{lane}/"
         shutil.copytree(src, out / "x" / lane, ignore=shutil.ignore_patterns("kit.json"))
-        scenes = [s | {"first": f"{base}first-{s['id']}.jpg", "thumbs": f"{base}thumbs-{s['id']}.jpg", "packs": [f"{base}pictures-{s['id']}.bin", f"{base}rooms-{s['id']}.bin"],
+        scenes = [s | {"first": f"{base}first-{s['id']}.jpg", "thumbs": f"{base}thumbs-{s['id']}.jpg", "packs": [f"{base}pictures-{s['id']}.jpg", f"{base}rooms-{s['id']}.jpg"],
                        "size": round(sum(f.stat().st_size for f in (src / s["id"]).iterdir()) / 1e6)} for s in got["scenes"]]
         kits.append({"id": lane, "name": name, "line": line, "base": f"./{base}", "scenes": scenes, "peoples": [{"name": who[p]["name"], "idea": who[p]["idea"]} for p in peoples.split()]})
     done = {k["id"] for k in kits}

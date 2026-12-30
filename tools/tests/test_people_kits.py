@@ -46,3 +46,10 @@ def test_every_people_has_one_kit():
     who = {p["id"] for p in json.loads((P.ROOT / "newworld/sources/styles/identities.json").read_text())["peoples"]}
     named = [p for v in P.KITS.values() for p in v[2].split()]
     assert len(named) == len(set(named)) and set(named) == who
+
+
+def test_the_sheets_of_a_scene_take_a_pictures_name(tmp_path):
+    (tmp_path / "sheets.bin").write_bytes(b"RIFF....WEBP")
+    (tmp_path / "scene.json").write_text('{"sheets": {"a": {"c": ["sheets.bin", 0, 12, "image/webp"]}}}')
+    P.named(tmp_path)
+    assert (tmp_path / "sheets.webp").exists() and '["sheets.webp", 0' in (tmp_path / "scene.json").read_text() and not (tmp_path / "sheets.bin").exists()
