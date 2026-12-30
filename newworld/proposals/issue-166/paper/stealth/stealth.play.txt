@@ -1,182 +1,585 @@
-// Fort Blackdoor crept through from end to end, unseen, with nobody touched. Made by trying each stage at every moment of the round and
-// keeping the first that works, so every 'wait' is somebody standing behind something solid. Coordinates are the squares of geo.js.
+// Fort Blackdoor crept through from end to end, unseen, with nobody touched. Written by gen.js, which tries each stage at every moment of the round and
+// keeps the first that works, so every 'wait' is somebody standing where nobody can see them. Coordinates are the squares of geo.js.
 // tree to tree, while he watches the road
 go 15,53 creep
 go 15,53 creep
 // the next
 go 15,44 creep
 // to the outside of the ring wall
-wait 12
-wait 11.7
+wait 1
+wait 0.7
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 0.8
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 0.6
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 0.7
+wait 1
+wait 1
+wait 1
+wait 1
+go 14,38 creep
 go 14,27 creep
-// over the cord and up the yard to the hatch
-wait 10
-wait 9.8
+// over the cord and up the yard to the hatch, behind his back
 do {"do":"var","name":"cord","value":1}
 go 15,21 creep
-go 21,10 creep
-go 21,10 creep
+go 21,12 creep
+go 21,12 creep
 use hatch creep
-// down the chute, back under it, and into the store
+// down the chute, back under it, and into the store behind the wall stub
 go 8,3 creep
-go 8,6 creep
-go 4,6 creep
-go 4,8 creep
-go 4,8 creep
-go 7,11 creep
-// round the stack to the pillar
-wait 16
-wait 15.8
-go 1,19 creep
-go 1,19 creep
-// behind the south stack
-go 5,27 creep
-go 5,27 creep
-// along behind it
+go 5,6 creep
+go 5,9 creep
+go 5,9 creep
+// to the dark, while he's adding up
+wait 1
+wait 0.8
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 0.4
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+go 7,9 creep
+go 7,9 creep
+go 6,11 creep
+go 2,13 creep
+// along the sacks
+go 1,20 creep
+// to the south wall
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+go 4,27 creep
+// and out
 go 12,26 creep
-// into the water, to the pillar
+// into the water, along the south wall, and out by the arch
 go 13,27 creep
-go 17,24 creep
-go 17,24 creep
-// and out at the far side
-wait 8
+go 16,28 creep
+go 16,28 creep
+go 22,28 creep
 go 26,27 creep
 go 26,27 creep
 go 33,28 creep
-go 33,28 creep
-// the first cell
-wait 34
-wait 33.6
-go 28,24 creep
-go 28,24 creep
-go 30,21 creep
-go 30,21 creep
-go 30,21 creep
-// on to the far cell
-wait 30
-go 30,9 creep
-go 30,9 creep
-// the stair foot
-wait 34
-go 35,4 creep
-go 35,4 creep
-// up, and round the backs of the chimneys
+// into the gutter
+go 30,27 creep
+go 30,25 creep
+go 29,25 creep
+use guttermouth creep
+// under the third grating
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+go 28,17 creep
+// under the second
+go 28,12 creep
+// under the first
+go 28,7 creep
+// out at the stair foot, and behind the kegs before he comes down
+go 34,7 creep
+go 34,6 creep
+go 34,6 creep
+go 36,5 creep
+go 38,5 creep
+wait 14
+wait 10.7
+// up the stair, when he's gone in
+wait 45
+go 38,3 creep
 use cellarstair creep
+// round the backs of the chimneys
 go 28,6 creep
-// to the dresser, while he fills a bowl
+go 28,6 creep
+// to the dresser
 go 27,11 creep
 go 27,11 creep
-go 27,11 creep
+go 28,14 creep
+go 28,14 creep
+go 28,14 creep
 go 28,14 creep
 // down behind his back to the barrels
 go 29,23 creep
 // through the door behind him
-wait 18
-wait 6
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
 go 28,23 creep
+go 27,26 creep
 go 27,26 creep
 go 25,27 creep
 go 25,27 creep
-go 25,27 creep
+go 25,24 creep
 go 25,24 creep
 go 23,24 creep
-// from pillar to pillar across the hall, to the cart
+// to the shadow of the south-west pillar
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
 go 22,22 creep
+go 22,22 creep
+go 18,22 creep
+wait 1
+// to the back of the cart
+wait 1
+wait 1
 go 14,22 creep
 go 14,20 creep
 go 14,20 creep
 // out to the stable, behind the hay
-go 13,20 creep
 go 12,20 creep
 go 12,20 creep
 go 8,20 creep
 // behind the man with the fork
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+go 2,21 creep
 go 2,21 creep
 go 2,24 creep
 go 2,24 creep
-// up the stair, over the fourth step
-go 5,27 creep
-go 8,27 creep
-do {"do":"var","name":"step","value":1}
+// the stair door, from the side
+go 5,26 creep
+use stairdoor creep
+wait 3
+go 9,27 creep
+go 9,27 creep
 use guardstair creep
 go 2,24 creep
 // over his head, as far as the chimney
 go 4,21 creep
 go 4,21 creep
-go 4,21 creep
 go 4,14 creep
-// and over to the door
+// and over to the corridor
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
 go 13,14 creep
 go 13,14 creep
-go 14,18 creep
-// the bunkroom, along the nails
-go 16,20 creep
-go 16,20 creep
-go 16,20 creep
-go 16,20 creep
-go 16,21 creep
-go 19,21 creep
-go 19,24 creep
-go 23,24 creep
-go 23,20 creep
-go 28,20 creep
-go 28,23 creep
-go 33,23 creep
+go 14,16 creep
+// the bunkroom, by the shelf, over three men's heads
+go 15,19 creep
+go 15,19 creep
+go 15,19 creep
+go 16,18 creep
+go 17,18 creep
+go 30,18 creep
+go 30,18 creep
 go 33,18 creep
-// behind the man with the lamp to the shelves, and out of the window after him
+go 33,18 creep
+// a look through the slot
+look slot creep
+// behind the man with the torch, shutting the door, to the shelves
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 0.1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
 go 33,14 creep
 go 33,14 creep
-go 29,9 creep
-go 32,6 creep
-go 32,6 creep
+go 33,14 creep
+go 29,10 creep
+go 29,7 creep
+go 29,7 creep
+use odoorA creep
+go 32,5 creep
+// out of the window after him
 go 33,4 creep
-go 33,4 creep
+go 38,6 creep
 go 38,6 creep
 go 40,6 creep
 go 40,6 creep
-// the ledge
-go 40,26 creep
-use turret creep
-// round the corner of the wall, while both have their backs turned, and behind the crates
-wait 21
-wait 17.7
-go 35,26 creep
-go 35,26 creep
-go 35,26 creep
-go 35,17 creep
-go 35,17 creep
-go 35,17 creep
-go 35,17 creep
-go 33,14 creep
-go 33,14 creep
-go 33,14 creep
-go 31,13 creep
-go 33,11 creep
-go 33,11 creep
-// the hammer starts: run
-wait 42
-wait 35.5
-go 28,6 run
-go 28,6 run
-use slophole run
-// up into the strongroom, over the plank
-go 16,10 creep
-do {"do":"var","name":"plank","value":1}
-use strongstair creep
-take cuirass creep
-go 19,10 creep
-look irondoor creep
-use irondoor creep
-wait 2
-wait 1.6
-// out behind his chair, to the chest and back
-wait 130
-wait 119.6
-wait 98.6
-use irondoor creep
+// the ledge, and up the tree
+go 40,19 creep
+go 40,19 creep
+use fig creep
+// to the back of the roll of lead
 wait 1
-wait 0.6
-go 20,13 creep
-go 20,13 creep
-go 20,13 creep
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 0.1
+wait 1
+wait 1
+go 36,28 creep
+go 36,28 creep
+go 36,28 creep
+go 35,26 creep
+go 35,23 creep
+go 35,23 creep
+go 35,23 creep
+// after the man on the east wall, and in at the first door, behind the painted cart
+go 35,15 creep
+go 35,15 creep
+go 35,15 creep
+go 33,15 creep
+go 33,15 creep
+wait 4
+wait 3.9
+wait 2.9
+wait 0.9
+// past the tallyman
+go 31,13 creep
+go 32,11 creep
+go 32,11 creep
+// round to the end of the oven
+go 33,10 creep
+go 33,9 creep
+// the hammer starts, and he goes behind it: run
+wait 1
+wait 0.8
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 0.1
+go 33,8 run
+use slophole run
+use slophole run
+use slophole run
+// the bright staple out first, and up
+look staples creep
+use bright creep
+use staples creep
+// through the soldiers' room to the iron door
+go 18,5 creep
+go 18,5 creep
+go 18,7 creep
+go 18,7 creep
+go 19,10 creep
+look shutter creep
+// he has hammered and sat down: the bar up, out, and to the back of his chair
+use bar creep
+wait 1.4
+wait 1.3
+use irondoor creep
+wait 0.4
+go 19,13 creep
+go 19,13 creep
+go 19,13 creep
+use irondoor creep
+wait 0.4
+go 19,14 creep
+// "Right": to the chest, and back, and the bar down
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 1
+wait 0.3
+wait 1
+go 23,14 creep
 use chest creep
+wait 4.4
+go 19,13 creep
+use irondoor creep
+wait 0.4
+go 19,11 creep
+go 19,11 creep
+use irondoor creep
+wait 0.4
+use bar creep
+wait 1.4
+wait 30
+wait 21.7
+wait 10.2
+wait 1.4
+// the grille, the breastplate, and down the well
+wait 1
+use grille creep
+use grille creep
+wait 0.8
+go 25,11 creep
+take cuirass creep
+go 18,7 creep
+go 21,4 creep
+use wellmouth creep
+choose 1
+wait 1
+take reesa creep
+use outlet creep
+// out of the ditch, and away
+go 24,1 creep
+go 18,1 creep

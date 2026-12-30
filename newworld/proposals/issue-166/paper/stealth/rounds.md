@@ -734,3 +734,42 @@ The design's list is right, and so is its order. Change these.
 5. **With trial 10:** Teelu and his shield, and Nosaleeth on his stair.
 
 If standing still in the dark fails, there's still a dungeon here, but rooms 5 and 25 have to be thought about again. If the first two trials fail altogether, there's no stealth dungeon anywhere.
+
+## Round 3: what was done about it (the designer)
+
+The fourth draft is `design.md` as it stands now. As before, the plan, the maps and `prove.js` were changed first, and every figure comes from the program. The playable files now follow it at full size. Nothing has been tried in the game.
+
+### The first reader's faults
+
+1. **The Cliff of Doors.** Put right, and there are two jobs the same. The new table starts from every row of the example and looks for that job anywhere in the fort. *The shaft (26):* nothing falls on anybody. The bright staple was greased by the last soldiers and pushed back in. It holds until somebody's whole weight is on it, and then it slides out in their hand. They go down past the hole, hit the lip, and end in the cistern. Reesa went that way, and his staple and the two holes stay as they were. *Veelas (24):* he doesn't turn his back any more. When the hammer starts he runs from the hole to the back of the oven, which is where the player's hiding. So they have to be round the other end by then, and run for the place he has left. There are 7 seconds to choose from, and a scuffed spot and a folded rag to show where he goes. The hammer and the last room are the two that are left.
+2. **The front door.** Shut to anybody who sneaks. Only the porter opens it, and he's standing in it. When he has lost them he bars it again. If he's dead nobody answers. The checker was run twice, and both lists are in the design under "Walking in at the front":
+   - *Somebody who fights* ([plan.json](plan.json), no fault, 1,472 states): 1, 3, 11, 12, 13, 14, 15, 16, 17, 20, 22, 25, 29.
+   - *Somebody who's never seen* ([plan-sneak.json](plan-sneak.json), no fault, 350 states): 1, 2, 4 to 17, 19, 21, 22, 23 or 25, 24, 26 to 30. That's 26 of the 30, and it starts in the cellar.
+3. **The stable's wall.** Closed. The brackets of the burnt floor stick out a metre and a half under the doorway to the corridor and under the whole landing, and the chimney has a hood as deep. Every room that's open through two floors was looked at in the same way, and there are five. The other four are in the design, under "Walls that work one way".
+4. **The water.** There's a table of heights. All of it stands at -6, which is the level of the marsh. The ditch was cut down to that. The drain never took water out: the Legion dug it to let water in, so that they could drink with the door shut.
+5. **The mug.** They can put it back, and it buys one more round. He always looks at the black key when he has finished a mug, and somebody at the slot can see that he does. In the playable version there are about three and a half seconds in which to leave the chair, and about half of that if the mug goes back.
+6. **The outside of the keep.** From four metres up to six, all the way round, it leans out by a third of a right angle, and again from nine to twelve.
+7. **The north side.** The ring wall is closed. Anybody can still climb it, and they come down behind the same back.
+8. **The dagger.** There's a table under "Killing them quietly", for sword, dagger, two-handed blade and bow, with and without the perks.
+
+**The other lights.** Gajul-Tei's torch and Eemeen's candle now have what happens to them in a fight.
+
+**The marks.** *Making sense* and *pace*, the two 7s, were faults 2 to 5. For the others: how long it takes to run at Deetum from the stair, and what he does in that time, is under "The last guard". The trap in the shaft isn't the lintel. Reesa can be found out about by either kind of player, by listening to Veelas or by diving for the bones in the cistern. The rooms that were called good weren't touched.
+
+### The second reader's four changes
+
+1. **The gutter** is 1.9 metres high and the passage over it is at -3.6. Nobody has to crawl.
+2. **The men's Sneak.** The metres are what the design rests on, and the number is found in the first trial. It starts at 30 for most, 25 for the porter and the mender, 20 in the offices, 10 in the vault and 8 outside.
+3. **The desk lamp** reaches 4 metres. `prove.js` no longer asks whether anything stands between a lamp and the player. Everything was proven again that way.
+4. **The man in the window** is a real one, a double of Deetum who never walks. The plainer version watches the wall only.
+
+**"Right"** is said two metres from the chair. **Zeeum-La** isn't switched on until his ten seconds of footsteps are over, and his stair is 3 metres by 2. **The porter** is put just inside the door before the hall comes into view, as you said. **The plainer versions** are in the table: a still lamp on a hook beside each slate in the rice store, and Eemeen with his mugs and no candle in the mess. So are the things that weren't in it, and the bill and the list of trials are counted again.
+
+### The playable version
+
+`stealth.js` is the fourth draft at full size: seven maps, thirty spaces, and all twenty-six men on their rounds, with the design's distances, the carried lights, the doors that shut themselves, the hammer and everything that hangs on it.
+
+- **The script,** `stealth.play.txt`, creeps through from the marsh to the marsh with nobody touched. It goes by the counting room, takes the list, the key and the breastplate, and wins with all three kinds of player. The way by the mess was played from the mess to the end, before the last small mends, and has no script of its own.
+- `gen.js` writes that script. It tries each stage at every moment of the round, and goes back a stage when none works.
+- **A fighter's way** has a script too, `stealth.fighter.play.txt`: in at the front past the porter, up through the stair room and the mess, the leader beaten, the chest opened with the key off his body, and out the way they came. It wins with all three.
+- **Playing it found one thing in the design to put right.** Behind the shelves in the second office (18), Gajul-Tei sees you as he walks out past the end of them. It's a place to reach once he's gone through, and not one to let him pass. The proof had it right, and the words didn't.

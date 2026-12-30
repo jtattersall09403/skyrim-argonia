@@ -1,0 +1,349 @@
+// Fort Blackdoor by somebody who fights: in at the front door, up through the stair room and the mess, the leader beaten, and out the way they came. Each 'winfight' stands for a fight won.
+go 54,48 creep
+winfight
+go 54,48 creep
+winfight
+go 54,48 creep
+winfight
+wait 1
+winfight
+go 47,39 run
+winfight
+go 47,39 run
+winfight
+go 47,39 run
+winfight
+wait 1
+winfight
+go 43,36 run
+winfight
+go 43,36 run
+winfight
+go 43,36 run
+winfight
+wait 1
+winfight
+use frontdoor run
+winfight
+wait 1
+winfight
+go 12,20 walk
+winfight
+go 12,20 walk
+winfight
+go 12,20 walk
+winfight
+wait 1
+winfight
+go 8,20 walk
+winfight
+go 8,20 walk
+winfight
+go 8,20 walk
+winfight
+wait 1
+winfight
+go 2,24 walk
+winfight
+go 2,24 walk
+winfight
+go 2,24 walk
+winfight
+wait 1
+winfight
+go 5,26 walk
+winfight
+go 5,26 walk
+winfight
+go 5,26 walk
+winfight
+wait 1
+winfight
+use stairdoor walk
+winfight
+wait 1
+winfight
+go 9,27 walk
+winfight
+go 9,27 walk
+winfight
+go 9,27 walk
+winfight
+wait 1
+winfight
+use guardstair walk
+winfight
+wait 1
+winfight
+go 3,22 creep
+winfight
+go 3,22 creep
+winfight
+go 3,22 creep
+winfight
+wait 1
+winfight
+go 4,14 creep
+winfight
+go 4,14 creep
+winfight
+go 4,14 creep
+winfight
+wait 1
+winfight
+go 13,14 creep
+winfight
+go 13,14 creep
+winfight
+go 13,14 creep
+winfight
+wait 1
+winfight
+go 15,19 creep
+winfight
+go 15,19 creep
+winfight
+go 15,19 creep
+winfight
+wait 1
+winfight
+go 33,17 walk
+winfight
+go 33,17 walk
+winfight
+go 33,17 walk
+winfight
+wait 1
+winfight
+go 34,13 walk
+winfight
+go 34,13 walk
+winfight
+go 34,13 walk
+winfight
+wait 1
+winfight
+use leandoor walk
+winfight
+wait 1
+winfight
+use leandoor walk
+winfight
+wait 1
+winfight
+go 37,20 walk
+winfight
+go 37,20 walk
+winfight
+go 37,20 walk
+winfight
+wait 1
+winfight
+use bigstair walk
+winfight
+wait 1
+winfight
+go 22,25 walk
+winfight
+go 22,25 walk
+winfight
+go 22,25 walk
+winfight
+wait 1
+winfight
+go 22,20 walk
+winfight
+go 22,20 walk
+winfight
+go 22,20 walk
+winfight
+wait 1
+winfight
+go 16,14 walk
+winfight
+go 16,14 walk
+winfight
+go 16,14 walk
+winfight
+wait 1
+winfight
+use messstair walk
+winfight
+wait 1
+winfight
+go 17,23 walk
+winfight
+go 17,23 walk
+winfight
+go 17,23 walk
+winfight
+wait 1
+winfight
+go 18,21 walk
+winfight
+go 18,21 walk
+winfight
+go 18,21 walk
+winfight
+wait 1
+winfight
+go 19,18 walk
+winfight
+go 19,18 walk
+winfight
+go 19,18 walk
+winfight
+wait 1
+winfight
+take chestkey walk
+winfight
+wait 1
+winfight
+use chest walk
+winfight
+wait 5
+winfight
+use topstair walk
+winfight
+wait 1
+winfight
+go 22,20 walk
+winfight
+go 22,20 walk
+winfight
+go 22,20 walk
+winfight
+wait 1
+winfight
+go 22,25 walk
+winfight
+go 22,25 walk
+winfight
+go 22,25 walk
+winfight
+wait 1
+winfight
+go 36,27 walk
+winfight
+go 36,27 walk
+winfight
+go 36,27 walk
+winfight
+wait 1
+winfight
+use walkstair walk
+winfight
+wait 1
+winfight
+go 37,20 walk
+winfight
+go 37,20 walk
+winfight
+go 37,20 walk
+winfight
+wait 1
+winfight
+go 36,14 walk
+winfight
+go 36,14 walk
+winfight
+go 36,14 walk
+winfight
+wait 1
+winfight
+go 33,17 walk
+winfight
+go 33,17 walk
+winfight
+go 33,17 walk
+winfight
+wait 1
+winfight
+go 15,19 walk
+winfight
+go 15,19 walk
+winfight
+go 15,19 walk
+winfight
+wait 1
+winfight
+go 14,14 walk
+winfight
+go 14,14 walk
+winfight
+go 14,14 walk
+winfight
+wait 1
+winfight
+go 4,14 creep
+winfight
+go 4,14 creep
+winfight
+go 4,14 creep
+winfight
+wait 1
+winfight
+go 3,22 walk
+winfight
+go 3,22 walk
+winfight
+go 3,22 walk
+winfight
+wait 1
+winfight
+use firststair walk
+winfight
+wait 1
+winfight
+go 9,27 walk
+winfight
+go 9,27 walk
+winfight
+go 9,27 walk
+winfight
+wait 1
+winfight
+go 5,26 walk
+winfight
+go 5,26 walk
+winfight
+go 5,26 walk
+winfight
+wait 1
+winfight
+go 8,20 walk
+winfight
+go 8,20 walk
+winfight
+go 8,20 walk
+winfight
+wait 1
+winfight
+go 14,21 walk
+winfight
+go 14,21 walk
+winfight
+go 14,21 walk
+winfight
+wait 1
+winfight
+go 20,26 walk
+winfight
+go 20,26 walk
+winfight
+go 20,26 walk
+winfight
+wait 1
+winfight
+use bardoor walk
+winfight
+wait 1
+winfight
+go 43,63 walk
+winfight
+go 43,63 walk
+winfight
+go 43,63 walk
+winfight
+wait 1
+winfight
