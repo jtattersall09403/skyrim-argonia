@@ -852,7 +852,7 @@ Climbing is one of the player's ordinary abilities in our game, everywhere and f
 
 **How it works** (some of it is [still to be made](../phases/next-big-session.md), and we design as if it were):
 
-- Stamina goes while they move, and holding still costs nothing. None comes back until they stand on something. At nothing they fall, and are hurt as the game's own falls hurt.
+- Stamina goes while they move, and holding still costs nothing. None comes back until they stand on something. At nothing they fall, and are hurt as the game's own falls hurt. Worked out from the game's own settings, before any armour, skill or power that softens a fall, that's nothing up to about 8.6 metres, then 28 for 10 metres, 100 for 12, 200 for 14, 310 for 16, 435 for 18 and 575 for 20. Falling into deep enough water does no harm. Set these beside the health of the three players in section 1.
 - They can leap sideways or upwards for a piece of their stamina, pull themselves over an edge, and drink a potion while they hang. A spell that adds stamina has to be cast before they start, because their hands are full.
 - They can't climb with a weapon drawn, while creeping, or straight out of deep water. So whoever climbs arrives with nothing in their hands.
 - They can climb anything solid that stays still and is steeper than about 45 degrees: stone, timber, roots, a tree, a wrecked hull. They can't climb anything that moves, such as a lift, a gate or a boss.
@@ -1072,8 +1072,11 @@ Look it up before you say how sure you are. The places to look are [how things m
 - **People and beasts walking on anything that moves.** We found no case of it. Where they can walk is fixed when the room is built, so anything that opens, shuts, floods or falls has to say what they do about it.
 - **Water** in a room can be moved between fixed heights, and Skyrim does it. A current that carries the player isn't known to work, and rivers, lakes and the sea never change height.
 - **Real physics.** Never let a puzzle depend on where a loose thing comes to rest, what it weighs, how it balances or how liquid flows. Give it a few fixed states, and show it moving from one to the next.
+- **A lever that works something in its own room.** Skyrim does it everywhere, but our own tools can't write it yet. Nearly every dungeon needs it, so it gets built and tried before any of them. Count on it, and list it.
 - **Beams of light** are switched on and off. They don't really bounce, and the game can't tell reliably how bright a spot is.
 - **A creature or boss doing something it has no animation for.** Choose from [the ones we've measured](../research/dungeon-design/v2/skyrim-measured.md), and give it only what its body can do. A change of stage is easiest when the next stage is a different body.
+- **Low gaps and short falls.** Nobody gets shorter by creeping, so nothing the player has to go through may be lower than 1.8 metres. A fall starts to hurt at about 8.6 metres (section 10 has the figures), so a shorter one needs something at the bottom that does the harm. Both are in [our list of what a small place can promise](../research/skyrim/minor-place-promises.md).
+- **A copied spell or trap that does more than you wanted.** Read everything the original does before you borrow it. Something that freezes a boss may also stop it being hurt.
 - **Saving, loading and leaving halfway through.** Everything that moves has to come back the way it was left.
 - **Too much at once:** how many people fight in one room, how many lights reach one spot, how much is in view across a big hall.
 
