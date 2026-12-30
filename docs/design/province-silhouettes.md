@@ -83,7 +83,7 @@ Measured from the records of the base game and the mods we have, 2026-12-23 (for
 | Measured | Where |
 |---|---|
 | The base game has flooded halls 2 to 7 metres deep and tens of metres wide with walking mesh on their beds. | `NchuandZel02` 055215 (74 metres wide), `IlinaltasDeep01` 015258, `BrokenOarGrotto01` 0BA599 |
-| Water in a room is a placed sheet of water, at any height, and one room may have several. 175 rooms of the base game have one; 65 have it at more than one height. | the ACTI records with a water type |
+| Water in a room is the room's own water, at one level, or placed sheets, at any height and several to a room. 238 rooms of the base game are marked as having water; 175 of them have a sheet, 65 at more than one height. Which of the two we use is in the skill `place-rooms`, Water. | the cell records and the ACTI records with a water type; `docs/research/skyrim/water-measured.md`, B2 |
 | Dry floors and flooded floors stand side by side in one room. | `DLC2Fahlbtharz01` 0142FA |
 | Load doors stand in water up to the waist, and a player arrives in water up to the waist. | `RiftenJail02`, `FortSnowhawk02`; one door on a deep flooded floor, `FortNeugrad02` 025094 |
 | No outdoor door of the base game is below the sea. | 2,204 load doors read |

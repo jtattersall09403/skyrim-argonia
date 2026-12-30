@@ -263,10 +263,14 @@ A room is a cell, and its cell carries settings the player feels at once:
   draft by the skill `hall-music` (the promise list carries it while it is owed). A room whose use differs from its
   source cell's otherwise (a temple made from a dungeon, a dark cellar made from a house) says it the same way:
   `"music": "place"` or `"music": "dungeon"`.
-- **Water.** A flooded room or a grotto has the cell's water at the height of the water outside against its door;
-  a room with no water has none. Its `space.json` says it: `"water": {"height": <units in the room's frame>, "type":
-  <water type>}`, one level for the whole room (a drowned cellar under a dry hall wets only what lies below it);
+- **Water.** Where one level fills a room (a flooded room, a grotto, a drowned cellar under a dry hall), it is the
+  cell's own water, at the height of the water outside against its door. Any other water in a room (a basin above the
+  floor, a second level) is a placed sheet (`place-kit-interiors`, Water in a basin). The room is marked as having
+  water in both cases, by its `space.json`: `"water": {"height": <units in the room's frame>, "type": <water type>}`,
+  the height below every floor where only sheets are wanted. Skyrim marks all 175 of its rooms with sheets
+  (`docs/research/skyrim/water-measured.md`, B2). A room with no water says none;
   Skyrim's own type for wading depth is `Skyrim.esm:0CC7B4`, about 76 units (1.1 m) over the floor. The studio draws it.
+  Falls, moving water, and the lip, basin or channel that fits them: `docs/research/skyrim/water-measured.md`, B1 to D.
 - **How much.** A room holds what it needs and no more: nine in ten of Skyrim's interiors hold under about 1,000
   references (median about 230). `interiors <place> check` says `over_refs` above that; a great room over it is
   thinned or split into two cells at a door.

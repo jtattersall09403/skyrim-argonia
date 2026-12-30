@@ -500,4 +500,4 @@ The drawing code must slide the texture as rule 3 says and must follow all the k
 | Flicker between far land and water | ground within 32 units of the plane | keep land well above or below it |
 | Things under water by mistake | the furnishing never asked for the water's height | give the height in the room's file |
 
-Two of our own pages disagree about rooms. One says a flooded room uses the cell's water; the other says it is a placed plane at any height. Bethesda does both, and most often the plane (section B2). So a room takes the cell's own water when one level fills it, and a plane for anything else, and is marked as having water in either case.
+Which water a room takes, its cell's own or a placed sheet, is in the skill `place-rooms` (Water). Bethesda uses both, and most often the sheet (section B2).
