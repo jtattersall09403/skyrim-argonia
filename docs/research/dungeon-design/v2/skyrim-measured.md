@@ -866,6 +866,126 @@ The wire stands 27 (19 to 38) cm above the floor under it, over 63 placed wires.
 | DLC1FalmerPullChain01 | 0.67 | 0.04 | 0.04 | 97% | 0.5 |  | none measured | 0 |
 <!-- /table -->
 
+## 5. How creatures are made to burst out
+
+### What was found
+
+- **Draugr are half of all ambushes.** They are 545 of the 1,089 creatures that wait indoors, 404 of them upright in a wall niche. Dwemer spiders in wall pipes come next (102), then skeletons (54) and Dwemer spheres in wall ports (52).
+- **Each kind has its own hiding place.** Falmer come out of holes in the wall, frostbite spiders drop from the ceiling, rieklings and ash spawn rise from the ground, lurkers from the water, gargoyles from statues, chaurus hunters from cocoons and dragon priests from coffins.
+- **The usual trigger is an unseen volume,** for 766 of the 1,089. Another 189 have nothing linked to them. The rest wake to a thing taken, a barrel, a pedestal, a lever or a pull chain.
+- **They burst out close.** The middle draugr stands 4.4 m from the edge of the volume that wakes it, and at least a quarter of the draugr are already inside their volume when the player steps into it. Dwemer spiders and spheres come out right beside him. Spiders on the ceiling (7.8 m), dragon priests (10.8 m) and lurkers (14.3 m) give the player more room.
+- **More than half wake alone.** Of the 480 triggers that wake somebody, 266 wake one creature, 124 wake two and 90 wake three or more.
+- **Bandits hardly ever ambush.** Only 30 bandits, smugglers and hunters indoors carry the script, and most of those lie asleep, sit, or stand at a spot until the player comes near. No bandit bursts out of a hiding place. People who are to surprise the player are mostly switched off and brought in later: 76 bandits and 63 soldiers.
+
+<!-- table:ambush total -->
+Of the 4412 living creatures placed indoors, 3657 are hostile or wait in ambush, and 1089 of those (30%) carry an ambush script, in 109 dungeons and other interiors. One trigger wakes one creature 266 times, two 124 times, three 46 times and four or more 44 times, so 634 creatures wake with company. 253 have a delay between the trigger and the waking, of 1 s in the middle. 386 more wait outdoors.
+<!-- /table -->
+
+### How it is built
+
+- **One script does it for nearly all.** `masterAmbushScript` sits on the creature. While it waits its aggression is 0, so it starts no fight. Four events wake it: something activates it, something hits it, it gets up from the furniture that it waits in, or it is drawn into a fight. The script then sets its aggression to 2 (it attacks enemies and neutrals on sight), sets a variable that its package reads so that it stops waiting, and activates up to three things linked to it, such as the lid of its coffin. It does this once, and it goes back to waiting when the cell resets.
+- **The trigger is an unseen box.** `defaultActivateSelf` on a trigger volume activates the volume itself once, when somebody walks in. The creature lists the volume as its activate parent, with a delay if the designer gave one. Of the 427 such volumes that wake an indoor creature, 390 answer to the player alone, 35 also to his followers and summoned creatures, and two to anybody. Three wait until the player has reached level 15 or 25.
+- **The waiting place is a piece of furniture.** The creature is linked to an invisible furniture marker with its own way in and way out: the niche, the coffin, the pipe, the hole, the ceiling. The burst that the player sees is the animation for leaving that furniture.
+- **The lid or the wall is a second piece.** A stone lid, pipe cap or wall port stands in front, and the creature activates it as it wakes. A draugr in a niche with no lid is in plain sight all along.
+- **Four creatures have additions.** The gargoyle is a ghost inside a statue until the statue is activated, so it cannot be hurt early. The riekling's barrel wakes it when the barrel is hit or activated. The chaurus hunter waits in a cocoon, which bursts when it is hit or signalled and adds a splash of slime. The dragon priest's glow is held back until it rises, so that it does not show through the lid.
+- **Sneaking does not help.** The volume asks only who walks in, never whether he was seen or heard. The creatures with nothing linked are different: nothing in the script wakes them but a blow, a fight or getting up of their own accord, so a sneaking player can kill them where they wait.
+
+### How it was measured
+
+Every living creature placed indoors was read with its base record, its templates and its lists. A creature counts as an ambusher when a script with "ambush" in its name is on any of these. Its waiting place is the furniture or marker it is linked to. What wakes it is the nearest thing that leads to it through activate parents and links. The distance runs in a straight line from the nearest side of the waking volume to the creature: 0 means that it stands inside its own volume. One row for each creature is in [skyrim-measured-ambushes.jsonl](skyrim-measured-ambushes.jsonl). How fast each creature leaves its furniture is in its animation files and was not measured.
+
+### Creature by creature
+
+<!-- table:ambush who -->
+| Creature | Indoors | Dungeons | Outdoors | Where they wait | What wakes them | Metres from the edge of the waking volume to the creature: middle (half lie between) |
+|---|---|---|---|---|---|---|
+| draugr | 545 | 38 | 23 | upright in a wall niche 404, in a coffin 67, seated, still as the dead 44, standing at a spot 23 | walking into an unseen volume 371, nothing linked 111, taking a thing 19, another creature waking 13 | 4.4 (0.0 to 10.4), 371 measured |
+| Dwemer spider | 102 | 13 | 0 | in a wall pipe 102 | walking into an unseen volume 64, nothing linked 22, a cube pedestal 10, a button 3 | 0.0 (0.0 to 3.9), 64 measured |
+| skeleton | 54 | 9 | 115 | under the ground 22, seated, still as the dead 17, in a coffin 10, seated 3 | walking into an unseen volume 36, nothing linked 12, another creature waking 4, a lever 2 | 2.4 (0.0 to 9.2), 36 measured |
+| Dwemer sphere | 52 | 14 | 1 | in a wall port 52 | walking into an unseen volume 31, nothing linked 12, a cube pedestal 5, opening a chest or coffin 2 | 0.0 (0.0 to 5.0), 31 measured |
+| ghost of a person | 43 | 3 | 0 | behind a wall it breaks or walks through 21, standing at a spot 18, seated 4 | walking into an unseen volume 43 | 9.5 (5.0 to 16.6), 43 measured |
+| riekling | 42 | 6 | 14 | under the snow or ground 33, standing at a spot 9 | walking into an unseen volume 25, its barrel, hit or opened 17 | 0.0 (0.0 to 0.7), 25 measured |
+| Falmer | 38 | 11 | 12 | in a wall hole 32, standing at a spot 6 | walking into an unseen volume 33, nothing linked 5 | 6.0 (2.3 to 9.6), 33 measured |
+| frostbite or bred spider | 33 | 17 | 6 | on the ceiling 28, where it stands 3, standing at a spot 2 | walking into an unseen volume 29, nothing linked 3, opening a door 1 | 7.8 (2.7 to 12.4), 29 measured |
+| bandit, smuggler or hunter | 30 | 7 | 26 | lying asleep 10, seated 9, standing at a spot 6, asleep in a bed 4 | walking into an unseen volume 27, nothing linked 3 | 4.9 (0.4 to 10.0), 27 measured |
+| ash spawn | 27 | 4 | 16 | under the ground 25, where it stands 2 | walking into an unseen volume 22, another creature waking 3, nothing linked 2 | 0.9 (0.0 to 5.3), 22 measured |
+| mage or cultist | 25 | 3 | 12 | lying asleep 10, seated 6, standing at a spot 6, where it stands 2 | walking into an unseen volume 21, nothing linked 4 | 1.2 (0.0 to 6.6), 21 measured |
+| gargoyle | 15 | 5 | 2 | as a statue 15 | its own statue, signalled 15 | none measured |
+| Dwemer centurion | 13 | 8 | 4 | in its standing frame 7, where it stands 5, upright in a wall niche 1 | nothing linked 5, walking into an unseen volume 4, a cube pedestal 2, another creature waking 1 | 0.0 (0.0 to 18.4), 4 measured |
+| Dark Brotherhood guardian | 12 | 1 | 0 | behind a wall it breaks or walks through 12 | walking into an unseen volume 12 | 11.1 (5.8 to 17.9), 12 measured |
+| soldier or agent | 11 | 3 | 5 | seated 5, standing at a spot 4, asleep in a bed 2 | walking into an unseen volume 7, nothing linked 4 | 5.7 (4.8 to 10.1), 7 measured |
+| chaurus hunter | 10 | 6 | 27 | in a cocoon 6, in a wall hole 3, standing at a spot 1 | walking into an unseen volume 10 | 0.3 (0.0 to 5.9), 10 measured |
+| dragon priest | 8 | 8 | 2 | in a coffin 8 | walking into an unseen volume 6, nothing linked 2 | 10.8 (6.4 to 18.8), 6 measured |
+| lurker | 8 | 6 | 11 | under the water 8 | walking into an unseen volume 7, nothing linked 1 | 14.3 (5.6 to 14.8), 7 measured |
+| Dwemer ballista | 8 | 2 | 0 | folded in the floor 5, standing at a spot 2, where it stands 1 | walking into an unseen volume 5, nothing linked 3 | 0.5 (0.0 to 9.9), 5 measured |
+| other person | 3 | 3 | 54 | seated 3 | walking into an unseen volume 3 | 5.6 (0.0 to 19.3), 3 measured |
+| boar | 3 | 1 | 0 | standing at a spot 3 | walking into an unseen volume 3 | 0.0 (0.0 to 0.0), 3 measured |
+| chaurus | 2 | 1 | 2 | upright in a wall niche 2 | walking into an unseen volume 2 | 7.5 (7.0 to 8.1), 2 measured |
+| beast | 2 | 2 | 13 | standing at a spot 2 | walking into an unseen volume 2 | 9.2 (0.0 to 18.5), 2 measured |
+| ice wraith | 2 | 2 | 16 | in the ice 2 | walking into an unseen volume 2 | 11.8 (7.8 to 15.7), 2 measured |
+| spriggan | 1 | 1 | 25 | in a tree 1 | walking into an unseen volume 1 | 0.0 (0.0 to 0.0), 1 measured |
+<!-- /table -->
+
+### Waiting place by waiting place
+
+<!-- table:ambush where -->
+| Where they wait | Indoors | Dungeons | Who | What wakes them | Metres from the edge of the waking volume |
+|---|---|---|---|---|---|
+| upright in a wall niche | 408 | 37 | draugr 404, chaurus 2, Dwemer centurion 1, skeleton 1 | walking into an unseen volume 270, nothing linked 87, taking a thing 18 | 3.1 (0.0 to 9.3), 270 measured |
+| in a wall pipe | 102 | 13 | Dwemer spider 102 | walking into an unseen volume 64, nothing linked 22, a cube pedestal 10 | 0.0 (0.0 to 3.9), 64 measured |
+| in a coffin | 85 | 24 | draugr 67, skeleton 10, dragon priest 8 | walking into an unseen volume 61, nothing linked 19, lifting the prize from its pedestal 3 | 7.0 (3.7 to 16.1), 61 measured |
+| standing at a spot | 82 | 22 | draugr 23, ghost of a person 18, riekling 9, bandit, smuggler or hunter 6 | walking into an unseen volume 72, a pull chain 3, nothing linked 3 | 6.1 (0.0 to 10.1), 72 measured |
+| seated, still as the dead | 61 | 19 | draugr 44, skeleton 17 | walking into an unseen volume 58, nothing linked 3 | 3.8 (0.0 to 9.3), 58 measured |
+| in a wall port | 52 | 14 | Dwemer sphere 52 | walking into an unseen volume 31, nothing linked 12, a cube pedestal 5 | 0.0 (0.0 to 5.0), 31 measured |
+| under the ground | 47 | 7 | ash spawn 25, skeleton 22 | walking into an unseen volume 28, nothing linked 10, another creature waking 7 | 0.9 (0.0 to 8.3), 28 measured |
+| in a wall hole | 35 | 12 | Falmer 32, chaurus hunter 3 | walking into an unseen volume 30, nothing linked 5 | 4.8 (2.1 to 7.8), 30 measured |
+| behind a wall it breaks or walks through | 33 | 2 | ghost of a person 21, Dark Brotherhood guardian 12 | walking into an unseen volume 33 | 15.5 (10.2 to 21.0), 33 measured |
+| under the snow or ground | 33 | 6 | riekling 33 | its barrel, hit or opened 17, walking into an unseen volume 16 | 0.1 (0.0 to 6.5), 16 measured |
+| seated | 30 | 11 | bandit, smuggler or hunter 9, mage or cultist 6, soldier or agent 5, ghost of a person 4 | walking into an unseen volume 25, nothing linked 5 | 1.1 (0.0 to 5.6), 25 measured |
+| on the ceiling | 28 | 16 | frostbite or bred spider 28 | walking into an unseen volume 27, opening a door 1 | 7.9 (2.7 to 13.5), 27 measured |
+| where it stands | 22 | 15 | draugr 7, Dwemer centurion 5, frostbite or bred spider 3, mage or cultist 2 | nothing linked 15, walking into an unseen volume 5, another creature waking 1 | 9.1 (8.5 to 16.2), 5 measured |
+| lying asleep | 20 | 1 | bandit, smuggler or hunter 10, mage or cultist 10 | walking into an unseen volume 19, nothing linked 1 | 0.7 (0.1 to 1.8), 19 measured |
+| as a statue | 15 | 5 | gargoyle 15 | its own statue, signalled 15 | none measured |
+| under the water | 8 | 6 | lurker 8 | walking into an unseen volume 7, nothing linked 1 | 14.3 (5.6 to 14.8), 7 measured |
+| in its standing frame | 7 | 5 | Dwemer centurion 7 | walking into an unseen volume 3, nothing linked 2, a button 1 | 0.0 (0.0 to 18.4), 3 measured |
+| asleep in a bed | 7 | 5 | bandit, smuggler or hunter 4, soldier or agent 2, mage or cultist 1 | walking into an unseen volume 5, nothing linked 2 | 12.1 (8.7 to 12.6), 5 measured |
+| in a cocoon | 6 | 5 | chaurus hunter 6 | walking into an unseen volume 6 | 0.0 (0.0 to 0.2), 6 measured |
+| folded in the floor | 5 | 1 | Dwemer ballista 5 | walking into an unseen volume 3, nothing linked 2 | 9.9 (0.5 to 11.7), 3 measured |
+| in the ice | 2 | 2 | ice wraith 2 | walking into an unseen volume 2 | 11.8 (7.8 to 15.7), 2 measured |
+| in a tree | 1 | 1 | spriggan 1 | walking into an unseen volume 1 | 0.0 (0.0 to 0.0), 1 measured |
+<!-- /table -->
+
+### Creatures that are not there at first
+
+Another way to surprise the player is to place the creature switched off and to switch it on later. These hostile creatures carry no ambush script and are off, by their own record or by the parent that switches them, when the player first comes.
+
+<!-- table:ambush late -->
+| Creature | Not there at first | Brought in by a linked trigger | By a quest, a script or nothing that is linked |
+|---|---|---|---|
+| other person | 86 | 4 | 82 |
+| bandit, smuggler or hunter | 76 | 9 | 67 |
+| soldier or agent | 63 | 0 | 63 |
+| draugr | 52 | 1 | 51 |
+| mage or cultist | 40 | 2 | 38 |
+| Falmer | 30 | 7 | 23 |
+| frostbite or bred spider | 29 | 2 | 27 |
+| skeleton | 23 | 1 | 22 |
+| riekling | 21 | 0 | 21 |
+| ghost of a person | 17 | 0 | 17 |
+| Dwemer sphere | 12 | 6 | 6 |
+| vampire | 11 | 0 | 11 |
+| beast | 10 | 0 | 10 |
+| Dwemer spider | 8 | 7 | 1 |
+| hagraven | 7 | 0 | 7 |
+| daedra | 6 | 1 | 5 |
+| Dwemer ballista | 5 | 5 | 0 |
+| Dwemer centurion | 2 | 1 | 1 |
+| chaurus | 2 | 1 | 1 |
+| lurker | 1 | 0 | 1 |
+| ash spawn | 1 | 0 | 1 |
+| All | 502 | 47 | 455 |
+<!-- /table -->
+
 ## 8. Stealth: what the game's records say about being seen and heard
 
 ### The settings
