@@ -207,6 +207,35 @@ Mihail Monsters and Animals pages read carry no permission terms in the descript
 
 Looked for and not found as an SE actor mod: an Ayleid or Barsaebic guardian by that name, a Kothringi boss beyond Cipactli's own, a plant boss beyond Mihail's Old Gods, Dryads (118895) and the spriggan retextures (PsBoss 101971, 133127).
 
+### 3.4 Bosses in several stages
+
+Read 2026-12-30, from mod pages through the Nexus API and from search summaries. **No permission panel was read and no mod was opened.** N:id is the page number.
+
+| Mod | Stages, as its page says | How | For us |
+|---|---|---|---|
+| Hydra (Skinwalker21), N:63082, held | "New mechanics that include boss phases". Four actors of 2,750, 2,000, 1,250 and 500 health and severed heads of 300, read from its records for main quest 18 (`newworld/story/quests/main/mn18.yaml`) | a new actor for each stage | the one staged boss we hold; its plugin has to be downloaded again |
+| Herald of Death (Mihail), N:124353 | three: a vampire necromancer, then a bigger armoured melee form that calls minions, then a fast ghostly one | three separate people, each brought in by the defeat of the last | its page credits Konami's work: copy the idea of three forms, nothing else |
+| World Eater Beater (Trainwiz and others), N:60778 | five, with the arena changing each time: meteors, inside the dragon, broken islands, riding it | scripts | the best model of an arena that changes. Not read further |
+| Ultimate Boss Fight Mod, N:50593 | some bosses have a second form | not said | levels its bosses to the player, against our rule |
+| Keeper of the Dragonstone, N:131819 | an earthquake shout below half health | an ability that waits for a health level | the smallest kind of change |
+| Vyrthur Boss Fight Overhaul, N:167866 | none new: a bigger arena and better fighting | arena and combat edit | how a wider room helps |
+| Vigilant N:11849, Unslaad N:11789 | their pages say nothing of stages | not known | open and study them before saying anything of them |
+
+Left out because their titles or pages name another company's work: Malenia (N:87167), Nameless King (N:112190), Wolf Knight Artorias (N:168567).
+
+**Ways to build one.** None has been tried by us.
+
+| Way | Good for | What goes wrong |
+|---|---|---|
+| A new actor brought in as the last one dies | a new body, weapon, set of attacks; records only | the swap shows unless something covers it |
+| An ability or attack that waits for a health level ([condition](https://ck.uesp.net/wiki/GetActorValuePercent)) | one new attack at half health | reports of the condition being set on the wrong actor and never firing |
+| The boss can't die until the last stage, and kneels at the end of each ([event](https://ck.uesp.net/wiki/Actor_Script)) | one enormous blow can't skip a stage | it must be made mortal again for the last, or never dies |
+| A script that watches health on each hit ([event](https://ck.uesp.net/wiki/OnHit_-_ObjectReference)) | anything else | it runs several times a hit, so it needs a guard; test for "at or below", never "equal" |
+| Helpers let out stage by stage | pressure without new moves | a loop that waits for a helper to die can wait for ever. A mod exists to mend this in Folgunthur (N:84595) |
+| The room changes | the strongest feeling of a new stage | a save loaded in the middle has to find the room right |
+
+Skyrim's own staged fights have known faults of the same kind: Miraak's can stick, and a mod mends it (N:123327).
+
 ## 4. People as bosses
 
 ### What the engine stack we hold gives [R: `mods/dependencies.json`]

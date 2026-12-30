@@ -7,7 +7,8 @@
 1. **There are no constructs.** No bound kind, place fight or quest line has an automaton, golem or centurion
    (`newworld/sources/ecology/bindings.json`, `newworld/story/data/db/place_give.jsonl`, `story/design/quests/lines/`).
    The nearest things are the miregaunt (a walking mass of plants and masonry) and summoned creatures.
-2. **One swing can kill.** As built between places, a D5 predator hits for 147 and a D5 giant for 273 against 100 health
+2. **One swing can kill a new character.** The player who belongs in D5 has about 300 health and good armour, and takes five and three
+   of these ([danger](../../../design/danger.md), "The player each band is for"; never judge against 100 health). As built between places, a D5 predator hits for 147 and a D5 giant for 273
    (`docs/design/ecology.md:232-245`). A dungeon's own placed foes are set by the place's files, not by this rule.
 3. **Health never comes back by itself, stamina comes back fast, and there is no estus flask.** This is the frame for
    every fight (section A).
@@ -37,9 +38,8 @@ met first where watched: owner-brief.md, 2026-12-30), `story/lore/topics/fauna-h
   Skyrim's animal; the mod's copy may differ, and where a mod page speaks it wins.
 - Size is nose to tail in metres (`EC/bodies.json`).
 - **Blow** is the hardest hit of an ecology-placed copy at D2 / D5: small or insect 7.5 / 21, game 19 / 52,
-  predator 52 / 147, giant 97 / 273. Every kind hits for 7.5 in D1. Health is multiplied by 0.6, 0.8, 1.0, 1.4, 2.0,
-  2.8 from D0 to D5 (`tools/newworld/ecology/place.py:73`); foe levels are 1, 10, 20, 35, 50 for D1 to D5
-  (`newworld/story/data/db/danger_band.jsonl`).
+  predator 52 / 147, giant 97 / 273. Every kind hits for 7.5 in D1. Health, foe levels and the player each band is for are
+  in [danger](../../../design/danger.md), "The bands".
 - Lines headed **Rooms, With, Ambush** are design proposals of mine, not facts about the game. A proposal that needs a
   creature to start hidden, break out, drop in or wait dormant needs one trial before anything rests on it.
 - Traps named are Skyrim's own, as counted in `docs/research/dungeon-design/skyrim-dungeons-measured.md:186-206`:

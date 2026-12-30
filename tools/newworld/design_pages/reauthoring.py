@@ -89,7 +89,7 @@ def prose(text, base):
 
 def guide():
     base = ROOT / "docs/design"
-    head, *parts = re.split(r"(?m)^## ", (base / "dungeon-design.md").read_text())
+    head, *parts = re.split(r"(?m)^## ", re.sub(r"(?m)^<!-- bands.*-->\n+", "", (base / "dungeon-design.md").read_text()))
     lead, *eg = re.split(r"(?m)^## ", (base / "dungeon-examples.md").read_text())
     asked = read("guide")
 

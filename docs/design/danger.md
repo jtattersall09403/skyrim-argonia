@@ -4,6 +4,91 @@ How dangerous each part of Black Marsh is, and what each place holds for it, as 
 database. Danger is fixed geography. The player grows into a band, but no band grows with the player (decision
 0035). Each fact is derived with its reason, and the owner overrules any place's facts in one file.
 
+**This page and its one file of numbers, `newworld/sources/danger/bands.json`, are where a danger band is defined.** Everything
+else that uses a band reads that file or points here, and says no figure of its own.
+
+## The bands
+
+The tables are written from `bands.json` by `python3 -m tools.newworld.bands write`. To change a number, change it there.
+`python3 -m tools.newworld.bands check` fails when a copy, this page or the dungeon guide disagrees with it.
+
+<!-- bands:start (python3 -m tools.newworld.bands write) -->
+
+| Band | What it's like | Foes' level | The player it's for | Health | Stamina | Can climb in one go |
+|---|---|---|---|---|---|---|
+| D0 Safe | Inside a city or town: guards keep it. | none | anybody | | | |
+| D1 Settled | Busy roads through the calm coast: wildlife and the odd thief. | 1 | level 5 (1 to 10) | 116 (a mage perhaps 108) | 112 (a mage perhaps 104) | 14 m (13 m) |
+| D2 Wild | Countryside away from the roads: predators, bandits and tribal hunters. | 10 | level 15 (10 to 20) | 156 (a mage perhaps 128) | 142 (a mage perhaps 114) | 19 m (15 m) |
+| D3 Dangerous | The deep swamp and the edges of the interior: large predators, outlaw strongholds. | 20 | level 25 (20 to 30) | 196 (a mage perhaps 148) | 172 (a mage perhaps 124) | 23 m (16 m) |
+| D4 Deadly | The interior heartland and the haunted ruins: Hist-guarded land, undead, the worst of the swamp. | 35 | level 35 (30 to 40) | 236 (a mage perhaps 168) | 202 (a mage perhaps 134) | 27 m (17 m) |
+| D5 Lethal | The province's heart and its worst ruins: what few travellers come back from. | 50 | level 50 (40 and up) | 296 (a mage perhaps 198) | 247 (a mage perhaps 149) | 34 m (20 m) |
+
+What a dungeon's own dangers take from that player. Damage is given before armour, for blows; a trap's is what the player loses.
+
+| Band | An ordinary enemy's good hit | A heavy hit: a big creature, a boss | A trap that hits squarely |
+|---|---|---|---|
+| D1 Settled | 8 kill (takes 14, damage 17) | 4 kill (takes 29, damage 34) | takes 23, 20% of their health |
+| D2 Wild | 6 kill (takes 26, damage 35) | 3 kill (takes 52, damage 69) | takes 47, 30% of their health |
+| D3 Dangerous | 5 kill (takes 39, damage 60) | 3 kill (takes 65, damage 101) | takes 88, 45% of their health |
+| D4 Deadly | 4 kill (takes 59, damage 107) | 2 kill (takes 118, damage 215) | takes 142, 60% of their health |
+| D5 Lethal | 3 kill (takes 99, damage 219) | 2 kill (takes 148, damage 329) | takes 237, 80% of their health |
+
+What stands in the country between places, and what a place there pays.
+
+| Band | Creatures' blows, against Skyrim's own | Creatures' health | Hostile creatures, against Skyrim's | Most in one cell | Longest foe | Bands of people: chance in a cell, size, gear | Loot tier |
+|---|---|---|---|---|---|---|---|
+| D0 Safe | 7.5 for every kind | x 0.6 | x 0 | 4 | 5.0 m | none | T1 |
+| D1 Settled | 7.5 for every kind | x 0.8 | x 0.5 | 6 | 5.0 m | none | T1 |
+| D2 Wild | x 1 | x 1 | x 1 | 8 | 8.3 m | 1%, 2 to 3, low | T2 |
+| D3 Dangerous | x 1.4 | x 1.4 | x 1.5 | 10 | any | 2%, 2 to 4, mid | T3 |
+| D4 Deadly | x 2 | x 2 | x 2 | 14 | any | 3%, 3 to 5, high | T4 |
+| D5 Lethal | x 2.8 | x 2.8 | x 2.5 | 18 | any | 4%, 4 to 6, high | T5 |
+
+<!-- bands:end -->
+
+More that goes by band, each kept where it is used: how far apart encounters stand
+([ecology](ecology.md), "Encounter spacing"), what a landmark's reward must be worth
+([landmark-rewards](landmark-rewards.md)), and what goods a tier holds (`newworld/sources/stock/scale.json`).
+
+## The player each band is for
+
+**Never judge a danger against 100 health and 100 stamina.** That is a level 1 character in the first minutes of the
+game. A thing is judged against the player its band is for, in the second and third columns above. The owner's words
+(chat, 2026-12-30): "D5 should be instant death to a level 1 player, and a decent challenge to a player of equivalent
+level to a Skyrim end-game player."
+
+A playthrough is cut into fifths, and each fifth is given a band:
+
+| Fifth of a playthrough | Level | Band |
+|---|---|---|
+| First | 1 to 10 | D1 |
+| Second | 10 to 20 | D2 |
+| Third | 20 to 30 | D3 |
+| Fourth | 30 to 40 | D4 |
+| Last, and after it | 40 to 50 and over | D5 |
+
+- **The levels are an estimate,** from guides and what players say of their own games, read as search summaries on 2026-12-30. The main
+  quest is usually finished at about level 30 to 40, and players who do most of the game end at 50 to 65. One player was
+  level 23 after 30 hours, and an average PC player had put in 75 (Todd Howard, 2012). Early levels go by faster than later ones, so the first
+  fifth is the shortest in hours.
+- **Health and stamina** start at 100 each, and each level adds 10 to health, stamina or magicka
+  ([UESP: Attributes](https://en.uesp.net/wiki/Skyrim:Attributes), read as a search summary). A typical character is taken to put four in
+  ten into health and three in ten into stamina. Two real ones that players described: level 22 with 170 health and 140 stamina, where
+  this gives 184 and 163; and level 56 with 350 and 300, where it gives 320 and 265.
+- **People differ.** The figure for a mage is somebody who put nearly everything into magicka. Look at both. A danger
+  that the typical player just survives will kill the mage, and that's all right.
+- **Armour.** Skyrim takes 0.12% off a blow for each point of armour, and 3% more for each piece worn, up to 80%
+  ([UESP: Armor Rating](https://en.uesp.net/wiki/Skyrim:Armor_Rating), read as a search summary). How much a band's gear really gives
+  has not been measured. The working figures are 15% in D1, 25, 35, 45, and 55% in D5.
+- **None of this is levelled to the player.** The figures are for the designer. A D5 place is the same at level 1 and at level 60
+  (decision 0035).
+
+**Is what stands between places right by this?** Yes, and nothing has to change. A D5 predator's blow is 147, which kills a
+level 1 character at once, armour and all. It kills the level 50 player that D5 is for in five blows, and a giant's does
+in three. In D2, D3 and D4 a predator takes four or five. So one creature's blow keeps pace with the player and does not outrun them. What makes the
+higher bands deadlier is that there are more creatures, bigger ones, and each lives longer. A dungeon's own enemies and
+traps are set harder than that, by the second table. `tools/newworld/ecology/toughness.py` checks the creatures against these players.
+
 ## Sources and tables
 
 - `tools/newworld/danger.py` sets each cell's bands (`cell.natural_band_id`, `cell.danger_band_id`, `danger_why`).
@@ -14,7 +99,7 @@ database. Danger is fixed geography. The player grows into a band, but no band g
   reward?, why}}`. `build_db` keeps them and marks the row `by: owner`.
 - The place record's `danger_band_id` is the researched strength inside; a combat give at a settlement names its
   `setting` (`newworld/sources/research/FORMAT.md`).
-- The bands are `danger_band` D0 Safe .. D5 Lethal, each with its foes' level; the dispositions are `disposition`.
+- The bands' names and foes' levels are copied into the table `danger_band` from `bands.json`; the dispositions are `disposition`.
 
 ## Ground: what roams a cell
 

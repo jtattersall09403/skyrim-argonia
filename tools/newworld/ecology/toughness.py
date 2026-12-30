@@ -10,7 +10,9 @@ hit far harder (the hackwing 60, the otter 33, the dreugh 67.5, the megalodon 30
 stand: each band copy carries our ability on the unarmed damage (`AbFortifyUnarmedDamage`'s effect, negative to
 weaken) sized so its hardest blow is its band's: in D0 and D1 Skyrim's first animals' blow, above them the median
 blow of Skyrim's races of its size class times the band's factor (D2 1, D3 1.4, D4 2, D5 2.8). People hit with the
-weapon their kit gives, by tier. Nothing reads the player's level.
+weapon their kit gives, by tier. Nothing in the game reads the player's level. The check judges the blows against the
+player each band is for (tools/newworld/bands.py: their level, health and armour), never against a new character's 100
+health, but for one rule: a D5 predator kills a level 1 character in one blow.
 """
 from __future__ import annotations
 
@@ -21,9 +23,11 @@ import struct
 import sys
 from pathlib import Path
 
+from tools.newworld import bands
+
 REPO = Path(__file__).resolve().parents[3]
 BLOWS = REPO / "newworld/sources/ecology/blows.json"
-BAND_DAMAGE = {"D0": 1.0, "D1": 1.0, "D2": 1.0, "D3": 1.4, "D4": 2.0, "D5": 2.8}   # of the creature's own damage
+BAND_DAMAGE = bands.per("creatures", "damage")   # of Skyrim's blow for the size class (newworld/sources/danger/bands.json)
 BAND_ORDER = tuple(BAND_DAMAGE)
 SIZE_RACES = {   # the Skyrim races standing for each size class
     "insect": ["FrostbiteSpiderRace", "SkeeverRace", "MudcrabRace"],
@@ -35,9 +39,9 @@ SIZE_RACES = {   # the Skyrim races standing for each size class
 LOWEST_BAND = ("WolfRace", "SkeeverRace", "MudcrabRace")   # what a level 1 player meets first in Skyrim
 NORD_VOICE = re.compile(r"Nord", re.I)     # a voice type of the Nords (VTCK): never a look
 NORDIC_GEAR = re.compile(r"Nord|Fur|Stormcloak|Carved|Ancient|Skaal|Falmer|Draugr", re.I)   # never a kit
-EARLY_HEALTH = 100        # an early character's health, to be lethal to
 D1_MAX_HIT = 15           # a D1 creature never lands more than this (twice Skyrim's first animals' blow)
-D5_LETHAL_HIT = 90        # a D5 hostile predator or giant lands at least this in one blow
+FEWEST_HITS, MOST_HITS = 2, 6   # a predator or giant kills the band's own player, in their armour, in no fewer and no more blows
+NEW_HEALTH = 100          # a level 1 character's, whom one blow of a D5 predator kills, armour and all
 
 
 def _plugins(names: list[str]) -> dict:
@@ -174,7 +178,8 @@ def hit(src: str, size: str, band: str, t: dict, given: int | None = None) -> fl
 def check(acts: dict, bind: dict, t: dict, worn: dict) -> tuple[list, dict]:
     """The toughness check over the written actors, from each copied record's own blow: every creature's measured,
     its ability its band's, its hardest blow within a point of its band's target; nothing in D1 a player-killer, D5
-    lethal to an early character; blows rise with the band; nothing levelled to the player. `worn` maps a band to the
+    instant death to a level 1 character; from D2 a predator's or giant's blow a danger to the band's own player and never the
+    whole of them; blows rise with the band; nothing levelled to the player. `worn` maps a band to the
     weapon values of the people's kit there."""
     faults: list[str] = []
     by_band: dict[str, list[float]] = {b: [] for b in BAND_ORDER}
@@ -205,8 +210,16 @@ def check(acts: dict, bind: dict, t: dict, worn: dict) -> tuple[list, dict]:
         if peaks[hi] < peaks[lo] or means[hi] < means[lo] - 1:   # a point of rounding in the abilities
             faults.append(f"damage falls from {lo} to {hi}: means {means[lo]} {means[hi]}, peaks {peaks[lo]} {peaks[hi]}")
     ceiling = {b: max(target(s, b, t) for s in ("predator", "giant")) for b in BAND_ORDER}   # the bands' table, placed or not
-    if ceiling["D5"] < D5_LETHAL_HIT or ceiling["D5"] < EARLY_HEALTH * 0.9:
-        faults.append(f"D5 predators and giants land {ceiling['D5']} in one blow: not lethal to {EARLY_HEALTH} health")
+    new = bands.player("D1")["armour_takes_off"]
+    if bands.hits_to_kill(target("predator", "D5", t), "D5", NEW_HEALTH, new) > 1:
+        faults.append(f"a D5 predator lands {target('predator', 'D5', t)}: a level 1 character of {NEW_HEALTH} health lives through it")
+    kills = {b: {s: bands.hits_to_kill(target(s, b, t), b) for s in ("predator", "giant") if bands.band(b)["creatures"]["size_weight"][s]}
+             for b in BAND_ORDER if b not in ("D0", "D1")}
+    for b, by in kills.items():
+        for s, n in by.items():
+            if not FEWEST_HITS <= n <= MOST_HITS:
+                faults.append(f"a {b} {s} kills the player {b} is for (level {bands.player(b)['level']}, {bands.player(b)['health']} health) "
+                              f"in {n} blows, not {FEWEST_HITS} to {MOST_HITS}")
     if not all(ceiling[lo] <= ceiling[hi] for lo, hi in zip(BAND_ORDER, BAND_ORDER[1:])) or ceiling["D5"] < 2 * ceiling["D2"]:
         faults.append(f"the table's top blow does not rise with the band: {ceiling}")
     weapons = {b: round(statistics.mean(v)) for b, v in sorted(worn.items()) if v}
@@ -214,7 +227,7 @@ def check(acts: dict, bind: dict, t: dict, worn: dict) -> tuple[list, dict]:
     if wo != sorted(wo):
         faults.append(f"people's weapon value falls with the band: {weapons}")
     return faults, {"mean_hit_by_band": means, "peak_hit_by_band": peaks, "top_blow_table": ceiling,
-                    "weapon_value_by_band": weapons, "blow_by_size": t["blow_by_size"], "lowest_band_blow": t["lowest"]}
+                    "blows_to_kill_the_bands_player": kills, "weapon_value_by_band": weapons, "blow_by_size": t["blow_by_size"], "lowest_band_blow": t["lowest"]}
 
 
 def main(argv: list[str]) -> int:

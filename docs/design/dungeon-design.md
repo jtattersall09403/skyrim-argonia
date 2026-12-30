@@ -25,8 +25,7 @@ Choose from what this place is, who's in it and what the player has just been th
 ### The rules
 
 - **Deadliness comes from the danger band.** Each part of the province has one, from Settled through Wild, Dangerous and Deadly to Lethal, and each step up kills more easily than the one below. What rises: how hard things hit, how strong and how many the enemies are, how many mistakes you can make before you die, and how closely one danger follows another. In Settled country a trap hurts and a bad fight kills. In Lethal country most mistakes do.
-  A new character should find the worst places impossible. They come back when they've trained, and that's the game. Nothing is ever set to the player's level. How hard a **puzzle** is to work out has nothing to do with the band.
-- **Playing a stretch again is part of the design.** Put the dangers in a row, so that a player who dies at the fourth has to get past the first three again, and does it better each time. This is about going back in after a death. It's never about walking out at the end.
+  Judge every danger against the player who belongs in that band, never against a new one ("Who you're designing for", below). A new character should find the worst places impossible. They come back when they've trained, and that's the game. Nothing is ever set to the player's level. How hard a **puzzle** is to work out has nothing to do with the band.
 - **There's a short way out at the end.** Nearly every dungeon has one, from where it finishes to the outside or to the front door. It opens only from the inside, so nobody can use it to skip the dungeon. Having beaten the place, the player shouldn't have to trudge back through it. Leave it out only for a good reason, and write the reason down. What it is depends on the place: a bar you lift, a bridge you lower, a ledge to drop from, a hole into the sea, a stair behind a false wall.
 - **Traps can always be spotted, and it's always hard.** Somebody patient who knows how to look could find nearly any trap before it goes off. Most people won't, the first time (section 8).
 - **Ambushes and enemies owe the player no sign at all.** They know next time. Somewhere that looks safe can be the worst place in the building.
@@ -35,11 +34,33 @@ Choose from what this place is, who's in it and what the player has just been th
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
 - **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
 - **An ambush can be very simple.** Somebody round a corner or in a niche is enough. Where they come from is chosen each time (section 9).
-- **Climbing works as in Breath of the Wild.** Stamina decides how high you get. Nearly anyone can climb 8 metres; 12 takes more; 25 is for somebody who has worked at
-  it. Think about whether this dungeon wants a climb, and what would be worth climbing to. Many won't. A wall that mustn't be climbed overhangs the climber or has a ceiling over it.
+- **The player can climb.** Any plain wall in the dungeon can be climbed as far as their stamina lasts, so every design has to allow for it, and some should use it (section 10).
 - **Different characters solve some things differently,** where that comes naturally. A fire spell and a torch both light the oil. If a room needs a spell, the scroll is in the dungeon, and the spell is on sale somewhere the player has been.
 - **A room with a boss in it is built for that boss.** Its size, height, floor and cover are decided with the fight, before the rooms round it (section 9).
 - **How long.** The highest danger band is always long. The two below it are usually long. Lower ones are a mix, and there are long dungeons from the start of the game to the end.
+
+### Who you're designing for
+
+**Never assume the player has 100 health and 100 stamina.** That's a level 1 character in the first minutes of the game. These are the players to design for:
+
+<!-- bands:start (python3 -m tools.newworld.bands write) -->
+
+| Danger band | The player to design for | Health | Stamina | An ordinary enemy kills them in | A boss's heavy blow kills in | A trap takes |
+|---|---|---|---|---|---|---|
+| Settled (D1) | About level 5 | 116 | 112 | 8 good hits | 4 | 20% of their health, about 23 |
+| Wild (D2) | About level 15 | 156 | 142 | 6 good hits | 3 | 30% of their health, about 47 |
+| Dangerous (D3) | About level 25 | 196 | 172 | 5 good hits | 3 | 45% of their health, about 88 |
+| Deadly (D4) | About level 35 | 236 | 202 | 4 good hits | 2 | 60% of their health, about 142 |
+| Lethal (D5) | About level 50 | 296 | 247 | 3 good hits | 2 | 80% of their health, about 237 |
+
+<!-- bands:end -->
+
+The levels come from cutting a normal Skyrim playthrough into fifths. They're estimates, and [the page on danger](danger.md) says where they come from. It's also the one place where the bands are defined, and this table is copied from it.
+
+- **A Lethal dungeon kills a level 1 player at the first touch,** and it's a proper challenge for somebody at the end of the game.
+- **Blows are counted after armour.** A player at level 50 in good armour loses perhaps half of what the enemy's record says, so the record has to say about twice as much. The page on danger has both figures.
+- **Characters differ.** A mage at level 50 may have only 200 health and 150 stamina. They'll die faster, and they have other ways to fight.
+- **These are where to start.** One enemy may hit far harder than the rest, and a crushing ceiling kills anybody. Go over them more often than under.
 
 ## 2. The five kinds
 
@@ -183,7 +204,7 @@ The player goes through a place that has been arranged against them, dies, and g
 
 1. **One rule that changes how you move or fight in here,** in a sentence. The dead get up at every bell. You can't see the floor. You have to be cursed to hurt them. Levels without one are the ones players call samey.
 2. **One change that the player makes and can see.** The bell falls. The water drains. The bridge turns. It makes a place they know into a different one. When it comes is up to you, and there can be more than one.
-3. **Draw the route as a line that crosses itself.** Short ways back open from the far side: a barred door, a lift, a ladder to kick down, a hole you can now climb. Decide what the player has to get through again each time they die, and make that stretch worth playing ten times.
+3. **Draw the route as a line that crosses itself.** Short ways back open from the far side: a barred door, a lift, a ladder to kick down, a hole you can now climb.
 4. **Write it as a list of moments,** 25 to 50 of them, in order, with distances. Each says what's there, what kills you, and what somebody who knows does about it. The table in the Tolling Tower is the form.
 5. **Shape the deaths.** Some come one on top of another, and some come just when the player has relaxed. A quiet stretch is worth more when they've learnt not to trust it. Where they fall is part of the character of the level, so don't use the same rhythm as another one.
 6. **Think about hiding a bed.** People remember Sen's Fortress for the one over the edge of the balcony.
@@ -256,7 +277,7 @@ to thinking and some to fighting, and each says which.
 - **A found item,** about halfway, that opens rooms you've already seen (below).
 - **Keys.** Two to six small ones, and one for the boss.
 - **At least one miniboss.** They may guard the found item, or use it on you, or be somewhere you didn't expect a fight at all.
-- **A boss,** fought in a room made for it, that wants everything the dungeon has taught.
+- **A boss who fights in several stages,** in a room made for it, and who wants everything the dungeon has taught (section 9).
 - **Traps, ambushes and hard ordinary fights** the whole way. It's a dangerous place that happens to be a puzzle.
 
 ### An order that works
@@ -423,7 +444,7 @@ afraid of fire. A bell that wakes the room you just crept through.
 
 - **They hurt anybody,** and any creature or dropped object sets off most of them. So people and beasts can be led into them, and a thrown pot can test a plate.
 - **Many are weak.** One dart does 1 to 3 damage and poisons you for a few seconds. Spears take 10 to 26, small rocks 10 to 25, a battering ram 50 to 175, and spiked walls 75 to 275. Where a design says that darts kill you in a few steps, those are darts of our own with their own figure.
-- **Their damage goes up with a level.** Ours doesn't. Each trap gets one figure, from the danger band of the place it's in.
+- **Their damage goes up with a level.** Ours doesn't. Each trap gets one figure, from the danger band of the place it's in (section 1). Most of Skyrim's would hardly be felt past Wild country.
 - **Somebody with the Light Foot perk never sets off a pressure plate.** That's fine for an ordinary trap, because they earned it. A plate that's part of a puzzle is made so that it feels everyone.
 - **Tripwires, hanging lamps and falling rocks work once.** Plates, blades, darts, spears and rams are ready again as soon as nobody's on the plate.
 
@@ -498,7 +519,7 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 4. **How they come in.** Seen from far off, heard for an hour, already sitting there, taken for somebody else, or out of nowhere. Which of those fits who they are?
 5. **Five to seven attacks.** For each, what it looks like, what to do, and what you get for doing it. They should ask for different things from the player: patience, nerve, moving in, getting away, not drinking just now. Build the set from the body and the weapon, so that no two bosses have the same one.
 6. **When you get to hit back.** After which attacks, and for how long. More than one good opening.
-7. **Whether it changes,** and when. Many good fights do and some don't. It could be set off by their health, by the time, by where you are or by something you did. If it changes, it isn't only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
+7. **Whether it changes,** and when. The boss of a major dungeon always does, in several stages (below). Elsewhere many good fights do and some don't. It could be set off by their health, by the time, by where you are or by something you did. If it changes, it isn't only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
 8. **How the dungeon comes into it.** In a major dungeon, what you've learnt matters here. Elsewhere it may.
 9. **How it's won another way,** where it comes naturally: drained, crushed, talked down, poisoned.
 10. **What they leave.** Something that was theirs.
@@ -507,20 +528,63 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 
 **Hits land where the body is.** Our combat uses Precision, a mod in which a bite hurts you only if the jaws reach you. Every creature we choose as a boss has to work that way for its bites, claws and tail, the hydra included. Some already do. The rest is work for [the next big session](../phases/next-big-session.md). A boss can still have attacks that cover an area, such as breath, a stamp or a wave, where that's how the attack was designed.
 
-**Creatures to use.** We already have 81 creatures that are big or tough enough for a boss. [They're all measured](../research/dungeon-design/v2/skyrim-measured.md), in section 7: how big, how much health, every attack and what it does. These suit the marsh best and have attacks of their own:
+### Bosses in stages
 
-| Creature | Size | What it brings |
+**The boss of a major dungeon is a fight in several stages,** and so are the biggest fights of the main quest. Two to four is usual. Beating one stage begins the next, and each asks the player to fight in a new way. In Dark Souls, Ornstein and Smough begin again when one of them falls. In Dark Souls 3, Sister Friede is beaten, and gets up, twice.
+
+What can change between one stage and the next. Choose what fits who they are:
+
+- **The body.** It grows, loses a wing, sheds its armour, gets up dead.
+- **The weapon or the magic.** The spear breaks, and there's a knife. They drop the shield and take the hammer in both hands.
+- **The ground.** The floor gives way and you both fall. The water comes in. The roof goes, and it's raining. You follow them into another room.
+- **Who's there.** The rider dies and the beast goes on alone. The second brother comes down. The dead king's court stands up.
+- **What you have to do.** First get to them, then outlast them, then hunt them.
+
+What makes the stages good:
+
+- **Each one is a fight in itself,** with its own attacks, its own openings and its own health. A boss who only gets faster hasn't changed.
+- **The change is a moment.** It's seen and heard, and it takes a few seconds in which nobody can hurt anybody.
+- **The last isn't always the hardest.** It can be short and savage, or sad.
+- **The player isn't told how many there are.**
+- **Nobody can be left stuck.** Whatever moves in the room works again after a save is loaded in any stage, and one enormous blow can't leave the boss alive with nothing to do.
+
+**How it's built.** There are two ways. Each stage can be a different actor, brought in as the last one dies, so that it can have any body, weapon and attacks. That's how the hydra at the end of our main quest is designed: four stages of 2,750, 2,000, 1,250 and 500 health, with three severed heads at each. Or one actor gains new attacks at half health or a quarter, which suits a smaller change. Both have to be tried in the game first, and that's in [the plan for the next big session](../phases/next-big-session.md).
+
+**From mods.** We looked. The mods with real stages are few, and [they're listed in the catalogue](../research/dungeon-design/v2/bosses.md), section 3.4. The hydra's is the best one we can use. The clearest other example, Herald of Death, says that it uses another company's work, so we can copy its idea of three forms and nothing else. The pages for Vigilant and Unslaad, which are famous for their bosses, don't say how those fights are made, and we haven't opened the mods. So our staged bosses will mostly be ones we design, using creatures and people we already have.
+
+**Eight to choose from,** for major dungeons and the main quest. None is fixed to a place yet, and which of them the main quest takes is the owner's choice.
+
+| Boss | Country | The stages |
 |---|---|---|
-| Swamp Leviathan | 20 m long, 9 m high | Bites that stagger you, claws from either side that knock you down and make you bleed |
-| Swamp Stalker | 13 m long | The same family, smaller and lower |
-| Wamasu | 10 m long | Lightning in its bite, rot in its claws |
-| Dreugh Broodmother | 3.6 m tall | Leaping blows, and a thunderbolt |
-| Pale Giant Centipede | 12 m, standing upright | Attacks from every side, and spat venom |
-| Voriplasm | 4.7 m long | A mass of slime with acid that clings to you |
-| Histgaunt | 5.4 m tall | Poison and fire. Its attacks are the spriggan's, unchanged |
-| Megalodon | 22 m long | Open water only |
+| **The Fenlord,** a drowned king | Swamp, old halls | He fights sitting down, with a reach that covers the steps. He stands, and his court stands with him. The hall floods to the knee and he comes through the water, fast, without his crown |
+| **A Naga war-chief and the beast they ride** | River country | Rider and beast together. Whichever you kill first, the other goes on: a wild animal with nobody holding it, or a duel on foot with a glass spear |
+| **The stone giant,** Cabrakan, 14 metres tall | Dry mesa, quarries, the oldest Xanmeers | It walks and you run, and bring pillars down on its knees. It falls through the floor and you go after it. It fights the last stage sitting, with its arms, in the dark |
+| **The great hackwing,** 25 metres across | Jungle canopy, a temple roof | It strikes from the air, and you fight from cover. It loses a wing and holds the roof on foot. The roof goes, and it's in the room below with you |
+| **The griffin of the mesa,** 14 metres long | Cliffs and dry uplands | On the cliff path, where it's only passing. At the nest, on an edge. In the cave behind it, where it can't open its wings |
+| **The kraken** | Sea caves, wrecks, the drowned spires | Its arms come over the deck and you cut them. It pulls the ship under. You face the head, on what's left of the hull |
+| **The one who raises the dead** | Any tomb or tower | A mage behind bodyguards. The mage dies, and what they were raising gets up anyway. It puts on the mage's body for the last stage |
+| **The great crab,** Karkinos, 20 metres across | Reefs and tide flats | It's the island you're standing on. The tide goes out and you're under it. The shell breaks, and what's inside is small, quick and frightened |
 
-There are also giant snails, giant leeches, raptors, a snake 39 metres long and a kraken 26 metres across. [Twenty-five bosses from these and from people](../research/dungeon-design/v2/bosses.md) are sketched in the catalogue, section 5.
+The [Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) has one worked out in full.
+
+### Creatures to use
+
+We already have 81 creatures that are big or tough enough for a boss. [They're all measured](../research/dungeon-design/v2/skyrim-measured.md), in section 7: how big, how much health, every attack and what it does.
+
+**Black Marsh isn't all marsh.** It has open sea, reefs and rocky islands, mangrove, jungle, dry mesas and ridges, grassland in the north-east, and caves and ruins under all of them. So choose for the country the dungeon is in. The last column is only our idea of the fights they'd suit.
+
+| Country | Regions | Creatures that would fit there | Fights they'd suit |
+|---|---|---|---|
+| **Swamp, fen and lake** | Murkwood, Ultherus, Banujha, Tulmek, Lake Ulaish, Barsaebica | Swamp Leviathan (20 m long), Swamp Stalker (13 m), Wamasu (10 m), River Troll, Voriplasm, giant leeches and snails | Knock-downs and bleeding, lightning in shallow water, slime that clings |
+| **Rivers and mangrove** | Kotherra, Nushara, Nha Enasa, Okuwun Rahei | Cipactli the crocodile god (47 m long), crocodiles (up to 9 m), Swamp Jelly, Lamia Queen | Something under the surface, a flooded court, an ambush at a ford |
+| **Open sea, reefs and coast** | Padomaic Ocean, Sea of Mists, Topal Bay, Benthic Yobesh, Althii | Kraken (26 m), Karkinos (20 m across), Megalodon (22 m), King Spider Crab (10 m tall), Dreugh Broodmother, Alpha Dreugh, Big Caesar the anglerfish (11 m), Sea Drake (12 m) | Fights on decks, under water, in tidal caves |
+| **Jungle and deep forest** | Arnesian Jungle, Murkwood, Blackwood | Pale Giant Centipede (12 m upright), the giant snake, Kukulkan (39 m), the great hackwing (25 m wings), Imga Brute, Deepclaw Denmaster (a great cat), Histgaunt | Venom, coils, leaps out of the trees |
+| **Mesa, ridge and cliff** | Chixathe Mesa, Aunike Ridge, the hills of Cape Percar | Griffin (14 m), Cliff Racers, Cabrakan (14 m tall), Megalania (8 m), Siligonder (8 m) | Height, wind and edges, falling stone |
+| **Grassland and salt flats** | Hatandros Bight, the Thorn end of the Arnesian country, Valley of Storms | Spike-Ox (7 m), Therium (6 m), Wild Centaurs, Great Mock Turtle (6 m) | Charges, herds, open ground with nowhere to hide |
+| **Bare rock and small islands** | Skeith Isle, Aphon Isle | Cliff Racers, Karkinos and its young, Alpha Dreugh | Wind, spray, narrow landings |
+| **Caves, mines and ruins** | Everywhere | Rootworm (9 m), Kwama Warrior, Vespar (flies), Drider, Malsato the Hungry (6 m tall), wraiths, and people | Dark, tight places, things in the roof |
+
+Here There Be Monsters also has frost giants and an ice lord. Leave those out, because nothing in Black Marsh would have made them. [Twenty-five bosses from these and from people](../research/dungeon-design/v2/bosses.md) are sketched in the catalogue, section 5.
 
 Three things to know before using one:
 
@@ -531,6 +595,40 @@ Three things to know before using one:
 The hydra isn't measured yet, because its plugin has to be downloaded again first. Mods built on another company's models are left out.
 
 ## 10. Mechanics, and which go together
+
+### Climbing
+
+Climbing is one of the player's ordinary abilities in our game, everywhere and from the start. It works as in Breath of the Wild: stamina decides how far you get. It's worth using on purpose in some dungeons, and it's in the way in others. Don't put a climb in every one.
+
+**How far they get in one go.** About 14 metres for the player who belongs in Settled country, 19 in Wild, 23 in Dangerous, 27 in Deadly and 34 in Lethal. A mage at the end of the game may only manage 20. These are worked out from the mod's own figures and haven't been tried in the game.
+
+- **A climb that everybody has to make** is no more than 8 metres from one ledge to the next. In Dangerous country and above it can be 12.
+- **A higher one is for somebody who has worked at it,** or who has brought potions. Put something good up there: a way round a guard, a chest that shines from below, a hole into the room above, a place to drop on somebody from.
+- **A wall is the same height for everyone.** A new player who can't get up it comes back later.
+
+**How it works** (some of it is [still to be made](../phases/next-big-session.md), and we design as if it were):
+
+- Stamina goes while they move, and holding still costs nothing. None comes back until they stand on something. At nothing they fall, and are hurt as the game's own falls hurt.
+- They can leap sideways or upwards for a piece of their stamina, pull themselves over an edge, and drink a potion while they hang.
+- They can't climb with a weapon drawn, while creeping, or straight out of deep water. So whoever climbs arrives with nothing in their hands.
+- They can climb anything solid that stays still and is steeper than about 45 degrees: stone, timber, roots, a tree, a wrecked hull. They can't climb anything that moves, such as a lift, a gate or a boss.
+
+**What to do with it.** These are examples:
+
+| Use | For instance |
+|---|---|
+| A second way past something | Up the outside of the tower, instead of through the guardroom |
+| Seeing first and reaching later | A door 25 metres up, and further on a ledge that breaks the climb in two |
+| A climb with something wrong with it | An archer opposite. Water coming up below. Rocks that somebody drops at intervals. A bell that shakes the wall |
+| Choosing the line | Two ways up: one short, with a leap in it, and one long, with a ledge halfway |
+| Part of a puzzle | Swell the root and climb it. Lower the water and there's a wall. Park the stone where it makes a step |
+| Bait | Something bright on a ledge, and what lives behind it |
+| A way down | A shaft you climb down in stretches, because the fall would kill you |
+| In a fight | Somewhere to get out of the beast's reach, for as long as your stamina lasts |
+
+**When a wall mustn't be climbed,** because it would skip a puzzle: put a ceiling or a wide ledge over it, or make it lean out over the climber by a third of a right angle or more. The mod can follow a small overhang, so a slight lean isn't enough. The plan checker knows nothing about climbing, so look at every wall between two places that a puzzle keeps apart, and write in as a way any that can be climbed.
+
+### The mechanics
 
 [54 mechanics](../research/dungeon-design/v2/mechanics.md) are written out in the catalogue, each with how it works, how it gets harder, and what it needs. Nineteen need nothing new, 34 need a short script, and one may need more.
 
@@ -658,7 +756,7 @@ Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, and the dungeon's kind, danger band and length.
 2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers and prizes.
-3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; how a first-time player could die there, or why this room is a rest; what they have to play again when they do; what somebody who knows does; what you find. With distances and seconds wherever something moves.
+3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
 6. **Each boss and miniboss** as in section 9, with the table of attacks.

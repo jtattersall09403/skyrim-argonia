@@ -54,7 +54,8 @@ id (see newworld/sources/research/FORMAT.md, "Gives").
 ## The reward rule by danger band
 
 A combat give must name its reward: a loot give (boss-chest, treasure, gold-hoard or unique-item) at the same place.
-The reward's tier is the place's danger band. The player's level never counts.
+The reward's tier is the place's danger band. The player's level never counts. The bands, their foes' levels and their loot tiers
+are set in [danger](../../design/danger.md), "The bands"; where this table differs, that page and `scale.json` win.
 
 | Band | Foes (level) | Combat allowed | Reward at that tier (Bethesda's ladder at the band's level) |
 |---|---|---|---|

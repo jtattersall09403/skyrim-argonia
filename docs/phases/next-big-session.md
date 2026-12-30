@@ -1,6 +1,6 @@
 # For the next big session: the game work he has ordered
 
-The handover for the next session that works on the game itself. Two pieces of work, each with what he asked for, what is there today and how it is tried.
+The handover for the next session that works on the game itself. Three pieces of work, each with what he asked for, what is there today and how it is tried.
 
 ## 1. Climbing: running out of stamina means falling
 
@@ -33,6 +33,7 @@ A version of our own, from the same source. The code is GPL-3.0-only, so ours is
 - No stamina gained while attached. Whether the game gives any back on a wall today has not been tried, and DS Movement & Stamina Regen changes the rate. Measure first.
 - **No catching the wall again in the same fall** after running out. The mod lets a falling player grab, and stamina may come back in the air. A new grab waits until they have stood on something.
 - **The last pull over a ledge is never refused** to somebody who reached it with a little stamina left.
+- **Wall running mustn't beat climbing.** By the mod's own figures it goes up at 379 units a second for 20 stamina, against 100 units for 10, so the same stamina takes a runner nearly twice as high. Read what our installed `FreeClimb.ini` has for `WallRunEnabled`, and either turn it off or make it cost about four times as much as climbing. The heights in the dungeon guide depend on it.
 - The low stamina warning (at 20) stays, and its words change: it says "rest on the wall" now.
 
 ### Tried in the game before it is called done
@@ -49,7 +50,7 @@ A version of our own, from the same source. The code is GPL-3.0-only, so ours is
 - Places and quests that ask for a climb are read again for height: any climb that a quest leans on is no more than 8 m between ledges, or has another way. Known: Fort Gysilla's curtain wall and the council house's stilts (Thieves' line), the hull and
   the summit cairn (Pirates' line), the curtain wall by night (Chainbreakers' line).
 - `docs/controls.md`, the help text and `docs/research/skyrim/minor-place-promises.md`, section 5.
-- [dungeon-design](../design/dungeon-design.md), section 1, is written for the new way already.
+- [dungeon-design](../design/dungeon-design.md), section 10, is written for the new way already, with a height for the player of each danger band ([danger](../design/danger.md)). When the real heights are measured, correct `climb_m` in `tools/newworld/bands.py` and write both pages again.
 
 ## 2. Boss creatures: Precision's hits on every one we choose
 
@@ -90,3 +91,31 @@ Having a block is not proof that it fits. Several creatures share one, and a bos
 3. For the hydra, every phase and a severed head, each head's bite by itself.
 4. Each area attack still hurts everybody in its area.
 5. The player's own blade lands on the parts of the body it touches, the hydra's necks included.
+
+## 3. Bosses in several stages
+
+Ordered by the owner on 2026-12-30, in chat: "For the most major dungeons (including a selection that we could use in the main quest - I'm going to do some work on it) they should be proper multistage boss fights. I am sure these exist in mods."
+
+### What he wants
+
+The boss of each major dungeon, and the big fights of the main quest, go through several stages, each fought in a different way ([dungeon-design](../design/dungeon-design.md), section 9, "Bosses in stages", with eight to choose from).
+
+### What is there today
+
+The hydra of main quest 18 is designed as four actors, each switched on as the last one dies. Nothing of the kind has been seen working in our game. Mods and ways of building, with what goes wrong in each: [bosses](../research/dungeon-design/v2/bosses.md), section 3.4.
+
+### The work
+
+1. **Make the two blocks once:** a second actor brought in as the first dies, with something to cover the change; and one actor who gains an attack at half health. Use the quest form's own words for it if they reach, and add to them if they don't.
+2. When Hydra is downloaded again (section 2), read how it changes from one stage to the next.
+3. Open Vigilant and Unslaad and read how their bosses are made, before anybody says what they do. Study only, unless their terms allow more.
+4. Then the bosses of the designs he has signed off.
+
+### Tried in the game before it is called done
+
+1. Each stage begins once, and only once.
+2. One enormous blow in the first stage doesn't skip the second or leave a boss that can't die.
+3. A save made and loaded in every stage, and in the middle of each change.
+4. The player dies in the last stage and loads a save from before the fight: everything is back as it was, the room too.
+5. The player leaves the room, or is thrown out of it, in each stage.
+6. The boss's health bar shows each stage's own health.

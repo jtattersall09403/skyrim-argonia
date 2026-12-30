@@ -1,7 +1,7 @@
 # Ecology: creatures, hostile people and harvestables between places
 
 The recipe for what lives in the new world between its places, and how the rebuild puts it there. The phase is
-[nw-03b](../phases/nw-03b-ecology-creatures.md); danger bands are [danger](danger.md).
+[nw-03b](../phases/nw-03b-ecology-creatures.md); danger bands, every number of theirs and the player each is for are [danger](danger.md) ("The bands"), and the figures below are repeated from it.
 
 ## Sources
 
@@ -243,7 +243,10 @@ BAND_HEALTH. People hit with the weapons of their kit tier; a copy given a kit n
 template, so the kit is what it carries and drops. Nothing reads the player's level.
 The check (`toughness.py check`, in the stage's check) recomputes each actor's blow from its record's measured
 numbers: every record measured, its ability its band's, its blow within one attack multiplier of its band's, no D1
-creature over 15, blows rising band on band, D5 lethal to 100 health, no player-level multiplier, template or list.
+creature over 15, blows rising band on band, no player-level multiplier, template or list. It judges the blows against the
+player each band is for, with their armour ([danger](danger.md), "The player each band is for"), never against 100 health: a
+predator or giant of D2 and over kills that player in two to six blows (four or five for a predator, three for a giant). The one figure for
+a level 1 character is that a D5 predator kills them in one.
 
 ## Animations
 

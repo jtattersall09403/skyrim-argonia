@@ -52,6 +52,7 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.newworld import bands
 from tools.newworld import frame as _frame
 
 from tools.newworld.ecology import bodies, toughness
@@ -68,22 +69,16 @@ MAGIC = REPO / "newworld/sources/magic/magic.json"
 ECO_FIRST, ECO_LAST = 0xF00000, 0xFDFFFF   # tools/newworld/idspace.py row `ecology`
 SAMPLE = 128.0
 BANDS = ("D0", "D1", "D2", "D3", "D4", "D5")
-HOSTILE_DENSITY = {"D0": 0.0, "D1": 0.5, "D2": 1.0, "D3": 1.5, "D4": 2.0, "D5": 2.5}   # of Skyrim's hostile per cell
+HOSTILE_DENSITY = bands.per("creatures", "hostile_density")   # of Skyrim's hostile per cell; every band number is bands.json's
 PROMISE_GROUPS = 2       # a promised creature kind short at a spot gets this many groups; a critter kind, spawners
-BAND_HEALTH = {"D0": 0.6, "D1": 0.8, "D2": 1.0, "D3": 1.4, "D4": 2.0, "D5": 2.8}
+BAND_HEALTH = bands.per("creatures", "health")
 SIZE_LEVEL = {"insect": 0.4, "small": 0.6, "game": 0.8, "predator": 1.0, "giant": 1.25, "npc": 1.0}
-SIZE_WEIGHT = {  # band -> size class -> weight of a row of that size
-    "D0": {"insect": 3, "small": 3, "game": 1, "predator": 0, "giant": 0},
-    "D1": {"insect": 3, "small": 3, "game": 2, "predator": 0, "giant": 0},
-    "D2": {"insect": 2, "small": 2, "game": 2, "predator": 1.5, "giant": 0},
-    "D3": {"insect": 1.5, "small": 1.5, "game": 2, "predator": 2, "giant": 0.4},
-    "D4": {"insect": 1, "small": 1, "game": 1.5, "predator": 2.5, "giant": 1},
-    "D5": {"insect": 1, "small": 1, "game": 1, "predator": 3, "giant": 2}}
-CAP = {"D0": 4, "D1": 6, "D2": 8, "D3": 10, "D4": 14, "D5": 18}   # actors in one cell
-NPC_CHANCE = {"D0": 0.0, "D1": 0.0, "D2": 0.01, "D3": 0.02, "D4": 0.03, "D5": 0.04}   # a land cell's chance
-GEAR_TIER = {"D2": "low", "D3": "mid", "D4": "high", "D5": "high"}   # the band's gear tier of a people's own kit
+SIZE_WEIGHT = bands.per("creatures", "size_weight")   # band -> size class -> weight of a row of that size
+CAP = bands.per("creatures", "cell_cap")   # actors in one cell
+NPC_CHANCE = bands.per("people", "chance")   # a land cell's chance
+GEAR_TIER = bands.per("people", "gear")   # the band's gear tier of a people's own kit
 MIN_LOOKS, MIN_GEAR = 4, 2
-NPC_SIZE = {"D2": (2, 3), "D3": (2, 4), "D4": (3, 5), "D5": (4, 6)}
+NPC_SIZE = {b: tuple(v) for b, v in bands.per("people", "group").items()}
 SWIM_DEPTH, BUSH_M, SHORE_M, HOSTILE_ROAD_M, MAX_SLOPE = 1.5, 4.0, 15.0, 30.0, 35.0
 SCATTER = 300.0          # a group's members within this of its first, units
 FRESH = ("pond", "lake", "river", "stream", "green-marsh", "blackwater-swamp")

@@ -177,15 +177,15 @@ its mouth. That is where you're going. You can see six doors, and only one of th
   drowned chapel, which pours down the wall onto the slab's root and nowhere else. It runs from a tank that fills only when the well is full, and it empties in twenty seconds. So fill the well, shut the inlet, drain it, turn the spout, and run. It's about seventy metres, thirteen seconds without a stop: round the ring, down the stair, past the crab if you left it alive, and under the slab before the root dries.
   A lever inside lifts the slab from behind, so nobody is shut in between it and the face.
 
-**16, the court, 34 across and 12 high. The boss: the cistern's mother,** a crocodile eight metres long. There are three flat stones to stand on, and a socket at each side.
+**16, the court, 34 across and 12 high. The boss: the cistern's mother,** a crocodile eight metres long. There are three flat stones to stand on, and a socket at each side. It's a fight in three stages, and each has its own health, so what you did in the last one is done.
 
-| Part of the fight | What she does | What you do |
+| Stage | What she does | What you do |
 |---|---|---|
-| Flooded to the waist | You see only the wave. She takes long straight runs, then rolls | Stand on a stone. She comes up to take you off it, with her throat showing for two seconds |
-| Drained, by the crank | Slow, with armour on her back. She sweeps with her tail, always to the side she isn't looking at, and snaps twice | Stay behind the shoulder. After the second snap she rests her jaw on the floor |
-| Below half | She breaks the wall and the water comes back every forty seconds, for good | Choose which socket to be at when it does. Turning it takes two seconds, and she knows where you're going |
+| **1. The wave.** Flooded to the waist | You see only the wave. She takes long straight runs, then rolls | Stand on a stone. She comes up to take you off it, with her throat showing for two seconds. When she's had enough she goes to the bottom and stays there, and the court is quiet. Nothing more happens until you drain it |
+| **2. On the floor.** Drained, by the crank | Slow, with armour on her back. She sweeps with her tail, always to the side she isn't looking at, and snaps twice. Each time she's hurt badly she puts herself between you and the nest | Stay behind the shoulder. After the second snap she rests her jaw on the floor |
+| **3. The broken wall.** She goes through the wall of the court and is gone for five seconds | She comes back with the water, through the hole, and it returns every forty seconds for good. She fights as in the first stage while it's high and as in the second while it's low, and two of her young come in with every wave | Choose which socket to be at when it does. Turning it takes two seconds, and she knows where you're going |
 
-She can be beaten in the water by somebody very good. Everybody else will die there until they think of the crank.
+A very good player can finish the first stage quickly. After that nobody gets further until they think of the crank.
 
 **17, the way out.** The crank stays yours: it's a heavy club, and there are three other old waterworks in the province with sockets in the wall. The prize is on the
 mother's nest. Behind it is the old workmen's hoist. Turn the crank in its socket and it lifts you straight up to a false wall in the first room, which opens only from this side.

@@ -16,13 +16,15 @@ import math
 import struct
 from pathlib import Path
 
+from tools.newworld import bands
+
 REPO = Path(__file__).resolve().parents[3]
 SRC = REPO / "newworld/sources/ecology"
 OUT = SRC / "bodies.json"
 METRE = 70.0
 # The longest foe a band may hold: in D1 the giant frostbite spider of Bleak Falls Barrow, Skyrim's first dungeon
 # (4.6 m, and up to a tenth over); in D2 its mammoth (8.3 m), the longest thing that walks its open ground.
-LONGEST = {"D0": 5.0, "D1": 5.0, "D2": 8.3}
+LONGEST = bands.per("creatures", "longest_m")   # newworld/sources/danger/bands.json
 YARDSTICK = ("EncWolf", "EncMudcrabSmall", "EncMudcrabMedium", "EncMudcrabLarge", "EncSkeever", "EncBear", "EncSabreCat",
              "EncFrostbiteSpider", "EncFrostbiteSpiderGiant", "EncTroll", "EncGiant01", "EncMammothWild", "EncHorker", "EncChaurus",
              "EncSlaughterfish", "EncDragon01Fire")

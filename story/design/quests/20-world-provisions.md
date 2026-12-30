@@ -145,6 +145,8 @@ Nearly every quest in this plan leans on swimming, diving, boats or climbing —
 
 ## 12. Danger tiers
 
+**The bands are defined in [danger](../../../docs/design/danger.md), "The bands": what each is like, its foes' level, and the player it is for. That page wins over this older table.**
+
 | Tier | Meaning | Quest-placement rule |
 |---|---|---|
 | D0 | Safe city/interior | Helstrom streets, civic buildings, faction headquarters; ordinary crime can occur but no ambient lethal ecology. |

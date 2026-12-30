@@ -79,7 +79,7 @@ and is only looked at is rare. It is something that the lore and the local peopl
 A delve, ruin, cave, mine, tomb, wreck, fort cellar or lair, and the part of a settlement under it that is one, is designed by
 [dungeon-design](../../../docs/design/dungeon-design.md), read whole with the worked example of its kind. Choose the kind first (its section 2), follow
 that kind's own section, then write what its section 14 lists: the plan drawn to scale, the room script, the puzzles' answers and the bosses. It is designed so that the player dies in it
-often and learns it by playing stretches again, how often by its danger band, with traps that can just be spotted and a short one-way way out at the end. These stand in the
+often and learns it by playing stretches again, how often by its danger band and the player that band is for ([danger](../../../docs/design/danger.md), "The bands"), with traps that can just be spotted and a short one-way way out at the end. These stand in the
 place's `design.md` and pass the plan checker before a room is laid; `place-kit-rooms` builds from it. The yardsticks and the steps below are for where people live.
 
 ## The yardsticks

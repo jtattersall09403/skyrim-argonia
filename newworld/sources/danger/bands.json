@@ -1,0 +1,265 @@
+{
+ "about": "The one specification of the danger bands: who is met there, the player each is for, how hard it hits, what it pays. Everything else reads or points at this file (tools/newworld/bands.py; docs/design/danger.md, 'The bands').",
+ "player": {
+  "start": 100,
+  "per_level": 10,
+  "health_share": 0.4,
+  "stamina_share": 0.3,
+  "least_share": {
+   "health": 0.2,
+   "stamina": 0.1
+  },
+  "why": "Skyrim starts a character at 100 health, 100 stamina and 100 magicka and gives 10 to one of them at each level. An estimate from players' own accounts and guides, not a measurement of play: docs/design/danger.md, 'The player each band is for'. least_share is a character who put nearly everything elsewhere, a mage above all."
+ },
+ "armour_why": "armour_takes_off is our working figure for the part of a blow that the armour of the band's gear turns, inside Skyrim's cap of 80%. It is not measured. Magic, gas, fire and falls are taken whole.",
+ "bands": [
+  {
+   "id": "D0",
+   "label": "Safe",
+   "about": "Inside a city or town: guards keep it.",
+   "foe_level": 0,
+   "player": {
+    "level": 1,
+    "levels": null,
+    "armour_takes_off": 0.1
+   },
+   "creatures": {
+    "damage": 1.0,
+    "health": 0.6,
+    "hostile_density": 0.0,
+    "cell_cap": 4,
+    "longest_m": 5.0,
+    "size_weight": {
+     "insect": 3,
+     "small": 3,
+     "game": 1,
+     "predator": 0,
+     "giant": 0
+    }
+   },
+   "people": {
+    "chance": 0.0,
+    "group": null,
+    "gear": null
+   },
+   "loot_tier": "T1"
+  },
+  {
+   "id": "D1",
+   "label": "Settled",
+   "about": "Busy roads through the calm coast: wildlife and the odd thief.",
+   "foe_level": 1,
+   "player": {
+    "level": 5,
+    "levels": [
+     1,
+     10
+    ],
+    "armour_takes_off": 0.15
+   },
+   "dungeon": {
+    "hits_to_kill": {
+     "ordinary": 8,
+     "heavy": 4
+    },
+    "trap_share": 0.2
+   },
+   "creatures": {
+    "damage": 1.0,
+    "health": 0.8,
+    "hostile_density": 0.5,
+    "cell_cap": 6,
+    "longest_m": 5.0,
+    "size_weight": {
+     "insect": 3,
+     "small": 3,
+     "game": 2,
+     "predator": 0,
+     "giant": 0
+    }
+   },
+   "people": {
+    "chance": 0.0,
+    "group": null,
+    "gear": null
+   },
+   "loot_tier": "T1"
+  },
+  {
+   "id": "D2",
+   "label": "Wild",
+   "about": "Countryside away from the roads: predators, bandits and tribal hunters.",
+   "foe_level": 10,
+   "player": {
+    "level": 15,
+    "levels": [
+     10,
+     20
+    ],
+    "armour_takes_off": 0.25
+   },
+   "dungeon": {
+    "hits_to_kill": {
+     "ordinary": 6,
+     "heavy": 3
+    },
+    "trap_share": 0.3
+   },
+   "creatures": {
+    "damage": 1.0,
+    "health": 1.0,
+    "hostile_density": 1.0,
+    "cell_cap": 8,
+    "longest_m": 8.3,
+    "size_weight": {
+     "insect": 2,
+     "small": 2,
+     "game": 2,
+     "predator": 1.5,
+     "giant": 0
+    }
+   },
+   "people": {
+    "chance": 0.01,
+    "group": [
+     2,
+     3
+    ],
+    "gear": "low"
+   },
+   "loot_tier": "T2"
+  },
+  {
+   "id": "D3",
+   "label": "Dangerous",
+   "about": "The deep swamp and the edges of the interior: large predators, outlaw strongholds.",
+   "foe_level": 20,
+   "player": {
+    "level": 25,
+    "levels": [
+     20,
+     30
+    ],
+    "armour_takes_off": 0.35
+   },
+   "dungeon": {
+    "hits_to_kill": {
+     "ordinary": 5,
+     "heavy": 3
+    },
+    "trap_share": 0.45
+   },
+   "creatures": {
+    "damage": 1.4,
+    "health": 1.4,
+    "hostile_density": 1.5,
+    "cell_cap": 10,
+    "longest_m": null,
+    "size_weight": {
+     "insect": 1.5,
+     "small": 1.5,
+     "game": 2,
+     "predator": 2,
+     "giant": 0.4
+    }
+   },
+   "people": {
+    "chance": 0.02,
+    "group": [
+     2,
+     4
+    ],
+    "gear": "mid"
+   },
+   "loot_tier": "T3"
+  },
+  {
+   "id": "D4",
+   "label": "Deadly",
+   "about": "The interior heartland and the haunted ruins: Hist-guarded land, undead, the worst of the swamp.",
+   "foe_level": 35,
+   "player": {
+    "level": 35,
+    "levels": [
+     30,
+     40
+    ],
+    "armour_takes_off": 0.45
+   },
+   "dungeon": {
+    "hits_to_kill": {
+     "ordinary": 4,
+     "heavy": 2
+    },
+    "trap_share": 0.6
+   },
+   "creatures": {
+    "damage": 2.0,
+    "health": 2.0,
+    "hostile_density": 2.0,
+    "cell_cap": 14,
+    "longest_m": null,
+    "size_weight": {
+     "insect": 1,
+     "small": 1,
+     "game": 1.5,
+     "predator": 2.5,
+     "giant": 1
+    }
+   },
+   "people": {
+    "chance": 0.03,
+    "group": [
+     3,
+     5
+    ],
+    "gear": "high"
+   },
+   "loot_tier": "T4"
+  },
+  {
+   "id": "D5",
+   "label": "Lethal",
+   "about": "The province's heart and its worst ruins: what few travellers come back from.",
+   "foe_level": 50,
+   "player": {
+    "level": 50,
+    "levels": [
+     40,
+     null
+    ],
+    "armour_takes_off": 0.55
+   },
+   "dungeon": {
+    "hits_to_kill": {
+     "ordinary": 3,
+     "heavy": 2
+    },
+    "trap_share": 0.8
+   },
+   "creatures": {
+    "damage": 2.8,
+    "health": 2.8,
+    "hostile_density": 2.5,
+    "cell_cap": 18,
+    "longest_m": null,
+    "size_weight": {
+     "insect": 1,
+     "small": 1,
+     "game": 1,
+     "predator": 3,
+     "giant": 2
+    }
+   },
+   "people": {
+    "chance": 0.04,
+    "group": [
+     4,
+     6
+    ],
+    "gear": "high"
+   },
+   "loot_tier": "T5"
+  }
+ ]
+}

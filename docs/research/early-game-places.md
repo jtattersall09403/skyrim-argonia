@@ -16,6 +16,7 @@ Other research papers cover nearby ground, and this one does not repeat them:
 - [late-game-dangerous-places](late-game-dangerous-places.md): the far, deadly end of the same scale.
 - [landmark-rewards](../design/landmark-rewards.md): what counts as a reward and each band's floor.
 
+The bands and the player each is for are set in [danger](../design/danger.md), "The bands"; the figures here are repeated from it.
 Our own fixed scale is the measure of worth everywhere below (`newworld/sources/stock/scale.json`, read 2026-12-20):
 the danger band sets the tier, D0 and D1 to T1 (iron and steel, hide to leather, 5 to 40 gold), D2 to T2 (Imperial
 and Orcish steel, 40 to 120 gold), D3 to T3 (Elven and Dwarven, scaled, 120 to 300), D4 to T4 (glass weapons, ebony
