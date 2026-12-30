@@ -61,7 +61,7 @@ RULES = [
     ("barrier", "portcullis", r"PortGate|Portcullis|dunUstenPuzGate|SmallPortGate|DIntGate|KagrumezGate|SkeeverGate|ApoParArchGates", None),
     ("barrier", "secret wall", r"SecRmSmDoor|SecretDoor|SecretCabinet|DoorSecret", None),
     ("barrier", "retractable bridge", r"RetractableBridge|DrawBridge", None),
-    ("barrier", "caged bridge", r"BridgeCage", None),
+    ("barrier", "cage door of a bridge", r"BridgeCage", None),
     ("barrier", "folding stairs", r"RetractableStairs|PlatformStairs|PitRetractable", None),
     ("barrier", "trap door", r"ShaftTrapDoor|FastTrapDoor", None),
     ("barrier", "door bar", r"DeadBolt", r"^doorbar$"),

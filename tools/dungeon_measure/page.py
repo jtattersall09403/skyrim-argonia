@@ -167,6 +167,29 @@ def section1() -> None:
     put("trap level", f"Of the placed traps, {sum(lv.values())} have a TrapLevel of their own (" + ", ".join(f"{n} at {k}" for k, n in sorted(lv.items())) + "); every other one uses its script's.")
 
 
+def section2() -> None:
+    from tools.dungeon_measure import pieces
+    ix = index.load()
+    R, by, far = pieces.gather(ix)
+    G = pieces.gates(ix)
+    poles = [v for k, v in G.items() if "GatePole" in k]
+    put("gates", f"A portcullis of the PortGatePole family is built from single poles, so its {sum(p for p, _ in poles)} indoor pieces are {sum(g for _, g in poles)} gates (poles within 2.6 m of each other counted as one gate). The other {sum(p for k, (p, _) in G.items() if 'GatePole' not in k)} pieces are {sum(g for k, (_, g) in G.items() if 'GatePole' not in k)} gates.")
+    jsonl("skyrim-measured-pieces.jsonl", R)
+    live = [r for r in R if r["placed_indoors"] + r["placed_outdoors"]]
+    out = []
+    for p, k in pieces.KNOWN.items():
+        q = [r for r in live if r["piece"] == p]
+        if q:
+            out.append([p, *k, sum(r["placed_indoors"] for r in q), len(set().union(*(r["in"] for r in q))), sum(r["placed_outdoors"] for r in q)])
+    put("pieces", table(["Piece", "How it is worked", "Who else can work it", "Can it be undone", "Placed indoors", "Dungeons", "Outdoors"], out))
+    put("piece bases", table(["Piece", "Base", "Id", "Record", "Mesh", "Script", "Health", "Indoors in dungeons; outdoors"],
+                             [[r["piece"], r["edid"], f"{r['id']} {r['plugin'].split('.')[0]}", r["record"], r["model"].split("\\")[-1] or "no mesh", ", ".join(r["scripts"]) or "none", r["health"] if r["health"] is not None else "",
+                               f"{r['placed_indoors']} in {r['dungeons']}; {r['placed_outdoors']}"] for r in live]))
+    put("opened by", table(["Piece", "What sends the signal, and to how many of them", "Metres to the nearest lever, chain, button, plate or wire that works it: middle (half lie between)"],
+                           [[p, ", ".join(f"{k} {n}" for k, n in by[p].most_common(7)), f"{pieces.spread(far[p])}, {len(far[p])} measured" if far[p] else "none linked"] for p in pieces.KNOWN if p in by and p in
+                            ("portcullis", "secret wall", "retractable bridge", "cage door of a bridge", "folding stairs", "trap door", "rotating wall", "moving water", "Dwemer wall that rises", "bridge, stair or hall that unfolds", "platform that slides or turns", "piece that breaks and falls")]))
+
+
 def section8() -> None:
     from tools.dungeon_measure import stealth
     ix = index.load()
