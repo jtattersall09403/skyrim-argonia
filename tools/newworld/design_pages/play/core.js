@@ -160,7 +160,7 @@ class Game {
   snapshot() { return JSON.stringify(this.s); }
   canSave() { return !this.s.fight && !this.modal && !this.dead && !this.s.act; }
   save() { if (this.canSave()) { this.saved = this.snapshot(); return true; } return false; }
-  load(text) { this.s = JSON.parse(text || this.saved); this.dead = null; this.modal = null; this.out = []; this.stop = false; this.geo = (this.geo || 0) + 1; this.touch(); this.perceive(true); }
+  load(text) { this.s = JSON.parse(text || this.saved); for (const f of Object.values(this.s.foes)) if ((f.state === "look" || f.state === "sent") && !f.goal) f.state = "still"; this.dead = null; this.modal = null; this.out = []; this.stop = false; this.geo = (this.geo || 0) + 1; this.touch(); this.perceive(true); }
   /* ---------- finding a way ---------- */
   way(m, from, to, o) {
     o = o || {}; const g = this.grid[m], w = g.w, sx = Math.floor(from[0]), sy = Math.floor(from[1]), tx = Math.floor(to[0]), ty = Math.floor(to[1]), best = new Map(), prev = new Map(), open = [[0, sx, sy]], near = o.near || 0; best.set(sy * w + sx, 0);
@@ -294,7 +294,9 @@ class Game {
     const l = this.light(s.map, s.x, s.y), pace = s.act && s.act.pace, range = (d.see || 18) * (.25 + .75 * l) * (s.low ? .55 : 1) * (pace === "run" || pace === "sprint" ? 1.25 : 1); if (r > range) return 0;
     if (this.line(s.map, [f.x, f.y, this.z(f.map, f.x, f.y) + 1.6], [s.x, s.y, this.z(s.map, s.x, s.y) + s.up + (s.low ? .9 : 1.5)]) !== true) return 0; return .4 + 2.2 * (1 - r / range);
   }
-  foeTick(id, dt) {
+  /* one that has been given nonsense to do stands still, and never stops the game */
+  foeTick(id, dt) { try { return this.foeMind(id, dt); } catch (e) { const f = this.s.foes[id]; this.faults = [...(this.faults || []), `${id}: ${e.message}`].slice(-9); f.state = f.state === "hid" ? "hid" : "still"; f.path = null; f.goal = null; } }
+  foeMind(id, dt) {
     const s = this.s, f = s.foes[id], d = this.foeDef[id]; if (f.gone || f.life <= 0 || f.state === "hid") return; if (this.fire("mind", id, dt) === false) return; const near = f.map === s.map;
     if (near && !d.friend && f.state !== "hunt") { const a = this.fire("alert", id) ?? this.alert(id); if (a > 0) { f.sus = Math.min(1, f.sus + a * dt); if (f.sus > .35 && !f.warned) { f.warned = 1; if (f.vis) this.say(`${d.name} has noticed something.`); } if (f.sus >= 1) { this.wake(id); this.fire("spotted", id); this.say(f.vis ? d.cry || `${d.name} has seen you.` : /^(man|person)$/.test(d.kind || "") || (d.size || [.7])[0] < 1 && !/alit|spider|snake|rat|dog|fish|centipede|croc/i.test(d.name) ? "Somebody shouts, out of sight." : "Something out of sight has turned this way, and it's coming."); this.shout(id); } } else { f.sus = Math.max(0, f.sus - dt * .15); if (!f.sus) f.warned = 0; } }
     if (f.state === "still" || f.state === "asleep") return; const v = f.state === "hunt" ? d.speed || 4.5 : d.pace || 1.14;
@@ -337,7 +339,9 @@ class Game {
   pass(sec) { const k = Math.round(sec / .1); for (let i = 0; i < k && !this.dead && this.s.fight && !this.modal; i++) this.tick(.1); }
   shove(id, a, d) { const f = this.s.foes[id]; for (let i = 0; i < d / .25; i++) { const x = f.x + Math.cos(a) * .25, y = f.y + Math.sin(a) * .25; if (this.blocked(f.map, x, y, id)) break; const dz = this.z(f.map, x, y) - this.z(f.map, f.x, f.y); if (dz > 1) break; if (dz < -2 && !this.foeDef[id].fly) { f.x = x; f.y = y; if (this.fire("over", id, -dz) === undefined) { this.out.push({ text: `${this.foeDef[id].name} goes over the edge.`, how: "good" }); this.wound(id, 99, "fall"); } return; } f.x = x; f.y = y; } f.path = null; }
   after_us() { const s = this.s; return Object.keys(s.foes).filter(id => { const f = s.foes[id]; return f.life > 0 && !f.gone && !this.foeDef[id].friend && ["hunt", "look"].includes(f.state) && (f.map === s.map && this.dist(f.x, f.y) < 45); }); }
-  winFight() { for (let n = 0; n < 12; n++) { const L = this.after_us(); if (!L.length) break; for (const id of L) this.wound(id, 999, "skipped"); if (this.modal) break; } if (!this.after_us().length) this.s.fight = null; else if (this.s.fight) this.s.fight.now = null; }
+  /* those who are really in the fight: they're after the player, and can see them or get to them */
+  fighting() { const s = this.s; return this.after_us().filter(id => { const f = s.foes[id]; return s.fight && s.fight.now && s.fight.now.foe === id || this.seesFoe(id, true) || !!this.way(s.map, [f.x, f.y], [s.x, s.y], { near: 2.5 }); }); }
+  winFight() { for (let n = 0; n < 12; n++) { const L = this.fighting(); if (!L.length) break; for (const id of L) this.wound(id, 999, "skipped"); if (this.modal) break; } if (!this.fighting().length) this.s.fight = null; else if (this.s.fight) this.s.fight.now = null; }
   /* a climb part of the way up the wall in front, and staying there: height above the floor, 0 to come down */
   hang(h) { const s = this.s, from = s.up || 0; h = Math.max(0, h); if (h > from) { const need = (h - from) / CLIMB.v * CLIMB.cost; if (need > s.st) { const got = from + s.st / CLIMB.cost * CLIMB.v; s.st = 0; s.up = 0; this.say("Their arms give out, and they fall."); this.fall(got); return; } s.st -= need; } s.t += Math.abs(h - from) / CLIMB.v; s.up = h; this.perceive(); this.out.push({ text: h ? `They're on the wall now, holding on, ${Math.round(h * 10) / 10} m above the floor.` : "They climb back down.", how: "say" }); }
   /* how much room there is: metres to a wall or an edge, by the character's own sides */

@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from tools.newworld import bands
+
 ROOT = Path(__file__).resolve().parents[2]
 PLAY = ROOT / "tools/newworld/design_pages/play"
 PAPER = ROOT / "newworld/proposals/issue-166/paper"
@@ -29,6 +31,16 @@ def test_a_step_the_referee_orders_is_carried_out_and_a_bad_one_is_a_fault(tmp_p
         {"do": "foe", "id": "man", "act": "kill"}, {"do": "gain", "item": "bean", "name": "A black bean"}, {"do": "nonsense"}, {"do": "win", "text": "Done."}]))
     r = cli("run", PLAY / "demo.js", s)
     assert r.returncode == 0 and "FAULT" in r.stdout and "no step 'nonsense'" in r.stdout
+
+
+def test_somebody_sent_to_look_nowhere_does_not_lock_the_game():
+    js = f"""const fs = require("fs"), P = globalThis.Paper = require({json.dumps(str(PLAY / 'core.js'))}), {{Table}} = require({json.dumps(str(PLAY / 'dm.js'))});
+      require({json.dumps(str(PLAY / 'demo.js'))}); const B = {json.dumps(bands.play())}, g = new P.Game(Object.values(P.dungeons)[0], "health-first", B), t = new Table(g, null);
+      const F = t.carryOut([{{do: "foe", id: "man", act: "know"}}, {{do: "wait", sec: 3}}]); if (F.length) throw Error(F.join());
+      const s = JSON.parse(g.snapshot()); s.foes.man.state = "look"; delete s.foes.man.goal; g.load(JSON.stringify(s)); g.run(3);
+      if (g.faults) throw Error(g.faults.join());"""
+    r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr[-600:]
 
 
 @pytest.mark.parametrize("d", READY, ids=lambda p: p.name)
