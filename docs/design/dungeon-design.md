@@ -700,6 +700,21 @@ them stuck** (section 14). A key can be other things: a severed hand for a bowl,
 There are 28 worked out in [the catalogue](../research/dungeon-design/v2/mechanics.md), part 3. The strongest: a crank that fits every wheel; an ember lantern that melts set sap and shows what the dark hides, and costs you your shield hand; a diver's weighted belt; a cord that burns at an even
 speed, for doing two things at once; a second handle that lets every lever be pushed as well as pulled; a mask that the statues know.
 
+### Keeping a big one clear
+
+**One idea that runs a small building doesn't run a big one just by being repeated.** The house on one chain, the fourth 3D puzzle, moves a stone in every room, and it works because there are four rooms and you can remember them all. With twenty, nobody could say what a pull of the chain had done. The building gets bigger. What the player has to hold in their head doesn't.
+
+- **Choose a rule that can be worked out, and never a list that has to be learnt.** "The water is as high as this mark, everywhere" is a rule: somebody can walk into a room they've never seen and know what the water will do there. "This lever opens that gate and shuts those two" is a list, and it's too long after four or five. The chain can be made into a rule as well, if every stone in the building always slides the same way, towards the river or away from it.
+- **Two or three settings for the whole building,** each with a name that a player would use, such as high water and low water. If two machines have three settings each, that's nine buildings to understand. Let the second one work in one wing only.
+- **A change matters in a few rooms at a time.** It may move something in all of them, but at any moment only about three or four should matter to what the player is trying to do. In the others it changes how they look, or nothing.
+- **Build it from wings that are each the size of a small puzzle.** Three to six rooms, one new use of the idea, and an answer of its own. The big puzzle is how the wings bear on each other, and there are only a few of those links, each of them plain to see.
+- **Grow it by using the idea in a new way, not by having more of it.** The stone was a wall, and now it's a bridge, then a lid, then a hammer. A fifth room where it's a wall again adds things to remember and nothing to think about.
+- **Finish with things.** When a wing is solved, something settles for good: a gate that stays up, a short cut, a stone that's wedged. The player can stop thinking about it.
+- **One look says how everything stands.** From the middle place they can see the setting, and what it has done to each wing. In every other room something shows it too: a wet line on the wall, which way the chain hangs, a sound.
+- **Somebody who comes back a week later can pick it up again** by standing in the middle and looking round.
+
+**Test it like this.** Write a table with every room down the side and every setting along the top, and what's different in each square. Then mark, for each step of the way through, the squares that the player has to be thinking about. If there are more than about four, cut something. That number is where to start from, and we'll correct it when we've played some. After each wing, ask a fresh reader to say from memory how the building stands and what would happen in three of the rooms if it were changed. If they can't, it isn't clear enough. That's a different thing from being hard: they should always know what the machine does, and be stuck on how to use it.
+
 ### What goes wrong
 
 - **Walking.** The Water Temple is hated for changing the water a few steps at a time. Any change must be possible within half a minute's walk of where it's needed, and done in five seconds.
