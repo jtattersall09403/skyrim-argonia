@@ -178,13 +178,13 @@ def fires_to_draw(fires: list, place: str, room: str) -> tuple[list, list]:
     out, told = [], []
     for f in fires:
         why = ""
-        for width in (f.get("width"), .56, .6, 1.5):
+        for q in (f, *({**f, "width": w} for w in (.56, .6, 1.5))):
             try:
-                kit_fires.rows([{**f, "width": width}], place, room)
+                kit_fires.rows([q], place, room)
             except SystemExit as e:
                 why = why or str(e)
                 continue
-            out.append({**f, "width": width})
+            out.append(q)
             break
         if why:
             told.append(f"{room}: drawn {'with the nearest flame' if out and out[-1].get('id') == f.get('id') else 'without a fire'}: {why}")
