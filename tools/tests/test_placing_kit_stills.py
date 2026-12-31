@@ -44,3 +44,10 @@ def test_a_spot_of_no_size_does_not_stop_a_rooms_drawing(tmp_path):
     (tmp_path / "room.json").write_text(json.dumps({"reserves": [{"role": "mark", "extent": [1, 1, 0]}, {"role": "bed", "extent": [1, 2, 1]}]}))
     assert kit_stills.flat_reserves(tmp_path) == ["mark"]
     assert [q["role"] for q in json.loads((tmp_path / "room.json").read_text())["reserves"]] == ["bed"]
+
+
+def test_a_fire_too_small_for_any_flame_is_drawn_with_the_nearest_and_told():
+    fire = {"id": "bowl", "kind": "brazier", "at": [0, 0, 0], "width": 0.42, "light": True}
+    drawn, told = kit_stills.fires_to_draw([fire, {**fire, "id": "odd", "kind": "sun"}], "town", "Hut")
+    assert [(f["id"], f["width"]) for f in drawn] == [("bowl", .6)]
+    assert "nearest flame" in told[0] and "without a fire" in told[1]

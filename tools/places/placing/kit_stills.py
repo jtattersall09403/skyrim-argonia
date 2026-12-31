@@ -136,6 +136,7 @@ def stage(city: str, models: str, place: str, kit: Path, rooms: list) -> tuple[P
 TAKE = """import json, sys
 from pathlib import Path
 from tools.places import kit_intake as k, kit_plants
+from tools.places.placing.kit_stills import fires_to_draw
 export, place, city, *rooms = sys.argv[1:]
 for n in rooms:                         # a plant no held one serves is left out of the drawing and said
     f = Path(export, "rooms", n, "room.json")
@@ -146,16 +147,48 @@ for n in rooms:                         # a plant no held one serves is left out
             stay.append(p)
         except SystemExit as e:
             print(f"{n}: drawn without a plant: {e}")
-    f.write_text(json.dumps({**rec, "plants": stay}))
+    fires, told = fires_to_draw(rec.get("fires") or [], place, n)
+    print(*told, sep="\\n", end="\\n" if told else "")
+    f.write_text(json.dumps({**rec, "plants": stay, "fires": fires}))
 (k.ROOT / "newworld/places" / place).mkdir(parents=True, exist_ok=True)
 (k.ROOT / "newworld/places" / place / "people.jsonl").touch()
 outside = k.ROOT / "newworld/places" / place / "spaces/exterior"
 outside.mkdir(parents=True, exist_ok=True)
 (outside / "refs.jsonl").touch()
-for n, lacks in k.rooms_only(Path(export), place, rooms, "Skyrim.esm/WhiterunAmrensHouse", city, whole=True).items():
-    print(n, "staged" + (f", without {', '.join(lacks)}" if lacks else ""))
+def take(names):
+    for n, lacks in k.rooms_only(Path(export), place, names, "Skyrim.esm/WhiterunAmrensHouse", city, whole=True).items():
+        print(n, "staged" + (f", without {', '.join(lacks)}" if lacks else ""))
+try:
+    take(rooms)
+except SystemExit as e:                 # one room's record stops only that room
+    print(e)
+    for n in rooms:
+        try:
+            take([n])
+        except SystemExit as e:
+            print(f"{n}: not taken: {e}")
 k.ensure_bundle(f"src.kit.{place}", k.ROOT / "out/places/bundles")
 """
+
+
+def fires_to_draw(fires: list, place: str, room: str) -> tuple[list, list]:
+    """(the room's fires as they are drawn, what is told of them). A bed too small or too great for any flame Skyrim lays is
+    drawn with the nearest one; a fire no flame serves is left out. Either is the kit's to mend before the room is taken in."""
+    from tools.places import kit_fires
+    out, told = [], []
+    for f in fires:
+        why = ""
+        for width in (f.get("width"), .56, .6, 1.5):
+            try:
+                kit_fires.rows([{**f, "width": width}], place, room)
+            except SystemExit as e:
+                why = why or str(e)
+                continue
+            out.append({**f, "width": width})
+            break
+        if why:
+            told.append(f"{room}: drawn {'with the nearest flame' if out and out[-1].get('id') == f.get('id') else 'without a fire'}: {why}")
+    return out, told
 
 
 def gather(city: str, place: str, kit: Path, rooms: list) -> list:
