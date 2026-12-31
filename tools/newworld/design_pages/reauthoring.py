@@ -157,6 +157,10 @@ def play(out: Path):
                 shutil.copy(paper / i / "map.js", to / f"{i}-map.js")
             text = prose((paper / i / "design.md").read_text(encoding="utf-8"), paper / i)
             (to / f"{i}-design.js").write_text(f"(window.PAPER_DESIGN=window.PAPER_DESIGN||{{}})[{json.dumps(i)}]={json.dumps(text, ensure_ascii=False)}", encoding="utf-8")
+    if (paper / "puzzles/states.js").exists():
+        shutil.copy(paper / "puzzles/puzzles.js", to / "puzzles.js")
+        shutil.copy(paper / "puzzles/states.js", to / "puzzles-states.js")
+        rows.insert(0, {"id": "puzzles", "kind": "Single puzzles", "ready": True})
     stamp = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(to.iterdir()))).hexdigest()[:10]
     return {"list": rows, "v": stamp}
 

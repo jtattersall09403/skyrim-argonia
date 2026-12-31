@@ -115,3 +115,9 @@ The page can also show the whole dungeon without playing it. The program shows e
 ## Before you hand it in
 
 `node tools/newworld/design_pages/play/cli.js check FILE` has no fault; `monkey FILE 20` finds no crash; and a script of commands that you write beside it, `<kind>.play.txt`, finishes the dungeon with `run FILE SCRIPT` using only what the program itself can do (`go`, `use`, `winfight` and so on; `do {json}` gives any one step the referee could give). Then `SHOW=1 node tools/newworld/design_pages/play/cli.js table FILE STATE.json -- WORDS` (the state file outside the repo; `SHOW=1` prints what the referee ordered) plays it as the player will, with the real dungeon master: play the first rooms, each puzzle and the boss this way yourself, and mend your `truth` wherever the referee has to guess.
+
+## Single puzzles
+
+`newworld/proposals/issue-166/paper/puzzles/puzzles.js` lists puzzles that can be played by themselves: the dungeon each is from, the line of its script where it begins, what the player is told, and the rule that says it's solved. `node build.js` there makes the states they begin from, and `node build.js check` plays each to its end. Run both again whenever the dungeon or its script changes.
+
+The telling gives no distances or sizes, because the player has the map, so a `look` leaves them out as well unless a puzzle depends on one.

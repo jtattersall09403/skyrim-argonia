@@ -8,6 +8,7 @@ const SPEED = { creep: 0.67, walk: 1.14, run: 5.3, sprint: 7.1 };
 const NOISE = { creep: 1.2, walk: 5, run: 11, sprint: 15 };
 const DIRS = { N: -Math.PI / 2, E: 0, S: Math.PI / 2, W: Math.PI, NE: -Math.PI / 4, SE: Math.PI / 4, SW: 3 * Math.PI / 4, NW: -3 * Math.PI / 4 };
 const HALF = 62 * Math.PI / 180;                // half of what the player sees in front of them
+const SHAPE = 7;                                 // in the dark the walls and the floor are still made out this far, so that the map can be walked by; people and things aren't
 const DARK = .06;                                // below this nothing is seen beyond an arm's length
 const EYE = 1.6, STEP = 0.6, REACH = 1.7;
 const CLIMB = { v: 1.43, cost: 10, top: 12 };   // metres a second, stamina a second, the pull over the top (FreeClimb's own)
@@ -155,6 +156,8 @@ class Game {
   hurt(n, how) { const s = this.s; if (s.hp <= 0 || s.won) return; if (n > 0 && n <= 1) n = n * this.b.health; s.hp -= n; this.flash = (this.flash || 0) + 1; this.stop = true; if (s.hp <= 0) { s.hp = 0; this.dead = how || "You died."; s.act = null; s.fight = null; this.modal = null; this.deaths++; this.out.push({ text: this.dead, how: "dead" }); } }
   trap(how, share) { this.hurt((share || 1) * this.bands.trap[this.d.band], how); }
   heal(n) { this.s.hp = Math.min(this.b.health, this.s.hp + n); }
+  /* a single puzzle taken out of a dungeon is solved when its own rule says so */
+  solved() { const s = this.s; if (!this.d.done || s.won || this.dead) return; let ok = false; try { ok = this.d.done(this); } catch (e) { } if (ok) this.win("The puzzle is solved."); }
   win(text) { this.s.won = true; this.s.act = null; this.s.fight = null; this.out.push({ text, how: "won" }); this.stop = true; }
   /* ---------- saving ---------- */
   snapshot() { return JSON.stringify(this.s); }
@@ -183,7 +186,16 @@ class Game {
   length(p) { let d = 0, a = [this.s.x, this.s.y]; for (const b of p.path) { d += Math.hypot(b[0] - a[0], b[1] - a[1]); a = b; } return d; }
   /* ---------- what the player can do ---------- */
   busy() { return !!this.s.act; }
-  go(x, y, pace, then, care) { let p = this.plan(x, y); if (!p) { const q = this.way(this.s.map, [this.s.x, this.s.y], [x, y], { near: 2.5, climb: true, ok: (a, b) => this.line(this.s.map, [a, b, this.z(this.s.map, a, b) + 1], [x, y, this.z(this.s.map, a, b) + 1]) !== false }); if (q) p = q; } if (!p) { this.out.push({ text: "You can't see a way to get there.", how: "no" }); return false; } this.s.act = { type: "go", path: p.path, pace: pace || "run", then: then || null, care: care ? 1 : 0 }; return true; }
+  go(x, y, pace, then, care) { let p = this.plan(x, y); if (!p) { const q = this.way(this.s.map, [this.s.x, this.s.y], [x, y], { near: 2.5, climb: true, ok: (a, b) => this.line(this.s.map, [a, b, this.z(this.s.map, a, b) + 1], [x, y, this.z(this.s.map, a, b) + 1]) !== false }); if (q) p = q; } if (!p) { this.out.push({ text: "You can't see a way to get there.", how: "no" }); return false; } const e = p.path[p.path.length - 1]; if (Math.hypot(e[0] - this.s.x, e[1] - this.s.y) > 1.5) this.s.head = Math.atan2(e[1] - this.s.y, e[0] - this.s.x); this.s.act = { type: "go", path: p.path, pace: pace || "run", then: then || null, care: care ? 1 : 0 }; return true; }
+  /* every square that can be walked to from here within so many metres, without a climb or a drop */
+  flood(max) { const s = this.s, m = s.map, g = this.grid[m], w = g.w, cost = new Map(), Z = new Map(), z = (x, y) => { const k = y * w + x; if (!Z.has(k)) Z.set(k, this.blocked(m, x + .5, y + .5) ? null : this.z(m, x + .5, y + .5)); return Z.get(k); }; const a = Math.floor(s.x), b = Math.floor(s.y), Q = [[a, b]]; Z.set(b * w + a, this.z(m, s.x, s.y)); cost.set(b * w + a, 0);
+    while (Q.length) { const [x, y] = Q.shift(), c = cost.get(y * w + x), za = z(x, y); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { if (!i && !j) continue; const X = x + i, Y = y + j; if (X < 0 || Y < 0 || X >= w || Y >= g.h) continue; const zb = z(X, Y); if (zb === null || zb - za > STEP || zb - za < -1) continue; if (i && j && (z(x, Y) === null || z(X, y) === null || Math.abs(z(x, Y) - za) > STEP || Math.abs(z(X, y) - za) > STEP)) continue; const n = c + Math.hypot(i, j), K = Y * w + X; if (n > max || (cost.has(K) && cost.get(K) <= n + 1e-6)) continue; cost.set(K, n); Q.push([X, Y]); } }
+    return [...cost].map(([k, c]) => [k % w + .5, Math.floor(k / w) + .5, c]); }
+  /* towards a spot that may be unseen, or solid: as near to it as the floor goes */
+  toward(x, y, pace) { const s = this.s, d0 = this.dist(x, y); let best = null; for (const [X, Y, c] of this.flood(d0 * 1.6 + 5)) { const d = Math.hypot(X - x, Y - y) + c * .02; if (!best || d < best[0]) best = [d, X, Y]; } if (!best || Math.hypot(best[1] - s.x, best[2] - s.y) < .8) { this.out.push({ text: "There's no way on there from here.", how: "no" }); return false; } if (!this.go(best[1], best[2], pace)) return false; s.act.until = "room"; return true; }
+  /* a direction in words, against the way they were last going: never against a turn of the head in a fight */
+  angle(dir) { const C = { east: 0, "south-east": 1, south: 2, "south-west": 3, west: 4, "north-west": 5, north: 6, "north-east": 7, e: 0, se: 1, s: 2, sw: 3, w: 4, nw: 5, n: 6, ne: 7 }, k = String(dir).toLowerCase().replace(/^(north|south)[ _]?(east|west)$/, "$1-$2"), h = this.s.head ?? this.s.face; if (k in C) return C[k] * Math.PI / 4; const R = { forward: 0, forwards: 0, ahead: 0, on: 0, right: 1, back: 2, backwards: 2, left: 3 }; if (!(k in R)) throw Error("no direction " + dir); return h + R[k] * Math.PI / 2; }
+  goDir(dir, dist, pace) { const s = this.s, a = this.angle(dir), D = Math.max(1, Math.min(60, dist || 14)); let best = null; for (const [X, Y, c] of this.flood(D * 1.5 + 3)) { const p = (X - s.x) * Math.cos(a) + (Y - s.y) * Math.sin(a), q = Math.abs((Y - s.y) * Math.cos(a) - (X - s.x) * Math.sin(a)); if (p < .7) continue; const v = Math.abs(D - p) + q * .6 + c * .02; if (!best || v < best[0]) best = [v, X, Y]; } if (!best) { this.out.push({ text: `There's no way on ${dir} from here.`, how: "no" }); return false; } const X = best[1], Y = best[2]; if (!this.go(X, Y, pace)) return false; s.head = a; if (!dist) s.act.until = "room"; return true; }
   wait(sec) { this.s.act = { type: "wait", t: sec }; }
   face(a) { this.s.face = turnTo(ang(a)); this.perceive(); }
   targets(verb) { return { look: 3, use: REACH, hit: REACH + .4, take: REACH, give: REACH }[verb] || 0; }
@@ -195,7 +207,7 @@ class Game {
     const reach = (x, y, z) => { const zb = isFoe ? this.z(t.map, t.x, t.y) : this.zbase(t); return isFoe || Math.abs(zb - z) < 2.6 + (verb === "look" ? 1.5 : 0) && this.line(s.map, [x, y, z + 1.4], [t.x, t.y, zb + t.size[2] * .5], id) === true; }, edge = isFoe ? 0 : Math.min(1.4, Math.max(...this.box(t)) / 2 - .2);
     if (Math.hypot(t.x - s.x, t.y - s.y) <= r + Math.max(0, edge) && reach(s.x, s.y, this.z(s.map, s.x, s.y))) { s.act = { type: "do", verb, id, item, t: verb === "look" ? 1 : .6 }; return true; }
     const p = this.way(s.map, [s.x, s.y], [t.x, t.y], { near: r + Math.max(0, edge), ok: reach });
-    if (!p) { if (verb === "look" && !isFoe) { s.act = { type: "do", verb: "far", id, t: .5 }; return true; } this.out.push({ text: "You can't get to it from here.", how: "no" }); return false; }
+    if (!p) { if (verb === "look" && !isFoe) { const far = this.dist(t.x, t.y); let b = null; for (const [X, Y, c] of far > 5 ? this.flood(far * 1.6 + 5) : []) { const d = Math.hypot(X - t.x, Y - t.y) + c * .02; if (!b || d < b[0]) b = [d, X, Y]; } const then = { type: "do", verb: "far", id, t: .5 }; if (b && b[0] < far - 3 && this.go(b[1], b[2], pace, then)) return true; s.act = then; return true; } this.out.push({ text: "You can't get to it from here.", how: "no" }); return false; }
     s.act = { type: "go", path: p.path, pace: pace || "run", then: { type: "do", verb, id, item, t: verb === "look" ? 1 : .6 } }; return true;
   }
   finish(a) { this.ended = (this.ended || 0) + 1;
@@ -204,7 +216,7 @@ class Game {
     const t = this.get(id); if (t.gone) return; s.face = Math.atan2(t.y - s.y, t.x - s.x) || s.face; if (a.verb === "look") s.looked[id] = 1;
     const own = this.has(a.verb, id); let r = this.fire(a.verb, id, a.item);
     if (own && r !== false) return;
-    if (a.verb === "far") return this.say(t.far || `${t.name}. It's too far off to make out more.`);
+    if (a.verb === "far" && !t.far && this.dist(t.x, t.y) < 9) { s.looked[id] = 1; return this.say(t.look || `${t.name}.`); } if (a.verb === "far") return this.say(t.far || `${t.name}. It's too far off to make out more.`);
     if (a.verb === "look") { if (t.read) return this.read(t.name, t.read); return this.say(t.look || `${t.name}. Nothing more to see.`); }
     if (a.verb === "take") { if (t.item) { this.give(t.item, t.count || 1); this.gone(id); return this.say(t.got || `You take it. ${this.itemName(t.item)}.`); } return this.say("You can't take that."); }
     if (a.verb === "use") {
@@ -288,13 +300,13 @@ class Game {
     if (this.idle && this.now && this.idleKey === (this.idleKey = [s.map, s.x, s.y, s.face, this.geo || 0, s.torch, Math.floor(s.t)].join())) return this.meet(all);
     let a = this.seenArr && this.seenArr.m === s.map && this.seenArr.src === s.seen[s.map] ? this.seenArr.a : null; if (!a) { a = new Uint8Array(L); const t = s.seen[s.map] || ""; for (let i = 0; i < t.length; i++) if (t[i] === "1") a[i] = 1; }
     const now = this.now = new Uint8Array(L), z = this.eye(), R = 40;
-    for (let y = Math.max(0, Math.floor(s.y - R)); y < Math.min(g.h, s.y + R); y++) for (let x = Math.max(0, Math.floor(s.x - R)); x < Math.min(g.w, s.x + R); x++) { const i = y * g.w + x, c = this.tile(s.map, x, y); if (c.none) continue; const X = x + .5, Y = y + .5, d = Math.hypot(X - s.x, Y - s.y); if (d > 2 && !all && !this.inCone(X, Y)) continue; if (d > 1.6 && this.lit(X, Y, d) < DARK) continue;
+    for (let y = Math.max(0, Math.floor(s.y - R)); y < Math.min(g.h, s.y + R); y++) for (let x = Math.max(0, Math.floor(s.x - R)); x < Math.min(g.w, s.x + R); x++) { const i = y * g.w + x, c = this.tile(s.map, x, y); if (c.none) continue; const X = x + .5, Y = y + .5, d = Math.hypot(X - s.x, Y - s.y); if (d > SHAPE && this.lit(X, Y, d) < DARK) continue;
       if (c.wall) { const k = Math.max(0, 1 - 1.05 / Math.max(1.05, d)), px = s.x + (X - s.x) * k, py = s.y + (Y - s.y) * k; let ok = this.line(s.map, [s.x, s.y, z], [px, py, z]) === true; if (ok) now[i] = 1; } else { const fz = Math.max(this.floor(s.map, X, Y), this.waterAt(s.map, X, Y) === null ? -99 : this.waterAt(s.map, X, Y)); if (this.line(s.map, [s.x, s.y, z], [X, Y, fz + .1]) === true || d < 1.5) now[i] = 1; } if (now[i]) a[i] = 1; }
     s.seen[s.map] = Array.from(a, v => v ? "1" : "0").join(""); this.seenArr = { m: s.map, a, src: s.seen[s.map] }; this.meet(all);
   }
   meet(all) { const s = this.s;
-    for (const t of this.things(s.map)) if (this.seesThing(t, all)) s.met[t.id] = 1;
-    for (const [id, f] of Object.entries(s.foes)) if (this.seesFoe(id, all)) { const was = f.vis; f.vis = 1; f.last = [f.x, f.y, s.t]; if (!f.known) { f.known = 1; this.number(id); if (f.life > 0) { this.stop = true; this.out.push({ text: (this.foeDef[id].sight || "Somebody comes into view.") + ` (${this.callIt(id)}, ${this.where(f.x, f.y)}, ${Math.round(this.dist(f.x, f.y))} m)`, how: "see" }); } } else if (!was && f.state === "hunt") this.stop = true; } else f.vis = 0;
+    for (const t of this.things(s.map)) if (this.seesThing(t, true)) s.met[t.id] = 1;
+    for (const [id, f] of Object.entries(s.foes)) if (this.seesFoe(id, all)) { const was = f.vis; f.vis = 1; f.last = [f.x, f.y, s.t]; if (!f.known) { f.known = 1; this.number(id); if (f.life > 0) { this.stop = true; this.out.push({ text: (this.foeDef[id].sight || "Somebody comes into view.") + ` (${this.callIt(id)}, ${this.where(f.x, f.y)})`, how: "see" }); } } else if (!was && f.state === "hunt") this.stop = true; } else f.vis = 0;
   }
   /* ---------- the others ---------- */
   alert(id) { // how fast this one is becoming sure of the player, a second: 0 when they can't see them
@@ -331,7 +343,7 @@ class Game {
   exchange(o) {
     const s = this.s, F = s.fight; if (!F || this.dead) return; F.n++; const n = F.now, a = this.attack(), id = this.s.foes[o.foe] ? o.foe : n ? n.foe : this.nearest(), D = this.bands.blow[this.d.band], res = n ? o.result || "hit" : ["hit", "crushed", "graze"].includes(o.result) ? o.result : "clean"; F.away = 0;
     if (o.stamina) s.st = clamp(s.st - Math.max(o.stamina, 15 * Math.min(4, o.strikes || 0)), 0, this.b.stamina); else s.st = Math.max(0, s.st - (n ? 25 : 0) - 18 * Math.min(4, o.strikes || 0));
-    if (o.to) { const p = this.way(s.map, [s.x, s.y], [o.to[0] + .5, o.to[1] + .5], { near: 1 }); if (p) { let left = 11, x = s.x, y = s.y; for (const q of p.path) { left -= Math.hypot(q[0] - x, q[1] - y); if (left < 0) break; [x, y] = q; } const went = Math.hypot(x - s.x, y - s.y); s.x = x; s.y = y; if (went > .8) this.out.push({ text: `They've moved ${Math.round(went)} m.`, how: "say" }); } this.enterRoom(); }
+    if (o.to) { const p = this.way(s.map, [s.x, s.y], [o.to[0] + .5, o.to[1] + .5], { near: 1 }); if (p) { let left = 11, x = s.x, y = s.y; for (const q of p.path) { left -= Math.hypot(q[0] - x, q[1] - y); if (left < 0) break; [x, y] = q; } const went = Math.hypot(x - s.x, y - s.y); s.x = x; s.y = y; if (went > .8) this.out.push({ text: "They've moved to another spot.", how: "say" }); } this.enterRoom(); }
     if (o.foe_to && n) { const f = s.foes[n.foe], d = Math.hypot(o.foe_to[0] + .5 - f.x, o.foe_to[1] + .5 - f.y); if (d < 14 && (!this.blocked(f.map, o.foe_to[0] + .5, o.foe_to[1] + .5, n.foe) || this.foeDef[n.foe].fly)) { f.x = o.foe_to[0] + .5; f.y = o.foe_to[1] + .5; f.path = null; } }
     if (n) { const f = s.foes[n.foe], raw = (typeof a.dmg === "number" ? a.dmg * D.heavy : D[a.dmg || "ordinary"]) * (1 - this.b.armour), k = { clean: 0, graze: .5, hit: 1, crushed: 1.6 }[res]; if (k === undefined) throw Error("result " + res);
       if (k) { this.out.push({ text: `${this.callIt(n.foe)} ${k < 1 ? "catches the player a glancing blow" : k > 1 ? "hits the player as hard as it can" : "hits the player"}.`, how: "bad" }); this.fire("struck", n.foe, a.id); this.hurt(raw * k, a.kills || this.foeDef[n.foe].kills || `${this.foeDef[n.foe].name} killed you.`); if (this.dead) return; }
@@ -349,7 +361,7 @@ class Game {
   after_us() { const s = this.s; return Object.keys(s.foes).filter(id => { const f = s.foes[id]; return f.life > 0 && !f.gone && !this.foeDef[id].friend && ["hunt", "look"].includes(f.state) && (f.map === s.map && this.dist(f.x, f.y) < 45); }); }
   /* those who are really in the fight: they're after the player, and can see them or get to them */
   fighting() { const s = this.s; return this.after_us().filter(id => { const f = s.foes[id]; return s.fight && s.fight.now && s.fight.now.foe === id || this.seesFoe(id, true) || !!this.way(s.map, [f.x, f.y], [s.x, s.y], { near: 2.5 }); }); }
-  winFight() { for (let n = 0; n < 12; n++) { const L = this.fighting(); if (!L.length) break; for (const id of L) this.wound(id, 999, "skipped"); if (this.modal) break; } if (!this.fighting().length) this.s.fight = null; else if (this.s.fight) this.s.fight.now = null; }
+  winFight() { const had = this.fighting().length; for (let n = 0; n < 12; n++) { const L = this.fighting(); if (!L.length) break; for (const id of L) this.wound(id, 999, "skipped"); if (this.modal) break; } if (!this.fighting().length) this.s.fight = null; else if (this.s.fight) this.s.fight.now = null; if (had && !this.s.fight && !this.modal) this.out.push({ text: "The fight is over, and everybody who was after the character is beaten.", how: "good" }); }
   /* a climb part of the way up the wall in front, and staying there: height above the floor, 0 to come down */
   hang(h) { const s = this.s, from = s.up || 0; h = Math.max(0, h); if (h > from) { const need = (h - from) / CLIMB.v * CLIMB.cost; if (need > s.st) { const got = from + s.st / CLIMB.cost * CLIMB.v; s.st = 0; s.up = 0; this.say("Their arms give out, and they fall."); this.fall(got); return; } s.st -= need; } s.t += Math.abs(h - from) / CLIMB.v; s.up = h; this.perceive(); this.out.push({ text: h ? `They're on the wall now, holding on, ${Math.round(h * 10) / 10} m above the floor.` : "They climb back down.", how: "say" }); }
   /* how much room there is: metres to a wall or an edge, by the character's own sides */
