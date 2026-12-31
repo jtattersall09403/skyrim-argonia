@@ -75,15 +75,16 @@ def models_of(draft: Path, city: str) -> str:
     return city if city in there or len(there) != 1 else there[0]
 
 
-def flat_reserves(room: Path) -> list:
-    """The spots a room holds free that have no size (a kit's record of a flat mark): nothing can be kept off them, and the
-    kit's own reader stops at one, so the copy that is drawn goes without. Their roles are told."""
+def mended(room: Path) -> list:
+    """The copy of a room that is drawn, made such as our readers take, and what is told of it: a record that does not say its
+    shell goes by its folder's name, and a spot held free that has no size (a flat mark, which the kit's own reader stops at)
+    is left out."""
     f = room / "room.json"
     rec = json.loads(f.read_text())
     flat = [q for q in rec.get("reserves") or [] if min(map(float, q["extent"])) <= 0.0002]
-    if flat:
-        f.write_text(json.dumps({**rec, "reserves": [q for q in rec["reserves"] if q not in flat]}))
-    return [q["role"] for q in flat]
+    f.write_text(json.dumps({**rec, "shell": rec.get("shell") or room.name, "reserves": [q for q in rec.get("reserves") or [] if q not in flat]}))
+    return ([f"{room.name}: drawn without the spots of no size its record holds free: {', '.join(q['role'] for q in flat)}"] if flat else []) + (
+        [] if rec.get("shell") else [f"{room.name}: its record does not say its `shell`: taken by its folder's name"])
 
 
 def stage(city: str, models: str, place: str, kit: Path, rooms: list) -> tuple[Path, dict]:
@@ -115,8 +116,8 @@ def stage(city: str, models: str, place: str, kit: Path, rooms: list) -> tuple[P
     (export / "Data").symlink_to(draft / "Data")
     for n in rooms:
         shutil.copytree(draft / "rooms" / n, export / "rooms" / n)
-        if flat := flat_reserves(export / "rooms" / n):
-            print(f"{n}: drawn without the spots of no size its record holds free: {', '.join(flat)}")
+        for told in mended(export / "rooms" / n):
+            print(told)
         (export / "rooms" / n / "survey").mkdir(exist_ok=True)
         f = export / "rooms" / n / "survey/placements.json"
         if not f.exists():

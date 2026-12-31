@@ -40,10 +40,14 @@ def test_an_editors_id_is_read_as_words():
     assert "cup" in held.casts()
 
 
-def test_a_spot_of_no_size_does_not_stop_a_rooms_drawing(tmp_path):
-    (tmp_path / "room.json").write_text(json.dumps({"reserves": [{"role": "mark", "extent": [1, 1, 0]}, {"role": "bed", "extent": [1, 2, 1]}]}))
-    assert kit_stills.flat_reserves(tmp_path) == ["mark"]
-    assert [q["role"] for q in json.loads((tmp_path / "room.json").read_text())["reserves"]] == ["bed"]
+def test_a_spot_of_no_size_or_a_shell_unsaid_does_not_stop_a_rooms_drawing(tmp_path):
+    (tmp_path / "Hut").mkdir()
+    f = tmp_path / "Hut/room.json"
+    f.write_text(json.dumps({"reserves": [{"role": "mark", "extent": [1, 1, 0]}, {"role": "bed", "extent": [1, 2, 1]}]}))
+    told = kit_stills.mended(tmp_path / "Hut")
+    assert len(told) == 2 and "mark" in told[0] and "shell" in told[1]
+    rec = json.loads(f.read_text())
+    assert rec["shell"] == "Hut" and [q["role"] for q in rec["reserves"]] == ["bed"]
 
 
 def test_a_fire_too_small_for_any_flame_is_drawn_with_the_nearest_and_told():
