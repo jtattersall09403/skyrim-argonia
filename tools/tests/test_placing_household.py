@@ -31,6 +31,11 @@ def test_a_room_nobody_lives_in_is_described_from_what_it_was_built_for():
     assert "jar shelf" in json.dumps(d["things"])
 
 
+def test_what_is_done_in_a_room_may_be_said_in_plain_sentences():
+    said = household._from_room("R", {"lives": ["The calves sleep here.", {"who": "Ja", "use": "mends nets"}]})["notes"][0]["text"]
+    assert "The calves sleep here. Ja mends nets" in said
+
+
 def test_every_set_a_home_asks_for_is_written_and_every_role_of_it_has_a_piece():
     sets = compose.sets()
     names = [r["set"] for r in HOMES["sets"]]

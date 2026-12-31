@@ -630,9 +630,12 @@ def asked_for(rows: list) -> tuple[dict, list]:
     a thing of ours a player could not carry off, or one nobody holds."""
     roles, odd = {}, []
     for r in rows:
-        good = []
+        good, said = [], r.get("items") or [] if r.get("role") == "goods" else []
+        # a kit's own piece is called by its word (ayleid-white:sculptors-knife) until a plugin holds it
+        words = [b for b in said if re.fullmatch(r"(?!ware:)[\w-]+:[\w-]+", b)]
+        odd += [f"{r['id']}: {b} is a piece of the kit's own that no plugin holds yet" for b in words]
         # a plugin's name may have blanks in it, and a list once split at blanks is told by where each id ends
-        for b in re.findall(r"\S[^:]*:\w+", " ".join(r.get("items") or [])) if r.get("role") == "goods" else ():
+        for b in re.findall(r"\S[^:]*:\w+", " ".join(b for b in said if b not in words)):
             if b.startswith(("ware:", "ArgoniaOwn.esp:")):
                 odd.append(f"{r['id']}: {b} is a piece of ours and no item: goods are the game's own")
                 continue
