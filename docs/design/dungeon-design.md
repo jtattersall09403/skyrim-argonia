@@ -11,6 +11,8 @@ This guide is for whoever designs one of the fifty to a hundred dungeons of Blac
 [the research folder](../research/dungeon-design/v2/), which this guide points to and doesn't repeat. The owner's own words are in
 [the brief](../research/dungeon-design/v2/owner-brief.md), and they win over anything here.
 
+**This guide is the one list of what a dungeon has to be.** Skills and briefs point to it and never repeat it. What the owner asks for is written in here the day they ask.
+
 ## 1. What holds for all of them
 
 ### What's fixed, and what's yours to choose
@@ -44,10 +46,13 @@ A dungeon isn't designed once. It's reviewed and reworked, round and round, unti
 - **Healing is potions and beds.** A bed is a bonfire. Anyone who runs out loads an earlier save, or leaves, rests and buys more.
 - **Whoever built it had a reason.** Every trap, gate and puzzle was made by the people who built the place or the people who live there now, and it did a job for them. Write down what it was used for on an ordinary day, and how they got past it themselves each morning. Ask it of the way through as well: everything on the top floor was carried up there somehow. The player has to be able to find the reason out, because one that only the designer knows is half a reason.
 - **When something that runs is stopped, everything it was driving stops too.** Go through the place and say what each part does the moment after, and an hour after, and when it starts again if the player needs it later: the air, the current, the noise, the light, what the creatures eat. Follow water the whole way, with a height at each point, because it only runs downhill. Warm air goes the other way, and leaves by the highest hole. Ask what an Argonian, who breathes it, could do in every setting, the cold and still ones too.
+- **Keep everything simple, and not only the puzzles.** The first five dungeons made with this guide were all overcomplicated, and the owner saw it as soon as they walked round the maps. A room, a trap, a fight or a piece of backstory does one job, and it can be told in two or three plain sentences to somebody who has never heard of the place. If the telling needs a third condition, an exception or a person's history, take parts out until it doesn't. Ask of each thing: if I took this out, would the player miss it? If not, it goes. A room with one good thing in it is better than a room with four.
+- **Every single thing makes sense, followed through.** Most of what looked odd in the first five came from a sentence that sounded right and that nobody had followed to the end. For each thing the player can do, say what happens next and check that it's true. Two examples from Ninth Shaft: "step over the string or cut it", when cutting a string that holds up a row of tin cups drops the cups and wakes everybody, and a smuggler who sells the right to dig through a barred gate, out of reach, in a place where everybody attacks on sight. The next mistake will look different, so follow everything through and don't only look for strings and gates.
+- **People in a hostile place attack on sight.** They don't bargain, warn, sell or chat. Somebody can be talked to only if they aren't hostile at all, such as a prisoner, a stranded traveller or a person that a quest puts there, and the design says so and says why nobody has harmed them.
 - **A puzzle is a simple idea that's hard to spot,** and never a complicated one. The answer can be told in two sentences and one picture. Section 4 has the tests, and they hold for every puzzle in every kind of dungeon.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
 - **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out, whatever order the player got there in, by a climb nobody expected too. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
-- **Nobody forgets that they've met the player.** If somebody talks to them through a closed gate, or a whole hall sees them, say what both sides do next.
+- **Nobody forgets that they've met the player.** If a prisoner has talked to them, or a whole hall has seen them and lost them, say what both sides do next.
 - **An ambush can be very simple.** Somebody round a corner or in a niche is enough. Where they come from is chosen each time (section 9).
 - **The player can climb.** Any plain wall in the dungeon can be climbed as far as their stamina lasts, so every design has to allow for it, and some should use it. A drop, a pit or a ladder kicked down works one way only if it's tall enough or leans out. With potions somebody will still get up it now and then. That's allowed, and the dungeon can still be finished when they do (section 10).
 - **Different characters solve some things differently,** where that comes naturally. A fire spell and a torch both light the oil. If a room needs a spell, the scroll is in the dungeon, and the spell is on sale somewhere the player has been.
@@ -58,7 +63,7 @@ A dungeon isn't designed once. It's reviewed and reworked, round and round, unti
 
 ### Only what our game can do
 
-**Write only what our game can really do. Anything you can't show it doing, treat as impossible, and leave it out.** Our game is Skyrim's engine with our mods, and not a tabletop game. The rule covers everything in a design: what enemies do, what the player is allowed to do, how things move, what the room does, and every answer to a puzzle. It covers every stage too, from the first idea to the paper version and what gets built.
+**Write only what our game can really do. Anything you can't show it doing, treat as impossible, and leave it out.** Our game is Skyrim's engine with our mods, and not a tabletop game. The rule covers everything in a design: what enemies do, what the player is allowed to do, how things move, what the room does, and every answer to a puzzle. It covers every stage too, from the first idea to what gets built.
 
 For each event, answer three questions:
 
@@ -85,7 +90,21 @@ If you can't answer all three, change it to something plainer that the game does
 
 **How people and creatures get about.** They walk, run, use stairs and doors, swim if they're that sort, and fly if they're that sort. They stand, sit, sleep, lean, work at something, or lie as if dead. For an ambush, they wait where they are, out of sight, until something wakes them. They don't climb through holes, swing on ropes, drop from beams or crawl through gaps, unless their own body has that movement and you've found it.
 
-**What the player can do to the world.** Use the one thing they're pointing at: open it, pull it, take it, read it, talk to it, sit or sleep in it. Pick a thing up and put it down. Hit or shoot something that was made to react to it. Light what was made to burn. Swim, climb and jump. Anything cleverer than that works only if you've made it work, so **write down each clever thing you want to allow, with what makes it work,** and leave out the ones that nothing does.
+**What the player can do to the world.** This is the whole list. **Every answer, every way past a trap and every piece of advice is made of these actions and nothing else.**
+
+| Action | What it covers |
+|---|---|
+| **Move** | Walk, run, sprint, creep, jump, swim, drop off an edge |
+| **Climb** | Go up a wall or a ledge with the climbing mod, as far as stamina lasts. It works on the wall itself. Footholds, handholds, ropes and rungs do nothing unless they've been made to work |
+| **Look** | Turn the view, up and down too. Nobody leans, peers through a crack or puts an ear to a wall |
+| **Use** | Press the one button on the one thing they're pointing at: open, pull, push, take, read, talk, sit, sleep, light, put something in its place. One press does one thing that was made for it |
+| **Hit, shoot or cast** | At a creature, or at a thing that was made to react to it |
+| **Carry** | Pick up a loose thing and put it down. What it then sets off has to be made |
+| **Use what they own** | Drink, eat, change weapon or clothes, hold a torch or put it away, wait |
+
+**Test every sentence that says what the player does.** Underline its verb and find it in the table. "Use the toe-holds", "feel along the rail with your hand", "lean on the ball" and "wedge the door" aren't there, however sensible they sound, because there's nothing to press. Say it with an action that is there (jump over the stone, climb the wall, press use on the ball), or change the design. The question is never what a person standing there could do. It's what this player can press, and what we've made happen when they do.
+
+Anything beyond the table works only if you've made it work, so **write down each clever thing you want to allow, with what makes it work,** and leave out the ones that nothing does.
 
 **What the world can do.** Things open, shut, turn, slide, rise, fall, light up, go out, appear and disappear, between places that you've fixed. Swinging blades, darts, spikes, fire, falling stones and rolling ones are all traps the game has. Water moves between fixed heights.
 
@@ -1237,10 +1256,11 @@ Look it up before you say how sure you are. The places to look are [how things m
    - **Does it do what this kind of dungeon is for?** A stealth dungeon that's really a row of switches fails, however clever the switches are.
    - **Is it good?** It gives a mark out of 10 for each thing in the table below, as far as a design on the page can show it, with the reason and what would make it a 10.
 3. **A second fresh agent reads it only for whether we can build it.** It takes the table from section 14, "Can we build it?", and tries to prove each row wrong. It opens the files that the row names, and looks in the room script for things the designer left out of the table. It also reads every event, attack, trick and answer in the design and the room script against the three questions in "Only what our game can do" (section 1), above all each line that says what the player can do. Anything that nothing makes happen is a fault, however small it is. For each row it says yes, yes after a trial, only in the plainer version, or no.
-4. **The designer reworks it.** Every fault is either put right or answered with a reason. The reviewer may be wrong, and a reason that points to the guide or the owner's words is a good answer. New research is often the right cure, above all when the fault is "dull", "seen before" or "all the same".
-5. **Other fresh agents review it.** The first reads the design cold and marks it first. Only then is it shown the last round's faults, to check that they've gone. If anything that has to be built has changed, that's read again too.
+4. **A third fresh agent walks through it, one place at a time, as the owner does.** It opens the one page and its map and goes from the first numbered place to the last. It reads the words and looks at the pictures of the map, and it isn't given the full design until it has finished. It looks for things that don't make sense and for broken rules, and it never judges taste. The owner found faults this way within minutes that every earlier review had missed, because those had read the design as a document. The skill [dungeon-walkthrough](../../.claude/skills/dungeon-walkthrough/SKILL.md) says how it's done.
+5. **The designer reworks it.** Every fault is either put right or answered with a reason. The reviewer may be wrong, and a reason that points to the guide or the owner's words is a good answer. New research is often the right cure, above all when the fault is "dull", "seen before" or "all the same".
+6. **Other fresh agents review it.** The first reads the design cold and marks it first. Only then is it shown the last round's faults, to check that they've gone. If anything that has to be built has changed, that's read again too. The walk through the map is done again, whole, after every round of changes, because a mended fault often breaks something next to it.
 
-**It passes** when no rule is broken, no serious fault is left, nothing in the table is under 8, and everything it needs can be built. Two fresh readers of the same design can differ by a mark, so asking every one of them for a 9 on paper would only polish it for ever. Whether it can be built is a yes or a no, and a high mark for anything else doesn't make up for a no. A small fault that's left goes back to the designer to mend. A dungeon may pass with something still to be tried in the game, as long as its plainer version is designed as well and would be nearly as good. That trial then comes before anything else is built.
+**It passes** when no rule is broken, the walk through the map finds nothing that doesn't make sense, no serious fault is left, nothing in the table is under 8, and everything it needs can be built. Two fresh readers of the same design can differ by a mark, so asking every one of them for a 9 on paper would only polish it for ever. Whether it can be built is a yes or a no, and a high mark for anything else doesn't make up for a no. A small fault that's left goes back to the designer to mend. A dungeon may pass with something still to be tried in the game, as long as its plainer version is designed as well and would be nearly as good. That trial then comes before anything else is built.
 
 ### What the design is marked on
 

@@ -1,5 +1,0 @@
-/* The dungeon master's voice outside the page: one memoryless question to `claude -p`, as the page's own `sample` would ask it. */
-"use strict";
-const { spawn } = require("child_process"), os = require("os"), fs = require("fs"), path = require("path");
-const dir = path.join(os.tmpdir(), "paper-ask"); fs.mkdirSync(dir, { recursive: true });
-exports.claude = (prompt, o) => new Promise((ok, no) => { const t0 = Date.now(), p = spawn("claude", ["-p", "--model", process.env.PAPER_MODEL || "sonnet", "--tools", "", "--no-session-persistence", "--setting-sources", "", "--strict-mcp-config", "--system-prompt", "Follow the instructions in the message exactly."], { cwd: dir, stdio: ["pipe", "pipe", "pipe"] }); let out = "", err = ""; p.stdout.on("data", b => { out += b; if (o && o.onText) o.onText(out); }); p.stderr.on("data", b => err += b); p.on("close", c => { if (process.env.SHOW) process.stderr.write(`[${o && o.kind} ${prompt.length} characters, ${((Date.now() - t0) / 1000).toFixed(1)} s]\n`); c ? no(Error(err || "claude failed")) : ok(out); }); p.stdin.end(prompt); });

@@ -77,6 +77,12 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `quest-playtest`: Play an Argonia quest on paper with a fresh headless player who knows nothing of it, milestone by milestone, to prove the player always knows what is going on, what they .
 - `quest-build`: Take Argonia's quest records into the game.
 
+## A dungeon, by the guide
+
+The guide is [dungeon-design](../../docs/design/dungeon-design.md). It holds the rules, and a skill holds one job done by it.
+
+- `dungeon-walkthrough`: A fresh reader's walk through one dungeon design's page and map, place by place, for what doesn't make sense and which rules are broken, never taste.
+
 ## Talk and text
 
 - `talk-write`: General dialogue for everyone in one drafted place of the new world.

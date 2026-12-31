@@ -1,5 +1,5 @@
-/* The paper game: a dungeon played on paper, with time that passes only while the player acts.
-   This file is the rules and the clock and knows nothing of a screen: view.js shows it, cli.js plays it in words.
+/* A dungeon's squares, things and people, with a clock that moves them: what the maps on the review page are drawn from.
+   This file is the rules and the clock and knows nothing of a screen: view.js draws it.
    The format a dungeon is written in: FORMAT.md. */
 (function (root) {
 "use strict";

@@ -1,5 +1,7 @@
 # Ninth Shaft
 
+**Ruled by the owner on 31 December, and still to be worked through this file.** The one page (`../pages/plain.js`) already has it right, and where the two differ the page holds. Nobody talks through the iron gate: J'mhad, the 200 gold to dig and the password are gone, because these people attack on sight. Cutting the string of cups drops the cups and wakes the room, so the only answer is to step over it.
+
 ![The plan](ninth-shaft.svg)
 
 **Kind.** A plain place: an old iron mine with smugglers in it. **Where.** `mine-m17-m112`, on Cape Percar in Mudmire. **Danger band.** Dangerous (D3), so it's made for somebody of about level 25. **Length.** About forty minutes for somebody who looks about, which is the top of the guide's range for a plain place. Somebody who knows it takes about fifteen.

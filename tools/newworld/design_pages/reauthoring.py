@@ -139,33 +139,19 @@ def data():
 
 
 def play(out: Path):
-    """The five designs as games played in words: their files beside the page, and the list of what's ready."""
-    src, paper, to = Path(__file__).parent / "play", HERE / "paper", out.parent / "play"
-    to.mkdir(exist_ok=True)
-    for f in ("core.js", "dm.js", "ink.js", "view.js", "view.css"):
-        shutil.copy(src / f, to / f)
+    """The dungeon designs: their files beside the page, and the stamp that makes a browser fetch the new ones."""
     from tools.newworld import bands
+    src, to = Path(__file__).parent / "play", out.parent / "play"
+    shutil.rmtree(to, ignore_errors=True)
+    to.mkdir()
+    for f in ("core.js", "view.js", "view.css", "puzzle.js"):
+        shutil.copy(src / f, to / f)
+    shutil.copy(ROOT / "tools/places/studio/web/vendor/three-0.170.0/three.module.min.js", to)
     (to / "bands.js").write_text(f"window.PAPER_BANDS={json.dumps(bands.play())}")
-    rows = []
-    for i, kind in KINDS.items():
-        game = paper / i / f"{i}.js"
-        ready = game.exists() and (paper / i / "ready").exists()
-        rows.append({"id": i, "kind": kind, "ready": ready})
-        if ready:
-            shutil.copy(game, to / game.name)
-            if (paper / i / "map.js").exists():
-                shutil.copy(paper / i / "map.js", to / f"{i}-map.js")
-            text = prose((paper / i / "design.md").read_text(encoding="utf-8"), paper / i)
-            (to / f"{i}-design.js").write_text(f"(window.PAPER_DESIGN=window.PAPER_DESIGN||{{}})[{json.dumps(i)}]={json.dumps(text, ensure_ascii=False)}", encoding="utf-8")
-    if (paper / "puzzles/states.js").exists():
-        shutil.copy(paper / "puzzles/puzzles.js", to / "puzzles.js")
-        shutil.copy(paper / "puzzles/states.js", to / "puzzles-states.js")
-        rows.insert(0, {"id": "puzzles", "kind": "Single puzzles", "ready": True})
-    stamp = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(to.iterdir()))).hexdigest()[:10]
-    return {"list": rows, "v": stamp}
-
-
-KINDS = {"plain": "Plain", "puzzle": "Small puzzle", "souls": "Dark Souls", "major": "Major", "stealth": "Stealth"}
+    for page in sorted((HERE / "pages").glob("*.js")):
+        shutil.copy(page, to / f"{page.stem}-page.js")
+        shutil.copy(HERE / "paper" / page.stem / page.name, to)
+    return {"v": hashlib.sha256(b"".join(f.read_bytes() for f in sorted(to.iterdir()))).hexdigest()[:10]}
 
 
 def main(argv):

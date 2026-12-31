@@ -1,4 +1,4 @@
-# How a dungeon is written for the paper game
+# How a dungeon's squares, things and people are written
 
 The paper game is a designed dungeon played in words on a phone, with Claude as the dungeon master. **It stands in for Skyrim, and not for a tabletop game.** Only what Skyrim's engine and our combat mods could show on the screen may be in the file: read "Only what our game can do" and "The player can come at any time, with anything" in section 1 of [the guide](../../../../docs/design/dungeon-design.md) before you write a word. The player types whatever they'd do. Four things share the work:
 
@@ -95,29 +95,6 @@ What the place was and what happened (so that people and finds agree), the one h
 - Write a rule for whatever must be exact and the same every time: water, gates, timers, traps, plates, the boss's stages, the way out, the win. Leave to `truth` what is a matter of sense. Where both could do a thing, say in `truth` that the program does it.
 - What `say` tells is what the character perceives, in the third person or as a plain fact, and never what it means.
 
-## The map to look round (`map.js`)
+## The page and its map (`pages/<kind>.js`)
 
-The page can also show the whole dungeon without playing it. The program shows every room, person and thing by itself, and moves whoever walks a round. What it can't do is explain. So write `map.js` beside your file:
-
-```js
-(globalThis.PAPER_MAP = globalThis.PAPER_MAP || {}).plain = {
-  about: "What this place is, what you're there for, how it ends and how the way through runs. 80 to 150 words.",
-  before: "What somebody finds who comes without the quest, before it, or after it, and what changes if they already own what the place is about. 40 to 100 words.",
-  stops: [
-    { map: "up", at: [14, 9], sort: "puzzle", name: "The three bowls", text: "What you see. What it does. How it's solved, step by step. What goes wrong if you try the obvious thing." }
-  ]
-};
-```
-
-- `stops` are in the order of the way through, 18 to 35 of them: every puzzle, trap, ambush, fight, patrol worth knowing, important find, way on, short cut and bed, with the way out last. `sort` is one of puzzle, trap, ambush, fight, guard, find, way, rest, story. `at` is on floor, at the thing itself.
-- `text` is 30 to 110 words of plain English for somebody who has never read the design: full sentences, no ids, no names of variables, no "the program". For a puzzle, what's there to be seen, how it works and the answer. For a trap, what sets it off, what it does, and the thing that somebody careful could have spotted. For a fight, who they are, their attacks, and what the room does for you.
-
-## Before you hand it in
-
-`node tools/newworld/design_pages/play/cli.js check FILE` has no fault; `monkey FILE 20` finds no crash; and a script of commands that you write beside it, `<kind>.play.txt`, finishes the dungeon with `run FILE SCRIPT` using only what the program itself can do (`go`, `use`, `winfight` and so on; `do {json}` gives any one step the referee could give). Then `SHOW=1 node tools/newworld/design_pages/play/cli.js table FILE STATE.json -- WORDS` (the state file outside the repo; `SHOW=1` prints what the referee ordered) plays it as the player will, with the real dungeon master: play the first rooms, each puzzle and the boss this way yourself, and mend your `truth` wherever the referee has to guess.
-
-## Single puzzles
-
-`newworld/proposals/issue-166/paper/puzzles/puzzles.js` lists puzzles that can be played by themselves: the dungeon each is from, the line of its script where it begins, what the player is told, and the rule that says it's solved. `node build.js` there makes the states they begin from, and `node build.js check` plays each to its end. Run both again whenever the dungeon or its script changes.
-
-The telling gives no distances or sizes, because the player has the map, so a `look` leaves them out as well unless a puzzle depends on one.
+The words, floors, stairs, numbered places and pictures that the owner sees are in `newworld/proposals/issue-166/pages/`, one file a kind. Copy the shape of one that's there. `floors` go from the highest to the lowest, each made of `parts` (a map, its offset so that the floors lie over one another, and the heights `lo` to `hi` that belong to it). `tools/tests/test_paper_play.py` fails if a numbered place, stair, guard or label isn't on a floor that the page draws. The text keeps the writing rules, and explains every person and thing where it first comes up.

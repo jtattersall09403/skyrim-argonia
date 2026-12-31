@@ -1,26 +1,34 @@
-/* the paper game's screen: an app the height of the phone, with the drawing above, the telling below it and the words at the bottom */
-#play{display:none}body.pl #home,body.pl #guide,body.pl #place{display:none}
-body.pl #play{display:flex;flex-direction:column;height:100dvh;overflow:hidden}body.pl{overflow:hidden}
-#play .top{display:flex;gap:2px;align-items:stretch;background:var(--sky);padding:0 6px;overflow-x:auto;flex:none;scrollbar-width:none}
-#play .top button{border:0;background:none;border-radius:0;flex:none;padding:8px 10px;font-size:15px;min-height:46px;border-bottom:3px solid transparent}
-#play .top button[aria-selected=true]{border-color:var(--hot);font-weight:700}#play .top button:disabled{color:var(--dim);cursor:default}
-#play .cover{overflow:auto;padding:24px max(4vw,16px) 60px;flex:1}#play .cover .in{max-width:760px}
-#play .cover h1{margin-bottom:6px}#play .who{display:grid;gap:10px;margin:20px 0}#play .who button{text-align:left;padding:14px 16px}#play .who b{font:700 20px/1.2 Alegreya,serif;display:block;margin-bottom:3px}
-#play .main{display:grid;grid-template-rows:auto 1fr auto;flex:1;min-height:0}
-#play .see{position:relative;background:var(--soft);height:36dvh;min-height:190px;overflow:hidden}#play .see.big{height:62dvh}#play canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#play .kinds{position:absolute;left:8px;top:8px;display:flex;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}#play .kinds button{border:0;border-radius:0;min-height:44px;padding:4px 13px;font-size:15px}
-#play .corner{position:absolute;right:8px;top:8px;display:flex;gap:6px}#play .corner button{padding:4px 12px;min-width:44px}
-#play .pick{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 6px 6px 12px;font:15px/1.3 var(--sans)}#play .pick:empty{display:none}#play .pick span{flex:1 1 130px}#play .pick button{padding:4px 12px}
-#play .foot{position:absolute;left:8px;bottom:6px;font:italic 16px/1.2 'IM Fell English',Alegreya,serif;color:#2c2117;background:rgb(243 232 207/.8);border-radius:4px;padding:2px 5px;pointer-events:none}
-#play .tell{overflow-y:auto;padding:14px max(4vw,16px) 10px;overscroll-behavior:contain;scroll-padding-top:14px}#play .tell>*{max-width:680px;margin:0 auto 12px}
-#play .tell p{margin:0 0 9px;max-width:none}#play .you{font:500 16px/1.4 var(--sans);color:var(--dim);border-left:3px solid var(--line);padding:1px 0 1px 11px}#play .aside{font:16px/1.4 var(--sans);color:var(--dim)}
-#play .paper{background:var(--soft);padding:14px 16px}#play .paper b{font:700 16px/1.3 var(--sans);display:block;margin-bottom:5px}#play .died{color:var(--hot)}#play .choices{display:grid;gap:8px}#play .choices button{text-align:left}
-#play .say{border-top:1px solid var(--line);background:var(--bg);padding:7px max(2vw,10px) max(8px,env(safe-area-inset-bottom))}#play .say>*{max-width:720px;margin-left:auto;margin-right:auto}
-#play .life{display:flex;gap:14px;font:14px/1.2 var(--sans);margin-bottom:7px;align-items:center}#play .bar1{flex:1;display:grid;gap:3px}#play .bar1 i{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden}#play .bar1 i b{display:block;height:100%;background:var(--ink);transition:width .3s}#play .bar1.h i b{background:var(--hot)}
-#play .in1{display:flex;gap:8px;align-items:flex-end}#play .in1 textarea{resize:none;height:48px;max-height:130px;padding:11px 12px}#play .in1 button{white-space:nowrap;flex:none;background:var(--hot);border-color:var(--hot);color:var(--hotink);height:48px;font-weight:700}#play .in1 button:disabled{opacity:.5}
-#play .quick{display:flex;gap:6px;overflow-x:auto;margin-top:7px;scrollbar-width:none}#play .quick button{flex:none;font-size:15px;padding:6px 12px}
-#play dialog{border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(94vw,680px);max-height:86dvh;padding:18px;border-radius:8px;overflow:auto}#play dialog::backdrop{background:rgb(0 0 0/.5)}#play dialog h2{font-size:27px;margin-bottom:10px}#play dialog .acts{display:grid;gap:8px;margin:12px 0}#play dialog .acts button{text-align:left}#play dialog table{border-collapse:collapse;font:15px/1.4 var(--sans)}#play dialog td,#play dialog th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}#play dialog pre{overflow:auto;font-size:12px;line-height:1.15}#play .x{position:sticky;top:-18px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;margin:-6px 0 8px}#play .x h2{margin:0}
-#play .floors{position:absolute;left:8px;top:8px;right:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#play .floors button{flex:none;min-height:44px;padding:4px 12px;font-size:15px}#play .floors button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#play .tour .see{height:46dvh}#play .tour .corner{top:60px}#play .tour .see.big{height:70dvh}#play .tour .tell h2{font-size:25px;line-height:1.15;margin:0 0 4px}#play .tour .tell h3{margin:14px 0 6px}#play .acts.row2{display:flex;flex-wrap:wrap;gap:8px;margin:14px auto}#play .stops{padding-left:30px}#play .stops li{margin:0 0 4px}#play .stops button{width:100%;text-align:left}#play .kept{border-top:1px solid var(--line);padding:9px 0}#play .kept p{margin:0 0 4px}#play .cover h2{font-size:24px;margin:22px 0 6px}
-@media(min-width:900px){#play .main{grid-template-columns:minmax(0,1.15fr) minmax(360px,1fr);grid-template-rows:1fr auto}#play .see,#play .see.big{height:auto;grid-row:1/3}#play .tell{padding-top:20px}}
-@media(prefers-reduced-motion:reduce){#play *{transition:none!important}}
+/* The dungeon designs: a bar of tabs, then floors, map and words. It fills the window on a desktop, and stacks on a phone. */
+body.pl #home,body.pl #guide,body.pl #place{display:none}#play{display:none}body.pl #play{display:block}
+#play .dg{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+.dg nav{display:flex;gap:2px;overflow-x:auto;background:var(--sky);padding:6px max(1vw,8px);scrollbar-width:thin}
+.dg nav button{flex:none;border:0;background:none;border-radius:6px;font-weight:700}.dg nav button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.dg nav .back{font-weight:500;margin-right:10px}
+.dg .work{display:grid;grid-template-columns:230px minmax(0,1fr) clamp(360px,30vw,560px);min-height:0}
+.dg .fl{overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:4px}
+.dg .fl h3{margin:4px 6px 4px}.dg .fl button{display:grid;grid-template-columns:44px 1fr;gap:0 8px;text-align:left;border-color:transparent;padding:7px 8px;align-items:center;line-height:1.2}
+.dg .fl button b{font:700 23px/1 Alegreya,serif;text-align:center}.dg .fl button span{font-size:15px}.dg .fl button i{display:block;font:13px/1.25 var(--sans);opacity:.8}
+.dg .cut{width:100%;height:auto;margin-top:12px;display:block}
+.dg .see{position:relative;min-height:0;overflow:hidden;background:#e9dcbc}.dg .see canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-3px}
+.dg .tools{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}.dg .tools button{pointer-events:auto}
+.dg .foot{position:absolute;left:10px;right:10px;bottom:10px;pointer-events:none;display:flex}.dg .foot p{margin:0;background:var(--bg);padding:9px 13px;border-radius:6px;font:500 16px/1.35 var(--sans);max-width:60ch}.dg .foot p:empty{display:none}.dg .foot p.bad{background:var(--hot);color:var(--hotink)}
+.dg .tell{overflow-y:auto;padding:20px 24px 40px;overscroll-behavior:contain}
+.dg .tell h1{font-size:clamp(27px,2.4vw,38px)}.dg .tell h2{font-size:25px;margin:22px 0 6px}.dg .tell h2:first-child{margin-top:0}.dg .tell p{font-size:18px}
+.dg .stops{list-style:none;padding:0;margin:0}.dg .stops button{display:grid;grid-template-columns:32px 1fr;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 4px;align-items:center;background:none}
+.dg .stops button:hover{background:var(--soft)}.dg .num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px/1 var(--sans)}
+.dg .stops i{font-style:normal;color:var(--dim);font-size:14px;display:block}
+.dg .step{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.dg .kind{display:flex;gap:10px;align-items:center;margin:0 0 6px;font:700 15px/1.2 var(--sans)}
+.dg .shows{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.dg .beat{margin:16px 0}.dg .beat h3{margin:0 0 5px}
+.dg .bar2{position:relative;display:flex;height:26px;border-radius:4px;overflow:hidden;background:var(--soft)}.dg .bar2 i{display:block;border-right:2px solid var(--bg)}.dg .bar2 u{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.dg .key{list-style:none;margin:8px 0 0;padding:0;font:15px/1.4 var(--sans)}.dg .key li{display:grid;grid-template-columns:14px 1fr auto;gap:9px;align-items:baseline;padding:2px 0}.dg .key s{width:12px;height:12px;border-radius:3px;display:block}.dg .key li.now{font-weight:700}
+.dg .gatefig{width:100%;max-width:380px;height:auto;display:block;margin:12px 0}
+.dg .note2{margin-top:30px;border-top:2px solid var(--ink);padding-top:14px}.dg .note2 .acts{margin-top:8px}.dg .kept{border-bottom:1px solid var(--line);padding:8px 0}.dg .kept p{margin:0;font-size:16px}
+.dg .empty{padding:60px max(5vw,20px);max-width:780px}
+.dg .p3{position:relative;min-height:0;background:#1b2023;overflow:hidden}.dg .p3 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.dg .p3 .top3{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;pointer-events:none}.dg .p3 .top3 *{pointer-events:auto}
+.dg .p3 .msg{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);background:#0009;color:#fff;padding:9px 15px;border-radius:6px;font:500 17px/1.35 var(--sans);max-width:min(86%,52ch);text-align:center}.dg .p3 .msg:empty{display:none}
+.dg .p3 .card{position:absolute;inset:0;margin:auto;height:max-content;max-height:92%;overflow:auto;width:min(92%,560px);background:var(--bg);padding:24px 26px;border-radius:8px}.dg .p3 .card h1{font-size:32px}
+.dg .stick{position:absolute;left:22px;bottom:22px;width:124px;height:124px;border-radius:50%;border:2px solid #fff8;background:#0004;touch-action:none;display:none}.dg .stick i{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:#fffb}
+@media(pointer:coarse){.dg .stick{display:block}}
+@media(max-width:1180px) and (min-width:861px){.dg .work{grid-template-columns:78px minmax(0,1fr) 370px}.dg .fl button{grid-template-columns:1fr;padding:8px 2px}.dg .fl span,.dg .fl h3,.dg .cut{display:none}}
+@media(max-width:860px){.dg .work{grid-template-columns:60px minmax(0,1fr);grid-template-rows:minmax(0,54fr) minmax(0,46fr)}.dg .fl{padding:4px;gap:2px;background:var(--soft);scrollbar-width:none}.dg .fl button{grid-template-columns:1fr;padding:6px 0;min-height:44px;background:none}.dg .fl button[aria-pressed=true]{background:var(--hot)}.dg .fl button b{font-size:19px}.dg .fl span,.dg .fl h3,.dg .cut{display:none}.dg .tell{grid-column:1/-1;padding:14px 16px 40px}.dg .tools{left:6px;top:6px;right:6px;gap:4px}.dg .tools button{padding:6px 10px;font-size:15px}.dg nav{padding:4px 6px}.dg nav button{padding:8px 11px}.dg .foot{left:6px;right:6px;bottom:6px}.dg .foot p{font-size:15px;padding:7px 10px}}

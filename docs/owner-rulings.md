@@ -2848,3 +2848,9 @@ On stealth: "surely we can test *soemthing* about the design of the stealth puzz
 The order he gave: the guide; the one-page designs of the plain, Dark Souls and stealth dungeons, with the puzzle and major ones left empty; one good puzzle in 3D, iterated until he's happy with how puzzles are designed; only then the puzzle and major dungeons.
 
 This replaces the rulings of the same day on playing dungeons on paper (what its testers check, and how its page and dungeon master behave).
+
+## 2026-12-31: dungeons are simple and make sense, and an agent walks through each map as he did (owner, chat)
+
+After stepping round the map of Ninth Shaft he liked "the overall map and layout design, and the general vibe", and wants to read it again once the words are rewritten. What he found wrong: "there were lots of signs of the designer overcomplicating (which we need to change the guide to help avoid in future), and loads of weird logcal fallacies ... it says "step over it or cut it" - but cutting it would alert them! ... people in hostile places you can't talk to anyway as they attack on sight."
+
+The review: "as part of the loop engineering we should have a reviewer agent step through these designs in the way I have, including visual checking ingestion of the map at several zoom levels, not judging for taste but checking with a fine toothed comb for logical inconsistencies, and for any other rule-breaking or failure to deliver my stated principles and goals. Get that in the guide now but don't run that loop yet" It isn't run yet. He gave another example the same day: "In a fight they strike, leap and spit; a doorway or a pillar between you stops the leap", in a room with neither. And on an answer that no button does: "use the toe holds" isn't something you can do in our game. ... Again I'm not making a point about the narrow thing here, I'm making it about the general thing

@@ -78,3 +78,13 @@ Later the same day, on what he had been told of the plan, each in his words:
 - Take taste calls out of the play on paper agent loop's remit. It should be checking more "mechanical" things ..., like how our quest writing play on paper agents do. Basically checking if it works as intended, deliverability, and checking against the various principles and goals I've set. Not whether the agent "likes" it.
 - Make the dungeon master write much more concisely, there's way too much text. If there are moving things in the scene (e.g. swinging blades or traps, guards patrolling, lifts going up and down, etc etc) they should move on the 2d visuals too. ... when you're in combat effectively it should pause and then I say what I would do. ... Are you keeping records/logs of my own plays on paper in the artifact? Use them to tune/guide how the player on paper agents act to some extent.
 - the guide should make designers only author and implement things that are actually possible and correct for our game. ... This is one narrow example, the key point for the guide is the general principle here.
+
+## After reading the maps (31 December)
+
+- The whole play-on-paper thing just doesn't work for me at all. I do like having the whole-place maps to explore ... they need to make it easier for me to understand the different floors/elevation. like zelda maps perhaps?
+- "A good hard puzzle usually has a simple idea that's difficult to spot, and these may just be complicated" update the guide to say this explicitly.
+- I think I like the overall map and layout design, and the general vibe seems pretty good.
+- There were lots of signs of the designer overcomplicating (which we need to change the guide to help avoid in future), and loads of weird logical fallacies. e.g. if you trip the tripwire then you alert a load of people to your presence (fine) but then it says "step over it or cut it" - but cutting it would alert them! And another bit where it talked about a khajiit selling the right to dig or something, but they were out of range on the other side of a barred gate, and people in hostile places you can't talk to anyway as they attack on sight.
+- Logical inconsistencies can also include things like this: "a doorway or a pillar between you stops the leap" when I'm pretty sure there's no pillar or doorway in that room.
+- "use the toe holds" isn't something you can do in our game. ... I'm not making a point about the narrow thing here, I'm making it about the general thing.
+- All needs to work on both mobile and desktop. All text MUST obey all my writing rules and style guide.
