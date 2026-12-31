@@ -153,6 +153,8 @@ def play(out: Path):
         rows.append({"id": i, "kind": kind, "ready": ready})
         if ready:
             shutil.copy(game, to / game.name)
+            if (paper / i / "map.js").exists():
+                shutil.copy(paper / i / "map.js", to / f"{i}-map.js")
             text = prose((paper / i / "design.md").read_text(encoding="utf-8"), paper / i)
             (to / f"{i}-design.js").write_text(f"(window.PAPER_DESIGN=window.PAPER_DESIGN||{{}})[{json.dumps(i)}]={json.dumps(text, ensure_ascii=False)}", encoding="utf-8")
     stamp = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(to.iterdir()))).hexdigest()[:10]

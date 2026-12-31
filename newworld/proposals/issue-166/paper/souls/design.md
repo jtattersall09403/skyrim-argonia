@@ -31,6 +31,17 @@ A Dark Souls level on paper, for Gemin (`gemin`) in Barsaebica. It's a proposal:
 
 No quest goes to Gemin at present, so nothing depends on any of this. One row of `place_tie.jsonl`, for The Vault's Stone, still says otherwise and is out of date.
 
+## If you come at another time
+
+No quest goes to Gemin, so nobody is sent here and nobody has been told anything. Somebody who has just walked up sees two leaning slabs, a flat hand cut in one, a stair, a stake and a river running into the hill. Everything else is found inside. A bundle of old torches leans by the stake, for anybody without one; boots, rattles, oil and sandals are all found or worn, so nothing has to be brought.
+
+- **Never heard of it, or comes before any quest about it:** the whole place as it stands. The scholar is on his ledge and asks for food, and the diggers are still digging.
+- **A later quest about the missing scholar** (the record ties a Stormhold scholar to him): it has to accept the pack already taken, and Vant already gone, fed or dead.
+- **Already owns something like a prize** (silent shoes or boots, a better mace, better armour): the finds are still there to take or leave. A better pair of boots does the stone foot just as well.
+- **Brings a spell, potions or a great many arrows:** nothing they carry gets past the Keeper's wheel or the clay. The gate rises only when the water sinks.
+- **Left halfway and came back a month later:** what they turned, killed, spared or took stays so. The hum is as they left it.
+- **Has finished it:** the water stays off, the place is quiet, and the way out is still open.
+
 ## 1. The seven answers
 
 1. **What will somebody tell a friend?** "I turned the water off, and it went quiet, and that's when it could hear me."
@@ -291,7 +302,7 @@ I read these in our own research, which goes through them door by door: New Lond
 | A thing in disguise | The steward's niche |
 | Bait | The bag. The shoes |
 | A floor that gives way | The bowl |
-| A shove at an edge | The six, and the Keeper |
+| A step back at an edge | The six, and the Keeper |
 | Somebody unseen who throws things | Vant |
 | A boss you should first keep away from | The Lodger, from the sluice house |
 | Which one first | Orle |
@@ -930,7 +941,7 @@ Forty-four, on the way that most people will take. **D** marks where a good play
 | 31 | Dive two | The rail forks, and leaves go past you | One fork's knocks get further apart. It ends at a dead man | Takes the other |
 | 32 | Second pocket | A candle, and a face. "Don't splash." | | Talks to Ress |
 | 33 | Gate landing | A long quay beside moving water. A gate, a chain, a stone ball floating in a well | | Works it out |
-| 34 | Dive three | Hair across your face | Roots hold you for four seconds, and the fish feels it | Stays on the rail |
+| 34 | Dive three | Hair across your face | Roots all but stop you for four seconds, and the fish feels it | Stays on the rail |
 | 35 **D** | The climb | A black streaming wall on one side, a white dry one on the other, full of good holds | The white comes away in your hand, and comes down with you | Climbs wet |
 | 36 **D** | Sluice house | Somebody thin on a chain holds up a hand. When the chain runs out it pulls the wheel, and for a breath the river stops | A bar as long as you are | Stands where the chain doesn't reach, and lets them come |
 | 37 | Sluice house | A drawing. Two heads under falling water | | Makes the sign, or doesn't |
@@ -984,9 +995,9 @@ Each entry says who's there, what sets it off, what there is to notice, the cove
 
 **8. The fall hall.** Fourteen metres high, green-grey, and full of water going past. The light comes down with it from a crack in the roof as wide as a hand is long.
 - *Who:* six of the drowned, one close behind another, from the south-east corner round by the north to the south-west and back, 60 m in 53 seconds. One more, alone, close round the edge of the hole, with a cut rope at her waist.
-- *What sets them off:* touch. Then all six turn in and push. The floor slopes, and it's green.
+- *What sets them off:* touch. Then all six turn in, and bash and claw. The floor slopes, and it's green.
 - *To notice:* a clean track in the slime a foot wide, by the edge. A light patch behind the falling water, four metres higher than you. Five steps up to a door with no handle. A round patch of pale clay in the north wall.
-- *Cover:* a drain-block at each north corner of the hole. Behind it you can't be pushed over.
+- *Cover:* a drain-block at each north corner of the hole. Behind it you can't step back over the edge.
 - *How you die:* seven of them on a slope. If you go over the edge you don't die. You land in the pool, and section 5 has what that costs.
 - *Who knows:* waits two steps back in the wall walk for the last of the six to go by, and follows, three metres from either wall.
 
@@ -1131,7 +1142,7 @@ The Keeper's down. You hold the wheel for three seconds.
 |---|---|---|---|---|---|
 | Chop | The two front legs go up over its head | Going in under it as they fall | Moving the moment they go up. They follow | A pillar | 1 |
 | Leap | All its legs fold in under it | A step aside as it leaves the floor | Backing off in a line | A table, a pillar, a doorway: it hits it | 2 |
-| Thread | Its jaws work, as if it were chewing | Something solid between | Running straight away. Your feet stick for 4 seconds | The same | 0 |
+| Spit (venom) | Its jaws work, as if it were chewing | Something solid between | Running straight away. It burns and takes your stamina, and then it leaps | The same | 0 |
 
 They come three at a time, so the fight is choosing where they land.
 
@@ -1139,9 +1150,9 @@ They come three at a time, so the fight is choosing where they land.
 
 | Blow | How it looks | What beats it | What doesn't | In the room | You get |
 |---|---|---|---|---|---|
-| Rake | Both arms come up wide, fingers open | A quiet step back out of touch. It has lost you altogether | Pushing back at it | A shut door | 1 |
+| Rake (claws, one and then the other) | Both arms come up wide, claws spread | A quiet step back out of touch. It has lost you altogether | Pushing back at it | A shut door | 1 |
 | Lunge | Its head goes down and its tail lifts | To either side. It goes past, and doesn't know where you are | Straight back | A heap of bodies | 1 |
-| The push, from the six | The hands come up flat, and the whole row leans in | Along the slope and out past the end of the row | Standing with your back to the hole | A drain-block | 1 |
+| The bash, from the six | A forearm comes up across the chest, and it steps in close | Along the slope and out past the end of the row | Standing with your back to the hole | A drain-block | 1 |
 
 ### The diggers. Level 2
 
@@ -1149,7 +1160,7 @@ They come three at a time, so the fight is choosing where they land.
 
 | Blow | How it looks | What beats it | What doesn't | In the room | You get |
 |---|---|---|---|---|---|
-| **Orle, the sign** | Two fingers, then a flat palm past your shoulder | Turn to that side: the next blow comes from there. Or hit the hand. Or **shut the lid of the lamp:** nobody can see her | Watching her face | The lamp | 1 |
+| **Orle, the bash** | The haft comes across her chest and her left shoulder drops | Block or bash first, or step back. Or **shut the lid of the lamp:** nobody else can see where to come | Standing with your back to another of them | The lamp | 1 |
 | Orle, the pick | Short, short, and a long one | In towards her on the third | Blocking all three | The edge of her pit: the long one goes into the stone | 1 |
 | Tem, the knife | Low, and quick, and she steps back after it | Go with her as she steps back | Waiting for a second one | The heap of rubble | 1 |
 | Dagh, the pole | The bronze end draws back a hand's breadth | Knock it aside, go up it | Backing off. It's long | A narrow door | 1 |
@@ -1175,7 +1186,7 @@ Two or three blows and a quiet step, because your blows are what it aims at.
 
 | Blow | How it looks, or sounds | What beats it | What doesn't | In the room | You get |
 |---|---|---|---|---|---|
-| The bite, 59, and a shove that puts you back in | A long breath stops | Not being on the wide steps. The second time, a splash somewhere else | Being fast | The corner, the first time | 0. It takes six seconds to turn |
+| The bite, 59, and a stagger that puts you back in | A long breath stops | Not being on the wide steps. The second time, a splash somewhere else | Being fast | The corner, the first time | 0. It takes six seconds to turn |
 | The tail, 59, at the gate landing only | The water humps up beside you | Being up against the wall, or on the steps already | Waiting in the water behind it to see what it does | The wall | 0 |
 
 It can be shot from the landing, by its breath. Nobody has to fight it.
@@ -1198,11 +1209,11 @@ It isn't for long: the wheel slips by one tooth, the fall outside goes thin, and
 
 | Blow | How it looks | What beats it | What doesn't | In the room | You get |
 |---|---|---|---|---|---|
-| The sweep | The right shoulder goes down and the bar goes back, level | Stepping in past their hands, or being 4 m off | A shield. It's knocked aside | | 1 |
+| The sweep | The right shoulder goes down and the bar goes back, level | Stepping in past their hands, or being 4 m off | Blocking. It takes all your stamina and staggers you | | 1 |
 | The big one, 118. It kills a mage | Straight up in both hands, and held, and held | In past the elbow, late | Back, towards the open side | | 1 |
 | The foot | They stamp on the chain. If you're on it, they know where you are | Being off the chain, and still | Running with it round your feet | Bare floor | 1 |
 | **The reach** | The bar comes level, one hand far back along it, and they come at you like somebody with a spear | **Being further from the post than the chain is long,** and stepping aside as it lands. The chain snaps tight, and down they go for 6 seconds | Standing near the post. They've chain to spare | The half circle that nine years of bare feet have worn in the floor. It shows you exactly how far the chain goes | 4 |
-| The charge, in the last quarter | The bar goes across their chest and they come at you, shoulder first | The same, on the south side of the room | Standing between them and the open side. You go over, and the chain stops them there | The half circle, the chain | 4 |
+| The charge, in the last quarter | The bar goes across their chest and they run at you and bash you with it | The same, on the south side of the room | Standing with your back to the open side, and stepping or rolling back through it | The half circle, the chain | 4 |
 
 **The post is theirs and not yours.** They've walked round it for nine years. Stand behind it and they're round it before you are. *And if you stand off and shoot:* the bar's as long as a person and the chain's five metres, so there's no corner of the room that they can't reach into, and an archer in a corner gets the reach, again and again, which is fair, because it's also what beats them. Unbar the door and shoot from the steps outside, and they step behind the post, which is as wide as they are, and stay there till you come in.
 **Openings, in seconds.** The guide counts one blow on a boss every five seconds or so, with the walking and the waiting in it, and at that rate 33 blows are 2 minutes 45. That's the plain fight. Each time the chain runs out it's 6 seconds, and you're standing there. While somebody can't hit back I count one power attack, arrow or spell every three seconds, which is the guide's rate for an ordinary enemy. So that's two of any of them, and each is worth two ordinary blows of the sword. Somebody who gets the chain to run out five times does more than half of it that way, and is done in two minutes. An archer or a mage gets ten of their fifteen or seventeen from it.
@@ -1239,7 +1250,7 @@ It isn't for long: the wheel slips by one tooth, the fall outside goes thin, and
 **There are three ways to use it.**
 
 1. **Stand in the rain.** The clank brings the Lodger. You've stepped into the water. It gets to the edge, on the side towards the middle of the room, and stops there, and leans in to feel for you, and the water runs into it. For ten seconds it stands at the edge and shudders, with its head and its neck in the shower and within a sword's length. You can hit it from in there. Each blow tells it where that one came from, and a second later its jaws come down on that spot with a hiss. It's twelve metres long and the shower's ten across, so there's nowhere in there that it can't get to. **Strike, and step.**
-2. **Get it underneath first.** That's the clever one. Make a noise on the dry floor under a mouth, a rattle or yourself, and be at the chain when it comes to that. Pull. The rain goes into every hole along its back at once, and it clamps shut from end to end and lies there choking for nine seconds before it can crawl out. Nobody tells you. You've seen that it won't come through falling water, and you've been throwing rattles since the first level.
+2. **Get it underneath first.** That's the clever one. Make a noise on the dry floor under a mouth, a rattle or yourself, and be at the chain when it comes to that. Pull. The rain goes into every hole along its back at once, and it staggers, goes down and lies there choking for nine seconds before it can crawl out. Nobody tells you. You've seen that it won't come through falling water, and you've been throwing rattles since the first level.
 3. **Set off a shower with nobody in it,** from across the room. This is what an archer tries first. It comes to the clank, puts its head through the water once, finds nobody, and stands there listening. It isn't held, because it's only the rain on something it's *reaching for* that it puts up with. Hit it, and it comes down the line at you.
 
 **What does it do about somebody who stands off and shoots?** It has an answer in each stage, and it's the same body doing what it always does.
@@ -1422,7 +1433,7 @@ You push the crust. The bank leans out, so you drop four metres into the pond. I
 
 **Most of the cover in Gemin is noise,** and there's a plan to it. The first level has none, and you creep. The second gives you so much that you stop thinking, and then puts dead in your way who never needed to hear you, and living people whose cover is the dark and who lose everything by it. The third gives half, with holes in it. The fourth gives you a wall to keep a hand on. Then you take all the noise away yourself. The fifth has a draught, for four seconds in twelve. The vault has four showers, for twenty seconds each, and you have to call the thing over to use one.
 
-**Solid cover** is scarce, and each piece has a job: pillars that stop a leap, tables you can walk round, drain-blocks that stop a push, doors the dead can't open, a heap of rubble, pipes that hide a light, a corner a crocodile can't get into, and three pillars and the side of a stair in the vault that turn a charge and never break. The Keeper's post is *their* cover. The reading room, the shell road and the gallery have none on purpose.
+**Solid cover** is scarce, and each piece has a job: pillars that stop a leap, tables you can walk round, drain-blocks that keep you off the edge, doors the dead can't open, a heap of rubble, pipes that hide a light, a corner a crocodile can't get into, and three pillars and the side of a stair in the vault that turn a charge and never break. The Keeper's post is *their* cover. The reading room, the shell road and the gallery have none on purpose.
 
 ## 15. Figures, all in one place
 
@@ -1497,7 +1508,7 @@ Files named here: *moving* is `docs/research/skyrim/moving-things.md`; *engine* 
 | The diggers | They use the game's own eyes, and a box over the cells puts Muffle on you while the river runs. Tem's seat faces the hall. Dagh walks between two markers | Skyrim does it | None | None needed |
 | Their lamps go out when the six go by | A beat with the line of six: the two lights are switched off when the first of the six passes a box at the doorway, and on again six seconds after the last. While they're off and you've no light of your own, the box puts the game's invisibility on you without the look of it (*puzzles*, row 14: it takes away being seen) and the three sit down | Skyrim does the parts. Try all of it together | A lamp with a lid, unless one we hold will do | They sit with their backs to you, and the lamps stay off |
 | The cord | Something you use, in two places. One pull sends whoever's nearest to that spot. Three put the lamps out. It lies along the wall and moves when nobody touches it | Skyrim does it | None: the game's rope | Only the lamp |
-| Shutting the lid in a fight | The same switch. The fight's stopped, they stand for ten seconds, and any of them who's touched or hit fights | It's letting go, with people. Try | None | They fight on, and Orle's sign isn't given |
+| Shutting the lid in a fight | The same switch. The fight's stopped, they stand for ten seconds, and any of them who's touched or hit fights | It's letting go, with people. Try | None | They fight on, and Orle can't call the others in |
 | The empty square and the grooves | A mark on the floor, and one on each stair | Skyrim does it | Two marks | Only the line in the lid |
 | Spiders drop from a web in the roof | Skyrim's spiders on a ceiling, 28 of them in 16 places (*measured*). They come down where they hang, and run to the noise. How far they can come down isn't measured | Skyrim does it. Try the drop | None | None needed |
 | Cutting the web | The game's breakable web pieces (*measured*, line 449) | Skyrim does it | None | None needed |
@@ -1505,15 +1516,15 @@ Files named here: *moving* is `docs/research/skyrim/moving-things.md`; *engine* 
 | The wire on the stair | A box across the stair at that spot, which asks whether you're creeping. If you aren't, 142. **It can't be ducked by looking down:** nobody gets shorter by creeping, so the box and not the wire does the work | Skyrim does the parts. Try | A wire with drops on it | None needed |
 | The stone that swings (4c) | The game's battering ram (`TrapBatteringRam01`), in stone colours, set to our figure for harm | Skyrim does it | None, if a log in stone colours will pass. One if not | None needed |
 | The bowl | Boards that break when you tread on them, over a shaft with a sloping shelf halfway | **Try.** I've found no place where Skyrim does it | Broken boards, if we hold none | An open hole, half covered |
-| The dead only know touch | The Bog Blight's body (`docs/design/ecology.md`, line 39) with the draugr's abilities taken off, on set rounds. One script asks who's within a metre of you, and that one fights. A push is a script that knocks you away | Skyrim does the parts. Try six keeping their spacing, and a push on a slope | A skin, with painted lids. The robes are the game's own | Fixed boxes along their round |
+| The dead only know touch | The Bog Blight's body (`docs/design/ecology.md`, line 39) with the draugr's abilities taken off, on set rounds. One script asks who's within a metre of you, and that one fights. Its attacks are its claws, a heavy swing and a bash | Skyrim does the parts. Try six keeping their spacing, and a push on a slope | A skin, with painted lids. The robes are the game's own | Fixed boxes along their round |
 | They can't open doors | Try, with this body | Try | None | Doors locked, with the key by them |
 | Three get up out of shallow water | Skyrim's sleepers that rise when a box is crossed | Skyrim does it. Try it in water | None | They rise beside it |
-| Orle's hand | She plays one gesture, and her next blow comes from that side | Try | None | No sign |
+| Orle's hand | Her bash is a bash, and whoever else is up comes in | Try | None | No sign |
 | **The Keeper on a chain** | A tall Saxhleel. The walking mesh round the post is an island as wide as the chain is long, so there's nowhere else for them to go. The chain lies on the floor in lengths, with boxes on it, and there's a short piece on the collar. It isn't joined, because we know of no chain that follows a person | Skyrim does it. Try the island | A collar. *A bar as long as a person, if we hold none* | No floor chain |
 | **The chain runs out, and the river falters** | A ring of box at the edge of the island. When they cross it in the reach or the charge, they're put down on their knees for 6 seconds with the same yield that ends the fight, facing the post. The wheel turns by one tooth, the fall outside is switched off for 3 seconds with its noise, and one deep sound plays far below | Known parts. The yield's a block of ours (*blocks*, 221 to 225). Try it five times running | None: the wheel's already the one that turns | They stagger, and only the noise drops |
 | You shoot from the steps outside | They're sent to a marker behind the post while you're out of the room and have a clear line | Skyrim does it. Try | None | The door shuts behind you |
 | They kneel and you choose | A fight that ends in a yield is a block of ours (*blocks*, 221 to 225). Then a list of three. The collar is worn, and comes off with the third | Skyrim does it. Try | None | They die at once, and the warning is the drawing |
-| You're thrown over the edge | A shove and a slide. The water's 5 metres deep at the least, and falling into deep water does no harm (*promises*, section 5) | Try | None | The same, slower |
+| You go over the edge | A step or a roll back through it. The water's 5 metres deep at the least, and falling into deep water does no harm (*promises*, section 5) | Try | None | The same, slower |
 | Turning the wheel | The fall is a held piece that's switched off. The light changes with it | Skyrim does it | **The wheel, which turns** | A lever |
 | **The river** | Nothing flows. The channel can't be entered. The fall is a held piece, the grating is the kit's, and **outside there are three laid sheets of water:** the pond at the marsh's own height, the pond brimming, and the old bed. The wheel switches the first off and the others on, while you're below. A few metres of laid stream come in from the reeds. The current in the dives is leaves going past, and doesn't push you | Skyrim does it. Try a sheet a little above the marsh | None | Wet stones |
 | The shutter over the lip | A slab that a script lowers 1.5 metres, in a slot of its own on the plan | Skyrim does it | None: a slab from the kit | It's heard and not seen |
@@ -1521,7 +1532,7 @@ Files named here: *moving* is `docs/research/skyrim/moving-things.md`; *engine* 
 | Getting out of the water | Steps at every landing, the pool and the foot of the climb, a metre below the lower water. Nobody can climb from swimming (*puzzles*, "From water") | Skyrim does it | Steps from the kit | None needed |
 | The pegs | A row of boxes along the rail, each with one knock in it. They're further apart or closer by where they're put | Skyrim does it | A peg, in the kit | None needed. It's already plain |
 | The fish | The game's own come to anybody. So each waits, and a box down the middle of the tube, away from the wall, sets it on you. So does a jump or a drop into the water | Skyrim does it. Try | None | The game's own fish |
-| The crocodile | It moves as a slaughterfish. No script can make this body bite on order, so **the box does it:** 59, a shove and a splash, with the crocodile lunging if it will. There are two of them, one at each landing, and the wheel switches one off and the other on. A splash at the north end of the channel turns off the box for eight seconds | Skyrim does it. Try | None | It's a fish that's bigger |
+| The crocodile | It moves as a slaughterfish. No script can make this body bite on order, so **the box does it:** 59, a stagger and a splash, with the crocodile lunging if it will. There are two of them, one at each landing, and the wheel switches one off and the other on. A splash at the north end of the channel turns off the box for eight seconds | Skyrim does it. Try | None | It's a fish that's bigger |
 | The roots in dive three | Held roots with nothing solid in them, and a box that slows you | Skyrim does it | None | They only hide the way |
 | Ress in the pocket of air | Somebody standing on a shelf, chest deep, who talks, and who's gone when you come back | Skyrim does it. Try that they don't float off | None | They're on a dry shelf |
 | The gate and its ball | The gate's a held portcullis (`XanmeerPortcullisLarge01`), worked by the wheel. The ball moves down at the same moment, on a chain round its own wheel, so that the gate has the height. Leaning on it is one small movement of the gate | Skyrim does it | A stone ball | The gate opens, with no ball |
@@ -1586,9 +1597,9 @@ I started from the reader's count, 19 to 25 models, about 14 scripts and about 2
 | The room's ear, in three | The box that measures how you move. The one that catches a blow, a shot or a spell. The one on the creature, that sends it and lets it go | Every stealth dungeon we make |
 | The rattle | Lobs it, and says where it broke | The same |
 | The stone foot | The hum, the list, the runner | Any offering |
-| Touch | The drowned, and their push | Any place with the dead in it |
+| Touch | The drowned, and their bash | Any place with the dead in it |
 | The Keeper | The chain, the river that falters, the yield, the collar | Half of it, for anybody who's tied to a spot |
-| The diggers | The lamps, the cord, the three of them in the dark, and Orle's sign | Anywhere that people keep watch by a light |
+| The diggers | The lamps, the cord, the three of them in the dark, and Orle's bash | Anywhere that people keep watch by a light |
 | The air-root | Movement, flame, a thrown thing | Any mine or tomb |
 | The clock | Things that go on and off on a beat | Everywhere |
 | **The box that does one thing to whoever's in it** | The wire, the crust, the crocodile, the gallery, the edge of the sluice house, the roots, the snap into the rain, the blade. Vant's gourd is one too | Everywhere |
@@ -1617,7 +1628,7 @@ I started from the reader's count, 19 to 25 models, about 14 scripts and about 2
 7. One shower, from inside and outside, with an arrow setting off its chain, and four dim lights in a room 48 metres long.
 8. The lamps and the six: ten seconds of dark, and three people who don't see you in it.
 9. The Keeper brought to their knees at the end of the chain, five times.
-10. The root, with our questions. Letting go of somebody who's climbing. A shove over an edge into water. Water that sinks, and a sheet that rises by a hand's breadth.
+10. The root, with our questions. Letting go of somebody who's climbing. Water that sinks, and a sheet that rises by a hand's breadth.
 11. A save in the middle of the change, and in the middle of a shower.
 
 *A better version, if there's time:* it walks to and fro along the edge of the rain, eleven metres each way on the side towards the middle of the room, and doesn't stand still. That needs an order that a creature follows while it's being hit ([AI Packages Tab](https://ck.uesp.net/wiki/AI_Packages_Tab), summary). Nothing in the fight rests on it.

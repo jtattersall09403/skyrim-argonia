@@ -55,6 +55,51 @@ A dungeon isn't designed once. It goes round two loops, one of review and one of
 - **Most dungeons end simply.** You beat the boss, or get to the last room, and you take the prize and leave. That's how Dark Souls levels and Zelda dungeons end, and it's a good ending. Don't add a choice at the last moment, such as who gets the prize, what becomes of the creature or whom to side with. When a dungeon can end in more than one way, it's because of something the player did or decided earlier, usually in the quest that sent them, and most have only one end.
 - **How long** depends partly on the danger band, and lengths are mixed across the province ("How long, and how lengths are spread", below).
 
+### Only what our game can do
+
+We're designing for Skyrim's engine with our combat mods, and not for a tabletop game. **Read every event in your design and ask what somebody holding a controller would see on the screen.** A hand coming up through a gap in the stairs, a boathook closing round an ankle, a man swinging himself up through a hole: each is easy to write, and none of them is a thing our game does. A paper version will happily play them, so the mistake has to be caught here.
+
+**What a fight is made of.** An attack hits, or it's dodged, blocked or parried. A hit takes health, and it may stagger. That's all it does. Nobody is hit in the left ankle, has their shield pulled down, or is held.
+
+| Who | What they can do in a fight |
+|---|---|
+| **The player** | Move, sprint, jump, roll or step back, block, parry at the right moment, bash, strike, strike heavily, stab from behind, shoot, cast, drink, change weapon, climb a wall, and get behind something |
+| **People** | Strike, strike heavily, sweep a weapon round so that it hits everybody in reach, strike several times in a row, block, bash, shoot, cast, drink a potion, draw another weapon, shout a line, call the others, run away, come closer or keep off |
+| **Creatures** | Only the attacks that their body has. [The lists](../research/dungeon-design/v2/skyrim-measured.md) are in section 7 of what we've measured |
+
+- **Take each attack from those lists,** and write its name beside it. If it isn't there, it needs an animation or a script of its own, so it goes in the table of "Can we build it?" (section 14) with a plainer version. Don't rest a fight on one.
+- **What makes fights different is who, with what, in which order, how fast, with whom and where.** A man with a long weapon on a narrow stair with a drop beside it is a good fight, and all he does is thrust, sweep and bash.
+- **The player reads an attack from the whole body:** the arm goes back, the weapon goes up, the creature crouches. Don't write a sign so small that nobody would see it from three metres away.
+- **Being pushed over an edge** needs a script we haven't tried yet. Use it only where the place depends on it, and put it in the table.
+
+**How people and creatures get about.** They walk, run, use stairs and doors, swim if they're that sort, and fly if they're that sort. They stand, sit, sleep, lean, work at something, or lie as if dead. For an ambush, they wait where they are, out of sight, until something wakes them. They don't climb through holes, swing on ropes, drop from beams or crawl through gaps, unless their own body has that movement and you've found it.
+
+**What the player can do to the world.** Use the one thing they're pointing at: open it, pull it, take it, read it, talk to it, sit or sleep in it. Pick a thing up and put it down. Hit or shoot something that was made to react to it. Light what was made to burn. Swim, climb and jump. Anything cleverer than that works only if you've made it work, so **write down the clever things you want to allow,** and build each one.
+
+**What the world can do.** Things open, shut, turn, slide, rise, fall, light up, go out, appear and disappear, between places that you've fixed. Swinging blades, darts, spikes, fire, falling stones and rolling ones are all traps the game has. Water moves between fixed heights.
+
+### The player can come at any time, with anything
+
+It's an open world. **We don't know when somebody will get here, what they've done already or what's in their pack.** They may have finished half the quests in the province, or walked straight here from the first boat. The only order that we control is the order of the quests inside one line, and only for somebody who's following it.
+
+So go through the design, the opening above all, and find every sentence that takes something for granted:
+
+- **"You need six pieces of iron."** They may have twenty. Then the quest takes those, and the mine has to be worth going into for something else.
+- **"You have no pickaxe."** They may have one. A tool that the place needs is lying somewhere in it, for whoever hasn't, and somebody who brought their own just gets there sooner. If a lock or a rock is meant to hold them until later, check that nothing sold in the province opens it.
+- **"The captain up the coast told you."** Only if this quest, or an earlier one in the same line, makes them talk to the captain. Otherwise nobody has told them anything, and what they need to know has to be in the place itself, or be something they can do without.
+- **"You've heard the noise all week."** Nobody has. The dungeon can say only what somebody would know who has just walked up to it.
+- **Powers, spells, animals that fly, companions, a stolen key, a thief who can open any lock.** For each thing that stops people, say what they'd need to get past it early, and whether that's fine.
+
+**Then write down what each of these people finds,** a line or two each: somebody who has never heard of the quest, somebody in the middle of it, somebody who has finished it, and somebody who came in, left halfway and came back in a month. How you deal with it depends on the place, and there's no usual answer:
+
+| What you can do | When it suits |
+|---|---|
+| It's open and complete, and the quest accepts whatever they've already done or taken | Most places |
+| It's open, and the quest's own person or thing arrives only with the quest | The place is good without it |
+| It's a different place before the quest: other people in it, or nobody, or an ordinary use | What it was before is worth seeing |
+| Part of it is shut, for a reason they can see, and the quest opens it | One room matters to the story, and the rest doesn't |
+| All of it is sealed until the quest opens it | A few great moments of the main quest. It would be wrong for most places, because a locked door with no reason is the dullest thing in an open world |
+
 ### How long, and how lengths are spread
 
 | Danger band | Length |
@@ -189,7 +234,7 @@ Some dungeons are only places in the world. Others are where the main quest, a f
 1. **Agree a short list of needs before the design begins.** Whoever writes the quest writes down who or what has to be here, what the player must know when they arrive, what they must have or know when they leave, what may differ because of something they did earlier, and what mustn't happen yet. Half a page is enough. It doesn't say what the rooms are.
 2. **The designer decides the rest,** and may ask for the list to change. While the main quest is being rewritten, this goes both ways: a very good dungeon is a reason to change what the quest does there. Settle it before the rooms are drawn, and put it right in the quest, the place's record and the design together.
 3. **Make the quest's moment the dungeon's moment.** The thing you came for is what the boss holds, or what the machine was built to guard, or who the boss is. If the quest's part could be taken out and put in another dungeon with nothing else changed, it hasn't been fitted in yet. For a small errand that's all right.
-4. **Somebody may go in before they've been sent.** Decide what they find. The place can be open and complete, with the quest's thing already in it, and the quest accepts that they have it. Or it's open, and the quest's part only comes in later. Or it's shut until the quest opens it, for a reason they can see. The first is best when it can be done. The last suits the biggest moments of the main quest. Then decide what's there if they come back after they've beaten it.
+4. **Somebody may go in before they've been sent, or never be sent at all.** Decide what they find, from the table in "The player can come at any time, with anything" above, and what's there if they come back after they've beaten it. **Say which quest it is and where it comes in its line.** What happened earlier in the same line is all that you may take as known. Anything the player has to know that comes from outside the line is said in the quest, or found in the place.
 5. **It's still a good dungeon for somebody who doesn't care about the quest.** They'll skip the talk. The place, the fights and the puzzles have to be worth it by themselves.
 6. **Don't stop the player to tell the story.** Say it at the door, in the quiet places and at the end. Somebody who comes along with the player, or a voice, is one way, and in most dungeons nobody does. No long speech before a boss either, because they'll hear it every time they die.
 7. **Choices belong to the quest.** If the story branches, it branches because of what the player did before, or in talk afterwards with the people it matters to. What they chose earlier may show here: who's waiting, which side is in the hall, who helps in the last fight. The dungeon doesn't add a choice of its own (section 1).
@@ -679,7 +724,7 @@ afraid of fire. A bell that wakes the room you just crept through.
 What there is to decide, and some of the answers:
 
 - **From where?** In front, behind, the side, above, below, out of the water, through a wall or a window, from across a gap, from among people you took for friends or for dead.
-- **With what?** A blade, a bow or a spell from somewhere you can't reach yet, a shove, a net, a dog, a bell, a trap they set off, a door shut behind you.
+- **With what?** A blade, a bow or a spell from somewhere you can't reach yet, a dog, a bell, a trap they set off, a door shut behind you.
 - **What sets it off?** Where you are, what you touch or take, a noise, a fight already going on, the light going out, turning back, waiting too long.
 - **Who, and how many?** That comes from who lives here and what they're like. A patient hunter, a frightened cook and three drunk guards don't do it the same way.
 
@@ -706,7 +751,7 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 | Two who aren't alike | Ornstein and Smough | A huge man with a hammer and a woman with a bow. Whoever is left takes up the other's weapon |
 | One, and then another | Bell Gargoyles, Four Kings | A brother comes down the stairs at half health |
 | A great beast | Sif, Kalameet, the Gaping Dragon | Cipactli in a flooded court. A haj mota that charges, and turns slowly |
-| On an edge | Taurus Demon, Iron Golem | A captain on an open gallery who kicks |
+| On an edge | Taurus Demon, Iron Golem | A captain on an open gallery whose bash sends you staggering back |
 | Better from above | Asylum Demon | Something in a pit that you can drop a load of stone on |
 | Can't be hurt until you've broken something | Seath | A necromancer kept up by three bound servants, or by a fire you have to put out |
 | Which is the real one | Pinwheel | A priestess whose copies throw no shadow |
@@ -729,7 +774,7 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
    can reach. A crocodile 8 metres long fights in a court 34 metres across. The largest monsters (a 39-metre serpent, a 26-metre kraken) don't come indoors: they have a flooded hall, a sea cave or the open sky, and may show only a part of themselves. Then choose the cover, the floor and the light, by "Using the room" below.
    **Then run straight at them.** Measure the way on the plan's squares, by program, and count the seconds from where the player comes in to where the boss stands, and say what happens in those seconds. It's the first thing that most fighters try. If reaching the boss quickly spoils the fight you had in mind, put something in the way. If it's a brave way to win a stage, and you meant it, leave it. **Then don't run at all.** In each stage, stand as far off as the room allows with a bow or a spell, keep still, and say what the boss does about it, in metres and seconds: how long the room is, how far each attack reaches, how fast they come, and how many arrows that is. **Most of the time the answer is that they run at you and hit you,** or walk into cover, and that's all it needs. Don't invent a trick for it. The test is there for a boss who's held in one place, can't see, can't cross something or shoots from a perch, because then nothing comes. A stage that has no answer to that is over for two of the three builds before it begins, so it has to be something you wanted. **If a stage ends when somebody else dies, do both tests on them as well,** with each build's best blow: a first arrow from hiding, a spell from both hands. Then look for the corner that the boss can't shoot into, because that's where people will take the helper, and try the fight from the doorway. Say what's under, behind and on top of anything the boss stands on, and what happens there once they've left it.
 4. **How they come in.** Seen from far off, heard for an hour, already sitting there, taken for somebody else, or out of nowhere. Which of those fits who they are?
-5. **Five to seven attacks.** For each, what it looks like, what to do, and what you get for doing it. They should ask for different things from the player: patience, nerve, moving in, getting away, not drinking just now. Build the set from the body and the weapon, so that no two bosses have the same one.
+5. **Five to seven attacks,** every one from the lists of what that body can do (section 1, "Only what our game can do"). For each, what it looks like, what to do, and what you get for doing it. They should ask for different things from the player: patience, nerve, moving in, getting away, not drinking just now. Build the set from the body and the weapon, so that no two bosses have the same one.
 6. **When you get to hit back.** After which attacks, and for how long. More than one good opening. Then take their health from the table in section 1, and count: how many blows does each opening give, and so how many openings does the fight need? Count an opening in seconds: how long it lasts, less the time to run in, divided by how often a blow lands ([danger](danger.md)).
 7. **Whether it changes,** and when. The boss of a major dungeon always does, in several stages (below). Elsewhere many good fights do and some don't. It could be set off by their health, by the time, by where you are or by something you did. If it changes, it isn't only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
 8. **How the dungeon comes into it.** In a major dungeon, what you've learnt matters here. Elsewhere it may.
@@ -1084,7 +1129,7 @@ Nothing is built until all of this is there, in the form the examples use.
 
 ### Can we build it?
 
-A design we can't build is worth nothing, however good it is to play on paper. The paper version will happily do things that Skyrim can't. So decide this while you design, and never leave it for the builder to find out.
+Start from "Only what our game can do" in section 1, which says what a fight, a person and a room can do at all. A design we can't build is worth nothing, however good it is to play on paper. The paper version will happily do things that Skyrim can't. So decide this while you design, and never leave it for the builder to find out.
 
 **Write a table of everything the dungeon needs that isn't an ordinary room, door, chest, light or person standing still.** That covers each mechanic, moving part, odd surface, trap, creature, boss stage, special attack, found item and new model. For each one, say:
 
@@ -1137,7 +1182,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Give it every room's place, floor and ceiling as well (`boxes`), and it fails if two of them run into each other or have less than half a metre between them, or if there's more than one level and you haven't given it any. It also lists the rooms that the quickest way to the end never enters. **A door that opens from one side only is one-way until somebody has opened it.** After that it's open from both sides, for good. So write a bolt, a bar or a ladder let down as a thing with two states, and see whether the puzzles still have to be done once it's open. Only a fall is one-way for ever. **The plan's "no" needs a reason as much as its "yes".** Wherever it refuses a crossing that looks possible, write down what the player would see stopping them. The checker believes what it's told, so a way round the hardest puzzle that you left out will never be found by it. **It doesn't know how long anything takes, either.** For every machine that moves, sprint from each spot where somebody could be standing when they start it, and see whether they're across before it gets there. **Then decide whether you want that.** Running through when there's a gap can be exactly the fun of a trap, as it is under the blades in Sen's Fortress. But if a puzzle is meant to be solved, running mustn't solve it, so make sure that it can't. In both cases write down that you meant it. **Write every fall, and every push off an edge, as a way down,** and look at that list: a fall may cost the player something, and it mustn't be a short cut past half the dungeon. The same goes for a front door. In a stealth dungeon, prove that somebody who sneaks can't take the fighter's short way in. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies. Put anything hidden, asleep or set in the plan as well, so that you can ask whether it was set off before anybody was there to see it.
 2. **The surprises.** For each one, write what sets it off, where the creature is then, and where the player has to be standing. Check on the plan that all three can be true at once. If light, sight or sound passes between floors, work it out with the heights in, and never one floor at a time.
 3. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
-4. **The two loops** of section 15: the design is reviewed until it passes, and then it's played on paper until it scores at least 9 out of 10 on everything. Nothing below happens before that.
+4. **The two loops** of section 15: the design is reviewed until it passes, and then it's played on paper until everything in it works as it was meant to. Nothing below happens before that.
 5. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
 6. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
 7. **The owner plays the first of each kind,** and the first of each kind of boss. How a fight feels is theirs to judge. What they say changes the numbers and this guide.
@@ -1146,7 +1191,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 ## 15. The loops: review it, play it, and go round again
 
-**Nobody gets a dungeon right the first time.** Each one goes round two loops before anything is built. The first asks whether the design is good. The second asks whether it's good to play. A dungeon leaves a loop when it passes, and never because it has been round enough times.
+**Nobody gets a dungeon right the first time.** Each one goes round two loops before anything is built. The first asks whether the design is good. The second asks whether it works when somebody plays it. Whether it's fun is the owner's to say, and neither loop decides that. A dungeon leaves a loop when it passes, and never because it has been round enough times.
 
 ### Loop 1: design and review
 
@@ -1159,19 +1204,36 @@ Look it up before you say how sure you are. The places to look are [how things m
 4. **The designer reworks it.** Every fault is either put right or answered with a reason. The reviewer may be wrong, and a reason that points to the guide or the owner's words is a good answer. New research is often the right cure, above all when the fault is "dull", "seen before" or "all the same".
 5. **Other fresh agents review it.** The first reads the design cold and marks it first. Only then is it shown the last round's faults, to check that they've gone. If anything that has to be built has changed, that's read again too.
 
-**It passes** when no rule is broken, no serious fault is left, nothing in the table is under 8, and everything it needs can be built. The 9s are for the second loop, where somebody has really played it. Two fresh readers of the same design can differ by a mark, so asking every one of them for a 9 on paper would only polish it for ever. A small fault that's left goes to the designer to mend on the way into loop 2. That last one is a yes or a no, and a high mark for anything else doesn't make up for it. A dungeon may pass with something still to be tried in the game, as long as its plainer version is designed as well and would be nearly as good. That trial then comes before anything else is built.
+**It passes** when no rule is broken, no serious fault is left, nothing in the table is under 8, and everything it needs can be built. Two fresh readers of the same design can differ by a mark, so asking every one of them for a 9 on paper would only polish it for ever. A small fault that's left goes to the designer to mend on the way into loop 2. That last one is a yes or a no, and a high mark for anything else doesn't make up for it. A dungeon may pass with something still to be tried in the game, as long as its plainer version is designed as well and would be nearly as good. That trial then comes before anything else is built.
 
 ### Loop 2: play it on paper
 
+**The player in this loop is a tester and not a critic.** It finds out whether the dungeon does what the design says, whether it could happen in our game, and whether the rules are kept. It never says whether it liked something, gives a mark, or suggests a better idea. Our quests are tested in the same way. The owner plays the dungeons too, and what's fun is for them to say.
+
 1. **Build the version to play on paper.** The player types what they'd do, a dungeon master answers, and a map fills in. It follows the design exactly, at full size, and it does nothing that the real game couldn't. If something turns out not to work, change the design and then the paper version.
-2. **A fresh agent plays it as a player.** Sonnet is good enough for this. It has never seen the design, and it's told nothing about how the place works, what mark is wanted or what earlier players said. It plays honestly and as far as it can get: exploring, fighting, dying, loading, being clever and being stupid. Use a different character from the last round, and start some rounds from a save further in, so that the second half is played as often as the first.
-3. **It marks the dungeon** out of 10 on each thing in the table, with the turn that shows it, and says what would make it a 10. It lists the faults of the playing tool separately. Those are mended in the tool, and they never count for or against the dungeon.
-4. **The designer reworks it,** and the plan checker runs again. If the change is a large one, such as a new mechanic, a new shape or a different boss, the design goes back through loop 1.
-5. **Another fresh agent plays it.**
+2. **Before anybody plays, the designer writes down what's meant to happen,** area by area: what the player should understand when they get there, what they're trying to do next, what ways on they have, and for each trap, puzzle and fight, what it's meant to do to them. The tester doesn't see this.
+3. **A fresh agent plays it.** Sonnet is good enough. It has never seen the design. It plays honestly and as far as it can get: exploring, fighting, dying, loading, being clever and being stupid. Use a different character from the last round, and start some rounds from a save further in, so that the second half is played as often as the first. **It says what it does in the way the owner does.** Read the examples of the owner's own plays first (`PLAY.md` says where they are), above all how much they say in a fight.
+4. **At every new area, puzzle and boss it stops and answers four questions:** what's going on here, what are you trying to do next, what could you do about it, and is there anything you don't understand?
+5. **Somebody sets those answers beside what was meant,** and goes through the checks below. A difference is a fault in the dungeon, or in what was meant.
+6. **The designer mends the faults,** and the plan checker runs again. If the change is a large one, such as a new mechanic, a new shape or a different boss, the design goes back through loop 1. Then another fresh agent plays it.
 
-**It passes** when a fresh player who has got to the end gives at least 9 for everything in the table. Then it's ready to build.
+**What's checked.** Each is a yes or a no, with the turn that shows it:
 
-### What it's marked on
+- **It can be finished,** by each of the three characters, with what they find on the way.
+- **Each puzzle works as designed.** The answer works, the likely wrong tries fail in the way they were meant to, and there's no way round it that wasn't meant.
+- **Each trap, ambush and patrol does what the design says,** where and when it says so.
+- **Every event could happen in our game.** Anything the dungeon master told that Skyrim's engine and our mods couldn't show is a fault, even if it was exciting.
+- **Nothing takes for granted what the player has done, knows or owns** (section 1).
+- **The player could tell what was going on.** After each death they can say what killed them, and after each puzzle why it opened. Being lost, baffled or killed without a warning is fine. Being told something false isn't.
+- **What was told, what was on the map and what was true agree.**
+- **Nobody could be stuck for ever,** and the way out is where the design has it.
+- **The rules in section 1 and what the owner has asked of this kind of dungeon are kept.** Go through them one at a time.
+
+**It passes** when a fresh tester has got to the end, and every check is a yes. Then the owner can play it, and when they're happy it's ready to build.
+
+### What the design is marked on
+
+This is for the reviewer in loop 1, who reads the design. The testers in loop 2 don't use it.
 
 | | What a 9 or a 10 means |
 |---|---|
@@ -1197,7 +1259,7 @@ What "the challenge" is, for each kind:
 
 ### What paper can't tell you
 
-How a fight feels in the hand, how fast it is, how often a player dies, whether a jump or a climb works, how it looks, and how it runs. **Nobody marks a dungeon down for those here, and nobody tests how often a player dies.** They're settled in the game, by the agent who walks it and by the owner.
+Whether it's fun, how a fight feels in the hand, how fast it is, how often a player dies, whether a jump or a climb works, how it looks, and how it runs. **Nobody marks a dungeon down for those here, and nobody tests how often a player dies.** They're settled in the game, by the agent who walks it and by the owner.
 
 ### Keeping the loops honest
 
@@ -1205,9 +1267,9 @@ How a fight feels in the hand, how fast it is, how often a player dies, whether 
 - **A mark needs evidence.** "9, very atmospheric" is worth nothing. The line, the room or the turn has to be named.
 - **Never ask for a pass.** The reader is asked what's wrong, and isn't told what the last one gave.
 - **Don't smooth it down.** A complaint that it's hard, that it killed them without a warning or that they were lost isn't a fault by itself. This guide wants those. It's a fault if they couldn't say why, or didn't want to try again.
-- **When the same mark stays low for two rounds, stop polishing.** The idea underneath is probably wrong. Do new research, and change the part itself.
+- **When the same mark in loop 1 stays low for two rounds, stop polishing.** The idea underneath is probably wrong. Do new research, and change the part itself.
 - **Research whenever you need it.** Any step of either loop can stop for it.
-- **Write down each round** at the end of the design: who read or played it, the marks, the faults, what was changed, and what was left and why.
+- **Write down each round** at the end of the design: who read or played it, the marks or the checks, the faults, what was changed, and what was left and why.
 - **A fault that isn't only this dungeon's goes into the guide.** If two designers make the same mistake, the guide let them. The same goes for everything the owner says about a dungeon.
 
 When a dungeon has been through both loops it's built, walked in the game and played, as section 14 says.

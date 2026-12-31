@@ -2820,3 +2820,20 @@ The rule: The guide's tests ask whether something was meant, not for one answer.
 - **Dungeons that quests send the player to** (owner, chat, 2026-12-30): "some dungeons will be places the main quest sends you to (I am going to reauthor the main quest to send you to more of these) or a faction quest does, or even just some minor questline. So how do we handle that?"
 
 The rule: The dungeon guide says how a dungeon and the quest that sends the player there fit together, by who sends them: nobody, a small quest, a faction or the main quest. The owner will rewrite the main quest to send the player to more dungeons.
+
+- **Only what the game can do** (owner, chat, 2026-12-31): "The play on paper dungeons shouldn't have events in that you couldn't or wouldn't get in an elder scrolls game, e.g \"A brass hook has come up between two treads and closed round your left ankle.\" combat doesn't work like that or go to that level of detail. ... The dungeon master agent is leaning far too DnD and not enough like it's describing what would be happening in our actual game."
+
+The rule: Dungeons, their fights and the paper versions hold only what Skyrim's engine with our combat mods can show: attacks are taken from the measured lists of what each body can do, a hit takes health and may stagger, and people come and go on foot by stairs and doors.
+
+- **The player can come at any time** (owner, chat, 2026-12-31): "remember the general open world principles: you don't know when or what order these quests will be done in Vs other things in the world, and shouldn't assume that we control that. The only linearity we can control is the order of quests within a questline. E.g. what if you already have iron ore? ... What happens if you visit this place outside of the quest? (There will be different situationally dependent sensible options for how to handle these things. E.g. some main quest essential places could be sealed until you get to the quest for them; that won't be appropriate for many others though)."
+
+The rule: A dungeon or quest takes nothing for granted about what the player has done, been told or owns, apart from what the same line of quests has already given them. Each design says what somebody finds who comes without the quest, before it, during it or after it, chosen place by place.
+
+- **Paper testers check workings, never taste** (owner, chat, 2026-12-31): "Take taste calls out of the play on paper agent loop's remit. It should be checking more \"mechanical\" things ..., like how our quest writing play on paper agents do. Basically checking if it works as intended, deliverability, and checking against the various principles and goals I've set. Not whether the agent \"likes\" it."
+
+The rule: The agent that plays a dungeon on paper checks whether it works as designed, could be built and keeps the owner's rules, and gives no marks and no opinions. What's fun is the owner's to judge.
+
+- **The page of paper dungeons** (owner, chat, 2026-12-31): "Make the dungeon master write much more concisely, there's way too much text. If there are moving things in the scene (e.g. swinging blades or traps, guards patrolling, lifts going up and down, etc etc) they should move on the 2d visuals too. ... when you're in combat effectively it should pause and then I say what I would do. ... Are you keeping records/logs of my own plays on paper in the artifact? Use them to tune/guide how the player on paper agents act to some extent."
+
+The rule: The paper dungeons' page: very short telling, what moves in a pattern moves on the map and time stops in a fight, notes can be left anywhere, the whole map can be looked round with each puzzle explained, and the owner's plays are recorded and used as the example for how the testing agents play.
+

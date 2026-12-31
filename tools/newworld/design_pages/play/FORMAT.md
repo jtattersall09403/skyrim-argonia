@@ -1,6 +1,6 @@
 # How a dungeon is written for the paper game
 
-The paper game is a designed dungeon played in words on a phone, with Claude as the dungeon master. The player types whatever they'd do. Four things share the work:
+The paper game is a designed dungeon played in words on a phone, with Claude as the dungeon master. **It stands in for Skyrim, and not for a tabletop game.** Only what Skyrim's engine and our combat mods could show on the screen may be in the file: read "Only what our game can do" and "The player can come at any time, with anything" in section 1 of [the guide](../../../../docs/design/dungeon-design.md) before you write a word. The player types whatever they'd do. Four things share the work:
 
 - **The program** (`core.js`) holds the truth: where everything is, what can be seen from where, time, noise, climbing, falls, health, patrols. It never forgets and never lets anybody off.
 - **The referee** (Claude) reads the player's words, knows the design of the rooms round the player, and gives the program steps to carry out.
@@ -13,7 +13,7 @@ You write one file, `play/<kind>.js`, from your finished design. Everything in y
 var Paper = (typeof globalThis !== "undefined" ? globalThis : window).Paper;
 Paper.dungeon({
   id: "forty-doors", name: "Forty Doors", kind: "Plain", band: "D3",
-  intro: "What the player knows and why they've come, in two to four sentences. No spoilers.",
+  intro: "What somebody would know who has just walked up to it. If a quest sends them: which quest, which one in its line, and only what that line has already told them. Nothing about what they own, have done or have been told elsewhere. Two to four sentences. No spoilers.",
   truth: "...",               // about the whole place: 200 to 500 words. See below
   start: { map: "up", at: [26, 10], face: "W" },
   items: { taper: { name: "A wax taper", look: "Half burnt." } },
@@ -79,6 +79,8 @@ What the place was and what happened (so that people and finds agree), the one h
   moves: [{ id: "lunge", tell: "She rocks back until her belly touches the floor, front legs drawn in.", hears: "Hard feet scrape on stone, close.", does: "Springs straight forward 6 metres, fangs first.", beats: "Stepping or rolling to either side as she leaves the ground, or having anything waist high between you. Going back is the worst: she covers more ground than you.", dmg: "heavy", reach: 7, min: 2, opening: 3, stage: [1, 2] }] }
 ```
 
+- **Every move is an attack that this body really has in our game.** People strike, strike heavily, sweep, strike several times in a row, bash, shoot, cast and drink. A creature has the attacks listed for its body in section 7 of `docs/research/dungeon-design/v2/skyrim-measured.md`; put the name in `anim`. Nothing grabs, hooks, trips, wrestles or pulls a shield away. What a move does is harm and perhaps a stagger. What beats it is one or more of: out of reach, a roll or a step to a side, in close, a block, a parry, something solid between, height.
+- `tell` is one short sentence, at most twenty words: what the whole body and the weapon do, as it'd be seen from three metres off.
 - `look` must be enough to plan a fight by: size against a person, build, what it wears and where it's bare, weapon and how long it is, how it stands and moves, any limp or habit.
 - `life` is counted in turns that go well, each of which stands for about four blows in the game: 2 for an ordinary enemy, 4 for a strong one or a miniboss, 8 for a lesser boss, 6 for each stage of a major boss (that is the fight table in `docs/design/danger.md`, the same for all three players, since those who hit harder hit less often). Something meant to fall at once has 1. `state`: still, patrol, asleep, hid (not there until a rule wakes it). `friend: true` for people who don't attack; put how they talk and all they know, and what they'd hold back, in `truth`.
 - **Every move** has a `tell` that shows the body and never the answer; `does`; `beats` (what works, what half works, what is worst, and what the room can do about it); `dmg` ordinary, heavy, or a number of heavy blows; `reach` and `min` metres; `opening`, how many blows can be landed after it's beaten; `then` the id of a move that always follows; `stage`; `once`; `often` (1 is usual). `kills` is what's said when it kills. The program picks the next move among those that reach. Give an ordinary enemy three or four, a boss four or five a stage. For a boss, a rule changes the stage: `g.on("hurt", "land", (n) => ...)`, or `foe.stage`.
@@ -92,6 +94,23 @@ What the place was and what happened (so that people and finds agree), the one h
 - What a rule can do: `g.say hear ask read`, `g.open shut move gone show set`, `g.fill hazard dim setTiles`, `g.wake calm send place`, `g.give drop holds`, `g.after(sec, "name", arg)`, `g.trap(how, share)`, `g.hurt`, `g.noise`, `g.tele(map, at, face)`, `g.win(text)`, and `g.v` for variables, which are saved. **Keep nothing in a variable of your own**: only `g.v` and `g.set` survive a reload.
 - Write a rule for whatever must be exact and the same every time: water, gates, timers, traps, plates, the boss's stages, the way out, the win. Leave to `truth` what is a matter of sense. Where both could do a thing, say in `truth` that the program does it.
 - What `say` tells is what the character perceives, in the third person or as a plain fact, and never what it means.
+
+## The map to look round (`map.js`)
+
+The page can also show the whole dungeon without playing it. The program shows every room, person and thing by itself, and moves whoever walks a round. What it can't do is explain. So write `map.js` beside your file:
+
+```js
+(globalThis.PAPER_MAP = globalThis.PAPER_MAP || {}).plain = {
+  about: "What this place is, what you're there for, how it ends and how the way through runs. 80 to 150 words.",
+  before: "What somebody finds who comes without the quest, before it, or after it, and what changes if they already own what the place is about. 40 to 100 words.",
+  stops: [
+    { map: "up", at: [14, 9], sort: "puzzle", name: "The three bowls", text: "What you see. What it does. How it's solved, step by step. What goes wrong if you try the obvious thing." }
+  ]
+};
+```
+
+- `stops` are in the order of the way through, 18 to 35 of them: every puzzle, trap, ambush, fight, patrol worth knowing, important find, way on, short cut and bed, with the way out last. `sort` is one of puzzle, trap, ambush, fight, guard, find, way, rest, story. `at` is on floor, at the thing itself.
+- `text` is 30 to 110 words of plain English for somebody who has never read the design: full sentences, no ids, no names of variables, no "the program". For a puzzle, what's there to be seen, how it works and the answer. For a trap, what sets it off, what it does, and the thing that somebody careful could have spotted. For a fight, who they are, their attacks, and what the room does for you.
 
 ## Before you hand it in
 

@@ -241,9 +241,12 @@ class Game {
     for (const [id, p] of Object.entries(s.pools)) if (p.to !== undefined) { p.level = p.level < p.to ? Math.min(p.to, p.level + p.rate * dt) : Math.max(p.to, p.level - p.rate * dt); if (p.level === p.to) { delete p.to; this.fire("filled", id); } }
     if (this.dead) return;
     if (s.q.length) { const due = s.q.filter(q => q[0] <= s.t).sort((a, b) => a[0] - b[0]); if (due.length) { s.q = s.q.filter(q => q[0] > s.t); for (const q of due) { if (q[1] === "_follow") { const [id, m, at] = q[2], f = s.foes[id]; if (f.life > 0 && f.state === "hunt" && s.map === m) { this.place(id, m, at); this.hear("Somebody comes through after you.", at); } } else if (q[1] === "_steps") this.later && this.later(q[2]); else this.fire("timer", q[1], q[2]); } } }
+    if (this.film && (this.filmN = (this.filmN || 0) + 1) % 3 === 1 && this.film.length < 1200) this.film.push(this.frame());
     this.hazards(); if (this.dead) return; this.player(dt); if (this.dead) return; for (const id in s.foes) this.foeTick(id, dt); this.zones(); this.fire("tick", undefined, dt);
     const n = Math.floor(s.t * 5); if (n !== this.lastP) { this.lastP = n; this.perceive(); } if (!s.fight && !this.dead) this.maybeFight(); else if (s.fight && s.act && !s.fight.now && !this.dead && !this.modal && this.foesNear().some(id => this.movesOf(id).some(a => this.canHit(id, a)))) { this.nextBlow(); if (s.fight && s.fight.now) this.stop = true; }
   }
+  /* where everybody is at this moment, so that the page can show what moved while a turn was carried out */
+  frame() { const s = this.s, F = {}, H = {}; for (const id in s.foes) { const f = s.foes[id]; if (f.map === s.map && !f.gone) F[id] = [f.x, f.y, f.face, f.vis, f.state, f.life]; } for (const id in s.th) { const o = s.th[id]; if (o.path || o.to !== undefined) H[id] = [o.at, o.open]; } return { map: s.map, x: s.x, y: s.y, face: s.face, up: s.up, F, H, L: Object.fromEntries(Object.entries(s.pools).filter(p => p[1].to !== undefined).map(p => [p[0], p[1].level])) }; }
   crush(id) { const t = this.get(id), s = this.s; if (t.map === s.map && this.covers(t, s.x, s.y, .3)) { if (t.kills) return this.hurt(9999, t.kills); const a = s.face + Math.PI; s.x -= Math.cos(a) * -.8; s.y -= Math.sin(a) * -.8; } }
   roll(id, o, dt) { const t = this.get(id), p = o.path[0], dx = p[0] + .5 - t.x, dy = p[1] + .5 - t.y, d = Math.hypot(dx, dy), n = (o.speed || 1) * dt; o.at = d <= n ? [...p] : [t.at[0] + dx / d * n, t.at[1] + dy / d * n]; this.touch(); const s = this.s, u = this.get(id);
     if (t.solid && t.map === s.map && !t.stand && this.covers(u, s.x, s.y, .25)) { const nx = s.x + (d ? dx / d : 0) * (n + .1), ny = s.y + (d ? dy / d : 0) * (n + .1); if (this.blocked(s.map, nx, ny, id)) this.hurt(9999, t.kills || "It crushed you against the wall."); else { s.x = nx; s.y = ny; if (t.runs) this.trap(t.runs); } }
@@ -280,11 +283,16 @@ class Game {
   /* the light on the side of a thing that faces the player: a wall, or the first step into a dark doorway, is seen from a lit room */
   lit(X, Y, d) { const s = this.s, k = Math.max(0, 1 - 1.2 / Math.max(1.2, d)); return Math.max(this.light(s.map, X, Y), this.light(s.map, s.x + (X - s.x) * k, s.y + (Y - s.y) * k)); }
   perceive(all) {
-    const s = this.s, g = this.grid[s.map], L = Math.ceil(g.w * g.h); let a = this.seenArr && this.seenArr.m === s.map && this.seenArr.src === s.seen[s.map] ? this.seenArr.a : null; if (!a) { a = new Uint8Array(L); const t = s.seen[s.map] || ""; for (let i = 0; i < t.length; i++) if (t[i] === "1") a[i] = 1; }
+    const s = this.s, g = this.grid[s.map], L = Math.ceil(g.w * g.h);
+    // while the player only watches, the squares in sight stay as they are, and only who's in them is looked at again
+    if (this.idle && this.now && this.idleKey === (this.idleKey = [s.map, s.x, s.y, s.face, this.geo || 0, s.torch, Math.floor(s.t)].join())) return this.meet(all);
+    let a = this.seenArr && this.seenArr.m === s.map && this.seenArr.src === s.seen[s.map] ? this.seenArr.a : null; if (!a) { a = new Uint8Array(L); const t = s.seen[s.map] || ""; for (let i = 0; i < t.length; i++) if (t[i] === "1") a[i] = 1; }
     const now = this.now = new Uint8Array(L), z = this.eye(), R = 40;
     for (let y = Math.max(0, Math.floor(s.y - R)); y < Math.min(g.h, s.y + R); y++) for (let x = Math.max(0, Math.floor(s.x - R)); x < Math.min(g.w, s.x + R); x++) { const i = y * g.w + x, c = this.tile(s.map, x, y); if (c.none) continue; const X = x + .5, Y = y + .5, d = Math.hypot(X - s.x, Y - s.y); if (d > 2 && !all && !this.inCone(X, Y)) continue; if (d > 1.6 && this.lit(X, Y, d) < DARK) continue;
       if (c.wall) { const k = Math.max(0, 1 - 1.05 / Math.max(1.05, d)), px = s.x + (X - s.x) * k, py = s.y + (Y - s.y) * k; let ok = this.line(s.map, [s.x, s.y, z], [px, py, z]) === true; if (ok) now[i] = 1; } else { const fz = Math.max(this.floor(s.map, X, Y), this.waterAt(s.map, X, Y) === null ? -99 : this.waterAt(s.map, X, Y)); if (this.line(s.map, [s.x, s.y, z], [X, Y, fz + .1]) === true || d < 1.5) now[i] = 1; } if (now[i]) a[i] = 1; }
-    s.seen[s.map] = Array.from(a, v => v ? "1" : "0").join(""); this.seenArr = { m: s.map, a, src: s.seen[s.map] };
+    s.seen[s.map] = Array.from(a, v => v ? "1" : "0").join(""); this.seenArr = { m: s.map, a, src: s.seen[s.map] }; this.meet(all);
+  }
+  meet(all) { const s = this.s;
     for (const t of this.things(s.map)) if (this.seesThing(t, all)) s.met[t.id] = 1;
     for (const [id, f] of Object.entries(s.foes)) if (this.seesFoe(id, all)) { const was = f.vis; f.vis = 1; f.last = [f.x, f.y, s.t]; if (!f.known) { f.known = 1; this.number(id); if (f.life > 0) { this.stop = true; this.out.push({ text: (this.foeDef[id].sight || "Somebody comes into view.") + ` (${this.callIt(id)}, ${this.where(f.x, f.y)}, ${Math.round(this.dist(f.x, f.y))} m)`, how: "see" }); } } else if (!was && f.state === "hunt") this.stop = true; } else f.vis = 0;
   }

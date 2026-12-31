@@ -248,7 +248,7 @@ The maps use one set of squares: x runs east and y south.
 A round pipe of dead wood going down, glazed brown-gold, with a basket, a ladle and a sandal in the glaze.
 
 - **The log.** Seven metres in there's a cord of root fibre as brown as the floor, a hand above it. It lets go a log hung in the roof: 237. *What there is to notice:* the glaze has a fresh scrape at shin height, on both walls, where somebody knelt to tie it.
-- **The hollow (2b).** Six metres across, with a jar of flakes against the far wall. At the jar, voriplasm comes down off the roof between you and the road. *What there is to notice:* everywhere else has dust on the floor, and here it's clean.
+- **The hollow (2b).** Six metres across, with a jar of flakes against the far wall. At the jar, voriplasm, lying flat by the mouth, gathers up behind you, between you and the road. *What there is to notice:* everywhere else has dust on the floor, and here it's clean.
 
 **Cover.** None. It's a pipe.
 
@@ -268,7 +268,7 @@ A round pipe of dead wood going down, glazed brown-gold, with a basket, a ladle 
 
 ### 5. The skin loft
 
-**From the door.** A low wide room, with five rows of old sap-skins hung from wall to wall, down to knee height, brown and stiff. You push through each. **One of the third row isn't a skin.** It's voriplasm, hanging, and it folds itself round whoever pushes at it. *What there is to notice:* the others clatter when you've come through, and this one's still wet. **At the far end** a chest stands on a bench under a beam loaded with stones. A gut line goes up from the lid, where there'd be a hinge: 237. Open it from the end of the bench. **What you find.** Four potions, 200 in silver, and the cutters' apron, which halves what fire does. **Nobody has to come here.** With the sheet anywhere but the top you can drop out of the door to the slope, five metres, unhurt.
+**From the door.** A low wide room, with five rows of old sap-skins hung from wall to wall, down to knee height, brown and stiff. You push through each. **One of the third row isn't a skin.** Voriplasm lies behind it, and comes out at whoever pushes through there. *What there is to notice:* the others clatter when you've come through, and this one's wet at the foot. **At the far end** a chest stands on a bench under a beam loaded with stones. A gut line goes up from the lid, where there'd be a hinge: 237. Open it from the end of the bench. **What you find.** Four potions, 200 in silver, and the cutters' apron, which halves what fire does. **Nobody has to come here.** With the sheet anywhere but the top you can drop out of the door to the slope, five metres, unhurt.
 
 ### 6. The low door, the low road, and the hole
 
@@ -334,7 +334,7 @@ The tally book, a bed, a coat. From its door a pier of old wood goes out five me
 
 A high room, the only one in the root that anybody squared, with a bronze pipe over the trough. That's where they boiled it. Another pipe, dark red inside, goes down through the wall towards the knot. **In the trough lies the Old Drinker,** curled up, as big as a cart. A bronze lid in the south-west corner has a chain on it. You can follow the chain with your eye into the gold, and round its neck. The rest of it lies in a loop across the west end of the floor.
 
-**The loop.** In the fight, the first time that the Drinker goes under, the chain goes with it, all at once, across three metres of floor at the height of your shin: 100, and you're thrown towards the trough. *What there is to notice:* the boards at that end have been worn bright. It isn't a creature and nobody made it. Stand anywhere else.
+**The loop.** In the fight, the first time that the Drinker goes under, the chain goes with it, all at once, across three metres of floor at the height of your shin: 100, and you stagger. *What there is to notice:* the boards at that end have been worn bright. It isn't a creature and nobody made it. Stand anywhere else.
 
 The puzzle's in `views.md`, part 4. The fight's in section 7. **When it dies,** its weight goes off the chain, and the lid stands open.
 
@@ -367,7 +367,7 @@ It's behind you when you're standing on the raft to pull the ring, and it's one 
 | What you see and hear | What they do | The answer | Open for | Blows |
 |---|---|---|---|---|
 | A number, and a cut | They fight as anybody with a short blade does: quick cuts, 60 each, a step in, a step out. **Each one gets the next number, aloud** | A shield, or a step out | 1 s | 0, 0, 0, or 1, 0, 1 if you're quick |
-| **"Five."** They draw back, blade low, while they say it | **Flenses,** from the knee to the neck, 150, and you stagger | Behind a post, or past them on the left | 3.5 s | 3, 1, 2 |
+| **"Five."** They draw back, blade low, while they say it | **A great upward power cut,** 150, and you stagger | Behind a post, or past them on the left | 3.5 s | 3, 1, 2 |
 | *You hit them after "three", before "five"* | "Was that… One." They start again | It's how a careful player keeps the five from ever coming. It also means that you never get the long opening | 1 s | 1, 0, 1 |
 | *Below a third* | They stop counting aloud. Their lips still move | You know the rhythm by now, or you don't | The same | |
 
@@ -384,9 +384,9 @@ It's behind you when you're standing on the raft to pull the ring, and it's one 
 | What you see | What it does | The answer | Open for | Blows |
 |---|---|---|---|---|
 | The front third lifts and draws back | **Bites and drinks,** 150, and gets as much back | Out of the strip, round the trough's corner | 3 s | 3, 1, 2 |
-| The head swings out | **Slashes** to that side, 100 | On the wall's side, when the head's over the sap | 2 s | 2, 1, 1 |
-| It bunches up | **Throws itself** down the strip, 150, and you stagger. Beside the sap, that can be the end | Be at a corner. It goes straight on, and lies there | 4 s | 4, 2, 2 |
-| **It pours itself over the edge, and it's gone** | The sap's still. Then bubbles, on one side. It **comes out** there, all at once, and throws sap three metres in front of it: 150 | Be on the *other* long side. Or stay, a stride behind where the head will be | 4 s | 4, 2, 2 |
+| The head swings out | **A wide bite** to that side, 100 | On the wall's side, when the head's over the sap | 2 s | 2, 1, 1 |
+| It bunches up | **Surges** down the strip in one long lunge, 150, and you stagger. Beside the sap, that can be the end | Be at a corner. It goes straight on, and lies there | 4 s | 4, 2, 2 |
+| **It rushes the edge, splashes in, and it's gone** | The sap's still. Then bubbles, on one side. It's **suddenly there** on that side, and sap splashes three metres ahead: 150 | Be on the *other* long side. Or stay, a stride behind where the head will be | 4 s | 4, 2, 2 |
 
 **With the horn.** The strip's three metres wide. A lump at its head as it lands from the sap slows it to a crawl for three seconds. **Seven or eight openings.** **Cover.** Only the trough, and it kills you too. **Stand off and shoot:** there's nowhere. The farthest you can be is across the trough, about twelve metres. It crosses a strip in a second and a half. When it's hurt from beyond four metres it goes under, and four seconds later it comes out within three of wherever you are. So you get one arrow for each dive, and then the long opening, like everybody. **What it does if you leave, or shoot from the doorway or the book room:** goes back into the sap, and has its health again.
 
@@ -402,7 +402,7 @@ It's behind you when you're standing on the raft to pull the ring, and it's one 
 
 **What you have to work out:** first the slope, then the shore, then your own feet.
 
-**How they come in.** You shut the spring, and lift the bar of the bronze door. The red floor's cracked from wall to wall, and has sunk by a hand. *There's nobody in the room, and nobody under the floor either.* You step over the sill, and the door falls shut behind you, and stays shut till it's over. So do the landing's, the lobby's and the round door. **Then they stand up out of the broken floor, in the middle, with their back to you.** Nine metres. Till then there's nobody to shoot, and after it there's no doorway to shoot from. *If your sheet was at 6 or lower,* they've stood up through it, and it's lying about in pieces.
+**How they come in.** You shut the spring, and lift the bar of the bronze door. The red floor's cracked from wall to wall, and has sunk by a hand. *There's nobody in the room, and nobody under the floor either.* You step over the sill, and the door falls shut behind you, and stays shut till it's over. So do the landing's, the lobby's and the round door. **Then they get up in the broken floor, in the middle, with their back to you.** Nine metres. Till then there's nobody to shoot, and after it there's no doorway to shoot from. *If your sheet was at 6 or lower,* they've stood up through it, and it's lying about in pieces.
 
 **Stage one: the slope.** The floor is hard.
 
@@ -426,7 +426,7 @@ It's behind you when you're standing on the raft to pull the ring, and it's one 
 | *You, anywhere on the slope* | **They come up out of the sap for you,** running | Go at once, and up. In three seconds they do 18 metres | **It's running down their legs, and up here it's cool. It clouds, clears and sets.** *You can see through it* | **4.5 s,** dragging their feet in their own floor | 4, 2, 3 |
 | *When it cracks* | **They run on,** to wherever you are, and it ends in a power swipe, 150. Then the gold goes out of the cracks, and they go back down to the warm | Sideways, late | | 1.5 s | 1, 0, 1 |
 | A shoulder drops, from the shallows | **Swipes** at the shore, 100 | Up, two steps | | 1.5 s | 1, 0, 1 |
-| They howl at the sap | **It leaps up** along the shore, six metres in, 150 | Up the slope before it | | 3 s, and they're six metres off | 0, 1, 2 |
+| They howl at the sap | **The howl throws molten gold** up the shore, six metres in, 150 | Up the slope before it | | 3 s, and they're six metres off | 0, 1, 2 |
 
 **Stand off and shoot.** *They come and hit you.* From the shore to the top of the slope is forty metres. They run eighteen, and the gold sets on them, and that's two arrows, for an archer as for everybody. It cracks. They do the other twenty-two in four seconds. While they're down in the warm an arrow does 141 every 1.7 seconds, and they get 40 back every second, so it's hardly worth it, *and you can see why:* the gold goes down when you hit, and climbs again. **The best thing the horn does** is keep them crawling for three seconds more while they're dry. About seven of the long openings.
 
@@ -446,7 +446,7 @@ It's behind you when you're standing on the raft to pull the ring, and it's one 
 |---|---|---|---|---|
 | Quite still | **Listen.** They turn to the last noise, and run at it | Within reach, creeping. Hit twice, and creep off sideways | 2 s | 2, 1, 1 |
 | A shoulder drops, a long way | **A power swipe,** 150, at where the noise was | Not to be there | 2.5 s | 2, 1, 1 |
-| *You've hit them three times from the same place* | **They spin round** with a power swipe, 150 | Two, never three | | |
+| *You've hit them three times from the same place* | **They turn round** and power swipe, 150 | Two, never three | | |
 | **A kettle ringing** | They run to it, and **beat it flat:** three power swipes | Be behind them. There are three kettles, so there are three of these | 4.5 s | 4, 2, 3 |
 | They run over broken sap | They hear themselves, stop, and swipe at it | Stand on the far side of a patch | 3 s | 3, 1, 2 |
 
@@ -471,6 +471,20 @@ The kettles are the three that fell out of the ceiling the first time that you m
 **The way out.** Put a hand on the worm. It's dark. You hear forty slow heartbeats, and roots going past. Then you're on your back in a warm pool among the reeds, in the sun, with mist on the water. *It was there when you came. It's where all that water goes, in the end.* If any of the zealots are left they've put their spears down. They heard it stop. If you want to walk, the slope's bare, and the doors are open.
 
 **The horn, afterwards.** In any fight it slows somebody to a crawl for four seconds. And wherever people have caulked anything there's old red gum, and it holds for good. Two real places that could use it, both to be agreed: **Delta Ferry** (`delta-ferry`), where "giant leeches are in the tunnel this year": they come in by a split in the clay that somebody once mended, and you can shut it, and the ferry family's walk is dry again. **Hixinoag** (`hixinoag`), five households on one old raft: its hull was caulked by somebody who boiled sap, and the seam that's opening is theirs.
+
+## If you come at another time
+
+**No quest sends anybody here yet.** The one hook is that the gatherers' kin at Helstrom ask after the last sap-skin. Nobody has to have heard it, and nothing in the place says that you have.
+
+| Who | What they find |
+|---|---|
+| **Never heard of it** | All of it. The horn, both keys, the knife, the ring and the apron are inside, and each is where it's needed |
+| **Has heard of the skin from the kin** | The same. The skin is where it always was |
+| **Takes the skin and the Tap before meeting the kin** | A later quest has to accept them as already taken |
+| **Left halfway and came back in a month** | The sheet, raft, doors and dead stay as they were left. The place never resets |
+| **Finished it** | A quiet root, an empty knot, and the worm still there to carry them out |
+
+**What they might bring.** Another pickaxe, bow, horn of their own or any spell changes nothing: the sap can't be cut, a ring wants feet on something, and only boiled red gum sticks. A climbing mod is refused on the Split's walls. No potion or armour lets anybody stand in molten sap. Raw sap flakes already owned are only more of the same.
 
 ## 9. The item, and its jobs
 
@@ -506,7 +520,7 @@ On anything that isn't old and red it dries and drops off, and does nothing.
 | 11 | Three husks | A fight with three, one by one | Nobody | They've split |
 | 11 | The First Tap | 100 | Whoever drove it | Hand-shaped stains |
 | 16 | The Old Drinker | A fight | You | It's asleep in there |
-| 16 | The loop of chain | 100, and thrown at the trough | Nobody. It's the joke of the first winter | Boards worn bright |
+| 16 | The loop of chain | 100, and a stagger | Nobody. It's the joke of the first winter | Boards worn bright |
 | 17 | Two crabs | A fight, from both sides | Nobody | Swept arcs, seen from above |
 
 **What sets each surprise off, and where everything is.**
@@ -567,7 +581,7 @@ A walk is 1.1 metres a second, a run 5.3, a sprint 7.1.
 | **It's how you left it** | The numbers are kept in a quest, and the dungeon's marked never to reset. On a load everything's put at its height at once | Skyrim does it. To be tried halfway through a change | |
 | **Wasps in husks** | Skyrim's flying chaurus waits in a cocoon that bursts when somebody comes near (*measured*, 890 and 917). *Curse of Cipactli* has one of its own, 2.8 metres at our size, with a dive that staggers, a stinging blow and a swipe either way. They keep to the slope, the knot and the landing. They need a wasp's colours | Skyrim does it. The skin's to be made | Its own colours |
 | **The nest** | A box and a condition. Two are switched on inside a grey shell | Known | |
-| **Voriplasm as a skin** | It's switched on in the place of a still skin | Known | It drops from the roof |
+| **Voriplasm as a skin** | It's switched on behind a still skin | Known | It lies on the floor behind it |
 | **The two in the store** | Switched on in the lanes while you're round two corners | Known | |
 | **Counts-the-Cups** | A person with a one-handed blade, who fights as people do, and has no heavy blow of their own. A script counts each cut as it comes, with a line for it, and orders only the fifth, which is a power attack | Skyrim does it. To be tried: that one order | "Five" is said when a heavy blow of their own begins |
 | **They shut their door on an archer** | They go to the door and shut it, and their health's set to full while it is | To be tried: walking anywhere while they're being shot | The door slams by itself when an arrow comes from outside, and they're back by their bed |

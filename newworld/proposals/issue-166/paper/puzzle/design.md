@@ -83,7 +83,7 @@ They're never told, and nothing here is a lesson. The first room can kill you in
 
 **The stone.** It's half a metre across. It hangs three metres above the floor of the high and the middle gallery, and three and a half metres *below* the floor of the low one. It has three places in each of the upper two and nine in the lowest, always seven metres apart. The place in the middle is called 0,0 here; the first figure counts east and the second south.
 
-**The light burns.** It takes 8 health a second from the first moment, the same every second. At a little over one second your sleeve browns, its edge glows and it hisses. After two seconds in one go you catch fire and die, whatever your level. Two seconds in shade put you right again. So a run of 5 metres costs about 8 health, a sprint of 5 metres about 6, and nobody runs further than 10. Fire resistance and frost spells don't help. Potions do, but not after the second second. In the upper two galleries and on the sand it burns if it reaches your head. In the low gallery it comes from under the edge of the floor and never lies on the floor at all, and there it burns if it reaches your chest. No other light burns.
+**The light burns.** It takes 8 health a second from the first moment, the same every second. At a little over one second smoke comes off you and your skin hisses. After two seconds in one go you catch fire and die, whatever your level. Two seconds in shade put you right again. So a run of 5 metres costs about 8 health, a sprint of 5 metres about 6, and nobody runs further than 10. Fire resistance and frost spells don't help. Potions do, but not after the second second. In the upper two galleries and on the sand it burns if it reaches your head. In the low gallery it comes from under the edge of the floor and never lies on the floor at all, and there it burns if it reaches your chest. No other light burns.
 
 **A chain pulls the stone one place towards you.** The stone hangs on four chains, and the end of each comes out of the wall on its own side, with a ring on it. You haul for one second, and three seconds later the stone hangs seven metres nearer. It never lets out. The squares it lit go on burning until it's halfway, and then the new ones start, so nobody gets a free run while it moves. When the stone can't come nearer, the ring gives a hand's breadth and stops dead.
 
@@ -419,7 +419,7 @@ It has only the attacks that its body has: bites, slashes with either front foot
 | **The slash,** 39, bleeding | It steps onto one front foot. 0.6 seconds | Go to the side that foot is on | Stepping round its head to the other side, which is where everybody goes after the lunge | Nothing. It's too close | 2 seconds: one | Never. You're 9 metres off |
 | **The bite,** 39, poison 5 a second for 6 seconds | Its head draws back. 0.7 seconds | A step back, and in as the head passes | Standing at its nose to hit it | A stone | 2 seconds: one | Never |
 | **The long leap,** 88. 12 metres in a straight line, from 6 metres or more | It stops, plants its feet and growls. 1.2 seconds | Something solid between you, a step aside at the last moment, or being round a corner | Going straight back from it across the sand. The court is 25 metres wide and half of that's in the light | A stone or a wall. It reels, and stands there | 5 seconds at a stone: three. Otherwise one | In the first two parts it ends at the corner, and you're round it. In the third it comes through the broken arch with it at anybody who shoots from in there. It lands on its feet and goes out again: one blow |
-| **The thrash,** 65, all round it to 4 metres | It staggers from end to end. 1 second. Only as each third ends | Be gone | Staying for one more blow | Nothing | None | Yes, after the last blow. Back off along the passage |
+| **The thrash,** 65, all round it to 4 metres | It staggers, then slashes to both sides. 1 second. Only as each third ends | Be gone | Staying for one more blow | Nothing | None | Yes, after the last blow. Back off along the passage |
 
 **Counted.** On the sand a blow lands about every five seconds, and the light allows you two of them at a time, so 30 blows straight is two and a half minutes of never being wrong. With both doors and the sun it's eight blows, and the rest is running and hauling: about four minutes. The clever way isn't quicker. It's just possible.
 
@@ -438,6 +438,16 @@ The pin opens the gate of the cage, and then fits a socket in its floor. Turn it
 You step out from behind the altar on the top step, in the open air, up to your waist in the sea, with the basin of sap over your head. The slab closes behind you and it's part of the altar's carving again. Whoever goes down the stair a last time can look through the lattice at the sun lying on the sand, and at their own shield on its hook across the garden. The windows under the water are still lit, from lower down.
 
 **Afterwards.** The sun lies on the sand. Every black eye is dark, so the way in and the garden's way out are open, and the barred stair too. If somebody hauls the sun up again from the high gallery, everything works as it did. The bolt, the broken arches, the bar and the dead stay as they were left.
+
+## If you come at another time
+
+No quest sends anybody here, so the start says only what is in front of you: a stepped pyramid with lit windows, an altar, a basin, a doorway. Bell Station is learnt from the dipper and the divers' rope.
+
+- **Somebody who has never heard of it** finds the whole place open, and everything needed is inside. The shield, the pin and the rod are here and nowhere else.
+- **If a later quest wants something from here,** it counts what you already have. A rod, mirror shield or treasure that's been taken stays taken.
+- **Halfway, and back in a month:** the sun, the shield on its hook, the bolt, the bar, the broken arches and the dead are as you left them.
+- **Finished:** the sun lies on the sand, the chest is empty, the black-eyed slabs stand open, and anybody can haul the sun up again.
+- **What you bring:** your own shield, mirror, fire staff or spells change nothing about the eyes or the hook. A torch helps with the stair's pictures. A follower isn't burnt by the light and can't work an eye, but fights the lizards.
 
 ## 8. Cover, over the whole dungeon
 

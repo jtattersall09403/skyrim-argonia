@@ -30,7 +30,7 @@ In the order they're met. "Setting off" is how many seconds there are to start i
 | 15 Blind corridor | None. The hammer comes through the brick | | **Quiet** | All of it | Nobody |
 | 16 Bunkroom | Three beds are full, and I can only hear two men snoring | No clock. A floor that creaks. **A sleeper who's awake** | Always, by the shelf. It's 27 seconds | The shelf, the doors | Three, half dressed, one of them ready for you |
 | 17 to 19 Offices | He'll come and see why that door's open | Two men on rounds that don't match. **He answers what I leave behind. His torch goes where he goes** | 4 to 10 / **2 to 9**, and 1 in a bad round, of 47. Then up to 21 / 21 | None | Both of them, and maybe the man behind the stair-room door |
-| 20 Stair room | The door's shut because he's leaning on it | A plain no, and a slot to see it through | Never | The far end of the bunkroom, at the slot | A strong man with a hooked spear |
+| 20 Stair room | The door's shut because he's leaning on it | A plain no, and a slot to see it through | Never | The far end of the bunkroom, at the slot | A strong man with a long spear |
 | 21 The ledge | The marsh has been here longer than they have | Outdoors, height, and a tree for a stair | **A breather.** Nobody can see you | All of it | Nobody. The drop does it |
 | 22 Wall walk | I don't need both backs at once if I stop halfway. And there's a face over the west side | Two rounds that drift. **A choice of two ways on. The leader at his window, with the lamp behind him** | North: to the lead 3 to 28 / **2 to 28**, then 10 / **7 to 9**, of 46. West: behind Ushtei 10 to 12 / **9 or 10**, about one of his rounds in two, of 68 | The turret. For part of a round, the rolled lead | Arrows from two sides, and a twelve-metre drop |
 | 23 Counting room (north way) | This room isn't empty. Then: he's looking for me, and not for just anybody | **Somebody gets up off the floor.** The shortest round in the fort | 5 to 7 / **5 to 7**, of 15 | Behind the painted cart | He shouts and runs |
@@ -565,7 +565,7 @@ The figures for the falls come from the falling sum in [our list of what a small
 - *Cover.* Fourteen trunks, each wide enough for one person. They stop him seeing and they stop an arrow.
 - *The way.* From the marsh to the trunk at 16,52, to the one at 16,44, to the outside of the ring wall at 14,27. The crossings take 10, 14 and 26 seconds, with 19 or more to choose from.
 - *How somebody dies.* They stand up and walk, because he's facing the other way. He turns to drink. His arrows do 39, and at 40 metres there's nothing to be done but run for a trunk.
-- **The first sight of him.** At the top of the keep, in the only lit window, a hide is pushed aside and an enormous old man leans out. *"Bashtei! Anything?" "Nothing!"* He looks down over the trees for a while, and goes in. Half a minute later the hammering starts again. He's there for 17 seconds in every 82, and for that long he can see the trees as well. So one swallow in two or three is no good.
+- **The first sight of him.** At the top of the keep, in the only lit window, a lamp comes up and an enormous old man stands there. *"Bashtei! Anything?" "Nothing!"* He looks down over the trees for a while, and goes in. Half a minute later the hammering starts again. He's there for 17 seconds in every 82, and for that long he can see the trees as well. So one swallow in two or three is no good.
 - *Somebody who knows* goes on his first swallow, and does all three without stopping.
 - *A fighter* can climb the post while he watches the road.
 
@@ -596,7 +596,7 @@ The figures for the falls come from the falling sum in [our list of what a small
 - *The way.* From the wall stub to the sacks at 2,13, 15 seconds. Along to 1,20, 11. To the end at 4,27, 12. Out, 14. There are 15 or more to choose from for each. You move while he's adding up, and you've stopped before he turns.
 - *What makes it hard to do* is that everything in you says to run.
 - *How somebody dies.* They're still moving when he turns round. Or they go to the middle, to get past sooner, and his light reaches them.
-- *In a fight.* The gap at the short wall is one man wide. He puts the lantern down first, and it stays lit on the floor where he put it.
+- *In a fight.* The gap at the short wall is one man wide. His lantern stays burning on the floor where he stood.
 - *On the wall:* the slates.
 
 ### 6. The flooded vault
@@ -725,7 +725,7 @@ The figures for the falls come from the falling sum in [our list of what a small
 
 *4 metres by 11, with the big stair at the far end.* The door to it, from the first office, won't open. It isn't locked. **It gives a finger's width, and something heavy pushes it shut again.**
 
-**Nosaleeth,** 460 health, is sitting on the floor with his back against it and a hooked spear across his knees. The last man on this post fell asleep and was sold. So he's put himself where nobody can come in without waking him, and he never leaves. From the slot in the bunkroom you can watch him for as long as you like, two metres away, from the side. He doesn't get up. He doesn't look round. He scratches his neck on the hinge.
+**Nosaleeth,** 460 health, is sitting on the floor with his back against it and a long spear across his knees. The last man on this post fell asleep and was sold. So he's put himself where nobody can come in without waking him, and he never leaves. From the slot in the bunkroom you can watch him for as long as you like, two metres away, from the side. He doesn't get up. He doesn't look round. He scratches his neck on the hinge.
 
 - *What the player has to realise:* **no.** Somebody who has learnt that everybody turns away in the end watches for two minutes, and then starts looking at windows.
 - *Trying the door once* costs nothing. *"Go to bed, Beem."* Trying it again brings him to his feet, and he opens it himself.
@@ -749,7 +749,7 @@ The figures for the falls come from the falling sum in [our list of what a small
 - *New.* The two rounds drift against each other, so no two minutes are the same.
 - **The way north.** To the back of the roll of lead (35,23), 13 seconds. There are anything from 2 to 28 to choose from, and a good one comes in nearly every round of Peek-Ta's. The lead hides you from the south and from the east until he's right on top of you: about seven seconds in 46 it's no good. Then, when he's gone by, after him to the first door, 16 seconds, with **7 to 9 to choose from.** Going the whole way at once needs both of their backs. It's possible, and it's a gamble.
 - **The way west.** Behind Ushtei, who's going away from you, 22 metres to the mess door, 35 seconds, with **9 or 10 to choose from,** and it only comes in about every other one of his rounds. The rest are spoilt by somebody over your head.
-- **The face.** The great window is straight above the west half of the walk, six metres up. A light comes up behind the hide, a hand pushes it aside, and it's the leader, seventeen seconds in every eighty-two. *"Anything?" "Nothing!"* He can see the whole of the south walk, and the mess door's eight metres from his face. It's the nearest you've been to him, and the light tells you a second or two before he does.
+- **The face.** The great window is straight above the west half of the walk, six metres up. A light comes up in the window, and it's the leader, seventeen seconds in every eighty-two. *"Anything?" "Nothing!"* He can see the whole of the south walk, and the mess door's eight metres from his face. It's the nearest you've been to him, and the light tells you a second or two before he does.
 - *Which?* North is three short tests, one after another. West is one long walk with three men to think about, and then the sharpest run in the fort.
 - *In a fight,* two bows and a parapet with twelve metres below it. The turret is the place to stand.
 
@@ -817,7 +817,7 @@ The figures for the falls come from the falling sum in [our list of what a small
 
 | Who | Where they look, and why |
 |---|---|
-| **Deetum,** the leader, and the hardest guard in the fort. A boat-smith who took to robbing | In his chair, south, for 34 seconds. Then round the oil to the window, where he puts his head out through the hide and shouts down to the lookout for 17. Then back to the iron door, and he hits it for 11. It's about 83 in all |
+| **Deetum,** the leader, and the hardest guard in the fort. A boat-smith who took to robbing | In his chair, south, for 34 seconds. Then round the oil to the window, where he stands shouting down to the lookout for 17. Then back to the iron door, and he hits it for 11. It's about 83 in all |
 | **Teelu,** 460 health, a tower shield | At the head of the stair, always, looking down it. Trouble comes up the stair |
 | **Kurza** | At his dice, behind the stub. He can't see the chair or the door |
 | **Eemeen** | The same, until the leader leaves the window. Then he goes down for beer. He comes back when the leader has been sitting for about ten seconds, with three mugs and his eyes on them. **He puts the leader's on the lid of the chest,** and goes back to his dice with the other two |
@@ -928,7 +928,7 @@ The most that ever fight at once is four or five. **The top four never come down
 
 ## Walking in at the front
 
-**Only the porter opens the front door, and he does it standing in it.** Knock, and an eye comes to the hole. *"You're early,"* says somebody very large. The bar comes up, the door opens inwards, and Okan-Zeeus is in the doorway, a metre from you, with the bar in his hands. There's nobody on the other side of a knock but him. So nobody gets in at the front without being looked in the face.
+**Only the porter opens the front door, and he does it standing in it.** Knock, and an eye comes to the hole. *"You're early,"* says somebody very large. The door opens inwards, and Okan-Zeeus is in the doorway, a metre from you. There's nobody on the other side of a knock but him. So nobody gets in at the front without being looked in the face.
 
 - *It doesn't stay open.* When they've lost you, and he has given up looking, he puts the bar back before he does anything else. Somebody who runs off and comes back later has to knock again.
 - *If he's dead,* nobody answers. It's barred, unless whoever killed him left it open.
@@ -996,7 +996,7 @@ Skipping a room is a reward for having thought of it. There are about twenty wit
 
 **What you have to work out.** He's fighting in the middle of a room with a pool of oil on the floor and a lamp on a chain over it, and he never seems to think about it. **Get him on to the oil, and bring it down, before somebody else does.**
 
-**How he comes in.** You've heard him for an hour. A fighter finds him sitting, and he gets up without hurrying. From the head of the stair to his chair is nine metres round the end of a wall, and somebody who runs straight at him is there in two seconds. Teelu's shield is a step from that line. They get one blow in while he's still rising, and it's a good one. Then he's up, they're too close for the big swings, and he turns the haft across his chest and pushes them back on to the oil.
+**How he comes in.** You've heard him for an hour. A fighter finds him sitting, and he gets up without hurrying. From the head of the stair to his chair is nine metres round the end of a wall, and somebody who runs straight at him is there in two seconds. Teelu's shield is a step from that line. They get one blow in while he's still rising, and it's a good one. Then he's up, they're too close for the big swings, and he turns the haft across his chest and bashes them back towards the oil.
 
 He fights with the blows that a strong man with a two-handed hammer has in the game already. What makes him himself is the room, the fire, and what happens at half his health.
 
@@ -1041,7 +1041,7 @@ In all three cases the open middle that you've been fighting in has changed, and
 - **The list.** Twenty-three sold, with where the last six went: the salt pans, the quarry at Bala Karag. The families at Sal-Axan and Truowa will want it. So will the Shadowscales. It's what lets other quests begin.
 - **Money.** 640 in the chest, 210 on the tallyman, 85 on Reesa, and about 200 in old silver.
 - **Heedul.** *He tells it as if he'd done it himself.*
-- **What stays in the place.** If nobody was seen, the hammer goes on, and it doesn't stop between. You can hear it from the boat. And nobody leans out of the window any more.
+- **What stays in the place.** If nobody was seen, the hammer goes on, and it doesn't stop between. You can hear it from the boat. And nobody stands at the window any more.
 - **What somebody misses who leaves early.** With the list and not the breastplate, they still have the black key. Anybody who shows it at Sal-Axan is told what it looks like.
 
 ## How far they notice
@@ -1135,6 +1135,16 @@ Read room by room before the first draft: the Forsaken Fortress, the castle cour
 - *Windows that men inside can see the ledge through.* The ledge is in the open air now, and that's worth more.
 - *The leader changing to an axe at half his health.* He only got quicker. Now the room changes.
 - *A crowd, a disguise, rain:* the player can't count on any of them, or our game can't do it.
+
+## If you come at another time
+
+The fort is open and complete at any time, and nothing outside it is needed. Only The Shadowscales, quest 6, "Oil and Lamplight", sends anybody, and it says no more than to kill the bandit leader who robs the island road and sells young men of Sal-Axan.
+
+- **Never heard of it.** They find the whole fort and can finish it. The list, Heedul and the slates explain themselves.
+- **In the middle of it.** The same place. The walk out with the list ends the dungeon; the quest wants Deetum dead.
+- **Came before the quest.** If Deetum is already dead, the list already taken or Heedul already free, the quest counts it and nobody has to do it again.
+- **Came after it, or left halfway and came back a month later.** What was done stays done: the dead stay dead, the doors, the bar and the staple stay as they were left, and the fort is not filled again. Heedul waits in his cell until he's let out.
+- **Own things already.** A torch, a bow, better armour or a spell only changes how hard it is, as "What somebody could bring against it" says. The cell bars, the grille and the chest take their own keys and can't be picked by anybody.
 
 ## Can we build it?
 
