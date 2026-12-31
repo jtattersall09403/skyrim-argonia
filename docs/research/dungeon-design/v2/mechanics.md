@@ -501,6 +501,7 @@ This was smoke and air sent through flues. The owner has banned smoke from every
 - **A second person at the other lever.** There are no companions. A summoned creature, a beast or somebody who lives there and stays put can stand in.
 - **Outdoor water that changes height.** Rooms only.
 - **Floors that carry the player along.** They wait for our own plugin. The owner expects us to have them in time, so a design may use one if it has a plainer version (31 December).
+- **Something that moves only while the player isn't looking at it.** The third 3D puzzle uses a stone guard like this. We haven't looked into how our game would know what's in the player's view, so it has to be tried before a dungeon rests on it. The plainer version: it moves only in the dark, and the player decides when the lamps are lit.
 - **Levitation, passing through walls and stopping time.** Levitate is one prize in one place, so no dungeon can ask for it. Every dungeon still has to be checked against it.
 - **Rotating pillars with animals on them.** The owner has ruled them out by name.
 

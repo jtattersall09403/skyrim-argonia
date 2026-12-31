@@ -481,7 +481,9 @@ So a puzzle is hard because of **what the player hasn't noticed or has wrongly t
 
 *An example that passes, and that the owner has played and liked.* A long floor of stone slabs lies between the player and the door. Most of the slabs tip, and drop them into a cellar full of pillars. They climb the stairs and try again, and the worn strip down the middle, which looks like the path, drops them straight away. The player has to realise that the cellar they keep falling into is where they can see which slabs hold. One pillar stands under each slab, and only some of them reach the ceiling. Every failure puts them in front of the answer, and all they have to do is look up.
 
-*Another.* A short passage has a gate at each end, both on one chain, so that when one is up the other is down. The chain hangs outside, and nothing moves until ten seconds after it's pulled. Everybody pulls it, stands back to see what happens, and finds one gate or the other always shut. The player has to realise that they should be between the gates when they move, and let themselves be shut in.
+*Another that the owner has played and liked.* A tomb has a green door that the player can see below them, through bars in the floor. A lever lifts a long stone out of the floor, and it makes a slope up to a gallery. So they go up, and find a chest that somebody has already emptied. The player has to realise that the stone that took them up is also the lid of the stair down. It's open at the back, under the gallery, and lamplight falls on the floor there as it rises.
+
+*And a third.* A short passage has a gate at each end, both on one chain, so that when one is up the other is down. The chain hangs outside, and nothing moves until ten seconds after it's pulled. Everybody pulls it, stands back to see what happens, and finds one gate or the other always shut. The player has to realise that they should be between the gates when they move, and let themselves be shut in.
 
 *One that fails.* Three bowls each turn two of four gates, by one step or two, and the order is carved upstairs. Nothing in it is hidden. There's only a lot of it.
 
