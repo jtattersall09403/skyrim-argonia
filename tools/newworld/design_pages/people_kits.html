@@ -38,7 +38,7 @@ html:has(dialog[open]){overflow:hidden}dialog{overscroll-behavior:none;border:0;
 <script>const D=/*DATA*/null;</script>
 <script type="module">
 const $=(s,r=document)=>r.querySelector(s),el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a))n.startsWith("on")?e.addEventListener(n.slice(2),v):n==="text"?e.textContent=v:v===false||v==null||e.setAttribute(n,v);e.append(...k);return e};
-const KEY="people-kits-notes";let db=null,ready=false,N={};try{N=JSON.parse(localStorage.getItem(KEY)||"{}")}catch{}
+const MINE=D.kits.map(k=>k.id),KEY="people-kits-notes "+MINE.join(" ");let db=null,ready=false,N={};try{N=JSON.parse(localStorage.getItem(KEY)||"null")||Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem("people-kits-notes")||"{}")).filter(([,n])=>MINE.includes(n.kit)))}catch{}
 const say=(t,id)=>{$("#state").textContent=t;const q=id&&document.getElementById("s-"+id);if(q)q.textContent=t},busy={},wait={};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(N))}catch{}};
 async function send(id){let ok=false;if(!db||!ready){say("Kept in this browser for now.",id);return}if(busy[id]){wait[id]=1;return}busy[id]=1;try{await db.collection("notes").doc(id).set(N[id]);ok=true;say("Saved.",id)}catch{say("Not saved to your account yet. It is kept in this browser.",id)}busy[id]=0;if(wait[id]){wait[id]=0;return send(id)}return ok}
