@@ -4,7 +4,7 @@
 
 **How easily it kills them comes from its danger band.** A dungeon in calm country kills now and then, and one in the worst of the marsh kills all the time. Within its band, when you're choosing between a harder version and a gentler one, take the harder. Don't soften a trap, give an ambush away, leave out a danger or make a safe practice room because somebody might die.
 
-**Puzzles are different.** They're fun and difficult in every band, the calmest included.
+**Puzzles are different.** They're fun and difficult in every band, the calmest included. **A good hard puzzle has a simple idea that's difficult to spot. One that's hard because it's complicated is a bad puzzle** (section 4).
 
 This guide is for whoever designs one of the fifty to a hundred dungeons of Black Marsh. It covers five kinds of dungeon, and each is made in its own way. Beside it are
 [the examples](dungeon-examples.md), one worked through room by room for each kind, and the catalogues in
@@ -26,7 +26,7 @@ Choose from what this place is, who's in it and what the player has just been th
 
 ### Before you start
 
-A dungeon isn't designed once. It goes round two loops, one of review and one of play, and it's ready to build when it has come out of both (section 15).
+A dungeon isn't designed once. It's reviewed and reworked, round and round, until it passes (section 15).
 
 - **Read the place's record, whole.** It says what the place was, who's in it now, what the quests need from it and how its people treat a stranger. The design has to agree with it. Then find who else wants something from it: the rows for ties and for what places give (`place_tie`, `place_give`) and the quest that sends the player there often hold half of a good prize.
 - **Find out what has already been decided about it.** The record shows what's left, and not what was taken out. Search for the place's id and name in the owner's rulings (`docs/owner-rulings.md`, `docs/rulings-index.jsonl`) and in the review rows (`newworld/proposals/issue-166/*.json`, `province.json` above all). Check everybody and everything that you add against those. What the owner has cut stays cut, unless something they've said since changes it.
@@ -44,6 +44,7 @@ A dungeon isn't designed once. It goes round two loops, one of review and one of
 - **Healing is potions and beds.** A bed is a bonfire. Anyone who runs out loads an earlier save, or leaves, rests and buys more.
 - **Whoever built it had a reason.** Every trap, gate and puzzle was made by the people who built the place or the people who live there now, and it did a job for them. Write down what it was used for on an ordinary day, and how they got past it themselves each morning. Ask it of the way through as well: everything on the top floor was carried up there somehow. The player has to be able to find the reason out, because one that only the designer knows is half a reason.
 - **When something that runs is stopped, everything it was driving stops too.** Go through the place and say what each part does the moment after, and an hour after, and when it starts again if the player needs it later: the air, the current, the noise, the light, what the creatures eat. Follow water the whole way, with a height at each point, because it only runs downhill. Warm air goes the other way, and leaves by the highest hole. Ask what an Argonian, who breathes it, could do in every setting, the cold and still ones too.
+- **A puzzle is a simple idea that's hard to spot,** and never a complicated one. The answer can be told in two sentences and one picture. Section 4 has the tests, and they hold for every puzzle in every kind of dungeon.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
 - **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out, whatever order the player got there in, by a climb nobody expected too. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
 - **Nobody forgets that they've met the player.** If somebody talks to them through a closed gate, or a whole hall sees them, say what both sides do next.
@@ -67,7 +68,7 @@ For each event, answer three questions:
 
 If you can't answer all three, change it to something plainer that the game does, or take it out. Something new can be made for a place that depends on it, but then it goes in the table of "Can we build it?" (section 14), with how sure we are and a plainer version. It's never just written in as if it worked.
 
-**Never write that the player can do something unless it's been made to work.** One sentence such as "they can pull the pole out of his hands" is a promise. The paper version will keep it, and the game can't. The examples that led to this rule were a hand coming up through a gap in the stairs, a boathook closing round an ankle, and a man swinging himself up through a hole. They're only examples. The next mistake will look different, so ask the questions of everything and don't just look for hooks and ankles.
+**Never write that the player can do something unless it's been made to work.** One sentence such as "they can pull the pole out of his hands" is a promise. The builder will look for a way to keep it, and there isn't one. The examples that led to this rule were a hand coming up through a gap in the stairs, a boathook closing round an ankle, and a man swinging himself up through a hole. They're only examples. The next mistake will look different, so ask the questions of everything and don't just look for hooks and ankles.
 
 **What a fight is made of.** An attack hits, or it's dodged, blocked or parried. A hit takes health, and it may stagger. That's all it does. Nobody is hit in the left ankle, has their shield pulled down, or is held.
 
@@ -365,8 +366,8 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 ### How to make one
 
 1. **Choose the mechanic,** from section 10 or one of your own, and say in one line what everything here does. "Darts fly down the lane while anything stands on the plate. Stones stop darts."
-2. **Know where it's going before you begin.** Writing the last room first is a good way. It should take a good player ten minutes of looking. Write out the answer as steps. If there are fewer than three, it isn't hard yet. If somebody could get it by trying everything, it isn't hard either. Counting the ways it can be set doesn't settle that. These two tests do. Let a program play it at random: if it gets out one time in three, the puzzle solves itself. Then write down the plan that a sensible person would try first. If it simply works, the room isn't hard. If it fails, they should be able to see why. **The rooms in the middle have to pass both tests as well,** or most of the dungeon is easy and only its end is hard. Only the first room, which teaches, is let off, and an easy one that you put in on purpose for a rest. Have somebody who hasn't read the answer try each room, working only from what the player sees, and write down how far their first plan got.
-3. **Then make the others.** Often each earlier room uses one part of that answer, and one thing changes at a time: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
+2. **Find the idea for the last room before you begin.** It's one thing that the player has to realise, and it passes all the tests in "A simple idea that's hard to spot", just below. Then write down the plan that a sensible person would try first. If it simply works, the room isn't hard. If it fails, they should be able to see why, and seeing why should bring them nearer to the idea. Let a program play the room at random as well: if it gets out one time in three, the puzzle solves itself. **The rooms in the middle have to pass all of this too,** or most of the dungeon is easy and only its end is hard. Only the first room, which teaches, is let off, and an easy one that you put in on purpose for a rest.
+3. **Then make the others.** Each has an idea of its own about the same mechanic, and one thing changes at a time. A later room is harder because its idea is harder to see, and not because there's more in it. What can change: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
 4. **Let the first room show the rule without explaining it.** In a dangerous band that will often kill them.
 5. **Never let two rooms have the same answer.** Three plates with three weights is one room. To check, write for each room the one thing the player has to realise. If two of those sentences say the same, it's one room, even if the layout, the route and the settings are all different.
 6. **Put enemies in it who belong to the puzzle:** in the shelter you need, at the winch, on the plate.
@@ -375,15 +376,38 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 9. **It needn't be a row of rooms.** It can be one great space crossed three times, or seen from every side with the prize in view from the start, as long as each crossing asks something new and is crossed in a new way (section 1, "Areas that differ from each other", is for small dungeons too). A plain row, each room a little harder than the last, soon gets dull.
 10. **Keep the handling simple.** Pull, stand, push along a track, light, shoot, carry to a place. Loose objects that must be balanced or turned by hand are for another engine.
 
-### What makes a puzzle hard without making it annoying
+### A simple idea that's hard to spot
 
-**There's more than one way to be hard,** and a dungeon full of puzzles that are all hard in the same way is as dull as an easy one. In some, the first good plan fails near the end. In others you can't see at first how two things are connected, or you know the answer and it's difficult to carry out, or everything is in view and one fact doesn't fit. Choose on purpose, and differently from room to room. These have all worked:
+**A good hard puzzle usually has a simple idea that's difficult to spot. A bad one is just complicated.** In a good one the player looks at a few plain things, is sure they know how it works, and is wrong about one of them. When they see it they laugh, or swear, and the rest takes a minute. In a complicated one they never see anything. They work through settings, keep a list in their head, and are glad when it's over.
+
+So a puzzle is hard because of **what the player hasn't noticed or has wrongly taken for granted**. It's never hard because of how many parts, rules, settings or steps it has. Every puzzle has to pass these:
+
+1. **One thing to realise.** Finish this sentence: "The player has to realise that…" If it needs an "and", there are two puzzles in the room, so take one out.
+2. **Two sentences and one picture.** The whole answer can be told to a friend in two sentences, and shown in one picture. If it takes a paragraph, don't trim the paragraph. Throw the puzzle away and find a better idea.
+3. **Few parts.** Three or four things that matter, all in sight together if you can. Each does one thing, and does the same thing every time. Take each part out in your head. If the puzzle still stands, that part was clutter.
+4. **It hides in plain sight.** What the player needs is in front of them from the start. They've looked at it, and thought that it was something else, or that it didn't matter, or that it couldn't be used that way. It isn't written in a note or kept back until later.
+5. **The wrong idea is a good one.** Say what nearly everybody will think first, and why it's sensible. A puzzle with no tempting wrong idea is only a task.
+6. **Failing shows them something.** Each wrong try makes it a little clearer which thing they were wrong about.
+7. **Once it's seen, it's quick.** From the moment they understand to the door opening takes about a minute. The hard part is over. Something that's difficult to carry out is fine when that's what the room is for, and then the idea is an easy one.
+8. **Nobody needs pen and paper.** There's nothing to count, copy down or remember from another room.
+
+*An example that passes.* A short passage has a gate at each end, both on one chain, so that when one is up the other is down. The chain hangs outside, and nothing moves until ten seconds after it's pulled. Everybody pulls it, stands back to see what happens, and finds one gate or the other always shut. The player has to realise that they should be between the gates when they move, and let themselves be shut in.
+
+*One that fails.* Three bowls each turn two of four gates, by one step or two, and the order is carved upstairs. Nothing in it is hidden. There's only a lot of it.
+
+**A hard dungeon isn't a complicated one either.** When the rooms are put together, the player still has one mechanic in their head, and knows it better in every room.
+
+### Different ways to hide it
+
+**There's more than one way to be hard,** and a dungeon full of puzzles that hide the same way is as dull as an easy one. Choose on purpose, and differently from room to room. These have all worked:
 
 - **The first good plan fails late.**
 - **You can see all of it, and still don't know.** Put the parts in one view, so the player argues with it instead of walking about.
 - **There's one piece too few.** Two doors and one weight. Something has to be used twice, or something else has to be a weight.
 - **The obvious order is wrong,** and it's obvious why as soon as it fails.
 - **What you need is also what's in your way.**
+- **It was never the thing you thought it was.** The bridge is a door lying down. The statue is a weight.
+- **A rule you made up yourself.** Nobody said that you had to put it back, or that the door had to stay open.
 - **The danger is the tool.** The dart that kills you breaks the wall. The crusher is the lift.
 - **You have to leave something behind,** and choose what.
 - **The answer was in an earlier room,** and you walked past it.
@@ -521,7 +545,7 @@ speed, for doing two things at once; a second handle that lets every lever be pu
 ### What goes wrong
 
 - **Walking.** The Water Temple is hated for changing the water a few steps at a time. Any change must be possible within half a minute's walk of where it's needed, and done in five seconds.
-- **A last puzzle that's only long.** The hardest puzzle in a major dungeon has to pass the same tests as a small puzzle dungeon (section 4): the first sensible plan doesn't simply work, and somebody working the controls at random hardly ever gets out.
+- **A last puzzle that's only long.** The hardest puzzle in a major dungeon has to pass the same tests as a small puzzle dungeon (section 4). It's one simple idea, and the hardest in the building to spot. It isn't everything so far in one room.
 - **A machine that breaks its own rule.** Go through every state it can be in, and every room it touches, and write what happens there by itself, the first time included. If hot water melts sap, it melts all the sap it reaches.
 - **Not knowing what you changed.** You see it, from where you stand, or you hear it and can look.
 - **Wings that don't touch.** Four errands and a door isn't a dungeon. What you do in one wing has to matter in another.
@@ -1018,7 +1042,7 @@ The plan checker does the first two and the last by itself. Write each of those 
 
 They show that these things can be done in our game. Whether one of them suits a dungeon is still decided for that dungeon.
 
-**Two go together when one changes the other.** Side by side in a room, they're only two puzzles. The eight strongest pairs, of [the 28 that are worked out with rooms](../research/dungeon-design/v2/mechanics.md):
+**Two go together when one changes the other.** That makes a puzzle only if the player still has just one thing to realise (section 4). Side by side in a room, they're only two puzzles. The eight strongest pairs, of [the 28 that are worked out with rooms](../research/dungeon-design/v2/mechanics.md):
 
 | Pair | What happens between them |
 |---|---|
@@ -1127,19 +1151,21 @@ against the list first:
 
 ## 14. What has to be written, and how it's checked
 
+**The owner reads one page,** however long the full design is. It says what the place is, what happens to you there, what's special about it, how it ends and what you get. With it goes a map of every floor that can be looked round. Floors are numbered from the one you come in on, and the map always shows which is above which and where each stair comes out. For each puzzle, the page says how it works and shows what it does to the room: the water before and after, the wall where it was and where it goes, which door is shut. In a stealth dungeon the guards walk their rounds on the map, with the times, the hiding places and what they can see.
+
 Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, and the dungeon's kind, danger band and length. With them go the research (section 1: what you looked at, the variants, where each came from, and what you dropped) the table of rooms, the table that compares it with the worked example of its kind, job by job (section 13), and, where anything runs, a table of its height at every point and in every setting, beside the section through the building. Put what the player sees of each puzzle in one place and the answers in another, so that a reader can try them without being told. Go through what they see line by line: would somebody standing there have noticed this, or have you told them that it matters?
 2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands, and whether you can simply walk round it. If there's more than one level, draw a section through the whole building as well, with the height of each floor and how thick it is, and the line of the ground and the water outside. No daylight comes in below that line. Check that every room fits under the one above it and that each stair and shaft is as long as you say. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
 3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
-5. **Every puzzle's answer** in steps, and the two most likely wrong tries and what they do.
+5. **Every puzzle's idea,** as "The player has to realise that…", then its answer in no more than two sentences and one picture, and the two most likely wrong tries and what they show the player.
 6. **If a quest sends the player here,** the list of its needs, and where each is met (section 1). **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
 7. **What to build it from,** as the table described in "Can we build it?" just below.
 
 ### Can we build it?
 
-Start from "Only what our game can do" in section 1, which says what a fight, a person and a room can do at all. A design we can't build is worth nothing, however good it is to play on paper. The paper version will happily do things that Skyrim can't. So decide this while you design, and never leave it for the builder to find out.
+Start from "Only what our game can do" in section 1, which says what a fight, a person and a room can do at all. A design we can't build is worth nothing, however good it is to read. So decide this while you design, and never leave it for the builder to find out.
 
 **Write a table of everything the dungeon needs that isn't an ordinary room, door, chest, light or person standing still.** That covers each mechanic, moving part, odd surface, trap, creature, boss stage, special attack, found item and new model. For each one, say:
 
@@ -1192,18 +1218,18 @@ Look it up before you say how sure you are. The places to look are [how things m
 1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Give it every room's place, floor and ceiling as well (`boxes`), and it fails if two of them run into each other or have less than half a metre between them, or if there's more than one level and you haven't given it any. It also lists the rooms that the quickest way to the end never enters. **A door that opens from one side only is one-way until somebody has opened it.** After that it's open from both sides, for good. So write a bolt, a bar or a ladder let down as a thing with two states, and see whether the puzzles still have to be done once it's open. Only a fall is one-way for ever. **The plan's "no" needs a reason as much as its "yes".** Wherever it refuses a crossing that looks possible, write down what the player would see stopping them. The checker believes what it's told, so a way round the hardest puzzle that you left out will never be found by it. **It doesn't know how long anything takes, either.** For every machine that moves, sprint from each spot where somebody could be standing when they start it, and see whether they're across before it gets there. **Then decide whether you want that.** Running through when there's a gap can be exactly the fun of a trap, as it is under the blades in Sen's Fortress. But if a puzzle is meant to be solved, running mustn't solve it, so make sure that it can't. In both cases write down that you meant it. **Write every fall, and every push off an edge, as a way down,** and look at that list: a fall may cost the player something, and it mustn't be a short cut past half the dungeon. The same goes for a front door. In a stealth dungeon, prove that somebody who sneaks can't take the fighter's short way in. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies. Put anything hidden, asleep or set in the plan as well, so that you can ask whether it was set off before anybody was there to see it.
 2. **The surprises.** For each one, write what sets it off, where the creature is then, and where the player has to be standing. Check on the plan that all three can be true at once. If light, sight or sound passes between floors, work it out with the heights in, and never one floor at a time.
 3. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
-4. **The two loops** of section 15: the design is reviewed until it passes, and then it's played on paper until everything in it works as it was meant to. Nothing below happens before that.
+4. **The review** in section 15, until the design passes. Nothing below happens before that.
 5. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
 6. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
 7. **The owner plays the first of each kind,** and the first of each kind of boss. How a fight feels is theirs to judge. What they say changes the numbers and this guide.
 
 **To be tried in the game first,** because many designs rest on them: a lever tied to the gate it moves by our own place builder; a stone that moves on a track with somebody walking behind it; water that rises in a room with people in it; a floor that gives way; a pillar that breaks in the middle of a fight, with people and beasts still finding their way round what's left; whether people and beasts can be led onto a trap; someone rising out of water; a boss who changes at half health; and Shed Skin, if the powers are wanted. For stealth dungeons: how far off guards notice you, how long they search, whether they keep to their timetable after a save, and a floor that makes a noise.
 
-## 15. The loops: review it, play it, and go round again
+## 15. The loop: review it, and go round again
 
-**Nobody gets a dungeon right the first time.** Each one goes round two loops before anything is built. The first asks whether the design is good. The second asks whether it works when somebody plays it. Whether it's fun is the owner's to say, and neither loop decides that. A dungeon leaves a loop when it passes, and never because it has been round enough times.
+**Nobody gets a dungeon right the first time.** Each one is reviewed and reworked before anything is built. The review asks whether the design is good, whether it keeps the rules and whether we can build it. It doesn't settle whether it's fun, because that's for the owner to say. A dungeon leaves the loop when it passes, and never because it has been round enough times.
 
-### Loop 1: design and review
+### How it goes
 
 1. **Research and design.** The designer reads the place's record, does the research (section 1, "Research what you're using") and writes everything in section 14. The plan checker and the times must be clean before anybody else is asked to read it.
 2. **A fresh agent reviews it.** It hasn't seen the dungeon before and isn't told what the designer was thinking. It gets the design, this guide, [the owner's words](../research/dungeon-design/v2/owner-brief.md), the place's record and the list of the other dungeons. It answers three things:
@@ -1214,36 +1240,9 @@ Look it up before you say how sure you are. The places to look are [how things m
 4. **The designer reworks it.** Every fault is either put right or answered with a reason. The reviewer may be wrong, and a reason that points to the guide or the owner's words is a good answer. New research is often the right cure, above all when the fault is "dull", "seen before" or "all the same".
 5. **Other fresh agents review it.** The first reads the design cold and marks it first. Only then is it shown the last round's faults, to check that they've gone. If anything that has to be built has changed, that's read again too.
 
-**It passes** when no rule is broken, no serious fault is left, nothing in the table is under 8, and everything it needs can be built. Two fresh readers of the same design can differ by a mark, so asking every one of them for a 9 on paper would only polish it for ever. A small fault that's left goes to the designer to mend on the way into loop 2. That last one is a yes or a no, and a high mark for anything else doesn't make up for it. A dungeon may pass with something still to be tried in the game, as long as its plainer version is designed as well and would be nearly as good. That trial then comes before anything else is built.
-
-### Loop 2: play it on paper
-
-**The player in this loop is a tester and not a critic.** It finds out whether the dungeon does what the design says, whether it could happen in our game, and whether the rules are kept. It never says whether it liked something, gives a mark, or suggests a better idea. Our quests are tested in the same way. The owner plays the dungeons too, and what's fun is for them to say.
-
-1. **Build the version to play on paper.** The player types what they'd do, a dungeon master answers, and a map fills in. It follows the design exactly, at full size, and it does nothing that the real game couldn't. If something turns out not to work, change the design and then the paper version.
-2. **Before anybody plays, the designer writes down what's meant to happen,** area by area: what the player should understand when they get there, what they're trying to do next, what ways on they have, and for each trap, puzzle and fight, what it's meant to do to them. The tester doesn't see this.
-3. **A fresh agent plays it.** Sonnet is good enough. It has never seen the design. It plays honestly and as far as it can get: exploring, fighting, dying, loading, being clever and being stupid. Use a different character from the last round, and start some rounds from a save further in, so that the second half is played as often as the first. **It says what it does in the way the owner does.** Read the examples of the owner's own plays first (`PLAY.md` says where they are), above all how much they say in a fight.
-4. **At every new area, puzzle and boss it stops and answers four questions:** what's going on here, what are you trying to do next, what could you do about it, and is there anything you don't understand?
-5. **Somebody sets those answers beside what was meant,** and goes through the checks below. A difference is a fault in the dungeon, or in what was meant.
-6. **The designer mends the faults,** and the plan checker runs again. If the change is a large one, such as a new mechanic, a new shape or a different boss, the design goes back through loop 1. Then another fresh agent plays it.
-
-**What's checked.** Each is a yes or a no, with the turn that shows it:
-
-- **It can be finished,** by each of the three characters, with what they find on the way.
-- **Each puzzle works as designed.** The answer works, the likely wrong tries fail in the way they were meant to, and there's no way round it that wasn't meant.
-- **Each trap, ambush and patrol does what the design says,** where and when it says so.
-- **Every event could happen in our game.** Anything the dungeon master told that Skyrim's engine and our mods couldn't show is a fault, even if it was exciting.
-- **Nothing takes for granted what the player has done, knows or owns** (section 1).
-- **The player could tell what was going on.** After each death they can say what killed them, and after each puzzle why it opened. Being lost, baffled or killed without a warning is fine. Being told something false isn't.
-- **What was told, what was on the map and what was true agree.**
-- **Nobody could be stuck for ever,** and the way out is where the design has it.
-- **The rules in section 1 and what the owner has asked of this kind of dungeon are kept.** Go through them one at a time.
-
-**It passes** when a fresh tester has got to the end, and every check is a yes. Then the owner can play it, and when they're happy it's ready to build.
+**It passes** when no rule is broken, no serious fault is left, nothing in the table is under 8, and everything it needs can be built. Two fresh readers of the same design can differ by a mark, so asking every one of them for a 9 on paper would only polish it for ever. Whether it can be built is a yes or a no, and a high mark for anything else doesn't make up for a no. A small fault that's left goes back to the designer to mend. A dungeon may pass with something still to be tried in the game, as long as its plainer version is designed as well and would be nearly as good. That trial then comes before anything else is built.
 
 ### What the design is marked on
-
-This is for the reviewer in loop 1, who reads the design. The testers in loop 2 don't use it.
 
 | | What a 9 or a 10 means |
 |---|---|
@@ -1262,24 +1261,24 @@ This is for the reviewer in loop 1, who reads the design. The testers in loop 2 
 What "the challenge" is, for each kind:
 
 - **Plain:** the fights, the traps and finding your way about.
-- **Small puzzle:** the puzzle. Your first good plan failed, and the answer was better than you expected.
+- **Small puzzle:** the puzzle. The idea is simple and hard to spot, your first good plan failed, and the answer was better than you expected. A complicated puzzle gets no more than a 5, however clever it is.
 - **Dark Souls:** learning the level by dying in it, and then getting through a stretch that used to kill you.
 - **Major:** the whole building as a puzzle, the found item, and a boss in stages.
 - **Stealth:** reading where everybody is and when to move, over many rooms, with new things that change it.
 
-### What paper can't tell you
+### What a review can't tell you
 
 Whether it's fun, how a fight feels in the hand, how fast it is, how often a player dies, whether a jump or a climb works, how it looks, and how it runs. **Nobody marks a dungeon down for those here, and nobody tests how often a player dies.** They're settled in the game, by the agent who walks it and by the owner.
 
-### Keeping the loops honest
+### Keeping the loop honest
 
-- **Always a fresh agent,** for every review and every play. Somebody who has seen it before knows too much.
+- **Always a fresh agent,** for every review. Somebody who has seen it before knows too much.
 - **A mark needs evidence.** "9, very atmospheric" is worth nothing. The line, the room or the turn has to be named.
 - **Never ask for a pass.** The reader is asked what's wrong, and isn't told what the last one gave.
 - **Don't smooth it down.** A complaint that it's hard, that it killed them without a warning or that they were lost isn't a fault by itself. This guide wants those. It's a fault if they couldn't say why, or didn't want to try again.
-- **When the same mark in loop 1 stays low for two rounds, stop polishing.** The idea underneath is probably wrong. Do new research, and change the part itself.
-- **Research whenever you need it.** Any step of either loop can stop for it.
-- **Write down each round** at the end of the design: who read or played it, the marks or the checks, the faults, what was changed, and what was left and why.
+- **When the same mark stays low for two rounds, stop polishing.** The idea underneath is probably wrong. Do new research, and change the part itself.
+- **Research whenever you need it.** Any step can stop for it.
+- **Write down each round** at the end of the design: who read it, the marks, the faults, what was changed, and what was left and why.
 - **A fault that isn't only this dungeon's goes into the guide.** If two designers make the same mistake, the guide let them. The same goes for everything the owner says about a dungeon.
 
-When a dungeon has been through both loops it's built, walked in the game and played, as section 14 says.
+When a dungeon has passed it's built, walked in the game and played, as section 14 says.

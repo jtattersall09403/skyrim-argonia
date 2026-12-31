@@ -2837,3 +2837,14 @@ The rule: The agent that plays a dungeon on paper checks whether it works as des
 
 The rule: The paper dungeons' page: very short telling, what moves in a pattern moves on the map and time stops in a fight, notes can be left anywhere, the whole map can be looked round with each puzzle explained, and the owner's plays are recorded and used as the example for how the testing agents play. The dungeon master keeps the whole exchange, never asks what it can decide, gives no distances or sizes unless asked, and what must never go wrong (directions, a fight said to be won) is done by the program. Any spot on the map can be tapped. Single puzzles have a tab of their own, begun from the real dungeons.
 
+## 2026-12-31: dungeons are read on one page and puzzles are tried in 3D, not played on paper (owner, chat)
+
+He tried the dungeons played in words and dropped them: "I don't think this approach works." What takes its place, in his words: "one-page designs - yes, we should have these, but just one for each of the 5 types to begin with, and I want to explore via interactive map"; "they need to make it easier for me to understand the different floors/elevation. like zelda maps perhaps?"; "i have changed my mind and am prepared to do a 3D viewer with simple shapes as an initial test"; bare rooms in the game: "Don't do this yet".
+
+On puzzles: ""A good hard puzzle usually has a simple idea that's difficult to spot, and these may just be complicated" update the guide to say this explicitly, and let's redesign sunstone spire's puzzles so they meet this rule."
+
+On stealth: "surely we can test *soemthing* about the design of the stealth puzzles off game? like the timings of patrols, places to hide, points where you need to draw guards off by firing an arrow to make a noise somewhere else (etc)".
+
+The order he gave: the guide; the one-page designs of the plain, Dark Souls and stealth dungeons, with the puzzle and major ones left empty; one good puzzle in 3D, iterated until he's happy with how puzzles are designed; only then the puzzle and major dungeons.
+
+This replaces the rulings of the same day on playing dungeons on paper (what its testers check, and how its page and dungeon master behave).
