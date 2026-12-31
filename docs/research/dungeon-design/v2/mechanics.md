@@ -502,6 +502,7 @@ This was smoke and air sent through flues. The owner has banned smoke from every
 - **Outdoor water that changes height.** Rooms only.
 - **Floors that carry the player along.** They wait for our own plugin. The owner expects us to have them in time, so a design may use one if it has a plainer version (31 December).
 - **Something that moves only while the player isn't looking at it.** The third 3D puzzle uses a stone guard like this. We haven't looked into how our game would know what's in the player's view, so it has to be tried before a dungeon rests on it. The plainer version: it moves only in the dark, and the player decides when the lamps are lit.
+- **One chain that moves a stone in every room.** The fourth 3D puzzle uses it. Skyrim slides placed blocks by script ([how things move](../../skyrim/moving-things.md)). Still to be tried: several at once from one switch, stopping them all halfway, and riding one across a pit. The plainer version of the ride: the stone is a bridge, and the player waits for it to arrive.
 - **Levitation, passing through walls and stopping time.** Levitate is one prize in one place, so no dungeon can ask for it. Every dungeon still has to be checked against it.
 - **Rotating pillars with animals on them.** The owner has ruled them out by name.
 

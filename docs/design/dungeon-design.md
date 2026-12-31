@@ -65,7 +65,9 @@ A dungeon isn't designed once. It's reviewed and reworked, round and round, unti
 
 ### Branches, and the order of things
 
-**A branch is anything that takes the player off the line you had in mind.** They fall, or they're knocked over an edge. They run away from the fight, wake everybody, take the other door, miss the key, kill the person they needed, or climb where nobody was meant to. In a game where people die and blunder this much, the branches are half the dungeon.
+**A branch is anything that takes the player off the line you had in mind.** They fall, or they're knocked over an edge. They run away from the fight, wake everybody, take the other door, miss the key, kill the person they needed, or climb where nobody was meant to. They jump down on purpose, because they can see somewhere to go. In a game where people die and blunder this much, the branches are half the dungeon.
+
+**To find them all, stand in each place and ask three things.** Where could I go from here, by falling, jumping, climbing, swimming or opening something? Who can see or hear me from here, on this floor or any other, and what do they do about it? What could I do to anybody or anything that I can see from here? Big open spaces need this most, such as a walkway over a cavern, a balcony or a well, because the floors above and below are one place. If the answer is that nobody notices, or that it doesn't matter, say so and say why.
 
 For each one, write the answers to these, and put the short version on the one page, right where the branch begins:
 
@@ -477,7 +479,7 @@ So a puzzle is hard because of **what the player hasn't noticed or has wrongly t
 7. **Once it's seen, it's quick.** From the moment they understand to the door opening takes about a minute. The hard part is over. Something that's difficult to carry out is fine when that's what the room is for, and then the idea is an easy one.
 8. **Nobody needs pen and paper.** There's nothing to count, copy down or remember from another room.
 9. **Something turns their head towards it.** Somebody observant is led to look the right way, and never told what to see ("Drawing the eye", just below).
-10. **Climbing doesn't get round it.** Go along, up and over every wall, pillar and statue in the room, sideways too (section 10, "When a wall would skip a puzzle").
+10. **Climbing doesn't get round it.** Go along, up and over every wall, pillar and statue in the room, sideways too (section 10, "When a wall would skip a puzzle"). **Nor does being quick.** If a gap opens for a second as something goes past, somebody will dash through it, so make sure that gets them nowhere.
 
 *An example that passes, and that the owner has played and liked.* A long floor of stone slabs lies between the player and the door. Most of the slabs tip, and drop them into a cellar full of pillars. They climb the stairs and try again, and the worn strip down the middle, which looks like the path, drops them straight away. The player has to realise that the cellar they keep falling into is where they can see which slabs hold. One pillar stands under each slab, and only some of them reach the ceiling. Every failure puts them in front of the answer, and all they have to do is look up.
 
@@ -526,6 +528,26 @@ It can be nearly anything, and it shouldn't be the same thing every time:
 - **The danger is the tool.** The dart that kills you breaks the wall. The crusher is the lift.
 - **You have to leave something behind,** and choose what.
 - **The answer was in an earlier room,** and you walked past it.
+
+### Making a puzzle deadlier
+
+**The same simple puzzle can go into a safe place or a deadly one.** What changes is what a wrong step costs, and the idea stays as it is. In a more dangerous band (section 1), look for a danger that grows out of the puzzle itself. **The best place for it is wherever the puzzle has just made the player look or go.** A puzzle that misleads them is already steering their attention, so the danger can wait on the side they've stopped watching, or at the end of the wrong idea.
+
+Decide it case by case. Plenty of puzzles need nothing added, above all in the easier bands. These are examples, and you'll think of others:
+
+| The puzzle | What it makes them do | The danger that fits |
+|---|---|---|
+| The long floor | Look up at the tops of the pillars while they walk about in the cellar | Plates in the cellar's floor that set off darts |
+| The gallery | Go up the slope and search the stone chest, which was never the way | The chest is trapped |
+| The stone guard | Run for the gate before it falls | The gate kills whoever is under it |
+| Something worth having, wedged under a weight | Stand in front of it and pull | The weight comes the way they're standing |
+
+- **It belongs to the place.** Whoever built the tomb would trap the chest. A dart that's there only because the band asked for one is the wrong dart.
+- **It punishes the wrong idea, or not paying attention. It never punishes seeing the answer.** Somebody who has worked it out, and is careful, gets through.
+- **It can be spotted beforehand, like any trap** (section 8), by something very faint. The player who looks up and then looks down again has a chance.
+- **It doesn't hide the clue, or keep people from it.** They have to live long enough, often enough, to see what the puzzle is showing them. If the clue is in the cellar, somebody careful can walk round the whole cellar.
+- **It doesn't add anything to work out.** One danger is usually enough. Put the puzzle through its tests again afterwards: it's still one idea, and still two sentences. If the danger needs a rule of its own, leave it out.
+- **Getting back to the puzzle is quick,** because they'll die here more than once.
 
 ### The other sort: a small dungeon made of traps
 

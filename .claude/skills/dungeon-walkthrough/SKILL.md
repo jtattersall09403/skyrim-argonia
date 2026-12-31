@@ -47,8 +47,9 @@ At each numbered place, read the words, look at its pictures and answer all elev
    set off the thing it's meant to avoid? What if it's done from the other side, done twice, not done, or done when
    everybody is dead?
 5. **Where does each branch go?** List every "if" in the words, and every edge, hole, shove, alarm and second door in the
-   picture, whether the words mention it or not. Put the guide's five questions about a branch to each (section 1,
-   "Branches, and the order of things"). Go on from where it lands until it joins the way again, leaves or kills.
+   picture, whether the words mention it or not. Then stand on the spot and put the guide's three questions for finding branches,
+   and its five about each one (section 1, "Branches, and the order of things"). On a walkway, a ledge or a balcony, open
+   the map of the floor below as well, and find everybody on it. Go on from where it lands until it joins the way again, leaves or kills.
 6. **Can the player press that, and can the game tell?** Take the verb of every sentence about the player to the table of
    actions in the guide's section 1, "Only what our game can do". Then underline every word that something depends on, and
    try to answer yes or no to it for three players who did different things on the way here. If two readers could answer
