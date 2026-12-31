@@ -46,7 +46,8 @@ At each numbered place, read the words, look at its pictures and answer all elev
    pillar stops a leap, that room has one, where the fight happens.
 4. **What happens next?** Follow each thing the player can do to its end. Wherever they can be seen or heard, write down
    what those people do from that second until it's over. Work out every safe time from the length of the way and the
-   guide's speeds. Who hears it, and who sees it? Does the answer
+   guide's speeds. Then do the whole place again as somebody who can't be bothered with the way it's meant to be done, and
+   hold what it costs them against section 1 of the guide, "Doing it the way you meant has to matter". Who hears it, and who sees it? Does the answer
    set off the thing it's meant to avoid? What if it's done from the other side, done twice, not done, or done when
    everybody is dead?
 5. **Where does each branch go?** List every "if" in the words, and every edge, hole, shove, alarm and second door in the

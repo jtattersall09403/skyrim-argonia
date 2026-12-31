@@ -54,6 +54,7 @@ A dungeon isn't designed once. It's reviewed and reworked, round and round, unti
 - **A puzzle is a simple idea that's hard to spot,** and never a complicated one. The answer can be told in two sentences and one picture. Section 4 has the tests, and they hold for every puzzle in every kind of dungeon.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
 - **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out, whatever order the player got there in, by a climb nobody expected too. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
+- **People say what they mean.** If somebody would tell the player a thing, they tell it plainly. Don't break a warning off half way, or have somebody hold something back, only to make it mysterious.
 - **Nobody forgets that they've met the player.** If a prisoner has talked to them, or a whole hall has seen them and lost them, say what both sides do next.
 - **An ambush can be very simple.** Somebody round a corner or in a niche is enough. Where they come from is chosen each time (section 9).
 - **The player can climb.** Any plain wall in the dungeon can be climbed as far as their stamina lasts, so every design has to allow for it, and some should use it. A drop, a pit or a ladder kicked down works one way only if it's tall enough or leans out. With potions somebody will still get up it now and then. That's allowed, and the dungeon can still be finished when they do (section 10).
@@ -109,6 +110,24 @@ Then follow what comes after that in the same way, until each branch has joined 
 - **The same name for the same thing,** every time.
 - **What they did still counts.** The door they broke is broken, the guard they killed isn't on his round, and the alarm they set off is why everybody's awake.
 - **What they carry, know and have used up comes with them.**
+
+### Doing it the way you meant has to matter
+
+**If the player is meant to do something in a certain way, something bad happens to somebody who doesn't.** Otherwise there's no point in working it out. In the first version of Ninth Shaft's well, you were meant to climb while two men were sawing and stay hidden while one of them looked down. If he saw you, nothing much happened, so the quickest thing was to ignore the saw and climb. Now he pushes a block of stone down the well.
+
+So for everything that the player should time, notice, avoid, find or work out, **go through it once more as somebody who can't be bothered.** They walk straight on, run through, or let themselves be seen. What does it cost them? Then choose one of these on purpose:
+
+1. **It goes badly.** They're killed, badly hurt, hunted by more than they can fight, or thrown back a good way. This is the usual answer. How badly depends on the danger band, but even in the easiest one they should wish that they'd done it properly. It follows from what they did, it comes quickly, and they can tell afterwards why it happened.
+2. **It's another way through, and you meant it to be.** Many places are better for having two or three: creep past, fight, or drop something on them. Each has its own price or asks for its own skill, and none of them is plainly the easiest for everybody.
+3. **It really doesn't matter.** Then don't pretend that it does. Take out the timing, the lookout or the warning, and leave the place simple.
+
+Look out for these as well:
+
+- **Being caught isn't always the end.** A few seconds to save yourself, or a harder way on afterwards, often makes a better story than dying at once. It has to be harder than doing it properly, though.
+- **Cleverness isn't laziness.** Somebody who finds a way that you didn't think of, and had to think or take a risk for it, has earned it. Somebody who only walked on hasn't.
+- **A puzzle is different.** A wrong try at a puzzle mostly just doesn't work, and shows them something (section 4). It needn't hurt.
+- **A trap that's more trouble to avoid than to walk into** isn't a trap. Compare the two.
+- **It never shuts them in for ever.**
 
 ### Finding out the story
 
@@ -704,16 +723,48 @@ speed, for doing two things at once; a second handle that lets every lever be pu
 
 **One idea that runs a small building doesn't run a big one just by being repeated.** The house on one chain, the fourth 3D puzzle, moves a stone in every room, and it works because there are four rooms and you can remember them all. With twenty, nobody could say what a pull of the chain had done. The building gets bigger. What the player has to hold in their head doesn't.
 
+**Divide it into sections.** A large major dungeon is three to five of them. The rooms in a section share something, the sections are plainly different from one another, and one bigger thing ties them all together.
+
+| | What it is | How much of it |
+|---|---|---|
+| **Inside a section** | One shared thing that runs through its rooms: a machine, a danger, a kind of ground, or the people who hold it. It's used a new way in each room, and the section ends with a test of it | Six to ten rooms. A good deal bigger than the fourth 3D puzzle, which the owner finished quickly and with only one death. About 20 to 40 minutes for somebody who doesn't know it |
+| **Between sections** | A few plain links. What you do in one changes another, or what you learn or carry out of one is needed in another | Two or three for the whole building |
+| **Over the whole place** | One big thing that every section belongs to: what the building was for, and one change that the player makes to all of it | One |
+
+The numbers are where to start from, and we'll correct them when we've played some.
+
+**How Dark Souls does it.** We went through walkthroughs of three of its largest levels ([Sen's Fortress](https://darksouls.wikidot.com/sen-s-fortress), [the Duke's Archives](https://darksouls.wikidot.com/the-duke-s-archives) and [Anor Londo](https://darksouls.wikidot.com/anor-londo)), and each falls into five to seven sections.
+
+- **Sen's Fortress** has a hall with a blade bridge, a mud pit below it, boulder ramps, a machine room, a climb over narrower blade bridges, and a roof in the open air. What ties it together is that the whole building is one machine for killing visitors. You meet the boulders on the ramps long before you find the room that sends them. In that room you turn the machine yourself, and the same boulders fill a pit and break open a wall in places you've already been. On the roof you find the giant who loads them. **The player meets what a machine does first, then reaches the machine, then uses it on the earlier sections.** That's a very good link and we should copy it often.
+- **Its blade bridges come back three times, and each time something is added.** First somebody throws lightning at you while you cross. Then there are more blades. Then the bridge is narrow and the blades swing in pairs. Other dangers come between, so it never feels like the same room again.
+- **The Duke's Archives** has a library, then a prison that you wake up in after a boss you can't beat, then the library again from the other side. The way out of the prison is a problem of its own, with its own keys and its own alarm. Then you turn a staircase, and it opens a way back to where you first came in.
+- **In each of them a late section folds back to an early one.** A cage at the top of Sen's Fortress rides down to the first bridge. The building feels like one place, and somebody who dies doesn't walk it all again.
+
+**Making the sections**
+
+- **Each can be told apart at a glance and named by the player:** the mud, the ramps, the roof. Change the light, the height, the ground and what attacks you.
+- **Each finishes something.** When a section is solved, something settles for good: a gate that stays up, a short cut, a stone that's wedged. The player can stop thinking about it.
+- **Each can be as deadly as the band asks.** A long section has room for traps, ambushes and a fight between its puzzles, and dying in it several times is right. Being short and being killed once is the sign that it's too small or too kind.
+- **They don't all have the same shape.** One may be a puzzle from end to end, one a climb under fire, one a hunt, one a quiet place with a single hard question in it. A player who has done two shouldn't be able to say how the third will go.
+- **Use the shared thing in a new way, and not more of it.** The stone was a wall, and now it's a bridge, then a lid, then a hammer. A room where it's a wall again adds things to remember and nothing to think about.
+
+**Tying them together.** Choose one or two of these, and make sure that the player can see it happen:
+
+- What a machine did to you in one section, you do with it from another.
+- One big change, such as the water going down, opens something in every section, and each has a part that was in plain sight and out of reach.
+- Each section gives you a part of the answer to the last one: a piece, or better, something that you've learnt to do.
+- You go through one section twice, and the second time it has changed, or you come at it from above.
+- Something that you meet in every section, and can't deal with until the end.
+
+**Keeping the big puzzle in the player's head**
+
 - **Choose a rule that can be worked out, and never a list that has to be learnt.** "The water is as high as this mark, everywhere" is a rule: somebody can walk into a room they've never seen and know what the water will do there. "This lever opens that gate and shuts those two" is a list, and it's too long after four or five. The chain can be made into a rule as well, if every stone in the building always slides the same way, towards the river or away from it.
-- **Two or three settings for the whole building,** each with a name that a player would use, such as high water and low water. If two machines have three settings each, that's nine buildings to understand. Let the second one work in one wing only.
-- **A change matters in a few rooms at a time.** It may move something in all of them, but at any moment only about three or four should matter to what the player is trying to do. In the others it changes how they look, or nothing.
-- **Build it from wings that are each the size of a small puzzle.** Three to six rooms, one new use of the idea, and an answer of its own. The big puzzle is how the wings bear on each other, and there are only a few of those links, each of them plain to see.
-- **Grow it by using the idea in a new way, not by having more of it.** The stone was a wall, and now it's a bridge, then a lid, then a hammer. A fifth room where it's a wall again adds things to remember and nothing to think about.
-- **Finish with things.** When a wing is solved, something settles for good: a gate that stays up, a short cut, a stone that's wedged. The player can stop thinking about it.
-- **One look says how everything stands.** From the middle place they can see the setting, and what it has done to each wing. In every other room something shows it too: a wet line on the wall, which way the chain hangs, a sound.
+- **Two or three settings for the whole building,** each with a name that a player would use, such as high water and low water. If two machines have three settings each, that's nine buildings to understand. Let the second one work in one section only.
+- **A change matters in a few rooms at a time.** It may move something in all of them, but at any moment only about three or four should matter to what the player is trying to do.
+- **One look says how everything stands.** From the middle place they can see the setting, and what it has done to each section. In every other room something shows it too: a wet line on the wall, which way the chain hangs, a sound.
 - **Somebody who comes back a week later can pick it up again** by standing in the middle and looking round.
 
-**Test it like this.** Write a table with every room down the side and every setting along the top, and what's different in each square. Then mark, for each step of the way through, the squares that the player has to be thinking about. If there are more than about four, cut something. That number is where to start from, and we'll correct it when we've played some. After each wing, ask a fresh reader to say from memory how the building stands and what would happen in three of the rooms if it were changed. If they can't, it isn't clear enough. That's a different thing from being hard: they should always know what the machine does, and be stuck on how to use it.
+**Test it like this.** Say each section in one sentence, and the tie between them in another. If two of the sentences could be swapped, the sections aren't different enough. If the whole-building setting is used, write a table with every room down the side and every setting along the top, and what's different in each square. Then mark, for each step of the way through, the squares that the player has to be thinking about. If there are more than about four, cut something. After each section, ask a fresh reader to say from memory how the building stands and what would happen in three of the rooms if it were changed. If they can't, it isn't clear enough. That's a different thing from being hard: they should always know what the machine does, and be stuck on how to use it.
 
 ### What goes wrong
 
@@ -758,7 +809,7 @@ The rooms differ as places too, and not only as problems (section 1, "Areas that
 - **You creep slowly:** 0.67 metres a second, when a guard walks at 1.14. So put somewhere to hide every 6 to 15 metres.
 - **A guard's own Sneak skill sets how far off he notices.** Give each guard about 15, by hand, or none of the timings mean anything. It never changes with the player's level.
 
-These distances are worked out and not yet tried. The first thing to do is measure them in the game.
+These distances are worked out and not yet tried. A later sum, made for [Fort Blackdoor](../../newworld/proposals/issue-166/paper/stealth/design.md), gives about 4 metres for somebody still in the dark and 5 for somebody creeping behind a guard whose Sneak is 30, which is much less than the figures here. Nobody knows yet which is right, so each design says which it used, and the first thing to do is measure them in the game.
 
 ### How to make one
 

@@ -1044,7 +1044,7 @@ Each entry says who's there, what sets it off, what there is to notice, the cove
 - *How you die:* you run, or you stand still and wait for it to go. It doesn't go. It lies down across the door.
 - *Who knows:* **puts something back.** Their own boots, or three rattles, or a pair of the old sandals. The foot sinks, the hum comes up, and the runner turns round and wanders off. You walk out in the Orma Shoes.
 
-**15. The foot of the hoist.** A cage. It takes 13 seconds and it's shut and dark on the way. Dry, its wheel is heard through the whole level, and the runners are there seven seconds later. They don't follow you up. *Who knows:* pours the lamp oil on the wheel.
+**15. The foot of the hoist.** A cage. It takes 13 seconds and it's shut and dark on the way. Dry, its wheel is heard through the whole level, and the runners are there seven seconds later. The cage shuts as it starts, so whoever has stepped in and wound it by then is away. They don't follow it up. *Who knows:* pours the lamp oil on the wheel.
 
 ### Fourth level: the water. Floor -44 on the landings
 
