@@ -37,13 +37,16 @@ At each numbered place, read the words, look at its pictures and answer all elev
 
 1. **How did I get here from the last number?** Trace the way with a finger on the map: the door, the stair, the floor it
    comes out on. Is the mark on the very spot and the right floor? Did I pass a later number on the way? If I can't trace
-   it, look closely at both marks before anything else.
+   it, look closely at both marks before anything else. Then put the guide's four questions about a join to it (section 1,
+   "From one area to the next"), with your body in mind: standing, swimming, climbing or falling at each end.
 2. **Do I understand this?** A thing or word that hasn't been explained yet is a fault. Then read this place's words again as
    if they were the only ones on the page, and list every person's name in them. Do these words say who that is?
 3. **Does the picture show what the words say?** Count and measure. If the words say three pillars, a door in the north
    wall or a ledge above the lake, find them there and that big. Do the same with every piece of advice: if a doorway or a
    pillar stops a leap, that room has one, where the fight happens.
-4. **What happens next?** Follow each thing the player can do to its end. Who hears it, and who sees it? Does the answer
+4. **What happens next?** Follow each thing the player can do to its end. Wherever they can be seen or heard, write down
+   what those people do from that second until it's over. Work out every safe time from the length of the way and the
+   guide's speeds. Who hears it, and who sees it? Does the answer
    set off the thing it's meant to avoid? What if it's done from the other side, done twice, not done, or done when
    everybody is dead?
 5. **Where does each branch go?** List every "if" in the words, and every edge, hole, shove, alarm and second door in the
@@ -61,7 +64,8 @@ At each numbered place, read the words, look at its pictures and answer all elev
    do they eat, can they get past their own traps and locks, can they reach and see what the words say, and why hasn't the
    thing next door eaten them?
 9. **Does it agree with every place before it?** The same person, key, door, noise, height, number and reason. Has
-   everything it needs been met by now?
+   everything it needs been met by now? Read it straight after the last place, as one piece of writing, against section 1
+   of the guide, "Carrying on from the place before". Was anything here already in sight earlier, with nobody saying so?
 10. **Could it be simpler?** Take one part away in your head at a time, and see what's lost.
 11. **Which lines of the checklist does it touch?** Mark each one kept or broken, with the sentence or picture. At a puzzle,
     that includes every test in section 4, one by one.

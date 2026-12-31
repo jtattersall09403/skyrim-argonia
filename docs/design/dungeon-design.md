@@ -89,6 +89,27 @@ Then follow what comes after that in the same way, until each branch has joined 
 - **The order does something.** A thing is met alone before it's met with something else. The rest comes before the hard part or after it, on purpose. A surprise isn't given away by the room before it.
 - **The number on the map stands on the very spot where the thing happens,** on the right floor. One mark that was a metre out, over the edge of a walkway, put a place on the floor below and made the whole order look wrong.
 
+### From one area to the next
+
+**Nobody designs the joins, so that's where things go wrong.** The rooms on each side are fine, and between them somebody has to climb out of deep water, or arrives at a cliff with no stamina left. Take every door, stair, hole, pool and edge that leads from one place to another as a small place of its own, and answer these:
+
+1. **What are they doing, and what do they have to do next?** Can one follow straight on from the other? Somebody who's swimming can't start to climb, so there have to be steps, a shore or a ledge where they can stand first. Somebody who's climbing or swimming hasn't got a weapon in their hands.
+2. **How do they arrive?** Out of breath, short of stamina, hurt, with their torch out, in the open. Is there somewhere to put that right before the next hard thing, or did you mean there not to be?
+3. **What do they see first, and who sees them?** If they're noticed on the way through, what happens? Follow it as a branch (above). "Then they've seen you" isn't an answer. Do they shoot, come down after you, shut the door, or wait at the top? Can you go back, and does it ever calm down?
+4. **Can they go back the way they came?** And if they do, what's different?
+
+*For instance:* the flooded tunnel in Ninth Shaft comes up in a well that has to be climbed while two smugglers saw above it. The page said that you come up and climb. It didn't say how you get out of the water, or what they do if they see you, and the ledge it promised wasn't in the design.
+
+### Carrying on from the place before
+
+**Each place starts as the one before it left things.** Read every two neighbours together, and then follow each person, thing and noise through the whole dungeon by itself.
+
+- **People go on with what they were doing.** If two men are sawing in one place, the next one says who they are and what's become of the saw.
+- **Say a thing where the player first sees it,** and not where it's first useful. If a strongbox hangs in the water that they've just swum through, that's where it belongs on the page, with why they can't open it yet. Later on they come back to it, and the page says that it's the same one.
+- **The same name for the same thing,** every time.
+- **What they did still counts.** The door they broke is broken, the guard they killed isn't on his round, and the alarm they set off is why everybody's awake.
+- **What they carry, know and have used up comes with them.**
+
 ### Finding out the story
 
 **If there's a story behind the place, a player who wants it can find it out.** They don't have to. Somebody who only came to fight can walk past all of it and still finish. But a story that only the designer knows isn't in the game.
@@ -947,10 +968,24 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 4. **How they come in.** Seen from far off, heard for an hour, already sitting there, taken for somebody else, or out of nowhere. Which of those fits who they are?
 5. **Five to seven attacks,** every one from the lists of what that body can do (section 1, "Only what our game can do"). For each, what it looks like, what to do, and what you get for doing it. They should ask for different things from the player: patience, nerve, moving in, getting away, not drinking just now. Build the set from the body and the weapon, so that no two bosses have the same one.
 6. **When you get to hit back.** After which attacks, and for how long. More than one good opening. Then take their health from the table in section 1, and count: how many blows does each opening give, and so how many openings does the fight need? Count an opening in seconds: how long it lasts, less the time to run in, divided by how often a blow lands ([danger](danger.md)).
-7. **Whether it changes,** and when. The boss of a major dungeon always does, in several stages (below). Elsewhere many good fights do and some don't. It could be set off by their health, by the time, by where you are or by something you did. If it changes, it isn't only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
-8. **How the dungeon comes into it.** In a major dungeon, what you've learnt matters here. Elsewhere it may.
-9. **How a clever player makes it easier,** where it comes naturally: a pool drained, a pillar brought down on them, their food poisoned beforehand. They still have to be beaten. Go through the boss's attacks one at a time, and say what each does to somebody who's halfway through the trick. A trick that the table of attacks says would get them killed isn't an answer.
-10. **What they leave.** Something that was theirs.
+7. **How the player knows that this is it** (below).
+8. **Whether it changes,** and when. The boss of a major dungeon always does, in several stages (below). Elsewhere many good fights do and some don't. It could be set off by their health, by the time, by where you are or by something you did. If it changes, it isn't only faster: the floor, the light, a second person, a new weapon, the thing they were hiding.
+9. **How the dungeon comes into it.** In a major dungeon, what you've learnt matters here. Elsewhere it may.
+10. **How a clever player makes it easier,** where it comes naturally: a pool drained, a pillar brought down on them, their food poisoned beforehand. They still have to be beaten. Go through the boss's attacks one at a time, and say what each does to somebody who's halfway through the trick. A trick that the table of attacks says would get them killed isn't an answer.
+11. **What they leave.** Something that was theirs.
+
+**Letting the player know that this is it**
+
+By the time they go in, the player should know that this is the boss. Zelda has its great locked door and Dark Souls has its wall of fog. We copy neither. Ours has four parts. The first is the same everywhere, so that people learn it, and the rest is made for the place:
+
+1. **It goes quiet.** Every dungeon has its own small noises, such as frogs, dripping, wind or somebody hammering. At the last doorway before a boss they stop, and what's left is whatever the boss makes: breathing, a saw, a chain, a voice. Keep this for bosses, and never use it as a trick.
+2. **The last way in doesn't look like any other in the building.** It's the biggest door, or the only lit one, or the one that's been nailed up, or a well with a lamp at the top. It belongs to whoever made it.
+3. **They've met the boss already, without the boss.** They've seen what it did to somebody, heard it through a wall, read its name or been warned by somebody who's afraid of it. If they can look into the room before they're in it, better still.
+4. **There's somewhere to get ready,** just before and out of its reach, where they can drink something, look at what they're carrying and turn back.
+
+It's never writing on the screen. A miniboss needs none of this. Now and then a boss should come as a surprise, such as the thing in the first room that wasn't dead after all. That's worth doing once in a long while, on purpose, with the reason written down.
+
+*For instance:* at the bottom of Ninth Shaft's well the frogs can't be heard for the first time since the surface. There's a saw, a square of lamplight a long way up, and a man on the steps who tells you who's up there. You heard her voice through a gate at the start.
 
 **Using the room**
 
@@ -1108,6 +1143,13 @@ Climbing is one of the player's ordinary abilities in our game, everywhere and f
 - They can leap sideways or upwards for a piece of their stamina, pull themselves over an edge, and drink a potion while they hang. A spell that adds stamina has to be cast before they start, because their hands are full.
 - They can't climb with a weapon drawn, while creeping, or straight out of deep water. So whoever climbs arrives with nothing in their hands.
 - They can climb anything solid that stays still and is steeper than about 45 degrees: stone, timber, roots, a tree, a wrecked hull. They can't climb anything that moves, such as a lift, a gate or a boss.
+
+**When a climb has to be done in time,** because somebody looks down it, water comes up it or rocks come down it, work the time out from how fast people climb and never guess it. They go up about one and a half metres a second, and use about 10 stamina a second and 12 more to take hold.
+
+- **Give them somewhere to rest,** out of sight or out of reach, wherever the whole climb is more than the weakest of the three players can do. From each place to rest to the next has to be within that player's stamina, with a little over.
+- **The safe time is the climb between two places to rest, and a bit more:** about two seconds to notice that it has started, and then one or two in a hard place, or several in an easy one.
+- **Don't hurry the rest.** Nobody has measured how fast stamina comes back on a ledge, so let them stay there as long as they like.
+- **Look at what's under them.** If they're seen and let go, do they land in water or on stone?
 
 **What to do with it.** These are examples:
 
@@ -1307,7 +1349,7 @@ Nothing is built until all of this is there, in the form the examples use.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's idea,** as "The player has to realise that…", then its answer in no more than two sentences and one picture, and the two most likely wrong tries and what they show the player. Add what quietly draws their eye towards the clue and from where they see it, and how far climbing gets them.
 6. **If a quest sends the player here,** the list of its needs, and where each is met (section 1). **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
-7. **The branches and the order** (section 1): every branch with its five answers, and the way from each numbered place to the next. **The story as a list of facts,** each with how and where the player learns it.
+7. **The branches, the order and the joins** (section 1): every branch with its five answers, the way from each numbered place to the next with its four answers, and each person and thing followed from where it's first seen to the end. **The story as a list of facts,** each with how and where the player learns it.
 8. **What to build it from,** as the table described in "Can we build it?" just below.
 
 ### Can we build it?
@@ -1364,7 +1406,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Give it every room's place, floor and ceiling as well (`boxes`), and it fails if two of them run into each other or have less than half a metre between them, or if there's more than one level and you haven't given it any. It also lists the rooms that the quickest way to the end never enters. **A door that opens from one side only is one-way until somebody has opened it.** After that it's open from both sides, for good. So write a bolt, a bar or a ladder let down as a thing with two states, and see whether the puzzles still have to be done once it's open. Only a fall is one-way for ever. **The plan's "no" needs a reason as much as its "yes".** Wherever it refuses a crossing that looks possible, write down what the player would see stopping them. The checker believes what it's told, so a way round the hardest puzzle that you left out will never be found by it. **It doesn't know how long anything takes, either.** For every machine that moves, sprint from each spot where somebody could be standing when they start it, and see whether they're across before it gets there. **Then decide whether you want that.** Running through when there's a gap can be exactly the fun of a trap, as it is under the blades in Sen's Fortress. But if a puzzle is meant to be solved, running mustn't solve it, so make sure that it can't. In both cases write down that you meant it. **Write every fall, and every push off an edge, as a way down,** and look at that list: a fall may cost the player something, and it mustn't be a short cut past half the dungeon. The same goes for a front door. In a stealth dungeon, prove that somebody who sneaks can't take the fighter's short way in. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies. Put anything hidden, asleep or set in the plan as well, so that you can ask whether it was set off before anybody was there to see it.
 2. **The surprises.** For each one, write what sets it off, where the creature is then, and where the player has to be standing. Check on the plan that all three can be true at once. If light, sight or sound passes between floors, work it out with the heights in, and never one floor at a time.
-3. **The times.** Every timed move is worked out from the plan at the game's own speeds: a walk is 1.1 metres a second, a run 5.3, a sprint 7.1. There's a half-second to spare in an easy one and very little in a hard one.
+3. **The times.** Every timed move is worked out from the plan at the speed of whatever the player is doing at that moment: creeping is 0.67 metres a second, a walk 1.1, a run 5.3, a sprint 7.1, and going up a wall about 1.5. Nobody has measured swimming yet, so leave plenty of time for it. The safe time is worked out from the way, and never the other way about. If it's changed, or the way is, work it out again. There's a half-second to spare in an easy one and very little in a hard one.
 4. **The review** in section 15, until the design passes. Nothing below happens before that.
 5. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
 6. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
