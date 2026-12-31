@@ -88,3 +88,14 @@ Later the same day, on what he had been told of the plan, each in his words:
 - Logical inconsistencies can also include things like this: "a doorway or a pillar between you stops the leap" when I'm pretty sure there's no pillar or doorway in that room.
 - "use the toe holds" isn't something you can do in our game. ... I'm not making a point about the narrow thing here, I'm making it about the general thing.
 - All needs to work on both mobile and desktop. All text MUST obey all my writing rules and style guide.
+
+## After playing the first puzzle in 3D (31 December)
+
+- That pillars 3D puzzle is excellent! That's a great example of one puzzle that could come out of the guide. It was a great level of difficulty.
+- Only thing I would tweak slightly is having something like subtle lighting to draw your attention upwards when you're in the cellar so you are subtly drawn to looking at the tops of the pillars where the information is. Incorporate this in the guide - doesn't always have to be lighting, but the agent designing the puzzle should think of a *subtle* way to direct an observant player's attention in the direction of the clue.
+- remember the guide says you should design with free climb in mind (and reviewer should check for this) - in that puzzle couldn't I have just climbed along the walls? So they'll need to be made as a non climbable slippery surface or be too long for a mid-level player to climb in one go without running out of stamina, or something.
+- for the guide and the reviewer, it needs to work through branches, like in ninth shaft, what happens if "if you step back too far you fall off the open side of the stair"? What do you do then? Do you die, or are you in a new area and what do you do from there?
+- There's also a sequencing error in ninth shaft (reviewers should be made to pick up on things like this too, and careful sequencing needs covering in the guide)
+- Named people need to be introduced (update guide, reviewer should check for this too). And think from player's perspective, is this person hostile, if so then they can't talk to me, what do I care about, does it matter why they're there, are they just another fight or something else?
+- I'm pretty sure we *will* be able to do moving floors and lifts eventually in Skyrim so you can use them if you want.
+- Number 9 says "If you've been quiet, you hear two men talking up ahead and they don't know that you're coming. If you've been noisy," this needs to be more precise, what do we mean by quiet and noisy and how will we trigger this in game? Does "quiet" mean you didn't trigger the cups, or didn't get into a fight, or both? Guide and reviewer should cover preciseness of terms and consideration of how to deliver.

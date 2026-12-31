@@ -1,4 +1,4 @@
-"""The dungeon designs on the review page: every numbered place, stair, guard and label stands on a floor that the page draws."""
+"""The dungeon designs on the review page: every numbered place, stair, guard and label stands on a floor that the page draws, and the numbers run in the order they're walked."""
 import json
 import shutil
 import subprocess
@@ -18,6 +18,10 @@ const drawn = (m, a, r) => { for (let j = -r; j <= r; j++) for (let i = -r; i <=
 for (const s of D.stops) { if (!drawn(s.map, s.at, 3)) bad.push(s.name); for (const w of s.who || []) if (!P.foes.some(f => f.id === w)) bad.push(s.name + ": nobody called " + w); }
 for (const [a, m, p, b, q, r] of D.links) { if (!D.floors.some(f => f.code === a) || !D.floors.some(f => f.code === b)) bad.push("a stair to no floor"); if (!drawn(m, p, 4) || !drawn(q, r, 4)) bad.push(`stair ${a} to ${b}`); }
 for (const [m, a, t] of D.labels || []) if (!drawn(m, a, 2)) bad.push("label " + t);
+// the order: each mark is on a floor, and a plain walk from one number to the next never goes by a later one
+const sq = (m, x, y) => { const c = (G[m].rows[y] || "")[x], l = c === undefined ? null : G[m].L[c]; return !l || l.wall || l.none ? null : l; }, spot = s => s.at.map(Math.floor);
+const walk = (m, a, b) => { const k = v => v.join(), q = [a], from = { [k(a)]: null }; for (let i = 0; i < q.length; i++) { const c = q[i]; if (k(c) === k(b)) { const o = []; for (let z = c; z; z = from[k(z)]) o.push(z); return o; } const h = sq(m, ...c).h || 0; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = [c[0] + i, c[1] + j], l = sq(m, ...n); if (l && Math.abs((l.h || 0) - h) < 1.3 && !(k(n) in from)) { from[k(n)] = c; q.push(n); } } } return []; };
+D.stops.forEach((s, i) => { if (!sq(s.map, ...spot(s))) return bad.push(`${i + 1} ${s.name}: its mark is in the rock`); const n = D.stops[i + 1]; if (!n || n.map !== s.map || !sq(n.map, ...spot(n))) return; const w = walk(s.map, spot(s), spot(n)); D.stops.forEach((o, j) => { if (j > i + 1 && o.map === s.map && w.some(c => Math.hypot(c[0] - spot(o)[0], c[1] - spot(o)[1]) < 1.6)) bad.push(`the walk from ${i + 1} to ${i + 2} goes by ${j + 1}`); }); });
 console.log(JSON.stringify(bad));
 """
 

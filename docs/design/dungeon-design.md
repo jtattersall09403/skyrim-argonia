@@ -48,6 +48,8 @@ A dungeon isn't designed once. It's reviewed and reworked, round and round, unti
 - **When something that runs is stopped, everything it was driving stops too.** Go through the place and say what each part does the moment after, and an hour after, and when it starts again if the player needs it later: the air, the current, the noise, the light, what the creatures eat. Follow water the whole way, with a height at each point, because it only runs downhill. Warm air goes the other way, and leaves by the highest hole. Ask what an Argonian, who breathes it, could do in every setting, the cold and still ones too.
 - **Keep everything simple, and not only the puzzles.** The first five dungeons made with this guide were all overcomplicated, and the owner saw it as soon as they walked round the maps. A room, a trap, a fight or a piece of backstory does one job, and it can be told in two or three plain sentences to somebody who has never heard of the place. If the telling needs a third condition, an exception or a person's history, take parts out until it doesn't. Ask of each thing: if I took this out, would the player miss it? If not, it goes. A room with one good thing in it is better than a room with four.
 - **Every single thing makes sense, followed through.** Most of what looked odd in the first five came from a sentence that sounded right and that nobody had followed to the end. For each thing the player can do, say what happens next and check that it's true. Two examples from Ninth Shaft: "step over the string or cut it", when cutting a string that holds up a row of tin cups drops the cups and wakes everybody, and a smuggler who sells the right to dig through a barred gate, out of reach, in a place where everybody attacks on sight. The next mistake will look different, so follow everything through and don't only look for strings and gates.
+- **Every branch is followed to where it ends, and the order works when somebody walks it.** "You fall off the stair" isn't the end of anything. "Branches, and the order of things", below, says what to write.
+- **Everybody is there for the player.** The player sees a figure in the dark, and asks: will they attack me, can I talk to them, what have they got, and do I care why they're here? Answer that for each person, in that order. If they attack on sight, they're a fight, so say what sort of fight it is and what beating them gets you. Their name and their reasons go in only if the player can find them out and they change something. **Most enemies don't need a name.** When somebody does, say who they are the first time and remind the reader in a few words every time after that, because places get read out of order: "Safiya, who leads the smugglers", and not "Safiya".
 - **People in a hostile place attack on sight.** They don't bargain, warn, sell or chat. Somebody can be talked to only if they aren't hostile at all, such as a prisoner, a stranded traveller or a person that a quest puts there, and the design says so and says why nobody has harmed them.
 - **A puzzle is a simple idea that's hard to spot,** and never a complicated one. The answer can be told in two sentences and one picture. Section 4 has the tests, and they hold for every puzzle in every kind of dungeon.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
@@ -60,6 +62,30 @@ A dungeon isn't designed once. It's reviewed and reworked, round and round, unti
 - **A room with a boss in it is built for that boss.** Its size, height, floor and cover are decided with the fight, before the rooms round it (section 9).
 - **Most dungeons end simply.** You beat the boss, or get to the last room, and you take the prize and leave. That's how Dark Souls levels and Zelda dungeons end, and it's a good ending. Don't add a choice at the last moment, such as who gets the prize, what becomes of the creature or whom to side with. When a dungeon can end in more than one way, it's because of something the player did or decided earlier, usually in the quest that sent them, and most have only one end.
 - **How long** depends partly on the danger band, and lengths are mixed across the province ("How long, and how lengths are spread", below).
+
+### Branches, and the order of things
+
+**A branch is anything that takes the player off the line you had in mind.** They fall, or they're knocked over an edge. They run away from the fight, wake everybody, take the other door, miss the key, kill the person they needed, or climb where nobody was meant to. In a game where people die and blunder this much, the branches are half the dungeon.
+
+For each one, write the answers to these, and put the short version on the one page, right where the branch begins:
+
+1. **Are they dead?** If it depends on their health, say how much it costs, and who lives through it.
+2. **Where are they now?** The room, the floor and what they're standing on.
+3. **What's there with them?** Danger, something to find, or nothing at all.
+4. **How do they go on?** Back to where they were, or onwards from there, and by which door, stair or wall.
+5. **What have they missed or skipped,** and does everything later still work without it?
+
+*For instance:* in Ninth Shaft a man with a spear can drive you off the open side of a stair. The first page said that you fall, and stopped there. In full, you land on burnt beams at the bottom of the shaft and lose about 130 health. If you live, there's a dead sailor to search, and you climb five metres to the landing that the stair was taking you to.
+
+Then follow what comes after that in the same way, until each branch has joined the main way again, led out of the place, or killed them. If you can't say where one goes, it isn't designed yet.
+
+**Order.** Walk the whole dungeon from the first place to the last, in the order that the player would.
+
+- **From each place to the next, name the way:** which door, stair, climb or swim, and which floor it comes out on. The player shouldn't have to pass a later place to reach the next one. If two come close together, the nearer one has the lower number.
+- **Where the way splits,** finish one side before you start the other, and say which side is which. Where the player comes back to a room, that second visit is a place of its own.
+- **Nothing is needed before it can be had.** Go through the keys, the facts, the names and the skills in the order they turn up. A locked door that's seen before its key is good, as long as you meant it.
+- **The order does something.** A thing is met alone before it's met with something else. The rest comes before the hard part or after it, on purpose. A surprise isn't given away by the room before it.
+- **The number on the map stands on the very spot where the thing happens,** on the right floor. One mark that was a metre out, over the edge of a walkway, put a place on the floor below and made the whole order look wrong.
 
 ### Only what our game can do
 
@@ -103,6 +129,18 @@ If you can't answer all three, change it to something plainer that the game does
 | **Use what they own** | Drink, eat, change weapon or clothes, hold a torch or put it away, wait |
 
 **Test every sentence that says what the player does.** Underline its verb and find it in the table. "Use the toe-holds", "feel along the rail with your hand", "lean on the ball" and "wedge the door" aren't there, however sensible they sound, because there's nothing to press. Say it with an action that is there (jump over the stone, climb the wall, press use on the ball), or change the design. The question is never what a person standing there could do. It's what this player can press, and what we've made happen when they do.
+
+**Say exactly what you mean, and how the game would know.** A game can't tell whether somebody has been quiet. It can tell that a string was touched. So wherever something in the dungeon depends on what the player did, or on how things stand, replace the loose word with the exact event, and say what notices it.
+
+| Loose | Exact | What notices it |
+|---|---|---|
+| "If you've been noisy, he's waiting for you" | If the string of cups rang, or the slab fell. A fight in the bunk room doesn't count | Each of those two turns on one switch, and the switch decides where he's standing |
+| "If you get too close" | Within a metre and a half of the heap | An unseen box round it |
+| "Swim slowly" | No faster than walking pace, and don't jump in | A script that measures how far they've moved |
+| "He comes back after a while" | Twenty-five seconds later | His routine |
+| "If they know you're here" | If anybody has seen you and lived | A switch that's turned on by the alarm |
+
+Do the same for *early, late, safe, hurt, careful, soon, nearly, usually* and *may*. For each, also say **what doesn't count,** and what happens when only part of it is true. When you look for what notices it, you'll often find that nothing does. Then change the event to one that the game can see, and prefer the plainest: a thing touched, a door opened, a person dead, a box walked into. If the condition needs a list, it's too complicated, so cut it down.
 
 Anything beyond the table works only if you've made it work, so **write down each clever thing you want to allow, with what makes it work,** and leave out the ones that nothing does.
 
@@ -409,12 +447,39 @@ So a puzzle is hard because of **what the player hasn't noticed or has wrongly t
 6. **Failing shows them something.** Each wrong try makes it a little clearer which thing they were wrong about.
 7. **Once it's seen, it's quick.** From the moment they understand to the door opening takes about a minute. The hard part is over. Something that's difficult to carry out is fine when that's what the room is for, and then the idea is an easy one.
 8. **Nobody needs pen and paper.** There's nothing to count, copy down or remember from another room.
+9. **Something turns their head towards it.** Somebody observant is led to look the right way, and never told what to see ("Drawing the eye", just below).
+10. **Climbing doesn't get round it.** Go along, up and over every wall, pillar and statue in the room, sideways too (section 10, "When a wall would skip a puzzle").
 
-*An example that passes.* A short passage has a gate at each end, both on one chain, so that when one is up the other is down. The chain hangs outside, and nothing moves until ten seconds after it's pulled. Everybody pulls it, stands back to see what happens, and finds one gate or the other always shut. The player has to realise that they should be between the gates when they move, and let themselves be shut in.
+*An example that passes, and that the owner has played and liked.* A long floor of stone slabs lies between the player and the door. Most of the slabs tip, and drop them into a cellar full of pillars. They climb the stairs and try again, and the worn strip down the middle, which looks like the path, drops them straight away. The player has to realise that the cellar they keep falling into is where they can see which slabs hold. One pillar stands under each slab, and only some of them reach the ceiling. Every failure puts them in front of the answer, and all they have to do is look up.
+
+*Another.* A short passage has a gate at each end, both on one chain, so that when one is up the other is down. The chain hangs outside, and nothing moves until ten seconds after it's pulled. Everybody pulls it, stands back to see what happens, and finds one gate or the other always shut. The player has to realise that they should be between the gates when they move, and let themselves be shut in.
 
 *One that fails.* Three bowls each turn two of four gates, by one step or two, and the order is carved upstairs. Nothing in it is hidden. There's only a lot of it.
 
 **A hard dungeon isn't a complicated one either.** When the rooms are put together, the player still has one mechanic in their head, and knows it better in every room.
+
+### Drawing the eye
+
+**A clue in plain sight still has to be looked at.** If it's above their head, behind them or in the dark, most people never turn that way, and then it isn't hard, it's only missed. So for every puzzle, think of one quiet thing that draws an observant player's eyes in the direction of the clue.
+
+- **It points the way, and never at the answer.** It makes them look up. It doesn't light the one pillar that matters.
+- **It's subtle.** Somebody in a hurry doesn't notice it, and nobody feels that the game has told them something. If a first-time player would say "ah, that's a hint", make it quieter.
+- **It belongs there.** The lamp, the draught or the statue has a reason of its own to be in that room.
+- **It works from where they really stand:** where they land, where they come in, where they stop to think. Stand there on the plan, look the way they'd be looking, and check that it's in view.
+
+It can be nearly anything, and it shouldn't be the same thing every time:
+
+| What draws the eye | For instance |
+|---|---|
+| Light | The lamps hang high, so the tops of the pillars are bright and the floor is dim. Or a patch of floor is lit that was dark a moment ago |
+| Something moving | Dust sifting down, a drip, a moth, a rag that stirs in a draught |
+| Lines | Ribs, cracks, a carved band or a row of steps that all lead the same way |
+| Somebody else looking | A statue, a skeleton or a stone bench that faces it |
+| How they arrive | They come up a stair facing it, or through a door that opens towards it |
+| One thing that's different | The only clean stone, the only bent bar, the only quiet place in a noisy room |
+| A sound | From that direction. Never a sound alone, because some people play without it |
+
+*For instance:* in the puzzle of the long floor, the cellar's lamps hang just under the ceiling and dust drifts down past them, so people look up. Which pillars reach the ceiling is still theirs to notice.
 
 ### Different ways to hide it
 
@@ -1004,7 +1069,16 @@ Climbing is one of the player's ordinary abilities in our game, everywhere and f
 | A way down | A shaft you climb down in stretches, because the fall would kill you |
 | In a fight | Somewhere to get out of the beast's reach, for as long as your stamina lasts |
 
-**When a wall would skip a puzzle,** close it properly. Put a ceiling or a wide ledge over it, or make it lean out over the climber by a third of a right angle or more. The mod can follow a small overhang, so a slight lean isn't enough. Height alone won't do here, because a potion beats it.
+**When a wall would skip a puzzle.** People climb sideways as well as up, and they go along a wall between eight and nine tenths as far as they'd go up one. A floor that you mustn't step on is no puzzle at all if somebody can hang on the wall beside it and go round. So for every puzzle, trap and gap, trace what a climber could do: up each wall, along it from one end to the other, across the pillars and statues, and over the top. Write one line that says where that gets them. If it gets them past, choose a cure:
+
+| Cure | When it suits |
+|---|---|
+| **Climbing gains them nothing** | The best one, because nothing has to be closed. The way on is under something heavy, or behind something that only the puzzle moves. They can climb wherever they like and still have to solve it |
+| **Stone that can't be climbed** | A band of smooth, shiny, dark stone along the wall. The mod only climbs what the game marks as fixed scenery, so a piece of our own that's marked as moving scenery is refused. That's read in [its source](../research/dungeon-design/puzzle-mechanics.md) (section 4), and it still has to be tried in the game. It always looks the same, everywhere in the province, so that people learn it once. Never make ordinary stone refuse them |
+| **A shape that can't be climbed** | A ceiling or a wide ledge over it, or a wall that leans out over the climber by a third of a right angle or more. The mod can follow a small overhang, so a slight lean isn't enough. It stops people going along only if the whole length leans |
+| **Too far to go in one go** | Only to slow people down. Anywhere on the way that they can stand gives the stamina back, and a potion beats any length. Never let a puzzle rest on it |
+
+Look at everything else in the room too. A statue that stands between two floors, or a pillar beside the thing they can't reach, is a wall like any other.
 
 ### Ways that only work one way
 
@@ -1178,9 +1252,10 @@ Nothing is built until all of this is there, in the form the examples use.
 2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands, and whether you can simply walk round it. If there's more than one level, draw a section through the whole building as well, with the height of each floor and how thick it is, and the line of the ground and the water outside. No daylight comes in below that line. Check that every room fits under the one above it and that each stair and shaft is as long as you say. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
 3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
-5. **Every puzzle's idea,** as "The player has to realise that…", then its answer in no more than two sentences and one picture, and the two most likely wrong tries and what they show the player.
+5. **Every puzzle's idea,** as "The player has to realise that…", then its answer in no more than two sentences and one picture, and the two most likely wrong tries and what they show the player. Add what quietly draws their eye towards the clue and from where they see it, and how far climbing gets them.
 6. **If a quest sends the player here,** the list of its needs, and where each is met (section 1). **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
-7. **What to build it from,** as the table described in "Can we build it?" just below.
+7. **The branches and the order** (section 1): every branch with its five answers, and the way from each numbered place to the next.
+8. **What to build it from,** as the table described in "Can we build it?" just below.
 
 ### Can we build it?
 
@@ -1199,14 +1274,14 @@ Start from "Only what our game can do" in section 1, which says what a fight, a 
 | **We've done it** | We have seen it work in our own game | Anything |
 | **Skyrim does it** | Skyrim or a mod we have does this very thing, and we've read how | Anything, once we've tried it ourselves |
 | **Made of known parts** | Every part is known, but nobody has put them together like this, or it needs a small script or a new model that moves | One or two in a dungeon, each with its plainer version |
-| **Needs our own plugin** | The engine has to be taught something new | Only if several dungeons would use it and the owner agrees. Otherwise use the plainer version |
+| **Needs our own plugin** | The engine has to be taught something new | Only if several dungeons would use it and the owner agrees, as they have for moving floors and lifts. Otherwise use the plainer version |
 | **Nobody knows how** | We looked, and found no way | Nothing. Change the design |
 
 Look it up before you say how sure you are. The places to look are [how things move](../research/skyrim/moving-things.md), [what plugins can add](../research/dungeon-design/engine-extensions.md), [what's in Skyrim and our mods](../research/dungeon-design/v2/skyrim-measured.md), the marks in [the mechanics](../research/dungeon-design/v2/mechanics.md), and [the blocks we've built](blocks.md). If they don't answer it, do the research. "It should be possible" isn't an answer.
 
 **What usually goes wrong,** from those studies:
 
-- **A floor that moves while the player stands on it.** A boat, a raft, a sliding platform and a turning bridge all need a plugin of our own. Skyrim has a floor that rises, and we still have to try riding it. Most of the time you can move the floor while the player watches from somewhere firm, which costs far less.
+- **A floor that moves while the player stands on it.** The owner expects us to have moving floors and lifts in time, so **a design may use them.** We haven't got them yet: a boat, a raft, a sliding platform and a turning bridge all need a plugin of our own, and nobody has tried riding the floor that rises in Skyrim. So each one goes in the table with its plainer version. If the puzzle works just as well when the floor moves while the player watches from somewhere firm, do that, because it costs far less.
 - **People and beasts walking on anything that moves.** We found no case of it. Where they can walk is fixed when the room is built, so anything that opens, shuts, floods or falls has to say what they do about it.
 - **Water** in a room can be moved between fixed heights, and Skyrim does it. A current that carries the player isn't known to work, and rivers, lakes and the sea never change height.
 - **Real physics.** Never let a puzzle depend on where a loose thing comes to rest, what it weighs, how it balances or how liquid flows. Give it a few fixed states, and show it moving from one to the next.

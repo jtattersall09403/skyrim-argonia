@@ -500,7 +500,7 @@ This was smoke and air sent through flues. The owner has banned smoke from every
 - **Shouts.** The player has none here.
 - **A second person at the other lever.** There are no companions. A summoned creature, a beast or somebody who lives there and stays put can stand in.
 - **Outdoor water that changes height.** Rooms only.
-- **Floors that carry the player along.** They wait for our own plugin.
+- **Floors that carry the player along.** They wait for our own plugin. The owner expects us to have them in time, so a design may use one if it has a plainer version (31 December).
 - **Levitation, passing through walls and stopping time.** Levitate is one prize in one place, so no dungeon can ask for it. Every dungeon still has to be checked against it.
 - **Rotating pillars with animals on them.** The owner has ruled them out by name.
 

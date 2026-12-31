@@ -33,22 +33,40 @@ and low, a door open and shut, guards at different points of their rounds. Open 
 
 ## 3. Go from the first place to the last
 
-At each numbered place, read the words, look at its pictures and answer all eight. Know only what the page has said so far.
+At each numbered place, read the words, look at its pictures and answer all eleven. Know only what the page has said so far.
 
-1. **Do I understand this?** A person, thing or word that hasn't been explained yet is a fault.
-2. **Does the picture show what the words say?** Count and measure. If the words say three pillars, a door in the north
+1. **How did I get here from the last number?** Trace the way with a finger on the map: the door, the stair, the floor it
+   comes out on. Is the mark on the very spot and the right floor? Did I pass a later number on the way? If I can't trace
+   it, look closely at both marks before anything else.
+2. **Do I understand this?** A thing or word that hasn't been explained yet is a fault. Then read this place's words again as
+   if they were the only ones on the page, and list every person's name in them. Do these words say who that is?
+3. **Does the picture show what the words say?** Count and measure. If the words say three pillars, a door in the north
    wall or a ledge above the lake, find them there and that big. Do the same with every piece of advice: if a doorway or a
    pillar stops a leap, that room has one, where the fight happens.
-3. **What happens next?** Follow each thing the player can do to its end. Who hears it, and who sees it? Does the answer
+4. **What happens next?** Follow each thing the player can do to its end. Who hears it, and who sees it? Does the answer
    set off the thing it's meant to avoid? What if it's done from the other side, done twice, not done, or done when
    everybody is dead?
-4. **Can the player press that?** Take the verb of every sentence about the player to the table of actions in the guide's
-   section 1, "Only what our game can do".
-5. **Would they really do that?** For each person and creature: how did they get in, what do they eat, can they get past
-   their own traps and locks, can they reach and see what the words say, and why hasn't the thing next door eaten them?
-6. **Does it agree with every place before it?** The same person, key, door, noise, height, number and reason.
-7. **Could it be simpler?** Take one part away in your head at a time, and see what's lost.
-8. **Which lines of the checklist does it touch?** Mark each one kept or broken, with the sentence or picture.
+5. **Where does each branch go?** List every "if" in the words, and every edge, hole, shove, alarm and second door in the
+   picture, whether the words mention it or not. Put the guide's five questions about a branch to each (section 1,
+   "Branches, and the order of things"). Go on from where it lands until it joins the way again, leaves or kills.
+6. **Can the player press that, and can the game tell?** Take the verb of every sentence about the player to the table of
+   actions in the guide's section 1, "Only what our game can do". Then underline every word that something depends on, and
+   try to answer yes or no to it for three players who did different things on the way here. If two readers could answer
+   differently, or nothing is named that would notice, it's a fault.
+7. **Can I climb round it?** At every puzzle, trap, gap and locked way, go up, along and over each wall, pillar and statue in
+   the picture, against section 10 of the guide, "When a wall would skip a puzzle".
+8. **Who is this to me, and would they really do that?** Meet each person and creature as the player does, and put the
+   questions of the rule "Everybody is there for the player" to them (section 1). Then turn round: how did they get in, what
+   do they eat, can they get past their own traps and locks, can they reach and see what the words say, and why hasn't the
+   thing next door eaten them?
+9. **Does it agree with every place before it?** The same person, key, door, noise, height, number and reason. Has
+   everything it needs been met by now?
+10. **Could it be simpler?** Take one part away in your head at a time, and see what's lost.
+11. **Which lines of the checklist does it touch?** Mark each one kept or broken, with the sentence or picture. At a puzzle,
+    that includes every test in section 4, one by one.
+
+If the puzzle can be walked through in 3D, walk it before reading its answer. Stand wherever a player would land, come in or
+stop, and take a picture of what's in front of them.
 
 Then open the full design and look for anything in it that disagrees with the page. At the end every line of the checklist
 is marked against the whole dungeon.
