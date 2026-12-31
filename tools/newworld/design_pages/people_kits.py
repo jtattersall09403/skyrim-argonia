@@ -24,6 +24,7 @@ the peoples are read from newworld/sources/styles/identities.json and KITS below
 `done-<kit>` and `done` ({at}: he has submitted), read with db_list."""
 import argparse
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -145,6 +146,36 @@ def readings(lane: str, places: list, at: Path | None = None) -> dict:
     return out
 
 
+def studied(at: Path, lane: str) -> bool:
+    """Whether a checkout holds its kit's studies: one taken from an export does not, and its scores are its branch's."""
+    return not subprocess.run(["git", "-C", str(at), "cat-file", "-e", f"HEAD:docs/identities/{lane}/studies/studies.json"], capture_output=True).returncode
+
+
+def compared(lane: str, s: dict, to: Path) -> list:
+    """The view each score of a scene and its rooms is of: our half, the right one, of the pair on the kit's branch that was read
+    beside its study. [(name, file, False, room)], the scene's own first."""
+    from PIL import Image
+    ref, at, places = f"origin/kits/id-{lane}", f"cities/show-{lane}/progress/pairs", [s["id"], *(s.get("rooms") or [])]
+    try:
+        have = set(git(REPO, "ls-tree", "--name-only", ref, f"{at}/").splitlines())
+        rows = json.loads(git(REPO, "show", f"{ref}:docs/identities/{lane}/studies/studies.json"))
+    except subprocess.CalledProcessError:
+        return []
+    out, seen = [], set()
+    for r in rows:
+        f = next((q for n in (r.get("picture", ""), *r["of"], r.get("close") or "") if n and (q := f"{at}/{Path(n).stem}.jpg") in have), None)
+        place = next((q for q, _ in (whose(n, places) for n in r["of"]) if q), "")
+        if not f or not place or f in seen:
+            continue
+        seen.add(f)
+        raw = subprocess.run(["git", "-C", str(REPO), "show", f"{ref}:{f}"], check=True, capture_output=True).stdout
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        wide = min(im.width // 2, round(im.height * 16 / 9))
+        im.crop((im.width - wide, 0, im.width, im.height)).save(g := to / f"{s['id']}-of-{Path(f).stem}.jpg", quality=92, subsampling=0)
+        out.append(("the view its score is of" if r.get("close") else "the view set beside its study", g, False, None if place == s["id"] else place))
+    return sorted(out, key=lambda q: q[3] is not None)
+
+
 def whose(name: str, places: list) -> tuple:
     """The place a study is of, and the part of it: `KiteHall - the school` is the school in KiteHall."""
     if name in places:
@@ -257,7 +288,7 @@ def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True
             raise SystemExit(f"{s['id']}: the walk's files hold what is not our own: {bad[:5]}")
         named(dst / s["id"])
         pics = [(v["name"], packed / "pictures" / f"{s['id']}-{n}.jpg", False, v.get("room")) for n, v in enumerate(s["views"], 1)]
-        pics = [p for p in pics if p[1].exists()]
+        pics = [p for p in pics if p[1].exists()] + compared(lane, s, packed / "pictures")
         shutil.copy(pics[0][1], dst / f"first-{s['id']}.jpg")
         views = {v["name"] for v in s["views"]}
         held = [(p["name"], STILLS / city / "pictures" / p["file"], True, r) for r in s.get("rooms") or [] for p in real.get(r) or [] if p["name"] in views or p["name"] == "in the room"]
@@ -267,7 +298,7 @@ def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True
         if rooms and (none := [r for r in s.get("rooms") or [] if not real.get(r)]):
             print(f"{s['id']}: no picture with the game's own furniture of {', '.join(none)}")
     (dst / "kit.json").write_text(json.dumps({"scenes": out}, ensure_ascii=False, indent=1))
-    keep(dst, readings(lane, places_of(dst), None if own else kit))
+    keep(dst, readings(lane, places_of(dst), kit if not own and studied(kit, lane) else None))
     shutil.rmtree(STORE / lane, ignore_errors=True)
     dst.rename(STORE / lane)
     if own:

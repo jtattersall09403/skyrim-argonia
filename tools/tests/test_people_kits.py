@@ -133,3 +133,24 @@ def test_every_kit_stands_on_one_page_and_is_a_link_on_the_others(tmp_path, monk
     (tmp_path / "out").mkdir()
     got = {k["id"]: k.get("href") for k in P.data(tmp_path / "store", tmp_path / "out", rows[1] )["every"]}
     assert got["ayleid"] == "#kit-ayleid" and got["xanmeer"] == "https://claude.ai/artifact/1#kit-xanmeer" and got["velothi"] is None and len(got) == len(P.KITS)
+
+
+def test_the_view_a_score_is_of_is_our_half_of_its_pair(tmp_path, monkeypatch):
+    from PIL import Image
+    repo = tmp_path / "kit"
+    pairs, studies = repo / "cities/show-red-clay/progress/pairs", repo / "docs/identities/red-clay/studies"
+    pairs.mkdir(parents=True)
+    studies.mkdir(parents=True)
+    im = Image.new("RGB", (320, 90), "red")
+    im.paste("blue", (160, 0, 320, 90))
+    im.save(pairs / "hill.jpg", quality=95)
+    im.save(pairs / "Burrow.jpg", quality=95)
+    (studies / "studies.json").write_text(json.dumps([{"of": ["Burrow"], "picture": "b.jpg"}, {"of": ["hill"], "picture": "hill.jpg", "close": "close/hill.json"}, {"of": ["Other"]}]))
+    for w in (["init", "-q"], ["add", "."], ["-c", "user.name=a", "-c", "user.email=a@b", "commit", "-qm", "a"], ["update-ref", "refs/remotes/origin/kits/id-red-clay", "HEAD"]):
+        subprocess.run(["git", "-C", str(repo), *w], check=True)
+    monkeypatch.setattr(P, "REPO", repo)
+    got = P.compared("red-clay", {"id": "hill", "rooms": ["Burrow"]}, tmp_path)
+    assert [(q[0], q[3]) for q in got] == [("the view its score is of", None), ("the view set beside its study", "Burrow")]
+    red, _, blue = Image.open(got[0][1]).getpixel((5, 45))
+    assert blue > 200 and red < 60
+    assert P.studied(repo, "red-clay") and not P.studied(repo, "ayleid") and P.compared("ayleid", {"id": "x"}, tmp_path) == []

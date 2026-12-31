@@ -47,8 +47,11 @@ are stored once for the kit.
      (`place-kit-session`); the picture is drawn with what does stand.
    - `NOTE: ... has moved since its export` means the page would show the older state. Where only its rooms' furnishing and records changed, `--latest` takes the branch's
      records with the export's models; where models changed, the session pushes a new export.
-   - **The scores** come with it, from the readings on the kit's branch (`docs/identities/<kit>/studies`). When a reading is newer
-     than the page, `people_kits scores [<kit>]` takes the scores again and nothing else. A line `was read and is no scene or room
+   - `is N in 100 black` of a view: look at it. An eye badly placed is the session's to move; a room lit only by the visitor's own
+     lamp has its picture from the furnished drawing, and the black one is taken off.
+   - **The scores** come with it, from the readings on the kit's branch (`docs/identities/<kit>/studies`), and the view each score is
+     of. When a reading is newer than the page and the scenes are the same, `people_kits scores [<kit>]` takes the scores again and
+     nothing else; when the export is newer than the page as well, `add` the kit again, so that a score stands beside what was read. A line `was read and is no scene or room
      on the page` names a study whose `of` in the kit's `studies.json` is spelt otherwise than the scene or room, or a scene not
      added. A place without a reading stands as not scored yet.
 3. **Look at it** in a browser before it is published: `python3 -m http.server -d out/newworld/<page>`, one scene of each kit
