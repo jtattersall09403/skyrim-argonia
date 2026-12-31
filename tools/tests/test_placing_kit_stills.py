@@ -38,3 +38,9 @@ def test_an_editors_id_is_read_as_words():
     assert held.plain("FoodCarrot01") == "food carrot"
     assert held.plain("DLC2FoodAshYam") == "food ash yam"
     assert "cup" in held.casts()
+
+
+def test_a_spot_of_no_size_does_not_stop_a_rooms_drawing(tmp_path):
+    (tmp_path / "room.json").write_text(json.dumps({"reserves": [{"role": "mark", "extent": [1, 1, 0]}, {"role": "bed", "extent": [1, 2, 1]}]}))
+    assert kit_stills.flat_reserves(tmp_path) == ["mark"]
+    assert [q["role"] for q in json.loads((tmp_path / "room.json").read_text())["reserves"]] == ["bed"]
