@@ -57,7 +57,17 @@ A dungeon isn't designed once. It goes round two loops, one of review and one of
 
 ### Only what our game can do
 
-We're designing for Skyrim's engine with our combat mods, and not for a tabletop game. **Read every event in your design and ask what somebody holding a controller would see on the screen.** A hand coming up through a gap in the stairs, a boathook closing round an ankle, a man swinging himself up through a hole: each is easy to write, and none of them is a thing our game does. A paper version will happily play them, so the mistake has to be caught here.
+**Write only what our game can really do. Anything you can't show it doing, treat as impossible, and leave it out.** Our game is Skyrim's engine with our mods, and not a tabletop game. The rule covers everything in a design: what enemies do, what the player is allowed to do, how things move, what the room does, and every answer to a puzzle. It covers every stage too, from the first idea to the paper version and what gets built.
+
+For each event, answer three questions:
+
+1. **What would somebody holding a controller press, and what would they see on the screen?**
+2. **What makes it happen?** Name the animation, the piece, the script or the mod, and where you found that it does this. "It seems likely" isn't an answer. Look it up.
+3. **Would it look right in an Elder Scrolls game,** or does it only work as a sentence in a story?
+
+If you can't answer all three, change it to something plainer that the game does, or take it out. Something new can be made for a place that depends on it, but then it goes in the table of "Can we build it?" (section 14), with how sure we are and a plainer version. It's never just written in as if it worked.
+
+**Never write that the player can do something unless it's been made to work.** One sentence such as "they can pull the pole out of his hands" is a promise. The paper version will keep it, and the game can't. The examples that led to this rule were a hand coming up through a gap in the stairs, a boathook closing round an ankle, and a man swinging himself up through a hole. They're only examples. The next mistake will look different, so ask the questions of everything and don't just look for hooks and ankles.
 
 **What a fight is made of.** An attack hits, or it's dodged, blocked or parried. A hit takes health, and it may stagger. That's all it does. Nobody is hit in the left ankle, has their shield pulled down, or is held.
 
@@ -74,7 +84,7 @@ We're designing for Skyrim's engine with our combat mods, and not for a tabletop
 
 **How people and creatures get about.** They walk, run, use stairs and doors, swim if they're that sort, and fly if they're that sort. They stand, sit, sleep, lean, work at something, or lie as if dead. For an ambush, they wait where they are, out of sight, until something wakes them. They don't climb through holes, swing on ropes, drop from beams or crawl through gaps, unless their own body has that movement and you've found it.
 
-**What the player can do to the world.** Use the one thing they're pointing at: open it, pull it, take it, read it, talk to it, sit or sleep in it. Pick a thing up and put it down. Hit or shoot something that was made to react to it. Light what was made to burn. Swim, climb and jump. Anything cleverer than that works only if you've made it work, so **write down the clever things you want to allow,** and build each one.
+**What the player can do to the world.** Use the one thing they're pointing at: open it, pull it, take it, read it, talk to it, sit or sleep in it. Pick a thing up and put it down. Hit or shoot something that was made to react to it. Light what was made to burn. Swim, climb and jump. Anything cleverer than that works only if you've made it work, so **write down each clever thing you want to allow, with what makes it work,** and leave out the ones that nothing does.
 
 **What the world can do.** Things open, shut, turn, slide, rise, fall, light up, go out, appear and disappear, between places that you've fixed. Swinging blades, darts, spikes, fire, falling stones and rolling ones are all traps the game has. Water moves between fixed heights.
 
@@ -1200,7 +1210,7 @@ Look it up before you say how sure you are. The places to look are [how things m
    - **Is any rule broken?** It goes through the guide's rules and the owner's words one at a time, for this kind of dungeon, and quotes the line of the design that breaks each.
    - **Does it do what this kind of dungeon is for?** A stealth dungeon that's really a row of switches fails, however clever the switches are.
    - **Is it good?** It gives a mark out of 10 for each thing in the table below, as far as a design on the page can show it, with the reason and what would make it a 10.
-3. **A second fresh agent reads it only for whether we can build it.** It takes the table from section 14, "Can we build it?", and tries to prove each row wrong. It opens the files that the row names, and looks in the room script for things the designer left out of the table. For each row it says yes, yes after a trial, only in the plainer version, or no.
+3. **A second fresh agent reads it only for whether we can build it.** It takes the table from section 14, "Can we build it?", and tries to prove each row wrong. It opens the files that the row names, and looks in the room script for things the designer left out of the table. It also reads every event, attack, trick and answer in the design and the room script against the three questions in "Only what our game can do" (section 1), above all each line that says what the player can do. Anything that nothing makes happen is a fault, however small it is. For each row it says yes, yes after a trial, only in the plainer version, or no.
 4. **The designer reworks it.** Every fault is either put right or answered with a reason. The reviewer may be wrong, and a reason that points to the guide or the owner's words is a good answer. New research is often the right cure, above all when the fault is "dull", "seen before" or "all the same".
 5. **Other fresh agents review it.** The first reads the design cold and marks it first. Only then is it shown the last round's faults, to check that they've gone. If anything that has to be built has changed, that's read again too.
 

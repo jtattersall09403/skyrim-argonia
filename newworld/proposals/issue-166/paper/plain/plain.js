@@ -177,7 +177,7 @@ function rooms(list) {
     cut.sort((a, b) => b.w * b.h - a.w * a.h).forEach((c, i) => out.push(i ? { id: r.id, name: r.name, ceil: r.ceil, light: r.light, ...c } : { ...R, ...c })); }
   return out;
 }
-const HALL = ["safiya", "dral", "jmhad"], BERTH = ["sewer", "sleeper1", "sleeper2"], CREW = ["hookman", ...BERTH, "meeli", "chockman", "holeman"], BIGMOUTH = ["alit0", "alit3", "alit1", "alit2", "dam"], HUNTERS = ["alit1", "alit2"];
+const HALL = ["safiya", "dral", "jmhad"], BERTH = ["sewer", "sleeper1", "sleeper2"], CREW = ["pell", ...BERTH, "meeli", "chockman", "holeman"], BIGMOUTH = ["alit0", "alit3", "alit1", "alit2", "dam"], HUNTERS = ["alit1", "alit2"];
 const lampLook = "A ship's lantern, burning oil. It lifts off its hook.";
 const ore = (id, x, y, more) => ({ id, kind: "ore", map: "mine", at: [x, y], up: .7, name: "A dark red band in the rock", seen: "rust-coloured, as wide as a hand", look: "Iron ore. Old pick marks run along both edges of it.", truth: "An iron vein, three pieces, worked with a pickaxe in two goes of about ten seconds each: the program gives one piece and then two more, and makes it heard 14 metres off. Nothing without a pick.", ...more });
 const ALIT = "A two-legged beast as big as a pony, nearly all of it mouth: a barrel of a head with a jaw a metre wide, no neck, no arms, a thin tail. The hide is brown, loose and tough. The legs are thin for it, and it can't turn fast.";
@@ -240,7 +240,7 @@ FINISHED. When Safiya has been beaten, AND the player has six pieces of iron ore
         { id: "stair", name: "The shaft stair", x: 30, y: 24, w: 12, h: 12, ceil: 17, light: .4,
           look: "A timber stair two metres wide goes round the shaft against the rock, down to a lantern-lit landing twelve metres below. Daylight stripes through the boards overhead. The treads are planks with gaps, there's a rail only in places, and the middle is a clear drop to burnt timbers.",
           now: g => frogs(g, "Frogs are singing somewhere below."),
-          truth: "PELL waits just inside the low passage off the landing (see WHO), and walks up the stair when somebody is half-way along the north flight, squares x 34 to 35, y 24 to 25: the program does this. THE SIGN: bare wet footprints come up the north flight and go back down. Anybody who follows them to the hole with a light, or looks closely into it, finds him: then {\"do\":\"foe\",\"id\":\"hookman\",\"act\":\"show\"} and wake him.\nAnybody knocked over the open side lands on burnt points, about 130 health: the program does it. Enemies who go over die. COVER: hardly any: the rail posts and the turn of the stair." },
+          truth: "PELL waits just inside the low passage off the landing (see WHO), and walks up the stair when somebody is half-way along the north flight, squares x 34 to 35, y 24 to 25: the program does this. THE SIGN: bare wet footprints come up the north flight and go back down. Anybody who follows them to the hole with a light, or looks closely into it, finds him: then {\"do\":\"foe\",\"id\":\"pell\",\"act\":\"show\"} and wake him.\nAnybody knocked over the open side lands on burnt points, about 130 health: the program does it. Enemies who go over die. COVER: hardly any: the rail posts and the turn of the stair." },
         { id: "gateway", name: "The recess in front of the gate", x: 42, y: 33, w: 3, h: 2, ceil: 2.4, light: .2,
           look: "A recess in the rock, off the east end of the landing, two metres wide and three deep. An iron gate fills the back of it.",
           now: g => g.get("gate").open > .5 ? "The gate stands open, with lamplight behind it. Behind you is the landing, with grey daylight coming down the shaft." : "The gate is shut. Lamplight comes through its grating." + (g.v.warned || g.v.beaten || g.v.quiet > g.s.t ? " Nothing can be heard behind it." : " Somebody behind it is sawing: a stretch of it, then a pause."),
@@ -498,7 +498,7 @@ FINISHED. When Safiya has been beaten, AND the player has six pieces of iron ore
     { id: "drowned", kind: "body", map: "drown", at: [42, 15], name: "A drowned woman", look: "A year dead. Her coat is buttoned to the chin, and its hem is stiff and heavy.", truth: "Taking gives jewels, by the program." }
   ],
   foes: [
-    { id: "hookman", map: "mine", at: [37, 36], face: "N", band: "stair", state: "hid", life: 2, speed: 4.5, see: 14, name: "A sailor with a long polearm",
+    { id: "pell", map: "mine", at: [37, 36], face: "N", band: "stair", state: "hid", life: 2, speed: 4.5, see: 14, name: "A sailor with a long polearm",
       sight: "A man with a long polearm is coming up the stair.",
       look: "A lean barefoot man in canvas trousers and a leather jerkin, with a brass-headed polearm longer than he is. Nothing on his head or arms. He stands lightly, as people do on a deck, and keeps to the rock side of the stair.",
       truth: "Name of Pell. He waits just inside the low passage off the landing, out of sight of the stair, the pole across his knees. When somebody is half-way along the north flight, or comes to the landing or the passage, he gets up and comes on foot: the program does it. On the stair the pole's reach is worth most, with the open drop beside them. Inside its length he has nothing. A stagger leaves them open to the next blow. ONCE in the fight he drives at them with the haft: if that lands hard on the open side it carries them over (the program does it). Two good turns finish him. He shouts nothing: nobody behind the gate would hear.",
@@ -592,11 +592,11 @@ FINISHED. When Safiya has been beaten, AND the player has six pieces of iron ore
     g.on("timer", "frogs", () => { if (hushed(g) || g.s.map === "drown" || ["hall", "well"].includes(rid())) return; g.hear("One frog starts. Then another, and then all of them."); });
     g.on("tick", () => { const s = g.s; if (s.map === "vale" && s.act && ["run", "sprint"].includes(s.act.pace)) v().ran = s.t; });
     /* the stair */
-    const rouse = () => { const f = g.foe("hookman"); if (f.state !== "hid" || f.life <= 0 || v().beaten) return false; g.wake("hookman"); g.noise(6); return true; };
+    const rouse = () => { const f = g.foe("pell"); if (f.state !== "hid" || f.life <= 0 || v().beaten) return false; g.wake("pell"); g.noise(6); return true; };
     g.on("enter", "hookspot", () => { if (rouse()) g.hear("Boots on timber, below you and coming up."); });
     g.on("room", "landing", () => { if (rouse()) g.say("A man gets up in the low hole with a long polearm."); });
     g.on("room", "passage", () => { if (rouse()) g.say("A man gets up in the dark with a long polearm."); });
-    g.on("answered", "hookman", (a, res) => { if (a !== "drive" || res !== "crushed" || g.dead) return; const s = g.s, h = g.floor("mine", s.x, s.y), open = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, y]) => g.floor("mine", s.x + x, s.y + y) < -15); if (!open) return g.say("You're thrown hard against the rock."); s.x = 35.5; s.y = 28.5; s.fight = null; g.say("You're knocked off the stair, and there's nothing under you at all."); g.fall(h + 17); g.calm("hookman"); });
+    g.on("answered", "pell", (a, res) => { if (a !== "drive" || res !== "crushed" || g.dead) return; const s = g.s, h = g.floor("mine", s.x, s.y), open = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([x, y]) => g.floor("mine", s.x + x, s.y + y) < -15); if (!open) return g.say("You're thrown hard against the rock."); s.x = 35.5; s.y = 28.5; s.fight = null; g.say("You're knocked off the stair, and there's nothing under you at all."); g.fall(h + 17); g.calm("pell"); });
     g.on("take", "wen", () => { if (!v().wen) { v().wen = 1; g.give("gold", 30); g.say("Thirty gold in a wet purse."); } else g.say("There's nothing else on him."); }); g.on("use", "wen", () => { g.fire("take", "wen"); });
     /* the gate, and the string */
     g.on("use", "gate", () => { if (g.get("gate").open > .5) return g.say("It's open.");
