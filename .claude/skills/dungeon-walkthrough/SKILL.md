@@ -68,6 +68,11 @@ At each numbered place, read the words, look at its pictures and answer all elev
 If the puzzle can be walked through in 3D, walk it before reading its answer. Stand wherever a player would land, come in or
 stop, and take a picture of what's in front of them.
 
+**When you've reached the last number, tell the place's story back** from only what you could have seen, read or been told on the
+way. Write each fact with the number where you learnt it. Then compare it with what the top of the page says happened here, and
+put each fact that you couldn't have learnt against section 1 of the guide, "Finding out the story". Do it once more as somebody
+who killed everybody they met and attacked first.
+
 Then open the full design and look for anything in it that disagrees with the page. At the end every line of the checklist
 is marked against the whole dungeon.
 

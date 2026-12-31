@@ -87,6 +87,36 @@ Then follow what comes after that in the same way, until each branch has joined 
 - **The order does something.** A thing is met alone before it's met with something else. The rest comes before the hard part or after it, on purpose. A surprise isn't given away by the room before it.
 - **The number on the map stands on the very spot where the thing happens,** on the right floor. One mark that was a metre out, over the edge of a walkway, put a place on the floor below and made the whole order look wrong.
 
+### Finding out the story
+
+**If there's a story behind the place, a player who wants it can find it out.** They don't have to. Somebody who only came to fight can walk past all of it and still finish. But a story that only the designer knows isn't in the game.
+
+**So write the story down as a short list of facts, and beside each one put how the player learns it,** and in which room. Do it afresh for each dungeon, from who and what is really there:
+
+| How they learn it | Good for | What to watch |
+|---|---|---|
+| **Somebody who isn't an enemy** | Nearly anything, and the player can ask. A prisoner, somebody hurt or lost, a ghost, one of the gang who wants to leave | They need a good reason to be there and still alive. The player may never meet them, or may kill them |
+| **Something to read** | Names, dates, reasons, and what people thought. A letter, an account book, a list, an order nailed to a door, a diary, words cut in a wall | Somebody had a reason to write it, and to leave it there. Keep it short, and let it sound like whoever wrote it. One or two good ones are better than ten |
+| **What's lying there** | What happened, and where: how the bodies lie, what's burnt, what's been taken, a picture on a wall | It can't tell the whole story by itself. A room can show that these people were killed. It can't show who they were or why |
+| **What enemies say to each other** | What they want, and what they're afraid of | They have to be close enough to hear, and the player has to have kept hidden |
+| **A boss who talks before the fight** | Who they are and why they won't let you leave | See below |
+| **Somebody outside** | What people nearby believe about the place, which may be wrong | The player may come without having met them |
+
+- **Where everybody attacks on sight, nobody will tell the player anything.** The story then needs something to read, or somebody who's an exception for a good reason.
+- **Things to see and things to read go together.** The bodies make the player wonder, and the letter answers. Somebody who reads nothing should still have a rough idea that something happened here.
+- **Put what matters most where the player goes anyway.** The rest can be off to one side, as a reward for looking.
+- **Nothing important is learnt in only one place,** if that place can be missed, or that person can be dead.
+- **Don't tell all of it.** Something may stay unknown, if you meant it to and you know the answer.
+
+**A boss can talk first.** It works in our game: a man walked up to the player and spoke, the player chose an answer, and he attacked ([the blocks we've built](blocks.md), `speaks_first` and `speaker_hostile`). It suits somebody with a reason to talk, who's proud, or curious, or wants something from the player. It doesn't suit a beast, or a gang that kills whoever walks in. Four rules go with it:
+
+1. **It's short,** two or three lines and one answer from the player, because they'll hear it again each time they die.
+2. **It never lets them off the fight** (section 9, "A boss can't be skipped"). Every answer ends in it.
+3. **Say what happens if they shoot first,** or creep up behind. The boss fights, and says nothing.
+4. **So whatever the boss would have told them can be found somewhere else too,** on the body or in the room behind.
+
+*For instance:* everybody in Ninth Shaft attacks on sight. Pictures scratched on a wall show giant birds, men with crossbows and miners walking away. A notebook on a dead guard says why they shot the birds. An account book shows what the smugglers do with the bones now.
+
 ### Only what our game can do
 
 **Write only what our game can really do. Anything you can't show it doing, treat as impossible, and leave it out.** Our game is Skyrim's engine with our mods, and not a tabletop game. The rule covers everything in a design: what enemies do, what the player is allowed to do, how things move, what the room does, and every answer to a puzzle. It covers every stage too, from the first idea to what gets built.
@@ -304,7 +334,7 @@ Some dungeons are only places in the world. Others are where the main quest, a f
 3. **Make the quest's moment the dungeon's moment.** The thing you came for is what the boss holds, or what the machine was built to guard, or who the boss is. If the quest's part could be taken out and put in another dungeon with nothing else changed, it hasn't been fitted in yet. For a small errand that's all right.
 4. **Somebody may go in before they've been sent, or never be sent at all.** Decide what they find, from the table in "The player can come at any time, with anything" above, and what's there if they come back after they've beaten it. **Say which quest it is and where it comes in its line.** What happened earlier in the same line is all that you may take as known. Anything the player has to know that comes from outside the line is said in the quest, or found in the place.
 5. **It's still a good dungeon for somebody who doesn't care about the quest.** They'll skip the talk. The place, the fights and the puzzles have to be worth it by themselves.
-6. **Don't stop the player to tell the story.** Say it at the door, in the quiet places and at the end. Somebody who comes along with the player, or a voice, is one way, and in most dungeons nobody does. No long speech before a boss either, because they'll hear it every time they die.
+6. **Don't stop the player to tell the story.** Say it at the door, in the quiet places and at the end. Somebody who comes along with the player, or a voice, is one way, and in most dungeons nobody does. A boss may say a few words first ("Finding out the story", above), but never a long speech.
 7. **Choices belong to the quest.** If the story branches, it branches because of what the player did before, or in talk afterwards with the people it matters to. What they chose earlier may show here: who's waiting, which side is in the hall, who helps in the last fight. The dungeon doesn't add a choice of its own (section 1).
 8. **Nothing the main quest needs can be missed or lost for good.** Its puzzles can be as hard as any, and have to be solved. But whatever the story depends on can't be sold, destroyed, killed by accident or left behind in a place that has shut.
 9. **The quest goes where the danger is right.** Nothing is set to the player's level, so an early part of the main quest sends them to a dungeon in an easy band, and a late one to a hard band. If the two don't fit, change where the quest goes and not how dangerous the country is.
@@ -375,8 +405,7 @@ set you going. The best is often one that only this place could have.
 
 **5. The people.** Bandits aren't "bandits". They have a reason to be here and something they want. That could be a trade, a quarrel, a debt, a plan for tomorrow, somebody they're afraid of. It shows in how the place is laid out and in what you overhear. It's the same for beasts: something is nesting, or it's starving, or it was let loose.
 
-**6. The story in the things,** as much or as little as the place wants. Some have a story to piece together, and some are a good fight in a good cave with a line about who lived there. Where there's more to tell, a few finds can add up. One good way is for each to change what the last one meant. In the Pitch Cut: a dead man lying the wrong way; four names crossed out in a
-book; three bodies pointing at a gate; the man who shut it. It can also be told by one object, by a room, by somebody still alive, or by what the enemies are doing. Go easy on notes. If the story matters, a player who reads nothing should still be able to say what happened here.
+**6. The story,** as much or as little as the place wants. Some have a lot to piece together, and some are a good fight in a good cave with a line about who lived there. Section 1, "Finding out the story", says how the player gets hold of it. Where there's more to tell, one good way is for each find to change what the last one meant. In the Pitch Cut: a dead man lying the wrong way; four names crossed out in a book; three bodies pointing at a gate; the man who shut it.
 
 **7. Traps.** As many as whoever lives here would have, hard to see, and different from each other (section 8). Some places are full of them and a few have none.
 
@@ -1244,7 +1273,7 @@ against the list first:
 
 ## 14. What has to be written, and how it's checked
 
-**The owner reads one page,** however long the full design is. It says what the place is, what happens to you there, what's special about it, how it ends and what you get. With it goes a map of every floor that can be looked round. Floors are numbered from the one you come in on, and the map always shows which is above which and where each stair comes out. For each puzzle, the page says how it works and shows what it does to the room: the water before and after, the wall where it was and where it goes, which door is shut. In a stealth dungeon the guards walk their rounds on the map, with the times, the hiding places and what they can see.
+**The owner reads one page,** however long the full design is. It says what the place is, what happens to you there, what's special about it, how you find out its story, how it ends and what you get. With it goes a map of every floor that can be looked round. Floors are numbered from the one you come in on, and the map always shows which is above which and where each stair comes out. For each puzzle, the page says how it works and shows what it does to the room: the water before and after, the wall where it was and where it goes, which door is shut. In a stealth dungeon the guards walk their rounds on the map, with the times, the hiding places and what they can see.
 
 Nothing is built until all of this is there, in the form the examples use.
 
@@ -1254,7 +1283,7 @@ Nothing is built until all of this is there, in the form the examples use.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's idea,** as "The player has to realise that…", then its answer in no more than two sentences and one picture, and the two most likely wrong tries and what they show the player. Add what quietly draws their eye towards the clue and from where they see it, and how far climbing gets them.
 6. **If a quest sends the player here,** the list of its needs, and where each is met (section 1). **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
-7. **The branches and the order** (section 1): every branch with its five answers, and the way from each numbered place to the next.
+7. **The branches and the order** (section 1): every branch with its five answers, and the way from each numbered place to the next. **The story as a list of facts,** each with how and where the player learns it.
 8. **What to build it from,** as the table described in "Can we build it?" just below.
 
 ### Can we build it?
@@ -1349,7 +1378,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 | **Traps and surprises** | They catch you, they differ, and afterwards you can see what you missed |
 | **Making sense** | When you die, get stuck or get past something, you can say why. Nothing contradicts itself |
 | **Pace and length** | No stretch drags, it changes when it should, and it's as long as its danger band asks |
-| **The story and the people** | There's as much story as this place wants, and it works. What there is comes mostly from what you saw |
+| **The story and the people** | There's as much story as this place wants, and it works. If you wanted to know what happened here, you could find out |
 | **The reward and the end** | The last part was worth getting to, and so was the prize. It ends cleanly, and the way out is short unless there's a good reason |
 | **Being remembered** | You'd tell a friend about it, and it isn't like any other in the list |
 

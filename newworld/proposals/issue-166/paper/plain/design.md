@@ -1,6 +1,6 @@
 # Ninth Shaft
 
-**Ruled by the owner on 31 December, and still to be worked through this file.** The one page (`../pages/plain.js`) already has it right, and where the two differ the page holds. Nobody talks through the iron gate: J'mhad, the 200 gold to dig and the password are gone, because these people attack on sight. Cutting the string of cups drops the cups and wakes the room, so the only answer is to step over it.
+**Ruled by the owner on 31 December, and still to be worked through this file.** The one page (`../pages/plain.js`) already has it right, and where the two differ the page holds. The story can also be read, in the crew's tally book in the pay office (8) and in a guard's notebook by the overturned trucks (13), because pictures and bones can't tell all of it. Nobody talks through the iron gate: J'mhad, the 200 gold to dig and the password are gone, because these people attack on sight. Cutting the string of cups drops the cups and wakes the room, so the only answer is to step over it.
 
 ![The plan](ninth-shaft.svg)
 

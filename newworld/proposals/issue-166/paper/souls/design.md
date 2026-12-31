@@ -23,7 +23,7 @@ A Dark Souls level on paper, for Gemin (`gemin`) in Barsaebica. It's a proposal:
 - What the Orma used the place for (section 3). Our lore says only that they were a people of old Argonia, born without eyes.
 - Two pale roots on the fifth level that lash at moving air. King of the Murkmire has them already.
 - Of the six centipedes, four live on the third level, one is the largest, and one is dead before you get there: the largest has killed it.
-- Three diggers are at work on the second level, and a fourth is stuck in a pocket of air on the fourth. A ruin-warden of Jal-Veesa, thought dead for nine years, is at the wheel. The missing scholar of Stormhold is alive, and is called Aurel Vant.
+- Three diggers are at work on the second level, and a fourth is stuck in a pocket of air on the fourth. A ruin-warden of Jal-Veesa, thought dead for nine years, is at the wheel. The missing scholar of Stormhold is alive, and is called Aurel Vant. He's the one who can tell the player the place's story: who dug it, and how the Conclave drowned.
 - The river outside has two beds. The path of round stones crosses the dry one.
 - The Orma built Gemin over a hole that swallows a river. Nobody has ever found the bottom of it (section 3).
 - A pale crust that glows a little grows wherever water drips in the vault.
