@@ -329,7 +329,7 @@ great tablet has words as well as its picture, each in its own place, and the qu
    the roots of all the trees meet in one knot. Nothing says where.
 4. *What guards it.* Something enormous, in coils, that was there before the first carver came. They gave it no face.
 5. *What the draught is for.* A row of warriors drink sap before they go down to it. That's enough to work out what the
-   Unbound want. The tablet is the door of a hall and opens when it's read. Inside, beside that door, an Unbound man sits dead with his hand
+   Unbound want. The tablet is the door of a hall. It opens when it's read, and shuts behind the player. Inside, beside that door, an Unbound man sits dead with his hand
    on a sap jar like the ones at the wooden crocodile. A letter to Cuts-the-Old-Knot sticks out of his coat. She was right, he writes. The old people drank sap before they faced it, and most of them died
    anyway. They'll need far more than they have. The jar and the letter are there for whoever looks. Nothing in the quest waits on them or points to them.
 

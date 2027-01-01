@@ -205,6 +205,8 @@ def test_each_tablet_read_moves_the_quest_and_one_read_early_counts_when_its_tur
     read(g, "carving-power")
     assert g.stage(MN05) == 60
     read(g, "carving-warriors", "carving-guardian")
+    assert g.stage(MN05) == 65                  # somebody who reads it and turns away hasn't met what's in the hall
+    g.do("go #mark.mn05.hall")
     assert g.stage(MN05) == 70
     for small in ("thing.mn05.carvers-table", "item.mn05.letter-old-knot"):        # optional: no stage moves
         g.do(f"go #{small}")
@@ -245,6 +247,26 @@ def test_the_report_can_be_opened_and_finished_at_every_stage_it_waits_at(form, 
         g.do(f"say {mine[0]}")
         said += 1
     assert g.stage(MN05) == 90
+
+
+def test_nobody_goes_on_from_the_fifth_tablet_without_its_words_or_gets_out_again_the_way_they_came():
+    from tools.playtest import dungeon as D
+    rec = R.load(REPO / "newworld/story/quests/main/mn05.yaml")
+    g = R.Game(rec, pages=D.pages_for(rec))
+    g.s["stage"], g.s["done"], g.s["at"] = 65, [0, 10, 20, 25, 30, 40, 50, 55, 60, 65], "outpost-9-m85"
+    w = g.walk()
+    w.enter()
+    hall = next(i for i, s in enumerate(w.stops, 1) if D.part(s, MN05).get("enters") == "mark.mn05.hall")
+    w.s["at"] = hall
+    g.do("look")
+    assert g.s["stage"] == 65 and not g.walk().shut()
+    g.do("try 'the two who stand'")
+    g.do("read tablet of the warriors")
+    assert g.s["stage"] == 70
+    g.s["pending"] = []
+    assert "shut behind you" in g.do("leave") and g.walk().s["in"]
+    w.s["at"] = hall - 1                        # and somebody who never went in can walk out
+    assert "shut behind you" not in g.do("leave")
 
 
 def test_what_the_page_alone_shows_can_be_looked_at_and_what_the_record_places_can_be_read_and_stolen():

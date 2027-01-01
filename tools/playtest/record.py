@@ -404,7 +404,7 @@ def _stock_name(key: str, root: Path = Path(__file__).resolve().parents[2]) -> s
     why = next((r["why"] for r in rows("item_material.jsonl") if r["item_id"] == it["id"] and ":" in (r.get("why") or "")), None)
     if why:
         return why.split(":")[0]
-    word = re.sub(r"^[A-Z]{3,}(?=[A-Z][a-z])|\d+$", "", it["edid"] or "")
+    word = re.sub(r"^[A-Z]{3,}\d*(?=[A-Z][a-z])|\d+$", "", it["edid"] or "")
     return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", word).strip() or None
 
 
@@ -547,7 +547,7 @@ class Game:
         """Whether the player has come to a place (a room of it counts) or to one of the record's own spots and things."""
         d = self.walk()
         if d and d.s["in"] and D.part(d.stop, self.R.id).get("enters") == at:
-            return True
+            return not d.held()         # the spot lies past whatever shuts the way at this number
         if at in self.R.rows:
             return self.where(at) is not None and self._here(at)
         return self.s["at"] == at or any((r.get("anchor") or {}).get("room") == self.s["at"] and r["anchor"].get("place") == at
@@ -1068,6 +1068,8 @@ class Game:
         d = self.walk()
         if d.main(d.s["at"], 1) is None and "side" not in d.stop:
             return self.c_on()
+        if d.shut():
+            return "The way back has shut behind you, and there's nothing on this side to open it by. The only way is on."
         return self._out_of(d, d.out(f"You go back out of {d.design['name']} the way you came."))
 
     def _out_of(self, d, said) -> str:

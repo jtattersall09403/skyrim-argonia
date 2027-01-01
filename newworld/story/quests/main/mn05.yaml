@@ -44,6 +44,12 @@ touches:
   access: write
 - id: flag.mn05.over
   access: write
+- id: flag.mn05.lake-in
+  access: write
+- id: flag.mn05.in-hall
+  access: write
+- id: flag.mn05.told-shaking
+  access: write
 - id: counter.mn05.drinks
   access: write
 - id: topic.mn-eye-of-argonia
@@ -993,11 +999,11 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
-  text: 'A great tree wept and nobody had hurt it. Its sap ran red and went as hard as stone. The kings gave me the lump and I cut it into a jewel.
-    I call it the Eye because it seemed to look at me while I worked. The tree has made no more of it since.
+  text: 'A great Hist tree wept, though nobody had hurt it. Its red sap ran down into a lump as hard as stone. The kings gave me the lump and
+    I cut it into a jewel. I call it the Eye because it seemed to look at me while I worked. The tree has made no more since.
 
 
-    Ask nothing of the jewel, the bowl or the knife. I''ve finished with them. It was the tree that let us in.'
+    Rain brings out the colours in my stone. It does nothing for other stone.'
 - id: thing.mn05.carving-power
   kind: thing
   name: Tablet of the Trees
@@ -1005,15 +1011,12 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
-  text: 'With the Eye I saw every tree in the marsh stand full. None was alone. Their hatchlings woke already knowing them. The kings asked me
-    to paint that.
+  text: 'The Eye joined the trees together. I saw it. Every tree in the marsh was in leaf and none was alone. Our young hatched already knowing
+    their tree. The kings asked me to paint that.
 
 
-    With the same Eye I saw every tree alone. The sap was cold in the bowls and the hatchlings wouldn''t wake. Nobody asked me to paint that.
-    I''ve painted it larger.
-
-
-    People tell me that I''ve done one picture twice. They haven''t looked for long enough.'
+    The same Eye cut every tree off from the rest. I saw that too. The sap went cold in our bowls. Our young lay in their eggs and wouldn''t wake.
+    Nobody asked me to paint that. I''ve painted it larger.'
 - id: thing.mn05.carving-root
   kind: thing
   name: Tablet of the Knot
@@ -1022,7 +1025,7 @@ things:
   states:
     all: blank and grey until it is wet, and then it turns to colour
   text: 'The kings have another house, far greater than this one. They built it over deep water and were proud of it. The roots were there first.
-    Every tree sends one down, however far it has to go. They meet in the dark and close round the Eye like fingers.
+    Every tree in the marsh sends one down there, however far it has to go. They meet in the dark and close round the Eye like fingers.
 
 
     They let me down on a rope to draw it. I could hear the house above me creak. I could hear my own blood. I''ve never been so far from a fire.'
@@ -1033,11 +1036,11 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
-  text: 'It was lying there before we came. We took the first loop for a ledge and tied the boat to it. Four of us got out and walked. We walked
-    to the end of the lamplight and it was still under our feet. Then it breathed in.
+  text: 'We went down to the roots in a boat. It was lying there before we came. We took the first loop for a ledge and tied the boat to it. Four
+    of us got out and walked. We walked to the end of the lamplight and it was still under our feet. Then it breathed in.
 
 
-    It lies in coils round the roots, and the Eye is in the middle. I''ve carved as much of it as I saw. They want me to give it a face. I didn''t
+    It lies in coils round the roots with the Eye in the middle. I''ve carved as much of it as I saw. The kings want me to give it a face. I didn''t
     see one and I won''t invent it.'
 - id: thing.mn05.carving-warriors
   kind: thing
@@ -1046,14 +1049,14 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
-  text: 'I painted the nine of them while they drank their sap, because it made them stand still. It makes you strong. It makes you slow to be
-    afraid. They went down to the thing in the coils singing.
+  text: 'I painted the nine warriors while they drank their sap. They stood still for that. Hist sap makes you strong and slow to be afraid. They
+    went singing down to the thing in the coils.
 
 
-    I painted them again when it was over, on the wall across from the first. Seven didn''t get up. They had all been so sure of the way.
+    I painted them again when it was over, on the wall across from the first. Seven of them didn''t get up. They had all been so sure of the way.
 
 
-    If you have to go down, drink. Then go the way of somebody who came back.'
+    If you have to go down there, drink first. Then go the way of somebody who came back.'
 - id: thing.mn05.carvers-table
   kind: thing
   name: The Carver's Table
@@ -1151,7 +1154,7 @@ things:
   where: tucked into the front of the dead Argonian's coat, with its edge showing
   states:
     all: on him until taken; a quest thing while the quest runs; the player's to do what they like with afterwards
-  text: 'To Cuts-the-Old-Knot.
+  text: 'To Cuts-the-Old-Knot, who leads us.
 
 
     You were right. They drank sap before they went down to it. There''s a wall of them here with their bowls, nine in a row, and it''s the last
@@ -1161,14 +1164,14 @@ things:
     You should know the rest. Most of them died anyway. They drank what we drink, and it wasn''t enough. We''ll need far more than we have.
 
 
-    I can''t bring you this myself. The crack that we swam in by has fallen in, and one of us is under the stones. The other tried to cross this
-    hall. Something in the water got its teeth into my leg, and I can''t climb.
+    I can''t bring you this myself. The crack that we swam in by has fallen in and one of us is under the stones. The door has shut behind me.
+    The other one tried to cross this hall. Something in the water got its teeth into my leg and I can''t stand.
 
 
     Walks-at-Low-Water'
 # The dungeon the quest goes into (docs/design/paper-playtest.md, "A dungeon in the quest"). The stages inside it, in the order of its
 # carvings: 40 the player lands on the island; 50 what the Eye is; 55 what it can do; 60 the sort of place it's in; 65 what guards it;
-# 70 the warriors who drink, with the jar and the dead man; 75 out by the great door. Then back to Nesh-Deeka.
+# 70 the warriors who drink, with the jar and the dead man, once the player is past the tablet and in the hall; 75 out by the great door. Then back to Nesh-Deeka.
 # Each of 50 to 70 begins when the player reads those words, in that order; one read out of its order counts as soon as the quest
 # comes to it. The carver's table, the jar
 # and the dead man's letter are optional. 72 is for somebody who read it all before they were sent.
@@ -1291,10 +1294,11 @@ dungeons:
     in she has one line about the whole island shaking.
   - Somebody who came before they were sent, or who swam, finds all of it the same. Each tablet counts when the player has read its words, whatever
     the order and whether or not they've been sent, and never from standing in front of it while it's grey.
-  - From the fifth tablet on there are two ways out. Most people cross the hall, meet the priest, and come out by the great door after the lake
-    has come in. Somebody can also turn back, take the keepers' stair and leave by the great door without meeting the priest. That's allowed,
-    and the quest goes on the same. Coming out of the great door with all five tablets read is what moves the quest to stage 75, either way. Somebody
-    who comes out with one of them unread has a journal that still says there's more to find and read.
+  - The leaf that the fifth tablet is cut on swings in when its words are read, and shuts behind the player once they're in the hall. It has no
+    handle inside. From there the only way out is through the wall that the priest's last swing breaks, which lets the lake in, so nobody finishes
+    without beating him. Somebody who reads the tablet and turns away can leave by the keepers' stair and come back, and stage 70 waits until
+    they've gone in. Somebody who's too weak for the priest can go back to the last quiet room and rest. He doesn't follow them, and his wounds
+    don't heal.
   - Somebody who leaves halfway and comes back finds everything as they left it, and the quest still waits at the next tablet.
   - The fourth and fifth tablets, the jar and the dead man are under the lake for good once it has come in. The lake can't be let in until the
     fourth and fifth tablets have been read, so nobody can lose one. The first three stay dry, and somebody who left one of them unread can go
@@ -1303,6 +1307,12 @@ dungeons:
     great door, and no stage and no line turns on it.
   - Somebody who has unbarred the great door from the keepers' stair can come back in by it, past the first tablets. A tablet that they've read
     counts for good. One that they walked past is still the one that the journal asks for.
+  shutsBehind:
+    past: mark.mn05.hall
+    when:
+      flag:
+      - flag.mn05.in-hall
+      - true
 placements:
 - ref: npc.mn.nesh-deeka
   kind: person
@@ -1535,9 +1545,6 @@ placements:
     - setFlag:
       - flag.mn05.over
       - true
-    - setFlag:
-      - flag.mn05.lake-in
-      - false
   - does:
     - showMessage: Nedhiel rows her own boat. I should talk to her.
 - ref: thing.mn05.boat-isle
@@ -1683,6 +1690,20 @@ placements:
     rule: navmesh
     need: the town itself
   enabled: true
+- ref: mark.mn05.hall
+  kind: marker
+  name: The Hall
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: outpost-9-m85
+    rule: navmesh
+    need: just inside the leaf of stone that the Tablet of the Warriors is cut on, across the whole width of the way in, so that nobody gets into
+      the hall without passing through it. The leaf shuts behind whoever stands here. The leaf opens only once the tablet's words have been read,
+      so nobody stands here without having read them, and nobody gets from here to the great door until the lake has come in
+  enabled: true
+  arrivalSets: flag.mn05.in-hall
 - ref: mark.mn05.lake-in
   kind: marker
   name: The Way Up
@@ -1693,7 +1714,7 @@ placements:
     place: outpost-9-m85
     rule: navmesh
     need: on the way up that only opens once the lake has come in, before it meets any way that could be walked without that. Nobody reaches this
-      spot unless the lake has come in, so somebody who left by the keepers' stair has never stood here
+      spot unless the lake has come in, so somebody who turned back before the hall and left by the keepers' stair has never stood here
   enabled: true
   arrivalSets: flag.mn05.lake-in
 - ref: thing.mn05.carving-eye
@@ -2954,7 +2975,7 @@ stages:
   objectives:
   - id: inside-65
     text: text.objective.mn05.inside-65
-    objectiveText: Find the last great tablet and read it.
+    objectiveText: Read the last great tablet and see what's beyond it.
     target: thing.mn05.carving-warriors
     completeWhen:
       questStage:
@@ -2964,9 +2985,7 @@ stages:
   successors:
   - to: 70
     when:
-      flag:
-      - flag.mn05.read-warriors
-      - true
+      placeEntered: mark.mn05.hall
   failForward:
   - to: 95
     when:
@@ -2989,7 +3008,7 @@ stages:
   journal: text.journal.mn05.70
   journalText: 'The fifth tablet is about nine warriors who drank Hist sap before they went down to the thing in the coils. It made them strong
     and slow to be afraid, and seven of them still died. So that''s what the Unbound want their draught for: they mean to drink it and face the
-    same thing. Nesh-Deeka has to hear all of it, as soon as I find a way out.'
+    same thing. Nesh-Deeka has to hear all of it, as soon as I''m out of this house.'
   learns:
   - fact.mn05.warriors
   - fact.mn05.draught
@@ -3020,7 +3039,7 @@ stages:
   information:
     going: The Unbound are brewing a draught to fight what guards the Eye.
     next: Get out and take it to Nesh-Deeka.
-    ways: The great door, or back the way I came.
+    ways: On through the hall, and out by the great door.
     carriers:
     - know: what the draught is for
       by:
@@ -3341,9 +3360,13 @@ topics:
   - 12
   essential: true
   when:
-    counterAtLeast:
-    - counter.mn05.tablets
-    - 5
+    all:
+    - counterAtLeast:
+      - counter.mn05.tablets
+      - 5
+    - flag:
+      - flag.mn05.lake-in
+      - true
   intent: 'Nesh-Deeka. Tells: she hears the player out, as at topic.mn05-report. Sesk said that the draught had something to do with "the Eye".
     She asks what the player knows about the Eye. Does: nothing.'
   replies:
@@ -4878,9 +4901,6 @@ topics:
   - setFlag:
     - flag.mn05.walks
     - false
-  - setFlag:
-    - flag.mn05.lake-in
-    - false
   new: true
 - id: topic.mn05-back
   label: Take me back to Truowa.
@@ -4982,9 +5002,16 @@ topics:
     - flag:
       - flag.mn05.lake-in
       - true
+    - flag:
+      - flag.mn05.told-shaking
+      - false
   intent: 'Nedhiel, on the broken jetty at Xal-Bok, after the lake has come into the house. Tells, in one line: the whole island shook, and she
     held on to the boat and didn''t know whether the player was coming out again. Does: nothing.'
   new: true
+  grants:
+  - setFlag:
+    - flag.mn05.told-shaking
+    - true
 - id: topic.mn05-after-island
   label: Can you take me to the island?
   person: npc.mn05.nedhiel
@@ -5104,9 +5131,6 @@ topics:
   - setFlag:
     - flag.mn05.walks
     - false
-  - setFlag:
-    - flag.mn05.lake-in
-    - false
   new: true
 - id: topic.mn05-after-shaking
   label: What happened out here?
@@ -5124,9 +5148,16 @@ topics:
     - flag:
       - flag.mn05.lake-in
       - true
+    - flag:
+      - flag.mn05.told-shaking
+      - false
   intent: 'Nedhiel, on the broken jetty at Xal-Bok, after the lake has come into the house. Tells, in one line: the whole island shook, and she
     held on to the boat and didn''t know whether the player was coming out again. Does: nothing.'
   new: true
+  grants:
+  - setFlag:
+    - flag.mn05.told-shaking
+    - true
 - id: topic.mn05-after-back
   label: Take me back to Truowa.
   person: npc.mn05.nedhiel
