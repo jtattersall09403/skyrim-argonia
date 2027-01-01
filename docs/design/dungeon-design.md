@@ -1477,6 +1477,12 @@ Then say the sentence of question 1 aloud, to somebody who hasn't read the desig
 - No habit. If the last three all open with an ambush at the door, or the short way out is always a lever and a gate, this one does it differently.
 - No trick twice. A second foreman who locked his men in isn't a surprise.
 
+**What counts as the same.** We're making fifty to a hundred dungeons, so ordinary parts come back in many of them: a key that the boss carries, a guard whose back is turned, a pillar to stand behind, a wire across a floor, a long climb. Nobody minds meeting those again. What can't come back is what the player has to find out. Ask whether somebody who has done the other dungeon would know what to do here as soon as they saw it. They would if they have to realise the same thing, or if a trap gives itself away by the same sign and is beaten in the same way. Then it's the same trick and one of the two changes, however different it looks. The main idea, the best moment, the way a boss is beaten and the way a dungeon ends are each used once, whatever they're made of.
+
+*For instance:* two dungeons had a tall climb with an easy side that kills you, a sign of it lying at the foot, and a second side to climb instead. In one it was a plant in the wall, in the other a white crust that breaks. They look nothing alike, but whoever has done one has done both, so one of them changed. Both also had a boss who carries a key. That stayed.
+
+**When two are the same, the one it means most to keeps it.** The other doesn't get a near copy. It gets something that comes out of its own idea, which is nearly always better than what it lost.
+
 **Rewards.** The main prize is at the end. Put plenty of the other things worth having off the main path, with some along the way in a long dungeon: a weapon with a name, a spell, ore, a map to somewhere, a merchant who moves to town, a short way back. A thing that changes how you play is always good. So is a sword that's simply better than yours.
 
 ## 14. What has to be written, and how it's checked
@@ -1591,7 +1597,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 | **Pace and length** | No stretch drags, it changes when it should, and it's as long as its danger band asks |
 | **The story and the people** | There's as much story as this place wants. It works. If you wanted to know what happened here, you could find out |
 | **The reward and the end** | The last part was worth getting to, as was the prize. It ends cleanly. The way out is short unless there's a good reason |
-| **Being remembered** | You'd tell a friend about it. It isn't like any other dungeon we have, by their cards |
+| **Being remembered** | You'd tell a friend about it. It isn't like any other dungeon we have, by their cards and by what section 13 counts as the same |
 
 What "the challenge" is, for each kind:
 
