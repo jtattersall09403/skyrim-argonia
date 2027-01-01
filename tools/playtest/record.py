@@ -553,6 +553,8 @@ class Game:
         w, d = self.where(ref), self.walk()
         if d and w == d.place:
             up = self.R.rows[ref]
+            if up.get("past"):
+                return d.past(up["past"])
             while up.get("container") or up.get("carriedBy"):
                 ref = up.get("container") or up["carriedBy"]
                 up = self.R.rows[ref]
@@ -762,7 +764,8 @@ class Game:
                 self.s["at"], self.s["talking"] = self.where(a[0]), None
                 out.append(f"You are at {self.R.place_name(self.s['at'])}.")
             elif k == "movePerson":
-                self.s["moved"][a[0]] = a[1]
+                if a[0] not in self.s["dead"]:      # a body is never moved
+                    self.s["moved"][a[0]] = a[1]
             elif k == "takeKind":
                 n = a[1] if len(a) > 1 else 1
                 for i in KINDS[a[0]]:

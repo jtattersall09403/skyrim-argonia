@@ -206,7 +206,7 @@ measurement that settles it. The trials are walked on The House of the Eye itsel
 | an arrival that's only counted (`arrivalSets: <flag>` on a placed thing; an `arrive` trigger with `number`) | the player's coming to a spot sets a number, whether or not the quest has begun | what the player saw before they were sent has to count | the arrival zone's `ARG_AliasEffects` with an AddNumber in place of its SetStage, in a quest that runs from the start of the game | the player goes in before meeting anybody, comes out, and the giver has the line about having been there |
 
 **What may never happen with them.** An errand's end and a use set no stage, because each may come again. Nobody is moved in sight. The person on an errand can die on
-it, and the quest has a way on when they do. If the player says nothing to them at the far end, the errand runs out and nothing is lost.
+it, and the quest has a way on when they do. The quest counts the errand's hours, so it ends by its `then` with its person dead as well (her boat is home again), and a body is never moved. If the player says nothing to them at the far end, the errand runs out and nothing is lost.
 
 ## How each approved block is built
 

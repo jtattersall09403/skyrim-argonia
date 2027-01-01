@@ -123,7 +123,7 @@ def test_somebody_who_meets_her_before_the_errand_is_taken_over(form):
     persuade(g)
     say(g, "ready")
     assert g.stage(MN05) == 0 and g.beside(NED, "mark.mn05.isle-nedhiel")
-    g.do("go #thing.mn05.carving-warriors")
+    g.do("go #mark.mn05.past-warriors")
     assert g.s["numbers"]["flag.mn05.saw-warriors"] == 1 and g.stage(MN05) == 0
 
 
@@ -148,3 +148,56 @@ def test_the_record_plays_the_same_evening():
     g.do("talk Nedhiel")
     out = g.do("say I'm ready")
     assert "The screen goes black." in out and g.s["at"] == "The Shore of Xal-Bok" and g.s["stage"] == 40
+
+
+def test_she_is_thirsty_again_until_the_third_drink(form):
+    g = sent(form)
+    g.s["items"][ALE] = 1
+    g.do("wait evening")
+    say(g, "stories", "drink-1")
+    assert ALE not in g.s["items"] and "stories-more" in topics(g) and "drink-2" not in topics(g)
+    say(g, "stories-more")
+
+
+def test_on_her_way_down_she_says_at_the_boat(form):
+    g = sent(form)
+    persuade(g)
+    assert "walking" not in topics(g)       # she's there already
+    g.ents[NED]["errands"] = []             # and here she hasn't got there yet
+    assert "walking" in topics(g) and "ready" not in topics(g)
+
+
+def test_a_boat_rowed_over_when_she_is_dead_comes_home_by_itself(form):
+    g = sent(form)
+    g.do(f"go #{NED}")
+    g.do(f"fight #{NED} win")
+    g.do("go #thing.mn05.boat-truowa")
+    g.do("use #thing.mn05.boat-truowa")
+    assert g._on("thing.mn05.boat-isle")
+    lies = g._pos(NED)
+    g.do("go #npc.mn.nesh-deeka")
+    g.do("wait evening")
+    g.do("wait evening")
+    assert g._on("thing.mn05.boat-truowa") and not g._on("thing.mn05.boat-isle") and g._pos(NED) == lies
+
+
+def test_the_island_is_asked_about_before_anybody_has_sent_the_player(form):
+    g = sent(form, stage=None)
+    g.do("go #npc.mn05.livia-carro")
+    g.do("talk #npc.mn05.livia-carro")
+    there = [x[2][1]["id"] for x in g._menu("npc.mn05.livia-carro")]
+    assert any("mn05-that-island" in t for t in there) and not any("where-nedhiel" in t for t in there), there
+
+
+def test_a_tablet_counts_only_once_the_player_has_gone_past_it():
+    from tools.playtest import dungeon as D
+    rec = R.load(REPO / "newworld/story/quests/main/mn05.yaml")
+    g = R.Game(rec, pages=D.pages_for(rec))
+    g.s["stage"], g.s["done"], g.s["at"] = 40, [0, 10, 20, 25, 30, 40], "outpost-9-m85"
+    w = g.walk()
+    w.enter()
+    w.s["at"] = next(i for i, s in enumerate(w.stops, 1) if "thing.mn05.carving-eye" in (D.part(s, MN05).get("has") or []))
+    g.do("look")
+    assert g.s["stage"] == 40
+    g.do("try 'wet the wall'")
+    assert g.s["stage"] == 50

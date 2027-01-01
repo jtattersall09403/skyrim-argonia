@@ -183,9 +183,13 @@ What the player must know on arriving is the `information` of the stage before, 
 | `quest: { "<quest id>": { ... } }` | what this place does for that quest |
 | ... `stage` | the stage that the quest reaches here, or several |
 | ... `has` | the record's people and things that stand here. What's in a chest or a pocket comes with it |
-| ... `enters` | the place or room that a `placeEntered` of the record waits for |
+| ... `enters` | the place or room, or the marker of the record, that a `placeEntered` or an `arrivalSets` waits for |
 | ... `gives[]` `need`, `how`, `by`, `words` | which need, and how it reaches the player: `seen`, `said`, `read` or `done`. `by` is the topic that is said, or the person or thing of the record. `words` quotes what this page says here. `said` and `read` have a `by`; `seen` and `done` have either |
 | ... `gives[]` `miss` or `gate` | how somebody could get past without it, or what in the dungeon stops them. With neither, a stage of the quest has to wait for its `by` |
+
+A marker of the record in the dungeon may have `past: <thing>`. The paper player has come to it once they've been shown how the place where that
+thing stands goes, or have gone on from there. Use it for a stage that begins when something has been seen, because somebody who stands in front of a
+thing may not have seen yet what it shows.
 
     python3 -m tools.playtest needs <record.yaml> [--page <page.js>]
 

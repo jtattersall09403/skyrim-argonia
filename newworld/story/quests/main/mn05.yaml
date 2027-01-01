@@ -204,7 +204,6 @@ essentialTopics:
 - topic.mn05-drink-2
 - topic.mn05-drink-3
 - topic.mn05-early
-- topic.mn05-early-late
 - topic.mn05-errand
 - topic.mn05-go-again
 - topic.mn05-island
@@ -224,12 +223,13 @@ recordStatus: design
 foundation: 'Built from main-plot.md §5 quest 5 and the rank table. Nesh-Deeka sends the player by boat from Helstrom to Truowa, a town on posts
   in Lake Ulaish, to find out what the old people knew about the Eye. Everybody there names Nedhiel, a Bosmer fisherwoman, who will only talk
   about the island at the Half-Stair in the evening, over three drinks. Told that she is afraid, she walks down to her boat, and the player follows
-  and says that they are ready. The crossing is a fade. She waits on the shore and rows back whenever she is asked, and takes them over again
-  on any later evening; if she is dead the boat itself takes them; a strong swimmer needs neither. Xal-Bok is a dungeon whose five great tablets
-  say what the Eye is, what it can do, where it lies, what guards it and what the draught is for. Nothing turns on the letter there: the tablet
-  of the warriors and the jar say enough. The player comes out by the great door and tells Nesh-Deeka, who puts it together with them, makes them
-  a Voh-Vastei and sends them on to Gideon, which starts MN06. Somebody who saw it all before they were sent tells her at once. The quest runs
-  from a new game at a hidden first stage, so that Nedhiel can be met, bought her drinks and rowed with before anybody sends the player.'
+  and says that they are ready. The crossing is a fade. She waits on the broken jetty and rows back whenever she is asked, and takes them over
+  again on any later evening; if she is dead the boat itself takes them; a strong swimmer needs neither. Xal-Bok is a dungeon whose five great
+  tablets say what the Eye is, what it can do, where it lies, what guards it and what the draught is for. Nothing turns on the letter there: the
+  tablet of the warriors and the jar say enough. The player comes out by the great door and tells Nesh-Deeka, who puts it together with them,
+  makes them a Voh-Vastei and sends them on to Gideon, which starts MN06. Somebody who saw it all before they were sent tells her at once, at
+  a stage of its own. The quest runs from a new game at a hidden first stage, so that Nedhiel can be met, bought her drinks and rowed with before
+  anybody sends the player.'
 recordSources:
   place: newworld/sources/research/places/heartland.json (truowa and outpost-9-m85, the needs asked by mn05); helstrom as MN04 and MN06 use it
   lore:
@@ -312,10 +312,11 @@ facts:
     is older than the kings and lives behind the gate.
   from: t1
 - id: fact.mn05.draught
-  claim: Warriors drank sap before they went down to face what guards the Eye. Cuts-the-Old-Knot brews her draught to do the same.
+  claim: Nine warriors drank sap before they went down to face what guards the Eye, and seven of them died. Cuts-the-Old-Knot brews her draught
+    to do the same.
   from: t3
 - id: fact.mn05.aim
-  claim: The player is to find the Root before the Unbound do, use the Eye to heal the trees, and kill Cuts-the-Old-Knot.
+  claim: The player is to find the Root before the Unbound do, use the Eye where it sits to heal the trees, and kill Cuts-the-Old-Knot.
   from: t3
 - id: fact.mn05.gideon
   claim: An "Eye of Argonia" is for sale in Gideon.
@@ -972,8 +973,9 @@ things:
   name: Nedhiel's Boat
   source: 'new: the same boat on the island'
   states:
-    all: there from a crossing until the way back, or until a day has gone by with the player away
-  where: the landing of Xal-Bok
+    all: there from a crossing until the way back, or until a day has gone by with the player away from the island, whether Nedhiel is alive or
+      dead
+  where: the broken jetty of Xal-Bok
 - id: thing.mn05.carving-eye
   kind: thing
   name: Tablet of the Jewel
@@ -1029,7 +1031,7 @@ things:
   kind: item
   name: Letter to Cuts-the-Old-Knot
   source: new (a note under our name, Skyrim's note)
-  where: on the dead Argonian
+  where: in the dead Argonian's coat
   states:
     all: on him until taken; a quest thing while the quest runs; the player's to do what they like with afterwards
   text: 'To Cuts-the-Old-Knot.
@@ -1050,6 +1052,8 @@ things:
 # The dungeon the quest goes into (docs/design/paper-playtest.md, "A dungeon in the quest"). The stages inside it, in the order of its
 # carvings: 40 the player lands on the island; 50 what the Eye is; 55 what it can do; 60 the sort of place it's in; 65 what guards it;
 # 70 the warriors who drink, with the jar and the dead man; 75 out by the great door. Then back to Nesh-Deeka.
+# Each of 50 to 70 begins once the player has gone past the tablet with its picture in colour (mark.mn05.past-jewel, -trees, -knot, -coils and
+# -warriors), never from standing in front of it. 72 is for somebody who saw it all before they were sent.
 # What stands in it: thing.mn05.carving-eye, -power, -root, -guardian and -warriors (the five great stone tablets); thing.mn05.unbound-jar and
 # thing.mn05.dead-unbound (the dead man) in front of the last one, with item.mn05.letter-old-knot on him.
 dungeons:
@@ -1062,8 +1066,8 @@ dungeons:
     must: true
   - id: eye-power
     kind: fact
-    what: With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other and the pools are cold. The carvings
-      don't say what makes the difference, and the warning is larger than the promise.
+    what: With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other and the pools are cold. The picture
+      is half above the water and half under it, and the lower half, the warning, is the larger. It doesn't say what makes the difference.
     before: 55
     must: true
   - id: root-sort
@@ -1078,7 +1082,8 @@ dungeons:
     must: true
   - id: warriors-drink
     kind: fact
-    what: A row of warriors drink sap before they go down to face the thing that guards the Eye.
+    what: Nine warriors drink sap before they go down to face the thing that guards the Eye, and seven of the nine are shown dead on the wall
+      across the hall.
     before: 70
     must: true
   - id: unbound-came
@@ -1090,9 +1095,9 @@ dungeons:
   - id: letter
     kind: thing
     ref: item.mn05.letter-old-knot
-    what: The dead man's letter to Cuts-the-Old-Knot. She was right, he writes. The old people drank sap before they faced it, and most of them
-      died anyway. They'll need far more than they have. Nothing in the quest waits on it. Somebody who has it can say more to Nesh-Deeka, and
-      she says more back.
+    what: The letter to Cuts-the-Old-Knot in the dead man's coat. She was right, he writes. The old people drank sap before they faced it, and
+      most of them died anyway. They'll need far more than they have. Nothing in the quest waits on it. Somebody who has it can say more to Nesh-Deeka,
+      and she says more back.
     before: 90
     must: false
     safe: It's a quest thing, so it can't be sold or dropped while the quest runs. Somebody who doesn't search the dead man before the lake comes
@@ -1174,18 +1179,20 @@ dungeons:
     - when it's wet
     - when they're wet
   differs:
-  - Nedhiel waits with her boat on the shore when she brought the player. Somebody who swam finds nobody there.
-  - Somebody who came before they were sent, or who swam, finds all of it the same, and each tablet counts from the moment they stand in front
-    of it.
-  - The player comes out by the great door, under the eye, after the lake has come in. Coming out there, after the fifth tablet, is what moves
-    the quest to stage 75.
+  - Nedhiel waits on the broken jetty with her boat when she brought the player. Somebody who swam finds nobody there. After the lake has come
+    in she has one line about the whole island shaking.
+  - Somebody who came before they were sent, or who swam, finds all of it the same. Each tablet counts once the player has gone past it with its
+    picture in colour, and never from standing in front of it while it's grey.
+  - From the fifth tablet on there are two ways out. Most people cross the hall, meet the priest, and come out by the great door after the lake
+    has come in. Somebody can also turn back, take the keepers' stair and leave by the great door without meeting the priest. That's allowed,
+    and the quest goes on the same. Coming out of the great door after the fifth tablet is what moves the quest to stage 75, either way.
   - Somebody who leaves halfway and comes back finds everything as they left it, and the quest still waits at the next tablet.
   - The fourth and fifth tablets, the jar and the dead man are under the lake for good once it has come in. Nobody can let the lake in without
-    having stood in front of all five tablets, so what the player has learnt is safe. Somebody who comes back can still look at the first three.
+    having gone past all five tablets, so what the player has learnt is safe. Somebody who comes back can still look at the first three.
   - The carver's gourd belongs to the dungeon and not to the quest. It can't be dropped, sold or put away until the player has walked out of the
     great door, and no stage and no line turns on it.
-  - Somebody who has unbarred the great door from the keepers' stair can come back in by it, past the first tablets. They've stood in front of
-    those already, so the fifth tablet moves the quest to stage 70 from any stage after the crossing.
+  - Somebody who has unbarred the great door from the keepers' stair can come back in by it, past the first tablets. They've been past those already,
+    so the fifth tablet moves the quest to stage 70 from any stage after the crossing.
 placements:
 - ref: npc.mn.nesh-deeka
   kind: person
@@ -1344,7 +1351,7 @@ placements:
   enabled: true
 - ref: mark.mn05.isle-nedhiel
   kind: marker
-  name: The Landing of Xal-Bok
+  name: The Jetty of Xal-Bok
   base:
     kind: existing_base
     id: Skyrim.esm:000034
@@ -1352,7 +1359,7 @@ placements:
     place: outpost-9-m85
     room: The Shore of Xal-Bok
     rule: navmesh
-    need: on the low stone landing of the island, beside the boat, on the side towards Truowa
+    need: on the broken jetty of the island, beside the boat, on the side towards Truowa. She waits here, before the lake has come in and after
   enabled: true
 - ref: mark.mn05.front
   kind: marker
@@ -1377,7 +1384,7 @@ placements:
     place: outpost-9-m85
     room: The Shore of Xal-Bok
     rule: navmesh
-    need: two steps from her spot on the landing, where the player stands after the crossing, facing the door under the eye; a dry walk leads
+    need: two steps from her spot on the broken jetty, where the player stands after the crossing, facing the door under the eye; a dry walk leads
       from it to that door; nothing hostile within 30 metres of this shore
   enabled: true
 - ref: mark.mn05.great-door
@@ -1415,6 +1422,12 @@ placements:
       - mark.mn05.isle-player
     - disableRef: thing.mn05.boat-truowa
     - enableRef: thing.mn05.boat-isle
+    - setFlag:
+      - flag.mn05.over
+      - true
+    - setFlag:
+      - flag.mn05.lake-in
+      - false
   - does:
     - showMessage: Nedhiel rows her own boat. I should talk to her.
 - ref: thing.mn05.boat-isle
@@ -1427,7 +1440,7 @@ placements:
     place: outpost-9-m85
     room: The Shore of Xal-Bok
     rule: surface
-    need: drawn up at the low stone landing on the side towards Truowa; off until the boat is rowed over
+    need: tied up at the broken jetty on the side towards Truowa; off until the boat is rowed over
   enabled: false
   uses:
   - when:
@@ -1560,6 +1573,86 @@ placements:
     rule: navmesh
     need: the town itself
   enabled: true
+- ref: mark.mn05.past-jewel
+  kind: marker
+  name: Past the Jewel
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: outpost-9-m85
+    rule: navmesh
+    need: on the way on from the room of the tablet of the jewel, just past the door that opens there. Nobody reaches this spot before that tablet
+      has turned to colour in front of them
+  enabled: true
+  past: thing.mn05.carving-eye
+- ref: mark.mn05.past-trees
+  kind: marker
+  name: Past the Trees
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: outpost-9-m85
+    rule: navmesh
+    need: inside the way on from the room of the tablet of the trees, just past its doorway. Nobody reaches this spot without having had both
+      halves of the picture, above the water and under it, in front of them in colour
+  enabled: true
+  past: thing.mn05.carving-power
+- ref: mark.mn05.past-knot
+  kind: marker
+  name: Past the Knot
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: outpost-9-m85
+    rule: navmesh
+    need: on the way on from the room of the tablet of the knot, just past that tablet. Nobody reaches this spot before the whole picture has
+      been in colour in front of them
+  enabled: true
+  past: thing.mn05.carving-root
+- ref: mark.mn05.past-coils
+  kind: marker
+  name: Past the Coils
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: outpost-9-m85
+    rule: navmesh
+    need: on the way on from the tablet of the coils, just past that tablet. Nobody reaches this spot before the whole picture has been in colour
+      in front of them
+  enabled: true
+  past: thing.mn05.carving-guardian
+- ref: mark.mn05.past-warriors
+  kind: marker
+  name: Past the Warriors
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: outpost-9-m85
+    rule: navmesh
+    need: in the hall of the tablet of the warriors, which hangs over the door that the player comes in by; far enough into the hall that the
+      player has had to turn round and look back at that wall, with the jar and the dead man under it, and has the wall with the dead warriors
+      before them. It lies on this side of anything that stops a player who leaves by the keepers' stair instead of crossing the hall
+  enabled: true
+  past: thing.mn05.carving-warriors
+  arrivalSets: flag.mn05.saw-warriors
+- ref: mark.mn05.lake-in
+  kind: marker
+  name: The Way Up
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: outpost-9-m85
+    rule: navmesh
+    need: on the way up that only opens once the lake has come in, before it meets any way that could be walked without that. Nobody reaches this
+      spot unless the lake has come in, so somebody who left by the keepers' stair has never stood here
+  enabled: true
+  arrivalSets: flag.mn05.lake-in
 - ref: thing.mn05.carving-eye
   kind: thing
   name: Tablet of the Jewel
@@ -1569,8 +1662,7 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: the great stone tablet on which a carver cuts one red jewel from the hard sap of a weeping Hist; blank and grey until it is wet; the
-      player has come to it when they stand in front of it
+    need: the great stone tablet on which a carver cuts one red jewel from the hard sap of a weeping Hist; blank and grey until it is wet
   enabled: true
 - ref: thing.mn05.carving-power
   kind: thing
@@ -1581,8 +1673,9 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: the great stone tablet with every tree full on one side, and on the other every tree cut off from the rest and the pools cold; the warning
-      is the larger half; blank and grey until it is wet; the player has come to it when they stand in front of it
+    need: the great stone tablet that stands half above the water and half under it. Above, every tree is full. Under the water are the same trees
+      and the same jewel, upside down, with every tree cut off from the rest and the pools cold; the lower half is the larger. It's blank and
+      grey until it is wet
   enabled: true
 - ref: thing.mn05.carving-root
   kind: thing
@@ -1594,7 +1687,7 @@ placements:
     place: outpost-9-m85
     rule: surface
     need: the great stone tablet with the roots of all the trees meeting in one knot, deep under water, below a great stone house; blank and grey
-      until it is wet; the player has come to it when they stand in front of it
+      until it is wet
   enabled: true
 - ref: thing.mn05.carving-guardian
   kind: thing
@@ -1606,7 +1699,7 @@ placements:
     place: outpost-9-m85
     rule: surface
     need: the great stone tablet with something enormous in coils; it has no face, and no number of heads can be made out; blank and grey until
-      it is wet; the player has come to it when they stand in front of it
+      it is wet
   enabled: true
 - ref: thing.mn05.carving-warriors
   kind: thing
@@ -1617,10 +1710,9 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: the great stone tablet with a row of warriors who drink before they go down to it; blank and grey until it is wet; the player has come
-      to it when they stand in front of it
+    need: the great stone tablet with a row of nine warriors who drink before they go down to it, over the door that the player comes in by. Across
+      the hall, on the far wall, the same nine are shown afterwards, and seven of them lie dead. Blank and grey until it is wet
   enabled: true
-  arrivalSets: flag.mn05.saw-warriors
 - ref: thing.mn05.unbound-jar
   kind: thing
   name: Empty Sap Jar
@@ -1639,7 +1731,7 @@ placements:
   name: Dead Argonian
   base:
     kind: existing_base
-    id: a dead Argonian man in the plain hide of the Unbound, as Skyrim lays a dead person whose body can be searched
+    id: a dead Argonian man of the Unbound in a coat, as Skyrim lays a dead person whose body can be searched; his letter is in the coat
   anchor:
     place: outpost-9-m85
     rule: surface
@@ -2030,6 +2122,18 @@ shapeData:
   keeper: the dungeon's own
   waysIn: Nedhiel's boat, after three drinks and a hard word; the boat by itself if she is dead; the water, for somebody strong enough
   afterwards: out by the great door, over the lake and back to Nesh-Deeka
+  rumour: the people of Truowa, who all say that nobody lands on the island, and Nedhiel, who has her husband's stories about it
+  route: from Truowa's front landing north-west over the lake to the broken jetty, and up to the door under the eye
+  gate: the lake and what lives in it; the great door, which is barred from inside
+  return: Nedhiel's boat from the broken jetty, or the water, then the raft from Truowa to Helstrom
+  prepHints:
+  - the people of Truowa, who say that crocodiles and worse kill whoever swims to the island
+  - Wuleen-Ja, who sells potions that let somebody breathe the lake, and says that they won't stop anything in it from eating them
+  - 'Nedhiel''s second drink: her husband''s people said that the carvers put what must never be forgotten under the water'
+  pointOfNoReturn: the lake coming in, past the fifth tablet. The fourth and fifth tablets, the jar, the dead man and his letter are under it
+    for good. The player has already been past all five tablets by then, and the quest needs nothing else from there.
+  nonLethalFailure: somebody who turns back halfway loses nothing, and the next tablet waits for them; somebody who doesn't search the dead man
+    loses one thing to say to Nesh-Deeka
 stages:
 - id: 0
   place: helstrom
@@ -2085,7 +2189,7 @@ stages:
       topicHeardFrom:
       - topic.mn05-errand
       - npc.mn.nesh-deeka
-  - to: 75
+  - to: 72
     when:
       topicHeardFrom:
       - topic.mn05-early
@@ -2141,7 +2245,7 @@ stages:
       topicHeardFrom:
       - topic.mn05-errand
       - npc.mn.nesh-deeka
-  - to: 75
+  - to: 72
     when:
       topicHeardFrom:
       - topic.mn05-early
@@ -2253,6 +2357,11 @@ stages:
   - to: 25
     when:
       topicHeardFrom:
+      - topic.mn05-stories-more
+      - npc.mn05.nedhiel
+  - to: 25
+    when:
+      topicHeardFrom:
       - topic.mn05-drink-1
       - npc.mn05.nedhiel
   - to: 25
@@ -2310,11 +2419,6 @@ stages:
       topicHeardFrom:
       - topic.mn05-island-dead
       - npc.mn05.hears-no-thunder
-  - to: 75
-    when:
-      topicHeardFrom:
-      - topic.mn05-early-late
-      - npc.mn.nesh-deeka
   - to: 40
     when:
       topicHeardFrom:
@@ -2388,11 +2492,6 @@ stages:
       not:
         npcAlive: npc.mn05.nedhiel
     until: 40
-  - to: 75
-    when:
-      topicHeardFrom:
-      - topic.mn05-early-late
-      - npc.mn.nesh-deeka
   - to: 40
     when:
       topicHeardFrom:
@@ -2448,11 +2547,6 @@ stages:
       - ≥
       - 40
   successors:
-  - to: 75
-    when:
-      topicHeardFrom:
-      - topic.mn05-early-late
-      - npc.mn.nesh-deeka
   - to: 40
     when:
       topicHeardFrom:
@@ -2505,11 +2599,6 @@ stages:
       - ≥
       - 40
   successors:
-  - to: 75
-    when:
-      topicHeardFrom:
-      - topic.mn05-early-late
-      - npc.mn.nesh-deeka
   - to: 40
     when:
       placeEntered: mark.mn05.isle-player
@@ -2539,8 +2628,8 @@ stages:
 - id: 40
   place: outpost-9-m85
   journal: text.journal.mn05.40
-  journalText: I'm on the island. The House of the Eye is a stone pyramid, and the eye over its door is as wide as a fishing boat is long. The
-    carvers that the fishing families speak of worked inside. I'll go in and find out what they knew.
+  journalText: I'm on the island. The House of the Eye is a stone pyramid, and the eye over its door is as wide as a fishing boat is long. I'll
+    go in and find out what the old people knew.
   sends:
     from: truowa
     to: outpost-9-m85
@@ -2562,15 +2651,10 @@ stages:
   successors:
   - to: 50
     when:
-      placeEntered: thing.mn05.carving-eye
+      placeEntered: mark.mn05.past-jewel
   - to: 70
     when:
-      placeEntered: thing.mn05.carving-warriors
-  - to: 75
-    when:
-      topicHeardFrom:
-      - topic.mn05-early-late
-      - npc.mn.nesh-deeka
+      placeEntered: mark.mn05.past-warriors
   failForward:
   - to: 95
     when:
@@ -2608,15 +2692,10 @@ stages:
   successors:
   - to: 55
     when:
-      placeEntered: thing.mn05.carving-power
+      placeEntered: mark.mn05.past-trees
   - to: 70
     when:
-      placeEntered: thing.mn05.carving-warriors
-  - to: 75
-    when:
-      topicHeardFrom:
-      - topic.mn05-early-late
-      - npc.mn.nesh-deeka
+      placeEntered: mark.mn05.past-warriors
   failForward:
   - to: 95
     when:
@@ -2638,8 +2717,9 @@ stages:
 - id: 55
   place: outpost-9-m85
   journal: text.journal.mn05.55
-  journalText: The second tablet shows what the Eye can do. On one side every tree stands full. On the other, with the same jewel, every tree
-    is cut off from all the rest and the sap pools are cold. That second side is much the larger. Nothing on it says what makes the difference.
+  journalText: The second tablet shows what the Eye can do. It stands half above the water and half under it. Above, every tree is full. Under
+    the water it's the same trees and the same jewel, but every tree is cut off from all the rest and the sap pools are cold. That lower half
+    is much the larger. Nothing on it says what makes the difference.
   learns:
   - fact.mn05.power
   objectives:
@@ -2655,15 +2735,10 @@ stages:
   successors:
   - to: 60
     when:
-      placeEntered: thing.mn05.carving-root
+      placeEntered: mark.mn05.past-knot
   - to: 70
     when:
-      placeEntered: thing.mn05.carving-warriors
-  - to: 75
-    when:
-      topicHeardFrom:
-      - topic.mn05-early-late
-      - npc.mn.nesh-deeka
+      placeEntered: mark.mn05.past-warriors
   failForward:
   - to: 95
     when:
@@ -2701,15 +2776,10 @@ stages:
   successors:
   - to: 65
     when:
-      placeEntered: thing.mn05.carving-guardian
+      placeEntered: mark.mn05.past-coils
   - to: 70
     when:
-      placeEntered: thing.mn05.carving-warriors
-  - to: 75
-    when:
-      topicHeardFrom:
-      - topic.mn05-early-late
-      - npc.mn.nesh-deeka
+      placeEntered: mark.mn05.past-warriors
   failForward:
   - to: 95
     when:
@@ -2747,12 +2817,7 @@ stages:
   successors:
   - to: 70
     when:
-      placeEntered: thing.mn05.carving-warriors
-  - to: 75
-    when:
-      topicHeardFrom:
-      - topic.mn05-early-late
-      - npc.mn.nesh-deeka
+      placeEntered: mark.mn05.past-warriors
   failForward:
   - to: 95
     when:
@@ -2773,9 +2838,10 @@ stages:
 - id: 70
   place: outpost-9-m85
   journal: text.journal.mn05.70
-  journalText: The fifth tablet shows a row of warriors who drink Hist sap before they go down to the thing in the coils. There's a sap jar under
-    it, and it's the same kind that the Unbound fill at the wooden crocodile. They've been here, and they've seen this. I know what the draught
-    is for now. Nesh-Deeka has to hear all of it, as soon as I find a way out. If Nedhiel's boat is on the shore, it will take me back to Truowa.
+  journalText: 'The fifth tablet shows nine warriors who drink Hist sap before they go down to the thing in the coils. Most of them died anyway:
+    on the wall across the hall, seven of the nine lie dead. There''s a sap jar under the tablet, and it''s the same kind that the Unbound fill
+    at the wooden crocodile. They''ve been here, and they''ve seen this. I know what the draught is for now. Nesh-Deeka has to hear all of it,
+    as soon as I find a way out.'
   learns:
   - fact.mn05.draught
   objectives:
@@ -2816,16 +2882,63 @@ stages:
       - journal
       - objective
       - marker:mark.mn05.great-door
-- id: 75
+- id: 72
   place: helstrom
   onEnter:
   - setFactionRank:
     - faction.toh-reel-ka-contact
     - 0
+  journal: text.journal.mn05.72
+  journalText: 'I had been through the House of the Eye before Nesh-Deeka could send me there. I told her so, and she wants to hear all of it,
+    from the start: the five tablets, and the sap jar that the Unbound left under the last one.'
+  objectives:
+  - id: tell-now
+    text: text.objective.mn05.tell-now
+    objectiveText: Tell Nesh-Deeka what's in the House of the Eye.
+    target: npc.mn.nesh-deeka
+    completeWhen:
+      questStage:
+      - quest.main.mn05
+      - ≥
+      - 90
+  successors:
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.mn05-together
+      - npc.mn.nesh-deeka
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.nesh-deeka
+  information:
+    going: I know what the Eye is and why the Unbound brew their draught.
+    next: Tell Nesh-Deeka, who is listening now.
+    ways: One way.
+    carriers:
+    - know: what I have to tell her
+      by:
+      - journal
+      - line:topic.mn05-early
+    - know: whom to tell
+      by:
+      - journal
+      - objective
+      - marker:npc.mn.nesh-deeka
+  learns:
+  - fact.mn05.eye-house
+  - fact.mn05.eye
+  - fact.mn05.power
+  - fact.mn05.root
+  - fact.mn05.guardian
+  - fact.mn05.draught
+- id: 75
+  place: helstrom
   journal: text.journal.mn05.75
   journalText: I've been through the House of the Eye and I'm out again. I've seen all five of its tablets, and the sap jar that the Unbound left
-    under the last one. Nesh-Deeka has to hear it, in the Runners' Room of the Xanmeer in Helstrom. Nedhiel's boat will take me from the island
-    to Truowa if it's on the shore. Sounds-the-Lake runs the raft from Truowa's front landing to Helstrom for thirty gold.
+    under the last one. Nesh-Deeka has to hear it, in the Runners' Room of the Xanmeer in Helstrom. The raft from Truowa's front landing goes
+    to Helstrom for thirty gold.
   sends:
     from: truowa
     to: helstrom
@@ -2857,13 +2970,12 @@ stages:
     when:
       not:
         npcAlive: npc.mn.nesh-deeka
-  directions: Nedhiel's boat lies at the landing below the door, on the side towards Truowa. The raft for Helstrom leaves from the front landing
-    under Truowa. From Helstrom's city landing the Landing Walk goes up to the Hist Square, and the Hist Road goes from there to the foot of Market
-    Street, which climbs to the Xanmeer.
+  directions: The raft for Helstrom leaves from the front landing under Truowa. From Helstrom's city landing the Landing Walk goes up to the Hist
+    Square, and the Hist Road goes from there to the foot of Market Street, which climbs to the Xanmeer.
   information:
     going: I know what the Eye is and why the Unbound brew their draught.
     next: Go back to Helstrom and tell Nesh-Deeka.
-    ways: The boat to Truowa, then the raft to Helstrom.
+    ways: Over the lake to Truowa, then the raft to Helstrom.
     carriers:
     - know: what I have to tell her
       by:
@@ -2882,10 +2994,10 @@ stages:
   journalText: I told Nesh-Deeka everything I saw. She knows the place on the third tablet from the old songs. They call it the Root, and they
     say that the last king shut it behind a gate under the sea. We worked out the rest together. Cuts-the-Old-Knot is brewing a draught strong
     enough to kill what guards the Eye, so that she can take it. Nesh-Deeka believes that she wants the great destruction on the tablets. I have
-    to find the Root first, use the Eye to heal the trees, and kill Cuts-the-Old-Knot. Nesh-Deeka has made me a Voh-Vastei, an apprentice of the
-    Toh-Reel-Ka. I have the order's armour, two hundred gold, and a key to the Runners' Room, where a chest is mine now. I also have a key to
-    her house, and the spare mat there is mine to sleep on. Her one lead is that an "Eye of Argonia" is for sale in Gideon. The rootworm goes
-    there from Helstrom's city tree. When I'm ready, she'll tell me the way.
+    to find the Root first, use the Eye where it sits to heal the trees, and kill Cuts-the-Old-Knot. Nesh-Deeka has made me a Voh-Vastei, an apprentice
+    of the Toh-Reel-Ka. I have the order's armour, two hundred gold, and a key to the Runners' Room, where a chest is mine now. I also have a
+    key to her house, and the spare mat there is mine to sleep on. Her one lead is that an "Eye of Argonia" is for sale in Gideon. The rootworm
+    goes there from Helstrom's city tree. When I'm ready, she'll tell me the way.
   onEnter:
   - changeDisposition:
     - npc.mn.nesh-deeka
@@ -2898,7 +3010,8 @@ stages:
   ending: complete
   endingId: e-voh-vastei
   information:
-    going: I am a Voh-Vastei of the Toh-Reel-Ka. I have to find the Root before the Unbound, heal the trees with the Eye, and kill Cuts-the-Old-Knot.
+    going: I am a Voh-Vastei of the Toh-Reel-Ka. I have to find the Root before the Unbound, use the Eye where it sits to heal the trees, and
+      kill Cuts-the-Old-Knot.
     next: Ask Nesh-Deeka the way to Gideon, where an "Eye of Argonia" is for sale (MN06).
     ways: One way on.
     carriers:
@@ -2919,11 +3032,11 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn05.95
-  journalText: Nesh-Deeka was the one person in the order who trusted me. Now that she is dead, nobody can show me the way to the Root.
+  journalText: Nesh-Deeka is dead. Nobody else in the order will talk to me.
   ending: failed
   endingId: e-nesh-dead
   information:
-    going: Nesh-Deeka is dead. With her goes the order's trust, and the way to the Root.
+    going: Nesh-Deeka is dead. Nobody else in the order will talk to me.
     next: 'Nothing: this quest is over.'
     ways: None.
     carriers:
@@ -3102,30 +3215,7 @@ topics:
     - flag.mn05.saw-warriors
     - true
   intent: 'Nesh-Deeka. Tells: she puts down what she''s doing. She was about to send somebody there, because nobody living knows what''s inside.
-    She wants to hear all of it, from the start. Does: sets stage 75.'
-  replies:
-  - topic.mn05-seen
-  new: true
-- id: topic.mn05-early-late
-  label: I've already seen everything in the House of the Eye.
-  person: npc.mn.nesh-deeka
-  stages:
-  - 20
-  - 25
-  - 30
-  - 32
-  - 40
-  - 50
-  - 55
-  - 60
-  - 65
-  essential: true
-  when:
-    flag:
-    - flag.mn05.saw-warriors
-    - true
-  intent: 'Nesh-Deeka. Tells: then the player is ahead of her, and she''s glad of it. She wants to hear all of it, from the start. Does: sets
-    stage 75.'
+    She wants to hear all of it, from the start. Does: sets stage 72.'
   replies:
   - topic.mn05-seen
   new: true
@@ -3146,6 +3236,7 @@ topics:
   core: true
   stages:
   - 70
+  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: she has been waiting for this. She asks what the player saw first. Does: nothing.'
@@ -3158,6 +3249,7 @@ topics:
   core: true
   stages:
   - 70
+  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: then the Eye is a jewel, and it was made. She has heard old people talk about an Eye of Argonia all her life, and
@@ -3173,6 +3265,7 @@ topics:
   core: true
   stages:
   - 70
+  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: she asks which, and what decides it. The player can only say that the tablets don''t tell, and that the warning
@@ -3188,6 +3281,7 @@ topics:
   core: true
   stages:
   - 70
+  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: she knows that place. It''s in the old songs, and they call it the Root. They say that the last of the priest-kings,
@@ -3204,6 +3298,7 @@ topics:
   core: true
   stages:
   - 70
+  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: the songs have a beast at the Root as well. They say that it''s older than the kings, and that it lives behind the
@@ -3214,15 +3309,16 @@ topics:
   - topic.mn05-told-warriors
   new: true
 - id: topic.mn05-told-warriors
-  label: Warriors drank sap before they faced it. There was an Unbound jar in front of them.
+  label: Nine warriors drank sap before they faced it, and seven died. An Unbound jar stood under them.
   person: npc.mn.nesh-deeka
   core: true
   stages:
   - 70
+  - 72
   - 75
   essential: true
-  intent: 'Nesh-Deeka. Tells: then the Unbound have stood where the player stood, and they saw the same thing. She says that the draught is made
-    of sap. She stops there and looks at the player. Does: nothing.'
+  intent: 'Nesh-Deeka. Tells: seven of nine. Then the Unbound have stood where the player stood, and they saw the same thing. She says that the
+    draught is made of sap. She stops there and looks at the player. Does: nothing.'
   uses:
   - fact.mn05.draught
   replies:
@@ -3230,11 +3326,12 @@ topics:
   - topic.mn05-together
   new: true
 - id: topic.mn05-told-letter
-  label: A dead man there had a letter for Cuts-the-Old-Knot. He says most of them died.
+  label: A dead man there had a letter for Cuts-the-Old-Knot. He says she'll need far more sap.
   person: npc.mn.nesh-deeka
   core: true
   stages:
   - 70
+  - 72
   - 75
   essential: false
   when:
@@ -3242,8 +3339,8 @@ topics:
     - item.mn05.letter-old-knot
     - 1
   intent: 'Nesh-Deeka. Tells: she reads it and gives it back. So Cuts-the-Old-Knot had worked it out already, and she sent people there to be
-    certain. And if most of the old warriors died on what they drank, she''ll need far more sap than they had, so the Unbound won''t stop at the
-    trees that they''ve drained. That''s worth knowing. It gives the order some time, and it costs more trees. Does: nothing.'
+    certain. And if seven in nine of the old warriors died on what they drank, she''ll need far more sap than they had, so the Unbound won''t
+    stop at the trees that they''ve drained. That''s worth knowing. It gives the order some time, and it costs more trees. Does: nothing.'
   replies:
   - topic.mn05-together
   new: true
@@ -3253,15 +3350,17 @@ topics:
   core: true
   stages:
   - 70
+  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: yes, and then she''ll have it. Nesh-Deeka believes that she wants the great destruction that the tablets warn of,
-    because nobody who wanted the trees well would drain them. So the player has to find the Root first, use the Eye to heal the trees, and kill
-    Cuts-the-Old-Knot. She makes the player a Voh-Vastei, an apprentice and the order''s first rank. She gives them the order''s light armour,
-    two hundred gold, a key to the Runners'' Room, where the chest by the table is theirs, and a key to her own house, where the spare mat is
-    theirs to sleep on. She has one lead: an "Eye of Argonia" is for sale in Gideon, the relic-dealers'' city to the west. Most of those are glass,
-    and she wants to know where this one came from. The rootworm goes there from Helstrom''s city tree. When the player is ready, she''ll tell
-    them the way. Does: sets stage 90.'
+    because nobody who wanted the trees well would drain them. So the player has to find the Root first, use the Eye where it sits to heal the
+    trees, and kill Cuts-the-Old-Knot. She says plainly that it has to be used where it sits, as her orders do, and she doesn''t say why. She
+    makes the player a Voh-Vastei, an apprentice and the order''s first rank. She gives them the order''s light armour, two hundred gold, a key
+    to the Runners'' Room, where the chest by the table is theirs, and a key to her own house, where the spare mat is theirs to sleep on. She
+    has one lead: an "Eye of Argonia" is for sale in Gideon, the relic-dealers'' city to the west. Most of those are glass, and she wants to know
+    where this one came from. The rootworm goes there from Helstrom''s city tree. When the player is ready, she''ll tell them the way. Does: sets
+    stage 90.'
   uses:
   - fact.mn05.aim
   - fact.mn05.gideon
@@ -3391,8 +3490,8 @@ topics:
   intent: 'Nesh-Deeka, from the player''s rank to the end of the line wherever she stands (later quests add their own rows). Tells: the Hist trees
     are sickening one by one, because the Unbound drain them. Their leader, Cuts-the-Old-Knot, brews the sap into a draught strong enough to kill
     the beast that guards the Root, the place under the sea where the roots of all the trees meet. The Eye of Argonia lies there, the old priest-kings''
-    jewel of Hist amber, behind a gate that the last king shut. The player has to find it first, use it to heal the trees, and kill Cuts-the-Old-Knot.
-    The one lead now is the "Eye of Argonia" for sale in Gideon. Does: nothing.'
+    jewel of Hist amber, behind a gate that the last king shut. The player has to find it first, use it where it sits to heal the trees, and kill
+    Cuts-the-Old-Knot. The one lead now is the "Eye of Argonia" for sale in Gideon. Does: nothing.'
   uses:
   - fact.mn05.eye
   - fact.mn05.draught
@@ -3406,6 +3505,47 @@ topics:
   essential: false
   intent: 'Nesh-Deeka. Tells: the relic-dealers'' city on the western frontier, full of Imperials and old records; it keeps the Xeech-Leel at
     arm''s length. Its market sells anything said to be old. Checks: nothing. Does: nothing.'
+  new: true
+- id: topic.mn05-that-island
+  label: What's that island?
+  person: npc.mn05.sounds-the-lake
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    npcAlive: npc.mn05.nedhiel
+  intent: 'Sounds-the-Lake, Argonian male, raft-master of the lake ferry. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone
+    house on it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is
+    killed by what lives in the water, crocodiles and worse. In their own words: he has rowed this lake since he was small and has always kept
+    his raft well away from the island. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s
+    at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that
+    stair, and she tells stories about the island to anybody who buys her a drink. Does: nothing for the quest. Anybody can ask, and nobody has
+    to have sent them.'
+  uses:
+  - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
+  new: true
+- id: topic.mn05-that-island-dead
+  label: What's that island?
+  person: npc.mn05.sounds-the-lake
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn05.nedhiel
+  intent: 'Sounds-the-Lake, Argonian male, raft-master of the lake ferry. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone
+    house on it, the House of the Eye, with an eye over its door; nobody goes there, and whoever swims it is killed by what lives in the water,
+    crocodiles and worse. In their own words: he has rowed this lake since he was small and has always kept his raft well away from the island.
+    Nedhiel might have rowed there, and Nedhiel''s dead. Her boat is still in the first fishers'' berth, at the foot of the quay stair, and nobody
+    has the heart to move it. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
   new: true
 - id: topic.mn05-island
   label: What's the House of the Eye?
@@ -3424,6 +3564,10 @@ topics:
     half way up that stair, and she tells stories about the island to anybody who buys her a drink. Does: sets stage 25.'
   uses:
   - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
   new: true
 - id: topic.mn05-island-dead
   label: What's the House of the Eye?
@@ -3445,14 +3589,71 @@ topics:
   label: Where do I find Nedhiel?
   person: npc.mn05.sounds-the-lake
   stages:
+  - 0
+  - 10
+  - 12
   - 25
   - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
   essential: false
   when:
-    npcAlive: npc.mn05.nedhiel
+    all:
+    - npcAlive: npc.mn05.nedhiel
+    - flag:
+      - flag.mn05.heard-nedhiel
+      - true
   intent: 'Sounds-the-Lake, Argonian male, raft-master of the lake ferry. Tells: by day at her boat, in the first fishers'' berth at the foot
     of the quay stair; from dusk at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand.
     Does: nothing.'
+  new: true
+- id: topic.mn05-that-island
+  label: What's that island?
+  person: npc.mn05.hums-at-dusk
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    npcAlive: npc.mn05.nedhiel
+  intent: 'Hums-at-Dusk, Argonian male, keeper of the Half-Stair. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
+    it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by
+    what lives in the water, crocodiles and worse. In their own words: Nedhiel sits at the table nearest the stair every evening, and she''ll
+    talk all night to anybody who keeps her cup full. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own.
+    By day she''s at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern
+    half way up that stair, and she tells stories about the island to anybody who buys her a drink. Does: nothing for the quest. Anybody can ask,
+    and nobody has to have sent them.'
+  uses:
+  - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
+  new: true
+- id: topic.mn05-that-island-dead
+  label: What's that island?
+  person: npc.mn05.hums-at-dusk
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn05.nedhiel
+  intent: 'Hums-at-Dusk, Argonian male, keeper of the Half-Stair. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
+    it, the House of the Eye, with an eye over its door; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles
+    and worse. In their own words: Nedhiel sits at the table nearest the stair every evening, and she''ll talk all night to anybody who keeps
+    her cup full. Nedhiel might have rowed there, and Nedhiel''s dead. Her boat is still in the first fishers'' berth, at the foot of the quay
+    stair, and nobody has the heart to move it. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
   new: true
 - id: topic.mn05-island
   label: What's the House of the Eye?
@@ -3471,6 +3672,10 @@ topics:
     the tavern half way up that stair, and she tells stories about the island to anybody who buys her a drink. Does: sets stage 25.'
   uses:
   - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
   new: true
 - id: topic.mn05-island-dead
   label: What's the House of the Eye?
@@ -3492,13 +3697,69 @@ topics:
   label: Where do I find Nedhiel?
   person: npc.mn05.hums-at-dusk
   stages:
+  - 0
+  - 10
+  - 12
   - 25
   - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
+  essential: false
+  when:
+    all:
+    - npcAlive: npc.mn05.nedhiel
+    - flag:
+      - flag.mn05.heard-nedhiel
+      - true
+  intent: 'Hums-at-Dusk, Argonian male, keeper of the Half-Stair. Tells: by day at her boat, in the first fishers'' berth at the foot of the quay
+    stair; from dusk at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand. Does: nothing.'
+  new: true
+- id: topic.mn05-that-island
+  label: What's that island?
+  person: npc.mn05.livia-carro
+  stages:
+  - 0
+  - 10
+  - 12
   essential: false
   when:
     npcAlive: npc.mn05.nedhiel
-  intent: 'Hums-at-Dusk, Argonian male, keeper of the Half-Stair. Tells: by day at her boat, in the first fishers'' berth at the foot of the quay
-    stair; from dusk at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand. Does: nothing.'
+  intent: 'Livia Carro, Imperial female, quay merchant. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on it, the House
+    of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in
+    the water, crocodiles and worse. In their own words: she has sold rope to people who meant to go there, and none of them has come back to
+    buy more. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat in the first
+    fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and she tells stories
+    about the island to anybody who buys her a drink. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
+  uses:
+  - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
+  new: true
+- id: topic.mn05-that-island-dead
+  label: What's that island?
+  person: npc.mn05.livia-carro
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn05.nedhiel
+  intent: 'Livia Carro, Imperial female, quay merchant. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on it, the House
+    of the Eye, with an eye over its door; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse.
+    In their own words: she has sold rope to people who meant to go there, and none of them has come back to buy more. Nedhiel might have rowed
+    there, and Nedhiel''s dead. Her boat is still in the first fishers'' berth, at the foot of the quay stair, and nobody has the heart to move
+    it. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
   new: true
 - id: topic.mn05-island
   label: What's the House of the Eye?
@@ -3517,6 +3778,10 @@ topics:
     she tells stories about the island to anybody who buys her a drink. Does: sets stage 25.'
   uses:
   - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
   new: true
 - id: topic.mn05-island-dead
   label: What's the House of the Eye?
@@ -3538,13 +3803,69 @@ topics:
   label: Where do I find Nedhiel?
   person: npc.mn05.livia-carro
   stages:
+  - 0
+  - 10
+  - 12
   - 25
   - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
+  essential: false
+  when:
+    all:
+    - npcAlive: npc.mn05.nedhiel
+    - flag:
+      - flag.mn05.heard-nedhiel
+      - true
+  intent: 'Livia Carro, Imperial female, quay merchant. Tells: by day at her boat, in the first fishers'' berth at the foot of the quay stair;
+    from dusk at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand. Does: nothing.'
+  new: true
+- id: topic.mn05-that-island
+  label: What's that island?
+  person: npc.mn05.pad-ra
+  stages:
+  - 0
+  - 10
+  - 12
   essential: false
   when:
     npcAlive: npc.mn05.nedhiel
-  intent: 'Livia Carro, Imperial female, quay merchant. Tells: by day at her boat, in the first fishers'' berth at the foot of the quay stair;
-    from dusk at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand. Does: nothing.'
+  intent: 'Pad-Ra, Argonian male, harbour smith. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on it, the House of
+    the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in the
+    water, crocodiles and worse. In their own words: the crocodiles out there have bitten through armour that he made himself. If anybody would
+    row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat in the first fishers'' berth, at the foot
+    of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and she tells stories about the island to anybody
+    who buys her a drink. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
+  uses:
+  - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
+  new: true
+- id: topic.mn05-that-island-dead
+  label: What's that island?
+  person: npc.mn05.pad-ra
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn05.nedhiel
+  intent: 'Pad-Ra, Argonian male, harbour smith. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on it, the House of
+    the Eye, with an eye over its door; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. In
+    their own words: the crocodiles out there have bitten through armour that he made himself. Nedhiel might have rowed there, and Nedhiel''s
+    dead. Her boat is still in the first fishers'' berth, at the foot of the quay stair, and nobody has the heart to move it. Does: nothing for
+    the quest. Anybody can ask, and nobody has to have sent them.'
   new: true
 - id: topic.mn05-island
   label: What's the House of the Eye?
@@ -3563,6 +3884,10 @@ topics:
     the island to anybody who buys her a drink. Does: sets stage 25.'
   uses:
   - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
   new: true
 - id: topic.mn05-island-dead
   label: What's the House of the Eye?
@@ -3584,13 +3909,70 @@ topics:
   label: Where do I find Nedhiel?
   person: npc.mn05.pad-ra
   stages:
+  - 0
+  - 10
+  - 12
   - 25
   - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
+  essential: false
+  when:
+    all:
+    - npcAlive: npc.mn05.nedhiel
+    - flag:
+      - flag.mn05.heard-nedhiel
+      - true
+  intent: 'Pad-Ra, Argonian male, harbour smith. Tells: by day at her boat, in the first fishers'' berth at the foot of the quay stair; from dusk
+    at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand. Does: nothing.'
+  new: true
+- id: topic.mn05-that-island
+  label: What's that island?
+  person: npc.mn05.wuleen-ja
+  stages:
+  - 0
+  - 10
+  - 12
   essential: false
   when:
     npcAlive: npc.mn05.nedhiel
-  intent: 'Pad-Ra, Argonian male, harbour smith. Tells: by day at her boat, in the first fishers'' berth at the foot of the quay stair; from dusk
-    at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand. Does: nothing.'
+  intent: 'Wuleen-Ja, Argonian female, the divers'' herb seller. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
+    it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by
+    what lives in the water, crocodiles and worse. In their own words: a potion will let you breathe the lake, and it won''t stop anything in
+    it from eating you. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat in
+    the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and she
+    tells stories about the island to anybody who buys her a drink. Does: nothing for the quest. Anybody can ask, and nobody has to have sent
+    them.'
+  uses:
+  - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
+  new: true
+- id: topic.mn05-that-island-dead
+  label: What's that island?
+  person: npc.mn05.wuleen-ja
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn05.nedhiel
+  intent: 'Wuleen-Ja, Argonian female, the divers'' herb seller. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
+    it, the House of the Eye, with an eye over its door; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles
+    and worse. In their own words: a potion will let you breathe the lake, and it won''t stop anything in it from eating you. Nedhiel might have
+    rowed there, and Nedhiel''s dead. Her boat is still in the first fishers'' berth, at the foot of the quay stair, and nobody has the heart
+    to move it. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
   new: true
 - id: topic.mn05-island
   label: What's the House of the Eye?
@@ -3609,6 +3991,10 @@ topics:
     stair, and she tells stories about the island to anybody who buys her a drink. Does: sets stage 25.'
   uses:
   - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
   new: true
 - id: topic.mn05-island-dead
   label: What's the House of the Eye?
@@ -3630,13 +4016,70 @@ topics:
   label: Where do I find Nedhiel?
   person: npc.mn05.wuleen-ja
   stages:
+  - 0
+  - 10
+  - 12
   - 25
   - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
+  essential: false
+  when:
+    all:
+    - npcAlive: npc.mn05.nedhiel
+    - flag:
+      - flag.mn05.heard-nedhiel
+      - true
+  intent: 'Wuleen-Ja, Argonian female, the divers'' herb seller. Tells: by day at her boat, in the first fishers'' berth at the foot of the quay
+    stair; from dusk at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand. Does: nothing.'
+  new: true
+- id: topic.mn05-that-island
+  label: What's that island?
+  person: npc.mn05.stands-in-rain
+  stages:
+  - 0
+  - 10
+  - 12
   essential: false
   when:
     npcAlive: npc.mn05.nedhiel
-  intent: 'Wuleen-Ja, Argonian female, the divers'' herb seller. Tells: by day at her boat, in the first fishers'' berth at the foot of the quay
-    stair; from dusk at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand. Does: nothing.'
+  intent: 'Stands-in-Rain, Argonian female, captain of the harbour watch. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone
+    house on it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is
+    killed by what lives in the water, crocodiles and worse. In their own words: a boat was stolen from under the town by strangers, and it drifted
+    home with nobody in it. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat
+    in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and
+    she tells stories about the island to anybody who buys her a drink. Does: nothing for the quest. Anybody can ask, and nobody has to have sent
+    them.'
+  uses:
+  - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
+  new: true
+- id: topic.mn05-that-island-dead
+  label: What's that island?
+  person: npc.mn05.stands-in-rain
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn05.nedhiel
+  intent: 'Stands-in-Rain, Argonian female, captain of the harbour watch. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone
+    house on it, the House of the Eye, with an eye over its door; nobody goes there, and whoever swims it is killed by what lives in the water,
+    crocodiles and worse. In their own words: a boat was stolen from under the town by strangers, and it drifted home with nobody in it. Nedhiel
+    might have rowed there, and Nedhiel''s dead. Her boat is still in the first fishers'' berth, at the foot of the quay stair, and nobody has
+    the heart to move it. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
   new: true
 - id: topic.mn05-island
   label: What's the House of the Eye?
@@ -3655,6 +4098,10 @@ topics:
     stair, and she tells stories about the island to anybody who buys her a drink. Does: sets stage 25.'
   uses:
   - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
   new: true
 - id: topic.mn05-island-dead
   label: What's the House of the Eye?
@@ -3676,14 +4123,71 @@ topics:
   label: Where do I find Nedhiel?
   person: npc.mn05.stands-in-rain
   stages:
+  - 0
+  - 10
+  - 12
   - 25
   - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
   essential: false
   when:
-    npcAlive: npc.mn05.nedhiel
+    all:
+    - npcAlive: npc.mn05.nedhiel
+    - flag:
+      - flag.mn05.heard-nedhiel
+      - true
   intent: 'Stands-in-Rain, Argonian female, captain of the harbour watch. Tells: by day at her boat, in the first fishers'' berth at the foot
     of the quay stair; from dusk at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand.
     Does: nothing.'
+  new: true
+- id: topic.mn05-that-island
+  label: What's that island?
+  person: npc.mn05.hears-no-thunder
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    npcAlive: npc.mn05.nedhiel
+  intent: 'Hears-No-Thunder, Argonian male, tree-minder of Truowa. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
+    it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by
+    what lives in the water, crocodiles and worse. In their own words: the fishing families teach their children to turn the boat round as soon
+    as they can see the whole of the eye. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s
+    at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that
+    stair, and she tells stories about the island to anybody who buys her a drink. Does: nothing for the quest. Anybody can ask, and nobody has
+    to have sent them.'
+  uses:
+  - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
+  new: true
+- id: topic.mn05-that-island-dead
+  label: What's that island?
+  person: npc.mn05.hears-no-thunder
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn05.nedhiel
+  intent: 'Hears-No-Thunder, Argonian male, tree-minder of Truowa. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
+    it, the House of the Eye, with an eye over its door; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles
+    and worse. In their own words: the fishing families teach their children to turn the boat round as soon as they can see the whole of the eye.
+    Nedhiel might have rowed there, and Nedhiel''s dead. Her boat is still in the first fishers'' berth, at the foot of the quay stair, and nobody
+    has the heart to move it. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
   new: true
 - id: topic.mn05-island
   label: What's the House of the Eye?
@@ -3702,6 +4206,10 @@ topics:
     half way up that stair, and she tells stories about the island to anybody who buys her a drink. Does: sets stage 25.'
   uses:
   - fact.mn05.nedhiel
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
   new: true
 - id: topic.mn05-island-dead
   label: What's the House of the Eye?
@@ -3723,11 +4231,27 @@ topics:
   label: Where do I find Nedhiel?
   person: npc.mn05.hears-no-thunder
   stages:
+  - 0
+  - 10
+  - 12
   - 25
   - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
   essential: false
   when:
-    npcAlive: npc.mn05.nedhiel
+    all:
+    - npcAlive: npc.mn05.nedhiel
+    - flag:
+      - flag.mn05.heard-nedhiel
+      - true
   intent: 'Hears-No-Thunder, Argonian male, tree-minder of Truowa. Tells: by day at her boat, in the first fishers'' berth at the foot of the
     quay stair; from dusk at the Half-Stair, half way up that stair, at the table nearest the steps. Each says it from where they stand. Does:
     nothing.'
@@ -3749,6 +4273,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: true
   when:
@@ -3764,9 +4289,15 @@ topics:
     - flag:
       - flag.mn05.over
       - false
-  intent: 'Nedhiel, Bosmer woman, found anywhere but her seat in the Half-Stair. Tells: no, and the player must be out of their mind. It''s the
-    House of the Eye out there, and nobody lands on it. If they want stories about it they can come to the Half-Stair in the evening, half way
-    up the quay stair, and buy her a drink. She''ll be at the table nearest the steps. Does: from stage 20, sets stage 25.'
+  intent: 'Nedhiel, Bosmer woman, found anywhere but her seat in the Half-Stair. She answers the same to somebody who was sent and to somebody
+    who only saw the island from the town. Tells: no, and the player must be out of their mind. That''s Xal-Bok, north-west of here. The old stone
+    house on it is the House of the Eye, nobody lands there, and what lives in the water kills anybody who swims it. If they want stories about
+    it they can come to the Half-Stair in the evening, half way up the quay stair, and buy her a drink. She''ll be at the table nearest the steps.
+    Does: from stage 20, sets stage 25.'
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
   new: true
 - id: topic.mn05-ned-evening
   label: Will you still take me to the island?
@@ -3785,6 +4316,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: false
   when:
@@ -3804,7 +4336,7 @@ topics:
     to the Half-Stair in the evening and they''ll go from there. Does: nothing.'
   new: true
 - id: topic.mn05-stories
-  label: I hear you have stories about the island.
+  label: Do you know any stories about the island?
   person: npc.mn05.nedhiel
   stages:
   - 0
@@ -3820,6 +4352,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: false
   when:
@@ -3832,8 +4365,50 @@ topics:
         counterAtLeast:
         - counter.mn05.drinks
         - 1
-  intent: 'Nedhiel, at her seat in the evening. Tells: she has plenty, and she''s thirsty. Anything with alcohol in it will do, the player''s
-    own or something off Hums-at-Dusk''s shelf. Does: from stage 20, sets stage 25.'
+  intent: 'Nedhiel, at her seat in the evening. Tells: Xal-Bok? She has plenty. It''s north-west of the town, with the House of the Eye on it,
+    and what lives in the water kills anybody who swims there. She''d know, because she has a boat of her own, down in the first fishers'' berth
+    at the foot of the stair, and she''s out on that lake every day. But she''s thirsty. Anything with alcohol in it will do, the player''s own
+    or something off Hums-at-Dusk''s shelf. Does: from stage 20, sets stage 25.'
+  grants:
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
+  new: true
+- id: topic.mn05-stories-more
+  label: Do you know any more about the island?
+  person: npc.mn05.nedhiel
+  stages:
+  - 0
+  - 10
+  - 12
+  - 20
+  - 25
+  - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
+  essential: false
+  when:
+    all:
+    - speakerAt: mark.mn05.nedhiel-seat
+    - flag:
+      - flag.mn05.persuaded
+      - false
+    - counterAtLeast:
+      - counter.mn05.drinks
+      - 1
+    - not:
+        counterAtLeast:
+        - counter.mn05.drinks
+        - 3
+  intent: 'Nedhiel, at her seat, after one drink or two. Tells: she does, and her cup''s empty. She''s thirsty again. Anything with alcohol in
+    it will do, and Hums-at-Dusk has a shelf full of it. Does: from stage 20, sets stage 25.'
   new: true
 - id: topic.mn05-drink-1
   label: Here's a drink. Tell me about the island.
@@ -3852,6 +4427,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: true
   when:
@@ -3867,9 +4443,11 @@ topics:
     - hasKind:
       - alcohol
       - 1
-  intent: 'Nedhiel, at her seat. Tells: she drinks to the player''s health. Nobody lands on the island. Some strangers did try it. They stole
-    a boat from under the town one night and rowed out towards the eye, and the boat came back by itself. Nobody has seen them since. She''s asked
-    whether she''d go, and she laughs: no. Does: takes one drink with alcohol in it; from stage 20, sets stage 25.'
+  intent: 'Nedhiel, at her seat. Tells: she drinks to the player''s health. Xal-Bok is north-west of the town, and nobody lands there, because
+    what lives in the water kills anybody who swims it. Some strangers did try it. They stole a boat from under the town one night and rowed out
+    towards the eye, and the boat came back by itself. Nobody has seen them since. She''s asked whether she''d go, and she laughs: no. She has
+    her own boat, down in the first fishers'' berth, and she has never rowed anybody there. Does: takes one drink with alcohol in it; from stage
+    20, sets stage 25.'
   uses:
   - fact.mn05.boat-came-back
   grants:
@@ -3879,6 +4457,9 @@ topics:
   - addCounter:
     - counter.mn05.drinks
     - 1
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
   new: true
 - id: topic.mn05-drink-2
   label: Have another. What else do you know?
@@ -3897,6 +4478,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: true
   when:
@@ -3946,6 +4528,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: true
   when:
@@ -3992,6 +4575,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: true
   when:
@@ -4031,6 +4615,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: true
   when:
@@ -4052,6 +4637,35 @@ topics:
     - flag.mn05.walks
     - true
   new: true
+- id: topic.mn05-walking
+  label: Are we going now?
+  person: npc.mn05.nedhiel
+  stages:
+  - 0
+  - 10
+  - 12
+  - 20
+  - 25
+  - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
+  essential: false
+  when:
+    all:
+    - not:
+        speakerAt: mark.mn05.berth
+    - flag:
+      - flag.mn05.walks
+      - true
+  intent: 'Nedhiel, on her way down to her boat and not there yet. Tells, in these words: "At the boat." Does: nothing.'
+  new: true
 - id: topic.mn05-ready
   label: I'm ready.
   person: npc.mn05.nedhiel
@@ -4069,6 +4683,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: true
   when:
@@ -4078,7 +4693,7 @@ topics:
       - flag.mn05.walks
       - true
   intent: 'Nedhiel, beside her boat in the dark. Tells: get in and sit still, and keep your hands out of the water. Does: the screen goes black,
-    and the player, Nedhiel and the boat are on the shore of Xal-Bok; from stage 20 to 30, sets stage 40.'
+    and the player, Nedhiel and the boat are on the broken jetty at Xal-Bok; from stage 20 to 30, sets stage 40.'
   grants:
   - fadeToBlack:
     - 2
@@ -4094,6 +4709,9 @@ topics:
     - true
   - setFlag:
     - flag.mn05.walks
+    - false
+  - setFlag:
+    - flag.mn05.lake-in
     - false
   new: true
 - id: topic.mn05-back
@@ -4113,6 +4731,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: true
   when:
@@ -4121,8 +4740,8 @@ topics:
     - flag:
       - flag.mn05.over
       - true
-  intent: 'Nedhiel, on the shore of Xal-Bok. Tells: gladly. Get in. Does: the screen goes black, and the player, Nedhiel and the boat are at her
-    berth in Truowa.'
+  intent: 'Nedhiel, on the broken jetty at Xal-Bok. Tells: gladly. Get in. Does: the screen goes black, and the player, Nedhiel and the boat are
+    at her berth in Truowa.'
   grants:
   - fadeToBlack:
     - 2
@@ -4154,6 +4773,7 @@ topics:
   - 60
   - 65
   - 70
+  - 72
   - 75
   essential: false
   when:
@@ -4162,8 +4782,40 @@ topics:
     - flag:
       - flag.mn05.over
       - true
-  intent: 'Nedhiel, on the shore of Xal-Bok. Tells: somebody has to look after the boat. The last people who came here didn''t leave anybody with
-    theirs, and it went home without them. She''ll be here when the player comes out. Does: nothing.'
+  intent: 'Nedhiel, on the broken jetty at Xal-Bok. Tells: somebody has to look after the boat. The last people who came here didn''t leave anybody
+    with theirs, and it went home without them. She''ll be here when the player comes out. Does: nothing.'
+  new: true
+- id: topic.mn05-shaking
+  label: What happened out here?
+  person: npc.mn05.nedhiel
+  stages:
+  - 0
+  - 10
+  - 12
+  - 20
+  - 25
+  - 30
+  - 32
+  - 40
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 72
+  - 75
+  essential: false
+  when:
+    all:
+    - speakerAt: mark.mn05.isle-nedhiel
+    - flag:
+      - flag.mn05.over
+      - true
+    - flag:
+      - flag.mn05.lake-in
+      - true
+  intent: 'Nedhiel, on the broken jetty at Xal-Bok, after the lake has come into the house. Tells, in one line: the whole island shook, and she
+    held on to the boat and didn''t know whether the player was coming out again. Does: nothing.'
   new: true
 - id: topic.mn05-after-island
   label: Can you take me to the island?
@@ -4238,6 +4890,22 @@ topics:
     - flag.mn05.walks
     - true
   new: true
+- id: topic.mn05-after-walking
+  label: Are we going now?
+  person: npc.mn05.nedhiel
+  stages:
+  - 90
+  - 95
+  essential: false
+  when:
+    all:
+    - not:
+        speakerAt: mark.mn05.berth
+    - flag:
+      - flag.mn05.walks
+      - true
+  intent: 'Nedhiel, on her way down to her boat and not there yet. Tells, in these words: "At the boat." Does: nothing.'
+  new: true
 - id: topic.mn05-after-ready
   label: I'm ready.
   person: npc.mn05.nedhiel
@@ -4268,6 +4936,28 @@ topics:
   - setFlag:
     - flag.mn05.walks
     - false
+  - setFlag:
+    - flag.mn05.lake-in
+    - false
+  new: true
+- id: topic.mn05-after-shaking
+  label: What happened out here?
+  person: npc.mn05.nedhiel
+  stages:
+  - 90
+  - 95
+  essential: false
+  when:
+    all:
+    - speakerAt: mark.mn05.isle-nedhiel
+    - flag:
+      - flag.mn05.over
+      - true
+    - flag:
+      - flag.mn05.lake-in
+      - true
+  intent: 'Nedhiel, on the broken jetty at Xal-Bok, after the lake has come into the house. Tells, in one line: the whole island shook, and she
+    held on to the boat and didn''t know whether the player was coming out again. Does: nothing.'
   new: true
 - id: topic.mn05-after-back
   label: Take me back to Truowa.
@@ -4282,7 +4972,7 @@ topics:
     - flag:
       - flag.mn05.over
       - true
-  intent: 'Nedhiel, on the shore of Xal-Bok. Tells: she was hoping the player would say that. Get in. Does: the way back, as at topic.mn05-back.'
+  intent: 'Nedhiel, on the broken jetty at Xal-Bok. Tells: she was hoping the player would say that. Get in. Does: the way back, as at topic.mn05-back.'
   grants:
   - fadeToBlack:
     - 2

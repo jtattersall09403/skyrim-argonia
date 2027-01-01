@@ -1194,11 +1194,6 @@
     "MN05"
    ]
   },
-  "trigger.death:person@inside > trigger.line:topic:person@inside": {
-   "used_by": [
-    "MN05"
-   ]
-  },
   "trigger.death:person@inside > trigger.take:container@outside": {
    "used_by": [
     "MN14"

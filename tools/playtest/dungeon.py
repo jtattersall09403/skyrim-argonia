@@ -316,6 +316,11 @@ class Walk:
     def has(self, ref) -> bool:
         return self.s["in"] and ref in (part(self.stop, self.g.R.id).get("has") or [])
 
+    def past(self, ref) -> bool:
+        """Whether the player has gone past the place where `ref` stands: it has been shown as it goes, or lies behind them."""
+        n = next((i for i, s in enumerate(self.stops, 1) if ref in (part(s, self.g.R.id).get("has") or [])), None)
+        return self.s["in"] and n is not None and (self.s["at"] > n or self.s["at"] == n and str(n) in self.s["tried"])
+
     def sides(self) -> list[int]:
         """The side branches that hang on the place the player stands in."""
         out, n = [], self.s["at"]
