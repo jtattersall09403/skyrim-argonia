@@ -449,6 +449,7 @@ def add(lane: str, scenes: str = "", kit: Path | None = None, latest: bool = Fal
     dst.rename(shown)
     if n := sum(len(v) for s in out for v in (s.get("owed") or {}).values()):
         (kit / "work/of-the-page").write_text(pin)
+        shutil.rmtree(packed)          # the store has it, and the checkout waits for its drawing
         print(f"{n} views and rooms have a picture to be drawn, when the page is published: people_kits draw {lane}")
     elif own:
         away(kit)
