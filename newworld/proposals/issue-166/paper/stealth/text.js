@@ -6,12 +6,11 @@ const boxAt = b => T(b[0], b[1], b[2], [b[3], b[4]], { size: b.slice(5), solid: 
 const man = (id, name, o) => { const r = ROUNDS[id]; return { id, name, map: r.map, at: r.at, see: 60, wide: 95, hear: 1, life: 2, speed: 4.4, shout: 16, face: r.face || (r.patrol && r.patrol[0].face), ...(r.patrol ? { patrol: r.patrol.map(({ at, wait, face }) => ({ at, wait, face })) } : {}), ...(r.state ? { state: r.state } : {}), ...o }; };
 const foes = [
   man("lookout", "A lookout on a platform", { holds: true }), man("spear", "A man with a spear"),
-  man("carrier", "A man with a lantern"), man("bucket", "A young man with two buckets"), man("float", "A man in the water"), man("jailer", "The jailer", { life: 4 }), man("drafts", "A man looking for a game"),
+  man("carrier", "A man with a lantern"), man("bucket", "A young man with two buckets"), man("jailer", "The jailer", { life: 4 }), man("drafts", "A man looking for a game"),
   man("cook", "The cook"), man("mender", "A man sewing harness"), man("porter", "The porter", { life: 4 }), man("groom", "An old man in the stable"), man("bracken", "A man asleep in the moss"),
-  man("sleep1", "A man asleep"), man("sleep2", "A man asleep on his back"), man("sleep3", "A man in the far bunk"), man("lamp", "A man with a torch"), man("winder", "A man with a pot of coals"), man("stairman", "A man against the door", { life: 4 }),
+  man("sleep1", "A man asleep"), man("sleep2", "A man asleep on his back"), man("sleep3", "A man in the far bunk"), man("lamp", "A man with a torch"), man("stairman", "A man against the door", { life: 4 }),
   man("sentry1", "The sentry on the south wall"), man("sentry2", "The sentry on the east wall"), man("thief", "A man who steals from the others"), man("slops", "A man at a hole in the wall"),
   man("leader", "The bandits' leader", { life: 8, stays: true }), man("guard", "A guard at the head of the stair", { life: 4, stays: true }), man("dice1", "A man throwing dice", { stays: true }), man("dice2", "Another man at the dice", { stays: true }),
-  { id: "face", map: "third", at: [19, 25], face: "S", state: "hid", name: "The leader, at the window", see: 60, hear: 0, deaf: true, holds: true, stays: true, life: 8 },
   { id: "above", map: "gutter", at: [27, 7], face: "S", state: "still", name: "The jailer, overhead", see: 60, hear: 1, holds: true, stays: true, life: 4 },   // the jailer's place on the map of the drain under him: minds.js moves him
   { id: "captive", map: "cellar", at: [31, 14], face: "W", name: "The prisoner", friend: true }
 ];
@@ -25,7 +24,7 @@ const things = [
   T("moss", "cyl", "ground", [8, 24], { size: [2, 1.6, .8], colour: "#6f7f4a" }), T("rambeam", "box", "ground", [8, 27.5], { size: [3, .4, .4], colour: "#5a3a1c" }),
   T("purse", "item", "first", [22, 26]), T("wristbands", "box", "first", [29, .7], { size: [3, .35, .3], colour: "#b9873a" }), T("burningbow", "item", "first", [40, 1], { size: [.5, 1, .2] }), T("fig", "root", "first", [40, 24], { size: [1, 7, 1], colour: "#55783f" }),
   T("silver", "table", "third", [27, 18], { size: [.6, 1.2, 1], solid: false }), T("rungs", "ladder", "third", [25, 4], { size: [.3, .6, 5] }), T("hoist", "box", "third", [20, 28.3], { size: [1.8, 1.2, .2], colour: "#80643e" }),
-  T("chest", "chest", "top", [21, 14]),
+  T("chest", "chest", "top", [21, 14]), T("workbench", "table", "top", [21, 23.3], { size: [2.4, .6, .9] }),
   T("post", "cyl", "field", [40, 46], { size: [2, 1, 5], solid: false }),
   T("frontdoor", "door", "field", [43, 34], { size: [2, 0.3, 2.6] }),
   T("hatchladder", "ladder", "cellar", [1, 4], { size: [0.3, 1, 1] }),

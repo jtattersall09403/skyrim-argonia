@@ -33,7 +33,7 @@ function geometry() {
   h.r(37, 15, 1, 1, "."); h.r(35, 16, 4, 11, "."); h.r(40, 0, 1, 28, "e"); h.r(39, 6, 1, 1, "v"); h.r(39, 12, 1, 1, "W"); h.r(39, 20, 1, 1, "w"); h.r(40, 20, 1, 8, "T"); h.r(34, 18, 1, 1, "z");
   /* the second floor, ten metres up: the wall walk, the rooms inside it, and the soldiers' room in the tower */
   const t = grid(40, 30); t.r(13, 0, 27, 30, "#"); t.r(0, 24, 40, 6, "#");
-  t.r(1, 25, 38, 4, "."); t.r(35, 1, 4, 28, "."); t.r(36, 25, 3, 4, "#"); t.r(37, 27, 2, 2, "."); t.r(36, 28, 1, 1, "."); t.r(34, 15, 1, 1, "."); t.r(27, 13, 7, 10, "."); t.r(31, 12, 1, 1, "."); t.r(27, 1, 7, 11, "."); t.r(25, 11, 1, 4, "."); t.r(26, 11, 1, 1, ".");
+  t.r(1, 25, 38, 4, "."); t.r(35, 1, 4, 28, "."); t.r(36, 25, 3, 4, "#"); t.r(37, 27, 2, 2, "."); t.r(36, 28, 1, 1, "."); t.r(34, 15, 1, 1, "."); t.r(27, 13, 7, 10, "."); t.r(31, 12, 1, 1, "."); t.r(27, 1, 7, 11, ".");
   t.r(14, 13, 11, 10, "."); t.r(22, 23, 1, 2, "."); t.r(24, 3, 2, 2, "V"); t.r(26, 4, 1, 1, "H"); "abcdefghi".split("").forEach((k, i) => t.r(14, 14 + i, 1, 1, k));
   /* the top, eighteen metres up: the soldiers' room, with the mouth of the well, the strongroom, and the hall */
   const p = grid(40, 30); p.r(12, 0, 20, 26, "#"); p.r(16, 1, 11, 5, ":"); p.r(24, 3, 2, 2, "V"); p.r(18, 6, 1, 1, ":"); p.r(16, 7, 11, 5, ":"); p.r(24, 7, 1, 4, "#"); p.r(24, 11, 1, 1, ":"); p.r(25, 7, 2, 5, ":"); p.r(19, 12, 1, 1, ":");
@@ -50,33 +50,29 @@ const at = (x, y, wait, face, say) => ({ at: [x, y], wait: wait || 0, face, say 
 const ROUNDS = {
   lookout: { map: "field", at: [40, 45], see: 140, sneak: 8, patrol: [at(40, 45, 28, "E", "watches the road, facing east"), at(39, 45, 8, "W", "drinks from the jug on the west rail, facing west over the stumps")] },
   spear: { map: "field", at: [20, 7], sneak: 8, patrol: [at(20, 7, 6, "N", "looks over the ring wall, facing north"), at(20, 35, 25, "S", "warms his hands at the fire, with his back to the yard")] },
-  carrier: { map: "cellar", at: [10, 13], torch: 4, patrol: [at(10, 13, 26, "E", "packs mud into the first rat hole, facing the east wall"), at(10, 13, 8, "W", "turns round and shines the lantern at the sacks across the room, facing west"), at(10, 21, 26, "E", "packs mud into the second rat hole, facing the east wall"), at(10, 21, 8, "W", "turns round and shines the lantern across the room, facing west")] },
+  carrier: { map: "cellar", at: [10, 13], torch: 4, patrol: [at(10, 13, 26, "E", "packs mud into the first rat hole, facing the east wall"), at(10, 13, 8, "W", "turns round and looks across the room, facing west"), at(10, 21, 26, "E", "packs mud into the second rat hole, facing the east wall"), at(10, 21, 8, "W", "turns round and looks across the room, facing west")] },
   bucket: { map: "cellar", at: [24, 25], see: 60, patrol: [at(24, 25, 8, "W", "fills two buckets, facing west over the water"), at(24, 14, 0), at(15, 14, 20, "N", "strains them through a cloth into the cask, for leeches, facing north"), at(24, 14, 0)] },
-  float: { map: "cellar", at: [17, 18], face: "N", patrol: null },
   jailer: { map: "cellar", at: [27, 3], torch: 4, patrol: [at(27, 3, 14, "N", "drinks at his table at the north end, facing north"), at(28, 9, 5, "S", "holds the lantern over the first grating and looks down"), at(28, 13, 5, "S", "holds it over the second, by the prisoner's door"), at(28, 20, 5, "S", "holds it over the third"), at(28, 23, 22, "S", "warms his hands at the brazier at the south end, facing south")] },
   drafts: { map: "cellar", at: [37, 1], patrol: [at(37, 1, .1, "S", "comes down the stair"), at(34, 3, 25, "W", "sits down at the board to wait for the jailer, facing west"), at(28, 3, 400, "W", "plays at the jailer's own table")] },
   cook: { map: "ground", at: [37, 12], patrol: [at(37, 12, 10, "E", "fills a bowl at the hearth, facing east"), at(36, 27, 0), at(27, 27, 0), at(16, 27, 13, "W", "puts the bowl on the bench by the front door, facing west"), at(25, 27, 0), at(36, 27, 0)] },
   mender: { map: "ground", at: [15, 14], patrol: [at(15, 14, 8, "E", "holds the harness up to the firelight to see his stitches, facing east"), at(15, 14, 14, "N", "stitches at his bench against the north wall, facing north")] },
-  porter: { map: "ground", at: [20, 15], patrol: [at(20, 15, 9.6, "N", "warms himself at the fire, facing north"), at(19, 28, 18, "S", "looks out through the hole in the front door, facing south")] },
-  groom: { map: "ground", at: [7, 3], sneak: 8, patrol: [at(7, 3, 10, "N", "fills the manger, facing north"), at(2, 18, 10, "S", "forks straw, facing south")] },
+  porter: { map: "ground", at: [20, 15], patrol: [at(20, 15, 9, "N", "warms himself at the fire, facing north"), at(19, 28, 12, "S", "looks out through the hole in the front door, facing south")] },
+  groom: { map: "ground", at: [7, 3], sneak: 8, patrol: [at(7, 3, 10, "N", "fills the manger, facing north"), at(2, 18, 14, "S", "forks straw, facing south")] },
   bracken: { map: "ground", at: [8, 24], state: "asleep", face: "W", patrol: null },
   sleep1: { map: "first", at: [17, 25], state: "asleep", face: "N", patrol: null },
   sleep2: { map: "first", at: [26, 22], state: "asleep", face: "N", patrol: null },
   sleep3: { map: "first", at: [31, 25], face: "S", patrol: null },   // the one who isn't asleep
-  lamp: { map: "first", at: [31, 12], torch: 4, patrol: [at(31, 12, 5, "S", "holds his torch up at the bunkroom door, facing south"), at(29, 12, 0), at(29, 3, 4, "N", "looks at the wristbands on the wall, facing north"), at(29, 3, 4, "S", "turns round and holds the torch up to the room"), at(36, 4, 6, "E", "looks out of the window, facing east"), at(36, 12, 0)] },
+  lamp: { map: "first", at: [31, 12], torch: 4, patrol: [at(31, 12, 5, "S", "holds his torch up at the bunkroom door, facing south"), at(29, 12, 0), at(29, 3, 4, "N", "looks at the wristbands on the wall, facing north"), at(29, 3, 4, "S", "turns round and holds the torch up to the room"), at(36, 4, 4, "E", "looks out of the window, facing east"), at(36, 12, 0)] },
   stairman: { map: "first", at: [37, 17], face: "S", patrol: null },
-  winder: { map: "first", at: [38, 14], patrol: [at(38, 14, 27, "E", "warms his hands over a pot of coals, facing east"), at(37, 7, 8, "E", "gets some air at the window, facing east")] },
-  sentry1: { map: "third", out: 1, sneak: 8, at: [33, 26], patrol: [at(33, 26, 8, "E", "stands at the corner end of his stretch, facing east"), at(6, 26, 12, "W", "leans on the parapet at the far west end, facing west")] },
-  sentry2: { map: "third", out: 1, sneak: 8, at: [37, 20], patrol: [at(37, 20, 6, "S", "stands at the corner end of his stretch, facing south"), at(37, 2, 8, "N", "looks out at the north end, facing north")] },
+  sentry1: { map: "third", out: 1, sneak: 8, at: [33, 26], patrol: [at(33, 26, 8, "E", "stands at the corner end of his stretch, facing east"), at(20, 26, 8, "W", "leans on the parapet at the west end of his stretch, facing west")] },
+  sentry2: { map: "third", out: 1, sneak: 8, at: [37, 20], patrol: [at(37, 20, 6, "S", "stands at the corner end of his stretch, facing south"), at(37, 2, 6, "N", "looks out at the north end, facing north")] },
   thief: { map: "third", at: [28, 18], patrol: [at(28, 18, 9, "W", "picks through the silver on the table, standing, facing west"), at(28, 18, 5, "E", "turns round and looks at the room and the door")] },
-  beer: { map: "third", at: [15, 13], torch: 3, gone: 1, patrol: null },   // the man who fetches the beer, down from the hall with a candle: up there he's dice2, and prove.js sends him down when the leader leaves the window
-  face: { map: "third", at: [19, 25], out: 1, ez: 7.6, patrol: [{ ...at(19, 25, 65, "S", "is away from the window"), gone: 1 }, at(19, 25, 17, "S", "leans out of the great window over the wall walk, facing south")] },   // the leader, as he's seen from outside
-  faceF: { map: "field", at: [43, 34], out: 1, ez: 19.6, patrol: [{ ...at(43, 34, 65, "S", "is away from the window"), gone: 1 }, at(43, 34, 17, "S", "leans out of the great window, seen from the field")] },
+  beer: { map: "third", at: [15, 13], torch: 3, gone: 1, patrol: null },   // the man who fetches the beer, down from the hall with a candle: up there he's dice2, and prove.js sends him down when the leader leaves his workbench
   slops: { map: "third", at: [28, 5], face: "W", patrol: null },
-  leader: { map: "top", at: [19, 16], patrol: [at(19, 16, 34, "S", "sits in his chair, facing south"), at(16, 19, 0), at(18, 23, 17, "S", "stands in the great window and shouts down to the lookout, facing south"), at(16, 19, 0), at(19, 14, 11, "N", "beats on the iron door, facing north, and nobody on the two top floors hears anything else")] },
+  leader: { map: "top", at: [19, 16], patrol: [at(19, 16, 34, "S", "sits in his chair, facing south"), at(16, 19, 0), at(21, 22, 17, "S", "looks over the tools on his workbench by the south wall, facing south"), at(16, 19, 0), at(19, 14, 10, "N", "beats on the iron door, facing north, and nobody on the two top floors hears anything else")] },
   guard: { map: "top", at: [17, 21], face: "W", patrol: null },
   dice1: { map: "top", at: [28, 18], face: "S", patrol: null },
-  dice2: { map: "top", at: [28, 21], face: "N", patrol: null }   // goes down for beer when the leader leaves the window, and brings it to the front of the chair
+  dice2: { map: "top", at: [28, 21], face: "N", patrol: null }   // goes down for beer when the leader leaves his workbench, and brings it to the front of the chair
 };
 for (const r of Object.values(ROUNDS)) { r.see = r.see || 44; r.wide = r.wide || 90; r.hear = r.hear || 2; }
 const BOXES = [ // what hides somebody, [id, kind, map, x, y, wide, deep, high]
@@ -85,7 +81,7 @@ const BOXES = [ // what hides somebody, [id, kind, map, x, y, wide, deep, high]
 ];
 const DOORS = [["ground", 26, 27], ["first", 29, 9], ["first", 33, 4], ["first", 36, 9], ["first", 37, 15], ["third", 34, 15], ["third", 31, 12], ["third", 22, 23], ["top", 19, 12]];   // shut unless somebody's in them
 const LAMPS = [["postlamp", "field", 40, 46, 5], ["doorfire", "field", 43, 36, 9], ["yardfire", "field", 21, 34, 7], ["casklamp", "cellar", 16, 13, 9], ["walklamp", "cellar", 25, 22, 9], ["jaillamp", "cellar", 27, 2, 4], ["jailfire", "cellar", 27, 23, 4], ["boardlamp", "cellar", 35, 1, 5],
-  ["kitchenfire", "ground", 38, 12, 11], ["kitchenlamp", "ground", 32, 24, 8], ["hallfire", "ground", 20, 13, 10], ["benchlamp", "ground", 14, 14, 6], ["stablelow", "ground", 7, 10, 9], ["stablelamp", "first", 7, 10, 9], ["coals", "first", 38, 13, 4], ["stairlamp", "first", 37, 23, 6], ["wallfire", "third", 28, 27, 7], ["postlight", "third", 38, 23, 7], ["desklamp", "third", 27, 18, 4], ["slopslamp", "third", 27, 7, 8], ["passlamp", "third", 25, 11, 6], ["hanging", "top", 19, 17, 9], ["dicelamp", "top", 28, 20, 5]];
+  ["kitchenfire", "ground", 38, 12, 11], ["kitchenlamp", "ground", 32, 24, 8], ["hallfire", "ground", 20, 13, 10], ["benchlamp", "ground", 14, 14, 6], ["stablelow", "ground", 7, 10, 9], ["stablelamp", "first", 7, 10, 9], ["coals", "first", 38, 13, 4], ["stairlamp", "first", 37, 23, 6], ["wallfire", "third", 28, 27, 7], ["postlight", "third", 38, 23, 7], ["desklamp", "third", 27, 18, 4], ["slopslamp", "third", 27, 7, 8], ["hanging", "top", 19, 17, 9], ["dicelamp", "top", 28, 20, 5]];
 
 
 const st = (o, from, step, say) => Object.fromEntries(o.split("").map((c, i) => [c, { h: Math.round((from + step * i) * 100) / 100, say }]));
@@ -94,7 +90,7 @@ const LEGEND = {
   cellar: { ...st("abcdef", 3, -.5, "the coal chute, sloping down"), "~": { h: -3, ceil: 8, pool: "vault", say: "black water" }, s: { h: -1.2, ceil: 6.2, pool: "vault", say: "steps under the water" }, V: { h: -4, ceil: 13, pool: "well", say: "the cistern under the well" }, D: { h: -2.5, ceil: 13, pool: "well", say: "the mouth of the drain, under water" } },
   gutter: { g: { say: "wet stone, with iron bars overhead" } },
   ground: { t: { h: .9, say: "a long kitchen table" }, ...st("123456", .5, .5, "steps going up") },
-  first: { T: { say: "the trunk of a tree that grows out of the wall, leaning up to the turret" }, z: { wall: 1, see: 1, say: "a slot in the wall, as wide as a hand" }, u: { h: -6, ceil: 11, say: "the stable floor, 6 m down" }, S: { h: -4, ceil: 9, say: "the top of a stall wall, below" }, B: { say: "a burnt roof beam, half a metre wide, with the stable 6 m below" }, R: { loud: 1, say: "a beam charred to flakes, which drops soot" }, b: { loud: 1, say: "loose boards, which creak" }, L: { h: 2.2, say: "a stone shelf, 2.2 m up" }, m: { h: 1.5, say: "the shelf broken down into steps" }, n: { h: .8, say: "the shelf broken down into steps" }, e: { say: "a stone ledge outside the wall, 6 m above the ground" }, v: { h: .9, say: "a window without glass, its sill .9 m up" }, W: { h: 9, say: "a dirty window" }, w: { h: 9, say: "a dirty window" } },
+  first: { T: { say: "the trunk of a fig tree that's rooted on the ledge, leaning up to the turret" }, z: { wall: 1, see: 1, say: "a slot in the wall, as wide as a hand" }, u: { h: -6, ceil: 11, say: "the stable floor, 6 m down" }, S: { h: -4, ceil: 9, say: "the top of a stall wall, below" }, B: { say: "a burnt roof beam, half a metre wide, with the stable 6 m below" }, R: { loud: 1, say: "a beam charred to flakes, which drops soot" }, b: { loud: 1, say: "loose boards, which creak" }, L: { h: 2.2, say: "a stone shelf, 2.2 m up" }, m: { h: 1.5, say: "the shelf broken down into steps" }, n: { h: .8, say: "the shelf broken down into steps" }, e: { say: "a stone ledge outside the wall, 6 m above the ground" }, v: { h: .9, say: "a window without glass, its sill .9 m up" }, W: { h: 9, say: "a dirty window" }, w: { h: 9, say: "a dirty window" } },
   third: { V: { h: -18, ceil: 40, pool: "well2", say: "the well, black all the way down" }, H: { h: 1, say: "the lip inside the slop hole" }, ...st("abcdefghi", .6, .6, "the stair up to the hall") },
   top: { "_": { say: "hall floor" }, V: { h: -24, ceil: 40, pool: "well3", say: "the well, black all the way down" }, ":": { say: "old stone, deep in dust" }, o: { say: "spilt oil" }, y: { h: .4, say: "the great window's sill, with nothing beyond it" } }
 };
@@ -102,7 +98,7 @@ const LEGEND = {
 /* What these people do that isn't in their rounds: how far they notice somebody (the plan's own distances, the same as prove.js), the lights they carry, the doors, the hammer, and everybody who answers something. Nothing is kept outside g.v. */
 const DIRSOF = { E: 0, SE: Math.PI / 4, S: Math.PI / 2, W: Math.PI, N: -Math.PI / 2 };
 const CARRY = { carrier: "lantern", jailer: "jaillantern", lamp: "torchlight", dice2: "candle" };
-const DOORID = { "ground26,27": "kitchendoor", "first29,9": "odoorA", "first33,4": "odoorB", "first36,9": "odoorC", "third34,15": "countdoor", "third31,12": "northdoor", "third22,23": "messdoor" }, OFFICE = ["odoorA", "odoorB", "odoorC"];
+const DOORID = { "ground26,27": "kitchendoor", "first29,9": "odoorA", "first33,4": "odoorB", "first36,9": "odoorC", "third34,15": "countdoor", "third31,12": "northdoor", "third22,23": "messdoor" };
 function minds(g) {
   const foe = id => g.s.foes[id], alive = id => foe(id).life > 0 && !foe(id).gone, calm = id => alive(id) && ["patrol", "still", "asleep", "sent"].includes(foe(id).state);
   const at = (id, i) => { const f = foe(id); return f.life > 0 && f.state === "patrol" && f.w > 0 && f.i % ROUNDS[id].patrol.length === i; };
@@ -118,49 +114,42 @@ function minds(g) {
     if (clear && a <= 95 * Math.PI / 180) return .9 + 1.8 * (1 - r / reach); if (q || v.hammer && ["third", "top"].includes(s.map) || o.deaf) return 0; return r < (clear ? near : wall) * (up ? 2 : 1) ? 1.6 : 0; };
   g.on("alert", id => { const s = g.s, f = foe(id), r = ROUNDS[id]; if (f.state === "hid") return 0;
     if (id === "above") { const d = Math.hypot(s.x - f.x, s.y - f.y), iron = [-.3, -.15, 0, .15, .3].some(k => g.tile("gutter", s.x, s.y + k).c === "g"), q = still(); return s.x < 29 && (iron ? d < (q ? 4 : 5) : !q && d < 1.5 * (fast() ? 3 : 1)) ? 2.4 : 0; }   // from over the drain he sees and hears only through the iron
-    if (!r || id === "face" || g.foeDef[id].friend) return 0;
+    if (!r || g.foeDef[id].friend) return 0;
     if (f.state === "asleep") { if (!still() && g.dist(f.x, f.y) < 1.5) g.suspect(id, [s.x, s.y]); return 0; }
     if (id === "stairman" && s.y > 15 && s.x < 34.6) return 0;
     if (s.map === "third" && !r.out && outdoors() && !["thief", "slops", "dice2"].includes(id)) return 0;
     if (id === "groom" && s.map === "first") { if (s.x > 13.9 || g.floor("first", s.x, s.y) < -1) return s.x > 13.9 ? 0 : 1; const z1 = g.floor("first", s.x, s.y) + .9; return seen(f, 8, { high: 6, line: () => { for (let k = .04; k < 1; k += .04) { const x = f.x + (s.x - f.x) * k, y = f.y + (s.y - f.y) * k, c = g.tile("first", x, y); if (c.wall || c.none || !"uSBR".includes(c.c) && c.h > -4.4 + (z1 + 4.4) * k) return false; } return true; } }); }
     return seen(f, r.sneak || 10, { out: outdoors() && r.out || s.map === "field", ez: g.z(f.map, f.x, f.y) + 1.6 }); });
-  /* being noticed out of the big window */
-  const far = (key, a, dt, then) => { v.farsus = v.farsus || {}; const n = Math.max(0, Math.min(1, (v.farsus[key] || 0) + (a ? a * dt : -.15 * dt))); if (n >= 1) { v.farsus[key] = 0; then(); } else v.farsus[key] = n; };
   g.on("tick", dt => {
     const s = g.s, J = foe("jailer"), L = foe("leader"), A = foe("above");
     if (J.life > 0 && J.y > 7 && J.y < 24.5 && J.x < 29) { if (A.state === "hid") A.state = "still"; if (A.state === "still") { A.x = J.x; A.y = J.y; A.face = J.face; } } else A.state = "hid";
-    const face = v.facein > s.t || !(L.life > 0) || !at("leader", 2) ? 0 : 1, F = foe("face"); if (face && ["field", "third"].includes(s.map)) { if (F.state === "hid" || F.map !== s.map) { s.map === "field" ? g.place("face", "field", [43, 34], "S") : g.place("face", "third", [19, 25], "S"); F.state = "still"; F.vis = 0; } const ez = s.map === "field" ? 19.6 : 7.6; F.face = Math.PI / 2; far("face", outdoors() ? seen(F, 10, { out: 1, ez, high: ez - 1.6, deaf: 1 }) : 0, dt, () => { v.facein = s.t + 60; for (const id of s.map === "field" ? ["lookout", "spear"] : ["sentry1", "sentry2"]) if (alive(id)) g.wake(id); }); } else if (F.state !== "hid") { F.state = "hid"; F.vis = 0; }
     const n = Math.floor(s.t * 5); if (v._m === n) return; v._m = n;
     /* the hammer covers every noise on the two top floors */
     const hammer = at("leader", 4); v.hammer = hammer ? 1 : 0;
     for (const id in ROUNDS) if (g.foeDef[id]) { const r = ROUNDS[id]; g.foeDef[id].hear = hammer && (r.map === "third" || r.map === "top") && !r.out ? .02 : (r.out || r.map === "field" ? 1.6 : 1) * (foe(id).map === s.map && (g.dist(foe(id).x, foe(id).y) > 18 || g.line(s.map, [foe(id).x, foe(id).y, g.z(s.map, foe(id).x, foe(id).y) + 1.6], [s.x, s.y, g.z(s.map, s.x, s.y) + 1.5]) !== true) ? .3 : 1); }   // a wall takes off as much as it does in the plan: 5 metres to 1.5
     /* the lights they carry go where they go */
     if (n % 2 === 0) for (const id in CARRY) { const t = CARRY[id], r = carries(id, s.map), f = foe(id), o = g.get(t); if (r) { const p = [Math.round((f.x - .5) * 4) / 4, Math.round((f.y - .5) * 4) / 4]; if (o.hidden || o.map !== s.map || o.at[0] !== p[0] || o.at[1] !== p[1]) g.set(t, { hidden: false, map: s.map, at: p, up: 1 }); } else if (!o.hidden) g.set(t, { hidden: true }); }
-    /* doors: somebody in the way opens one, and it shuts itself two seconds after, all but the ones in the offices that the player has opened */
-    v.dt = v.dt || {}; v.marks = v.marks || {}; for (const [dm, x, y] of DOORS) { const id = DOORID[dm + x + "," + y]; if (!id || dm !== s.map) continue; const d = g.get(id), near = (a, b) => Math.hypot(a - x - .5, b - y - .5) < .95, me = near(s.x, s.y) && !!s.act && s.act.type === "go" && (Math.floor(s.x) === x && Math.floor(s.y) === y || Math.cos(Math.atan2(y + .5 - s.y, x + .5 - s.x) - s.face) > .3), man = Object.entries(s.foes).some(([, f]) => f.map === dm && f.life > 0 && !f.gone && f.state !== "hid" && near(f.x, f.y)), open = d.to === 1 || d.open > .5 && d.to === undefined;
+    /* doors: somebody in the way opens one, and it shuts itself two seconds after */
+    v.dt = v.dt || {}; for (const [dm, x, y] of DOORS) { const id = DOORID[dm + x + "," + y]; if (!id || dm !== s.map) continue; const d = g.get(id), near = (a, b) => Math.hypot(a - x - .5, b - y - .5) < .95, me = near(s.x, s.y) && !!s.act && s.act.type === "go" && (Math.floor(s.x) === x && Math.floor(s.y) === y || Math.cos(Math.atan2(y + .5 - s.y, x + .5 - s.x) - s.face) > .3), man = Object.entries(s.foes).some(([, f]) => f.map === dm && f.life > 0 && !f.gone && f.state !== "hid" && near(f.x, f.y)), open = d.to === 1 || d.open > .5 && d.to === undefined;
       if (id === "kitchendoor") { const C = foe("cook"); if (Math.hypot(C.x - x - .5, C.y - y - .5) < 1.2 && C.life > 0 && C.map === dm) { if (!open) g.open(id, .4); v.dt[id] = s.t + 15; } else if (me && !open) { g.open(id, .4); v.dt[id] = s.t + 15; for (const w of ["porter", "mender", "cook"]) if (calm(w)) g.suspect(w, [26.5, 27.5]); } }
-      else if (man || me) { if (!open) { g.open(id, .3); if (me && OFFICE.includes(id)) v.marks[id] = 1; } v.dt[id] = s.t + 2; }
-      if (open && !man && !me && !(Math.floor(s.x) === x && Math.floor(s.y) === y) && s.t > (v.dt[id] || 0) && !v.marks[id]) g.shut(id, .5); }
-    /* the man with the torch goes to see why a door's standing open */
-    const B = foe("lamp"); if (s.map === "first" && B.life > 0 && B.state === "patrol" && !v.looks) for (const id of OFFICE) if (v.marks[id]) { const d = g.get(id); if (d.open < .5 || Math.hypot(d.x - B.x, d.y - B.y) > 7 || g.line("first", [B.x, B.y, 1.6], [d.x, d.y, 1.2]) !== true) continue; v.looks = id; g.send("lamp", id === "odoorA" ? [29, B.y > 9.5 ? 7 : 11] : id === "odoorB" ? [B.x > 33.5 ? 31 : 35, 4] : [36, B.y > 9.5 ? 7 : 11], "looked"); break; }
+      else if (man || me) { if (!open) g.open(id, .3); v.dt[id] = s.t + 2; }
+      if (open && !man && !me && !(Math.floor(s.x) === x && Math.floor(s.y) === y) && s.t > (v.dt[id] || 0)) g.shut(id, .5); }
     /* the man by the slop hole can't stand the hammer, and gets behind the oven until it stops */
     const V = foe("slops"); if (V.life > 0) { if (hammer && !v.out && V.state === "still") { v.outt = v.outt || s.t + 1; if (s.t >= v.outt) { v.out = 1; v.outt = 0; g.foeDef.slops.pace = 2.28; g.send("slops", [29, 11]); } } else if (!hammer && v.out && ["still", "sent"].includes(V.state)) { v.out = 0; g.foeDef.slops.pace = 1.14; g.send("slops", [28, 5]); } if (V.state === "still") V.face = v.out ? Math.PI / 4 : Math.PI; else if (!["sent"].includes(V.state)) { v.out = 0; g.foeDef.slops.pace = 1.14; } }
     beer(L);
     /* one man, and one stable, on two floors */
     const R = foe("groom"); if (R.life > 0 && R.state === "patrol") { if (s.map === "first" && R.map === "ground") { R.map = "first"; R.path = null; } else if (s.map === "ground" && R.map === "first") { R.map = "ground"; R.path = null; } }
-    for (const id of ["guard", "dice1", "stairman", "float", "sleep3"]) { const f = foe(id); if (f.life > 0 && f.state === "still" && !(id === "stairman" && f.y > 19)) f.face = DIRSOF[ROUNDS[id].face]; } for (const id of ["sleep1", "sleep2", "bracken"]) { const f = foe(id); if (f.life > 0 && f.state === "still") f.state = "asleep"; }
+    for (const id of ["guard", "dice1", "stairman", "sleep3"]) { const f = foe(id); if (f.life > 0 && f.state === "still" && !(id === "stairman" && f.y > 19)) f.face = DIRSOF[ROUNDS[id].face]; } for (const id of ["sleep1", "sleep2", "bracken"]) { const f = foe(id); if (f.life > 0 && f.state === "still") f.state = "asleep"; }
     /* the prisoner is over the side branch of the drain */
     const H = foe("captive"), m = s.map === "gutter" ? "gutter" : "cellar"; if (H.map !== m && !H.gone) g.place("captive", m, m === "gutter" ? [30, 14] : [31, 14], "W");
   });
-  g.on("timer", "looked", () => { const id = v.looks; if (id) { g.shut(id, .5); v.marks[id] = 0; } foe("lamp").w = 0; g.after(4, "lookedback"); });
-  g.on("timer", "lookedback", () => { v.looks = 0; const f = foe("lamp"); if (f.life > 0 && f.state === "still") { f.state = "patrol"; f.path = null; } });
   /* two men who meet in a doorway squeeze past each other */
   g.on("tick", () => { const s = g.s, on = Object.values(s.foes).filter(f => f.map === s.map && f.life > 0 && f.state === "patrol" && !(f.w > 0)); for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) { const a = on[i], b = on[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 1.1 && Math.cos(a.face - b.face) < -.5 && Math.cos(Math.atan2(b.y - a.y, b.x - a.x) - a.face) > .5) { [a.x, a.y, b.x, b.y] = [b.x, b.y, a.x, a.y]; a.path = b.path = null; } }
     /* and somebody who comes up behind a man who's standing in the way steps round him */
     for (const f of Object.values(s.foes)) { if (!(f.life > 0) || !["patrol", "sent"].includes(f.state) || !f.path || !f.path.length || f.w > 0) { f.held = 0; continue; } const k = Math.round(f.x * 20) + "," + Math.round(f.y * 20); if (f.heldat !== k) { f.heldat = k; f.held = s.t; } else if (f.held && s.t - f.held > 1.2 && f.path.length > 1) { const p = f.path[0]; if (Object.values(s.foes).some(o => o !== f && o.map === f.map && o.life > 0 && !o.gone && o.state !== "hid" && Math.hypot(o.x - p[0], o.y - p[1]) < .8)) { f.path.shift(); f.x = f.path[0][0]; f.y = f.path[0][1]; f.held = 0; } } } });
-  /* one of the dice players goes down for the beer as the leader leaves the window, and brings it round to the front of his chair when he has been sitting for about half a minute */
+  /* one of the dice players goes down for the beer as the leader leaves his workbench, and brings it round to the front of his chair when he has been sitting for about half a minute */
   const beer = L => { const s = g.s, D = foe("dice2"), off = L.life > 0 && L.state === "patrol" && L.i % 5 === 3; if (!(D.life > 0) || !["still", "sent"].includes(D.state)) return; const go = (n, p) => { v.em = n; g.send("dice2", p); }, there = () => D.state === "still";
-    if (!v.em && off) { v.emt = s.t; go(1, [16, 22]); } else if (v.em === 1 && there() && s.t > v.emt + 17) { g.place("dice2", "third", [15, 13], "E"); go(2, [18, 13]); } else if (v.em === 2 && there()) { v.em = 3; v.emw = s.t + 25; } else if (v.em === 3) { D.face = -Math.PI / 2; if (s.t > v.emw) go(4, [15, 13]); } else if (v.em === 4 && there()) { v.em = 5; v.emw = s.t + 3; D.state = "hid"; }
+    if (!v.em && off) { v.emt = s.t; go(1, [16, 22]); } else if (v.em === 1 && there() && s.t > v.emt + 17) { g.place("dice2", "third", [15, 13], "E"); go(2, [18, 13]); } else if (v.em === 2 && there()) { v.em = 3; v.emw = s.t + 23; } else if (v.em === 3) { D.face = -Math.PI / 2; if (s.t > v.emw) go(4, [15, 13]); } else if (v.em === 4 && there()) { v.em = 5; v.emw = s.t + 3; D.state = "hid"; }
     else if (v.em === 6 && there()) { v.em = 7; v.emw = s.t + 3; D.face = -3 * Math.PI / 4; } else if (v.em === 7 && s.t > v.emw) go(8, [28, 21]); else if (v.em === 8 && there()) v.em = 9; if (v.em === 9 || !v.em) { if (there()) D.face = -Math.PI / 2; if (v.em === 9 && !off) v.em = 0; } };
   g.on("tick", () => { const D = foe("dice2"); if (v.em === 5 && g.s.t > v.emw) { g.place("dice2", "top", [16, 22], "E"); v.em = 6; g.send("dice2", [20, 17]); } });
 }
@@ -173,12 +162,11 @@ const boxAt = b => T(b[0], b[1], b[2], [b[3], b[4]], { size: b.slice(5), solid: 
 const man = (id, name, o) => { const r = ROUNDS[id]; return { id, name, map: r.map, at: r.at, see: 60, wide: 95, hear: 1, life: 2, speed: 4.4, shout: 16, face: r.face || (r.patrol && r.patrol[0].face), ...(r.patrol ? { patrol: r.patrol.map(({ at, wait, face }) => ({ at, wait, face })) } : {}), ...(r.state ? { state: r.state } : {}), ...o }; };
 const foes = [
   man("lookout", "A lookout on a platform", { holds: true }), man("spear", "A man with a spear"),
-  man("carrier", "A man with a lantern"), man("bucket", "A young man with two buckets"), man("float", "A man in the water"), man("jailer", "The jailer", { life: 4 }), man("drafts", "A man looking for a game"),
+  man("carrier", "A man with a lantern"), man("bucket", "A young man with two buckets"), man("jailer", "The jailer", { life: 4 }), man("drafts", "A man looking for a game"),
   man("cook", "The cook"), man("mender", "A man sewing harness"), man("porter", "The porter", { life: 4 }), man("groom", "An old man in the stable"), man("bracken", "A man asleep in the moss"),
-  man("sleep1", "A man asleep"), man("sleep2", "A man asleep on his back"), man("sleep3", "A man in the far bunk"), man("lamp", "A man with a torch"), man("winder", "A man with a pot of coals"), man("stairman", "A man against the door", { life: 4 }),
+  man("sleep1", "A man asleep"), man("sleep2", "A man asleep on his back"), man("sleep3", "A man in the far bunk"), man("lamp", "A man with a torch"), man("stairman", "A man against the door", { life: 4 }),
   man("sentry1", "The sentry on the south wall"), man("sentry2", "The sentry on the east wall"), man("thief", "A man who steals from the others"), man("slops", "A man at a hole in the wall"),
   man("leader", "The bandits' leader", { life: 8, stays: true }), man("guard", "A guard at the head of the stair", { life: 4, stays: true }), man("dice1", "A man throwing dice", { stays: true }), man("dice2", "Another man at the dice", { stays: true }),
-  { id: "face", map: "third", at: [19, 25], face: "S", state: "hid", name: "The leader, at the window", see: 60, hear: 0, deaf: true, holds: true, stays: true, life: 8 },
   { id: "above", map: "gutter", at: [27, 7], face: "S", state: "still", name: "The jailer, overhead", see: 60, hear: 1, holds: true, stays: true, life: 4 },   // the jailer's place on the map of the drain under him: minds.js moves him
   { id: "captive", map: "cellar", at: [31, 14], face: "W", name: "The prisoner", friend: true }
 ];
@@ -192,7 +180,7 @@ const things = [
   T("moss", "cyl", "ground", [8, 24], { size: [2, 1.6, .8], colour: "#6f7f4a" }), T("rambeam", "box", "ground", [8, 27.5], { size: [3, .4, .4], colour: "#5a3a1c" }),
   T("purse", "item", "first", [22, 26]), T("wristbands", "box", "first", [29, .7], { size: [3, .35, .3], colour: "#b9873a" }), T("burningbow", "item", "first", [40, 1], { size: [.5, 1, .2] }), T("fig", "root", "first", [40, 24], { size: [1, 7, 1], colour: "#55783f" }),
   T("silver", "table", "third", [27, 18], { size: [.6, 1.2, 1], solid: false }), T("rungs", "ladder", "third", [25, 4], { size: [.3, .6, 5] }), T("hoist", "box", "third", [20, 28.3], { size: [1.8, 1.2, .2], colour: "#80643e" }),
-  T("chest", "chest", "top", [21, 14]),
+  T("chest", "chest", "top", [21, 14]), T("workbench", "table", "top", [21, 23.3], { size: [2.4, .6, .9] }),
   T("post", "cyl", "field", [40, 46], { size: [2, 1, 5], solid: false }),
   T("frontdoor", "door", "field", [43, 34], { size: [2, 0.3, 2.6] }),
   T("hatchladder", "ladder", "cellar", [1, 4], { size: [0.3, 1, 1] }),
