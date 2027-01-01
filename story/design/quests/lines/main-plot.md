@@ -227,7 +227,7 @@ player a cup of sap (Skyrim's potion bottle under our name). Tree-minders drink 
 question. When the player drinks it, the screen goes black and the vision is shown as words on the black screen: a small tree, wooden people round it with too many hands, and a great hollow thing with five legs and no head,
 lying by water. The player tells
 Vosh-Leera what they saw, in dialogue, line by line. She knows the place. It is Hist-Deek Fen, south of the town, where a
-young tree grew from the roots of Jal-Veesa's own. The journal marks it. Heem-Jasa, the minder there, kneels by her tree. Its scar closed a few nights ago. She shows the player the grey paste in it. The hollow thing from the vision lies over the rise to the west, with a marker. It is a wooden crocodile on its side, the first seed doll that
+young tree grew from the roots of Jal-Veesa's own. The journal marks it. Heem-Jasa, the minder there, kneels by her tree. Its scar has closed. She shows the player the grey paste in it. The hollow thing from the vision lies over the rise to the west, with a marker. It is a wooden crocodile on its side, the first seed doll that
 Heem-Jasa grew to protect the tree, and the fifth leg is its tail. Three drainers wait inside it with jars of sap (Skyrim's clay jars
 under our name). Heem-Jasa has heard them called the Unbound, which she takes to mean people with no tree and no kin.
 The player fights them, shoots them from cover or passes them by stealth to take the note that lies with the jars
@@ -279,21 +279,70 @@ both ends"). In this plot the stops are Jal-Veesa's Hist pool (Weeltul), the roo
 (Cheeval-Xu) and Gideon's Hist garden. Helstrom's draft has its city tree (King of the Murkmire's young Hist) and its root-tender, Cheeval-Xu, beside it;
 its root pool is owed to the place and is asked of its place lane (section 9).
 
-**5. Among Secret Warriors** (Helstrom, the oldest city). The quest opens with the ride. The worm comes up in the root pool
+**5. The House of the Eye** (Helstrom, the oldest city; Truowa, a trading city on stilts in Lake Ulaish; Xal-Bok, a
+Xanmeer on an island in the lake). The quest opens with the ride. The worm comes up in the root pool
 under Helstrom's city tree, where its root-tender, Cheeval-Xu, points the player to the Xanmeer, the great stone hall at the far end of the main street, where Nesh-Deeka keeps the city's runners in the Runners' Room, the east door behind the empty throne (owner, 2026-12-05). She works there by day and sleeps in her own plain house by the city landing; the main quest unlocks the Runners' Room's door when it sends the player to her, and the quest marker is on her wherever she is. Nothing in the Xanmeer names the order.
-Nesh-Deeka hears all that the player found and makes them a Voh-Vastei, the order's first rank. From now on the
-player can ask her about the Toh-Reel-Ka's history and their name, and the Xeech-Leel's. She tells them what the Eye
-is and where it lies. It is at the Root, behind a gate that the old kings sealed, in a place no living diver has found.
-The old songs say a beast keeps the Root, older than the kings, and nobody living has seen it. The player says what
-the draught must be for, and she agrees: Cuts-the-Old-Knot means to kill that beast. To prove the player, Nesh-Deeka sends them after an Unbound go-between, Keel-Raa, who lodges at the Boatmen's
-Lodge, the inn by the raft landing, with a jar of stolen sap. He and his two hired men stand among the crates at the
-far end of the lodge, not hostile, so that the player can talk to them. The player lifts the jar from his pack, buys
-it from him for 100 gold or fights him and his men for it. A player caught at the pack has all three to fight, and
-the jar is still in the pack after. They belong to a band whose members' wrongs Helstrom's levy does not punish
-(Skyrim's faction flag that reports no crimes against its members), so attacking them is no crime. *Leads on:*
-Nesh-Deeka gives the order's aim. The Root must be found before the Unbound find it, and the player is to use the
-Eye where it sits to heal the trees. She has one lead. An "Eye of Argonia" is for sale in Gideon. She tells the
+
+*What the player wants to know.* What is the Eye, and what is it for? Why does Cuts-the-Old-Knot want sap to make a
+draught, and what has that to do with the Eye? Why do the Unbound seal the trees? This quest answers all of them but the
+last.
+
+*The errand.* Nesh-Deeka hears all that the player found. "The Eye" means nothing to her but one thing. The boat people of
+Truowa call the old stone house on their lake the House of the Eye, because there's a great eye carved over its door. Nobody
+living knows what's inside. She sends the player to find out what the old people knew. From now on the player can ask her
+about the Toh-Reel-Ka and the Xeech-Leel. She tells them about the boat from Helstrom's landing to Truowa.
+
+*Truowa.* Anybody in the town can be asked about the island: what it is, where it lies and how to get there. They say that nobody
+goes, and that the water will kill whoever swims it. They all name the one person who might: Nedhiel, a Bosmer woman with a fishing boat of
+her own. They say where she is by day, that she drinks at the Half-Stair, the tavern half way up the quay stair, every
+evening, and how to find both. Found anywhere else, Nedhiel says that the player is out of their mind, and that if they
+want to hear stories they can come to the Half-Stair in the evening. She tells them the way.
+
+*Three drinks.* At the Half-Stair in the evening she'll tell stories about the island to anybody who buys her a drink. Any
+alcohol does, the player's own or the tavern's.
+
+- *After the first* she tells the rumours. Nobody lands there. Strangers stole a boat from under the town and rowed out to it,
+  and the boat came back by itself. She won't take the player.
+- *After the second* she tells what her husband used to say. He was an Argonian fisherman, and he's dead now. His people said
+  that carvers worked there for the old kings. They cut into the stone what must never be forgotten, and they put it under the water
+  themselves, because water is a door that lets an Argonian through and keeps everybody else out. It's too dangerous, and she won't go.
+- *After the third* the player says that she's afraid. She's a little drunk, and she's offended. She isn't afraid of anything, and
+  they can go right now.
+
+She walks out of the tavern and down to her boat, and the player follows. At the boat they tell her that they're ready. The
+screen goes black, and they're both on the island with the boat. If the player goes off for too long instead, she goes
+back to her ordinary days. They meet her at the Half-Stair another evening, and she walks to the boat without being
+persuaded again. She waits with the boat on the island's shore and takes them back whenever they ask, and afterwards she'll
+take them over again. If she's dead, the boat itself takes them, and nothing in the main quest is lost. A strong character may
+swim it, though large things live in that water.
+
+*Xal-Bok.* The dungeon is a major one, of middling size, in danger band D2. Its pyramid stands on the island, and most of it goes down below
+the lake. Water is part of how it works. What the player learns there they learn by going deeper, each part in its own place:
+
+1. *What the Eye is.* A carver cuts one red jewel from the hard sap of a weeping Hist.
+2. *What it can do.* With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other, and the pools are cold.
+   The carvings don't say what makes the difference. They're a promise and a warning, and the warning is the larger.
+3. *What sort of place it's in.* Deep under water, below a great stone house, where the roots of all the trees meet in one
+   knot. Nothing says where.
+4. *What guards it.* Something enormous, in coils, that was there before the first carver came. They gave it no face.
+5. *What the draught is for.* A row of warriors drink sap before they go down to it. In front of that carving stands an Unbound sap jar, like
+   the ones at the wooden crocodile, and an Unbound man lies dead beside it with a letter to
+   Cuts-the-Old-Knot on him. She was right, he writes. The old people drank sap before they faced it, and most of them died
+   anyway. They'll need far more than they have.
+
+The player isn't told the seal's purpose, and nobody guesses at it. Nothing there shows a stone, a socket, a route, a tower's
+name, the thing's heads, or that lifting the Eye from its place is what does the harm. Those belong to quests 9 to 18.
+
+*The report.* The player tells Nesh-Deeka what they saw. She knows the place from the old songs. They call it the
+Root, and they say that the last king shut it behind a gate under the sea. She puts the rest together with the player. Cuts-the-Old-Knot is brewing a
+draught to kill what guards the Eye. Then she'll take it, and Nesh-Deeka believes that she wants the great destruction the
+tablets warned of. So the player must find the Root first, use the Eye to heal the trees, and kill Cuts-the-Old-Knot. She makes
+them a Voh-Vastei, the order's first rank. *Leads on:* she has one lead. An "Eye of Argonia" is for sale in Gideon. She tells the
 player that the rootworm runs from Helstrom's city tree to Gideon.
+
+*Out of order.* Somebody may find the island before anyone sends them. Xal-Bok is open and whole without the quest, and what they saw
+there counts: Nesh-Deeka asks what they know of the Eye, and they can tell her at once. Somebody who meets Nedhiel first can buy
+her the same three drinks.
 
 ### Act II: the treasure hunt
 
@@ -316,7 +365,7 @@ attack. Gideon South Watch is built from the owner's city kit (codex-city-kit-bu
 strongroom of the cellar east of the tower, reached by a hidden hatch. The Collector got there first and left the
 player a courteous note in the chest. He took nothing. The setting was of no use to him. *Leads on:* a ship's name is scratched inside the
 setting. Nesh-Deeka knows it. The *Pale Harvest* sank in Hatandros Bight with a Gideon dealer's whole stock aboard.
-She sends the player to it. She already knows that two Unbound asked after the glass Eye in Gideon a month ago.
+She sends the player to it. She already knows that two Unbound asked after the glass Eye in Gideon recently.
 
 **7. Last Voyage of the Pale Harvest** (Thorn; Ysan; the Wreck of the Pale Harvest, a shipwreck in Hatandros Bight). The player
 rides the rootworm to Tsonac, comes up in a ring of stone on its quay and takes the raft from the same quay to Thorn's
@@ -755,9 +804,8 @@ place its rows, and the place is built to them.
 | Karsh-Naal Camp | jars of sap stacked by the longhouse | 4. Where the Jars Go | The player sees the jars stacked by the longhouse and can tell that this is where the sap goes. | their look |
 | Karsh-Naal Camp | the longhouse and its cellar (the source camp's longhouse and cellar), the cellar's door unlocked and the big bed and chests the player's; Hesseth and the others stay | the Give ending | The longhouse becomes the player's stronghold. | Cuts-the-Old-Knot gives it to them |
 | Karsh-Naal Camp | friendly talk from its people, and Hesseth selling sap and poison, once the trees are parted | the Take and Give endings | The player is one of the camp's own and trades there. | Cuts-the-Old-Knot or her boatman tells them that they are a Knot-Breaker |
-| Helstrom | the city tree with a root pool at its foot, the rootworm's stop, and Cheeval-Xu, its root-tender, beside it (the tree and Cheeval-Xu are in the draft; the pool is owed) | 5. Among Secret Warriors; 6. Glass and Silver; every ride | The player arrives by the rootworm and leaves by it for Gideon. | its look; Cheeval-Xu speaks of it; a marker |
-| Helstrom | the Runners' Room of the Xanmeer, the east door behind the throne, its door showing "Runners' Room" (Adept lock, key on Raxeela-Hut, unlocked by quest 5), with a table, shelves and chests, where the handler, Nesh-Deeka, stands at the table by day and Never-Writes-Twice at the back; her house by the city landing stays her plain home | 5. Among Secret Warriors; the reports of quests 6 to 13; the report with three stones that opens quest 17; the Use ending | Nesh-Deeka makes the player a Voh-Vastei and takes their reports; Never-Writes-Twice takes them from quest 10. | its door shows its name; a marker |
-| Helstrom | the Unbound go-between, Keel-Raa, lodging at the Boatmen's Lodge, the city's inn (the source's ship interior), among the crates at the far end of the hold, with his two hired men beside him, and his pack (his own knapsack, Skyrim's container) on the crates behind them with a jar of stolen sap in it | 5. Among Secret Warriors | The player lifts the jar from the pack unseen, buys it (he gives them the pack) or fights the three for it. | Nesh-Deeka tells them; markers; the pack and the jar are named things |
+| Helstrom | the city tree with a root pool at its foot, the rootworm's stop, and Cheeval-Xu, its root-tender, beside it (the tree and Cheeval-Xu are in the draft; the pool is owed) | 5. The House of the Eye; 6. Glass and Silver; every ride | The player arrives by the rootworm and leaves by it for Gideon. | its look; Cheeval-Xu speaks of it; a marker |
+| Helstrom | the Runners' Room of the Xanmeer, the east door behind the throne, its door showing "Runners' Room" (Adept lock, key on Raxeela-Hut, unlocked by quest 5), with a table, shelves and chests, where the handler, Nesh-Deeka, stands at the table by day and Never-Writes-Twice at the back; her house by the city landing stays her plain home | 5. The House of the Eye; the reports of quests 6 to 13; the report with three stones that opens quest 17; the Use ending | Nesh-Deeka makes the player a Voh-Vastei and takes their reports; Never-Writes-Twice takes them from quest 10. | its door shows its name; a marker |
 | Gideon | a relic dealer's stall in the market with a glass Eye for sale (the source city's market stalls) | 6. Glass and Silver | The player learns the Eye is glass and where its setting went. | the dealer shows it; a marker |
 | Gideon South Watch | the smugglers' locked chest in the inner room, with the Eye's old setting and the Collector's note (the cellar's strongroom, under a hidden hatch) | 6. Glass and Silver | The player takes the setting by force or by stealth. | a marker; the setting and the note are named things |
 | Tsonac | the stone ring on the raft quay where the rootworm comes up, and the raft-master, Meesh-Ralai, beside her raft at the same quay (the city kit's Raft Quay) | 7. Last Voyage of the Pale Harvest | The player gets off the worm and takes the raft to Thorn. | Nesh-Deeka and Cheeval-Xu tell them; its look; a marker on Meesh-Ralai |
@@ -800,9 +848,7 @@ One new block, which the owner chose with option B on 2026-12-18 (#128): **the c
 four named chimes struck in a set order to open a door ([blocks](../../../../docs/design/blocks.md)), proven once
 in the game.
 
-The professions need nothing new. Each is a line that sets a stage, and the stage raises five skills by five. The
-go-between's band in quest 5 is a faction of ours with Skyrim's flag that reports no crimes against its members.
-Blackrose's garrison is placed hostile, and the gate's toll, persuasion or yield changes its ten for ten hosts at the
+The professions need nothing new. Each is a line that sets a stage, and the stage raises five skills by five. Blackrose's garrison is placed hostile, and the gate's toll, persuasion or yield changes its ten for ten hosts at the
 same posts, because Skyrim's bandits attack anyone whatever their faction says (their aggression, read from the records).
 
 ### What it changes elsewhere
