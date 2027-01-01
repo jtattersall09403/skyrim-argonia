@@ -68,7 +68,11 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    to outsides, that use most of those parts. Its kit folders and its show stand together in `folders` of its register row, or no check
    reads the kit's own code. How far each people's kit is, what holds them back and how its sessions are started and directed:
    `docs/identities/handover.md` there, read before any of them is started again.
-12. **Every render is held against its study whole and square by square**, by a fresh reader with `tools/closeup.py` in the kit
+12. **Each round begins with the kit's own pictures, gone over square by square**: every view, drawn large, by a fresh reader with
+   `tools/ownlook.py` in the kit repository, who is told nothing of what it should be and names what is badly made or placed
+   (`docs/studies.md` there, "Look closely at your own"). It finds what no study shows. All of it is cured before the next step, and the
+   hand-over's check refuses a scene or room not gone over so, or with something wrong still in it.
+13. **Every render is then held against its study whole and square by square**, by a fresh reader with `tools/closeup.py` in the kit
    repository: the study is cut in twelve squares, each square's thing is named, found in the kit's own picture wherever it stands, and the
    two are compared enlarged (`docs/studies.md` there, "Hold your render against it"). It scores quality and detail, never likeness:
    95 per cent of the study's over all is the bar, and what is odd in it or different on purpose is not counted. The tool writes the verdict, never
@@ -76,8 +80,8 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    and asks whether each room is as full as its study. Two readers of one picture differ by 5 to 10 points, so a smaller change is no
    change. What was cured after the last reading is read before anything more is built, and each round takes one room or scene and cures
    its one plain fault, found at full size; small things added to every room at once raise nothing.
-13. `python tools/register.py check <kit>` passes before each push of the kit.
-14. **What others can use is sent the hour it works.** A builder decides its level by `docs/kits.md` in the kit repository: code, painters,
+14. `python tools/register.py check <kit>` passes before each push of the kit.
+15. **What others can use is sent the hour it works.** A builder decides its level by `docs/kits.md` in the kit repository: code, painters,
    methods and checks go to its main with `python tools/shared.py send`, a family's parts stay in the family's folder, and what gives the place its
    character stays its own. A step of a page or a skill that led a builder wrong is rewritten where it stands. The hand-over's check fails while
    anything is held back. While kits are built the lead runs a **lesson keeper** (a `deliver` agent) about hourly: it reads
