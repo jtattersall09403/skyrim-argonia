@@ -135,69 +135,69 @@ mine: { legend: {"a": {"h": -12}, "b": {"h": -38, "pool": "well", "ceil": 32, "s
                                                        ############
  
  ` },
-vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake", "say": "shallows"}, "c": {"h": -40, "pool": "lake", "say": "the lake"}, "d": {"h": -32, "say": "a stone step of the xanmeer, 2 metres up"}, "e": {"h": -36.6, "pool": "lake", "say": "a bank under the lake, with the skeleton of a bird standing on it"}, "f": {"h": -30, "say": "the upper step of the xanmeer"}, "g": {"h": -34, "ceil": 3}, "h": {"h": -34, "ceil": 2.4}, "i": {"h": -20, "say": "the ledge, over the water"}, "j": {"h": -34, "say": "black sand"}, "k": {"h": -34, "ceil": 1.3, "say": "ferns higher than a person: nothing is seen through them but under the fronds"}, "l": {"h": -20, "say": "the ledge"}, "m": {"h": -34, "say": "the trunk of a tree fern"}, "n": {"h": -30, "say": "the top of the rock, 4 metres up"}, "o": {"h": -20.58, "say": "steps"}, "p": {"h": -21.17, "say": "steps"}, "q": {"h": -21.75, "say": "steps"}, "r": {"h": -22.33, "say": "steps"}, "s": {"h": -34.0, "say": "steps"}, "t": {"h": -22.92, "say": "steps"}, "u": {"h": -33.42, "say": "steps"}, "v": {"h": -23.5, "say": "steps"}, "w": {"h": -32.83, "say": "steps"}, "x": {"h": -24.08, "say": "steps"}, "y": {"h": -32.25, "say": "steps"}, "z": {"h": -24.67, "say": "steps"}, "A": {"h": -31.67, "say": "steps"}, "B": {"h": -25.25, "say": "steps"}, "C": {"h": -31.08, "say": "steps"}, "D": {"h": -25.83, "say": "steps"}, "E": {"h": -30.5, "say": "steps"}, "F": {"h": -26.42, "say": "steps"}, "G": {"h": -29.92, "say": "steps"}, "H": {"h": -27.0, "say": "steps"}, "I": {"h": -29.33, "say": "steps"}, "J": {"h": -28.75, "say": "steps"}, "K": {"h": -27.58, "say": "steps"}, "L": {"h": -28.17, "say": "steps"}, "M": {"h": -34, "ceil": 2.2}},
+vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake", "say": "shallows"}, "c": {"h": -40, "pool": "lake", "say": "the lake"}, "d": {"h": -39.5, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "e": {"h": -38.8, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "f": {"h": -38.1, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "g": {"h": -37.4, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "h": {"h": -32, "say": "a stone step of the xanmeer, 2 metres up"}, "i": {"h": -36.6, "pool": "lake", "say": "a bank under the lake, with the skeleton of a bird standing on it"}, "j": {"h": -30, "say": "the upper step of the xanmeer"}, "k": {"h": -34, "ceil": 3}, "l": {"h": -34, "ceil": 2.4}, "m": {"h": -39.4, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "n": {"h": -38.7, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "o": {"h": -38.0, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "p": {"h": -37.3, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "q": {"h": -36.6, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "r": {"h": -35.9, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "s": {"h": -20, "say": "the ledge, over the water"}, "t": {"h": -34, "say": "black sand"}, "u": {"h": -34, "ceil": 1.3, "say": "ferns higher than a person: nothing is seen through them but under the fronds"}, "v": {"h": -20, "say": "the ledge"}, "w": {"h": -34, "say": "the trunk of a tree fern"}, "x": {"h": -30, "say": "the top of the rock, 4 metres up"}, "y": {"h": -20.58, "say": "steps"}, "z": {"h": -21.17, "say": "steps"}, "A": {"h": -21.75, "say": "steps"}, "B": {"h": -22.33, "say": "steps"}, "C": {"h": -34.0, "say": "steps"}, "D": {"h": -22.92, "say": "steps"}, "E": {"h": -33.42, "say": "steps"}, "F": {"h": -23.5, "say": "steps"}, "G": {"h": -32.83, "say": "steps"}, "H": {"h": -24.08, "say": "steps"}, "I": {"h": -32.25, "say": "steps"}, "J": {"h": -24.67, "say": "steps"}, "K": {"h": -31.67, "say": "steps"}, "L": {"h": -25.25, "say": "steps"}, "M": {"h": -31.08, "say": "steps"}, "N": {"h": -25.83, "say": "steps"}, "O": {"h": -30.5, "say": "steps"}, "P": {"h": -26.42, "say": "steps"}, "Q": {"h": -29.92, "say": "steps"}, "R": {"h": -27.0, "say": "steps"}, "S": {"h": -29.33, "say": "steps"}, "T": {"h": -28.75, "say": "steps"}, "U": {"h": -27.58, "say": "steps"}, "V": {"h": -28.17, "say": "steps"}, "W": {"h": -34, "ceil": 2.2}},
   tiles: `
  
  
  
    ############################################################
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaddddddddddddddddaaaaaaaaaaaabbccccccccceeeeccccccccccccc#
-   #aaddddddddddddddddaaaaaaaaaaaabbccccccccceeeeccccccccccccc#
-   #aaddffffffffffffddaaaaaaaaaaaabbcceeeeccceeeeccccccccccccc#
-   #aaddf##########fddaaaaaaaaaaaabbcceeeecccccccccccccccccccc#
-   #aaddf##########fddaaaaaaaaaaaabbcceeeecccccccccccccccccccc#
-   #aaddf##gggggg##fddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaddf##gggggg#####aaaaaaaaaaaabbccccccccccccccccceeeeccccc#
-   #aaddf##gggggghhhhhaaaaaaaaaaaabbccccccccccccccccceeeeccccc#
-   #aaddf##gggggghhhhhaaaaaaaaaaaabbccccccccccccccccceeeeccccc#
-   #aaddf##gggggg#####aaaaaaaaaaaabbcccceeeecccccccccccccccccc#
-   #aaddf##gggggg##fddaaaaaaaaaaaabbcccceeeecccccccccccccccccc#
-   #aaddf##########fddaaaaaaaaaaaabbcccceeeecccccccccccccccccc#
-   #aaddf##########fddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaddffffffffffffddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaddddddddddddddddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaddddddddddddddddaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccccc##
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccciii#
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccciii#
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaajjjjjjjjjjjjjjjjjjjjjjcccciii#
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaajjjjjjjjjjjjjjjjjjjjjjcccciii#
-   #aaaaaaaaaaaaaaaaakkkaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaalllllll#
-   #aaaaaaamaaaaaaaaakkkaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaalllllll#
-   #aaaaaaaaaaaaaaaaaakamaaaaaaaaaaaaaaaaakkkkkkaaaaaaaalllllll#
-   #aaakkkkkkkkkkamaaaaaaaaaaaaaaaaaaaaaaakkkkkkakkkaaaalllllll#
-   #aamkkkkkkkkkkaaaaaaaaaaaaaaaaaaakkkaaakakakaakkkaaaalllllll#
-   #aaaaakkkkkkkakkkkkmaaaaaaaaaaaaakkkaaakaaakaakkaaaaalllllll#
-   #aaakkkmakkkkakkkkkkaaaaaaaaaaaaaakkaaaaaaaaaaaaaaaaalllllll#
-   #aamkkkaaaaakkkkkkkaaaaaaannnnaaaaakaaaaaaaaamaaaaaaalllllll#
-   #aaakkkkkaaakkkkkkaaaaaaaannnnaaakkaaaaaaaaaaaaaaaaaalllllll#
-   #amaakkkkaaaaakaaaaaaaaaaannnnaaakkaaaaaaaaaaaaaaaaaalllllll#
-   #aaaakkkkaaaaakkkaamaaaaaannnnaaakaaaaaaaaaaaaaaaaaaalllllll#
-   #aaaamamkkaaaakkkkkkkkaaaaaaaaaaaaaaakkkmaaaaaaaaaaaalllllll#
-   #aakkkkkkkaaamaakkkkkkaaaaaaaaaaaaaaakkkkaaaaaaaaaaaalllllll#
-   #aakkkkkakaaaakkkakkakaaaaaaaaaaaaaaakkakaaaaaaaaaaaa#####oo#
-   #akkkkkkaaaaaakkkmkkakaaakkkkaaaaaaaakaakaaaaaaaaaaaa#   #pp#
-   #amkkkkkaaaaaakakaaaaamaakkkkkkmkkaaaaaakkkkkkkaaaaaa#   #qq#
-   #akkkkaaaaaaaaaakamaaaakkkkkkkkkkkaaaaaakkkkkkkaaaaaa#####rr#
-   #akkkkaaaaaaakkkkkkaaaakkkkkkkakkkkkkaaaaakkkkkkkkmkkaass#tt#
-   #aakkkaaaaaaakkkkkkaaamkakkkkkakkkkkkaakkkkkkaakkkkkkaauu#vv#
-   #aakakaaakkkkkkkakaaaaakaakkkaakkmkkkaakkmkkkkkkakkkk##ww#xx#
-   #aaaaaaaakkkkkakakmaaamaaaaaakmkkkkkaaakkkkkkkkkakkak##yy#zz#
-   #aaaakkkkkmakaaamaaaaaaakkkkakkkkakaaaakakkkkkakaaaaa##AA#BB#
-   #aaaamkkkkkaaaaaaaaaaaaakmkkaakkkakaaaaaaaaaaaaaaaaaa##CC#DD#
-   #aaakkkkkkkaaaamaaaaaaaakaaaaaakaaaaaaaaaaaaaaaaaaaaa##EE#FF#
-   #aaakkkkkkaaaaaaaaaaaaaaaaaaaaaaaaaaaaaakkkkaaaaaaaaa##GG#HH#
-   #aaaakkkkkaaakkkkkkkkaaaaaaaaaaaaaakkkaakkkkaaaakkkkk##IIJKK#
-   #aaaakakaaaaakkkkkkkkaaaaaaaaaaaaaamkkaaaaakaaaakkkkk##IIJLL#
-   #aaaaaaaaaaaaaakkakkaaaaakkkaaaaaaaakkaaaaaaaaaaakakk########
-   #aaaaakkkkkaaaaakaaaamaaakkkaaaaaaaaakaaaaaaaaaaaaaaa#
-   #aaaaakkkkkaaaaaaaaaaaaamkakaaaaaaaaaaaaaaaaaaaaaaaaa#
-   #aaaaaakakaaaaaaaaaaaaaaaaakaaaaaaaaaaaaaaaaaaaaaaaaa#
-   #aaaaaakakaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#
-   ###########################MM#########################
-                             #MM#
-                             #MM#
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbccccccccccccccccccccccdefg#
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbccccccccccccccccccccccdefg#
+   #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbccccccccciiiicccccccccdefg#
+   #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbccccccccciiiiccccccccccccc#
+   #aahhjjjjjjjjjjjjhhaaaaaaaaaaaabbcciiiiccciiiiccccccccccccc#
+   #aahhj##########jhhaaaaaaaaaaaabbcciiiicccccccccccccccccccc#
+   #aahhj##########jhhaaaaaaaaaaaabbcciiiicccccccccccccccccccc#
+   #aahhj##kkkkkk##jhhaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+   #aahhj##kkkkkk#####aaaaaaaaaaaabbccccccccccccccccciiiiccccc#
+   #aahhj##kkkkkklllllaaaaaaaaaaaabbccccccccccccccccciiiiccccc#
+   #aahhj##kkkkkklllllaaaaaaaaaaaabbccccccccccccccccciiiiccccc#
+   #aahhj##kkkkkk#####aaaaaaaaaaaabbmmmmiiiimmmmmmmmmmmmcccccc#
+   #aahhj##kkkkkk##jhhaaaaaaaaaaaabbnnnniiiinnnnnnnnnnnncccccc#
+   #aahhj##########jhhaaaaaaaaaaaabbooooiiiioooooooooooocccccc#
+   #aahhj##########jhhaaaaaaaaaaaabbppppppppppppppppppppcccccc#
+   #aahhjjjjjjjjjjjjhhaaaaaaaaaaaabbqqqqqqqqqqqqqqqqqqqqcccccc#
+   #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbrrrrrrrrrrrrrrrrrrrrcccccc#
+   #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccccc##
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbccccsss#
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbccccsss#
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaattttttttttttttttttttttccccsss#
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaattttttttttttttttttttttccccsss#
+   #aaaaaaaaaaaaaaaaauuuaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaavvvvvvv#
+   #aaaaaaawaaaaaaaaauuuaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaavvvvvvv#
+   #aaaaaaaaaaaaaaaaaauawaaaaaaaaaaaaaaaaauuuuuuaaaaaaaavvvvvvv#
+   #aaauuuuuuuuuuawaaaaaaaaaaaaaaaaaaaaaaauuuuuuauuuaaaavvvvvvv#
+   #aawuuuuuuuuuuaaaaaaaaaaaaaaaaaaauuuaaauauauaauuuaaaavvvvvvv#
+   #aaaaauuuuuuuauuuuuwaaaaaaaaaaaaauuuaaauaaauaauuaaaaavvvvvvv#
+   #aaauuuwauuuuauuuuuuaaaaaaaaaaaaaauuaaaaaaaaaaaaaaaaavvvvvvv#
+   #aawuuuaaaaauuuuuuuaaaaaaaxxxxaaaaauaaaaaaaaawaaaaaaavvvvvvv#
+   #aaauuuuuaaauuuuuuaaaaaaaaxxxxaaauuaaaaaaaaaaaaaaaaaavvvvvvv#
+   #awaauuuuaaaaauaaaaaaaaaaaxxxxaaauuaaaaaaaaaaaaaaaaaavvvvvvv#
+   #aaaauuuuaaaaauuuaawaaaaaaxxxxaaauaaaaaaaaaaaaaaaaaaavvvvvvv#
+   #aaaawawuuaaaauuuuuuuuaaaaaaaaaaaaaaauuuwaaaaaaaaaaaavvvvvvv#
+   #aauuuuuuuaaawaauuuuuuaaaaaaaaaaaaaaauuuuaaaaaaaaaaaavvvvvvv#
+   #aauuuuuauaaaauuuauuauaaaaaaaaaaaaaaauuauaaaaaaaaaaaa#####yy#
+   #auuuuuuaaaaaauuuwuuauaaauuuuaaaaaaaauaauaaaaaaaaaaaa#   #zz#
+   #awuuuuuaaaaaauauaaaaawaauuuuuuwuuaaaaaauuuuuuuaaaaaa#   #AA#
+   #auuuuaaaaaaaaaauawaaaauuuuuuuuuuuaaaaaauuuuuuuaaaaaa#####BB#
+   #auuuuaaaaaaauuuuuuaaaauuuuuuuauuuuuuaaaaauuuuuuuuwuuaaCC#DD#
+   #aauuuaaaaaaauuuuuuaaawuauuuuuauuuuuuaauuuuuuaauuuuuuaaEE#FF#
+   #aauauaaauuuuuuuauaaaaauaauuuaauuwuuuaauuwuuuuuuauuuu##GG#HH#
+   #aaaaaaaauuuuuauauwaaawaaaaaauwuuuuuaaauuuuuuuuuauuau##II#JJ#
+   #aaaauuuuuwauaaawaaaaaaauuuuauuuuauaaaauauuuuuauaaaaa##KK#LL#
+   #aaaawuuuuuaaaaaaaaaaaaauwuuaauuuauaaaaaaaaaaaaaaaaaa##MM#NN#
+   #aaauuuuuuuaaaawaaaaaaaauaaaaaauaaaaaaaaaaaaaaaaaaaaa##OO#PP#
+   #aaauuuuuuaaaaaaaaaaaaaaaaaaaaaaaaaaaaaauuuuaaaaaaaaa##QQ#RR#
+   #aaaauuuuuaaauuuuuuuuaaaaaaaaaaaaaauuuaauuuuaaaauuuuu##SSTUU#
+   #aaaauauaaaaauuuuuuuuaaaaaaaaaaaaaawuuaaaaauaaaauuuuu##SSTVV#
+   #aaaaaaaaaaaaaauuauuaaaaauuuaaaaaaaauuaaaaaaaaaaauauu########
+   #aaaaauuuuuaaaaauaaaawaaauuuaaaaaaaaauaaaaaaaaaaaaaaa#
+   #aaaaauuuuuaaaaaaaaaaaaawuauaaaaaaaaaaaaaaaaaaaaaaaaa#
+   #aaaaaauauaaaaaaaaaaaaaaaaauaaaaaaaaaaaaaaaaaaaaaaaaa#
+   #aaaaaauauaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#
+   ###########################WW#########################
+                             #WW#
+                             #WW#
                              ####` },
 drown: { legend: {"a": {"h": -37.2, "ceil": 2.2, "pool": "gallery"}, "b": {"h": -37.2, "ceil": 2.4, "pool": "gallery"}, "c": {"h": -36.5, "ceil": 2.4, "say": "fallen rock, sloping up to the air", "pool": "gallery"}, "d": {"h": -35.8, "ceil": 3.6, "say": "air under the roof, and a white rag on the rope", "pool": "gallery"}},
   tiles: `
@@ -253,7 +253,7 @@ Paper.dungeon({
     drown: { name: "The flooded tunnel", light: .1, ...GRID.drown, pools: [{ id: "gallery", level: -34.6 }] }
   },
   things: [
-    T("shaft", "body", "sailor", [35, 28]), T("shaft", "box", "lamp", [33, 37], { size: [.5, .5, .8], colour: "#8fb3bd" }),
+    T("shaft", "body", "deadfall", [35, 28]), T("shaft", "box", "lamp", [33, 37], { size: [.5, .5, .8], colour: "#8fb3bd" }),
     ...beams([[33, 27, 3, .3], [37, 29, .3, 3], [33, 31, .3, 2.4], [36, 32, 2.6, .3], [38, 26, 1.6, .3]]).map(([a, m], i) => T("shaft", "box", "burnt" + i, a, m)),
     T("mine", "gate", "gate", [44, 33.5], { turn: 90, size: [2, .3, 2.4], solid: true, colour: DARK }),
     // the bunk room
@@ -266,6 +266,7 @@ Paper.dungeon({
     T("mine", "bed", "bed", [73, 39]), T("mine", "table", "desk", [76, 41.5], { turn: 90, solid: true }), T("mine", "stone", "boulder", [70.6, 48.6], { size: [1.2, 1, 1.2], solid: true, colour: ROCK }), T("mine", "barrel", "sack", [73, 51], { size: [.7, .7, .6], colour: RED }),
     // the ore cart and its track
     T("mine", "cyl", "drum", [99, 49.5], { size: [3, 2.4, 2.2], solid: true, colour: DARK }), T("mine", "lever", "brake", [99, 52], { size: [.3, 1.6, 1.4], solid: true, colour: DARK }), T("mine", "cart", "orecart", [97, 55], { size: [2.4, 1.8, 1.5], solid: true, colour: RED }),
+    T("mine", "stone", "oreheap", [83.5, 51.9], { size: [1.8, .7, .8], solid: true, colour: RED }),
     T("mine", "gate", "plankwall", [51, 55], { size: [.4, 3, 2.8], solid: true, colour: WOOD }),
     // the cavern floor
     T("mine", "cart", "row1", [57, 48.5], { size: [1, 9, 1.2], solid: true, colour: WOOD }), T("mine", "cart", "row2", [57, 58], { size: [1, 1.6, 1.2], solid: true, colour: WOOD }),
@@ -281,7 +282,7 @@ Paper.dungeon({
     T("mine", "chest", "strongbox", [61, 22], { z: -38.2, size: [1.4, .9, .8], colour: DARK }),
     // the valley
     ...FERNS.map((a, i) => T("vale", "cyl", "fern" + i, a, { size: [3, 2.5, 2], colour: "#7d9a52" })),
-    T("vale", "bed", "bedroll", [61, 28]), ...[[39.5, 9], [46.5, 7], [41.5, 16], [54.5, 13]].map((a, i) => T("vale", "bones", "bird" + i, a, { z: -36.6, size: [3.4, 1.2, 4.6], solid: true, colour: BONE })), ...TRUNKS.map((a, i) => T("vale", "cyl", "trunk" + i, a, { size: [.7, .7, 7], solid: true, colour: "#6b5237" })),
+    ...[[39.5, 9], [46.5, 7], [41.5, 16], [54.5, 13]].map((a, i) => T("vale", "bones", "bird" + i, a, { z: -36.6, size: [3.4, 1.2, 4.6], solid: true, colour: BONE })), ...TRUNKS.map((a, i) => T("vale", "cyl", "trunk" + i, a, { size: [.7, .7, 7], solid: true, colour: "#6b5237" })),
     T("vale", "plant", "nest", [24, 13], { size: [4, 4, .6], colour: "#a08a55" }), T("vale", "chest", "guardchest", [30, 35], { z: -30 }), T("vale", "body", "deadman", [31, 34], { z: -30 }), T("vale", "barrel", "goldsack", [31.6, 35], { z: -30, size: [.6, .6, .5], colour: RED }),
     T("vale", "altar", "shelf", [11, 14], { turn: 90, size: [3, .5, .9], solid: true, colour: ROCK }), T("vale", "box", "slabfloor", [13.5, 13.5], { size: [2, 6, .02], colour: "#d9d0b8" }),
     // the flooded tunnel
@@ -290,7 +291,7 @@ Paper.dungeon({
   foes: [
     F("shaft", "lookout", [38, 24], "W", "The lookout with the long spear"),
     F("mine", "sewer", [42, 49], "S", "The smuggler who's awake"), F("mine", "sleeper1", [43, 44], "S", "A sleeping smuggler", { state: "asleep" }), F("mine", "sleeper2", [46, 49], "N", "A sleeping smuggler", { state: "asleep" }),
-    F("mine", "archer", [71, 50], "W", "The archer"), F("mine", "cartman", [100, 52], "W", "The man at the brake"), F("mine", "holeman", [81, 55], "W", "The man with the shovel"),
+    F("mine", "archer", [71, 50], "S", "The archer"), F("mine", "cartman", [100, 52], "W", "The man at the brake"), F("mine", "holeman", [83.4, 52.7], "N", "The man with the shovel"),
     F("mine", "alit1", [48, 54], "E", "An alit", { state: "asleep", size: [1.2, 2.1, 1.6] }), F("mine", "alit2", [36, 54], "E", "A second alit", { state: "asleep", size: [1.2, 2.1, 1.6] }),
     F("mine", "safiya", [47, 30], "E", "Safiya, the smugglers' leader", { life: 8 }), F("mine", "hammer", [58, 31], "E", "The big man with the hammer", { life: 4 }), F("mine", "pole", [63, 31], "W", "The Khajiit with the long pole"),
     F("mine", "teeba", [62, 24], "W", "Teeba-Lan, the diver", { friend: true }),

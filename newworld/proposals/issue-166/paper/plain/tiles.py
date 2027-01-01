@@ -122,6 +122,10 @@ def vale():
     for y in range(4, 24):
         m.put(34, y, 2, 1, h=-35.2, pool="lake", say="shallows")
     m.put(34, 24, 22, 2, h=-34, say="black sand")
+    for i in range(6):                                                                      # for somebody whose armour sinks: the shore goes down to the bed, and fallen rock goes up from it to the mouth of the tunnel
+        m.put(36, 20 - i, 20, 1, h=round(-35.9 - .7 * i, 2), pool="lake", say="the shore, sloping down to the bed of the lake")
+    for i in range(4):
+        m.put(61 - i, 4, 1, 3, h=round(-37.4 - .7 * i, 2), pool="lake", say="fallen rock, sloping up to the mouth of the tunnel")
     for x, y in ((38, 8), (45, 6), (40, 15), (53, 12)):                                     # where the birds stand, two metres deep
         m.put(x, y, 4, 3, h=-36.6, pool="lake", say="a bank under the lake, with the skeleton of a bird standing on it")
     m.put(56, 26, 7, 13, h=-20, say="the ledge")
@@ -189,10 +193,10 @@ ROOMS = {
     "drown": [["20", 26, 23, 14, 3], ["20", 40, 20, 7, 9], ["20", 42, 14, 2, 6], ["20", 47, 21, 13, 5]],
 }
 MARKS = {
-    "mine": [["hid", 37, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 70, 49], ["foe", 100, 52], ["foe", 81, 55], ["foe", 47, 30], ["foe", 59, 31], ["foe", 63, 31], ["foe", 62, 24], ["foe", 48, 54], ["foe", 36, 54],
+    "mine": [["hid", 37, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 70, 49], ["foe", 100, 52], ["foe", 83, 52], ["foe", 47, 30], ["foe", 59, 31], ["foe", 63, 31], ["foe", 62, 24], ["foe", 48, 54], ["foe", 36, 54],
              ["trap", 40, 40], ["trap", 62, 43], ["trap", 96, 55], ["trap", 44, 54], ["work", 44, 33], ["work", 58, 21], ["work", 99, 52], ["ore", 55, 42], ["ore", 61, 42], ["ore", 73, 51], ["ore", 102, 57], ["ore", 68, 50], ["ore", 43, 55],
              ["key", 46, 27], ["prize", 61, 22], ["prize", 46, 51], ["bed", 73, 39], ["bed", 45, 25], ["bed", 63, 33], ["bed", 65, 33]],
-    "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 24, 13], ["trap", 14, 13], ["prize", 11, 13], ["prize", 30, 35], ["bed", 61, 28], ["stair", 61, 5], ["stair", 30, 60]],
+    "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 24, 13], ["trap", 14, 13], ["prize", 11, 13], ["prize", 30, 35], ["stair", 61, 5], ["stair", 30, 60]],
     "drown": [["hid", 41, 21], ["hid", 42, 27], ["hid", 45, 22], ["hid", 43, 24], ["prize", 41, 27], ["prize", 42, 15]],
 }
 NAMES = {"mine": "The mine, at 0, -12 and -20", "vale": "The valley, at -34", "drown": "The flooded tunnel, at -37"}
