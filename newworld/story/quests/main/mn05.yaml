@@ -840,8 +840,8 @@ things:
   source: Sign of Cipactli's Xanmeer light set (reward-gear), given as its four pieces by their keys in ArgoniaNewWorld.esm (0210CA cuirass, 0210C8 boots, 0210CC gloves, 0210CE helmet)
 # The dungeon the quest goes into (docs/design/paper-playtest.md, "A dungeon in the quest"). The stages inside it, in the order of its
 # carvings: 40 the player lands on the island; 50 what the Eye is; 55 what it can do; 60 the sort of place it's in; 65 what guards it;
-# 70 the warriors who drink, with the jar and the dead man; 75 the letter read. Then back to Nesh-Deeka.
-# What stands in it: thing.mn05.carving-eye, -power, -root, -guardian and -warriors (the five carvings); thing.mn05.unbound-jar and
+# 70 the warriors who drink, with the jar and the dead man; 75 out by the great door. Then back to Nesh-Deeka.
+# What stands in it: thing.mn05.carving-eye, -power, -root, -guardian and -warriors (the five great stone tablets); thing.mn05.unbound-jar and
 # thing.mn05.dead-unbound (the dead man) in front of the last one, with item.mn05.letter-old-knot on him.
 dungeons:
 - place: outpost-9-m85
@@ -881,11 +881,12 @@ dungeons:
     kind: thing
     ref: item.mn05.letter-old-knot
     what: The dead man's letter to Cuts-the-Old-Knot. She was right, he writes. The old people drank sap before they faced it, and most of
-      them died anyway. They'll need far more than they have.
-    before: 75
-    must: true
-    safe: It's a quest thing, so it can't be sold or dropped while the quest runs. Somebody who reads it and leaves it finds it again on the
-      dead man, who stays where he is.
+      them died anyway. They'll need far more than they have. Nothing in the quest waits on it. Somebody who has it can say more to
+      Nesh-Deeka, and she says more back.
+    before: 90
+    must: false
+    safe: It's a quest thing, so it can't be sold or dropped while the quest runs. Somebody who leaves it finds it again on the dead man, and
+      the rising water brings him up to the top step.
   notYet:
   - what: What the grey paste that the Unbound call the seal is for
     words: [seal is for, seal keeps, seal stops, seals the tree, paste keeps, paste stops, paste is for, paste cuts]
@@ -903,9 +904,18 @@ dungeons:
     words: [hydra, its heads, many heads, more than one head, three heads, seven heads, nine heads]
   - what: What the old writing says. Neither the player nor Nesh-Deeka can read it
     words: [writing says, writing reads, glyphs say, glyphs read, inscription says, inscription reads, words say]
+  - what: How the tablets work, said by anybody before the player has seen one turn to colour
+    words: [wet the walls, wet the stone, pour water on, blank until, turn to colour, when it's wet, when they're wet]
   differs:
-  - Nedhiel waits with her boat on the shore, if she brought the player.
-  - Somebody who came before they were sent, or who swam, finds all of it the same.
+  - Nedhiel waits with her boat on the shore when she brought the player. Somebody who swam finds nobody there.
+  - Somebody who came before they were sent, or who swam, finds all of it the same, and each tablet counts from the moment they stand in front
+    of it.
+  - The player comes out by the great door, under the eye, after the lake has come in. Coming out there, after the fifth tablet, is what moves the quest to
+    stage 75.
+  - Somebody who leaves halfway and comes back finds everything as they left it, and the quest still waits at the next tablet.
+  - Somebody who comes back after the lake has come in can still stand in front of every tablet, and can still search the dead man.
+  - The carver's gourd belongs to the dungeon and not to the quest. It's a thing that the player can't sell, drop or lose, and no stage and no line turns on
+    it.
 placements:
 - ref: npc.mn.nesh-deeka
   kind: person
