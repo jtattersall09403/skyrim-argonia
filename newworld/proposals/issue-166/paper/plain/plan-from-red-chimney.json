@@ -137,8 +137,8 @@
       ],
       [
        "hid",
-       70.5,
-       49.5
+       72.5,
+       48.5
       ],
       [
        "foe",
@@ -228,7 +228,7 @@
       [
        "ore",
        73.5,
-       51.5
+       50.5
       ],
       [
        "ore",
@@ -1228,10 +1228,9 @@
     },
     {
      "at": "23",
-     "do": "take off the chain and lift the bar",
+     "do": "lift the bar, whether Safiya is dead or not",
      "if": {
-      "gate": "barred",
-      "key": "yes"
+      "gate": "barred"
      },
      "set": {
       "gate": "open"

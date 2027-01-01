@@ -101,7 +101,7 @@ def mine():
     m.put(74, 46, 1, 1, h=-11.4, say="steps")
     m.put(74, 47, 1, 1, h=-10.8, say="steps")
     m.put(70, 48, 5, 4, h=-10.2, say="a shelf of rock, 10 metres above the floor of the cavern")
-    for x, y, w, d in ((80, 41, 3, 1), (82, 42, 1, 8), (83, 49, 11, 1)):
+    for x, y, w, d in ((80, 41, 3, 1), (82, 42, 1, 5), (83, 46, 6, 1), (88, 47, 1, 3), (89, 49, 5, 1)):   # it turns four times
         m.put(x, y, w, d, h=-12, ceil=1.9, say="a crawl of a passage through fallen rock")
     m.put(94, 47, 10, 11, h=-12)                                                           # the winding floor
     for i in range(24):
@@ -127,7 +127,7 @@ def vale():
     for i in range(4):
         m.put(61 - i, 4, 1, 3, h=round(-37.4 - .7 * i, 2), pool="lake", say="fallen rock, sloping up to the mouth of the tunnel")
     for x, y in ((38, 8), (45, 6), (40, 15), (53, 12)):                                     # where the birds stand, two metres deep
-        m.put(x, y, 4, 3, h=-36.6, pool="lake", say="a bank under the lake, with the skeleton of a bird standing on it")
+        m.put(x, y, 4, 3, h=-36.6, pool="lake", say="a bank under the lake, with the skeleton of a bird lying on it")
     m.put(56, 26, 7, 13, h=-20, say="the ledge")
     m.put(60, 22, 3, 4, h=-20, say="the ledge, over the water")
     n = 24                                                                                  # the cut path: 24 steps, south down the cleft and back north
@@ -193,8 +193,8 @@ ROOMS = {
     "drown": [["20", 26, 23, 14, 3], ["20", 40, 20, 7, 9], ["20", 42, 14, 2, 6], ["20", 47, 21, 13, 5]],
 }
 MARKS = {
-    "mine": [["hid", 37, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 70, 49], ["foe", 100, 52], ["foe", 83, 52], ["foe", 47, 30], ["foe", 59, 31], ["foe", 63, 31], ["foe", 62, 24], ["foe", 48, 54], ["foe", 36, 54],
-             ["trap", 40, 40], ["trap", 62, 43], ["trap", 96, 55], ["trap", 44, 54], ["work", 44, 33], ["work", 58, 21], ["work", 99, 52], ["ore", 55, 42], ["ore", 61, 42], ["ore", 73, 51], ["ore", 102, 57], ["ore", 68, 50], ["ore", 43, 55],
+    "mine": [["hid", 37, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 72, 48], ["foe", 100, 52], ["foe", 83, 52], ["foe", 47, 30], ["foe", 59, 31], ["foe", 63, 31], ["foe", 62, 24], ["foe", 48, 54], ["foe", 36, 54],
+             ["trap", 40, 40], ["trap", 62, 43], ["trap", 96, 55], ["trap", 44, 54], ["work", 44, 33], ["work", 58, 21], ["work", 99, 52], ["ore", 55, 42], ["ore", 61, 42], ["ore", 73, 50], ["ore", 102, 57], ["ore", 68, 50], ["ore", 43, 55],
              ["key", 46, 27], ["prize", 61, 22], ["prize", 46, 51], ["bed", 73, 39], ["bed", 45, 25], ["bed", 63, 33], ["bed", 65, 33]],
     "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 24, 13], ["trap", 14, 13], ["prize", 11, 13], ["prize", 30, 35], ["stair", 61, 5], ["stair", 30, 60]],
     "drown": [["hid", 41, 21], ["hid", 42, 27], ["hid", 45, 22], ["hid", 43, 24], ["prize", 41, 27], ["prize", 42, 15]],
@@ -216,7 +216,7 @@ ACTS = [
     {"at": "23", "do": "beat Safiya and take her key", "if": {"safiya": "up"}, "set": {"safiya": "beaten", "key": "yes"}},
     {"at": "23", "do": "wind up the box", "if": {"safiya": "beaten", "box": "down"}, "set": {"box": "up"}},
     {"at": "23", "do": "open the box", "if": {"key": "yes", "box": "up"}, "set": {"box": "open"}},
-    {"at": "23", "do": "take off the chain and lift the bar", "if": {"gate": "barred", "key": "yes"}, "set": {"gate": "open"}}]
+    {"at": "23", "do": "lift the bar, whether Safiya is dead or not", "if": {"gate": "barred"}, "set": {"gate": "open"}}]
 PLAY = {"start": "1", "exit": "1", "goal": "out", "state": STATE, "links": LINKS, "acts": ACTS, "needed": ["beat Safiya and take her key"]}
 
 
