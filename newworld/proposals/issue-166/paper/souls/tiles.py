@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).parent
-NAMES = ["one", "two", "three", "four", "five", "vault", "six", "seven"]
+NAMES = ["one", "two", "three", "four", "five", "vault", "six"]
 STEPS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKMNOPQRSTUVWXYZ0123456789!$%&*+,-/:;<=>?@^_|"
 G = json.loads((HERE / "grid.json").read_text())["levels"]
 ROOF = -45.5                                     # of the flooded tubes
@@ -38,7 +38,8 @@ def level(i, name):
         put(squares(0), h=-6)
         put(squares(0, "1"), h=0, say="grass and stones")
         put(rect(82, 94, 16, 6), h=-.6, say="a dry stream bed")
-        put(rect(76, 96, 6, 6), h=-3.5, pool="pond", say="black water")
+        put(rect(76, 84, 6, 18), h=-3.5, pool="pond", say="black water")
+        put(rect(78, 102, 3, 10), h=-2.5, pool="pond", say="the river, coming in")
         flight(88, 72, 3, 12, -6, .5, "y")
         put(squares(0, "5"), h=-7)
         flight(79, 23, 18, 3, -17.8, .6, "x")
@@ -49,13 +50,14 @@ def level(i, name):
         put(rect(88, 41, 4, 4), h=-6, say="old black boards")
     if name == "two":
         put(squares(1), h=-18)
-        put(squares(1, "9"), h=-22, say="ankle-deep water and bodies")
+        put(squares(1, "9"), h=-22, pool="sump", say="ankle-deep water")
+        put(rect(86, 39, 7, 7), h=-26, pool="sump", say="deep water, under the boards")
         flight(41, 24, 3, 20, -30, .6, "y")
         put(rect(62, 42, 8, 13), h=-52, pool="deep", ceil=48, noclimb=1, say="the open shaft: 27 metres down to water")
         put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, noclimb=1, say="falling water, over the same shaft")
         put(squares(1, "21"), h=-14)
         flight(58, 54, 3, 6, -17.4, .6, "y")
-        put(rect(60, 34, 6, 1), h=-18, wall=1, say="a patch of pale clay in the wall")
+        put(rect(60, 34, 6, 1), h=-18, say="a patch of pale clay in the wall")
     if name == "three":
         put(squares(2), h=-32)
         put(squares(2, "13"), h=-25, say="a ledge")
@@ -69,11 +71,13 @@ def level(i, name):
         put(rect(72, 68, 1, 1), h=-32, say="the hoist's cage")
     if name == "four":
         put(squares(3), h=-44)
+        put(rect(44, 46, 2, 2), h=-50, pool="deep", noclimb=1, say="the ball's well")
         tube = {"h": -50, "pool": "deep", "ceil": 4.5, "say": "a flooded tube, its roof at -45.5"}
         put(rect(57, 5, 10, 3) + rect(47, 14, 4, 28) + rect(52, 55, 10, 3) + rect(42, 18, 5, 2), **tube)
         put(rect(49, 24, 2, 2) + rect(47, 32, 2, 2), h=-50, pool="deep", ceil=6.3, say="air above the water")
         put([(47, 33)], h=-46.2, pool="deep", ceil=2.5, say="a stone shelf under the water")
-        put(rect(48, 42, 7, 12) + rect(48, 54, 4, 4), h=-50, pool="deep", ceil=10, say="deep moving water")
+        put(rect(48, 42, 7, 12), h=-52, pool="deep", ceil=10, say="the deepest water, beside the quay")
+        put(rect(48, 54, 4, 4), h=-50, pool="deep", ceil=10, say="deep moving water")
         put(rect(54, 5, 3, 4), h=-50, pool="deep", ceil=10, say="deep water")
         put(rect(57, 36, 15, 18), h=-52, pool="deep", ceil=48, say="the pool")
         put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, say="white water, at the foot of the climb")
@@ -85,8 +89,8 @@ def level(i, name):
         flight(48, 48, 5, 3, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
         put(rect(48, 56, 1, 2), h=-44.6, say="narrow steps", ceil=5, noclimb=1, **wet)
         put(rect(49, 56, 1, 2), h=-45.2, say="the last of the narrow steps", ceil=5, noclimb=1, **wet)
-        flight(63, 56, 5, 1, -47, .6, "x", ceil=40, noclimb=1, **wet)
-        put(rect(68, 56, 2, 1), h=-44.2, ceil=40, say="a wet ledge at the foot of the wall")
+        flight(62, 55, 5, 1, -47, .6, "x", ceil=40, noclimb=1, **wet)
+        put(rect(67, 55, 3, 1) + rect(62, 56, 8, 1), h=-44.2, ceil=40, say="a wet ledge at the foot of the wall")
         flight(59, 36, 3, 5, -44.6, -.6, "y", ceil=40, noclimb=1, **wet)
         flight(59, 19, 3, 17, -34.4, -.6, "y")
         put(rect(40, 49, 2, 3), h=-44.3, say="under the gate")
@@ -102,23 +106,22 @@ def level(i, name):
         put(rect(10, 75, 4, 15) + rect(16, 75, 4, 15), h=-50, loud=1, say="broken tablets")
         put([tuple(c) for r in G[4]["racks"] for c in rect(*r)], h=-47, say="the top of a hollow stone shelf, 3 m up")
     if name == "vault":
-        put(squares(5, "25"), h=-62)
+        put(squares(5, "25"), h=-62, pool="below")
         for c in [c for c in g if c[0] < 34 and c[1] > 90 or c[0] < 58 and c[1] > 108 or c[0] < 38 and c[1] > 102]:
             g.pop(c)
         for x, y in ((64, 104), (45, 104), (45, 92), (64, 92)):
-            put([c for c in rect(x - 3, y - 3, 7, 7) if c in g and (c[0] - x) ** 2 + (c[1] - y) ** 2 < 11], h=-62, light=.3, say="pale glowing crust, under a rain-mouth")
+            put([c for c in rect(x - 3, y - 3, 7, 7) if c in g and (c[0] - x) ** 2 + (c[1] - y) ** 2 < 11], h=-62, pool="below", light=.3, say="pale glowing crust, under a rain-mouth")
         put(rect(76, 96, 5, 4), h=-62)
         put(rect(76, 96, 1, 4), h=-62, wall=1, say="a bank of pale clay")
         put(squares(4, "26a", "26b"), h=-50, say="the gallery")
         put(squares(4, "26c"), h=-50, say="the bench, behind a corner of rock")
-        flight(38, 109, 20, 3, -50.6, -.6, "x")
+        flight(38, 109, 20, 3, -50.6, -.6, "x", pool="below")
         flight(57, 80, 4, 8, -57.2, -.6, "y", loud=1)
         flight(57, 54, 4, 26, -41.6, -.6, "y")
         put(rect(29, 91, 1, 1), h=-50)
-    if name in ("six", "seven"):
-        cells = squares(i, *(("b1", "b2", "b3") if name == "six" else ("b4", "b5", "b6", "b7", "b8")))
-        put(cells)
-        ends = [(81, y) for y in range(96, 100)] if name == "six" else [(84, y) for y in range(84, 88)]
+    if name == "six":                            # one tunnel, from the den to the crust over the pond, climbing evenly all the way
+        put(squares(i))
+        ends = [(81, y) for y in range(96, 100)]
         q, best = [(0, *c) for c in ends], {c: 0 for c in ends}
         while q:
             d, x, y = heapq.heappop(q)
@@ -127,10 +130,9 @@ def level(i, name):
                 if n in g and (x + a, y) in g and (x, y + b) in g and w < best.get(n, 1e9) - 1e-9:
                     best[n] = w
                     heapq.heappush(q, (w, *n))
-        z0, z1, top = (-62, -38, max(best.values())) if name == "six" else (-38, 3, max(best.values()))
-        rate = min(.42, (z1 - z0) / top)
+        top = max(best.values())
         for c, d in best.items():
-            g[c] = {"h": round((z0 if name == "six" else z1 - rate * top) + round(d / top * 60) / 60 * rate * top, 2), "say": "shed skins"}
+            g[c] = {"h": round(-62 + round(d / top * 70) / 70 * 65, 2), "say": "shed skins"}
     walls = {(x + a, y + b) for x, y in g for a in (-1, 0, 1) for b in (-1, 0, 1)} - set(g)
     ox, oy = min(c[0] for c in walls), min(c[1] for c in walls)
     for v in g.values():                    # a hair less than the design, so that a step of 0.6 is never counted as more
