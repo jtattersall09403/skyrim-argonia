@@ -280,10 +280,10 @@ So go through the design, the opening above all, to find every sentence that tak
 
 - **"You need six pieces of iron."** They may have twenty. Then the quest takes those, so the mine has to be worth going into for something else.
 - **"You have no pickaxe."** They may have one. A tool that the place needs is lying somewhere in it, for whoever hasn't, while somebody who brought their own just gets there sooner. If a lock or a rock is meant to hold them until later, check that nothing sold in the province opens it.
-- **"You have no weapon in this room."** They have every weapon, spell, scroll and friend that they walked in with, and nobody can take those away from them. So say what happens when they shoot the thing, burn it, freeze it, send a follower at it or call up something of their own. If one of those gets round the puzzle, change the puzzle. The rooms that the owner tries out in 3D are held to this as well.
+- **"You have no weapon in this room."** They have every weapon, spell and scroll that they walked in with, and nobody can take those away from them. So say what happens when they shoot the thing, burn it, freeze it, or call up a creature to fight for them. If one of those gets round the puzzle, change the puzzle. The rooms that the owner tries out in 3D are held to this as well.
 - **"The captain up the coast told you."** Only if this quest, or an earlier one in the same line, makes them talk to the captain. Otherwise nobody has told them anything, so what they need to know has to be in the place itself or be something they can do without.
 - **"You've heard the noise all week."** Nobody has. The dungeon can say only what somebody would know who has just walked up to it.
-- **Powers, spells, animals that fly, companions, a stolen key, a thief who can open any lock.** For each thing that stops people, say what they'd need to get past it early and whether that's fine.
+- **Powers, spells, animals that fly, creatures they've called up, a stolen key, a thief who can open any lock.** For each thing that stops people, say what they'd need to get past it early and whether that's fine.
 
 **Then write down what each of these people finds,** a line or two each: somebody who has never heard of the quest, somebody in the middle of it, somebody who has finished it, and somebody who came in, left halfway and came back in a month. How you deal with it depends on the place, so there's no usual answer:
 
