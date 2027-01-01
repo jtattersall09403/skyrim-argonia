@@ -1108,7 +1108,11 @@ def _told_ahead(fm: Form, ln, n) -> bool:
 
 def _one_of_several(fm: Form, ln, n) -> bool:
     """One of several people who can each tell the player the same step (asking round a town): the objective marks one of
-    them, and the rest move the quest the same way."""
+    them, and the rest move the quest the same way. So does a line that waits for the player to have been somewhere before
+    they were sent (a counted arrival)."""
+    counted = {t["number"] for t in fm.f["triggers"] if t["kind"] == "arrive" and "number" in t}
+    if any(c["is"] == "number_compare" and c["number"] in counted and c["value"] == 1 for c in ln["conditions"]):
+        return True             # the player has been there already and tells it out of its order: no objective could ask for it
     return any(x["speaker"] != ln["speaker"] and set(_stage_sets(x["results"])) == set(_stage_sets(ln["results"]))
                and any(x["speaker"] in o["targets"] for o in fm.active_objectives(n)) for x in fm.open_lines(n))
 

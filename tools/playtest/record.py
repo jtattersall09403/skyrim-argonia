@@ -358,7 +358,7 @@ def _cond_faults(R, c, where) -> list[str]:
         if k == "topicHeardFrom":
             if args[0] not in R.topic:
                 bad.append(f"{where}: topicHeardFrom {args[0]} is not a topic of the record")
-            elif len(args) > 1 and R.topic[args[0]].get("person") != args[1]:
+            elif len(args) > 1 and args[1] not in {t.get("person") for t in R.topics if t.get("id") == args[0]}:
                 bad.append(f"{where}: topicHeardFrom {args[0]} from {args[1]}, but the topic is "
                            f"{R.topic[args[0]].get('person')}'s")
         if k == "placeEntered" and str(args[0]).startswith(("mark.", "thing.", "npc.", "door.")) and args[0] not in R.rows:
@@ -1133,6 +1133,8 @@ class Game:
         return "\n".join(out)
 
     def _iname(self, iid) -> str:
+        if _stock_key(iid) and _stock_name(iid):
+            return _stock_name(iid)
         if iid in self.R.rows or iid in self.R.things:
             return self.R.must_name(iid)
         return humanize(iid)
@@ -1184,7 +1186,7 @@ class Game:
         if key not in self.s["heard"]:
             self.s["heard"].append(key)
         cands = [sc for sc in (self.stage().get("successors") or []) if not self.s["ended"]
-                 and any(k == "topicHeardFrom" and _args(a)[0] == t["id"] for k, a in _terms(sc.get("when")))]
+                 and any(k == "topicHeardFrom" and _args(a)[0] == t["id"] and who in (_args(a)[1:] or [who]) for k, a in _terms(sc.get("when")))]
         if cands and t.get("fallback") and not any(self.holds(sc.get("when")) for sc in cands):
             self.s["heard"].remove(key)
             return [f"{self.R.must_name(who)}: {t['fallback']}"]
@@ -1202,7 +1204,7 @@ class Game:
             ids = self.s["menu"]
             i = int(arg) - 1
             if 0 <= i < len(ids):
-                t = self.R.topic.get(ids[i])
+                t = next((x for x in ts if x["id"] == ids[i]), None)
         else:
             a = arg.lower().strip().strip("'\"")
             t = next((x for x in ts if (x.get("label") or "").lower() == a), None) or \

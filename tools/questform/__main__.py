@@ -204,6 +204,8 @@ def main(argv: list[str] | None = None) -> int:
     k.add_argument("--world", action="store_true", help="every new-world quest (its YAML view under newworld/story/quests)")
     k.add_argument("--out", default=str(OUT))
     k.add_argument("--owed-ok", action="store_true")
+    k.add_argument("--paper", action="store_true", help="write a form that waits only on its places or on unbuilt blocks, with stand-in "
+                   "spots, for the paper game alone (never built)")
     sub.add_parser("gate")
     aq = sub.add_parser("acquainted", help="people met in a quest who still greet as strangers after (rules.acquainted)")
     aq.add_argument("files", nargs="+")
@@ -288,6 +290,11 @@ def main(argv: list[str] | None = None) -> int:
             if qid in owed:
                 print(f"{qid}: owed, not built ({', '.join(terms)})")
                 continue
+            if a.paper:
+                from tools.questform import paper
+                if paper.waits_only(terms):
+                    print(f"{qid}: wrote {qc.write(paper.stand_ins(form), Path(a.out))} for the paper game alone ({', '.join(terms)})")
+                    continue
             bad += 1
             print(f"{qid}: does not fit ({', '.join(terms)})")
             for ln in lines:

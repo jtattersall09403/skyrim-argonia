@@ -815,6 +815,10 @@ class Game:
                 if d is not None and (p["interior"] or d <= NEAR):
                     here.append((e, x["enabled"]))
         taken, switched = self.s["taken"], self.s["switched"]
+        about = self.__dict__.setdefault("_about", [e for e, x in self.ents.items() if x.get("day") or x.get("errands")])
+        if about or self.s["moved"]:        # whoever moves about stands where the hour, an errand or a move has them
+            off = {*about, *self.s["moved"]}
+            here = [(e, on) for e, on in here if e not in off] + [(e, self.ents[e]["enabled"]) for e in off if self._near(e)]
         return [e for e, on in here if e not in taken and switched.get(e, on)]
 
     def look(self) -> str:

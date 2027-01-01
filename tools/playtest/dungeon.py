@@ -144,8 +144,9 @@ def _must_live(R) -> set:
 
 
 def inside(R, place: str) -> list[str]:
-    """The record's people and things that stand in the dungeon by themselves (what's in a chest or a pocket goes with it)."""
-    return [r for r, p in R.rows.items() if (p.get("anchor") or {}).get("place") == place and p.get("kind") != "marker" and not p.get("container") and not p.get("carriedBy")]
+    """The record's people and things that stand in the dungeon by themselves (what's in a chest or a pocket goes with it, and
+    what has a room of its own there, such as the shore outside, stands in that room)."""
+    return [r for r, p in R.rows.items() if (p.get("anchor") or {}).get("place") == place and not p["anchor"].get("room") and p.get("kind") != "marker" and not p.get("container") and not p.get("carriedBy")]
 
 
 def sheet_faults(q: dict, d: dict) -> list[str]:

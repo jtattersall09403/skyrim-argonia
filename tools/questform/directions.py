@@ -229,7 +229,9 @@ def predecessors(recs: dict[str, dict]) -> dict[tuple[str, int], str]:
         st = {s["id"]: s for s in q.get("stages") or []}
         for s in st.values():
             for x in s.get("successors") or []:
-                if x.get("to") in st:
+                if x.get("to") in st:       # reached from several stages: from the one at its own place, where there is one
+                    if s.get("place") == st[x["to"]].get("place"):
+                        before[(qid, x["to"])] = s.get("place")
                     before.setdefault((qid, x["to"]), s.get("place"))
         sw = q.get("startWhen") or {}
         first = q.get("start") if q.get("start") is not None else min(st, default=None)

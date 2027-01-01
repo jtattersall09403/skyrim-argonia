@@ -177,19 +177,26 @@ def test_a_captive_given_freed_is_refused(world):
 
 # -- a fight promised when the player is caught taking a thing is built: its owner's band answers a seen theft ---------
 def test_a_promised_caught_fight_is_built_by_a_band_and_refused_without_one(world):
+    # no record of ours promises one today, so MN04's Sesk is given a flask that somebody may be caught taking
+    import copy
+
     from tools.argonia_world import quest_record
-    form, refused = qc.compile_quest(world, "quest.main.mn05")
-    assert refused == []
-    for who in ("npc.mn.keel-raa", "npc.mn.varus-atrius", "npc.mn.ah-meesei"):
-        r = ref(form, who)
-        # the band keeps its own law, as Skyrim's caravans (CrimeFactionKhajiitCaravans): a seen theft sets it on the thief
-        assert r["crime_faction"] == "faction.mn05.keel-raa-band" and "allies" not in r
-    rec = quest_record.load_yaml(quest_record.view_path("quest.main.mn05"))
-    for p in rec["placements"]:
-        p.pop("band", None)
-    c = qc.Compiler(world, rec["id"], rec)
-    c.compile()
-    assert [(t, w) for t, w, _ in c.refused if t == "caught"] == [("caught", "placement thing.mn.stolen-sap-jar")]
+    rec = quest_record.load_yaml(quest_record.view_path("quest.main.mn04"))
+    owner = next(p for p in rec["placements"] if p["ref"] == "npc.mn04.sesk-landing")
+    rec.setdefault("shapeData", {})["goesWrong"] = "Seen taking the flask, the player has a fight with Sesk."
+    rec["placements"].append({"ref": "thing.mn04.flask", "kind": "thing", "formKey": "034C5E:Skyrim.esm", "owner": "npc.mn04.sesk-landing",
+                              "anchor": copy.deepcopy(owner["anchor"])})
+
+    def compiled(band):
+        got = copy.deepcopy(rec)
+        if band:
+            next(p for p in got["placements"] if p["ref"] == "npc.mn04.sesk-landing")["band"] = "faction.mn04.flask-band"
+        c = qc.Compiler(world, got["id"], got)
+        return c.compile(), [(t, w) for t, w, _ in c.refused ]
+    form, caught = compiled(band=True)
+    # the band keeps its own law, as Skyrim's caravans (CrimeFactionKhajiitCaravans): a seen theft sets it on the thief
+    assert caught == [] and ref(form, "npc.mn04.sesk-landing")["crime_faction"] == "faction.mn04.flask-band"
+    assert compiled(band=False)[1] == [("caught", "placement thing.mn04.flask")]
 
 
 def test_a_new_container_carries_its_contents(world):
