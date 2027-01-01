@@ -77,10 +77,14 @@ and is only looked at is rare. It is something that the lore and the local peopl
 ## A place the player has to get through
 
 A delve, ruin, cave, mine, tomb, wreck, fort cellar or lair, and the part of a settlement under it that is one, is designed by
-[dungeon-design](../../../docs/design/dungeon-design.md), read whole with the worked example of its kind. Choose the kind first (its section 2), follow
+[dungeon-design](../../../docs/design/dungeon-design.md), read whole. Before having any idea for it, run
+`python3 -m tools.newworld.dungeon_cards read <place>` and read all that it prints: everything that our other dungeons already do. Start
+the place's own card as soon as the idea is settled, before anything is drawn (the guide's section 13). An order to design a dungeon that
+is handed to another agent says both. Choose the kind first (its section 2), write the idea, then read the worked example of its kind, follow
 that kind's own section, then write what its section 14 lists: the plan drawn to scale, the room script, the puzzles' answers and the bosses. It is designed so that the player dies in it
 often and learns it by playing stretches again, how often by its danger band and the player that band is for ([danger](../../../docs/design/danger.md), "The bands"), with traps that can just be spotted and a short one-way way out at the end. These stand in the
-place's `design.md` and pass the plan checker before a room is laid; `place-kit-rooms` builds from it. The yardsticks and the steps below are for where people live.
+place's `design.md` and pass the plan checker, and its card passes
+`dungeon_cards check`, before a room is laid; `place-kit-rooms` builds from it. The yardsticks and the steps below are for where people live.
 
 ## The yardsticks
 

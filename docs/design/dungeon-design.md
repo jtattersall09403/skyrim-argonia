@@ -33,6 +33,7 @@ A dungeon isn't designed once. It's reviewed and reworked round and round until 
 - **Read the place's record, whole.** It says what the place was, who's in it now, what the quests need from it and how its people treat a stranger. The design has to agree with it. Then find who else wants something from it: the rows for ties and for what places give (`place_tie`, `place_give`) and the quest that sends the player there often hold half of a good prize.
 - **Find out what has already been decided about it.** The record shows what's left, but not what was taken out. Search for the place's id and name in the owner's rulings (`docs/owner-rulings.md`, `docs/rulings-index.jsonl`) and in the review rows (`newworld/proposals/issue-166/*.json`, `province.json` above all). Check everybody and everything that you add against those. What the owner has cut stays cut, unless something they've said since changes it.
 - **The danger band is `danger_band_id` in that record.** It's how strong the place is inside. If the record calls the loot better than the band, that's a reason to go in. It doesn't make a second band.
+- **Read what every other dungeon already does, before you have an idea.** `python3 -m tools.newworld.dungeon_cards read <place>` prints it: every puzzle with its answer, every trap, ambush, boss, opening, ending and best moment that we've used so far, in all of them. Read it whole. It's what makes yours the only one of its kind from the first idea, instead of being sent back later because it's too like another. Section 13 says how the cards work.
 - **Write down your own idea before you open the worked examples.** The main idea, the way through and the ending, a page of it. The first three dungeons made with this guide each came out as the example of their kind again, with five to eight things the same, without their designers noticing. The examples show how much a design has to say. They aren't where ideas come from. Then make the table that compares yours with the example, job by job (section 13), while it's still cheap to change.
 - **Settle three things early, because everything else is drawn round them:** the length, the shape of the building, and where somebody could climb. A wall that's meant to stop people nearly always has to lean out, by ten degrees or more (section 10), which changes the building.
 
@@ -252,7 +253,7 @@ So go through the design, the opening above all, to find every sentence that tak
 - **There are long dungeons from the first hours of the game to the last.** Low danger never means short. If everything near the starting towns took ten minutes, the early game would be dull.
 - **Short ones are minor places,** such as a den, a wreck or a small tomb, though they still have something in them worth the walk.
 - **Lengths differ within a band as well.** Two long dungeons in the same band shouldn't both be 25 rooms and an hour. One is a day's expedition, the next half that.
-- **They differ from one neighbour to the next.** Somebody who walks across a region meets a short one, a long one and something in between, in no pattern they could guess. Before you settle a length, look in the list (section 13) at the others in this region and in this band, then choose what's missing.
+- **They differ from one neighbour to the next.** Somebody who walks across a region meets a short one, a long one and something in between, in no pattern they could guess. Before you settle a length, look in the cards (section 13) at the others in this region and in this band, then choose what's missing.
 - **The band is about danger first.** What it mainly sets is how deadly a place is and how tough its enemies are. Length comes after that. So a small puzzle dungeon can stand in Lethal country at its usual size, as long as it's as deadly as that country should be: wrong answers that kill, terrible things living in it, or both.
 - **Length is made of things to do.** Never reach it with corridors, or by using a room twice.
 
@@ -795,7 +796,7 @@ Three things are true of every one of them:
 
 **Which things those are is for you to find,** by the method in section 1, "Research what you're using". A good one changes where the player stands, when they move or who they deal with first. Somebody could also guess what it does before they try it. A bad one is scenery, or a different noise to avoid. "Things that change sneaking", below, is where to begin rather than where to stop.
 
-**How it does all this is for you to decide, place by place.** A fort might be climbed from the cellar to the roof. A camp spreads outwards round a fire, a ship is crossed from end to end, a temple goes down, a town house is worked round from the garden, and a cave has no floors at all. None of these is the rule. Look at the last few stealth dungeons in the list and do it another way.
+**How it does all this is for you to decide, place by place.** A fort might be climbed from the cellar to the roof. A camp spreads outwards round a fire, a ship is crossed from end to end, a temple goes down, a town house is worked round from the garden, and a cave has no floors at all. None of these is the rule. Look at the cards of the other stealth dungeons and do it another way.
 
 The rooms differ as places too, not only as problems (section 1, "Areas that differ from each other"). Before you draw anything, make a table with a row for each room: what the problem is, what's new in it, which earlier things it's mixed with, how hard it is, where you're safe, and what happens there if you're seen. Read down each column. If one stays the same for three rows, change something.
 
@@ -1055,7 +1056,7 @@ What there is to decide, with some of the answers:
 
 Use plenty of them. An ambush that nobody could have seen coming is a good ambush, because next time they'll know.
 
-There's no order to put them in and no set to get through. Look at how the nearest dungeons on the list do it, as well as at the last few in this one. Then choose what those didn't do and what this room suggests.
+There's no order to put them in and no set to get through. Look at how the other dungeons do it, on their cards. Then choose what those didn't do and what this room suggests.
 
 *How it's built.* The person waits without starting a fight. An unseen box wakes them when the player walks into it. A sneaking player sets the box off too. A thing taken, a lever or a blow can wake them as well.
 
@@ -1144,7 +1145,7 @@ This goes further than Dark Souls did. [Six of its 26 boss rooms](../research/du
 - **It changes with the stages.** What saved you in the first is gone in the second, or is in the way, or is being used against you.
 - **Something for each sort of player.** Somewhere for a mage to cast from for a few seconds, somewhere a warrior can fight with their back safe, something for an archer to climb.
 - **The player works it out for themselves.** Nobody tells them. The boss's own attacks can show them: the spear that sticks in the post, the tail that stops at the stone.
-- **Not the same as the last one.** Different in kind, in how long it lasts and in what it's for. Read the list of dungeons (section 13).
+- **Not the same as the last one.** Different in kind, in how long it lasts and in what it's for. Read the other dungeons' cards (section 13).
 
 Breaking a pillar in the middle of a fight is something Skyrim's files allow (a few of its own places do it). We haven't tried it. It's in [the plan for the next big session](../phases/next-big-session.md); if it fails, the boss's room is changed.
 
@@ -1457,8 +1458,16 @@ Then say the sentence of question 1 aloud, to somebody who hasn't read the desig
 
 **Compare it with the worked examples as well,** one job at a time: who shoots first and from where, who's found alive, what changes the last fight, how the player gets behind the boss, how it ends. Compare what people and things do and where they are, not the mood: a man on a rock over the beasts, who's owed money and settles it in the last fight, is the same man whether he's afraid or cheerful. Compare the sound of the place, the daring short cut and the last scene as well. What this guide asks of every dungeon, such as a short way out, doesn't count. Start from every row of the example and look for that job anywhere in the new dungeon, because the likeness is often in another room. One thing in common is chance. Three or more means you've built the example again. Keep the table in a file of its own, `comparison.md`, so that a reviewer can make theirs before seeing yours. Make it before the building is drawn, because most of the likenesses turn out to be walls. Make it again after any big change.
 
-**One list for the whole province.** It holds a row for each dungeon. Each row says the kind, the danger band, the region, the length in rooms and minutes, what the player mostly *does*, the mechanic, the found item, the boss, its kind of fight, how it begins and how its room is used, the shape, the light, where the ambushes come from, the traps, how it opens and how it ends, the best moment and the prize. A new dungeon is read
-against the list first:
+**Each dungeon has a card, and together the cards are the list for the whole province.** A card says in short lines what the dungeon is and everything it uses: what the player mostly does, the main idea, each puzzle and trick with its answer, the traps and what gives each away, the ambushes, the enemies and what each is there for, how each boss's fight works, who can be talked to, the story and how it's found out, how it opens, what changes, the best moment, how it ends, the prize, the shape, the light, the sound and what moves. They're in `newworld/sources/dungeons/`.
+
+**The designer uses the cards four times:**
+
+1. **Before having an idea,** they read all of them (section 1, "Before you start"). Whoever asks for a dungeon puts that in the order.
+2. **As soon as the idea is settled, and before anything is drawn,** they start a card of their own with `python3 -m tools.newworld.dungeon_cards start <place> <kind>`. They fill in what they have, then commit it and push it. Somebody designing another dungeon at the same time then knows that the idea is taken. They read the cards again first, in case one has come in.
+3. **While designing,** they look through the cards again for every puzzle, trap, ambush and boss as they come up with it. What somebody has used is the place to start from, if only to go the other way.
+4. **Before the first review,** they fill in the whole card. It says in a line each how this dungeon differs from the three that are most like it. They run `python3 -m tools.newworld.dungeon_cards check <place>`. From then on the card is changed together with the design.
+
+**These hold for a new dungeon against all the cards:**
 
 - No mechanic is the main one twice, unless the second is a different size and does something new with it. A pair is never used twice.
 - No boss fight of the same kind in two neighbouring places.
@@ -1556,8 +1565,8 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 ### How it goes
 
-1. **Research and design.** The designer reads the place's record, does the research (section 1, "Research what you're using") and writes everything in section 14. The plan checker and the times must be clean before anybody else is asked to read it.
-2. **A fresh agent reviews it.** It hasn't seen the dungeon before and isn't told what the designer was thinking. It gets the design, this guide, [the owner's words](../research/dungeon-design/v2/owner-brief.md), the place's record and the list of the other dungeons. It answers three things:
+1. **Research and design.** The designer reads the place's record, reads the cards of all the other dungeons (section 13), does the research (section 1, "Research what you're using") and writes everything in section 14, with a card of its own. The plan checker and the times must be clean before anybody else is asked to read it.
+2. **A fresh agent reviews it.** It hasn't seen the dungeon before and isn't told what the designer was thinking. It gets the design, this guide, [the owner's words](../research/dungeon-design/v2/owner-brief.md), the place's record and the other dungeons' cards. It answers three things:
    - **Is any rule broken?** It goes through the guide's rules and the owner's words one at a time, for this kind of dungeon, quoting the line of the design that breaks each.
    - **Does it do what this kind of dungeon is for?** A stealth dungeon that's really a row of switches fails, however clever the switches are.
    - **Is it good?** It gives a mark out of 10 for each thing in the table below, as far as a design on the page can show it, with the reason and what would make it a 10. **A mark comes off only for something that this guide or the owner asks for and the design doesn't do.** The reviewer quotes that line. What they'd have liked better, or would have done themselves, never costs a mark and isn't a fault.
@@ -1582,7 +1591,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 | **Pace and length** | No stretch drags, it changes when it should, and it's as long as its danger band asks |
 | **The story and the people** | There's as much story as this place wants. It works. If you wanted to know what happened here, you could find out |
 | **The reward and the end** | The last part was worth getting to, as was the prize. It ends cleanly. The way out is short unless there's a good reason |
-| **Being remembered** | You'd tell a friend about it. It isn't like any other in the list |
+| **Being remembered** | You'd tell a friend about it. It isn't like any other dungeon we have, by their cards |
 
 What "the challenge" is, for each kind:
 
