@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from tools.places import kit_intake
@@ -192,9 +193,9 @@ def fires_to_draw(fires: list, place: str, room: str) -> tuple[list, list]:
     return out, told
 
 
-def gather(city: str, place: str, kit: Path, rooms: list) -> list:
+def gather(city: str, place: str, kit: Path, rooms: list, since: float = 0.0) -> list:
     """Each room's stills and what each shows, side by side in `pictures/` for a page to take: <room>-<n>.jpg and pictures.json.
-    Returns the rooms with none."""
+    Returns the rooms with none. A still older than `since` is an earlier run's, and no picture of a room that broke in this one."""
     out, none = BASE / city / "pictures", []
     out.mkdir(exist_ok=True)
     f = out / "pictures.json"
@@ -205,8 +206,8 @@ def gather(city: str, place: str, kit: Path, rooms: list) -> list:
         made, named = Path.home() / ".argonia/scratch/furnish" / place / n, eyes(kit, city, n)
         all_of[n] = []
         for k, v in enumerate(named or [dict(name="in the room")] * 2, 1):
-            if (made / f"view{k}.jpg").exists():
-                shutil.copy(made / f"view{k}.jpg", out / f"{n}-{k}.jpg")
+            if (still := made / f"view{k}.jpg").exists() and still.stat().st_mtime >= since:
+                shutil.copy(still, out / f"{n}-{k}.jpg")
                 all_of[n].append(dict(file=f"{n}-{k}.jpg", name=v["name"]))
         if not all_of[n]:
             none.append(n)
@@ -245,8 +246,9 @@ def main(argv: list) -> int:
     py = str(Path.home() / ".argonia/venv/bin/python") if (Path.home() / ".argonia/venv/bin/python").exists() else sys.executable
     subprocess.run([py, "-c", TAKE, str(export), place, models, *rooms], cwd=tree, env=env, check=True)
     names = ",".join(rooms)
+    since = time.time()
     got = subprocess.run([py, "-m", "tools.places.placing", "rooms", place, "--from", str(export / "rooms"), "--rooms", names, "--draw", names, "--held", "--again"], cwd=tree, env=env)
-    none = gather(city, place, kit, rooms)
+    none = gather(city, place, kit, rooms, since)
     for n in none:
         print(f"{n}: no picture of it was made")
     return bool(none or refused or got.returncode)

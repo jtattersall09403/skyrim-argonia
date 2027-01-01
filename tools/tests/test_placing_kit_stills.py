@@ -57,3 +57,17 @@ def test_a_fire_too_small_for_any_flame_is_drawn_with_the_nearest_and_told():
     drawn, told = kit_stills.fires_to_draw([fire, {**fire, "id": "odd", "kind": "sun"}], "town", "Hut")
     assert [(f["id"], f["width"]) for f in drawn] == [("bowl", .6)]
     assert "nearest flame" in told[0] and "without a fire" in told[1]
+
+
+def test_a_still_of_an_earlier_run_is_no_picture_of_a_room_that_broke(tmp_path, monkeypatch):
+    import os
+    monkeypatch.setattr(kit_stills.Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(kit_stills, "BASE", tmp_path / "stills")
+    monkeypatch.setattr(kit_stills, "eyes", lambda *a: [])
+    (tmp_path / "stills/show-x").mkdir(parents=True)
+    for room, when in (("Hall", 2000), ("Cave", 500)):
+        (at := tmp_path / ".argonia/scratch/furnish/show-x" / room).mkdir(parents=True)
+        (at / "view1.jpg").write_bytes(b"\xff\xd8")
+        os.utime(at / "view1.jpg", (when, when))
+    assert kit_stills.gather("show-x", "show-x", tmp_path, ["Hall", "Cave"], 1000) == ["Cave"]
+    assert json.loads((tmp_path / "stills/show-x/pictures/pictures.json").read_text())["Cave"] == []
