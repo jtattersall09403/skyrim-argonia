@@ -276,7 +276,9 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Branches are thought through: for each way in, what state it leaves and how the next step plays in that state;
   what the line needs next can never be left behind (OR 2026-11-16, story explorer notes).
 - Nobody walks ahead for the player to follow ("scripting the divers to dive down and you follow them will be a
-  pain"): they say where to go, and markers show it (OR 2026-11-16, story explorer notes).
+  pain"): they say where to go, and markers show it (OR 2026-11-16, story explorer notes). A short walk in the person's own town to a
+  spot the player has been told of is the one exception, and the player needn't keep up: Nedhiel leaves the Half-Stair for her boat, and goes back to
+  her ordinary days if the player wanders off (owner, #169, 2027-01-01).
 - A line's plot is read by the owner as a short page in the main plot's form (what the faction is at the top, acts,
   one numbered paragraph per quest) before any quest record is written (OR 2026-11-16, story explorer notes).
 - A vision is a black screen with the scene described in text, and the player then tells it in dialogue: "Visions

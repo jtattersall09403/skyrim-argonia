@@ -24,7 +24,8 @@ true of the built world and buildable inside the ceiling, while changing it is c
 - **(e) The skill rule**: a step that asks something of the player and lists no skill, or whose only way cannot go
   wrong; a main quest step that needs a skill and has no second way on another; a way round a puzzle (it is essential by default); a faction quest that ignores its faction's
   skills; a step whose entry, objective and target do not say what to do and where.
-- **(f) Outside the ceiling**: anything [quest-system](../quest-system/SKILL.md) does not list, even where the form
+- **(f) Outside the ceiling** (a block that [blocks](../../../docs/design/blocks.md) has under "Designed, not built" is inside it, when it's used as its row
+  says): anything [quest-system](../quest-system/SKILL.md) does not list, even where the form
   would compile it (a line or journal entry that implies a person walks for the quest, an event staged in view, a
   stage that waits on the player reaching a place other than an arrival zone); a switch on or off not away from the player; more than one person
   speaking first.

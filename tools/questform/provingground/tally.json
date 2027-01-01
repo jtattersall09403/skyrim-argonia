@@ -26,6 +26,7 @@
   "gate.alive": {
    "used_by": [
     "MN02",
+    "MN05",
     "MN07",
     "MN08",
     "MN10",
@@ -45,6 +46,7 @@
   "gate.dead": {
    "used_by": [
     "MN02",
+    "MN05",
     "MN07",
     "MN10",
     "MN12",
@@ -58,7 +60,6 @@
   },
   "gate.gold": {
    "used_by": [
-    "MN05",
     "MN06",
     "MN10",
     "MN12",
@@ -91,6 +92,7 @@
    "used_by": [
     "MN01",
     "MN02",
+    "MN05",
     "MN07",
     "MN10",
     "MN11",
@@ -117,6 +119,11 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "gate.speakerAt": {
+   "used_by": [
+    "MN05"
+   ]
+  },
   "gate.stage": {
    "used_by": [
     "MN02",
@@ -130,7 +137,8 @@
   },
   "line.chain": {
    "used_by": [
-    "MN03"
+    "MN03",
+    "MN05"
    ]
   },
   "line.leads:existing": {
@@ -148,6 +156,7 @@
   "line.results": {
    "used_by": [
     "MN01",
+    "MN05",
     "MN07",
     "MN08",
     "MN10",
@@ -235,6 +244,7 @@
   "objective.marker:marker": {
    "used_by": [
     "MN04",
+    "MN05",
     "MN07",
     "MN11",
     "MN13",
@@ -308,7 +318,8 @@
   },
   "result.add_number": {
    "used_by": [
-    "MN01"
+    "MN01",
+    "MN05"
    ]
   },
   "result.bring_to_player": {
@@ -356,6 +367,7 @@
    "used_by": [
     "MN03",
     "MN04",
+    "MN05",
     "MN14",
     "MN19"
    ],
@@ -434,11 +446,6 @@
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
-   ]
-  },
-  "result.give_ownership:thing@inside": {
-   "used_by": [
-    "MN05"
    ]
   },
   "result.give_ownership:thing@outside": {
@@ -551,6 +558,7 @@
    "used_by": [
     "MN01",
     "MN02",
+    "MN05",
     "MN07",
     "MN09",
     "MN10",
@@ -631,6 +639,11 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
+  "result.switch_off:thing@inside": {
+   "used_by": [
+    "MN05"
+   ]
+  },
   "result.switch_on:container@inside": {
    "used_by": [
     "MN11",
@@ -666,12 +679,12 @@
   },
   "result.switch_on:thing@inside": {
    "used_by": [
+    "MN05",
     "MN11"
    ]
   },
   "result.take_gold": {
    "used_by": [
-    "MN05",
     "MN10",
     "MN12",
     "MN14"
@@ -684,7 +697,6 @@
    "used_by": [
     "MN02",
     "MN03",
-    "MN05",
     "MN08",
     "MN11",
     "MN15",
@@ -760,6 +772,7 @@
   "start.game": {
    "used_by": [
     "MN01",
+    "MN05",
     "MN17",
     "MN18"
    ]
@@ -775,7 +788,6 @@
     "MN02",
     "MN03",
     "MN04",
-    "MN05",
     "MN06",
     "MN07",
     "MN08",
@@ -799,6 +811,7 @@
   "trigger.arrive:marker@outside": {
    "used_by": [
     "MN04",
+    "MN05",
     "MN07"
    ]
   },
@@ -827,6 +840,7 @@
   },
   "trigger.death:person@inside": {
    "used_by": [
+    "MN05",
     "MN14",
     "MN17",
     "MN18",
@@ -913,6 +927,7 @@
   },
   "trigger.quest_stage": {
    "used_by": [
+    "MN05",
     "MN17",
     "MN18"
    ],
@@ -928,7 +943,6 @@
   },
   "trigger.take:container@outside": {
    "used_by": [
-    "MN05",
     "MN06",
     "MN07",
     "MN08",
@@ -1128,6 +1142,16 @@
     "newworld/story/scenes/*.yaml: a hearing heard the first time the player comes in (scenes.py, start: first_entry)"
    ]
   },
+  "trigger.arrive:marker@outside > trigger.arrive:marker@outside": {
+   "used_by": [
+    "MN05"
+   ]
+  },
+  "trigger.arrive:marker@outside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN05"
+   ]
+  },
   "trigger.arrive:marker@outside > trigger.line:topic:person@outside": {
    "used_by": [
     "MN04"
@@ -1163,6 +1187,16 @@
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.death:person@inside > trigger.arrive:marker@outside": {
+   "used_by": [
+    "MN05"
+   ]
+  },
+  "trigger.death:person@inside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN05"
    ]
   },
   "trigger.death:person@inside > trigger.take:container@outside": {
@@ -1213,11 +1247,13 @@
   },
   "trigger.line:topic:person@inside > trigger.arrive:marker@outside": {
    "used_by": [
+    "MN05",
     "MN07"
    ]
   },
   "trigger.line:topic:person@inside > trigger.death:person@inside": {
    "used_by": [
+    "MN05",
     "MN14",
     "MN17"
    ]
@@ -1257,7 +1293,6 @@
   },
   "trigger.line:topic:person@inside > trigger.take:container@outside": {
    "used_by": [
-    "MN05",
     "MN07",
     "MN08",
     "MN09",
@@ -1378,7 +1413,13 @@
   },
   "trigger.quest_stage > trigger.line:topic:person@inside": {
    "used_by": [
+    "MN05",
     "MN17"
+   ]
+  },
+  "trigger.quest_stage > trigger.line:topic:person@outside": {
+   "used_by": [
+    "MN05"
    ]
   },
   "trigger.quest_stage > trigger.quest_stage": {
@@ -1394,7 +1435,6 @@
   },
   "trigger.take:container@outside > trigger.line:topic:person@inside": {
    "used_by": [
-    "MN05",
     "MN06",
     "MN07",
     "MN08",

@@ -95,6 +95,13 @@ with no marker until found", the arrival setting a stage), and `skillAtLeast`, `
 and the game asks for `pass` or `fail` at its end. `say` of a topic whose successors from the current stage all fail
 on that word shows the topic's `fallback` and the topic is not heard.
 
+`speakerAt` [marker] (the speaker stands there at this hour, by their `day` or their `errands`), `hasKind` [kind, n] (the player holds so many of a
+kind of `tools/questform/item_kinds.json`) and `npcAlive` hold of the state.
+
+**The hour.** Somebody with a `day` is where the day puts them. `wait` passes an hour, and `wait morning` or `wait evening` passes the time until then. `look` shows who's near. A person on an
+errand is at its spot until the player has been farther off than its `metres` for its `hours`. Inside the place that the spot is at counts as near.
+`buy <thing>` takes what a seller's `sells` has for its price.
+
 **Actions** played, and what the player is shown (a message box is printed as `[Message box]` and its text):
 
 | Action | The player sees |
@@ -104,6 +111,8 @@ on that word shows the topic's `fallback` and the topic is not heard.
 | `fadeToBlack: true` | "The screen goes black." before the next message |
 | `showChoice: {text, buttons: [{label, sets, when}]}` | a message box with numbered buttons (a button with a `when` shows while it holds); every command but `answer` is refused until `choose <label or number>`, which sets that stage |
 | `endingScene: <id>`, siblings `messages: [texts]`, `before: [actions]` | `before` applied silently, then "The screen fades to black." and each message in order |
+| `movePlayer: [<marker>]`, `movePerson: [<npc>, <marker>]` | the player finds themselves at the marker's place, and the person is there |
+| `takeKind: [<kind>, n]` | "Removed: <name>", the first of the kind's list that the player holds |
 | `setPlayerName: true` | "What is your name?"; every command but `answer` is refused until `name <name>`, which `look` uses after |
 | `killNpc: <npc>` | "<name> is dead." |
 | `fightToYield: <npc>` | "<name> draws and comes at you."; `fight <name> win` then makes them yield, which `yielded` [npc] waits for |
@@ -145,6 +154,9 @@ pick, a carrier of `ask:` only. A record with a fault is refused before a run st
 `--way` and `--choose` add one sentence to the player's brief naming the way their build favours or the ending they
 mean to take. `--know` is a file (or a text) the player is told they already know. The fixture
 `tools/playtest/examples/satchel.yaml` shows every field the game reads.
+
+**Blocks that aren't built.** `compile <record.yaml> --paper --out <dir>` writes the form of a record that waits only on places or on blocks that are designed
+and not built, with stand-in spots, so `reach` can walk it. Such a form is never built into the game.
 
 ## A dungeon in the quest
 

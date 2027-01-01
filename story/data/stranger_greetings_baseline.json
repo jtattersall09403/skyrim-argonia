@@ -174,12 +174,5 @@
  "quest.main.mn04 npc.mn.sesk stage 40 (met by stage 20)",
  "quest.main.mn04 npc.mn.sesk stage 90 (met by stage 20)",
  "quest.main.mn04 npc.mn.vosh-leera stage 40 (met by stage 40)",
- "quest.main.mn04 npc.mn.vosh-leera stage 90 (met by stage 40)",
- "quest.main.mn05 npc.mn.keel-raa stage 26 (met by stage 26)",
- "quest.main.mn05 npc.mn.keel-raa stage 30 (met by stage 26)",
- "quest.main.mn05 npc.mn.keel-raa stage 90 (met by stage 26)",
- "quest.main.mn05 npc.mn.nesh-deeka stage 20 (met by stage 20)",
- "quest.main.mn05 npc.mn.nesh-deeka stage 26 (met by stage 20)",
- "quest.main.mn05 npc.mn.nesh-deeka stage 30 (met by stage 20)",
- "quest.main.mn05 npc.mn.nesh-deeka stage 90 (met by stage 20)"
+ "quest.main.mn04 npc.mn.vosh-leera stage 90 (met by stage 40)"
 ]

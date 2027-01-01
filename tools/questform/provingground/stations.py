@@ -327,8 +327,7 @@ STATIONS = [
      "covers": ["line.chain"]},
     {"id": "pg43", "post": 46, "title": "A quest starts with a thing made in a pack",
      "why": "a quest started by another quest's stage holds a thing created in a container it places, listed before the "
-            "container as MN05's jar in Keel-Raa's pack is: the builder fills the container's alias first, so the quest "
-            "starts (MN04 stage 90 starting MN05)",
+            "container: the builder fills the container's alias first, so the quest starts (MN04 stage 90 starting MN05)",
      "covers": ["start.quest_stage", "ref.created:container"]},
     {"id": "pg13", "post": 10, "title": "Who must live (walk last: it kills)",
      "why": "a person the quest cannot go on without, and one needed only until a stage; the failed ending",
@@ -1761,7 +1760,7 @@ def _pg43(st):
     a.stage(0, "", shown=False)
     a.stage(10, "Keeper 46 started a second quest, whose jar is in a pack.", ending="completed")
     a.begin(k)
-    # copied from MN05: the jar (a template item) created in the pack, listed before the pack; the pack a placed
+    # the jar (a template item) created in the pack, listed before the pack; the pack a placed
     # backpack of Skyrim's (existing base 0B7879), owned by a person of the same quest
     o = f"person.{b.sid}.owner"
     jar = b.ref(f"thing.{b.sid}.jar", "thing", "template_item", "08632A:Skyrim.esm", container=f"thing.{b.sid}.pack",

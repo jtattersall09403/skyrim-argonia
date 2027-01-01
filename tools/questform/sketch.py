@@ -57,7 +57,7 @@ CANNOT = {
     "look": "the game cannot know a thing was looked at: a thing used (a body searched, a note read) moves it",
     "seen": "the quest cannot know a deed was seen: Skyrim's crime system answers a theft; the quest knows the "
             "thing is held",
-    "wait": "the clock moves nothing: let a line, a take, a use or a death move it",
+    "wait": "the clock moves nothing: let a line, a take, a use or a death move it (a person whose day is theirs to keep: quest-system's table, \"A person who moves about\")",
     "time": "the clock moves nothing: let a line, a take, a use or a death move it",
     "night": "the clock moves nothing: night and dusk are words people say",
     "count": "the quest cannot count: one named thing or one named death per stage, or a hand-in gated on things "
@@ -67,9 +67,9 @@ CANNOT = {
             "outline's block table names",
     "flee": "the quest cannot know a fight was fled: what the player still holds, or who is still alive, stands in",
     "spare": "the quest cannot know someone was spared: a line said to them while they live stands in",
-    "follow": "nobody walks for a quest: a person who has gone ahead is a second placement, switched on away "
-              "from the player",
-    "walk": "nobody walks for a quest: place the person where they are needed",
+    "follow": "nobody follows or leads for a quest: a person who has gone ahead is a second placement, switched on away "
+              "from the player, or an errand in their own town (quest-system's table, \"A person who moves about\")",
+    "walk": "nobody walks for a quest but on an errand in their own town (quest-system's table): place the person where they are needed",
     "move": "nothing moves for a quest: switch one placement off and another on, away from the player",
     "scene": "tell it in a line, or let it have happened already where the player finds it; a scene of people speaking in turn is "
              "named in the outline's block table and stands here as a `line`",

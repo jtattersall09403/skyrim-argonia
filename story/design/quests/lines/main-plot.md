@@ -152,7 +152,7 @@ pay for boats and the rootworm from the start (fares are 15 to 45 gold):
 
 | Rank | Given after | Reward |
 |---|---|---|
-| Voh-Vastei ("Apprentice") | quest 5 | a set of light Argonian armour (from Sign of Cipactli, under our name), the order's traders and 200 gold for the road |
+| Voh-Vastei ("Apprentice") | quest 5 | a set of light Argonian armour (from Sign of Cipactli, under our name) and 200 gold for the road |
 | Toh-Wo ("Secret-Speaker") | quest 10 | a rapier (from Animated Armoury, under our name) or a quarterstaff, as the player chooses, a free bed in every Archwarden fort that has no bounty on the player, and 200 gold |
 | Reel-Ka ("Warrior") | quest 13 | the cuirass of the order's heavier make (Stormhold Warrior Armor, under our name) and 300 gold |
 | Ka-Deelith ("War-Teacher") | the three stones, at the report that opens quest 17 | the order's best: an enchanted pike or enchanted claws, as the player chooses, and the rest of the Stormhold Warrior set |

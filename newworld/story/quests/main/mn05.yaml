@@ -1234,9 +1234,6 @@ placements:
   formKey: helstrom:actor:helstrom.C2855503QH3SHVRJDJSG1E9MKM
   enabled: true
   name: Cheeval-Xu
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn.jal-veesa-minder
   kind: person
   base:
@@ -1662,497 +1659,311 @@ placements:
   formKey: helstrom:actor:helstrom.0J7C4M95NPCBJYGSFHACG9FWP5
   enabled: true
   name: Okeem-Zuul
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-hulun-kesh
   kind: person
   formKey: helstrom:actor:helstrom.1WMHR9CC0ASZH8S4KYVNRGTYW0
   enabled: true
   name: Hulun-Kesh
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-neeza-kai
   kind: person
   formKey: helstrom:actor:helstrom.4AMYC78958ZTBFVYW3CJSSAYHP
   enabled: true
   name: Neeza-Kai
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-gahzeel
   kind: person
   formKey: helstrom:actor:helstrom.4GBW9ZEQ76A1V9ZGQ97EVH2G8Y
   enabled: true
   name: Gahzeel
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-vuh-jeedus
   kind: person
   formKey: helstrom:actor:helstrom.5R90EQ7W21933RPBYHCSFY327T
   enabled: true
   name: Vuh-Jeedus
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-tuxeel-ra
   kind: person
   formKey: helstrom:actor:helstrom.61JP2A6CW1AQA3223ZEBEF74XP
   enabled: true
   name: Tuxeel-Ra
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-nine-teeth
   kind: person
   formKey: helstrom:actor:helstrom.6E8A5X2P02B4VC5QE4D7CPY62V
   enabled: true
   name: Nine-Teeth
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-ruweel-ta
   kind: person
   formKey: helstrom:actor:helstrom.6K5TAAAS7NZWRCPFSWQ7K7H912
   enabled: true
   name: Ruweel-Ta
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-tzalun
   kind: person
   formKey: helstrom:actor:helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS
   enabled: true
   name: Tzalun
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-sleeps-last
   kind: person
   formKey: helstrom:actor:helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F
   enabled: true
   name: Sleeps-Last
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-wujeel
   kind: person
   formKey: helstrom:actor:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
   enabled: true
   name: Wujeel
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-haj-teesh
   kind: person
   formKey: helstrom:actor:helstrom.CWA9CJ68VPK5676GCNK6NK109T
   enabled: true
   name: Haj-Teesh
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-weighs-every-coin
   kind: person
   formKey: helstrom:actor:helstrom.FSF6529VRX65YHFS9SDR8JD794
   enabled: true
   name: Weighs-Every-Coin
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-raxeela-hut
   kind: person
   formKey: helstrom:actor:helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
   enabled: true
   name: Raxeela-Hut
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-uxal-dee
   kind: person
   formKey: helstrom:actor:helstrom.K4PGMQRCH4TMQD9YTKRX4889CV
   enabled: true
   name: Uxal-Dee
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-sakka-zuul
   kind: person
   formKey: helstrom:actor:helstrom.KXGAGQM60ANV7DVJBNTY46FYAN
   enabled: true
   name: Sakka-Zuul
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-seesa-lur
   kind: person
   formKey: helstrom:actor:helstrom.QEY7K2WJP4FPXTKFPDZ9CM5BFT
   enabled: true
   name: Seesa-Lur
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-meshu-ka
   kind: person
   formKey: helstrom:actor:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS
   enabled: true
   name: Meshu-Ka
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-taleeka-ma
   kind: person
   formKey: helstrom:actor:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN
   enabled: true
   name: Taleeka-Ma
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-poles-upriver
   kind: person
   formKey: helstrom:actor:helstrom.YFMTJK20VGQ52AK51GM46YJQYR
   enabled: true
   name: Poles-Upriver
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-okaw-neesa
   kind: person
   formKey: helstrom:actor:helstrom.235848SZ2REAN855Y2BFV3TP49
   enabled: true
   name: Okaw-Neesa
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-nuexa-lei
   kind: person
   formKey: helstrom:actor:helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
   enabled: true
   name: Nuexa-Lei
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-lumeexa
   kind: person
   formKey: helstrom:actor:helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC
   enabled: true
   name: Lumeexa
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-jeenaxi
   kind: person
   formKey: helstrom:actor:helstrom.2XC26VFV49CVC6MMG24SW81Z5N
   enabled: true
   name: Jeenaxi
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-lieshu
   kind: person
   formKey: helstrom:actor:helstrom.2XGAS6151RPSP9V039WAPCAVWE
   enabled: true
   name: Lieshu
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-jeelixus
   kind: person
   formKey: helstrom:actor:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
   enabled: true
   name: Jeelixus
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-paxu-lei
   kind: person
   formKey: helstrom:actor:helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E
   enabled: true
   name: Paxu-Lei
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-neeshal
   kind: person
   formKey: helstrom:actor:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
   enabled: true
   name: Neeshal
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-ruusa-wan
   kind: person
   formKey: helstrom:actor:helstrom.7Z7FD862R24F7SFGXB2226RMJ8
   enabled: true
   name: Ruusa-Wan
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-xuhal-teeus
   kind: person
   formKey: helstrom:actor:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G
   enabled: true
   name: Xuhal-Teeus
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-deetsa-hul
   kind: person
   formKey: helstrom:actor:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA
   enabled: true
   name: Deetsa-Hul
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-hixee-ra
   kind: person
   formKey: helstrom:actor:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
   enabled: true
   name: Hixee-Ra
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-oleeka-tsun
   kind: person
   formKey: helstrom:actor:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
   enabled: true
   name: Oleeka-Tsun
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-saxeena
   kind: person
   formKey: helstrom:actor:helstrom.AADTD3DNC5VXN4R7TWAZXV034D
   enabled: true
   name: Saxeena
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-shuxeeta
   kind: person
   formKey: helstrom:actor:helstrom.AZBB3MKKD7RXK477V5P4Q20373
   enabled: true
   name: Shuxeeta
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-huzeel-tan
   kind: person
   formKey: helstrom:actor:helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
   enabled: true
   name: Huzeel-Tan
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-bexeeh-tul
   kind: person
   formKey: helstrom:actor:helstrom.C27961WTY6QXSFMPVKFY3T2FPH
   enabled: true
   name: Bexeeh-Tul
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-xilsa-jee
   kind: person
   formKey: helstrom:actor:helstrom.C72K61PGJ6NNZ53Z8RWKR1SMY7
   enabled: true
   name: Xilsa-Jee
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-ekaneesh
   kind: person
   formKey: helstrom:actor:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC
   enabled: true
   name: Ekaneesh
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-taxeel-wan
   kind: person
   formKey: helstrom:actor:helstrom.GB97J7STHRZRTTP72ZHG4RN4BE
   enabled: true
   name: Taxeel-Wan
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-juxee-meen
   kind: person
   formKey: helstrom:actor:helstrom.GSD19Y7FZNH25ASYFXRF61NYYT
   enabled: true
   name: Juxee-Meen
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-nolu-jeel
   kind: person
   formKey: helstrom:actor:helstrom.HV5320ZME61ST3NG6ANDRGJSAS
   enabled: true
   name: Nolu-Jeel
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-heeshu
   kind: person
   formKey: helstrom:actor:helstrom.JBHQ2KBMH5X4HR0WQWJY5TMH1K
   enabled: true
   name: Heeshu
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-ohanga-tsei
   kind: person
   formKey: helstrom:actor:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0
   enabled: true
   name: Ohanga-Tsei
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-meeja-tsoi
   kind: person
   formKey: helstrom:actor:helstrom.JTM30R0H4G18Z3F47P0AS01C6B
   enabled: true
   name: Meeja-Tsoi
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-tsiraxi
   kind: person
   formKey: helstrom:actor:helstrom.NJMSPRDE0S07463DPEQBAYTKY4
   enabled: true
   name: Tsiraxi
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-ajum-teel
   kind: person
   formKey: helstrom:actor:helstrom.P47W625FPEBNNT468NCZNW8Q41
   enabled: true
   name: Ajum-Teel
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-eleexa-bur
   kind: person
   formKey: helstrom:actor:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE
   enabled: true
   name: Eleexa-Bur
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-ooxa-leet
   kind: person
   formKey: helstrom:actor:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
   enabled: true
   name: Ooxa-Leet
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-heetaxi
   kind: person
   formKey: helstrom:actor:helstrom.QX0K55RYNW76K37N2DWEGSDHEP
   enabled: true
   name: Heetaxi
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-kassa-weel
   kind: person
   formKey: helstrom:actor:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW
   enabled: true
   name: Kassa-Weel
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-zeexa-num
   kind: person
   formKey: helstrom:actor:helstrom.T6GST0YXKCQPYBXWZ0JP71REBA
   enabled: true
   name: Zeexa-Num
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-tsaxi-rei
   kind: person
   formKey: helstrom:actor:helstrom.TQRTJ0F942RQNR31D17MBB4J60
   enabled: true
   name: Tsaxi-Rei
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-gathe-ru
   kind: person
   formKey: helstrom:actor:helstrom.V8XSN0ZJXPXDQZ7YC5R2EQYRBK
   enabled: true
   name: Gathe-Ru
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-kuxeesh
   kind: person
   formKey: helstrom:actor:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
   enabled: true
   name: Kuxeesh
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-weeruk-ta
   kind: person
   formKey: helstrom:actor:helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A
   enabled: true
   name: Weeruk-Ta
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-ruxa-neel
   kind: person
   formKey: helstrom:actor:helstrom.Y46N24V2QMQMA14C1EF3ZC8NP0
   enabled: true
   name: Ruxa-Neel
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-gaxeel-oru
   kind: person
   formKey: helstrom:actor:helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1
   enabled: true
   name: Gaxeel-Oru
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-tseeja-num
   kind: person
   formKey: helstrom:actor:helstrom.V5Y1EKPHX5PAP9G9GECDA0AHFT
   enabled: true
   name: Tseeja-Num
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-ooleesha
   kind: person
   formKey: helstrom:actor:helstrom.79KD1MDRY5KH2ER77056CDDDZK
   enabled: true
   name: Ooleesha
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-mulaxi-re
   kind: person
   formKey: helstrom:actor:helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA
   enabled: true
   name: Mulaxi-Re
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 - ref: npc.mn05.find-xeeko-dul
   kind: person
   formKey: helstrom:actor:helstrom.VT71KAR18C85YJV38BTMS9WE2X
   enabled: true
   name: Xeeko-Dul
-  anchor:
-    place: helstrom
-    need: where their own day has them in the city
 conclusions:
 - id: c1
   statement: Cuts-the-Old-Knot brews her draught to kill what guards the Eye at the Root, and then to take the Eye.

@@ -60,7 +60,8 @@ for (`place-story`, Who sees what, says how it is made).
 - *Move anyone, or the player.* A person who has gone ahead is a second placement of them, switched on away from
   the player; the first is switched off later, away from where the player then stands.
 - *A walk, someone following, a timetable.* It has already happened and is found; a witness tells it; or
-  it happens where the player is not. A scene is people standing and speaking in turn, and no more.
+  it happens where the player is not. A scene is people standing and speaking in turn, and no more. The exceptions, for a
+  person, a boat and a fade, are the row "A person who moves about" of the ceiling's table.
 - *Fight someone who has been talked to, unless a line says so.* A person is placed hostile, or speaks. If they are to be fought
   after talking, the line that ends the talk turns them hostile, or the player starts the fight; either way the sketch marks the death
   `choice`.

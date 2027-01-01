@@ -1,12 +1,4 @@
 {
  "_about": "People a fault of ours left in the wrong place in a running save, put back in their own by ArgoniaCatchUp at a load (docs/design/save-carry.md). A person stands wrongly in from_cell while the quest is before before_stage. Ids are the plugins' own, for life, in hexadecimal as a plugin's records are written (newworld/story/quests/formids.json, the places' ledgers).",
- "moves": [
-  {
-   "ref": "ArgoniaQuests.esp|8001A4",
-   "from_cell": "ArgoniaNWPlaces.esp|013470",
-   "quest": "ArgoniaQuests.esp|8001A0",
-   "before_stage": 90,
-   "why": "Keel-Raa waits in the Boatmen's Lodge all through MN05; the alias ids of an update sent him to the Runners' Room in the Xanmeer, Nesh-Deeka's place (owner, #131 item 73)."
-  }
- ]
+ "moves": []
 }

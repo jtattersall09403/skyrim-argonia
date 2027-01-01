@@ -188,7 +188,7 @@ be built. Places are those the game loads, with their form keys.
   faction's quests lean on the faction's skills.
 - **A new player can follow it** as it happens: names and local words given before they are used.
 - **Inside the ceiling**: an event the story needs has already happened and is found, is told by a witness, or
-  happens where the player is not; nobody walks for the story; a finale is never a staged sequence.
+  happens where the player is not; nobody walks for the story but by the ceiling's row "A person who moves about"; a finale is never a staged sequence.
 
 ## 5. Read it on paper
 

@@ -73,5 +73,5 @@ result word, or a line gated on a stored number, a rank or a stage that the outc
 | what people call the player | a greeting gated on the stored number or rank (shows a gain, never is one) |
 | a later quest easier or harder | a stored number its lines read (an extra way, a price, a person who helps) |
 
-Not in the form: a follower (nobody walks for a quest), a timed effect, a spell the player designs (later, by a
+Not in the form: a follower, a timed effect, a spell the player designs (later, by a
 plugin of ours: [CC SM]), a word of power (Nordic: decision 0006).

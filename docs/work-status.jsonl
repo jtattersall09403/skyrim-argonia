@@ -1697,3 +1697,9 @@
 {"item": "ask:i131-7:deployed", "state": "done", "evidence": "on the play machine, 28 Dec", "at": "2026-12-28T17:04:01Z"}
 {"item": "ask:i131-24:deployed", "state": "done", "evidence": "on the play machine, 28 Dec", "at": "2026-12-28T17:04:09Z"}
 {"item": "ask:i131-80:deployed", "state": "done", "evidence": "on the play machine, 28 Dec", "at": "2026-12-28T17:04:16Z"}
+{"item": "quest:MN05:fit", "state": "open", "evidence": "#169: main quest 5 was replaced whole by The House of the Eye; its record is written and nothing of it is built", "at": "2027-01-01T20:12:53Z"}
+{"item": "quest:MN05:dialogue", "state": "open", "evidence": "#169: main quest 5 was replaced whole by The House of the Eye; its record is written and nothing of it is built", "at": "2027-01-01T20:12:57Z"}
+{"item": "quest:MN05:built", "state": "open", "evidence": "#169: main quest 5 was replaced whole by The House of the Eye; its record is written and nothing of it is built", "at": "2027-01-01T20:13:00Z"}
+{"item": "quest:MN05:deployed", "state": "open", "evidence": "#169: main quest 5 was replaced whole by The House of the Eye; its record is written and nothing of it is built", "at": "2027-01-01T20:13:04Z"}
+{"item": "quest:MN05:walked", "state": "open", "evidence": "#169: main quest 5 was replaced whole by The House of the Eye; its record is written and nothing of it is built", "at": "2027-01-01T20:13:07Z"}
+{"item": "ask:final-walk-mn05:seen", "state": "open", "evidence": "#169: that walk was of the quest before The House of the Eye", "at": "2027-01-01T20:13:11Z"}

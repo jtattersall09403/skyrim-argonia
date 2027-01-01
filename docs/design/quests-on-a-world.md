@@ -126,8 +126,7 @@ as any change to the method; the quest skills carry it step by step, and their m
   stage `from` to stage `to` she keeps within a few steps of `at` (her work spot, `<place>:ref:<id>`, or a ref of the
   record) at any hour, whatever her routine says; her routine is her place's, unchanged in its people source, and
   comes back after. A new person of ours at a place has no routine the player can be told, only a sandbox round her
-  spot, so the check refuses one an objective sends the player to without `waits` over its stages (`sought-waits`;
-  MN05's Keel-Raa was not in his lodge when the owner came).
+  spot, so the check refuses one an objective sends the player to without `waits` over its stages (`sought-waits`).
 - **A body to be found** is one the world already contains (an existing reference from the census's corpses) or a
   person the quest places hostile and the player kills; a dead stranger the story needs is told, and what the player
   examines is a thing at the spot (a satchel, a cut net, a note) to take or read.
