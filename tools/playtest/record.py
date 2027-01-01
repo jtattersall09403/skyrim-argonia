@@ -173,7 +173,7 @@ class Record:
         """What the player holds for a ref: the item it is one of (a stock item, `item.lockpick`, or an item of the
         record's things, laid out again by a later quest), else the ref."""
         base = (self.rows.get(ref) or {}).get("base") or {}
-        return base["id"] if base.get("kind") == "item" and str(base.get("id", "")).startswith(("item.", "thing.")) else ref
+        return base["id"] if base.get("kind") == "item" and (str(base.get("id", "")).startswith(("item.", "thing.")) or _stock_key(base.get("id"))) else ref
 
     def name(self, ref) -> str | None:
         r = self.rows.get(ref) or {}
@@ -183,7 +183,12 @@ class Record:
         for src in (r, self.things.get(ref) or {}, self.cast.get(ref) or {}):
             if src.get("name"):
                 return src["name"]
+        key = next((t for t in self.things.values() if t.get("name") and ref == t.get("formKey")), None)     # a place's own key, given by its form key
+        if key:
+            return key["name"]
         iid = self.item_id(ref)
+        if iid != ref and _stock_key(iid):
+            return _stock_name(iid)
         if str(iid).startswith("item.") and iid != ref or str(ref).startswith("item."):
             return humanize(iid)
         return _stock_name(ref) if _stock_key(ref) else None
@@ -811,7 +816,8 @@ class Game:
                 out.append(f"Map marker added: {self.R.label(a[0])}")
             elif k == "setFactionRank":
                 self.s["ranks"][a[0]] = a[1]
-                out.append(f"You are now {self.R.label(a[1])} of {self.R.label(a[0])}")
+                if not isinstance(a[1], int):       # a rank given by its number has no name to show
+                    out.append(f"You are now {self.R.label(a[1])} of {self.R.label(a[0])}")
             elif k in ("makePeace", "makeEnemy", "joinFaction"):
                 self.s["peace"][a[0]] = k != "makeEnemy"
                 out.append(f"{self.R.label(a[0])} is now {'hostile' if k == 'makeEnemy' else 'friendly'} to you")
@@ -1151,8 +1157,9 @@ class Game:
                 continue
             if t.get("stages") and self.s["stage"] not in t["stages"]:
                 continue
-            if self.s["ended"] and not t.get("stages"):
-                pass
+            asked = [p for p in self.R.topics if t["id"] in (p.get("replies") or [])]
+            if asked and not any([p["id"], p["person"]] in self.s["heard"] for p in asked):
+                continue                        # an answer is offered only once the line it answers has been said
             if self.holds(t.get("when"), lenient=True):
                 out.append(t)
         return out
@@ -1173,6 +1180,8 @@ class Game:
         else:
             out.append(f"{self.R.must_name(who)} turns to you.")
         out.append(self._menu(who))
+        if (self.R.rows.get(who) or {}).get("sells"):
+            out.append(f"{self.R.must_name(who)} sells: " + ", ".join(self._iname(i) for i in self.R.rows[who]["sells"]) + ". To buy one: buy <thing>")
         return "\n".join(out)
 
     def _menu(self, who) -> str:
@@ -1231,7 +1240,7 @@ class Game:
                        "open it first (use it)."
             if self._find(arg, [x for x in self.visible() if self.R.kind(x) in ("person", "door", "container")]):
                 return "You cannot carry that."
-            return f"There is no '{arg}' here you can take."
+            return self.walk() and self.walk().told(arg) or f"There is no '{arg}' here you can take."
         by = self._watcher(r)
         if by and how is None:
             return f"{self.R.must_name(by)} is there while you take {self.R.must_name(r)}. Say whether anyone sees you: " \
@@ -1264,7 +1273,7 @@ class Game:
         held = [x for x in list(self.R.rows) + list(self.R.things) if self.R.item_id(x) in self.s["items"]]
         r = self._find(arg, self.visible() + held)
         if r is None:
-            return f"There is no '{arg}' here."
+            return self.walk() and (self.walk().reads(arg) or self.walk().told(arg)) or f"There is no '{arg}' here."
         k = self.R.kind(r)
         lock = (self.R.rows.get(r) or {}).get("lock") or {}
         if self._locked(r):
@@ -1345,12 +1354,12 @@ class Game:
         held = [x for x in list(self.R.rows) + list(self.R.things) if self.R.item_id(x) in self.s["items"]]
         r = self._find(arg, self.visible() + self.loose() + held)
         if r is None:
-            return self.walk() and self.walk().reads(arg) or f"There is no '{arg}' here to read."
+            return self.walk() and (self.walk().reads(arg) or self.walk().told(arg)) or f"There is no '{arg}' here to read."
         text = self.R.text(r)
         if not text:
             return f"There is nothing written on {self.R.must_name(r)}."
         row, d = self.R.rows.get(r) or {}, self.walk()
-        if row.get("readSets") and d and self.where(r) == d.place and (self.R.things.get(r) or {}).get("kind") != "item" and not d.past(r):
+        if row.get("readCounts") and d and self.where(r) == d.place and (self.R.things.get(r) or {}).get("kind") != "item" and not d.past(r):
             return "You can't make out any words on it yet. Say first what you make of this place and what you'd try: try '...'"
         if row.get("readCounts") and not self.s["flags"].get(row.get("readSets")):
             self.s["counters"][row["readCounts"]] = self.s["counters"].get(row["readCounts"], 0) + 1

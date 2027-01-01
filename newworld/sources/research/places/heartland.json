@@ -937,7 +937,7 @@
      "asked_by": [
       "mn05"
      ],
-     "needs": "The quay stair goes up from the front landing to the street. The Half-Stair is half way up it: one drinking room open to the stair, with no door, its counter at the back and the rented room behind. Hums-at-Dusk, an Argonian man, sells drink there every evening. Nedhiel lives in a net-loft over the first fishers' berth. Her boat is moored in that berth, at the foot of the quay stair, where she works by day. From her seat in the tavern to the boat is one stair down and a few steps along the landing, with no door, jump or swim. Sounds-the-Lake, an Argonian man, is raft-master of the lake ferry and takes people back to Helstrom. He, Hums-at-Dusk, the quay merchant, the smith, the herb seller, the watch captain and the tree-minder can all be asked about the island and about Nedhiel."
+     "needs": "The quay stair goes up from the front landing to the street. The Half-Stair is half way up it: one drinking room open to the stair, with no door, its counter at the back and the rented room behind. Hums-at-Dusk, an Argonian man, sells drink there every evening. Three bottles of ale stand on his shelf in reach of the counter, so that somebody with no gold can steal them. Nedhiel lives in a net-loft over the first fishers' berth. Her boat is moored in that berth, at the foot of the quay stair, where she works by day. From her seat in the tavern to the boat is one stair down and a few steps along the landing, with no door, jump or swim. Sounds-the-Lake, an Argonian man, is raft-master of the lake ferry and takes people back to Helstrom. He, Hums-at-Dusk, the quay merchant, the smith, the herb seller, the watch captain and the tree-minder can all be asked about the island and about Nedhiel."
     }
    ],
    "made": {
@@ -3416,7 +3416,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Tall steps of dark wet stone go up from the grass, each smaller than the last. Above them the walls lean outward again to the rim of the bowl, which drips all round. The eye is as wide as a fishing boat is long. From the water it can be seen looking out over the doorway.",
+     "text": "Tall steps of dark wet stone go up from the grass, each smaller than the last. Above them the walls lean outward again to the rim of the bowl, which drips all round. The eye is as wide as a rowing boat is long. From the water it can be seen looking out over the doorway.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3540,7 +3540,7 @@
      "stepped foot in four courses, at most 46 metres square",
      "bowl of stone courses that lean outward, in four corners and a straight",
      "still sheet of rain water for the bowl",
-     "flat stone face with a carved eye as wide as a fishing boat is long, over a tall pair of doors that are barred from inside. The pupil is an open round hole 2 metres wide and 7 metres up, and it is the way in",
+     "flat stone face with a carved eye as wide as a rowing boat is long, over a tall pair of doors that are barred from inside. The pupil is an open round hole 2 metres wide and 7 metres up, and it is the way in",
      "low stone landing for one boat"
     ],
     "brief": "Ground: The island stays as it is, 82 by 94 metres, and its ground does not move. The stepped foot is at most 46 metres square. The door, the eye and the landing face south-east, towards Truowa. The flat face under the eye is rough enough to climb. Small birds fly in and out of the pupil. The rim leans out over the eye and keeps it dry, except for one drip that runs down the white as a thin blue line. The bowl stands still and nothing in it moves. The beasts of the lake round it are laid by newworld/proposals/issue-169/lake-monsters.json."
@@ -3565,7 +3565,7 @@
      "asked_by": [
       "mn05"
      ],
-     "needs": "A landing on the side towards Truowa, where Nedhiel's boat comes in, with a dry walk from it to the door under the eye. Five places inside, each deeper than the last, each with its own carving: what the Eye is, the healing and the destruction that it can do, the sort of place where it lies, what guards it, and the warriors who drink sap. Before the last one stands an Unbound sap jar, and an Unbound man lies dead beside it with his letter to Cuts-the-Old-Knot. Every one is open without the quest."
+     "needs": "A landing on the side towards Truowa, where Nedhiel's boat comes in, with a dry walk from it to the door under the eye. Five places inside, each deeper than the last, each with its own carving: what the Eye is, the healing and the destruction that it can do, the sort of place where it lies, what guards it, and the warriors who drink sap. The last one shuts a hall and opens when it's read. Inside the hall, beside that door, stands an Unbound sap jar, and an Unbound man sits dead with his hand on it and his letter to Cuts-the-Old-Knot in his coat. Every one is open without the quest."
     }
    ]
   },

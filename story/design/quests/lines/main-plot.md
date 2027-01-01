@@ -287,7 +287,8 @@ under Helstrom's city tree, where its root-tender, Cheeval-Xu, points the player
 draught, and what has that to do with the Eye? Why do the Unbound seal the trees? This quest answers all of them but the
 last.
 
-*The errand.* Nesh-Deeka hears all that the player found. "The Eye" means nothing to her but one thing. The boat people of
+*The errand.* Nesh-Deeka hears all that the player found. Treasure hunters have talked about an "Eye of Argonia" all
+her life, and she never believed in it. But she knows of one place with that word in its name. The boat people of
 Truowa call the old stone house on their lake the House of the Eye, because there's a great eye carved over its door. Nobody
 living knows what's inside. She sends the player to find out what the old people knew. From now on the player can ask her
 about the Toh-Reel-Ka and the Xeech-Leel. She tells them about the boat from Helstrom's landing to Truowa.
@@ -299,7 +300,8 @@ evening, and how to find both. Found anywhere else, Nedhiel says that the player
 want to hear stories they can come to the Half-Stair in the evening. She tells them the way.
 
 *Three drinks.* At the Half-Stair in the evening she'll tell stories about the island to anybody who buys her a drink. Any
-alcohol does, the player's own or the tavern's.
+alcohol does, the player's own or the tavern's. Somebody with no gold can sell something to the quay merchant, or steal from the three
+bottles that always stand on Hums-at-Dusk's shelf.
 
 - *After the first* she tells the rumours. Nobody lands there. Strangers stole a boat from under the town and rowed out to it,
   and the boat came back by itself. She won't take the player.
@@ -323,12 +325,12 @@ great tablet has words as well as its picture, each in its own place, and the qu
 1. *What the Eye is.* A carver cuts one red jewel from the hard sap of a weeping Hist.
 2. *What it can do.* With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other, and the pools are cold.
    The carvings don't say what makes the difference. They're a promise and a warning, and the warning is the larger.
-3. *What sort of place it's in.* Deep under water, below a great stone house, where the roots of all the trees meet in one
-   knot. Nothing says where.
+3. *What sort of place it's in.* Deep under water, below another house of the old kings', far greater than Xal-Bok, where
+   the roots of all the trees meet in one knot. Nothing says where.
 4. *What guards it.* Something enormous, in coils, that was there before the first carver came. They gave it no face.
-5. *What the draught is for.* A row of warriors drink sap before they go down to it. In front of that carving stands an Unbound sap jar, like
-   the ones at the wooden crocodile. That's enough to work it out. An Unbound man sits dead with his hand on it, and a player who searches him finds a letter to
-   Cuts-the-Old-Knot. She was right, he writes. The old people drank sap before they faced it, and most of them died
+5. *What the draught is for.* A row of warriors drink sap before they go down to it. That's enough to work out what the
+   Unbound want. The tablet is the door of a hall and opens when it's read. Inside, beside that door, an Unbound man sits dead with his hand
+   on a sap jar like the ones at the wooden crocodile. A letter to Cuts-the-Old-Knot sticks out of his coat. She was right, he writes. The old people drank sap before they faced it, and most of them died
    anyway. They'll need far more than they have. The jar and the letter are there for whoever looks. Nothing in the quest waits on them or points to them.
 
 The pictures are set in great stone tablets. They're blank and grey until they're wet, and then they turn to colour.
@@ -336,7 +338,8 @@ The pictures are set in great stone tablets. They're blank and grey until they'r
 The player isn't told the seal's purpose, and nobody guesses at it. Nothing there shows a stone, a socket, a route, a tower's
 name, the thing's heads, or that lifting the Eye from its place is what does the harm. Those belong to quests 9 to 18.
 
-*The report.* The player tells Nesh-Deeka what they read and saw, one tablet at a time. She knows the place from the old songs. They call it the
+*The report.* The player tells Nesh-Deeka what they read and saw, one tablet at a time. Treasure hunters have talked about an "Eye of
+Argonia" all her life, and she never believed in it until now. She knows the place from the old songs. They call it the
 Root, and they say that the last king shut it behind a gate under the sea. She puts the rest together with the player. Cuts-the-Old-Knot is brewing a
 draught to kill what guards the Eye. Then she'll take it, and Nesh-Deeka believes that she wants the great destruction the
 tablets warned of. So the player must find the Root first, use the Eye to heal the trees, and kill Cuts-the-Old-Knot. She makes

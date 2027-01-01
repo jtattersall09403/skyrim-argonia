@@ -117,12 +117,12 @@ truth:
   what: Salvagers sold the smugglers the setting, taken from the drowned dealer's cabin on the Pale Harvest's deck; the
     smugglers sold a red glass stone alone to Ovinius Calo as the Eye of Argonia and kept the silver to melt.
 - id: t3
-  when: a month ago
+  when: recently
   who: []
   where: Gideon market
   what: Two Unbound asked after the Eye at Ovinius's stall and went away when they saw it was glass.
 - id: t4
-  when: days ago
+  when: recently, before the player comes to Gideon
   who:
   - npc.mn.ennodius-vanin
   where: Gideon South Watch

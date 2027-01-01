@@ -245,3 +245,33 @@ def test_the_report_can_be_opened_and_finished_at_every_stage_it_waits_at(form, 
         g.do(f"say {mine[0]}")
         said += 1
     assert g.stage(MN05) == 90
+
+
+def test_what_the_page_alone_shows_can_be_looked_at_and_what_the_record_places_can_be_read_and_stolen():
+    from tools.playtest import dungeon as D
+    q = R.load(REPO / "newworld/story/quests/main/mn05.yaml")
+    g = R.Game(q, pages=D.pages_for(q))
+    g.begin()
+    g.s.update(stage=25, pending=None, questions=None)
+    shelf = [f"thing.mn05.shelf-drink-{n}" for n in (1, 2, 3)]
+    g.s["at"] = g.where(shelf[0])
+    for _ in shelf:
+        assert "Added: Ale" in g.c_take("Ale unseen")
+    assert g.holds({"hasKind": ["alcohol", 3]})                         # nobody without gold is stuck
+    assert "sells:" in g.c_talk("Hums-at-Dusk")
+    g.s["at"] = "outpost-9-m85"
+    w = g.walk()
+    w.s["in"] = True
+    w.s["at"] = 1
+    assert g._came("mark.mn05.front")
+    for n, thing, words in ((2, "keepers' slab", "Leave your sandals"), (6, "notebook", "make my drawing of the pool"), (14, "scroll", "No more pupils come")):
+        w.s["at"] = n
+        assert words in g.c_read(thing)
+    assert "nothing" in g.c_use("chest").lower() and "There is no" in g.c_use("piano")
+    assert g.apply([{"setFactionRank": ["faction.toh-reel-ka-contact", 0]}]) == []
+    g.s["stage"] = 10                                                   # nobody is offered an answer before its question
+    nesh = "npc.mn.nesh-deeka"
+    assert "topic.mn05-errand" not in {t["id"] for t in g._open_topics(nesh)}
+    g.s["heard"].append(["topic.mn05-report", nesh])
+    assert {t["id"] for t in g._open_topics(nesh)} == {"topic.mn05-report", "topic.mn05-errand"}
+    assert g.R.must_name("helstrom:keym:door:HelstromXanmeer:King of the Murkmire.esp:84072C") == "Runners' Room Key"

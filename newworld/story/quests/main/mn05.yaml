@@ -44,8 +44,6 @@ touches:
   access: write
 - id: flag.mn05.over
   access: write
-- id: flag.mn05.saw-warriors
-  access: write
 - id: counter.mn05.drinks
   access: write
 - id: topic.mn-eye-of-argonia
@@ -226,10 +224,10 @@ foundation: 'Built from main-plot.md §5 quest 5 and the rank table. Nesh-Deeka 
   and says that they are ready. The crossing is a fade. She waits on the broken jetty and rows back whenever she is asked, and takes them over
   again on any later evening; if she is dead the boat itself takes them; a strong swimmer needs neither. Xal-Bok is a dungeon whose five great
   tablets say what the Eye is, what it can do, where it lies, what guards it and what the draught is for. Nothing turns on the letter there: the
-  tablet of the warriors and the jar say enough. The player comes out by the great door and tells Nesh-Deeka, who puts it together with them,
-  makes them a Voh-Vastei and sends them on to Gideon, which starts MN06. Somebody who saw it all before they were sent tells her at once, at
-  a stage of its own. The quest runs from a new game at a hidden first stage, so that Nedhiel can be met, bought her drinks and rowed with before
-  anybody sends the player.'
+  tablet of the warriors says enough. The player comes out by the great door and tells Nesh-Deeka, who puts it together with them, makes them
+  a Voh-Vastei and sends them on to Gideon, which starts MN06. Somebody who saw it all before they were sent tells her at once, at a stage of
+  its own. The quest runs from a new game at a hidden first stage, so that Nedhiel can be met, bought her drinks and rowed with before anybody
+  sends the player.'
 recordSources:
   place: newworld/sources/research/places/heartland.json (truowa and outpost-9-m85, the needs asked by mn05); helstrom as MN04 and MN06 use it
   lore:
@@ -258,10 +256,10 @@ truth:
   when: before the Duskfall (history)
   who: []
   where: Xal-Bok
-  what: Carvers worked for the old kings in a Xanmeer on an island in Lake Ulaish. They cut five great tablets that say what the Eye of Argonia
-    is, what it can do, what sort of place it lies in, what guards it, and how warriors drank sap before they faced it. They put most of the house
-    below the lake themselves, since water lets an Argonian through and keeps other people out. The stone is blank and grey until it is wet, and
-    then it turns to colour.
+  what: Carvers worked for the old kings in a Xanmeer on an island in Lake Ulaish. One of them, an Argonian woman, cut the Eye, and she cut and
+    painted all five of the great tablets. They say what the Eye of Argonia is, what it can do, what sort of place it lies in, what guards it,
+    and how warriors drank sap before they faced it. The carvers put most of the house below the lake themselves, since water lets an Argonian
+    through and keeps other people out. The stone is blank and grey until it is wet, and then it turns to colour.
 - id: t2
   when: unknown
   who:
@@ -277,8 +275,8 @@ truth:
   what: Three of the Unbound stole a boat from under Truowa and rowed to the island to find out how the old people faced what guards the Eye.
     Nobody stayed with the boat, and it drifted home. They pulled the stones out of a crack in the bed of the lake and swam in, and it fell in
     behind them. A woman died under the stones, and a man on the darts of the last hall. Walks-at-Low-Water was bitten and could not climb. He
-    sat down under the last tablet with his sap jar, wrote to Cuts-the-Old-Knot and died there. She never got the letter. She had already worked
-    out that the old warriors drank sap, and she is brewing her draught.
+    sat down inside the hall that the last tablet shuts, beside its door, with his sap jar, wrote to Cuts-the-Old-Knot and died there. She never
+    got the letter. She had already worked out that the old warriors drank sap, and she is brewing her draught.
 facts:
 - id: fact.mn05.eye-house
   claim: The boat people of Truowa call an old stone house on an island in Lake Ulaish the House of the Eye, because a great eye is carved over
@@ -304,8 +302,9 @@ facts:
     do not say what makes the difference.
   from: t1
 - id: fact.mn05.root
-  claim: The Eye lies deep under water, below a great stone house, where the roots of all the trees meet in one knot. The old songs call that
-    place the Root, and say that the last king shut it behind a gate under the sea. Nobody living knows where it is.
+  claim: The Eye lies deep under water, below another house of the old kings', far greater than Xal-Bok, where the roots of all the trees meet
+    in one knot. The old songs call that place the Root, and say that the last king shut it behind a gate under the sea. Nobody living knows where
+    it is.
   from: t1
 - id: fact.mn05.guardian
   claim: Something enormous, in coils, guards the Eye. It was there before the first carver came. The old songs have a beast at the Root that
@@ -943,6 +942,7 @@ things:
   name: Runners' Room Key
   source: the Runners' Room's key as the Helstrom place makes it (Raxeela-Hut carries the other); given at stage 90 so the door can never shut
     the player out
+  formKey: helstrom:keym:door:HelstromXanmeer:King of the Murkmire.esp:84072C
 - id: thing.mn05.tally-chest
   kind: thing
   name: Chest
@@ -965,6 +965,7 @@ things:
   name: Key to Nesh-Deeka's House
   source: the key the Helstrom place makes for Nesh-Deeka's house door in Mud Lane (helstrom.C9KJC9MNXATB4EYGRRW711GR3E, locked before stage 90);
     given at stage 90, as Skyrim gives the key of a home a quest gives
+  formKey: helstrom:keym:door:01ArgonianHouseinside.8
 - id: item.mn05.voh-vastei-armour
   kind: item
   name: Voh-Vastei Armour (cuirass, boots, gauntlets, helm)
@@ -1020,8 +1021,8 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
-  text: 'The kings built their house over deep water and were proud of it. The roots were there first. Every tree sends one down, however far
-    it has to go. They meet in the dark and close round the Eye like fingers.
+  text: 'The kings have another house, far greater than this one. They built it over deep water and were proud of it. The roots were there first.
+    Every tree sends one down, however far it has to go. They meet in the dark and close round the Eye like fingers.
 
 
     They let me down on a rope to draw it. I could hear the house above me creak. I could hear my own blood. I''ve never been so far from a fire.'
@@ -1066,11 +1067,72 @@ things:
 
     So I''ve cut out the part that he was learning from. I won''t paint it again, on this or on the great one. They''ll see the hole and ask me
     what was in it. Let them ask.'
+- id: thing.mn05.keepers-slab
+  kind: thing
+  name: The Keepers' Slab
+  source: new, cut into the dungeon's own wall
+  where: the wall beside the way in to the blank hall
+  states:
+    all: in a dry room that never floods
+  text: 'Pupils. Leave your sandals here and your noise with them. The birds came before you and they stay.
+
+
+    Go through and sit on the benches. You''ll be called in when you''re called. Nobody has ever died of waiting.'
+- id: item.mn05.drawing-notebook
+  kind: item
+  name: Notebook
+  source: new (a worn book under our name)
+  where: on the seat of a stone stool in the room of stools, beside a bedroll
+  states:
+    all: in a dry room that never floods
+  text: 'I can''t make my drawing of the pool agree with itself. I sat on the stairs and drew the wall. Then I drew the water under it, and I''ve
+    put in a door too many. I''ve done it twice now. My eyes are tired.
+
+
+    Every door that I can reach from the edge is paint. I beat on them until my hands hurt. The ones in the water look so much blacker. I''ll
+    leave this here where it''s dry and swim down to the nearest.'
+- id: item.mn05.keepers-scroll
+  kind: item
+  name: The Last Keeper's Scroll
+  source: new (a rolled scroll under our name)
+  where: on the stone bed in the last keeper's room, in its stoppered clay jar
+  states:
+    all: in a dry room that never floods
+  text: 'No more pupils come. The others have gone home and I''ve told them that I''ll follow.
+
+
+    I won''t. The door at the bottom of the tank is only a door, and a strong man could open it. So I''ll let the water in on top of it and go
+    and sit on the drain. Water doesn''t trouble me. I''ll be hungry, then I won''t be.
+
+
+    If you''re reading this, you''ve moved me. I don''t know if you''re better than the ones I was afraid of. There''s oil in the lamp and the
+    bed is sound. Sleep first. Then go home, if you''ve any sense.'
+- id: thing.mn05.shelf-drink-1
+  kind: item
+  name: Ale
+  source: stock, one of Hums-at-Dusk's own bottles (034C5E:Skyrim.esm)
+  where: on Hums-at-Dusk's shelf in the Half-Stair
+  states:
+    all: his, until somebody steals it
+- id: thing.mn05.shelf-drink-2
+  kind: item
+  name: Ale
+  source: stock, one of Hums-at-Dusk's own bottles (034C5E:Skyrim.esm)
+  where: on Hums-at-Dusk's shelf in the Half-Stair
+  states:
+    all: his, until somebody steals it
+- id: thing.mn05.shelf-drink-3
+  kind: item
+  name: Ale
+  source: stock, one of Hums-at-Dusk's own bottles (034C5E:Skyrim.esm)
+  where: on Hums-at-Dusk's shelf in the Half-Stair
+  states:
+    all: his, until somebody steals it
 - id: thing.mn05.unbound-jar
   kind: thing
   name: Empty Sap Jar
   source: Skyrim's clay jar, as at the wooden crocodile (MN03)
-  where: under the tablet of the warriors, with the dead man's hand on it
+  where: inside the hall that the Tablet of the Warriors shuts, beside its door, with the dead man's hand on it
   states:
     before-the-lake: stands there
     after-the-lake: under the lake for good
@@ -1078,7 +1140,7 @@ things:
   kind: container
   name: Dead Argonian
   source: a dead Argonian man of the Unbound
-  where: beside the door of the hall, under the tablet of the warriors
+  where: inside the hall that the Tablet of the Warriors shuts, beside its door, under the nine painted warriors on the wall
   states:
     before-the-lake: sits there
     after-the-lake: under the lake for good
@@ -1127,7 +1189,8 @@ dungeons:
     must: true
   - id: root-sort
     kind: fact
-    what: The Eye is deep under water, below a great stone house, where the roots of all the trees meet in one knot. Nothing says where.
+    what: The Eye isn't in Xal-Bok. It's deep under water, below another and far greater house of the old kings', where the roots of all the trees
+      meet in one knot. Nothing says where.
     before: 60
     must: true
   - id: guardian
@@ -1719,6 +1782,79 @@ placements:
       back to
   enabled: true
   readSets: flag.mn05.read-table
+- ref: thing.mn05.keepers-slab
+  kind: thing
+  name: The Keepers' Slab
+  base:
+    kind: existing_base
+    id: the dungeon's own wall, cut with these words and bound by its reference once Xal-Bok is built
+  anchor:
+    place: outpost-9-m85
+    rule: surface
+    need: 'the wall beside the way in to the blank hall, cut as deep as a finger. It''s ordinary stone, so its words can always be read. Optional:
+      nothing waits on it'
+  enabled: true
+- ref: item.mn05.drawing-notebook
+  kind: thing
+  name: Notebook
+  base:
+    kind: template_item
+    id: a worn book under our name
+  anchor:
+    place: outpost-9-m85
+    rule: surface
+    need: 'on the seat of a stone stool in the room of stools, beside a bedroll. Optional: nothing waits on it'
+  enabled: true
+- ref: item.mn05.keepers-scroll
+  kind: thing
+  name: The Last Keeper's Scroll
+  base:
+    kind: template_item
+    id: a rolled note under our name
+  anchor:
+    place: outpost-9-m85
+    rule: surface
+    need: 'on the stone bed in the last keeper''s room, beside the clay jar that it was kept in. Optional: nothing waits on it'
+  enabled: true
+- ref: thing.mn05.shelf-drink-1
+  kind: thing
+  base:
+    kind: item
+    id: 034C5E:Skyrim.esm
+  anchor:
+    place: truowa
+    room: The Half-Stair
+    rule: surface
+    need: a bottle on Hums-at-Dusk's shelf, in reach of somebody at the counter. It's his, so taking it is theft. With the other two there are
+      always three drinks for somebody who has no gold
+  owner: npc.mn05.hums-at-dusk
+  enabled: true
+- ref: thing.mn05.shelf-drink-2
+  kind: thing
+  base:
+    kind: item
+    id: 034C5E:Skyrim.esm
+  anchor:
+    place: truowa
+    room: The Half-Stair
+    rule: surface
+    need: a bottle on Hums-at-Dusk's shelf, in reach of somebody at the counter. It's his, so taking it is theft. With the other two there are
+      always three drinks for somebody who has no gold
+  owner: npc.mn05.hums-at-dusk
+  enabled: true
+- ref: thing.mn05.shelf-drink-3
+  kind: thing
+  base:
+    kind: item
+    id: 034C5E:Skyrim.esm
+  anchor:
+    place: truowa
+    room: The Half-Stair
+    rule: surface
+    need: a bottle on Hums-at-Dusk's shelf, in reach of somebody at the counter. It's his, so taking it is theft. With the other two there are
+      always three drinks for somebody who has no gold
+  owner: npc.mn05.hums-at-dusk
+  enabled: true
 - ref: thing.mn05.unbound-jar
   kind: thing
   name: Empty Sap Jar
@@ -1729,8 +1865,9 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: on the floor under the tablet of the warriors, beside the door that the player comes in by, with the dead man's hand on it, in plain
-      sight of anybody who stands there. It smells of sap and has the Unbound's cut rope on it
+    need: on the floor inside the hall that the Tablet of the Warriors shuts, beside its door and under the nine painted warriors on the wall,
+      with the dead man's hand on it, in plain sight of anybody who comes in and looks back. It smells of sap and has the Unbound's cut rope on
+      it
   enabled: true
 - ref: thing.mn05.dead-unbound
   kind: thing
@@ -1741,8 +1878,8 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: sitting beside the door that the player comes in by, under the tablet of the warriors, with his hand on the jar. Once the lake has come
-      in, he's under it for good
+    need: sitting inside the hall that the Tablet of the Warriors shuts, beside its door and under the nine painted warriors on the wall, with
+      his hand on the jar. Once the lake has come in, he's under it for good
   enabled: true
 - ref: item.mn05.letter-old-knot
   kind: thing
@@ -2292,11 +2429,11 @@ stages:
     - faction.toh-reel-ka-contact
     - 0
   journal: text.journal.mn05.20
-  journalText: Nesh-Deeka heard my report. "The Eye" means only one thing to her. There's an old stone house on an island in Lake Ulaish with
-    a great eye carved over its door, and the boat people of Truowa call it the House of the Eye. Nobody living knows what's inside. She wants
-    me to go there and find out what the old people knew. Boats go to Truowa from Helstrom's city landing. I leave the Hist Square on its south-east
-    side and follow the Landing Walk down to the river, where Poles-Upriver takes people over the water for thirty gold. In Truowa I should ask
-    about the island.
+  journalText: Nesh-Deeka heard my report. Treasure hunters have talked about an Eye of Argonia all her life, and she never believed in it. But
+    there's an old stone house on an island in Lake Ulaish with a great eye carved over its door, and the boat people of Truowa call it the House
+    of the Eye. Nobody living knows what's inside. She wants me to go there and find out what the old people knew. Boats go to Truowa from Helstrom's
+    city landing. I leave the Hist Square on its south-east side and follow the Landing Walk down to the river, where Poles-Upriver takes people
+    over the water for thirty gold. In Truowa I should ask about the island.
   sends:
     from: helstrom
     to: truowa
@@ -2640,7 +2777,7 @@ stages:
 - id: 40
   place: outpost-9-m85
   journal: text.journal.mn05.40
-  journalText: I'm on the island. The House of the Eye is a stone pyramid, and the eye over its door is as wide as a fishing boat is long. I'll
+  journalText: I'm on the island. The House of the Eye is a stone pyramid, and the eye over its door is as wide as a rowing boat is long. I'll
     go in, find what the old people left there, and read it.
   sends:
     from: truowa
@@ -2768,8 +2905,9 @@ stages:
 - id: 60
   place: outpost-9-m85
   journal: text.journal.mn05.60
-  journalText: The third tablet says where the Eye lies. It's deep under water, below the house that the old kings built, where every tree sends
-    down a root and the roots close round it like fingers. Nothing says where in the world that is. There's more to read down here.
+  journalText: The third tablet says where the Eye lies, and it isn't here. The old kings had another house, far greater than this one, over deep
+    water. The Eye is in the dark below it, where every tree sends down a root and the roots close round it like fingers. The tablet doesn't say
+    where that house is, and I don't think that anybody living knows. There's more to read down here.
   learns:
   - fact.mn05.root
   objectives:
@@ -3185,11 +3323,12 @@ topics:
   - 10
   - 12
   essential: true
-  intent: 'Nesh-Deeka. Tells: "the Eye" means only one thing to her. The boat people of Truowa, a town that stands on posts in Lake Ulaish, call
-    the old stone house on their lake the House of the Eye, because a great eye is carved over its door. Nobody living knows what''s inside. She
-    wants the player to go and find out what the old people knew. Boats go to Truowa from the city landing: leave the Hist Square on its south-east
-    side, follow the Landing Walk down to the river, and ask for Poles-Upriver, who takes people over for thirty gold. Somebody in Truowa will
-    know about the island. Does: sets stage 20.'
+  intent: 'Nesh-Deeka. Tells: treasure hunters have talked about an "Eye of Argonia" all her life, and she never believed in it. But she knows
+    of one place with that word in its name. The boat people of Truowa, a town that stands on posts in Lake Ulaish, call the old stone house on
+    their lake the House of the Eye, because a great eye is carved over its door. Nobody living knows what''s inside. She wants the player to
+    go and find out what the old people knew. Boats go to Truowa from the city landing: leave the Hist Square on its south-east side, follow the
+    Landing Walk down to the river, and ask for Poles-Upriver, who takes people over for thirty gold. Somebody in Truowa will know about the island.
+    Does: sets stage 20.'
   uses:
   - fact.mn05.eye-house
   new: true
@@ -3256,8 +3395,8 @@ topics:
   - 72
   - 75
   essential: true
-  intent: 'Nesh-Deeka. Tells: then the Eye is a jewel, and it was made. She has heard old people talk about an Eye of Argonia all her life, and
-    she always took it for a treasure hunter''s story. She asks what it''s for. Does: nothing.'
+  intent: 'Nesh-Deeka. Tells: then the Eye is a jewel, and it was made. Treasure hunters have talked about an Eye of Argonia all her life, and
+    she never believed in it. She does now. She asks what it''s for. Does: nothing.'
   uses:
   - fact.mn05.eye
   replies:
@@ -3303,7 +3442,7 @@ topics:
     - flag.mn05.read-table
     - true
 - id: topic.mn05-told-place
-  label: Deep under water. Every tree sends a root down to it, and they close round it like fingers.
+  label: It isn't there. It's deep under water, below another house of the old kings', and every tree sends a root down to it.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3311,9 +3450,9 @@ topics:
   - 72
   - 75
   essential: true
-  intent: 'Nesh-Deeka. Tells: she knows that place. It''s in the old songs, and they call it the Root. They say that the last of the priest-kings,
-    who ruled the marsh before anybody wrote its history, shut it behind a gate under the sea. No song says where. She asks what else there was.
-    Does: nothing.'
+  intent: 'Nesh-Deeka. Tells: then it''s another house, and a far greater one than the House of the Eye. She has heard of that place. It''s in
+    the old songs, and they call it the Root. They say that the last of the priest-kings, who ruled the marsh before anybody wrote its history,
+    shut it behind a gate under the sea. No song says where it is, and nobody living knows. She asks what else there was. Does: nothing.'
   uses:
   - fact.mn05.root
   replies:
@@ -3365,9 +3504,10 @@ topics:
     flag:
     - flag.mn05.read-letter
     - true
-  intent: 'Nesh-Deeka. Tells: she reads it and gives it back. So Cuts-the-Old-Knot had worked it out already, and she sent people there to be
-    certain. And if seven in nine of the old warriors died on what they drank, she''ll need far more sap than they had, so the Unbound won''t
-    stop at the trees that they''ve drained. That''s worth knowing. It gives the order some time, and it costs more trees. Does: nothing.'
+  intent: 'Nesh-Deeka. Tells: she asks what else he wrote, and she listens to all of it. So Cuts-the-Old-Knot had worked it out already, and she
+    sent people there to be certain. And if seven in nine of the old warriors died on what they drank, she''ll need far more sap than they had,
+    so the Unbound won''t stop at the trees that they''ve drained. That''s worth knowing. It gives the order some time, and it costs more trees.
+    Does: nothing.'
   replies:
   - topic.mn05-together
   new: true
@@ -3384,12 +3524,11 @@ topics:
   essential: true
   intent: 'Nesh-Deeka. Tells: yes, and then she''ll have it. Nesh-Deeka believes that she wants the great destruction that the tablets warn of,
     because nobody who wanted the trees well would drain them. So the player has to find the Root first, use the Eye where it sits to heal the
-    trees, and kill Cuts-the-Old-Knot. She says plainly that it has to be used where it sits, as her orders do, and she doesn''t say why. She
-    makes the player a Voh-Vastei, an apprentice and the order''s first rank. She gives them the order''s light armour, two hundred gold, a key
-    to the Runners'' Room, where the chest by the table is theirs, and a key to her own house, where the spare mat is theirs to sleep on. She
-    has one lead: an "Eye of Argonia" is for sale in Gideon, the relic-dealers'' city to the west. Most of those are glass, and she wants to know
-    where this one came from. The rootworm goes there from Helstrom''s city tree. When the player is ready, she''ll tell them the way. Does: sets
-    stage 90.'
+    trees, and kill Cuts-the-Old-Knot. She says plainly that it has to be used where it sits, as her orders do. She makes the player a Voh-Vastei,
+    an apprentice and the order''s first rank. She gives them the order''s light armour, two hundred gold, a key to the Runners'' Room, where
+    the chest by the table is theirs, and a key to her own house, where the spare mat is theirs to sleep on. She has one lead: an "Eye of Argonia"
+    is for sale in Gideon, the relic-dealers'' city to the west. Most of those are glass, and she wants to know where this one came from. The
+    rootworm goes there from Helstrom''s city tree. When the player is ready, she''ll tell them the way. Does: sets stage 90.'
   uses:
   - fact.mn05.aim
   - fact.mn05.gideon
@@ -3546,7 +3685,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Sounds-the-Lake, Argonian male, raft-master of the lake ferry. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone
-    house on it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is
+    house on it, the House of the Eye, with an eye over its door as wide as a rowing boat is long; nobody goes there, and whoever swims it is
     killed by what lives in the water, crocodiles and worse. In their own words: he has rowed this lake since he was small and has always kept
     his raft well away from the island. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s
     at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that
@@ -3586,7 +3725,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Sounds-the-Lake, Argonian male, raft-master of the lake ferry. Tells: it''s the old stone house on the island, with an eye over its
-    door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse.
+    door as wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse.
     The island is north-west of the town, and the boat people call it Xal-Bok. In their own words: he has rowed this lake since he was small and
     has always kept his raft well away from the island. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own.
     By day she''s at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern
@@ -3654,7 +3793,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Hums-at-Dusk, Argonian male, keeper of the Half-Stair. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
-    it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by
+    it, the House of the Eye, with an eye over its door as wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by
     what lives in the water, crocodiles and worse. In their own words: Nedhiel sits at the table nearest the stair every evening, and she''ll
     talk all night to anybody who keeps her cup full. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own.
     By day she''s at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern
@@ -3694,7 +3833,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Hums-at-Dusk, Argonian male, keeper of the Half-Stair. Tells: it''s the old stone house on the island, with an eye over its door as
-    wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island
+    wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island
     is north-west of the town, and the boat people call it Xal-Bok. In their own words: Nedhiel sits at the table nearest the stair every evening,
     and she''ll talk all night to anybody who keeps her cup full. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat
     of her own. By day she''s at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair,
@@ -3761,7 +3900,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Livia Carro, Imperial female, quay merchant. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on it, the House
-    of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in
+    of the Eye, with an eye over its door as wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by what lives in
     the water, crocodiles and worse. In their own words: she has sold rope to people who meant to go there, and none of them has come back to
     buy more. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat in the first
     fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and she tells stories
@@ -3800,7 +3939,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Livia Carro, Imperial female, quay merchant. Tells: it''s the old stone house on the island, with an eye over its door as wide as a
-    fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island is north-west
+    rowing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island is north-west
     of the town, and the boat people call it Xal-Bok. In their own words: she has sold rope to people who meant to go there, and none of them
     has come back to buy more. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat
     in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and
@@ -3867,7 +4006,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Pad-Ra, Argonian male, harbour smith. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on it, the House of
-    the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in the
+    the Eye, with an eye over its door as wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by what lives in the
     water, crocodiles and worse. In their own words: the crocodiles out there have bitten through armour that he made himself. If anybody would
     row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat in the first fishers'' berth, at the foot
     of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and she tells stories about the island to anybody
@@ -3905,7 +4044,7 @@ topics:
   essential: false
   when:
     npcAlive: npc.mn05.nedhiel
-  intent: 'Pad-Ra, Argonian male, harbour smith. Tells: it''s the old stone house on the island, with an eye over its door as wide as a fishing
+  intent: 'Pad-Ra, Argonian male, harbour smith. Tells: it''s the old stone house on the island, with an eye over its door as wide as a rowing
     boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island is north-west
     of the town, and the boat people call it Xal-Bok. In their own words: the crocodiles out there have bitten through armour that he made himself.
     If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat in the first fishers''
@@ -3973,7 +4112,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Wuleen-Ja, Argonian female, the divers'' herb seller. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
-    it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by
+    it, the House of the Eye, with an eye over its door as wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by
     what lives in the water, crocodiles and worse. In their own words: a potion will let you breathe the lake, and it won''t stop anything in
     it from eating you. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat in
     the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and she
@@ -4013,7 +4152,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Wuleen-Ja, Argonian female, the divers'' herb seller. Tells: it''s the old stone house on the island, with an eye over its door as
-    wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island
+    wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island
     is north-west of the town, and the boat people call it Xal-Bok. In their own words: a potion will let you breathe the lake, and it won''t
     stop anything in it from eating you. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s
     at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that
@@ -4080,7 +4219,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Stands-in-Rain, Argonian female, captain of the harbour watch. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone
-    house on it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is
+    house on it, the House of the Eye, with an eye over its door as wide as a rowing boat is long; nobody goes there, and whoever swims it is
     killed by what lives in the water, crocodiles and worse. In their own words: a boat was stolen from under the town by strangers, and it drifted
     home with nobody in it. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat
     in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and
@@ -4120,7 +4259,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Stands-in-Rain, Argonian female, captain of the harbour watch. Tells: it''s the old stone house on the island, with an eye over its
-    door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse.
+    door as wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse.
     The island is north-west of the town, and the boat people call it Xal-Bok. In their own words: a boat was stolen from under the town by strangers,
     and it drifted home with nobody in it. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s
     at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that
@@ -4188,7 +4327,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Hears-No-Thunder, Argonian male, tree-minder of Truowa. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
-    it, the House of the Eye, with an eye over its door as wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by
+    it, the House of the Eye, with an eye over its door as wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by
     what lives in the water, crocodiles and worse. In their own words: the fishing families teach their children to turn the boat round as soon
     as they can see the whole of the eye. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s
     at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that
@@ -4228,7 +4367,7 @@ topics:
   when:
     npcAlive: npc.mn05.nedhiel
   intent: 'Hears-No-Thunder, Argonian male, tree-minder of Truowa. Tells: it''s the old stone house on the island, with an eye over its door as
-    wide as a fishing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island
+    wide as a rowing boat is long; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island
     is north-west of the town, and the boat people call it Xal-Bok. In their own words: the fishing families teach their children to turn the
     boat round as soon as they can see the whole of the eye. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her
     own. By day she''s at her boat in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern

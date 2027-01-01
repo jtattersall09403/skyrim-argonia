@@ -28,6 +28,7 @@ for its `by`, or `gate` says what in the dungeon stops them."""
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -339,6 +340,13 @@ class Walk:
         want = arg.strip().strip("'\"").lower().removeprefix("the ")
         x = next((x for x in written(self.stop) if want and want in x["name"].lower() and not self.g.R.known(x["by"])), None)
         return x and f"{x['name']}:\n{x['words']}"
+
+    def told(self, arg) -> str | None:
+        """Something that the place's own words name and the quest has no row for (a chest of potions, a bed)."""
+        want = arg.strip().strip("'\"").lower().removeprefix("the ").split()
+        if want and self.s["in"] and re.search(rf"\b{re.escape(want[-1])}", shown(self.stop).lower()):
+            return f"The {' '.join(want)} is here. You look it over, and there's no more to it than you've been told. Nothing of your quest's is in it."
+        return None
 
     def sides(self) -> list[int]:
         """The side branches that hang on the place the player stands in."""
