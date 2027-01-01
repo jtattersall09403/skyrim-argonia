@@ -179,6 +179,8 @@ def drown():
                     m.put(i, j, 1, 1, h=-36.5, ceil=2.4, say="fallen rock, sloping up to the air", **w)
     for x, y, wd, d in AIR:
         m.put(x, y, wd, d, h=-35.8, ceil=3.6, say="air under the roof, and a white rag on the rope", **w)
+    m.put(44, 28, 1, 1, h=-35.0, ceil=2.8, say="a step of rock under the water", **w)
+    m.put(45, 28, 2, 1, h=-34.3, ceil=2.1, say="a dry ledge of rock", **w)                  # somewhere to fight the fish from
     return m
 
 

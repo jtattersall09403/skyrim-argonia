@@ -199,7 +199,7 @@ vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake
                              #WW#
                              #WW#
                              ####` },
-drown: { legend: {"a": {"h": -37.2, "ceil": 2.2, "pool": "gallery"}, "b": {"h": -37.2, "ceil": 2.4, "pool": "gallery"}, "c": {"h": -36.5, "ceil": 2.4, "say": "fallen rock, sloping up to the air", "pool": "gallery"}, "d": {"h": -35.8, "ceil": 3.6, "say": "air under the roof, and a white rag on the rope", "pool": "gallery"}},
+drown: { legend: {"a": {"h": -37.2, "ceil": 2.2, "pool": "gallery"}, "b": {"h": -37.2, "ceil": 2.4, "pool": "gallery"}, "c": {"h": -36.5, "ceil": 2.4, "say": "fallen rock, sloping up to the air", "pool": "gallery"}, "d": {"h": -35.8, "ceil": 3.6, "say": "air under the roof, and a white rag on the rope", "pool": "gallery"}, "e": {"h": -35.0, "ceil": 2.8, "say": "a step of rock under the water", "pool": "gallery"}, "f": {"h": -34.3, "ceil": 2.1, "say": "a dry ledge of rock", "pool": "gallery"}},
   tiles: `
  
  
@@ -229,7 +229,7 @@ drown: { legend: {"a": {"h": -37.2, "ceil": 2.2, "pool": "gallery"}, "b": {"h": 
                          #bbbbbbacddcaaabbbcccccaaaaaa#
                          ###############bbbcddd########
                                        #bbbcddd#
-                                       #bbbcddd#
+                                       #bbbceff#
                                        #########
  
  ` }};
