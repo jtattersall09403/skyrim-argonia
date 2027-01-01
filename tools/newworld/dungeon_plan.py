@@ -17,7 +17,11 @@ state that play can get into (so nobody is ever trapped, and no order of keys or
 cannot be left out (so nothing goes round it). A "climb" is a way from a to b that is built to be too high, and that somebody with potions and patience gets up anyway. When there is one the dungeon is played
 a second time with every climb open, in every order. From each state a climber can get into, the goal has to be reachable **without another climb**, because the potion is
 drunk; and `needed` is asked only of a player who doesn't climb, because breaking the order that way is allowed. It is only as true as its links: write each from what the machinery does, never from the answer that
-was meant, and give an act to each creature the puzzle needs being killed. It knows nothing of swimming or strength, or of a wall that anybody can climb: a way that those open is written as an ordinary link.
+was meant, and give an act to each creature the puzzle needs being killed.
+
+`fights` names the acts that somebody may be too weak for: the boss, each miniboss and anybody else who has to be beaten ([] if there are none).
+With it a fourth thing is proved: from every state the player can walk back out to the open air without one of those, so that they can go and get
+stronger. `outside` is the room or rooms that count as out ([...]; the start if it isn't given). It knows nothing of swimming or strength, or of a wall that anybody can climb: a way that those open is written as an ordinary link.
 
 `boxes` proves that the building fits together: [[name, x, y, w, h, floor, top], ...] for every room, shaft and passage of every level, in metres, all measured from
 one corner of the building and one height. `top` is the highest point of the ceiling. Two of them must have at least half a metre of wall, floor or rock between them, unless
@@ -86,13 +90,13 @@ def explore(d, without=None, climbing=False):
     return nexts
 
 
-def finishing(d, nexts):
-    """The states from which the goal can still be reached."""
+def finishing(d, nexts, ends=None):
+    """The states from which the goal, or one of `ends`, can still be reached."""
     back = {}
     for a, bs in nexts.items():
         for b in bs:
             back.setdefault(b, []).append(a)
-    ok = {n for n in nexts if n[0] == d["goal"]}
+    ok = {n for n in nexts if n[0] in (ends or [d["goal"]])}
     todo = list(ok)
     while todo:
         for a in back.get(todo.pop(), []):
@@ -141,6 +145,20 @@ def skipped(d):
     return []
 
 
+def shut_in(d):
+    """The states with no way back out to the open air for somebody who can't win another of the dungeon's fights."""
+    nexts, calm = explore(d), set()
+    weak = d | {"acts": [a for a in d["acts"] if a["do"] not in d["fights"]]}
+    for at, state, done in nexts:
+        for to, s, after in moves(weak, at, dict(state), done):
+            calm.add(((at, state, done), (to, tuple(sorted(s.items())), after)))
+    ways = {n: [] for n in nexts}
+    for a, b in calm:
+        ways[a].append(b)
+    ok = finishing(d, ways, d.get("outside", [d["start"]]))
+    return sorted((n for n in nexts if n not in ok), key=str)
+
+
 def faults(d):
     if "start" not in d:
         return clashes(d)
@@ -159,6 +177,11 @@ def faults(d):
         lost = sorted((n for n in nexts if n not in ok), key=str)
         if lost:
             out.append(f"somebody who climbs can be left with no way to finish, in {len(lost)} of {len(nexts)} states, the first at {lost[0][0]} with {dict(lost[0][1])}")
+    for name in d.get("fights", []):
+        if not any(a["do"] == name for a in d["acts"]):
+            out.append(f"'fights' names '{name}', and it isn't an act")
+    if "fights" in d and (lost := shut_in(d)):
+        out.append(f"somebody too weak for a fight can't get back out, in {len(lost)} states, the first at {lost[0][0]} with {dict(lost[0][1])}")
     for name in d.get("needed", []):
         if not any(a["do"] == name for a in d["acts"]):
             out.append(f"needed act '{name}' isn't an act")

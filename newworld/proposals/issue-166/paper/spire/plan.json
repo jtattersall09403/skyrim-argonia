@@ -291,7 +291,7 @@
      "marks": []
     }
    ],
-   "start": "T",
+   "fights": ["kill the hauler", "kill the Sunfed and take the key"], "start": "T",
    "exit": "T",
    "goal": "PR",
    "state": {

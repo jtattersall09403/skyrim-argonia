@@ -3,7 +3,7 @@
   {
    "id": "gemin",
    "name": "The Vaults of Gemin",
-   "start": "1",
+   "fights": ["beat the Keeper", "kill the Lodger"], "start": "1",
    "goal": "out",
    "state": {
     "water": "running",

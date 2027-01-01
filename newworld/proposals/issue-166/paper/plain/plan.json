@@ -964,7 +964,7 @@
      "23, south-west corner"
     ]
    ],
-   "start": "1",
+   "fights": ["kill the archer at her work", "kill the archer at the edge", "kill the man at the cart", "beat Safiya and take her key"], "outside": ["1", "out"], "start": "1",
    "exit": "1",
    "goal": "out",
    "state": {

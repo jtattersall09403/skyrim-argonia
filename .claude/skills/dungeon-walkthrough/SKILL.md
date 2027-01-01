@@ -24,6 +24,9 @@ Read section 1 of the guide, the section for this kind of dungeon, and sections 
 one line of a list for this walk, with its section number, and keep the list with the faults. Don't open the full design
 yet.
 
+Before the walk, say the dungeon's main idea in one sentence from the top of its page, and answer the guide's question about it (section 1, "The main
+idea mustn't be stupid"). It's the only opinion you're asked for. If it's stupid, say so first in what you return.
+
 ## 2. Open the page and take the pictures
 
 The page is built by `~/.argonia/venv/bin/python -m tools.newworld.design_pages.reauthoring <folder>/index.html`. Serve
@@ -92,7 +95,8 @@ is marked against the whole dungeon.
 
 One row a fault: the number of the place, the sentence or picture that shows it, what's wrong in one or two plain
 sentences, and the question or rule it breaks. Put the ones that break a rule or stop the player first. Don't suggest a
-cure. "Dull", "too hard" and "I'd have done it differently" aren't faults here.
+cure. "Dull", "too hard" and "I'd have done it differently" aren't faults here. What makes a
+place easier for somebody too weak is one (section 1).
 
 End with how many pictures of each floor were opened and at what distance, and the marked checklist. A list with no faults
 for a whole dungeon is walked again by another fresh reader before it's believed.

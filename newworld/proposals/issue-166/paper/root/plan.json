@@ -173,7 +173,7 @@
     [ "the Knot", "chest room"
     ]
    ],
-   "start": "bank",
+   "fights": ["beat the seventh zealot", "beat the sixth zealot", "beat the Kept One"], "start": "bank",
    "goal": "first day",
    "exit": "bank",
    "state": {

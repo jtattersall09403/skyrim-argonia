@@ -62,3 +62,12 @@ def test_the_rooms_a_fall_skips_are_named():
     d = {"start": "top", "goal": "end", "state": {}, "acts": [], "links": [["top", "guards", {}], ["guards", "end", {}], ["top", "end", {}, "oneway"]]}
     assert D.skipped(d) == ["guards"]
     assert D.skipped(d | {"links": d["links"][:2]}) == []
+
+
+def test_somebody_too_weak_for_the_boss_has_to_have_a_way_back_out():
+    pit = {"start": "door", "goal": "end", "state": {"boss": "up"}, "levels": [], "fights": ["beat the boss"],
+           "links": [["door", "pit", {}, "oneway"], ["pit", "end", {"boss": "dead"}], ["end", "door", {}, "oneway"]],
+           "acts": [{"at": "pit", "do": "beat the boss", "set": {"boss": "dead"}}]}
+    assert "too weak" in D.faults(pit)[0]
+    assert not D.faults(pit | {"links": pit["links"] + [["pit", "door", {}, "oneway"]]})
+    assert not D.faults(pit | {"outside": ["pit"]})

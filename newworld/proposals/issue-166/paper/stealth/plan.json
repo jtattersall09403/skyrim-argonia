@@ -1008,7 +1008,7 @@
      "30 drain"
     ]
    ],
-   "start": 1,
+   "fights": ["kill the porter", "kill the leader and take his black key"], "outside": [1, 31], "start": 1,
    "exit": 1,
    "goal": 31,
    "state": {
