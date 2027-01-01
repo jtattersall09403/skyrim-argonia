@@ -89,7 +89,7 @@ Killing him before the quest counts. The key is put on his body as he dies, so n
 - **The key.** The captain had locked her armour behind the grille the night before, as she always did. She dropped the key in the yard as they ran in, so she couldn't get at the armour, and nobody has locked or unlocked anything in there since. They let themselves down the well and swam out.
 - **Deetum.** He has camped here for eleven years. He found the key in the ashes of the yard. It opened the pay chest, which he keeps his own gold in, and he tries it in every other lock he sees.
 - **The young men.** Deetum swears that a young man has wronged him. Somebody who wants a worker pays Deetum for that debt, and the young man has to work it off. The debt is false. Nobody here is a slave, and nobody is bought or sold ([the Owing](../../../../../docs/design/the-owing.md)).
-- **The other way in.** The slop hole opens into the tower's own well. The soldiers drew their water through it, and the iron rungs were their way down. Everybody in the fort knows where the hole goes. Deetum is the biggest man in it and can't get his shoulders through. Years ago he sent two of them in, an Argonian man and then an Argonian woman. Neither came back, and everybody says that the rungs broke. They didn't. A vine has grown in the wall above the hole on eleven years of slops. It struck both. He hangs in it still and she fell and drowned at the bottom. Nobody will go now, whatever he offers. He can't send a prisoner, because one who drowns pays him nothing. None of them knows about the drain, because its mouth is under the water. You can climb rough stone and they can't, and that's the whole joke.
+- **The other way in.** The slop hole opens into the tower's own well. The soldiers drew their water through it, and the iron rungs were their way down. Everybody in the fort knows where the hole goes. Deetum is the biggest man in it and can't get his shoulders through. Years ago he sent two of them in, an Argonian man and then an Argonian woman. Neither came back, and everybody says that the rungs broke. They didn't. A vine has grown in the wall above the hole on eleven years of slops. It struck both. He hangs in it still and she fell dead to the bottom. Nobody will go now, whatever he offers. He can't send a prisoner, because one who never comes back pays him nothing. None of them knows about the drain, because its mouth is under the water. You can climb rough stone and they can't, and that's the whole joke.
 
 | You learn | From | If you miss that |
 |---|---|---|
@@ -310,7 +310,7 @@ Squares of one metre. North is up. `#` is wall, `!` somebody, `*` a light, `B` s
   7  #............#            ##.###########
   8  #........#####            #............#
   9  #............#            #............#
- 10  #......13....#            #............#
+ 10  #......*.....#            #............#
  11  #............#            #............#
  12  #........##################.B........!*#
  13  #..###.......#......*.....#............#
@@ -318,7 +318,7 @@ Squares of one metre. North is up. `#` is wall, `!` somebody, `*` a light, `B` s
  15  #..#.........#......!.....#....tttttt..#
  16  #............#............#............#
  17  #......B.....#...##..##...#............#
- 18  #......B.....#...##..##...#.....11.....#
+ 18  #......B.13..#...##..##...#.....11.....#
  19  #......B.....#.B..........#.....B......#
  20  #.......x...+.+B..........#.....B......#
  21  #............#.B....12....#.....B......#
@@ -532,7 +532,7 @@ The outer wall is 3 metres of plain stone, and anybody can climb it. That's mean
 | 15 to 16 | The corridor | Unseen |
 | 17 to 18, 18 to 19 | The window, which you use and are outside. Then up the fig's trunk on foot, because both ends of it are out of doors | On the ledge, and in the turret, unseen |
 | 20 to 21 | The north door. You shut it behind you, with one press | Behind the oven |
-| 21 to 22 | The hole, which you use and are inside | Standing on the lip, with your stamina as it was |
+| 21 to 22 | The hole, which you use and are inside. Its shutter falls closed behind you | Standing on the lip, with your stamina as it was. The tanner faces the hole when she comes back, and the shutter hides you and your light from her |
 | 22 to 23 | A jump of 2 metres to the far wall and a climb of 6 | Unseen |
 | 23 to 24 | The iron door | Behind his chair |
 
@@ -662,7 +662,7 @@ Killing everybody never makes the way harder except for the cook.
 
 Deetum sits for 44 seconds, goes to his workbench, hammers on the iron door for 10 and sits down again. The last blow is a huge one, and it's the sign that the tanner goes back to the slop hole (21), that the sentries can talk again (19) and that he's on his way to his chair (24). The guard with the shield stands in the top of the stair, looks down it and never turns round. Nobody else comes into the hall.
 
-**One thing to get right.** The bar shrieks, so it's lifted while he hammers. That leaves 9 of the 10 seconds to start in, or 6 when he's early or late. Lifted at any other time, the guard hears it and both of them fight. Nothing about the trip itself is timed: with the bar up, anybody who sets off while he's sitting gets to him (`prove.js` 29c), and somebody who misses it waits for the next hammering.
+**One thing to get right.** The bar shrieks, so it's lifted while he hammers. The door opens towards him, into the hall, so his last blows only push it shut and he never learns that it's open. The guard never turns round, so she sees neither the killing nor the chest. That leaves 9 of the 10 seconds to start in, or 6 when he's early or late. Lifted at any other time, the guard hears it and both of them fight. Nothing about the trip itself is timed: with the bar up, anybody who sets off while he's sitting gets to him (`prove.js` 29c), and somebody who misses it waits for the next hammering.
 
 **The sum.** 6 seconds to the back of the chair, a step to its corner, the blow, 5 for the key and the chest and the way back. It's 22 seconds in all (`prove.js` 29b), and with Deetum dead nothing ends it.
 
@@ -686,7 +686,6 @@ Deetum sits for 44 seconds, goes to his workbench, hammers on the iron door for 
 | Three in a row | He takes a long step and swings left, right, then over the top | Back away from the first two and step aside from the third. Don't come in early | 3 seconds, after the third |
 
 - **The one thing to work out:** get him onto the oil and shoot the lamp. It takes 220 once, and then the oil burns for 30 seconds at 20 a second. It burns anybody.
-- **At half his health** he swings faster, so the openings get shorter.
 - **Cover.** The high chair stops arrows. Nothing stops the hammer. The rest of the hall is bare, because the lamp and the oil are what you use.
 - **The guard with him.** She comes at you slowly and stands between you and Deetum.
 
@@ -711,7 +710,7 @@ The front door is barred. You use it, which is banging on it, and that takes you
 
 ## Can we build it?
 
-No new creatures, no new moving models, and nothing that needs our own plugin. The field, the yards, the ledge and the wall walk are out in the world. The rest is three indoor places: the cellars with the drain under the cells; the ground and first floors together; and the second floor and the top with the tower, its well and the water. "Trial" means it's tried in the game before anything rests on it.
+No new creatures, no new moving models, and nothing that needs our own plugin. Five small still models are new: the tail bands, the reed mat with the game laid out on it, the iron door with its slot, the shutter over the slop hole, and the nails with their rings of rust. The field, the yards, the ledge and the wall walk are out in the world. The rest is three indoor places: the cellars with the drain under the cells; the ground and first floors together; and the second floor and the top with the tower, its well and the water. "Trial" means it's tried in the game before anything rests on it.
 
 | What you see | How it's done | How sure | The plainer version |
 |---|---|---|---|
@@ -722,7 +721,7 @@ No new creatures, no new moving models, and nothing that needs our own plugin. T
 | A man overhead whose light falls through iron (7) | A stone floor with three gratings | Skyrim does it, for the gratings. Trial, for what he notices | A box under each grating, watched while he stands over it |
 | The jailer comes round after you (7), the jailer comes to help the young woman (6), and somebody comes to help on the stair (9) | An ordinary fight: they're one party and find their own way | Skyrim does it. Trial, for the way he takes | He waits at the south end |
 | Heedul whispers, and is set free (8) | Our block for a prisoner who speaks when you come near. There are two places that count as near, the side branch of the drain and the passage at his door. The wire is a thing you use. He's switched off once you've left the fort | We've done it. Trial, through a grating | The screen goes dark for a moment when you undo the wire, and he's gone |
-| Somebody who comes while you rest (9), and the thief who gets up (20) | A box you walk into, a sound, and somebody switched on or started | Skyrim does it | They're there from the start |
+| Somebody who comes while you rest (9), and the thief who gets up (20) | A box you walk into, a sound, and somebody switched on or started. At 9 a second box at the foot of the stairs starts her at once, so nobody gets up them ahead of her | Skyrim does it | They're there from the start |
 | Slops falling inside the wall (10), and the hammer heard on every floor | A sound of its own on each floor. On the top two it's really him | Skyrim does it. Trial, that the sounds stop when he dies | Only on the two top floors and outside |
 | A door only the cook opens quietly (11) | Our own small script on the door. When you open it, it makes a noise and starts the three of them fighting. After the cook it leaves the door standing open for 15 seconds and then shuts it, with the door's own movement | **New, made of known parts** | The door stands open |
 | The front door (25) | You use it, it takes you in, and then the porter says a line and fights. She's been put a metre inside. When she dies, the door is switched to one that does nothing from outside until the bar has been lifted from inside | Skyrim does it, for each part. Trial | She stands outside her own door. When she dies the door is locked from outside |
@@ -733,8 +732,8 @@ No new creatures, no new moving models, and nothing that needs our own plugin. T
 | A woman who only pretends to sleep (16) | She lies down and her sight still works | Trial | She sits on the edge of her bunk |
 | Nobody hears you while he hammers (21) | **The player is given Skyrim's own Muffle** when he starts and loses it when he stops, or when he dies. That only quiets their feet. The noise of the pots and the crockery comes from boxes on the floor, so the same script switches those boxes off while he hammers and on again after it | Skyrim has both. Trial, on a noisy floor | The tanner goes out to the loot room and shuts the door behind her while it lasts. The boxes are still switched off |
 | The tanner leaves the hole, and Deetum shouts (21 to 24) | The same one script. It asks where Deetum is and never counts seconds | **New, made of known parts** | Each has a round of his own |
-| One sentry shouts to the other and gives up (19) | Two lines that the hammer's script has the sentry say as it starts, once | Made of known parts. Trial, because our own scenes (`play_scene` in `docs/design/blocks.md`) are started by a quest and not by a script in an open fort | A wave of the arm |
-| One loose board in the corridor (15) | The bunkroom's box and sound, for one board | Skyrim does it, as its bone alarms do | The sound alone |
+| The hammer on the wall walk, and one sentry who shouts and gives up (19) | The wall is out in the world and Deetum is indoors, so nothing out here can know what he's doing. A sound of its own plays out here on its own 87-second clock. While it plays, its script has one sentry say his line, and gives the player Muffle. It stops for good once he's dead. Nobody can tell that the two clocks don't agree, because nobody is in both places | Made of known parts. Trial | The sound and the Muffle without the shout |
+| One loose board in the corridor (15) | The bunkroom's sound, for one board, with no box. It wakes nobody | Skyrim does it, as its bone alarms do | None needed |
 | The three from the bunkroom wait at the end of the beam (15) | No walking floor is laid on the beam for anybody but you, so they stop at its end. The one with the crossbow shoots | Trial. `stealth-changes.md` asks the same: whether they give up or only shoot | They come down by the stairs instead |
 | The huge blow that ends the hammering (21 to 24) | A heavy two-handed swing with a louder sound of its own, played by the hammer's script | Skyrim does it. Trial | The sound alone |
 | The vine that strikes (22) | `ArgoniaVineTrap01` from King of the Murkmire, a mod we have. It strikes whoever comes near and is ready again (`skyrim-measured.md`, "the player comes near"). That mod isn't switched on in our game, so ours is our own record on its model, `vinetrap.nif`. The model is 3.6 by 6.4 by 5.2 metres, so two of them hang one over the other at three tenths of its size, which is about a metre by two by one and a half. Its own trigger is part of the model and shrinks with it. If that still reaches the far wall, we use a copy of the model with the trigger taken out. Our own box does the harm, a fixed 300, so armour doesn't come into it. The box covers the near side of the well, 1.1 metres out from the wall and from the lip to 3 metres up. It strikes anybody who has been in it for half a second, every time. `VINE` in `geo.js` has the figures and `prove.js` checks them | A mod we have does it. Trial, for our box and for the look of it at that size | The box does the harm, with the sound of a whip and a vine that only hangs there |
@@ -758,11 +757,10 @@ No new creatures, no new moving models, and nothing that needs our own plugin. T
 | The key comes only when he's dead (24, 26) | It's put on his body as he dies, by a few lines on him. Until then he hasn't got it, so nobody can steal it | Skyrim does it | None needed |
 | The lamp and the oil (26) | **Our own copy** of Skyrim's falling lamp. The held one does about 40, and the fire it leaves follows your level. The copy does a fixed 220, and its pool a fixed 20 a second | Skyrim does it, with our figures | None needed |
 | His five attacks (26) | The heavy swing, the running one, the sweep, the bash and the row of blows that anybody with a two-handed hammer has | Skyrim does it. Trial, for how often he picks each | The four without the row |
-| He swings faster from half his health (26) | An effect on him that waits for his health to fall | Skyrim does it. Trial | He doesn't |
 | Deetum speaks before he fights (26) | Our block for somebody who speaks first and then turns on you | We've done it | He attacks at once |
 | Deetum and his guard don't come down | Each of them helps only their own party | Skyrim does it. Trial, with two parties | The top floor is an indoor place of its own |
 
-**Two things are new,** and both are made of known parts: the cook's door and the hammer's script, which also has the sentry shout (19) and hears the bar (24). Each has a plainer version that keeps the room.
+**Two things are new,** and both are made of known parts: the cook's door and the hammer's script, which also hears the bar (24). The sound on the wall walk (19) is a small copy of the second. Each has a plainer version that keeps the room.
 
 **The largest single thing** is the outside of the keep, 40 by 30 metres and four storeys with a tower, out of the `imperial-frontier` kit, which is only partly built.
 
