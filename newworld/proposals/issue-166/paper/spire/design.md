@@ -64,7 +64,7 @@ An earlier version of this dungeon looked at 24 ways of using one light, each wi
 | Area | The player has to realise that… | What makes the shade | Who's there |
 |---|---|---|---|
 | 1 Top step and first stair | Nothing. They hear of the place and see a burnt diver | The stair | Two divers, friendly |
-| 2 High gallery | the shadow will move. They have to be where it's going | Pillars | One stiff lizard |
+| 2 High gallery | they must wait for the door where the shadow is going to be | Pillars | One stiff lizard |
 | 3 The thick chain's room | Nothing. They let the stone down for the first time. The room goes dark | The walls | Nobody |
 | 4 Warden's walk | the only safe place is right behind the guard, on the guard's way home | The warden's shield | The dead warden |
 | 5 The two doors | the light that they're hiding from has to come in with them | A shield that they stand on the floor | Nobody |
