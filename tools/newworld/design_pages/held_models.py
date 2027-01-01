@@ -7,7 +7,7 @@ It is made in ~/.argonia/state/people-kits/held, and a model is read once. Nothi
 that folder into the scene files of the owner's private artifacts and nowhere else (owner, #168, 2027-01-01).
 
 A piece stands in the frame its pose is given in (tools/places/layout.py tipped): about its footprint's middle, its lowest point at 0, turned
-as the placing code lays it. A model that cannot be read is listed under `missing` with the reason, and the walk shows a plain block
+as the placing code lays it. A model whose own sheet no mod holds stands in its own shape in plain wood (`in_wood`). A model that cannot be read is listed under `missing` with the reason, and the walk shows a plain block
 of its measured size.
 """
 import hashlib
@@ -24,6 +24,7 @@ LOGS = "hearth logs"      # the wood and the coals that the game's hearth flame 
 UNITS = 70.0
 NEAR = 900          # pixels of a sheet to a metre of the thing that wears it: what an eye a metre off can see on his screens
 SIZES = (256, 512, 1024)
+WOOD, WOOD_DENSE = "textures/clutter/furniturewood01.dds", 0.4     # what a model wears whose own sheet no mod holds, and how often to a metre
 
 
 def wanted(kit: Path, city: str) -> tuple[dict, set]:
@@ -115,6 +116,20 @@ def one(base: str, tip) -> dict:
     return json.loads(side.read_text()) | {"file": str(f)}
 
 
+def in_wood(model: dict, lost: set) -> dict:
+    """A model whose own sheet nobody holds, in the plain wood of the game's furniture, its grain at the size that furniture has."""
+    if model["file"].endswith("-wood.npz"):
+        return model
+    f = Path(model["file"])
+    Z, side = dict(np.load(f)), json.loads(f.with_suffix(".json").read_text())["shapes"]
+    for i, s in enumerate(model["shapes"]):
+        if s["sheet"] in lost:
+            Z[f"UV{i}"] = Z[f"UV{i}"] * (WOOD_DENSE / max(side[i]["dense"], 1e-3))
+    to = f.with_name(f.stem + "-wood.npz")
+    np.savez_compressed(to, **Z)
+    return model | dict(file=str(to), shapes=[s | dict(sheet=name_of(WOOD), cut=None, clear=False) if s["sheet"] in lost else s for s in model["shapes"]])
+
+
 def name_of(path: str) -> str:
     return "held\\" + path.lower().replace("/", "\\").removeprefix("textures\\").removesuffix(".dds")
 
@@ -135,7 +150,7 @@ def make(kit: Path, city: str) -> Path:
     from tools.places.ware import key_of
     said, (pieces, items) = words(), wanted(kit, city)
     own = lambda b: key_of(b[5:]) if b.startswith("ware:") else b
-    index = dict(pieces={}, items={}, models={}, sheets={}, missing={})
+    index = dict(pieces={}, items={}, models={}, sheets={}, missing={}, in_wood={})
     from tools.places.kit_fires import KINDS
     asked = [("pieces", LOGS, KINDS["hearth"]["flame"], LOGS)] + [("pieces", w, b, said.get(w, {}).get("tip")) for w, b in pieces.items()] + [("items", i, i, None) for i in sorted(items)]
 
@@ -167,12 +182,17 @@ def make(kit: Path, city: str) -> Path:
     for kind in ("pieces", "items"):
         for name, k in list(index[kind].items()):
             if gone := lost & {s["sheet"] for s in index["models"][k]["shapes"]}:
-                index["missing"][name] = f"its sheet is not held: {sorted(gone)[0]}"
-                del index[kind][name]
+                if name_of(WOOD) in index["sheets"] and "c" in index["sheets"][name_of(WOOD)]:
+                    index["models"][k] = in_wood(index["models"][k], lost)
+                    index["in_wood"][name] = sorted(gone)[0]
+                else:
+                    index["missing"][name] = f"its sheet is not held: {sorted(gone)[0]}"
+                    del index[kind][name]
     out = STORE / city
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.json").write_text(json.dumps(index))
     print(f"{city}: {len(index['pieces'])} pieces and {len(index['items'])} loose things of the game's and the mods' own, {len(index['sheets'])} sheets"
+          + "".join(f"\n  its own shape in plain wood, since no mod holds its sheet: {k}: {v}" for k, v in sorted(index["in_wood"].items()))
           + "".join(f"\n  not read: {k}: {v}" for k, v in sorted(index["missing"].items())))
     return out
 

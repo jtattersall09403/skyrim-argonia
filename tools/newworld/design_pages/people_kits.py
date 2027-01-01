@@ -1,11 +1,12 @@
 """The review page of the kits for every people (issue 168): by kit and people, its scenes as they stand, each with its score, its pictures and a walk in 3D.
 
-    ~/.argonia/venv/bin/python -m tools.newworld.design_pages.people_kits add <kit> [--scenes a,b] [--latest] [--checkout DIR] [--no-rooms] [--same-pictures]
+    ~/.argonia/venv/bin/python -m tools.newworld.design_pages.people_kits add <kit> [--scenes a,b] [--latest] [--checkout DIR] [--no-rooms] [--same-pictures] [--again a,b]
         a kit whose export is pushed, onto the page: the export fetched and checked, its review scenes packed, pictured and
         walked through every door, their rooms drawn with the game's own furniture, and the page made again. --latest: its branch's
         records of today, with the export's models. DIR: a checkout that has the kit built already, used as it stands.
         --no-rooms: without the pictures with the game's furniture. --same-pictures: the 3D walk alone is made again and walked through,
-        beside the pictures that are on the page, where the kit has not changed since they were drawn.
+        beside the pictures that are on the page, where the kit has not changed since they were drawn. --again: of those, only the
+        scenes named, which hold what has changed; the others stay as they are on the page.
     ... scores [kit]    the scores as the readers last left them on each kit's branch, and the page made again; nothing else is touched
     ... page [kit]      every page, or the one that kit is on, made again from what has been added
     ... published [--page people-kits-2]   after every call of a page's publish list went through: what the page holds now, so that the next list has only what changed
@@ -277,7 +278,7 @@ def ours(scene: Path, held: set = frozenset()) -> list:
     return sorted(f.name for f in scene.iterdir() if not WALK.fullmatch(f.name)) + sorted(q for q in sheets if q not in held and not q.lower().startswith(("argonia\\", "explorer\\")))
 
 
-def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True, latest: bool = False, same: bool = False) -> int:
+def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True, latest: bool = False, same: bool = False, again: str = "") -> int:
     city, own = f"show-{lane}", kit is None
     kit = kit or checkout(lane, latest)
     every = json.loads((kit / "cities" / city / "scenes.json").read_text())["scenes"]
@@ -290,11 +291,14 @@ def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True
         raise SystemExit(f"{lane} has changed since its pictures were drawn ({was['pin'][:9]}, now {pin[:9]}): add it without --same-pictures")
     if same and (new := [s["id"] for s in want if s["id"] not in had]):
         raise SystemExit(f"no pictures on the page of {', '.join(new)}: add the kit without --same-pictures")
+    redo = [s["id"] for s in want if not again or s["id"] in again.split(",")]
+    if again and (not same or len(redo) != len(again.split(","))):
+        raise SystemExit(f"--again takes scenes that are on the page already, and goes with --same-pictures: {[s['id'] for s in want]}")
     heavy, tree = Path.home() / ".argonia/bin/heavy", os.environ.get("ARGONIA_EXPLORER", kit)
     heavy, lib = [heavy] if heavy.exists() else [], HELD / city
     if run(*heavy, PY, "-m", "tools.newworld.design_pages.held_models", kit, city, at=ROOT, HEAVY_NEED_MB="1200"):
         raise SystemExit("the game's own furniture could not be read")
-    if run(*heavy, PY, Path(tree) / "tools/explore.py", city, "--folder", kit / "cities" / city, "--out", kit / "work/explore" / city, "--library", lib, "--scenes", ",".join(s["id"] for s in want), *([] if same else ["--pictures"]), "--walk", at=kit, HEAVY_NEED_MB="3300"):
+    if run(*heavy, PY, Path(tree) / "tools/explore.py", city, "--folder", kit / "cities" / city, "--out", kit / "work/explore" / city, "--library", lib, "--scenes", ",".join(redo), *([] if same else ["--pictures"]), "--walk", at=kit, HEAVY_NEED_MB="3300"):
         print("STOPPED: the scenes have faults, told above with their cures in docs/explorer.md of the kit repository; nothing went onto the page")
         return 1
     inside, real = sorted({r for s in want for r in s.get("rooms") or []}), {}
@@ -307,10 +311,11 @@ def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True
     dst.mkdir(parents=True)
     out, known = [], set(json.loads((lib / "index.json").read_text())["sheets"])
     for s in want:
-        shutil.copytree(packed / s["id"], dst / s["id"])
-        if bad := ours(dst / s["id"], known):
-            raise SystemExit(f"{s['id']}: the walk's files hold what is not our own: {bad[:5]}")
-        named(dst / s["id"])
+        shutil.copytree((packed if s["id"] in redo else STORE / lane) / s["id"], dst / s["id"])
+        if s["id"] in redo:
+            if bad := ours(dst / s["id"], known):
+                raise SystemExit(f"{s['id']}: the walk's files hold what is not our own: {bad[:5]}")
+            named(dst / s["id"])
         if same:
             for f in (STORE / lane).glob(f"*-{s['id']}.jpg"):
                 shutil.copy(f, dst / f.name)
@@ -517,12 +522,13 @@ def main(argv: list) -> int:
     ap.add_argument("--latest", action="store_true")
     ap.add_argument("--no-rooms", action="store_true")
     ap.add_argument("--same-pictures", action="store_true")
+    ap.add_argument("--again", default="")
     ap.add_argument("--page", help="published: the page whose calls went through")
     a = ap.parse_args(argv)
     if a.do in ("add", "drop") and not a.kit:
         ap.error("which kit?")
     if a.do == "add":
-        return add(a.kit, a.scenes, a.checkout and a.checkout.resolve(), not a.no_rooms, a.latest, a.same_pictures)
+        return add(a.kit, a.scenes, a.checkout and a.checkout.resolve(), not a.no_rooms, a.latest, a.same_pictures, a.again)
     if a.do == "scores":
         scores([a.kit] if a.kit else list(KITS))
     if a.do == "drop":

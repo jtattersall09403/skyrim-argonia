@@ -43,7 +43,8 @@ are stored once for the page.
    rooms from the same views with the game's own furniture (`placing stills`), and makes the page again with every kit added so
    far. `--scenes a,b` chooses the scenes; `--checkout DIR` takes a checkout that has the kit built where no export is pushed
    (`ARGONIA_EXPLORER=<a checkout of the kit repository's main>` packs it with today's explorer). `--same-pictures` makes the 3D walk
-   alone again, when the explorer has changed and the kit has not.
+   alone again, when the explorer has changed and the kit has not, and `--again a,b` with it only the scenes that hold what the
+   change is about, the others staying as they are on the page. A kit whose session pushes an export the same day waits for that.
    - It stops at a fault of a scene and puts nothing on the page: the cure is in `docs/explorer.md` of the kit repository.
    - What it says of a room's furniture (a bed with no place, a thing that would fall) goes back to the kit's session
      (`place-kit-session`); the picture is drawn with what does stand.
@@ -73,8 +74,9 @@ The furniture, the containers and the loose things of the 3D walk are the game's
 on these private pages and nowhere else (issue 168). `held_models.py` reads them from the installed mods into
 `~/.argonia/state/people-kits/held`, and the kit repository's `explore.py --library` packs them, each at the pose the kit gives
 it. So no model, texture or picture of the game's goes into either repository, and no such page is ever shared. `add` refuses a texture that
-is neither the kit's, the explorer's nor of that folder. A thing whose model or texture no installed mod holds stands as a plain grey block of its
-measured size: `add` tells each with its reason, and the page counts them under the scene. Plants are the explorer's own. His words on the page are plain: a scene's `title` and
+is neither the kit's, the explorer's nor of that folder. A thing whose texture no installed mod holds stands in its own shape in
+plain wood, and one whose model cannot be read as a plain grey block of its measured size: `add` tells each with its reason, and the
+page counts the blocks under the scene. Plants are the explorer's own. His words on the page are plain: a scene's `title` and
 `line` are read by him, so a word of ours in them is cured in the kit's `scenes.json`.
 
 He submits by kit or all together: the documents `done-<kit>` and `done` of the page's collection `notes` say when, and what he
