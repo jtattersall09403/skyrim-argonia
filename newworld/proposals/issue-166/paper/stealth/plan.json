@@ -509,8 +509,8 @@
       ],
       [
        "foe",
-       17.5,
-       21.5
+       15.5,
+       22.5
       ],
       [
        "foe",
@@ -1033,7 +1033,8 @@
     "key": "no",
     "breastplate": "no",
     "cell": "locked",
-    "lamp": "up"
+    "lamp": "up",
+    "porter": "alive"
    },
    "links": [
     [
@@ -1323,10 +1324,21 @@
      "at": 3,
      "do": "knock, and face the porter, who opens the front door",
      "if": {
-      "door": "barred"
+      "door": "barred",
+      "porter": "alive"
      },
      "set": {
       "door": "open"
+     }
+    },
+    {
+     "at": 11,
+     "do": "kill the porter",
+     "if": {
+      "porter": "alive"
+     },
+     "set": {
+      "porter": "dead"
      }
     },
     {
@@ -1343,7 +1355,8 @@
      "at": 11,
      "do": "the porter loses them and bars the front door again",
      "if": {
-      "door": "open"
+      "door": "open",
+      "porter": "alive"
      },
      "set": {
       "door": "barred"

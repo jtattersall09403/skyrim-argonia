@@ -25,7 +25,7 @@ function geometry() {
   g.r(1, 23, 12, 6, "."); ["1", "2", "3", "4", "5", "6"].forEach((t, i) => g.r(6 + i, 27, 1, 2, t)); g.r(12, 27, 1, 2, "6"); g.r(6, 26, 7, 1, "#");
   /* the first floor, five metres up, with the stable open below it on the west side */
   const h = grid(42, 30); h.r(0, 0, 40, 30, "#");
-  h.r(1, 22, 12, 7, "."); h.r(1, 1, 12, 21, "u"); h.r(4, 14, 1, 8, "B"); h.r(4, 14, 9, 1, "B"); h.r(9, 14, 1, 8, "B"); h.r(9, 16, 1, 4, "R"); h.r(3, 13, 1, 3, "#"); h.r(4, 13, 2, 1, "#"); for (const y of [4, 8, 12]) h.r(10, y, 3, 1, "S"); h.r(13, 14, 1, 1, ".");
+  h.r(1, 22, 12, 7, "."); h.r(1, 1, 12, 21, "u"); h.r(4, 14, 1, 8, "B"); h.r(4, 14, 9, 1, "B"); h.r(11, 14, 1, 8, "B"); h.r(11, 15, 1, 6, "R"); h.r(3, 13, 1, 3, "#"); h.r(4, 13, 2, 1, "#"); for (const y of [4, 8, 12]) h.r(10, y, 3, 1, "S"); h.r(13, 14, 1, 1, ".");
   h.r(14, 13, 1, 8, "."); h.r(15, 19, 1, 2, ".");
   h.r(16, 17, 18, 10, "b"); h.r(17, 17, 17, 2, "L"); h.r(16, 17, 1, 10, "."); h.r(33, 17, 1, 10, "."); h.r(31, 17, 1, 2, "m"); h.r(32, 17, 1, 2, "n"); h.r(33, 17, 1, 2, ".");
   h.r(16, 21, 4, 1, "."); h.r(19, 21, 1, 4, "."); h.r(19, 24, 5, 1, "."); h.r(23, 20, 1, 5, "."); h.r(23, 20, 6, 1, "."); h.r(28, 20, 1, 4, "."); h.r(28, 23, 5, 1, ".");
@@ -38,7 +38,7 @@ function geometry() {
   t.r(14, 13, 11, 10, "."); t.r(22, 23, 1, 2, "."); t.r(24, 3, 2, 2, "V"); t.r(26, 4, 1, 1, "H"); "abcdefghi".split("").forEach((k, i) => t.r(14, 14 + i, 1, 1, k));
   /* the top, eighteen metres up: the soldiers' room, with the mouth of the well, the strongroom, and the hall */
   const p = grid(40, 30); p.r(12, 0, 20, 26, "#"); p.r(16, 1, 11, 5, ":"); p.r(24, 3, 2, 2, "V"); p.r(18, 6, 1, 1, ":"); p.r(16, 7, 11, 5, ":"); p.r(24, 7, 1, 4, "#"); p.r(24, 11, 1, 1, ":"); p.r(25, 7, 2, 5, ":"); p.r(19, 12, 1, 1, ":");
-  p.r(14, 13, 17, 11, "_"); p.r(15, 13, 1, 9, "#"); p.r(17, 17, 5, 3, "o"); p.r(26, 17, 1, 5, "#"); p.r(18, 24, 3, 1, "y"); p.r(28, 13, 1, 1, "_");
+  p.r(14, 13, 17, 11, "_"); p.r(15, 13, 1, 9, "#"); p.r(17, 17, 5, 3, "o"); p.r(26, 17, 1, 5, "#"); p.r(18, 24, 3, 1, "y"); p.r(28, 13, 1, 1, "_"); p.r(14, 23, 2, 1, "#");   // the stair comes out through a gap one square wide, and the man with the shield stands in it
   /* under the cells: the gutter, at the level of the vault's walk, with the passage two metres over it. "g" is where there's iron overhead instead of stone */
   const u = grid(40, 30); u.r(0, 0, 40, 30, "#"); u.r(27, 7, 2, 18, "."); u.r(29, 14, 2, 1, "."); u.r(27, 7, 8, 1, "."); u.r(34, 6, 1, 1, "."); for (const y of [9, 13, 20]) u.r(27, y, 2, 2, "g");
   /* solid stone with nothing but stone round it is left empty, which is the same to walk in and quicker to look through */
@@ -71,7 +71,7 @@ const ROUNDS = {
   beer: { map: "third", at: [15, 13], torch: 3, gone: 1, patrol: null },   // the man who fetches the beer, down from the hall with a candle: up there he's dice2, and prove.js sends him down when the leader leaves his workbench
   slops: { map: "third", at: [28, 5], face: "W", patrol: null },
   leader: { map: "top", at: [19, 16], deaf: 1, patrol: [at(19, 16, 44, "S", "sits in his chair, facing south"), at(16, 19, 0), at(21, 22, 8, "S", "looks over the tools on his workbench by the south wall, facing south"), at(16, 19, 0), at(19, 14, 10, "N", "beats on the iron door, facing north, and nobody on the two top floors hears anything else")] },
-  guard: { map: "top", at: [17, 21], patrol: [at(17, 21, 11, "W", "watches the stair, facing west"), at(17, 21, 5, "N", "turns round and looks over the hall, facing north")] },
+  guard: { map: "top", at: [15, 22], patrol: [at(15, 22, 11, "W", "stands in the top of the stair and looks down it, facing west"), at(15, 22, 5, "E", "turns round and looks over the hall, facing east")] },
   dice1: { map: "top", at: [28, 18], face: "S", patrol: null },
   dice2: { map: "top", at: [28, 21], face: "N", patrol: null }   // goes down for beer when the leader leaves his workbench, and brings it to the front of the chair
 };
@@ -120,7 +120,7 @@ function minds(g) {
     if (f.state === "asleep") { if (!still() && g.dist(f.x, f.y) < 1.5) g.suspect(id, [s.x, s.y]); return 0; }
     if (id === "stairman" && s.y > 15 && s.x < 34.6) return 0;
     if (s.map === "third" && !r.out && outdoors() && !["thief", "slops", "dice2"].includes(id)) return 0;
-    if (id === "groom" && s.map === "first") { if (s.x > 13.9 || g.floor("first", s.x, s.y) < -1) return s.x > 13.9 ? 0 : 1; const z1 = g.floor("first", s.x, s.y) + .9; return seen(f, 8, { high: 6, line: () => { for (let k = .04; k < 1; k += .04) { const x = f.x + (s.x - f.x) * k, y = f.y + (s.y - f.y) * k, c = g.tile("first", x, y); if (c.wall || c.none || !"uSBR".includes(c.c) && c.h > -4.4 + (z1 + 4.4) * k) return false; } return true; } }); }
+    if (id === "groom" && s.map === "first") { if (s.x > 13.9 || g.floor("first", s.x, s.y) < -1) return 0; const z1 = g.floor("first", s.x, s.y) + .9; return seen(f, 8, { high: 6, line: () => { for (let k = .04; k < 1; k += .04) { const x = f.x + (s.x - f.x) * k, y = f.y + (s.y - f.y) * k, c = g.tile("first", x, y); if (c.wall || c.none || !"uSBR".includes(c.c) && c.h > -4.4 + (z1 + 4.4) * k) return false; } return true; } }); }
     return seen(f, r.sneak || 10, { hard: r.deaf, out: outdoors() && r.out || s.map === "field", ez: g.z(f.map, f.x, f.y) + 1.6 }); });
   g.on("tick", dt => {
     const s = g.s, J = foe("jailer"), L = foe("leader"), A = foe("above");
@@ -161,7 +161,7 @@ const G = geometry();
 const T = (id, kind, map, at, o) => ({ id, kind, map, at, ...o });
 const lampAt = id => { const l = LAMPS.find(x => x[0] === id); return T(id, /fire|coals/.test(id) ? "fire" : "lamp", l[1], [l[2], l[3]], { light: l[4], glow: 1, solid: false }); };
 const boxAt = b => T(b[0], b[1], b[2], [b[3], b[4]], { size: b.slice(5), solid: true });
-const man = (id, name, o) => { const r = ROUNDS[id]; return { id, name, map: r.map, at: r.at, see: 60, wide: 95, hear: 1, life: 2, speed: 4.4, shout: 16, face: r.face || (r.patrol && r.patrol[0].face), ...(r.patrol ? { patrol: r.patrol.map(({ at, wait, face }) => ({ at, wait, face })) } : {}), ...(r.state ? { state: r.state } : {}), ...o }; };
+const man = (id, name, o) => { const r = ROUNDS[id]; return { id, name, map: r.map, at: r.at, see: 60, wide: 95, hear: 1, far: r.out || r.map === "field" ? 40 : 17, life: 2, speed: 4.4, shout: 16, face: r.face || (r.patrol && r.patrol[0].face), ...(r.patrol ? { patrol: r.patrol.map(({ at, wait, face }) => ({ at, wait, face })) } : {}), ...(r.state ? { state: r.state } : {}), ...o }; };
 const foes = [
   man("lookout", "A lookout on a platform", { holds: true }), man("spear", "A man with a spear"),
   man("carrier", "A man with a lantern"), man("bucket", "A young man with two buckets"), man("jailer", "The jailer", { life: 4 }), man("drafts", "A man with a board game"),
@@ -178,7 +178,7 @@ const things = [
   T("road", "box", "field", [59, 42], { size: [31, 3, .01], colour: "#b59c6c" }), T("cord", "box", "field", [16, 20.5], { size: [.3, 2, .03], colour: "#2c2117" }), T("groove", "box", "field", [16, 19.6], { size: [.5, .25, .1], colour: "#6b5f4c" }),
   ...[9.5, 13.5, 20.5].flatMap((y, i) => [T("iron" + i, "plate", "cellar", [27.5, y], IRON), T("under" + i, "plate", "gutter", [27.5, y], IRON)]),
   T("ratholeN", "box", "cellar", [12, 13], { size: [.3, .7, .3], colour: "#2c2117" }), T("ratholeS", "box", "cellar", [12, 21], { size: [.3, .7, .3], colour: "#2c2117" }),
-  T("moss", "cyl", "ground", [8, 24], { size: [2, 1.6, .8], colour: "#6f7f4a" }), T("mace", "ball", "ground", [7, 27.5], { size: [.8, .8, .8], colour: "#3a3d42" }),
+  T("moss", "cyl", "ground", [8, 24], { size: [2, 1.6, .8], colour: "#6f7f4a" }), T("mace", "ball", "ground", [7, 27.5], { size: [.8, .8, .8], colour: "#3a3d42" }), T("worn", "plate", "ground", [5, 26], { size: [.8, .8, .02], solid: false, colour: "#e3d3a4" }), T("plaster", "box", "ground", [.9, 27.5], { size: [.3, 1.1, .05], solid: false, colour: "#c9a27a" }),
   T("purse", "item", "first", [22, 26]), T("wristbands", "box", "first", [29, .7], { size: [3, .35, .3], colour: "#b9873a" }), T("burningbow", "item", "first", [40, 1], { size: [.5, 1, .2] }), T("fig", "root", "first", [40, 24], { size: [1, 7, 1], colour: "#55783f" }),
   ...["third"].flatMap(m => G[m].flatMap((r, y) => r.flatMap((c, x) => c === "k" || c === "p" ? [T("bits" + x + "_" + y, "plate", m, [x, y], { size: [.55, .45, .02], turn: 0, solid: false, colour: c === "k" ? "#b98b3e" : "#8a4b2e" })] : []))),
   T("boards", "plate", "first", [25, 21.5], { size: [17.6, 9.6, .01], solid: false, colour: "#c9ab78" }),

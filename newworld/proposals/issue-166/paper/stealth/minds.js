@@ -22,7 +22,7 @@ function minds(g) {
     if (f.state === "asleep") { if (!still() && g.dist(f.x, f.y) < 1.5) g.suspect(id, [s.x, s.y]); return 0; }
     if (id === "stairman" && s.y > 15 && s.x < 34.6) return 0;
     if (s.map === "third" && !r.out && outdoors() && !["thief", "slops", "dice2"].includes(id)) return 0;
-    if (id === "groom" && s.map === "first") { if (s.x > 13.9 || g.floor("first", s.x, s.y) < -1) return s.x > 13.9 ? 0 : 1; const z1 = g.floor("first", s.x, s.y) + .9; return seen(f, 8, { high: 6, line: () => { for (let k = .04; k < 1; k += .04) { const x = f.x + (s.x - f.x) * k, y = f.y + (s.y - f.y) * k, c = g.tile("first", x, y); if (c.wall || c.none || !"uSBR".includes(c.c) && c.h > -4.4 + (z1 + 4.4) * k) return false; } return true; } }); }
+    if (id === "groom" && s.map === "first") { if (s.x > 13.9 || g.floor("first", s.x, s.y) < -1) return 0; const z1 = g.floor("first", s.x, s.y) + .9; return seen(f, 8, { high: 6, line: () => { for (let k = .04; k < 1; k += .04) { const x = f.x + (s.x - f.x) * k, y = f.y + (s.y - f.y) * k, c = g.tile("first", x, y); if (c.wall || c.none || !"uSBR".includes(c.c) && c.h > -4.4 + (z1 + 4.4) * k) return false; } return true; } }); }
     return seen(f, r.sneak || 10, { hard: r.deaf, out: outdoors() && r.out || s.map === "field", ez: g.z(f.map, f.x, f.y) + 1.6 }); });
   g.on("tick", dt => {
     const s = g.s, J = foe("jailer"), L = foe("leader"), A = foe("above");

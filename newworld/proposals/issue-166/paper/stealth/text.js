@@ -3,7 +3,7 @@ const G = geometry();
 const T = (id, kind, map, at, o) => ({ id, kind, map, at, ...o });
 const lampAt = id => { const l = LAMPS.find(x => x[0] === id); return T(id, /fire|coals/.test(id) ? "fire" : "lamp", l[1], [l[2], l[3]], { light: l[4], glow: 1, solid: false }); };
 const boxAt = b => T(b[0], b[1], b[2], [b[3], b[4]], { size: b.slice(5), solid: true });
-const man = (id, name, o) => { const r = ROUNDS[id]; return { id, name, map: r.map, at: r.at, see: 60, wide: 95, hear: 1, life: 2, speed: 4.4, shout: 16, face: r.face || (r.patrol && r.patrol[0].face), ...(r.patrol ? { patrol: r.patrol.map(({ at, wait, face }) => ({ at, wait, face })) } : {}), ...(r.state ? { state: r.state } : {}), ...o }; };
+const man = (id, name, o) => { const r = ROUNDS[id]; return { id, name, map: r.map, at: r.at, see: 60, wide: 95, hear: 1, far: r.out || r.map === "field" ? 40 : 17, life: 2, speed: 4.4, shout: 16, face: r.face || (r.patrol && r.patrol[0].face), ...(r.patrol ? { patrol: r.patrol.map(({ at, wait, face }) => ({ at, wait, face })) } : {}), ...(r.state ? { state: r.state } : {}), ...o }; };
 const foes = [
   man("lookout", "A lookout on a platform", { holds: true }), man("spear", "A man with a spear"),
   man("carrier", "A man with a lantern"), man("bucket", "A young man with two buckets"), man("jailer", "The jailer", { life: 4 }), man("drafts", "A man with a board game"),
@@ -20,7 +20,7 @@ const things = [
   T("road", "box", "field", [59, 42], { size: [31, 3, .01], colour: "#b59c6c" }), T("cord", "box", "field", [16, 20.5], { size: [.3, 2, .03], colour: "#2c2117" }), T("groove", "box", "field", [16, 19.6], { size: [.5, .25, .1], colour: "#6b5f4c" }),
   ...[9.5, 13.5, 20.5].flatMap((y, i) => [T("iron" + i, "plate", "cellar", [27.5, y], IRON), T("under" + i, "plate", "gutter", [27.5, y], IRON)]),
   T("ratholeN", "box", "cellar", [12, 13], { size: [.3, .7, .3], colour: "#2c2117" }), T("ratholeS", "box", "cellar", [12, 21], { size: [.3, .7, .3], colour: "#2c2117" }),
-  T("moss", "cyl", "ground", [8, 24], { size: [2, 1.6, .8], colour: "#6f7f4a" }), T("mace", "ball", "ground", [7, 27.5], { size: [.8, .8, .8], colour: "#3a3d42" }),
+  T("moss", "cyl", "ground", [8, 24], { size: [2, 1.6, .8], colour: "#6f7f4a" }), T("mace", "ball", "ground", [7, 27.5], { size: [.8, .8, .8], colour: "#3a3d42" }), T("worn", "plate", "ground", [5, 26], { size: [.8, .8, .02], solid: false, colour: "#e3d3a4" }), T("plaster", "box", "ground", [.9, 27.5], { size: [.3, 1.1, .05], solid: false, colour: "#c9a27a" }),
   T("purse", "item", "first", [22, 26]), T("wristbands", "box", "first", [29, .7], { size: [3, .35, .3], colour: "#b9873a" }), T("burningbow", "item", "first", [40, 1], { size: [.5, 1, .2] }), T("fig", "root", "first", [40, 24], { size: [1, 7, 1], colour: "#55783f" }),
   ...["third"].flatMap(m => G[m].flatMap((r, y) => r.flatMap((c, x) => c === "k" || c === "p" ? [T("bits" + x + "_" + y, "plate", m, [x, y], { size: [.55, .45, .02], turn: 0, solid: false, colour: c === "k" ? "#b98b3e" : "#8a4b2e" })] : []))),
   T("boards", "plate", "first", [25, 21.5], { size: [17.6, 9.6, .01], solid: false, colour: "#c9ab78" }),

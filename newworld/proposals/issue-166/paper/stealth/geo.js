@@ -22,7 +22,7 @@ function geometry() {
   g.r(1, 23, 12, 6, "."); ["1", "2", "3", "4", "5", "6"].forEach((t, i) => g.r(6 + i, 27, 1, 2, t)); g.r(12, 27, 1, 2, "6"); g.r(6, 26, 7, 1, "#");
   /* the first floor, five metres up, with the stable open below it on the west side */
   const h = grid(42, 30); h.r(0, 0, 40, 30, "#");
-  h.r(1, 22, 12, 7, "."); h.r(1, 1, 12, 21, "u"); h.r(4, 14, 1, 8, "B"); h.r(4, 14, 9, 1, "B"); h.r(9, 14, 1, 8, "B"); h.r(9, 16, 1, 4, "R"); h.r(3, 13, 1, 3, "#"); h.r(4, 13, 2, 1, "#"); for (const y of [4, 8, 12]) h.r(10, y, 3, 1, "S"); h.r(13, 14, 1, 1, ".");
+  h.r(1, 22, 12, 7, "."); h.r(1, 1, 12, 21, "u"); h.r(4, 14, 1, 8, "B"); h.r(4, 14, 9, 1, "B"); h.r(11, 14, 1, 8, "B"); h.r(11, 15, 1, 6, "R"); h.r(3, 13, 1, 3, "#"); h.r(4, 13, 2, 1, "#"); for (const y of [4, 8, 12]) h.r(10, y, 3, 1, "S"); h.r(13, 14, 1, 1, ".");
   h.r(14, 13, 1, 8, "."); h.r(15, 19, 1, 2, ".");
   h.r(16, 17, 18, 10, "b"); h.r(17, 17, 17, 2, "L"); h.r(16, 17, 1, 10, "."); h.r(33, 17, 1, 10, "."); h.r(31, 17, 1, 2, "m"); h.r(32, 17, 1, 2, "n"); h.r(33, 17, 1, 2, ".");
   h.r(16, 21, 4, 1, "."); h.r(19, 21, 1, 4, "."); h.r(19, 24, 5, 1, "."); h.r(23, 20, 1, 5, "."); h.r(23, 20, 6, 1, "."); h.r(28, 20, 1, 4, "."); h.r(28, 23, 5, 1, ".");
@@ -35,7 +35,7 @@ function geometry() {
   t.r(14, 13, 11, 10, "."); t.r(22, 23, 1, 2, "."); t.r(24, 3, 2, 2, "V"); t.r(26, 4, 1, 1, "H"); "abcdefghi".split("").forEach((k, i) => t.r(14, 14 + i, 1, 1, k));
   /* the top, eighteen metres up: the soldiers' room, with the mouth of the well, the strongroom, and the hall */
   const p = grid(40, 30); p.r(12, 0, 20, 26, "#"); p.r(16, 1, 11, 5, ":"); p.r(24, 3, 2, 2, "V"); p.r(18, 6, 1, 1, ":"); p.r(16, 7, 11, 5, ":"); p.r(24, 7, 1, 4, "#"); p.r(24, 11, 1, 1, ":"); p.r(25, 7, 2, 5, ":"); p.r(19, 12, 1, 1, ":");
-  p.r(14, 13, 17, 11, "_"); p.r(15, 13, 1, 9, "#"); p.r(17, 17, 5, 3, "o"); p.r(26, 17, 1, 5, "#"); p.r(18, 24, 3, 1, "y"); p.r(28, 13, 1, 1, "_");
+  p.r(14, 13, 17, 11, "_"); p.r(15, 13, 1, 9, "#"); p.r(17, 17, 5, 3, "o"); p.r(26, 17, 1, 5, "#"); p.r(18, 24, 3, 1, "y"); p.r(28, 13, 1, 1, "_"); p.r(14, 23, 2, 1, "#");   // the stair comes out through a gap one square wide, and the man with the shield stands in it
   /* under the cells: the gutter, at the level of the vault's walk, with the passage two metres over it. "g" is where there's iron overhead instead of stone */
   const u = grid(40, 30); u.r(0, 0, 40, 30, "#"); u.r(27, 7, 2, 18, "."); u.r(29, 14, 2, 1, "."); u.r(27, 7, 8, 1, "."); u.r(34, 6, 1, 1, "."); for (const y of [9, 13, 20]) u.r(27, y, 2, 2, "g");
   /* solid stone with nothing but stone round it is left empty, which is the same to walk in and quicker to look through */
@@ -68,7 +68,7 @@ const ROUNDS = {
   beer: { map: "third", at: [15, 13], torch: 3, gone: 1, patrol: null },   // the man who fetches the beer, down from the hall with a candle: up there he's dice2, and prove.js sends him down when the leader leaves his workbench
   slops: { map: "third", at: [28, 5], face: "W", patrol: null },
   leader: { map: "top", at: [19, 16], deaf: 1, patrol: [at(19, 16, 44, "S", "sits in his chair, facing south"), at(16, 19, 0), at(21, 22, 8, "S", "looks over the tools on his workbench by the south wall, facing south"), at(16, 19, 0), at(19, 14, 10, "N", "beats on the iron door, facing north, and nobody on the two top floors hears anything else")] },
-  guard: { map: "top", at: [17, 21], patrol: [at(17, 21, 11, "W", "watches the stair, facing west"), at(17, 21, 5, "N", "turns round and looks over the hall, facing north")] },
+  guard: { map: "top", at: [15, 22], patrol: [at(15, 22, 11, "W", "stands in the top of the stair and looks down it, facing west"), at(15, 22, 5, "E", "turns round and looks over the hall, facing east")] },
   dice1: { map: "top", at: [28, 18], face: "S", patrol: null },
   dice2: { map: "top", at: [28, 21], face: "N", patrol: null }   // goes down for beer when the leader leaves his workbench, and brings it to the front of the chair
 };
