@@ -386,16 +386,31 @@ def heard():
 def water():
     """The splash in the pool and the line past the crocodile, both from the plan."""
     far = lambda p, q: ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** .5
-    door, lure, weed = (56.5, 26.5), (61, 38), 26.7
+    door = (56.5, 26.5)
     out = far((66, 46), (60.5, 37.5)) / 1.1, (17 + walk(2, (59, 18), (56, 25))) / 7.1
-    print(f"  the splash: {out[0]:.0f} s to swim to the pool's stair and {out[1]:.0f} s up it at a sprint to the door of the hall of pipes. The centipedes are {', '.join(f'{far(s, door):.0f}' for s in ((72, 30.5), (60, 36), (54, 30)))} m from that door, out of sight from the pool")
-    print(f"  a rattle from the door to the south side: thrown {far(door, lure):.0f} m, and the centipedes at it are {lure[1] - weed:.0f} m from the weed")
+    print(f"  the splash: {out[0]:.0f} s to swim to the pool's stair and {out[1]:.0f} s up it at a sprint to the door of the hall of pipes. The centipedes are {', '.join(f'{far(s, door):.0f}' for s in ((72, 30.5), (60, 36), (54, 30)))} m from that door")
+    spare = min(-44.5 + 12.5 * (y - c) / (y - 42) + 32 - 5.2 for y in range(43, 55) for c in (26.5, 30, 30.5, 36))      # an eye just over the pool's water, the south edge of the hall's floor at y 42, and the head of a centipede at c
+    print(f"  from anywhere in the pool the edge of the hall's floor hides every centipede, where it lies and at the door, by {spare:.1f} m or more")
+    if spare <= 0:
+        raise SystemExit("somebody in the pool sees a centipede put at the door")
+    print(f"  the three at the door: {3 * 270} health, {3 * 270 / 45:.0f} blows with a sword, {3 * -(-270 // 98)} arrows or {3 * 270 / 90:.0f} spells. Following the line of the six costs nothing")
     body, narrow = [(47.2 + i / 10, 6.5) for i in range(47)], [(66, 7.3), (57, 7.3), (56.5, 8.5), (56.5, 13)]
     near = lambda pts: min(far(b, (p[0] + (q[0] - p[0]) * k / 20, p[1] + (q[1] - p[1]) * k / 20)) for b in body for p, q in zip(pts, pts[1:]) for k in range(21))
     a, b = near(narrow), near([(57, 6.5), (43, 6.5)])
     print(f"  the crocodile: {a:.1f} m from the way to the narrow steps, {b:.1f} m from the way to the wide ones; it wakes at 3")
     if a < 4 or b > 3:
         raise SystemExit("the crocodile lies in the wrong place")
+
+
+def boss():
+    """Running straight at the giant from the foot of the stair, and standing as far off as the vault allows."""
+    far = lambda p, q: ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** .5
+    foot, ring = (58.5, 110.5), [(62, 97), (57, 88), (45, 88), (36, 93), (36, 103), (46, 101), (57, 103)]
+    near = [far(foot, p) for p in ring]
+    floor = [(x + .5, y + .5) for x, y in oval(52, 98, 24, 18)]
+    edge = [p for p in floor if sum((p[0] + i, p[1] + j) in set(floor) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))) < 4]
+    wide = max(far(a, b) for a in edge for b in edge)
+    print(f"  the giant: {sum(far(a, b) for a, b in zip(ring, ring[1:] + ring[:1])) / 1.6:.0f} s a round. From the stair's foot it is {min(near):.0f} to {max(near):.0f} m away, {min(near) / 5.3:.1f} to {max(near) / 5.3:.1f} s at a run. The furthest two spots in the vault are {wide:.0f} m apart, {wide / 6:.0f} s for it at 6 m a second")
 
 
 def main():
@@ -408,6 +423,7 @@ def main():
     line()
     heard()
     water()
+    boss()
     for i, lv in enumerate(LEVELS):
         g, _ = grid(lv)
         first = next(iter(g))

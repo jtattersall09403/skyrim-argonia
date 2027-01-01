@@ -1,0 +1,72 @@
+{
+ "kind": "stealth",
+ "state": "designed",
+ "length": "27 places, about an hour to an hour and a half",
+ "design": "newworld/proposals/issue-166/paper/stealth/design.md",
+ "friend": "There's a hole into the tower, but their leader is too big for it and his men are too scared. So he's been hammering on the door for eleven years, and I came out of it behind his chair.",
+ "does": "Watches what each bandit is busy with, works out when his back is turned or his light is elsewhere, and creeps to the next hiding place, up five floors from the coal cellar to the roof.",
+ "idea": "Where the guards are and when they move. Worked with one noise, the leader's hammer, which hides yours on the top two floors for ten seconds in every minute and a half.",
+ "tricks": [
+  "A yard with nothing to hide behind. Answer: go the other way from the man while he walks to his fire.",
+  "A dark store with a man and a lantern. Answer: in the dark he sees you only when you move, so stop each time he turns round.",
+  "A flooded cellar with a man carrying buckets round it. Answer: he has to go round and you swim straight across.",
+  "A drain under a jailer who holds his lantern over each of three gratings. Answer: creep between them and never stop under one.",
+  "A kitchen door that squeals and makes everybody look up. Answer: follow the cook through, a few steps behind, before it shuts.",
+  "Two men and a row of pillars in a hall. Answer: a pillar hides you from one at a time, so work out which side is safe now.",
+  "A stable that you cross on the floor and then again along the beams above the same man. Answer: the second time it matters when he can see up.",
+  "A bunkroom floor of loose boards, with an awake man watching a purse. Answer: a stone shelf runs the length of the room over their heads.",
+  "Three rooms in a ring and a man with a torch. Answer: follow behind his light, one room back, and leave by the window.",
+  "Two sentries whose rounds take different times. Answer: wait for both backs at once, twice, with a roll of lead between.",
+  "A floor of coins with a crooked line of bare boards. Answer: creep along the boards while the thief picks through the silver.",
+  "A man at a hole who never turns, with smashed pots round him. Answer: wait for the hammer. He can't bear it and comes behind the oven, so go round the other end and run.",
+  "A well with rungs that everybody says broke. Answer: none has broken. Something in the wall killed them, so jump across and climb the far side.",
+  "The leader in his chair with his back to the iron door. Answer: go out after the last blow, kill him once he sits, take the key and bar the door before the torch comes."
+ ],
+ "traps": [
+  "A black cord across a gap in the outer wall, tied to iron pots. A thin groove worn in one stone gives it away.",
+  "A spiked iron ball that swings out of a doorway when you pull the door. Broken plaster opposite and a worn patch of floor beside the door show where to stand.",
+  "A vine in the wall of a well, on the side with the rungs, that kills in one blow. Whole rungs, slime rubbed clean on that side only and bones in dead roots give it away.",
+  "One beam over the stable is burnt, and soot falls off it so that the man below looks up. It's the shorter one."
+ ],
+ "ambushes": [
+  "An empty room at the foot of the stairs feels safe. Ten seconds later somebody comes down the stairs humming, and you have five seconds to choose where to hide.",
+  "A man asleep inside a heap of moss, in a guardroom that looks empty. He wakes if you come within a metre and a half.",
+  "Three men in bunks and only two snore. The third is pretending, to catch a thief.",
+  "A thief on his knees behind carpets in a room that looks empty. He gets up three seconds after you come in."
+ ],
+ "enemies": [
+  "A lookout with a longbow, who covers open ground.",
+  "A man with a spear, who keeps you at arm's length in a yard with no cover.",
+  "A rat catcher with a lantern and an iron bar, alone, so the one to try killing.",
+  "A jailer with a mace and a shield, whose light comes down to you through iron.",
+  "A cook with two cleavers, whom you need alive.",
+  "A porter with a wide axe and a sewing man with a crossbow, who cover each other.",
+  "A man with a torch, whose light is the danger.",
+  "Two sentries with bows, one on each side of a corner.",
+  "A man with a tall shield who fills the top of a stair, so that nobody creeps up it."
+ ],
+ "boss": [
+  "Deetum, the bandits' leader, sixty and huge, with a two-handed hammer. One blow from behind kills him in his chair. In a fight, after three lines of talk, you get him on to spilt oil and shoot down the lamp over it. Three men help him."
+ ],
+ "found": "None. A bow with burning arrows lies in a niche on the outside ledge, but nothing needs it.",
+ "people": [
+  "Heedul, a young prisoner who whispers through the grating in his cell floor. You undo a wire, and he goes home that night the way you came in."
+ ],
+ "story": "The last soldiers of a burnt Imperial fort barred themselves in and left by the well. A prisoner says why the leader hammers, a letter says who they were, and the well itself shows that what everybody says about the rungs is wrong.",
+ "opens": "Burnt tree trunks and a lookout on a platform. You go from trunk to trunk while he watches the road, and hear somebody hitting iron inside the keep.",
+ "turn": "You climb into the tower that everybody has been trying to get into, and from then on you're on the other side of the door.",
+ "best": "Standing in the dark behind the iron door while the hammer lands on the other side of it. Then it stops, and he goes and sits down with his back to you.",
+ "ends": "You bar the iron door again before the others know, take the breastplate and drop down the well into deep water. A drain leads to the ditch. A fighter leaves by the big window and a hoist.",
+ "prize": "Captain Varro's breastplate, which halves what fire does to you, behind a grille that only the key round the leader's neck opens.",
+ "shape": "A square keep of five levels climbed from the bottom to the top, round a black tower with a well through its middle. You go outside twice, on a ledge and on the wall.",
+ "light": "Mostly dark, with lights that move: a lantern, a torch on its round, a light through gratings. Then open sky on the ledge and the wall, and a tower with no light but yours.",
+ "sound": "Iron hit slowly for ten seconds, one huge blow, then more than a minute of quiet. It's louder on every floor, and it stops for good when he dies.",
+ "moves": [
+  "The guards and the lights they carry.",
+  "A kitchen door that stands open for 15 seconds and shuts.",
+  "A spiked ball on a chain behind a door.",
+  "A great lamp that falls into oil.",
+  "A hoist that goes down only."
+ ],
+ "differs": {}
+}

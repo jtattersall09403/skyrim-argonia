@@ -4,7 +4,7 @@ The full design behind the page ([pages/souls.js](../../pages/souls.js)). The pa
 
 ## What it is
 
-The Orma dug it, a people born without eyes. A giant centipede lived in the lowest vault, where they dug the clay for their rattles. They led a river through the rock and built the stone pipes, because falling water and the hum kept it from hearing them. To fetch clay, one of them took the silent shoes, so the hum stopped. That was the sign for everybody to stand still. Then they stopped the river, and the one in the shoes went down. So it heard nothing and stayed asleep. Now the drowned are walking about when the river stops, which is why it comes up. They were gone when the Conclave of Baal stored its tablets here. The Conclave wanted quiet to read in, so it cast a spell on the waterfall. The spell flooded the lower floors and drowned them, and the dead still walk.
+The Orma dug it, a people born without eyes. A giant centipede lived in the lowest vault, where they dug the clay for their rattles. They led a river through the rock and built the stone pipes, because falling water and the hum kept it from hearing them. To fetch clay, one of them took the silent shoes, so the hum stopped. That was the sign for everybody to stand still. Then they let the shutter down slowly on its chain, which stopped the river. The one in the shoes went down. So it heard nothing and stayed asleep. Now the chain is old and snaps, so the shutter falls with a crash, which is what wakes it. The Orma were gone when the Conclave of Baal stored its tablets here. The Conclave wanted quiet to read in, so it cast a spell on the waterfall. The spell flooded the lower floors and drowned them, and the dead still walk.
 
 **An ordinary day, and why each thing is here.** Each line ends with what the player can find.
 
@@ -28,7 +28,7 @@ The Orma dug it, a people born without eyes. A giant centipede lived in the lowe
 1. **What you'd tell a friend.** You have to switch off the waterfall that was hiding you, and then walk back past the centipedes and diggers you left alive.
 2. **The best moment, and where.** The wheel turns, the roar stops, and something huge breaks into the hall next door. Number 21.
 3. **How it looks from the door.** No lamps anywhere, because nobody who built it could see. Carved hands, faces without eyes, and pale weed that glows where water drips. The row of stone pipes is found only here.
-4. **How it sounds, and where that stops.** Dripping, then a roar, then a hum. The roar and the hum stop at the wheel. In the vault there's only a drip and the centipede's feet.
+4. **How it sounds, and where that stops.** Dripping, then a roar, then a hum. The roar and the hum stop at the wheel. In the vault there are only the centipede's feet.
 5. **Who's in it, and what they want.** Three diggers want treasure, the fourth wants to get past the fish, a scholar from Stormhold wants to get off his ledge, and the Keeper wants the river to go on falling.
 6. **The prize, and would you walk back for it.** Shoes that let you walk in silence. Yes, and you can get them before the hard half.
 7. **What you do here that you don't do elsewhere.** You choose how much noise to make, by what the room is already covering.
@@ -46,9 +46,11 @@ The spiders, the small centipedes and the giant one are blind. Everything else u
 | The shell road and the shelves | 50 m | Silent | Roots | They're traps. They strike whoever comes within reach |
 | The vault | 62 m | Silent | The giant centipede | Sound |
 
-**How it's done.** Each creature is blind (an ordinary value on its record, which removes sight only). Its own hearing is turned down so far that by itself it only notices somebody about two metres away, and that is the one figure for somebody who stands still, on the page and the map too. **A noise of the player's carries 22 m and no further** (`v2/stealth.md`, line 150: the distance that the page of the mod RAID lists for the player, which we haven't measured ourselves), which is the one reach in this level. `make_plan.py` checks that somebody walking or running anywhere in the hall of pipes is within it of at least one centipede, before the wheel and after. A small script on the player then makes the noise: twice a second, if you're moving and not sneaking, it calls `CreateDetectionEvent` at your feet with a loudness for that floor. The hum and the roar are one number that lowers it. Nobody has tried this yet, and it's the first trial.
+**How it's done.** Each creature is blind (an ordinary value on its record, which removes sight only). Its own hearing is turned down so far that by itself it only notices somebody about two metres away. That is the one figure for somebody who stands still, on the page and the map too. **A noise of the player's carries 22 m and no further** (`v2/stealth.md`, line 150: the distance that the page of the mod RAID lists for the player, which we haven't measured ourselves), which is the one reach in this level. `make_plan.py` checks that somebody walking or running anywhere in the hall of pipes is within it of at least one centipede, before the wheel and after. A small script on the player then makes the noise: twice a second, if you're moving and not sneaking, it calls `CreateDetectionEvent` at your feet with a loudness for that floor. The hum and the roar are one number that lowers it. Nobody has tried this yet, and it's the first trial.
 
-**Loud things don't rest on that reach.** The block and the bones on the first floor, the splash in the pool, the lift, Vant's scream, and the shells and the shelves on the fifth are each set off once by a box or a plate. That same signal sends the creatures the page names, wherever they are. From the block the spiders are 23 to 35 m away, so their own hearing wouldn't do it.
+**Loud things don't rest on that reach.** The block and the bones on the first floor, the splash in the pool, the crash of the shutter, the lift, Vant's scream, and the shells and the shelves on the fifth are each set off once by a box or a plate. That same signal sends the creatures the page names, wherever they are. From the block the spiders are 23 to 35 m away, so their own hearing wouldn't do it. The crash of the shutter goes down the shaft and the giant's own tunnel to the vault, which is open all the way behind the clay. So 22 m stays true for a step, and nothing depends on who's alive in the hall.
+
+**A climb counts as a walk,** because nobody can climb while they creep. The hum and the roar cover it, and a silent floor doesn't.
 
 **If that fails,** the creatures use the game's own hearing. By the sum we have, creeping is then only a little quieter than walking, and distance counts for more. The level still works, because its answers are mostly about where you go and when: the line along the north wall stays 3.8 m or more from every centipede, standing still is silent in the game's own sum, a thrown rattle draws them off, and a box on each quiet patch wakes its centipede whatever you do. What's lost is walking in the hum and creeping past in the silence as two clearly different things. The page would then say "keep away from them and stop when one turns".
 
@@ -78,33 +80,33 @@ The numbers are the page's. Sizes are in metres, and the last figure is the heig
 | 1 | The way in | Clearing 22 x 28 | A hand and an eyeless face on a slab, as beside every later stair. The clay in the bank can't be broken, opened or climbed through from outside |
 | 2 | The round room | 20 x 16 x 5 | **Ambush.** Three spiders in the dark of the roof drop if you walk or run. Nothing gives them away. Shooting one brings the others. Nobody holds a torch and a bow together, so an archer finds one by torchlight, changes to the bow and shoots the same spot. The bronze door is barred from the far side |
 | 3 | The low hall, optional | 8 x 13 x 2.4 | One spider, a string of bones in front of the chest, and the diggers' spare things: a lantern, 200 gold, lamp oil |
-| 4 | The rotten boards | 8 x 8 x 5 | They break. You land in the flooded room, three drowned get up, and you climb 4 m to the low door and come out at 8. Going back up, you meet the cords at 7 from below. The drowned can't climb after you |
-| 5 | The swinging stone | 2 x 19 x 8 | 142. The same plate sends the three spiders of the round room and the one of the low hall, those still alive, 7 seconds later. The stone is jumped. Walking onto it sets it off |
+| 4 | The black boards | 8 x 8 x 5 | They break. You land in the flooded room, three drowned get up, and you climb 4 m to the low door and come out at 8. Going back up, you meet the cords at 7 from below. The drowned can't climb after you |
+| 5 | The narrow passage | 2 x 19 x 8 | 142. The same plate sends the three spiders of the round room and the one of the low hall, those still alive, 7 seconds later. The stone is jumped. Walking onto it sets it off |
 | 6 | The first bed | 10 x 10 x 4 | Four clay rattles |
-| 7 | The cords | Stair 18 x 3 | A cord a hand's length above the step fires a stone ball on a chain, 142. Two of them, three steps apart. Running hits both, 284, which kills all but a character with 338 health. Jump each, or set them off with an arrow. Walking into one sets it off. Creeping doesn't help |
+| 7 | The long stair | Stair 18 x 3 | A cord a hand's length above the step fires a stone ball on a chain, 142. Two of them, three steps apart. Running hits both, 284, which kills all but a character with 338 health. Jump each, or set them off with an arrow. Walking into one sets it off. Creeping doesn't help |
 | 8 | The drowned | 3 x 17 x 3 | One walks the passage close to the east wall. **Ambush:** another stands in a niche in the west wall. A hit is 59 and slows you to a walk for four seconds. A dead one has the strip of lead, which names the Conclave |
 | 9 | The six | 20 x 20 x 14 | See "The six". The hole has no rail, and nothing pushes you. In the south-west a stair goes up to the Keeper's door, barred on the other side |
-| 10 | Three diggers | Passage 12 x 3, four rooms 4 x 4 | The one on watch turns her lamp low and steps aside for about 25 seconds when the six go past. The other two are at work in the side rooms. A rattle brings one digger. Three moonstone bars, a scroll and the leader's mace, an ordinary good one |
+| 10 | The doorway with the lamp | Passage 12 x 3, four rooms 4 x 4 | The one on watch turns her lamp low and steps aside for about 25 seconds when the six go past. The other two are at work in the side rooms. A rattle brings one digger. Three moonstone bars, a scroll and the leader's mace, an ordinary good one |
 | 11 | The hall of pipes | 30 x 16 x 11 | A walk is covered outside three quiet patches of 2.4 m. A light brings a rattle from the ledge. The stair down is 18.4 m from the door, 2.6 s at a sprint. The nearest centipede lies 6.8 m from that stair and hears a run at once, so it is there first and the other two are behind you |
-| 12 | Aurel Vant, on the ledge | 6 x 5 x 2.6, 7 m up | Not an enemy. He is the colleague that a scholar in Stormhold is waiting for (tie `stormhold.scholar-swim`). That scholar pays for tablets. Two men died of his rattles. He took them for looters. A bed and three rattles. Once the centipedes are dead and you've left the hall, he's gone and the rope hangs down. If he's attacked he screams, which is one noise. If he's killed, nothing later needs him |
-| 13 | The silent shoes | 6 x 7 x 6 | **Ambush:** a fourth centipede lay under the shed skins in the passage you came by. The price is a fight with it, or something left on the stone within 12 seconds. If the hum stays off, the other three get up and hear a walk anywhere, as they do at 23. After the wheel there's no hum to lose, and the fourth one comes anyway |
+| 12 | Somebody on the ledge: Aurel Vant | 6 x 5 x 2.6, 7 m up | Not an enemy. He is the colleague that a scholar in Stormhold is waiting for (tie `stormhold.scholar-swim`). That scholar pays for tablets. Two men died of his rattles. He took them for looters. A bed and three rattles. Once the centipedes are dead and you've left the hall, he's gone and the rope hangs down. If he's attacked he screams, which is one noise. If he's killed, nothing later needs him |
+| 13 | The grey shoes, which are the silent ones | 6 x 7 x 6 | **Ambush:** a fourth centipede lay under the shed skins in the passage you came by. The price is a fight with it, or the old sandals left on the stone within 12 seconds. If the hum stays off, the other three get up and hear a walk anywhere, as they do at 23. After the wheel there's no hum to lose. The fourth one comes anyway |
 | 14 | The lift, optional | 10 x 10 x 6 | The cage shuts at once and nothing reaches you in it. The scream wakes the two spiders at the top. Ride or call it down and the centipedes are round the cage, after the wheel too. Oil stops all of it. At the top is the bar of the bronze door |
-| 15 | Swimming | 10 x 3, water 3 m deep | No stretch under water is more than ten metres. Somebody in full heavy armour sinks and walks along the bed. Every landing and shelf has steps from the bed, and under the pocket of air the bed rises to 1.5 m below the surface, so their head is out. The same goes for the flooded room under 4, the pool under 9, the foot of the climb and the pond: steps from the bed in each. Four fish: one in the first tunnel, two by Ress's shelf, one by the quay. Each keeps near steps, and you fight it from the steps, one or two blows. Nothing promises that a blow lands while you swim |
-| 16 | The crocodile | Landing 16 x 10 | The landing is 16 x 10 with a pool of 10 x 4 in it. **Ambush.** The crocodile, 4.7 m long, sleeps at the far end, across the foot of the wide pale steps, and nothing shows it. 59 a bite. The pegs lead to the narrow dark steps in the near corner. `make_plan.py` measures 5.1 m from it to that way, and it wakes at 3. Once you're out it swims down to the bed and stays there |
-| 17 | Ress, on a shelf | Tunnel 28 x 4, shelf 2 x 3 | Dry rock with steps, 0.4 m above the water. Unarmed, has left the other three, so doesn't attack. Gives you the key of their strongbox. Gone when you come back |
-| 18 | The gate | Quay 6 x 16 x 5 | One set of steps. Everywhere else the quay's edge leans out. Bars lie across the ball's well, so nobody falls in. Nothing attacks |
-| 19 | The climb | 8 x 2, 30 m high | A rest at 14 m. A few white flakes lie on the ledge. The white half breaks at 12 m and drops you onto the dry ledge, 100 |
-| 20 | The Keeper | 9 x 7 x 4 | See below |
+| 15 | Swimming | 10 x 3, water 3 m deep | No stretch under water is more than ten metres. Somebody in full heavy armour sinks and walks along the bed. Every landing and shelf has steps from the bed, and under the pocket of air the bed rises to 1.5 m below the surface, so their head is out. The same goes for the flooded room under 4, the pool under 9, the foot of the climb and the pond: steps from the bed in each. Four fish: one in the first tunnel, two by Ress's shelf, one by the quay. Each keeps near steps. You fight it from the steps, one or two blows. Nothing promises that a blow lands while you swim |
+| 16 | The wide steps and the narrow ones | Landing 16 x 10 | The landing is 16 x 10 with a pool of 10 x 4 in it. **Ambush.** The crocodile, 4.7 m long, sleeps at the far end, across the foot of the wide pale steps, and nothing shows it. 59 a bite. The pegs lead to the narrow dark steps in the near corner. `make_plan.py` measures 5.1 m from it to that way. It wakes at 3. Once you're out it swims down to the bed and stays there |
+| 17 | Somebody on a shelf: Ress | Tunnel 28 x 4, shelf 2 x 3 | Dry rock with steps, 0.4 m above the water. Unarmed, has left the other three, so doesn't attack. Gives you the key of their strongbox. Gone when you come back |
+| 18 | The stone gate | Quay 6 x 16 x 5 | One set of steps. Everywhere else the quay's edge leans out. Bars lie across the ball's well, so nobody falls in. A niche holds three clay rattles. Nothing attacks but one fish |
+| 19 | The tall shaft | 8 x 2, 30 m high | A rest at 14 m. A few white flakes lie on the ledge. The white half breaks at 12 m and drops you onto the dry ledge, 100 |
+| 20 | The bronze wheel, and the Keeper | 9 x 7 x 4 | See below |
 | 21 | Turning the wheel | The same room | See "The change" |
-| 22 | The silent hall | As 9 and 10 | **Ambush:** the diggers heard the place go quiet and something huge break in. Their lamps are out, and one stands in the first side opening on the left with a pick, 118. It brings the other two. Ress's key fits the box, which one of them is sitting beside |
+| 22 | The silent hall | As 9 and 10 | **Ambush:** the diggers still alive heard the place go quiet and something huge break in. Their lamps are out, and one stands in the first side opening on the left with a pick, 118. It brings the other two. Ress's key fits the box, which one of them is sitting beside |
 | 23 | The pipes without the hum | As 11 | The centipedes walk about and hear a walk anywhere. One walks to and fro before the stair, so a sprint runs into it with the others behind |
 | 24 | Back to the gate | As 15 to 18 | Waist-deep, but for a hole in the bed, 8 x 5 m and 3 m deep, between the tunnel's mouth and the steps. The current scoured it. The crocodile is in it and has eaten any fish you left. It can't be got round. It's lit by the weed on the pegs, and can be shot from the tunnel's mouth, about 5 m away, or hit from the steps as it comes up to bite. Steps lead out of the hole for somebody who sinks |
 | 25 | The shell road | 4 x 23 x 3 | Shells crunch and the kerb doesn't. In the middle 3 m its stones lie flat over the shells and can be crept over. The root hits for 59, half a second after you come within reach, and then needs 10 seconds. Stepping on the shells or running sends the giant to the ledge at 27, where it stays. Waiting doesn't help. The root hitting you doesn't count. The walls lean in by more than ten degrees, so nobody climbs along them |
-| 26 | The hall of shelves | 22 x 21 x 7 | Shelves to the roof, one row against the east wall, so no way round and nothing to climb over. Roots, 59 a hit, drawn back for 4 seconds in every 12. 17.4 m, 3.3 s at a run. At the wrong time four or five hits, 236 to 295 |
+| 26 | The hall of shelves | 22 x 21 x 7 | Shelves to the roof, one row against the east wall, so no way round and nothing to climb over. Roots, 59 a hit, drawn back for 4 seconds in every 12. 17.4 m, 3.3 s at a run. At the wrong time four or five hits, 236 to 295. A niche at the west end holds three clay rattles |
 | 27 | The ledge | 4 x 23, roof 3, 12 m up | See below |
 | 28 | The stone seat | 3 x 3 | Out of reach and hearing. The last stair goes down between two stone heads, and no other stair has them |
 | 29 | The giant centipede | 48 x 36 x 18 | See below |
-| 30 | The strongroom | 5 x 4 x 6 | Glass armour, four scrolls, gold as the record has it, and tablets worth money in Stormhold, one of which teaches you to move more quietly |
+| 30 | The room behind the clay | 5 x 4 x 6 | Glass armour, four scrolls, gold as the record has it, and tablets worth money in Stormhold, one of which teaches you to move more quietly. Plates of the giant's shell come off its body: chitin, a stuff our own gear is made from (`docs/design/items.md`) |
 | 31 | The way out | One tunnel, about 100 m long | From -62 up to +3. The clay breaks from inside, and you drop into the pond |
 
 **There are no puzzles.** The shoes are a find with a price, the gate is a shut way, and the shelves are a crossing you have to time.
@@ -113,34 +115,58 @@ The numbers are the page's. Sizes are in metres, and the last figure is the heig
 
 ## The table of rooms
 
-| Room | Size, height | Shape | How you move | Light | What's round you | What's done |
-|---|---|---|---|---|---|---|
-| Round room, 2 | 20 x 16, 5 | Oval under a high roof | Creep across | Your own | Dark overhead, a shut door | An ambush from above |
-| Low hall, 3 | 8 x 13, 2.4 | Low and long | In and back | Your own | Bones on a cord | A find beside a sleeper |
-| Boards, 4 | 8 x 8, 5 | Ring round a hole | By the wall | Your own | Drips, hollow wood | A fall, or the edge |
-| Cleft, 5 | 2 x 19, 8 | Narrow and tall | Straight, one jump | Your own | Worn stone | One big trap |
-| Cord stair, 7 | 3 x 18, 3 | Stair | Down, over two cords | Your own | A roar from below | Looking at your feet |
-| Passage of the drowned, 8 | 3 x 17, 3 | Straight, one niche | Behind somebody | Your own | Spray | Following |
-| Hall of the six, 9 | 20 x 20, 14 | Square round a hole | Along two walls in step | The diggers' lamp, weed | A waterfall | Following a line |
-| Diggers' rooms, 10 | 12 x 3, four of 4 x 4 | Passage with rooms off it | Straight through | Lamps, later none | People's things | Slipping past, or a fight |
-| Hall of pipes, 11 | 30 x 16, 11 | Wide, pillars, one open side | Along the glowing wall | Weed | Hum, dust that jumps | Choosing where to walk |
-| Shoe room, 13 | 6 x 7, 6 | Small, one door | In and out | Your own | Pipes, shed skins | A find with a price |
-| Lift, 14 | 10 x 10, 6 | Shaft | Ride | Your own | Rust | A short way, and who hears it |
-| Flooded tunnels, 15 to 17 | 3 to 4 wide, 2.5 | Tunnels with landings | Swim, later wade | Weed on pegs | Dark water | Finding air, a choice of steps |
-| Quay, 18 | 6 x 16, 5 | Open to water on one side | Walk | Your own | The ball, the gate | Seeing what opens it |
-| Climb, 19 | 8 x 2, 30 | A tall shaft | Climb | Your own | Water behind the rock | Which side to trust |
-| Keeper's room, 20 | 9 x 7, 4 | Small, one side open | Fight | A lamp | A fall, bars | A miniboss, the wheel |
-| Shell road, 25 | 4 x 23, 3 | Straight with a kerb | Creep on the edge | Your own | Shells | Quiet feet, one root |
-| Hall of shelves, 26 | 22 x 21, 7 | Aisles | One run | Your own | Rags, a gulp | Timing |
-| Ledge, 27 | 4 x 23, 3 | Gallery over a drop | Creep, stop | Glow below | Feet going round | Looking before the fight |
-| Vault, 29 | 48 x 36, 18 | Great oval | Everywhere | Four glowing patches | Darkness | The boss |
-| Way out, 31 | 100 long, 2 to 4 | Winding, rising | Walk | Your own, then day | Shed skins | Leaving |
+The last column says what there is to get behind or on top of, what it stops, and why it's so.
+
+| Room | Size, height | Shape | How you move | Light | What's round you | What's done | Cover |
+|---|---|---|---|---|---|---|---|
+| Round room, 2 | 20 x 16, 5 | Oval under a high roof | Creep across | Your own | Dark overhead, a shut door | An ambush from above | None. The spiders come from every side, so you back into a doorway |
+| Low hall, 3 | 8 x 13, 2.4 | Low and long | In and back | Your own | Bones on a cord | A find beside a sleeper | None. One spider needs none |
+| Boards, 4 | 8 x 8, 5 | Ring round a hole | By the wall | Weed on the wet wall | Drips, hollow wood | A fall, or the edge | The low door of the flooded room below. The drowned don't climb the 4 m up to it |
+| Narrow passage, 5 | 2 x 19, 8 | Narrow and tall | Straight, one jump | Your own | Worn stone | One big trap | None, on purpose. The block fills the passage |
+| Long stair, 7 | 3 x 18, 3 | Stair | Down, over two cords | Your own | A roar from below | Looking at your feet | None, on purpose, as at 5 |
+| Passage of the drowned, 8 | 3 x 17, 3 | Straight, one niche | Behind somebody | Weed in the spray | Spray | Following | The niche, which has somebody in it |
+| Hall of the six, 9 | 20 x 20, 14 | Square round a hole | Along two walls in step | The diggers' lamp, weed | A waterfall | Following a line | None. The drowned go by nearness, so only distance helps. Afterwards the Keeper's stair stops the giant, which spits through the bars |
+| Diggers' rooms, 10 | 12 x 3, four of 4 x 4 | Passage with rooms off it | Straight through | Lamps, later none | People's things | Slipping past, or a fight | Each side room's doorway stops a look and a blow. Later one of them is using it |
+| Hall of pipes, 11 | 30 x 16, 11 | Wide, pillars, one open side | Along the glowing wall | Weed | Hum, dust that jumps | Choosing where to walk | Four pillars, 1.5 m thick. They stop a charge and the spit for good. None stands on the line by the wall |
+| Shoe room, 13 | 6 x 7, 6 | Small, one door | In and out | Your own | Pipes, shed skins | A find with a price | One pipe, too thin to help. You're cornered, which is the price |
+| Lift, 14 | 10 x 10, 6 | Shaft | Ride | Your own | Rust | A short way, and who hears it | The cage, while it's shut. Nothing when it opens |
+| Flooded tunnels, 15 to 17 | 3 to 4 wide, 2.5 | Tunnels with landings | Swim, later wade | Weed on pegs | Dark water | Finding air, a choice of steps | The dry landings. Nothing that swims leaves the water |
+| Quay, 18 | 6 x 16, 5 | Open to water on one side | Walk | Your own | The ball, the gate | Seeing what opens it | The height of the quay, out of reach of anything in the water. Somebody with a bow may use it at 24, which is meant |
+| Climb, 19 | 8 x 2, 30 | A tall shaft | Climb | Your own | Water behind the rock | Which side to trust | The rest at 14 m. Nobody attacks |
+| Keeper's room, 20 | 9 x 7, 4 | Small, one side open | Fight | A lamp | A fall, bars | A miniboss, the wheel | None, on purpose. The stair to the barred door stops the bow, and brings them to you |
+| Shell road, 25 | 4 x 23, 3 | Straight with a kerb | Creep on the edge | Your own | Shells | Quiet feet, one root | None. The root is beaten by its ten seconds |
+| Hall of shelves, 26 | 22 x 21, 7 | Aisles | One run | Your own | Rags, a gulp | Timing | The ends of the shelves are safe from the roots. The shelves themselves are where the roots are |
+| Ledge, 27 | 4 x 23, 3 | Gallery over a drop | Creep, stop | Glow below | Feet going round | Looking before the fight | None until the corner of rock at 28, which stops everything |
+| Vault, 29 | 48 x 36, 18 | Great oval | Everywhere | Four glowing patches | Darkness | The boss | Three pillars for the charge and the spit. Four showers that hide your noise for 20 seconds and wet the floor |
+| Way out, 31 | 100 long, 2 to 4 | Winding, rising | Walk | Your own, then day | Shed skins | Leaving | None needed |
+
+**Across the whole level,** the top floor gives you nothing to hide behind, the middle floors give you a noise to hide in, and the wheel takes the noise away. Only then do the pillars of the hall of pipes matter. The vault gives back both, a little at a time.
+
+## The figures, in one place
+
+D4, for a character of about level 35. **Every creature and person here has the fixed level 35 and the health below on our own copy of its record.** None rises with the player. Several of the records they're copied from do: the crocodile and both centipedes are listed at the player's level (`v2/skyrim-measured-beasts.jsonl`, lines 146, 196 and 197). Health is counted after armour. The health of an ordinary enemy, a strong one and a stage is the guide's figure for the band. Where it differs, the last column says why.
+
+| Who | How many | Health | A hit | Why |
+|---|---|---|---|---|
+| Blind spider | 6 | 270 | 59 | Ordinary |
+| The drowned | 12 | 270 | 59, and a walk for 4 seconds | Ordinary |
+| Digger | 3 | 270 | 59. The one with the pick, 118, once | Ordinary |
+| Centipede | 4 | 270 | Bite 59 (`Bite1`). Spit 59. Charge and lunge 118 (`AttackStartLungeBite`) | Ordinary health. They come three at a time |
+| Slaughterfish | 4 | 90 | 30 | Two blows, because you fight them from a step at the water's edge |
+| Crocodile | 1, met twice | 770 | 59 | A strong one |
+| The Keeper | 1 | 770 | 59, heavy 118 | A strong one |
+| The giant centipede | 1 | 2,300, two stages of 1,150 | 59, heavy 118 | Two stages, because the level has one idea and two stages use it up |
+| Vant, Ress | 1 each | 270 | None. Vant has no weapon and Ress has none | Neither fights |
+| A root | 1, then the shelves | Can't be killed | 59 | A trap |
+| The block, each stone ball | 1 and 2 | | 142 | The band's figure for a trap |
+| The crust, the jump from the ledge | | | About 100 | A fall of 12 m |
+| The edge of the hall of pipes, after the wheel | | | About 150 | A fall of 13 m |
 
 ## The six
 
-They walk 1.4 m apart at 1.14 m a second: out along the walls, and back on a second path two metres nearer the hole, so that nobody has to turn round in the line. A round is 98 m and 86 seconds. At the diggers' doorway they take 6 to 8 seconds to go by, and the first is back 16 seconds after it passed. The digger on watch is away from the doorway from a second before the first comes until the last has come back, 27 seconds. The seventh walks the edge of the hole by itself.
+They walk 1.4 m apart at 1.14 m a second: out along the walls, and back on a second path two metres nearer the hole, so that nobody has to turn round in the line. A round is 98 m and 86 seconds. At the diggers' doorway they take 6 to 8 seconds to go by. The first is back 16 seconds after it passed. The digger on watch is away from the doorway from a second before the first comes until the last has come back, 27 seconds. The seventh walks the edge of the hole by itself.
 
-A woken one runs at 5.3 m a second and doesn't give up. It follows through doorways and down stairs, because from then on it can see. It can't climb and doesn't follow into deep water. A hit is 59, and the cold slows you to a walk for four seconds, so the ones behind it catch up. That replaces holding on, which the guide says nobody in our game does.
+A woken one runs at 5.3 m a second and doesn't give up. It follows through doorways and down stairs, because from then on it can see. It can't climb and doesn't follow into deep water. A hit is 59. The cold slows you to a walk for four seconds, so the ones behind it catch up. That replaces holding on, which the guide says nobody in our game does.
 
 `make_plan.py` plays each way through:
 
@@ -156,27 +182,40 @@ So running gains nothing. The six are only ever in 7 m of their 98 m round, so a
 
 ## The change
 
-Turning the wheel drops a stone shutter across the river above the waterfall. The river backs up, fills the pond and runs away down its old bed. The falling water used to drag air down with it, and that air came out through the pipes, so the hum stops as well. The chain of the wheel is old and snaps as the shutter drops. Its weight hangs in the shaft of the climb. The chain and the weight go down it and take the loose rock with them, so the shaft is shut at once. Nobody can be in it then, because the wheel is turned by hand at the top. The Orma could lift the shutter again. You can't.
+Turning the wheel drops a stone shutter across the river above the waterfall. The river backs up, fills the pond and runs away down its old bed. The falling water used to drag air down with it. That air came out through the pipes, so the hum stops as well. The chain of the wheel is old and snaps, so the shutter drops all at once. The Orma let it down slowly. They also stood still, because one of them was on the shell road or the ledge, within 22 m of the creature. A crowd's feet are louder than one person's. Its weight hangs in the shaft of the climb. The chain and the weight go down it and take the loose rock with them, so the shaft is shut at once. Nobody can be in it then, because the wheel is turned by hand at the top. The Orma could lift the shutter again. You can't. The Keeper believes that it's the walking dead who would wake it. They're wrong about that, but right that stopping the river does.
 
-**Nobody can turn it while the Keeper lives.** The wheel has no handle. It's found only on the Keeper's body. If the Keeper falls down the open side, the body lies on the ledge at 19, and you can climb down for it because the shaft is still open.
+**Nobody can turn it while the Keeper lives.** The wheel has no handle. It's found only on the Keeper's body. If the Keeper falls down the open side, the body lies on the ledge at 19. You can climb down for it because the shaft is still open.
 
 | When | What happens |
 |---|---|
-| At once | The roar and the hum stop. The shaft of the climb and the tunnel to the quay are buried |
-| 40 seconds | The giant centipede can now hear the drowned walking. It breaks the pale clay in the north wall of the hall of the six, and eats the drowned there |
+| At once | The shutter falls with a crash, which wakes the giant centipede. The roar and the hum stop. The shaft of the climb and the tunnel to the quay are buried |
+| 40 seconds | It breaks the pale clay in the north wall of the hall of the six and eats any drowned still walking there. If you killed them all, it finds nobody and does the rest just the same |
 | 80 seconds | It goes down its tunnel, which falls in. The edge of the hole breaks and the stones fill the pool |
 | 2 to 3 minutes | The water on the fourth floor has sunk, and the gate is open |
 
-**The water, by height.**
+**The water, by height,** in the order it runs. `make_plan.py` follows each run and stops if any piece is higher than the one before it or runs through rock. Heights are in metres from the path outside.
 
-| | While the river runs | After the wheel |
+| Where | While the river runs | After the wheel |
 |---|---|---|
-| The surface | -45, since the spell | -47 |
+| The pond | -1.5 | -0.8, brimming |
+| The old bed past the slabs | Dry | -0.9, running away to the stream outside at -1.5 |
+| The bars, the channel and the lip over the hall | -2, -2.6 and -3.2 | Dry behind the shutter |
+| The fall | From -4 down to the pool | None |
+| The flooded room under 4, which drips fill | -21.7 | -21.7 |
+| The pool under the hall of the six | -45, bed at -52, 7 m deep | Filled with stones |
+| The foot of the tall shaft | -45, steps from the bed | Buried |
+| The surface in every tunnel and beside the quay | -45, since the spell | -47 |
 | The floor of every tunnel, and beside the quay | -48, so 3 m deep | 1 m deep, to the waist |
+| The hole in the bed at the quay | -50, so 5 m deep | 3 m deep |
 | The roof of the tunnels | -45.5, under water | 1.5 m above the water |
 | Ress's shelf | -44.6, dry | Dry |
 | The quay and the landings | -44 | -44 |
 | The ball, and the gate's foot | Afloat at -45, gate shut | Sunk to -47, gate open |
+| The hole behind the bars, in the side tunnel at 17 | The water stands 2 m over its sill and pours in | The water sinks to the sill, -47, and stops |
+| The tank in the vault's roof, which drips fill | -39 | -39 |
+| The showers, and the slot in the vault's floor | From -42.3 to -62, and out at -62.5 | The same. The river never fed them |
+
+**Where it all goes.** Down the hole behind the bars at 17, where the dead man lies. It's a natural shaft under the hill with no bottom that anybody has seen. The plan gives it a box down to -80. The river brings more than it can swallow, which is why the water stands 2 m over its sill. When the river stops, the hole takes those two metres and no more. The slot in the vault's floor leads to the same hole lower down. All of this is ours.
 
 **While it's in the hall** it comes to any noise. The hall is 14 m high and it's 11.9 m, so it fits. Through the bars beside the Keeper's room it can't bite, but it spits at a sound, 59, until you're round the corner on the stair. Creeping or standing still, you're not noticed. Somebody who unbars the door at once and is out in the hall when it breaks in can go back to the Keeper's stair. The diggers' passage is too small for it as well, but the one with the pick is waiting there. Both are 3 m wide and 3 to 4 m high, and it's 3.2 m wide.
 
@@ -194,7 +233,7 @@ An old Argonian who came to guard Gemin, found out what the river was for, and s
 | A heavy thrust, drawn right back first | 118 | Step to the side. About two seconds, two blows |
 | The bow, from more than about six metres | 59 | Close in, or go down the stair to the barred door and make them come. They need a second to change back to the spear, one blow |
 
-That's 18 ordinary blows with a sword, 8 arrows or 9 spells, so about a minute. The room is small and has no cover, on purpose: the danger is the open side, 30 m above the ledge you climbed from. Bars stand on its far side. Stepping over it is death, before the wheel and after. The fight ends with their death.
+That's 18 ordinary blows with a sword, 8 arrows or 9 spells, so about a minute. The room is small and has no cover, on purpose: the danger is the open side, 30 m above the ledge you climbed from. Bars stand on its far side. Stepping over it is death, before the wheel and after. The fight ends with their death. **Run straight at them:** 3 to 7 m from the shaft's edge, about a second. They have time for one thrust. That's a good way to fight them. **Stand off:** the room is 11 m from corner to corner, and they answer a bow with a bow.
 
 ## The giant centipede
 
@@ -211,40 +250,148 @@ The Pale Giant Centipede: 3.2 m wide, 6.3 m long and 11.9 m high, upright, as it
 | **Chokes,** with the water on its back | It folds up | None | | **9 seconds, 7 to get there and use: seven blows with a sword, four arrows or five spells** |
 | From half health: the same charge, but it no longer stops at the edge of the water. It goes for the spot your last blow came from | The feet speed up, as before any charge | 118 | Step out of the water when you hear them | It's in the water, so it chokes |
 
-**How many openings that makes.** A choke is worth about 315 to a swordsman, 390 to an archer and 450 to a mage, and a charge into a pillar is worth 135 or more. So it takes about five chokes and five charges, in about four minutes. Four chains, each with 20 seconds of water and then 40 to fill, give a choke every 15 seconds or so at best, and nobody will get them all. Somebody with no rattles left can stand in the water, strike and step, or wait for the second half, when it comes in by itself.
+**How many openings that makes.** A choke is worth about 315 to a swordsman, 390 to an archer and 450 to a mage. A charge into a pillar is worth 135 or more. So it takes about five chokes and five charges, in about four minutes. Four chains, each with 20 seconds of water and then 40 to fill, give a choke every 15 seconds or so at best. Nobody will get them all. Somebody with no rattles left can stand in the water, strike and step, or wait for the second half, when it comes in by itself.
 
 **The order of a rattle and a shower.** The rattle first, onto a dry patch. The centipede comes, and then you pull or shoot the chain. Falling water covers a rattle as it covers you, so one that breaks under a shower brings nobody.
 
-**What the room does.** The pillars stop a charge and the spit, and they last. The showers come from a tank in the roof that drips fill, so stopping the river makes no difference to them. Each one wets more of the floor, and a wet floor is loud, so the quiet ground you started with gets smaller. There's nowhere to shoot from in safety.
+**How you know that this is it.** The drip of the floors above stops at the door to the ledge. All you hear is its feet. The last stair goes down between two stone heads, and no other stair has them. You've seen it, or what it did, at 21. You look down on it at 27. The stone seat at 28 is where you get ready, out of its reach.
+
+**Who it is, and what makes the fight different.** It's the thing that the whole place was built to keep asleep. You fight it by choosing where the next noise is. **What it leaves** is its own shell: plates that you take from the body.
+
+**What the room does.** The pillars stop a charge and the spit. They last. The showers come from a tank in the roof that drips fill, so stopping the river makes no difference to them. Each one wets more of the floor. A wet floor is loud, so the quiet ground you started with gets smaller. There's nowhere to shoot from in safety.
 
 - **From the ledge, and from the door onto it,** nothing hurts it. The plates on its back turn every shot and spell. It spits at the spot the shot came from, 59. So the fight can't be won from up there.
+- **Run straight at it.** From the foot of the stair it's 8 to 29 m away, 1.4 to 5.4 seconds at a run, depending on where it is in its round of 45 seconds (`make_plan.py`). It hears you from 22 m and charges, so the two of you meet halfway and you take 118 unless you step aside. A brave fighter gets one blow for it. Nothing stops them trying.
+- **Stand as far off as you can with a bow or a spell, first half.** The furthest two spots are 48 m apart. Each hit sends it at the place where you stood, at 6 m a second, so it's there in 8 seconds at most. An archer has loosed one or two arrows by then, of the 12 that this half takes. If you've moved off quietly it bites the empty place, and that's the fight as it's meant. If you stand in a shower with the bow, it comes to the edge and bites at the spot after each shot.
+- **The same, second half.** It no longer stops at the edge, so the shower isn't a place to stand. It charges through the water to the spot, and chokes there.
 - **From the stair** it can't be won either. The same box covers the steps, so the plates turn every shot. The stair runs along the side of the vault with its north side open, so the centipede walks beside it and its head reaches every step, 118. At the top you go behind the corner of rock to the seat, from where nothing can see it or be reached. Creeping down, you aren't heard.
-- **From the top of a pillar** it reaches you. It is 11.9 m high, and the pillars can be climbed. It bites at the spot a blow came from, so nobody sits up there for the fight.
+- **From the top of a pillar** it reaches you. It is 11.9 m high. The pillars can be climbed. It bites at the spot a blow came from, so nobody sits up there for the fight.
 
 **From the ledge.** The gallery is 4 m wide under a 3 m roof, so it can't come up there. It bites over the edge, 118, if it hears a walk. If the shells at 25 or a run at 26 gave you away, it's already standing there with its head on the ledge outside the door. It stays until a rattle draws it off. Somebody without a rattle runs past to the seat, 23 m in 3.2 seconds, and is bitten once. Everybody this place is for lives through that at full health. A fall or a jump costs about 100. Climbing down is free, but it reaches you before your weapon's out.
 
 It can't be skipped. The bank of clay in front of the strongroom is broken only by its dying body.
 
-**Where it goes, and that it fits.** Its tunnel from the vault to the hall is 4 m wide and at least 12 m high, and the shaft up is 7 x 12 m. Nobody sees it climb. It's taken away in one room and put in the next. The tunnel you leave by is the one it came down when it was small. The Orma stopped up both with clay. Small centipedes stand upright too, as their body does in the game: 1.4 m wide, 2.8 m along the floor and 5.2 m high, and every passage they use is at least 5.4 m high.
+**Where it goes, and that it fits.** Its tunnel from the vault to the hall is 4 m wide and at least 12 m high. The shaft up is 7 x 12 m. Nobody sees it climb. It's taken away in one room and put in the next. The tunnel you leave by is the one it came down when it was small. The Orma stopped up both with clay. Small centipedes stand upright too, as their body does in the game: 1.4 m wide, 2.8 m along the floor and 5.2 m high, and every passage they use is at least 5.4 m high.
 
 ## Falls and branches
 
-| If | Then |
+Each row ends where it has joined the main way again, led out, or killed somebody.
+
+| If | Dead? What it costs | Where you are, and what's with you | How you go on | What you've missed |
+|---|---|---|---|---|
+| You walk or run at 2 | 59 a bite, three spiders | The round room | On by the north door, or back out | Nothing |
+| You touch the bones at 3 | 59 a bite, up to four spiders | The low hall, 2.4 m high, one door | Fight in the doorway, then out the same way | Nothing |
+| The boards at 4 break | No harm, you land in water | The flooded room, with three drowned | Steps from the bed, 4 m up to the low door, and out at 8. They can't climb after you | 5, the bed and rattles at 6, and 7. The stair at 7 goes back up to them, past its two cords from below |
+| You tread on the dull stone at 5 | 142, then four spiders after 7 seconds | The passage, either side of the block | On to 6, or back | Nothing |
+| You run down 7 | 284, which kills all but somebody with 338 health | The stair | Down to 8 | Nothing |
+| You wake a drowned one and run | 59 a blow, and a walk for 4 seconds | Wherever you run on the two floors. It follows down the stairs | Kill it, climb, or swim | Nothing |
+| You run through the hall of the six | See "The six" | The doorway, with three diggers, or with the woken behind you | Fight, back to 8, or down to 11 | Nothing |
+| You step or jump into the hole at 9 before the wheel | No harm | The deep pool. The stair from it comes up in the low passage at the door of 11, with the three centipedes inside the door | Fight all three there: 810 health, which is 18 blows with a sword, 9 arrows or 9 spells. A rattle doesn't move them. Waiting doesn't either. Or go up the other stair, through the diggers' rooms from behind, and out | The six and the diggers, with their rattles, bars and scroll |
+| You jump off the south side of 11 before the wheel | No harm | The same, and the three are at the door again | The same fight | Nothing. You were past them already |
+| You run, fight or show a light at 11 | Up to three centipedes, 59 a bite | The hall, or the passage, where they can't follow | Stand still, get behind a pillar, or fight from the low passage | Nothing |
+| You attack Vant | One scream, all the centipedes | His ledge, 7 m up. They're 5.2 m tall and spit | Wait until they've gone quiet, then climb down in the dark | His talk, three rattles, the bed. 8 and 20 tell the same story |
+| You take the shoes and put nothing back | A fight with one centipede, and three awake | The shoe room, one door | Out by the same passage | Nothing. In the shoes you can walk back |
+| You ride or call the lift without oil | Two spiders at the top, or three centipedes round the cage at the bottom | The cage, or beside it | Pull the lever again, or fight | Nothing |
+| You take the wide steps at 16 | 59 a bite until you're out | The landing, dry | On by the second tunnel | Nothing |
+| You take the right-hand tunnel at 17 | No figure: breath lasts about 10 seconds before it hurts (the guide, section 14) | Bars, and a dead man | 5 m back to the fork | Nothing |
+| The white side at 19 breaks | About 100 | The dry ledge at the foot | Climb the black side | Nothing |
+| You fall from the Keeper's room | Dead, 30 m | | | |
+| You turn the wheel and go out into the hall at once | 59 a spit, 118 a heavy blow | The hall of the six with the giant | The Keeper's stair, or the diggers' passage, where the one with the pick is | Nothing |
+| You fall from 9 after the wheel | Dead, 27 m | | | |
+| You fall from 11 after the wheel | About 150. Everybody here lives through it at full health | Stones, beside the pool's stair | Up the stair to the passage at the door of 11. The centipedes there walk about as at 23 | Nothing |
+| You shell-crunch or run at 25, or run at the wrong time at 26 | The roots, 59 each | The giant waits at the door to the ledge | A rattle over the edge, or run past it to the seat for one bite, 118 | The quiet look from the ledge |
+| You fall or jump from the ledge | About 100 | The vault, with the giant | The fight. The stair goes back up | The seat |
+| You leave the last fight | Nothing stops you | The stair and the seat | It goes back to its round once you're quiet. Start again when you're ready | Nothing |
+| You kill everybody | Nothing | | Every room works. The giant still comes up at the crash, finds nobody and goes back | Their talk. 1, 8, 13, 20 and 30 tell the story without them |
+| You never meet Ress, or Ress dies | Nothing | | The strongbox stays locked unless you pick it | Why the lamp is turned down |
+| You have no rattles left | Nothing | | Every room can be done without one | The easier chokes |
+
+**If each creature dies.** No way on, no key that's needed and no machine depends on any of them but two. The handle drops from the Keeper. The clay at 30 breaks only when the giant dies.
+
+## What a climber can do
+
+Somebody at this level climbs 27 m with health first, 42 with stamina first and 17 as a mage, and about nine tenths of that sideways. A climb is as loud as a walk.
+
+| Where | What climbing gets them |
 |---|---|
-| You run through the hall of the six | Three diggers at the doorway, or whoever you brush past |
-| You step on the shells or run at 25, or run at the wrong time at 26 | The giant waits at the door to the ledge until a rattle draws it off, or bites you once, 118 |
-| The boards at 4 break | The flooded room, three drowned, a 4 m climb, out at 8. You've missed 5 to 7 |
-| You step or jump into the hole at 9 or off the south side of 11, before the wheel | The deep pool, no harm. The splash sends the three centipedes to the door of 11, where the pool's stair comes up, and they stay. They can't come out, because the passage is 3 m high. A rattle thrown past them to the south side draws them off, 11 m from the weed. After it they go back to their patches. With no rattle, the niche in the diggers' rooms has three, up the other stair from the same passage. Or you fight them at the door |
-| You jump in only to miss the six | It costs a rattle or a fight with three. Somebody with no rattle has to get past the diggers from behind to fetch one, so it's never the easy way |
-| You fall from the Keeper's room, or from the hall of the six after the wheel | Dead |
-| You wake a drowned one and run | It follows, down the stairs too, until you kill it, climb, or swim |
-| You ride or call the lift down without oil | The centipedes are round the cage, before the wheel and after |
-| You shoot or hit Vant | One scream, all the centipedes |
-| You let the diggers or centipedes live | They're there when you come back. The drowned are eaten, and so are any fish you left |
-| You kill everybody | Nothing later needs them. The silent rooms are emptier |
-| You never meet Ress, or Ress dies | The strongbox stays locked unless you pick it |
-| You never find the shoes, the lift or Vant | Nothing is lost that the way on needs |
-| You have no rattles left | Every room can be done without one |
+| 2, the round room | Nothing. The spiders hear it as they hear a walk |
+| 4, the boards | Nothing. They can already walk round by the wall |
+| 5, the narrow passage | Past the dull stone, by going 3 m along the wall above it. So does a jump, which costs less |
+| 7, the long stair | Past each cord, along the wall. So does a jump |
+| 9, the hall of the six | Along the north wall over the line and round to the doorway is 29 m, so only the archer gets there. They come down at the doorway with the watch in front of them, unless they wait for the six to go by, as everybody does. It spares them the walk and costs them their stamina |
+| 9, the open hole | Nothing. The rock under it leans out all round. Bars and solid rock close the Keeper's side from the bed of the pool to the roof |
+| The pool | Nobody can start to climb while they swim. From its steps the floor of the hall of pipes sticks out over them |
+| 11, the north wall | The same line as the weed, higher up. While the pipes hum it's as quiet as walking there. At 23 it's heard |
+| 11, the pillars | Nothing. The centipedes are 5.2 m tall and spit |
+| 12, the ledge | Up to Vant, 7 m, which is meant |
+| 14, the lift | Nothing. You can't get into its shaft |
+| 18, the gate | Nothing. It fills its doorway |
+| 19, the tall shaft | The way on, which is meant |
+| 25, the shell road | Nothing. Both walls lean in by more than ten degrees for the whole length |
+| 26, the shelves | Nothing. They reach the roof, and somebody on their face hangs in front of the holes that the roots strike from |
+| 27, the ledge | Down to the vault, 12 m, which is allowed. It hears you |
+| 29, the pillars | It reaches the top of each |
+| 1, the clay over the pond | Nothing. It can't be broken from outside, and the bank leans out |
+
+If somebody gets up a wall that's meant to be too much for them, they come out in a room that they can walk on from. The plan checker plays it with every such wall open.
+
+## From each place to the next
+
+| From, to | The way | How you arrive, and what you do next | What you see first, and who notices you | Going back |
+|---|---|---|---|---|
+| 1, 2 | The stair between the slabs, down to the first floor | On foot, torch in hand | An empty room. The spiders, if you walk | Free |
+| 2, 3 | The north door, then the door on the left | Creeping | The chest. One spider, if you walk | Free |
+| 2, 4 | The north door, then straight ahead | On foot | The bag. Nobody | Free |
+| 2, 5 | The north door, then right and round the corner | On foot | A long passage. Nobody | Free |
+| 5, 6 | The end of the passage | Having jumped, or hurt. A bed is next | A bed. Nobody | Over the stone again |
+| 6, 7 | The west door, onto the stair | Rested | Steps going down. Nobody | Free |
+| 7, 8 | The foot of the stair, second floor | On foot, in the roar | One of the drowned going away from you. It doesn't see you | Up, over the cords |
+| 8, 9 | The south end of the passage | Behind the one that walks | The waterfall, and the last of the six. Nobody, unless you touch them | Free |
+| 9, 10 | The doorway in the west wall | Light out, behind the six | A lamp turned low. The one on watch, if she's back | Into the hall, where the six come round again |
+| 10, 11 | The stair at the west end, down to the third floor | At a run, so out of breath. The low passage at the bottom is a place to stop | The glowing wall. Nobody, until you walk into a patch | Up. The diggers are as you left them |
+| 11, 12 | Up the east wall, 7 m | Creeping or walking in the dark. Nobody attacks at the top | Vant, who talks | Down the same wall |
+| 11, 13 | The passage from the west wall | Walking, in the hum | Shed skins, then the shoes. The one under the skins waits | Past it |
+| 11, 14 | The passage from the south-east corner | Walking, in the hum | The cage. Nobody | Free |
+| 11, 15 | The stair at the north-east, under the ledge, down to the fourth floor | On foot | Dark water and the first peg. Nobody | Free |
+| 15, 16 | The first tunnel, ten metres | Swimming. Steps to stand on are next | The pale steps. The fish | Free |
+| 16, 17 | Steps from the landing into the second tunnel | Dry and rested | The pegs, and the fork. Two fish | Free |
+| 17, 18 | The rest of the tunnel | Swimming. The quay's steps are next | The quay. One fish | Free |
+| 18, 19 | The third tunnel, ten metres, from the south end of the quay | Swimming. Steps and a wide ledge come before the climb | Two walls, one black and one white. Nobody | Free |
+| 19, 20 | The black side, 30 m with a rest at 14 | Out of breath, nothing in your hands. The Keeper attacks at once. That's meant: you die of it once, then rest on the ledge at 14 and come up with stamina left | The Keeper and the wheel. They see you | Down the shaft, until the wheel turns |
+| 20, 21 | The same room | After the fight. You can rest as long as you like before the wheel | The wheel. Nobody | The climb is shut for good |
+| 21, 22 | The Keeper's door, which you unbar, and the few steps down | On foot. The weed gives light enough | The empty hall. Nobody until the passage | Free |
+| 22, 23 | The stair at the west end of the diggers' passage | Creeping | The weed. The centipedes, if you walk | Free |
+| 23, 24 | The stair under the ledge | Creeping | Low water. The crocodile, when you're near | Free |
+| 24, 25 | The open gate and the stair behind it, down to the shell road | Wet, maybe hurt. The quay is a place to drink first | White shells. Nobody, until you crunch | Free |
+| 25, 26 | The south end of the road | Creeping | Rags that hang still. Roots, when you pass them | Over the shells again |
+| 26, 27 | The door in the south-east corner | At a run, so you stop in the doorway | The dark, and the glow below. The giant, if it has heard you | At the next gust |
+| 27, 28 | Along the ledge and round the corner | Creeping, or bitten once | The seat. Nobody | Free |
+| 28, 29 | The stair between the two heads, down to the vault | Rested | The glowing patches. The giant, when you make a noise | Up, at any time in the fight |
+| 29, 30 | Through the broken clay in the east wall | After the fight | The chest. Nobody | Free |
+| 30, 31 | The round hole in the far wall | With the prize | Shed skins, each smaller than the last. Nobody | Free, until you drop into the pond |
+| 31, 1 | You push out the clay and drop 4 m into the pond | In the water. It has a shallow side | The slabs, and the river in its old bed | By the front stair. The bank can't be climbed |
+
+## Everybody and everything, to the end
+
+| Who or what | First met | Afterwards | At the end |
+|---|---|---|---|
+| The spiders | 2, 3, 14 | The block, the bones and the lift bring those still alive | They stay where the last noise left them |
+| The drowned | 4, 8, 9 | Those in the flooded room and the passage stay. The seven in the hall walk until the wheel | The giant eats the seven. The others are as you left them |
+| The diggers | Their bones and cords at 3 and 7, themselves at 10 | Any still alive lie in wait at 22 | Dead, or waiting. Nobody comes out after you |
+| Ress, the fourth digger | 17 | Gone once the water sinks, because the fish no longer keep them there | Away out of the vaults, and not seen again |
+| The centipedes | 11, and the one at 13 | At the door after a splash, round the cage after the lift, walking about at 23 | Dead, or still walking |
+| Vant, the scholar | His rattle at 11, himself at 12 | Throws at a light until you've talked. Gone once the centipedes are dead | On his way to Stormhold |
+| The fish | 15 | Two blows each | The crocodile eats the rest |
+| The crocodile | 16 | In the hole at 24 | Dead. Nobody gets past it otherwise |
+| The Keeper | 20 | | Dead, and the handle is yours |
+| The giant | Its clay at 9, its feet at 27 | It comes up at 21 and goes back | Dead at 29 |
+| The lamp oil | The chest at 3 | The wheel beside the lift, 14 | Used up |
+| The strongbox key | Ress, 17 | The strongbox, 22 | Yours |
+| The rattles | 6, 10, 12, 18 and 26 | 2, 10, 11, 22, 23, 27 and 29 | Each breaks once |
+| The shoes | 13 | Dry floors at 2, 11, 23 and 29 | Yours |
+| The bar of the bronze door | The shut door at 2 | Lifted from the lift's side, 14 | Open for good |
+| The dead men with lanterns | 11 | | They lie there |
+| The warden's torches and bedroll | 1 | | They're there when you come out |
 
 ## How the story is learnt
 
@@ -257,6 +404,9 @@ It can't be skipped. The bank of clay in front of the strongroom is broken only 
 | It came down when it was small, and the Orma stopped up its tunnels | The clay at 1 and 9, the skins at 31 |
 | The scholars got past the centipede by a spell of silence, and walled up their own strongroom | The tablet that can still be read, the smoothed clay and their chest behind it, 30 |
 | The diggers set the cords | The coil and the ball in their rooms, 10 |
+| The diggers turn their lamp down because they think the dead come to a light | Ress says it, 17 |
+| The Orma let the shutter down slowly and stood still. A crash wakes the centipede | You hear the crash and see what comes, 21. The words at 20 tell of the standing still |
+| Two men died of Vant's rattles | They lie in the hall beside their lanterns, 11, and Vant throws one at your own light |
 
 ## The research
 
@@ -290,47 +440,47 @@ It can't be skipped. The bank of clay in front of the strongroom is broken only 
 |---|---|---|---|---|
 | Blind creatures that hear a walk and not a creep | As above: blind on the record, `CreateDetectionEvent` from a small script (`v2/stealth.md`, section 3). The stealth dungeon needs it too | Made of known parts. First trial | One script | The game's own hearing, and what's lost is said above |
 | A rattle you throw, that shakes where it lands | A scroll or lesser power cast with the spell button, whose thrown thing makes the same noise where it lands. Any dungeon with guards can use it | Part of the hearing. Second trial | The pot, the sound, a scroll that isn't drawn as paper | A noise-making spell scroll as the game has it |
-| Hum and roar that hide a walk | One number in the noise script, and ordinary sounds on each floor. On the second floor the player is also muffled while the river runs, by the same effect that the Muffle spell puts on them, switched by a box round the floor and by the wheel. So the diggers still see like anybody but hear no steps. Nobody's own hearing or sight is changed | Part of the hearing | The hum | The muffling alone. On the third floor it covers a walk, and the three patches are boxes without it |
-| The drowned wake when you're close, run, and don't give up | Asleep on their feet: blind and deaf, with a check of how far you are from each, twice a second. Within 1.5 m, that one gets its sight and hearing back and the fight starts. From then on it finds you as any enemy does, and its record lets it follow through doors. If it loses you, the same check starts the fight again every few seconds while you're on its floor or the one below | Made of known parts. To be tried with one of them | None | Each gets its senses back in the same way and searches as any enemy does, so somebody fast can lose it. The ones who stand still have fixed boxes |
+| Hum and roar that hide a walk | One number in the noise script, and ordinary sounds on each floor. On the second floor the player is also muffled while the river runs, by the same effect that the Muffle spell puts on them, switched by a box round the floor and by the wheel. So the diggers and the Keeper should still see like anybody but hear no steps. Nobody's own hearing or sight is changed. We have no file that says how much of a run the spell covers, so that is tried first, with one digger and somebody running behind them | Part of the hearing. To be tried | The hum | If the diggers still hear a run, you walk past the lamp instead. The passage is 12 m, 11 seconds at a walk. The watch is away for 25. On the third floor the muffling covers a walk. The three patches are boxes without it |
+| The drowned wake when you're close, run, and don't give up | Asleep on their feet: blind and deaf, with a check of how far you are from each, twice a second. Within 1.5 m, that one gets its sight and hearing back and the fight starts. From then on it finds you as any enemy does. Its record lets it follow through doors. If it loses you, the same check starts the fight again every few seconds while you're on its floor or the one below | Made of known parts. To be tried with one of them | None | Each gets its senses back in the same way and searches as any enemy does, so somebody fast can lose it. The ones who stand still have fixed boxes |
 | Six in a line | One patrol that is a closed loop, started a few steps apart. They're allowed to bunch up | Skyrim does it | None | Four, further apart |
 | A cold blow that slows you | A slowing effect on the blow, as frost has in Skyrim | Skyrim does it | None | The blow alone |
 | Spiders that drop | Spiders asleep above, woken by a box that asks whether you're sneaking, muffled or neither. `skyrim-measured.md` counts 28 spiders that drop from a roof | Skyrim does it | None | This is it. No web, no fire |
-| The splash brings the centipedes | A box in the pool's water. While you're swimming, out of sight of the hall, the three are put inside its door, and a rattle that breaks in the hall sends them back | Part of the hearing | None | This is it |
+| The splash brings the centipedes | A box in the pool's water. While you're swimming, the three are put just inside the door. Nobody in the pool can see them there or where they lay: `make_plan.py` draws the line from an eye anywhere on the water past the edge of the hall's floor. It goes over the head of each by 1 m or more. They keep to that spot until they're dead or the wheel turns. A rattle's noise isn't passed to them | Part of the hearing | None | This is it |
 | The cords, and the stone balls | `TrapTripwire01`, which hangs 27 cm up, fires `TrapMace01`, a weight on a chain. Skyrim pairs the two (`skyrim-measured.md`). Our own copy of the weight, with a stone ball's look and a flat 142. Touching the cord, hitting it or an arrow fires it once | Skyrim does it. Not in our records yet | The ball, the black cord | A plate on the step |
 | The string of bones | `TrapBoneAlarm`, which makes a noise of level 100 when touched | Skyrim does it | None | This is it |
 | The stone and the swinging block | A plate and `TrapBatteringRam01`, with the crash as a noise | Skyrim does it. Not in our records yet | A stone ram | The game's own ram |
 | Rotten boards that break | A plain fall: a box takes the boards away and plays the break | Skyrim does it | Broken boards | An open hole with a plank across |
-| The lamp turned low, and seeing your light | One lamp with two lights, swapped when the watcher walks to the side room. Her walk is timed to the six. The diggers use ordinary sight, in which your own light counts | Skyrim does it | The low lamp | The lamp never changes, and you pass while she is in the side room |
+| The lamp turned low, and seeing your light | One lamp with two lights, swapped when the watcher walks to the side room. Her walk is timed to the six. The diggers use ordinary sight, in which your own light counts | Skyrim does it | The low lamp | The lamp never changes. You pass while she is in the side room |
 | The digger with the pick | `masterAmbushScript`, with a box in the passage that starts it. The three are put in their new places while you're with the Keeper, and their lamps are off | Skyrim does it | None | This is it |
 | The leader's mace | An ordinary good mace from our lists | Skyrim does it | None | This is it. The quiet one was dropped |
 | Vant throws at a light | When you carry a torch in the hall he throws one at you from the ledge, as he'd throw a spell | Part of the rattle | None | A noise at your feet, and a pot breaks |
 | Vant's scream | When he's hit, one noise of level 100 | Part of the hearing | The scream | The centipedes don't come |
 | Vant and Ress gone | Taken away while you're on another floor | Skyrim does it | A rope hanging | They stay |
 | The shoes and their stone | Taking them raises the stone and stops the hum. Putting something back is one prompt, "Put the old sandals on the stone". They lie beside it, so everybody has them. The shoes set the player's own loudness to none for a walk, as Muffle does | Part of the hearing | Shoes, stone | The hum stops for good and you fight |
-| The lift | A loading door dressed as a cage, with a lever and a scream. The cage shuts, the screen goes dark and you hear the wheel until you're at the other end. Nobody sees it rise, and the page says so. Whoever should be waiting is put there as you arrive | Skyrim does it. All | The cage | This is it |
-| Oiling the lift's wheel | The wheel beside the cage is a thing you use. If you have the lamp oil, one prompt takes it, and from then on the scream isn't played and nobody is put at either end | Skyrim does it: an activator that asks for an item | None | This is it |
+| The lift | A loading door dressed as a cage, with a lever and a scream. The cage shuts, the screen goes dark and you hear the wheel until you're at the other end. Nobody sees it rise. The page says so. Whoever should be waiting is put there as you arrive | Skyrim does it. All | The cage | This is it |
+| Oiling the lift's wheel | The wheel beside the cage is a thing you use. If you have the lamp oil, one prompt takes it. From then on the scream isn't played and nobody is put at either end | Skyrim does it: an activator that asks for an item | None | This is it |
 | The wheel's handle | On the Keeper's body, as something they drop when they die, so it can't be picked from their pocket. The wheel asks for it | Skyrim does it, as with a key | The handle | The wheel can't be used until the Keeper is dead |
 | A lever or wheel that works something in its own room | As in Skyrim, everywhere | Skyrim does it. Our tools can't write it yet. All | None | None. It has to be built |
-| The fish, the crocodile | Water creatures, each with a short range round its steps. Both crocodiles are our own copy of `mihailcrocodile` (Journey to Baan Malur, 4.7 m long, the slaughterfish's body), at 59 a bite and with no disease. Its race is the swimming kind, which can attack in water (`minor-place-promises.md`, 1b). The first sleeps until a box in the water wakes it, and goes down to the bed when you're out. The second waits in the hole by the quay, which is 3 m deep after the wheel, so it has water to swim and bite in | Skyrim does it with slaughterfish. To be tried once in a pool this small | Our copy of its record | It lies still across the steps and bites whoever comes within reach |
+| The fish, the crocodile | Water creatures, each with a short range round its steps. Both crocodiles are our own copy of `mihailcrocodile` (Journey to Baan Malur, 4.7 m long, the slaughterfish's body), at 59 a bite and with no disease. Its race has the same swimming body and the same flags as the water crocodile of King of the Murkmire (`v2/skyrim-measured-beasts.jsonl`, line 146), whose kind can attack in water (`minor-place-promises.md`, 1b). The record is at the player's level, so our copy is fixed at level 35 and 770 health. The first sleeps until a box in the water wakes it, and goes down to the bed when you're out. The second waits in the hole by the quay, which is 3 m deep after the wheel, so it has water to swim and bite in | Skyrim does it with slaughterfish. To be tried once in a pool this small | Our copy of its record | It lies still across the steps and bites whoever comes within reach |
 | The water sinks, the ball with it, and the gate opens | Water moved between two fixed heights, as in Nchardak (`moving-things.md`), with the ball and gate timed beside it. It happens while you're on another floor, so it can be a swap. The major dungeon does it too | The second new thing | The ball | The swap |
 | The white crust breaks | A box at 12 m takes the climbing wall away and the fall does the harm | To be tried, because FreeClimb is a mod and we have no case of a wall going from under a climber | The crust, a few flakes | The white side stops under an overhang at 12 m |
 | Dust that jumps in the hum | A drifting dust effect, left out of the patches | Skyrim does it | None | The patches are bare stone |
 | The Keeper's spear and bow | Ordinary weapons. The game changes between them by distance | Skyrim does it | A spear, if the combat mods we use don't give one | A two-handed staff |
-| It breaks into the hall | The clay is swapped for a broken piece under dust, and the creature is put behind it | Skyrim does it | The clay, whole and broken | It's already in the hall when you look |
-| It eats the drowned | You see it bite, and the drowned are taken away under a splash | Skyrim does it | None | This is it |
-| Nothing hurts it from the ledge or the stair | While you're in a box that covers the ledge, its door and the whole stair, our copy of its record takes no damage from you. A shot still makes its noise, so it spits at the spot | A number on a creature, switched by a box. To be tried | None | The low roof hangs down over the edge, so that from the ledge you see the glowing patches but never the creature below you |
-| From half health it comes into the water | While a shower runs, a `CollisionMarker` box over the patch cuts it out of the walking mesh, as the ones under Skyrim's retractable bridges do (`moving-things.md`), so the centipede can't path in. When its health passes half, those boxes stay off. The charge is its own. Before that, a rattle has already brought it onto the patch when the water starts, so the box isn't switched on | Part of the hearing. A change at half health is to be tried (the guide, section 14) | None | It stays at the edge all through the fight, and only rattles bring it under the water |
+| It breaks into the hall | The clay is swapped for a broken piece under dust. The creature is put behind it | Skyrim does it | The clay, whole and broken | It's already in the hall when you look |
+| It eats the drowned | You see it bite. The drowned are taken away under a splash | Skyrim does it | None | This is it |
+| Nothing hurts it from the ledge or the stair | While you're in a box that covers the ledge, its door and the whole stair, our copy of its record takes no damage from you. A shot still makes its noise, so it spits at the spot | A number on a creature, switched by a box. To be tried | None | No switch at all. The low roof hangs down over the edge, so that from the ledge you see the glowing patches but never the creature below you. A wall of rock closes the open side of the stair, which then turns a corner at its foot. From the steps you see only that wall. Whoever wants to shoot has to come round the corner onto the vault's floor, where it can reach them. It would be nearly as good: you lose only the bite on the stair |
+| From half health it comes into the water | While a shower runs and you're in it, the centipede has lost you and is sent to a marker at the patch's edge (the row "It can't hear you in the water"). When its health passes half, it's no longer sent there, so each blow's noise brings it in. The charge is its own. Nothing solid stands at the edge, so nothing stops the player | Part of the hearing. A change at half health is to be tried (the guide, section 14) | None | It stays at the edge all through the fight, and only rattles bring it under the water |
 | It bites over the ledge, and spits | The bite is its own, with its reach set on our copy. Its spit is listed with one of its blows (`ComboChop`) and as a spell it carries | Both are to be tried | None | It only spits, by the carried spell |
 | The floor breaks, stones fill the shafts, its tunnel falls in | Two states of the same room, swapped under dust | Skyrim does it | The heap of stone | The stones fall from the roof, and the floor stays |
 | Roots that strike | `HistRootTrap01`, from King of the Murkmire: it strikes when somebody comes near (`skyrim-measured.md`). It is listed at 100 to 350 by the player's level, so ours is our own copy at a flat 59 | A mod we have does it | Our copy of its record | A spear trap with a root's shape |
 | Shells that give you away | A box on the shells, which also asks whether you're running on the kerb. It puts the centipede at a marker under the ledge, by the door. A box in the doorway makes it bite. A rattle that breaks anywhere in the vault sends it back to its round | Part of the hearing | The shells | It's always there when you come out |
 | The gulp and the gust | The same timer as the showers: a sound, moving rags, and the roots switched off for 4 seconds | The second new thing | Rags that lift | The roots keep their own ten seconds, and you run between them |
 | Chains that bring water | A chain worked by hand or by an arrow, a sheet of falling water, and a box for 20 seconds. Sirenroot has water on a timer | The second new thing | The shower | The chain by hand only |
-| A wet floor | The box under each shower adds to your loudness for the rest of the fight, and a puddle is shown | Part of the hearing | A puddle | The floor stays dry |
+| A wet floor | The box under each shower adds to your loudness for the rest of the fight. A puddle is shown | Part of the hearing | A puddle | The floor stays dry |
 | It can't hear you in the water | The box sets your noise to none. It's made to lose you and waits at the edge | Part of the hearing. Third trial | None | It backs away from the water and spits. For a choke, you then shoot the chain as it crosses a patch on its round, which needs no rattle |
 | It bites at the spot your blow came from | Each hit makes one noise where you stood | Part of the hearing | None | Ordinary fighting: it turns on you when you hit it. You lose the trick of stepping aside, and have to step right out of the water |
 | It chokes | A stagger, played again until nine seconds are up, while it's under the water | The second new thing. Fourth trial | None | One stagger, three seconds, and 1,500 health |
-| A pillar stops a charge | The pillar is solid, and it has the end of its lunge to get over | Skyrim does it | None | The same |
+| A pillar stops a charge | The pillar is solid. It has the end of its lunge to get over | Skyrim does it | None | The same |
 | It breaks the clay as it dies | When it dies the vault shakes and the clay is swapped under dust, wherever the body lies. The page says so | Skyrim does it | None | This is it |
 | The tablet that teaches you to move more quietly | A skill book with a tablet's look, for Sneak | Skyrim does it | The tablet | This is it |
 | The clay that breaks from inside | A door that looks like clay and opens from inside only. An arrow or a spell could break a wall from outside | Skyrim does it | The clay | This is it |
@@ -339,6 +489,8 @@ It can't be skipped. The bank of clay in front of the strongroom is broken only 
 **What's ours to model:** the slabs, the eyeless heads, the shoes and their stone, the wheel, the ball, the white crust, the clay, the shells, the pipes and a shed skin. The rest is an Orma kit of rounded passages.
 
 **After a save or a long absence.** The place never puts itself back. Somebody who leaves halfway and comes back in a month finds it as they left it: before the wheel the six still walk and the river runs; after it the halls are silent, the diggers wait in the dark and the gate is open. The lift's door stays unbarred if they opened it. The Keeper, once dead, stays dead. The wheel, the gate, the clay and who's dead are all remembered. Loading a save in the middle of the break-in starts it again from the wall.
+
+**Trials, in order, before anything else is built:** the noise a walk makes, the rattle, losing you in the water, the choke, the muffling on the second floor, the damage switch on the ledge and the stair, the change at half health, the bite and the spit at the ledge, the crocodile in a small pool, a drowned one that follows, and the white crust. Each has its plainer version in the table.
 
 **To change in the place record after sign-off.** "None live here" becomes three diggers, Ress, a scholar on a ledge and the Keeper, and the creatures above. Vant gets a row as the colleague in `stormhold.scholar-swim`. Jal-Veesa's ruin-wardens get the camp at the entrance. The drowned scholars go back in: the row `gemin` in `province.json` (2026-12-28) took them out. The missing scholar's pack on the vault's floor goes. Nothing in the records has been touched.
 
@@ -422,4 +574,22 @@ It can't be skipped. The bank of clay in front of the strongroom is broken only 
 - Labels and the names of places say only what somebody standing there sees. What's behind the pale clay is no longer drawn on the second floor.
 - The small ones: niches with rattles are named, beads rattle, the sandals lie by the stone, the wheel's chain is seen at 20, pillars are seen at 11, the charge has its cost, the shell road's walls lean in, and the readable tablet tells how the scholars got past.
 
-**What's left.** In the model of all the floors the tunnel out still looks like a wall. That comes from the drawing code (`view.js`, line 131), which draws no square lower than seven metres under its floor's commonest height. For the tunnel that height is -4, so 296 of its 372 squares are drawn at -11 and their sides hang down to where the squares really are. No reader has seen this version.
+**Seventh round: the bar is now a 10 in every row.** Two readers read the sixth version, a reviewer and somebody who walked through the page.
+
+**What changed, and why.**
+
+- **The pool.** A rattle no longer moves the three centipedes from the door. Somebody who fell in has to fight them, and the line of the six costs nothing, so the jump costs more.
+- **What wakes the giant.** The crash of the shutter, which the old chain lets fall. It no longer depends on who's alive in the hall. A step is still heard at 22 m and no further.
+- **The boss's stair** has a plainer version with no switch: a wall along its open side and a corner at its foot.
+- **On the page:** the way into 3, 4, 5, 11, 13, 14 and 25, the niches at 18 and 26, the way through the hole at 24 in heavy armour, why the lamp is turned down, who Ress is, and what the giant leaves. Two dead men lie beside their lanterns at 11. The page is as long as it was.
+- **Light.** The round room with the boards and the passage of the drowned have glowing weed now.
+- **In this file:** the cover of every area, one table of figures, fixed levels, the water at every point, the branches with their five answers, what a climber can do, the joins, and where everybody ends.
+- **The shower's edge** no longer uses a box that cuts the walking mesh. `moving-things.md` leaves that to a trial. It might have stopped the player too.
+
+**What was answered and not changed.**
+
+- Several rooms have no cover. The guide allows it: "No cover at all is a good answer when you chose it."
+- The giant has two stages where the guide says that a major dungeon's boss has several. This is a Dark Souls level. The guide says of other dungeons that "many good fights do and some don't".
+- The Keeper is met out of breath at the top of a climb. The guide allows "decide that they'll die of it and learn", and there's a ledge to rest on at 14 m.
+
+**What can't be met on paper.** Everything in the list of trials above, each with its plainer version. Nobody has read this version.

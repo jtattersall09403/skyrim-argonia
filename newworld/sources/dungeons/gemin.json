@@ -1,0 +1,77 @@
+{
+ "kind": "Dark Souls",
+ "state": "designed",
+ "length": "About 90 minutes, 31 numbered places",
+ "design": "newworld/proposals/issue-166/paper/souls/design.md",
+ "friend": "A waterfall was the only thing hiding me from the blind things down there. I had to switch it off to get to the bottom, then walk back past everything I'd left alive.",
+ "does": "They choose how much noise to make by what the room already covers: creep on the silent floor, run beside the waterfall, walk in the hum, then creep back through the same rooms in silence.",
+ "idea": "Blind spiders and centipedes hunt by hearing. A river's fall and its hum hide your steps on two floors. Stopping the river is the only way down, so you take away your own cover.",
+ "tricks": [
+  "Six of the dead walk in a line round a great hall and wake if you pass within a metre and a half. Walk a few steps behind the last one.",
+  "A digger on watch turns her lamp down when the line of the dead goes by, because she thinks they come to a light. Follow the line to her doorway with your light out and run through.",
+  "In a humming hall the dust jumps on the floor, except in three patches where the hum is weak and a centipede can hear you. Look by torchlight, then go in the dark along a wall of glowing weed.",
+  "A clay rattle, thrown like a spell, shakes for two seconds where it lands. It draws anything that hunts by sound and brings living people out to look.",
+  "Silent shoes stand on a foot-shaped stone that works the pipes. Lift them and the hum stops. Put the old sandals beside them on the stone and it starts again.",
+  "Glowing weed on pegs marks a flooded tunnel. The closer together the pegs are, the nearer the air is. Where they spread out, the tunnel ends at bars.",
+  "Two flights of steps leave a flooded landing. The wide pale ones are where a crocodile sleeps. The pegs lead to the narrow dark ones in the corner.",
+  "A stone gate hangs on a chain from a hollow ball that floats in a well. When the river stops the water sinks, the ball sinks with it and the gate opens.",
+  "One half of a 30-metre climb is dry, white and only a crust, which breaks 12 metres up. The other is black, wet and solid. A few white flakes lie below.",
+  "Roots strike from hollow shelves. Every 12 seconds a jar of drips empties with a gulp, air blows through and the roots draw back for four seconds. Run at the gulp.",
+  "A passage is covered in snail shells that crunch. Creep along the stone kerb. Where the kerb has fallen flat, let a root strike, then cross in the ten seconds it needs to draw back.",
+  "Oil from a chest on the first floor silences a lift whose screech brings creatures to both ends. The lift opens a door that you saw at the start.",
+  "Jump into the pool to miss the dead and the diggers, and the splash brings three centipedes to the door that you come up at. They won't leave it, so you have to fight them."
+ ],
+ "traps": [
+  "A dull stone in a passage swings a huge block down it. The stones on each side are worn shiny by people who knew. Spots of fresh oil lie beyond it. Jump it.",
+  "Two thin black cords across a dark stair each drop a stone ball on a chain. Drops of water hang on the cords and a dead man lies below. Jump each.",
+  "Old black boards cover a hole, with a bag on the far side. They sound hollow under the drips. You fall into water, where three dead scholars get up.",
+  "A string of bones on a cord hangs in front of a chest and calls spiders when touched. Open the chest from the side.",
+  "The white half of a climbing wall breaks away. White flakes on the ledge below give it away."
+ ],
+ "ambushes": [
+  "Three blind spiders drop from the dark roof of the first room if you walk or run in it.",
+  "One of the dead stands in a niche in a passage, hidden until you're beside it, while another walks past it up and down.",
+  "A centipede lies under shed skins in the passage to the silent shoes and comes in behind you twelve seconds after you lift them.",
+  "A crocodile sleeps under the water across the foot of the wide steps.",
+  "After the river stops, a digger waits with a pick in the first side opening of their own passage, with the lamps out.",
+  "The crocodile turns up again later, in a hole in the river bed below the only steps out."
+ ],
+ "enemies": [
+  "Blind spiders teach you that a walk is heard. They come to every loud trap on the first floor.",
+  "Drowned scholars wake only when you're very close, run, never give up and slow you with a cold blow. They make you keep a distance instead of keeping quiet.",
+  "Three diggers see and use light. They're the living people on a floor of the dead, and later they lie in wait.",
+  "Blind centipedes, five metres tall, keep you from running in the hall of pipes. After the change they walk about in it.",
+  "Slaughterfish near each set of steps make you get out of the water to fight.",
+  "One crocodile punishes the easy-looking steps, then blocks the way back.",
+  "Roots in walls and shelves are traps that you time."
+ ],
+ "boss": [
+  "The Keeper, an old Argonian with a spear and a bow, attacks as you climb over the edge of a small room with one open side. Get inside the spear's point. The wheel's handle is on their body.",
+  "A blind centipede 12 metres high charges at the last sound. Draw it under a shower with a rattle, pull the chain and it chokes. Standing in falling water hides you until half its health is gone. Three pillars stop its charge.",
+  "The ledge and the stair above the boss are no place to shoot from. Plates on its back stop every arrow and its head reaches you."
+ ],
+ "found": "Silent shoes that let you walk unheard on dry stone. They help on the silent floors and in the last fight.",
+ "people": [
+  "Aurel Vant, a scholar from Stormhold, sits on a ledge seven metres up and throws rattles at any light to draw the centipedes away from himself. Climb up in the dark and he gives you three. He leaves once the centipedes are dead.",
+  "Ress, a digger who quarrelled with the others, is on a shelf in the flooded tunnel, kept there by fish. They give you the key of the others' strongbox out of spite, and are gone once the water sinks."
+ ],
+ "story": "A people born without eyes used a river's noise to keep a giant centipede asleep while they dug clay. Scholars later cast a spell to quiet the water and drowned. Carvings, a strip of lead, words by the wheel and Vant tell it.",
+ "opens": "Two slabs lean together over a stair beside a river that runs into a hill. The first room looks empty, until you walk in it.",
+ "turn": "You turn the wheel. The roar and the hum stop, the flooded floor drains to your waist and the gate opens. You go back down through the same rooms in silence.",
+ "best": "The wheel's old chain snaps and the river's shutter falls with a crash. The roar stops. Forty seconds later the giant breaks through a clay wall into the hall beside you, eats the walking dead and goes back down.",
+ "ends": "The dying centipede brings down a clay wall in front of the scholars' treasure. A tunnel behind it, full of its shed skins getting smaller, leads up to a clay plug over the pond where you started.",
+ "prize": "The silent shoes, then glass armour, four scrolls, gold and a tablet that teaches you to move more quietly.",
+ "shape": "Five floors one under another round a waterfall. You go down three, swim the fourth, climb a shaft back up to the second, then go down through all of them.",
+ "light": "No lamps anywhere, because the builders had no eyes. Your torch, pale glowing weed where water drips, and the diggers' lamps.",
+ "sound": "Drips, then a waterfall's roar, then a hum from stone pipes. The roar and the hum stop at the wheel. At the bottom you hear only a great many feet.",
+ "moves": [
+  "The river, shut off for good by a falling shutter.",
+  "The water on the fourth floor, which sinks two metres with a stone ball and lifts a gate.",
+  "A giant centipede that comes up through its own tunnel once and goes back down.",
+  "A lift in a closed cage.",
+  "Four showers in the last room, each worked by a chain that you pull or shoot."
+ ],
+ "differs": {
+  "mine-m17-m112": "Here the enemies are blind and hunt by sound, so noise is what you think about. Turning one wheel sends you back through the same rooms in silence. Ninth Shaft goes one way through three unlike places, and its smugglers see you."
+ }
+}
