@@ -54,3 +54,16 @@ def test_a_city_kit_of_the_family_is_offered_and_a_place_without_kits_is_told_ho
 
 def test_a_place_is_found_by_its_name():
     assert w.find("eel town", {"a": REC}) == "a" and w.find("nowhere", {"a": REC}) is None
+
+
+def test_a_kit_under_the_bar_is_brought_up_with_the_place(tmp_path):
+    r = repo(tmp_path)
+    kits = w.live(r)
+    said = "\n".join(w.answer("a", REC, kits, r))
+    assert "SCORE: NEVER SCORED" in said and "AND: bring reed to 95" in said and "cave" not in said.split("AND:")[1]
+    kits["reed"]["score"] = {"is": 84.4, "passed": 1, "of": 3, "at": "2027-01-01", "short": {"Hall": 70, "Loft": 84}, "unread": ["Den"]}
+    said = "\n".join(w.answer("a", REC, kits, r))
+    assert "84.4 of 100, 1 of 3" in said and "UNDER 95" in said and "Hall 70, Loft 84; never read: Den" in said and "AND:" in said
+    kits["reed"]["score"] = {"is": 96, "passed": 3, "of": 3, "at": "2027-01-01", "short": {}, "unread": []}
+    said = "\n".join(w.answer("a", REC, kits, r))
+    assert "at the bar" in said and "AND:" not in said

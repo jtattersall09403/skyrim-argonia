@@ -2,6 +2,7 @@
 
     python3 -m tools.newworld.which_kit <place>      a place's id or name
     python3 -m tools.newworld.which_kit --all        one line a place: what each still to be built waits for
+    python3 -m tools.newworld.which_kit --scores     every kit's latest score, poorest first
 
 Reads the place's design (the `made` part of its record), the register of kits as it stands today, and each kit's own
 pages. A kit that is still being made has its true row, its USE.md (what it gives) and its requirements.md (what each place
@@ -68,6 +69,29 @@ def live(repo: Path, ours: list[dict] | None = None) -> dict[str, dict]:
     return out
 
 
+BAR = 95                                                            # tools/scores.py of the kit repository
+
+
+def at_bar(score: dict | None) -> bool:
+    """Every scene and room passed; for a city judged by its place's figures, the figure."""
+    return bool(score) and (score["passed"] == score["of"] if "of" in score else score["is"] >= BAR)
+
+
+def words(score: dict | None) -> str:
+    if not score:
+        return "NEVER SCORED: read it against its studies first, then bring it to 95"
+    how = f"{score['passed']} of {score['of']} scenes and rooms passed" if "of" in score else score["from"]
+    return (f"{score['is']:g} of 100, {how}, {score['at']}: "
+            + ("at the bar" if at_bar(score) else "UNDER 95: bringing this kit to 95 is part of building the place"))
+
+
+def short(score: dict | None) -> str:
+    """What is left to do, poorest first."""
+    s = score or {}
+    return "; ".join(x for x in (", ".join(f"{n} {v:g}" for n, v in (s.get("short") or {}).items()),
+                                 "never read: " + ", ".join(s["unread"]) if s.get("unread") else "") if x)
+
+
 def page(repo: Path | None, kit: dict, name: str) -> tuple[str, str]:
     """(where, text) of a kit's USE.md or requirements.md; empty where it has none."""
     if not repo:
@@ -119,7 +143,7 @@ def answer(place: str, rec: dict, kits: dict[str, dict], repo: Path | None, uses
     if not want:
         return [*out, "  NO KIT IN ITS DESIGN. Find who built it in newworld/sources/styles/identities.json, take the kit of that people's "
                 "other places (run this on one of them), and write it in the design"]
-    new = []
+    new, low = [], []
     for i, part in want.items():
         k = kits.get(i)
         if not k:
@@ -132,6 +156,12 @@ def answer(place: str, rec: dict, kits: dict[str, dict], repo: Path | None, uses
             new.append(i)
         out.append(f"  {i}: {'USE IT, and extend it where it falls short' if has == 'exists' else 'NOT BEGUN, make it'} ({k['state']}, {k.get('ref', 'our copy')})"
                    f"{': ' + part if part else ''}")
+        if has == "exists":
+            out.append(f"    SCORE: {words(k.get('score'))}")
+            if left := short(k.get("score")):
+                out.append(f"    short, poorest first: {left}")
+            if not at_bar(k.get("score")):
+                low.append(i)
         out.append(f"    it is: {k['look']}; for {(uses or {}).get(i) or len(k.get('places', []))} places in all")
         if at:
             out.append(f"    what it gives: {at}")
@@ -149,6 +179,8 @@ def answer(place: str, rec: dict, kits: dict[str, dict], repo: Path | None, uses
     out.append("  SO: " + (f"make {', '.join(new)} first, as a kit for all its places and not for this one" if new else
                            "no new kit. Start from the parts above; what is missing extends the kit it belongs to")
                + " (skill place-kit-session, \"Use, extend or make new\")")
+    if low:
+        out.append(f"  AND: bring {', '.join(low)} to 95 in the same work, the parts this place uses first (same section, step 3)")
     return out
 
 
@@ -156,6 +188,7 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("place", nargs="*")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--scores", action="store_true", help="every kit's latest score, poorest first")
     a = ap.parse_args(argv)
     repo, records = kit_repo(), place_record.records()
     if repo:
@@ -166,6 +199,10 @@ def main(argv: list[str]) -> int:
         print("no kit repository here (clone jtattersall09403/codex-city-kit-builder beside this one, or set KIT_REPO): our copy of the "
               "register is read, without what each kit gives", file=sys.stderr)
         kits = {k["id"]: k for k in lines(KITS)}
+    if a.scores:
+        for i, k in sorted(kits.items(), key=lambda x: (at_bar(x[1].get("score")), (x[1].get("score") or {"is": -1})["is"])):
+            print(f"{i} ({k['state']}): {words(k.get('score')) if k['state'] != 'planned' else 'not begun'}")
+        return 0
     if a.all:
         has = {i: state(k, page(repo, k, "USE.md")[1]) for i, k in kits.items()}
         for i, r in sorted(records.items()):

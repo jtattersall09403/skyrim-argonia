@@ -14,7 +14,7 @@ is `place-source`, section 0; taking the hand-over in is `place-kit-intake`.
 Settle which kits a place is built from before anything is briefed or made; nobody is asked.
 
 1. `python3 -m tools.newworld.which_kit <place>` (its id or its name). It reads the place's design, the register and each kit
-   where it stands, on its own branch while it is being made, and prints for each kit whether it exists, what it gives
+   where it stands, on its own branch while it is being made, and prints for each kit whether it exists, its latest score, what it gives
    (`USE.md`), what this place asks of it, what other cities lend, and the pieces that are particular to this place. A place
    whose design has no kit: find who built it in `newworld/sources/styles/identities.json`, run it on another place of that
    people, and write the kits and the part of each in the design (`made.kits` of its record, skill `place-research`).
@@ -25,11 +25,18 @@ Settle which kits a place is built from before anything is briefed or made; nobo
      that kit in the kit repository, on its branch while a session works there, never in a second kit beside it.
    - **Make new** only where no kit has that people, material or way of building: a row first, then every place that could
      want it read before its first part (step 11 below).
-3. **No kit is made for one place alone.** Before a part is modelled, ask what its general case is: which other places have, or
+3. **A kit under 95 is brought to 95 in the same work.** The score is the latest reading of each of its scenes and rooms against
+   its study, and the list under it is what is short, poorest first. Under 95, or never scored: curing the kit is part of building
+   the place, the parts this place uses first and then the rest of the list, until every scene and room has passed. It is done in
+   the kit repository on the kit's branch, in the kit's own parts and never in a copy for this place, by `docs/studies.md` there; a
+   pause order on that branch was for the sessions it stopped, not for you. What has passed is not read again, and a place that is
+   already in the game stays as it is. `tools/closeup.py keep` writes each new score into the register by itself: push the branch
+   after each reading. At 95 the kit is used as it stands. Every kit's score: `python3 -m tools.newworld.which_kit --scores`.
+4. **No kit is made for one place alone.** Before a part is modelled, ask what its general case is: which other places have, or
    should have, something of this shape, this stuff or these people. Make the part that serves them all, and get this place's
    version by its arguments. The plan, the landmark, the outline and the emblems are the place's own and are never copied
    whole; what they are put together from is lent like any other part.
-4. What the place's `design.md` says of the choice (`place-source`, section 0): what is used, what is added to which kit and for
+5. What the place's `design.md` says of the choice (`place-source`, section 0): what is used, the score each kit had and what was cured in it, what is added to which kit and for
    which other places, what is new and why no kit could give it.
 
 The same rule, as the kit's builders read it: `docs/light-kit.md` in the kit repository, under the same heading.
