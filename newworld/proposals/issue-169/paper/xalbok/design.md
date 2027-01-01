@@ -131,7 +131,7 @@ The words are on the page, at the number. This is only what somebody is looking 
 ### 4. The still pool (7)
 **The player has to realise that** it isn't a reflection. It's the other half of the picture.
 **Tried first:** the eight doorways above the water, which are painted on solid stone. Then the nearest one below, which is a hole with spikes in it. **What failing shows:** leaves above and none below, roots joined above and cut below. Once they've seen that it isn't a reflection, they can look for what has nothing over it. That's the ninth doorway, under the robed figure.
-**A blind guess** is one in nine and the other eight kill. In the 3D room, keys pressed at random got through in 3 lives of 200 at most. Somebody who swims straight at things got through in 6 of 200 at most.
+**A blind guess** is one in nine and the other eight kill. In the 3D room, keys pressed at random got through in 6 lives of 200 at most. Somebody who swims straight at things got through in 8 of 200 at most.
 **From above it has to pass for a mirror.** The tablet is in full colour, since rain runs down it, and the lower half is darker with depth as a reflection would be.
 
 ### 5. Five painted doors (9)
@@ -143,7 +143,7 @@ The words are on the page, at the number. This is only what somebody is looking 
 **The player has to realise that** the stone is what holds the water up, and they want it down again with themselves beyond it.
 **Tried first:** winding it up and walking over. The doorway is 3.75 above the floor, under a wall that leans out. Then climbing the chains, which hang from the roof with nothing beside them. **What failing shows:** a pale line that the water has left along the walls, level with the doorway's sill.
 **Time.** The chain runs for 12 seconds. The way is 1.5 down the steps and about 14 across. A walk of 1.1 takes 14 seconds, so somebody who walks is killed, and somebody who runs at 5.3 has 9 seconds left.
-**Random play:** the wheel has one thing to do. Winding it up and down from the ledge for ever does nothing. In the 3D room, 0 of 200 lives at random and 19 of 200 at most for somebody who turns the wheel and runs straight on.
+**Random play:** the wheel has one thing to do. Winding it up and down from the ledge for ever does nothing. In the 3D room, 1 of 200 lives at random at most and 19 of 200 at most for somebody who turns the wheel and runs straight on.
 
 ### 7. The keeper's tank (13)
 **The player has to realise that** the water is what's holding the door shut, so they have to let it out.
@@ -324,11 +324,11 @@ The owner, on #169: "I'm imagining reading stone tablets and slabs, maybe some b
 | The Tablet of the Warriors | 21 | It's on the leaf that shuts the hall, which swings in under their hand | The same press that opens it | Nobody can |
 | The keepers' slab | 2 | It's beside the way in | Using it | Nothing waits on it |
 | The Breton woman's notebook | 6 | It lies on a stool in a room that they cross | Using it | As above |
-| The carver's table | 10 | It's the table in the middle of her workroom | Using it | As above |
-| The last keeper's scroll | 14 | It's on the bed beside the chest | Using it | As above |
-| The letter to Cuts-the-Old-Knot | 21 | It's in the coat of the man beside the door | Using it | The quest goes on. The record owns its words |
+| The carver's table | 10 | It's the table in the middle of her workroom | Using it | The journal sends them back. The Tanks never flood |
+| The last keeper's scroll | 14 | It's on the bed beside the chest | Using it | Nothing waits on it |
+| The letter to Cuts-the-Old-Knot | 21 | It sticks out of the coat of the man beside the door | Using it | The quest goes on. The record owns its words |
 
-The quest isn't finished until the first three have been read as well. Somebody who swam out with the lake and had walked past one comes back in through the eye for it. The fourth and fifth are behind the lake by then, but nobody gets that far without them. The letter goes under as well. The slab, the notebook, the table and the scroll stay dry for good.
+The quest isn't finished until the first three and the carver's table have been read as well. Somebody who swam out with the lake and had walked past one comes back in through the eye for it. The fourth and fifth are behind the lake by then, but nobody gets that far without them. The letter goes under as well. The slab, the notebook, the table and the scroll stay dry for good.
 
 **Help for the rooms in the words:** 2 (it was the tree that let them in), 6 and 7 (a door too many, and a picture that isn't done twice), 19 (they walked on the thing), 21 (the way of somebody who came back). 11's tablet is read after its puzzle, so there's none in it.
 
@@ -412,7 +412,7 @@ The quest isn't finished until the first three have been read as well. Somebody 
 
 ### The letter to Cuts-the-Old-Knot (21)
 
-*Paper, folded small in the dead man's coat, under the oiled lining. He hasn't been dead long.*
+*Paper, folded and tucked into the front of the dead man's coat with its edge showing. The coat is oiled and he hasn't been dead long.*
 
 > To Cuts-the-Old-Knot.
 >
