@@ -1,6 +1,6 @@
 ---
 name: place-kit-session
-description: Working with a city kit's own session (jtattersall09403/codex-city-kit-builder), from its row in the register of kits to a hand-over we can take in - the register and the rock and cliff kits, the programme and brief, what the brief orders, how a session builds, checking what it builds against the place's programme, judging a hand-over by its pictures, drawing its rooms with the game's real pieces, and sending a fault back. Use when a kit is started, briefed or changed, when a hand-over arrives, and whenever a piece the kit made looks or behaves wrong in our world.
+description: Working with a city kit's own session (jtattersall09403/codex-city-kit-builder), which kits a place is built from (use one, extend it or make a new one), and from a kit's row in the register to a hand-over we can take in - the register and the rock and cliff kits, the programme and brief, what the brief orders, how a session builds, checking what it builds against the place's programme, judging a hand-over by its pictures, drawing its rooms with the game's real pieces, and sending a fault back. Use when a place is to be built and its kits are not settled, when a kit is started, briefed or changed, when a hand-over arrives, and whenever a piece the kit made looks or behaves wrong in our world.
 ---
 
 # Working with a kit's session
@@ -9,12 +9,36 @@ Part of step 2a of the place path ([place-system](../place-system/SKILL.md)): th
 kit's repository, and every fault of a kit's piece is cured there, never patched on our copy. Whether a place is built from kits
 is `place-source`, section 0; taking the hand-over in is `place-kit-intake`.
 
+## Use, extend or make new
+
+Settle which kits a place is built from before anything is briefed or made; nobody is asked.
+
+1. `python3 -m tools.newworld.which_kit <place>` (its id or its name). It reads the place's design, the register and each kit
+   where it stands, on its own branch while it is being made, and prints for each kit whether it exists, what it gives
+   (`USE.md`), what this place asks of it, what other cities lend, and the pieces that are particular to this place. A place
+   whose design has no kit: find who built it in `newworld/sources/styles/identities.json`, run it on another place of that
+   people, and write the kits and the part of each in the design (`made.kits` of its record, skill `place-research`).
+2. Open each `USE.md` it prints, and take every thing the place needs in turn:
+   - **Use** the part that is there, or that comes from it by other sizes, colours, people, wear or seed. Most of a new place
+     is known parts in a combination nobody has made.
+   - **Extend** the kit where it is of the right people, material or way of building and lacks a part: the part is added to
+     that kit in the kit repository, on its branch while a session works there, never in a second kit beside it.
+   - **Make new** only where no kit has that people, material or way of building: a row first, then every place that could
+     want it read before its first part (step 11 below).
+3. **No kit is made for one place alone.** Before a part is modelled, ask what its general case is: which other places have, or
+   should have, something of this shape, this stuff or these people. Make the part that serves them all, and get this place's
+   version by its arguments. The plan, the landmark, the outline and the emblems are the place's own and are never copied
+   whole; what they are put together from is lent like any other part.
+4. What the place's `design.md` says of the choice (`place-source`, section 0): what is used, what is added to which kit and for
+   which other places, what is new and why no kit could give it.
+
+The same rule, as the kit's builders read it: `docs/light-kit.md` in the kit repository, under the same heading.
+
 ## The kit's row and its brief
 
 Start its kit from the register of kits, which lists every kit and what each may take from the others
 (`docs/kits.md` in the kit repository; our copy is `newworld/places/kits.jsonl`, printed by
-`python3 -m tools.newworld.place_designs register [<kit>|<kind>]` with where each stands today). Code is reused,
-never another place's look.
+`python3 -m tools.newworld.place_designs register [<kit>|<kind>]` with where each stands today).
 
 Before anything is designed, steps 1 to 8; while it is built, the rest.
 
@@ -48,8 +72,9 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
 6. **What is held is used**: every Hist tree, every loose thing, and any piece that already looks right. What no kit
    gives and nobody has is made, as `docs/design/skyrim-asset-methods.md` (when a piece is worth making) decides,
    nothing Nordic in it.
-7. **Declare what is its own** in the row's `own`: what gives this place its outline and character. No other kit
-   uses it, and this one uses nobody else's.
+7. **Say what is its own and what it lends**: in the row's `own`, the finished landmark, the plan and the emblems that give
+   this place its outline, which nobody copies whole; in `lends`, what the rest can build elsewhere and for which places, with
+   the files others may call in `parts`. A city's row without `lends` fails the register's check.
 8. **Rocks and cliffs are everyone's**: `register rocks` lists the rock and cliff kits, each with its picture, its
    country, its pieces and their ids, its cost and how to take it. Pick the row that says this country, look at its picture
    beside the place's study, and place its pieces as they are, by hand like any other static: runs end to end where `ends`

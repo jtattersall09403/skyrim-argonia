@@ -13,7 +13,8 @@ the recipe for its step.
 A place is built custom from kits; a source place is used only where the owner allows it for that place. The skill
 [place-source](../place-source/SKILL.md), section 0, settles which, and the record says it (`place.json` `kind`: `kit`
 or `carried`). Every place looks and feels unique inside and out and is told apart from every other by its silhouette
-alone: kits and code are reused, places are never alike.
+alone: places are never alike, though most are put together from the parts of kits that others use too. Which kits a place takes, and whether
+one is used, extended or made new, the agent settles itself (`place-kit-session`, Use, extend or make new).
 
 - **Kit-built**, the way places are made. The city kit (`jtattersall09403/codex-city-kit-builder`) builds the place whole off the game:
   its buildings, walls, roads, bridges, lamps, door leaves and interiors as models of its own, placed at our
@@ -82,7 +83,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's); its number of people and its radius early estimates the built place replaces | `place-research` |
 | 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
 | 2a | A kit-built place, in place of 2b, 3 and 4. The parts below run in the order `place-kit-intake` gives (The order) | `place-kit-intake` |
-| | Its kit's session: the register of kits, the programme and brief, the hand-over judged by its pictures, a fault sent back | `place-kit-session` |
+| | Which kits it takes (`python3 -m tools.newworld.which_kit <place>`): use, extend or make new. Its kit's session: the register of kits, the programme and brief, the hand-over judged by its pictures, a fault sent back | `place-kit-session` |
 | | A small site composed from pieces the game has already | `place-kit-compose` |
 | | Its outside: models, bases, refs, plants, door ways; its records, services, signs and people matched to what is built | `place-kit-intake` |
 | | Its ground: heights, yards, road ends, banks, paint, the road to the world's, the wilds round it | `place-kit-ground` |
