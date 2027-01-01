@@ -10,17 +10,17 @@
   "A wall of thick planks shuts the tunnel and no weapon breaks it. Pull the brake on an ore cart at the top of the slope and the cart runs down through the wall.",
   "While the man at the brake is alive, he sends the cart at anybody in the tunnel, coming up or running down past him. Step off the track or into the empty hole. It still breaks the planks for you.",
   "A vein of iron lies under a loose slab on one burnt post. Kill the archer who hears you dig, push the wedge back under the post, then mine.",
-  "An archer chips iron in the dark and ignores footsteps. She shoots once you dig or fall. Leave the iron, go round through the next room and come up behind her first.",
+  "An archer chips iron in the dark and ignores footsteps. She shoots once you dig, fall or are chased. Leave the iron, go round through the next room and come up behind her first.",
   "Three pockets of air lie under the roof of a flooded tunnel, with a white rag on the rope below each. Swim from rag to rag. In heavy armour you walk along the bottom.",
   "Fish bite you in the flooded tunnel. Climb out onto a dry ledge beside the second pocket of air and hit them from there.",
   "Two smugglers saw for 14 seconds at the top of a well and rest for 12, when one looks down. Climb while they saw and wait out the rest in a niche nine metres up.",
-  "The lookout has only three stones to drop down the well. Once he's seen you, lean out of the niche and get back in three times, then climb. Or shoot him from the dark steps at the foot, as he leans into the light.",
+  "The Khajiit who looks down the well has only three stones. Once he's seen you, lean out of the niche and get back in three times, then climb. Or shoot him from the dark steps at the foot, as he leans into the light.",
   "A plank door in the valley's wall is barred on your side. Lift the bar and you have a second way out, to a family's quarry. Nobody can come in by it before that.",
   "Beasts that can't climb or swim hunt in the ferns on set rounds. Creep between thickets after they've passed, or stop on a flat rock that they can't climb.",
   "The biggest beast sleeps in front of the pyramid's door. Go past close against the wall, outside three metres of her. The doorway is too narrow for her to follow.",
   "The strongbox hangs under water on a chain at the foot of the well. Take the key from the boss's body, then wind the box up with a handle beside the top.",
   "The gate near the entrance is barred from the far side. You reach its back through the boss's hall, lift the bar and walk out, even in the middle of the fight.",
-  "Leave the last fight by the gate and the two men on foot follow you up the stair, where the leader can't shoot. You can fight them there without her."
+  "Leave the last fight by the gate and the two men on foot follow you up the stair. The leader stays on her platform until the big man falls, so you can fight them there without her."
  ],
  "traps": [
   "A string tied to tin cups wakes the three people in the next room. It's stretched at ankle height through an old net of the same twine, just past a bend. A nail with string wound round it gives it away.",
@@ -28,28 +28,28 @@
   "Rotten boards over an eleven-metre hole break under you. They're covered with leaves and grit, while the strip of rock beside them is bare because beasts walk along it. There's gold ore at the bottom.",
   "Darts fly from both walls when you step on a stone strip across a floor of feathers. The feathers on the strip aren't bent, because nobody has ever trodden on them. Jump over it.",
   "A loaded ore cart runs down the track and kills anybody in its way. The cart, its brake and the man at it can be seen from the top, and the rails from below.",
-  "A heavy stone falls down the well two seconds after the lookout shouts. It kills anybody above the niche. The sawing stops before he looks."
+  "A heavy stone falls down the well two seconds after the Khajiit at the top shouts. It kills anybody above the niche. The sawing stops before he looks."
  ],
  "ambushes": [
   "A man with a spear comes up the stair at you from a tunnel at the bottom, when you reach the north side of an open shaft.",
-  "An archer steps out from behind a spur of rock across a dark cavern, when you first dig or two seconds after you fall.",
-  "A man with a pickaxe attacks from a hole in the wall of the sloping tunnel, when you come level with it.",
+  "An archer steps out from behind a spur of rock across a dark cavern, when you first dig, two seconds after you fall, or when the people from the last room are chasing you.",
+  "A man with a crossbow shoots at you from beside an ore cart, as you come out of a narrow crack.",
   "A beast lying behind the plank wall attacks when the wall is broken and you come within ten metres.",
-  "A second beast sleeps beyond the rotten boards. It wakes at ten metres and runs at you along the narrow strip of rock."
+  "A second beast sleeps beyond the rotten boards. It wakes at ten metres and runs at you along the narrow strip of rock. If you've fallen, it waits above and attacks as you climb out."
  ],
  "enemies": [
   "The man with the spear fights you on a stair beside an open drop, so that where you stand matters.",
-  "Three smugglers rest in a low room, one of them awake and making a net. You creep round them or fight all three.",
-  "The archer makes the long walkway and the cavern floor dangerous from across the dark, but only if you dig or fall.",
+  "Three smugglers rest in a low room, one of them awake and making a net. You creep round them or fight all three. They chase you back to the surface, but not out on to the walkway.",
+  "The archer makes the long walkway and the cavern floor dangerous from across the dark, but only if you dig, fall or are chased.",
   "The man at the brake shoots a crossbow as you come out of a narrow crack. You run at him while he reloads.",
-  "The man with the shovel takes up the nearer of the two places where you could stand clear of the cart.",
+  "The man with the shovel works in the nearer of the two holes where you could stand clear of the cart. He has his back to you and fights only if you step in or hit him.",
   "Four alits, which are two-legged beasts with huge mouths, guard the broken wall, the strip beside the boards and the fern wood.",
   "The old mother alit is twice the size of the others and sleeps in front of the pyramid's door.",
   "Four slaughterfish live in the middle of the flooded tunnel, where you also have to come up for air."
  ],
  "boss": [
   "Safiya, the smugglers' leader, shoots a crossbow from a platform and walks between three spots. A giant bird's skeleton across the hall stops her bolts, so you move round it while two sawyers fight you.",
-  "When her big man falls or she's lost half her health, Safiya comes down with a sword and a hook. Each of her attacks has its own few words. If you climb out of reach she shoots again.",
+  "When her big man falls or she's lost half her health, Safiya comes down with a sword and a hook. Each attack has its own few words. She drinks once to heal. If you climb out of reach she shoots again.",
   "Safiya's big man has a two-handed hammer and the most health of her crew. Killing him brings her down. If nobody has seen you climb out of the well, the first blow is yours."
  ],
  "found": "None that the way on needs. A shrine has gloves that add to the harm of a blow struck unseen.",

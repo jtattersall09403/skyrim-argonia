@@ -205,7 +205,7 @@ MARKS = {
     "drown": [["hid", 41, 21], ["hid", 42, 27], ["hid", 45, 22], ["hid", 43, 24], ["prize", 41, 27], ["prize", 42, 15]],
 }
 NAMES = {"mine": "The mine, at 0, -12 and -20", "vale": "The valley, at -34", "drown": "The flooded tunnel, at -37"}
-STATE = {"safiya": "up", "gate": "barred", "key": "no", "box": "down", "wall": "whole", "cartman": "alive", "pick": "no", "hall": "quiet", "low door": "barred"}
+STATE = {"safiya": "up", "gate": "barred", "key": "no", "box": "down", "wall": "whole", "cartman": "alive", "pick": "no", "hall": "quiet", "low door": "barred", "archer": "working"}
 LINKS = [
     ["1", "2", {}], ["2", "3", {}], ["3", "4", {}], ["4", "5", {}], ["5", "6", {}], ["6", "8", {}], ["8", "8a", {}], ["8", "9", {}], ["9", "10", {}], ["10", "11", {}], ["11", "12", {}],
     ["8a", "12", {}], ["12", "6", {}, "climb"], ["6", "12", {}, "oneway", "a fall of 8 metres on to burnt posts, about 130 health"], ["2", "3", {}, "oneway", "a fall on to burnt beams, about 130 health from halfway, and a climb of 5 metres"], ["12", "13", {"wall": "broken"}], ["13", "14", {}],
@@ -213,9 +213,13 @@ LINKS = [
     ["3", "23", {"gate": "open"}], ["1", "out", {"safiya": "beaten"}, "oneway", "finished"]]
 ACTS = [
     {"at": "6", "do": "take the pickaxe out of the first vein", "if": {"pick": "no"}, "set": {"pick": "yes"}},
+    {"at": "6", "do": "dig, or cross with the three from the bunk room after you, and the archer comes out", "if": {"archer": "working"}, "set": {"archer": "shooting"}},
+    {"at": "12", "do": "fall on to the posts or dig under the ledge, and the archer comes out", "if": {"archer": "working"}, "set": {"archer": "shooting"}},
+    {"at": "8a", "do": "kill the archer at her work", "if": {"archer": "working"}, "set": {"archer": "dead"}},
+    {"at": "8a", "do": "kill the archer at the edge", "if": {"archer": "shooting"}, "set": {"archer": "dead"}},
     {"at": "10", "do": "kill the man at the cart", "if": {"cartman": "alive"}, "set": {"cartman": "dead"}},
     {"at": "10", "do": "pull the brake", "if": {"wall": "whole"}, "set": {"wall": "broken"}},
-    {"at": "11", "do": "go along the tunnel with the man at the cart alive, and he lets it go", "if": {"wall": "whole", "cartman": "alive"}, "set": {"wall": "broken"}},
+    {"at": "11", "do": "come up the tunnel, or run down it past the man at the cart, and he lets it go", "if": {"wall": "whole", "cartman": "alive"}, "set": {"wall": "broken"}},
     {"at": "21", "do": "shoot the man who looks down the well, and the other one warns the hall", "if": {"hall": "quiet", "safiya": "up"}, "set": {"hall": "warned"}},
     {"at": "21", "do": "be seen in the well, or attack the diver", "if": {"hall": "quiet", "safiya": "up"}, "set": {"hall": "warned"}},
     {"at": "23", "do": "beat Safiya and take her key", "if": {"safiya": "up"}, "set": {"safiya": "beaten", "key": "yes"}},

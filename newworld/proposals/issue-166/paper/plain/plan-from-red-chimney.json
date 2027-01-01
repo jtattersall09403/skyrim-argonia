@@ -976,7 +976,8 @@
     "cartman": "alive",
     "pick": "no",
     "hall": "quiet",
-    "low door": "open"
+    "low door": "open",
+    "archer": "working"
    },
    "links": [
     [
@@ -1142,6 +1143,46 @@
      }
     },
     {
+     "at": "6",
+     "do": "dig, or cross with the three from the bunk room after you, and the archer comes out",
+     "if": {
+      "archer": "working"
+     },
+     "set": {
+      "archer": "shooting"
+     }
+    },
+    {
+     "at": "12",
+     "do": "fall on to the posts or dig under the ledge, and the archer comes out",
+     "if": {
+      "archer": "working"
+     },
+     "set": {
+      "archer": "shooting"
+     }
+    },
+    {
+     "at": "8a",
+     "do": "kill the archer at her work",
+     "if": {
+      "archer": "working"
+     },
+     "set": {
+      "archer": "dead"
+     }
+    },
+    {
+     "at": "8a",
+     "do": "kill the archer at the edge",
+     "if": {
+      "archer": "shooting"
+     },
+     "set": {
+      "archer": "dead"
+     }
+    },
+    {
      "at": "10",
      "do": "kill the man at the cart",
      "if": {
@@ -1163,7 +1204,7 @@
     },
     {
      "at": "11",
-     "do": "go along the tunnel with the man at the cart alive, and he lets it go",
+     "do": "come up the tunnel, or run down it past the man at the cart, and he lets it go",
      "if": {
       "wall": "whole",
       "cartman": "alive"

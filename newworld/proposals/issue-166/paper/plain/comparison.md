@@ -22,7 +22,7 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | The story on a wall | Four names scratched on the wall, which begin the story | Pictures that the convicts scratched, of the birds and the shooting | **Yes.** They stay. The owner has read them and liked the place |
 | The dead who tell what happened | Three bodies pointing at a gate, and a man lying the wrong way | Five guards, with a notebook that one of them wrote. They were the ones who did the shooting | Half |
 | The richest ore | Behind the props | Under a slab with a prop | Nearly |
-| Who shoots first | An archer in a light across a great drop | An archer across a great drop, heard and not seen. She leaves you alone until you dig or fall, and then she steps out | Half |
+| Who shoots first | An archer in a light across a great drop | An archer across a great drop, heard and not seen. She leaves you alone until you dig, fall or are chased, and then she steps out | Half |
 | The boss's weapon | A bow, from cover | A crossbow, from a platform in the open | Half |
 | What changes the last fight | The rescued man | The fall of the big man with the hammer, or half of Safiya's health | No |
 
