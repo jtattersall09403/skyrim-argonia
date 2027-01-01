@@ -1,10 +1,10 @@
 # Xal-Bok: the idea
 
-You raise and lower the water inside an old pyramid, and every change opens some ways, drowns others and moves whatever floats. In the middle is one great shaft with a landing at the top, halfway and at the bottom, and the wheel on each landing brings the water there, along with a huge hollow turtle, carved from wood by the temple's makers, whose broad flat back is your bridge to the doors across from you. The halls off the shaft fill and empty with it.
+You raise and lower the water inside an old pyramid, and every change opens some ways, drowns others and moves whatever floats. In the middle is one great shaft with a landing at the top, halfway and at the bottom, and the wheel on each landing brings the water there, along with a huge hollow turtle of carved wood, whose flat back is your bridge to the far doors. The halls off the shaft fill and empty with it.
 
 **The water.** None comes in and none goes out. The wheels lower a stone as big as a house into a second well joined to the shaft, which pushes the water up, or haul it out again, which lets the water sink.
 
-**A puzzle.** There's a hatch in the floor of the shaft: when the shaft is full the water's weight holds it shut, and when it's empty the turtle is lying on it. Slide out the stone bridge halfway up while the turtle is above it, let the water go, and the turtle comes to rest on the bridge with its feet in four worn hollows.
+**A puzzle.** There's a hatch in the floor of the shaft: the water's weight holds it shut when the shaft is full, and the turtle lies on it when it's empty. Slide out the stone bridge halfway up while the turtle is above it, let the water go, and the turtle comes to rest on the bridge its feet in four worn hollows.
 
 **Another.** A hall has doors high in its walls, a floor of logs, and a bolted trapdoor with nothing under it but rock. The whole floor is a raft: draw the bolt, fill the hall, swim in underneath and come up through the trapdoor, level with the high doors.
 
