@@ -255,7 +255,9 @@ Paper.dungeon({
   things: [
     T("shaft", "body", "deadfall", [35, 28]), T("shaft", "box", "lamp", [33, 37], { size: [.5, .5, .8], colour: "#8fb3bd" }),
     ...beams([[33, 27, 3, .3], [37, 29, .3, 3], [33, 31, .3, 2.4], [36, 32, 2.6, .3], [38, 26, 1.6, .3]]).map(([a, m], i) => T("shaft", "box", "burnt" + i, a, m)),
-    T("mine", "gate", "gate", [44, 33.5], { turn: 90, size: [2, .3, 2.4], solid: true, colour: DARK }),
+    T("mine", "gate", "gate", [44, 33.5], { turn: 90, size: [2, .3, 2.4], solid: true, colour: DARK }), T("mine", "box", "gateplanks", [44.3, 33.5], { size: [.2, 2, 2.4], solid: true, colour: WOOD }),
+    // the old net on the floor of the low tunnel, with the string through it
+    T("mine", "box", "oldnet", [40.5, 39.2], { size: [1.8, 1.3, .1], colour: "#b9a779" }),
     // the bunk room
     ...[[41, 44], [45, 44], [48, 45], [41, 49], [45, 49], [48, 49]].map((a, i) => T("mine", "pillar", "prop" + i, a, { size: [.4, .4, 2.6], solid: true, colour: WOOD })),
     ...[[43, 44], [46, 49], [46, 45]].map((a, i) => T("mine", "box", "hammock" + i, a, { size: [2.6, .8, .5], colour: "#d8c9a4" })), T("mine", "box", "cups", [41.5, 51.3], { size: [2.4, .3, .3], colour: DARK }),
@@ -283,7 +285,7 @@ Paper.dungeon({
     // the valley
     ...FERNS.map((a, i) => T("vale", "cyl", "fern" + i, a, { size: [3, 2.5, 2], colour: "#7d9a52" })),
     ...[[39.5, 9], [46.5, 7], [41.5, 16], [54.5, 13]].map((a, i) => T("vale", "bones", "bird" + i, a, { z: -36.6, size: [3.4, 1.2, 4.6], solid: true, colour: BONE })), ...TRUNKS.map((a, i) => T("vale", "cyl", "trunk" + i, a, { size: [.7, .7, 7], solid: true, colour: "#6b5237" })),
-    T("vale", "plant", "nest", [24, 13], { size: [4, 4, .6], colour: "#a08a55" }), T("vale", "chest", "guardchest", [30, 35], { z: -30 }), T("vale", "body", "deadman", [31, 34], { z: -30 }), T("vale", "barrel", "goldsack", [31.6, 35], { z: -30, size: [.6, .6, .5], colour: RED }),
+    T("vale", "plant", "nest", [26, 13], { size: [4, 4, .6], colour: "#a08a55" }), T("vale", "chest", "guardchest", [30, 35], { z: -30 }), T("vale", "body", "deadman", [31, 34], { z: -30 }), T("vale", "barrel", "goldsack", [31.6, 35], { z: -30, size: [.6, .6, .5], colour: RED }),
     T("vale", "altar", "shelf", [11, 14], { turn: 90, size: [3, .5, .9], solid: true, colour: ROCK }), T("vale", "box", "slabfloor", [13.5, 13.5], { size: [2, 6, .02], colour: "#d9d0b8" }),
     // the flooded tunnel
     T("drown", "chest", "smallchest", [41, 27], { size: [.8, .6, .4] }), T("drown", "body", "drowned", [42, 15]), T("drown", "box", "net", [40, 23.6], { size: [3, .15, 2], colour: "#b9a779" }), T("drown", "box", "net2", [44.4, 23.3], { size: [2.4, .15, 2], colour: "#b9a779" })
@@ -297,7 +299,7 @@ Paper.dungeon({
     F("mine", "teeba", [62, 24], "W", "Teeba-Lan, the diver", { friend: true }),
     F("vale", "alit3", [30, 29], "S", "An alit", { state: "patrol", pace: 1.6, speed: 6.2, patrol: walk([[30, 29], [44, 34], [47, 40], [38, 48], [24, 50], [21, 40], [24, 30]]) }),
     F("vale", "alit4", [48, 27], "S", "An alit", { state: "patrol", pace: 1.6, speed: 6.2, patrol: walk([[48, 27], [38, 28], [27, 28], [27, 38], [36, 40], [47, 36]]) }),
-    F("vale", "mother", [24, 13], "E", "The old mother alit", { state: "asleep", life: 4, size: [2, 3, 2.3] }),
+    F("vale", "mother", [26, 13], "E", "The old mother alit", { state: "asleep", life: 4, size: [2.4, 4.2, 3.2] }),
     ...[[41, 21], [42, 27], [45, 22], [43, 24]].map((a, i) => F("drown", "fish" + i, a, "W", "A slaughterfish", { life: 1, water: true, swims: true, size: [.3, 1.1, .4] }))
   ]
 });
