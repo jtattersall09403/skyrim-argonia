@@ -37,7 +37,7 @@ The sources are already clean: the old record, its lines, its paper runs, its pe
 3. `tools/savecarry/gone.jsonl` has the eleven rows for the old people, pack, jar, band and package. After the seed, run `python -m tools.savecarry.compat --base origin/main`. It names
    every key that the seed dropped (the old topics, branches and lines). Write a row for each one.
 4. Read `out/ArgoniaQuests.esp` back and search it for "Keel-Raa", "Varus Atrius", "Ah-Meesei", "jar of sap" and "Among Secret Warriors". It must find none.
-5. Take the old quest's film off Helstrom's page: its entry for MN05 in the walk-film index on the build machine (`STILLS/walkfilm/index.json`, `tools/newworld/walkfilm.py`).
+5. Take the old quest's film off Helstrom's page: its entry for MN05 in the walk-film index on the build machine (`STILLS/walkfilm/index.json`, `tools/ingame/walkfilm.py`).
 6. `spaces/01Ship/refs.jsonl` of Helstrom has a reason that still speaks of Keel-Raa (the reference `LOOK110PLACE`). Nobody sees it and nothing is built from it. Reword it the next time that the
    room is edited for something else. Nothing else in Helstrom changes: the Runners' Room, its chest, the spare mat and the two keys stay for the new quest.
 

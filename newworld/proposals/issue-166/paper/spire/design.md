@@ -61,7 +61,7 @@ No two answers are the same. The first is about a door, the second about a place
 
 ## What was studied, and what was dropped
 
-An earlier version of this dungeon looked at 24 ways of using one light, each with its source. The whole list is in git, in section 11 of `newworld/proposals/issue-166/paper/puzzle/design.md` at commit fab77f253. This is what became of it here.
+An earlier version of this dungeon looked at 24 ways of using one light, each with its source. The whole list is in git, in section 11 of the small puzzle dungeon's old design, at commit fab77f253. This is what became of it here.
 
 | Variant | Where it's from | Here |
 |---|---|---|

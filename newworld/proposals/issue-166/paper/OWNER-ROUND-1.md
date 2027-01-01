@@ -23,6 +23,6 @@ You're changing one dungeon, the one your message names. It isn't a new design. 
 
 Where `design.md` describes something that you've changed, change it there too: the same words, nothing more. If `<kind>.js` is made by a script or from parts, change the source and make it again.
 
-**Finished when** `node tools/newworld/design_pages/play/cli.js check` finds no fault, `monkey FILE 10` finds no crash, and every play script beside it still wins with all three characters, run as `rounds.md` or the script's own heading says. `node -e` on `map.js` parses, and every stop's `at` is floor that somebody can stand on or a thing. No play with the dungeon master and no further agents: the owner's allowance is nearly gone. Don't touch the files of another dungeon or of the paper game itself, and don't commit.
+**Finished when** the paper game's check finds no fault, `monkey FILE 10` finds no crash, and every play script beside it still wins with all three characters, run as `rounds.md` or the script's own heading says. `node -e` on `map.js` parses, and every stop's `at` is floor that somebody can stand on or a thing. No play with the dungeon master and no further agents: the owner's allowance is nearly gone. Don't touch the files of another dungeon or of the paper game itself, and don't commit.
 
 Write for the owner in plain English, whole sentences, British spelling, no dashes as punctuation. Send back under 120 words: what changed in the fights, how the start and the quest stand now, the results of the checks, and anything you weren't sure of.
