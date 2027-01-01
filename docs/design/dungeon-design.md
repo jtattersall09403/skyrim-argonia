@@ -4,7 +4,7 @@
 
 **How easily it kills them comes from its danger band.** A dungeon in calm country kills now and then, and one in the worst of the marsh kills all the time. Within its band, when you're choosing between a harder version and a gentler one, take the harder. Don't soften a trap, give an ambush away, leave out a danger or make a safe practice room because somebody might die.
 
-**Puzzles are different.** They're fun and difficult in every band, the calmest included. **A good hard puzzle has a simple idea that's difficult to spot. One that's hard because it's complicated is a bad puzzle** (section 4).
+**Puzzles are different.** They're fun and difficult in every band, the calmest included. Section 4 says what makes a good one.
 
 This guide is for whoever designs one of the fifty to a hundred dungeons of Black Marsh. It covers five kinds of dungeon, and each is made in its own way. Beside it are
 [the examples](dungeon-examples.md), one worked through room by room for each kind, and the catalogues in
@@ -38,7 +38,7 @@ A dungeon isn't designed once. It's reviewed and reworked, round and round, unti
 
 ### The rules
 
-- **Deadliness comes from the danger band.** Each part of the province has one, from Settled through Wild, Dangerous and Deadly to Lethal, and each step up kills more easily than the one below. What rises: how hard things hit, how strong and how many the enemies are, how many mistakes you can make before you die, and how closely one danger follows another. In Settled country a trap hurts and a bad fight kills. In Lethal country most mistakes do.
+- **Deadliness comes from the danger band.** Each part of the province has one, from Settled through Wild, Dangerous and Deadly to Lethal, and each step up is deadlier than the one below. What rises: how hard things hit, how strong and how many the enemies are, how many mistakes you can make before you die, and how closely one danger follows another. In Settled country a trap hurts and a bad fight kills. In Lethal country two mistakes do, and sometimes one.
   Judge every danger against the player who belongs in that band, never against a new one ("Who you're designing for", below). A new character should find the worst places impossible. They come back when they've trained, and that's the game. Nothing is ever set to the player's level. How hard a **puzzle** is to work out has nothing to do with the band.
 - **There's a short way out at the end.** Nearly every dungeon has one, from where it finishes to the outside or to the front door. It's made to open only from the inside, so that it isn't the way in. Having beaten the place, the player shouldn't have to trudge back through it. Leave it out only for a good reason, and write the reason down. What it is depends on the place: a bar you lift, a bridge you lower, a ledge to drop from, a hole into the sea, a stair behind a false wall. If it's a drop, somebody could try to climb up it, so read "Ways that only work one way" in section 10.
 - **Traps can always be spotted, and it's always hard.** Somebody patient who knows how to look could find nearly any trap before it goes off. Most people won't, the first time (section 8). In a dark place, judge that by the light of a torch in the player's hand, and remember that somebody without one is seeing nothing.
@@ -50,7 +50,7 @@ A dungeon isn't designed once. It's reviewed and reworked, round and round, unti
 - **Every single thing makes sense, followed through.** Most of what looked odd in the first five came from a sentence that sounded right and that nobody had followed to the end. For each thing the player can do, say what happens next and check that it's true. Two examples from Ninth Shaft: "step over the string or cut it", when cutting a string that holds up a row of tin cups drops the cups and wakes everybody, and a smuggler who sells the right to dig through a barred gate, out of reach, in a place where everybody attacks on sight. The next mistake will look different, so follow everything through and don't only look for strings and gates.
 - **Every branch is followed to where it ends, and the order works when somebody walks it.** "You fall off the stair" isn't the end of anything. "Branches, and the order of things", below, says what to write.
 - **Everybody is there for the player.** The player sees a figure in the dark, and asks: will they attack me, can I talk to them, what have they got, and do I care why they're here? Answer that for each person, in that order. If they attack on sight, they're a fight, so say what sort of fight it is and what beating them gets you. Their name and their reasons go in only if the player can find them out and they change something. **Most enemies don't need a name.** When somebody does, say who they are the first time and remind the reader in a few words every time after that, because places get read out of order: "Safiya, who leads the smugglers", and not "Safiya".
-- **People in a hostile place attack on sight.** They don't bargain, warn, sell or chat. Somebody can be talked to only if they aren't hostile at all, such as a prisoner, a stranded traveller or a person that a quest puts there, and the design says so and says why nobody has harmed them.
+- **People in a hostile place attack on sight.** They don't bargain, warn, sell or chat. A boss with a reason to may say something first ("Finding out the story", below). Otherwise somebody can be talked to only if they aren't hostile at all, such as a prisoner, a stranded traveller or a person that a quest puts there, and the design says so and says why nobody has harmed them.
 - **A puzzle is a simple idea that's hard to spot,** and never a complicated one. The answer can be told in two sentences and one picture. Section 4 has the tests, and they hold for every puzzle in every kind of dungeon.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
 - **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out, whatever order the player got there in, by a climb nobody expected too. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
@@ -129,7 +129,6 @@ Look out for these as well:
 - **Cleverness isn't laziness.** Somebody who finds a way that you didn't think of, and had to think or take a risk for it, has earned it. Somebody who only walked on hasn't.
 - **A puzzle is different.** A wrong try at a puzzle mostly just doesn't work, and shows them something (section 4). It needn't hurt.
 - **A trap that's more trouble to avoid than to walk into** isn't a trap. Compare the two.
-- **It never shuts them in for ever.**
 
 ### Finding out the story
 
@@ -140,7 +139,7 @@ Look out for these as well:
 | How they learn it | Good for | What to watch |
 |---|---|---|
 | **Somebody who isn't an enemy** | Nearly anything, and the player can ask. A prisoner, somebody hurt or lost, a ghost, one of the gang who wants to leave | They need a good reason to be there and still alive. The player may never meet them, or may kill them |
-| **Something to read** | Names, dates, reasons, and what people thought. A letter, an account book, a list, an order nailed to a door, a diary, words cut in a wall | Somebody had a reason to write it, and to leave it there. Keep it short, and let it sound like whoever wrote it. One or two good ones are better than ten |
+| **Something to read** | Names, dates, reasons, and what people thought. A letter, an order nailed to a door, a diary, words cut in a wall | Somebody had a reason to write it, and to leave it there. Keep it short, and let it sound like whoever wrote it. One or two good ones are better than ten |
 | **What's lying there** | What happened, and where: how the bodies lie, what's burnt, what's been taken, a picture on a wall | It can't tell the whole story by itself. A room can show that these people were killed. It can't show who they were or why |
 | **What enemies say to each other** | What they want, and what they're afraid of | They have to be close enough to hear, and the player has to have kept hidden |
 | **A boss who talks before the fight** | Who they are and why they won't let you leave | See below |
@@ -159,7 +158,7 @@ Look out for these as well:
 3. **Say what happens if they shoot first,** or creep up behind. The boss fights, and says nothing.
 4. **So whatever the boss would have told them can be found somewhere else too,** on the body or in the room behind.
 
-*For instance:* everybody in Ninth Shaft attacks on sight. Pictures scratched on a wall show giant birds, men with crossbows and miners walking away. A notebook on a dead guard says why they shot the birds. An account book shows what the smugglers do with the bones now.
+*For instance:* everybody in Ninth Shaft attacks on sight. Pictures scratched on a wall show giant birds, men with crossbows and miners walking away. A notebook on a dead guard says why they shot the birds. A collector's letter shows what the smugglers do with the bones now.
 
 ### Only what our game can do
 
@@ -181,7 +180,7 @@ If you can't answer all three, change it to something plainer that the game does
 |---|---|
 | **The player** | Move, sprint, jump, roll or step back, block, parry at the right moment, bash, strike, strike heavily, stab from behind, shoot, cast, drink, change weapon, climb a wall, and get behind something |
 | **People** | Strike, strike heavily, sweep a weapon round so that it hits everybody in reach, strike several times in a row, block, bash, shoot, cast, drink a potion, draw another weapon, shout a line, call the others, run away, come closer or keep off |
-| **Creatures** | Only the attacks that their body has. [The lists](../research/dungeon-design/v2/skyrim-measured.md) are in section 7 of what we've measured |
+| **Creatures** | Only the attacks that their body has. [Section 7 of what we've measured](../research/dungeon-design/v2/skyrim-measured.md) lists them for the 81 kinds big enough to be a boss. For the others, [the catalogue](../research/dungeon-design/v2/enemies.md) names the body, and its attacks have to be read from the mod before a fight rests on them |
 
 - **Take each attack from those lists,** and write its name beside it. If it isn't there, it needs an animation or a script of its own, so it goes in the table of "Can we build it?" (section 14) with a plainer version. Don't rest a fight on one.
 - **What makes fights different is who, with what, in which order, how fast, with whom and where.** A man with a long weapon on a narrow stair with a drop beside it is a good fight, and all he does is thrust, sweep and bash.
@@ -420,7 +419,7 @@ that poisons it. In Frostflow Lighthouse you read a family's end as you go down 
 | One great room crossed at several heights | Every level shows you the ones you've been on and the ones you haven't | Embershard Mine, Ustengrav |
 | Down a shaft, and out at the bottom | Each floor is a decision to go on | Urshilaku Burial Caverns in Morrowind |
 | In at the foot of a hill and out at the top | You come out in daylight, somewhere new | Volskygge |
-| A house over something bigger | The first room lies to you about the size of what's under it | Pinewatch |
+| A house over something bigger | The first room misleads you about the size of what's under it | Pinewatch |
 | A hub and two or three wings | You choose, and the door in the middle waits | Angarvunde, Valthume |
 | A raid walked backwards | You follow the damage to whoever did it | Liar's Retreat |
 | The place that falls on you | The way in is gone, and the whole dungeon is the way out | Kagrenzel, Darkfall Cave |
@@ -445,11 +444,9 @@ set you going. The best is often one that only this place could have.
 - Climb to something that catches the light.
 - Take the prize off its stand, and deal with what that does.
 
-**If somebody could talk or pay their way in,** let them, when the story says so. Then put something inside that still makes them go in: the money is in there, or the one who takes it wants more than money, or the thing they came for isn't hers to sell.
-
 **5. The people.** Bandits aren't "bandits". They have a reason to be here and something they want. That could be a trade, a quarrel, a debt, a plan for tomorrow, somebody they're afraid of. It shows in how the place is laid out and in what you overhear. It's the same for beasts: something is nesting, or it's starving, or it was let loose.
 
-**6. The story,** as much or as little as the place wants. Some have a lot to piece together, and some are a good fight in a good cave with a line about who lived there. Section 1, "Finding out the story", says how the player gets hold of it. Where there's more to tell, one good way is for each find to change what the last one meant. In the Pitch Cut: a dead man lying the wrong way; four names crossed out in a book; three bodies pointing at a gate; the man who shut it.
+**6. The story,** as much or as little as the place wants. Some have a lot to piece together, and some are a good fight in a good cave with a line about who lived there. Section 1, "Finding out the story", says how the player gets hold of it. Where there's more to tell, one good way is for each find to change what the last one meant. In the Pitch Cut: a dead man lying the wrong way; four names scratched on a wall, and three of them crossed out; three bodies pointing at a gate; the man who shut it.
 
 **7. Traps.** As many as whoever lives here would have, hard to see, and different from each other (section 8). Some places are full of them and a few have none.
 
@@ -481,7 +478,7 @@ None is assigned to a place. There are thirty more in [the catalogue](../researc
 5. A bandit fort with its own hangman's drop in the hall. The captain uses it on his own men. The lever is on the balcony, and the balcony has another door.
 6. A salt cave with bodies hung up in it, dried. They're the honoured dead of a village. Somebody has started adding new ones.
 7. A smugglers' tunnel under a customs post, with a customs man at each end who thinks he's the only one being paid.
-8. A crocodile's larder. You wake up in it if it drags you under, and otherwise you have to find the way in. It isn't the only thing that eats there.
+8. A crocodile's larder. You end up in it if you fall into the pool, and otherwise you have to find the way in. It isn't the only thing that eats there.
 9. An alchemist's cave where the gardens have been left to themselves. Every room is a plant that does something to you, and every one is worth money.
 10. A sinkhole village. The houses went down whole in one night. Lamps are still lit in some of them.
 11. A hunting lodge of rich outsiders, with trophies, cages, and a hedge maze. The trophies at the end of the hall aren't animals.
@@ -589,7 +586,6 @@ Decide it case by case. Plenty of puzzles need nothing added, above all in the e
 - **It can be spotted beforehand, like any trap** (section 8), by something very faint. The player who looks up and then looks down again has a chance.
 - **It doesn't hide the clue, or keep people from it.** They have to live long enough, often enough, to see what the puzzle is showing them. If the clue is in the cellar, somebody careful can walk round the whole cellar.
 - **It doesn't add anything to work out.** One danger is usually enough. Put the puzzle through its tests again afterwards: it's still one idea, and still two sentences. If the danger needs a rule of its own, leave it out.
-- **Getting back to the puzzle is quick,** because they'll die here more than once.
 
 ### The other sort: a small dungeon made of traps
 
@@ -683,7 +679,7 @@ to thinking and some to fighting, and each says which.
 
 ### An order that works
 
-Most of the Zelda dungeons in [the catalogue](../research/dungeon-design/v2/zelda-dungeons.md) do most of this. It's a good skeleton to argue with. Some of the best temples break it, so move, double or drop any part when the building gives you a reason.
+Most of the Zelda dungeons in [the catalogue](../research/dungeon-design/v2/zelda-dungeons.md) do most of this. It's a good order to start from. Some of the best temples break it, so move, double or drop any part when the building gives you a reason.
 
 1. A way in that's hard already.
 2. The middle place. Most of its doors are shut, and you can see why.
@@ -703,7 +699,7 @@ side, with a chest stuck on what is now a wall. You can't reach it. You fight yo
 door, and it untwists. The chest is on the floor, and in it is the boss key. *What to copy: the most important chest in the building was in plain sight, forty minutes before you could open it, and the thing you found turned the room round.*
 
 **The Earth Temple** (The Wind Waker, 21 rooms) has three small keys and a boss key. You have a partner who can throw a beam of light with her harp. For half the dungeon, one beam does everything: it turns slimes to stone, makes
-ghosts solid and clears fog. Then you're separated, and you win a **mirror shield** by yourself. From there on you have two beams. Every old problem comes back needing both: one person lights the other, who lights the wall. The hall before the boss key wants six mirrors and the two of you. *What to
+ghosts solid and clears fog. Then you're separated, and you win a **mirror shield** by yourself. From there on you have two beams. Every old problem comes back needing both: one person lights the other, who lights the wall. *What to
 copy: the found item doubled something you already had, so nothing you'd learnt was wasted.*
 
 **So, for keys.** A key is a reward and a choice of door. It's always won by doing something, never lying about. No door is locked until the player has seen it. Any small key fits any small door, so the order is theirs, and then **the plan checker has to prove that no order leaves
@@ -811,7 +807,7 @@ The rooms differ as places too, and not only as problems (section 1, "Areas that
 - **He can see about 36 metres** indoors and about twice that outside, and less well the further off you are. He needs a clear line to you, so a wall or a pillar hides you completely.
 - **He hears in every direction.** Creeping makes a little noise, running makes twice as much, and weight on you adds to it. Standing still makes none. Through a wall he hears about a third as well.
 - **Light counts, and shadows don't.** The game adds up the lamps that reach you and doesn't look for what's in the way. So "dark" means too far from any lamp, and never "behind something that throws a shadow".
-- **Being noticed isn't being caught.** The eye takes a moment to open, and longer when you're far off.
+- **Being noticed isn't being caught.** A guard takes a moment to be sure of you, and longer when you're far off.
 
 **What we can change for one guard.**
 
@@ -822,9 +818,9 @@ The rooms differ as places too, and not only as problems (section 1, "Areas that
 | Where he looks, and for how long | The stops on his round, each with a way to face and a time | The game does it everywhere |
 | **His own cone, his own distance and his own hearing** | A small plugin of ours. Mods already step in at the exact point where the game works out what one guard notices about one person ([Stealth Fixes](https://github.com/Zzyxz/Stealth-Fixes) does), and everything we'd need to change passes through there | It looks possible, and nobody has built ours. Making a cone narrower or a distance shorter is the easy part. Making them larger than the game's has to be tried first |
 
-**So design each guard's sight and hearing on purpose.** Write four things beside each guard: how wide he sees, how far in the light, how far in the dark, and how far off he hears somebody creeping. Give him a reason that the player can see or guess. A man with a hood sees only what's ahead, an old one is half blind and hears everything, a lookout sees a long way and hears nothing over the wind. The player has to be able to learn it by watching, so don't make two people who look alike behave differently. Nobody's sight changes with the player's level.
+**So design each guard's sight and hearing on purpose, in two versions.** The first uses only what the game already has, and every room works with it. The second says what the plugin would add. Write four things beside each guard: how wide he sees, how far in the light, how far in the dark, and how far off he hears somebody creeping. Give him a reason that the player can see or guess. A man with a hood sees only what's ahead, an old one is half blind and hears everything, a lookout sees a long way and hears nothing over the wind. The player has to be able to learn it by watching, so don't make two people who look alike behave differently. Nobody's sight changes with the player's level.
 
-**Until the plugin is built and tried, every design must also work with the game's own cone,** or say which rooms wouldn't. These are the distances to plan with, worked out from OpenSky's account for a new sneaker in light clothes, indoors:
+**These are the distances to plan with in the first version,** worked out from OpenSky's account for a new sneaker in light clothes, indoors:
 
 | The player is | A guard with Sneak 15 | A guard with Sneak 30 |
 |---|---|---|
@@ -835,7 +831,7 @@ The rooms differ as places too, and not only as problems (section 1, "Areas that
 | Creeping behind him | 1 | 4 to 5 |
 | Creeping behind a wall | not noticed | not noticed |
 
-**The first thing to do in the game is to measure them:** one guard of each kind, in the light, in the dark, from behind and through a wall, then just inside and just outside the edge of the cone, then how long the eye takes to open at three distances. Nothing with seconds in it is built before that.
+**The first thing to do in the game is to measure them:** one guard of each kind, in the light, in the dark, from behind and through a wall, then just inside and just outside the edge of the cone, then how long they take to be sure of you at three distances. Nothing with seconds in it is built before that.
 
 **What follows for the design.**
 
@@ -987,7 +983,7 @@ afraid of fire. A bell that wakes the room you just crept through.
 - **Somebody with the Light Foot perk never sets off a pressure plate.** That's fine for an ordinary trap, because they earned it. A plate that's part of a puzzle is made so that it feels everyone.
 - **Tripwires, hanging lamps and falling rocks work once.** Plates, blades, darts, spears and rams are ready again as soon as nobody's on the plate.
 
-**Things that burn, drown, freeze or poison** aren't blows, so the figures for blows don't fit them. Anything that kills after so many seconds is safe ground until then: work out how far somebody can sprint across it in that time, and decide whether you want them to. Decide four things: how long before it hurts, how much it takes each second, when it kills outright, and how long you need out of it to recover. Keep the harm even, so that the player can learn it. Somebody can open the menu and drink a potion with time stopped, so slow harm that has to be deadly needs a point where it simply kills. Then add up what a perfect run costs from the door to the way out, and set it beside the health of the three players.
+**Things that burn, drown, freeze or poison** aren't blows, so the figures for blows don't fit them. Anything that kills after so many seconds is safe ground until then: work out how far somebody can sprint across it in that time, and decide whether you want them to. Decide four things: how long before it hurts, how much it takes each second, when it kills outright, and how long you need out of it to recover. Keep the harm even, so that the player can learn it. Somebody may be able to drink potions faster than slow harm can hurt them, so slow harm that has to be deadly needs a point where it simply kills. Then add up what a perfect run costs from the door to the way out, and set it beside the health of the three players.
 
 **Water isn't a lock.** Many players will be Argonians, who breathe it. A flooded passage can hide the way, slow people down or have something living in it. It can't be what keeps them out.
 
@@ -1079,13 +1075,13 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 | A duel | Artorias, Gwyn | A knight-captain, a pit champion, a Naga with a glass spear who strikes when you drink |
 | Two who aren't alike | Ornstein and Smough | A huge man with a hammer and a woman with a bow. Whoever is left takes up the other's weapon |
 | One, and then another | Bell Gargoyles, Four Kings | A brother comes down the stairs at half health |
-| A great beast | Sif, Kalameet, the Gaping Dragon | Cipactli in a flooded court. A haj mota that charges, and turns slowly |
+| A great beast | Sif, Kalameet, the Gaping Dragon | A crocodile in a flooded court. A haj mota that charges, and turns slowly |
 | On an edge | Taurus Demon, Iron Golem | A captain on an open gallery whose bash sends you staggering back |
 | Better from above | Asylum Demon | Something in a pit that you can drop a load of stone on |
 | Can't be hurt until you've broken something | Seath | A necromancer kept up by three bound servants, or by a fire you have to put out |
 | Which is the real one | Pinwheel | A priestess whose copies throw no shadow |
 | Get to them | Gwyndolin | A mage across the boiling pans, and three pieces of cover |
-| Get past it (a danger on the way, never the last boss) | The Hellkite on the bridge (not one of the 26) | A serpent whose body is the walls of the room |
+| Get past it. This one is a danger on the way and never a boss | The Hellkite on the bridge (not one of the 26) | A serpent whose body is the walls of the room |
 | Too big to fight whole | Ceaseless Discharge, and the Hydra in the Basin (not one of the 26) | A kraken in a sea cave. Cut the arms when they lie across the rock |
 | A crowd in a small space | Capra Demon | A kennel master in his own yard, and one flight of steps |
 | Somebody whose servants never stop coming | Nito | A grave-keeper. Stay close to them, away from the rest |
@@ -1178,7 +1174,7 @@ What makes the stages good:
 - **The player isn't told how many there are.**
 - **Nobody can be left stuck.** Whatever moves in the room works again after a save is loaded in any stage, and one enormous blow can't leave the boss alive with nothing to do.
 
-**How it's built.** There are two ways. Each stage can be a different actor, brought in as the last one dies, so that it can have any body, weapon and attacks. That's how the hydra at the end of our main quest is designed: four stages of 2,750, 2,000, 1,250 and 500 health, with three severed heads at each. Or one actor gains new attacks at half health or a quarter, which suits a smaller change. Both have to be tried in the game first, and that's in [the plan for the next big session](../phases/next-big-session.md).
+**How it's built.** There are two ways. Each stage can be a different creature, brought in as the last one dies, so that it can have any body, weapon and attacks. That's how the hydra at the end of our main quest is designed: four stages of 2,750, 2,000, 1,250 and 500 health, with three severed heads at each. Or one creature gains new attacks at half health or a quarter, which suits a smaller change. Both have to be tried in the game first, and that's in [the plan for the next big session](../phases/next-big-session.md).
 
 **From mods.** We looked. The mods with real stages are few, and [they're listed in the catalogue](../research/dungeon-design/v2/bosses.md), section 3.4. The hydra's is the best one we can use. The clearest other example, Herald of Death, says that it uses another company's work, so we can copy its idea of three forms and nothing else. The pages for Vigilant and Unslaad, which are famous for their bosses, don't say how those fights are made, and we haven't opened the mods. So our staged bosses will mostly be ones we design, using creatures and people we already have.
 
@@ -1186,14 +1182,14 @@ What makes the stages good:
 
 | Boss | Country | The stages | How the room is used |
 |---|---|---|---|
-| **The Fenlord,** a drowned king | Swamp, old halls | He fights sitting down, with a reach that covers the steps. He stands, and his court stands with him. The hall floods to the knee and he comes through the water, fast, without his crown | At first you hide from his reach behind the side walls of the steps. Then the hall's pillars, though his court comes round both sides of them. In the flood the long tables float, and stop him for as long as they last |
+| **The Fenlord,** a drowned king | Swamp, old halls | He fights sitting down, with a reach that covers the steps. He stands, and his court stands with him. The hall floods to the knee and he comes through the water, fast, without his crown | At first you hide from his reach behind the side walls of the steps. Then the hall's pillars, though his court comes round both sides of them. In the flood the long stone tables stand above the water, and stop him until he has broken them |
 | **A Naga war-chief and the beast they ride** | River country | Rider and beast together. Whichever you kill first, the other goes on: a wild animal with nobody holding it, or a duel on foot with a glass spear | A landing full of mooring posts. The beast can't get between them, so it breaks them, and the posts you lost in the first stage are the ones you'd have wanted against the spear |
 | **The stone giant,** Cabrakan, 14 metres tall | Dry mesa, quarries, the oldest Xanmeers | It walks and you run, and bring pillars down on its knees. It falls through the floor and you go after it. It fights the last stage sitting, with its arms, in the dark | The pillars hide you, and they're also the only things that hurt its knees. Each one you use up is one less to hide behind. Below, the cover is whatever fell down with you |
 | **The great hackwing,** 25 metres across | Jungle canopy, a temple roof | It strikes from the air, and you fight from cover. It loses a wing and holds the roof on foot. The roof goes, and it's in the room below with you | Stone crests along the roof, and it tears one off each time it passes. With a wing gone, it can't reach under the stumps. Below, the fallen beams make a cage that you can get into and it can't |
-| **The griffin of the mesa,** 14 metres long | Cliffs and dry uplands | On the cliff path, where it's only passing. At the nest, on an edge. In the cave behind it, where it can't open its wings | Hollows in the cliff, a run apart, with the wind between them. At the nest, a dead tree to hold on to when it beats its wings. In the cave there are ledges, and you want to be above it |
+| **The griffin of the mesa,** 14 metres long | Cliffs and dry uplands | On the cliff path, where it's only passing. At the nest, on an edge. In the cave behind it, where it can't open its wings | Hollows in the cliff, a run apart, with the wind between them. At the nest, a dead tree to get behind when it beats its wings. In the cave there are ledges, and you want to be above it |
 | **The kraken** | Sea caves, wrecks, the drowned spires | Its arms come over the deck and you cut them. It pulls the ship under. You face the head, on what's left of the hull | The mast, the deckhouse and the hatch, and each arm that comes down takes one of them. You can go below, where it's flooding. At the end there's only what floats |
 | **The one who raises the dead** | Any tomb or tower | A mage behind bodyguards. The mage dies, and what they were raising gets up anyway. It puts on the mage's body for the last stage | Coffins stop the bolts, and that's where the dead get up from. The more of them you wake, the less there is that's safe to stand behind |
-| **The great crab,** Karkinos, 20 metres across | Reefs and tide flats | It's the island you're standing on. The tide goes out and you're under it. The shell breaks, and what's inside is small, quick and frightened | The spines on its back, when it tries to scrape you off. Then its own legs, which move. In the last stage it's the one that hides, among the pieces of its shell, and you have to get it out |
+| **The great crab,** Karkinos, 20 metres across | Reefs and tide flats | It's the island you're standing on. That stage needs a trial, and without one you meet it at low tide, from underneath. The shell breaks, and what's inside is small, quick and frightened | The spines on its back, when it tries to scrape you off. Then its own legs, which move. In the last stage it's the one that hides, among the pieces of its shell, and you have to get it out |
 
 The [Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) has one worked out in full.
 
@@ -1268,7 +1264,7 @@ Climbing is one of the player's ordinary abilities in our game, everywhere and f
 **How far they get in one go** depends on their build more than anything (section 1 has every figure). By the end of the game an archer or a thief who put stamina first can climb about 55 metres, a warrior who put health first about 34, and a mage about 20. At the start they all manage about 14. These are worked out from the mod's own figures and haven't been tried in the game.
 
 - **Don't make a climb easy so that everybody can do it bare-handed.** People have ways to go higher, and working out that they need one is part of the climb. A stamina potion can be drunk on the wall. The mods we play with have two spells that raise stamina for a minute, by 35 and by 70, which is about 5 and 10 metres more. Clothes, food and blessings can do it too.
-- **So a climb that everybody has to make** can be as high as the warrior of that danger band gets with nothing: 14 metres in Settled country, rising to 33 in Lethal (the table in section 1). A mage needs one potion or one spell to do it. Then make it harder with whatever is on the wall (below).
+- **So a climb that everybody has to make** can be as high as the warrior of that danger band gets with nothing: 14 metres in Settled country, rising to 33 in Lethal (the table in section 1). A mage needs a potion or one of the spells to do it, and in Lethal country a strong potion, because neither spell is enough there. Then make it harder with whatever is on the wall (below).
 - **It can be higher still,** if the dungeon holds what's needed: a cache of potions, a scroll, a ledge that has to be found.
 - **Nobody can be left at the bottom for good.** If somebody drops into a place and can't climb out without a potion they haven't got, there has to be another way out, or the way to go on has to be there.
 - **A higher one that leads to something extra** can be as high as you like. Put something good up there: a way round a guard, a chest that shines from below, a hole into the room above, a place to drop on somebody from.
@@ -1376,7 +1372,7 @@ They show that these things can be done in our game. Whether one of them suits a
 | Noise and a thin floor | Something heavy comes to a noise. The floor holds you and not it |
 | A beast and a ring of gates | You're the bait and the gatekeeper. It breaks what you can't |
 | Stone tracks and darts | Your shelter stands on the plate that fires the darts |
-| Air doors and burning seams | Air decides where fire lives, and gas decides what it does there |
+| Air doors and burning seams | Air decides where fire can burn, and gas decides what it does there |
 | The dead and weights | A body can stand on a plate, if you let it get up |
 | Turning rooms and running oil | Each turn of the room sends the fire somewhere else |
 
@@ -1413,7 +1409,7 @@ those could be changed to work the same way, weaker and always ready.
 
 **Every mine has ore in it, and every material that any gear in our game needs can be got somewhere in the province.** Where it's found makes sense: the kind of ground, who has worked it, and what the region's own people make.
 
-**In a mine.** Skyrim's mines have between 1 and 22 veins, and most have three to eight. Ours have at least four, of the ore that belongs to that region, and one of them is richer and harder to reach. Veins are where people were digging: at the face, by the carts. There's a pickaxe. In a flooded or burnt mine there's
+**In a mine.** Ours have at least four, of the ore that belongs to that region, and one of them is richer and harder to reach. Veins are where people were digging: at the face, by the carts. There's a pickaxe. In a flooded or burnt mine there's
 still ore, because that's why anyone goes back. Quarries give stone, clay, flint and salt. Tombs and Ayleid ruins give worked metal and old ingots.
 
 **Where each comes from.** Our place records name most of these already. The rest are proposals that fit the ground, marked with a star, to be checked against the lore when the list is made.
@@ -1421,7 +1417,7 @@ still ore, because that's why anyone goes back. Quarries give stone, clay, flint
 | Material | Where | Why there |
 |---|---|---|
 | Bog iron | Banujha Basin, the wet edges of Barsaebica (Fort Rustmoth), and small amounts in most swamp | Iron comes up in the red water. The Mine-Burners smelt their own |
-| Iron, and the steel made from it | Cape Percar (Ashfall Cut, Blackdrift), Arnesian Jungle* | The Empire's burnt iron pits. Dres slave mines in the north-east* |
+| Iron, and the steel made from it | Cape Percar (Ashfall Cut, Blackdrift), Arnesian Jungle* | The Empire's burnt iron pits. Old Dres mines in the north-east* |
 | Gold | Cape Percar (Old Goldseam, and the deep level of Ninth Shaft*) | Gold was what Soulrest sent to the Empire |
 | Copper and its alloys (corundum in the game) | Aunike Ridge (Nacydes) | The green stain down the cliff, where miners took out a sheet of ore |
 | Tin and old bronze | Tulmek Washes (Khariton) | Still in the bottoms of the Kothringi ships as ballast |
@@ -1476,7 +1472,7 @@ against the list first:
 
 ## 14. What has to be written, and how it's checked
 
-**The owner reads one page,** however long the full design is. It says what the place is, what happens to you there, what's special about it, how you find out its story, how it ends and what you get. With it goes a map of every floor that can be looked round. Floors are numbered from the one you come in on, and the map always shows which is above which and where each stair comes out. For each puzzle, the page says how it works and shows what it does to the room: the water before and after, the wall where it was and where it goes, which door is shut. In a stealth dungeon the guards walk their rounds on the map, with the times, the hiding places and what they can see.
+**The owner reads one page,** however long the full design is. It says what the place is, what happens to you there, what's special about it, how you find out its story, how it ends and what you get. With it goes a map of every floor that can be looked round. Floors are numbered from the one you come in on, and the map always shows which is above which and where each stair comes out. For each puzzle, the page says how it works and shows what it does to the room: the water before and after, the wall where it was and where it goes, which door is shut. In a stealth dungeon the guards walk their rounds on the map, with the times, the hiding places and what they can see. The maps are drawn by hand, in ink and wash, all of it works on a phone as well as on a computer, and every word keeps [the owner's writing rules](../../story/design/owner-bar.md) ("Writing").
 
 Nothing is built until all of this is there, in the form the examples use.
 
@@ -1521,7 +1517,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 - **Beams of light** are switched on and off. They don't really bounce, and the game can't tell reliably how bright a spot is.
 - **A creature or boss doing something it has no animation for.** Choose from [the ones we've measured](../research/dungeon-design/v2/skyrim-measured.md), and give it only what its body can do. A change of stage is easiest when the next stage is a different body.
 - **Water that has nowhere to go.** The whole province has one water level. Look up how high the place stands above it (the world's data has the height). Nothing lower than that can drain to a river or the sea, so say where it really goes. In the plan, give the water boxes of its own, and check that no floor is in its way.
-- **A creature that's meant to ignore the player.** Once it's hit, it probably goes back to fighting. If a fight needs it to keep doing something else, that gets tried first.
+- **A creature that's meant to ignore the player.** Nobody has tried whether it goes back to fighting once it's hit. If a fight needs it to keep doing something else, that gets tried first.
 - **Getting out of water.** The climbing mod doesn't start while somebody is swimming, so every pool that they can fall into has steps, a ramp or a shore.
 - **Creatures that hunt by sound.** The game does have hearing, but by the sum that we have for it, creeping isn't much quieter than walking. If a level rests on exact distances for each noise, that needs a script of our own, and nobody has tried one yet.
 - **What a save or a long absence does.** Write down how each creature, machine and trap stands when somebody loads a save in that room. A place also puts itself back after some days away, and some things go back while others don't, so a dungeon with a machine in it is marked never to reset.
@@ -1529,13 +1525,13 @@ Look it up before you say how sure you are. The places to look are [how things m
 - **A creature too big for the room.** Look up how tall it is as well as how long, and check the lowest ceiling on its way. If the player has to get past it, check its width against the narrowest part of the room too.
 - **Low gaps and short falls.** Nobody gets shorter by creeping, so nothing the player has to go through may be lower than 1.8 metres. A fall starts to hurt at about 8.6 metres (section 10 has the figures), so a shorter one needs something at the bottom that does the harm. Both are in [our list of what a small place can promise](../research/skyrim/minor-place-promises.md).
 - **A copied spell or trap that does more than you wanted.** Read everything the original does before you borrow it. Something that freezes a boss may also stop it being hurt.
-- **Seeing outside from inside.** An indoor place can't show the country outside it. A window, a ledge or a roof walk shows a painted sky or a view that we make for it. An indoor place under open sky is rare in Skyrim too, so try one before a dungeon rests on it.
+- **Seeing outside from inside.** An indoor place can't show the country outside it. A window, a ledge or a roof walk shows a painted sky or a view that we make for it. Try an indoor place under open sky before a dungeon rests on it.
 - **Anything that goes through a loading door.** Nobody can be seen, heard, talked to or shot through one. Two rooms that have to know about each other belong in the same indoor place.
 - **Somebody sitting down** faces the way the chair does. A guard who has to look about does it on his feet.
 - **Saving, loading and leaving halfway through.** Everything that moves has to come back the way it was left.
 - **Too much at once:** how many people fight in one room, how many lights reach one spot, how much is in view across a big hall.
 
-**Count the whole bill too:** how many new models, moving models and scripts, and which other dungeons could use them. Designers have counted two or three times too low so far, so go through the room script line by line. Then bring it down, by using pieces we already have. We're making fifty to a hundred of these. Most plain dungeons, stealth dungeons and Dark Souls levels should need nothing that hasn't been done before. A small puzzle dungeon or a major one can usually afford one new thing at its heart. When there are two equally good ideas, take the one we already know how to build.
+**Count everything that has to be made:** how many new models, moving models and scripts, and which other dungeons could use them. Designers have counted two or three times too low so far, so go through the room script line by line. Then bring it down, by using pieces we already have. We're making fifty to a hundred of these. Most plain dungeons, stealth dungeons and Dark Souls levels should need nothing that hasn't been done before. A small puzzle dungeon or a major one can usually afford one new thing at its heart. When there are two equally good ideas, take the one we already know how to build.
 
 **This is no reason to be timid.** A few fixed states and one good moving part can make a wonderful puzzle. Nearly all of the 53 mechanics in our catalogue need no change to the engine.
 
@@ -1543,7 +1539,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 1. **The plan checker,** `tools/newworld/dungeon_plan.py`. It plays the dungeon in every possible order. It fails if the end can't be reached, if anybody can be stuck, or if a step of a puzzle can be left out. Give it every room's place, floor and ceiling as well (`boxes`), and it fails if two of them run into each other or have less than half a metre between them, or if there's more than one level and you haven't given it any. It also lists the rooms that the quickest way to the end never enters. **A door that opens from one side only is one-way until somebody has opened it.** After that it's open from both sides, for good. So write a bolt, a bar or a ladder let down as a thing with two states, and see whether the puzzles still have to be done once it's open. Only a fall is one-way for ever. **The plan's "no" needs a reason as much as its "yes".** Wherever it refuses a crossing that looks possible, write down what the player would see stopping them. The checker believes what it's told, so a way round the hardest puzzle that you left out will never be found by it. **It doesn't know how long anything takes, either.** For every machine that moves, sprint from each spot where somebody could be standing when they start it, and see whether they're across before it gets there. **Then decide whether you want that.** Running through when there's a gap can be exactly the fun of a trap, as it is under the blades in Sen's Fortress. But if a puzzle is meant to be solved, running mustn't solve it, so make sure that it can't. In both cases write down that you meant it. **Write every fall, and every push off an edge, as a way down,** and look at that list: a fall may cost the player something, and it mustn't be a short cut past half the dungeon. The same goes for a front door. In a stealth dungeon, prove that somebody who sneaks can't take the fighter's short way in. Then it plays it again for somebody who climbs what was built to be too high, and fails if they can be stuck (section 10). It draws the plan as well. **If a puzzle depends on distance, sight, light or time, prove that first,** on the squares of the plan with a small program of its own, and write the plan checker's links from the result. The plan checker believes what it's told, so write each link from what the machinery does, never from the answer you had in mind, and say what happens if each creature dies. Put anything hidden, asleep or set in the plan as well, so that you can ask whether it was set off before anybody was there to see it.
 2. **The surprises.** For each one, write what sets it off, where the creature is then, and where the player has to be standing. Check on the plan that all three can be true at once. If light, sight or sound passes between floors, work it out with the heights in, and never one floor at a time.
-3. **The times.** Every timed move is worked out from the plan at the speed of whatever the player is doing at that moment: creeping is 0.67 metres a second, a walk 1.1, a run 5.3, a sprint 7.1, and going up a wall about 1.5. Nobody has measured swimming yet, so leave plenty of time for it. The safe time is worked out from the way, and never the other way about. If it's changed, or the way is, work it out again. There's a half-second to spare in an easy one and very little in a hard one.
+3. **The times.** Every timed move is worked out from the plan at the speed of whatever the player is doing at that moment: creeping is 0.67 metres a second, a walk 1.1, a run 5.3, a sprint 7.1, and going up a wall about 1.5. Nobody has measured swimming yet, so leave plenty of time for it. The safe time is worked out from the way, and never the other way about. If it's changed, or the way is, work it out again. How much there is to spare is in section 7 for a guard's round and section 10 for a climb.
 4. **The review** in section 15, until the design passes. Nothing below happens before that.
 5. **Built, and walked in the game** by an agent. They pull every lever, spring every trap, and run every timed stretch. Agents don't fight by hand, so they pass fights by console, and check instead that everyone stands, wakes, reaches and attacks as designed.
 6. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
