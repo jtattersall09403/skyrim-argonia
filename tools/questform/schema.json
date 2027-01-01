@@ -18,6 +18,7 @@
     },
     "names": {"type": "object", "additionalProperties": {"$ref": "#/$defs/text"}},
     "texts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/text"}},
+    "kinds": {"type": "object", "additionalProperties": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}}},
     "places": {
       "type": "object",
       "additionalProperties": {
@@ -210,6 +211,30 @@
             "required": ["stage", "to"],
             "properties": {"stage": {"$ref": "#/$defs/stage"}, "to": {"$ref": "#/$defs/id"}}
           },
+          "day": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["from", "to", "at"],
+              "properties": {"from": {"type": "integer", "minimum": 0, "maximum": 24}, "to": {"type": "integer", "minimum": 0, "maximum": 24},
+                             "at": {"$ref": "#/$defs/id"}}
+            }
+          },
+          "errands": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["while", "at", "hours", "metres", "then"],
+              "properties": {"while": {"$ref": "#/$defs/id"}, "at": {"$ref": "#/$defs/id"}, "hours": {"type": "integer", "minimum": 1},
+                             "metres": {"type": "integer", "minimum": 1}, "then": {"$ref": "#/$defs/results"}}
+            }
+          },
+          "uses": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["conditions", "results"],
+              "properties": {"conditions": {"$ref": "#/$defs/conditions"}, "results": {"$ref": "#/$defs/results"}}
+            }
+          },
+          "sells": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}},
           "waits": {
             "type": "object",
             "additionalProperties": false,
@@ -368,6 +393,17 @@
           {
             "type": "object",
             "additionalProperties": false,
+            "required": ["id", "kind", "ref", "number"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "kind": {"const": "arrive"},
+              "ref": {"$ref": "#/$defs/id"},
+              "number": {"$ref": "#/$defs/id"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
             "required": ["id", "kind", "quest", "quest_stage", "prerequisite", "sets"],
             "properties": {
               "id": {"$ref": "#/$defs/id"},
@@ -419,6 +455,7 @@
         {"$ref": "#/$defs/c_skill"},
         {"$ref": "#/$defs/c_ref"},
         {"$ref": "#/$defs/c_regard"},
+        {"$ref": "#/$defs/c_kind"},
         {"$ref": "#/$defs/c_player"},
         {"$ref": "#/$defs/c_met"}
       ]
@@ -466,7 +503,12 @@
     },
     "c_ref": {
       "type": "object", "additionalProperties": false, "required": ["is", "ref"],
-      "properties": {"not": {"type": "boolean"}, "is": {"enum": ["alive", "dead", "speaker_is"]}, "ref": {"$ref": "#/$defs/id"}}
+      "properties": {"not": {"type": "boolean"}, "is": {"enum": ["alive", "dead", "speaker_is", "speaker_at"]}, "ref": {"$ref": "#/$defs/id"}}
+    },
+    "c_kind": {
+      "type": "object", "additionalProperties": false, "required": ["is", "kind", "count"],
+      "properties": {"not": {"type": "boolean"}, "is": {"const": "kind_count_at_least"}, "kind": {"$ref": "#/$defs/id"},
+                     "count": {"type": "integer", "minimum": 1}}
     },
     "c_regard": {
       "type": "object", "additionalProperties": false, "required": ["is", "ref", "value"],
@@ -478,6 +520,8 @@
         {"$ref": "#/$defs/r_stage"},
         {"$ref": "#/$defs/r_item"},
         {"$ref": "#/$defs/r_put"},
+        {"$ref": "#/$defs/r_kind"},
+        {"$ref": "#/$defs/r_player"},
         {"$ref": "#/$defs/r_move"},
         {"$ref": "#/$defs/r_take_from"},
         {"$ref": "#/$defs/r_gold"},
@@ -514,6 +558,14 @@
       "type": "object", "additionalProperties": false, "required": ["do", "ref", "to", "side"],
       "properties": {"do": {"const": "move_to"}, "ref": {"$ref": "#/$defs/id"}, "to": {"$ref": "#/$defs/id"},
                      "side": {"type": "integer", "minimum": 0, "maximum": 4}}
+    },
+    "r_kind": {
+      "type": "object", "additionalProperties": false, "required": ["do", "kind", "count"],
+      "properties": {"do": {"const": "take_kind"}, "kind": {"$ref": "#/$defs/id"}, "count": {"type": "integer", "minimum": 1}}
+    },
+    "r_player": {
+      "type": "object", "additionalProperties": false, "required": ["do", "to"],
+      "properties": {"do": {"const": "move_player"}, "to": {"$ref": "#/$defs/id"}}
     },
     "r_put": {
       "type": "object", "additionalProperties": false, "required": ["do", "item", "count", "into"],

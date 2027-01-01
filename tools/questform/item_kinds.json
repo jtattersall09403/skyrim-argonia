@@ -1,0 +1,11 @@
+{
+ "_about": "Kinds of item that a line may ask for as one (`hasKind`, `takeKind`; docs/design/blocks.md, \"Designed, not built\"). Each kind is the list the builder makes into one form list. `owed` says what the list still waits on.",
+ "alcohol": {
+  "what": "any drink with alcohol in it that a player can carry",
+  "never": "a poisoned bottle, skooma and balmora blue: none of them is a drink to buy somebody",
+  "owed": "the meads and every other drink in the load order that no row of the item table names yet: read from the pinned load order on the build machine before the list is built",
+  "items": ["034C5E:Skyrim.esm", "03133B:Skyrim.esm", "03133C:Skyrim.esm", "0B91D7:Skyrim.esm", "0207E6:Dragonborn.esm", "0248CE:Dragonborn.esm",
+            "01AAD6:King of the Murkmire.esp", "000A1A:Journey to Baan Malur.esp", "236284:Journey to Baan Malur.esp", "23631B:Journey to Baan Malur.esp",
+            "64C0F6:Here There Be Monsters - Curse of Cipactli.esp"]
+ }
+}

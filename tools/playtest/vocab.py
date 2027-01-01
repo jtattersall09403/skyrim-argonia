@@ -58,6 +58,9 @@ CONDITIONS = {
     "alive": lambda g, q, c, _: g._alive(_c_ref(g, c)),
     "dead": lambda g, q, c, _: not g._alive(_c_ref(g, c)),
     "speaker_is": lambda g, q, c, sp: sp == _c_ref(g, c),
+    # the speaker stands at one named spot of the form (a tavern seat, a berth), wherever her day and errands have her
+    "speaker_at": lambda g, q, c, sp: g.beside(sp, _c_ref(g, c)),
+    "kind_count_at_least": lambda g, q, c, _: g.kind_count(c["kind"]) >= c["count"],
     "regard_at_least": lambda g, q, c, _: g.s["regard"].get(_c_ref(g, c), REGARD_START) >= c["value"],
     "race_is": lambda g, q, c, _: race_key(g.s["sheet"]["race"]) == race_key(c["value"]),
     "sex_is": lambda g, q, c, _: g.s["sheet"]["sex"].lower() == c["value"].lower(),
@@ -230,6 +233,8 @@ RESULTS = {
     "take_item": _r_item(-1),
     # a person moved to a mark (a hearing's party, as the player comes into the hall): the engine says nothing
     "move_to": lambda g, q, r, _: [],
+    "move_player": lambda g, q, r, _: g.move_player(_c_ref(g, {"ref": r["to"]})),
+    "take_kind": lambda g, q, r, _: g.take_kind(r["kind"], r["count"]),
     "put_item": _r_into(1),
     "take_from": _r_into(-1),
     "give_gold": _r_gold(1),

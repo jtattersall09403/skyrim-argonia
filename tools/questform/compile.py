@@ -49,6 +49,7 @@ CUT = {
 # The record terms of the blocks owed (docs/design/blocks.md "Blocks owed"): approved, not in the form until each is
 # built and proven once, so a record that names one does not compile yet and is not outside the ceiling.
 OWED_BLOCKS: set[str] = set()
+KINDS = {k: v for k, v in json.loads(Path(__file__).with_name("item_kinds.json").read_text(encoding="utf-8")).items() if k[0] != "_"}
 ZONE_BASE = "033F50:Skyrim.esm"   # defaultSetStageTRIG: an arrival's trigger box (QuestForm.cs ZoneBase)
 HINT_OWED = "an owed block (blocks.md): the quest compiles once the block is built and proven"
 # What only the built places give a record kept as its YAML view (quest-record.md): not the record's to fix.
@@ -206,7 +207,8 @@ class Compiler:
         self.casts: dict[str, dict] = {}      # a cast trigger that sets a number a line is gated on, by number
         self.sequences: dict[tuple, dict] = {}   # things struck in an order: prerequisite, sets and wrong stages
         self.in_sight: dict[str, list[dict]] = {}    # a thing taken in a person's sight (takenInSight)
-        self.zones: dict[str, str] = {}       # an arrival's trigger box: its ref id, the place it stands at
+        self.zones: dict[str, str] = {}       # an arrival's trigger box: its ref id, the place or the ref it stands at
+        self.kinds: set[str] = set()          # kinds of item a line asks for as one (item_kinds.json)
         self.perk_names: dict[str, str] = {}      # a given perk's form key: the name the player sees
         self.spell_names: dict[str, str] = {}     # a taught spell's form key: the name the player sees
 
@@ -265,6 +267,8 @@ class Compiler:
             kt, ka = _one(a[0])
             if kt == "npcAlive":
                 return [{"is": "dead", "ref": self.use(_args(ka)[0], where)}]
+            if kt in ("speakerAt", "hasKind"):
+                return [{**g, "not": True} for g in self.gate(a[0], where)]
             if kt == "counterAtLeast":          # a counter below a number: the one opposite a counter has
                 ka = _args(ka)
                 return [{"is": "number_compare", "number": ka[0], "op": "<", "value": int(ka[1])}]
@@ -293,6 +297,10 @@ class Compiler:
         if term == "hasItem":
             return [{"is": "item_count_at_least", "item": self.item(a[0], where),
                      "count": int(a[1]) if len(a) > 1 else 1}]
+        if term == "speakerAt":                 # the speaker stands at one named spot (blocks.md, "Designed, not built")
+            return [{"is": "speaker_at", "ref": self.use(a[0], where)}]
+        if term == "hasKind":
+            return [{"is": "kind_count_at_least", "kind": self.kind(a[0], where), "count": int(a[1]) if len(a) > 1 else 1}]
         if term == "goldAtLeast":
             return [{"is": "gold_at_least", "gold": int(a[0])}]
         if term == "skillAtLeast":
@@ -400,14 +408,24 @@ class Compiler:
                 return
             seq["prerequisite"], seq[key] = frm, to
         elif term == "placeEntered":            # the player arriving at a place: a trigger box there moves it
-            zone = f"zone.{self.qid.rsplit('.', 1)[-1]}.{a[0]}"
-            self.zones[zone] = a[0]
-            self._trigger("arrive", zone, frm, to, until)
+            self._trigger("arrive", self.zone(a[0]), frm, to, until)
         elif term in CUT:
             self.refuse(term, where, CUT[term])
         else:
             self.refuse(f"{term} as a mover", where, "a gate moves nothing: a line, a take, a use, a death or "
                         "another quest's stage moves a stage")
+
+    def zone(self, at: str) -> str:
+        """The arrival's trigger box at a place, or at one of the record's own refs (a tablet, a landing)."""
+        zone = f"zone.{self.qid.rsplit('.', 1)[-1]}.{at.rsplit('.', 1)[-1] if at in self.rows else at}"
+        self.zones[zone] = at
+        return zone
+
+    def kind(self, k: str, where: str) -> str:
+        if k not in KINDS:
+            self.refuse("kind of item", where, f"{k} is no kind of tools/questform/item_kinds.json: {', '.join(KINDS)}")
+        self.kinds.add(k)
+        return k
 
     def closes_at(self, o: dict, done: list[int]) -> list[int]:
         """The stages that complete an objective. Leaving its stage completes it, but for an objective whose record says
@@ -479,6 +497,12 @@ class Compiler:
             elif term == "moveRef":
                 self.refuse("moveRef", where, "nobody is moved for a quest, the player included: place the person "
                             "where they are needed, or switch one placement off and another on away from the player")
+            elif term == "movePlayer":          # behind a fade, to a marker of the record (blocks.md, "Designed, not built")
+                out.append({"do": "move_player", "to": self.use(a[0], where)})
+            elif term == "movePerson":
+                out.append({"do": "move_to", "ref": self.use(a[0], where), "to": self.use(a[1], where), "side": 0})
+            elif term == "takeKind":
+                out.append({"do": "take_kind", "kind": self.kind(a[0], where), "count": int(a[1]) if len(a) > 1 else 1})
             elif term == "setDoorAccess" and a[1] in ("locked", "unlocked"):
                 out.append({"do": "lock_door" if a[1] == "locked" else "unlock_door", "ref": self.use(a[0], where)})
             elif term in ("giveGold", "takeGold"):
@@ -680,6 +704,10 @@ class Compiler:
                            f"{'@' + str(t['quest_stage']) if 'quest_stage' in t else ''}.{t['prerequisite']}-{t['sets']}", **t}
                     for t in self._one_per_ref(start)]
         triggers += [self.casts[n] for n in sorted(self.casts)]
+        for p in self.rec.get("placements") or []:      # an arrival that is only counted, whether or not the quest is on it
+            if p.get("arrivalSets"):
+                zone = self.zone(p["ref"])
+                triggers.append({"id": f"arrive.{zone}.counted", "kind": "arrive", "ref": zone, "number": p["arrivalSets"]})
         for things, seq in self.sequences.items():
             if "sets" not in seq:
                 self.refuse("sequenceWrong", f"sequence {things[0]}", "a wrong strike's stage needs the sequence struck right")
@@ -708,6 +736,9 @@ class Compiler:
             form["names"] = names
         if texts:
             form["texts"] = texts
+        if self.kinds:
+            form["kinds"] = {k: KINDS[k]["items"] for k in sorted(self.kinds)}
+            form["names"] = {i: n for k in form["kinds"].values() for i in k if (n := self._any_name(i))} | form.get("names", {})
         places = self.places(refs)
         if places:
             form["places"] = places
@@ -1243,6 +1274,7 @@ class Compiler:
                     self.refuse("placement", where, f"{r['waits_at']}: where {ref} waits is neither a place's own ref "
                                 f"(<place>:ref:<id>) nor a placements row")
                 o["waits"] = {"from": r["waits_from"], "to": r["waits_to"], "at": at or r["waits_at"]}
+            self._moves_about(o, ref, where)
             at = self._at(r)
             if at:
                 o["at"] = at
@@ -1252,13 +1284,32 @@ class Compiler:
                 o["text"] = text
             out.append(o)
         for zone, place in sorted(self.zones.items()):   # each arrival's trigger box, a marker of the form at the place
+            own = place in self.rows
             z = {"id": zone, "kind": "marker", "enabled": True,
                  "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
-                               "anchor": {"place": place, "rule": "surface"}}}
-            if (NW_PLACES / place).is_dir() and (at := spot_at(self.qid, zone, place)):
+                               "anchor": {"near" if own else "place": place, "rule": "surface"}}}
+            if not own and (NW_PLACES / place).is_dir() and (at := spot_at(self.qid, zone, place)):
                 z["at"] = at                    # its spot in the place's quests.jsonl, as any other placement's
             out.append(z)
         return out
+
+    def _moves_about(self, o: dict, ref: str, where: str) -> None:
+        """What only the view says of a placement that the quest moves about or works again and again: a person's day and
+        errands, what a person sells, and a thing's uses (blocks.md, "Designed, not built")."""
+        if day := self._view_word(ref, "day"):
+            o["day"] = [{"from": d["from"], "to": d["to"], "at": self.use(d["at"], where)} for d in day]
+        if errands := self._view_word(ref, "errands"):
+            o["errands"] = [{"while": e["while"], "at": self.use(e["at"], where), "hours": e["leftFor"]["hours"],
+                             "metres": e["leftFor"]["metres"], "then": self.results(e["then"], f"{where} errand")} for e in errands]
+        if uses := self._view_word(ref, "uses"):
+            o["uses"] = [{"conditions": self.gate(u["when"], f"{where} use") if u.get("when") else [],
+                          "results": self.results(u["does"], f"{where} use")} for u in uses]
+        if sells := self._view_word(ref, "sells"):
+            o["sells"] = list(sells)
+
+    def _any_name(self, i: str) -> str | None:
+        got = self.w.query("SELECT name FROM item WHERE id = ?", i)
+        return (got[0]["name"] if got else None) or _load_order_name(i) or self._stock_name(i)
 
     def _all_refs(self):
         return set(self.rows) | set(self.used_refs)

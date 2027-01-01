@@ -21,6 +21,8 @@ UNITS_PER_M = 70.0
 NEAR = 1500.0
 SPEAKS_FIRST_NEAR = 1500.0
 MAX_COMMANDS = 60
+MORNING, EVENING = 10, 20               # the hours `wait morning` and `wait evening` wait for, and the hour a game begins at
+BESIDE = 600.0                          # how near a named spot a person stands who is said to be at it
 ZONE_HALF = 600.0                       # an arrival box's half size in units (QuestForm.cs ZoneHalf)
 # The message on a must-live death, by the quest's kind (docs/research/writing/morrowind-level-scripting.md section 5, the
 # recommended text; the builder's message boxes carry the same words).
@@ -73,6 +75,10 @@ def new_sheet(race="Argonian", sex="male", **skills) -> dict:
             raise HarnessError(f"sheet: '{k}' is not a skill ({', '.join(SKILLS)})")
         sk[name] = int(v)
     return {"race": race, "sex": sex, "skills": sk}
+
+
+def _in_hours(h, frm, to) -> bool:
+    return frm <= h < to if frm < to else h >= frm or h < to
 
 
 def _dist(a, b) -> float | None:
@@ -137,7 +143,9 @@ class Game:
     # -- loading -------------------------------------------------------------------------------------------------
     def _scan(self, f):
         qid = f["quest"]["id"]
-        rs = [r for s in f["stages"] for r in s["results"]] + [r for ln in f["lines"] for r in ln["results"]]
+        rs = [r for s in f["stages"] for r in s["results"]] + [r for ln in f["lines"] for r in ln["results"]] + \
+            [r for x in f["refs"] for u in x.get("uses") or [] for r in u["results"]] + \
+            [r for x in f["refs"] for u in x.get("errands") or [] for r in u["then"]]
         for r in rs:
             if r["do"] not in RESULTS:
                 raise HarnessError(f"{qid}: result word '{r['do']}' is not one the paper game knows")
@@ -177,12 +185,18 @@ class Game:
                                               "item": item, "count": r.get("count") or 1, "lock": r.get("lock"), "owner": r.get("owner"),
                                               "contents": r.get("contents") or [], "text": r.get("text"),
                                               "talker": None, "quest": f["quest"]["id"],
-                                              "parent": r.get("parent"), "opposite": bool(r.get("parent_opposite"))})
+                                              "parent": r.get("parent"), "opposite": bool(r.get("parent_opposite")),
+                                              **{k: r[k] for k in ("day", "errands", "uses", "sells") if r.get(k)}})
                 for k in ("lock", "owner", "contents", "text", "container", "carried_by"):      # a ref two
                     e[k] = e[k] or (r.get(k) if k not in ("container", "carried_by")                # forms share
                                     else r["placement"].get(k)) or ([] if k == "contents" else None)
                 if key in talkers:
                     e["talker"] = talkers.pop(key)
+        for f in self.forms.values():           # a ref put beside another (an arrival's box at a thing) stands where it does
+            for r in f["refs"]:
+                near = (r["placement"].get("anchor") or {}).get("near")
+                if near in ents and ents[r["id"]]["at"] is None:
+                    ents[r["id"]]["at"] = ents[near]["at"]
         for t in talkers.values():
             ents[t["id"]] = {"id": t["id"], "kind": "person", "enabled": True, "hostile": False,
                              "at": {"cell": t["cell"], "interior": t["interior"], "x": t["x"], "y": t["y"], "z": 0.0},
@@ -217,7 +231,7 @@ class Game:
                 "fired": [], "talking": None, "question": None, "hostile": [],
                 "opened": [], "owned": [], "spells": [], "enemies": [], "perks": [], "mapped": [], "bounty": {}, "rooms": [], "recipes": {}, "ingredients": [], "contents": {k: {c["item"]: c["count"] for c in e["contents"]}
                                            for k, e in self.ents.items() if e["contents"]},
-                "crimes": [], "sheet": sheet, "commands": 0, "ended": False}
+                "crimes": [], "sheet": sheet, "commands": 0, "ended": False, "hour": MORNING, "moved": {}, "left": {}}
 
     # -- the opening -------------------------------------------------------------------------------------------
     def begin(self, start: str | None = None, at: str | None = None) -> str:
@@ -372,9 +386,86 @@ class Game:
             return self.s["pos"]
         if e["container"] or e["carried_by"]:
             return self._pos(e["container"] or e["carried_by"])
-        if hasattr(self, "s") and eid in self.s.get("moved", {}):
-            return self.s["moved"][eid]
+        if hasattr(self, "s"):
+            if eid in self.s.get("dead", ()):
+                return self.s["moved"].get(eid, e["at"])
+            errand = self._errand(eid)
+            if errand:                          # an errand on: she is where it has her, whatever the hour
+                return self._pos(errand["at"])
+            slot = next((d for d in e.get("day") or [] if _in_hours(self.s["hour"], d["from"], d["to"])), None)
+            if slot:
+                return self._pos(slot["at"])
+            if eid in self.s.get("moved", {}):
+                return self.s["moved"][eid]
         return e["at"]
+
+    # -- a person's day and errands, and what is moved behind a fade (blocks.md, "Designed, not built") ------------
+    def _errand(self, eid) -> dict | None:
+        return next((x for x in self.ents[eid].get("errands") or [] if self.s["numbers"].get(x["while"], 0) == 1), None)
+
+    def beside(self, eid, mark) -> bool:
+        a, b = self._pos(eid) if eid else None, self._pos(mark)
+        d = _dist(a, b) if a and b else None
+        return d is not None and d <= BESIDE
+
+    def move_player(self, mark) -> list[str]:
+        p = self._pos(mark)
+        if p is None:
+            raise HarnessError(f"move_player: {mark} has no position in this run")
+        self.s["pos"], self.s["opened"], self.s["talking"] = dict(p), [], None
+        self._visit()
+        return [f"You are at {self.place_name(p)}."] + self._arrive()
+
+    def _kind(self, kind) -> list[str]:
+        items = next((f["kinds"][kind] for f in self.forms.values() if kind in f.get("kinds", {})), None)
+        if items is None:
+            raise HarnessError(f"kind '{kind}' is in no form's `kinds`")
+        return items
+
+    def kind_count(self, kind) -> int:
+        return sum(self.s["items"].get(i, 0) for i in self._kind(kind))
+
+    def take_kind(self, kind, n) -> list[str]:
+        """The first of the kind the player holds, `n` of it in all, as the one removal the engine makes."""
+        out = []
+        for i in self._kind(kind):
+            k = min(n, self.s["items"].get(i, 0))
+            if k:
+                self.s["items"][i] -= k
+                n -= k
+                if not self.s["items"][i]:
+                    del self.s["items"][i]
+                out.append(f"Removed: {self.item_name(i)}" + (f" x{k}" if k > 1 else ""))
+        return out
+
+    def buy(self, arg) -> str:
+        """buy <what>: from a person near you who sells it; a price is the trade menu's own and is not modelled."""
+        sellers = [e for e in self._visible() if self.ents[e].get("sells") and self._alive(e)]
+        for e in sellers:
+            for i in self.ents[e]["sells"]:
+                if arg.strip().lower().lstrip("#") in (i.lower(), self.item_name(i).lower()):
+                    self.s["items"][i] = self.s["items"].get(i, 0) + 1
+                    return f"You buy {self.item_name(i)} from {self.name(e)}."
+        return "Nobody here sells that." if not sellers else \
+            f"{self.name(sellers[0])} sells: " + ", ".join(self.item_name(i) for i in self.ents[sellers[0]]["sells"]) + "."
+
+    def _errands_tick(self, hours) -> list[str]:
+        """Each errand on while the player is farther off than its distance runs down its hours, then ends by its `then`."""
+        out = []
+        for eid, e in self.ents.items():
+            x = self._errand(eid)
+            if x is None:
+                self.s["left"].pop(eid, None)
+                continue
+            d = _dist(self.s["pos"], self._pos(x["at"]))
+            if d is not None and d <= x["metres"] * UNITS_PER_M:
+                self.s["left"].pop(eid, None)
+                continue
+            self.s["left"][eid] = self.s["left"].get(eid, 0) + hours
+            if self.s["left"][eid] >= x["hours"]:
+                self.s["left"].pop(eid)
+                out += self._apply(e["quest"], x["then"], None)
+        return out
 
     def _on(self, eid) -> bool:
         e = self.ents[eid]
@@ -645,7 +736,7 @@ class Game:
         fn = {"look": self.look, "journal": self.journal, "magic": self.magic, "map": self.map, "go": self.go, "talk": self.talk,
               "say": self.say, "take": self.take, "use": self.use, "fight": self.fight, "pick": self.pick,
               "pickpocket": self.pickpocket, "wait": self.wait, "choose": self.choose, "cast": self.cast,
-              "sleep": self.sleep, "brew": self.brew}.get(verb)
+              "sleep": self.sleep, "brew": self.brew, "buy": self.buy}.get(verb)
         if self.s.get("choice") and verb != "choose":
             return "A message box is open. Pick one of its buttons first: choose <label or number>."
         if fn is None:
@@ -655,7 +746,7 @@ class Game:
             if verb != "look":
                 self.s["talking"] = None
                 self.s["question"] = None
-        return fn(arg) if verb not in ("look", "journal", "magic", "map", "wait", "sleep") else fn()
+        return fn(arg) if verb not in ("look", "journal", "magic", "map", "sleep") else fn()
 
     def _find(self, text, pool) -> tuple[str | None, str | None]:
         """An entity among `pool` by the name the player typed: exact, then a unique start, then a unique part."""
@@ -850,7 +941,7 @@ class Game:
             target, travel = self._pos(marks[i - 1][2]), "marker"
         if target is None:
             keys = self._keys().get(a[1:], ()) if a.startswith("#") else self.ents
-            pool = [k for k in keys if self.ents[k]["kind"] != "marker" and self._on(k) and k not in self.s["taken"]
+            pool = [k for k in keys if (self.ents[k]["kind"] != "marker" or a.startswith("#")) and self._on(k) and k not in self.s["taken"]
                     and self._pos(k)]
             e, err = self._find(arg, pool)
             if err:
@@ -900,6 +991,9 @@ class Game:
             for t in f["triggers"]:
                 p = self._pos(t["ref"]) if t["kind"] == "arrive" else None
                 d = _dist(self.s["pos"], p) if p else None
+                if "number" in t and d is not None and d <= ZONE_HALF:     # counted whether or not the quest is on it
+                    self.s["numbers"][t["number"]] = 1
+                    continue
                 if d is not None and d <= ZONE_HALF and self._trig_open(q, t):
                     out += self._set_stage(q, t["sets"], None)
         return out
@@ -1045,7 +1139,8 @@ class Game:
 
     def _tick(self, hours) -> list[str]:
         """Game hours pass: each timer whose clock its prerequisite stage started runs down, and sets its stage at its end."""
-        out, clocks = [], self.s.setdefault("clocks", {})
+        out, clocks = self._errands_tick(hours), self.s.setdefault("clocks", {})
+        self.s["hour"] = (self.s["hour"] + hours) % 24
         for q, f in self.forms.items():
             for t in f["triggers"]:
                 if t["kind"] == "timer" and self._trig_open(q, t):
@@ -1205,6 +1300,9 @@ class Game:
             out += self._open(e)
         elif self._text(e):
             out += [f"You read {self.name(e)}:", self._text(e)]
+        elif self.ents[e].get("uses"):          # a thing worked again and again: the first row that holds now
+            row = next((u for u in self.ents[e]["uses"] if self.holds(self.ents[e]["quest"], u["conditions"], None)), None)
+            out += [f"You use {self.name(e)}."] + (self._apply(self.ents[e]["quest"], row["results"], None) if row else [])
         else:
             out.append(f"You use {self.name(e)}.")
         out += self._fire("use", e)
@@ -1288,6 +1386,8 @@ class Game:
         """A death: the death triggers open now; each who-must-live row within its window shows its kind's message
         (a main or faction quest that has not ended, started or not, as the mortal watch) and fails its quest if it
         runs."""
+        if self.ents[e].get("day") or self.ents[e].get("errands"):     # a body lies where its person stood
+            self.s["moved"][e] = dict(self._pos(e) or {}) or None
         self.s["dead"].append(e)
         out = self._fire("death", e)
         for q, f in self.forms.items():
@@ -1350,8 +1450,13 @@ class Game:
         self.s["opened"] = [e]
         return f"{self.name(e)} carries: {inside}. Take one with: take <thing> unseen, or take <thing> seen."
 
-    def wait(self) -> str:
-        return "\n".join(["You wait an hour."] + self._tick(1))
+    def wait(self, arg="") -> str:
+        """wait: an hour; wait evening, wait morning: until then, as the wait menu does."""
+        to = {"evening": EVENING, "morning": MORNING}.get(arg.strip().lower().removeprefix("until ").strip())
+        if to is None:
+            return "\n".join(["You wait an hour."] + self._tick(1))
+        n = (to - self.s["hour"]) % 24 or 24
+        return "\n".join([f"You wait until {arg.strip().lower().split()[-1]}."] + self._tick(n) + self._speaks_first())
 
     @staticmethod
     def _skill_key(skill) -> str:

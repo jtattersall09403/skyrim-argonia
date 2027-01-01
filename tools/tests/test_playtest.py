@@ -113,6 +113,7 @@ COND_ARGS = {
     "skill_at_least": {"skill": "Speech", "value": 10}, "alive": {"ref": CONTACT}, "dead": {"ref": CONTACT},
     "speaker_is": {"ref": CONTACT}, "regard_at_least": {"ref": CONTACT, "value": 0},
     "race_is": {"value": "Argonian"}, "sex_is": {"value": "male"}, "spoken_before": {}, "not_spoken_before": {},
+    "speaker_at": {"ref": CONTACT}, "kind_count_at_least": {"kind": "drink", "count": 1},
 }
 SPELL, FAC = "017122:Skyrim.esm", "039F26:Skyrim.esm"
 PERK, CELL = "0BE123:Skyrim.esm", "0A0100:Example.esp"
@@ -129,7 +130,7 @@ RESULT_ARGS = {
     "add_perk": {"perk": PERK}, "remove_perk": {"perk": PERK}, "mark_on_map": {"ref": DOOR},
     "set_bounty": {"faction": FAC, "amount": 40}, "own_room": {"cell": CELL}, "raise_skill": {"skill": "Sneak", "by": 4},
     "open_recipe": {"item": "item.x", "at": "cookpot", "needs": [{"item": "item.y", "count": 2}]}, "learn_ingredient": {"item": "item.y"},
-    "kill": {"ref": CONTACT}, "fade": {"to": "black"}, "character_menu": {},
+    "move_player": {"to": CONTACT}, "take_kind": {"kind": "drink", "count": 1}, "kill": {"ref": CONTACT}, "fade": {"to": "black"}, "character_menu": {},
     "choice": {"text": "Pick.", "buttons": [{"label": "A", "stage": 20, "conditions": []},
                                             {"label": "B", "stage": 30, "conditions": []}]},
     "fight_to_yield": {"ref": CONTACT}, "learn_power": {"spell": SPELL},
@@ -148,7 +149,7 @@ def test_every_schema_word_is_handled():
 
 @pytest.mark.parametrize("word", sorted(COND_ARGS))
 def test_each_condition_evaluates(word):
-    g = game(extra_names={"item.x": "Ring"})
+    g = game({**form(), "kinds": {"drink": ["item.x"]}}, extra_names={"item.x": "Ring"})
     assert g.holds(Q, [{"is": word, **COND_ARGS[word]}], CONTACT) in (True, False)
 
 
@@ -167,6 +168,7 @@ def test_each_result_is_said_from_a_line(word):
     f["lines"][0]["first_stage"] = f["lines"][1]["first_stage"] = 30      # keep the speaks-first line quiet
     f["lines"][0]["last_stage"] = f["lines"][1]["last_stage"] = 30
     f["objectives"][0]["targets"] = ["npc.example.roll-man"]
+    f["kinds"] = {"drink": ["item.x"]}
     g = game(f, extra_names={"item.x": "Ring", "item.y": "Reed", SPELL: "Shadow", PERK: "Agility"})
     g.do("talk gang boss")
     out = g.do("say probe")

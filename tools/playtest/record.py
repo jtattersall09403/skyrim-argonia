@@ -27,23 +27,27 @@ from tools.playtest import milestone as M
 from tools.playtest.game import HarnessError
 
 LOCKPICK = "item.lockpick"
+KINDS = {k: v["items"] for k, v in json.loads((Path(__file__).resolve().parents[1] / "questform" / "item_kinds.json").read_text(encoding="utf-8")).items()
+         if k[0] != "_"}
+MORNING, EVENING = 10, 20
 STATE_TERMS = {"all", "any", "not", "questStage", "stageEverReached", "hasItem", "flag", "counterAtLeast", "npcAlive",
-               "yielded", "takenInSight"}
+               "yielded", "takenInSight", "hasKind"}
 COND_TERMS = {"all", "any", "not", "topicHeardFrom", "hasItem", "goldAtLeast", "skillAtLeast", "npcAlive",
               "questStage", "stageEverReached", "flag", "objectiveComplete", "counterAtLeast", "spellCastNear",
-              "placeEntered", "sequenceStruck", "sequenceWrong", "yielded", "takenInSight"}
+              "placeEntered", "sequenceStruck", "sequenceWrong", "yielded", "takenInSight",
+              "speakerAt", "hasKind"}
 ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "removeGold", "setFlag", "enableRef",
              "disableRef", "giveOwnership", "setStage", "killRef", "showMessage", "fadeToBlack", "showChoice",
              "endingScene", "setPlayerName", "killNpc", "raiseSkill", "grantMapMarker", "setFactionRank", "makePeace", "joinFaction", "expel",
              "makeEnemy", "grantAbility", "giveHome", "addCounter", "setDoorAccess", "learnPower",
              "changeDisposition", "fightToYield", "giveAlly", "removeAbility",
-             "speakerHostile"}
+             "speakerHostile", "movePlayer", "movePerson", "takeKind"}
 COMMANDS = ("look", "journal", "talk", "say", "take", "use", "read", "fight", "pick", "pickpocket", "go", "answer",
-            "choose", "name") + D.COMMANDS
+            "choose", "name", "wait", "buy") + D.COMMANDS
 HELP = ("Commands: look, journal, talk <person>, say <topic or number> [pass|fail], take <thing>, use <thing or door>, "
         "read <thing>, fight <who> win|lose, pick <lock> win|fail, pickpocket <person> win|fail, "
         "go <place, person, thing or marker N>, choose <button label or number> (when a message box has buttons), "
-        "name <your name> (when the game asks it), answer '<text>'.")
+        "name <your name> (when the game asks it), wait [morning|evening], buy <thing> (from somebody who sells it), answer '<text>'.")
 
 
 class NeedCheck(Exception):
@@ -319,6 +323,13 @@ def check(q: dict, pages: dict | None = None) -> list[str]:
         if not h.get("setsFlag"):
             bad.append(f"hook on {h.get('thing')}: no setsFlag")
     for ref, r in R.rows.items():
+        for what in ("day", "errands"):
+            bad += [f"placement {ref}: {what} at {x.get('at')} is not a marker of the record" for x in r.get(what) or []
+                    if (R.rows.get(x.get("at")) or {}).get("kind") != "marker"]
+        for e in r.get("errands") or []:
+            bad += _act_faults(R, e.get("then"), f"placement {ref} errand")
+        for u in r.get("uses") or []:
+            bad += _cond_faults(R, u.get("when"), f"placement {ref} use") + _act_faults(R, u.get("does"), f"placement {ref} use")
         room = (r.get("anchor") or {}).get("room")
         if "room" in (r.get("anchor") or {}) and not (isinstance(room, str) and room.strip()):
             bad.append(f"placement {ref}: anchor room is empty (the room's name as its door shows it)")
@@ -350,6 +361,12 @@ def _cond_faults(R, c, where) -> list[str]:
             elif len(args) > 1 and R.topic[args[0]].get("person") != args[1]:
                 bad.append(f"{where}: topicHeardFrom {args[0]} from {args[1]}, but the topic is "
                            f"{R.topic[args[0]].get('person')}'s")
+        if k == "placeEntered" and str(args[0]).startswith(("mark.", "thing.", "npc.", "door.")) and args[0] not in R.rows:
+            bad.append(f"{where}: placeEntered {args[0]} is not a placement")
+        if k == "speakerAt" and (R.rows.get(args[0]) or {}).get("kind") != "marker":
+            bad.append(f"{where}: speakerAt {args[0]} is not a marker of the record")
+        if k == "hasKind" and args[0] not in KINDS:
+            bad.append(f"{where}: hasKind {args[0]} is not a kind of tools/questform/item_kinds.json")
         if k == "takenInSight" and not (len(args) == 2 and all(R.known(x) for x in args)):
             bad.append(f"{where}: takenInSight {args} is not [a thing, a person] of the record")
         if k in ("hasItem", "npcAlive", "yielded") and args and not R.known(args[0]):
@@ -392,6 +409,11 @@ def _act_faults(R, v, where) -> list[str]:
         if k == "showMessage" and args and isinstance(args[0], str) and args[0] not in R.messages \
                 and re.fullmatch(r"[\w.-]+", args[0]):
             bad.append(f"{where}: showMessage {args[0]} is neither a row of messages nor a text")
+        if k in ("movePlayer", "movePerson") and (len(args) != (1 if k == "movePlayer" else 2) or
+                                                  (R.rows.get(args[-1]) or {}).get("kind") != "marker"):
+            bad.append(f"{where}: {k} {args} ends at a marker of the record")
+        if k == "takeKind" and args[0] not in KINDS:
+            bad.append(f"{where}: takeKind {args[0]} is not a kind of tools/questform/item_kinds.json")
         if k == "showChoice":
             c = args[0] if args and isinstance(args[0], dict) else {}
             if not c.get("text") or not c.get("buttons"):
@@ -464,7 +486,8 @@ class Game:
                 "at": None, "taken": [], "enabled": {}, "unlocked": [], "opened": [], "talking": None, "menu": [],
                 "ended": None, "pending": [], "want_notes": False, "over": False, "milestones": [], "commands": 0,
                 "choice": None, "ask_name": False, "name": None, "counters": {}, "doors": {}, "skills": {},
-                "ranks": {}, "peace": {}, "spells": [], "scenes": [], "loaded": {}, "dungeons": {}, "read": []}
+                "ranks": {}, "peace": {}, "spells": [], "scenes": [], "loaded": {}, "dungeons": {}, "read": [],
+                "hour": MORNING, "moved": {}, "left": {}}
 
     # -- state reads
     def stage(self) -> dict:
@@ -485,8 +508,42 @@ class Game:
             return self.where(r["container"])
         if r.get("carriedBy"):
             return self.where(r["carriedBy"])
-        pl = (r.get("anchor") or {}).get("place")
-        return pl if pl in self.pages else self.R.home(ref)
+        mark = self._mark(ref)
+        if mark:
+            return self.where(mark)
+        a = r.get("anchor") or {}
+        if a.get("place") in self.pages and (not a.get("room") or self._on_page(ref)):
+            return a["place"]
+        return self.R.home(ref)
+
+    def _on_page(self, ref) -> bool:
+        return any(ref in (D.part(st, self.R.id).get("has") or []) for p in self.pages.values() for st in p["stops"])
+
+    def _mark(self, ref) -> str | None:
+        """The spot a person or thing is at, when it isn't its own: where it fell or was moved to, where an errand has it, or
+        where its day has it at this hour."""
+        s, r = self.s, self.R.rows.get(ref) or {}
+        if ref in s["dead"]:
+            return s["moved"].get(ref)
+        errand = self._errand(ref)
+        if errand:
+            return errand["at"]
+        slot = next((d for d in r.get("day") or [] if (d["from"] <= s["hour"] < d["to"] if d["from"] < d["to"]
+                                                       else s["hour"] >= d["from"] or s["hour"] < d["to"])), None)
+        return slot["at"] if slot else s["moved"].get(ref)
+
+    def _errand(self, ref) -> dict | None:
+        return next((e for e in (self.R.rows.get(ref) or {}).get("errands") or [] if self.s["flags"].get(e["while"])), None)
+
+    def _came(self, at) -> bool:
+        """Whether the player has come to a place (a room of it counts) or to one of the record's own spots and things."""
+        d = self.walk()
+        if d and d.s["in"] and D.part(d.stop, self.R.id).get("enters") == at:
+            return True
+        if at in self.R.rows:
+            return self.where(at) is not None and self._here(at)
+        return self.s["at"] == at or any((r.get("anchor") or {}).get("room") == self.s["at"] and r["anchor"].get("place") == at
+                                         for r in self.R.rows.values())
 
     def walk(self):
         """The dungeon the player stands in, when it's one that is walked by its page."""
@@ -593,8 +650,12 @@ class Game:
         if k == "takenInSight":
             return list(args) in s.get("in_sight", [])
         if k == "placeEntered":
-            d = self.walk()
-            return self.s["at"] == args[0] or bool(d) and d.s["in"] and D.part(d.stop, self.R.id).get("enters") == args[0]
+            return self._came(args[0])
+        if k == "speakerAt":
+            who = s["talking"]
+            return who is not None and (self._mark(who) == args[0] or not self._mark(who) and self.where(who) == self.where(args[0]))
+        if k == "hasKind":
+            return sum(s["items"].get(i, 0) for i in KINDS[args[0]]) >= (args[1] if len(args) > 1 else 1)
         if k in ("sequenceStruck", "sequenceWrong"):
             # the game's count (QuestForm's sequence): a right piece counts on, the first begins
             # the order again whenever it is struck, any other out of its place is wrong and resets it
@@ -697,6 +758,21 @@ class Game:
                 self.s["enabled"][a[0]] = k == "enableRef"
             elif k in ("giveOwnership", "changeDisposition"):   # nothing the player reads on paper
                 pass
+            elif k == "movePlayer":
+                self.s["at"], self.s["talking"] = self.where(a[0]), None
+                out.append(f"You are at {self.R.place_name(self.s['at'])}.")
+            elif k == "movePerson":
+                self.s["moved"][a[0]] = a[1]
+            elif k == "takeKind":
+                n = a[1] if len(a) > 1 else 1
+                for i in KINDS[a[0]]:
+                    gone = min(n, self.s["items"].get(i, 0))
+                    if gone:
+                        n -= gone
+                        self.s["items"][i] -= gone
+                        if not self.s["items"][i]:
+                            self.s["items"].pop(i)
+                        out.append(f"Removed: {self._iname(i)}")
             elif k == "showMessage":
                 out.append(self._box(self.R.message(a[0])))
             elif k == "fadeToBlack":
@@ -943,10 +1019,17 @@ class Game:
         if m and verb in ("say", "take", "use", "read", "talk"):
             self.word, arg = m.group(1).lower(), arg[:m.start()]
         before = copy.deepcopy(self.s)
+        stood = {r: self._mark(r) for r in self.R.rows if r not in self.s["dead"]}
         if verb not in ("say", "journal", "choose", "name"):
             self.s["talking"] = None
         try:
             out = getattr(self, "c_" + verb)(arg)
+            for r in self.s["dead"]:            # a body lies where its person stood
+                if stood.get(r):
+                    self.s["moved"][r] = stood[r]
+            for r, row in self.R.rows.items():
+                if row.get("arrivalSets") and not self.s["flags"].get(row["arrivalSets"]) and self._came(r):
+                    self.s["flags"][row["arrivalSets"]] = True
             out = "\n".join([out] + self.advance()) if out else "\n".join(self.advance())
         except NeedCheck as e:
             self.s = before
@@ -978,7 +1061,8 @@ class Game:
 
     def _out_of(self, d, said) -> str:
         if not d.s["in"]:
-            self.s["at"] = f"Outside {d.design['name']}"
+            self.s["at"] = next((r["anchor"]["room"] for r in self.R.rows.values() if (r.get("anchor") or {}).get("room")
+                                 and r["anchor"].get("place") == d.place), f"Outside {d.design['name']}")
         return said
 
     def _find(self, text, pool) -> str | None:
@@ -1215,7 +1299,38 @@ class Game:
             held = [self.R.must_name(x) for x in contents] + ([f"{gold} gold (taken)"] if gold else []) \
                 + (["other goods worth taking"] if len(goods) > bool(gold) else [])
             return "\n".join(pre + [f"{self.R.must_name(r)} holds: " + ("; ".join(held) or "nothing")])
-        return "\n".join(pre + [f"You use {self.R.must_name(r)}."])
+        uses = (self.R.rows.get(r) or {}).get("uses") or []
+        row = next((u for u in uses if self.holds(u.get("when"))), None)
+        return "\n".join(pre + [f"You use {self.R.must_name(r)}."] + (self.apply(row["does"]) if row else []))
+
+    def c_wait(self, arg="") -> str:
+        """An hour, or until the morning or the evening, as the wait menu does; an errand runs down its hours while the
+        player is somewhere else, and then ends."""
+        to = {"evening": EVENING, "morning": MORNING}.get(arg.strip().lower().removeprefix("until ").strip())
+        n = 1 if to is None else (to - self.s["hour"]) % 24 or 24
+        self.s["hour"] = (self.s["hour"] + n) % 24
+        out = ["You wait an hour." if to is None else f"You wait until {'evening' if to == EVENING else 'morning'}."]
+        for r in self.R.rows:
+            e = self._errand(r)
+            if e is None or self.where(e["at"]) == self.s["at"] or self.walk() and \
+                    (self.R.rows[e["at"]].get("anchor") or {}).get("place") == self.s["at"]:
+                self.s["left"].pop(r, None)
+                continue
+            self.s["left"][r] = self.s["left"].get(r, 0) + n
+            if self.s["left"][r] >= e["leftFor"]["hours"]:
+                self.s["left"].pop(r)
+                out += self.apply(e["then"])
+        return "\n".join(out + ([] if self.walk() else ["", self.here_lines()]))
+
+    def c_buy(self, arg) -> str:
+        sellers = [r for r in self.visible() if (self.R.rows[r].get("sells")) and self._alive(r)]
+        for r in sellers:
+            for i in self.R.rows[r]["sells"]:
+                if arg.strip() and arg.lower().strip().strip("'\"") in self._iname(i).lower():
+                    self.s["items"][i] = self.s["items"].get(i, 0) + 1
+                    return f"You buy {self._iname(i)} from {self.R.must_name(r)}."
+        return "Nobody here sells that." if not sellers else \
+            f"{self.R.must_name(sellers[0])} sells: " + ", ".join(self._iname(i) for i in self.R.rows[sellers[0]]["sells"]) + "."
 
     def c_read(self, arg) -> str:
         held = [x for x in list(self.R.rows) + list(self.R.things) if self.R.item_id(x) in self.s["items"]]

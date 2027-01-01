@@ -136,11 +136,11 @@ def test_each_broken_copy_fails_exactly_its_rule(breaks, rule):
 
 def test_vocabularies_are_closed():
     f = example()
-    stage(f, 40)["results"].append({"do": "move_player", "ref": "door.example.hold"})
+    stage(f, 40)["results"].append({"do": "teleport_player", "ref": "door.example.hold"})
     line(f, "contact.work")["conditions"].append({"is": "time_of_day", "value": "night"})
     got = rules.check(f)
     assert {r for r, _ in got} == {"vocabulary"} and len(got) == 2
-    assert any("unknown word 'move_player'" in m for _, m in got)
+    assert any("unknown word 'teleport_player'" in m for _, m in got)
 
 
 def test_nothing_else_may_appear():

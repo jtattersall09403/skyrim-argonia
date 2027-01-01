@@ -155,14 +155,16 @@ def _at(g, e, fightable, used, picks) -> list[tuple]:
                 out.append(("talk", e, ""))
                 if g._listing(e):
                     out.append(("pickpocket", e, ""))
+                if x.get("sells") and not any(s["items"].get(i) for i in x["sells"]):   # one of it, never a hoard
+                    out.append(("buy", None, x["sells"][0]))
             if e in fightable:
                 out.append(("fight", e, "win"))
         elif g._listing(e):
             out.append(("use", e, ""))
         return out
-    if x["kind"] == "door" or e in g.holders or g._text(e) or e in used:
+    if x["kind"] == "door" or e in g.holders or g._text(e) or e in used or x.get("uses"):
         out.append(("use", e, "unseen"))
-    if x["kind"] == "thing" and e not in g.holders:
+    if x["kind"] == "thing" and e not in g.holders and not x.get("uses") and e not in g.__dict__.get("_boxed", ()):
         out.append(("take", e, "unseen"))
         if any(t.get("seen") and t["ref"] == e for f in g.forms.values() for t in f["triggers"]):
             out.append(("take", e, "seen"))     # a taking in someone's sight, where the quest turns on it
@@ -180,6 +182,10 @@ def actions(g, fightable: set[str], speakers: set[str], refs: set[str] | None = 
         out += [(("say", None, str(i), m[0]),) for i, m in enumerate(g._answers(), 1) if m[1] == "line"]
     used = {t["ref"] for f in g.forms.values() for t in f["triggers"] if t["kind"] in ("use", "open")}
     picks = s["items"].get(G.LOCKPICK, 0) > 0
+    arrive = {t["ref"] for f in g.forms.values() for t in f["triggers"] if t["kind"] == "arrive"}
+    g._boxed = {(r["placement"].get("anchor") or {}).get("near") for f in g.forms.values() for r in f["refs"] if r["id"] in arrive}
+    if any(x.get("day") for x in g.ents.values()):      # somebody's day turns on the hour
+        out.append((("wait", None, "morning" if s["hour"] >= 18 else "evening"),))
     here = [e for e in g._visible() if refs is None or e in refs]
     for e in here:
         out += [(step,) for step in _at(g, e, fightable, used, picks)]
@@ -187,6 +193,8 @@ def actions(g, fightable: set[str], speakers: set[str], refs: set[str] | None = 
         if h in g.ents and g._near(h):
             out += [(("take", k, "unseen"),) for _, k in g._inside(h)]
     for e, x in g.ents.items():
+        if x["kind"] == "marker" and e in arrive and g._pos(e) is not None and (refs is None or e in refs):
+            out.append((("go", e, ""),))        # an arrival with nobody and nothing beside it
         if e in here or x["kind"] == "marker" or not g._loose(e) or not g._on(e) or g._pos(e) is None or \
                 (refs is not None and e not in refs):
             continue
@@ -580,6 +588,8 @@ class Reads:
         self.refs, self.numbers, self.factions, self.lines, self.triggered = set(), set(), set(), set(), set()
         self.quests, self.stages, self.staged = set(rest), {}, set()   # whole entries; done stages read; stage read
         self.spoken, self._at, self._by, self._exact, self._g, self._negated = False, [], [], set(), None, set()
+        self.kinds = {i for f in forms.values() for v in f.get("kinds", {}).values() for i in v}     # counted together
+        self.hours = any(r.get("day") or r.get("errands") for f in forms.values() for r in f["refs"])
         parts = [(forms[x], None) for x in rest] + [(forms[d], _lingering(forms[d])) for d in ended]
         for f, lines in parts:
             whole = lines is None
@@ -599,6 +609,12 @@ class Reads:
                     self.stages.setdefault(st["quest"], set()).add(st["quest_stage"])
                 for s in f["stages"]:
                     self._results(s["results"], once=True)
+                for r in f["refs"]:
+                    self.numbers |= {x["while"] for x in r.get("errands") or []}
+                    for u in r.get("uses") or []:
+                        self.numbers |= {c["number"] for c in u["conditions"] if "number" in c}
+                        self._results(u["results"], once=False)
+                self.numbers |= {t["number"] for t in f["triggers"] if "number" in t}
             self.lines |= {ln["id"] for ln in lines}
             self.refs |= {ln["speaker"] for ln in lines}
             for c in [c for ln in lines for c in ln["conditions"]]:
@@ -626,7 +642,7 @@ class Reads:
         """The fields of a state `key` reads, but pos and talking (read only while a container is open or a question
         waits)."""
         return ("quests", "gold", "items", "numbers", "factions", "regard", "switched", "locked", "contents", "fired",
-                "opened", "ended", "sheet", "dead", "hostile", "owned", "taken", "question") + \
+                "opened", "ended", "sheet", "dead", "hostile", "owned", "taken", "question", "hour", "left") + \
             (("spoken",) if self.spoken else ())
 
     def _results(self, rs, once: bool):
@@ -732,7 +748,9 @@ class Reads:
                 _among(s["dead"], refs), _among(s["hostile"], refs), _among(s["owned"], refs),
                 _among(s["taken"], self._kept), _among(s["spoken"], refs) if self.spoken else None,
                 (_frozen(question), s["talking"]) if question else None,
-                _frozen(s["pos"]) if opened or question else None)
+                _frozen(s["pos"]) if opened or question else None,
+                (s["hour"], _rows(s["left"].items())) if self.hours else None,
+                _rows((i, n) for i, n in s["items"].items() if i in self.kinds) if self.kinds else ())
         return base, tuple(amount[i] for i in more)
 
 

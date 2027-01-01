@@ -77,7 +77,7 @@ RECORDS = Path("newworld/story/quests")
 # place's promise list (read by the place's promises check alone)
 NOT_READ = re.compile(r"^(docs/|\.claude/|story/(design|playtests|lore)/|tooling/|tools/(tests|playtest)/"
                       r"|newworld/places/[^/]+/promises\.jsonl$)|\.md$")
-WAITS = {"check:not-placed", "check:door-new"}      # tools/questform/rules.py WAITS_ON_PLACE
+WAITS = {"check:not-placed", "check:door-new", "check:block-owed"}      # tools/questform/rules.py WAITS_ON_PLACE
 UNFIT = re.compile(r"^(quest\.\S+): does not fit \((.*)\)$")
 AT = re.compile(r"(?:set its spot at|drafted at|until) ([a-z0-9]+(?:-[a-z0-9]+)*)")
 

@@ -36,7 +36,12 @@ REGARD_MIN, REGARD_MAX = -4, 4
 MAX_WAYS = 50000
 
 # What only the quest's place can supply (a spot, its own door): every other rule is still judged while these wait.
-WAITS_ON_PLACE = {"not-placed", "door-new"}
+WAITS_ON_PLACE = {"not-placed", "door-new", "block-owed"}
+# What the form can say and the builder can't make yet (docs/design/blocks.md, "Designed, not built"): a quest that uses one waits
+# for it, as it waits for a place. A word leaves this table in the commit that proves its block in the game.
+NOT_BUILT = {"speaker_at": "a line said at one spot only", "kind_count_at_least": "any item of a kind", "take_kind": "any item of a kind",
+             "move_player": "the player moved behind a fade", "errands": "a person's errand", "uses": "a thing worked again and again",
+             "counted": "an arrival that is only counted"}
 
 RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "placement", "not-placed", "lock", "owner", "contents",
          "item-id", "journal-text", "text-ascii",
@@ -44,7 +49,7 @@ RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "pl
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
          "result-limits", "speaks-first-leads", "leads", "arrival", "same-thing", "stage-order", "trigger", "speaks-first", "answer", "prompt",
          "speaker", "hostile", "created", "line-said", "regard-range", "objective-left", "late-trigger", "check-label",
-         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue", "prompt-self", "door-new", "sought-waits")
+         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue", "prompt-self", "door-new", "sought-waits", "block-owed", "moves-about")
 
 # A check on a prompt, as Skyrim shows it: in brackets, "(Persuade)" for Speech, the skill's name for any other,
 # "(<n> gold)" for gold; never a threshold.
@@ -213,6 +218,14 @@ class Form:
             return base["id"]
         return ref_id
 
+    def errands(self):
+        return [(r, e) for r in self.refs.values() for e in r.get("errands") or []]
+
+    def _home(self) -> set:
+        """The refs that an errand's end puts back as they began (a boat rowed over and brought home): they come and go by
+        numbers, so a stage reads them as they began."""
+        return {x["ref"] for _, e in self.errands() for x in e["then"] if x["do"] in ("switch_on", "switch_off")}
+
     def switches(self):
         """(stage from which it holds, ref, on) for every switch: a stage's own at that stage; a line's at the stage
         it sets, else (counted against the player) an off from its first stage and an on from its last."""
@@ -221,10 +234,11 @@ class Form:
             out += [(n, r["ref"], r["do"] == "switch_on") for r in s["results"] if r["do"] in ("switch_on", "switch_off")]
             # bringing a person to the player switches them on beside the player (blocks.md: the visitor)
             out += [(n, r["ref"], True) for r in s["results"] if r["do"] == "bring_to_player"]
+        home = self._home()
         for ln in self.lines:
             sets = _stage_sets(ln["results"])
             for r in ln["results"]:
-                if r["do"] in ("switch_on", "switch_off"):
+                if r["do"] in ("switch_on", "switch_off") and r["ref"] not in home:
                     on = r["do"] == "switch_on"
                     at = min(sets) if sets else (ln["last_stage"] if on else ln["first_stage"])
                     out.append((at, r["ref"], on))
@@ -289,6 +303,8 @@ def _named_refs(fm: Form):
         for r in results:
             if "ref" in r:
                 yield where, r["ref"]
+            if r["do"] in ("move_player", "move_to"):
+                yield where, r["to"]
     for ln in fm.lines:
         w = f"line {ln['id']}"
         yield w, ln["speaker"]
@@ -296,8 +312,9 @@ def _named_refs(fm: Form):
         for c in ln["conditions"]:
             if "ref" in c:
                 yield w, c["ref"]
-    for s in fm.f["stages"]:
-        yield from from_results(f"stage {s['number']}", s["results"])
+    for w, res in _all_results(fm):
+        if not w.startswith("line "):
+            yield from from_results(w, res)
     for o in fm.f["objectives"]:
         for t in o["targets"]:
             yield f"objective {o['number']}", t
@@ -314,6 +331,10 @@ def _named_refs(fm: Form):
         for box in (r["placement"].get("container"), r["placement"].get("carried_by")):
             if box:
                 yield f"ref {r['id']}", box
+        for x in (r.get("day") or []) + (r.get("errands") or []):
+            yield f"ref {r['id']}", x["at"]
+        for u in r.get("uses") or []:
+            yield from ((f"ref {r['id']} use", c["ref"]) for c in u["conditions"] if "ref" in c)
 
 
 def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
@@ -341,6 +362,8 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
     out += [("vocabulary", f"line {ln['id']}: if_held is a stage's result (checked as the stage begins)")
             for ln in fm.lines if any("if_held" in r for r in ln["results"])]
     out += _placement(fm)
+    out += _moves_about(fm)
+    out += _not_built(fm)
     out += _lock_owner_contents(fm)
     out += _actor_dialogue(fm)
     waits = {r for r, _ in out}
@@ -780,6 +803,9 @@ def _left(fm: Form):
 def _all_results(fm: Form):
     yield from ((f"stage {s['number']}", s["results"]) for s in fm.f["stages"])
     yield from ((f"line {ln['id']}", ln["results"]) for ln in fm.lines)
+    for r in fm.f["refs"]:
+        yield from ((f"ref {r['id']} errand", e["then"]) for e in r.get("errands") or [])
+        yield from ((f"ref {r['id']} use", u["results"]) for u in r.get("uses") or [])
 
 
 def _hand_in(fm: Form):
@@ -859,6 +885,47 @@ def _placement(fm: Form):
             out.append(("not-placed", f"ref {r['id']}: not placed yet: set its spot at {p['anchor']['place']} in "
                                       "the place studio's Quests layer"))
     return out
+
+
+def _moves_about(fm: Form):
+    """A person's day and errands, a thing worked again and again, the player moved, and a line said at one spot
+    (blocks.md, "Designed, not built"): spots are markers; the player and a person are moved behind a fade; an errand's end
+    and a thing's use set no stage, since each may come again; an errand ends by clearing the number that it runs on."""
+    out, marker = [], lambda r: (fm.refs.get(r) or {}).get("kind") == "marker"
+    for ln in fm.lines:
+        out += [("moves-about", f"line {ln['id']}: speaker_at names {c['ref']}, which is not a marker") for c in ln["conditions"]
+                if c["is"] == "speaker_at" and not marker(c["ref"])]
+    for where, res in _all_results(fm):
+        black = False
+        for x in res:
+            if x["do"] == "fade":
+                black = x["to"] == "black"
+            elif x["do"] in ("move_player", "move_to"):
+                if not marker(x["to"]):
+                    out.append(("moves-about", f"{where} moves to {x['to']}, which is not a marker"))
+                if not black and (where.startswith("line ") or " use" in where):
+                    out.append(("moves-about", f"{where} {x['do']}: nobody is moved in sight: fade to black first"))
+    for r in fm.f["refs"]:
+        for x in (r.get("day") or []) + (r.get("errands") or []):
+            if r["kind"] != "person" or not marker(x["at"]):
+                out.append(("moves-about", f"ref {r['id']}: a day and an errand are a person's, each at a marker ({x['at']})"))
+        for e in r.get("errands") or []:
+            if {"do": "set_number", "number": e["while"], "value": 0} not in e["then"]:
+                out.append(("moves-about", f"ref {r['id']}: the errand on {e['while']} doesn't clear it as it ends"))
+        if r.get("uses") and r["kind"] != "thing":
+            out.append(("moves-about", f"ref {r['id']}: uses are a thing's"))
+        for res in [e["then"] for e in r.get("errands") or []] + [u["results"] for u in r.get("uses") or []]:
+            if _stage_sets(res):
+                out.append(("moves-about", f"ref {r['id']}: an errand's end or a use sets a stage, and each may come again"))
+    return out
+
+
+def _not_built(fm: Form):
+    words = [c["is"] for ln in fm.lines for c in ln["conditions"]] + [x["do"] for _, res in _all_results(fm) for x in res]
+    words += [k for r in fm.f["refs"] for k in ("errands", "uses") if r.get(k)]
+    words += ["counted" for t in fm.f["triggers"] if t["kind"] == "arrive" and "number" in t]
+    return [("block-owed", f"{NOT_BUILT[w]} ({w}) is designed and not built (docs/design/blocks.md)")
+            for w in sorted(set(words) & set(NOT_BUILT))]
 
 
 def _lock_owner_contents(fm: Form):
@@ -1039,6 +1106,13 @@ def _told_ahead(fm: Form, ln, n) -> bool:
                        for x in fm.open_lines(m)) for m in fm.numbers)
 
 
+def _one_of_several(fm: Form, ln, n) -> bool:
+    """One of several people who can each tell the player the same step (asking round a town): the objective marks one of
+    them, and the rest move the quest the same way."""
+    return any(x["speaker"] != ln["speaker"] and set(_stage_sets(x["results"])) == set(_stage_sets(ln["results"]))
+               and any(x["speaker"] in o["targets"] for o in fm.active_objectives(n)) for x in fm.open_lines(n))
+
+
 def _asked(fm: Form):
     out = []
 
@@ -1057,7 +1131,8 @@ def _asked(fm: Form):
         if not _stage_sets(ln["results"]):
             continue
         for n in fm.numbers:
-            if fm.opens(ln, n) and asking(n) and not targeted(ln["speaker"], n) and not _told_ahead(fm, ln, n):
+            if fm.opens(ln, n) and asking(n) and not targeted(ln["speaker"], n) \
+                    and not _told_ahead(fm, ln, n) and not _one_of_several(fm, ln, n):
                 out.append(("asked-is-target", f"line {ln['id']} moves the quest at stage {n} and no objective "
                             f"active there targets its speaker {ln['speaker']}"))
     return out
@@ -1107,6 +1182,7 @@ def _sought(fm: Form):
             if (not r or r["kind"] != "person" or "existing" in r["placement"] or r.get("held") or r.get("hostile")
                     or (place := (r["placement"].get("anchor") or {}).get("place")) in (None, "proving-ground")
                     or str(place).startswith(("bmv.", "sketch:"))
+                    or r.get("day")         # she keeps a day that the player is told: where she is, and when
                     or not any(ln["speaker"] == t and ln["first_stage"] <= n <= ln["last_stage"]
                                for ln in fm.lines for n in live)):
                 continue
@@ -1180,7 +1256,7 @@ def _completes(fm: Form):
                 for ln in fm.open_lines(s):
                     concerns = {ln["speaker"]} | {x["item"] for x in ln["conditions"] + ln["results"] if "item" in x}
                     if t in _stage_sets(ln["results"]) and not concerns & set(o["targets"]) \
-                            and not _told_ahead(fm, ln, s):
+                            and not _told_ahead(fm, ln, s) and not _one_of_several(fm, ln, s):
                         out.append(("completes-on-target", f"objective {o['number']} is completed by line "
                                     f"{ln['id']}, whose speaker {ln['speaker']} is not one of its targets"))
                 for tr in fm.open_triggers(s):
