@@ -654,6 +654,25 @@ def _builder(fm: Form):
             if ln["kind"] == "answer" and ln["id"] not in asked]
     out += [("answer", f"line {ln['id']} answers with {a}, which is not an answer line") for ln in fm.lines
             for a in ln["answers"] if a in by_id and by_id[a]["kind"] != "answer"]
+    # an answer that moves the quest on has to be there at each stage it waits at: the talk that leads to it can be opened then
+    asks = {}
+    for ln in fm.lines:
+        for a in ln["answers"]:
+            asks.setdefault(a, []).append(ln)
+    for ln in fm.lines:
+        if ln["kind"] != "answer" or not any(r["do"] == "set_stage" for r in ln["results"]):
+            continue
+        for st in (n for n in sorted(fm.stages) if ln["first_stage"] <= n <= ln["last_stage"]):
+            todo, met, opens = [ln], set(), ln["id"] not in asked
+            while todo and not opens:
+                x = todo.pop()
+                if x["id"] not in met and x["first_stage"] <= st <= x["last_stage"]:
+                    met.add(x["id"])
+                    opens = x["kind"] != "answer"
+                    todo += asks.get(x["id"], [])
+            if not opens:
+                out.append(("answer", f"answer line {ln['id']} moves the quest on at stage {st}, and no line that can be "
+                            "said first at that stage leads to it"))
     out += [("prompt", f"{ln['kind']} line {ln['id']} has no prompt") for ln in fm.lines
             if ln["kind"] in ("topic", "answer") and not ln["prompt"]]
     out += [("speaker", f"line {ln['id']}: {ln['speaker']} is not a person") for ln in fm.lines

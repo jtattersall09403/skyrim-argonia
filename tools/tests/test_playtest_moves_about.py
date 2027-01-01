@@ -226,3 +226,22 @@ def test_a_grey_tablet_has_no_words_and_one_in_colour_moves_the_quest_when_it_is
     assert g.s["stage"] == 40
     g.do("read tablet of the jewel")
     assert g.s["stage"] == 50 and g.s["counters"]["counter.mn05.tablets"] == 1
+
+
+@pytest.mark.parametrize("stage", [70, 72, 75])
+@pytest.mark.parametrize("extra", [(), ("read-table",), ("read-letter",), ("read-table", "read-letter")])
+def test_the_report_can_be_opened_and_finished_at_every_stage_it_waits_at(form, stage, extra):
+    """Whatever else was read, and after a talk that was broken off: nothing but the five tablets is asked for."""
+    g = sent(form)
+    for n in extra:
+        g._apply(MN05, [{"do": "set_number", "number": f"flag.mn05.{n}", "value": 1}], None)
+    g._apply(MN05, [{"do": "set_stage", "stage": stage}], None)
+    g.do("go #npc.mn.nesh-deeka")
+    g.do("talk #npc.mn.nesh-deeka")
+    said = 0
+    while g.stage(MN05) != 90 and said < 12:
+        shown = g._answers() if g.s["question"] else g._menu(g.s["talking"])
+        mine = [i for i, m in enumerate(shown, 1) if m[1] == "line" and m[2][0] == MN05 and "nesh-who" not in m[2][1]["id"]]
+        g.do(f"say {mine[0]}")
+        said += 1
+    assert g.stage(MN05) == 90

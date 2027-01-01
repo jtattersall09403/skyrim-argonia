@@ -150,7 +150,7 @@ failure is one line naming its rule.
 | `stage-order` | a stage's result sets a stage not above it, a line's not above its last stage, a trigger's not above its prerequisite, or a who-must-live row's failed ending is not above every stage of its window |
 | `trigger` | a ref carries two death or two use triggers (a who-must-live row without the message is a death script too), or a thing is taken towards more stages than the builder can watch (two for a new placement of ours, one for any other) |
 | `speaks-first` | more than one speaks-first line |
-| `answer`, `prompt`, `speaker` | an answer line is no topic's answer, or a line's answer is not an answer line; a topic or answer has no prompt; a line's speaker is not a person |
+| `answer`, `prompt`, `speaker` | an answer line is no topic's answer, or a line's answer is not an answer line; an answer that sets a stage waits at a stage where no line that can be said first leads to it; a topic or answer has no prompt; a line's speaker is not a person |
 | `hostile`, `created` | a hostile ref is not a new person; a thing made in a container starts off, or is switched, locked, given or used |
 | `line-said` | a line has every condition of an earlier line of the same speaker, kind and prompt whose window covers its own: the engine says the first that holds, so it is never said |
 | `spell`, `enemy` | a taught or forgotten spell is not named by a form key, or the form's `names` give it no name; a faction made enemy or at peace is not a form key |

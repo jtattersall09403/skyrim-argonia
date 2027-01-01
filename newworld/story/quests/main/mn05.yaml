@@ -3221,7 +3221,7 @@ topics:
   intent: 'Nesh-Deeka. Tells: she puts down what she''s doing. She was about to send somebody there, because nobody living knows what''s inside.
     She wants to hear all of it, from the start. Does: sets stage 72.'
   replies:
-  - topic.mn05-seen
+  - topic.mn05-told-jewel
   new: true
 - id: topic.mn05-boat
   label: How do I get to Truowa?
