@@ -1501,7 +1501,7 @@ Start from "Only what our game can do" in section 1, which says what a fight, a 
 |---|---|---|
 | **We've done it** | We have seen it work in our own game | Anything |
 | **Skyrim does it** | Skyrim or a mod we have does this very thing, and we've read how | Anything, once we've tried it ourselves |
-| **Made of known parts** | Every part is known, but nobody has put them together like this, or it needs a small script or a new model that moves | One or two in a dungeon, each with its plainer version |
+| **Made of known parts** | Every part is known, but nobody has put them together like this, or it needs a small script or a new model that moves | In most plain dungeons, none. In the others, the one or two that the dungeon is about, each with its plainer version. Something that does several jobs, such as one worm or one light, counts once. In a large major dungeon each section may add one. Everything else uses its plainer version from the start |
 | **Needs our own plugin** | The engine has to be taught something new | Only if several dungeons would use it and the owner agrees, as they have for moving floors and lifts. Otherwise use the plainer version |
 | **Nobody knows how** | We looked, and found no way | Nothing. Change the design |
 
