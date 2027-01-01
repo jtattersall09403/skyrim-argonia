@@ -628,7 +628,7 @@ Killing everybody never makes the way harder except for the cook.
 | 15 | The three from the bunkroom, if the old man sees you on the beam. A box there wakes them, because they're a party of their own |
 | 16 | The three in the room, and nobody from the floor below |
 | 17 | The man behind the door |
-| 19 | The other sentry |
+| 19 | The other sentry. For the man who fetches beer in the mess, nobody: the man with the shield doesn't leave the stair |
 | 20, 21 | The thief and the man who washes pots help each other, except while Deetum hammers |
 | 24, 26 | All four in the hall, and nobody from below |
 

@@ -23,7 +23,7 @@ const things = [
   T("moss", "cyl", "ground", [8, 24], { size: [2, 1.6, .8], colour: "#6f7f4a" }), T("mace", "ball", "ground", [7, 27.5], { size: [.8, .8, .8], colour: "#3a3d42" }), T("worn", "plate", "ground", [5, 26], { size: [.8, .8, .02], solid: false, colour: "#e3d3a4" }), T("plaster", "box", "ground", [.9, 27.5], { size: [.3, 1.1, .05], solid: false, colour: "#c9a27a" }),
   T("purse", "item", "first", [22, 26]), T("wristbands", "box", "first", [29, .7], { size: [3, .35, .3], colour: "#b9873a" }), T("burningbow", "item", "first", [40, 1], { size: [.5, 1, .2] }), T("fig", "root", "first", [40, 24], { size: [1, 7, 1], colour: "#55783f" }),
   ...["third"].flatMap(m => G[m].flatMap((r, y) => r.flatMap((c, x) => c === "k" || c === "p" ? [T("bits" + x + "_" + y, "plate", m, [x, y], { size: [.55, .45, .02], turn: 0, solid: false, colour: c === "k" ? "#b98b3e" : "#8a4b2e" })] : []))),
-  T("boards", "plate", "first", [25, 21.5], { size: [17.6, 9.6, .01], solid: false, colour: "#c9ab78" }),
+  T("boards", "plate", "first", [24.5, 21.5], { size: [16, 9.6, .01], solid: false, colour: "#c9ab78" }),
   T("oil", "cyl", "top", [19, 18], { size: [5, 3, .01], solid: false, colour: "#3b2c17" }), T("hanglamp", "cyl", "top", [19, 18], { size: [1, 1, .4], up: 4, solid: false, colour: "#e0b13a" }),
   T("well-n", "box", "third", [24, 2.5], { size: [4, 1, 5], colour: "#1f1d1c" }), T("well-w", "box", "third", [22.5, 4], { size: [1, 4, 5], colour: "#1f1d1c" }), T("well-e", "box", "third", [25.5, 3], { size: [1, 2, 5], colour: "#1f1d1c" }),   // the tower goes on round its well
   ...["ground", "first", "third"].map(m => T("tower" + m, "box", m, [24, m === "third" ? 8.6 : 6], { size: m === "third" ? [4.8, 5.6, 5] : [5, 11, 5], colour: "#1f1d1c" })),
