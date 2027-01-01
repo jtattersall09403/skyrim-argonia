@@ -3501,6 +3501,18 @@
      "sharp": true
     },
     {
+     "kind": "unique-item",
+     "detail": "the priest's great stone-headed mace, two-handed, which hits the walking dead harder, on the last boss",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the carver's chisel, a dagger, in her lap in the last hall",
+     "count": 1,
+     "sharp": true
+    },
+    {
      "kind": "treasure",
      "detail": "a drowned trader's bundle in a sunken boat, with gold, garnets and glass arrows",
      "count": 1
@@ -3528,10 +3540,10 @@
      "stepped foot in four courses, at most 46 metres square",
      "bowl of stone courses that lean outward, in four corners and a straight",
      "still sheet of rain water for the bowl",
-     "carved eye as wide as a fishing boat is long, over a tall doorway",
+     "flat stone face with a carved eye as wide as a fishing boat is long, over a tall pair of doors that are barred from inside. The pupil is an open round hole 2 metres wide and 7 metres up, and it is the way in",
      "low stone landing for one boat"
     ],
-    "brief": "Ground: The island stays as it is, 82 by 94 metres, and its ground does not move. The stepped foot is at most 46 metres square. The door, the eye and the landing face south-east, towards Truowa. The bowl stands still and nothing in it moves. The beasts of the lake round it are laid by newworld/proposals/issue-169/lake-monsters.json."
+    "brief": "Ground: The island stays as it is, 82 by 94 metres, and its ground does not move. The stepped foot is at most 46 metres square. The door, the eye and the landing face south-east, towards Truowa. The flat face under the eye is rough enough to climb. Small birds fly in and out of the pupil. The rim leans out over the eye and keeps it dry, except for one drip that runs down the white as a thin blue line. The bowl stands still and nothing in it moves. The beasts of the lake round it are laid by newworld/proposals/issue-169/lake-monsters.json."
    },
    "terrain_needs": [
     {

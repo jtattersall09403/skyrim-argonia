@@ -1,0 +1,446 @@
+{
+ "dungeons": [
+  {
+   "id": "xalbok",
+   "name": "Xal-Bok",
+   "levels": [
+    { "name": "The Dry House", "rooms": [ [ "pupil passage", 23, 40, 2, 6 ], [ "blank hall", 14, 30, 20, 10 ], [ "trunk door", 34, 34, 1, 2 ], [ "waiting room", 35, 30, 8, 9 ], [ "way north", 36, 27, 2, 3 ], [ "barred gallery", 29, 19, 9, 8 ], [ "first store", 39, 21, 3, 4 ], [ "way to the floor", 36, 16, 2, 3 ], [ "dropping floor", 20, 6, 20, 10 ], [ "way west", 16, 9, 4, 3 ], [ "room of stools", 9, 6, 7, 9 ], [ "second store", 5, 8, 3, 4 ], [ "way down to the pool", 10, 15, 3, 4 ], [ "still pool", 4, 19, 14, 10 ] ], "ways": [], "marks": []
+    },
+    { "name": "The keepers' stair and the great door", "rooms": [ [ "way to the great door", 23, 28, 2, 20 ] ], "ways": [], "marks": []
+    },
+    { "name": "The cistern", "rooms": [ [ "cistern", 23, 6, 14, 10 ], [ "cistern steps", 37, 7, 4, 3 ], [ "cistern stair", 41, 7, 3, 9 ] ], "ways": [], "marks": []
+    },
+    { "name": "The Tanks", "rooms": [ [ "door under the water", 1, 23, 3, 2 ], [ "far steps", -5, 23, 6, 2 ], [ "landing", -9, 22, 4, 4 ], [ "long stair", -9, 26, 3, 14 ], [ "way to the doors", -9, 40, 9, 3 ], [ "five doors", 0, 33, 14, 14 ], [ "right door", 14, 43, 2, 2 ], [ "workroom", 16, 37, 10, 9 ], [ "way to the pit", 26, 40, 3, 2 ], [ "near ledge", 29, 37, 3, 8 ], [ "the pit", 32, 37, 12, 8 ], [ "far door", 44, 40, 3, 2 ], [ "broken pipe", 45, 24, 3, 16 ], [ "keeper's tank", 32, 6, 16, 16 ], [ "way in to the tank", 44, 20, 3, 4 ] ], "ways": [], "marks": []
+    },
+    { "name": "The quiet room and the haulers' ledge", "rooms": [ [ "bottom door", 30, 13, 3, 2 ], [ "quiet room", 18, 9, 12, 7 ], [ "way to the ledge", 20, 16, 2, 4 ], [ "shaft", 20, 20, 8, 8 ] ], "ways": [], "marks": []
+    },
+    { "name": "The Practice Ground", "rooms": [ [ "foot hall", 16, 16, 16, 16 ], [ "first passage", 32, 23, 8, 2 ], [ "first turning", 40, 10, 2, 24 ], [ "first dead end", 38, 34, 9, 7 ], [ "second dead end way", 36, 10, 4, 2 ], [ "second dead end", 29, 8, 7, 7 ], [ "second passage", 42, 10, 11, 2 ], [ "third turning", 53, -7, 2, 32 ], [ "third dead end", 50, 25, 8, 7 ], [ "way to the lake", 43, -7, 10, 2 ], [ "black lake", 6, -22, 37, 26 ], [ "fallen passage", 6, 4, 4, 5 ], [ "hall of nine", -5, 9, 18, 22 ], [ "top of the broken stair", 20, 12, 2, 4 ] ], "ways": [], "marks": []
+    },
+    { "name": "The priest's pool", "rooms": [ [ "down from the hall", 3, 31, 2, 10 ], [ "down again", 5, 39, 7, 2 ], [ "last quiet room", 12, 37, 8, 7 ], [ "last way", 20, 40, 5, 2 ], [ "last door", 23, 35, 2, 5 ], [ "the priest's pool", 13, 13, 22, 22 ], [ "broken wall", 23, 5, 2, 8 ], [ "turn", 20, 5, 3, 3 ], [ "up to the foot", 20, 8, 2, 4 ] ], "ways": [], "marks": []
+    }
+   ],
+   "boxes": [
+    [ "pupil passage", 23, 40, 2, 6, 4, 11
+    ],
+    [ "blank hall", 14, 30, 20, 10, 4, 10.5
+    ],
+    [ "trunk door", 34, 34, 1, 2, 4, 7
+    ],
+    [ "waiting room", 35, 30, 8, 9, 4, 7
+    ],
+    [ "way north", 36, 27, 2, 3, 4, 7
+    ],
+    [ "barred gallery", 29, 19, 9, 8, 4, 10
+    ],
+    [ "first store", 39, 21, 3, 4, 4, 7
+    ],
+    [ "way to the floor", 36, 16, 2, 3, 4, 7
+    ],
+    [ "dropping floor", 20, 6, 20, 10, 3.5, 10
+    ],
+    [ "way west", 16, 9, 4, 3, 4, 7
+    ],
+    [ "room of stools", 9, 6, 7, 9, 4, 9
+    ],
+    [ "second store", 5, 8, 3, 4, 4, 7
+    ],
+    [ "way down to the pool", 10, 15, 3, 4, 1, 7
+    ],
+    [ "still pool", 4, 19, 14, 10, -7, 7
+    ],
+    [ "cistern", 23, 6, 14, 10, -2, 3
+    ],
+    [ "cistern steps", 37, 7, 4, 3, -2, 2.5
+    ],
+    [ "cistern stair", 41, 7, 3, 9, 0.5, 7.5
+    ],
+    [ "door under the water", 1, 23, 3, 2, -3.5, -1.25
+    ],
+    [ "far steps", -5, 23, 6, 2, -3.5, 2.5
+    ],
+    [ "landing", -9, 22, 4, 4, 0.5, 3.5
+    ],
+    [ "long stair", -9, 26, 3, 14, -9, 3
+    ],
+    [ "way to the doors", -9, 40, 9, 3, -9, -6
+    ],
+    [ "five doors", 0, 33, 14, 14, -9, -3
+    ],
+    [ "right door", 14, 43, 2, 2, -9, -6.5
+    ],
+    [ "workroom", 16, 37, 10, 9, -9, -5
+    ],
+    [ "way to the pit", 26, 40, 3, 2, -9, -6
+    ],
+    [ "near ledge", 29, 37, 3, 8, -9, -1
+    ],
+    [ "the pit", 32, 37, 12, 8, -13, -1
+    ],
+    [ "far door", 44, 40, 3, 2, -9.25, -6.5
+    ],
+    [ "broken pipe", 45, 24, 3, 16, -9.75, -6
+    ],
+    [ "keeper's tank", 32, 6, 16, 16, -13, -4
+    ],
+    [ "way in to the tank", 44, 20, 3, 4, -9, -6
+    ],
+    [ "bottom door", 30, 13, 3, 2, -13, -10.5
+    ],
+    [ "quiet room", 18, 9, 12, 7, -13, -9
+    ],
+    [ "way to the ledge", 20, 16, 2, 4, -14, -10
+    ],
+    [ "shaft", 20, 20, 8, 8, -26, 8
+    ],
+    [ "way to the great door", 23, 28, 2, 20, 0.5, 3.25
+    ],
+    [ "foot hall", 16, 16, 16, 16, -26, -19
+    ],
+    [ "first passage", 32, 23, 8, 2, -26, -23
+    ],
+    [ "first turning", 40, 10, 2, 24, -26, -23
+    ],
+    [ "first dead end", 38, 34, 9, 7, -26, -22
+    ],
+    [ "second dead end way", 36, 10, 4, 2, -26, -23
+    ],
+    [ "second dead end", 29, 8, 7, 7, -26, -22
+    ],
+    [ "second passage", 42, 10, 11, 2, -26, -23
+    ],
+    [ "third turning", 53, -7, 2, 32, -26.5, -23
+    ],
+    [ "third dead end", 50, 25, 8, 7, -26, -22
+    ],
+    [ "way to the lake", 43, -7, 10, 2, -27, -23.5
+    ],
+    [ "black lake", 6, -22, 37, 26, -34, -14
+    ],
+    [ "fallen passage", 6, 4, 4, 5, -25, -21
+    ],
+    [ "hall of nine", -5, 9, 18, 22, -25, -17
+    ],
+    [ "down from the hall", 3, 31, 2, 10, -30, -21.5
+    ],
+    [ "down again", 5, 39, 7, 2, -34, -26.5
+    ],
+    [ "last quiet room", 12, 37, 8, 7, -34, -29
+    ],
+    [ "last way", 20, 40, 5, 2, -34, -30
+    ],
+    [ "last door", 23, 35, 2, 5, -34, -30
+    ],
+    [ "the priest's pool", 13, 13, 22, 22, -38, -27
+    ],
+    [ "broken wall", 23, 5, 2, 8, -34, -27.5
+    ],
+    [ "turn", 20, 5, 3, 3, -30, -26.75
+    ],
+    [ "up to the foot", 20, 8, 2, 4, -30, -22.5
+    ],
+    [ "top of the broken stair", 20, 12, 2, 4, -26, -22.5
+    ]
+   ],
+   "open": [
+    [ "pupil passage", "blank hall"
+    ],
+    [ "blank hall", "trunk door"
+    ],
+    [ "trunk door", "waiting room"
+    ],
+    [ "waiting room", "way north"
+    ],
+    [ "way north", "barred gallery"
+    ],
+    [ "barred gallery", "way to the floor"
+    ],
+    [ "way to the floor", "dropping floor"
+    ],
+    [ "dropping floor", "way west"
+    ],
+    [ "way west", "room of stools"
+    ],
+    [ "room of stools", "way down to the pool"
+    ],
+    [ "way down to the pool", "still pool"
+    ],
+    [ "still pool", "door under the water"
+    ],
+    [ "door under the water", "far steps"
+    ],
+    [ "far steps", "landing"
+    ],
+    [ "landing", "long stair"
+    ],
+    [ "long stair", "way to the doors"
+    ],
+    [ "way to the doors", "five doors"
+    ],
+    [ "five doors", "right door"
+    ],
+    [ "right door", "workroom"
+    ],
+    [ "workroom", "way to the pit"
+    ],
+    [ "way to the pit", "near ledge"
+    ],
+    [ "near ledge", "the pit"
+    ],
+    [ "the pit", "far door"
+    ],
+    [ "far door", "broken pipe"
+    ],
+    [ "broken pipe", "way in to the tank"
+    ],
+    [ "way in to the tank", "keeper's tank"
+    ],
+    [ "keeper's tank", "bottom door"
+    ],
+    [ "bottom door", "quiet room"
+    ],
+    [ "quiet room", "way to the ledge"
+    ],
+    [ "way to the ledge", "shaft"
+    ],
+    [ "shaft", "foot hall"
+    ],
+    [ "foot hall", "first passage"
+    ],
+    [ "first passage", "first turning"
+    ],
+    [ "first turning", "second passage"
+    ],
+    [ "second passage", "third turning"
+    ],
+    [ "third turning", "way to the lake"
+    ],
+    [ "way to the lake", "black lake"
+    ],
+    [ "black lake", "fallen passage"
+    ],
+    [ "fallen passage", "hall of nine"
+    ],
+    [ "hall of nine", "down from the hall"
+    ],
+    [ "down from the hall", "down again"
+    ],
+    [ "down again", "last quiet room"
+    ],
+    [ "last quiet room", "last way"
+    ],
+    [ "last way", "last door"
+    ],
+    [ "last door", "the priest's pool"
+    ],
+    [ "the priest's pool", "broken wall"
+    ],
+    [ "broken wall", "turn"
+    ],
+    [ "turn", "up to the foot"
+    ],
+    [ "up to the foot", "top of the broken stair"
+    ],
+    [ "top of the broken stair", "foot hall"
+    ],
+    [ "barred gallery", "first store"
+    ],
+    [ "barred gallery", "shaft"
+    ],
+    [ "room of stools", "second store"
+    ],
+    [ "dropping floor", "cistern"
+    ],
+    [ "cistern", "cistern steps"
+    ],
+    [ "cistern steps", "cistern stair"
+    ],
+    [ "cistern steps", "dropping floor"
+    ],
+    [ "cistern stair", "dropping floor"
+    ],
+    [ "shaft", "way to the great door"
+    ],
+    [ "first turning", "first dead end"
+    ],
+    [ "first turning", "second dead end way"
+    ],
+    [ "second dead end way", "second dead end"
+    ],
+    [ "third turning", "third dead end"
+    ],
+    [ "foot hall", "the priest's pool"
+    ],
+    [ "broken pipe", "keeper's tank"
+    ],
+    [ "far door", "the pit"
+    ]
+   ],
+   "start": "shore",
+   "goal": "out, with the lake behind",
+   "exit": "shore",
+   "state": {
+    "trunk": 0,
+    "wet": 0,
+    "floor": 0,
+    "door4": 0,
+    "door5": 0,
+    "stone": "down",
+    "run": 0,
+    "tank": "full",
+    "gourd": 0,
+    "leaves": 0,
+    "gate": 0,
+    "greatdoor": 0,
+    "lane": 0,
+    "lid": 0,
+    "boss": 0,
+    "flood": 0
+   },
+   "links": [
+    [ "shore", "pupil passage", {}
+    ],
+    [ "pupil passage", "blank hall", {}
+    ],
+    [ "blank hall", "waiting room", { "trunk": 1 }
+    ],
+    [ "waiting room", "barred gallery", {}
+    ],
+    [ "barred gallery", "near landing", {}
+    ],
+    [ "barred gallery", "first store", { "gourd": 1, "flood": [ 0, 1 ] }
+    ],
+    [ "near landing", "cistern", {}, "oneway", "a slab drops them"
+    ],
+    [ "cistern", "near landing", {}
+    ],
+    [ "far landing", "near landing", { "floor": 1 }
+    ],
+    [ "far landing", "cistern", {}, "oneway", "a slab drops them"
+    ],
+    [ "far landing", "room of stools", {}
+    ],
+    [ "room of stools", "second store", { "gourd": 1 }
+    ],
+    [ "room of stools", "pool shore", {}
+    ],
+    [ "pool shore", "landing", { "door4": 1 }
+    ],
+    [ "landing", "five doors", {}
+    ],
+    [ "five doors", "workroom", { "door5": 1 }
+    ],
+    [ "workroom", "near ledge", {}
+    ],
+    [ "near ledge", "pit floor", { "stone": "up" }
+    ],
+    [ "pit floor", "pit bay", { "stone": "up" }
+    ],
+    [ "pit bay", "far side", { "stone": "down" }
+    ],
+    [ "far side", "pit bay", {}, "oneway", "a drop of less than four metres into water"
+    ],
+    [ "pit bay", "far side", { "stone": "up" }, "climb"
+    ],
+    [ "far side", "tank rim", {}
+    ],
+    [ "tank rim", "tank floor", {}
+    ],
+    [ "tank floor", "quiet room", { "tank": "empty" }
+    ],
+    [ "quiet room", "ledge", { "flood": 0 }
+    ],
+    [ "ledge", "great door, inside", { "gate": 1, "flood": 0 }
+    ],
+    [ "great door, inside", "shore", { "greatdoor": 1 }
+    ],
+    [ "ledge", "foot hall", { "leaves": 1, "flood": 0 }
+    ],
+    [ "foot hall", "first turning", { "flood": 0 }
+    ],
+    [ "first turning", "first dead end", {}
+    ],
+    [ "first turning", "second turning", {}
+    ],
+    [ "second turning", "second dead end", {}
+    ],
+    [ "second turning", "third turning", {}
+    ],
+    [ "third turning", "third dead end", {}
+    ],
+    [ "third turning", "lake shore", {}
+    ],
+    [ "lake shore", "black water", {}, "oneway", "they fall or swim off the back"
+    ],
+    [ "black water", "the back", {}
+    ],
+    [ "lake shore", "the back", {}
+    ],
+    [ "the back", "far shore", {}
+    ],
+    [ "black water", "far shore", {}, "climb"
+    ],
+    [ "far shore", "hall of nine, near end", {}
+    ],
+    [ "hall of nine, near end", "hall of nine, far end", { "lane": 1 }
+    ],
+    [ "hall of nine, far end", "last quiet room", {}
+    ],
+    [ "last quiet room", "the priest's pool", { "flood": 0 }
+    ],
+    [ "the priest's pool", "great door, inside", { "flood": 1 }, "oneway", "they swim or walk up as the lake comes in, and it covers the way back"
+    ],
+    [ "near ledge", "pit bay", { "run": 1, "stone": "down" }, "oneway", "the stone has come down behind them"
+    ],
+    [ "great door, inside", "out, with the lake behind", { "boss": 1, "greatdoor": 1 }
+    ]
+   ],
+   "acts": [
+    { "at": "blank hall", "do": "run the trough and open the trunk", "set": { "trunk": 1 }, "once": true
+    },
+    { "at": "near landing", "do": "cross with wet feet", "if": { "wet": 1 }, "set": { "floor": 1 }, "once": true
+    },
+    { "at": "cistern", "do": "get wet", "set": { "wet": 1 }, "once": true
+    },
+    { "at": "pool shore", "do": "go through the door in the lower half", "set": { "door4": 1 }, "once": true
+    },
+    { "at": "five doors", "do": "open her door", "set": { "door5": 1 }, "once": true
+    },
+    { "at": "near ledge", "do": "wind the stone up", "if": { "stone": "down" }, "set": { "stone": "up" }
+    },
+    { "at": "near ledge", "do": "let it down and stay", "if": { "stone": "up" }, "set": { "stone": "down" }
+    },
+    { "at": "near ledge", "do": "let it down and run under", "if": { "stone": "up" }, "set": { "stone": "down", "run": 1 }
+    },
+    { "at": "far side", "do": "pull the ring and wind it up again", "if": { "stone": "down" }, "set": { "stone": "up" }
+    },
+    { "at": "tank floor", "do": "roll the keeper's stone away", "if": { "tank": "full" }, "set": { "tank": "empty", "gourd": 1 }, "once": true
+    },
+    { "at": "ledge", "do": "stand in the tenth place and haul", "set": { "leaves": 1 }, "once": true
+    },
+    { "at": "ledge", "do": "lift the bar of the stair up", "set": { "gate": 1 }, "once": true
+    },
+    { "at": "great door, inside", "do": "unbar the great door", "set": { "greatdoor": 1 }, "once": true
+    },
+    { "at": "hall of nine, near end", "do": "walk in the lane of one who lived", "set": { "lane": 1 }, "once": true
+    },
+    { "at": "the priest's pool", "do": "wet her wall and press the hand", "if": { "gourd": 1 }, "set": { "lid": 1 }, "once": true
+    },
+    { "at": "the priest's pool", "do": "beat the priest", "if": { "lid": 1, "boss": 0 }, "set": { "boss": 1, "flood": 1 }, "once": true
+    }
+   ],
+   "needed": [
+    "run the trough and open the trunk",
+    "cross with wet feet",
+    "go through the door in the lower half",
+    "open her door",
+    "wind the stone up",
+    "let it down and run under",
+    "roll the keeper's stone away",
+    "stand in the tenth place and haul",
+    "walk in the lane of one who lived",
+    "wet her wall and press the hand",
+    "beat the priest"
+   ]
+  }
+ ]
+}

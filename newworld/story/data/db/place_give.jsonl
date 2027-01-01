@@ -1222,7 +1222,9 @@
 {"place_id":"outpost-7-m69","seq":5,"give_kind_id":"cooking-pot","detail":"a cooking pot on the middle of the ledge","count":1}
 {"place_id":"outpost-7-m69","seq":6,"give_kind_id":"free-bed","detail":"a hammock in the last house on the ledge","count":1}
 {"place_id":"outpost-9-m85","seq":0,"give_kind_id":"unique-item","detail":"the Carver's Gourd, which throws a splash of water that staggers whatever it hits and puts out fire, and fills again at any water, deep inside","count":1}
-{"place_id":"outpost-9-m85","seq":1,"give_kind_id":"treasure","detail":"a drowned trader's bundle in a sunken boat, with gold, garnets and glass arrows","count":1}
+{"place_id":"outpost-9-m85","seq":1,"give_kind_id":"unique-item","detail":"the priest's great stone-headed mace, two-handed, which hits the walking dead harder, on the last boss","count":1}
+{"place_id":"outpost-9-m85","seq":2,"give_kind_id":"unique-item","detail":"the carver's chisel, a dagger, in her lap in the last hall","count":1}
+{"place_id":"outpost-9-m85","seq":3,"give_kind_id":"treasure","detail":"a drowned trader's bundle in a sunken boat, with gold, garnets and glass arrows","count":1}
 {"place_id":"outpost-m1-m61","seq":0,"give_kind_id":"treasure","detail":"amber turtles, carved before the Duskfall and worth a great deal to any trader, on the offering shelves of the great gate at the pyramid's foot","count":5}
 {"place_id":"outpost-m1-m61","seq":1,"give_kind_id":"combat-creature","detail":"pale spiders on the terraces below the fourth","count":8,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"outpost-m1-m61","seq":2,"give_kind_id":"trader-general","detail":"the trader under the striped awning sells jade necklaces that ease the breath, torches, arrows, healing potions, lockpicks and food","count":1}

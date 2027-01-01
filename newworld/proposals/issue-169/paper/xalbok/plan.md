@@ -1,7 +1,9 @@
 # Xal-Bok, the House of the Eye: the plan before anything is drawn
 
+This is the plan as it was approved. [design.md](design.md) came after it and is right wherever the two differ: numbers 7 and 8, the second tablet, the letter, the last fight and the way up.
+
 Place `outpost-9-m85`, an island in Lake Ulaish. Major dungeon, Wild country (D2), for a character of about level 15. 27 rooms, twelve
-puzzles, two to three hours (an estimate). The needs are in `newworld/story/quests/main/mn05.yaml`, `dungeons`.
+puzzles. The needs are in `newworld/story/quests/main/mn05.yaml`, `dungeons`.
 
 ## The idea
 
