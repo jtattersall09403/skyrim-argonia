@@ -697,3 +697,5 @@ The reviews of the first four versions are closed. What they changed is in the s
 **Waiting on the page's own drawing code.** Guards out of doors see 40 metres and the map draws 26. The text about arrows is fixed in the same place. Every man in `stealth.js` now has `far`, the distance he really sees, for the drawing to use.
 
 **In doubt.** The stock work animations haven't been looked up one by one. Nobody has tried swimming past a guard, standing still in the dark, being hit by a stone on a climb, or two men passing in the top of a stair. At 24 the chance breaks in two for a moment when the men are at their furthest out. At 20 and 21 the boards and the pots have to be laid by eye so that a player can see where the quiet floor is.
+
+**After the closing readings.** The rules and build reading passed with no serious fault. The walk found two, and both are mended: the crooked passage no longer says that nobody comes there, and the front hall is fought from the stable doorway, because the cook comes out of the kitchen. The small rows of both are done on the page. Nobody has read the page again since.
