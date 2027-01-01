@@ -465,10 +465,12 @@ def draw(lane: str, kit: Path | None = None) -> int:
         print(f"{lane}: no picture is owed")
         return 0
     kit = kit or CHECKOUTS / lane
-    if own and not ((f := kit / "work/of-the-page").exists() and f.read_text() == said["pin"]):
-        kit = checkout(lane)
+    if own:
+        fetched()
         if (pin := git(REPO, "rev-parse", f"origin/export/{city}")) != said["pin"]:
-            raise SystemExit(f"{lane} has a newer export, {pin[:9]}: add it first")
+            raise SystemExit(f"{lane} has a newer export, {pin[:9]}: add it first, and only what it leaves owed is drawn")
+    if own and not ((f := kit / "work/of-the-page").exists() and f.read_text() == pin):
+        kit = checkout(lane)
         (kit / "work/of-the-page").write_text(pin)
     rows = {s["id"]: s for s in json.loads((kit / "cities" / city / "scenes.json").read_text())["scenes"]}
     at = kit / "work/drawn"
@@ -478,8 +480,8 @@ def draw(lane: str, kit: Path | None = None) -> int:
     for i in due:
         (at / i).symlink_to(shown / i)
     wrong = 0
-    if ids := [i for i in due if numbers[i]]:
-        wrong = explorer(kit, city, at, ids, "--drawn", "--pictures", "--views", ",".join(f"{i}:{n}" for i in ids for n in numbers[i]))
+    for i in (i for i in due if numbers[i]):            # a scene at a time: another kit's walk, which its page waits for, goes in between
+        wrong |= explorer(kit, city, at, [i], "--drawn", "--pictures", "--views", ",".join(f"{i}:{n}" for n in numbers[i]))
     real, inside = {}, sorted({r for d in due.values() for r in d["rooms"]})
     if inside:
         run(PY, "-m", "tools.places.placing", "stills", city, city, "--kit", kit, "--rooms", ",".join(inside), at=ROOT)
