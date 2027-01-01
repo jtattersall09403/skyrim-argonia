@@ -115,8 +115,8 @@ def mine():
 
 def vale():
     m, r = Map(66, 62), random.Random(9)
-    m.put(4, 24, 52, 34, h=-34, say="moss")
-    m.put(4, 4, 30, 20, h=-34, say="moss")
+    m.put(4, 24, 52, 34, h=-34, say="open grass")
+    m.put(4, 4, 30, 20, h=-34, say="open grass")
     m.put(34, 4, 28, 22, h=-40, pool="lake", say="the lake")
     m.put(34, 21, 22, 3, h=-35.2, pool="lake", say="shallows")
     for y in range(4, 24):
@@ -140,7 +140,7 @@ def vale():
     m.put(58, 51, 2, 2, h=round(-20 - 14 * 16 / n, 2), say="steps")
     for i in range(8):
         m.put(58, 50 - i, 2, 1, h=round(-20 - 14 * (17 + i) / n, 2), say="steps")
-    m.put(56, 43, 2, 2, h=-34, say="moss")
+    m.put(56, 43, 2, 2, h=-34, say="open grass")
     # the little xanmeer: two steps, a passage from the east, a room
     m.put(6, 6, 16, 16, h=-32, say="a stone step of the xanmeer, 2 metres up")
     m.put(8, 8, 12, 12, h=-30, say="the upper step of the xanmeer")
@@ -156,11 +156,11 @@ def vale():
         x, y = r.randint(5, 52), r.randint(26, 54)
         for i in range(r.randint(3, 6)):
             for j in range(r.randint(2, 4)):
-                if m.c.get((x + i, y + j), {}).get("say") == "moss" and not (26 <= x + i <= 35 and 30 <= y + j <= 39):
+                if m.c.get((x + i, y + j), {}).get("say") == "open grass" and not (26 <= x + i <= 35 and 30 <= y + j <= 39):
                     m.put(x + i, y + j, 1, 1, h=-34, ceil=1.3, say="ferns higher than a person: nothing is seen through them but under the fronds")
     for _ in range(40):
         x, y = r.randint(5, 53), r.randint(27, 55)
-        if m.c[x, y].get("say", "").startswith(("moss", "ferns")) and not (26 <= x <= 35 and 30 <= y <= 39) and not 29 <= x <= 32:
+        if m.c[x, y].get("say", "").startswith(("open grass", "ferns")) and not (26 <= x <= 35 and 30 <= y <= 39) and not 29 <= x <= 32:
             m.put(x, y, 1, 1, h=-34, say="the trunk of a tree fern")
     return m
 

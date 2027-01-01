@@ -8,8 +8,8 @@
  "idea": "Blind spiders and centipedes hunt by hearing. A river's fall and its hum hide your steps on two floors and drips hide you on a third. Stopping the river is the only way down, so you take away your own cover.",
  "tricks": [
   "Six of the dead walk in a line round a great hall and wake if you pass within a metre and a half. Walk a few steps behind the last one.",
-  "A digger on watch turns her lamp down when the line of the dead goes by, because she thinks they come to a light. Follow the line to her doorway with your light out and run through.",
-  "In a humming hall the dust jumps on the floor, except in three patches where the hum is weak and a centipede can hear you. Look by torchlight, then go in the dark along a wall of glowing weed.",
+  "An Argonian digger on watch turns her lamp down when the line of the dead goes by, because she thinks they come to a light. Follow the line to her doorway with your light out and run through.",
+  "In a humming hall the dust jumps on the floor, except in three patches where the hum is weak and a centipede can hear you. Look with a light, then go in the dark along a wall of glowing weed.",
   "A clay rattle, thrown like a spell, shakes for two seconds where it lands. It draws anything that hunts by sound and brings living people out to look.",
   "Silent shoes stand on a foot-shaped stone that works the pipes. Lift them and the hum stops. Put the old sandals on the stone within 12 seconds and it starts again.",
   "Fish in a flooded tunnel wake at the splash of a swimmer. Along one wall the roof drips as loud as rain and hides it. Glowing weed grows where it drips, so swim close to the weed.",
@@ -27,7 +27,7 @@
  ],
  "traps": [
   "A stone in a passage swings a huge block down it. Drips tap on the other stones and ring on that one, because it's hollow underneath. Spots of fresh oil lie beyond it. Jump it.",
-  "Two thin black cords across a dark stair each drop a stone ball on a chain. Drops of water hang on the cords and a dead man lies below. Jump each.",
+  "Two thin black cords across a dark stair each drop a stone ball on a chain. Drops of water hang on the cords and a dead Khajiit man lies below. Jump each.",
   "Thin stone spikes hang over a bag beside an open hole. Walking or running under them brings them down. So does opening the bag, because its bottles clink. Broken points lie below. Shoot one from the doorway, or run in and back.",
   "Pale roots whip out of holes in a wall and in hollow shelves when you come near. You can see the holes.",
   "Snail shells on a floor crunch and tell the boss where you are. You can see them and the kerb beside them."
@@ -37,36 +37,36 @@
   "One of the dead stands in a niche in a passage, hidden until you're beside it, while another walks past it up and down.",
   "A centipede lies under shed skins in the passage to the silent shoes and comes in behind you twelve seconds after you lift them.",
   "A crocodile sleeps under the water across the foot of the wide steps.",
-  "After the river stops, a digger waits with a pick in the first side opening of their own passage, with the lamps out."
+  "After the river stops, a Dunmer man, one of the diggers, waits with a pickaxe in the first side opening of their own passage. The lamps are out."
  ],
  "enemies": [
   "Blind spiders teach you that a walk is heard. Two metres is too close even when you creep. They come to the loud traps on the first floor.",
-  "Drowned scholars wake only when you're very close, run, never give up and slow you with a cold blow. They make you keep a distance instead of keeping quiet.",
-  "Three diggers see and use light. They're the living people on a floor of the dead. Later they lie in wait.",
+  "The bones of drowned scholars, most of them Imperials, wake only when you're very close, run, never give up and slow you with a cold blow. They make you keep a distance instead of keeping quiet.",
+  "Three diggers, an Argonian woman, a Dunmer man and an Imperial man, see and use light. They're the living people on a floor of the dead. Later they lie in wait.",
   "Blind centipedes, five metres tall, keep you from running in the hall of pipes. After the change they walk about in it.",
   "Slaughterfish hear a swimmer and bite until you climb out. They keep you under the drips.",
   "One crocodile punishes the easy-looking steps. Later it swims down a channel to a hole that you have to cross, where it can be killed.",
   "Roots in walls and shelves are traps that you time."
  ],
  "boss": [
-  "The Keeper, an old Argonian with a spear and a bow, attacks as you climb over the edge of a small room with one open side. Get inside the spear's point. The wheel's handle is on their body.",
+  "The Keeper, an old Argonian woman with a spear and a bow, attacks as you climb over the edge of a small room with one open side. Get inside the spear's point. The wheel's handle is on her body.",
   "A blind centipede 12 metres high charges at the last sound. Draw it under a shower with a rattle, pull the chain and it chokes. Standing in falling water hides you until half its health is gone. Three pillars stop its charge.",
   "The ledge and the stair above the boss are no place to shoot from. Plates on its back stop every arrow and its head reaches you. Each shower leaves its patch wet, so the quiet ground gets smaller as you use them.",
   "Two stone heads without eyes stand on the boss's stair and on no other. A stone seat at its top, out of reach, is where you get ready."
  ],
  "found": "Silent shoes that let you walk unheard on dry stone. They help on the silent floors and in the last fight.",
  "people": [
-  "Aurel Vant, a scholar from Stormhold, sits on a ledge seven metres up and throws rattles at any light to draw the centipedes away from himself. Climb up in the dark and he gives you three. He leaves once the centipedes are dead.",
-  "Ress, a digger who quarrelled with the others, is on a shelf in the flooded tunnel, kept there by fish. They give you the key of the others' strongbox out of spite. They're gone once the water sinks."
+  "Aurel Vant, an Imperial scholar from Stormhold, sits on a ledge seven metres up. He throws rattles at any light to draw the centipedes away. Climb up in the dark and he gives you three. He leaves once the centipedes are dead.",
+  "Ress, a Khajiit woman who quarrelled with the other diggers, is on a shelf in the flooded tunnel, kept there by fish. She gives you the key of their strongbox out of spite. She's gone once the water sinks."
  ],
- "story": "A people born without eyes used a river's noise to keep a giant centipede asleep while they dug clay. Scholars later cast a spell to quiet the water and drowned. Carvings, a strip of lead, words by the wheel and Vant tell it.",
+ "story": "The Orma, Men born without eyes, used a river's noise to keep a giant centipede asleep while they dug clay. Later scholars cast a spell on it and drowned. Carvings, a strip of bronze, words by the wheel and Vant tell it.",
  "opens": "Two slabs lean together over a stair beside a river that runs into a hill. The first room looks empty, until you walk in it.",
  "turn": "You turn the wheel. The roar and the hum stop, rock buries the climb behind you, part of the hall's floor fills the pool below and the gate opens. You go back down through the same rooms in silence.",
- "best": "The wheel's old chain snaps and the river's shutter falls with a crash. The roar stops. Forty seconds later the giant comes up out of the hole that the water fell down, right in front of you. It eats the walking dead.",
+ "best": "The wheel's old chain snaps and the river's shutter falls with a crash. The roar stops. Forty seconds later the giant comes up out of the hole that the water fell down, right in front of you. It bites the walking dead to pieces.",
  "ends": "The dying centipede brings down a clay wall in front of the scholars' treasure. A tunnel of its shed skins leads up to a hole in a roof. You drop back into the first room, past any spiders you left there.",
  "prize": "The silent shoes, then glass armour, four scrolls, gold, plates of the boss's shell and a tablet that teaches you to move more quietly.",
  "shape": "Five floors one under another round a waterfall. You go down three, swim the fourth, climb a long wet shaft back up to the second, then go down through the lower four.",
- "light": "No lamps anywhere, because the builders had no eyes. Your torch, pale glowing weed where water drips, and the diggers' lamps.",
+ "light": "No lamps anywhere, because the builders had no eyes. The ways through in the dark are shown by pale glowing weed where water drips and by the diggers' lamps.",
  "sound": "Drips, then a waterfall's roar, then a hum from stone pipes. The roar and the hum stop at the wheel. At the bottom you hear only a great many feet.",
  "moves": [
   "The river, shut off for good by a falling shutter.",
