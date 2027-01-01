@@ -676,6 +676,17 @@ def test_an_opening_with_no_leaf_stands_from_the_door_list_and_its_room_in_the_o
     assert K.models_folder(tmp_path, "teelfen").name == "TeelFen"
 
 
+def test_a_room_in_the_kits_own_frame_turns_the_games_way(tmp_path):
+    """The kits write metres and turns counter-clockwise; the game turns clockwise. Taken as written, each turned piece stands mirrored."""
+    rec = {"ref_frame": "metres-ccw", "doors": [{"slot": "in"}], "refs": [{"mesh": "Hall", "position": [1, 0, 2], "yaw": .5}, {"mesh": "Bed", "position": [0, 0, 0], "yaw": 0, "thing": "bed"}]}
+    (tmp_path / "room.json").write_text(json.dumps(rec))
+    placed = K.room_files(tmp_path)[1]
+    assert [(p["mesh"], p["yaw"], p["type"], p["scale"]) for p in placed] == [("Hall", -.5, "STAT", 1)] and placed[0]["position"] == [K.UNITS, 0, 2 * K.UNITS]
+    (tmp_path / "room.json").write_text(json.dumps({**rec, "ref_frame": "feet"}))
+    with pytest.raises(SystemExit):
+        K.room_files(tmp_path)
+
+
 def test_a_room_whose_record_holds_its_shell_and_furniture_in_metres_gives_the_shell_alone(tmp_path):
     """Fort Thornmoth's rooms: the furniture is placed by the furnishing, and a cell's inner opening is left as an opening."""
     row = {"type": "STAT", "slot": None, "position": [1, 0, 2], "yaw": 0.5, "scale": 1}

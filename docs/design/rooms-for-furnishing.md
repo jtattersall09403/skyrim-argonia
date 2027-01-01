@@ -89,6 +89,9 @@ The kit writes these fields for each room already. The code reads them as they a
 - `reserves`: `[{"role", "position": [x, y, z, turn], "extent": [wide, deep, high]}]`. A reserve is space for one
   thing or one person: `berth` for a bed, `wake` for where its sleeper stands up, a station by its trade
   (`baking station`), and the `idle` spot of whoever works there. The bed's reserve is 2.1 by 0.95 by 1.3.
+  A built surface that goods lie on (`role: top`, `built: true`: a counter, a table, one board of a shelf) is the solid up to its top:
+  `position` is its foot and `extent[2]` the height from there to the board. Goods are laid at the sum of the two. `head` is the free
+  height over the board, so that nothing tall goes on a low shelf. Give every board of a shelf a reserve of its own.
 
 Add one field, `uses`, with a row for each part of the room. It is what lets the furnishing find its own places:
 

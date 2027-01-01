@@ -386,9 +386,9 @@
 {"place_id":"fort-willowmoth","seq":7,"give_kind_id":"armour-workbench","detail":"against the barrack wall by the forge","count":1}
 {"place_id":"fort-willowmoth","seq":8,"give_kind_id":"free-bed","detail":"a bunk in the barracks, under a root","count":1}
 {"place_id":"gandranen","seq":0,"give_kind_id":"skill-book","detail":"spell tomes and books that teach Alteration, Enchanting and Illusion, on the shelves under the dome","count":3}
-{"place_id":"gandranen","seq":1,"give_kind_id":"spell-tome","detail":"an Adept Alteration tome, half out of the tunnel wall","count":1}
-{"place_id":"gandranen","seq":2,"give_kind_id":"combat-creature","detail":"giant centipedes in the book tunnels","count":4,"reward_kind_id":"treasure"}
-{"place_id":"gandranen","seq":3,"give_kind_id":"treasure","detail":"the packs of the three dead brothers in a side tunnel, with scrolls, soul gems and gold","count":1}
+{"place_id":"gandranen","seq":1,"give_kind_id":"spell-tome","detail":"an Adept Alteration tome, alone on a reading stand in the stacks","count":1}
+{"place_id":"gandranen","seq":2,"give_kind_id":"combat-creature","detail":"giant centipedes in the book stacks","count":4,"reward_kind_id":"treasure"}
+{"place_id":"gandranen","seq":3,"give_kind_id":"treasure","detail":"the packs of the three dead brothers in a side aisle, with scrolls, soul gems and gold","count":1}
 {"place_id":"gandranen","seq":4,"give_kind_id":"combat-foes","detail":"Naga skeletons with mauls, the Fenlord's raised slaves, in the tomb halls","count":8,"reward_kind_id":"boss-chest"}
 {"place_id":"gandranen","seq":5,"give_kind_id":"combat-boss","detail":"the Fenlord, an undead king, on a white throne at the end of the last hall","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"gandranen","seq":6,"give_kind_id":"boss-chest","detail":"the Fenlord's stone chest behind the throne, with glass arms and gold","count":1}

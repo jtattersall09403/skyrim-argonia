@@ -195,6 +195,9 @@ def main(argv: list[str] | None = None) -> int:
           "collection=batches where status == submitted; save the answer and run `page_notes show <file>` for each "
           "Dialogue note's speaker, topic, row and file line  (answer by story-feedback)")
     for p in reg["pages"]:
+        if p.get("answers"):
+            print(f"- {p['name']} ({p['page']}): slug {p['slug']}  ->  {p['answers']}")
+            continue
         print(f"- {p['name']} ({p['page']}): slug {p['slug']}  ->  db_query slug={p['slug']} collection=batches "
               f"where status == submitted  (answer by story-feedback)")
     return 0

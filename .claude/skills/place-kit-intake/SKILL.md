@@ -10,6 +10,7 @@ interiors. Step 2a of the place path ([place-system](../place-system/SKILL.md)) 
 [kit-built places](../../../docs/design/kit-built-places.md).
 
 What should look better or cost less is changed in the kit by the Opus 5.6 kit agents, who lead every kit, and that change alone is taken in (After the kit changes);
+made for the part's general case, since no kit is made for one place alone ([place-kit-session](../place-kit-session/SKILL.md), "Use, extend or make new");
 it is never patched on our copy, and the kit's work is never designed again during an intake. The kit's signs alone stay as the owner authored them
 (`place-signs`).
 

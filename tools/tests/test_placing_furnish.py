@@ -98,6 +98,8 @@ def test_a_plugins_name_may_have_blanks_in_it(monkeypatch):
     rows = [dict(id="g", role="goods", items=["Black", "Marsh", "North.esp:03E3E4", "Skyrim.esm:0B9BCC"])]
     named, odd = asked_for(rows)
     assert (named, odd) == ({"g items": ["Black Marsh North.esp:03E3E4", "Skyrim.esm:0B9BCC"]}, [])
+    named, odd = asked_for([dict(id="g", role="goods", items=["ayleid-white:sculptors-knife", "Skyrim.esm:05ACE3"])])
+    assert named == {"g items": ["Skyrim.esm:05ACE3"]} and "no plugin holds yet" in odd[0]
 
 
 def test_a_net_or_a_fish_basket_holds_the_catch_and_nothing_baked_or_cooked():

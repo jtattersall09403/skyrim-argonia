@@ -27,8 +27,10 @@ land if needed to raise it up" (`place-site`, A wreck).
    table of `tools/places/sources_match.py`; taking buildings, rooms or pieces as donors is not use). Where none
    grades good on look, good or fair on site and about half kept, the place is custom from kits after all.
 2. Not allowed: the place is custom from kits. Write sections 1 and 2 (what the place is, the test list), which are
-   the kit build's brief; sections 3 to 8 are not run. Its kit is
-   then started and briefed by [place-kit-session](../place-kit-session/SKILL.md) (The kit's row and its brief).
+   the kit build's brief; sections 3 to 8 are not run. Which kits it takes, and
+   whether each is used as it is, extended or made new, is settled by
+   [place-kit-session](../place-kit-session/SKILL.md) (Use, extend or make new), and the kit is then started and briefed there
+   (The kit's row and its brief).
 3. Write the choice and its reason in the place's design (`newworld/places/<place>/design.md`, first section): custom
    from which kits and what is made new for it, or the owner's words allowing a source, with the best candidate's
    grades.
