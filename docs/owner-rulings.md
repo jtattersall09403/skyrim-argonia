@@ -2959,3 +2959,4 @@ Of "The long floor": "That pillars 3D puzzle is excellent! That's a great exampl
 - And agreed I will want to build Truowa in the next session too, there's a codex agent working on a kit for it now (chat, 2027-01-01)
 - Next session should pick up the kit work from wherever codex gets to. (chat, 2027-01-01)
 - Of the Bled Root, where the player walks about in the place as it was on the day it died: "I'm fine with it having a past." (chat, 2027-01-01)
+- Ten things sounds like a lot to find and read? Five feels better. Just the five stone tablets for the essential info and then more optional flavour in the smaller things? (chat, 2027-01-01, of Xal-Bok in main quest 5)
