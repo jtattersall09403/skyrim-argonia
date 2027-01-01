@@ -469,11 +469,6 @@
        5.5
       ],
       [
-       "trap",
-       25.5,
-       3.5
-      ],
-      [
        "stair",
        14.5,
        14.5
@@ -487,6 +482,11 @@
        "stair",
        26.5,
        4.5
+      ],
+      [
+       "stair",
+       20.5,
+       28.5
       ],
       [
        "prize",
@@ -554,13 +554,8 @@
       ],
       [
        "prize",
-       24.5,
+       21.5,
        14.5
-      ],
-      [
-       "prize",
-       17.5,
-       2.5
       ],
       [
        "stair",
@@ -1075,7 +1070,7 @@
    "state": {
     "door": "barred",
     "bar": "down",
-    "list": "no",
+    "leader": "alive",
     "key": "no",
     "breastplate": "no",
     "cell": "locked",
@@ -1280,7 +1275,7 @@
      3,
      {},
      "oneway",
-     "a twelve metre fall off the wall"
+     "the hoist on the wall walk, which only lets somebody down, or a twelve metre fall"
     ],
     [
      22,
@@ -1318,13 +1313,6 @@
      "a fall through the slop hole into the well"
     ],
     [
-     24,
-     22,
-     {},
-     "oneway",
-     "a door bolted on the inside"
-    ],
-    [
      30,
      26,
      {},
@@ -1352,10 +1340,10 @@
      1,
      31,
      {
-      "list": "yes"
+      "leader": "dead"
      },
      "oneway",
-     "leaving with the list ends it"
+     "leaving with the leader dead ends it"
     ]
    ],
    "acts": [
@@ -1411,9 +1399,9 @@
     },
     {
      "at": 29,
-     "do": "take the list",
+     "do": "kill the leader and take his black key",
      "set": {
-      "list": "yes",
+      "leader": "dead",
       "key": "yes"
      }
     },
@@ -1449,7 +1437,7 @@
     }
    ],
    "needed": [
-    "take the list"
+    "kill the leader and take his black key"
    ]
   }
  ]
