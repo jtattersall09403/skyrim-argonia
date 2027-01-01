@@ -356,3 +356,5 @@ Seven readings. What changed in each of the first six is in the file's history a
 - **New here:** what was looked at, the table of rooms, the branches, and how many openings Safiya's fight takes.
 
 **What was left, and why.** The frogs stay, for the reason above. 23 is still the longest stop, because every way that the last fight can go is told there.
+
+**After the eighth reading.** The gate can be opened from the hall before Safiya is dead, and that stays. It's the short way back to the fight for somebody she has killed. She's still there, and so is everything worth having. The guide (section 9) says so now.
