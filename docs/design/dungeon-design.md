@@ -54,6 +54,8 @@ A dungeon isn't designed once. It's reviewed and reworked, round and round, unti
 - **A puzzle is a simple idea that's hard to spot,** and never a complicated one. The answer can be told in two sentences and one picture. Section 4 has the tests, and they hold for every puzzle in every kind of dungeon.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at, and at least as hard: past a terrible fight, for example.
 - **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out, whatever order the player got there in, by a climb nobody expected too. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
+- **No lists, tallies, rolls, ledgers or accounts.** They don't suit Black Marsh, and nobody in a dungeon keeps books, least of all a bandit. So they're never the prize, the clue, the trade or what somebody is busy with. A letter or a few lines on a wall, left by one person for another, is fine now and then.
+- **Nobody is a slave, and nobody is bought or sold.** Slavery is over by 4E 201. What's abused is [the Owing](the-owing.md): somebody is made to work off a wrong that they never did, or a debt that keeps growing. Read that page before you put a captive in a dungeon.
 - **People say what they mean.** If somebody would tell the player a thing, they tell it plainly. Don't break a warning off half way, or have somebody hold something back, only to make it mysterious.
 - **Nobody forgets that they've met the player.** If a prisoner has talked to them, or a whole hall has seen them and lost them, say what both sides do next.
 - **An ambush can be very simple.** Somebody round a corner or in a niche is enough. Where they come from is chosen each time (section 9).
@@ -498,8 +500,8 @@ Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward
 3. **Then make the others.** Each has an idea of its own about the same mechanic, and one thing changes at a time. A later room is harder because its idea is harder to see, and not because there's more in it. What can change: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
 4. **Let the first room show the rule without explaining it.** In a dangerous band that will often kill them.
 5. **Never let two rooms have the same answer.** Three plates with three weights is one room. To check, write for each room the one thing the player has to realise. If two of those sentences say the same, it's one room, even if the layout, the route and the settings are all different.
-6. **Put enemies in it who belong to the puzzle:** in the shelter you need, at the winch, on the plate.
-7. **A wrong try costs time or a life, and never the puzzle.** Everything can be put back. That includes a creature the puzzle needs: if the player kills it, another comes.
+6. **Put enemies in it who belong to the puzzle,** and choose each one and its spot for what it does to that room. Section 9, "Enemies that are part of the puzzle", is how.
+7. **A wrong try costs time or a life, and never the puzzle.** Everything can be put back. That includes a creature the puzzle needs. If the player kills it, its body does the job where it lies, or another comes, or the thing can be done a second way. Say which, because our puzzle dungeons never reset and the dead stay dead.
 8. **Decide what pulls the player on.** Seeing the prize from the door is one way. A sound, a question or a shut door is another. Decide too where the short way out comes up.
 9. **It needn't be a row of rooms.** It can be one great space crossed three times, or seen from every side with the prize in view from the start, as long as each crossing asks something new and is crossed in a new way (section 1, "Areas that differ from each other", is for small dungeons too). A plain row, each room a little harder than the last, soon gets dull.
 10. **Keep the handling simple.** Pull, stand, push along a track, light, shoot, carry to a place. Loose objects that must be balanced or turned by hand are for another engine.
@@ -677,7 +679,7 @@ to thinking and some to fighting, and each says which.
 - **Keys,** as many as the building needs. Zelda's dungeons have anything from none to eight small ones, and usually one for the boss.
 - **Usually a miniboss,** or two. They may guard the found item, or use it on you, or be somewhere you didn't expect a fight at all.
 - **A boss who fights in several stages,** in a room made for it, and who wants everything the dungeon has taught (section 9).
-- **Traps, ambushes and hard ordinary fights** the whole way. It's a dangerous place that happens to be a puzzle.
+- **Traps, ambushes and hard ordinary fights** the whole way. It's a dangerous place that happens to be a puzzle, and the enemies are part of both (section 9, "Enemies that are part of the puzzle").
 
 ### An order that works
 
@@ -801,23 +803,54 @@ Three things are true of every one of them:
 
 The rooms differ as places too, and not only as problems (section 1, "Areas that differ from each other"). Before you draw anything, make a table with a row for each room: what the problem is, what's new in it, which earlier things it's mixed with, how hard it is, where you're safe, and what happens there if you're seen. Read down each column. If one stays the same for three rows, change something.
 
-### What hides you in our game
+### How a guard sees and hears
 
-- **Something solid, and a guard's back.** These do nearly all the work. By the game's own formula somebody creeping in plain view is noticed at about 20 metres, and behind a guard at about 11. With a wall between you it's 4.
-- **Darkness is for waiting in.** It brings the distance for somebody standing still down from 18 metres to 10. It hardly helps anybody who's moving. So don't leave light out, because the owner asked for it: make it a problem of place and time. A carried lamp turns a dark corner that was safe into one that isn't. Somebody stops to light a brazier on their round. The way past lies through the one bright doorway. Putting out a light buys a safe corner and brings somebody to see why.
-- **Noise.** Running doubles it, and heavy armour adds to it. The bone chimes already in the game call everyone who hears them.
+**What the game gives every guard.** These come from two outside projects that have read the game's program ([OpenSky](https://github.com/jjgroenendijk/opensky) and [ByroRedux](https://github.com/matiaszanolli/ByroRedux/blob/main/docs/engine/sneak-detection.md)), from UESP, and from our own readings of the game's settings. We haven't tried any of it in the game yet.
+
+- **The cone is 190 degrees wide,** 95 to each side of where the body faces. It's very wide: a guard sees everything in front of him and straight out to both sides. Outside it he sees nothing at all. It's one setting for the whole game.
+- **He can see about 36 metres** indoors and about twice that outside, and less well the further off you are. He needs a clear line to you, so a wall or a pillar hides you completely.
+- **He hears in every direction.** Creeping makes a little noise, running makes twice as much, and weight on you adds to it. Standing still makes none. Through a wall he hears about a third as well.
+- **Light counts, and shadows don't.** The game adds up the lamps that reach you and doesn't look for what's in the way. So "dark" means too far from any lamp, and never "behind something that throws a shadow".
+- **Being noticed isn't being caught.** The eye takes a moment to open, and longer when you're far off.
+
+**What we can change for one guard.**
+
+| What we want | How | How sure |
+|---|---|---|
+| A sharper or duller guard | His own Sneak skill, on his record. It moves his sight and his hearing together | Two outside accounts agree. To be measured |
+| One with poor eyes who hears well | Part blindness on that guard. It weakens his sight and leaves his hearing | The same |
+| Where he looks, and for how long | The stops on his round, each with a way to face and a time | The game does it everywhere |
+| **His own cone, his own distance and his own hearing** | A small plugin of ours. Mods already step in at the exact point where the game works out what one guard notices about one person ([Stealth Fixes](https://github.com/Zzyxz/Stealth-Fixes) does), and everything we'd need to change passes through there | It looks possible, and nobody has built ours. Making a cone narrower or a distance shorter is the easy part. Making them larger than the game's has to be tried first |
+
+**So design each guard's sight and hearing on purpose.** Write four things beside each guard: how wide he sees, how far in the light, how far in the dark, and how far off he hears somebody creeping. Give him a reason that the player can see or guess. A man with a hood sees only what's ahead, an old one is half blind and hears everything, a lookout sees a long way and hears nothing over the wind. The player has to be able to learn it by watching, so don't make two people who look alike behave differently. Nobody's sight changes with the player's level.
+
+**Until the plugin is built and tried, every design must also work with the game's own cone,** or say which rooms wouldn't. These are the distances to plan with, worked out from OpenSky's account for a new sneaker in light clothes, indoors:
+
+| The player is | A guard with Sneak 15 | A guard with Sneak 30 |
+|---|---|---|
+| Still, in front of him, in the dark | not noticed | 4 metres |
+| Creeping, in front of him, in the dark | 9 | 11 |
+| Still, in front of him, in the light | 13 | 14 |
+| Creeping, in front of him, in the light | 16 | 17 |
+| Creeping behind him | 1 | 4 to 5 |
+| Creeping behind a wall | not noticed | not noticed |
+
+**The first thing to do in the game is to measure them:** one guard of each kind, in the light, in the dark, from behind and through a wall, then just inside and just outside the edge of the cone, then how long the eye takes to open at three distances. Nothing with seconds in it is built before that.
+
+**What follows for the design.**
+
+- **Something solid, and a guard's back,** do nearly all the work. To be behind somebody you have to be well behind them, because the cone reaches past their shoulders.
+- **Darkness is for waiting in.** It hides somebody who keeps still and hardly helps anybody who's moving. Make it a problem of place and time. A carried lamp turns a dark corner that was safe into one that isn't. The way past lies through the one bright doorway. Putting out a light buys a safe corner and brings somebody to see why.
+- **The bone chimes** already in the game call everyone who hears them.
 - **You creep slowly:** 0.67 metres a second, when a guard walks at 1.14. So put somewhere to hide every 6 to 15 metres.
-- **A guard's own Sneak skill sets how far off he notices.** Give each guard about 15, by hand, or none of the timings mean anything. It never changes with the player's level.
-
-These distances are worked out and not yet tried. A later sum, made for [Fort Blackdoor](../../newworld/proposals/issue-166/paper/stealth/design.md), gives about 4 metres for somebody still in the dark and 5 for somebody creeping behind a guard whose Sneak is 30, which is much less than the figures here. Nobody knows yet which is right, so each design says which it used, and the first thing to do is measure them in the game.
 
 ### How to make one
 
 1. **Say who guards what, and from whom.** People face the danger they expect. What's behind them is the way in.
 2. **Put the prize in the last room,** with a sight of it, or of whoever owns it, from an earlier one.
-3. **Write a sentence for each room**: "cross behind the bales while he's at the ledger". If it needs two sentences, it's two areas.
+3. **Write a sentence for each room**: "cross behind the bales while he's at the forge". If it needs two sentences, it's two areas.
 4. **Draw it in metres,** with the walls, what you can hide behind, the lamps and how far they reach, and every guard's path and stops.
-5. **Give every guard a timetable.** Anybody who looks out of a window or over an edge is watching what's below as well, so put them in the sums for that place. Where they walk, how many seconds they stop, which way they face, and *why* they stop there. A person who stops to read a ledger can be learnt. A person who stops for no reason looks like a machine.
+5. **Give every guard a timetable.** Anybody who looks out of a window or over an edge is watching what's below as well, so put them in the sums for that place. Where they walk, how many seconds they stop, which way they face, and *why* they stop there. A person who stops to warm their hands can be learnt. A person who stops for no reason looks like a machine.
 6. **Mark the places where you're safe for as long as you like.** At least every other hiding place has to be one, or nobody has time to look and think.
 7. **Work out every crossing,** second by second, with the program. Early on, give the player 15 seconds or more to set off in. In the middle give 6 to 10, and at the end 3 to 6. Anything under 3 is luck. Real people aren't exact, so work it all out again with every guard up to three seconds early or late. If a crossing then has no gap at all, give it somewhere to stop halfway. Then read those seconds down the whole list, in the order the player meets the rooms, and make sure that they really do get tighter. A tight room near the start and a slack floor near the end is the commonest fault.
 8. **Keep the waiting short.** A guard's whole round takes under a minute if it can. Give the player something to watch or listen to meanwhile.
@@ -841,7 +874,7 @@ These come from going through Zelda, Dark Souls and Skyrim room by room. [The st
 | A light worked by one man you could reach | Slip under the beam each time, or go out of your way to kill him and end it for the rest of the dungeon | Forsaken Fortress |
 | Somebody walking a ring, with you inside it | Keep moving at their pace, just behind, with nowhere to stop | The castle courtyards in Ocarina of Time |
 | Two rounds of different lengths | Watch until both are away at once, and learn how long that lasts | The castle courtyards |
-| Somebody working, who stops for a reason | Read the person and not the clock: where will the vat or the ledger take them next? | Thief |
+| Somebody working, who stops for a reason | Read the person and not the clock: where will the vat or the fire take them next? | Thief |
 | Two who can see each other | Find the moment when both look away, or the order to kill them in. With three, only one order works | |
 | One pair of eyes down a long straight gallery | Cross from side to side at the gaps, and never walk along it | Dark Souls III, Irithyll |
 | Somebody who won't die of one cut | Go past, or deal first with everybody who'd hear | Our answer to stabbing a building empty |
@@ -971,6 +1004,44 @@ afraid of fire. A bell that wakes the room you just crept through.
 - **Not everyone has seen you.** Some are asleep, eating, facing away, on the other side of a grille.
 - **Some things are far too strong** for a player who has just met them. They find that out by dying.
 - **Mix the sizes.** One long, hard fight is often worth more than six short ones.
+
+### Enemies that are part of the puzzle
+
+**This is for small puzzle dungeons and major ones.** A puzzle dungeon with enemies scattered through it feels like two games laid over each other. In a good one the enemies are pieces of the level, as much as the walls are. So choose every enemy and its exact spot on purpose, for that room, when you design the room. Never add them afterwards.
+
+**The test is to take the enemy out.** If the room asks the same of the player without it, it's filler, so move it, change it or leave it out. Then move it two metres. If that makes no difference either, you haven't found its spot yet.
+
+**What an enemy can do for a room.** These come from walking through [Ocarina of Time, Majora's Mask and five Dark Souls levels room by room](../research/dungeon-design/v2/enemies-in-puzzles.md), which has an example of each. The best ones do two at once.
+
+| What it does | For instance, in our game |
+|---|---|
+| **Stands where you need to be** | The only side hollow that's deep enough to hide in has somebody in it already |
+| **Is a piece of the answer** | The dead guard carries the only shade in a room where the light kills. The lizard is the weight |
+| **Works the machine, or changes it** | Somebody sends the boulders. When they're dead it runs by itself, or stops |
+| **Hurries you** at a step where you'd like to stand and think | Hounds come in by the way you came |
+| **Punishes the obvious answer, or a habit you've got into** | The chest's floor is a voriplasm. You always look left, so they're on the right |
+| **Can't be beaten until you use the room on it** | It's too quick in the light and helpless in the shade |
+| **Shows you the rule by what happens to it** | The first person you chase runs across the floor that you were about to cross |
+| **Holds the thing you want, or the door** | This is the weakest by itself. It's what filler does. Give it one of the others as well |
+
+**How many.** Fewer than you'd think. Sen's Fortress has about 35 in 26 spaces and the Forest Temple about 32 in 28. That's usually one to three in a room, of one or two kinds. Five or more at once while somebody's trying to think is only noise. A whole dungeon has about 5 to 12 ordinary kinds, and a small one of ours can have two or three. **The same kind comes back in a new spot, where it's a different problem,** with one thing changed each time.
+
+**Some rooms have nobody, and that's a decision too.** About six rooms in Sen's Fortress are empty. Leave it empty when the room is the machine, when the thinking takes a lot of moves, when the trap is the opponent, or when they need to breathe.
+
+**Dark Souls danger, with room to think.** In each puzzle room choose one of these:
+
+- *Nobody.* The danger is the floor, the drop or the machine.
+- *Fight first, then think.* Whoever's there can be killed, and stays dead while they work it out.
+- *Think in safety, then do it under fire.* They can stand and look from the doorway for as long as they like. Crossing is the deadly part.
+- *The enemy is what they're thinking about.*
+
+Make it deadly by how hard one blow lands and what a wrong step costs. Longer health bars and more people only make it slower. What players hate is somebody who keeps coming back while they're aiming or pushing something, and being knocked off a climb that they then have to do again with the same archer there.
+
+**Only what we have, and only what it can do.** Choose from the catalogue, by what the creature's body really does. Its part on puzzles ([part E](../research/dungeon-design/v2/enemies-in-puzzles.md)) says which of ours suits each of these jobs. Nothing of ours is immune to weapons as it stands. Four things need trying in the game before a puzzle rests on them: a creature that holds a plate down by standing on it, one that comes to a bait, another that arrives when the first is dead, and a trap that kills somebody in front of the player.
+
+**Write it down.** In the design each enemy has a row: where it is, what it does for the room, what's lost if it's taken out, what in the room answers it, and what happens if it's killed early, led away or never woken. An enemy whose row can't be filled in goes.
+
+### The dead, and ambushes
 
 **The dead belong here.** They're at the heart of what Argonia is and of its lore, so use them wherever they suit the place. Give each kind its own reason to walk and its own people: the drowned and the badly buried, the old temples' priests and guards, the Kothringi after the Knahaten Flu, a wraith in a Velothi house. [The walking dead](ecology.md) says which body each people has and what the lore gives as the cause. Two things to keep to:
 
@@ -1411,7 +1482,7 @@ Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, and the dungeon's kind, danger band and length. With them go the research (section 1: what you looked at, the variants, where each came from, and what you dropped) the table of rooms, the table that compares it with the worked example of its kind, job by job (section 13), and, where anything runs, a table of its height at every point and in every setting, beside the section through the building. Put what the player sees of each puzzle in one place and the answers in another, so that a reader can try them without being told. Go through what they see line by line: would somebody standing there have noticed this, or have you told them that it matters?
 2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands, and whether you can simply walk round it. If there's more than one level, draw a section through the whole building as well, with the height of each floor and how thick it is, and the line of the ground and the water outside. No daylight comes in below that line. Check that every room fits under the one above it and that each stair and shaft is as long as you say. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
-3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, and what they're doing; what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
+3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, what they're doing, and in a puzzle or major dungeon each enemy's row (section 9); what happens, and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's idea,** as "The player has to realise that…", then its answer in no more than two sentences and one picture, and the two most likely wrong tries and what they show the player. Add what quietly draws their eye towards the clue and from where they see it, and how far climbing gets them.
 6. **If a quest sends the player here,** the list of its needs, and where each is met (section 1). **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, and what's left of it in each stage.
@@ -1506,7 +1577,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 | **Pull** | You always want to see what's next, and you go looking without being told to |
 | **The areas** | They differ in shape, height, light and how you move, and you could draw the place from memory |
 | **The challenge** | The thing this kind of dungeon is about, below, is hard, it's fun, and it keeps changing |
-| **Enemies and bosses** | The fights are good and they differ. You can work out what each asks of you, and the rooms suit them |
+| **Enemies and bosses** | The fights are good and they differ. You can work out what each asks of you, and the rooms suit them. In a puzzle or major dungeon, every one of them is part of its room, and the room would be another room without it |
 | **Traps and surprises** | They catch you, they differ, and afterwards you can see what you missed |
 | **Making sense** | When you die, get stuck or get past something, you can say why. Nothing contradicts itself |
 | **Pace and length** | No stretch drags, it changes when it should, and it's as long as its danger band asks |

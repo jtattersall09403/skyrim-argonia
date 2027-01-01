@@ -571,7 +571,7 @@
 {"place_id":"imperial-ruin-22-m105","seq":0,"give_kind_id":"unique-item","detail":"the commander's breastplate, Legion steel that resists fire, on its stand behind the iron door","count":1}
 {"place_id":"imperial-ruin-22-m105","seq":1,"give_kind_id":"combat-foes","detail":"road bandits within the broken walls and a lookout on the black post","count":5,"reward_kind_id":"treasure"}
 {"place_id":"imperial-ruin-22-m105","seq":2,"give_kind_id":"combat-boss","detail":"the bandit leader, in his chair under the lamp","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"imperial-ruin-22-m105","seq":3,"give_kind_id":"boss-chest","detail":"the leader's chest beside his chair, with furs, coin and a list of the men whom he sold","count":1}
+{"place_id":"imperial-ruin-22-m105","seq":3,"give_kind_id":"boss-chest","detail":"the leader's chest beside his chair, with furs, coin and a black key that fits none of his locks","count":1}
 {"place_id":"imperial-ruin-22-m105","seq":4,"give_kind_id":"treasure","detail":"the garrison's steel, greased swords and pay, on racks in the strongroom behind the iron door","count":1}
 {"place_id":"imperial-ruin-m17-m113","seq":0,"give_kind_id":"combat-foes","detail":"smugglers guarding the tower","count":4,"reward_kind_id":"boss-chest"}
 {"place_id":"imperial-ruin-m17-m113","seq":1,"give_kind_id":"combat-creature","detail":"giant mudcrabs on the rocks below the tower","count":3,"reward_kind_id":"boss-chest"}

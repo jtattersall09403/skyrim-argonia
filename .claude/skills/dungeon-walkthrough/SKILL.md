@@ -63,7 +63,8 @@ At each numbered place, read the words, look at its pictures and answer all elev
 8. **Who is this to me, and would they really do that?** Meet each person and creature as the player does, and put the
    questions of the rule "Everybody is there for the player" to them (section 1). Then turn round: how did they get in, what
    do they eat, can they get past their own traps and locks, can they reach and see what the words say, and why hasn't the
-   thing next door eaten them?
+   thing next door eaten them? In a puzzle or major dungeon, take each one out in your head and then move it two metres, and hold
+   what changes against section 9 of the guide, "Enemies that are part of the puzzle".
 9. **Does it agree with every place before it?** The same person, key, door, noise, height, number and reason. Has
    everything it needs been met by now? Read it straight after the last place, as one piece of writing, against section 1
    of the guide, "Carrying on from the place before". Was anything here already in sight earlier, with nobody saying so?

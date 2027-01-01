@@ -163,6 +163,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   Argonian life (the Hist, eggs, trade by water, raiding, ruins, beasts, kin, memory carried in speech and carving),
   with a few where a document is natural (an outsider's papers), faithful to canon and the one extrapolation
   spine (OR 2026-11-09).
+- It holds for bandits and dungeons too, for the prize and for what people are busy with: "What's the point of stealing the list anyway? ... It doesn't fit at all with the vibe of our province, and would make no sense for a bandit to keep paperwork anyway!" (2026-12-31).
+- There's no slavery in the province: "we have abuse of the owing instead, and house Ulvarys as former slave owners profiting from the owing" (2026-12-31; [the Owing](../../docs/design/the-owing.md)).
 - Law and custom only as background (OR 2026-11-06).
 - A cover or a trade is never an office: of Nesh-Deeka as "the assembly's tally-keeper in the Tally Room", "AI agents seem to be obsessed with bureaucracy and tallies and roles… It is not at all black marsh in vibe" (2026-12-05). Covers are what Black Marsh does by hand (runners, boatmen, net-makers), never a keeper of counts, rolls or dues.
 - Not absolutely none: "at most a very small amount across the board. Might be some particular people or factions

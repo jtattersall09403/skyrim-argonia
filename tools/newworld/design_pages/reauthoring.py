@@ -144,7 +144,7 @@ def play(out: Path):
     src, to = Path(__file__).parent / "play", out.parent / "play"
     shutil.rmtree(to, ignore_errors=True)
     to.mkdir()
-    for f in ("core.js", "view.js", "view.css", "puzzle.js"):
+    for f in ("core.js", "view.js", "view.css", "puzzle.js", "puzzle-spire.js", "puzzle-root.js"):
         shutil.copy(src / f, to / f)
     shutil.copy(ROOT / "tools/places/studio/web/vendor/three-0.170.0/three.module.min.js", to)
     (to / "bands.js").write_text(f"window.PAPER_BANDS={json.dumps(bands.play())}")

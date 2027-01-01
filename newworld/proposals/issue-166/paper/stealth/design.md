@@ -33,7 +33,7 @@ In the order they're met. "Setting off" is how many seconds there are to start i
 | 20 Stair room | The door's shut because he's leaning on it | A plain no, and a slot to see it through | Never | The far end of the bunkroom, at the slot | A strong man with a long spear |
 | 21 The ledge | The marsh has been here longer than they have | Outdoors, height, and a tree for a stair | **A breather.** Nobody can see you | All of it | Nobody. The drop does it |
 | 22 Wall walk | I don't need both backs at once if I stop halfway. And there's a face over the west side | Two rounds that drift. **A choice of two ways on. The leader at his window, with the lamp behind him** | North: to the lead 3 to 28 / **2 to 28**, then 10 / **7 to 9**, of 46. West: behind Ushtei 10 to 12 / **9 or 10**, about one of his rounds in two, of 68 | The turret. For part of a round, the rolled lead | Arrows from two sides, and a twelve-metre drop |
-| 23 Counting room (north way) | This room isn't empty. Then: he's looking for me, and not for just anybody | **Somebody gets up off the floor.** The shortest round in the fort | 5 to 7 / **5 to 7**, of 15 | Behind the painted cart | He shouts and runs |
+| 23 Loot room (north way) | This room isn't empty. Then: he's looking for me, and not for just anybody | **Somebody gets up off the floor.** The shortest round in the fort | 5 to 7 / **5 to 7**, of 15 | Behind the painted cart | He shouts and runs |
 | 25 The mess (west way) | The noise I need has a man with a candle in it | **Somebody brings a light into the dark you're standing in** | You wait in the dark for as long as you like. Then see 24 | The dark south-east corner, if you keep still | One, and he's quick to shout |
 | 24 Slop room | He's coming to where I am. Then: now I should run | The hammer you've been hearing for an hour. **He takes your hiding place, and you get his** | Round the end of the oven, 7 / **7**, once he's gone behind it. From the dark corner of the mess, 4 or 5 / **3 or 4** from the first blow. Creeping, never. Of 83 | The east end of the fallen oven | One man, and he's in your way |
 | 26 The shaft | One of these staples isn't like the others | **A handhold that lets go** | No clock | The stone lip inside the hole | Nobody |
@@ -89,7 +89,7 @@ In the hall there's no dark at all, and that's the difference. Everything you've
 | Offices | Three rooms in a ring, the largest 12 by 5 | Round, between two men | A torch that walks about, and a pot of coals | Stone. Doors |
 | Ledge | 0.7 wide and 28 long, 6 up, outdoors | Along the outside of the wall, and up the trunk of a leaning tree | The sky | Wind, frogs |
 | Wall walk | 38 metres and then 24, 12 up, outdoors | Along the top, round a corner | The sky, a fire | Lead sheets. Wind, and the hammer close by |
-| Counting room | 7 by 10, with a whole painted cart in it, and stolen things hung from the ceiling | Round the cart, and to a door | One lamp | Carpet. A pen |
+| Loot room | 7 by 10, with a whole painted cart in it, and stolen things hung from the ceiling | Round the cart, and to a door | One lamp | Carpet. Silver being picked over |
 | Mess | 11 by 10, bare, with an open stair up one side | Feeling along a wall | **None,** but a stripe from the passage | A stair with somebody on it |
 | Slop room | 7 by 11, 5 high, with a fallen oven in it | Round one end of the oven as he comes round the other, then seven metres at a run | One lamp | Filth. The hole booming |
 | Shaft | 2 metres wide | Straight up, and round | None | Iron |
@@ -109,12 +109,12 @@ The parts are joined by the black tower. You see it from the field. It's the end
 3. **How it looks from the door.** Burnt trunks like posts, a square keep with firelight at its foot, and one block of quite black stone standing up out of the middle with no window in it. Inside it's lamps and dark. The shape that's only here is the iron door, dented all over like a drum.
 4. **How it sounds.** Somebody hits iron slowly for eleven seconds, and then doesn't for a minute and more. It can be heard from the boat stop. It gets louder on every floor. Up at the top it covers every other noise. When the chest has been emptied, it doesn't stop any more. If he's killed, it stops for ever.
 5. **Who's in it.** Twenty-six bandits, islanders who rob their own road. Most want their pay, one wants his cloak back, one wants to sleep. Their leader wants to see what's behind the door.
-6. **The prize.** Captain Varro's breastplate, Legion steel that fire doesn't heat, on its stand where she left it, behind a locked grille. Its key is in the chest beside the leader's chair. And the leader's list of everybody he has sold, with where they went. You'd walk back for the breastplate. The list is worth more.
+6. **The prize.** Captain Varro's breastplate, Legion steel that fire doesn't heat, on its stand where she left it, behind a locked grille. Its key is in the chest beside the leader's chair. You'd walk back for it.
 7. **What makes it a place worth an evening.** Every floor is a different kind of trying not to be seen, and the noise you've been hearing since the field turns out to be how you get in. You see him before you've crossed the field, too: a huge man leaning out of the one lit window at the top, shouting down for news.
 
 **What belongs to Argonia.** The Elder Scrolls' own: Argonians breathe water, so there's a man lying under the surface of the vault because it's cool there; and the An-Xileel drove out the Empire, which is why a Legion keep is standing burnt in a marsh. Our records' own: this fort, its barred door, the drain, and islanders who sell each other's sons when the rice runs short. New here: the mud bed, the fig in the wall and everybody's name.
 
-**What they eat and drink.** Rice from Sal-Axan and Truowa, which is what the store is full of and what the list is about. Pike from the vault, and whatever was on the last cart. Tsleeixth strains the vault's water through a cloth for the cook, for leeches. The beer came off a cart too, and it's kept in the mess, one floor under the men who drink it. What's left goes down the slop hole.
+**What they eat and drink.** Rice from Sal-Axan and Truowa, which is what the store is full of. Pike from the vault, and whatever was on the last cart. Tsleeixth strains the vault's water through a cloth for the cook, for leeches. The beer came off a cart too, and it's kept in the mess, one floor under the men who drink it. What's left goes down the slop hole.
 
 ## What it was, and what it is
 
@@ -141,20 +141,20 @@ The parts are joined by the black tower. You see it from the field. It's the end
 | Six bandits | Twenty-six | See below |
 | The hall and the iron door are at ground level | Both are on the top floor, and the strongroom is the top of the tower. Below it the tower is filled with rubble, but for the well | So that the way there goes up |
 | The drain runs from the flooded cellar to the strongroom | It runs from the ditch on the north side to a cistern at the foot of the tower, and it was made to let water in. The tower's well goes up past an old slop hole to the soldiers' room | It becomes the way out, and it can't be the short way in |
-| Two young men of Sal-Axan were taken | Those two were sold, and a third is in the cells | So there's somebody to let out |
+| Two young men of Sal-Axan were taken | Those two have been handed over, and a third is in the cells | So there's somebody to let out |
 
 **Twenty-six bandits, and why.** The record has six. When we measured Skyrim's bandit camps, the smallest had 2, the middle one 7 and the largest 27, and we set 15 as the most that one of ours should have (`docs/research/skyrim/people-in-places.md`). This is nearly the largest. The reason is what the owner asked for here: many levels and many rooms, with the sneaking getting harder all the way up. There are eighteen places with somebody in them, and most need one or two people for their problem. Six men can't fill five floors, and fifteen would leave every second room empty. It's also eleven years of stolen carts and other people's rice, so they can be fed. They're never met all at once: four or five is the most in any fight. If the owner wants fewer, these can go with the least harm: Bareeth, Beem-Kur, Peek-Ta, Ukaspa and one of the snorers. Each one makes its room easier.
 
-It still does everything that The Shadowscales, quest 6, "Oil and Lamplight", asks of it. The leader is under the lamp, over the oil, before the iron door. The lookout's post is at the road end. The chest has the list in it. The shot from cover is from the iron door, or from behind his chair. The marker is on the keep.
+It still does everything that The Shadowscales, quest 6, "Oil and Lamplight", asks of it. The leader is under the lamp, over the oil, before the iron door. The lookout's post is at the road end. The shot from cover is from the iron door, or from behind his chair. The marker is on the keep.
 
 **How a player can work it out without reading anything.**
 
-1. A slate in the rice store: *Sal-Axan 6 sacks, 2 short*, and lower down, *Sal-Axan again, 1 young man (short made good)*. The rice isn't a payment for safety. People are what's taken when it runs short.
-2. In the second office there are twenty-three chalk marks. **Under each one a plaited reed wristband hangs on a nail,** the sort that island mothers make. There's a twenty-fourth nail with nothing on it. Heedul, downstairs, is still wearing his.
+1. Heedul tells it. The villages give rice. When there isn't enough, Deetum takes a young man, swears that he has wronged him, and is paid by somebody who wants him to work off the Owing. None of them ever owed anything. *(The lore has no slavery left in 4E 201. It has the Owing, and people who abuse it: [the Owing](../../../../../docs/design/the-owing.md).)*
+2. In the second office **twenty-three plaited reed wristbands hang on nails,** the sort that island mothers make. There's a twenty-fourth nail with nothing on it. Heedul, downstairs, is still wearing his.
 3. In the soldiers' room everything is folded and stacked. These people weren't killed here. A line of strokes beside the bar stops at five weeks.
 4. The well has staples for part of the way and then nothing, and there are worn marks where a rope was. That's how they left. It's how the player leaves.
 5. The key in his chest came out of the ashes of the captain's office. It's fitted nothing he owns for eleven years, and he keeps it because it must be for something behind that door.
-6. The leader's list says who was sold, where, and for how much. Twenty-three. At the end of it is Heedul, downstairs: *not collected*.
+6. Heedul also tells about the key. Deetum has tried it in every lock in the fort.
 
 And there's the thing only one man in the fort knows. They pour slops every night into the only way into the room they've been hitting with a hammer.
 
@@ -550,7 +550,7 @@ The figures for the falls come from the falling sum in [our list of what a small
 
 **It's been played twice,** as somebody who fights ([plan.json](plan.json)) and as somebody who's never seen ([plan-sneak.json](plan-sneak.json)). Both lists of rooms are under "Walking in at the front".
 
-**What the quickest way misses.** The quickest way to the list is a fighter's: in at the front, up through the stable, the bunkroom and the stair room to the hall. It never enters the cellars, the kitchen, the tower or the slop room. That's meant, and it has a price: the breastplate is in one of the rooms it leaves out. The quickest way for somebody who's never seen goes through 26 of the 30.
+**What the quickest way misses.** The quickest way to the chest is a fighter's: in at the front, up through the stable, the bunkroom and the stair room to the hall. It never enters the cellars, the kitchen, the tower or the slop room. That's meant, and it has a price: the breastplate is in one of the rooms it leaves out. The quickest way for somebody who's never seen goes through 26 of the 30.
 
 ## The room script
 
@@ -590,14 +590,14 @@ The figures for the falls come from the falling sum in [our list of what a small
 
 *12 metres by 21, vaulted, 4.5 high, and black.* A short wall stands just inside the door. The sacks are piled along the west wall, all the way down, and the middle of the floor is bare. There's one lantern, and a man's holding it.
 
-**Wan-Rei** has been told to count the rice, because the sacks have to agree with the slates, and they never do. There are two slates on the east wall. He stands at the first for 26 seconds with his nose to it, adding up. Then he turns round with the lantern in his hand and counts the sacks across the room for 8. Then he goes along to the second slate and does the same. *"Thirty-one. Thirty-two. No."* It's 82 seconds there and back.
+**Wan-Rei** has been told that he'll go hungry if the rats get any more of the rice. There are two rat holes in the east wall. He kneels at the first for 26 seconds with his nose to it, packing it with mud. Then he turns round with the lantern in his hand and shines it at the sacks across the room for 8, in case there's another. Then he goes along to the second hole and does the same. *"I can hear you, you little swine."* It's 82 seconds there and back.
 
 - *New.* **There's nothing to hide behind.** The lantern reaches four metres and the room is twelve wide. When he turns round, he's looking straight at you. You're eight metres off, in the dark, with your back against the rice, and if you keep still he counts you as a sack.
-- *The way.* From the wall stub to the sacks at 2,13, 15 seconds. Along to 1,20, 11. To the end at 4,27, 12. Out, 14. There are 15 or more to choose from for each. You move while he's adding up, and you've stopped before he turns.
+- *The way.* From the wall stub to the sacks at 2,13, 15 seconds. Along to 1,20, 11. To the end at 4,27, 12. Out, 14. There are 15 or more to choose from for each. You move while he's packing mud, and you've stopped before he turns.
 - *What makes it hard to do* is that everything in you says to run.
 - *How somebody dies.* They're still moving when he turns round. Or they go to the middle, to get past sooner, and his light reaches them.
 - *In a fight.* The gap at the short wall is one man wide. His lantern stays burning on the floor where he stood.
-- *On the wall:* the slates.
+- *On the wall:* the two rat holes, half stopped.
 
 ### 6. The flooded vault
 
@@ -712,20 +712,20 @@ The figures for the falls come from the falling sum in [our list of what a small
 
 *12 by 5, 6 by 8 and 5 by 8, round three sides of a ring, with four doors between them and hardly any light.*
 
-**Gajul-Tei** walks round them with a torch, always the same way. He stands at the bunkroom door for 5 seconds. He counts the chalk marks in the second room for 4, turns round, and looks down the room for 4 more. Then he looks out of the third room's window for 6. It's 47 in all. He gets a share for each mark. **Beem-Kur** stands over a pot of coals in the first room for 20 seconds, and then goes through to the third room's window for 8, for some air. It's about 40, so the two of them never settle into a pattern.
+**Gajul-Tei** walks round them with a torch, always the same way. He stands at the bunkroom door for 5 seconds. He lifts the torch to the wristbands in the second room for 4, turns round, and looks down the room for 4 more. Then he looks out of the third room's window for 6. It's 47 in all. He gets a share of what Deetum is paid for each of them. **Beem-Kur** stands over a pot of coals in the first room for 20 seconds, and then goes through to the third room's window for 8, for some air. It's about 40, so the two of them never settle into a pattern.
 
 - *New: he answers what you do.* Gajul-Tei shuts doors. He's been told to. **If a door's standing open that he left shut, he stops, says *"Beem?"*, and goes in to look, wherever he was going.** So a door left open behind you brings him straight in after you, out of his turn. Shut it and he walks on by. Somebody who's understood that can also leave one open on purpose and be out of the other side of the ring by the time he gets there. It isn't needed.
 - *The way.* From the bunkroom, when his torch has gone into the second office and Beem-Kur's facing his coals, go after it. Shut the door. Get behind the shelves (32,5). That's 27 seconds, with 2 to 9 to choose from in most rounds. In a bad one there's one, and then you let it go. By the time you're there he has gone on into the third room. When he has left that as well, out through it, 13 seconds, with a few at worst and twenty at best.
 - *No place in here is safe for ever.* The bunkroom doorway is where he stops and looks. The shelves hide you from the west side of the room. But he walks out past the end of them, and as he goes by he can see behind them for a second or two. So that corner is good from when he's gone through until he comes round again, 47 seconds later.
 - *The torch goes where he goes.* It lights four metres round him. The rooms are dark otherwise, but for the coals. So you can see him coming along the walls before he's there, and a corner that was good a moment ago isn't.
-- *On the wall:* twenty-three marks, twenty-three wristbands, and a nail.
+- *On the wall:* twenty-three wristbands, and an empty nail.
 - *Killing him* is loud, because he has 170 health. Beem-Kur is one doorway away, and the man behind the stair-room door is another.
 
 ### 20. The stair room
 
 *4 metres by 11, with the big stair at the far end.* The door to it, from the first office, won't open. It isn't locked. **It gives a finger's width, and something heavy pushes it shut again.**
 
-**Nosaleeth,** 460 health, is sitting on the floor with his back against it and a long spear across his knees. The last man on this post fell asleep and was sold. So he's put himself where nobody can come in without waking him, and he never leaves. From the slot in the bunkroom you can watch him for as long as you like, two metres away, from the side. He doesn't get up. He doesn't look round. He scratches his neck on the hinge.
+**Nosaleeth,** 460 health, is sitting on the floor with his back against it and a long spear across his knees. The last man on this post fell asleep, and Deetum handed him over like the others. So he's put himself where nobody can come in without waking him, and he never leaves. From the slot in the bunkroom you can watch him for as long as you like, two metres away, from the side. He doesn't get up. He doesn't look round. He scratches his neck on the hinge.
 
 - *What the player has to realise:* **no.** Somebody who has learnt that everybody turns away in the end watches for two minutes, and then starts looking at windows.
 - *Trying the door once* costs nothing. *"Go to bed, Beem."* Trying it again brings him to his feet, and he opens it himself.
@@ -753,12 +753,12 @@ The figures for the falls come from the falling sum in [our list of what a small
 - *Which?* North is three short tests, one after another. West is one long walk with three men to think about, and then the sharpest run in the fort.
 - *In a fight,* two bows and a parapet with twelve metres below it. The turret is the place to stand.
 
-### 23. The counting room
+### 23. The loot room
 
-*7 metres by 10, full of other people's things.* A merchant's cart, painted with flowers, has been put back together in the middle of an upstairs room, and it's loaded to the ceiling. Hams, lamps and a child's swing hang from the hooks. There's a tall desk with a lamp on it, a page half written, and a wet pen. **Nobody's here.**
+*7 metres by 10, full of other people's things.* A merchant's cart, painted with flowers, has been put back together in the middle of an upstairs room, and it's loaded to the ceiling. Hams, lamps and a child's swing hang from the hooks. There's a table heaped with silver and a lamp on it. **Nobody's here.**
 
-- **The surprise. Somebody is.** It looks like the room you've earned. The north door's straight across, eight metres. *What there is to notice:* the pen's wet. And there's a chink of coins, over and over, from behind a heap of carpets at the south end. **Vudeelal,** who keeps the accounts and cheats them, is on his knees back there, putting something by for himself. Three seconds after you come in, he gets up, looks at the desk, and goes to it. Somebody who went to the cart first, out of habit, is behind him. Somebody who walked straight across is in the middle of the room when he turns round.
-- *After that* he keeps to his work. He writes for 9 seconds with his back to you. Then he turns round and has a good look at the room and the door for 5.
+- **The surprise. Somebody is.** It looks like the room you've earned. The north door's straight across, eight metres. *What there is to notice:* a chair is pushed back from the table with a coat still over it. And there's a chink of coins, over and over, from behind a heap of carpets at the south end. **Vudeelal,** who looks after the loot and steals from it, is on his knees back there, putting something by for himself. Three seconds after you come in, he gets up and goes to the table. Somebody who went to the cart first, out of habit, is behind him. Somebody who walked straight across is in the middle of the room when he turns round.
+- *After that* he keeps to his work. He picks over the silver for 9 seconds with his back to you. Then he turns round and has a good look at the room and the door for 5.
 - *New.* It's the shortest round in the fort, and he's looking for somebody, because he's afraid of being caught. Everyone else in here has stopped expecting anything.
 - *Cover.* The end of the painted cart by the door (33,15), good for ever. From there to the north door is 9 seconds, with 5 to 7 to choose from in 15.
 - *For somebody who fights.* He has 210 gold on him, and what he was hiding is another 60, under the carpets.
@@ -779,7 +779,7 @@ The figures for the falls come from the falling sum in [our list of what a small
 *7 metres by 11.* A fallen oven in the middle of the floor, a stench, and in the west wall a square hole at waist height. **Veelas** stands beside it with a scraper, because it blocks. He's near enough to touch anybody who tried to get in, and he isn't going anywhere. He's talking to it.
 
 - *New.* Then the hammer starts. The hole is part of the old well, and it booms like the inside of a drum. He can't stand it. He drops the scraper and runs, down the west side of the room and round behind the oven, and crouches there with his face to the bricks and his arms over his head. When it stops he gets up and goes back.
-- **That's where you were hiding.** Behind the oven is the one place in the room that he can't see from the hole, so it's where anybody from the counting room stops first. It's good for more than a minute, and then he comes round the corner of it with his eyes open. *What there is to notice:* the dust behind the oven is scuffed in one spot, and a rag lies there, folded, for his knees.
+- **That's where you were hiding.** Behind the oven is the one place in the room that he can't see from the hole, so it's where anybody from the loot room stops first. It's good for more than a minute, and then he comes round the corner of it with his eyes open. *What there is to notice:* the dust behind the oven is scuffed in one spot, and a rag lies there, folded, for his knees.
 - *The way.* Creep on, to the east end of the oven (33,9), where it nearly touches the wall. When he comes round one end, you're at the other. Then **run, crouched,** right across the room to the place he's just left. It takes three seconds, and there are 7 to choose from. The hammer hides every sound you make, all over these two floors. It doesn't hide you. Creeping, it can't be done.
 - *From the dark corner of the mess* you can't see him go. It's six and a half seconds at a run, and there are 3 or 4 to leave in, counted from the first blow. You pass behind his back, three metres off, while he's on his knees.
 - *How somebody dies.* They stay behind the oven, because it's been safe.
@@ -828,8 +828,8 @@ The figures for the falls come from the falling sum in [our list of what a small
 - *As long as you like, and then not.* Behind the door, with the bar down, you can watch round after round. Even with the bar up you can change your mind, as long as you put it back before he comes to hit the door. **You choose the moment that can't be taken back:** it's when you leave the chair for the chest.
 - *The way.* Wait inside until he has finished hammering, and has sat down. Lift the bar. Creep out, shut the door, and go to the back of the chair (19,14), 6 seconds, with 13 or more to choose from. Keep still. You can hear him breathe. Eemeen comes back while you're there: he walks past the far side of the chair, sets a mug down five metres from you, and goes. He never looks up from the beer.
 - *Then he gets up.* Two metres from the chair, with his back to it, he says *"Right,"* to nobody. **That's the moment, and it lasts three or four seconds.** Four metres to the chest. Move the mug. Five seconds on your knees in full lamplight. Five metres back, in at the door, and shut it. It's 22 seconds altogether. While he's still beside the chair he hears you. Waiting until he's safely at the window is the natural thing to do, and it's too late.
-- *At the first shout, from anybody,* the chest locks. The key to it is inside his shirt. After that there's no list, no captain's key and no breastplate for anyone who doesn't beat him.
-- *What's in it:* the list, 640 gold, and a long black key that has been in a fire.
+- *At the first shout, from anybody,* the chest locks. The key to it is inside his shirt. After that there's no captain's key and no breastplate for anyone who doesn't beat him.
+- *What's in it:* 640 gold, and a long black key that has been in a fire.
 - *Then the bar.* He's coming. There are about fifteen seconds to drop it back in its brackets before the first blow. If it's down, he hits the door, a hand's breadth away, as he has for eleven years. **If it isn't, the door opens.** If he finds it standing open on his way back from the window, it's the same.
 - **What gives you away is the beer.** He hits the door for his eleven seconds, and goes to sit down, and reaches for his mug. It's on the floor, where you put it. He knows at once. Nobody has come up the stair, so there's only one place anybody can have come from. **He goes back to the door, and he hits it, and this time he doesn't stop.** Nobody's looking for you anywhere else. He's been right for eleven years.
 - *Somebody will put the mug back.* They can. It costs a second and a half, which is half of what they had to spare. Then he sits down, and it's where it should be, and he drinks it, and the fort's quiet, and it's worked. **It gives you one more round.** When he has finished a mug he always does the same thing: he lifts the lid, and takes out the black key, and looks at it, and puts it back. *What there is to notice,* through the slot, before you ever go: he does it every time. So the hammer stops, as it should, and starts again when it should, and that time it doesn't stop.
@@ -905,7 +905,7 @@ So somebody who has spent their perks on it can kill twenty-one of the twenty-si
 - *Cellars.* Tsleeixth runs and shouts. The jailer has 460 health, and a friend who comes to look for him.
 - *Ground.* The cook's the only one who can open the door. The other two look at each other's backs.
 - *First.* Three beds in one room, and one of them's awake. Two men in the offices, and a third at the end.
-- *Second.* The tallyman runs up the stair. The two sentries shout to each other every minute, and one of them would notice that he wasn't answered.
+- *Second.* The thief in the loot room runs up the stair. The two sentries shout to each other every minute, and one of them would notice that he wasn't answered.
 - *Top.* Four in one room, and the first shout locks the chest. If the leader dies early the hammer stops, and with it the only thing that covers a noise.
 
 ## When it goes wrong
@@ -921,7 +921,7 @@ They're rough men and badly paid. Whoever sees you comes, and so does anybody of
 | Ground | Cook, porter and mender together. In the stable, the groom, and then Haj-Deem | A pillar. The stair door, once you know what's behind it |
 | First | The three from the bunkroom, **or** the two from the offices and Nosaleeth. They're two parties | The blind corridor, one metre wide |
 | Wall walk | Both sentries | The turret |
-| Second | Veelas or the tallyman, or both | The passage, a metre wide |
+| Second | Veelas or the thief in the loot room, or both | The passage, a metre wide |
 | Top | All four | See the fight, below |
 
 The most that ever fight at once is four or five. **The top four never come down.** They guard a door that nobody else is allowed to touch.
@@ -935,11 +935,11 @@ The most that ever fight at once is four or five. **The top four never come down
 - *Going round him from outside* means the hatch.
 - *From inside,* anybody can lift the bar, and both men hear it. It's a way out.
 
-**The plan checker has played it as both kinds of player,** by the quickest way to the list and out again.
+**The plan checker has played it as both kinds of player,** by the quickest way to the chest and out again.
 
 | | Rooms they go through | Rooms they can leave out |
 |---|---|---|
-| **Somebody who fights,** in at the front | 1, 3, 11, 12, 13, 14, 15, 16, 17, 20, 22, 25, 29. That's 13 | The cellars, the kitchen, two of the offices, the ledge, the counting room, the slop room and the tower. Everything's open to them, and some of the best things are in there |
+| **Somebody who fights,** in at the front | 1, 3, 11, 12, 13, 14, 15, 16, 17, 20, 22, 25, 29. That's 13 | The cellars, the kitchen, two of the offices, the ledge, the loot room, the slop room and the tower. Everything's open to them, and some of the best things are in there |
 | **Somebody who's never seen,** in at the hatch | 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 22, 23, 24, 26, 27, 28, 29, 30. That's 26, with either 23 or 25 | 3, 20, 18 or 25. The front door, the stair room's door and the mess stair each have a man on them who can't be passed |
 
 Somebody who beats the porter and creeps on from there has paid for it. That's a mixed way, and it's a good one.
@@ -947,7 +947,7 @@ Somebody who beats the porter and creeps on from there has paid for it. That's a
 
 1. **The front yard (3),** under the lookout's arrows. Fifteen metres of open ground from the ring wall to the door.
 2. **The front hall (11).** The porter and the mender at once, and then the cook.
-3. **The stable (12), the guardroom (13), and the stair door,** which somebody in a hurry pulls straight open. The kitchen and the cellars are there for whoever wants the slates, and Heedul.
+3. **The stable (12), the guardroom (13), and the stair door,** which somebody in a hurry pulls straight open. The kitchen and the cellars are there for whoever wants Heedul.
 4. **The beams (14)** in front of an angry groom, or else he's dead. Then a passage one metre wide, with three men getting out of bed at the end of it.
 5. **The offices (17),** two men with a ring of doors to come round.
 6. **The stair room (20).** The door pushes back. Then it opens, and Nosaleeth's there, and he goes backwards up his stair. It's the hardest fight below the top floor.
@@ -964,7 +964,7 @@ Somebody who beats the porter and creeps on from there has paid for it. That's a
 | Nosaleeth (20) | Retreats uphill and won't come down | Use the jutting wall to get beside him, or shoot, and make him come to you |
 | Teelu (29) | Stands still behind a shield as tall as he is | Get past his side. Or leave him: he doesn't move until his leader's at half his health |
 
-**What a fighter gets that a sneak doesn't.** The leader's hammer, the tallyman's 210 gold, a silent fort to walk about in, and Heedul walking out by the front door.
+**What a fighter gets that a sneak doesn't.** The leader's hammer, the thief in the loot room's 210 gold, a silent fort to walk about in, and Heedul walking out by the front door.
 
 **What they don't get for nothing.** The iron door still won't open. They have the captain's key off his body, and what it opens is behind that door. **And they have something else of his.** On a thong round Deetum's neck, with the key, is *an iron staple as long as a hand, brown with rust, but for its two ends, which are bright and slick with yellow grease, and it stinks of slops.* Veelas scraped it up nine years ago and brought it to him, because iron belongs to the leader. He said it was in the bucket, and he didn't say anything else. Deetum has worn it since, because it isn't one of his and he can't think where it's from. The player can. **It's from the hole one floor down,** and there are two empty holes in the wall there where it was. The grease is on every sword in the strongroom. Anybody who comes into the slop room before the fight, and stops to listen, hears Veelas talking into the hole: *"I said leave it, Reesa. You'd only to climb down again."* And Heedul says it too, through his drain. **Somebody who sneaks gets the whole of it from the other end:** Veelas's voice, the two holes, and then the belt with both their names on it at the bottom of the well (30).
 
@@ -1038,11 +1038,10 @@ In all three cases the open middle that you've been fighting in has changed, and
 
 - **Captain Varro's breastplate.** An officer's steel, good for its level, and it halves whatever fire does to you. It's one of a kind.
 - **No Answer,** the signaller's bow, on the ledge the wrong way (21). It's a long bow, good for its level, and its arrows burn. Nothing points to it.
-- **The list.** Twenty-three sold, with where the last six went: the salt pans, the quarry at Bala Karag. The families at Sal-Axan and Truowa will want it. So will the Shadowscales. It's what lets other quests begin.
-- **Money.** 640 in the chest, 210 on the tallyman, 85 on Reesa, and about 200 in old silver.
+- **Money.** 640 in the chest, 210 on the thief in the loot room, 85 on Reesa, and about 200 in old silver.
 - **Heedul.** *He tells it as if he'd done it himself.*
 - **What stays in the place.** If nobody was seen, the hammer goes on, and it doesn't stop between. You can hear it from the boat. And nobody stands at the window any more.
-- **What somebody misses who leaves early.** With the list and not the breastplate, they still have the black key. Anybody who shows it at Sal-Axan is told what it looks like.
+- **What somebody misses who leaves early.** With the gold and not the breastplate, they still have the black key. Anybody who shows it at Sal-Axan is told what it looks like.
 
 ## How far they notice
 
@@ -1062,7 +1061,7 @@ Everything above rests on this, and none of it has been measured in the game yet
 - **Being noticed isn't being caught.** By the same reading the eye takes several seconds to open at a distance. The proof allows a third of a second. So the seconds in the table of rooms are the strict ones.
 - **It holds for light clothes.** Weight on you is heard, from behind most of all, and with a mailcoat on nobody can follow the cook. The player's own Sneak brings that down again. So somebody in heavy armour without the skill has to take it off, or fight.
 - **Outside, everything's worked out as if it were broad daylight:** 40 metres in view for all four of them and for the face in the window. By night it can only get easier.
-- **Dark indoors.** It helps somebody who keeps still and crouches. Somebody who creeps through it is noticed at 12 metres, so it isn't a way to walk past anybody. As far as anybody has been able to read, the game adds up every lamp in reach and doesn't look for shadows, or for walls. So a place counts as lit here if it's inside the reach of any lamp or carried lantern, **whatever stands between,** and dark always means too far from the lamp. That's why the tallyman's desk lamp reaches only four metres: the dark corner of the mess is on the other side of his wall.
+- **Dark indoors.** It helps somebody who keeps still and crouches. Somebody who creeps through it is noticed at 12 metres, so it isn't a way to walk past anybody. As far as anybody has been able to read, the game adds up every lamp in reach and doesn't look for shadows, or for walls. So a place counts as lit here if it's inside the reach of any lamp or carried lantern, **whatever stands between,** and dark always means too far from the lamp. That's why the thief in the loot room's desk lamp reaches only four metres: the dark corner of the mess is on the other side of his wall.
 - **If it turns out that a carried light doesn't count,** very little changes. A man who's near enough for his lantern to reach you is near enough to notice you without it. The second reader ran the rooms that way, and rooms 5, 7 and 25 came out the same.
 
 ## Against the Cliff of Doors
@@ -1072,7 +1071,7 @@ Our own worked example of a stealth dungeon is in [the examples](../../../../../
 | The example's row, and its job | Everywhere in the fort that comes near it | The same? |
 |---|---|---|
 | 1 The arch. In by the way they don't watch, up behind something solid, and look as long as you like | The coal hatch, which is watched, behind Nuleem's back. The vault (6) is swum, but it's in the middle, there's a man in the water, and there's nowhere to stop. You look for as long as you like from the turret (22) and the slot in the iron door (28) | No |
-| 2 The bale hall. Three stacks, two gaps, and a man who goes to his ledger | The rice store (5): a man with sums to do, and nothing at all to hide behind. The kitchen (10): two things to hide behind, and the way out is to follow him. The front hall (11): pillars, and two men who cover each other | No. The man with accounts is half the same |
+| 2 The bale hall. Three stacks, two gaps, and a man who goes to his ledger | The rice store (5): a man stopping rat holes, and nothing at all to hide behind. The kitchen (10): two things to hide behind, and the way out is to follow him. The front hall (11): pillars, and two men who cover each other | No. The man with accounts is half the same |
 | 3 Row one. Step out of a long passage, and let him walk by | The cells (7) have the long passage, and you're under its floor. The shelves (18) and the roll of lead (22) let a man go by, and in both of them it's the second man who matters | No |
 | 4 The ledge. A loose stone falls on a climber, a line of dust gives it away, and you go round it | **The shaft (26) did this in the third draft.** Now nothing falls on you. It's a handhold, it holds until you trust it, and it comes away in your hand. You can pull it out yourself first. The roof beam (13) is behind a door. The ledge (21) is a rest | No |
 | 5 The bones. A noise that comes and goes on its own and covers yours | The leader's hammer (24, and 29). The bunkroom (16) has sleepers on a noisy floor, but no noise to wait for: the quiet way is over their heads, and one of them's awake | **Yes, the hammer.** Ours is a man. It sends another man into your hiding place, brings a third in with a candle, and is the story |
@@ -1138,11 +1137,11 @@ Read room by room before the first draft: the Forsaken Fortress, the castle cour
 
 ## If you come at another time
 
-The fort is open and complete at any time, and nothing outside it is needed. Only The Shadowscales, quest 6, "Oil and Lamplight", sends anybody, and it says no more than to kill the bandit leader who robs the island road and sells young men of Sal-Axan.
+The fort is open and complete at any time, and nothing outside it is needed. Only The Shadowscales, quest 6, "Oil and Lamplight", sends anybody, and it says no more than to kill the bandit leader who robs the island road and takes young men of Sal-Axan.
 
-- **Never heard of it.** They find the whole fort and can finish it. The list, Heedul and the slates explain themselves.
-- **In the middle of it.** The same place. The walk out with the list ends the dungeon; the quest wants Deetum dead.
-- **Came before the quest.** If Deetum is already dead, the list already taken or Heedul already free, the quest counts it and nobody has to do it again.
+- **Never heard of it.** They find the whole fort and can finish it. Heedul explains it.
+- **In the middle of it.** The same place. A sneak who leaves Deetum alive can finish the dungeon and not the quest. The quest wants him dead.
+- **Came before the quest.** If Deetum is already dead or Heedul already free, the quest counts it and nobody has to do it again.
 - **Came after it, or left halfway and came back a month later.** What was done stays done: the dead stay dead, the doors, the bar and the staple stay as they were left, and the fort is not filled again. Heedul waits in his cell until he's let out.
 - **Own things already.** A torch, a bow, better armour or a spell only changes how hard it is, as "What somebody could bring against it" says. The cell bars, the grille and the chest take their own keys and can't be picked by anybody.
 
@@ -1152,7 +1151,7 @@ The fort is open and complete at any time, and nothing outside it is needed. Onl
 
 **Where it is.** The burnt trees, the yards, **the ledge and the wall walk are out in the world,** on the keep itself. So the marsh you see from up there is the marsh, and somebody who climbs the outside comes out where they climbed to. The rest is three interiors, all without a sky: the cellars; the ground and first floors, with the stable open through both of them; and the second floor and the top, with the tower, its well and the cistern under it.
 
-**The doors between them** are the hatch, the front door, the scullery stair, the third office's window, the stair room's door on to the wall walk, the counting room's, the mess's and the slop room's doors, the hall's window with its hide, and the drain. Every other one opens on somewhere nobody can see you, but for the hall's window, which isn't meant to be used. The slop room's outer door is bolted inside. Whether people who are after you follow you through a door is to be tried, and nothing depends on it. **No man on a round ever goes through one of these doors.** Eemeen's stair is inside. **For about three seconds in eighty-three Eemeen can see the mess door from the inside,** and he's the only one who can see any of them.
+**The doors between them** are the hatch, the front door, the scullery stair, the third office's window, the stair room's door on to the wall walk, the loot room's, the mess's and the slop room's doors, the hall's window with its hide, and the drain. Every other one opens on somewhere nobody can see you, but for the hall's window, which isn't meant to be used. The slop room's outer door is bolted inside. Whether people who are after you follow you through a door is to be tried, and nothing depends on it. **No man on a round ever goes through one of these doors.** Eemeen's stair is inside. **For about three seconds in eighty-three Eemeen can see the mess door from the inside,** and he's the only one who can see any of them.
 
 "Sneak study" below is [stealth.md, section 3](../../../../../docs/research/dungeon-design/v2/stealth.md), "measured" is [what's in Skyrim](../../../../../docs/research/dungeon-design/v2/skyrim-measured.md), and "small places" is [what a small place can promise](../../../../../docs/research/skyrim/minor-place-promises.md).
 
@@ -1160,7 +1159,7 @@ The fort is open and complete at any time, and nothing outside it is needed. Onl
 
 | What the player meets | How it's done | How sure | What has to be made | The plainer version |
 |---|---|---|---|---|
-| **Men who walk rounds and stop, facing one way** (everywhere) | A patrol package, and a chain of patrol markers, each with a time to wait and a way to face. Skyrim has 1,625 of those markers placed (`docs/research/skyrim/people-in-places.md`, line 182). Our builder writes the chain and the link to it (`tools/ArgoniaPlaces/Build/People.cs`, lines 195 and 307). Where an idle marker fits what he's doing (drinking, warming hands, sweeping, leaning), the stop uses it. Where none does, he stands there. **Everybody who has to turn round is on his feet:** Bareeth and the tallyman work standing | **Skyrim does it** | A tall desk, if none is held | None needed |
+| **Men who walk rounds and stop, facing one way** (everywhere) | A patrol package, and a chain of patrol markers, each with a time to wait and a way to face. Skyrim has 1,625 of those markers placed (`docs/research/skyrim/people-in-places.md`, line 182). Our builder writes the chain and the link to it (`tools/ArgoniaPlaces/Build/People.cs`, lines 195 and 307). Where an idle marker fits what he's doing (drinking, warming hands, sweeping, leaning), the stop uses it. Where none does, he stands there. **Everybody who has to turn round is on his feet:** Bareeth and the thief in the loot room work standing | **Skyrim does it** | A tall desk, if none is held | None needed |
 | **How far off they see and hear** | The guard's Sneak skill, set by hand on each record. Start at 30 for most of them, 25, 20, 10 and 8 for the rest (see "How far they notice") | **Skyrim does it,** and the number is to be found in the first trial | Nothing | The same rooms, with each man's number changed until the distances fit |
 | **A great noise that hides yours** (23, 24, 29) | Script 2. While the leader's at the door it gives the player what Skyrim's own Muffle gives, which hides sound and not sight. It's taken off when he leaves the door, when he dies, and when the player leaves the interior | **Made of known parts** | Part of script 2 | Noise is as usual, and the men up there have a lower Sneak |
 | **A light that somebody carries** (5, 7, 17, 25) | A man with the thing in his left hand. A torch lights 7.3 metres round it ([UESP](https://en.uesp.net/wiki/Skyrim:Torch), by way of the second reader), and these need 4 and 3, so a lantern and a candle are made, each with a light of its own. A line of script 1 puts it in his hand when the interior loads, and again after a load or a fight, because a torch in a man's pocket isn't always taken out. Nobody lifts it up: he turns round with it. When Wan-Rei starts to fight, script 1 takes it away and shows a still one, lit, on the floor | **To be tried,** in the first two trials | A lantern and a candle that can be held | **The rice store:** a still lamp on a hook beside each slate, with a reach of four metres, and he turns round just the same. The dark stays, and so does the look, and only the moving circle goes. **The offices:** three fixed lamps and no torch. The doors are what the room's about, and they stay. **The mess:** he carries three mugs and no candle, and the light comes from the stair behind him. **The cells:** the next row but one |
@@ -1169,7 +1168,7 @@ The fort is open and complete at any time, and nothing outside it is needed. Onl
 | **The leader at the window, from outside** (1, 22) | He's in another interior, so he can't be seen from out there. Outside there's a real man, **a double of Deetum who never walks.** He stands on a sill behind the hide, and script 4 switches him on for 17 seconds and off for 65, with a lamp that comes on first, his voice, and the lookout's answer. He has eyes of his own, so the trees, the trunks and the wall walk all work as they do for anybody else. If he sees you he shouts, and the sentries come. If the real one's dead, or has found his chest empty, nobody comes to the window again. Nobody can compare it with his real round, because nobody can be in both places | **To be tried,** for a man who's switched on in front of the player | Two still hides, open and shut. A light | He looks at the wall walk only: a lamp, the voice, and a box over the walk that script 4 watches for those 17 seconds. The trees lose their one or two seconds |
 | **A man who can't stand the noise** (24) | Script 2. It asks where the leader is, and never counts seconds. When he's at the door, Veelas's package is "run to the back of the oven and crouch there". When he isn't, it's "stand at the hole". He crouches with his face to the bricks, turned away from the passage and from the room | The same script | Nothing more | Veelas has a round of his own between the two |
 | **Somebody who goes for beer** (25, 29) | The same script. When the leader leaves the window, Eemeen gets a package: down the stair, the barrel, up again, the chest, his dice. The mug on the lid is there all along, and script 2 shows it when he reaches the chest | The same script | A mug that's shown and hidden | He has a round of his own, once in a minute and a half |
-| **A man who sees that a door's open** (17) | Script 1 is on each of the four doors. **It shuts them after everybody,** the men as well, two seconds after they're through, because in Skyrim people leave doors open. When the player opens one, it's marked, and stays marked and open until it's shut. When Gajul-Tei reaches the next marker on his round, his package goes to "look in there" if a door is marked, and he shuts it. The doors of the counting room and the slop room shut themselves in the same way | **Made of known parts.** To be tried with a man on a round | A branch in script 1 | The doors stand open and he keeps to his round. The second reader ran the proof with them open, and it still works |
+| **A man who sees that a door's open** (17) | Script 1 is on each of the four doors. **It shuts them after everybody,** the men as well, two seconds after they're through, because in Skyrim people leave doors open. When the player opens one, it's marked, and stays marked and open until it's shut. When Gajul-Tei reaches the next marker on his round, his package goes to "look in there" if a door is marked, and he shuts it. The doors of the loot room and the slop room shut themselves in the same way | **Made of known parts.** To be tried with a man on a round | A branch in script 1 | The doors stand open and he keeps to his round. The second reader ran the proof with them open, and it still works |
 | **Somebody who comes while you're resting** (8) | Zeeum-La waits one turn up the stair, where nobody can see him. A trigger box at the gutter's mouth sets off ten seconds of footsteps and humming, which is only a sound. **He's switched on when they're over,** and walks in. Once. Somebody who comes down from the scullery without ever having been in the cellars doesn't meet him until they've crossed the box | **Skyrim does it** | A sound. One turn of stair, 3 metres by 2, which is in the plan's boxes | He's already at the board, with his back to the gutter, and the player waits for him to go |
 | **Somebody who gets up off the floor** (23) | The same: a trigger box a step inside the door, and three seconds later Vudeelal's first package ends and his round begins. Until then he's kneeling, in an idle that Skyrim has | **Skyrim does it** | A heap of carpets | He's at his desk from the start |
 | **Somebody in the water** (6) | Ukaspa stands on the bottom step of a sunk ledge with the water at his chin. He's an ordinary man with an ordinary view | **Skyrim does it.** Whether he fights well from water is to be tried | A ledge under the water behind the pillar | He sits on the pillar's foot, above the water |

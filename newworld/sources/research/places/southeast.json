@@ -4828,7 +4828,7 @@
     },
     {
      "aspect": "people",
-     "text": "Six bandits, who attack on sight. Their leader seizes young men from Sal-Axan and sells them to whoever will pay, to work off debts that they never owed.",
+     "text": "Six bandits, who attack on sight. Their leader seizes young men from Sal-Axan, swears that they wronged him, and takes money from anybody who wants them to work off an Owing that they never earned.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4882,7 +4882,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the leader's chest beside his chair, with furs, coin and a list of the men whom he sold",
+     "detail": "the leader's chest beside his chair, with furs, coin and a black key that fits none of his locks",
      "count": 1
     },
     {
@@ -4896,7 +4896,7 @@
      "asked_by": [
       "The Shadowscales 6, Oil and Lamplight"
      ],
-     "needs": "the bandit leader in the burnt shell under a hanging lamp, with spilt oil at his feet, before the strongroom's iron door; a lookout post at the road end; ground for a shot from cover; his chest with the list of the men he sold; a marker on the shell"
+     "needs": "the bandit leader in the burnt shell under a hanging lamp, with spilt oil at his feet, before the strongroom's iron door; a lookout post at the road end; ground for a shot from cover; his chest; a marker on the shell"
     }
    ],
    "made": {

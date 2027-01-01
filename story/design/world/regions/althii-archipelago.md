@@ -263,13 +263,13 @@ The nearest stop is the boat stop at Silt-Orrel Estate, 380 m away by road. Road
 
 An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is occupied, held by road bandits; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-22-m105 -->
 
-Six bandits, who attack on sight. Their leader seizes young men from Sal-Axan and sells them to whoever will pay, to work off debts that they never owed. <!-- place_note:imperial-ruin-22-m105/people --> The An-Xileel burnt this post of Fort Reedmoth when they drove out the Empire. Its last soldiers barred the strongroom from inside and got away by the drain. <!-- place_note:imperial-ruin-22-m105/history -->
+Six bandits, who attack on sight. Their leader seizes young men from Sal-Axan, swears that they wronged him, and takes money from anybody who wants them to work off an Owing that they never earned. <!-- place_note:imperial-ruin-22-m105/people --> The An-Xileel burnt this post of Fort Reedmoth when they drove out the Empire. Its last soldiers barred the strongroom from inside and got away by the drain. <!-- place_note:imperial-ruin-22-m105/history -->
 
 A square block, black to half its height, stands in a field of burnt stumps. Low broken walls ring the ground before its iron door. A lamp hangs on a chain there, over the bandit leader's chair and a pool of spilt oil. A lookout's post of black timber stands at the road end. The stone still smells of soot. <!-- place_note:imperial-ruin-22-m105/look --> Steps go down inside the broken walls to a flooded cellar. A drain leads from its far wall to the strongroom, a short swim. The iron grating across it has rusted through, but the bandits do not know. The commander's breastplate still stands beyond it, behind the bar. <!-- place_note:imperial-ruin-22-m105/under --> The garrison's steel is still in the strongroom. The bandits outside have not found a way through the door. <!-- place_note:imperial-ruin-22-m105/economy -->
 
 Built custom from the kits Imperial frontier (the Gideon kit) with its the strongroom and the broken walls and Imperial Workings with its the cellar and the drain. <!-- place_design:imperial-ruin-22-m105 -->
 
-It promises the player: Unique item: the commander's breastplate, Legion steel that resists fire, on its stand behind the iron door; Hostile occupants: road bandits within the broken walls and a lookout on the black post (x5); Boss fight: the bandit leader, in his chair under the lamp; Boss chest: the leader's chest beside his chair, with furs, coin and a list of the men whom he sold; Lesser treasure: the garrison's steel, greased swords and pay, on racks in the strongroom behind the iron door. <!-- place_give:imperial-ruin-22-m105/0; place_give:imperial-ruin-22-m105/1; place_give:imperial-ruin-22-m105/2; place_give:imperial-ruin-22-m105/3; place_give:imperial-ruin-22-m105/4 -->
+It promises the player: Unique item: the commander's breastplate, Legion steel that resists fire, on its stand behind the iron door; Hostile occupants: road bandits within the broken walls and a lookout on the black post (x5); Boss fight: the bandit leader, in his chair under the lamp; Boss chest: the leader's chest beside his chair, with furs, coin and a black key that fits none of his locks; Lesser treasure: the garrison's steel, greased swords and pay, on racks in the strongroom behind the iron door. <!-- place_give:imperial-ruin-22-m105/0; place_give:imperial-ruin-22-m105/1; place_give:imperial-ruin-22-m105/2; place_give:imperial-ruin-22-m105/3; place_give:imperial-ruin-22-m105/4 -->
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Bandits within the broken walls and a lookout at the road. The drain is dark and airless. <!-- place_note:imperial-ruin-22-m105/dangers --> <!-- place_law:imperial-ruin-22-m105; place_danger:imperial-ruin-22-m105 -->
 
@@ -475,7 +475,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Fort Blackdoor.**
 
-- Their leader seizes young men from Sal-Axan and sells them to whoever will pay, to work off debts that they never owed. <!-- place_note:imperial-ruin-22-m105/people -->
+- Their leader seizes young men from Sal-Axan, swears that they wronged him, and takes money from anybody who wants them to work off an Owing that they never earned. <!-- place_note:imperial-ruin-22-m105/people -->
 - The An-Xileel burnt this post of Fort Reedmoth when they drove out the Empire. <!-- place_note:imperial-ruin-22-m105/history -->
 
 **Toppled Tower.**

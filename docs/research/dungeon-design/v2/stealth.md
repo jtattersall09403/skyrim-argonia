@@ -159,22 +159,25 @@ Sneaking is rare in it. The Duke's Archives prison is the useful case: a siren s
 
 ### What this means in metres
 
-*[Calculated]* from the sum above for a new sneaker and a guard who both have Sneak 15. The sources leave the handling of skill unclear, so I worked it both ways and took the worse result, rounded up. These are planning distances and not facts about the game.
+*[Calculated]* from OpenSky's reading of the program, for a new sneaker (Sneak 15, no perks, weight 10), indoors. Nothing here is measured in the game. An earlier table in this place counted the watcher's skill twice and is gone.
 
-| The player is | Light gear (weight 10) | Heavy gear (weight 60) |
+`-15 + sound + sight + 0.5 x (fall-off x watcher's Sneak - player's term)`, where the player's term is 0.4 x Sneak + 10, and the watcher notices when it's above 0.
+
+| The player is | Watcher 15 | Watcher 30 |
 |---|---|---|
-| Still, in his view, dark | 10 m | 10 m |
-| Still, in his view, dim (light level 30) | 14 m | 14 m |
-| Still, in his view, bright (100) | 18 m | 18 m |
-| Creeping in his view | 20 m | 22 m |
-| Creeping behind him, nothing between | 11 m | 17 m |
-| Hurrying behind him, nothing between | 16 m | 22 m |
-| Creeping behind a wall | 4 m | 9 m |
-| Hurrying behind a wall | 8 m | 14 m |
+| Still, in view, dark | never | 4.4 m |
+| Creeping, in view, dark | 8.5 m | 10.8 m |
+| Still, in view, lit | 12.7 m | 14.1 m |
+| Creeping, in view, lit | 15.7 m | 16.6 m |
+| Creeping behind him, with the shrink for being behind / without it | 0.8 / 1.1 m | 4.1 / 5.4 m |
+| Creeping behind a wall | never | never |
 
-- **A guard's Sneak skill is the master dial.** At 30 instead of 15, the distances grow to between 13 and 30 m, even through a wall. Set it at about 15 on each guard's record, by who he is. It never changes with the player.
-- **Dark places are for waiting.** They shorten how far off a still player is noticed from 18 m to 10.
-- **A wall is worth more than a shadow.** Behind one, a light-footed creeper can pass 4 m away.
+### One watcher at a time
+
+- **The cone is one game setting,** `fDetectionViewCone`, 190 *[code reading, two projects]*. No record carries it.
+- **By record or script:** the watcher's Sneak skill (sight and hearing together), the Blindness actor value (sight only), Night Eye (light counted three times), the distance at which a noise starts a fight (AI data), sleep, and the way the body faces at each patrol marker. Race and combat style aren't among the sum's inputs.
+- **By a plugin of our own:** [Stealth Fixes](https://github.com/Zzyxz/Stealth-Fixes) (`src/Fixes.cpp`, `InstallFormula`) steps in at the call from function 36758 to the sum, 25812. What passes there is the watcher, the target, whether the target's in the cone and in a clear line, the distance, the skills, and the sound, sight and skill results. So a plugin could give each watcher, by keyword, a narrower cone, a shorter reach and its own hearing. A wider cone or a longer reach is decided before that call, and needs a trial. The project has no licence, so it's read and never copied. We found no mod that does this for each actor.
+- **Not found:** whether the cone follows the head when it turns.
 
 ### To be measured on the build or play machine
 

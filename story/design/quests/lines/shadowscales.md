@@ -203,12 +203,12 @@ boss from the halls below the tier. *Leads on:* Hulee-Tah pays 400 gold. The nex
 Fort Blackdoor.
 
 **6. Oil and Lamplight** (Fort Blackdoor, a burnt Imperial fort on the island road near Fort Reedmoth). The bandit leader
-of Fort Blackdoor robs the island road and sells young men of Sal-Axan into Owings to whoever pays him, though they owe
-nothing. The Reedmoth garrison has a price on his head and will not go into the ruin (the record's hooks). He watches
+of Fort Blackdoor robs the island road. He also takes young men of Sal-Axan, swears that they wronged him, and is paid by
+whoever wants them to work off an Owing that they never earned. The Reedmoth garrison has a price on his head and will not go into the ruin (the record's hooks). He watches
 the road from the burnt shell, where his bandits hang a lamp over oil burned for light (Skyrim's hanging oil
 lamp and oil pool, placed). A shot that brings the lamp down sets the oil alight under him. The journal says: "Kill
 the bandit leader in the burnt shell of Fort Blackdoor." The player gets close enough to shoot unseen past the lookout,
-fights the bandits in the shell, or knifes him at the strongroom's iron door (the design has one tall scorched strongroom among the stumps of the burnt fort, its iron door barred from the inside, and a lookout post of black timber at the road end). His chest holds a list of names, and he sold each of those men. *Leads on:* Hulee-Tah
+fights the bandits in the shell, or knifes him at the strongroom's iron door (the design has one tall scorched strongroom among the stumps of the burnt fort, its iron door barred from the inside, and a lookout post of black timber at the road end). A young man of Sal-Axan, still held there, says what was done to the others. *Leads on:* Hulee-Tah
 pays 500 gold and sends the player into the washes, to Khariton.
 
 **7. Silencing the Horn** (Khariton, a stranded fleet in the washes with a wood grown up through it). The Blackguards have a watch post of

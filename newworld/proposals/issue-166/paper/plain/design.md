@@ -1,6 +1,6 @@
 # Ninth Shaft
 
-**Ruled by the owner on 31 December, and still to be worked through this file.** The one page (`../pages/plain.js`) already has it right, and where the two differ the page holds. The story can also be read, in the crew's tally book in the pay office (8) and in a guard's notebook by the overturned trucks (13), because pictures and bones can't tell all of it. Nobody talks through the iron gate: J'mhad, the 200 gold to dig and the password are gone, because these people attack on sight. Cutting the string of cups drops the cups and wakes the room, so the only answer is to step over it.
+**Ruled by the owner on 31 December, and still to be worked through this file.** The one page (`../pages/plain.js`) already has it right, and where the two differ the page holds. The story can also be read, in a collector's letter in the pay office (8) and in a guard's notebook by the overturned trucks (13), because pictures and bones can't tell all of it. Nobody talks through the iron gate: J'mhad, the 200 gold to dig and the password are gone, because these people attack on sight. Cutting the string of cups drops the cups and wakes the room, so the only answer is to step over it.
 
 ![The plan](ninth-shaft.svg)
 
@@ -53,7 +53,7 @@ The quest is Topal Bay Company 6, "Smugglers in Ninth Shaft", the sixth in the m
 - **Somebody who has never heard of it** finds the whole mine as it is. Safiya fights anyway. Nobody pays, and the ore, the box and the valley are theirs.
 - **With six iron ore already,** the ore counts. The job is then to beat Safiya, and the mine is worth it for the gold, the box and the valley.
 - **With a pickaxe of their own,** every vein works at once, and the good pickaxe in the staging is spare.
-- **Never having met the war-captain at Kaal-Tzel,** the black feathers are offerings taken off the pyramid's shelf, which the tally book, the shelf and Safiya all say. She gives her bow for them to whoever does meet her.
+- **Never having met the war-captain at Kaal-Tzel,** the black feathers are offerings taken off the pyramid's shelf, which the shelf and Safiya both say. She gives her bow for them to whoever does meet her.
 - **In the middle of it, or back after a month,** the mine is as they left it, and Safiya is still in her hall.
 - **After it,** the crew are gone and the gate stands unbarred.
 
@@ -416,7 +416,7 @@ A lantern, and a way off at each end. At the east end a recess three metres long
 
 ### 8. The pay office
 
-**A rest, with a bed.** A cot, a desk with 60 gold and a tally book, and an empty rack of pigeonholes. What was in the rack is on the floor: forty years of pay slips, white, over your ankles, and they rustle. A path has been kicked through them from the door to the cot, and none to the crack in the east wall. An old plan on the wall shows a dotted line from "new find" at the bottom of the mine to the hauling well beside the gate. Somebody has written "drains to here. Floods." Whoever looks at it knows how they'll get behind the gate. It isn't needed. **Cover.** The desk, and the corner of the way in.
+**A rest, with a bed.** A cot, a desk with 60 gold and a collector's letter, and an empty rack of pigeonholes. What was in the rack is on the floor: forty years of pay slips, white, over your ankles, and they rustle. A path has been kicked through them from the door to the cot, and none to the crack in the east wall. An old plan on the wall shows a dotted line from "new find" at the bottom of the mine to the hauling well beside the gate. Somebody has written "drains to here. Floods." Whoever looks at it knows how they'll get behind the gate. It isn't needed. **Cover.** The desk, and the corner of the way in.
 
 ### 9. The shelf
 
