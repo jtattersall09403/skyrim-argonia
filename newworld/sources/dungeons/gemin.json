@@ -59,7 +59,7 @@
   "Aurel Vant, an Imperial scholar from Stormhold, sits on a ledge seven metres up. He throws rattles at any light to draw the centipedes away. Climb up in the dark and he gives you three. He leaves once the centipedes are dead.",
   "Ress, a Khajiit woman who quarrelled with the other diggers, is on a shelf in the flooded tunnel, kept there by fish. She gives you the key of their strongbox out of spite. She's gone once the water sinks."
  ],
- "story": "The Orma, Men born without eyes, used a river's noise to keep a giant centipede asleep while they dug clay. Later scholars cast a spell on it and drowned. Carvings, a strip of bronze, words by the wheel and Vant tell it.",
+ "story": "The Orma, Men born without eyes, used a river's noise to keep a giant centipede asleep while they dug clay. Scholars cast a spell on it that flooded the vaults twice, and drowned going back for their tablets. Carvings, bronze and Vant tell it.",
  "opens": "Two slabs lean together over a stair beside a river that runs into a hill. The first room looks empty, until you walk in it.",
  "turn": "You turn the wheel. The roar and the hum stop, rock buries the climb behind you, part of the hall's floor fills the pool below and the gate opens. You go back down through the same rooms in silence.",
  "best": "The wheel's old chain snaps and the river's shutter falls with a crash. The roar stops. Forty seconds later the giant comes up out of the hole that the water fell down, right in front of you. It bites the walking dead to pieces.",
@@ -79,7 +79,7 @@
   "The last piece of a ledge, which falls into the water while you're away."
  ],
  "differs": {
-  "mine-m17-m112": "Here the spiders and centipedes are blind and hunt by sound. Fish hear you swim. So noise is what you think about. One wheel sends you back through the same rooms in silence. Ninth Shaft goes one way through three places and its smugglers see you.",
+  "mine-m17-m112": "Here the spiders and centipedes are blind and hunt by sound. Fish hear you swim. So noise is what you think about. One wheel sends you back through the same rooms in silence. Ninth Shaft goes one way and its smugglers see you. There a beast sleeps before a narrow door. Here one guards a chest.",
   "imperial-ruin-22-m105": "Fort Blackdoor is about where guards look and when they turn. Here the worst things are blind. Its hammer hides you for ten seconds at a time on two floors. Gemin's river hides you on two floors until you stop it yourself.",
   "sunken-ruin-30-m101": "Both have one thing that changes every floor. Sunstone Spire's is a light that kills, moved many times to solve rooms. Gemin's is a noise that protects you, stopped once. It has no puzzles.",
   "outpost-1-m75": "In Bled Root you lead one huge beast to where you want it with sap and ride it. Here you keep away from what hunts you by being quiet or standing in a noise. Its worm is never killed, while the centipede is the last fight."

@@ -18,7 +18,7 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | Getting behind the boss | Straight up from the lowest part into the room behind the barrier | The same | **Yes.** It's the best climb in the place, and it stays |
 | The daring short cut | A jump off the ledge into the dark of the great shaft, which misses the middle | There isn't one. A fall from the walkway costs about 130 health and you still have to come up the cart track. The water under the ledge is too shallow to jump into | No |
 | Something sent down a straight way at you | An enemy at the far end of a straight gallery sets something off down it and you run back | The man at the brake sends the cart at you, up or down the track. You need the lower hole, and it also opens the way on | Half |
-| The last room, shown at the start | You see it lit, across something that you can't cross, and you open that from inside at the end | It isn't shown. You find a gate with planks nailed over it and hear hammering. You don't know what's behind it until you climb out of the well. Opening it from inside at the end is the short way out, which the guide asks of every dungeon and doesn't count | No |
+| The last room, shown at the start | You see it lit, across something that you can't cross, and you open that from inside at the end | It isn't shown. You find a gate with planks nailed over it and hear a woman's voice. You don't know what's behind it until you climb out of the well. Opening it from inside at the end is the short way out, which the guide asks of every dungeon and doesn't count | No |
 | The story on a wall | Four names scratched on the wall, which begin the story | Pictures that the convicts scratched, of the birds and the shooting | **Yes.** They stay. The owner has read them and liked the place |
 | The dead who tell what happened | Three bodies pointing at a gate, and a man lying the wrong way | Five guards, with a notebook that one of them wrote. They were the ones who did the shooting | Half |
 | The richest ore | Behind the props | Under a slab with a prop | Nearly |
@@ -28,4 +28,4 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 
 That makes two the same (getting behind the boss, and the story on a wall), two nearly, and six by half, out of eighteen. The guide says: "One thing in common is chance. Three or more means you've built the example again." Until the ninth reading there were three. The last room was the one to change, because it cost some planks. The climb is the best one in the place, and the pictures are how the birds' story is told.
 
-What the Pitch Cut doesn't have is the valley, the birds, the cart, the swim, the climb under the hammering, and a boss you fight round a skeleton.
+What the Pitch Cut doesn't have is the valley, the birds, the cart, the swim, the climb while a torch is away from the rim, and a boss you fight round a skeleton.

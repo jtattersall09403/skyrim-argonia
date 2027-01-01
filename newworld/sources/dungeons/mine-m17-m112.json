@@ -3,7 +3,7 @@
  "state": "designed",
  "length": "About 40 minutes, 25 numbered places",
  "design": "newworld/proposals/issue-166/paper/plain/design.md",
- "friend": "There's a valley at the bottom of the mine with skeletons in it as big as houses. Then I climbed up a well while they were hammering over my head. When I came out at the top there was another one.",
+ "friend": "There's a valley at the bottom of the mine with skeletons in it as big as houses. Then I climbed a well in the dark, each time the man with the torch walked away from the top. When I came out there was another one.",
  "does": "They go down through an old mine full of smugglers, cross a hidden valley, swim a flooded tunnel and climb up into the smugglers' hall from underneath.",
  "idea": "The last giant birds were shot in a valley under an iron mine. Smugglers are now selling the bones. Each third is moved through differently: on foot in the dark, on foot in daylight, then under water.",
  "tricks": [
@@ -13,14 +13,14 @@
   "An archer chips iron in the dark and ignores footsteps. She shoots once you dig, fall or are chased. Leave the iron, go round through the next room and come up behind her first.",
   "Three pockets of air lie under the roof of a flooded tunnel, with a white rag on the rope below each. Swim from rag to rag. In heavy armour you walk along the bottom.",
   "Fish bite you in the flooded tunnel. Climb out onto a dry ledge beside the second pocket of air and hit them from there.",
-  "Two smugglers hammer for 14 seconds at the top of a well and rest for 12, when one looks down. Climb while they hammer and wait out the rest in a niche nine metres up.",
-  "The Khajiit who looks down the well can let three stones fall, each by a lever. Once he's seen you, leave the niche and get back in three times, then climb. Or hit him from the dark steps below, while he's in the light.",
+  "A Khajiit walks up and down at the top of a well with a torch. Climb for the 14 seconds that the rim is dark. Wait out the 12 that it's bright in a niche nine metres up.",
+  "The Khajiit who looks down the well can let three stones fall, each by a lever. Once he's seen you, leave the niche and get back in three times, then climb. Or hit him from the dark steps below while his torch lights him.",
   "A plank door in the valley's wall is barred on your side. Lift the bar and you have a second way out, to a family's quarry. Nobody can come in by it before that.",
   "Beasts that can't climb or swim walk set rounds on the grass between the ferns. Creep between thickets after they've passed, or stop on a flat rock that they can't climb.",
   "The biggest beast sleeps in front of the pyramid's door. Go past close against the wall, outside three metres of her. The doorway is too narrow for her to follow.",
   "The strongbox hangs under water on a chain at the foot of the well. Take the key from the boss's body, then wind the box up with a handle beside the top.",
   "The gate near the entrance is barred from the far side. You reach its back through the boss's hall, lift the bar and walk out, even in the middle of the fight.",
-  "Leave the last fight by the gate and her two men follow you up the stair. The leader stays on her platform until the big Argonian falls, so you can fight them there without her."
+  "Leave the last fight by the gate and the leader's two men follow you up the stair. She never leaves her hall, so you can fight them there without her."
  ],
  "traps": [
   "A string tied to tin cups wakes the three people in the next room. It's stretched at ankle height through an old net of the same twine, just past a bend. A nail with string wound round it gives it away.",
@@ -28,7 +28,7 @@
   "Rotten boards over an eleven-metre hole break under you. They're covered with leaves and grit, while the strip of rock beside them is bare because beasts walk along it. There's gold ore at the bottom.",
   "Darts fly from both walls when you step on a stone strip across a floor of feathers. The feathers on the strip aren't bent, because nobody has ever trodden on them. Jump over it.",
   "A loaded ore cart runs down the track and kills anybody in its way. The cart, its brake and the man at it can be seen from the top, and the rails from below.",
-  "A heavy stone falls down the well two seconds after the Khajiit at the top shouts. It kills anybody above the niche. The hammering stops before he looks."
+  "A heavy stone falls down the well two seconds after the Khajiit at the top shouts. It kills anybody above the niche. The rim is bright with his torch whenever he can see you."
  ],
  "ambushes": [
   "An Argonian woman with a spear comes up the stair at you from a tunnel at the bottom, when you reach the north side of an open shaft.",
@@ -54,23 +54,26 @@
  ],
  "found": "None that the way on needs. A shrine has gloves that add to the harm of a blow struck unseen.",
  "people": [
-  "Teeba-Lan, an Argonian man who dives for a wage, sits on a dry ledge at the foot of the well. He's only paid to dive, so he doesn't care who wins. He tells you about the hammering, the stones and Safiya, and stays there."
+  "Teeba-Lan, an Argonian man who dives for a wage, sits on a ledge at the foot of the well. He's only paid to dive, so doesn't care who wins. He tells you about the torch, the stones and Safiya. Once she's dead he goes home."
  ],
  "story": "Imperial guards shot the last giant birds for their feathers. Then the tribes burned the mine and freed its convicts. You learn it from the convicts' scratched pictures, a dead guard's notebook, a collector's letter and the diver.",
- "opens": "A burnt three-legged frame with an iron wheel stands over an open shaft. A stair goes down round the inside, where an Argonian woman with a spear meets you. At the bottom is a barred gate with hammering behind it.",
+ "opens": "A burnt three-legged frame with an iron wheel stands over an open shaft. A stair goes down round the inside, where an Argonian woman with a spear meets you. At the bottom is a barred gate with a woman's voice behind it.",
  "turn": "Halfway through, the dark mine ends on a ledge and you come out into a daylit valley. After that the way goes under water, then up.",
  "best": "The ledge. After a long time in the dark you walk out into daylight, fourteen metres above a green valley with giant skeletons in its lake.",
  "ends": "You kill Safiya, take her key and wind up her strongbox. Then you lift the bar on the gate that you met at the start and climb the stair to the surface.",
  "prize": "Safiya's strongbox, with 620 gold, jewels, moon sugar, two potions of waterbreathing and the black feathers that a war-captain wants back. You also get her crossbow.",
  "shape": "A loop. It goes down a shaft, round and across a great cavern and out into a valley, then through a flooded tunnel and up a well into the hall behind the first gate.",
- "light": "A few ship's lanterns in a dark mine, then green daylight through holes in the valley's roof. It's dark under water, with white rags. The boss's hall is the brightest room in the mine.",
- "sound": "Frogs, heard from the surface and louder nearer the lake. They stop once, at the foot of the well, where all you can hear is the hammering. You first hear that behind the gate.",
+ "light": "A few ship's lanterns in a dark mine, then green daylight through holes in the valley's roof. It's dark under water, with white rags. At the top of the well a torch comes and goes.",
+ "sound": "Frogs, heard from the surface and louder nearer the lake. They stop once, at the foot of the well, where it's quiet.",
  "moves": [
   "A loaded ore cart runs once down a track, across the cavern floor and through a plank wall.",
   "A strongbox comes up a well on a chain when you turn a handle.",
   "A slab, three stones and some rotten boards fall, each once. The water never moves."
  ],
  "differs": {
+  "imperial-ruin-22-m105": "Both have a barred door near the start and a climb up a well behind the leader. Fort Blackdoor is all guards and hiding places, and a hammer covers your noise. Here one torch at the rim tells you when to climb, and most of the mine is fights.",
+  "gemin": "Both go under water and past a sleeping beast. Gemin is about noise, and you go back through it. Here you go one way through three places. You pass the old alit to reach a door too narrow for her, while Gemin's spider guards a chest.",
+  "sunken-ruin-30-m101": "Sunstone Spire is puzzles round one light that kills. Ninth Shaft has no puzzles. Its one light is a torch in a man's hand, and it only lets him see you.",
   "outpost-1-m75": "Ninth Shaft is short and plain. Nothing in it works by a rule that you have to find out, and its dangers are people and animals that you fight. Bled Root is long, and everything in it comes back to one huge worm."
  }
 }

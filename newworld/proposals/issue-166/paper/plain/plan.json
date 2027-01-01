@@ -1215,7 +1215,7 @@
     },
     {
      "at": "21",
-     "do": "shoot the man who looks down the well, and the other one warns the hall",
+     "do": "shoot the man with the torch who looks down the well, and the big one warns the hall",
      "if": {
       "hall": "quiet",
       "safiya": "up"

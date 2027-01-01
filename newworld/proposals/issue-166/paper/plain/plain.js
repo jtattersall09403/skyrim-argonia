@@ -272,7 +272,7 @@ Paper.dungeon({
     T("mine", "gate", "plankwall", [51, 55], { size: [.4, 3, 2.8], solid: true, colour: WOOD }),
     // the cavern floor
     T("mine", "cart", "row1", [57, 48.5], { size: [1, 9, 1.5], solid: true, colour: WOOD }), T("mine", "cart", "row2", [57, 58], { size: [1, 1.6, 1.5], solid: true, colour: WOOD }),
-    ...[48, 49.4, 50.8, 52.2, 53].map((y, i) => T("mine", "bones", "guard" + i, [i % 2 ? 54.6 : 55.6, y - 1], { size: [1.6, .5, .3], colour: BONE })), T("mine", "box", "pictures", [60, 60], { size: [5, .3, 1], colour: "#c9a13b" }),
+    ...[48, 49.4, 50.8, 52.2, 53].map((y, i) => T("mine", "bones", "guard" + i, [i % 2 ? 54.6 : 55.6, y - 1], { size: [1.6, .5, .3], colour: BONE })), T("mine", "box", "pictures", [51.7, 48.5], { size: [.3, 4, 1], colour: "#c9a13b" }),
     ...beams([[59, 45, 3, .3], [63, 46, .3, 2.6], [66, 45, 2.8, .3], [61, 48, .3, 2.4], [67, 49, .3, 2.6], [64, 50, 2.6, .3]]).map(([a, m], i) => T("mine", "box", "fallen" + i, [a[0], a[1]], m)),
     // the boards over the hole
     T("mine", "box", "boards", [44, 54.5], { size: [3, 2, .1], colour: WOOD, solid: true }),
@@ -297,7 +297,7 @@ Paper.dungeon({
     F("mine", "awake", [42, 49], "S", "The smuggler who's awake"), F("mine", "sleeper1", [43, 44], "S", "A sleeping smuggler", { state: "asleep" }), F("mine", "sleeper2", [46, 49], "N", "A sleeping smuggler", { state: "asleep" }),
     F("mine", "archer", [72, 48.4], "N", "The archer"), F("mine", "cartman", [100, 52], "W", "The man at the brake"), F("mine", "picker", [83.4, 52.7], "N", "The woman with the pickaxe"),
     F("mine", "alit1", [48, 54], "E", "An alit", { state: "asleep", size: [1.2, 2.1, 1.6] }), F("mine", "alit2", [36, 54], "E", "A second alit", { state: "asleep", size: [1.2, 2.1, 1.6] }),
-    F("mine", "safiya", [47, 30], "E", "Safiya, the smugglers' leader", { life: 8 }), F("mine", "hammer", [58, 31], "E", "The big Argonian with the hammer", { life: 4 }), F("mine", "pole", [63, 31], "W", "The Khajiit with the long pole"),
+    F("mine", "safiya", [47, 30], "E", "Safiya, the smugglers' leader", { life: 8 }), F("mine", "hammer", [58, 31], "E", "The big Argonian with the hammer", { life: 4 }), F("mine", "pole", [63, 32], "N", "The Khajiit with the torch", { state: "patrol", pace: 1.4, patrol: [[63, 32, 8], [65, 31, 0], [65, 26, 0], [63, 25, 6], [65, 26, 0], [65, 31, 0]].map(([x, y, wait]) => ({ at: [x, y], wait })) }),
     F("mine", "teeba", [62, 24], "W", "Teeba-Lan, the diver", { friend: true }),
     F("vale", "alit3", [30, 29], "S", "An alit", { state: "patrol", pace: 1.6, speed: 6.2, patrol: walk([[30, 29], [44, 34], [47, 40], [38, 48], [24, 50], [21, 40], [24, 30]]) }),
     F("vale", "alit4", [48, 27], "S", "An alit", { state: "patrol", pace: 1.6, speed: 6.2, patrol: walk([[48, 27], [38, 28], [27, 28], [27, 38], [36, 40], [47, 36]]) }),

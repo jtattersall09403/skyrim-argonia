@@ -4,7 +4,7 @@ The full design behind the page ([pages/souls.js](../../pages/souls.js)). The pa
 
 ## What it is
 
-The Orma dug it, a people of Men born without eyes ("a tribe of Men native to Black Marsh, born without eyes": [lost-peoples.md](../../../../../story/lore/topics/lost-peoples.md)). A giant centipede lived in the lowest vault, where they dug the clay for their rattles. They stopped its old way up with clay, led a river down on top of it and built the stone pipes, because falling water and the hum kept it from hearing them. To fetch clay, one of them took the silent shoes, so the hum stopped. That was the sign for everybody to stand still. Then they let the shutter down slowly on its chain, which stopped the river. The one in the shoes went down. So it heard nothing and stayed asleep. Now the chain is old and snaps, so the shutter falls with a crash, which is what wakes it. The Orma were gone when the Conclave of Baal stored its tablets here. The Conclave wanted quiet to read in, so it cast a spell on the waterfall. The spell flooded the lower floors and drowned them. The dead still walk.
+The Orma dug it, a people of Men born without eyes ("a tribe of Men native to Black Marsh, born without eyes": [lost-peoples.md](../../../../../story/lore/topics/lost-peoples.md)). A giant centipede lived in the lowest vault, where they dug the clay for their rattles. They stopped its old way up with clay, led a river down on top of it and built the stone pipes, because falling water and the hum kept it from hearing them. To fetch clay, one of them took the silent shoes, so the hum stopped. That was the sign for everybody to stand still. Then they let the shutter down slowly on its chain, which stopped the river. The one in the shoes went down. So it heard nothing and stayed asleep. Now the chain is old and snaps, so the shutter falls with a crash, which is what wakes it. The Orma were gone when the Conclave of Baal stored its tablets here. The Conclave wanted quiet to read in, so it cast a spell on the waterfall. The spell held the river back and then let it all go at once. The flood filled the vaults up to the second floor and drained away. Those who got out went back down for the tablets. The spell did the same once more and drowned them, and then it was spent. Our record says it: "A failed spell sank the vaults. Scholars drowned going back for the fragments" (`place_note`, gemin, history). The dead still walk.
 
 **An ordinary day, and why each thing is here.** Each line ends with what the player can find.
 
@@ -25,6 +25,7 @@ The Orma dug it, a people of Men born without eyes ("a tribe of Men native to Bl
 | The ledge under the water and the channel | The Orma. On the days when they'd stopped the river the water sank and the ledge was their dry way to the gate. Whenever the river runs the ledge is under water, as it was in their time. The channel lets the river through under the landing's edge to the next tunnel | Both can be seen once the water has sunk, 24 |
 | The cords and stone balls | The diggers hung them some weeks ago, so that nobody follows them down. The diggers know where they hang and jump them | The coil of black cord and a spare ball in their rooms, 10 |
 | The strongroom | The Conclave. Nobody else would pass the centipede for it. They walled it up with clay themselves before they drowned | The smoothed clay, 30 |
+| The lift, and the bronze door at its top | The Conclave, to bring its tablets down. The door is barred from the lift's side against thieves | The cage at 14, where the page says it |
 | The torches and bedroll | A ruin-warden of Jal-Veesa, who sleeps there some nights and never goes in | 1 |
 
 **The seven answers.**
@@ -73,6 +74,32 @@ The spiders, the small centipedes and the giant one are blind. Everything else u
 
 So it eases the first floor and the way back through the third. It skips no floor.
 
+**The Throw Noise spell** is in our game (Illusion, Apprentice, 75 magicka, in Magic Expanded). It counts as a clay rattle that doesn't run out: our script gives it the same noise, for the same two seconds, where it lands. What its own noise does to a blind creature hasn't been tried, so that goes into the second trial.
+
+| Where | What a rattle without end gets you | Is that fine? |
+|---|---|---|
+| 2 | The spiders drop and run to it, then hunt you. It doesn't put them back | Yes. Creeping is better |
+| 11 | The centipedes go to it for about ten seconds and come back. While they stand at the door after a splash, it does nothing, as a rattle does nothing | Yes. The line by the wall was already free |
+| 22 | The diggers come out one at a time, as with a rattle | Yes. It's still three fights |
+| 23 | About ten seconds each time. Across the hall at a creep takes half a minute, so three casts, 225 magicka | Yes. It's what the spell is for |
+| 25, 27 | It draws the giant away from the door to the ledge | Yes. So does any of the rattles at 18 and 26 |
+| 29 | It leads the giant under a shower as often as you like | Yes. What limits the chokes is the water. Each tank needs 40 seconds to fill, so a second cast brings no second choke |
+
+**Called creatures and raised dead.** Nobody joins the player in our game, for hire or otherwise (owner, 26 August 2026), so these are the only helpers. The small script makes the same noise for them as for the player: a walk, twice a second, wherever a called creature moves. They can't creep and nothing muffles them. The hum and the roar cover their walk as they cover yours. Their fights are heard. The drowned wake only for the player or for a blow.
+
+| Where | What a called creature does | Is that fine? |
+|---|---|---|
+| 2, 3 | Its steps bring the spiders down, on to it or you | Yes. The page says so at 2 |
+| 9 | It attacks the line if it sees it, and each one that it hits wakes | Yes. It's a loud way to fight the six, and they're more than it can beat |
+| 11, 23 | It draws the centipedes to itself and fights them. You can walk past behind them | Yes. It costs a spell and lasts a minute |
+| 15 to 17 | The fish and the crocodile answer only to the player in the water | Yes |
+| 19 | It can't climb. You call another at the top | Yes |
+| 20 | It fights the Keeper beside you | Yes |
+| 21 | The giant hears it and bites it, 118. Nothing hurts the giant here | Yes |
+| 25 | Its steps on the shells send the giant to the ledge | Yes |
+| 27, 28 | If it's called on to the vault's floor, the giant comes to it. Nothing hurts the giant while the player is on the ledge or the stair, so it can't be won from there | Yes |
+| 29 | The giant goes for it as for any noise, so it works as a rattle that hits back. It lives for one or two bites of 118 | Yes. It makes the fight easier, as a friend should |
+
 **Nobody walks blind.** Where your own light has to be out, something else shows the way: the diggers' lamps, turned low, or the weed that grows where water drips.
 
 ## The places in order
@@ -88,7 +115,7 @@ The numbers are the page's. Sizes are in metres, and the last figure is the heig
 | 5 | The narrow passage | 2 x 19 x 8 | 142. Drips fall on every stone. They tap on the others and ring on this one, which is hollow underneath. Whoever plays without sound has the spots of oil. The same plate sends the three spiders of the round room and the one of the low hall, those still alive, 7 seconds later. The stone is jumped. Walking onto it sets it off |
 | 6 | The first bed | 10 x 10 x 4 | Four clay rattles |
 | 7 | The long stair | Stair 18 x 3 | A cord a hand's length above the step fires a stone ball on a chain, 142. Two of them, three steps apart. Running hits both, 284, which kills all but a character with 338 health. Jump each, or set them off with an arrow. Walking into one sets it off. Creeping doesn't help |
-| 8 | The drowned | 3 x 17 x 3 | One walks the passage close to the east wall. **Ambush:** another stands in a niche in the west wall. A hit is 59 and slows you to a walk for four seconds. A dead one has the strip of bronze, which names the Conclave |
+| 8 | The drowned | 3 x 17 x 3 | One walks the passage close to the east wall. **Ambush:** another stands in a niche in the west wall. A hit is 59 and slows you to a walk for four seconds. A dead Imperial woman has the strip of bronze. She wrote it after the first flood and went back down |
 | 9 | The six | 20 x 20 x 14 | See "The six". The hole has no rail. Nothing pushes you. In the south-west a stair goes up to the Keeper's door, barred on the other side |
 | 10 | The doorway with the lamp | Passage 12 x 3, four rooms 4 x 4 | The one on watch turns her lamp low and steps aside for about 25 seconds when the six go past. The other two are at work with pickaxes in the side rooms. A rattle brings one digger. Three gold rings that they've found, a scroll and the leader's mace, an ordinary good one |
 | 11 | The hall of pipes | 30 x 16 x 11 | A walk is covered outside three quiet patches of 2.4 m. A light brings a rattle from the ledge. The stair down is 18.4 m from the door, 2.6 s at a sprint. The nearest centipede lies 6.8 m from that stair and hears a run at once, so it is there first and the other two are behind you |
@@ -181,12 +208,13 @@ Our records give Barsaebica 86 Argonians in a hundred, 7 Imperials, 4.5 Dunmer a
 | His colleague in Stormhold | Imperial woman | The same |
 | The Keeper (20) | Old Argonian woman | She came as a warden of these ruins, which people of this country guard |
 | The drowned scholars (4, 8, 9) | Men and women, most of them Imperials, with some Dunmer. None are Argonians, because an Argonian doesn't drown | |
+| Dead: with the strip of bronze (8) | Imperial woman, a scholar | The same |
 | Dead: on the stair (7) | Khajiit man, a looter | |
 | Dead: in the hall of pipes (11) | Imperial man and Dunmer woman, looters | |
 | Dead: at the bars (17) | Imperial man, a looter | |
 | The Orma | Men, born without eyes | The lore |
 
-What they're seen doing is in the guide's tables: walking, standing, sitting, mining, fighting with what they carry, throwing a rattle as a spell, screaming and talking. Nobody living is seen climbing. Vant went up his rope before you came and goes down it while you're away.
+What they're seen doing is in the guide's tables: walking, standing, sitting, mining, fighting with what they carry, throwing a rattle as a spell, screaming and talking. Vant eats the bread and dried fish that he brought. The Keeper eats fish that the river brings down to the bars of her room. Nobody living is seen climbing. Vant went up his rope before you came and goes down it while you're away.
 
 ## The creatures
 
@@ -231,7 +259,7 @@ Turning the wheel drops a stone shutter across the river above the waterfall. Th
 | When | What happens |
 |---|---|
 | At once | The shutter falls with a crash, which wakes the giant centipede. The roar and the hum stop. The shaft of the climb and the tunnel to the quay are buried |
-| 40 seconds | It breaks up through the clay under the pool, climbs the shaft and comes up over the hole's east edge, at the end beside the bars, 2 to 10 m from them. There's no floor between the hole and the bars, so this is the edge in front of them. The Keeper's door is on the other side of the hole, which leaves the way back to it free. It goes along the north side and down the west side. It bites any drowned still walking in the hall to pieces. If you killed them all, it finds nobody and does the rest just the same |
+| 40 seconds | It breaks up through the clay under the pool, climbs the shaft and comes up over the hole's east edge, at the end beside the bars, 2 to 10 m from them. There's no floor between the hole and the bars, so this is the edge in front of them. The Keeper's door is on the other side of the hole, which leaves the way back to it free. It goes along the north side and down the west side. The plates on its back stop every shot, so nobody can hurt it from behind the bars. It bites any drowned still walking in the hall to pieces. If you killed them all, it finds nobody and does the rest just the same |
 | 80 seconds | It goes back down the hole over the same edge. Its weight breaks off a piece of 3 x 8 m. That brings loose rock down from the sides of the shaft as well, so stones fill the pool and bury its tunnel. The pool's water, 672 cubic metres, has run down into the lowest part of that tunnel, 4 m below the vault's floor, and away by a crack into the same hole as the drain. `make_plan.py` follows it |
 | 2 to 3 minutes | The water on the fourth floor has sunk. The gate is open |
 
@@ -265,11 +293,11 @@ Turning the wheel drops a stone shutter across the river above the waterfall. Th
 |---|---|---|---|---|
 | The Orma's day, the river running | -45 | Afloat. Shut | 1.2 m under | They come from rain in the hill and never from the river, so they drip in every age |
 | The Orma's day, the river stopped | -47 | Sunk. Open | 0.8 m above, whole | The same |
-| The night of the spell | To the roof, then back to -45 | Afloat. Shut | Under | The same |
+| Each of the two floods of the spell | To the roof and up to the second floor, then back to -45 | Afloat. Shut | Under | The same |
 | From then until you turn the wheel | -45 | Afloat. Shut | 1.2 m under | The same |
 | After the wheel | -47 | Sunk. Open | 0.8 m above. The piece over the hole has fallen | The same, so the weed still glows at 22 to 24 |
 
-The spell held the river back in the rock for a while, which was the quiet that the Conclave wanted. Then it all came down at once. It filled the fourth, third and second floors faster than the hole at 17 could swallow it. The gate was shut, so the floors below it stayed dry. Over the next days the flood ran away down that hole and the river fell as before.
+The spell held the river back in the rock for a while, which was the quiet that the Conclave wanted. Then it all came down at once. That happened twice, some days apart: the first flood drained away and the scholars who had got out went back in, and the second caught them. Each time it filled the fourth, third and second floors faster than the hole at 17 could swallow it. The gate was shut, so the floors below it stayed dry. Over the next days the flood ran away down that hole and the river fell as before.
 
 **Where it all goes.** Down the hole behind the bars at 17, where the dead man lies. It's a natural shaft under the hill with no bottom that anybody has seen. The plan gives it a box down to -80. The river brings more than it can swallow, which is why the water stands 2 m over its sill. When the river stops, the hole takes those two metres and no more. The slot in the vault's floor leads to the same hole lower down. All of this is ours.
 
@@ -314,7 +342,7 @@ The Pale Giant Centipede: 3.2 m wide, 6.3 m long and 11.9 m high, upright, as it
 
 **Who it is, and what makes the fight different.** It's the thing that the whole place was built to keep asleep. You fight it by choosing where the next noise is. **What it leaves** is its own shell: plates that you take from the body.
 
-**What the room does.** The pillars stop a charge and the spit. They last. The showers come from a tank in the roof that drips fill, so stopping the river makes no difference to them. Each one wets more of the floor. A wet floor is loud, so the quiet ground you started with gets smaller. There's nowhere to shoot from in safety.
+**What the room does.** The pillars stop a charge and the spit. They last. The showers come from tanks in the roof, one to each chain, that drips fill, so stopping the river makes no difference to them. Each one wets more of the floor. A wet floor is loud, so the quiet ground you started with gets smaller. There's nowhere to shoot from in safety.
 
 - **From the ledge, and from the door onto it,** nothing hurts it. The plates on its back turn every shot and spell. It spits at the spot the shot came from, 59. So the fight can't be won from up there.
 - **Run straight at it.** From the foot of the stair it's 8 to 29 m away, 1.4 to 5.4 seconds at a run, depending on where it is in its round of 45 seconds (`make_plan.py`). It hears you from 22 m and charges, so the two of you meet halfway and you take 118 unless you step aside. A brave fighter gets one blow for it. Nothing stops them trying.
@@ -462,7 +490,7 @@ If somebody gets up a wall that's meant to be too much for them, they come out i
 |---|---|
 | People without eyes dug this | The carvings at 1 and beside each stair, and Vant |
 | They were called the Orma. They stood still whenever the river was stopped | The words at 20, which nobody can miss, the carving at 13, and Vant |
-| The Conclave drowned itself | The strip of bronze at 8, which names it, and Vant |
+| The Conclave drowned itself, going back for its tablets | The strip of bronze at 8, written between the two floods, and Vant |
 | The Orma went down to fetch clay | The one with the empty basket in the carving at 13, the lumps of clay under the seat at 28 |
 | The river keeps something below from hearing | The drawing and the line at 20, which nobody can miss, and Vant |
 | It came down when it was small | The round hole at 30, the skins at 31 |
@@ -519,7 +547,7 @@ If somebody gets up a wall that's meant to be too much for them, they come out i
 | The lamp turned low, and seeing your light | One lamp with two lights, swapped when the watcher walks to the side room. Her walk is timed to the six. The diggers use ordinary sight, in which your own light counts | Skyrim does it | The low lamp | The lamp never changes. You pass while she is in the side room |
 | The digger with the pickaxe | `masterAmbushScript`, with a box in the passage that starts it. The three are put in their new places while you're with the Keeper. Their lamps are off | Skyrim does it | None | This is it |
 | The leader's mace | An ordinary good mace from our lists | Skyrim does it | None | This is it. The quiet one was dropped |
-| Vant throws at a light | When you carry a torch in the hall he throws one at you from the ledge, as he'd throw a spell | Part of the rattle | None | A noise at your feet and a pot that breaks |
+| Vant throws at a light | When you carry a light into the hall he throws one at you from the ledge, as he'd throw a spell. A box over the hall, which leaves out the doorway, asks twice a second whether you hold a torch or a lantern or have a light spell on you | Part of the rattle | None | A noise at your feet and a pot that breaks |
 | Vant's scream | When he's hit, one noise of level 100 | Part of the hearing | The scream | The centipedes don't come |
 | Vant and Ress gone | Taken away while you're on another floor | Skyrim does it | A rope hanging | They stay |
 | The shoes and their stone | Taking them raises the stone and stops the hum. Putting something back is one prompt, "Put the old sandals on the stone". They lie beside it, so everybody has them. The shoes set the player's own loudness to none for a walk, as Muffle does | Part of the hearing | Shoes, stone | The hum stops for good and you fight |
@@ -537,9 +565,11 @@ If somebody gets up a wall that's meant to be too much for them, they come out i
 | The water and the ball sink and the gate opens | Water moved between two fixed heights, as in Nchardak (`moving-things.md`), with the ball and gate timed beside it. It happens while you're on another floor, so it can be a swap. The major dungeon does it too | The second new thing | The ball | The swap |
 | Dust that jumps in the hum | A drifting dust effect, left out of the patches | Skyrim does it | None | The patches are bare stone |
 | The Keeper's spear and bow | Ordinary weapons. The game changes between them by distance | Skyrim does it | A spear, if the combat mods we use don't give one | A two-handed staff |
-| It comes up out of the spray at the edge of the hole | Dust and spray fill the hole and hide its east edge beside the bars. The creature is put on the floor at that edge, facing away from the hole. It walks out of the dust. The pool's water is swapped for the empty bed under the same dust | Skyrim does it: a creature put in place by a signal, behind an effect | The column of dust and spray | It's already in the hall when you look |
+| It comes up in dust and water at the edge of the hole | Dust and spray fill the hole and hide its east edge beside the bars. The creature is put on the floor at that edge, facing away from the hole. It walks out of the dust. The pool's water is swapped for the empty bed under the same dust | Skyrim does it: a creature put in place by a signal, behind an effect | The column of dust and spray | It's already in the hall when you look |
 | It bites the drowned to pieces | You see it bite. The drowned are taken away under a splash | Skyrim does it | None | This is it |
-| Nothing hurts it from the ledge or the stair | While you're in a box that covers the ledge, its door and the whole stair, our copy of its record takes no damage from you. A shot still makes its noise, so it spits at the spot | A number on a creature, switched by a box. To be tried | None | No switch at all. The low roof hangs down over the edge, so that from the ledge you see the glowing patches but never the creature below you. A wall of rock closes the open side of the stair, which then turns a corner at its foot. From the steps you see only that wall. Whoever wants to shoot has to come round the corner onto the vault's floor, where it can reach them. It would be nearly as good: you lose only the bite on the stair |
+| It goes back down | Forty seconds after it comes up, the script ends any fight it's in, turns off what it hears and sends it to a marker at the edge of the hole. Dust and water go up again and it's taken away behind them. If it hasn't reached the marker in ten seconds it's taken away under dust where it stands | Made of known parts. To be tried while it's fighting | None | It never leaves the edge of the hole. It bites and spits from there, then is taken away under the dust |
+| A spell that throws a noise, and creatures you've called up | The noise script treats the spell as a rattle. It makes the noise of a walk for each called creature that moves near the player | Part of the hearing. Second trial | None | The spell makes its own noise as the game has it. Called creatures are heard by the game's own hearing |
+| Nothing hurts it from the ledge or the stair | While you're in a box that covers the ledge, its door and the whole stair, our copy of its record takes no damage from anybody. The same is true the whole time that it's up in the hall at 21. A shot still makes its noise, so it spits at the spot | A number on a creature, switched by a box. To be tried | None | No switch at all. The low roof hangs down over the edge, so that from the ledge you see the glowing patches but never the creature below you. A wall of rock closes the open side of the stair, which then turns a corner at its foot. From the steps you see only that wall. Whoever wants to shoot has to come round the corner onto the vault's floor, where it can reach them. It would be nearly as good: you lose only the bite on the stair |
 | From half health it comes into the water | While a shower runs and you're in it, the centipede has lost you and is sent to a marker at the patch's edge (the row "It can't hear you in the water"). When its health passes half, it's no longer sent there, so each blow's noise brings it in. The charge is its own. Nothing solid stands at the edge, so nothing stops the player | Part of the hearing. A change at half health is to be tried (the guide, section 14) | None | It stays at the edge all through the fight. Only rattles bring it under the water |
 | It bites over the ledge, and spits | The bite is its own, with its reach set on our copy. Its spit is listed with one of its blows (`ComboChop`) and as a spell it carries | Both are to be tried | None | It only spits, by the carried spell |
 | The floor breaks, stones fill the shafts, its tunnel falls in | Two states of the same room, swapped under dust | Skyrim does it | The heap of stone | The stones fall from the roof. The floor stays |
@@ -547,7 +577,7 @@ If somebody gets up a wall that's meant to be too much for them, they come out i
 | Shells that give you away | A box on the shells, which also asks whether you're running on the kerb. It puts the centipede at a marker under the ledge, by the door. A box in the doorway makes it bite. A rattle that breaks anywhere in the vault sends it back to its round | Part of the hearing | The shells | It's always there when you come out |
 | A run that isn't heard among the rags | The noise script makes no noise for your steps in this hall, as for somebody under the drips | Part of the hearing | None | A run is heard as anywhere else. The giant is then at the ledge for everybody. A rattle from the niche here draws it off |
 | The gulp and the gust | The same timer as the showers: a sound, moving rags, and the roots switched off for 4 seconds | The second new thing | Rags that lift | The roots keep their own ten seconds. You run between them |
-| Chains that bring water | A chain worked by hand or by an arrow, a sheet of falling water, and a box for 20 seconds. Sirenroot has water on a timer | The second new thing | The shower | The chain by hand only |
+| Chains that bring water | A chain worked by hand or by an arrow, a sheet of falling water, and a box for 20 seconds. For 40 seconds after that the chain plays a rattle, which is a noise to the giant, and brings nothing. Sirenroot has water on a timer | The second new thing | The shower | The chain by hand only |
 | A wet floor | The box under each shower adds to your loudness for the rest of the fight. A puddle is shown | Part of the hearing | A puddle | The floor stays dry |
 | It can't hear you in the water | The box sets your noise to none. It's made to lose you and waits at the edge | Part of the hearing. Third trial | None | It backs away from the water and spits. For a choke, you then shoot the chain as it crosses a patch on its round, which needs no rattle |
 | It bites at the spot your blow came from | Each hit makes one noise where you stood | Part of the hearing | None | Ordinary fighting: it turns on you when you hit it. You lose the trick of stepping aside, and have to step right out of the water |
@@ -559,7 +589,15 @@ If somebody gets up a wall that's meant to be too much for them, they come out i
 | A landing or a rattle wakes the spiders of the first room | A second box hangs under the hole, from 3.5 m above the floor up to the roof. Nobody who walks about below is in it, so only a falling body goes through it. It's to be tried that a jump from the floor doesn't reach it. It asks nothing: sneaking, muffled or not, you wake them. A rattle that lands in the round room sends the same wake signal from its own script, as the block and the spikes do. They drop and go to its noise. Once a spider is awake neither box does anything more to it | Skyrim does the box. The rattle is part of the hearing. To be tried once | None | The box under the hole without the rattle's signal. A rattle then does nothing to a spider that's still asleep. You shoot them from the hole first, or drop in and run for the stair, 7 m away. The page would say that |
 | The river back in its old bed | Swapped while you're underground. The water in the bed is a still sheet with a flow drawn on it | Skyrim does it | The bed's water | The pond is fuller. The bed is wet |
 
-**What's ours to model:** the slabs, the eyeless heads, the shoes and their stone, the wheel, the ball, the clay, the shells, the pipes and a shed skin. The rest is an Orma kit of rounded passages.
+**What's ours to model: 27 pieces,** besides the Orma kit of rounded passages.
+
+- *The Orma's (14):* the leaning slab, the raised hand, the head without eyes, the stone pipe, the shoes, the stone shaped like a foot, the wheel, its handle, the floating ball, the gate, the clay rattle (whole and broken), the hollow shelf, the stone seat, the snail shells.
+- *For the traps (3):* the block, the stone ball on its chain, the stone spike (whole and broken).
+- *The rest (10):* the clay wall (whole and broken), the shed skin, the lift's cage, the piece of ledge that falls, the heap of stones, the scholars' rags, the rags on the shelves, a tablet, Vant's rope, the glowing weed.
+
+Not models: the falling water, the puddle, the river in its bed, the dust, the low lamp, the black cord, the pale skin for the spider, and the sounds. **The glowing weed is ours.** No lore names it. It grows wherever water drips in the dark, and the page names it at 4, where it's first seen.
+
+**Why the ball can lift the gate.** The gate is a slab 3 m by 3 and 10 cm thick, about 2.2 tonnes. The ball is 1.8 m across and hollow. It weighs 2.6 tonnes and would push aside 3 if it went right under, so it floats. When the water sinks it hangs on the chain and outweighs the gate.
 
 **After a save or a long absence.** The place never puts itself back. Somebody who leaves halfway and comes back in a month finds it as they left it: before the wheel the six still walk and the river runs; after it the halls are silent, the diggers wait in the dark and the gate is open. The lift's door stays unbarred if they opened it. The Keeper, once dead, stays dead. The wheel, the gate, the clay and who's dead are all remembered. Loading a save while the giant is in the hall starts it again from the hole.
 
@@ -753,4 +791,13 @@ If somebody gets up a wall that's meant to be too much for them, they come out i
 - **The giant** bites over the ledge without lifting or laying down its head, because its body has no such movement.
 - **Nothing takes it for granted** that the player has a light or a bow.
 
-**Who has read this version.** Only the designer, once by section 15, once row by row for whether it can be built, and once through the page and its map. Those readings found that the giant ate bones, which it now bites to pieces. Fresh readers still have to do all three.
+**After two fresh readings of that version.** Same rooms, same fights, same order.
+
+- **How the scholars drowned** is as our record has it: one flood, which drained away, and a second that caught them when they went back for their tablets. The strip was written between the two.
+- **The Throw Noise spell and called creatures** have a table each under "The one new thing", and a row in the build table.
+- **The giant can't be hurt** while it's up in the hall, and its going away has a row.
+- **Vant** throws at anybody who carries a light into the hall. He can't see into the doorway. The page and the build table agree.
+- **The spider by the chest (3)** and Ninth Shaft's old mother alit are both crept round close to the wall. There you pass the beast to reach a door that's too narrow for her. Here it's a lock on a chest, which you open from the side it can't notice. Each card says so.
+- **Smaller.** Why the lift was built, what Vant and the Keeper eat, how the ball can float and still lift the gate, the tank's 40 seconds, the way on from the south drop, the crash that still brings the spiders, the weed's name, and a full count of models.
+
+**Who has read this version.** Only the designer, since those cures.

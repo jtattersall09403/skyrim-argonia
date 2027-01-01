@@ -220,7 +220,7 @@ ACTS = [
     {"at": "10", "do": "kill the man at the cart", "if": {"cartman": "alive"}, "set": {"cartman": "dead"}},
     {"at": "10", "do": "pull the brake", "if": {"wall": "whole"}, "set": {"wall": "broken"}},
     {"at": "11", "do": "come up the tunnel, or run down it past the man at the cart, and he lets it go", "if": {"wall": "whole", "cartman": "alive"}, "set": {"wall": "broken"}},
-    {"at": "21", "do": "shoot the man who looks down the well, and the other one warns the hall", "if": {"hall": "quiet", "safiya": "up"}, "set": {"hall": "warned"}},
+    {"at": "21", "do": "shoot the man with the torch who looks down the well, and the big one warns the hall", "if": {"hall": "quiet", "safiya": "up"}, "set": {"hall": "warned"}},
     {"at": "21", "do": "be seen in the well, or attack the diver", "if": {"hall": "quiet", "safiya": "up"}, "set": {"hall": "warned"}},
     {"at": "23", "do": "beat Safiya and take her key", "if": {"safiya": "up"}, "set": {"safiya": "beaten", "key": "yes"}},
     {"at": "23", "do": "wind up the box", "if": {"safiya": "beaten", "box": "down"}, "set": {"box": "up"}},
