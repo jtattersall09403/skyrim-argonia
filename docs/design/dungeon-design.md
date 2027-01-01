@@ -1209,7 +1209,7 @@ We already have 81 creatures that are big or tough enough for a boss. [They're a
 | **Mesa, ridge and cliff** | Chixathe Mesa, Aunike Ridge, the hills of Cape Percar | Griffin (14 m), Cliff Racers, Cabrakan (14 m tall), Megalania (8 m), Siligonder (8 m) | Height, wind and edges, falling stone |
 | **Grassland and salt flats** | Hatandros Bight, the Thorn end of the Arnesian country, Valley of Storms | Spike-Ox (7 m), Therium (6 m), Wild Centaurs, Great Mock Turtle (6 m) | Charges, herds, open ground with nowhere to hide |
 | **Bare rock and small islands** | Skeith Isle, Aphon Isle | Cliff Racers, Karkinos and its young, Alpha Dreugh | Wind, spray, narrow landings |
-| **Caves, mines and ruins** | Everywhere | Rootworm (9 m), Kwama Warrior, Vespar (flies), Drider, Malsato the Hungry (6 m tall), wraiths, and people | Dark, tight places, things in the roof |
+| **Caves, mines and ruins** | Everywhere | Kwama Warrior, Vespar (flies), Drider, Malsato the Hungry (6 m tall), wraiths, and people | Dark, tight places, things in the roof |
 
 Here There Be Monsters also has frost giants and an ice lord. Leave those out, because nothing in Black Marsh would have made them. [Twenty-five bosses from these and from people](../research/dungeon-design/v2/bosses.md) are sketched in the catalogue, section 5.
 

@@ -1283,8 +1283,8 @@
 {"place_id":"outpost-m15-m73","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot beside the smoke-house)"}
 {"place_id":"outpost-m15-m73","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a guest's bed in the larger hut)"}
 {"place_id":"outpost-m16-m68","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: three bottles of deep sap, draughts that heal for a long while, from the last hollow under the lake)"}
-{"place_id":"outpost-m16-m68","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the rootworm that lies across the tunnel under the lake)"}
-{"place_id":"outpost-m16-m68","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the packs of three travellers whom the rootworm had swallowed, with gold and gems, on the floor behind it)"}
+{"place_id":"outpost-m16-m68","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the voriplasm that lies across the tunnel under the lake)"}
+{"place_id":"outpost-m16-m68","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the packs of three travellers whom the voriplasm had swallowed, with gold and gems, on the floor behind it)"}
 {"place_id":"outpost-m16-m68","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: a table of root and bone in the lowest room, beside a bowl of sap)"}
 {"place_id":"outpost-m16-m68","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: one of the two sisters, who sells amber salve that heals burns and wounds, cures for disease and poison, lake herbs and glass bottles)"}
 {"place_id":"outpost-m16-m68","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: the old alchemist, an Adept trainer in Alchemy)"}

@@ -414,13 +414,9 @@ Each entry: **Is** (size, body, status), **Lives** (regions, places, who keeps o
 - Ambush: off side ledges as you climb.
 
 **35. Rootworm**
-- Is: giant, 8.9 m, centipede body. Blow 97/273. Defensive. As built. The one at outpost-m16-m68 is a fight; elsewhere
-  it is transport (EE:84).
-- Fights: alone.
-- Answer: find another way for it or the player; do not make a habit of killing transport.
-- Rooms: bad, the tunnel it fills / easy, side galleries.
-- With: voriplasm, Root-Folk hunters; a rock fall.
-- Ambush: heard behind the wall long before it breaks into the lane (the break is a trial).
+- Not an enemy. Rootworms are harmless and carry travellers through the deep roots
+  ([our ecology](../../../../story/design/world/74-ecology.md#rootworm): "friendly ... not an enemy; a transport").
+  None of them ever attacks anybody in a dungeon (owner, 2027-01-01).
 
 **36. Marsh rat**
 - Is: small, 1.1 m, skeever body. Blow 7.5/21. Defensive. As built.

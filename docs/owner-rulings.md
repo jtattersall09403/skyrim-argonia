@@ -2884,3 +2884,18 @@ Of "The long floor": "That pillars 3D puzzle is excellent! That's a great exampl
 - It shouldn't feel like a puzzle dungeon with random enemies scattered in. They should feel intentionally placed as part of the puzzle (in a metaphorical sense) /level design/dungeon design. ... Agents should design enemy types and placements intentionally case by case. ... at dark souls difficulty/challenge level not Zelda's. Remember we can only place enemies and creatures that we are actually able to implement (I.e. own from Skyrim or mods).
 - you took out agent taste judgments right? The marks are just against the extent to which it's obeying the rules and meetings the criteria from the guide etc? ... And if so then I think the bar should be 10/10 if possible
 - Agents designing dungeons going forward need to always be given (somehow) enough information about all the other dungeons built so far that they can make there's unique first time without duplicating anything (rather than finding out later as a check). Update the dungeon design skill as appropriate
+
+## 2027-01-01: after trying the five example dungeons (chat)
+
+- As always think about what my feedback means for the general guide not the specific cases.
+- Two doors is great.
+- The warden walk one: deliverability - are we actually able to make an enemy carrying a big light blocking shield wall thing like that? And I'm not sure we should rely on normal enemy types for *this sort* of puzzle, their behaviour and AI will probably be too predictable. What about if the shield thing is like a piece of wall on rails that can only go up and down the corridor, and the enemy is chained to it so they can't go too far from it? They either pull it down the corridor or push it back up. You can either sneak along behind it, or kill it and then push the wall yourself.
+- Sunken garden says: "You have no weapon in this room" but this is a Skyrim like game, we can't control that.
+- Puzzle works but the door should start opening as soon as the switch is pressed, the fact it didn't made me think it was just broken.
+- surely creating and animating a realistic working rootworm will be hugely difficult? Is that going to be a problem with e.g. the sunfed lizard too? I did like it in theory in just not convinced we can easily and non buggily deliver new enemy/monster types like that at scale, and the guide and reviewer should cover this. Unless you have thought this through and the plan involves using existing monsters with some easy adaptations to behaviour?
+- And also canonically the rootworms are harmless! We ride them around the province for transport so why does this place rest on them killing you? This isn't properly lore grounded and the whole place should be reauthored from scratch.
+- Is three puzzles and four puzzles too few for "puzzle box" and "major" dungeons though? Feels a bit thin.
+- In general a lot of these games describe people as "the man". These designs should always intentionally think through who are the people there and what races and genders they are and describe them as such (an Argonian woman, an imperial man, etc).
+- Guide and reviewer should prevent apocryphal stuff. E.g. there's a man with a board game in the stealth one! Does our world ha e boardgames?? (Maybe it does in which case fine but we shouldn't let anachronistic things sneak in unintentionally).
+- And it says "a bandit with a board game under his arm", I don't think NPCs can have things under their arm. Like how the guide has a table of things the player can do (I think?) that gets used, it should have the same for NPCs.
+- Final room of stealth dungeon sounded a bit overcomplicated. / Dark souls one looks good.

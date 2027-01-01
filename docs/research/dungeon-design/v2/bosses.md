@@ -301,7 +301,7 @@ Creation Kit records (Combat Style) set how often an actor blocks, attacks or do
 | 22 | The dreugh brood-mother (beast in a hold) | planned; held 139898 | A tight flooded hold, young joining from the eggs. Smash eggs early or fight a crowd late. |
 | 23 | The oldest medusa (casters' corridor) | planned; held 100485 | Arrows across a pool and a gaze up close. Broken pillars are the only cover, and they can be broken further. |
 | 24 | The kraken in the sea-cave (limbs as targets) | planned; held 35929 (23 m) | Arms sweep the ledges and stay down after a slam, which is when you cut. It falls back into the deep when enough arms are lost. |
-| 25 | The rootworm across the tunnel (holder of the way) | planned; held 35933 (8.9 m) | It fills the passage and strikes from the soil. Collapse the props over it, or thread past while it feeds. |
+| 25 | (taken out: rootworms are harmless and carry travellers; owner, 2027-01-01) | | |
 
 Spare people already planned: the outlaw mage, Hasha-Jeen, the war-captain who is only fought if attacked (a Priscilla shape), the dead teacher in the orange coat.
 

@@ -4531,7 +4531,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The rootworm attacks in the tunnel. A giant snake lives in the reeds to the west.",
+     "text": "The voriplasm attacks in the tunnel. A giant snake lives in the reeds to the west.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -4558,14 +4558,14 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the rootworm that lies across the tunnel under the lake",
+     "detail": "the voriplasm that lies across the tunnel under the lake",
      "count": 1,
      "reward": "gold-hoard",
      "setting": "interior"
     },
     {
      "kind": "gold-hoard",
-     "detail": "the packs of three travellers whom the rootworm had swallowed, with gold and gems, on the floor behind it",
+     "detail": "the packs of three travellers whom the voriplasm had swallowed, with gold and gems, on the floor behind it",
      "count": 1
     },
     {
