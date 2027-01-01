@@ -302,7 +302,7 @@
     "hauler": "alive",
     "shield": "rack",
     "cart": "at the stair end",
-    "pin": "no"
+    "key": "no"
    },
    "links": [
     [
@@ -448,7 +448,7 @@
      "Q",
      "SA",
      {
-      "pin": "no",
+      "key": "no",
       "stone": "B5"
      }
     ],
@@ -456,21 +456,21 @@
      "Q",
      "SA",
      {
-      "pin": "yes"
+      "key": "yes"
      }
     ],
     [
      "SA",
      "PR",
      {
-      "pin": "yes"
+      "key": "yes"
      }
     ],
     [
      "PR",
      "T",
      {
-      "pin": "yes"
+      "key": "yes"
      }
     ]
    ],
@@ -727,12 +727,12 @@
     },
     {
      "at": "SA",
-     "do": "kill the Sunfed and take the pin",
+     "do": "kill the Sunfed and take the key",
      "if": {
       "stone": "B5"
      },
      "set": {
-      "pin": "yes"
+      "key": "yes"
      },
      "once": true
     }
@@ -748,7 +748,7 @@
     "pull the chain by the burnt wall",
     "pull the thick chain from inside the cage",
     "step out of the cage, so that the stone comes down",
-    "kill the Sunfed and take the pin"
+    "kill the Sunfed and take the key"
    ],
    "boxes": [
     [
