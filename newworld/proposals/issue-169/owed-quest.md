@@ -76,6 +76,10 @@ her boat once they've been away from the island for the hours that the record gi
 
 What it has to do: he plays the new quest from its start; he isn't paid twice; nothing of the old quest is left in his journal, his pack or the world; quest 6 and what follows go on working.
 
+**What he has told us** (chat, 2027-01-01): "when I was actually playing I never managed to get to the end because nesh deeka had disappeared so I never got this stuff; don't know if an agent added it to my save or not later but I don't think so". So expect the row "inside the old quest 5" below: stage 10 to 30, no armour, no gold from her, no keys, not in the order. His save is still read first (section 1), because that's the only proof.
+
+**Nesh-Deeka has to be there.** She was missing because the old quest's aliases had slipped by one, and Keel-Raa stood in her place in the Xanmeer (#131 item 28; `docs/design/save-carry.md`, "An alias of a quest keeps its id for life"). The fix was put in after his save of 27 December. So the repair also checks, at the load, that she is alive, in the world and following her own day, with no alias of the old quest still holding her. If not, she's put back at her table in the Runners' Room. The trials look for her there by eye, on a copy of his own save, before anything else of the new quest is tried.
+
 **The way to do it, tried on a copy first.**
 
 1. The new quest gets a form id of its own, and its record id stays `quest.main.mn05`. Then nothing that his save holds about the old quest (stages, objectives, people) can lie over the new one, and

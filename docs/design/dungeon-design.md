@@ -151,6 +151,7 @@ Look out for these as well:
 
 - **Where everybody attacks on sight, nobody will tell the player anything.** The story then needs something to read, or somebody who's an exception for a good reason.
 - **Things to see and things to read go together.** The bodies make the player wonder, then the letter answers. Somebody who reads nothing should still have a rough idea that something happened here.
+- **When a quest sends the player in to learn something, they find it and read it.** It's in words cut in stone, a scroll, a notebook or a letter, beside what there is to see. The quest moves on at the moment they read each one, so they have to find it. The way through leads to each, and nobody can lose one before they've read it. Write the words in full with the design. They belong to whoever wrote them, for a reason of their own.
 - **Put what matters most where the player goes anyway.** The rest can be off to one side, as a reward for looking.
 - **Nothing important is learnt in only one place,** if that place can be missed or that person can be dead.
 - **Don't tell all of it.** Something may stay unknown, if you meant it to and you know the answer.

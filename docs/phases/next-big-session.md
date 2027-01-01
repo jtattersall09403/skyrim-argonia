@@ -156,7 +156,7 @@ Each of the first two is read whole before the work starts. They give the steps,
 
 ### Done when
 
-1. He loads his own save and The House of the Eye starts at its beginning. Nothing of the old quest is active, in his pack or standing about in Helstrom, and he's been paid for nothing twice.
+1. He loads his own save, Nesh-Deeka is at her table in the Runners' Room, and The House of the Eye starts at its beginning. (She had disappeared from his game, so he never finished the old quest or was paid for it: owed-quest, 5.) Nothing of the old quest is active, in his pack or standing about in Helstrom, and he's been paid for nothing twice.
 2. He can play from Nesh-Deeka's order to main quest 6 without the console.
 3. Nobody can find the name Basket Willow, Keel-Raa or Among Secret Warriors anywhere in the game.
 
