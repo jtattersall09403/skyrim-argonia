@@ -21,7 +21,8 @@ was meant, and give an act to each creature the puzzle needs being killed.
 
 `fights` names the acts that somebody may be too weak for: the boss, each miniboss and anybody else who has to be beaten ([] if there are none).
 With it a fourth thing is proved: from every state the player can walk back out to the open air without one of those, so that they can go and get
-stronger. `outside` is the room or rooms that count as out ([...]; the start if it isn't given). It knows nothing of swimming or strength, or of a wall that anybody can climb: a way that those open is written as an ordinary link.
+stronger. `outside` is the room or rooms that count as out ([...]; the start if it isn't given). `locked` is the room or rooms that shut on
+purpose while a fight is on ([...]): whoever is too weak for that one dies there and loads a save, so being in there isn't a fault. It knows nothing of swimming or strength, or of a wall that anybody can climb: a way that those open is written as an ordinary link.
 
 `boxes` proves that the building fits together: [[name, x, y, w, h, floor, top], ...] for every room, shaft and passage of every level, in metres, all measured from
 one corner of the building and one height. `top` is the highest point of the ceiling. Two of them must have at least half a metre of wall, floor or rock between them, unless
@@ -156,7 +157,7 @@ def shut_in(d):
     for a, b in calm:
         ways[a].append(b)
     ok = finishing(d, ways, d.get("outside", [d["start"]]))
-    return sorted((n for n in nexts if n not in ok), key=str)
+    return sorted((n for n in nexts if n not in ok and n[0] not in d.get("locked", [])), key=str)
 
 
 def faults(d):

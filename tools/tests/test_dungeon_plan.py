@@ -71,3 +71,6 @@ def test_somebody_too_weak_for_the_boss_has_to_have_a_way_back_out():
     assert "too weak" in D.faults(pit)[0]
     assert not D.faults(pit | {"links": pit["links"] + [["pit", "door", {}, "oneway"]]})
     assert not D.faults(pit | {"outside": ["pit"]})
+    assert not D.faults(pit | {"locked": ["pit"]})
+    hole = [["door", "hole", {}, "oneway"], ["hole", "pit", {}]]
+    assert "the first at hole" in D.faults(pit | {"links": pit["links"][1:] + hole, "locked": ["pit"]})[0]
