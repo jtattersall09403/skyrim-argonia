@@ -146,6 +146,58 @@ pick, a carrier of `ask:` only. A record with a fault is refused before a run st
 mean to take. `--know` is a file (or a text) the player is told they already know. The fixture
 `tools/playtest/examples/satchel.yaml` shows every field the game reads.
 
+## A dungeon in the quest
+
+A quest that goes into a dungeon has two files that meet: the record says what the quest needs there, and the dungeon's page
+says at which numbered place each need is met. Neither repeats the other (`tools/playtest/dungeon.py`).
+
+**In the record**, `dungeons`, one row for each dungeon:
+
+| Field | What it holds |
+|---|---|
+| `place` | the dungeon's place id |
+| `needs[]` `id`, `kind`, `what`, `before`, `must` | one fact, thing, person or event (`kind`) in a plain sentence (`what`); the stage that can't begin well without it (`before`); whether the quest can't go on without it (`must`) |
+| `needs[]` `ref`, `safe` | for a thing or a person, its id in the record; for a thing that the quest can't go on without, why it can't be sold, lost or destroyed for good |
+| `notYet[]` `what`, `words` | what mustn't be given away yet, and the words that would give it away |
+| `differs[]` | what may be different because of something the player did earlier |
+
+What the player must know on arriving is the `information` of the stage before, so it isn't written again.
+
+**On the page**, two fields of a numbered place. The viewer doesn't show them.
+
+| Field | What it holds |
+|---|---|
+| `side` | on a place that the player can leave out: what shows that there's somewhere to look. It belongs to the last main place before it |
+| `quest: { "<quest id>": { ... } }` | what this place does for that quest |
+| ... `stage` | the stage that the quest reaches here, or several |
+| ... `has` | the record's people and things that stand here. What's in a chest or a pocket comes with it |
+| ... `enters` | the place or room that a `placeEntered` of the record waits for |
+| ... `gives[]` `need`, `how`, `by`, `words` | which need, and how it reaches the player: `seen`, `said`, `read` or `done`. `by` is the topic that is said, or the person or thing of the record. `words` quotes what this page says here. `said` and `read` have a `by`; `seen` and `done` have either |
+| ... `gives[]` `miss` or `gate` | how somebody could get past without it, or what in the dungeon stops them. With neither, a stage of the quest has to wait for its `by` |
+
+    python3 -m tools.playtest needs <record.yaml> [--page <page.js>]
+
+prints the needs with the numbers that meet them, then one line for each fault, and exits 1 on any. `record --check` holds the same
+faults, and a run refuses to start on one. The page is the one that the dungeon's card names (`page`), or `--page` while the
+card names none. The faults are: a need that no number gives; a give, a person, a thing or a stage that the other file doesn't
+have; a need first met after its stage has begun; one that the quest can't go on without, where every place that gives it in
+time can be missed or is a side branch, or where the only person who says it can be killed without the quest failing; a thing with
+no `safe`; words on the page, in the record's lines or on its things that tell what mustn't be told yet.
+
+**The walk.** When the player reaches the dungeon, the game takes them through its numbered places in order. At each one it shows the
+name and the `text`, with the record's people and things that stand there. It doesn't show the `answer`, the `then` or the pictures. The
+commands here are `try '<what you make of it and what you'd do>'`, `on`, `look`, `explore <n>` and `leave`, along with the
+quest's own (`talk`, `take`, `read`, `use`, `fight`). `on` is refused until the player has said what they'd try. `try` always
+succeeds and then shows the `answer` and the `then`, so nothing about solving, fighting, sneaking or finding the way is tested. A side
+branch is mentioned only after `look`. `on` is also refused while something that nobody gets past without is still to be done.
+
+The four milestone questions are asked wherever the journal changes. On leaving the last place, or when the quest ends inside, the
+game asks four more: what happened here long ago, who is here now, what they've learnt that matters to the quest, and what they still don't know. In
+`milestones.md` these stand beside the page's own story, the needs and what is to stay unknown. A milestone also names every need that was due before its
+stage and that this player went on without.
+The run folder has `dungeon.md` as well: each need with the number where this player got it, or MISSED, and what they said at every
+number. `run.json` has the same as `needs_missed`. Each numbered place adds four commands to what the run is allowed.
+
 ## The form game (moments 2 and 3)
 
     python3 -m tools.playtest run --forms <dir|files> [--after <quest id>...] [--know <notes.md>] [--names <file>]
