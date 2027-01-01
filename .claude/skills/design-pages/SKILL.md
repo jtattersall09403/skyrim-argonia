@@ -31,17 +31,19 @@ as it stands, whatever its scores, each scene and room with its own.
 A version of an artifact holds 256 MiB, so the kits stand on several pages of one look, never at a lower quality. Which kit
 is on which page is the `kits` of the `people-kits` rows in `tools/newworld/note_pages.json`; every page lists all twelve kits
 with how many of each pass, and a kit on another page is a link to it. A new page is a new row, made private with `db` and
-`user` declared, its slug and link written in the row before the pages are made. Textures alike in several scenes of a kit
-are stored once for the kit.
+`user` declared, its slug and link written in the row before the pages are made. Textures alike in several scenes of a page
+are stored once for the page.
 
 1. **Its session has pushed its export** (`python tools/export.py push show-<kit>` in the kit repository), made at the commit
-   he should see, with the scenes he should see marked `"review": true` in `scenes.json`. The scene's first view is its
+   he should see. He sees every scene of its `scenes.json` as it stands, finished or not. The scene's first view is its
    picture on the page, and each room has at least two views.
 2. **Add it**, one command, about four minutes a scene:
    `~/.argonia/venv/bin/python -m tools.newworld.design_pages.people_kits add <kit>`. It fetches the export and checks it by
-   hash, packs each scene for the 3D walk, draws its pictures in their designed light, opens every door both ways, draws the
+   hash, reads the game's and the mods' own furniture and loose things, packs each scene for the 3D walk with them, draws its pictures in their designed light, opens every door both ways, draws the
    rooms from the same views with the game's own furniture (`placing stills`), and makes the page again with every kit added so
-   far. `--scenes a,b` chooses the scenes; `--checkout DIR` takes a checkout that has the kit built where no export is pushed.
+   far. `--scenes a,b` chooses the scenes; `--checkout DIR` takes a checkout that has the kit built where no export is pushed
+   (`ARGONIA_EXPLORER=<a checkout of the kit repository's main>` packs it with today's explorer). `--same-pictures` makes the 3D walk
+   alone again, when the explorer has changed and the kit has not.
    - It stops at a fault of a scene and puts nothing on the page: the cure is in `docs/explorer.md` of the kit repository.
    - What it says of a room's furniture (a bed with no place, a thing that would fall) goes back to the kit's session
      (`place-kit-session`); the picture is drawn with what does stand.
@@ -67,8 +69,12 @@ are stored once for the kit.
 The 3D walk's code is one copy for every kit, the kit repository's main, taken afresh whenever the page is made; `ARGONIA_VIEWER=<folder>`
 tries another before it is there.
 
-What is the game's own is on the page in pictures alone. The 3D walk holds the kit's own models and our own stand-ins for held
-furniture, and `add` refuses a scene file with any other sheet in it. His words on the page are plain: a scene's `title` and
+The furniture, the containers and the loose things of the 3D walk are the game's and the mods' own models, which the owner has allowed
+on these private pages and nowhere else (issue 168). `held_models.py` reads them from the installed mods into
+`~/.argonia/state/people-kits/held`, and the kit repository's `explore.py --library` packs them, each at the pose the kit gives
+it. So no model, texture or picture of the game's goes into either repository, and no such page is ever shared. `add` refuses a texture that
+is neither the kit's, the explorer's nor of that folder. A thing whose model or texture no installed mod holds stands as a plain grey block of its
+measured size: `add` tells each with its reason, and the page counts them under the scene. Plants are the explorer's own. His words on the page are plain: a scene's `title` and
 `line` are read by him, so a word of ours in them is cured in the kit's `scenes.json`.
 
 He submits by kit or all together: the documents `done-<kit>` and `done` of the page's collection `notes` say when, and what he

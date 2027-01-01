@@ -1,10 +1,11 @@
 """The review page of the kits for every people (issue 168): by kit and people, its scenes as they stand, each with its score, its pictures and a walk in 3D.
 
-    ~/.argonia/venv/bin/python -m tools.newworld.design_pages.people_kits add <kit> [--scenes a,b] [--latest] [--checkout DIR] [--no-rooms]
+    ~/.argonia/venv/bin/python -m tools.newworld.design_pages.people_kits add <kit> [--scenes a,b] [--latest] [--checkout DIR] [--no-rooms] [--same-pictures]
         a kit whose export is pushed, onto the page: the export fetched and checked, its review scenes packed, pictured and
         walked through every door, their rooms drawn with the game's own furniture, and the page made again. --latest: its branch's
         records of today, with the export's models. DIR: a checkout that has the kit built already, used as it stands.
-        --no-rooms: without the pictures with the game's furniture.
+        --no-rooms: without the pictures with the game's furniture. --same-pictures: the 3D walk alone is made again and walked through,
+        beside the pictures that are on the page, where the kit has not changed since they were drawn.
     ... scores [kit]    the scores as the readers last left them on each kit's branch, and the page made again; nothing else is touched
     ... page            the page made again from what has been added
     ... published [--page people-kits-2]   after every call of a page's publish list went through: what the page holds now, so that the next list has only what changed
@@ -17,8 +18,14 @@ others under it. The 3D walk's own code is one copy for every kit, the kit repos
 What was added waits in ~/.argonia/state/people-kits/<kit>. One artifact holds 256 MiB, so the kits stand on several private pages, the rows of
 tools/newworld/note_pages.json with `kits` (slug, link and the kits on each); every page lists all twelve and links to those on the others.
 Each is out/newworld/<its page name>, and beside it <its page name>-publish.json: `slug` and `calls`, each the `files` and `remove` of one
-publish_files call, the page itself in the last. A sheet that several scenes of a kit wear, byte for byte the same, is on the page once. Of the game's things only pictures are on it
-(`rooms-*.jpg`); the files of the 3D walk are the kit's own models and our own stand-ins, which `add` checks. The names and ideas of
+publish_files call, the page itself in the last. A sheet that several scenes wear, byte for byte the same, is on the page once.
+
+In the 3D walk the furniture, the containers and the loose things are the game's and the mods' own models (held_models.py makes the folder
+that the explorer's packing takes them from). They are in ~/.argonia/state, out/ and these private artifacts and nowhere else: no such
+model, sheet or picture goes into either repository. `add` refuses any sheet that is neither the kit's, the explorer's nor of that folder. What could
+not be read stands as a grey block of its measured size; each scene's are counted in its scene.json (`held`) and told on the page.
+
+The names and ideas of
 the peoples are read from newworld/sources/styles/identities.json and KITS below. His notes are in the page's own database, collection
 `notes`: `scene-<kit>-<scene>` and `kit-<kit>` ({note, verdict: up|down}), `spot-*` ({kit, scene, spot, note}; `deleted` ones are gone),
 `done-<kit>` and `done` ({at}: he has submitted), read with db_list."""
@@ -27,6 +34,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -37,6 +45,7 @@ STORE = Path.home() / ".argonia/state/people-kits"
 OUT = ROOT / "out/newworld"
 PAGES = Path(__file__).parents[1] / "note_pages.json"
 REPO = Path(os.environ.get("ARGONIA_KIT_REPO", Path.home() / "codex-city-kit-builder"))
+HELD = STORE / "held"                       # held_models.py
 STILLS = Path.home() / ".argonia/scratch/kit-stills"
 PY = str(Path.home() / ".argonia/venv/bin/python")
 PAGE_BYTES = 250 << 20                      # an artifact holds 256 MiB in one version (measured, 30 December 2026)
@@ -46,7 +55,9 @@ FILE_BYTES = 32 << 20
 THUMB = (240, 135)
 BAR = 95                                    # of a whole picture and of the mean of its squares: tools/closeup.py of the kit repository
 VIEWER = ("explorer.js", "water.js")        # one copy for every kit
-WALK = {"scene.json", "world.bin", "rooms.bin", "sheets.bin"}      # what the explorer reads of a scene
+WALK = re.compile(r"scene\.json|world\.bin|(rooms|sheets)\d*\.bin")       # what the explorer reads of a scene
+SHEETS_BYTES = 30_000_000                   # one file of sheets
+WORTH = 1_500_000                           # bytes saved on a page that make a file of its own for the sheets some scenes have in common
 KITS = {            # lane: (heading, one line, peoples)
     "stilt-reed": ("Reed and stilts", "Houses on legs over water and mud, in timber, cane, hide and bone.", "naka-desh hutan-tzel murkmire-coast naga soulrest-coast archon-harbour outlaws"),
     "woven-floating": ("Woven and floating reed", "Great light halls of reed, on ground that is cut loose and moored.", "three-waters agaceph tumnatu"),
@@ -86,6 +97,8 @@ def checkout(lane: str, latest: bool = False) -> Path:
     git(REPO, "worktree", "add", "-q", "--detach", str(at), "origin/main")
     branch = f"origin/kits/id-{lane}"
     git(at, "checkout", "-q", branch if latest else made, "--", f"cities/{city}")
+    if things := [f for f in git(REPO, "ls-tree", "-r", "--name-only", branch if latest else made, "kits").splitlines() if f.endswith("/items.json")]:
+        git(at, "checkout", "-q", branch if latest else made, "--", *things)          # the loose things its kits made themselves
     if not latest and (moved := git(REPO, "diff", "--name-only", made, branch, "--", f"cities/{city}/draft", f"cities/{city}/scenes.json").splitlines()):
         print(f"NOTE: {branch} has moved since its export was made at {made[:8]} ({len(moved)} files of its records): the page shows the export; --latest takes the branch's records with the export's models")
     if run(PY, "tools/export.py", "take", city, made, at=at):
@@ -239,10 +252,11 @@ def pack(files: list, to: Path) -> list:
 
 def named(scene: Path) -> None:
     """The scene's sheets, pictures one after another too, under a picture's name: the publisher refuses a picture called .bin."""
-    f, said = scene / "sheets.bin", scene / "scene.json"
-    if f.exists():
-        f.rename(f.with_suffix(".webp" if f.read_bytes()[:4] == b"RIFF" else ".jpg"))
-        said.write_text(said.read_text().replace('"sheets.bin"', f'"{next(scene.glob("sheets.*")).name}"'))
+    said = scene / "scene.json"
+    for f in sorted(scene.glob("sheets*.bin")):
+        to = f.with_suffix(".webp" if f.read_bytes()[:4] == b"RIFF" else ".jpg")
+        f.rename(to)
+        said.write_text(said.read_text().replace(f'"{f.name}"', f'"{to.name}"'))
 
 
 def thumbs(files: list, to: Path) -> None:
@@ -254,39 +268,54 @@ def thumbs(files: list, to: Path) -> None:
     strip.save(to, quality=80)
 
 
-def ours(scene: Path) -> list:
-    """What a walk's files hold that is not our own: a file the explorer does not read, or a sheet that is neither of the
-    kit's (argonia\\..., which are all an export may hold) nor of our stand-ins (explorer\\...)."""
+def ours(scene: Path, held: set = frozenset()) -> list:
+    """What a walk's files hold that has no place there: a file the explorer does not read, or a sheet that is neither of the
+    kit's (argonia\\..., which are all an export may hold) nor of our stand-ins (explorer\\...) nor one of `held`, the
+    sheets of the library this very scene was packed with."""
     said = json.loads((scene / "scene.json").read_text())
     sheets = {m["sheet"] for m in said["materials"]} | set(said["sheets"])
-    return sorted({f.name for f in scene.iterdir()} - WALK) + sorted(q for q in sheets if not q.lower().startswith(("argonia\\", "explorer\\")))
+    return sorted(f.name for f in scene.iterdir() if not WALK.fullmatch(f.name)) + sorted(q for q in sheets if q not in held and not q.lower().startswith(("argonia\\", "explorer\\")))
 
 
-def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True, latest: bool = False) -> int:
+def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True, latest: bool = False, same: bool = False) -> int:
     city, own = f"show-{lane}", kit is None
     kit = kit or checkout(lane, latest)
     every = json.loads((kit / "cities" / city / "scenes.json").read_text())["scenes"]
-    want = [s for s in every if (s["id"] in scenes.split(",") if scenes else s.get("review"))]
+    want = [s for s in every if not scenes or s["id"] in scenes.split(",")]           # every scene as it stands, finished or not
     if not want:
-        raise SystemExit(f"no scene to show: {[s['id'] for s in every]}, and none of them is asked for or marked for review")
-    heavy = Path.home() / ".argonia/bin/heavy"
-    if run(*([heavy] if heavy.exists() else []), PY, "tools/explore.py", city, "--scenes", ",".join(s["id"] for s in want), "--pictures", "--walk", at=kit, HEAVY_NEED_MB="3300"):
+        raise SystemExit(f"no scene to show: there are {[s['id'] for s in every]}")
+    was = json.loads((STORE / lane / "kit.json").read_text()) if same else {}
+    had, pin = {s["id"]: s for s in was.get("scenes", [])}, git(REPO, "rev-parse", f"origin/export/{city}") if own else git(kit, "rev-parse", "HEAD")
+    if same and was.get("pin", pin) != pin:
+        raise SystemExit(f"{lane} has changed since its pictures were drawn ({was['pin'][:9]}, now {pin[:9]}): add it without --same-pictures")
+    if same and (new := [s["id"] for s in want if s["id"] not in had]):
+        raise SystemExit(f"no pictures on the page of {', '.join(new)}: add the kit without --same-pictures")
+    heavy, tree = Path.home() / ".argonia/bin/heavy", os.environ.get("ARGONIA_EXPLORER", kit)
+    heavy, lib = [heavy] if heavy.exists() else [], HELD / city
+    if run(*heavy, PY, "-m", "tools.newworld.design_pages.held_models", kit, city, at=ROOT, HEAVY_NEED_MB="1200"):
+        raise SystemExit("the game's own furniture could not be read")
+    if run(*heavy, PY, Path(tree) / "tools/explore.py", city, "--folder", kit / "cities" / city, "--out", kit / "work/explore" / city, "--library", lib, "--scenes", ",".join(s["id"] for s in want), *([] if same else ["--pictures"]), "--walk", at=kit, HEAVY_NEED_MB="3300"):
         print("STOPPED: the scenes have faults, told above with their cures in docs/explorer.md of the kit repository; nothing went onto the page")
         return 1
     inside, real = sorted({r for s in want for r in s.get("rooms") or []}), {}
-    if rooms and inside:
+    if rooms and inside and not same:
         run(PY, "-m", "tools.places.placing", "stills", city, city, "--kit", kit, "--rooms", ",".join(inside), at=ROOT)
         f = STILLS / city / "pictures/pictures.json"
         real = json.loads(f.read_text()) if f.exists() else {}
     dst, packed = STORE / f"{lane}.new", kit / "work/explore" / city
     shutil.rmtree(dst, ignore_errors=True)
     dst.mkdir(parents=True)
-    out = []
+    out, known = [], set(json.loads((lib / "index.json").read_text())["sheets"])
     for s in want:
         shutil.copytree(packed / s["id"], dst / s["id"])
-        if bad := ours(dst / s["id"]):
+        if bad := ours(dst / s["id"], known):
             raise SystemExit(f"{s['id']}: the walk's files hold what is not our own: {bad[:5]}")
         named(dst / s["id"])
+        if same:
+            for f in (STORE / lane).glob(f"*-{s['id']}.jpg"):
+                shutil.copy(f, dst / f.name)
+            out.append(had[s["id"]] | {k: s[k] for k in ("title", "line", "peoples")})
+            continue
         pics = [(v["name"], packed / "pictures" / f"{s['id']}-{n}.jpg", False, v.get("room")) for n, v in enumerate(s["views"], 1)]
         pics = [p for p in pics if p[1].exists()] + compared(lane, s, packed / "pictures")
         shutil.copy(pics[0][1], dst / f"first-{s['id']}.jpg")
@@ -297,7 +326,7 @@ def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True
         out.append({k: s[k] for k in ("id", "title", "line", "peoples")} | {"pictures": [{"name": n, "real": r, "room": w, "at": a} for (n, _, r, w), a in zip([*pics, *held], [*where[0], *where[1]], strict=True)]})
         if rooms and (none := [r for r in s.get("rooms") or [] if not real.get(r)]):
             print(f"{s['id']}: no picture with the game's own furniture of {', '.join(none)}")
-    (dst / "kit.json").write_text(json.dumps({"scenes": out}, ensure_ascii=False, indent=1))
+    (dst / "kit.json").write_text(json.dumps({"scenes": out, "pin": pin}, ensure_ascii=False, indent=1))
     keep(dst, readings(lane, places_of(dst), kit if not own and studied(kit, lane) else None))
     shutil.rmtree(STORE / lane, ignore_errors=True)
     dst.rename(STORE / lane)
@@ -315,52 +344,67 @@ def scored(src: Path, s: dict, had: dict) -> dict:
     rooms, seen = said["rooms"], {v["name"]: v.get("room") for v in said["views"]}
     rows = [{"id": i, "title": t, "room": i != s["id"], **{k: had[i][k] for k in ("score", "detail", "other") if i in had}, "pass": passes(had.get(i))}
             for i, t in [(s["id"], s["title"]), *((k, r.get("title") or k) for k, r in rooms.items())]]
+    held = said.get("held") or {"real": {}, "plain": {}}
     alone = next(iter(rooms)) if len(rooms) == 1 else None
     of = lambda p: p.get("room") or seen.get(p["name"]) or (alone if p["real"] else None) or (None if p["real"] else s["id"])
-    return s | {"places": rows, "pictures": [{k: v for k, v in p.items() if k != "room"} | {"of": of(p)} for p in s["pictures"]]}
+    return s | {"places": rows, "held": sum(held["real"].values()), "blocks": held["plain"], "pictures": [{k: v for k, v in p.items() if k != "room"} | {"of": of(p)} for p in s["pictures"]]}
 
 
 def pages() -> list:
     return [q for q in json.loads(PAGES.read_text())["pages"] if q.get("kits")]
 
 
-def share(kit: Path) -> dict:
-    """The sheets that are the same in several scenes of a kit once, in a file for each set of scenes that wears them: {scene: bytes to load}."""
-    says, blobs, worn = {f.parent.name: json.loads(f.read_text()) for f in sorted(kit.glob("*/scene.json"))}, {}, {}
+def share(x: Path) -> dict:
+    """The sheets that are the same in several scenes of a page once, in a file for each set of scenes that wears them; what a set has in
+    common that is too little for a file of its own stays with each scene. {kit/scene: bytes to load}."""
+    says, blobs, worn = {str(f.parent.relative_to(x)): json.loads(f.read_text()) for f in sorted(x.glob("*/*/scene.json"))}, {}, {}
     for scene, said in says.items():
         whole = {}
         for sheet in said["sheets"].values():
             for part in sheet.values():
                 if part[0] not in whole:
-                    whole[part[0]] = (kit / scene / part[0]).read_bytes()
+                    whole[part[0]] = (x / scene / part[0]).read_bytes()
                 b = whole[part[0]][part[1]:part[1] + part[2]]
                 k = hashlib.sha256(b).hexdigest()
                 blobs[k] = b
                 worn.setdefault(k, set()).add(scene)
                 part[:] = [k, *part[1:]]
         for n in whole:
-            (kit / scene / n).unlink()
-    where, sets = {}, sorted({tuple(sorted(v)) for v in worn.values()})
-    for n, group in enumerate(sets, 1):
-        got, data = [k for k in blobs if tuple(sorted(worn[k])) == group], bytearray()
-        for k in got:
-            where[k] = (group, len(data))
-            data += blobs[k]
-        kind = "webp" if data[:4] == b"RIFF" else "jpg"
-        name = f"{group[0]}/sheets.{kind}" if len(group) == 1 else f"sheets-{n}.{kind}"
-        (kit / name).write_bytes(data)
-        for k in got:
-            where[k] = (name, where[k][1])
-    size = {}
+            (x / scene / n).unlink()
+    sets, own = {}, {scene: [] for scene in says}
+    for k in blobs:
+        sets.setdefault(tuple(sorted(worn[k])), []).append(k)
+    files = []
+    for n, (group, ks) in enumerate(sorted(sets.items()), 1):
+        if (len(group) - 1) * sum(len(blobs[k]) for k in ks) >= WORTH:
+            files.append((f"sheets-{n}", group, ks))
+        else:
+            for scene in group:
+                own[scene] += ks
+    files += [(f"{scene}/sheets", (scene,), ks) for scene, ks in own.items() if ks]
+    where, size = {}, dict.fromkeys(says, 0)
+    for stem, group, ks in files:
+        parts = [[]]
+        for k in ks:
+            if parts[-1] and sum(len(blobs[q]) for q in parts[-1]) + len(blobs[k]) > SHEETS_BYTES:
+                parts.append([])
+            parts[-1].append(k)
+        for n, part in enumerate(parts):
+            data, at = b"".join(blobs[k] for k in part), 0
+            name = f"{stem}{f'-{n + 1}' if n else ''}.{'webp' if data[:4] == b'RIFF' else 'jpg'}"
+            (x / name).write_bytes(data)
+            for k in part:
+                for scene in group:
+                    where[scene, k] = (f"../../{name}" if stem.startswith("sheets-") else Path(name).name, at)
+                at += len(blobs[k])
+            for scene in group:
+                size[scene] += len(data)
     for scene, said in says.items():
-        used = set()
         for sheet in said["sheets"].values():
             for part in sheet.values():
-                name, at = where[part[0]]
-                used.add(name)
-                part[0], part[1] = (name.split("/")[1] if "/" in name else f"../{name}"), at
-        (kit / scene / "scene.json").write_text(json.dumps(said, ensure_ascii=False, separators=(",", ":")))
-        size[scene] = sum((kit / n).stat().st_size for n in used if "/" not in n) + sum(f.stat().st_size for f in (kit / scene).iterdir())
+                part[:2] = where[scene, part[0]]
+        (x / scene / "scene.json").write_text(json.dumps(said, ensure_ascii=False, separators=(",", ":")))
+        size[scene] += sum(f.stat().st_size for f in (x / scene).iterdir() if not f.name.startswith("sheets"))
     return size
 
 
@@ -382,11 +426,14 @@ def data(store: Path, out: Path, here: dict | None = None) -> dict:
         if lane not in on:
             continue
         shutil.copytree(src, out / "x" / lane, ignore=shutil.ignore_patterns("*.js", "kit.json", "scores.json"))
-        size = share(out / "x" / lane)
-        scenes = [s | {"first": f"{base}first-{s['id']}.jpg", "thumbs": f"{base}thumbs-{s['id']}.jpg", "packs": [f"{base}pictures-{s['id']}.jpg", f"{base}rooms-{s['id']}.jpg"], "size": round(size[s["id"]] / 1e6)} for s in scenes]
+        scenes = [s | {"first": f"{base}first-{s['id']}.jpg", "thumbs": f"{base}thumbs-{s['id']}.jpg", "packs": [f"{base}pictures-{s['id']}.jpg", f"{base}rooms-{s['id']}.jpg"]} for s in scenes]
         kits.append({"id": lane, "name": name, "line": line, "base": f"./{base}", "scenes": scenes, "peoples": [{"name": who[p]["name"], "idea": who[p]["idea"]} for p in peoples.split()]})
     at = {q["id"]: q.get("href") for q in every}
     names = [{"id": p["id"], "name": p["name"], "kit": lane_of[p["id"]] if at[lane_of[p["id"]]] else None, "href": at[lane_of[p["id"]]]} for p in who.values()]
+    size = share(out / "x") if kits else {}
+    for k in kits:
+        for s in k["scenes"]:
+            s["size"] = round(size[f"{k['id']}/{s['id']}"] / 1e6)
     viewer(out / "x")
     first = next((k for k in here["kits"] if (store / k / "kit.json").exists()), None) if here else None
     hero = next((k["scenes"][0]["first"] for k in kits if k["scenes"] and first in (k["id"], None)), "")
@@ -403,7 +450,8 @@ def standing(every: list) -> str:
 
 
 def calls(out: Path, was: dict) -> list:
-    """The publish calls that bring the published page from `was` ({file: hash}) to what `out` holds, the page itself last."""
+    """The publish calls that bring the published page from `was` ({file: hash}) to what `out` holds, the page itself last. What goes is taken
+    away first: old and new together can be more than a version holds."""
     now = {str(f.relative_to(out)): f for f in sorted(out.rglob("*")) if f.is_file()}
     if big := [n for n, f in now.items() if f.stat().st_size > FILE_BYTES]:
         raise SystemExit(f"over 32 MB: {big}")
@@ -419,7 +467,7 @@ def calls(out: Path, was: dict) -> list:
     if size + now["index.html"].stat().st_size > CALL_BYTES or len(parts[-1]) >= CALL_FILES:
         parts.append([])
     parts[-1].append("index.html")
-    return [{"files": [{"as": n, "path": str(now[n])} for n in p], "remove": sorted(set(was) - set(now)) if p is parts[-1] else []} for p in parts]
+    return [{"files": [{"as": n, "path": str(now[n])} for n in p], "remove": sorted(set(was) - set(now)) if p is parts[0] else []} for p in parts]
 
 
 def digest(f: Path) -> str:
@@ -436,6 +484,8 @@ def noted(q: dict) -> Path:
 
 
 def one(out: Path, here: dict) -> int:
+    if out.is_symlink():            # a lane's tree sees the main tree's by a link
+        out.unlink()
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     got = data(STORE, out, here)
@@ -445,6 +495,7 @@ def one(out: Path, here: dict) -> int:
     f = noted(here)
     todo = calls(out, json.loads(f.read_text()) if f.exists() else {})
     listed = out.parent / f"{out.name}-publish.json"
+    listed.unlink(missing_ok=True)
     listed.write_text(json.dumps({"slug": here.get("slug"), "title": title, "calls": todo}, indent=0))
     files = [f for f in out.rglob("*") if f.is_file()]
     size = sum(f.stat().st_size for f in files)
@@ -465,12 +516,13 @@ def main(argv: list) -> int:
     ap.add_argument("--checkout", type=Path)
     ap.add_argument("--latest", action="store_true")
     ap.add_argument("--no-rooms", action="store_true")
+    ap.add_argument("--same-pictures", action="store_true")
     ap.add_argument("--page", help="published: the page whose calls went through")
     a = ap.parse_args(argv)
     if a.do in ("add", "drop") and not a.kit:
         ap.error("which kit?")
     if a.do == "add":
-        return add(a.kit, a.scenes, a.checkout and a.checkout.resolve(), not a.no_rooms, a.latest)
+        return add(a.kit, a.scenes, a.checkout and a.checkout.resolve(), not a.no_rooms, a.latest, a.same_pictures)
     if a.do == "scores":
         scores([a.kit] if a.kit else list(KITS))
     if a.do == "drop":

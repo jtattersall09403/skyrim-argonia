@@ -19,7 +19,7 @@ def test_the_calls_hold_every_changed_file_once_and_the_page_last(tmp_path, monk
     sent = [f["as"] for c in got for f in c["files"]]
     assert sorted(sent) == ["index.html", *(f"x/{n}.bin" for n in range(1, 5))] and sent[-1] == "index.html"
     assert all(sum((tmp_path / f["as"]).stat().st_size for f in c["files"]) <= 1000 for c in got)
-    assert [c["remove"] for c in got][-1] == ["x/old.bin"] and not any(c["remove"] for c in got[:-1])
+    assert got[0]["remove"] == ["x/old.bin"] and not any(c["remove"] for c in got[1:])
 
 
 def test_pictures_are_found_again_in_their_pack(tmp_path):
@@ -39,6 +39,8 @@ def test_a_walk_with_a_sheet_that_is_not_ours_is_refused(tmp_path):
     assert P.ours(tmp_path) == []
     say("architecture\\whiterun\\wrwood01")
     assert P.ours(tmp_path) == ["architecture\\whiterun\\wrwood01"]
+    say("held\\crate01")
+    assert P.ours(tmp_path) == ["held\\crate01"] and P.ours(tmp_path, {"held\\crate01"}) == [] and P.ours(tmp_path, {"held\\crate02"})
     say("explorer\\leaves")
     (tmp_path / "bucket01.nif").write_bytes(b"")
     assert P.ours(tmp_path) == ["bucket01.nif"]
@@ -104,19 +106,24 @@ def test_the_page_has_every_score_one_viewer_and_a_kit_without_scores(tmp_path, 
     assert "2 of the twelve kits" in got["lead"] and "None of them is finished" in got["lead"] and "1 of them pass" in got["lead"]
 
 
-def test_a_sheet_worn_in_two_scenes_is_kept_once_and_read_back_the_same(tmp_path):
+@pytest.mark.parametrize("worth", [0, 1 << 30])
+def test_a_sheet_worn_in_several_scenes_of_a_page_is_read_back_the_same(tmp_path, monkeypatch, worth):
+    monkeypatch.setattr(P, "WORTH", worth)
+    monkeypatch.setattr(P, "SHEETS_BYTES", 75)
     rock, own, bump = b"RIFFrock" * 9, b"RIFFown", b"\xff\xd8bump"
-    for scene, parts in {"a": [rock, bump], "b": [bump, rock, own], "c": [own]}.items():
-        (tmp_path / scene).mkdir()
+    wears = {"xanmeer/a": [rock, bump], "xanmeer/b": [bump, rock, own], "ayleid/c": [own, rock]}
+    for scene, parts in wears.items():
+        (tmp_path / scene).mkdir(parents=True)
         (tmp_path / scene / "sheets.webp").write_bytes(b"".join(parts))
         at = [sum(map(len, parts[:n])) for n in range(len(parts))]
         (tmp_path / scene / "scene.json").write_text(json.dumps({"sheets": {str(n): {"c": ["sheets.webp", at[n], len(p), "image/webp"]} for n, p in enumerate(parts)}}))
     size = P.share(tmp_path)
-    for scene, parts in {"a": [rock, bump], "b": [bump, rock, own], "c": [own]}.items():
+    for scene, parts in wears.items():
         said = json.loads((tmp_path / scene / "scene.json").read_text())["sheets"]
         assert [(tmp_path / scene / f).read_bytes()[o:o + n] for f, o, n, _ in (said[str(k)]["c"] for k in range(len(parts)))] == parts
         assert size[scene] >= sum(map(len, parts))
-    assert sum(f.stat().st_size for f in tmp_path.rglob("sheets*")) == len(rock) + len(own) + len(bump)
+    held = sum(f.stat().st_size for f in tmp_path.rglob("sheets*"))
+    assert held == (len(rock) + len(own) + len(bump) if not worth else sum(len(p) for v in wears.values() for p in v))
 
 
 def test_every_kit_stands_on_one_page_and_is_a_link_on_the_others(tmp_path, monkeypatch):
