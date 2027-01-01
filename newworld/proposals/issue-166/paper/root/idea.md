@@ -14,11 +14,29 @@ wherever it has got to since.**
 3. What you pick up on the Last Day is gone when you wake. What you do there changes nothing today. Whoever you killed there stays dead
    there. You can be killed there.
 4. **A big cup** hangs on the wall under a tap that still drips. It's full in both times and always in the same place.
-5. **A little cup** has an animal painted on it. On the Last Day they're all full and on their pegs. Today they lie wherever three years
-   have left them. Most are dry. Three still have sap: the moth, the heron and the snake.
+5. **A little cup** has an animal painted on it. On the Last Day each is on its own peg. Today they lie wherever three years
+   have left them. Most are dry, and a dry cup can't be drunk from.
+6. **The snake cup**, won halfway, can be carried today. It never comes with whoever drinks, from it or from any other cup. It stays behind where
+   they drank. So there's only ever one of it in each time: on the Last Day it's on its own peg, always, and nobody can take it off.
+   Drink from it there and you wake beside it, wherever it is by now.
+7. **Before its owner is dead it's empty on its peg.** He drinks from it day and night, so there's never any in it. His wet footprints lead away from the peg. Once he's
+   dead it's full. That's why nobody can use it early to get past half the dungeon.
+8. **It can't be sold, stored, dropped or taken outside** until the last fight is won. It's marked as a quest thing till then.
+9. **If the cup that they drink from is under water today,** they wake at the water's edge. That's only ever true of the big cup at the foot of the well.
 
-**Nobody can be shut in, and the player can learn why:** wherever you can wake there's a big cup on the wall or an open way out. The list of
-every such place is under "Nobody is shut in" below. The snake cup adds a second way, never the only one.
+The questions that somebody will ask, with the one answer to each:
+
+| What they try | What happens |
+|---|---|
+| Drink from a big cup while carrying the snake cup | It stays behind there. It's on its peg on the Last Day. Either cup takes them home: the big one to itself, the snake cup to where they left it, which is the same place |
+| Drink from the snake cup on its peg, when it's lying somewhere | They wake beside it, with it still on the ground |
+| Pick it up on the Last Day | They can't. The only thing it offers is a drink |
+| Go to the Last Day without it, by a big cup | The same. It's on its peg, and it takes them to where they last put it down |
+| Leave by the front door on the Last Day | They wake on the bank. The snake cup is where they left it, and its peg takes them there |
+| Leave by the front door today with it in hand | It's put down at the door, by itself, and the line is "It won't leave the root." |
+
+**Nobody can be shut in, and the player can learn why:** wherever you can wake there's a big cup on the wall or an open way out. The one exception is the last hall, where they
+win or die.  The snake cup adds a second way, never the only one.
 
 ## What our lore says, and what's ours
 
@@ -33,10 +51,10 @@ every such place is under "Nobody is shut in" below. The snake cup adds a second
 | People of ours drink to see a thing's past | The Hutsleel gather chipped cups, "drink a sap-brew and 'dream' over them to learn their stories" | `loading-facts.md:802` |
 | People have walked about inside what sap holds | The inside of the Remnant of Argon was a jungle full of Argonian spirits | `loading-facts.md:895` |
 | Bleeding a tree for trade is wicked | "Industrial use is attested and always villainous" | `hist-and-sap.md:45` |
-| Something guards a knot of roots, where the sap gives a vision | "touching the sap gives a vision of what the Hist remembers", and an Argonian giant guards it | `story/design/world/wonders.md:27` |
+| Something guards a knot of roots, where the sap gives a vision | "touching the sap gives a vision of what the Hist remembers", and an Argonian giant guards it | `docs/design/wonders.md:27` |
 | The boss | Behemoths are "created by the Hist through consumption of Hist sap", "spew corrosive sludge" and speak "in simple third-person sentences" | `story/lore/topics/fauna-hazards.md:28` |
 | The slime | The voriplasm "lies still as a pool and rises" | `story/design/world/74-ecology.md:125` |
-| The worm | Never an actor and never an enemy. Here it's only heard | `74-ecology.md:122, 151` |
+| The huge thing behind the wall on the way out. It's a rootworm, but the page doesn't name it, because nobody has told the player | Never an actor and never an enemy. Here it's only heard | `74-ecology.md:122, 151` |
 
 **Ours, to be written into the lore as ours:**
 
@@ -51,7 +69,7 @@ last of the sap. They take every stranger for one of those thieves, so they atta
 
 ## The found item
 
-A cup that can be carried and never runs dry. Drink and it drops where you stand. Then you wake beside it wherever it has gone without you.
+A cup that can be carried and never runs dry. It stays behind where you drank. Then you wake beside it wherever it has gone without you.
 
 ## The thirteen puzzles
 
@@ -59,15 +77,15 @@ A cup that can be carried and never runs dry. Drink and it drops where you stand
 2. **The cracked room.** *The player has to realise that they wake beside the cup, not in the place where they drank.*
 3. **The barred store.** *The player has to realise that a cup that has wandered takes them back to where it hung.*
 4. **The matted passage.** *The player has to realise that what's hidden in one time can be seen in the other.*
-5. **The little locked gate.** *The player has to realise that a key from today fits a lock that's only there on the Last Day.*
-6. **The road upside down.** *The player has to realise that the roof they saw then is the floor they're standing on.*
-7. **The road on its end.** *The player has to realise that the corridor then and the pit now are the same piece of road, so further along is further down.*
+5. **The key on the nail.** *The player has to realise that a key they can't get to on the Last Day can be reached today, and fits a lock that's only there on the Last Day.*
+6. **The road upside down.** *The player has to realise that the roof they saw is the floor they're standing on, and that left has become right.*
+7. **The road on its end.** *The player has to realise that the corridor then and the pit now are the same piece of road, so the end with the stakes is down.*
 8. **The gutter.** *The player has to realise that the snake cup can go where they can't.*
 9. **The basket.** *The player has to realise that they're what's holding the basket down, and they can stop being there.*
-10. **Letting the river in.** *The player has to realise that the river, which has only been a danger, will lift the cup to the shelf, and lift where they wake with it.*
-11. **The gutter again.** *The player has to realise that the gutter now has the river in it, so the cup will stop where the water starts.*
-12. **The gate that won't stay up.** *The player has to realise that the cup can wait at the gate while they pull the handle, so they don't have to run there.*
-13. **The door with a hatch.** *The player has to realise that if she takes cups in, she'll take the one that they're going to wake beside.*
+10. **The door with a hatch.** *The player has to realise that if she takes cups in, she'll take the one that they're going to wake beside.*
+11. **Letting the river in.** *The player has to realise that the river will stand just as high as that room's floor, so the cup will stop there instead of running on down.*
+12. **The gate across the water.** *The player has to realise that time today goes on while they run across the dry floor then.*
+13. **The two vats.** *The player has to realise that the vat floats today, so its cup wakes them level with the ledge, and that it isn't where it stood.*
 
 ## The boss
 

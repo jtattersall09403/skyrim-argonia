@@ -1,7 +1,7 @@
 # The Bled Root
 
 Place `outpost-1-m75`, Murkwood. A major dungeon in the Lethal band (D5), for a character of about level 50. About three hours the
-first time. Thirteen puzzles, 25 numbered places.
+first time. Thirteen puzzles, 23 numbered places.
 
 The maps are [root.js](root.js), the plan is [plan.json](plan.json), the cut through the building is [section.svg](section.svg) and the
 owner's page is [pages/root.js](../../pages/root.js). Three rooms can be walked in 3D: the matted passage, the basket and letting the
@@ -10,8 +10,8 @@ river in. Heights are metres from the face of the river, which is 0 everywhere.
 ## The seven answers
 
 1. **What you'd tell a friend.** "I drank from a cup and woke up at the top of a shaft, because the cup had gone up without me."
-2. **The best moment.** In the lookout. You've been glad for an hour that a timber keeps the river out. Then you see a cup at the bottom of
-   the narrow well and know what the river would do to it.
+2. **The best moment.** In the lookout. You can see the room that you need through bars, with the gutter crossing its floor. You realise that
+   you've already sent your cup through it, and that the river would stop it there.
 3. **What it looks like.** A grey root as high as a tower, set with bone taps like a pincushion. Today it's black and dry with one gold
    light here and there, each of them a cup. On the Last Day every wall glows gold. The thing that's only here is the cup of light.
 4. **What it sounds like.** Today, dripping. On the Last Day, sap running in hundreds of taps, with people talking and hammering.
@@ -34,11 +34,29 @@ has got to since.**
 3. What you pick up on the Last Day is gone when you wake. What you do there changes nothing today. Whoever you killed there stays dead
    there. You can be killed there.
 4. **A big cup** hangs on the wall under a tap that still drips. It's full in both times and always in the same place.
-5. **A little cup** has an animal painted on it. On the Last Day they're all full and on their pegs. Today they lie wherever three years
-   have left them. Most are dry. Three still have sap: the moth, the heron and the snake.
+5. **A little cup** has an animal painted on it. On the Last Day each is on its own peg. Today they lie wherever three years
+   have left them. Most are dry, and a dry cup can't be drunk from.
+6. **The snake cup**, won halfway, can be carried today. It never comes with whoever drinks, from it or from any other cup. It stays behind where
+   they drank. So there's only ever one of it in each time: on the Last Day it's on its own peg, always, and nobody can take it off.
+   Drink from it there and you wake beside it, wherever it is by now.
+7. **Before its owner is dead it's empty on its peg.** He drinks from it day and night, so there's never any in it. His wet footprints lead away from the peg. Once he's
+   dead it's full. That's why nobody can use it early to get past half the dungeon.
+8. **It can't be sold, stored, dropped or taken outside** until the last fight is won. It's marked as a quest thing till then.
+9. **If the cup that they drink from is under water today,** they wake at the water's edge. That's only ever true of the big cup at the foot of the well.
 
-**Nobody can be shut in, and the player can learn why:** wherever you can wake there's a big cup on the wall or an open way out. The list of
-every such place is under "Nobody is shut in" below. The snake cup adds a second way, never the only one.
+The questions that somebody will ask, with the one answer to each:
+
+| What they try | What happens |
+|---|---|
+| Drink from a big cup while carrying the snake cup | It stays behind there. It's on its peg on the Last Day. Either cup takes them home: the big one to itself, the snake cup to where they left it, which is the same place |
+| Drink from the snake cup on its peg, when it's lying somewhere | They wake beside it, with it still on the ground |
+| Pick it up on the Last Day | They can't. The only thing it offers is a drink |
+| Go to the Last Day without it, by a big cup | The same. It's on its peg, and it takes them to where they last put it down |
+| Leave by the front door on the Last Day | They wake on the bank. The snake cup is where they left it, and its peg takes them there |
+| Leave by the front door today with it in hand | It's put down at the door, by itself, and the line is "It won't leave the root." |
+
+**Nobody can be shut in, and the player can learn why:** wherever you can wake there's a big cup on the wall or an open way out. The one exception is the last hall, where they
+win or die. The list of every such place is under "Nobody is shut in". The snake cup adds a second way, never the only one.
 
 ### There is no staged scene
 
@@ -61,10 +79,10 @@ make. Nothing here needs one.
 | People of ours drink to see a thing's past | The Hutsleel gather chipped cups, "drink a sap-brew and 'dream' over them to learn their stories" | `loading-facts.md:802` |
 | People have walked about inside what sap holds | The inside of the Remnant of Argon was a jungle full of Argonian spirits | `loading-facts.md:895` |
 | Bleeding a tree for trade is wicked | "Industrial use is attested and always villainous" | `hist-and-sap.md:45` |
-| Something guards a knot of roots, where the sap gives a vision | "touching the sap gives a vision of what the Hist remembers", and an Argonian giant guards it | `story/design/world/wonders.md:27` |
+| Something guards a knot of roots, where the sap gives a vision | "touching the sap gives a vision of what the Hist remembers", and an Argonian giant guards it | `docs/design/wonders.md:27` |
 | The boss | Behemoths are "created by the Hist through consumption of Hist sap", "spew corrosive sludge" and speak "in simple third-person sentences" | `story/lore/topics/fauna-hazards.md:28` |
 | The slime | The voriplasm "lies still as a pool and rises" | `story/design/world/74-ecology.md:125` |
-| The worm | Never an actor and never an enemy. Here it's only heard | `74-ecology.md:122, 151` |
+| The huge thing behind the wall on the way out. It's a rootworm, but the page doesn't name it, because nobody has told the player | Never an actor and never an enemy. Here it's only heard | `74-ecology.md:122, 151` |
 
 **Ours, to be written into the lore as ours:**
 
@@ -85,63 +103,49 @@ The root goes into the bank, bends round a well, runs on under the river's heigh
 **the river is 0.** Water let into the building can rise to 0 and no higher. So everything that fills has its top above 0 and everything
 that stays dry is above it or is plugged by clay.
 
-| Space | Floor | Roof | Before the river is let in | After |
+### Every room, in both times and every setting
+
+Four things in the building change, each once and for good: the seventh zealot dies, the river comes in, the gates and bars get opened, and the Kept One dies. The Last Day never changes, except that
+whoever was killed there stays dead and a bar taken off stays off. "Shut" says what stops somebody from walking on.
+
+| Room | Floor to roof | Today, before the river | Today, after the river | The Last Day |
 |---|---|---|---|---|
-| The bank | 4 | open | dry | dry |
-| The hall, the cracked room, the store, the matted passage, the rack | 6 | 9 to 12 | dry | dry |
-| The room under the floor | 1 | 5 | dry | dry |
-| The great well, lip | 6 | 14 | dry | dry |
-| The great well, foot | -12 | | dry | **full to 0** |
-| The landing with the handle | 0.5 | | dry | dry, just above the water |
-| The narrow well, foot | -12 | 3.5 | dry | **full to 0** |
-| The shelf, the gate room, the start of the round road | 0.5 | 3.5 to 4 | dry | dry, just above the water |
-| The vats | -6 | -1.5 | dry | **full to the roof** |
-| The shaft | -6 to 3 | 6.5 | dry | full to 0, with the basket stuck in it |
-| The lookout | 3 | 6.5 | dry | dry |
-| The turned road | -12 | -7 | dry | dry. Clay fills the way in from the well |
-| The crawl | -15 | -13 | dry | dry |
-| The pit | -33 to -15 | -10 | dry | dry |
-| The tipped room | -25 | -19 | dry | dry |
-| The round road | 0.5, rising to 3 | 7.5 | dry | dry |
-| The hatch room, the shrine, the quiet room | 3 | 6 to 7 | dry | dry |
-| The last hall | 2, its stake pit 0.25 | 14 | dry | dry |
-| The chest room | 2 | 5 | dry | dry |
+| The bank | 4, open | Five zealots | The same | Nobody can stand here. Whoever steps out wakes on it today |
+| The hall of taps | 6 to 12 | Cut in two by the fallen roof. A big cup on each side | The same | Whole. Two gatherers. It leads to the cracked room and the front door |
+| The cracked room | 6 to 10 | A crack in the floor. The way to the cage is bolted on the cage's side | The same | The gar's and the frog's pegs. One gatherer. A trapdoor, bolted from below |
+| The cage of roots | 6 to 9 | The frog cup, a chest, a slime. Its bolt is inside | The same | Empty, behind a door of roots that's locked |
+| The room underneath | 1 to 5 | The gar cup, a big cup, a stair up | The same | A big cup. The trapdoor's bolt is on this side |
+| The store | 6 to 10 | Barred on its own side. Empty pegs | The same. Open once they've been in | The heron's peg, the toad's peg in a pen, two gatherers. Its bar is on this side too |
+| The matted passage | 6, pits at 1.5 | Pits open, each with one side fallen in to a slope, so somebody can walk out. The stakes still kill whoever falls. The far end has fallen in | The same | Mats over everything. A clear far end |
+| The lip and the rack room | 6 to 10 | Empty pegs. The gutter | The gutter has water halfway down | The woman in the blue collar. The snake cup, dry until its owner is dead. All the other cups have gone to be filled |
+| The stair to the tipped room | 9 down to -25 | Barred at the top on its own side. Open once he's dead | The same | Shut at the top by stakes |
+| The great well, above the break | 6 to 2 | The road, open | The same | The road, open. A gatherer with a bow |
+| The great well, below it | -12 to 2 | Dry. The foot is cut off. A big cup. The key | **Full to 0.** They can swim, and walk out up the broken road | The whole road. A gatherer with an axe. A big cup |
+| The road behind the little gate | -12 to -8.5 | Full of stones and clay | The same | Behind stakes with a small locked gate |
+| The turned road | -12 to -7 | On its roof. Four heaps, a big cup, a way down under one | The same. Clay keeps the water out | The right way up. Two gatherers. Stakes at its east end |
+| The pit, or the long corridor | -33 to -2, or -12 | On its end. Two holes up, two down. A ledge with a big cup | The same | Level, 31 long. Four doors. Stakes at the east end, bare root at the west. Two gatherers |
+| The tipped room | -25 to -19 | On its side. The seventh zealot, then nobody. A big cup | The same | The last room off the corridor, the right way up |
+| The basin room | -6 to -1.5 | The end of the gutter, the basket, a big cup | **Full to its roof.** Nobody can get in | Dry, with a big cup. No way out but that |
+| The shaft | -6 to 6.5 | The basket | Full to 0. The basket is stuck in it | A heavy lid on it |
+| The hatch room | 3 to 6.5 | The tray. A bolted door. A big cup | The same. Open once its bolts are off | A big cup. A door that's barred on the lookout's side |
+| The lookout | 3 to 6.5 | The sixth zealot, her shelves, the chain, a big cup. Its door to the road is barred on this side | The same. The chain has gone | A plain store room. A big cup. Its door is barred on this side |
+| The gate room | 0.5 to 4.5 | Can be seen through the slot and not reached | The gutter stops here. A big cup. The door to the road is barred on this side | A big cup. The door to the road is shut by stakes |
+| The way to the pool | 0.5 to 4 | Not reached | Three dart taps | Open |
+| The pool hall | -7 to 7.5 | Not reached | **Full to 0.** A shore each side, with a big cup on each. The far stair has broken off | Dry. Two stairs. Two gatherers. Stakes behind the far shore |
+| The passage beyond the gate | 0.5 to 4 | Not reached | A slime. A handle that opens the gate for good | Shut by stakes at both ends |
+| The vat hall | -6 to 7 | Not reached | **Full to 0.** Two vats afloat. Two slaughterfish. A big cup on the shore | Dry. Two vats on the floor. Nobody. A big cup on the shore |
+| The ledge and the quiet room | 1 to 3, to 6 | Not reached | A bed, a big cup. The amber | The ledge is too high to reach. The quiet room has a big cup. The way to the last hall is open |
+| The last hall | 2 to 14 | Not reached | The Kept One and the bowl, then the First Tap | Two strong gatherers and the bowl. No other cup |
+| The chest room | 2 to 5 | Not reached | Open | Open. The gatherers' beds. Nothing that's taken from it lasts |
 
-On the Last Day all of it is dry. The flood happens once, for good.
+**Why the Last Day can't be used to walk round the first puzzle's way.** Every road is shut somewhere then by a wall of stakes up to the roof. The gatherers put them there to keep thieves from
+the last of the sap. There are seven: across the little gate, at the turned road's east end, at the long corridor's east end, at the top of the zealot's stair, at the landing's door, behind the pool and before the vats. All are on the map.
+The hall then leads to the cracked room and no further, because its trapdoor is bolted from below and its door of roots is locked.
 
-**Lines of sight, worked out with the heights in.** From the lookout's open side, eye at 4.6, the bottom of the narrow well is 5.8 metres
-off across and 16.6 down, past a floor edge that's 0.4 away and 1.6 below the eye. So it's seen by standing at the edge and looking
-down, through the split where thick roots cross. The shelf is 6 across and 3 down. The patch and the timber are straight across the
-great well, 20 across and 7 down. The 3D room is built on these numbers and was looked through at each of them.
+**The flood.** It happens once. The patch lets the river into the great well, and it finds the basin room, the pool and the vat hall through the same cracks that the sap once ran in. Nothing that's above 0 gets wet.
 
-## The rooms
-
-| | Room | Size, in metres | What's only here |
-|---|---|---|---|
-| 1 | The river bank | 37 by 40 | Taps with dead people's rings in the cups |
-| 2 | The hall of taps | 18 by 12 by 6 | Hundreds of taps in rows, roof down across the middle |
-| 3 | The cracked room | 12 by 12 by 4 | A crack in the floor with a light under it |
-| 4 | The room under the floor, with a stair up | 12 by 12 by 4 | Low, full of fallen pegs |
-| 5 | The store | 10 by 11 by 4 | Rows of painted pegs |
-| 6 | The matted passage | 6 by 22 | Five pits, or a floor of mats |
-| 7 | The rack | 9 by 9 by 4 | The pegs, the gutter |
-| 8 | The great well | 22 across, 26 high | A road that winds once round and breaks off |
-| 9 | The turned road | 20 by 5 by 5 | A road lying on its roof |
-| 10 | The pit | 6 by 6, 18 deep | A corridor on its end |
-| 11 | The tipped room | 9 by 9 by 6 | Furniture stuck to a wall, a door in the floor's edge |
-| 12 | The vats | 10 by 10 by 4.5 | Three vats, a basket in a shaft |
-| 13 | The lookout | 7 by 7 by 3.5 | Open over both wells |
-| 14 | The narrow well | 3 by 3, 15 high | Glass walls |
-| 15 | The shelf and the gate room | 6 by 3, 8 by 8 | A gutter brimming with river |
-| 16 | The round road | 4 wide, 65 long | Taps so close that they touch |
-| 17 | The hatch room | 9 by 10 by 4 | A door with a tray |
-| 18 | The shrine | 11 by 10 by 4 | A shelf of stolen cups on each side |
-| 19 | The quiet room | 7 by 7 by 3 | A sheet of amber |
-| 20 | The last hall | 27 across, 12 high | Three roots as thick as towers, one bowl |
-| 21 | The chest room | 6 by 6 by 3 | The gatherers' own things |
-| 22 | The root before the first cut | 64 long | No taps at all |
-
-Most are there twice, so the builder lays about 21 rooms for today and 12 for the Last Day. The counts are at the end.
+**Lines of sight.** From the lookout, eye at 4.6, the timber is 20 across the well and 7 down. Roots cross the window, as thick as a leg and a hand apart, so the chain goes through and a person doesn't.
+Through the slot in the south wall the gate room's floor is 2.5 below the sill, and the gutter and the passage can both be seen from it. The 3D room is built on these numbers and was looked through at each of them.
 
 ## The sections
 
@@ -150,15 +154,15 @@ Most are there twice, so the builder lays about 21 rooms for today and 12 for th
 | | The bank | | |
 | 1 | The Taps | Two times. You wake by the cup | 1 to 4 |
 | 2 | The Turned Road | The root has rolled, so floors have become roofs and walls | 5 to 7 |
-| 3 | The Hollows | The snake cup goes on without you | 8 to 10 |
-| 4 | The Far Arm | The river is in, so the cups have moved | 11 to 13 |
+| 3 | The Hollows | The cup goes on without you | 8 to 10 |
+| 4 | The Far Arm | The river is in. What stood on a dry floor then is under water today | 11 to 13 |
 | | The last hall | She does what you do | |
 
-The turned floors stay in section 2. The snake cup is won at the end of it. The river is let in at the end of section 3. So the player
+The snake cup is won at the end of section 2. Section 3 is about it. Section 4 begins with its last use and then is about the water, with no snake cup at all. So the player
 holds the one-sentence rule and one more thing, never two.
 
 **The middle place** is the rack at the top of the great well. The player comes to it four times: first with everything empty, then with the
-snake cup, then with the river in, then in a hurry. Its big cup is always full.
+snake cup, then to send it again after the river is in, then for good. Its big cup is always full.
 
 ## The thirteen puzzles, as the player meets them
 
@@ -166,185 +170,164 @@ Each says only what somebody standing there would see. The answers come after al
 
 1. **The fallen hall** (small). The roof is down across the middle of the hall. Through a gap high up there's a light beyond it. On this side is a
    big cup, shining.
-2. **The cracked room** (small). No way out. A crack in the floor the width of a hand, with a gar cup lying in the light below it. A frog
-   cup lies dry by the wall. On the Last Day both hang side by side.
-3. **The barred store** (middling). A slatted door, barred inside. Two little wet cups in the gutter in front of it, a moth and a heron. Empty
-   pegs with animals painted over them can be seen through the slats.
+2. **The cracked room** (small). No open way out. A crack in the floor the width of a hand, with a gar cup lying in the light below it. Behind a bolted door of roots, a frog
+   cup beside a chest, in a wide green puddle with small bones in it. On the Last Day both hang side by side.
+3. **The barred store** (middling). A slatted door, barred inside. Three little wet cups in front of it: a moth, a heron and a toad. Empty
+   pegs with animals painted over them can be seen through the slats. So can the stumps of a ring of stakes.
 4. **The matted passage** (middling, in 3D). Today five open pits and a fallen roof at the far end. On the Last Day a clear far end and a
    floor that's all new mats.
-5. **The little locked gate** (small). On the Last Day stakes across the road with a small locked gate. Today stones fill the road. A
-   skeleton in the broken stakes holds a bone key.
-6. **The road upside down** (middling). On the Last Day a hatch overhead beside a red post, out of reach. Today no hatch above, the same red
-   post and five heaps of mats.
-7. **The road on its end** (big). Today a pit like glass with three holes down one side and a light in the middle one. On the Last Day a level
-   road with three doorways and a little cup by each.
+5. **The key on the nail** (small). On the Last Day stakes across the road with a small locked gate, and its key on a nail two steps behind them. Today stones fill
+   that stretch and the gate lies flat.
+6. **The road upside down** (middling). On the Last Day a row of taps on the left, a red post on each side and a hatch overhead beside the left one. Today the taps are on the
+   right, there's no hatch above, and four heaps of mats.
+7. **The road on its end** (big). Today a ledge halfway up a pit like glass, with two holes above and two below and a lamp in the lowest. Broken stakes lie at the bottom. On the Last Day a level
+   road with four doors along one side and a little cup in each. One end is shut by stakes.
 8. **The gutter** (small). A glazed gutter goes through a hole the size of a head, with light far below.
-9. **The basket** (middling, in 3D). A basket in a shaft stays down while you stand in it. A log pulls it up as soon as you don't.
-10. **Letting the river in** (big, in 3D). From the lookout: a timber that holds the river out, a chain to a hook, and a dry turtle cup at the
-    foot of a narrow well with a shelf at its top.
-11. **The gutter again** (middling). A gate barred on the far side. Through it, the same gutter, brimming.
-12. **The gate that won't stay up** (middling). A handle by the great well lifts a gate at the far end of the round road for a count of 16.
-13. **The door with a hatch** (middling). A bolted door with a tray. Whatever's on the tray is gone when you've been away.
+9. **The basket** (middling, in 3D). A basket in a shaft stays down while you stand in it. A log pulls it up when you don't.
+10. **The door with a hatch** (middling). A bolted door with a tray. Whatever's on the tray is gone when you've been away.
+11. **Letting the river in** (big, in 3D). From the lookout: a timber that holds the river out, a chain to a hook, an old dark line round the well, and through bars a room with the gutter crossing its
+    floor.
+12. **The gate across the water** (middling). A handle lifts a gate across a flooded hall for a count of 14. The far shore's edge can't be climbed from the water. On the Last Day it's dry.
+13. **The two vats** (middling). Two empty vats afloat, one of them caught beside a high ledge. On the Last Day both stand on the floor far below it, in other places.
 
-Four small, seven middling, two big. Each section has three or four.
+Four small, seven middling, two big. Each section has three or four. What each one tests is its own: no two share an answer.
 
 ## The answers
 
+"Guessing" says what pressing things without thinking gets.
+
 ### 1. The fallen hall
 
-- **The player has to realise that** the hall was open then, and that a second drink brings them home past the fall.
-- **Answer.** Drink, walk down the hall on the Last Day, drink from the big cup past the spot where the roof falls.
-- **Likely wrong tries.** Pulling at the stones, which don't move. Drinking again at the same cup, which puts them back where they began and
-  so teaches the rule.
-- **What draws the eye.** The second light through the gap, in line with the first cup. On the Last Day the far cup shines at the end of the hall.
-- **Climbing.** The gap is a hand wide. The stones reach the roof.
+- **The player has to realise** that the hall was open then, and that a second drink brings them home past the fall.
+- **The wrong idea it invites:** looking for a way over the stones.
+- **The order.** Drink at the near cup. Fight two gatherers. Walk to the far cup. Drink.
+- **Guessing.** There's one cup, so the first drink is free. The second has to be looked for.
 
 ### 2. The cracked room
 
-- **The player has to realise that** they wake beside the cup, not in the place where they drank.
-- **Answer.** Drink from the gar cup on the Last Day. They wake beside it in the room underneath.
-- **Likely wrong tries.** The frog cup, which wakes them by the wall up here. Going on by a trapdoor that's bolted from below.
-- **What draws the eye.** The gar cup lies in the only light under the crack. Its painted side is up.
-- **Climbing.** Nothing to climb. The crack is too thin for a person. An arrow through it does nothing.
-- **Different from 1.** In 1 the cup hasn't moved. Here it has, and that's the whole game from now on.
+- **The player has to realise** that they wake beside the cup, not in the place where they drank.
+- **The wrong idea it invites:** the frog, because it's beside a chest.
+- **The order.** Drink at the big cup in the hall, walk in, drink from the gar.
+- **Guessing.** One in two. The frog wakes them in a small cage with a slime all round it, 410 health and 90 a blow. Whoever wins has the chest, and can draw the bolt and come back to try the other.
 
 ### 3. The barred store
 
-- **The player has to realise that** a cup that has wandered takes them back to where it hung.
-- **Answer.** Drink from the heron cup. They arrive at its peg inside the store on the Last Day, then come home by the big cup at the head of
-  the matted passage and take the bar off the door.
-- **Likely wrong tries.** The moth cup, which takes them to its peg in the first hall. They've seen that empty peg, so it's the clue. Hitting the door.
-- **What draws the eye.** The heron's empty peg faces the slats. The moth's empty peg is beside the first big cup, at eye height.
-- **Climbing.** The stair's roof is low and the slats reach it.
-- **Different from 2.** There they choose where to wake. Here they choose where to arrive.
+- **The player has to realise** that a cup that has wandered takes them back to where it hung.
+- **The wrong ideas it invites:** the toad, whose peg is also in the store, and the moth, which is the nearest to the door.
+- **How they can know.** The empty pegs are seen through the slats. The toad's is among the stumps of a ring of stakes. They passed the moth's in the first hall.
+- **The order.** Drink from the heron. Fight two gatherers. Out by the far door, which isn't shut then, to the big cup in the passage. Drink. Take the bar off behind them.
+- **Guessing.** One in three. The toad puts them in a pen where two people stab at them through the stakes until they drink again, about 140 health each time. The moth puts them back at the start of the hall.
 
 ### 4. The matted passage
 
-- **The player has to realise that** what's hidden in one time can be seen in the other.
-- **Answer.** Learn today where the pits are. Then drink and walk round those places on the Last Day.
-- **Likely wrong tries.** Trusting the floor because it's covered, which kills them. Trying to pass the fallen roof today.
-- **What draws the eye.** Today, scraps of the same mat hang over the pits. Then, the mats over pits sag by a finger's width and have no footprints.
-- **Climbing.** The walls are old sap, like glass. Nobody climbs them.
-- **Steps.** Five pits in a passage six metres wide. The safe way turns twice. It's never narrower than a metre.
-- **Different from 1 to 3.** Here the cups are just doors. What crosses is what the player knows.
+- **The player has to realise** that what's hidden in one time can be seen in the other.
+- **The wrong ideas it invites:** trusting the floor because it's covered, or reading the dark stains as pits. Some are and some aren't.
+- **The order.** Look at the pits today. Drink. Walk round them. Drink.
+- **Guessing.** Walking straight at the far end kills. A bot that did it in 3D died 70 times for 10 ways through.
 
-### 5. The little locked gate
+### 5. The key on the nail
 
-- **The player has to realise that** a key from today fits a lock that's only there on the Last Day.
-- **Answer.** Take the key from the skeleton, drink and open the gate.
-- **Likely wrong tries.** Looking for a lock today. Looking for the key on the gatherers, who don't have one.
-- **What draws the eye.** The gate is seen from the lip, on the way down and from the foot. The skeleton lies in what's left of the same gate.
-- **Climbing.** The stakes go up to the roof on the Last Day. The stones fill the road today.
-- **A good thief.** The lock can't be picked. It says so at once: it needs a key.
-- **Different from 4.** There they carry what they've seen. Here they carry a thing.
+- **The player has to realise** that a key they can't get to on the Last Day can be reached today, and fits a lock that's only there on the Last Day.
+- **The wrong ideas it invites:** reaching through the stakes, and searching the two gatherers for another key.
+- **The order.** See the gate. Drink from the big cup. Take the key from among the stones. Drink. Open it.
+- **Why the key is still there.** The nail was in the wall, and when the wall went it fell with the stones, on this side of them.
 
 ### 6. The road upside down
 
-- **The player has to realise that** the roof they saw then is the floor they're standing on.
-- **Answer.** Pull away the heap of mats beside the red post. The hatch is under it.
-- **Likely wrong tries.** Looking for the hatch overhead. Pulling the wrong heap, one of which hides a slime.
-- **What draws the eye.** The red post stands from floor to roof in both times. The taps that ran along the bottom of the wall now run along
-  the top. Lamp brackets stick up from the ground.
-- **Climbing.** They can climb to the old floor overhead today and find it empty.
+- **The player has to realise** that the roof they saw is the floor they're standing on, and that left has become right.
+- **The wrong idea it invites:** the heap by the red post on the same side as before.
+- **How they can know.** The row of taps was on the hatch's side and it still is.
+- **Guessing.** One in four. The same-side heap has a slime under it. The other two have iron traps that bite for 120. Somebody who pulls all four takes about 400 and a fight, and there are three potions behind them.
 
 ### 7. The road on its end
 
-- **The player has to realise that** the corridor then and the pit now are the same piece of road, so further along is further down.
-- **Answer.** The second doorway along is the second hole down. Drink from the crab cup in there and wake in the tipped room.
-- **Likely wrong tries.** The dragonfly, which wakes them in the first hole, choked with roots. The leech, which wakes them in the third with a slime.
-  Each has a big cup of its own, so they come back to the corridor having learnt which way the pit runs.
-- **What draws the eye.** One line of taps runs along the corridor and down the pit. The broken stakes of the near wall lie at the bottom of the pit.
-- **Climbing.** All glass. The drop to the second hole is 10 metres, past a lip. It hurts badly and they slide on down. The fall to the bottom kills.
-- **Different from 6.** There one spot has to be found on a turned floor. Here a whole direction has turned, and they have to choose by it.
+- **The player has to realise** that the corridor then and the pit now are the same piece of road, so the end with the stakes is down.
+- **The wrong ideas it invites:** going for the door nearest to the cup, or reading "the second from the lit one" the wrong way round.
+- **How they can know.** The stakes that stood across one end lie broken at the bottom. The lit hole is the lower of the two below, so it's the last door before the stakes.
+- **Guessing.** One in four at the first cup. Both doors towards the bare end have lost their floors, and whoever wakes in one falls onto the stakes and dies. The first door on the right side has a slime in a room three metres
+  across. Somebody who tries all four in any order, and beats the slime each time, gets there before dying one time in three.
 
 ### 8. The gutter
 
-- **The player has to realise that** the snake cup can go where they can't.
-- **Answer.** Drink standing in the top of the gutter. The cup slides down through the wall and they wake at the bottom.
-- **Likely wrong tries.** Crawling in. Drinking beside the gutter, where the flat floor keeps the cup still.
-- **What draws the eye.** A dry cup has slid a little way in and stuck. The light is straight down the hole.
-- **Climbing.** The hole is as wide as a head.
+- **The player has to realise** that the snake cup can go where they can't.
+- **The wrong idea it invites:** the barred doors on the road.
+- **Guessing.** One place to do it, which they're led to. It's small on purpose: it teaches what the next two rest on.
 
 ### 9. The basket
 
-- **The player has to realise that** they're what's holding the basket down, and they can stop being there.
-- **Answer.** Stand in the basket and drink. It goes up with the cup in it and they wake at the top.
-- **Likely wrong tries.** Jumping in as it leaves, which stops it. Riding it, which never works. Climbing the shaft, which is glass.
-- **What draws the eye.** The basket goes up in front of them every time they step out. The log comes down beside it.
-- **Different from 8.** The gutter would carry anything. Here it's their own leaving that does it.
+- **The player has to realise** that they're what's holding the basket down, and they can stop being there.
+- **The wrong ideas it invites:** riding it, or jumping in as it leaves the floor. Drinking while standing under it does nothing, because the cup is then on the floor.
+- **The order.** Pull the rope. Get in. Drink. Drink from the peg.
+- **Guessing.** A bot that pressed things anyhow got up twice in 40 tries of 25 presses.
 
-### 10. Letting the river in
+### 10. The door with a hatch
 
-- **The player has to realise that** the river, which has only been a danger, will lift the cup to the shelf, and lift where they wake with it.
-- **Answer.** Unhook the chain. Then drink from the lookout's big cup, walk up to the rack on the Last Day and drink from the turtle cup.
-- **Likely wrong tries.** Climbing the narrow well. Taking the turtle cup's way first, which puts them at the bottom under the shelf. Carrying the
-  snake cup down there, which leaves it at the bottom too. If they do, the river brings it up beside the turtle and it works just as well.
-- **What draws the eye.** The patch leaks. Every leak runs down past the timber. The turtle cup lies in the light of the big cup beside it. When the
-  water rises they watch the cup go up with it, behind the roots.
-- **Climbing.** Glass in the narrow well. The roots across the split are too close to pass and the lookout's edge has a rail over a lip.
-- **Nothing is lost.** If they're slow, the water waits. It happens once.
+- **The player has to realise** that if she takes cups in, she'll take the one that they're going to wake beside.
+- **The wrong ideas it invites:** putting the otter cup on the tray, which is dry, and waiting beside the hatch for her to reach out.
+- **How they can know.** The otter is gone when they've been away, and they hear a cup set down.
+- **The order.** Drink at the tray, so that the cup is left on it. Drink from the peg.
+- **The step that's asked.** Put the cup down anywhere else in the room and they wake beside it there.
 
-### 11. The gutter again
+### 11. Letting the river in
 
-- **The player has to realise that** the gutter now has the river in it, so the cup will stop where the water starts.
-- **Answer.** Drink at the top of the gutter again. The cup stops in the gate room. They wake there and lift the bar.
-- **Likely wrong tries.** Going down by the lookout to the vats, which are full to the roof. Leaving the cup on the shelf side of the gate.
-- **What draws the eye.** They're standing in front of the answer when they meet the gate: a brimming gutter that they know. Back at the
-  rack the light down the hole has gone and the drip has stopped.
-- **Different from 8.** Same gutter, same act, a different end. What's new is working out that the river has changed it.
+- **The player has to realise** that the river will stand just as high as that room's floor, so the cup will stop there instead of running on down.
+- **The wrong ideas it invites:** letting the river in and then looking for a way to swim there. The door at the water's edge is barred. Or trying the gutter first, which takes the cup to the bottom again.
+- **How they can know.** The dark line round the well is level with that room's floor. Through the slot they see the gutter cross it. They heard their cup go down it.
+- **The order.** Unhook the chain. Walk to the rack. Drink in the gutter. Drink from the peg.
+- **Another order that's fair.** Drink in the gutter first, leave the cup at the bottom, come back by the big cup and the road and then let the river in. The cup floats up to the same place.
+- **Guessing.** In 3D a bot that pressed everything in the order it came to got there 0 times in 10. One that pressed anyhow got there 0 times in 24, with 25 presses each, and once in 8 with 70.
+- **Nothing tells them.** The line when the chain goes is "Across the well the timber falls and the river comes in." Where the water stops is seen, not said.
 
-### 12. The gate that won't stay up
+### 12. The gate across the water
 
-- **The player has to realise that** the cup can wait at the gate while they pull the handle, so they don't have to run there.
-- **Answer.** Drink from the snake cup beside the gate and come home by the turtle. Pull the handle, run up to the rack, drink from its big
-  cup, then from the snake cup.
-- **Likely wrong tries.** Running all the way, which takes at least 22 seconds. Wedging something under the gate, which breaks it.
-- **What draws the eye.** They hear the gate go up and drop from the handle. The chain runs along the wall the whole way.
-- **The times.** Handle to rack is 26 metres, 5 seconds at a run. Two drinks, 3 seconds. Across the rack room, 1 second. So 9 seconds, out of 16.
-  By the turtle and round the road it's 9 seconds to the shelf, then 90 metres, which is 13 seconds at a sprint. That makes 22.
-- **Different from 8 to 11.** There the cup travels. Here it stays put while they do.
+- **The player has to realise** that time today goes on while they run across the dry floor then.
+- **The wrong idea it invites:** swimming. It gets them to the far shore's edge, which hangs out over the water.
+- **The times.** The gate is up for 14 seconds. Cup, stair, floor, stair, cup is 30 metres, so 6 seconds at a run, and two drinks are 2. They have about 5 to spare. At a walk they miss it.
+- **The order.** Clear the two gatherers off the floor. Come back. Pull the handle. Drink. Run. Drink. Walk 3 metres through the gate.
+- **Guessing.** Somebody who drinks first and pulls later finds the gate shut each time.
+- **Swimming speed** hasn't been measured. Nothing rests on it, because the far edge can't be climbed from the water at any speed.
 
-### 13. The door with a hatch
+### 13. The two vats
 
-- **The player has to realise that** if she takes cups in, she'll take the one that they're going to wake beside.
-- **Answer.** Drink with the snake cup on the tray. She carries it in while they're gone. They wake in her shrine.
-- **Likely wrong tries.** Leaving the otter cup and waiting, when she does nothing. Hitting the door. Shooting through the hatch, which is only open
-  while nobody's there.
-- **What draws the eye.** The otter cup on the tray, then an empty tray, then the otter on her shelf.
-- **What she does on screen.** Nothing. The tray is changed while the player is away, so nobody has to reach for anything.
+- **The player has to realise** that the vat floats today, so its cup wakes them level with the ledge, and that it isn't where it stood.
+- **The wrong idea it invites:** the white vat, which stands right under the ledge on the Last Day.
+- **The order.** See the red rim by the ledge today. Drink from the shore's big cup. Go down the stair, to the red vat by the far wall. Drink. Step across.
+- **Guessing.** One in two. The white one wakes them in the middle of the water with two slaughterfish, and they swim back to the shore.
 
 ## Nobody is shut in
 
-Every place where somebody can wake, or fall, and how they leave it.
+Every place where somebody can wake, or fall, and how they leave it. "Big cup" means one that's on the wall there.
 
 | Where | The way out before the river | And after |
 |---|---|---|
 | Either side of the fallen roof | A big cup | The same |
-| The room under the floor | A big cup, and the stair | The same |
-| The store, the matted passage | A big cup at each end | The same |
+| The cage of roots | The bolt is on its side, with a slime in the way | The same |
+| The room underneath | A big cup, and the stair | The same |
+| The passage's two ends | A big cup at each | The same |
+| The pits, today | Whoever falls dies. Somebody who gets down alive walks up the fallen side | The same |
 | The rack and the lip | A big cup, and the front door | The same |
 | The foot of the great well | A big cup | Under water. They swim up and walk out on the broken road |
-| The narrow well | A big cup at the bottom | Under water. They swim up to the shelf |
-| The turned road, the pit's edge, each of its three holes | A big cup in each | The same. All are dry |
-| The vats | A big cup | Nobody can get in. The basket is stuck in the shaft and the gutter is full |
+| The turned road, the pit's ledge, the two holes below it | A big cup in each | The same. All are dry |
+| The basin room | A big cup | Nobody can get in |
+| The hatch room | A big cup | The same, and the open door |
 | The lookout | A big cup, and a door to the road | The same |
-| The shelf | Not reached | A big cup, and a window over the water |
-| The gate room | Not reached | A big cup, and the gate once it's unbarred |
-| The hatch room | Not reached | A big cup, and a handle that opens the gate for good |
-| The shrine | Not reached | A big cup, and the bolts are on this side |
-| The quiet room | Not reached | A big cup, and the shrine |
+| The gate room | Not reached | A big cup, and the door to the road |
+| The pool's two shores | Not reached | A big cup on each |
+| The vats' shore, either vat, the ledge | Not reached | A big cup on the shore, and a stair up out of the water. The ledge has the quiet room |
+| The quiet room | Not reached | A big cup |
 | The last hall | Not reached | None while she lives. They win, die or load a save, as with any boss. Then the amber falls and the First Tap comes out |
 
-**Wherever they drop the snake cup:**
+**On the Last Day** every one of those rooms has the same big cup, so whoever goes there can come straight back. The toad's pen has the toad cup itself.
+
+**Wherever they leave the snake cup:**
 
 - It's always on its peg on the rack on the Last Day, so they can always get back to it.
-- It rolls only in the gutter. Everywhere else the floor is flat and it stays where it was dropped.
-- If it's low down when the river comes in, it floats: from the foot of the great well to the broken road, from the narrow well to the shelf, and
-  from the vats up the gutter to the gate room. They wake beside it there, never in water.
+- It rolls only in the gutter. Everywhere else the floor is flat and it stays where it was left.
+- If it's low down when the river comes in, it floats: from the foot of the great well to the broken road, and from the basin room up the gutter to the gate room. They wake beside it there, never in water.
 - It can't be drunk from while swimming. If they try, the line is "Not in the water."
-- It can't be sold or put in a chest while they're inside.
+- From the pool on they don't need it, and there's nothing that they have to go back for.
 
-The plan checker played all of this in every order, 35,000 and more states, and found nobody stuck.
+The plan has every link on it that's on the map and nothing else. A big cup joins a room to itself, a little one joins its peg to where it lies. The checker played it in every order, 6,377 states, and found nobody stuck.
 
 ## The snake cup
 
@@ -354,21 +337,19 @@ Won from the seventh zealot at the end of section 2. Its peg is on the rack.
 |---|---|
 | It slides where they can't fit | The gutter |
 | It goes up when their weight has gone | The basket |
-| It stops at the water | The gutter again |
-| It waits for them | The gate that won't stay up |
 | Somebody carries it in | The door with a hatch |
-| A way out of a fight. They vanish, drink a potion on the Last Day and come back beside it. Whoever was fighting has gone back to their post with the same wounds | Anywhere but the last hall |
+| It stops at the water | Letting the river in |
+| A way out of a fight. They vanish, drink a potion on the Last Day and come back beside it. Whoever was fighting is still there, with the same wounds | Anywhere but the last hall |
 | Afterwards, outside: one mouthful makes them hit a quarter harder for a minute, once a day | The whole province |
 
 It answers what they've already failed at: the gutter's hole is in the rack room when they first come through.
 
-**In the last hall it's empty.** The woman there draws every drop of sap to herself. The sap in it can be seen to go dry when they wake, and
-the line is "It's empty. She's drinking it." So that fight can't be left. It fills again when she's dead.
+**In the last hall** they haven't got it. They came in by the quiet room's big cup or the bowl, so it's behind them. When she's dead it's lying on the bank where they wake, carried out by the river.
 
 ## Who's here
 
 **Today, seven zealots, all Argonian:** two men and a woman with spears or knives on the bank, a man and a woman with bows above them, the woman behind
-the hatch and the leader. **On the Last Day, fifteen gatherers, all Root-Folk, and the woman in the blue collar.** Three slimes. One boss.
+the hatch and the leader. **On the Last Day, fifteen gatherers, all Root-Folk, and the woman in the blue collar.** Four slimes, two slaughterfish. One boss.
 
 | Who | Body and where it's from | Attacks | What we change | Health | The room without them |
 |---|---|---|---|---|---|
@@ -379,7 +360,8 @@ the hatch and the leader. **On the Last Day, fifteen gatherers, all Root-Folk, a
 | The last two gatherers | The same | As above, one with two knives | Stronger | 1200 each | Nobody would be keeping the bowl |
 | The sixth zealot | Argonian woman, mace and healing | Strike, bash, heal | Heals when three steps away | 1200 | You'd wake among shelves |
 | The seventh zealot | Argonian man, spear | Thrust, strike heavily, block | Goes away and comes back healed | 2300 | The cup would just be lying there |
-| Slime under a heap, in the third hole, on the round road | Ixtaxh Voriplasm, on the horker's body | Attack2, AttackLeft1, AttackLeft2, AttackRight1, ForwardPowerShort | Lies asleep until somebody is within 2 metres | 410, and 1200 for the third | Every heap, and every puddle, would be safe |
+| Slimes: round the frog cup, under a heap, in the first hole down, behind the pool's gate | Ixtaxh Voriplasm, on the horker's body | Attack2, AttackLeft1, AttackLeft2, AttackRight1, ForwardPowerShort | Lies asleep until somebody is within 2 metres | 410, and 1200 for the last | Every heap, and every puddle, would be safe |
+| Two slaughterfish | Skyrim's own | Bite | Nothing | 410 each | The wrong vat would cost nothing |
 | The Kept One | Vampiric Xal-Krona's body, a behemoth, 3.8 high | See below | Name, size kept, no vampire marks | 5700 | |
 
 No puzzle needs an enemy to do anything. People stand, walk a short round, or fight. If a called-up creature is with the player when they
@@ -442,11 +424,13 @@ while she's gone. After that she's angrier and breaks the roots you hide behind,
 | Trap | Where | What shows it | What it does | What to do |
 |---|---|---|---|---|
 | Mats over stakes, five | The matted passage, Last Day | They sag and have no footprints | Kills | Know where they are |
-| A slime under a heap | The turned road | Small clean bones round it | 90 a blow | Leave that heap |
-| The pit | Past the hatch | It's in plain sight | Kills | Stay back from the edge, which slopes |
-| A slime in the third hole | The pit | Nothing but a smell in the words of the line, "It stinks of rot" | 90 a blow | Drink from the big cup at once |
-| Poisoned darts | The round road, 15 metres in | Three taps paler than the rest, a plank that stands higher | 141 and poison | Step over the plank |
-| A big slime across the road | The round road, halfway | Small bones along its edge | 138 a blow | Shoot it before it wakes, at more than 2 metres |
+| A slime round the frog cup | The cage of roots | It's a wide green puddle with small bones in it, seen through the roots | 90 a blow | Leave the frog |
+| A pen of stakes | The store, Last Day | The stumps of it are there today | 69 a stab | Leave the toad |
+| A slime under a heap, and two iron traps under others | The turned road | They aren't on the side with the taps | 90 a blow, or 120 once | Leave those heaps |
+| The pit, and two doors with no floor | Past the hatch | It's in plain sight | Kills | Work out which way is down |
+| A slime in the first hole down | The pit | "It stinks of rot" when they wake | 90 a blow | Drink from the big cup at once |
+| Poisoned darts | The way to the pool | Three taps paler than the rest, a plank that stands higher | 141 and poison | Step over the plank |
+| A big slime | Just inside the gate across the water | It's seen through the gate, with small bones along its edge | 138 a blow | Shoot it before it wakes, at more than 2 metres |
 | Two gatherers by the arrival | The hall, Last Day | The first drink | | Fight with the cup at their back |
 
 ## Each room, in order
@@ -454,42 +438,42 @@ while she's gone. After that she's angrier and breaks the roots you hide behind,
 1. **The river bank.** From the reeds: the root, a beach, two shelters. The man with the knives stands in the nearer shelter, so the first cover from
    the arrows has somebody in it. Go to the further one, or up a slope to an archer. They die here by standing in the open. They find a skin of water and arrows.
 2. **The hall of taps.** The first cup. Two gatherers run at whoever drinks, from 10 metres. They find the moth's empty peg.
-3. **The cracked room.** One gatherer then, at the far side. A rest today.
-4. **The room under the floor.** Nobody. The big cup, and a stair up to the slats.
-5. **The store.** Two gatherers then, between the heron's peg and the way out. Today, cloth, a few coins and three health potions.
-6. **The matted passage.** Nobody, in either time. The silence then is a warning. Two dead men and a woman in the pits today have gold and a good ring.
-7. **The rack.** A rest. The woman in the blue collar sits here then. She's harmless and can be killed, which changes nothing.
-8. **The great well.** One bow across it and one axe on the road. The road is open on one side: 18 metres to the bottom. The road itself is 3 metres wide.
-9. **The turned road.** Two gatherers then, one slime today.
-10. **The pit.** Two gatherers then. Today the edge.
-11. **The tipped room.** The seventh zealot.
-12. **The rack again.** Time to try the cup. Nothing threatens.
-13. **The vats.** Empty today. Two gatherers then, whoever uses the big cup.
-14. **The lookout.** Empty. The best view in the building, then the flood.
-15. **The shelf.** A rest and a locked gate.
-16. **The round road.** Darts, then the slime.
-17. **The hatch room.** A voice praying.
-18. **The shrine.** The sixth zealot. They wake behind her.
-19. **The quiet room.** A bed. No enemy in either time today; two strong gatherers then, which is the last ordinary fight.
-20. **The last hall.** The Kept One.
-21. **The chest room.** The chest, the last skin of sap.
-22. **The root before the first cut.** No one. Out.
+3. **The cracked room.** One gatherer then, at the far side. Today the puddle, if they chose the frog.
+4. **The barred store.** They wake in the room underneath and walk up. Two gatherers then, between the heron's peg and the way out. Today, cloth, a few coins and three health potions.
+5. **The matted passage.** Nobody, in either time. The silence then is a warning. A Breton man, a Dunmer woman and an Argonian man lie dead in the pits today, with gold and a good ring.
+6. **The lip.** A rest. The woman in the blue collar sits here then. She's harmless and can be killed, which changes nothing. Three barred doors are seen.
+7. **The key on the nail.** One bow across the well and one axe on the road, both then. The road is open on one side: 18 metres to the bottom.
+8. **The road upside down.** Two gatherers then. Today one slime and two traps.
+9. **The road on its end.** Two gatherers then. Today the edge.
+10. **The seventh zealot.** They wake beside the crab cup, four steps from him.
+11. **The snake cup.** His stair, up to the rack. Time to try the cup. Nothing threatens.
+12. **The gutter.** They wake in the basin room.
+13. **The basket.** Nobody in either time. They wake at the top.
+14. **The door with a hatch.** A voice praying. They wake inside.
+15. **The lookout.** The sixth zealot, whose back is turned. Then the best view in the building and the flood.
+16. **The gate room.** A rest and a way back to the road. Then the darts.
+17. **The gate across the water.** Two gatherers then, on the dry floor.
+18. **The two vats.** The slime, then two slaughterfish.
+19. **The quiet room.** A bed. Nobody.
+20. **The last of the sap.** Two strong gatherers, which is the last ordinary fight.
+21. **The Kept One.** They wake beside her bowl.
+22. **The First Tap.** The tap, the chest, the last skin of sap.
+23. **Before anybody cut it.** No one. Out. They wake on the bank with the snake cup at the water's edge.
 
 ## Branches and joins
 
 - **The Taps** run in one line, with the cups as the doors. Each leaves by what the last one taught.
-- **The rack** has four ways off it: back to the front door, down the well, down the gutter, and to the lookout's door once it's unbarred.
-- **The store** opens a shorter way in for good. **The lookout's door** joins the Hollows to the lip. **The gate** joins the round road to the hatch room.
-- **Going off the line.** Two dead ends are worth it: the first hole in the pit (the dragonfly cup) has a dead gatherer with a ring of sap-amber
-  worth 900 gold. The third hole, past the slime, has his bow.
+- **The rack** has five ways off it: back to the front door, down the well, down the gutter, down his stair, and by the road to the two doors once they're unbarred.
+- **The store** opens a shorter way in for good. **His stair** joins the tipped room to the rack. **The lookout's door** and **the gate room's door** join the Hollows and the Far Arm to the road. Each was seen barred
+  from the road at 6.
+- **Going off the line.** Two dead ends are worth it. The cage of roots has a chest with a ring of sap-amber worth 900 gold. The first hole down in the pit has a dead gatherer, a Root-Folk man, with his bow.
 - **From one place to the next** the player always has something in sight: the light past the fall, the cup under the crack, the pegs through the slats, the clear far end,
-  the gate at the foot, the hatch, the light in the second hole, the light down the gutter, the top of the shaft, the shelf, the brimming gutter, the gate, the otter on
-  the shelf, the amber.
+  the key behind the stakes, the hatch, the lamp in the lowest hole, the light down the gutter, the top of the shaft, the gutter through the bars, the far shore, the ledge, the amber.
 
 ## The short way out
 
 Once she's dead the First Tap comes out in the hand. Everything turns gold and they stand in the root before anybody cut it: one road 64 metres
-long, with no taps and no enemies. Halfway a rootworm is heard going by behind the wall. The far end is daylight and they wake on the bank.
+long, with no taps and no enemies. Halfway something huge is heard going by behind the wall. The far end is daylight and they wake on the bank.
 It takes about a minute. It can't be used to get in. If they'd rather walk, the amber is down and every door is open.
 
 If somebody pulls the First Tap early: it can only be reached in the last hall, where on the Last Day it's "wet and won't move", while today
@@ -501,8 +485,8 @@ If somebody leaves by the front door on the Last Day, they wake on the bank toda
 
 | Fact | Where |
 |---|---|
-| It was one root of a great Hist. Root-Folk families bled it for three generations | The taps get closer together and older the further in you go. Three sizes of hand are pressed in the clay beside them |
-| They sold the sap | Skins with a trader's stamp in the store |
+| It was one root of a great Hist. Root-Folk families bled it for three generations | Whoever drove in a tap pressed a hand in clay beside it. There are three layers of hands, one over the other, with children's in each. On the first wall, by the front door |
+| They sold the sap | Skins of sap in the store on the Last Day, each with the same trader's stamp burnt into it |
 | The sap turned them savage | They attack on sight. Two of them on the Last Day are already dead of each other, in the store |
 | They walled out thieves | Stakes, mats, a locked gate, and what they shout: "Not one drop!" |
 | A woman said the root had asked for her | She says so, by the rack |
@@ -510,10 +494,10 @@ If somebody leaves by the front door on the Last Day, they wake on the bank toda
 | It made her into what she is | "Kept One is thirsty" |
 | The root died that day | On the Last Day the taps near the knot already run thin, and the cups there are half full |
 | Seven Argonians hold it now and kill whoever comes | The rings in the cups on the bank |
-| Their leader came to beg pardon and couldn't stop drinking | His prayers are scratched into the wall of the tipped room, each shorter than the last |
+| Their leader came to beg pardon and couldn't stop drinking | "Forgive us" is cut into the wall of the tipped room, over and over, in worse and worse letters. He sits under it with the cup |
 | The woman behind the hatch keeps the cups from being sold | She says it, praying aloud |
 | Families in Helstrom still ask for the last skin of sap | They ask, in Helstrom. Nothing in here needs it |
-| Somebody saw it die | A captive in White-Tooth Mound, a camp nearby |
+| Somebody saw it die | A captive in White-Tooth Mound, a camp nearby (`newworld/sources/ties/ties.jsonl:395`). That row gives no name, race or sex. We say a Root-Folk woman, to be written there |
 
 Every one of them can be missed without being stuck.
 
@@ -524,11 +508,11 @@ Every one of them can be missed without being stuck.
 - **Somebody who left halfway.** Everything that's been opened stays open. The river stays in. The place is marked never to reset.
 - **A master thief.** The little gate needs its key. The barred and bolted doors have no lock on this side.
 - **Somebody who can become a mist or a ghost** goes through no wall here. All walls and gates are solid to both.
-- **A shout that throws the player forward** won't cross the pit, whose far side is glass. On the round road it saves 3 seconds of the 6 they lack.
+- **A shout that throws the player forward** won't cross the pit, whose far side is glass. At the pool it gets nobody up on to the far shore, whose edge hangs out 2 metres over the water.
 - **Arrows and spells** do nothing to the chain, the basket, the gate or the cups. The chain is unhooked by hand.
 - **Called-up creatures** stay in the time where they were called. In the basket, one that stands there doesn't hold it down. Only the player does.
 - **Somebody in full heavy armour** sinks. Two seconds after they go under, the line is "This armour is too heavy to swim in." They take it off and swim up.
-  They need never go into the water at all: the turtle cup wakes them on the shelf and the big cup there takes them back.
+  They need never go into the water at all: the pool and the vats are both crossed on the dry floor then, and only the wrong vat or a fall puts them in the water.
 
 ## Can we build it?
 
@@ -536,13 +520,14 @@ Every one of them can be missed without being stuck.
 |---|---|---|---|---|
 | **Drinking moves them to the same room in another year** | Two copies of each room in one indoor place, far enough apart that neither is ever seen or heard from the other. One press: gold over the picture, the player is moved to a marker by the cup, the gold clears. Skyrim's Waking Nightmare does this with its own screen colour and move. Our boats do the fade and the move | Made of known parts. `docs/design/blocks.md:181-187` has our fade and move. `docs/research/skyrim/minor-place-promises.md:60` has Skyrim's vision and says that our block is still owed. **This is what the dungeon is about** | One script, one gold screen | A black fade |
 | **They wake beside a cup that has moved** | The script moves them to a marker tied to where that cup is now. Each cup has a short fixed set of places. None is ever found by letting it roll | The same script | A table of places | None needed |
-| **The snake cup drops where they drink** | The script puts the cup at their feet, or at a fixed place if they stand in the gutter, in the basket or at the hatch. Those three are unseen boxes | Made of known parts. The guide allows one for each section. This is section 3's | The same script | The cup can be put down only at marked spots |
+| **The snake cup stays where they drank** | The script puts the cup at their feet, or at a fixed place if they stand in the gutter, in the basket or at the hatch. Those three are unseen boxes | Made of known parts. The guide allows one for each section. This is section 3's | The same script | The cup can be put down only at marked spots |
 | The cup slides down the gutter | They're away by then. The cup is hidden at the top and shown at the bottom | Skyrim's mods do it, hiding a thing and moving it by script, `docs/research/skyrim/moving-things.md:114` | A glazed gutter |  |
-| The cup in the last hall is dry | The full cup is hidden and a dry one shown | The same |  |  |
+| The snake cup on its peg is dry until its owner is dead, and the other pegs are empty | The full cup is hidden and a dry one shown | The same |  |  |
+| The vats float, and stand elsewhere then | Two fixed vats in each time. Today's two rock a little, in place | Skyrim moves placed pieces between fixed places, `docs/research/skyrim/moving-things.md:59-64`. Nobody rides one. They wake in it, and it's still |  | They don't rock |
 | **The basket** | Two fixed places, moved between them while nobody is in it. It stays down while an unseen box in it holds the player | Skyrim moves placed pieces between fixed places, `docs/research/skyrim/moving-things.md:59-64`. Nobody rides it | A basket and a log that move | A platform between two gate tracks |
 | **The river comes in** | Water set at a low and a high place, moved up over about 8 seconds, by the script of Skyrim's drowned Dwarven city | Skyrim does it, `docs/research/dungeon-design/v2/mechanics.md:44`. Section 4's one | The patch and timber, which fall once | A black second, with the water already high |
 | The timber falls and the patch goes | One piece with one movement, and a spray | Skyrim does it for bridges, `docs/research/skyrim/moving-things.md:62`. A piece of ours has its movement made in its model, `:197` | One moving model | It's hidden under the spray |
-| A gate that drops after 16 seconds | The gate `PortGatePole01`, shut again by the handle's script after 16 seconds | Skyrim does it, `docs/research/dungeon-design/v2/mechanics.md:416`. Our own tools still have to learn the link from a handle to a gate |  |  |
+| A gate that drops after 14 seconds | The gate `PortGatePole01`, shut again by the handle's script after 14 seconds | Skyrim does it, `docs/research/dungeon-design/v2/mechanics.md:416`. Our own tools still have to learn the link from a handle to a gate |  |  |
 | Mats that drop the player on stakes | The mat is hidden when somebody steps into an unseen box over the pit, with a sound | The same hiding by script as the cup | Mats, new and rotten | The mat hangs loose and can be walked through |
 | Poisoned darts | Skyrim's own plate and dart trap | Skyrim does it, `docs/research/skyrim/moving-things.md:66` | Three pale taps |  |
 | Heaps that can be pulled away | A press hides the heap and shows a flat one | The same |  |  |
@@ -553,7 +538,7 @@ Every one of them can be missed without being stuck.
 | The tray is empty after they've been away | A thing moved while nobody's there | The same as the cup |  |  |
 | A wall of glassy sap that can't be climbed | Our own piece, marked as moving scenery, which the climbing mod passes over. One look all through | Still to be tried, as the guide says | One surface | Walls that lean out by a third of a right angle |
 | A sheet of amber that falls in | A gate with another look | As the gate | One model |  |
-| A rootworm heard behind a wall | Three sounds along the wall, one after another | To be tried. Nothing rests on it | One sound | One sound |
+| Something huge heard behind a wall | Three sounds along the wall, one after another | To be tried. Nothing rests on it | One sound | One sound |
 | A mouthful of sap that hits harder outside | A potion's effect, once a day | An ordinary record |  |  |
 | The First Tap | A dagger with an ordinary enchantment | An ordinary record | One model |  |
 
@@ -568,7 +553,7 @@ can't happen, because the press holds the player for that second.
 | | Today | The Last Day | Shared |
 |---|---|---|---|
 | Pieces of root (the Root and Sap kit, which is ordered for the root-roads anyway, `docs/design/kits-audit.md`, kit 7, living and dead) | 14, dead: straight, bend, slope, end, wall, floor, roof, pillar, split, fallen stones, hole, door frame, lip, stump | The same 14, living | 28 |
-| Things | Big cup, dry cup, rotten mats, broken stakes, broken rack, skeleton | New mats, stake wall, wicket, rack, full vat | Little cup with 12 painted animals, tap in 3 shades, gutter, vat, tray, collar, First Tap |
+| Things | Big cup, dry cup, rotten mats, broken stakes, two floating vats | New mats, stake wall, wicket, pen | Little cup with 11 painted animals, tap in 3 shades, gutter, vat, tray, collar, First Tap |
 | Things that move | Timber and patch, basket and log, heavy gate, bowl, breaking root | None | |
 | Scripts | | | Drinking; the snake cup; the river; going away and coming back; the falling gate |
 
@@ -578,16 +563,24 @@ root with the big beast walking round it.
 
 ## How it's checked
 
-- **The plan checker** (`dungeon_plan.py`) plays it in every order: no fault, nobody stuck, no two rooms in each other, no step that can be left out. Two steps are
-  not called needed, on purpose: the gutter's second use, because a cup left in the vats before the river floats to the same place, and killing the woman in the
-  shrine, whose bolts can be drawn behind her back.
-- **The times** are in puzzle 12 and use the guide's speeds.
-- **The three 3D rooms** were walked from start to end by a script, by the intended way, with a death on the mats, with a fall down the well, and with a swim after the river.
+- **The plan checker** (`dungeon_plan.py`) plays it in every order: no fault, 6,377 states, nobody stuck, no two rooms in each other, no step that can be left out. Every link is on the map. Pulling the hatch's bolts behind
+  the sixth zealot's back instead of killing her is allowed on purpose.
+- **Random play.** A script pressed things anyhow, and another pressed everything in the order it came to.
+
+| Puzzle | How often it got through |
+|---|---|
+| 4, mats, in 3D | 10 times for 70 deaths, so one life in eight |
+| 7, the road on its end, worked out by hand | One in four at the first cup. One life in three if the slime is always beaten |
+| 9, basket, in 3D | 2 in 40 anyhow, 0 in 20 in order |
+| 11, river, in 3D | 0 in 24 anyhow, 0 in 10 in order |
+
+- **Nobody's stuck in the river room.** After 40 random presses the script was made to play on with sense, 14 times. It got out every time.
+- **The three 3D rooms** were played from start to end by the intended way at a desktop's size and a phone's.
 - **The page and its map** were opened at both sizes, at every place and every picture.
 
 ### Still to be tried in the game
 
-Whether the climbing mod passes over the glass. Whether the beast walks well round the stumps. How a second of gold feels when it's used forty times.
+Whether the climbing mod passes over the glass. Whether the beast walks well round the stumps. How fast a player swims. How a second of gold feels when it's used forty times.
 
 ## What was looked at, and what was dropped
 
@@ -598,9 +591,10 @@ of our puzzles is about the cup's two places. That's ours.
 
 Dropped on the way, each with its reason: a cup that sails over a fall (nothing can go over a fall when all the water stands at one height); drinking while swimming; climbing
 through four broken pieces of well by a plan of five cups (too much to hold in the head); three lengths of road rolled by three amounts (complicated, not clever);
-three ropes of which two are traps (one guess); sneaking through a crowd on the Last Day (the same as the first puzzle).
+three ropes of which two are traps (one guess); sneaking through a crowd on the Last Day (the same as the first puzzle);
+a narrow well whose flood floats a cup up to a shelf (the chain was the only new thing to press, and then you watched it rise); a cup left to wait at a gate (the gutter's answer over again).
 
-**How many.** Sixteen ideas were kept at first. Thirteen have each their own thing to realise. The guide asks for 12 to 16, so nothing was
+**How many.** Thirteen have each their own thing to realise. The guide asks for 12 to 16, so nothing was
 added to fill it up.
 
 ## The rounds
@@ -608,3 +602,5 @@ added to fill it up.
 **Round 1.** The idea alone. A fresh reader called it sound once mended and named nine serious faults: the water's height, being trapped, a puzzle that solved
 itself, twins, a wrong side, two quotations, movements nobody has, the boss, and why the gatherers fight.
 **Round 2.** All nine mended here. The section came first and everything was read off it.
+**Round 3.** Three fresh readers walked the finished design. The idea, the fights and the ending stood. The carried cup's rule had two cups in it, a link drawn by hand hid a room that nobody could leave, and five puzzles gave way to guessing
+or repeated another. The rule was written out, every room was set down in both times, two puzzles were cut, three were rebuilt and the far arm was given water to be about.

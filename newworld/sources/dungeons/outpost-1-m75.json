@@ -1,25 +1,32 @@
 {
  "kind": "major",
  "state": "designed",
- "length": "About three hours, 25 numbered places",
+ "length": "About three hours, 23 numbered places",
  "design": "newworld/proposals/issue-166/paper/root/design.md",
+ "page": {
+  "map": "newworld/proposals/issue-166/paper/root/root.js",
+  "words": "newworld/proposals/issue-166/pages/root.js",
+  "rooms": [
+   "tools/newworld/design_pages/play/puzzle-root.js"
+  ]
+ },
  "friend": "I drank from a cup and woke up at the top of a shaft, because the cup had gone up without me.",
  "does": "They drink from cups to step between a dead root today and the same root on the day it died, waking beside each cup wherever it lies now.",
  "idea": "Each cup is in both times. On the Last Day it hangs on its peg. Today it may have fallen, floated or been carried off. Drinking takes you to the same cup in the other time.",
  "tricks": [
   "A fallen roof blocks a hall. Drink, walk through it on the Last Day, then drink from a cup past the spot.",
-  "No way out of a room, but one cup has fallen through a crack too thin for a person. Drink from it then and you wake in the room underneath.",
-  "Two cups lie outside a barred door. Over one empty peg inside is the animal on one of them. Drink and you arrive at its peg.",
+  "A bolted room has two cups on its wall then. One has fallen through a crack into the room below. The other lies beside a chest, in a slime. You wake beside whichever you drink from.",
+  "Three cups lie outside a barred door. Each takes you to where it hung then. One peg is in the store, one is in a pen where people stab at you, one is back at the start.",
   "Mats hide pits on the Last Day. Today the mats have rotted, so you can see where the pits are, but the far end has fallen in.",
-  "A locked gate stands only on the Last Day. Its key is in a skeleton's hand today.",
-  "A hatch in the roof beside a red post, out of reach. Today the road has rolled over, so the roof is the floor and the hatch is under a heap of mats.",
-  "A pit with three holes is a level corridor with three doors, stood on its end. Further along then is further down now.",
+  "A key hangs out of reach behind stakes on the Last Day. Today the stakes have gone and the key lies among the stones. Its lock is only there then.",
+  "The road has rolled over. The hatch that was in the roof on the left is under your feet on the right. The row of taps shows which side.",
+  "A pit with two holes up and two down is a level road with four doors, stood on its end. Broken stakes at the bottom show which end is down.",
   "A cup that you can carry slides down a gutter through a hole too small for you. Then you wake beside it.",
   "Your weight holds a basket down. Drink in it and it goes up with the cup, because you've gone.",
-  "Let in the river that a timber has held back. A cup at the bottom of a narrow well floats up to a shelf. Then drink from its twin on the Last Day.",
-  "The gutter now has the river in it, so the cup stops halfway down, in the room behind a barred gate.",
-  "A handle lifts a gate too far off to run to. Leave the cup at the gate first, pull the handle and drink your way there.",
-  "A woman behind a bolted door takes in whatever's left on a tray while nobody's there. Leave your cup on it."
+  "A woman behind a bolted door takes in whatever's left on a tray while nobody's there. Leave your cup on it.",
+  "Unhook a chain and let the river in. It stands just as high as a room behind bars that the gutter crosses, so the cup you send down stops there.",
+  "A gate across deep water stays up for a count of 14. Then, the hall is dry. Pull the handle, drink, run across, drink.",
+  "Two vats stand on a floor then and float today, in other places. Drink from the cup in the one that's caught beside a high ledge."
  ],
  "traps": [
   "Mats over pits of stakes. Those over a pit sag a little and have no footprints.",
@@ -29,30 +36,30 @@
  "ambushes": [
   "The nearer of two shelters, the first cover from two archers, has a man with two knives in it.",
   "Two gatherers run at whoever takes the first drink.",
-  "A slime lies under one of five heaps of mats. Small bones lie round it.",
-  "A slime is in the darkest of three holes.",
-  "A large slime fills a dip in a round road like a puddle."
+  "A slime lies under the heap of mats that looks like the right one.",
+  "A slime is in the first hole down in the pit.",
+  "A slime that looks like a green puddle lies round a cup beside a chest."
  ],
  "enemies": [
   "Two archers on the slopes at either end of a beach, who make the shelters matter.",
   "Gatherers with axes, hooks, clubs and pikes on the Last Day, who take everybody for a thief.",
   "A gatherer with a bow across a great well, who makes the open road a place to hurry.",
-  "Three voriplasms that look like part of the floor until you're within two metres.",
+  "Four voriplasms that look like part of the floor until you're within two metres.",
   "A woman with a mace who heals herself whenever she gets three steps away, in a room too small for it."
  ],
  "boss": [
   "The seventh zealot, a man with a spear. He goes behind a root to drink and comes back healed beside his cup. Put the cup on the edge of a pit and he steps back into nothing.",
   "The Kept One, a giant that the sap made out of a gatherer. Three roots give cover. While she's away drinking, tip her bowl into a pit of stakes and she comes back there. Then her charges break the roots."
  ],
- "found": "A cup with a snake on it, won from the seventh zealot halfway through. Drink and it drops where you stand. You wake beside it wherever it has gone. Outside it makes you hit harder for a minute.",
+ "found": "A cup with a snake on it, won from the seventh zealot halfway through. Drink and it stays behind. You wake beside it wherever it has gone. Outside it makes you hit harder for a minute.",
  "people": [
   "A woman in a collar of blue feathers sits by the cups on the Last Day. She doesn't fight. She's the boss at the end.",
   "A zealot prays aloud behind a bolted door. She won't answer."
  ],
  "story": "Root-Folk families bled a Hist root for its sap until it died. You walk through that day. A woman said that the root had asked for her and was given the last of it. It made her a giant. Seven zealots guard the place now.",
  "opens": "A grey root as high as a tower, full of bone taps, on a river bank. Five zealots live in front of it. Rings of dead strangers lie in the cups.",
- "turn": "You unhook a chain. A timber falls and the river fills two wells up to its own height, for good. Cups that lay at the bottom have floated, so you wake somewhere else.",
- "best": "In the lookout, when you see what the river would do to a cup at the bottom of the well.",
+ "turn": "You unhook a chain. A timber falls and the river fills the well and the halls beyond up to its own height, for good. What stood on a dry floor then is under water today.",
+ "best": "In the lookout, when you look through the bars at the room you need and realise that you've already sent your cup through it.",
  "ends": "The First Tap comes out of the root in your hand. You stand in the root before anybody cut it, walk a minute to daylight and wake on the bank.",
  "prize": "The First Tap, a bronze dagger that gives you the health it takes, with a chest and the last skin of sap. You keep the snake cup.",
  "shape": "A hall, then a round well with one road winding down it. At the bottom is a road that has rolled over and a corridor on its end. A far arm comes up level with the river.",
@@ -61,13 +68,13 @@
  "moves": [
   "A basket and a log on one rope.",
   "A patch and a timber, which fall once.",
-  "The river in two wells, which rises once.",
-  "A heavy gate that drops after sixteen seconds.",
+  "The river, which rises once.",
+  "A heavy gate that drops after 14 seconds.",
   "A bowl that rolls into a pit, once.",
   "Three great roots that break, once each."
  ],
  "differs": {
-  "gemin": "In Gemin you take away the noise that hides you from blind beasts. Here nothing listens for you. Water changes the whole place in both, but here it comes in and lifts cups.",
+  "gemin": "In Gemin you take away the noise that hides you from blind beasts. Here nothing listens for you. Water changes the whole place in both, but here it comes in and stops or floats a cup.",
   "imperial-ruin-22-m105": "Fort Blackdoor is about where guards look and when they turn. Here people attack on sight. What you work out is where a cup has got to.",
   "sunken-ruin-30-m101": "In Sunstone Spire light kills and you ride in a cage. Here a gold light is the way home, while the basket goes up only once you've gone.",
   "mine-m17-m112": "The Ninth Shaft goes from a dark mine to a green valley and runs once. Here the same rooms are walked in two years. Both put somebody in the nearer of two safe places."
