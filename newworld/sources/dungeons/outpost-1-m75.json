@@ -1,7 +1,7 @@
 {
  "kind": "major",
- "state": "designed",
- "length": "About three hours, 23 numbered places",
+ "state": "reviewed",
+ "length": "About three hours, 22 numbered places",
  "design": "newworld/proposals/issue-166/paper/root/design.md",
  "page": {
   "map": "newworld/proposals/issue-166/paper/root/root.js",
@@ -15,13 +15,12 @@
  "idea": "Each cup is in both times. On the Last Day it hangs on its peg. Today it may have fallen, floated or been carried off. Drinking takes you to the same cup in the other time.",
  "tricks": [
   "A fallen roof blocks a hall. Drink, walk through it on the Last Day, then drink from a cup past the spot.",
-  "A bolted room has two cups on its wall then. One has fallen through a crack into the room below. The other lies beside a chest, in a slime. You wake beside whichever you drink from.",
-  "Three cups lie outside a barred door. Each takes you to where it hung then. One peg is in the store, one is in a pen where people stab at you, one is back at the start.",
+  "Two cups lie outside a barred door. Each takes you to the peg where it hung then. One peg is free inside the store. The other is in a pen where people stab at you.",
   "Mats hide pits on the Last Day. Today the mats have rotted, so you can see where the pits are, but the far end has fallen in.",
-  "A key hangs out of reach behind stakes on the Last Day. Today the stakes have gone and the key lies among the stones. Its lock is only there then.",
+  "A key hangs out of reach behind stakes on the Last Day. A woman carries one just like it, which doesn't turn. Today the stakes have gone and the key lies among the stones.",
   "The road has rolled over. The hatch that was in the roof on the left is under your feet on the right. The row of taps shows which side.",
   "A pit with two holes up and two down is a level road with four doors, stood on its end. Broken stakes at the bottom show which end is down.",
-  "A cup that you can carry slides down a gutter through a hole too small for you. Then you wake beside it.",
+  "A cup that you can carry slides down a gutter too small for you, and you wake beside it. Of two gutters, the wide one ends broken, high over a stair.",
   "Your weight holds a basket down. Drink in it and it goes up with the cup, because you've gone.",
   "A woman behind a bolted door takes in whatever's left on a tray while nobody's there. Leave your cup on it.",
   "Unhook a chain and let the river in. It stands just as high as a room behind bars that the gutter crosses, so the cup you send down stops there.",
@@ -37,21 +36,20 @@
   "The nearer of two shelters, the first cover from two archers, has a man with two knives in it.",
   "Two gatherers run at whoever takes the first drink.",
   "A slime lies under the heap of mats that looks like the right one.",
-  "A slime is in the first hole down in the pit.",
-  "A slime that looks like a green puddle lies round a cup beside a chest."
+  "A slime is in the first hole down in the pit."
  ],
  "enemies": [
   "Two archers on the slopes at either end of a beach, who make the shelters matter.",
   "Gatherers with axes, hooks, clubs and pikes on the Last Day, who take everybody for a thief.",
   "A gatherer with a bow across a great well, who makes the open road a place to hurry.",
-  "Four voriplasms that look like part of the floor until you're within two metres.",
+  "Three voriplasms that look like part of the floor until you're within two metres.",
   "A woman with a mace who heals herself whenever she gets three steps away, in a room too small for it."
  ],
  "boss": [
   "The seventh zealot, a man with a spear. He goes behind a root to drink and comes back healed beside his cup. Put the cup on the edge of a pit and he steps back into nothing.",
-  "The Kept One, a giant that the sap made out of a gatherer. Three roots give cover. While she's away drinking, tip her bowl into a pit of stakes and she comes back there. Then her charges break the roots."
+  "The Kept One, a giant that the sap made out of a gatherer. Get a great root between you when she charges. While she's away drinking, tip her bowl into a pit of stakes and she comes back there."
  ],
- "found": "A cup with a snake on it, won from the seventh zealot halfway through. Drink and it stays behind. You wake beside it wherever it has gone. Outside it makes you hit harder for a minute.",
+ "found": "A cup with a snake on it, won from the seventh zealot halfway through. Drink and it stays behind. You wake beside it wherever it has gone.",
  "people": [
   "A woman in a collar of blue feathers sits by the cups on the Last Day. She doesn't fight. She's the boss at the end.",
   "A zealot prays aloud behind a bolted door. She won't answer."
@@ -70,13 +68,13 @@
   "A patch and a timber, which fall once.",
   "The river, which rises once.",
   "A heavy gate that drops after 14 seconds.",
-  "A bowl that rolls into a pit, once.",
-  "Three great roots that break, once each."
+  "A bowl that rolls into a pit, once."
  ],
  "differs": {
   "gemin": "In Gemin you take away the noise that hides you from blind beasts. Here nothing listens for you. Water changes the whole place in both, but here it comes in and stops or floats a cup.",
   "imperial-ruin-22-m105": "Fort Blackdoor is about where guards look and when they turn. Here people attack on sight. What you work out is where a cup has got to.",
   "sunken-ruin-30-m101": "In Sunstone Spire light kills and you ride in a cage. Here a gold light is the way home, while the basket goes up only once you've gone.",
-  "mine-m17-m112": "The Ninth Shaft goes from a dark mine to a green valley and runs once. Here the same rooms are walked in two years. Both put somebody in the nearer of two safe places."
+  "mine-m17-m112": "The Ninth Shaft goes from a dark mine to a green valley and runs once. Here the same rooms are walked in two years. Both put somebody in the nearer of two safe places.",
+  "outpost-9-m85": "Xal-Bok is about wetting stone to see what was painted on it, and reading that. Here nothing is read or painted over. You step into another year and come back wherever a cup has got to."
  }
 }

@@ -12,7 +12,7 @@ wherever it has got to since.**
 1. Each cup is in both times. You always arrive beside the cup that you drank from.
 2. Nothing crosses but whoever drinks, with what they carry.
 3. What you pick up on the Last Day is gone when you wake. What you do there changes nothing today. Whoever you killed there stays dead
-   there. You can be killed there.
+   there, and a door that you opened there stays open there. You can be killed there.
 4. **A big cup** hangs on the wall under a tap that still drips. It's full in both times and always in the same place.
 5. **A little cup** has an animal painted on it. On the Last Day each is on its own peg. Today they lie wherever three years
    have left them. Most are dry, and a dry cup can't be drunk from.
@@ -35,8 +35,7 @@ The questions that somebody will ask, with the one answer to each:
 | Leave by the front door on the Last Day | They wake on the bank. The snake cup is where they left it, and its peg takes them there |
 | Leave by the front door today with it in hand | It's put down at the door, by itself, and the line is "It won't leave the root." |
 
-**Nobody can be shut in, and the player can learn why:** wherever you can wake there's a big cup on the wall or an open way out. The one exception is the last hall, where they
-win or die.  The snake cup adds a second way, never the only one.
+**Nobody can be shut in, and the player can learn why:** wherever you can wake there's a cup to drink from or an open way out. In the last hall it's her bowl. The list of every such place is under "Nobody is shut in". The snake cup adds a second way, never the only one.
 
 ## What our lore says, and what's ours
 
@@ -71,21 +70,20 @@ last of the sap. They take every stranger for one of those thieves, so they atta
 
 A cup that can be carried and never runs dry. It stays behind where you drank. Then you wake beside it wherever it has gone without you.
 
-## The thirteen puzzles
+## The twelve puzzles
 
 1. **The fallen hall.** *The player has to realise that the hall was open then, and that a second drink brings them home past the fall.*
-2. **The cracked room.** *The player has to realise that they wake beside the cup, not in the place where they drank.*
-3. **The barred store.** *The player has to realise that a cup that has wandered takes them back to where it hung.*
-4. **The matted passage.** *The player has to realise that what's hidden in one time can be seen in the other.*
-5. **The key on the nail.** *The player has to realise that a key they can't get to on the Last Day can be reached today, and fits a lock that's only there on the Last Day.*
-6. **The road upside down.** *The player has to realise that the roof they saw is the floor they're standing on, and that left has become right.*
-7. **The road on its end.** *The player has to realise that the corridor then and the pit now are the same piece of road, so the end with the stakes is down.*
-8. **The gutter.** *The player has to realise that the snake cup can go where they can't.*
-9. **The basket.** *The player has to realise that they're what's holding the basket down, and they can stop being there.*
-10. **The door with a hatch.** *The player has to realise that if she takes cups in, she'll take the one that they're going to wake beside.*
-11. **Letting the river in.** *The player has to realise that the river will stand just as high as that room's floor, so the cup will stop there instead of running on down.*
-12. **The gate across the water.** *The player has to realise that time today goes on while they run across the dry floor then.*
-13. **The two vats.** *The player has to realise that the vat floats today, so its cup wakes them level with the ledge, and that it isn't where it stood.*
+2. **The barred store.** *The player has to realise that a cup takes them to where it hung, not to where it lies.*
+3. **The matted passage.** *The player has to realise that what's hidden in one time can be seen in the other.*
+4. **The key on the nail.** *The player has to realise that a key they can't get to on the Last Day can be reached today, and fits a lock that's only there on the Last Day.*
+5. **The road upside down.** *The player has to realise that the whole road has rolled over, so the taps still mark the side that the hatch is on.*
+6. **The road on its end.** *The player has to realise that the corridor then and the pit now are the same piece of road, so the end with the stakes is down.*
+7. **The gutter.** *The player has to realise that the snake cup can go where they can't.*
+8. **The basket.** *The player has to realise that they're what's holding the basket down, and they can stop being there.*
+9. **The door with a hatch.** *The player has to realise that if she takes cups in, she'll take the one that they're going to wake beside.*
+10. **Letting the river in.** *The player has to realise that the river will stand just as high as that room's floor, so the cup will stop there instead of running on down.*
+11. **The gate across the water.** *The player has to realise that time today goes on while they run across the dry floor then.*
+12. **The two vats.** *The player has to realise that the vat floats today, so its cup wakes them level with the ledge.*
 
 ## The boss
 

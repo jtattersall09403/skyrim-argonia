@@ -4,9 +4,9 @@
    "id": "root",
    "name": "The Bled Root",
    "levels": [
-    { "name": "The taps, today", "rooms": [ [ "hall", 4, 16, 18, 12 ], [ "hall door", 22, 21, 2, 3 ], [ "cracked room", 24, 16, 12, 12 ], [ "cage of roots", 29, 11, 6, 5 ], [ "stair up", 37, 20, 8, 4 ], [ "store", 46, 16, 10, 11 ], [ "store door", 50, 27, 2, 1 ], [ "matted passage", 48, 28, 6, 22 ], [ "way to the lip", 49, 50, 4, 7 ], [ "way to the rack", 61, 60, 4, 3 ], [ "rack room", 65, 57, 9, 9 ], [ "stair door", 74, 58, 2, 2 ] ], "ways": [], "marks": []
+    { "name": "The taps, today", "rooms": [ [ "hall", 4, 16, 18, 12 ], [ "hall door", 22, 21, 2, 3 ], [ "long room", 24, 16, 12, 12 ], [ "slatted passage", 36, 20, 9, 4 ], [ "store", 46, 16, 10, 11 ], [ "store door", 50, 27, 2, 1 ], [ "matted passage", 48, 28, 6, 22 ], [ "way to the lip", 49, 50, 4, 7 ], [ "way to the rack", 61, 60, 4, 3 ], [ "rack room", 65, 57, 9, 9 ], [ "stair door", 74, 58, 2, 2 ] ], "ways": [], "marks": []
     },
-    { "name": "The river's own height, today", "rooms": [ [ "room underneath", 24, 16, 12, 12 ], [ "low door", 36, 21, 1, 2 ], [ "lookout", 65, 69, 7, 7 ], [ "the slot", 67, 76, 4, 3 ], [ "hatch door", 72, 71, 2, 2 ], [ "hatch room", 74, 69, 4, 9 ], [ "passage from the landing", 59, 79, 7, 3 ], [ "gate room", 66, 79, 8, 8 ], [ "way to the pool", 74, 83, 5, 3 ], [ "pool hall", 79, 73, 30, 30 ], [ "slime's passage", 93, 70, 3, 3 ], [ "vat shore", 93, 67, 14, 3 ], [ "vat hall", 95, 57, 12, 10 ], [ "ledge", 107, 62, 4, 3 ], [ "quiet room", 111, 62, 7, 7 ], [ "amber door", 118, 64, 2, 3 ], [ "the Knot", 120, 52, 27, 27 ], [ "chest room", 148, 62, 6, 6 ] ], "ways": [], "marks": []
+    { "name": "The river's own height, today", "rooms": [ [ "lookout", 65, 69, 7, 7 ], [ "the slot", 67, 76, 4, 3 ], [ "hatch door", 72, 71, 2, 2 ], [ "hatch room", 74, 69, 4, 9 ], [ "passage from the landing", 59, 79, 7, 3 ], [ "gate room", 66, 79, 8, 8 ], [ "way to the pool", 74, 83, 5, 3 ], [ "pool hall", 79, 73, 30, 30 ], [ "slime's passage", 93, 70, 3, 3 ], [ "vat shore", 93, 67, 14, 3 ], [ "vat hall", 95, 57, 12, 10 ], [ "ledge", 107, 62, 4, 3 ], [ "quiet room", 111, 62, 7, 7 ], [ "amber door", 118, 64, 2, 3 ], [ "the Knot", 120, 52, 27, 27 ], [ "chest room", 148, 62, 6, 6 ] ], "ways": [], "marks": []
     },
     { "name": "The basin room, today", "rooms": [ [ "shaft", 72, 74, 2, 2 ], [ "basin room", 65, 68, 10, 10 ] ], "ways": [], "marks": []
     },
@@ -20,15 +20,9 @@
     ],
     [ "hall door", 22, 21, 2, 3, 6, 9
     ],
-    [ "cracked room", 24, 16, 12, 12, 6, 10
+    [ "long room", 24, 16, 12, 12, 6, 10
     ],
-    [ "cage of roots", 29, 11, 6, 5, 6, 9
-    ],
-    [ "room underneath", 24, 16, 12, 12, 1, 5
-    ],
-    [ "low door", 36, 21, 1, 2, 1, 3.5
-    ],
-    [ "stair up", 37, 20, 8, 4, 1, 9
+    [ "slatted passage", 36, 20, 9, 4, 6, 9
     ],
     [ "store", 46, 16, 10, 11, 6, 10
     ],
@@ -102,15 +96,11 @@
    "open": [
     [ "hall", "hall door"
     ],
-    [ "hall door", "cracked room"
+    [ "hall door", "long room"
     ],
-    [ "cracked room", "cage of roots"
+    [ "long room", "slatted passage"
     ],
-    [ "room underneath", "low door"
-    ],
-    [ "low door", "stair up"
-    ],
-    [ "stair up", "store"
+    [ "slatted passage", "store"
     ],
     [ "store", "store door"
     ],
@@ -190,6 +180,8 @@
     "key": 0,
     "wicket": 0,
     "hatch": 0,
+    "store": 0,
+    "storethen": 0,
     "leader": 0,
     "snake": "his",
     "flood": 0,
@@ -211,10 +203,6 @@
     [ "hall, far side", "hall then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
     [ "hall then", "hall, far side", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "under the floor", "under the floor then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "under the floor then", "under the floor", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
     [ "head of the mats", "works then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
@@ -282,17 +270,9 @@
     ],
     [ "works then", "lip", { "flood": 1 }, "oneway", "the cup at the foot is under water, so they wake at the water's edge"
     ],
-    [ "hall then", "under the floor", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "hall, far side", "pen then", {}
     ],
-    [ "hall then", "cage of roots", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "cage of roots", "hall, far side", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
-    ],
-    [ "under the floor", "hall then", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "under the floor", "works then", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "under the floor", "pen then", {}
+    [ "hall, far side", "works then", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
     [ "corridor then", "first hole down", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
@@ -302,11 +282,13 @@
     ],
     [ "vat hall then", "vat shore", {}, "oneway", "the vat with the white rim is out in the water and they swim"
     ],
-    [ "under the floor then", "hall then", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
+    [ "works then", "hall then", {}, "oneway", "the store is barred on this side then too"
     ],
-    [ "works then", "under the floor then", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
+    [ "head of the mats", "hall, far side", {}, "oneway", "the store is barred on this side"
     ],
-    [ "head of the mats", "under the floor", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
+    [ "hall, far side", "head of the mats", { "store": 1 }
+    ],
+    [ "hall then", "works then", { "storethen": 1 }
     ],
     [ "past the mats", "lip", {}
     ],
@@ -336,7 +318,7 @@
     ],
     [ "ledge", "quiet room", {}
     ],
-    [ "quiet room then", "Knot", { "boss": 0 }, "oneway", "she's there, and the amber is shut"
+    [ "quiet room then", "Knot", {}
     ],
     [ "Knot", "quiet room", { "boss": 1 }
     ],
@@ -402,6 +384,10 @@
     ]
    ],
    "acts": [
+    { "at": "head of the mats", "do": "unbar the store", "set": { "store": 1 }, "once": true
+    },
+    { "at": "works then", "do": "unbar the store then", "set": { "storethen": 1 }, "once": true
+    },
     { "at": "foot", "do": "take the bone key", "if": { "flood": 0 }, "set": { "key": 1 }, "once": true
     },
     { "at": "works then", "do": "unlock the little gate", "if": { "key": 1 }, "set": { "wicket": 1 }, "once": true

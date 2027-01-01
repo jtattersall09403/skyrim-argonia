@@ -16,8 +16,8 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | The hardest puzzle | A timed run through water that's going down | A corridor that stands on its end today, where the wrong door kills | No |
 | Who means no harm | Nobody | A woman on a bench, who you meet again at the end | No |
 | The boss | A crocodile eight metres long | A gatherer whom the sap made into a giant, who talks | No |
-| The stages | Three | Three | The guide asks for it |
-| What changes the last stage | The boss breaks the wall and water comes in | The cover is gone | No |
+| The stages | Three | Three, by how often she's gone to drink | The guide asks for it |
+| What changes the last stage | The boss breaks the wall and water comes in | With the bowl gone she has nowhere to go, so she doesn't leave again | No |
 | What's in the boss's room | Three low stones, a socket on each side | Three roots, a bowl, a slope and a pit of stakes | No |
 | How it ends | A hoist to a false wall | A walk through the same root before it was cut | No |
 | The sound | Water | Dripping today, running sap and voices then | No |
@@ -31,7 +31,7 @@ These are read from their cards in `newworld/sources/dungeons/`.
 | Dungeon | What's alike | How it's used differently |
 |---|---|---|
 | Gemin | The water of a whole place changes once, for good | There a river stops and its noise goes, which takes away your cover. Here a river comes in and stops a cup |
-| | Pillars stop the boss | There they hide you. Here they break under her charge, which is when you hit her |
+| | Pillars stop the boss | There they hide you. Here she runs into them, which is when you hit her |
 | Ninth Shaft | Somebody already stands in the nearer of two places where you'd be safe | There it's beside a track, for a cart. Here it's a shelter on the beach. An ordinary part |
 | | A string of cups, a wire | No wires here. The darts are told by taps of another colour |
 | Sunstone Spire | You ride or send something up a shaft | There you ride in a cage. Here nobody can ride. The basket goes up only once you've gone |
