@@ -4,15 +4,15 @@
    "id": "root",
    "name": "The Bled Root",
    "levels": [
-    { "name": "The taps, today", "rooms": [ [ "hall", 4, 16, 18, 12 ], [ "hall door", 22, 21, 2, 3 ], [ "cracked room", 24, 16, 12, 12 ], [ "stair up", 37, 20, 8, 4 ], [ "store", 46, 16, 10, 11 ], [ "store door", 50, 27, 2, 1 ], [ "matted passage", 48, 28, 6, 22 ], [ "way to the lip", 49, 50, 4, 7 ], [ "way to the rack", 61, 60, 4, 3 ], [ "rack room", 65, 57, 9, 9 ] ], "ways": [], "marks": []
+    { "name": "The taps, today", "rooms": [ [ "hall", 4, 16, 18, 12 ], [ "hall door", 22, 21, 2, 3 ], [ "cracked room", 24, 16, 12, 12 ], [ "cage of roots", 29, 11, 6, 5 ], [ "stair up", 37, 20, 8, 4 ], [ "store", 46, 16, 10, 11 ], [ "store door", 50, 27, 2, 1 ], [ "matted passage", 48, 28, 6, 22 ], [ "way to the lip", 49, 50, 4, 7 ], [ "way to the rack", 61, 60, 4, 3 ], [ "rack room", 65, 57, 9, 9 ], [ "stair door", 74, 58, 2, 2 ] ], "ways": [], "marks": []
     },
-    { "name": "The far arm, today", "rooms": [ [ "room underneath", 24, 16, 12, 12 ], [ "low door", 36, 21, 1, 2 ], [ "lookout", 65, 69, 7, 7 ], [ "shelf passage", 60, 80, 6, 3 ], [ "gate room", 66, 79, 8, 8 ], [ "way to the round road", 74, 83, 9, 3 ], [ "far round road", 79, 73, 30, 30 ], [ "short passage", 93, 70, 3, 3 ], [ "hatch room", 89, 60, 9, 10 ], [ "shrine", 99, 60, 11, 10 ], [ "quiet room", 111, 62, 7, 7 ], [ "amber door", 118, 64, 2, 3 ], [ "the Knot", 120, 52, 27, 27 ], [ "chest room", 148, 62, 6, 6 ] ], "ways": [], "marks": []
+    { "name": "The river's own height, today", "rooms": [ [ "room underneath", 24, 16, 12, 12 ], [ "low door", 36, 21, 1, 2 ], [ "lookout", 65, 69, 7, 7 ], [ "the slot", 67, 76, 4, 3 ], [ "hatch door", 72, 71, 2, 2 ], [ "hatch room", 74, 69, 4, 9 ], [ "passage from the landing", 59, 79, 7, 3 ], [ "gate room", 66, 79, 8, 8 ], [ "way to the pool", 74, 83, 5, 3 ], [ "pool hall", 79, 73, 30, 30 ], [ "slime's passage", 93, 70, 3, 3 ], [ "vat shore", 93, 67, 14, 3 ], [ "vat hall", 95, 57, 12, 10 ], [ "ledge", 107, 62, 4, 3 ], [ "quiet room", 111, 62, 7, 7 ], [ "amber door", 118, 64, 2, 3 ], [ "the Knot", 120, 52, 27, 27 ], [ "chest room", 148, 62, 6, 6 ] ], "ways": [], "marks": []
     },
-    { "name": "The vat room, today", "rooms": [ [ "shaft", 72, 74, 2, 2 ], [ "vat room", 65, 68, 10, 10 ] ], "ways": [], "marks": []
+    { "name": "The basin room, today", "rooms": [ [ "shaft", 72, 74, 2, 2 ], [ "basin room", 65, 68, 10, 10 ] ], "ways": [], "marks": []
     },
-    { "name": "The turned road, today", "rooms": [ [ "under the road", 63, 65, 1, 5 ], [ "turned road", 64, 65, 20, 5 ], [ "crawl", 78, 66, 8, 2 ], [ "pit", 86, 64, 6, 6 ] ], "ways": [], "marks": []
+    { "name": "The turned road, today", "rooms": [ [ "under the road", 63, 65, 1, 5 ], [ "turned road", 64, 65, 20, 5 ], [ "crawl", 78, 67, 8, 2 ], [ "pit", 86, 64, 6, 6 ] ], "ways": [], "marks": []
     },
-    { "name": "The tipped room, today", "rooms": [ [ "hollow", 84, 71, 9, 9 ] ], "ways": [], "marks": []
+    { "name": "The tipped room, today", "rooms": [ [ "tipped room", 84, 71, 9, 9 ], [ "leader's tunnel", 78, 71, 6, 2 ], [ "tunnel north", 78, 63, 2, 8 ], [ "leader's stair", 76, 56, 6, 7 ] ], "ways": [], "marks": []
     }
    ],
    "boxes": [
@@ -21,6 +21,8 @@
     [ "hall door", 22, 21, 2, 3, 6, 9
     ],
     [ "cracked room", 24, 16, 12, 12, 6, 10
+    ],
+    [ "cage of roots", 29, 11, 6, 5, 6, 9
     ],
     [ "room underneath", 24, 16, 12, 12, 1, 5
     ],
@@ -32,7 +34,7 @@
     ],
     [ "store door", 50, 27, 2, 1, 6, 9
     ],
-    [ "matted passage", 48, 28, 6, 22, 2, 9
+    [ "matted passage", 48, 28, 6, 22, 1.5, 9
     ],
     [ "way to the lip", 49, 50, 4, 7, 6, 10
     ],
@@ -42,27 +44,35 @@
     ],
     [ "rack room", 65, 57, 9, 9, 6, 10
     ],
+    [ "stair door", 74, 58, 2, 2, 6, 9
+    ],
     [ "lookout", 65, 69, 7, 7, 3, 6.5
+    ],
+    [ "the slot", 67, 76, 4, 3, 1.75, 5
+    ],
+    [ "hatch door", 72, 71, 2, 2, 3, 6
+    ],
+    [ "hatch room", 74, 69, 4, 9, 3, 6.5
     ],
     [ "shaft", 72, 74, 2, 2, -6, 6.5
     ],
-    [ "vat room", 65, 68, 10, 10, -6, -1.5
+    [ "basin room", 65, 68, 10, 10, -6, -1.5
     ],
-    [ "cage", 57, 80, 3, 3, -12, 3.5
+    [ "passage from the landing", 59, 79, 7, 3, 0.5, 3.5
     ],
-    [ "shelf passage", 60, 80, 6, 3, 0.5, 3.5
+    [ "gate room", 66, 79, 8, 8, 0.5, 4.5
     ],
-    [ "gate room", 66, 79, 8, 8, 0.5, 4
+    [ "way to the pool", 74, 83, 5, 3, 0.5, 4
     ],
-    [ "way to the round road", 74, 83, 9, 3, 0.5, 4
+    [ "pool hall", 79, 73, 30, 30, -7, 7.5
     ],
-    [ "far round road", 79, 73, 30, 30, 0.5, 7.5
+    [ "slime's passage", 93, 70, 3, 3, 0.5, 4
     ],
-    [ "short passage", 93, 70, 3, 3, 3, 6
+    [ "vat shore", 93, 67, 14, 3, 0.5, 7
     ],
-    [ "hatch room", 89, 60, 9, 10, 3, 7
+    [ "vat hall", 95, 57, 12, 10, -6, 7
     ],
-    [ "shrine", 99, 60, 11, 10, 3, 7
+    [ "ledge", 107, 62, 4, 3, 1, 6
     ],
     [ "quiet room", 111, 62, 7, 7, 3, 6
     ],
@@ -76,17 +86,25 @@
     ],
     [ "turned road", 64, 65, 20, 5, -12, -7
     ],
-    [ "crawl", 78, 66, 8, 2, -15, -13
+    [ "crawl", 78, 67, 8, 2, -15, -13
     ],
-    [ "pit", 86, 64, 6, 6, -33, -10
+    [ "pit", 86, 64, 6, 6, -33, -2
     ],
-    [ "hollow", 84, 71, 9, 9, -25, -19
+    [ "tipped room", 84, 71, 9, 9, -25, -19
+    ],
+    [ "leader's tunnel", 78, 71, 6, 2, -25, -22
+    ],
+    [ "tunnel north", 78, 63, 2, 8, -25, -22
+    ],
+    [ "leader's stair", 76, 56, 6, 7, -25, 9
     ]
    ],
    "open": [
     [ "hall", "hall door"
     ],
     [ "hall door", "cracked room"
+    ],
+    [ "cracked room", "cage of roots"
     ],
     [ "room underneath", "low door"
     ],
@@ -106,6 +124,16 @@
     ],
     [ "way to the rack", "rack room"
     ],
+    [ "rack room", "stair door"
+    ],
+    [ "stair door", "leader's stair"
+    ],
+    [ "leader's stair", "tunnel north"
+    ],
+    [ "tunnel north", "leader's tunnel"
+    ],
+    [ "leader's tunnel", "tipped room"
+    ],
     [ "the Throat", "under the road"
     ],
     [ "under the road", "turned road"
@@ -114,27 +142,39 @@
     ],
     [ "crawl", "pit"
     ],
-    [ "pit", "hollow"
+    [ "pit", "tipped room"
+    ],
+    [ "lookout", "the slot"
+    ],
+    [ "the slot", "gate room"
+    ],
+    [ "lookout", "hatch door"
+    ],
+    [ "hatch door", "hatch room"
+    ],
+    [ "hatch room", "shaft"
     ],
     [ "lookout", "shaft"
     ],
-    [ "shaft", "vat room"
+    [ "shaft", "basin room"
     ],
-    [ "cage", "shelf passage"
+    [ "the Throat", "passage from the landing"
     ],
-    [ "shelf passage", "gate room"
+    [ "passage from the landing", "gate room"
     ],
-    [ "gate room", "way to the round road"
+    [ "gate room", "way to the pool"
     ],
-    [ "way to the round road", "far round road"
+    [ "way to the pool", "pool hall"
     ],
-    [ "far round road", "short passage"
+    [ "pool hall", "slime's passage"
     ],
-    [ "short passage", "hatch room"
+    [ "slime's passage", "vat shore"
     ],
-    [ "hatch room", "shrine"
+    [ "vat shore", "vat hall"
     ],
-    [ "shrine", "quiet room"
+    [ "vat hall", "ledge"
+    ],
+    [ "ledge", "quiet room"
     ],
     [ "quiet room", "amber door"
     ],
@@ -147,7 +187,6 @@
    "goal": "first day",
    "exit": "bank",
    "state": {
-    "storedoor": 0,
     "key": 0,
     "wicket": 0,
     "hatch": 0,
@@ -155,110 +194,149 @@
     "snake": "his",
     "flood": 0,
     "lookoutdoor": 0,
-    "lookoutthen": 0,
-    "gate1": 0,
-    "handle": 0,
-    "gate2": 0,
+    "bolts": 0,
+    "bar": 0,
+    "polegate": 0,
     "keeper": 1,
-    "shrinedoor": 0,
     "boss": 0,
-    "tap": 0,
-    "never": 0
+    "tap": 0
    },
    "links": [
     [ "bank", "hall, near side", {}
     ],
-    [ "hall, near side", "hall then", {}
+    [ "hall, near side", "hall then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "hall, far side", "hall then", {}
+    [ "hall then", "hall, near side", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "under the floor", "under the floor then", {}
+    [ "hall, far side", "hall then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "store", "works then", {}
+    [ "hall then", "hall, far side", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "lip", "works then", {}
+    [ "under the floor", "under the floor then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "foot", "works then", {}
+    [ "under the floor then", "under the floor", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "turned road", "road then", {}
+    [ "head of the mats", "works then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "rim", "far road then", {}
+    [ "works then", "head of the mats", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "first hole", "far road then", {}
+    [ "past the mats", "works then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "tipped room", "far road then", {}
+    [ "works then", "past the mats", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "third hole", "far road then", {}
+    [ "lip", "works then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "vat room", "vat room then", {}
+    [ "works then", "lip", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "narrow well", "works then", {}
+    [ "turned road", "road then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "lookout", "lookout then", {}
+    [ "road then", "turned road", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "shelf", "shelf then", {}
+    [ "pit's edge", "corridor then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "gate room", "gate room then", {}
+    [ "corridor then", "pit's edge", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "hatch room", "hatch room then", {}
+    [ "first hole down", "corridor then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "shrine", "shrine then", {}
+    [ "corridor then", "first hole down", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "quiet room", "shrine then", {}
+    [ "tipped room", "corridor then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "corridor then", "tipped room", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "basin room", "basin room then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "basin room then", "basin room", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "hatch room", "hatch room then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "hatch room then", "hatch room", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "lookout", "lookout then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "lookout then", "lookout", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "gate room", "gate room then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "gate room then", "gate room", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "near shore", "gate room then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "gate room then", "near shore", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "far shore", "gate room then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "gate room then", "far shore", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "vat shore", "vat hall then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "vat hall then", "vat shore", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "quiet room", "quiet room then", { "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "quiet room then", "quiet room", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "foot", "works then", { "flood": 0, "snake": [ "his", "lip", "foot", "tipped room", "basin room", "hatch room", "lookout", "gate room", "near shore", "far shore", "vat shore", "ledge", "quiet room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "works then", "foot", { "flood": 0 }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "works then", "lip", { "flood": 1 }, "oneway", "the cup at the foot is under water, so they wake at the water's edge"
     ],
     [ "hall then", "under the floor", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "hall then", "hall, far side", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "hall then", "cage of roots", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "cage of roots", "hall, far side", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
     ],
     [ "under the floor", "hall then", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
     [ "under the floor", "works then", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "works then", "under the floor", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "under the floor", "pen then", {}
     ],
-    [ "under the floor", "store", { "storedoor": 1 }
+    [ "corridor then", "first hole down", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "hall, far side", "under the floor", { "never": 1 }
+    [ "corridor then", "tipped room", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "vat hall then", "ledge", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "vat hall then", "vat shore", {}, "oneway", "the vat with the white rim is out in the water and they swim"
+    ],
+    [ "under the floor then", "hall then", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
+    ],
+    [ "works then", "under the floor then", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
+    ],
+    [ "head of the mats", "under the floor", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
+    ],
+    [ "past the mats", "lip", {}
     ],
     [ "works then", "road then", { "wicket": 1 }
     ],
-    [ "turned road", "rim", { "hatch": 1 }
+    [ "turned road", "pit's edge", { "hatch": 1 }
     ],
-    [ "far road then", "first hole", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "tipped room", "lip", { "leader": 1 }
     ],
-    [ "far road then", "tipped room", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "far road then", "third hole", {}, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "narrow well", { "flood": 0 }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "shelf", { "flood": 1 }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "foot", "lip", { "flood": 1 }, "oneway", "they swim up, and the broken road comes up out of the water"
-    ],
-    [ "narrow well", "shelf", { "flood": 1 }, "oneway", "they swim up to it, and it's a long drop before the water is there"
-    ],
-    [ "lip", "foot", {}, "oneway", "a fall, or a dive"
+    [ "hatch room", "lookout", { "bolts": 1 }
     ],
     [ "lookout", "lip", { "lookoutdoor": 1 }
     ],
-    [ "lookout then", "works then", { "lookoutthen": 1 }
+    [ "lookout then", "works then", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
     ],
-    [ "shelf", "lip", { "flood": 1 }, "oneway", "out of the window into the water; the window is under a lip"
+    [ "hatch room then", "lookout then", { "bar": 1 }
     ],
-    [ "shelf", "gate room", { "gate1": 1 }
+    [ "gate room", "lip", {}, "oneway", "a bolt or bar on this side. Once it's off, going back through it only gives more ways"
     ],
-    [ "shelf then", "works then", {}, "oneway", "a drop"
+    [ "gate room", "near shore", {}
     ],
-    [ "lip", "hatch room", { "snake": "gate room", "handle": 1 }, "oneway", "a race: the handle, up the road, two drinks and through before the gate is down"
+    [ "far shore", "vat shore", { "polegate": 1 }
     ],
-    [ "hatch room", "gate room", { "gate2": 1 }
+    [ "vat shore", "far shore", {}, "oneway", "a handle on this side opens the gate for good"
     ],
-    [ "hatch room", "shrine", { "shrinedoor": 1 }
+    [ "ledge", "vat shore", {}, "oneway", "a drop into the water"
     ],
-    [ "shrine", "quiet room", {}
+    [ "ledge", "quiet room", {}
     ],
-    [ "shrine then", "Knot", { "boss": 0 }, "oneway", "the amber is shut"
+    [ "quiet room then", "Knot", { "boss": 0 }, "oneway", "she's there, and the amber is shut"
     ],
     [ "Knot", "quiet room", { "boss": 1 }
     ],
@@ -276,85 +354,61 @@
     ],
     [ "works then", "foot", { "snake": "foot" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "turned road", "works then", { "snake": "turned road" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "turned road", { "snake": "turned road" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "rim", "works then", { "snake": "rim" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "rim", { "snake": "rim" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "first hole", "works then", { "snake": "first hole" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "first hole", { "snake": "first hole" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
     [ "tipped room", "works then", { "snake": "tipped room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
     [ "works then", "tipped room", { "snake": "tipped room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "third hole", "works then", { "snake": "third hole" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "basin room", "works then", { "snake": "basin room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "works then", "third hole", { "snake": "third hole" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "vat room", "works then", { "snake": "vat room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "vat room", { "snake": "vat room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "narrow well", "works then", { "snake": "narrow well" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "narrow well", { "snake": "narrow well" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "lookout", "works then", { "snake": "lookout" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "lookout", { "snake": "lookout" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "shelf", "works then", { "snake": "shelf" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "shelf", { "snake": "shelf" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "gate room", "works then", { "snake": "gate room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
-    ],
-    [ "works then", "gate room", { "snake": "gate room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "works then", "basin room", { "snake": "basin room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
     [ "hatch room", "works then", { "snake": "hatch room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
     [ "works then", "hatch room", { "snake": "hatch room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "shrine", "works then", { "snake": "shrine" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "lookout", "works then", { "snake": "lookout" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "works then", "shrine", { "snake": "shrine" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "works then", "lookout", { "snake": "lookout" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "store", "works then", { "snake": "store" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "gate room", "works then", { "snake": "gate room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "works then", "store", { "snake": "store" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "works then", "gate room", { "snake": "gate room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "under the floor", "works then", { "snake": "under the floor" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "near shore", "works then", { "snake": "near shore" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "works then", "under the floor", { "snake": "under the floor" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "works then", "near shore", { "snake": "near shore" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "far shore", "works then", { "snake": "far shore" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "works then", "far shore", { "snake": "far shore" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "vat shore", "works then", { "snake": "vat shore" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "works then", "vat shore", { "snake": "vat shore" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "ledge", "works then", { "snake": "ledge" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    ],
+    [ "works then", "ledge", { "snake": "ledge" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
     [ "quiet room", "works then", { "snake": "quiet room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
     [ "works then", "quiet room", { "snake": "quiet room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "lip", "works then", { "snake": [ "vat room", "gate room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "lip", "works then", { "snake": [ "basin room", "gate room" ] }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "vat room", "works then", { "snake": "lookout" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "basin room", "works then", { "snake": "hatch room" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ],
-    [ "hatch room", "works then", { "snake": "shrine" }, "oneway", "drinking takes them, and nothing brings them back the same way"
+    [ "hatch room", "works then", { "snake": "lookout" }, "oneway", "drinking takes them, and nothing brings them back the same way"
     ]
    ],
    "acts": [
-    { "at": "store", "do": "unbar the store door", "set": { "storedoor": 1 }, "once": true
-    },
     { "at": "foot", "do": "take the bone key", "if": { "flood": 0 }, "set": { "key": 1 }, "once": true
     },
     { "at": "works then", "do": "unlock the little gate", "if": { "key": 1 }, "set": { "wicket": 1 }, "once": true
     },
     { "at": "turned road", "do": "find the hatch under the mats", "set": { "hatch": 1 }, "once": true
     },
-    { "at": "tipped room", "do": "beat the seventh zealot", "set": { "leader": 1 }, "once": true
-    },
-    { "at": "tipped room", "do": "take the snake cup", "if": { "leader": 1, "snake": "his" }, "set": { "snake": "hand" }, "once": true
+    { "at": "tipped room", "do": "beat the seventh zealot", "set": { "leader": 1, "snake": "hand" }, "once": true
     },
     { "at": "lip", "do": "drink the snake cup, lip", "if": { "snake": "hand" }, "set": { "snake": "lip" }
     },
@@ -364,121 +418,89 @@
     },
     { "at": "foot", "do": "pick it up, foot", "if": { "snake": "foot" }, "set": { "snake": "hand" }
     },
-    { "at": "turned road", "do": "drink the snake cup, turned road", "if": { "snake": "hand" }, "set": { "snake": "turned road" }
-    },
-    { "at": "turned road", "do": "pick it up, turned road", "if": { "snake": "turned road" }, "set": { "snake": "hand" }
-    },
-    { "at": "rim", "do": "drink the snake cup, rim", "if": { "snake": "hand" }, "set": { "snake": "rim" }
-    },
-    { "at": "rim", "do": "pick it up, rim", "if": { "snake": "rim" }, "set": { "snake": "hand" }
-    },
-    { "at": "first hole", "do": "drink the snake cup, first hole", "if": { "snake": "hand" }, "set": { "snake": "first hole" }
-    },
-    { "at": "first hole", "do": "pick it up, first hole", "if": { "snake": "first hole" }, "set": { "snake": "hand" }
-    },
     { "at": "tipped room", "do": "drink the snake cup, tipped room", "if": { "snake": "hand" }, "set": { "snake": "tipped room" }
     },
     { "at": "tipped room", "do": "pick it up, tipped room", "if": { "snake": "tipped room" }, "set": { "snake": "hand" }
     },
-    { "at": "third hole", "do": "drink the snake cup, third hole", "if": { "snake": "hand" }, "set": { "snake": "third hole" }
+    { "at": "basin room", "do": "drink the snake cup, basin room", "if": { "snake": "hand" }, "set": { "snake": "basin room" }
     },
-    { "at": "third hole", "do": "pick it up, third hole", "if": { "snake": "third hole" }, "set": { "snake": "hand" }
-    },
-    { "at": "vat room", "do": "drink the snake cup, vat room", "if": { "snake": "hand" }, "set": { "snake": "vat room" }
-    },
-    { "at": "vat room", "do": "pick it up, vat room", "if": { "snake": "vat room" }, "set": { "snake": "hand" }
-    },
-    { "at": "narrow well", "do": "drink the snake cup, narrow well", "if": { "snake": "hand" }, "set": { "snake": "narrow well" }
-    },
-    { "at": "narrow well", "do": "pick it up, narrow well", "if": { "snake": "narrow well" }, "set": { "snake": "hand" }
-    },
-    { "at": "lookout", "do": "drink the snake cup, lookout", "if": { "snake": "hand" }, "set": { "snake": "lookout" }
-    },
-    { "at": "lookout", "do": "pick it up, lookout", "if": { "snake": "lookout" }, "set": { "snake": "hand" }
-    },
-    { "at": "shelf", "do": "drink the snake cup, shelf", "if": { "snake": "hand" }, "set": { "snake": "shelf" }
-    },
-    { "at": "shelf", "do": "pick it up, shelf", "if": { "snake": "shelf" }, "set": { "snake": "hand" }
-    },
-    { "at": "gate room", "do": "drink the snake cup, gate room", "if": { "snake": "hand" }, "set": { "snake": "gate room" }
-    },
-    { "at": "gate room", "do": "pick it up, gate room", "if": { "snake": "gate room" }, "set": { "snake": "hand" }
+    { "at": "basin room", "do": "pick it up, basin room", "if": { "snake": "basin room" }, "set": { "snake": "hand" }
     },
     { "at": "hatch room", "do": "drink the snake cup, hatch room", "if": { "snake": "hand" }, "set": { "snake": "hatch room" }
     },
     { "at": "hatch room", "do": "pick it up, hatch room", "if": { "snake": "hatch room" }, "set": { "snake": "hand" }
     },
-    { "at": "shrine", "do": "drink the snake cup, shrine", "if": { "snake": "hand" }, "set": { "snake": "shrine" }
+    { "at": "lookout", "do": "drink the snake cup, lookout", "if": { "snake": "hand" }, "set": { "snake": "lookout" }
     },
-    { "at": "shrine", "do": "pick it up, shrine", "if": { "snake": "shrine" }, "set": { "snake": "hand" }
+    { "at": "lookout", "do": "pick it up, lookout", "if": { "snake": "lookout" }, "set": { "snake": "hand" }
     },
-    { "at": "store", "do": "drink the snake cup, store", "if": { "snake": "hand" }, "set": { "snake": "store" }
+    { "at": "gate room", "do": "drink the snake cup, gate room", "if": { "snake": "hand" }, "set": { "snake": "gate room" }
     },
-    { "at": "store", "do": "pick it up, store", "if": { "snake": "store" }, "set": { "snake": "hand" }
+    { "at": "gate room", "do": "pick it up, gate room", "if": { "snake": "gate room" }, "set": { "snake": "hand" }
     },
-    { "at": "under the floor", "do": "drink the snake cup, under the floor", "if": { "snake": "hand" }, "set": { "snake": "under the floor" }
+    { "at": "near shore", "do": "drink the snake cup, near shore", "if": { "snake": "hand" }, "set": { "snake": "near shore" }
     },
-    { "at": "under the floor", "do": "pick it up, under the floor", "if": { "snake": "under the floor" }, "set": { "snake": "hand" }
+    { "at": "near shore", "do": "pick it up, near shore", "if": { "snake": "near shore" }, "set": { "snake": "hand" }
+    },
+    { "at": "far shore", "do": "drink the snake cup, far shore", "if": { "snake": "hand" }, "set": { "snake": "far shore" }
+    },
+    { "at": "far shore", "do": "pick it up, far shore", "if": { "snake": "far shore" }, "set": { "snake": "hand" }
+    },
+    { "at": "vat shore", "do": "drink the snake cup, vat shore", "if": { "snake": "hand" }, "set": { "snake": "vat shore" }
+    },
+    { "at": "vat shore", "do": "pick it up, vat shore", "if": { "snake": "vat shore" }, "set": { "snake": "hand" }
+    },
+    { "at": "ledge", "do": "drink the snake cup, ledge", "if": { "snake": "hand" }, "set": { "snake": "ledge" }
+    },
+    { "at": "ledge", "do": "pick it up, ledge", "if": { "snake": "ledge" }, "set": { "snake": "hand" }
     },
     { "at": "quiet room", "do": "drink the snake cup, quiet room", "if": { "snake": "hand" }, "set": { "snake": "quiet room" }
     },
     { "at": "quiet room", "do": "pick it up, quiet room", "if": { "snake": "quiet room" }, "set": { "snake": "hand" }
     },
-    { "at": "lip", "do": "drink by the gutter", "if": { "snake": "hand", "flood": 0 }, "set": { "snake": "vat room" }
+    { "at": "lip", "do": "drink in the gutter", "if": { "snake": "hand", "flood": 0 }, "set": { "snake": "basin room" }
     },
-    { "at": "lip", "do": "drink by the full gutter", "if": { "snake": "hand", "flood": 1 }, "set": { "snake": "gate room" }
+    { "at": "lip", "do": "drink in the full gutter", "if": { "snake": "hand", "flood": 1 }, "set": { "snake": "gate room" }
     },
-    { "at": "vat room", "do": "drink in the basket", "if": { "snake": "hand", "flood": 0 }, "set": { "snake": "lookout" }
+    { "at": "basin room", "do": "drink in the basket", "if": { "snake": "hand", "flood": 0 }, "set": { "snake": "hatch room" }
     },
-    { "at": "hatch room", "do": "drink at the hatch", "if": { "snake": "hand", "keeper": 1 }, "set": { "snake": "shrine" }
+    { "at": "hatch room", "do": "drink at the tray", "if": { "snake": "hand", "keeper": 1 }, "set": { "snake": "lookout" }
+    },
+    { "at": "lookout", "do": "beat the sixth zealot", "set": { "keeper": 0 }, "once": true
+    },
+    { "at": "lookout then", "do": "unbar the hatch room then", "set": { "bar": 1 }, "once": true
+    },
+    { "at": "lookout", "do": "draw the bolts", "set": { "bolts": 1 }, "once": true
     },
     { "at": "lookout", "do": "unbar the lookout", "set": { "lookoutdoor": 1 }, "once": true
-    },
-    { "at": "lookout then", "do": "unbar the lookout then", "set": { "lookoutthen": 1 }, "once": true
     },
     { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "hand" }, "set": { "flood": 1 }
     },
     { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "foot" }, "set": { "flood": 1, "snake": "lip" }
     },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "narrow well" }, "set": { "flood": 1, "snake": "shelf" }
-    },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "vat room" }, "set": { "flood": 1, "snake": "gate room" }
-    },
     { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "lip" }, "set": { "flood": 1 }
-    },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "turned road" }, "set": { "flood": 1 }
-    },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "rim" }, "set": { "flood": 1 }
-    },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "first hole" }, "set": { "flood": 1 }
     },
     { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "tipped room" }, "set": { "flood": 1 }
     },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "third hole" }, "set": { "flood": 1 }
-    },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "lookout" }, "set": { "flood": 1 }
-    },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "shelf" }, "set": { "flood": 1 }
-    },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "gate room" }, "set": { "flood": 1 }
+    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "basin room" }, "set": { "flood": 1, "snake": "gate room" }
     },
     { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "hatch room" }, "set": { "flood": 1 }
     },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "shrine" }, "set": { "flood": 1 }
+    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "lookout" }, "set": { "flood": 1 }
     },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "store" }, "set": { "flood": 1 }
+    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "gate room" }, "set": { "flood": 1 }
     },
-    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "under the floor" }, "set": { "flood": 1 }
+    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "near shore" }, "set": { "flood": 1 }
+    },
+    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "far shore" }, "set": { "flood": 1 }
+    },
+    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "vat shore" }, "set": { "flood": 1 }
+    },
+    { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "ledge" }, "set": { "flood": 1 }
     },
     { "at": "lookout", "do": "let the river in", "if": { "flood": 0, "snake": "quiet room" }, "set": { "flood": 1 }
     },
-    { "at": "gate room", "do": "lift the bar", "set": { "gate1": 1 }, "once": true
-    },
-    { "at": "lip", "do": "pull the handle", "set": { "handle": 1 }, "once": true
-    },
-    { "at": "hatch room", "do": "open the gate from inside", "set": { "gate2": 1 }, "once": true
-    },
-    { "at": "shrine", "do": "beat the woman behind the hatch", "set": { "keeper": 0, "shrinedoor": 1 }, "once": true
+    { "at": "near shore", "do": "pull the handle and run across then", "set": { "polegate": 1 }, "once": true
     },
     { "at": "Knot", "do": "beat the Kept One", "set": { "boss": 1 }, "once": true
     },
@@ -490,12 +512,11 @@
     "unlock the little gate",
     "find the hatch under the mats",
     "beat the seventh zealot",
-    "take the snake cup",
-    "drink by the gutter",
+    "drink in the gutter",
     "drink in the basket",
+    "drink at the tray",
     "let the river in",
-    "pull the handle",
-    "drink at the hatch",
+    "pull the handle and run across then",
     "beat the Kept One",
     "pull the First Tap"
    ]
