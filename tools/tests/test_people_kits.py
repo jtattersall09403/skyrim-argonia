@@ -3,6 +3,7 @@ walk's files hold nothing that is not our own (issue 168)."""
 import json
 import os
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -161,3 +162,17 @@ def test_the_view_a_score_is_of_is_our_half_of_its_pair(tmp_path, monkeypatch):
     red, _, blue = Image.open(got[0][1]).getpixel((5, 45))
     assert blue > 200 and red < 60
     assert P.studied(repo, "red-clay") and not P.studied(repo, "ayleid") and P.compared("ayleid", {"id": "x"}, tmp_path) == []
+
+
+def test_only_its_own_checkouts_are_taken_away(tmp_path, monkeypatch):
+    (tmp_path / "kits/velothi").mkdir(parents=True)
+    (tmp_path / "work").mkdir()
+    monkeypatch.setattr(P, "CHECKOUTS", tmp_path / "kits")
+    monkeypatch.setattr(P.subprocess, "run", lambda *a, **k: None)
+    monkeypatch.chdir(tmp_path / "work")
+    for other in (Path(""), tmp_path / "work", tmp_path / "kits"):
+        with pytest.raises(SystemExit):
+            P.away(other)
+    assert (tmp_path / "work").exists()
+    P.away(tmp_path / "kits/velothi")
+    assert not (tmp_path / "kits/velothi").exists()

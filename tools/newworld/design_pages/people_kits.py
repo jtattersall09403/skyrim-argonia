@@ -87,7 +87,7 @@ def git(at: Path, *words) -> str:
 
 def checkout(lane: str, latest: bool = False) -> Path:
     """The kit as it was when its export was made, with the explorer and the shared code of the kit repository's main, and the export in it."""
-    city, at = f"show-{lane}", Path.home() / ".argonia/scratch/people-kits" / lane
+    city, at = f"show-{lane}", CHECKOUTS / lane
     git(REPO, "fetch", "-q", "origin")
     try:
         made = json.loads(git(REPO, "show", f"origin/export/{city}:manifest.json"))["made_at"]
@@ -119,7 +119,12 @@ def unmade(draft: Path) -> list:
     return sorted({n for r in rows if (n := r.get("mesh") or r.get("key") or "").startswith("ARG") and n.lower() not in held})
 
 
+CHECKOUTS = Path.home() / ".argonia/scratch/people-kits"      # the checkouts this tool makes, and the only ones it takes away
+
+
 def away(at: Path) -> None:
+    if at.resolve().parent != CHECKOUTS.resolve():
+        raise SystemExit(f"{at} is no checkout of this tool's own, which lie in {CHECKOUTS}: nothing is taken away")
     if at.exists():
         subprocess.run(["git", "-C", str(REPO), "worktree", "remove", "--force", str(at)], check=False)
         shutil.rmtree(at, ignore_errors=True)
