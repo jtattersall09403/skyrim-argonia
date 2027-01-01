@@ -4,17 +4,17 @@
    "id": "xalbok",
    "name": "Xal-Bok",
    "levels": [
-    { "name": "The Dry House", "rooms": [ [ "pupil passage", 23, 40, 2, 6 ], [ "blank hall", 14, 30, 20, 10 ], [ "trunk door", 34, 34, 1, 2 ], [ "waiting room", 35, 30, 8, 9 ], [ "way north", 36, 27, 2, 3 ], [ "barred gallery", 29, 19, 9, 8 ], [ "first store", 39, 21, 3, 4 ], [ "way to the floor", 36, 16, 2, 3 ], [ "dropping floor", 20, 6, 20, 10 ], [ "way west", 16, 9, 4, 3 ], [ "room of stools", 9, 6, 7, 9 ], [ "second store", 5, 8, 3, 4 ], [ "way down to the pool", 10, 15, 3, 4 ], [ "still pool", 4, 19, 14, 10 ] ], "ways": [], "marks": []
+    { "name": "The Dry House", "rooms": [ [ "pupil passage", 23, 40, 2, 6 ], [ "blank hall", 14, 30, 20, 10 ], [ "trunk door", 34, 34, 1, 2 ], [ "waiting room", 35, 30, 8, 9 ], [ "way north", 36, 27, 2, 3 ], [ "barred gallery", 29, 19, 9, 8 ], [ "first store", 39, 21, 3, 4 ], [ "way to the floor", 36, 16, 2, 3 ], [ "dropping floor", 20, 6, 20, 10 ], [ "way west", 16, 9, 4, 3 ], [ "room of stools", 9, 6, 7, 9 ], [ "second store", 5, 8, 3, 4 ], [ "way down to the pool", 13, 15, 3, 3 ], [ "still pool", 4, 18, 14, 11 ] ], "ways": [], "marks": []
     },
     { "name": "The keepers' stair and the great door", "rooms": [ [ "way to the great door", 23, 28, 2, 20 ] ], "ways": [], "marks": []
     },
     { "name": "The cistern", "rooms": [ [ "cistern", 23, 6, 14, 10 ], [ "cistern steps", 37, 7, 4, 3 ], [ "cistern stair", 41, 7, 3, 9 ] ], "ways": [], "marks": []
     },
-    { "name": "The Tanks", "rooms": [ [ "door under the water", 1, 23, 3, 2 ], [ "far steps", -5, 23, 6, 2 ], [ "landing", -9, 22, 4, 4 ], [ "long stair", -9, 26, 3, 14 ], [ "way to the doors", -9, 40, 9, 3 ], [ "five doors", 0, 33, 14, 14 ], [ "right door", 14, 43, 2, 2 ], [ "workroom", 16, 37, 10, 9 ], [ "way to the pit", 26, 40, 3, 2 ], [ "near ledge", 29, 37, 3, 8 ], [ "the pit", 32, 37, 12, 8 ], [ "far door", 44, 40, 3, 2 ], [ "broken pipe", 45, 24, 3, 16 ], [ "keeper's tank", 32, 6, 16, 16 ], [ "way in to the tank", 44, 20, 3, 4 ] ], "ways": [], "marks": []
+    { "name": "The Tanks", "rooms": [ [ "door under the water", 1, 21, 3, 2 ], [ "far steps", -5, 21, 6, 2 ], [ "landing", -9, 21, 4, 5 ], [ "long stair", -9, 26, 3, 14 ], [ "way to the doors", -9, 40, 9, 3 ], [ "five doors", 0, 33, 14, 14 ], [ "right door", 14, 43, 2, 2 ], [ "workroom", 16, 37, 10, 9 ], [ "way to the pit", 26, 40, 3, 2 ], [ "near ledge", 29, 37, 3, 8 ], [ "the pit", 32, 37, 12, 8 ], [ "far door", 44, 40, 3, 2 ], [ "broken pipe", 45, 24, 3, 16 ], [ "keeper's tank", 32, 6, 16, 16 ], [ "way in to the tank", 44, 20, 3, 4 ] ], "ways": [], "marks": []
     },
     { "name": "The quiet room and the haulers' ledge", "rooms": [ [ "bottom door", 30, 13, 3, 2 ], [ "quiet room", 18, 9, 12, 7 ], [ "way to the ledge", 20, 16, 2, 4 ], [ "shaft", 20, 20, 8, 8 ] ], "ways": [], "marks": []
     },
-    { "name": "The Practice Ground", "rooms": [ [ "foot hall", 16, 16, 16, 16 ], [ "first passage", 32, 23, 8, 2 ], [ "first turning", 40, 10, 2, 24 ], [ "first dead end", 38, 34, 9, 7 ], [ "second dead end way", 36, 10, 4, 2 ], [ "second dead end", 29, 8, 7, 7 ], [ "second passage", 42, 10, 11, 2 ], [ "third turning", 53, -7, 2, 32 ], [ "third dead end", 50, 25, 8, 7 ], [ "way to the lake", 43, -7, 10, 2 ], [ "black lake", 6, -22, 37, 26 ], [ "fallen passage", 6, 4, 4, 5 ], [ "hall of nine", -5, 9, 18, 22 ], [ "top of the broken stair", 20, 12, 2, 4 ] ], "ways": [], "marks": []
+    { "name": "The Practice Ground", "rooms": [ [ "foot hall", 16, 16, 16, 16 ], [ "first passage", 32, 23, 8, 2 ], [ "first turning", 40, 10, 2, 24 ], [ "first dead end", 38, 34, 9, 7 ], [ "second dead end way", 36, 10, 4, 2 ], [ "second dead end", 29, 8, 7, 7 ], [ "second passage", 42, 10, 11, 2 ], [ "third turning", 53, -7, 2, 32 ], [ "third dead end", 50, 25, 8, 7 ], [ "way to the lake", 47, -7, 6, 2 ], [ "cave of the coils", 43, -11, 4, 9 ], [ "black lake", 6, -22, 37, 26 ], [ "fallen passage", 6, 4, 4, 5 ], [ "hall of nine", -5, 9, 18, 22 ], [ "top of the broken stair", 20, 12, 2, 4 ] ], "ways": [], "marks": []
     },
     { "name": "The priest's pool", "rooms": [ [ "down from the hall", 3, 31, 2, 10 ], [ "down again", 5, 39, 7, 2 ], [ "last quiet room", 12, 37, 8, 7 ], [ "last way", 20, 40, 5, 2 ], [ "last door", 23, 35, 2, 5 ], [ "the priest's pool", 13, 13, 22, 22 ], [ "broken wall", 23, 5, 2, 8 ], [ "turn", 20, 5, 3, 3 ], [ "up to the foot", 20, 8, 2, 4 ] ], "ways": [], "marks": []
     }
@@ -44,9 +44,9 @@
     ],
     [ "second store", 5, 8, 3, 4, 4, 7
     ],
-    [ "way down to the pool", 10, 15, 3, 4, 1, 7
+    [ "way down to the pool", 13, 15, 3, 3, 1, 7
     ],
-    [ "still pool", 4, 19, 14, 10, -7, 7
+    [ "still pool", 4, 18, 14, 11, -7, 7
     ],
     [ "cistern", 23, 6, 14, 10, -2, 3
     ],
@@ -54,11 +54,11 @@
     ],
     [ "cistern stair", 41, 7, 3, 9, 0.5, 7.5
     ],
-    [ "door under the water", 1, 23, 3, 2, -3.5, -1.25
+    [ "door under the water", 1, 21, 3, 2, -3.5, -1.25
     ],
-    [ "far steps", -5, 23, 6, 2, -3.5, 2.5
+    [ "far steps", -5, 21, 6, 2, -3.5, 2.5
     ],
-    [ "landing", -9, 22, 4, 4, 0.5, 3.5
+    [ "landing", -9, 21, 4, 5, 0.5, 3.5
     ],
     [ "long stair", -9, 26, 3, 14, -9, 3
     ],
@@ -112,7 +112,9 @@
     ],
     [ "third dead end", 50, 25, 8, 7, -26, -22
     ],
-    [ "way to the lake", 43, -7, 10, 2, -27, -23.5
+    [ "way to the lake", 47, -7, 6, 2, -27, -23.5
+    ],
+    [ "cave of the coils", 43, -11, 4, 9, -27, -22
     ],
     [ "black lake", 6, -22, 37, 26, -34, -14
     ],
@@ -214,7 +216,9 @@
     ],
     [ "third turning", "way to the lake"
     ],
-    [ "way to the lake", "black lake"
+    [ "way to the lake", "cave of the coils"
+    ],
+    [ "cave of the coils", "black lake"
     ],
     [ "black lake", "fallen passage"
     ],
@@ -369,15 +373,13 @@
     ],
     [ "third turning", "lake shore", {}
     ],
-    [ "lake shore", "black water", {}, "oneway", "they fall or swim off the back"
+    [ "lake shore", "black water", {}, "oneway", "they fall or swim off"
     ],
     [ "black water", "the back", {}
     ],
     [ "lake shore", "the back", {}
     ],
     [ "the back", "far shore", {}
-    ],
-    [ "black water", "far shore", {}, "climb"
     ],
     [ "far shore", "hall of nine, near end", {}
     ],
@@ -401,7 +403,7 @@
     },
     { "at": "cistern", "do": "get wet", "set": { "wet": 1 }, "once": true
     },
-    { "at": "pool shore", "do": "go through the door in the lower half", "set": { "door4": 1 }, "once": true
+    { "at": "pool shore", "do": "go through the ninth doorway", "set": { "door4": 1 }, "once": true
     },
     { "at": "five doors", "do": "open her door", "set": { "door5": 1 }, "once": true
     },
@@ -421,7 +423,7 @@
     },
     { "at": "great door, inside", "do": "unbar the great door", "set": { "greatdoor": 1 }, "once": true
     },
-    { "at": "hall of nine, near end", "do": "walk in the lane of one who lived", "set": { "lane": 1 }, "once": true
+    { "at": "hall of nine, near end", "do": "walk in the heron's lane", "set": { "lane": 1 }, "once": true
     },
     { "at": "the priest's pool", "do": "wet her wall and press the hand", "if": { "gourd": 1 }, "set": { "lid": 1 }, "once": true
     },
@@ -431,13 +433,13 @@
    "needed": [
     "run the trough and open the trunk",
     "cross with wet feet",
-    "go through the door in the lower half",
+    "go through the ninth doorway",
     "open her door",
     "wind the stone up",
     "let it down and run under",
     "roll the keeper's stone away",
     "stand in the tenth place and haul",
-    "walk in the lane of one who lived",
+    "walk in the heron's lane",
     "wet her wall and press the hand",
     "beat the priest"
    ]

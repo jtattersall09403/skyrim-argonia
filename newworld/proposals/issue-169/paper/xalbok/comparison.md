@@ -8,11 +8,11 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | The building | A round well with doors on three rings | Rooms in a string, round a square shaft | **Half.** Both have a shaft in the middle that you come back to |
 | What you see from the start and can't reach | A face under clear water | The bottom of the shaft | The guide asks for it |
 | Something carved seen through clear water | The face | The lower half of the second tablet | **Half.** There it's where you're going. Here it's a picture that you take for a reflection |
-| The first miniboss | A dead Naga who uses the crank as a club | A giant leech in a tank | No |
+| The first miniboss | A dead Naga who uses the crank as a club | A leech as long as a cart, in a tank | No |
 | The found item | Pulled out of the miniboss's hands | Taken from a dead man who sits on a drain | No |
 | What the item does | Turns things | Wets things | No |
 | A change to the whole building | The water goes up and down as often as you like | The lake comes in once, at the very end | No |
-| The hardest puzzle | A timed run through water that's going down | A doorway in a reflection | No |
+| The hardest puzzle | A timed run through water that's going down | A ninth doorway in a reflection of eight | No |
 | The boss | A crocodile eight metres long | A dead priest with a mace | No |
 | The stages | Three | Three | The guide asks for it |
 | What changes the last stage | The boss breaks the wall and water comes in | The boss breaks the wall and water comes in | **Yes.** It stays, because it's what makes the ending. There it gives the crocodile water to swim in. Here it lights the walls |
