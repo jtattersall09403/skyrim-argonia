@@ -326,9 +326,11 @@ the lake. Water is part of how it works. What the player learns there they learn
    knot. Nothing says where.
 4. *What guards it.* Something enormous, in coils, that was there before the first carver came. They gave it no face.
 5. *What the draught is for.* A row of warriors drink sap before they go down to it. In front of that carving stands an Unbound sap jar, like
-   the ones at the wooden crocodile, and an Unbound man lies dead beside it with a letter to
-   Cuts-the-Old-Knot on him. She was right, he writes. The old people drank sap before they faced it, and most of them died
-   anyway. They'll need far more than they have.
+   the ones at the wooden crocodile. That's enough to work it out. An Unbound man lies dead beside it, and a player who searches him finds a letter to
+   Cuts-the-Old-Knot. She was right, he writes. The old people drank sap before they faced it, and most of them died
+   anyway. They'll need far more than they have. Nothing waits on the letter.
+
+The pictures are set in great stone tablets. They're blank and grey until they're wet, and then they turn to colour.
 
 The player isn't told the seal's purpose, and nobody guesses at it. Nothing there shows a stone, a socket, a route, a tower's
 name, the thing's heads, or that lifting the Eye from its place is what does the harm. Those belong to quests 9 to 18.
