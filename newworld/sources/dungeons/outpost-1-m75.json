@@ -5,44 +5,46 @@
  "design": "newworld/proposals/issue-166/paper/root/design.md",
  "friend": "It had killed me eight times before I worked out what the benches were for.",
  "does": "They keep out of the way of one huge worm, then ride inside it, then call it with sap to wherever they need it.",
- "idea": "A rootworm as wide as its road goes to the nearest fresh sap. Fresh sap also holds whatever stands in it, and sets as hard as stone. First the worm hunts them, then it carries them, then they use it.",
+ "idea": "A rootworm as wide as its road goes to the nearest fresh sap. Fresh sap also holds whatever stands in it. It sets as hard as stone. First the worm hunts them, then it carries them, then they use it.",
  "tricks": [
   "Benches face the worm's road and nobody can walk out of the room. The people sat there to travel in it. Let it settle at the bowl, then walk into its open mouth.",
-  "The worm comes for a bowl of sap that you carry. Put a full one down in front of a wall of clay and get out of the way. It breaks through the wall.",
+  "The worm comes for a bowl of sap that you carry. Put one down within four metres of a wall of clay and get clear. It can't stop and breaks the wall. Further off it only knocks a piece out.",
   "A gap with the worm's road across it. Throw sap into the hollow top of a broken post, between two arrows. The worm stops there to drink and its back is a bridge for twelve seconds.",
   "A locked green door and a dragged body's scrape. The key is on a dead zealot inside the worm. Get swallowed, stay in when it stops, take the key from behind a ring of flesh and get out before the ring shuts.",
   "The worm goes up and down a round road. Go from one side hollow to the next after it has passed. At the last one you have to leave after it has gone down instead.",
   "A hole in the floor and a soft wall each hide a beast that needs a few seconds to reach you. Wait in the road until the dust falls, go in late and come out at once.",
   "A handle pours sap over the road and holds whoever's in it for the worm. There's a second handle. Stand by it so that the old gatherer has to cross the road, then pull it.",
-  "Throw sap at a dreugh in front of a stopped-up wall. It sticks, the worm comes for the sap, breaks the wall and goes over the dreugh.",
-  "Throw sap through a crack into a dry bowl behind a wall that nobody can break. The worm comes another way, in a straight run, and smashes it.",
+  "A dreugh always turns to face you. Throw sap at it and it's stuck to the floor, so you can get behind it.",
+  "Throw sap through a crack into a dry bowl behind a wall that nobody can break. The worm comes another way in a straight run and smashes it.",
   "A floor of old sap like cloudy glass holds only over roots, which show as dark lines. One has a piece chopped out. Throw sap into the groove and wait 15 seconds until it's hard.",
   "A stone door takes five seconds to push open while something too strong to fight comes up behind. Hold it with thrown sap first.",
-  "The rotten piece of ledge that drops you into water later lies across the mud, when the water has gone, and is the way to a chest.",
-  "A wall with a black gap between two boards. Throw sap in, get out, and the worm opens the store behind it.",
-  "A dry bowl at the last bench. Fill it, get in, and the worm takes you out to a bench that you saw at the start, facing a bank of mud."
+  "A rotten piece of ledge drops you into water. Later the water has gone. The same piece lies across the mud and is the way to a chest.",
+  "A centipede's burrow stands empty while it hunts on the road outside. Creep in and take what's in its nest.",
+  "A dry bowl at the last bench. Fill it and get in. The worm takes you out to a bench that you saw at the start, facing a bank of mud. The mud shuts behind it, so nobody can come in that way.",
+  "An archer on top of a climb guards one side of it at a time. Show yourself on one side, then go down and climb the other.",
+  "A zealot with a spear holds a narrow shelf with a bowman behind them. Stay right up close, so that the one with the spear stands in the way of the arrows."
  ],
  "traps": [
-  "A wire at shin height drops a log from the roof. Cups hang on cords above it. One cord runs down to the wire instead of up to a cup.",
   "A hollow that looks safe is too shallow, so the worm crushes you in it. Its back wall is polished. The safe ones are dusty.",
   "A wire across the way into a hollow, where you'll throw yourself in, drops a log with spikes. A groove is rubbed in the bark on both sides.",
   "Part of a ledge over water is rotten. It's dark, with little white mushrooms. The sound part has dry cracks.",
   "A floor of old sap breaks and drops you 20 metres, except over the faint dark lines of roots.",
-  "The worm itself. A rumble, then dust from the roof, three seconds before it comes."
+  "The worm itself. A rumble, then dust from the roof, three seconds before it comes.",
+  "Sap thrown at a locked door brings the worm to beat on it. The door holds and whoever's near is crushed. Old dents in the door show it."
  ],
  "ambushes": [
   "A zealot with a spear waits behind the nearer of two hide shelters, the first cover from an archer. Their feet show under the hide.",
-  "A voriplasm lies like moss at the end of a cellar where you jump in to hide.",
+  "A voriplasm looks like a flat green puddle at the end of a cellar where you jump in to hide. Small bones lie in it.",
   "A giant centipede bursts out of a soft wall three seconds after you step into a hollow.",
   "A zealot with a shield is already standing in the one space where you could hide.",
   "A bigger voriplasm slides out of a side room behind you, halfway down a long gallery.",
-  "Leeches lie half sunk in mud like roots, and wake when you step near."
+  "Leeches lie half sunk in mud like roots. They wake when you step near."
  ],
  "enemies": [
   "One rootworm, never killed, that is the danger, the way about and the tool.",
   "An archer on top of the root who makes you use the cover, then guards one side of the climb at a time.",
-  "A zealot with a spear who stands still behind a wire so that you run at them.",
-  "An archer on a rock in the river who shoots whoever swims round the trap.",
+  "A zealot with a spear on a narrow shelf, who is also the only cover from the archer behind them.",
+  "An archer on a rock in the river who shoots whoever hangs back from the spear or swims round.",
   "Voriplasms, slow slimes: one makes it wrong to hide too early, a bigger one takes away the time that a door needs.",
   "A centipede that can be led out in front of the worm.",
   "A zealot with a shield who fills the one hiding place.",
@@ -51,32 +53,36 @@
  ],
  "boss": [
   "An old gatherer with a long axe attacks beside the worm's bowl. Both of you have a handle that pours sticky sap on the road between you. Hold them in it as the worm comes.",
-  "A dreugh in a round cave with no way out. Stick it to the floor with sap in front of a stopped-up wall, and the worm comes through.",
-  "Listens-Below, a behemoth who talks, in a round hall with four pillars that stand throughout. First drop hanging cups of sap on them. Then throw sap. Then sap also brings the worm through them, if no pillar is in its way."
+  "A dreugh in a round cave, kept by the families for its wax until it was too big to get out. It always faces you. Stick it to the floor with sap and hit it from behind. A small barred door is the way out.",
+  "Listens-Below, a behemoth who talks, in a hall with four pillars and a ledge that their arms reach. First drop hanging cups of sap on them. Then throw sap. Then sap also brings the worm through them, if no pillar is in its way."
  ],
  "found": "A gatherer's sap pot, lying by a dead gatherer halfway through. The sap thrown from it holds people and beasts, calls the worm, fills dry bowls and mends a floor.",
  "people": [
   "Nobody who'd help. The old gatherer shouts that the last ones who came to pray lied, then attacks.",
   "Listens-Below speaks before the last fight, then attacks. What they say is on a wall as well."
  ],
- "story": "Families bled a Hist root for sap to sell until it all but died, then left. One stayed to feed their worm. Zealots came to punish them, and their leader drank the last sap to hear the Hist. Told by writing on two walls.",
+ "story": "Families bled a Hist root to sell its sap until it all but died, then left. One stayed to feed their worm. A zealot drank the last sap to hear the Hist. Told by taps, rings, writing, handprints, a half-eaten meal and what people shout.",
  "opens": "A grey root as big as a hill, full of bone taps, on a muddy river bank. An archer on top shoots as soon as you leave the reeds.",
- "turn": "You bring the worm through a wall of hard black sap. It leaves the upper road for good, water runs out of a cave, two broken walls join up the homes, and a lower road opens.",
+ "turn": "You bring the worm through a wall of hard black sap. It leaves the upper road for good, water runs out of a cave, two broken walls join up the homes and a lower road opens.",
  "best": "At the benches, when you see what the people were waiting for and walk into the mouth of the thing that has been killing you.",
- "ends": "You kill Listens-Below, take the key from the body and open a small room. Then you ride home in the worm and come out through a bank of mud beside where you started.",
+ "ends": "You kill Listens-Below, take the key from the body and open a small room. Then you ride home in the worm and come out through a bank of mud beside where you started. The worm slides back down and the mud shuts the hole.",
  "prize": "The First Tap, a hollow bronze spike that takes health from whoever it stabs, with a chest of gifts and the last skin of sap. You keep the sap pot.",
- "shape": "Six levels of a root, down to 50 metres. One round road goes down through all of them, and each level's rooms open off it. Smooth humps stop a person but not the worm.",
+ "shape": "Six levels of a root, down to 50 metres. One round road goes down through all of them. Each level's rooms open off it. Smooth humps stop a person but not the worm.",
  "light": "Brown sap like glass that glints in your torch. The homes have small lamps, the cave has none, and the zealots' road has one oil lamp at each end.",
- "sound": "A rumble and then falling dust, about every half minute. It stops on the upper road once the lower one is open, and can't be heard in the last quiet room.",
+ "sound": "A rumble and then falling dust, about every half minute. It stops on the upper road once the lower one is open. It can't be heard in the last quiet room.",
  "moves": [
   "The worm, 14 metres long and as wide as its road, on rounds that change with where the sap is.",
-  "Walls of clay, bark and hard sap that it breaks, each once.",
+  "Walls of clay, boards, bark and hard sap that it breaks, each once.",
   "The water of one cave, which runs out for good.",
-  "A floor that breaks, and a ledge that falls."
+  "A floor that breaks and a ledge that falls.",
+  "A log full of spikes that swings into a hollow.",
+  "A slab of stone that takes five seconds to push open.",
+  "A roof and a way in that fall shut behind you, each once."
  ],
  "differs": {
-  "gemin": "One huge beast is the danger here, and you learn to call it, ride it and use it. In Gemin many blind creatures hunt by sound and you keep quiet. There you take away your own cover. Here you're given a tool.",
+  "gemin": "One huge beast is the danger here. You learn to call it, ride it and use it. In Gemin many blind creatures hunt by sound and you keep quiet. There you take away your own cover. Here you're given a tool.",
   "imperial-ruin-22-m105": "Here the worm can't be fought or hidden from in the dark, only kept out of the way of and then steered with sap. Fort Blackdoor is about people, where they look and when they turn.",
-  "sunken-ruin-30-m101": "Both have one deadly thing that goes through the whole place. The light in Sunstone Spire goes where its chains send it, and you hide from it. The worm is alive, goes to fresh sap and carries you."
+  "sunken-ruin-30-m101": "Both have one deadly thing that goes through the whole place. The light in Sunstone Spire goes where its chains send it. You hide from it. The worm is alive, goes to fresh sap and carries you.",
+  "mine-m17-m112": "Both have a heavy thing that runs down a track and somebody already standing where you'd be safe. In the Ninth Shaft the cart runs once. Here the worm runs all the time and you choose where it goes. There a string rings cups. Here one wire drops a log."
  }
 }
