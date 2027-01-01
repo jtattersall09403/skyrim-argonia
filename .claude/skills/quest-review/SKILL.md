@@ -67,6 +67,9 @@ Nothing else is blocking: write it as a note with its weight (`high`, `low`), ra
   stage is blocking (a)); `python3 -m tools.argonia_world.adaptation_check` (its `record` and `wiring` lines).
 - A built quest: also read it back (`bash tools/ArgoniaPlugin/plugin.sh questform-read <dir>`) and run
   `python3 -m tools.questform diff <designed> <built>`; every difference is blocking (b).
+- A quest that goes into a dungeon is reviewed in the joint round of [quest-system](../quest-system/SKILL.md) ("A quest that goes into a dungeon"), with the
+  dungeon's page beside the record. Run `python3 -m tools.playtest needs <record.yaml>` and copy each line: a fault is blocking (a). The page stands for the built
+  world under (g) until the rooms are built. How good the dungeon is as a dungeon is for its own readers.
 - Read the principle files the record routes to ([shapes.yaml](../quest-write/shapes.yaml): `general.md`,
   `actions.md`, the group's file, each shape's file, and `choices.md` for a quest or line with a choice or more than
   one ending). Each principle is part of this review: a record that breaks one
@@ -157,6 +160,13 @@ Fit
 22. Is the quest built on its foundation or its outline, and is each change an improvement?
 23. Do the cast match their `npc` rows (race, sex, role) and the roster, with any difference marked `invented`?
 24. Will the player understand every name and thing when first met?
+
+A dungeon in the quest
+25. Read the page's places in order with the record's `needs` beside them. Is anything that the quest turns on missing from the needs? Does each give
+    really tell the player that need, in words or sights they'd understand there, rather than only mention it?
+26. Does what's in `notYet` stay unknown to somebody who puts the page, the lines and the things together, even where none of its words is used?
+27. Does the dungeon's story agree with the record's `truth`, and does the quest's moment fall where the dungeon's does (the guide, section 1, "When a quest sends the player there")?
+28. Does the quest still make sense for somebody who killed everybody in there, went in before they were sent, or looked into no side room?
 
 ## 5. Report
 

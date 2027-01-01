@@ -91,7 +91,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 2b | How the place is made: custom from kits (its programme, brief and silhouette written before anything is modelled, then 2a), or a source the owner allows. A carried place: find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, the cast (who lives here and why, from the built place, the stories, the culture and the services), a building for every trade, what each door gives the player, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building; the landmarks seen from afar | `place-design` |
-| 3b | A place the player has to get through (a delve, ruin, cave, mine, tomb, wreck, fort cellar or lair): its size, levels, loops, puzzles and traps, its sheet written before any room | `place-design` (A place the player has to get through); then `place-kit-rooms` |
+| 3b | A place the player has to get through (a delve, ruin, cave, mine, tomb, wreck, fort cellar or lair): designed, reviewed and passed before any room | `dungeon-design`; then `place-kit-rooms` |
 | | Within 3a, before the cast: who runs the place and how a player can tell, and the state and the Toh-Reel-Ka here | `place-rule` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies); no wall one plain colour | `place-rooms`; `place-kit-rooms` |
@@ -136,7 +136,8 @@ Which skill for a common job:
 | A source thing that makes no sense for our place | `place-adapt` |
 | A carried piece drawn wrong in the game while its record is right (white planes in a crown, mud on a fire's logs) | `place-site` (Lay the baseline, step 6: texture swaps on the mesh we ship) |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
-| A dungeon of any kind to design; a puzzle, a trap, or a thing that moves | `place-design` (A place the player has to get through; What moves) |
+| A dungeon of any kind to design or change, with its puzzles and traps | `dungeon-design` |
+| A thing that moves, in a place where people live | `place-design` (What moves) |
 | A ruin, cave run, hall or chamber no source cell holds as it is (made new from a kit, or a carried room grown) | `place-rooms` (when to make one), then `place-kit-rooms` |
 | An outdoor stone structure no source holds whole (a plaza, terrace, shrine platform, quay edge, stone house) | `place-kit-structures` |
 | A door: its leaf against its frame, a gap or a crossing, a door in thin air, a door given a room, swapped, moved or scaled; its pair, arrival or the name it shows | `place-doors` |

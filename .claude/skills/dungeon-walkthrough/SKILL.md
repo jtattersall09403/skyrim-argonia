@@ -8,7 +8,9 @@ description: A fresh reader's walk through one dungeon design's page and map, pl
 Before this: the designer has written the design, its one page and its map by the guide
 ([dungeon-design](../../../docs/design/dungeon-design.md), sections 14 and 15). After this: the designer answers every
 fault, and a new reader walks it again. How good the design is and whether it can be built are other readers' work, in
-section 15 of the guide.
+section 15 of the guide. When a quest goes into the dungeon, this walk is one reading of the joint round, on the same version as
+the quest's readers ([quest-system](../quest-system/SKILL.md), "A quest that goes into a dungeon"). What the quest's player has understood is the paper
+player's to test ([quest-playtest](../quest-playtest/SKILL.md)).
 
 The reader is an agent that hasn't seen this dungeon. The brief gives it the page, and doesn't say what the designer was
 thinking or what earlier readers found.
@@ -79,6 +81,9 @@ stop, and take a picture of what's in front of them.
 way. Write each fact with the number where you learnt it. Then compare it with what the top of the page says happened here, and
 put each fact that you couldn't have learnt against section 1 of the guide, "Finding out the story". Do it once more as somebody
 who killed everybody they met and attacked first.
+
+If a quest goes in, open its needs now (`python3 -m tools.playtest needs <record.yaml>`). For each one, go back to its number and say whether the words and the
+picture there really give it, and whether somebody could go past without it in a way that `miss` doesn't say.
 
 Then open the full design and look for anything in it that disagrees with the page. At the end every line of the checklist
 is marked against the whole dungeon.

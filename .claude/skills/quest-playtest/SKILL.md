@@ -9,7 +9,7 @@ A quest is played in words by a player who must say, at every milestone, what th
 will do next. The test is one thing: **does the quest give the player what they need, at the point they need it**,
 so they can follow the plot, understand what is happening and choose their own next step. It never judges whether
 the quest is good, fun or to anyone's taste, and the player plays as no persona: the owner judges those. It never
-tests navigation, looks, combat or timing either; the owner does those in game. The path is in
+tests navigation, looks, puzzles, combat or timing either; the owner does those in game. The path is in
 [quest-system](../quest-system/SKILL.md). Before this: [quest-write](../quest-write/SKILL.md) (moment 1) and
 [quest-build](../quest-build/SKILL.md) (moment 2). The written dialogue is not played: its lines are checked against
 their intents (dialogue-write, section 6).
@@ -49,11 +49,25 @@ A run **passes** when every milestone on the way it played passes; a run that on
 each milestone is graded. The quest passes when a run passes on each way
 through and at each choice (section 3).
 
+**In a dungeon** the same player goes on playing, through the numbered places of the dungeon's page in order
+([paper-playtest](../../../docs/design/paper-playtest.md), "A dungeon in the quest"). They're shown what is there without the answer, they say
+what they make of it and what they'd try, and they're always let through. They find a side branch only if they look for it. On leaving they answer four more questions: what happened here
+long ago, who is here now, what they've learnt that matters to the quest, and what they still don't know. The grade there:
+
+- **Pass**: they have every need that came due, they can say why they're here and what the place has to do with the quest, what they say happened here agrees with the
+  page as far as they met it, and what must stay unknown is still unknown to them.
+- **Miss**: a need that came due without them, a wrong belief about the place or its people that the page left them with, something they know too early, or a
+  place where they couldn't say what they were looking at. A need the quest can do without, in a side branch that they
+  walked past, is a miss only if the quest then made less sense to them.
+- A wrong idea of how to solve something, a fear of a fight, or "I don't know how to get past this" is no miss.
+
 ## 2. The two moments
 
 1. **The designed record**: `python3 -m tools.playtest record <record.yaml>`. The game plays the record's YAML view
    directly. Each topic's `intent` stands for its words, so `intent` says in plain words every fact the line will
-   give; the written lines are later checked against it (dialogue-write, section 6).
+   give; the written lines are later checked against it (dialogue-write, section 6). A quest that goes into a
+   dungeon is played only when `python3 -m tools.playtest needs <record.yaml>` finds no fault, and in the joint round that
+   [quest-system](../quest-system/SKILL.md) ("A quest that goes into a dungeon") describes.
 2. **The built plugin**: the form read back (`bash tools/ArgoniaPlugin/plugin.sh questform-read <dir>`) after
    `python3 -m tools.questform diff <designed> <built>` shows no difference, played with `run --source built`.
 
@@ -63,7 +77,7 @@ characters (one able in every skill, one new); an unreached stage is a finding b
 
 ## 3. Run the player
 
-    python3 -m tools.playtest record <record.yaml> [--know <notes.md>] [--way <approach id>] [--choose <ending id>] [--after <earlier.yaml>[@<ending>] ...]
+    python3 -m tools.playtest record <record.yaml> [--know <notes.md>] [--way <approach id>] [--choose <ending id>] [--after <earlier.yaml>[@<ending>] ...] [--page <page.js>]
     python3 -m tools.playtest run --forms <dir|files> [--after <quest id>...] [--know <notes.md>] [--source built]
 
 - **One player, fresh each run**: a headless run of the `paper-player` agent's model and effort
@@ -91,14 +105,15 @@ characters (one able in every skill, one new); an unreached stage is a finding b
 ## 4. Grade the run
 
 Each run is a folder `story/playtests/<quest id>/<utc>-<designed|written|built>/`: `transcript.jsonl`,
-`milestones.md` (each milestone's plan from the record beside the player's four answers), `notes.md` (what the
+`milestones.md` (each milestone's plan from the record beside the player's four answers), `dungeon.md` (for a dungeon: each need, met or missed, and what the player said at every numbered place), `notes.md` (what the
 player knew at the end), `run.json`.
 
 1. Read `milestones.md` top to bottom and mark each milestone pass or miss (section 1), writing the grade into the
    run's `grade.md`: one line a milestone, and for a miss what the player lacked or believed.
 2. For each miss, read the thinks before it in `transcript.jsonl`: what on screen gave the player that belief, or
    what they looked for and did not find.
-3. Read `notes.md`: a wrong or missing fact there is a miss of the milestone where it should have been given.
+3. For a dungeon, read `dungeon.md` from the first number to the last: each need marked MISSED, and each place where what they say isn't what the page meant them to see.
+4. Read `notes.md`: a wrong or missing fact there is a miss of the milestone where it should have been given.
 
 ## 5. Whose each miss is
 
@@ -111,6 +126,7 @@ player knew at the end), `run.json`.
 | met a word, name or person with nothing to explain it | the record's `terms` and topics | a plain gloss on the path at first use, and a topic the player can pick for more |
 | believed something false | the line, entry or name that misled | its words (the record at moment 1, dialogue-write after) |
 | could not tell a place or thing for what it is | the record's names and placements | the name the game shows on the door, container or thing; the place's need when it is a build matter |
+| went through a dungeon without something the quest needed, or came out with a wrong idea of it | the record or the dungeon's page, whichever is cheaper to change without harming the main quest | the need moved to a place that nobody walks past or given a second place, or the quest made to work without it |
 | a difference between designed and built | the build or the design: fix the one that is wrong | quest-build, or quest-write |
 | a harness error, or the game doing what Skyrim would not | the tool's lane | a report to the lead; never worked round |
 
@@ -122,7 +138,7 @@ a stage that sends the player to two places at once, is a miss of that milestone
 
 ## 6. Loop until it passes
 
-The writer answers every miss of a run as one set of changes, then a fresh player plays the changed quest with the
+The writer answers every miss of a run as one set of changes (in a joint round, together with every other reader's findings), then a fresh player plays the changed quest with the
 same `--know`. The loop ends when a run passes. A miss cleared by a change is recorded with its class (the table
 above) for the lead to fold into the recipe that produced it ([quest-system](../quest-system/SKILL.md) "How the
 skills learn"). When a quest's passing run changes what its player knew at the end, the next quest's run is made

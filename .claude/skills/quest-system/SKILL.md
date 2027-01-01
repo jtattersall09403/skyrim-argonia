@@ -65,11 +65,12 @@ onto one. Each step takes its facts from what exists at that step and passes on 
 - *Reads as* is judged from the player's side and tested by sight, as story-line "What each quest needs of its places"
   words it (how the player will know it).
 - *A quest record* is written only for places that are built, with every person and thing placed at a spot measured
-  from the built place.
+  from the built place. A dungeon is the exception: its record is written with its page, before it's built, and the spots are measured once its rooms stand
+  ("A quest that goes into a dungeon", below).
 - *Dialogue* is written from the speaker's surroundings sheet (dialogue-write section 1).
 - *The paper player's `look`* is the last check, not the method.
 
-So a story may be written before its places are built; a quest's record and its words may not. Journal entries follow
+So a story may be written before its places are built; a quest's record and its words may not, a quest dungeon's apart. Journal entries follow
 quest-write rule 10.
 
 ## The order of work
@@ -98,6 +99,22 @@ every landing.
 - **A place's talk** (general dialogue for everyone a player can walk up to in a drafted place, not only a quest's
   people) is [talk-write](../talk-write/SKILL.md), per place; a quest's people get their lines in step 5, and
   talk-write makes a place person's own talk agree with them.
+
+## A quest that goes into a dungeon
+
+The quest and the dungeon are made together and pass together. The guide has the rules
+([dungeon-design](../../../docs/design/dungeon-design.md), section 1, "When a quest sends the player there", and section 15, "When a quest goes into it"). From nothing:
+
+1. **The outline and the needs.** The story outline is written (step 1). Then the record is started with its `dungeons`: what the quest needs
+   there and what mustn't be given away yet (fields and command: [paper-playtest](../../../docs/design/paper-playtest.md), "A dungeon in the quest").
+2. **The dungeon's idea and plan,** by the skill [dungeon-design](../dungeon-design/SKILL.md), steps 1 to 4. The designer may ask for the needs to change.
+3. **The record and the page together** (step 2, and dungeon-design steps 5 and 6), until `python3 -m tools.playtest needs <record.yaml>` finds no fault.
+4. **The joint round,** on one version of both, committed first. Fresh agents at the same time: the dungeon's reader for the design, its reader for
+   whether it can be built and its walk ([dungeon-walkthrough](../dungeon-walkthrough/SKILL.md)), its 3D rooms, [quest-review](../quest-review/SKILL.md) (step 3)
+   and the paper player ([quest-playtest](../quest-playtest/SKILL.md), step 4). When all are in, one set of changes answers them. Each fault goes to the side that is
+   cheaper to change without harming the main quest. Then a new round, by "How rounds converge", until one passes both.
+5. **The words** (step 5). They deliver what the `intent` of each topic says and no more. If a line has to say something else, the record changes and the paper player goes again.
+6. The dungeon is built, its things get their measured spots, and the quest goes on with step 6.
 
 ## Who writes what
 

@@ -131,6 +131,13 @@ A key opens a lock, but what an owned container holds stays its owner's: taking 
 player have it (she gives or sells the key and means the jar to go), the stage that gives the key also carries
 `giveOwnership: <the container's ref>`.
 
+### A quest that goes into a dungeon
+
+The record has `dungeons`: what the quest needs of each one. Its fields, and the command that checks them against the dungeon's page,
+are in [paper-playtest](../../../docs/design/paper-playtest.md), "A dungeon in the quest". What each need is for is decided by the guide
+([dungeon-design](../../../docs/design/dungeon-design.md), section 1, "When a quest sends the player there"). Every person and thing of the quest that
+is in the dungeon is anchored to the dungeon's place and gets its `at` once the rooms stand.
+
 ### A record whose places are not in the story database yet
 
 The new world's places are drafted in `newworld/`, not in the story database's `place` table, so its quests' records
