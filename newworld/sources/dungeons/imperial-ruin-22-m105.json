@@ -46,7 +46,7 @@
   "A man with a tall shield who fills the top of a stair, so that nobody creeps up it."
  ],
  "boss": [
-  "Deetum, the bandits' leader, sixty and huge, with a two-handed hammer. One blow from behind kills him in his chair. In a fight, after three lines of talk, you get him on to spilt oil and shoot down the lamp over it. Three men help him."
+  "Deetum, the bandits' leader, sixty and huge, with a two-handed hammer. One blow from behind kills him in his chair. In a fight, after three lines of talk, you get him on to spilt oil and shoot down the lamp over it. Three men help."
  ],
  "found": "None. A bow with burning arrows lies in a niche on the outside ledge, but nothing needs it.",
  "people": [
@@ -68,5 +68,8 @@
   "A great lamp that falls into oil.",
   "A hoist that goes down only."
  ],
- "differs": {}
+ "differs": {
+  "mine-m17-m112": "Here you need never fight and every room is about where people look. Both have a climb up a well. In Ninth Shaft you climb while they saw and hide from a lookout. Here nobody sees you, and the danger is the easy side of the wall.",
+  "gemin": "The guards here have eyes and habits, where Gemin's creatures are blind and hunt by sound. Both have a plant that strikes. Gemin's roots are passed by timing. The vine here keeps no time, and you have to work out that it's alive."
+ }
 }

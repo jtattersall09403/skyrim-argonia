@@ -23,7 +23,7 @@ function geometry() {
   /* the first floor, five metres up, with the stable open below it on the west side */
   const h = grid(42, 30); h.r(0, 0, 40, 30, "#");
   h.r(1, 22, 12, 7, "."); h.r(1, 1, 12, 21, "u"); h.r(4, 14, 1, 8, "B"); h.r(4, 14, 9, 1, "B"); h.r(11, 14, 1, 8, "B"); h.r(11, 15, 1, 6, "R"); h.r(3, 13, 1, 3, "#"); h.r(4, 13, 2, 1, "#"); for (const y of [4, 8, 12]) h.r(10, y, 3, 1, "S"); h.r(13, 14, 1, 1, ".");
-  h.r(14, 13, 1, 8, "."); h.r(15, 19, 1, 2, ".");
+  h.r(14, 13, 1, 8, "."); h.r(15, 19, 1, 2, "."); h.r(14, 18, 1, 1, "q");   // the corridor, with its one loose board
   h.r(16, 17, 18, 10, "b"); h.r(17, 17, 17, 2, "L"); h.r(16, 17, 1, 10, "."); h.r(33, 17, 1, 10, "."); h.r(31, 17, 1, 2, "m"); h.r(32, 17, 1, 2, "n"); h.r(33, 17, 1, 2, ".");
   h.r(16, 21, 4, 1, "."); h.r(19, 21, 1, 4, "."); h.r(19, 24, 5, 1, "."); h.r(23, 20, 1, 5, "."); h.r(23, 20, 6, 1, "."); h.r(28, 20, 1, 4, "."); h.r(28, 23, 5, 1, ".");
   h.r(33, 15, 1, 2, "."); h.r(27, 10, 12, 5, "."); h.r(27, 1, 6, 8, "."); h.r(34, 1, 5, 8, "."); h.r(29, 9, 1, 1, "."); h.r(33, 4, 1, 1, "."); h.r(36, 9, 1, 1, ".");
@@ -80,4 +80,6 @@ const BOXES = [ // what hides somebody, [id, kind, map, x, y, wide, deep, high]
 const DOORS = [["ground", 26, 27], ["first", 37, 15], ["third", 34, 15], ["third", 31, 12], ["third", 22, 23], ["top", 19, 12]];   // shut unless somebody's in them
 const LAMPS = [["postlamp", "field", 40, 46, 5], ["doorfire", "field", 43, 36, 9], ["yardfire", "field", 20, 28, 7], ["casklamp", "cellar", 16, 13, 9], ["walklamp", "cellar", 25, 22, 9], ["jaillamp", "cellar", 27, 2, 4], ["jailfire", "cellar", 27, 23, 4], ["boardlamp", "cellar", 35, 1, 5],
   ["kitchenfire", "ground", 38, 12, 11], ["kitchenlamp", "ground", 32, 24, 8], ["hallfire", "ground", 20, 13, 10], ["benchlamp", "ground", 14, 14, 6], ["stablelow", "ground", 7, 10, 9], ["stablelamp", "first", 7, 10, 9], ["coals", "first", 38, 13, 4], ["stairlamp", "first", 37, 23, 6], ["wallfire", "third", 28, 27, 7], ["postlight", "third", 38, 23, 7], ["desklamp", "third", 27, 18, 4], ["slopslamp", "third", 27, 7, 8], ["hanging", "top", 19, 18, 3], ["dicelamp", "top", 28, 20, 5]];
-if (typeof module !== "undefined") module.exports = { geometry, TRUNKS, ROUNDS, BOXES, LAMPS, DOORS };
+/* The vine in the well, above the slop hole. Anybody who's inside this box for half a second is struck. Metres, with z from the lip. The well is x 24 to 26 and y 3 to 5, and the hole is in its east wall. */
+const VINE = { x: [24.9, 26], y: [3, 5], z: [0, 3], after: .5, harm: 300 };
+if (typeof module !== "undefined") module.exports = { VINE, geometry, TRUNKS, ROUNDS, BOXES, LAMPS, DOORS };

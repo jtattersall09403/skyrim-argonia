@@ -26,7 +26,7 @@ function geometry() {
   /* the first floor, five metres up, with the stable open below it on the west side */
   const h = grid(42, 30); h.r(0, 0, 40, 30, "#");
   h.r(1, 22, 12, 7, "."); h.r(1, 1, 12, 21, "u"); h.r(4, 14, 1, 8, "B"); h.r(4, 14, 9, 1, "B"); h.r(11, 14, 1, 8, "B"); h.r(11, 15, 1, 6, "R"); h.r(3, 13, 1, 3, "#"); h.r(4, 13, 2, 1, "#"); for (const y of [4, 8, 12]) h.r(10, y, 3, 1, "S"); h.r(13, 14, 1, 1, ".");
-  h.r(14, 13, 1, 8, "."); h.r(15, 19, 1, 2, ".");
+  h.r(14, 13, 1, 8, "."); h.r(15, 19, 1, 2, "."); h.r(14, 18, 1, 1, "q");   // the corridor, with its one loose board
   h.r(16, 17, 18, 10, "b"); h.r(17, 17, 17, 2, "L"); h.r(16, 17, 1, 10, "."); h.r(33, 17, 1, 10, "."); h.r(31, 17, 1, 2, "m"); h.r(32, 17, 1, 2, "n"); h.r(33, 17, 1, 2, ".");
   h.r(16, 21, 4, 1, "."); h.r(19, 21, 1, 4, "."); h.r(19, 24, 5, 1, "."); h.r(23, 20, 1, 5, "."); h.r(23, 20, 6, 1, "."); h.r(28, 20, 1, 4, "."); h.r(28, 23, 5, 1, ".");
   h.r(33, 15, 1, 2, "."); h.r(27, 10, 12, 5, "."); h.r(27, 1, 6, 8, "."); h.r(34, 1, 5, 8, "."); h.r(29, 9, 1, 1, "."); h.r(33, 4, 1, 1, "."); h.r(36, 9, 1, 1, ".");
@@ -83,6 +83,8 @@ const BOXES = [ // what hides somebody, [id, kind, map, x, y, wide, deep, high]
 const DOORS = [["ground", 26, 27], ["first", 37, 15], ["third", 34, 15], ["third", 31, 12], ["third", 22, 23], ["top", 19, 12]];   // shut unless somebody's in them
 const LAMPS = [["postlamp", "field", 40, 46, 5], ["doorfire", "field", 43, 36, 9], ["yardfire", "field", 20, 28, 7], ["casklamp", "cellar", 16, 13, 9], ["walklamp", "cellar", 25, 22, 9], ["jaillamp", "cellar", 27, 2, 4], ["jailfire", "cellar", 27, 23, 4], ["boardlamp", "cellar", 35, 1, 5],
   ["kitchenfire", "ground", 38, 12, 11], ["kitchenlamp", "ground", 32, 24, 8], ["hallfire", "ground", 20, 13, 10], ["benchlamp", "ground", 14, 14, 6], ["stablelow", "ground", 7, 10, 9], ["stablelamp", "first", 7, 10, 9], ["coals", "first", 38, 13, 4], ["stairlamp", "first", 37, 23, 6], ["wallfire", "third", 28, 27, 7], ["postlight", "third", 38, 23, 7], ["desklamp", "third", 27, 18, 4], ["slopslamp", "third", 27, 7, 8], ["hanging", "top", 19, 18, 3], ["dicelamp", "top", 28, 20, 5]];
+/* The vine in the well, above the slop hole. Anybody who's inside this box for half a second is struck. Metres, with z from the lip. The well is x 24 to 26 and y 3 to 5, and the hole is in its east wall. */
+const VINE = { x: [24.9, 26], y: [3, 5], z: [0, 3], after: .5, harm: 300 };
 
 
 const st = (o, from, step, say) => Object.fromEntries(o.split("").map((c, i) => [c, { h: Math.round((from + step * i) * 100) / 100, say }]));
@@ -91,7 +93,7 @@ const LEGEND = {
   cellar: { ...st("abcdef", 3, -.5, "the coal chute, sloping down"), "~": { h: -3, ceil: 8, pool: "vault", say: "black water" }, s: { h: -1.2, ceil: 6.2, pool: "vault", say: "steps under the water" }, V: { h: -4, ceil: 13, pool: "well", say: "the cistern under the well" }, D: { h: -2.5, ceil: 13, pool: "well", say: "the mouth of the drain, under water" } },
   gutter: { g: { say: "wet stone, with iron bars overhead" } },
   ground: { t: { h: .9, say: "a long kitchen table" }, ...st("123456", .5, .5, "steps going up") },
-  first: { T: { say: "the trunk of a fig tree that's rooted on the ledge, leaning up to the turret" }, z: { wall: 1, see: 1, say: "a slot in the wall, as wide as a hand" }, u: { h: -6, ceil: 11, say: "the stable floor, 6 m down" }, S: { h: -4, ceil: 9, say: "the top of a stall wall, below" }, B: { say: "a roof beam, half a metre wide, with the stable 6 m below" }, R: { loud: 1, say: "the burnt beam, charred to flakes, which drops soot" }, b: { loud: 1, say: "loose boards, which creak" }, L: { h: 2.2, say: "a stone shelf, 2.2 m up" }, m: { h: 1.5, say: "the shelf broken down into steps" }, n: { h: .8, say: "the shelf broken down into steps" }, e: { say: "a stone ledge outside the wall, 6 m above the ground" }, v: { h: .9, say: "a window without glass, its sill .9 m up" }, W: { h: 9, say: "a dirty window" }, w: { h: 9, say: "a dirty window" } },
+  first: { T: { say: "the trunk of a fig tree that's rooted on the ledge, leaning up to the turret" }, z: { wall: 1, see: 1, say: "a slot in the wall, as wide as a hand" }, u: { h: -6, ceil: 11, say: "the stable floor, 6 m down" }, S: { h: -4, ceil: 9, say: "the top of a stall wall, below" }, B: { say: "a roof beam, half a metre wide, with the stable 6 m below" }, R: { loud: 1, say: "the burnt beam, charred to flakes, which drops soot" }, b: { loud: 1, say: "loose boards, which creak" }, q: { loud: 1, say: "one loose board, which creaks" }, L: { h: 2.2, say: "a stone shelf, 2.2 m up" }, m: { h: 1.5, say: "the shelf broken down into steps" }, n: { h: .8, say: "the shelf broken down into steps" }, e: { say: "a stone ledge outside the wall, 6 m above the ground" }, v: { h: .9, say: "a window without glass, its sill .9 m up" }, W: { h: 9, say: "a dirty window" }, w: { h: 9, say: "a dirty window" } },
   third: { k: { loud: 1, say: "coins and broken crockery, which crunch" }, p: { loud: 1, say: "smashed pots, which crunch" }, V: { h: -18, ceil: 40, pool: "well2", say: "the well, black all the way down" }, H: { h: 1, say: "the lip inside the slop hole" }, ...st("abcdefghi", .6, .6, "the stair up to the hall") },
   top: { "_": { say: "hall floor" }, V: { h: -24, ceil: 40, pool: "well3", say: "the well, black all the way down" }, ":": { say: "old stone, deep in dust" }, o: { say: "spilt oil" }, y: { h: .4, say: "the great window's sill, with nothing beyond it" } }
 };
@@ -184,7 +186,8 @@ const things = [
   T("boards", "plate", "first", [25, 21.5], { size: [17.6, 9.6, .01], solid: false, colour: "#c9ab78" }),
   T("oil", "cyl", "top", [19, 18], { size: [5, 3, .01], solid: false, colour: "#3b2c17" }), T("hanglamp", "cyl", "top", [19, 18], { size: [1, 1, .4], up: 4, solid: false, colour: "#e0b13a" }),
   ...["ground", "first", "third"].map(m => T("tower" + m, "box", m, [24, m === "third" ? 8.6 : 6], { size: m === "third" ? [4.8, 5.6, 5] : [5, 11, 5], colour: "#1f1d1c" })),
-  T("bones", "box", "third", [24, 4], { size: [.8, .3, .3], solid: false, colour: "#e8e2cf" }), T("bones2", "box", "cellar", [23, 3], { size: [.8, .3, .3], solid: false, colour: "#e8e2cf" }),
+  T("vine", "root", "third", [25.3, 3.2], { size: [.7, 1.4, 2.6], up: 1, solid: false, colour: "#4a4a35" }), T("loose", "plate", "first", [14, 18], { size: [.9, .9, .02], solid: false, colour: "#c9ab78" }),
+  T("bones", "box", "third", [25.2, 3], { size: [.8, .3, .3], solid: false, colour: "#e8e2cf" }), T("bones2", "box", "cellar", [23, 3], { size: [.8, .3, .3], solid: false, colour: "#e8e2cf" }),
   T("silver", "table", "third", [27, 18], { size: [.6, 1.2, 1], solid: false }), T("rungs", "ladder", "third", [25, 4], { size: [.3, .6, 5] }), T("hoist", "box", "third", [20, 28.3], { size: [1.8, 1.2, .2], colour: "#80643e" }),
   T("chest", "chest", "top", [21, 14]), T("workbench", "table", "top", [21, 23.3], { size: [2.4, .6, .9] }),
   T("post", "cyl", "field", [40, 46], { size: [2, 1, 5], solid: false }),
