@@ -15,8 +15,9 @@ def oval(cx, cy, a, b):
             if ((x + .5 - cx) / a) ** 2 + ((y + .5 - cy) / b) ** 2 <= 1}
 
 
-THROAT = (62, 42, 8, 13)
-SLOT = (62, 55, 8, 2)          # behind the falling water: a wall of rock parts it from the pool up to -36, and above that the falling water does, between two edges of rock that lean out
+THROAT = (62, 42, 8, 12)
+SLOT = (62, 55, 8, 2)          # the climb, in a shaft of its own behind the falling water
+BARRIER = [("rock", 62, 54, 8, 1, -52, -19), ("stone bars, a hand apart", 62, 54, 8, 1, -19, -4)]     # all there is between the waterfall and the climb: `barrier` checks that it has no gap
 LEVELS = [
     {"name": "Outside and the first level, the drip", "z": -6, "rooms": [
         ["1", 76, 84, 22, 28, 0], ["2", 88, 72, 3, 12, (-6, 0)], ["3", "oval", 89, 64, 10, 8, -6], ["3a", 75, 63, 4, 2, -6], ["6", 65, 61, 10, 12, -6], ["4a", 88, 52, 2, 4, -6], ["4", 86, 48, 6, 4, -6],
@@ -24,28 +25,28 @@ LEVELS = [
         ["5a", 79, 23, 18, 3, (-18, -7)]],
      "holes": [(71, 68, 3, 3), (88, 41, 4, 4)], "water": [(76, 84, 6, 18), (78, 102, 3, 10)],
      "marks": [
-        ["work", 76, 100, "the bars where the river goes in"], ["work", 76, 86, "under the high bank: where you come out"], ["bed", 99, 22, "a bed of old sacking"], ["foe", 95, 60, "spider in the web"],
-        ["foe", 93, 69, "spider in the web"], ["foe", 81, 65, "spider in the web"], ["foe", 69, 63, "spider"], ["foe", 66, 69, "spider"],
-        ["foe", 78, 44, "spider in the funnel"], ["trap", 103, 39, "swinging stone"], ["trap", 89, 42, "boards over a hole"], ["trap", 85, 24, "a wire at the height of a throat"],
-        ["trap", 78, 43, "thread from the lid to a rattle of bones"], ["prize", 77, 43, "chest: lamp oil, lantern"], ["prize", 90, 39, "a bag on the far side"], ["work", 72, 71, "hoist"],
+        ["work", 76, 100, "the bars where the river goes in"], ["work", 76, 86, "under the high bank: where you come out"], ["bed", 99, 22, "a bed of old sacking"], ["foe", 95, 60, "spider in the roof"],
+        ["foe", 93, 69, "spider in the roof"], ["foe", 81, 65, "spider in the roof"], ["foe", 69, 63, "spider"], ["foe", 66, 69, "spider"],
+        ["foe", 78, 44, "spider in the funnel"], ["trap", 103, 39, "swinging stone"], ["trap", 89, 42, "boards over a hole"], ["trap", 85, 24, "a cord low across the stair, and a stone ball"],
+        ["trap", 78, 43, "a string of bones in front of the chest"], ["prize", 77, 43, "chest: lamp oil, lantern"], ["prize", 90, 39, "a bag on the far side"], ["work", 72, 71, "hoist"],
         ["work", 77, 63, "bar, this side of the door"], ["key", 105, 24, "first niche: four rattles"]]},
     {"name": "The second level, the fall", "z": -18, "rooms": [
-        ["7", 76, 23, 3, 17, -18], ["8", 56, 35, 20, 20, -18], ["8c", 60, 27, 6, 8, -18], ["9", 83, 36, 12, 12, -26], ["9a", 79, 38, 4, 2, -18], ["10", 44, 44, 12, 3, -18],
+        ["7", 76, 23, 3, 17, -18], ["7n", 75, 29, 1, 2, -18], ["8", 56, 35, 20, 20, -18], ["8c", 60, 27, 6, 8, -18], ["9", 83, 36, 12, 12, -26], ["9a", 79, 38, 4, 2, -18], ["10", 44, 44, 12, 3, -18],
         ["10a", 50, 48, 4, 4, -18], ["10b", 45, 48, 4, 4, -18], ["10c", 50, 39, 4, 4, -18], ["10d", 45, 39, 4, 4, -18], ["10ad", 52, 47, 1, 1, -18], ["10bd", 47, 47, 1, 1, -18], ["10cd", 52, 43, 1, 1, -18],
         ["10dd", 47, 43, 1, 1, -18], ["10s", 41, 24, 3, 23, (-32, -18)], ["21", 61, 57, 9, 7, -14], ["21a", 58, 55, 3, 5, (-18, -14)], ["20", 62, 55, 8, 2, "open"]],
-     "holes": [(62, 42, 8, 13), (62, 55, 8, 2)], "water": [(83, 36, 12, 12)],
+     "holes": [(62, 42, 8, 12), (62, 55, 8, 2)], "bars": [(62, 54, 8, 1)], "water": [(83, 36, 12, 12)],
      "marks": [
         ["foe", 75, 52, "drowned, one of six in a line"], ["foe", 75, 50, "drowned, one of six in a line"], ["foe", 75, 48, "drowned, one of six in a line"], ["foe", 75, 46, "drowned, one of six in a line"],
-        ["foe", 75, 44, "drowned, one of six in a line"], ["foe", 75, 42, "drowned, one of six in a line"], ["foe", 71, 53, "drowned, alone"], ["foe", 78, 25, "drowned, in the wall walk"],
-        ["hid", 92, 45, "drowned, lying in the water"], ["hid", 85, 38, "drowned, lying in the water"], ["hid", 91, 36, "drowned, lying in the water"], ["foe", 55, 45, "Tem, on watch at the door"], ["foe", 52, 45, "Dagh, with a basket"], ["foe", 51, 41, "Merrit Orle, in the pit"], ["work", 54, 45, "the lamp with a lid"], ["work", 50, 42, "Orle's lamp"], ["prize", 46, 50, "strongbox, and the empty square beside it"], ["work", 51, 50, "four bedrolls, one tied up"], ["key", 45, 39, "second niche: three rattles"],
+        ["foe", 75, 44, "drowned, one of six in a line"], ["foe", 75, 42, "drowned, one of six in a line"], ["foe", 71, 53, "drowned, alone"], ["foe", 78, 25, "drowned, walking"], ["hid", 75, 29, "drowned, in a niche"],
+        ["hid", 92, 45, "drowned, lying in the water"], ["hid", 85, 38, "drowned, lying in the water"], ["hid", 91, 36, "drowned, lying in the water"], ["foe", 52, 45, "digger on watch"], ["foe", 46, 49, "digger"], ["foe", 51, 41, "the diggers' leader"], ["hid", 52, 47, "after the wheel: digger with a pick"], ["work", 54, 45, "lamp with a lid"], ["prize", 46, 50, "strongbox"], ["work", 51, 50, "bedrolls"], ["key", 45, 39, "second niche: three rattles"],
         ["foe", 65, 60, "the Keeper"], ["work", 65, 62, "the wheel"], ["work", 60, 58, "bar, this side of the door"],
         ["work", 68, 63, "a drawing: the long thing under the water"], ["work", 63, 34, "the clay patch the giant centipede breaks"]]},
     {"name": "The third level, the hum", "z": -32, "rooms": [
         ["11", 41, 21, 17, 3, -32], ["11a", 55, 24, 3, 2, -32], ["11b", 55, 17, 7, 2, -32], ["11c", 55, 19, 3, 2, -32], ["12", 50, 26, 30, 16, -32], ["13", 80, 27, 6, 5, -25], ["15a", 80, 37, 3, 32, -32],
-        ["15b", 79, 66, 1, 3, -32], ["15", 69, 64, 10, 10, -32], ["14", 34, 36, 16, 3, -32], ["14a", 28, 33, 6, 7, -32], ["12s", 73, 10, 3, 16, (-44, -32)], ["shaft", 62, 42, 8, 13, "open"]],
-     "holes": [(62, 42, 8, 13)], "water": [],
+        ["15b", 79, 66, 1, 3, -32], ["15", 69, 64, 10, 10, -32], ["14", 34, 36, 16, 3, -32], ["14a", 28, 33, 6, 7, -32], ["12s", 73, 10, 3, 16, (-44, -32)], ["shaft", 62, 42, 8, 12, "open"]],
+     "holes": [(62, 42, 8, 12)], "water": [],
      "marks": [
-        ["foe", 69, 33, "runner in the west quiet patch"], ["foe", 60, 36, "runner in the middle quiet patch"], ["foe", 54, 30, "runner in the east quiet patch"], ["hid", 48, 36, "runner that comes in behind you"],
+        ["foe", 72, 31, "centipede in the quiet patch by the stair"], ["foe", 60, 36, "centipede in the middle quiet patch"], ["foe", 54, 30, "centipede in the west quiet patch"], ["hid", 40, 37, "centipede under the shed skins"],
         ["hid", 80, 29, "Vant, seven metres up"], ["bed", 84, 28, "the hidden bed"], ["key", 29, 36, "third niche: the Orma Shoes"],
         ["trap", 30, 35, "the shoes stop the pipe"], ["work", 72, 68, "hoist"]]},
     {"name": "The fourth level, which starts under water", "z": -44, "rooms": [
@@ -53,16 +54,15 @@ LEVELS = [
         ["19", 57, 36, 15, 18, -52], ["19s", 59, 19, 3, 17, (-32, -44)]],
      "holes": [], "water": [(57, 5, 10, 3), (47, 14, 4, 28), (48, 42, 7, 12), (48, 54, 4, 4), (52, 55, 10, 3), (62, 55, 8, 2), (57, 36, 15, 18)],
      "marks": [
-        ["foe", 61, 6, "slaughterfish"], ["foe", 48, 19, "slaughterfish"], ["foe", 49, 28, "slaughterfish"], ["foe", 55, 56, "slaughterfish"],
-        ["foe", 57, 6, "the crocodile, by the middle steps"], ["work", 47, 18, "the drain: where the river goes"], ["work", 49, 24, "first pocket of air"], ["work", 47, 32, "second pocket of air: Ress"],
+        ["foe", 61, 6, "slaughterfish"], ["foe", 48, 30, "slaughterfish"], ["foe", 49, 37, "slaughterfish"], ["foe", 52, 47, "slaughterfish"],
+        ["foe", 57, 6, "the crocodile, by the middle steps"], ["work", 47, 18, "the drain: where the river goes"], ["work", 49, 24, "first pocket of air"], ["work", 47, 32, "dry shelf: Ress"],
         ["work", 44, 46, "the ball in its well"], ["work", 48, 49, "the steps, and the crocodile after the wheel"], ["key", 44, 55, "fourth niche: three rattles"], ["work", 42, 50, "the water gate"],
         ["work", 62, 56, "steps out of the water, foot of the climb. Later, buried in stone from the hall"]]},
     {"name": "The fifth level, the silence", "z": -50, "rooms": [
-        ["22", 28, 49, 14, 3, (-50, -46)], ["23", 24, 49, 4, 23, -50], ["24", 4, 72, 22, 21, -50], ["24a", 26, 89, 4, 3, -50], ["26a", 30, 91, 4, 13, -50], ["26b", 34, 103, 4, 7, -50], ["26c", 34, 110, 3, 3, -50], ["26s", 38, 109, 20, 3, (-50, -62)],
-        ["28", 57, 72, 4, 8, (-52, -57)]],
+        ["22", 28, 49, 14, 3, (-50, -46)], ["23", 24, 49, 4, 23, -50], ["24", 4, 72, 22, 21, -50], ["24a", 26, 89, 4, 3, -50], ["26a", 30, 91, 4, 13, -50], ["26b", 34, 103, 4, 7, -50], ["26c", 34, 110, 3, 3, -50], ["26s", 38, 109, 20, 3, (-50, -62)]],
      "holes": [], "water": [],
      "marks": [
-        ["trap", 26, 60, "break in the kerb"], ["hid", 24, 60, "air-root in its hole"], ["hid", 9, 81, "air-root inside the hollow shelves"], ["key", 5, 91, "fifth niche: three rattles"], ["work", 32, 99, "where its head can reach you"], ["work", 35, 111, "the bench where people waited to be called"]]},
+        ["trap", 26, 60, "break in the kerb"], ["hid", 24, 60, "air-root in its hole"], ["hid", 9, 81, "air-root inside the hollow shelves"], ["key", 5, 91, "fifth niche: three rattles"], ["work", 32, 99, "where its head can reach you"], ["work", 35, 111, "the stone seat"]]},
     {"name": "The vault", "z": -62, "rooms": [
         ["25", "oval", 52, 98, 24, 18, -62], ["27", 76, 96, 5, 4, -62]],
      "holes": [], "water": [],
@@ -77,20 +77,20 @@ LEVELS = [
      "marks": [
         ["work", 81, 98, "the first skin, as wide as the tunnel"], ["work", 75, 86, "the crust of hard clay, over the pond"]]},
 ]
-RACKS = [(20, 75, 2, 15), (14, 75, 2, 15), (8, 75, 2, 15)]           # the tablet hall: three metres high
+RACKS = [(24, 75, 2, 14), (20, 75, 2, 15), (14, 75, 2, 15), (8, 75, 2, 15)]           # the hall of shelves: from the floor to the roof, and one row stands against the east wall
 # Heights in metres where they aren't 3. The rest of a room's box comes from its squares and its floor.
-HIGH = {"1": 20, "3": 5, "4b": 8, "4c": 8, "4h": 5, "4d": 3, "4g": 2.4, "4e": 2.4, "5": 4, "6": 4, "8": 14, "8c": 13, "9": 11, "21": 4, "28": 5, "12": 11, "13": 2.6, "14": 5.6, "14a": 6, "15": 6, "15a": 5.4, "15b": 6,
+HIGH = {"1": 20, "3": 5, "4b": 8, "4c": 8, "4h": 5, "4d": 3, "4g": 2.4, "4e": 2.4, "5": 4, "6": 4, "8": 14, "8c": 13, "9": 11, "21": 4, "12": 11, "13": 2.6, "14": 5.6, "14a": 6, "15": 6, "15a": 5.4, "15b": 6,
         "16": 4, "16a": 2.5, "17": 4, "17a": 2.5, "18": 5, "18a": 2.5, "18w": 9, "18v": 9, "19": 16, "24": 7, "25": 18, "27": 6, "b1": 4, "b2": 4, "b3": 3.5, "b5": 2.5, "b6": 2.5, "b7": 2.2, "b8": 2}
 BOTH = {"20": (-52, -10), "shaft": (-36, -18)}                      # floor and top of the two shafts
 EXTRA = [
     ["hoist shaft", 71, 68, 3, 3, -26, -6], ["bowl shaft", 88, 41, 4, 4, -15, -6], ["air slot", 63, 52.6, 6, 0.4, -4, 6], ["bore.a", 63, 25, 4, 2, -18, -5],
     ["bore.b", 63, 13, 7, 12, -66, -5], ["bore.c", 63, 25, 4, 36, -66, -53.5], ["bore.d", 63, 61, 4, 22, -62.5, -50], ["river in.1", 62.5, 100, 13.5, 1, -3, -1.5], ["river in.2", 62.5, 56, 1, 44, -4, -2],
-    ["river in.3", 62.5, 55, 3.5, 1, -4, -2.5], ["drain", 42, 18, 5, 2, -80, -47], ["tank", 46, 92, 15, 11.5, -41.7, -38.5], ["bowl 1", 62, 102, 4, 4, -43.5, -42.2], ["bowl 2", 43, 102, 4, 4, -43.5, -42.2],
+    ["river in.3", 62.5, 53, 3.5, 3, -4, -2.5], ["ress", 47, 31, 4, 5, -48, -42.5], ["drain", 42, 18, 5, 2, -80, -47], ["tank", 46, 92, 15, 11.5, -41.7, -38.5], ["bowl 1", 62, 102, 4, 4, -43.5, -42.2], ["bowl 2", 43, 102, 4, 4, -43.5, -42.2],
     ["bowl 3", 43, 90, 4, 4, -43.5, -42.2], ["bowl 4", 62, 90, 4, 4, -43.5, -42.2], ["bowl pipe", 62.5, 90, 0.5, 16, -42.2, -41.7], ["bowl pipe s", 43, 103.5, 19.5, 0.5, -42.2, -41.7], ["bowl pipe n", 43, 91.5, 19.5, 0.5, -42.2, -41.7],
     ["clock pipe", 20, 103.5, 23, 0.5, -42.2, -41.7], ["clock pipe n", 20, 96, 0.5, 7.5, -42.2, -41.7], ["clock jar", 19.5, 93.6, 2, 2.4, -50, -41.7], ["vault drain", 44, 20, 1, 61, -64, -62.4], ["shutter", 65.6, 54.9, 0.3, 1.2, -2.5, 0],
     ["pit", 51, 40, 2, 2, -19.5, -18], ["pond", 76, 84, 6, 28, -3.5, 0], ["slots", 63, 54, 6, 1, -47, -46], ["old bed", 82, 94, 16, 6, -1.5, 0]]
 OPEN = [["1", "2"], ["2", "3"], ["3", "3a"], ["3a", "6"], ["3", "4a"], ["4a", "4"], ["4", "4b"], ["4b", "4c"], ["4", "4c"], ["4", "4d"], ["4d", "4h"], ["4", "4h"], ["4", "4e"], ["4e", "4g"], ["4", "4g"], ["4h", "bowl shaft"], ["9", "bowl shaft"],
-        ["4c", "5"], ["5", "5a"], ["5a", "7"], ["7", "9a"], ["9", "9a"], ["7", "8"], ["8", "10"], ["8", "21a"], ["21", "21a"], ["8", "20"], ["21", "20"], ["21a", "20"], ["8", "shaft"], ["20", "shaft"], ["8", "river in.3"], ["river in.1", "river in.2"], ["river in.2", "river in.3"], ["1", "river in.1"], ["25", "28"], ["8", "air slot"], ["17a", "drain"], ["8", "8c"], ["8c", "bore.a"], ["bore.a", "bore.b"], ["bore.b", "bore.c"], ["bore.c", "bore.d"], ["bore.d", "25"],
+        ["4c", "5"], ["5", "5a"], ["5a", "7"], ["7", "9a"], ["9", "9a"], ["7", "8"], ["8", "10"], ["8", "21a"], ["21", "21a"], ["8", "20"], ["21", "20"], ["21a", "20"], ["8", "shaft"], ["20", "shaft"], ["8", "river in.3"], ["river in.1", "river in.2"], ["river in.2", "river in.3"], ["1", "river in.1"], ["7", "7n"], ["17a", "ress"], ["air slot", "river in.3"], ["8", "air slot"], ["17a", "drain"], ["8", "8c"], ["8c", "bore.a"], ["bore.a", "bore.b"], ["bore.b", "bore.c"], ["bore.c", "bore.d"], ["bore.d", "25"],
         *[["10", x] for x in ("10ad", "10bd", "10cd", "10dd", "10s", "10a", "10b", "10c", "10d")], ["10a", "10ad"], ["10b", "10bd"], ["10c", "10cd"], ["10d", "10dd"], ["10s", "11"], ["11", "11a"], ["11", "11c"], ["11a", "12"], ["11a", "11c"],
         ["11b", "11c"], ["19s", "11b"], ["19s", "19"], ["19", "shaft"], ["12", "shaft"], ["12", "13"], ["12", "15a"], ["15a", "15b"], ["15", "15b"], ["15", "hoist shaft"], ["6", "hoist shaft"],
         ["12", "14"], ["14", "14a"], ["12", "12s"], ["12s", "16"], ["16", "16a"], ["16a", "17"], ["17", "17a"], ["17a", "18"], ["18", "18w"], ["18", "18v"], ["18w", "18v"], ["17a", "18w"], ["18v", "18a"], ["10c", "pit"], ["1", "old bed"], ["1", "pond"], ["pond", "old bed"], ["pond", "river in.1"], ["slots", "19"], ["slots", "20"], ["shutter", "river in.3"], ["shutter", "8"], ["shutter", "20"], ["26b", "26c"], ["26c", "25"], ["26c", "26s"], ["25", "vault drain"], ["drain", "vault drain"], ["24", "clock jar"], ["clock jar", "clock pipe n"], ["clock pipe n", "clock pipe"], ["clock pipe", "bowl 2"], ["clock pipe", "bowl pipe s"], ["bowl pipe", "bowl pipe s"], ["bowl pipe", "bowl pipe n"], ["tank", "bowl pipe s"], ["tank", "bowl pipe n"], *[["25", f"bowl {i}"] for i in (1, 2, 3, 4)], *[[p, f"bowl {i}"] for p in ("bowl pipe", "bowl pipe s", "bowl pipe n") for i in (1, 2, 3, 4)], ["18a", "20"], ["18", "22"], ["22", "23"], ["23", "24"], ["24", "24a"], ["24a", "26a"], ["26a", "26b"], ["26b", "26s"], ["24a", "25"], ["26a", "25"], ["26b", "25"], ["26s", "25"], ["24", "26a"],
@@ -128,7 +128,7 @@ def boxes():
 
 
 # The water: [where, x, y, w, h, its bed, its surface], in the order in which it runs. `wet` checks it against the rooms.
-RUNNING = [["the pond", 76, 84, 6, 28, -3.5, -1.5], ["through the bars", 62.5, 100, 13.5, 1, -3, -2], ["the channel", 62.5, 56, 1, 44, -4, -2.6], ["the lip", 62.5, 55, 3.5, 1, -4, -3.2], ["the fall, over the wall between them", 62, 54, 8, 2, -36, -4], ["the pool", 62, 42, 8, 12, -52, -45], ["slots in the foot of the wall", 63, 54, 6, 1, -47, -45], ["the foot of the climb", 62, 55, 8, 2, -52, -45],
+RUNNING = [["the pond", 76, 84, 6, 28, -3.5, -1.5], ["through the bars", 62.5, 100, 13.5, 1, -3, -2], ["the channel", 62.5, 56, 1, 44, -4, -2.6], ["the lip", 62.5, 53, 3.5, 3, -4, -3.2], ["the fall", 62, 52, 8, 2, -36, -4], ["the pool", 62, 42, 8, 12, -52, -45], ["slots in the foot of the wall", 63, 54, 6, 1, -47, -45], ["the foot of the climb", 62, 55, 8, 2, -52, -45],
            ["dive three", 52, 55, 10, 3, -48, -45], ["the channel at the gate landing, its south end", 48, 54, 4, 4, -48, -45], ["the same, the wide part", 48, 42, 7, 12, -48, -45], ["dive two", 47, 14, 4, 28, -48, -45], ["the drain's sill", 42, 18, 5, 2, -80, -47]]
 STOPPED = [["the pond, brimming", 76, 84, 6, 28, -3.5, -0.8], ["the old bed, under the path", 82, 94, 16, 6, -1.5, -0.9], ["the real stream, outside the clearing", 98, 94, 27, 6, -2, -1.5]]
 RAIN = [["the tank in the roof, filled by drips", 46, 92, 15, 11.5, -41.7, -39], ["the ring of pipes", 43, 103.5, 19.5, 0.5, -42.2, -41.8], ["the four bowls", 62, 102, 4, 4, -43.5, -42.3], ["the vault's floor", 28, 80, 48, 36, -62, -61.9], ["slots under the north wall", 44, 20, 1, 61, -64, -62.5], ["the hole with no bottom", 42, 18, 5, 2, -80, -64]]
@@ -213,6 +213,9 @@ def grid(lv):
     for t in (RACKS if lv["name"].startswith("The fifth") else []):
         for c in rect(t):
             g[c] = "="
+    for t in lv.get("bars", []):
+        for c in rect(t):
+            g.pop(c)
     for k, x, y, _ in lv["marks"]:
         assert (x, y) in g, (lv["name"], k, x, y)
         g[(x, y)] = SIGN[k]
@@ -240,8 +243,8 @@ def walk(li, a, b):
 
 
 T = {"water": "turned"}
-# No climb from the pool (19) to the foot of the climb (20), nor from the hall (8) to the Keeper's room (21): rock leans out by a metre and a half on both sides of the waterfall, from the slots in its foot to the roof.
-# The slots are a hand high. So the only way to the wheel is through 16, 17 and 18, as `main` proves.
+# No way from the pool (19) to the foot of the climb (20), nor from the hall (8) to the Keeper's room (21): BARRIER stands between them from the bed of the pool to the roof, as `barrier` proves.
+# The slots in its foot are a hand high. So the only way to the wheel is through 16, 17 and 18, as `main` proves.
 PLAN = {
     "id": "gemin", "name": "The Vaults of Gemin", "start": "1", "goal": "out",
     "state": {"water": "running", "bar": "shut", "door": "shut", "keeper": "guarding", "lodger": "alive"},
@@ -249,9 +252,9 @@ PLAN = {
         ["1", "2", {}], ["2", "3", {}], ["3", "4", {}], ["4", "5", {}], ["5", "7", {}], ["3", "6", {"bar": "open"}], ["6", "15", {}],
         ["4", "9", {}, "oneway", "the hole comes through the middle of the roof, five metres from any wall"], ["9", "7", {}], ["7", "8", {}], ["8", "10", {}], ["10", "11", {}], ["11", "12", {}],
         ["12", "13", {}], ["12", "14", {}], ["12", "15", {}], ["12", "16", {}],
-        ["8", "19", {"water": "running"}, "oneway", "the rock leans out over the shaft all round, by a metre and a half"], ["12", "19", {"water": "running"}, "oneway", "the same shaft, leaning out over the pool"], ["19", "11", {}],
+        ["8", "19", {"water": "running"}, "oneway", "the hole goes through the floor, and the rock under it leans away all round"], ["12", "19", {"water": "running"}, "oneway", "the floor sticks out over the pool"], ["19", "11", {}],
         ["16", "17", {}], ["17", "18", {}], ["18", "20", {"water": "running"}], ["20", "21", {"water": "running"}], ["21", "20", {"water": "running"}, "climb"], ["21", "8", {"door": "open"}],
-        ["18", "22", T], ["22", "23", {}], ["23", "24", {}], ["24", "26", {}], ["26", "25", {}], ["25", "28", {}],
+        ["18", "22", T], ["22", "23", {}], ["23", "24", {}], ["24", "26", {}], ["26", "25", {}],
         ["25", "27", {"lodger": "dead"}], ["27", "out", {}, "oneway", "the bank leans out over the pond, and the crust can only be broken from inside"],
         ["9", "4", {}, "climb"], ["19", "12", {"water": "running"}, "climb"], ["19", "8", {"water": "running"}, "climb"], ["12", "8", {}, "climb"], ["15", "6", {}, "climb"]],
     "acts": [
@@ -263,12 +266,81 @@ PLAN = {
     "needed": ["beat the Keeper", "turn the wheel", "kill the Lodger"]}
 
 
+def barrier(bs):
+    """Nobody gets from the hall or the pool to the climb, which is also the way to the Keeper's open side: every half metre of the face between them, across and up, has rock or bars in it. The Keeper's room itself touches neither."""
+    near, far = [b for b in bs if b[0] in ("8", "8c", "shaft", "19")], [b for b in bs if b[0] == "20"]
+    for a in near:
+        for b in far:
+            x0, x1, z0, z1 = max(a[1], b[1]), min(a[1] + a[3], b[1] + b[3]), max(a[5], b[5]), min(a[6], b[6])
+            if x1 <= x0 or z1 <= z0 or b[2] - (a[2] + a[4]) > 2:
+                continue
+            for i in range(int((x1 - x0) * 2)):
+                for k in range(int((z1 - z0) * 2)):
+                    x, z = x0 + .25 + i / 2, z0 + .25 + k / 2
+                    if not any(t[1] <= x <= t[1] + t[3] and t[5] <= z <= t[6] and t[2] + t[4] <= b[2] for t in BARRIER):
+                        raise SystemExit(f"a climber or a jumper gets from {a[0]} to {b[0]} at {x}, {z}")
+    print("  rock or bars everywhere between the hall or the pool and the Keeper: no climb and no jump")
+
+
+SIX, GAP, LANES = 6, 1.4, [(74.5, 36.5), (57.5, 36.5), (57.5, 53.5), (59.5, 53.5), (59.5, 38.5), (72.5, 38.5), (72.5, 53.5), (74.5, 53.5)]      # the line's round: out along the walls, back on a second path two metres nearer the hole
+WAKES, JOG, BLOW, SLOW = 1.5, 5.3, 59, 4                                                                                                             # metres, metres a second, health, seconds at a walk after a blow
+
+
+def line():
+    """The six who walk in a line: what it costs to follow the last one, and to run past them while the lamps are low."""
+    ends = list(zip(LANES, LANES[1:] + LANES[:1]))
+    legs = [abs(a[0] - b[0]) + abs(a[1] - b[1]) for a, b in ends]
+    whole, walk = sum(legs), 1.14
+
+    def at(s):
+        s %= whole
+        for (a, b), n in zip(ends, legs):
+            if s <= n:
+                return a[0] + (b[0] - a[0]) * s / n, a[1] + (b[1] - a[1]) * s / n
+            s -= n
+    door = 17 + 8.5                                        # along the round, from the first corner to the diggers' doorway
+    back = 17 + 17 + 2 + 8.5                               # and the same spot on the way back
+    last = (SIX - 1) * GAP
+    print(f"  the six: a round of {whole:.0f} m and {whole / walk:.0f} s; past the doorway for {last / walk:.0f} s, back again {(back - door) / walk:.0f} s after the first went by, and gone {(back - door + last) / walk:.0f} s after it")
+    far = lambda p, q: ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** .5
+
+    def play(route, speed, lead):
+        """Walk a route of points past the line, whose first is `lead` metres along its round at the start. Returns the health lost, how many woke, and the seconds."""
+        p, t, lost, slow, woken, next_blow, todo = route[0], 0, 0, 0, {}, {}, list(route[1:])
+        while todo:
+            t += .05
+            v, q = walk if t < slow else speed, todo[0]
+            d = far(p, q)
+            p = todo.pop(0) if d <= v * .05 else (p[0] + (q[0] - p[0]) * v * .05 / d, p[1] + (q[1] - p[1]) * v * .05 / d)
+            for i in range(SIX):
+                w = woken.get(i) or at(lead + t * walk - i * GAP)
+                if i not in woken and far(w, p) < WAKES:
+                    next_blow[i] = t + .6
+                if i in next_blow:
+                    e = far(w, p)
+                    woken[i] = w if e < 1.1 else (w[0] + (p[0] - w[0]) * JOG * .05 / e, w[1] + (p[1] - w[1]) * JOG * .05 / e)
+                    if t >= next_blow[i] and e < 1.5:
+                        lost, slow, next_blow[i] = lost + BLOW, t + SLOW, t + 2
+        return lost, len(woken), t
+    down = [(43, 45), (42.5, 24), (42.5, 22.5), (56.5, 22.5), (56.5, 26.5)]      # through the diggers' passage, down the stair and along to the hall of pipes
+    follow = play([at(door - 10), (57.5, 36.5), (57.5, 45), (43, 45)], walk, door - 10 + last + 2.5)
+    print(f"  following 2.5 m behind the last: {follow[0]} health, {follow[1]} woken, at the stair in {follow[2]:.0f} s")
+    past = [play([(66, 37.5), (59.5, 39), (59.5, 45), *down], 7.1, door + k / 2) for k in range(int(last * 2) - 1)]
+    print(f"  sprinting past them into the doorway: {min(n for _, n, _ in past)} to {max(n for _, n, _ in past)} wake, and all of those are behind you at the hall of pipes, where you can't run")
+    along = play([(76, 38), (74.5, 36.5), (59, 36.5), (57.5, 45)], 7.1, 15)
+    print(f"  sprinting along the whole line: {along[1]} wake, {along[0]} health")
+    if follow[1] or min(n for _, n, _ in past) < 1 or along[1] < SIX:
+        raise SystemExit("running past the line is no worse than following it")
+
+
 def main():
     sys.path.insert(0, str(HERE.parents[4]))
     from tools.newworld import dungeon_plan
     levels = []
     bs, joined = boxes()
     wet(bs)
+    barrier(bs)
+    line()
     for i, lv in enumerate(LEVELS):
         g, _ = grid(lv)
         first = next(iter(g))
@@ -301,9 +373,9 @@ def main():
     (HERE / "plan.svg").write_text(dungeon_plan.svg(PLAN | {"levels": levels}) + "\n")
     for what, li, p, q in [("reading room, stair to south door", 0, (89, 71), (89, 55)), ("round the edge of the bowl", 0, (89, 46), (90, 39)), ("desk hall, door to the chest", 0, (84, 50), (78, 43)), ("south door to the first niche", 0, (89, 55), (105, 24)), ("whole first level to the stair foot", 0, (89, 83), (79, 24)),
                            ("wall walk", 1, (78, 24), (76, 38)), ("fall hall, west to the cells door", 1, (75, 38), (55, 45)), ("cells to the stair foot", 1, (55, 45), (42, 24)), ("sluice house to the hall, by the door", 1, (64, 60), (59, 54)),
-                           ("pipe walk", 2, (42, 23), (56, 25)), ("organ hall, door to the west door", 2, (56, 26), (79, 38)), ("organ hall, door to the stair down", 2, (56, 26), (74, 25)),
+                           ("pipe walk", 2, (42, 23), (56, 25)), ("organ hall, door to the west door", 2, (56, 26), (79, 38)), ("the stair down to the nearest quiet patch", 2, (74, 25), (72, 31)), ("organ hall, door to the stair down", 2, (56, 26), (74, 25)),
                            ("west door to the hoist", 2, (80, 38), (73, 66)), ("moult passage to the shoes", 2, (49, 36), (30, 36)), ("pool stair", 3, (60, 35), (60, 19)),
-                           ("dive one", 3, (67, 6), (56, 6)), ("dive two", 3, (49, 13), (49, 42)), ("dive three", 3, (51, 56), (62, 56)), ("gate stair", 4, (41, 50), (28, 50)), ("shell road", 4, (26, 49), (26, 71)), ("tablet hall, west lane", 4, (24, 72), (25, 90)), ("the gallery", 4, (29, 90), (37, 108)), ("the stair down into the vault", 4, (38, 109), (57, 109)),
+                           ("dive one", 3, (67, 6), (56, 6)), ("dive two", 3, (49, 13), (49, 42)), ("dive three", 3, (51, 56), (62, 56)), ("gate stair", 4, (41, 50), (28, 50)), ("shell road", 4, (26, 49), (26, 71)), ("hall of shelves, between the two east rows", 4, (23, 73), (24, 90)), ("the gallery", 4, (29, 90), (37, 108)), ("the stair down into the vault", 4, (38, 109), (57, 109)),
                            ("vault, rain-mouth to rain-mouth, long way", 5, (63, 102), (39, 102)), ("the same, short way", 5, (63, 102), (63, 92)), ("vault, stair foot to the first rain-mouth", 5, (56, 108), (62, 103)), ("the old way up", 6, (81, 97), (75, 86))]:
         m = walk(li, p, q)
         print(f"  {what}: {m} m" + (f"; creep {m / .67:.0f} s, walk {m / 1.14:.0f}, run {m / 5.29:.1f}, sprint {m / 7.14:.1f}" if m else ""))

@@ -53,8 +53,9 @@ def level(i, name):
         put(squares(1, "9"), h=-22, pool="sump", say="ankle-deep water")
         put(rect(86, 39, 7, 7), h=-26, pool="sump", say="deep water, under the boards")
         flight(41, 24, 3, 20, -30, .6, "y")
-        put(rect(62, 42, 8, 13), h=-52, pool="deep", ceil=48, noclimb=1, say="the open shaft: 27 metres down to water")
-        put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, noclimb=1, say="falling water, over the same shaft")
+        put(rect(62, 42, 8, 12), h=-52, pool="deep", ceil=48, noclimb=1, say="the open shaft: 27 metres down to water")
+        put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, noclimb=1, say="the shaft of the climb")
+        put(rect(62, 54, 8, 1), h=-18, wall=1, say="stone bars, a hand apart, from the rock to the roof")
         put(squares(1, "21"), h=-14)
         flight(58, 54, 3, 6, -17.4, .6, "y")
         put(rect(60, 34, 6, 1), h=-18, say="a patch of pale clay in the wall")
@@ -65,8 +66,8 @@ def level(i, name):
         put(rect(28, 33, 6, 7), h=-32, loud=1, say="shed skins")
         put(rect(29, 35, 3, 3), h=-32, say="swept floor before the niche")
         flight(73, 10, 3, 16, -41.6, .6, "y")
-        put(rect(62, 42, 8, 13), h=-52, pool="deep", ceil=60, noclimb=1, say="the open shaft: 13 metres down to water")
-        for x, y in ((67, 31), (58, 34), (52, 28)):
+        put(rect(62, 42, 8, 12), h=-52, pool="deep", ceil=60, noclimb=1, say="the open shaft: 13 metres down to water")
+        for x, y in ((71, 29), (58, 34), (52, 28)):
             put(rect(x, y, 4, 4), h=-32, say="where the dust lies still")
         put(rect(72, 68, 1, 1), h=-32, say="the hoist's cage")
     if name == "four":
@@ -74,8 +75,10 @@ def level(i, name):
         put(rect(44, 46, 2, 2), h=-50, pool="deep", noclimb=1, say="the ball's well")
         tube = {"h": -48, "pool": "deep", "ceil": 2.5, "say": "a flooded tube, its roof at -45.5"}
         put(rect(57, 5, 10, 3) + rect(47, 14, 4, 28) + rect(52, 55, 10, 3) + rect(42, 18, 5, 2), **tube)
-        put(rect(49, 24, 2, 2) + rect(47, 32, 2, 2), h=-48, pool="deep", ceil=4.3, say="air above the water")
-        put([(47, 33)], h=-46.2, pool="deep", ceil=2.5, say="a stone shelf under the water")
+        put(rect(49, 24, 2, 2) + rect(47, 31, 4, 5), h=-48, pool="deep", ceil=5.5, say="air above the water")
+        put([(49, 31), (49, 35)], h=-46.8, pool="deep", ceil=5.5, say="steps")
+        put(rect(49, 32, 1, 3), h=-45.7, pool="deep", ceil=5.5, say="steps")
+        put(rect(47, 32, 2, 3), h=-44.6, ceil=2.1, say="a dry shelf of rock")
         put(rect(48, 42, 7, 12), h=-48, pool="deep", ceil=9, say="deep water, beside the quay")
         put(rect(48, 54, 4, 4), h=-48, pool="deep", ceil=9, say="deep moving water")
         put(rect(54, 5, 3, 4), h=-48, pool="deep", ceil=8, say="deep water")
@@ -101,9 +104,9 @@ def level(i, name):
         flight(28, 49, 14, 3, -50, .3, "x")
         put(rect(24, 49, 3, 23), h=-50, loud=1, say="snail shells")
         put(rect(27, 52, 1, 20), h=-50, say="a stone kerb, a foot wide")
-        put(rect(27, 59, 1, 3), h=-50, loud=1, say="the break in the kerb: shells")
+        put(rect(27, 59, 1, 3), h=-50, say="the break in the kerb: flat stones over the shells")
         put(rect(10, 75, 4, 15) + rect(16, 75, 4, 15), h=-50, loud=1, say="broken tablets")
-        put([tuple(c) for r in G[4]["racks"] for c in rect(*r)], h=-47, say="the top of a hollow stone shelf, 3 m up")
+        put([tuple(c) for r in G[4]["racks"] for c in rect(*r)], h=-47, say="a hollow stone shelf, up to the roof")
     if name == "vault":
         put(squares(5, "25"), h=-62, pool="below")
         for c in [c for c in g if c[0] < 34 and c[1] > 90 or c[0] < 58 and c[1] > 108 or c[0] < 38 and c[1] > 102]:
@@ -115,8 +118,6 @@ def level(i, name):
         put(squares(4, "26a", "26b"), h=-50, say="the gallery")
         put(squares(4, "26c"), h=-50, say="the bench, behind a corner of rock")
         flight(38, 109, 20, 3, -50.6, -.6, "x", pool="below")
-        flight(57, 80, 4, 8, -57.2, -.6, "y", loud=1)
-        flight(57, 54, 4, 26, -41.6, -.6, "y")
         put(rect(29, 91, 1, 1), h=-50)
     if name == "six":                            # one tunnel, from the den to the crust over the pond, climbing evenly all the way
         put(squares(i))
