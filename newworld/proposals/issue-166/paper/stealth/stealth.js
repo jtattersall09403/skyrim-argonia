@@ -14,7 +14,7 @@ function geometry() {
   ["a", "b", "c", "d", "e", "f"].forEach((k, i) => c.r(1 + i, 3, 1, 2, k)); c.r(7, 1, 3, 6, "."); c.r(3, 6, 5, 1, "."); c.r(3, 7, 2, 1, "."); c.r(1, 8, 12, 21, "."); c.r(1, 10, 6, 1, "#"); c.r(13, 27, 1, 1, ".");
   c.r(14, 13, 12, 16, "~"); c.r(14, 13, 12, 2, "."); c.r(24, 13, 2, 16, "."); c.r(14, 27, 1, 1, "."); c.r(18, 23, 2, 2, "#"); c.r(18, 18, 2, 2, "#"); c.r(26, 27, 1, 1, ".");
   c.r(27, 25, 12, 4, "."); c.r(27, 26, 3, 1, "#"); c.r(28, 24, 1, 1, "."); c.r(27, 2, 2, 22, ".");
-  for (const [y, d] of [[17, 17], [13, 14], [9, 11]]) { c.r(30, y, 4, 3, "."); c.r(29, d, 1, 1, "."); }
+  for (const [y, d] of [[17, 17], [13, 14], [9, 11]]) { c.r(30, y, 4, 3, "."); c.r(29, d, 1, 1, "I"); }   // three cells, each shut by locked bars
   c.r(29, 2, 4, 1, "."); c.r(33, 1, 6, 6, "."); c.r(20, 2, 6, 7, "V"); c.r(22, 1, 2, 1, "D"); c.r(15, 27, 1, 1, "s"); c.r(23, 26, 1, 3, "s");
   /* the ground floor */
   const g = grid(40, 30); g.r(0, 0, 40, 30, "#");
@@ -84,13 +84,13 @@ const DOORS = [["ground", 26, 27], ["first", 37, 15], ["third", 34, 15], ["third
 const LAMPS = [["postlamp", "field", 40, 46, 5], ["doorfire", "field", 43, 36, 9], ["yardfire", "field", 20, 28, 7], ["casklamp", "cellar", 16, 13, 9], ["walklamp", "cellar", 25, 22, 9], ["jaillamp", "cellar", 27, 2, 4], ["jailfire", "cellar", 27, 23, 4], ["boardlamp", "cellar", 35, 1, 5],
   ["kitchenfire", "ground", 38, 12, 11], ["kitchenlamp", "ground", 32, 24, 8], ["hallfire", "ground", 20, 13, 10], ["benchlamp", "ground", 14, 14, 6], ["stablelow", "ground", 7, 10, 9], ["stablelamp", "first", 7, 10, 9], ["coals", "first", 38, 13, 4], ["stairlamp", "first", 37, 23, 6], ["wallfire", "third", 28, 27, 7], ["postlight", "third", 38, 23, 7], ["desklamp", "third", 27, 18, 4], ["slopslamp", "third", 27, 7, 8], ["hanging", "top", 19, 18, 3], ["dicelamp", "top", 28, 20, 5]];
 /* The vine in the well, above the slop hole. Anybody who's inside this box for half a second is struck. Metres, with z from the lip. The well is x 24 to 26 and y 3 to 5, and the hole is in its east wall. */
-const VINE = { x: [24.9, 26], y: [3, 5], z: [0, 3], after: .5, harm: 300 };
+const VINE = { x: [24.9, 26], y: [3, 5], z: [0, 3], after: .5, harm: 300, shelf: { z: [2, 4] } };   // `shelf` is the box in the plainer version, where the lip goes on round to the far wall: it starts over the head of somebody on it
 
 
 const st = (o, from, step, say) => Object.fromEntries(o.split("").map((c, i) => [c, { h: Math.round((from + step * i) * 100) / 100, say }]));
 const LEGEND = {
   field: { ",": { say: "burnt ground" }, W: { h: 3, say: "the ring wall, 3 m high, its top can be walked" }, P: { h: 5, say: "the lookout's platform, 5 m up" }, "~": { h: -8, pool: "ditch", say: "the ditch, black water, 6 m below the ground" }, ...st("abcdefghijklm", -.45, -.45, "steps down to the ditch") },
-  cellar: { ...st("abcdef", 3, -.5, "the coal chute, sloping down"), "~": { h: -3, ceil: 8, pool: "vault", say: "black water" }, s: { h: -1.2, ceil: 6.2, pool: "vault", say: "steps under the water" }, V: { h: -4, ceil: 13, pool: "well", say: "the cistern under the well" }, D: { h: -2.5, ceil: 13, pool: "well", say: "the mouth of the drain, under water" } },
+  cellar: { ...st("abcdef", 3, -.5, "the coal chute, sloping down"), "~": { h: -3, ceil: 8, pool: "vault", say: "black water" }, s: { h: -1.2, ceil: 6.2, pool: "vault", say: "steps under the water" }, I: { wall: 1, see: 1, h: 9, say: "iron bars, locked" }, V: { h: -4, ceil: 13, pool: "well", say: "the cistern under the well" }, D: { h: -2.5, ceil: 13, pool: "well", say: "the mouth of the drain, under water" } },
   gutter: { g: { say: "wet stone, with iron bars overhead" } },
   ground: { t: { h: .9, say: "a long kitchen table" }, ...st("123456", .5, .5, "steps going up") },
   first: { T: { say: "the trunk of a fig tree that's rooted on the ledge, leaning up to the turret" }, z: { wall: 1, see: 1, say: "a slot in the wall, as wide as a hand" }, u: { h: -6, ceil: 11, say: "the stable floor, 6 m down" }, S: { h: -4, ceil: 9, say: "the top of a stall wall, below" }, B: { say: "a roof beam, half a metre wide, with the stable 6 m below" }, R: { loud: 1, say: "the burnt beam, charred to flakes, which drops soot" }, b: { loud: 1, say: "loose boards, which creak" }, q: { loud: 1, say: "one loose board, which creaks" }, L: { h: 2.2, say: "a stone shelf, 2.2 m up" }, m: { h: 1.5, say: "the shelf broken down into steps" }, n: { h: .8, say: "the shelf broken down into steps" }, e: { say: "a stone ledge outside the wall, 6 m above the ground" }, v: { h: .9, say: "a window without glass, its sill .9 m up" }, W: { h: 9, say: "a dirty window" }, w: { h: 9, say: "a dirty window" } },
@@ -177,7 +177,7 @@ const foes = [
 const IRON = { size: [1.9, 1.9, .04], colour: "#4a4f55" };
 const things = [
   ...TRUNKS.map(([x, y], i) => T("trunk" + i, "pillar", "field", [x, y], { size: [.9, .9, 2.4] })), ...LAMPS.map(l => lampAt(l[0])), ...BOXES.map(boxAt),
-  T("road", "box", "field", [59, 42], { size: [31, 3, .01], colour: "#b59c6c" }), T("cord", "box", "field", [16, 20.5], { size: [.3, 2, .03], colour: "#2c2117" }), T("groove", "box", "field", [16, 19.6], { size: [.5, .25, .1], colour: "#6b5f4c" }),
+  T("road", "box", "field", [59, 42], { size: [31, 3, .01], colour: "#b59c6c" }), T("nails", "plate", "field", [16, 20.5], { size: [1, 2, .02], solid: false, colour: "#8a6a55" }),
   ...[9.5, 13.5, 20.5].flatMap((y, i) => [T("iron" + i, "plate", "cellar", [27.5, y], IRON), T("under" + i, "plate", "gutter", [27.5, y], IRON)]),
   T("ratholeN", "box", "cellar", [12, 13], { size: [.3, .7, .3], colour: "#2c2117" }), T("ratholeS", "box", "cellar", [12, 21], { size: [.3, .7, .3], colour: "#2c2117" }),
   T("moss", "cyl", "ground", [8, 24], { size: [2, 1.6, .8], colour: "#6f7f4a" }), T("mace", "ball", "ground", [7, 27.5], { size: [.8, .8, .8], colour: "#3a3d42" }), T("worn", "plate", "ground", [5, 26], { size: [.8, .8, .02], solid: false, colour: "#e3d3a4" }), T("plaster", "box", "ground", [.9, 27.5], { size: [.3, 1.1, .05], solid: false, colour: "#c9a27a" }),
@@ -196,7 +196,7 @@ const things = [
   T("rice", "crate", "cellar", [1, 19], { size: [0.4, 17, 1.1], solid: false }),
   T("cask", "barrel", "cellar", [14, 13], { size: [1, 1, 1.8], solid: false }),
   T("jailtable", "table", "cellar", [27, 2], { size: [0.9, 0.6, 0.8], solid: false }),
-  T("bars", "gate", "cellar", [29, 13], { turn: 90 }),
+  ...[11, 13, 17].map(y => T("bars" + y, "gate", "cellar", [29, y], { turn: 90 })), T("cellsteps", "stairs", "cellar", [29.5, 25], { size: [2, 1, .1] }), T("rubble", "crate", "cellar", [31.6, 28], { size: [1.2, 1, 1.3], solid: false, colour: "#8d8674" }),
   T("bench", "chair", "cellar", [34, 2], { size: [1, 0.6, 0.5] }),
   T("cellarstair", "stairs", "cellar", [37, 1], { size: [1, 1.5, 0.1] }),
   T("lantern", "lamp", "cellar", [10, 13], { size: [0.25, 0.25, 0.4], solid: false, hidden: true, light: 4, up: 1 }),

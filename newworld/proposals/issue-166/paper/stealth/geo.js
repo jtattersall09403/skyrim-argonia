@@ -11,7 +11,7 @@ function geometry() {
   ["a", "b", "c", "d", "e", "f"].forEach((k, i) => c.r(1 + i, 3, 1, 2, k)); c.r(7, 1, 3, 6, "."); c.r(3, 6, 5, 1, "."); c.r(3, 7, 2, 1, "."); c.r(1, 8, 12, 21, "."); c.r(1, 10, 6, 1, "#"); c.r(13, 27, 1, 1, ".");
   c.r(14, 13, 12, 16, "~"); c.r(14, 13, 12, 2, "."); c.r(24, 13, 2, 16, "."); c.r(14, 27, 1, 1, "."); c.r(18, 23, 2, 2, "#"); c.r(18, 18, 2, 2, "#"); c.r(26, 27, 1, 1, ".");
   c.r(27, 25, 12, 4, "."); c.r(27, 26, 3, 1, "#"); c.r(28, 24, 1, 1, "."); c.r(27, 2, 2, 22, ".");
-  for (const [y, d] of [[17, 17], [13, 14], [9, 11]]) { c.r(30, y, 4, 3, "."); c.r(29, d, 1, 1, "."); }
+  for (const [y, d] of [[17, 17], [13, 14], [9, 11]]) { c.r(30, y, 4, 3, "."); c.r(29, d, 1, 1, "I"); }   // three cells, each shut by locked bars
   c.r(29, 2, 4, 1, "."); c.r(33, 1, 6, 6, "."); c.r(20, 2, 6, 7, "V"); c.r(22, 1, 2, 1, "D"); c.r(15, 27, 1, 1, "s"); c.r(23, 26, 1, 3, "s");
   /* the ground floor */
   const g = grid(40, 30); g.r(0, 0, 40, 30, "#");
@@ -81,5 +81,5 @@ const DOORS = [["ground", 26, 27], ["first", 37, 15], ["third", 34, 15], ["third
 const LAMPS = [["postlamp", "field", 40, 46, 5], ["doorfire", "field", 43, 36, 9], ["yardfire", "field", 20, 28, 7], ["casklamp", "cellar", 16, 13, 9], ["walklamp", "cellar", 25, 22, 9], ["jaillamp", "cellar", 27, 2, 4], ["jailfire", "cellar", 27, 23, 4], ["boardlamp", "cellar", 35, 1, 5],
   ["kitchenfire", "ground", 38, 12, 11], ["kitchenlamp", "ground", 32, 24, 8], ["hallfire", "ground", 20, 13, 10], ["benchlamp", "ground", 14, 14, 6], ["stablelow", "ground", 7, 10, 9], ["stablelamp", "first", 7, 10, 9], ["coals", "first", 38, 13, 4], ["stairlamp", "first", 37, 23, 6], ["wallfire", "third", 28, 27, 7], ["postlight", "third", 38, 23, 7], ["desklamp", "third", 27, 18, 4], ["slopslamp", "third", 27, 7, 8], ["hanging", "top", 19, 18, 3], ["dicelamp", "top", 28, 20, 5]];
 /* The vine in the well, above the slop hole. Anybody who's inside this box for half a second is struck. Metres, with z from the lip. The well is x 24 to 26 and y 3 to 5, and the hole is in its east wall. */
-const VINE = { x: [24.9, 26], y: [3, 5], z: [0, 3], after: .5, harm: 300 };
+const VINE = { x: [24.9, 26], y: [3, 5], z: [0, 3], after: .5, harm: 300, shelf: { z: [2, 4] } };   // `shelf` is the box in the plainer version, where the lip goes on round to the far wall: it starts over the head of somebody on it
 if (typeof module !== "undefined") module.exports = { VINE, geometry, TRUNKS, ROUNDS, BOXES, LAMPS, DOORS };

@@ -27,6 +27,16 @@ The [Ninth Shaft](../../pages/plain.js) has a well at the same point in its stor
 | Where you're safe | A niche in the wall, 9 metres up | The whole of the far wall | No |
 | Who tells you about it | A diver at the foot of it | Heedul tells you what the bandits believe, and it's wrong | No |
 
+## Beside the Ninth Shaft's gate
+
+| | In the Ninth Shaft | Here |
+|---|---|---|
+| What you meet first | A gate with planks over it and a saw behind it | A hammer that you hear from the field on |
+| What the noise does for you | It tells you that there's somebody there. Later, when it stops, a man looks down the well, so you climb while it goes | It hides your own noise on two floors and moves a man out of your way. At the end it tells you when he's going back to his chair |
+| Which side you start on | Outside. The gate is barred against you and you come round to its back | Outside, and so is the man who's making the noise. He can't get in and you can |
+| What the door is for at the end | The way out | The way at him, and then the thing that keeps his men off you |
+| **The likeness** | You come up a well into the leader's hall and lift a bar that was on the far side | You come up a well behind the leader and lift a bar that was on the far side |
+
 ## Beside the roots in the Vaults of Gemin
 
 Roots strike there too (25 and 26). At the first you make it strike and go by while it draws back. At the second a gust holds the roots off for four seconds. Both are about when. This one has no "when". It's about where.

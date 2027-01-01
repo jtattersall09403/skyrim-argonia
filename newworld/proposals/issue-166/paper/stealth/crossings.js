@@ -5,6 +5,7 @@ const stop = (id, i) => W => { const m = W.men[id]; return m.w > 0 && m.i % m.pa
 module.exports = [
   X("01a marsh to the first trunk", f, [11, 57], [[15, 52]], ["lookout"], 82), X("01b trunk to trunk", f, [15, 52], [[15, 44]], ["lookout"], 82), X("01c trunk to the ring wall", f, [15, 44], [[14, 38], [14, 27]], ["lookout"], 82),
   X("02a along the outside of the wall to the gap", f, [14, 27], [[15, 17]], ["spear", "lookout"], 58), X("02b gap to hatch", f, [15, 17], [[15, 20], [17, 20], [21, 11]], ["spear"], 58),
+  X("02n gap to hatch, limping with nails in your feet", f, [15, 17], [[15, 20], [17, 20], [21, 11]], ["spear"], 58, { slow: .5 }),
   X("05a stub to the first dark", c, [5, 9], [[7, 9], [6, 11], [2, 13]], ["carrier"], 82), X("05b dark to dark", c, [2, 13], [[1, 20]], ["carrier"], 82), X("05c dark to the south wall", c, [1, 20], [[4, 27]], ["carrier"], 82), X("05d and out", c, [4, 27], [[13, 27]], ["carrier"], 82),
   X("06a in one go by the south wall", c, [12, 26], [[13, 27], [16, 28], [22, 28], [26, 27], [28, 28]], ["bucket"], 66),
   X("07 fallen vault to the gutter", c, [33, 28], [[30, 27], [30, 25], [28, 25], [28, 24]], ["jailer"], 86),

@@ -17,7 +17,7 @@ const foes = [
 const IRON = { size: [1.9, 1.9, .04], colour: "#4a4f55" };
 const things = [
   ...TRUNKS.map(([x, y], i) => T("trunk" + i, "pillar", "field", [x, y], { size: [.9, .9, 2.4] })), ...LAMPS.map(l => lampAt(l[0])), ...BOXES.map(boxAt),
-  T("road", "box", "field", [59, 42], { size: [31, 3, .01], colour: "#b59c6c" }), T("cord", "box", "field", [16, 20.5], { size: [.3, 2, .03], colour: "#2c2117" }), T("groove", "box", "field", [16, 19.6], { size: [.5, .25, .1], colour: "#6b5f4c" }),
+  T("road", "box", "field", [59, 42], { size: [31, 3, .01], colour: "#b59c6c" }), T("nails", "plate", "field", [16, 20.5], { size: [1, 2, .02], solid: false, colour: "#8a6a55" }),
   ...[9.5, 13.5, 20.5].flatMap((y, i) => [T("iron" + i, "plate", "cellar", [27.5, y], IRON), T("under" + i, "plate", "gutter", [27.5, y], IRON)]),
   T("ratholeN", "box", "cellar", [12, 13], { size: [.3, .7, .3], colour: "#2c2117" }), T("ratholeS", "box", "cellar", [12, 21], { size: [.3, .7, .3], colour: "#2c2117" }),
   T("moss", "cyl", "ground", [8, 24], { size: [2, 1.6, .8], colour: "#6f7f4a" }), T("mace", "ball", "ground", [7, 27.5], { size: [.8, .8, .8], colour: "#3a3d42" }), T("worn", "plate", "ground", [5, 26], { size: [.8, .8, .02], solid: false, colour: "#e3d3a4" }), T("plaster", "box", "ground", [.9, 27.5], { size: [.3, 1.1, .05], solid: false, colour: "#c9a27a" }),
@@ -36,7 +36,7 @@ const things = [
   T("rice", "crate", "cellar", [1, 19], { size: [0.4, 17, 1.1], solid: false }),
   T("cask", "barrel", "cellar", [14, 13], { size: [1, 1, 1.8], solid: false }),
   T("jailtable", "table", "cellar", [27, 2], { size: [0.9, 0.6, 0.8], solid: false }),
-  T("bars", "gate", "cellar", [29, 13], { turn: 90 }),
+  ...[11, 13, 17].map(y => T("bars" + y, "gate", "cellar", [29, y], { turn: 90 })), T("cellsteps", "stairs", "cellar", [29.5, 25], { size: [2, 1, .1] }), T("rubble", "crate", "cellar", [31.6, 28], { size: [1.2, 1, 1.3], solid: false, colour: "#8d8674" }),
   T("bench", "chair", "cellar", [34, 2], { size: [1, 0.6, 0.5] }),
   T("cellarstair", "stairs", "cellar", [37, 1], { size: [1, 1.5, 0.1] }),
   T("lantern", "lamp", "cellar", [10, 13], { size: [0.25, 0.25, 0.4], solid: false, hidden: true, light: 4, up: 1 }),

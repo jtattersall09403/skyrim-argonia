@@ -49,7 +49,7 @@ Killing him before the quest counts. The key is put on his body as he dies, so n
 | 11 The kitchen | You need the cook alive, and close | A man who opens a door that then shuts | 7 to 9 | Behind the barrels | Three men |
 | 12 The front hall | Which side of a pillar is safe from both | Two who cover each other | 10 to 11 to the pillar, 6 to 7 on to the cart | The benches, the cart | Three men |
 | 13 The stable | Nothing. A rest, to learn his round for 15 | | 21 or more | The doorways | Two men |
-| 14 The guardroom | The bed has somebody in it, and the door hits back | A sleeper, with 2's hidden trap at his door | Always | The west wall | One man |
+| 14 The guardroom | The bed has somebody in it, and the door hits back | A sleeper, with a hidden trap at his door, as 2 was a hidden trap by itself | Always | The west wall | One man |
 | 15 The beams | When he can see up | Being above somebody. Then one loose board, alone in the corridor | 27 to the chimney, then 7 to 9. By the burnt beam, 4 or 5, once in his round, and 1 to 3 when he's early or late | The landing | Him, and three from the bunks |
 | 16 The bunkroom | One of them isn't asleep, and the way is over their heads | A man who pretends. The boards are 15's one loose board again, all over the floor | Always, on the shelf | The shelf | Three men |
 | 17 The offices | Keep one room behind a light that moves | A ring | 7 to 10. Afterwards about 14 to get out of the window | The corridor | Two men |
@@ -73,6 +73,8 @@ Killing him before the quest counts. The key is put on his body as he dies, so n
 | 21 | The pots can be run over and he can be killed. If he sees you during the hammering he fights alone, because the thief doesn't hear him. At any other time the thief comes |
 | 24 | Nobody hears the bar or the feet, but he's at the door himself |
 
+**Three early ones give less than 15 seconds.** They're the walk to the gap at 3 (11), the swim at 6 (14) and the second grating at 7 (12). In each the chance comes round every half-minute to a minute, and the place you wait in is safe for ever, so a missed one costs nothing. With more time the man would have to stand still for so long that he'd stop looking like somebody at work.
+
 **Rounds.** A round that you have to watch right through lasts under a minute: the spear man 58 seconds, the young man with the buckets 58, the jailer 59, the porter, the old man and the man with the torch less. Three are longer, and each can be read in parts. The rat man's 83 seconds are two equal halves. The cook's 87 don't have to be watched, because you wait until he walks past you. The hammer tells you where Deetum is in his 87, so only its end matters.
 
 **Five crossings never work, and that's meant.** You can't cross the bunkroom's loose boards, walk straight over the crockery in the loot room while it's quiet, creep to the slop hole while the man stands beside it, go the length of the drain in one go, or get up the mess stair past the man with the shield.
@@ -91,13 +93,13 @@ Killing him before the quest counts. The key is put on his body as he dies, so n
 
 | You learn | From | If you miss that |
 |---|---|---|
-| Who the bandits are, and what they do with the young men | Heedul (8). Every sneaker passes him. The wristbands (17) | Deetum says it himself (26) |
+| Who the bandits are, and what they do with the young men | Heedul (8). Every sneaker passes him. The wristbands (17) | Deetum says it himself (26). Somebody who attacks him first finds the letter in his coat |
 | Why Deetum hammers, and for how long | Heedul (8), and what Deetum shouts at the door (23) | Deetum (26) |
 | That Deetum has a black key and tries it everywhere | Heedul (8) | It's on his body |
 | What the key opens | The captain's letter (23) | The grille says it wants a key, and the key says what it's called |
 | That the slop hole goes into the tower, and that two men never came back | Heedul (8) | The sound inside the black wall (10), the hammer booming out of the hole (21), and the bones (22, 27) |
 | What really killed the two men | The rustle after the slops (10), then the whole rungs, the rubbed wall and the bones (22) | It kills you, and you know |
-| Who the soldiers were and how they left | The captain's letter (23) | Deetum's side of it (26) |
+| Who the soldiers were and how they left | The captain's letter (23) | That they were soldiers, from Deetum (26). That they left by the well, from the drain at the foot of it (27) |
 
 ## What it stands on
 
@@ -129,7 +131,7 @@ In metres, as the plan has them. What's done in each room is in "The rooms".
 | Place | Size, height | Shape | Way through | Light | What's round you | Cover |
 |---|---|---|---|---|---|---|
 | 1 The field | 74 x 24, open | A field of stumps | Trunk to trunk | Day | Burnt ground | The trunks |
-| 2 The gap | 2 wide, wall 3 | A break in a wall | Over the cord | Day | Fallen stone | The wall outside |
+| 2 The gap | 2 wide, wall 3 | A break in a wall | Over the nails | Day | Ash, fallen stone | The wall outside |
 | 3 The yard | 7 x 36, open | A long strip | North, away from him | Day, a fire | The leaning keep | None. His back is the cover |
 | 4 The coal cellar | 9 x 7, 4.5 | A bent cellar | Down the hatch and on | Almost none | Coal | The doorway |
 | 5 The rice store | 12 x 19, 4.5 | One wide room | Along the dark west wall | His lantern | Rice against the wall | A stub of wall |
@@ -272,13 +274,13 @@ Squares of one metre. North is up. `#` is wall, `!` somebody, `*` a light, `B` s
   8  #............#     #~~~~~~#..######
   9  #....+.......#     ########..#....#
  10  #######......#            #..#....#
- 11  #............#            #.......#
+ 11  #............#            #..I....#
  12  #............##############..######
  13  #.x.......!..#..*.........#..D....#
- 14  #.....5......#............#.......#
+ 14  #.....5......#............#..I....#
  15  #............#~~~~~~~~~~..#..#....#
  16  #............#~~~~~~~~~~..#..######
- 17  #............#~~~~~~~~~~..#.......#
+ 17  #............#~~~~~~~~~~..#..I....#
  18  #............#~~~~##~~~~..#..#....#
  19  #............#~~~~##~~~~..#..#....#
  20  #x...........#~~~~6~~~~~..#..######
@@ -513,6 +515,7 @@ The outer wall is 3 metres of plain stone, and anybody can climb it. That's mean
 | Kill the porter and then leave the fort (12, 25) | | The yard, with the front door barred | The coal hatch. If they lifted the bar from inside first, the door is open | Nothing |
 | Kill the cook (11) | | The kitchen | You open the door yourself, and two men look up | The quiet way through |
 | Go in at the mess unseen (19) | | A dark room, the man who fetches beer, and a stair one metre wide with the man with the shield standing in the top of it. Nobody can get past him. Halfway up the stair he sees them, whatever they do, and the fight at 26 begins | Back to the wall walk, or the fight | Nothing |
+| Try the passage instead of the drain (7) | | The fallen stone, or the passage | There's nowhere to hide in it. The three cells have locked bars, as a jail's do, and two of them are empty. Creeping, nobody gets past the thirteenth row, which is Heedul's door, whenever they start and however they wait (`prove.js` 07p). The jailer sees them and it's a fight. Whoever wins it walks by Heedul's door, and he whispers through the bars what he would have said in the drain. So does somebody invisible | Nothing |
 | Leave Heedul's grating shut (8) | | | Nothing needs him | He stays in his cell |
 | Climb the near side of the well (22) | Yes. 300 health, and the strongest character of this band has 268 | | Across to the far wall | Nothing |
 | Kill Deetum and get away without the key (24) | | The tower, with four men roused and then calm | The key is on his body and nobody takes it. There's no hammer any more, so you go back quietly by the iron door or fight three men | Nothing |
@@ -609,7 +612,25 @@ An ordinary man here has 170 health. For the character that this is for, an arro
 
 Killing everybody never makes the way harder except for the cook.
 
-**Who comes.** Each man helps only his own party, when he's near enough to hear. The parties are: outside, the cellars, the ground floor with the bunkroom, the offices, the second floor, and the top four. Nobody runs for help. Each stop on the page says who that is. **A body** makes whoever finds it search for a while and go back to his round.
+**Who comes.** Each man helps only his own party, when he's near enough to hear. Nobody runs for help and a stone floor stops a shout. Each stop on the page says who that is. **A body** makes whoever finds it search for a while and go back to his round.
+
+| Where it starts | Who comes |
+|---|---|
+| 1 | The guard from the yard |
+| 2, 3 | Nobody. The lookout is 27 metres off or more, behind the keep |
+| 5 | Nobody |
+| 6 | The jailer |
+| 7, 8 | The man with the buckets, if he's near enough to the south end. The man with the board game isn't down yet |
+| 9 | The jailer |
+| 11, 12 | The cook and both men in the hall, and the old man only if he sees you |
+| 13 | The man in the moss |
+| 14 | Nobody |
+| 15 | The three from the bunkroom, if the old man sees you on the beam. A box there wakes them, because they're a party of their own |
+| 16 | The three in the room, and nobody from the floor below |
+| 17 | The man behind the door |
+| 19 | The other sentry |
+| 20, 21 | The thief and the man who washes pots help each other, except while Deetum hammers |
+| 24, 26 | All four in the hall, and nobody from below |
 
 ## The last room
 
@@ -625,7 +646,7 @@ Deetum sits for 44 seconds, goes to his workbench, hammers on the iron door for 
 
 ### Deetum in a fight
 
-870 health, in blows that take 39 and 65. If you come up the stair, the man with the shield shouts and backs into the hall, and Deetum says two or three lines first. If you attack first, he says nothing.
+870 health, in blows that take 39 and 65. If you come up the stair, the man with the shield shouts and backs into the hall, and Deetum says two or three lines first. If you attack first, he says nothing. What he would have said about the young men is in his coat: a letter from the last person who bought a debt from him. "The last boy works well. Swear that another has wronged you and I'll pay the same." It's one letter about one boy. It's on him however he dies.
 
 - **Somebody who runs straight at him.** It's 8 metres from the top of the stair to his chair, about a second and a half at a run. They reach him before he has come five metres out, so he starts with the round swing or the haft. They also have the man with the shield and the man with the axe behind them. That's a brave way to begin and it's allowed.
 - **Somebody who stands off and shoots.** The furthest corner is 14 metres from his chair by the way he walks. He runs that in under three seconds, which is one arrow or two. Behind the short wall by the dice table he comes round it. On the stair he comes down after them. Nowhere in the hall is out of his reach.
@@ -675,7 +696,7 @@ No new creatures, no new moving models, and nothing that needs our own plugin. T
 | A light somebody carries (5, 7, 17) | A lantern or torch in the left hand | Skyrim does it with torches. Trial, for a whole round and after a load | Fixed lamps at his stops, which are lit while he stands there |
 | A man overhead whose light falls through iron (7) | A stone floor with three gratings | Skyrim does it, for the gratings. Trial, for what he notices | A box under each grating, watched while he stands over it |
 | The jailer comes round after you (7), the jailer comes to help the young man (6), and somebody comes to help on the stair (9) | An ordinary fight: they're one party and find their own way | Skyrim does it. Trial, for the way he takes | He waits at the south end |
-| Heedul whispers, and is set free (8) | Our block for a prisoner who speaks when you come near. The wire is a thing you use. He's switched off once you've left the fort | We've done it. Trial, through a grating | The screen goes dark for a moment when you undo the wire, and he's gone |
+| Heedul whispers, and is set free (8) | Our block for a prisoner who speaks when you come near. There are two places that count as near, the side branch of the drain and the passage at his door. The wire is a thing you use. He's switched off once you've left the fort | We've done it. Trial, through a grating | The screen goes dark for a moment when you undo the wire, and he's gone |
 | Somebody who comes while you rest (9), and the thief who gets up (20) | A box you walk into, a sound, and a man switched on or started | Skyrim does it | He's there from the start |
 | Slops falling inside the wall (10), and the hammer heard on every floor | A sound of its own on each floor. On the top two it's really him | Skyrim does it. Trial, that the sounds stop when he dies | Only on the two top floors and outside |
 | A door only the cook opens quietly (11) | Our own small script on the door. When you open it, it makes a noise and starts the three men fighting. After the cook it leaves the door standing open for 15 seconds and then shuts it, with the door's own movement | **New, made of known parts** | The door stands open |
@@ -687,17 +708,17 @@ No new creatures, no new moving models, and nothing that needs our own plugin. T
 | A man who only pretends to sleep (16) | He lies down and his sight still works | Trial | He sits on the edge of his bunk |
 | Nobody hears you while he hammers (21) | **The player is given Skyrim's own Muffle** when he starts and loses it when he stops, or when he dies. That only quiets their feet. The noise of the pots and the crockery comes from boxes on the floor, so the same script switches those boxes off while he hammers and on again after it | Skyrim has both. Trial, on a noisy floor | The man at the hole goes out to the loot room and shuts the door behind him while it lasts. The boxes are still switched off |
 | The man leaves the hole, the beer is fetched, and Deetum shouts (21 to 24) | The same one script. It asks where Deetum is and never counts seconds | **New, made of known parts** | Each has a round of his own |
-| One sentry shouts to the other and gives up (19) | Two lines that the hammer's script has him say as it starts, once | We've done it: two of a place's people who speak in a scene (`docs/design/blocks.md`, `play_scene`) | A wave of the arm |
+| One sentry shouts to the other and gives up (19) | Two lines that the hammer's script has him say as it starts, once | Made of known parts. Trial, because our own scenes (`play_scene` in `docs/design/blocks.md`) are started by a quest and not by a script in an open fort | A wave of the arm |
 | One loose board in the corridor (15) | The bunkroom's box and sound, for one board | Skyrim does it, as its bone alarms do | The sound alone |
 | The three from the bunkroom wait at the end of the beam (15) | No walking floor is laid on the beams for anybody but you, so they stop at its end. The one with the crossbow shoots | Trial. `stealth-changes.md` asks the same: whether they give up or only shoot | They come down by the stairs instead |
 | The huge blow that ends the hammering (21 to 24) | A heavy two-handed swing with a louder sound of its own, played by the hammer's script | Skyrim does it. Trial | The sound alone |
-| The vine that strikes (22) | `ArgoniaVineTrap01` from King of the Murkmire, a mod we have. It strikes whoever comes near and is ready again (`skyrim-measured.md`, "the player comes near"). Ours is a copy at under half its size, with a fixed 300 that armour doesn't lessen. The same trap in Skyrim has a kind with no trigger of its own (`DLC2TrapApoTentacleNoTrigger`, `skyrim-measured-traps.jsonl`), so our own box sets it off. The box covers the near side of the well, 1.1 metres out from the wall and from the lip to 3 metres up. It strikes anybody who has been in it for half a second, every time. `VINE` in `geo.js` has the figures and `prove.js` checks them | A mod we have does it. Trial, for our box and for the look of it at that size | The box does the harm, with the sound of a whip and a vine that only hangs there |
-| The jump across the well (22) | The climbing mod catches a wall that you jump at (`JumpToAttach`, `puzzle-mechanics.md`). It's 2 metres | We use it. Trial, from the lip | The lip goes on round the corner to the far wall, as a narrow shelf out of the vine's reach |
+| The vine that strikes (22) | `ArgoniaVineTrap01` from King of the Murkmire, a mod we have. It strikes whoever comes near and is ready again (`skyrim-measured.md`, "the player comes near"). That mod isn't switched on in our game, so ours is our own record on its model, `vinetrap.nif`. The model is 3.6 by 6.4 by 5.2 metres, so two of them hang one over the other at three tenths of its size, which is about a metre by two by one and a half. Its own trigger is part of the model and shrinks with it. If that still reaches the far wall, we use a copy of the model with the trigger taken out. Our own box does the harm, a fixed 300, so armour doesn't come into it. The box covers the near side of the well, 1.1 metres out from the wall and from the lip to 3 metres up. It strikes anybody who has been in it for half a second, every time. `VINE` in `geo.js` has the figures and `prove.js` checks them | A mod we have does it. Trial, for our box and for the look of it at that size | The box does the harm, with the sound of a whip and a vine that only hangs there |
+| The jump across the well (22) | The climbing mod catches a wall that you jump at (`JumpToAttach`, `puzzle-mechanics.md`). It's 2 metres | We use it. Trial, from the lip | The lip goes on round the corner to the far wall as a narrow shelf. In that version the vine hangs higher and its box runs from 2 to 4 metres above the lip, so it's over the head of anybody on the shelf. `prove.js` has this version as well: the shelf and the far wall are never in reach, and straight up is struck |
 | The signs on the wall of the well (22) | One slimy surface and one clean one on plain pieces, a skeleton, and whole rungs | Skyrim does it | None needed |
 | The man who fills the stair (19, 26) | He stands in a gap one metre wide. A box halfway up the stair starts the fight at 26 whoever walks into it: he shouts, backs to a marker in the hall, and Deetum speaks | Skyrim does it. Trial, that the man with the beer gets past him | A barred gate in the gap. He opens it for the beer and when you walk into the box |
 | Swimming past him unseen (6) | The south side is dark and he's Sneak 15 to 20 | Trial, high on the list | **A broken wall stands in the water along the walkway,** so he can't see the south side. Or the water there is only waist deep and you wade |
 | Coins, crockery and smashed pots (20, 21) | The same boxes that make a noise as in the bunkroom, over crockery that Skyrim has | Skyrim does it, as its bone alarms do | Skyrim's bone alarms |
-| The cord and the pots (2) | Skyrim's tripwire and its bone alarm, which calls the man in the yard | Skyrim does it. Trial, that he comes | The cord makes the noise and he walks over to look |
+| The nails (2) | An unseen box across the gap, low enough to jump over. Anybody whose feet are in it loses 60 health and has half their speed for 60 seconds, once in a minute. The slowing is a spell effect, as in Skyrim's frost spells, which slow by 50 (`skyrim-measured.md`, "Ice Spike"). The nails and the rings of rust are one small flat piece and a mark on the ground | Skyrim does each part. Trial, for the height you have to jump | The harm without the limp |
 | Goats (13) | Skyrim's own | Skyrim does it | None needed |
 | Men who cook, sew, wash pots, fork straw and put out bowls | Skyrim's work markers. Where it has none for the job, he uses the nearest one, and the thing he works on lies in front of him | Skyrim does it | He stands at it |
 | Walls that lean out, brackets and a stone hood | Plain pieces of the fort's own kit | They're built with the keep. The climbing mod lets go at that lean | None needed |
@@ -749,7 +770,7 @@ The well is two metres across. The hole and the lip are in its east wall. The vi
 |---|---|---|
 | Straight up, by the rungs or over the hole, whenever they set off | Over 2 seconds | Struck and killed |
 | Sideways round the wall from the lip, then up | About 0.7 seconds | Struck and killed |
-| A jump to the far wall, then up | About 0.3 seconds | Nothing. The climb of 6 metres costs about 42 stamina, and a mage has 124 |
+| A jump to the far wall, then up | About 0.3 seconds | Nothing. The climb of 6 metres costs about 42 stamina and 12 to catch hold, and a mage has 124 |
 | A fall, or a drop from the top on the vine's own side | About 0.3 seconds | Nothing. It's past before the vine moves |
 
 **Nobody gets by through luck.** The vine keeps no time, so there's no good moment to hit on. The only safe way starts with a jump over a black hole, and nobody does that without a reason. Somebody who copies the page's first thought, the rungs, dies.
@@ -780,9 +801,9 @@ This is what the design wants of each. None of it has been tried in the game.
 | The idea | One sentence, at the top of this file. The fort, the hammer and the black tower each come from the record or answer it ("What it stands on") |
 | Pull | The hammer is heard from the field. Heedul says what's behind it (8), the slops show where the well is (10), and the breastplate is seen through a grille (23) before it can be had (27) |
 | The areas | Twenty-seven places, and no two with the same shape and light ("The table of rooms") |
-| The challenge | One question a room, and none twice ("The rooms"). The time to start falls from 27 seconds to 6 |
+| The challenge | One question a room, and none twice ("The rooms"). The time to start falls from 22 seconds to 6 |
 | Enemies and bosses | A weapon and a habit for each man ("How each of them fights"). Deetum has five attacks and a room that hurts whoever's in the wrong place |
-| Traps and surprises | The cord (2), the ball (14) and the vine (22), each hidden and each with something to notice. The man on the stair (9), the sleeper (14) and the man who pretends (16) |
+| Traps and surprises | The nails (2), the ball (14) and the vine (22), each hidden and each with something to notice. The man on the stair (9), the sleeper (14) and the man who pretends (16) |
 | Making sense | One rule for the hammer, said the same way at each stop. Every man has a reason to be where he is |
 | Pace and length | Rests at 4, 8, 10, 13, 18 and 23, each after a hard stretch. About an hour to an hour and a half |
 | The story and the people | Each fact can be learnt in two places ("You learn"). A fighter hears of the boys from Deetum |
@@ -793,7 +814,23 @@ This is what the design wants of each. None of it has been tried in the game.
 
 ## Review, 1 January 2027
 
-This is the sixth version. **Nobody has read it yet.** What the reviews of the first five changed is in the sections above.
+This is the seventh version. **Nobody has read it yet.** What the reviews of the first five changed is in the sections above.
+
+**What the seventh reading and the sixth walk found, and what was changed**
+
+| The fault | What was changed |
+|---|---|
+| The cord tied to pots is the Ninth Shaft's string tied to cups | Old nails under the ash. They make no noise and wake nobody. They take the speed that the next crossing needs, and `prove.js` 02n shows that it can't be made while limping |
+| A sneaker could go along the passage from cell to cell and miss Heedul | The bars are locked and the passage is proved shut (07p). Heedul can speak through his door as well, so nobody who goes by either way misses him |
+| A fighter who strikes first never heard about the young men | The letter in Deetum's coat |
+| "So does anybody who finds a body" had lost its sentence. Three places never said who comes | Put right, and "Who comes" has a row for each |
+| The noises line didn't say what the proof counts | 12 metres in the same room, or four through a wall. It leaves out that between 8 and 12 he has to have a clear line |
+| Nothing said why Heedul was still here, and he waited for a night that never comes | They're coming to fetch him, and he goes when you've left |
+| The plainer shelf in the well was within the vine's reach | The box starts over it |
+| The steps and the fallen stone at 7 weren't drawn | Drawn |
+| The card left things out | "Differs" is in our own words, with all three |
+
+**Its likeness to the Ninth Shaft's gate.** Both have a barred door with a noise behind it, and in both you come out behind the leader. The lead has decided that both stay. [comparison.md](comparison.md) says what each noise does. No small change was found that would put them further apart.
 
 **What the sixth reading found, and what was changed**
 
@@ -814,7 +851,7 @@ This is the sixth version. **Nobody has read it yet.** What the reviews of the f
 
 **Answered, and not changed**
 
-- **The ball and the sleeper are in one room (14).** The guide says "Each one arrives alone, in a room where it's plain what it does. Later it's mixed with the earlier ones." A trap you can find by a mark on the stone arrives alone at 2. At 14 it's mixed with something new, which is the sleeper, so only one thing is new there.
+- **The ball and the sleeper are in one room (14).** The guide says "Each one arrives alone, in a room where it's plain what it does. Later it's mixed with the earlier ones." A hidden trap that leaves a mark arrives alone at 2. At 14 it's mixed with something new, which is the sleeper, so only one thing is new there.
 - **Somebody may still wait out the hammer and run over the coins (20).** That isn't a hole. It follows from the rule, and it brings them through the door as the next man arrives behind it.
 
 **Waiting on the page's own drawing code.** Guards out of doors see 40 metres and the map draws 26. Every man in `stealth.js` has `far`, the distance he really sees, for the drawing to use.
