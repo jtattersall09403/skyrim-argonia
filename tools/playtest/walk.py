@@ -650,6 +650,8 @@ class Reads:
             self.refs |= {r["ref"]} if "ref" in r else set()
             if "if_held" in r:
                 self._at.append((r["if_held"], 1))
+            if "if_number" in r:
+                self.numbers.add(r["if_number"])
             if r["do"] in ("set_number", "add_number"):
                 self.numbers.add(r["number"])
             if "faction" in r:

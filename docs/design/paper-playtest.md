@@ -187,9 +187,9 @@ What the player must know on arriving is the `information` of the stage before, 
 | ... `gives[]` `need`, `how`, `by`, `words` | which need, and how it reaches the player: `seen`, `said`, `read` or `done`. `by` is the topic that is said, or the person or thing of the record. `words` quotes what this page says here. `said` and `read` have a `by`; `seen` and `done` have either |
 | ... `gives[]` `miss` or `gate` | how somebody could get past without it, or what in the dungeon stops them. With neither, a stage of the quest has to wait for its `by` |
 
-A marker of the record in the dungeon may have `past: <thing>`. The paper player has come to it once they've been shown how the place where that
-thing stands goes, or have gone on from there. Use it for a stage that begins when something has been seen, because somebody who stands in front of a
-thing may not have seen yet what it shows.
+A thing of the record with words on it may have `readSets: <flag>` and `readCounts: <counter>`: the first reading sets the flag and adds one to the counter, whether
+or not the quest has begun. `read <thing>` and `use <thing>` both show a stone's words. In a dungeon that is walked by its page, a stone shows none until the player has
+been shown how the place where it stands goes, because it's grey until then. A stage waits for a reading by that flag.
 
     python3 -m tools.playtest needs <record.yaml> [--page <page.js>]
 

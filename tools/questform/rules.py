@@ -41,7 +41,7 @@ WAITS_ON_PLACE = {"not-placed", "door-new", "block-owed"}
 # for it, as it waits for a place. A word leaves this table in the commit that proves its block in the game.
 NOT_BUILT = {"speaker_at": "a line said at one spot only", "kind_count_at_least": "any item of a kind", "take_kind": "any item of a kind",
              "move_player": "the player moved behind a fade", "errands": "a person's errand", "uses": "a thing worked again and again",
-             "counted": "an arrival that is only counted"}
+             "counted": "an arrival that is only counted", "if_number": "a reading that is counted"}
 
 RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "placement", "not-placed", "lock", "owner", "contents",
          "item-id", "journal-text", "text-ascii",
@@ -203,9 +203,10 @@ class Form:
         for s in self.f["stages"]:
             for r in s["results"]:
                 if r["do"] == "set_stage" and r["stage"] == n:
-                    if "if_held" in r and s["number"] not in seen:
+                    early = "if_held" in r or "if_number" in r
+                    if early and s["number"] not in seen:
                         out += self.causes(s["number"], seen)
-                    elif "if_held" not in r:
+                    elif not early:
                         out.append(("stage", None))
         return out
 
@@ -359,8 +360,8 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
             for s in form["stages"] if any(r["do"] == "speaker_hostile" for r in s["results"])]
     out += [("vocabulary", f"line {ln['id']}: open_recipe is a stage's result (a recipe opens when its stage is done)")
             for ln in fm.lines if any(r["do"] == "open_recipe" for r in ln["results"])]
-    out += [("vocabulary", f"line {ln['id']}: if_held is a stage's result (checked as the stage begins)")
-            for ln in fm.lines if any("if_held" in r for r in ln["results"])]
+    out += [("vocabulary", f"line {ln['id']}: if_held and if_number are a stage's results (checked as the stage begins)")
+            for ln in fm.lines if any("if_held" in r or "if_number" in r for r in ln["results"])]
     out += _placement(fm)
     out += _moves_about(fm)
     out += _not_built(fm)
@@ -581,7 +582,7 @@ def built_rows(fm: Form) -> int:
     f, start = fm.f, fm.f["quest"]["start"]["stage"]
     n = sum(1 for m in f["must_live"] if m.get("from", start) <= start <= m.get("to", start))
     n += sum(1 for t in fm.triggers if t["kind"] == "death" and t["prerequisite"] == start)
-    n += sum(1 + ("if_held" in r) for s in f["stages"] for r in s["results"])
+    n += sum(1 + ("if_held" in r or "if_number" in r) for s in f["stages"] for r in s["results"])
     objs = f["objectives"]
     n += sum(len([x for x in o["completed_at"] if x in fm.stages]) + len([x for x in o["shown_at"] if x in fm.stages])
              for o in objs)
@@ -924,6 +925,7 @@ def _not_built(fm: Form):
     words = [c["is"] for ln in fm.lines for c in ln["conditions"]] + [x["do"] for _, res in _all_results(fm) for x in res]
     words += [k for r in fm.f["refs"] for k in ("errands", "uses") if r.get(k)]
     words += ["counted" for t in fm.f["triggers"] if t["kind"] == "arrive" and "number" in t]
+    words += ["if_number" for _, res in _all_results(fm) for x in res if "if_number" in x]
     return [("block-owed", f"{NOT_BUILT[w]} ({w}) is designed and not built (docs/design/blocks.md)")
             for w in sorted(set(words) & set(NOT_BUILT))]
 
@@ -1109,9 +1111,10 @@ def _told_ahead(fm: Form, ln, n) -> bool:
 def _one_of_several(fm: Form, ln, n) -> bool:
     """One of several people who can each tell the player the same step (asking round a town): the objective marks one of
     them, and the rest move the quest the same way. So does a line that waits for the player to have been somewhere before
-    they were sent (a counted arrival)."""
+    they were sent (a counted arrival), or to have read something there (a counted reading)."""
     counted = {t["number"] for t in fm.f["triggers"] if t["kind"] == "arrive" and "number" in t}
-    if any(c["is"] == "number_compare" and c["number"] in counted and c["value"] == 1 for c in ln["conditions"]):
+    counted |= {x["number"] for r in fm.f["refs"] if r["kind"] == "thing" for u in r.get("uses") or [] for x in u["results"] if x["do"] == "add_number"}
+    if any(c["is"] == "number_compare" and c["number"] in counted and c["op"] in ("=", ">=") and c["value"] >= 1 for c in ln["conditions"]):
         return True             # the player has been there already and tells it out of its order: no objective could ask for it
     return any(x["speaker"] != ln["speaker"] and set(_stage_sets(x["results"])) == set(_stage_sets(ln["results"]))
                and any(x["speaker"] in o["targets"] for o in fm.active_objectives(n)) for x in fm.open_lines(n))

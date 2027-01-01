@@ -227,7 +227,9 @@ def _r_skill(g, q, r, _):
 
 RESULTS = {
     # `if_held`: a stage's result that moves on only when the player already holds the item as the stage begins
+    # `if_number`: one that moves on only when the player has read the thing already (a counted reading)
     "set_stage": lambda g, q, r, sp: [] if "if_held" in r and not g.s["items"].get(g.item_of(r["if_held"]), 0)
+    or "if_number" in r and not g.s["numbers"].get(r["if_number"], 0)
     else g._set_stage(q, r["stage"], sp),
     "give_item": _r_item(1),
     "take_item": _r_item(-1),

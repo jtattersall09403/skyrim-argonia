@@ -311,9 +311,18 @@ facts:
   claim: Something enormous, in coils, guards the Eye. It was there before the first carver came. The old songs have a beast at the Root that
     is older than the kings and lives behind the gate.
   from: t1
+- id: fact.mn05.cut-out
+  claim: The warning once showed how the destruction is done. A man with a chain was learning from it, so the carver cut that part out and wouldn't
+    paint it again. Nobody living knows what it showed.
+  from: t1
+- id: fact.mn05.warriors
+  claim: Nine warriors drank Hist sap before they went down to face what guards the Eye, and seven of them died.
+  from: t1
 - id: fact.mn05.draught
-  claim: Nine warriors drank sap before they went down to face what guards the Eye, and seven of them died. Cuts-the-Old-Knot brews her draught
-    to do the same.
+  claim: Cuts-the-Old-Knot brews her draught so that the Unbound can drink it and face what guards the Eye, as the old warriors did.
+  from: t3
+- id: fact.mn05.more-sap
+  claim: The Unbound drink what the old warriors drank, and most of those died, so they will need far more sap than they have.
   from: t3
 - id: fact.mn05.aim
   claim: The player is to find the Root before the Unbound do, use the Eye where it sits to heal the trees, and kill Cuts-the-Old-Knot.
@@ -983,6 +992,11 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
+  text: 'A great tree wept and nobody had hurt it. Its sap ran red and went as hard as stone. The kings gave me the lump and I cut it into a jewel.
+    I call it the Eye because it seemed to look at me while I worked. The tree has made no more of it since.
+
+
+    Ask nothing of the jewel, the bowl or the knife. I''ve finished with them. It was the tree that let us in.'
 - id: thing.mn05.carving-power
   kind: thing
   name: Tablet of the Trees
@@ -990,6 +1004,15 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
+  text: 'With the Eye I saw every tree in the marsh stand full. None was alone. Their hatchlings woke already knowing them. The kings asked me
+    to paint that.
+
+
+    With the same Eye I saw every tree alone. The sap was cold in the bowls and the hatchlings wouldn''t wake. Nobody asked me to paint that.
+    I''ve painted it larger.
+
+
+    People tell me that I''ve done one picture twice. They haven''t looked for long enough.'
 - id: thing.mn05.carving-root
   kind: thing
   name: Tablet of the Knot
@@ -997,6 +1020,11 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
+  text: 'The kings built their house over deep water and were proud of it. The roots were there first. Every tree sends one down, however far
+    it has to go. They meet in the dark and close round the Eye like fingers.
+
+
+    They let me down on a rope to draw it. I could hear the house above me creak. I could hear my own blood. I''ve never been so far from a fire.'
 - id: thing.mn05.carving-guardian
   kind: thing
   name: Tablet of the Coils
@@ -1004,6 +1032,12 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
+  text: 'It was lying there before we came. We took the first loop for a ledge and tied the boat to it. Four of us got out and walked. We walked
+    to the end of the lamplight and it was still under our feet. Then it breathed in.
+
+
+    It lies in coils round the roots, and the Eye is in the middle. I''ve carved as much of it as I saw. They want me to give it a face. I didn''t
+    see one and I won''t invent it.'
 - id: thing.mn05.carving-warriors
   kind: thing
   name: Tablet of the Warriors
@@ -1011,6 +1045,27 @@ things:
   where: inside Xal-Bok
   states:
     all: blank and grey until it is wet, and then it turns to colour
+  text: 'I painted the nine of them while they drank their sap, because it made them stand still. It makes you strong. It makes you slow to be
+    afraid. They went down to the thing in the coils singing.
+
+
+    I painted them again when it was over, on the wall across from the first. Seven didn''t get up. They had all been so sure of the way.
+
+
+    If you have to go down, drink. Then go the way of somebody who came back.'
+- id: thing.mn05.carvers-table
+  kind: thing
+  name: The Carver's Table
+  source: the dungeon's own stone table
+  where: inside Xal-Bok
+  states:
+    all: her words are scratched into its top, in a dry room
+  text: 'He came again with his chain. He stood in front of my small picture from dusk until the birds woke. I thought that the warning had reached
+    him at last. Then I saw his hands move. He was practising.
+
+
+    So I''ve cut out the part that he was learning from. I won''t paint it again, on this or on the great one. They''ll see the hole and ask me
+    what was in it. Let them ask.'
 - id: thing.mn05.unbound-jar
   kind: thing
   name: Empty Sap Jar
@@ -1031,7 +1086,7 @@ things:
   kind: item
   name: Letter to Cuts-the-Old-Knot
   source: new (a note under our name, Skyrim's note)
-  where: in the dead Argonian's coat
+  where: tucked into the front of the dead Argonian's coat, with its edge showing
   states:
     all: on him until taken; a quest thing while the quest runs; the player's to do what they like with afterwards
   text: 'To Cuts-the-Old-Knot.
@@ -1052,10 +1107,9 @@ things:
 # The dungeon the quest goes into (docs/design/paper-playtest.md, "A dungeon in the quest"). The stages inside it, in the order of its
 # carvings: 40 the player lands on the island; 50 what the Eye is; 55 what it can do; 60 the sort of place it's in; 65 what guards it;
 # 70 the warriors who drink, with the jar and the dead man; 75 out by the great door. Then back to Nesh-Deeka.
-# Each of 50 to 70 begins once the player has gone past the tablet with its picture in colour (mark.mn05.past-jewel, -trees, -knot, -coils and
-# -warriors), never from standing in front of it. 72 is for somebody who saw it all before they were sent.
-# What stands in it: thing.mn05.carving-eye, -power, -root, -guardian and -warriors (the five great stone tablets); thing.mn05.unbound-jar and
-# thing.mn05.dead-unbound (the dead man) in front of the last one, with item.mn05.letter-old-knot on him.
+# Each of 50 to 70 begins when the player reads those words, in that order; one read out of its order counts as soon as the quest
+# comes to it. The carver's table, the jar
+# and the dead man's letter are optional. 72 is for somebody who read it all before they were sent.
 dungeons:
 - place: outpost-9-m85
   needs:
@@ -1067,7 +1121,8 @@ dungeons:
   - id: eye-power
     kind: fact
     what: With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other and the pools are cold. The picture
-      is half above the water and half under it, and the lower half, the warning, is the larger. It doesn't say what makes the difference.
+      is half above the water and half under it, and the lower half, the warning, is the larger. It doesn't say what makes the difference. A piece
+      as big as a person has been cut out of the warning.
     before: 55
     must: true
   - id: root-sort
@@ -1082,16 +1137,15 @@ dungeons:
     must: true
   - id: warriors-drink
     kind: fact
-    what: Nine warriors drink sap before they go down to face the thing that guards the Eye, and seven of the nine are shown dead on the wall
-      across the hall.
+    what: Nine warriors drink sap before they go down to face the thing that guards the Eye, and seven of the nine die.
     before: 70
     must: true
   - id: unbound-came
     kind: event
-    what: The Unbound have been here. One of their sap jars, the kind that they fill at the wooden crocodile, stands under the tablet of the warriors,
-      beside the door that the player comes in by. (One of them sits dead with his hand on it, and nothing waits on searching him.)
-    before: 70
-    must: true
+    what: The Unbound have been here. One of their sap jars, the kind that they fill at the wooden crocodile, stands in the hall of the warriors,
+      and one of them sits dead with his hand on it. Nothing waits on it.
+    before: 90
+    must: false
   - id: letter
     kind: thing
     ref: item.mn05.letter-old-knot
@@ -1100,8 +1154,8 @@ dungeons:
       and she says more back.
     before: 90
     must: false
-    safe: It's a quest thing, so it can't be sold or dropped while the quest runs. Somebody who doesn't search the dead man before the lake comes
-      in misses it for good, and misses only one thing to say to Nesh-Deeka. The quest goes on the same.
+    safe: It's a quest thing, so it can't be sold or dropped while the quest runs. Nothing in the quest waits on it or points to it. Somebody
+      who doesn't look at the dead man before the lake comes in goes on without it, and misses only one thing to say to Nesh-Deeka.
   notYet:
   - what: What the grey paste that the Unbound call the seal is for
     words:
@@ -1160,15 +1214,6 @@ dungeons:
     - three heads
     - seven heads
     - nine heads
-  - what: What the old writing says. Neither the player nor Nesh-Deeka can read it
-    words:
-    - writing says
-    - writing reads
-    - glyphs say
-    - glyphs read
-    - inscription says
-    - inscription reads
-    - words say
   - what: How the tablets work, said by anybody before the player has seen one turn to colour
     words:
     - wet the walls
@@ -1181,18 +1226,20 @@ dungeons:
   differs:
   - Nedhiel waits on the broken jetty with her boat when she brought the player. Somebody who swam finds nobody there. After the lake has come
     in she has one line about the whole island shaking.
-  - Somebody who came before they were sent, or who swam, finds all of it the same. Each tablet counts once the player has gone past it with its
-    picture in colour, and never from standing in front of it while it's grey.
+  - Somebody who came before they were sent, or who swam, finds all of it the same. Each tablet counts when the player has read its words, whatever
+    the order and whether or not they've been sent, and never from standing in front of it while it's grey.
   - From the fifth tablet on there are two ways out. Most people cross the hall, meet the priest, and come out by the great door after the lake
     has come in. Somebody can also turn back, take the keepers' stair and leave by the great door without meeting the priest. That's allowed,
-    and the quest goes on the same. Coming out of the great door after the fifth tablet is what moves the quest to stage 75, either way.
+    and the quest goes on the same. Coming out of the great door with all five tablets read is what moves the quest to stage 75, either way. Somebody
+    who comes out with one of them unread has a journal that still says there's more to find and read.
   - Somebody who leaves halfway and comes back finds everything as they left it, and the quest still waits at the next tablet.
-  - The fourth and fifth tablets, the jar and the dead man are under the lake for good once it has come in. Nobody can let the lake in without
-    having gone past all five tablets, so what the player has learnt is safe. Somebody who comes back can still look at the first three.
+  - The fourth and fifth tablets, the jar and the dead man are under the lake for good once it has come in. The lake can't be let in until the
+    fourth and fifth tablets have been read, so nobody can lose one. The first three stay dry, and somebody who left one of them unread can go
+    back to it.
   - The carver's gourd belongs to the dungeon and not to the quest. It can't be dropped, sold or put away until the player has walked out of the
     great door, and no stage and no line turns on it.
-  - Somebody who has unbarred the great door from the keepers' stair can come back in by it, past the first tablets. They've been past those already,
-    so the fifth tablet moves the quest to stage 70 from any stage after the crossing.
+  - Somebody who has unbarred the great door from the keepers' stair can come back in by it, past the first tablets. A tablet that they've read
+    counts for good. One that they walked past is still the one that the journal asks for.
 placements:
 - ref: npc.mn.nesh-deeka
   kind: person
@@ -1573,73 +1620,6 @@ placements:
     rule: navmesh
     need: the town itself
   enabled: true
-- ref: mark.mn05.past-jewel
-  kind: marker
-  name: Past the Jewel
-  base:
-    kind: existing_base
-    id: Skyrim.esm:000034
-  anchor:
-    place: outpost-9-m85
-    rule: navmesh
-    need: on the way on from the room of the tablet of the jewel, just past the door that opens there. Nobody reaches this spot before that tablet
-      has turned to colour in front of them
-  enabled: true
-  past: thing.mn05.carving-eye
-- ref: mark.mn05.past-trees
-  kind: marker
-  name: Past the Trees
-  base:
-    kind: existing_base
-    id: Skyrim.esm:000034
-  anchor:
-    place: outpost-9-m85
-    rule: navmesh
-    need: inside the way on from the room of the tablet of the trees, just past its doorway. Nobody reaches this spot without having had both
-      halves of the picture, above the water and under it, in front of them in colour
-  enabled: true
-  past: thing.mn05.carving-power
-- ref: mark.mn05.past-knot
-  kind: marker
-  name: Past the Knot
-  base:
-    kind: existing_base
-    id: Skyrim.esm:000034
-  anchor:
-    place: outpost-9-m85
-    rule: navmesh
-    need: on the way on from the room of the tablet of the knot, just past that tablet. Nobody reaches this spot before the whole picture has
-      been in colour in front of them
-  enabled: true
-  past: thing.mn05.carving-root
-- ref: mark.mn05.past-coils
-  kind: marker
-  name: Past the Coils
-  base:
-    kind: existing_base
-    id: Skyrim.esm:000034
-  anchor:
-    place: outpost-9-m85
-    rule: navmesh
-    need: on the way on from the tablet of the coils, just past that tablet. Nobody reaches this spot before the whole picture has been in colour
-      in front of them
-  enabled: true
-  past: thing.mn05.carving-guardian
-- ref: mark.mn05.past-warriors
-  kind: marker
-  name: Past the Warriors
-  base:
-    kind: existing_base
-    id: Skyrim.esm:000034
-  anchor:
-    place: outpost-9-m85
-    rule: navmesh
-    need: in the hall of the tablet of the warriors, which hangs over the door that the player comes in by; far enough into the hall that the
-      player has had to turn round and look back at that wall, with the jar and the dead man under it, and has the wall with the dead warriors
-      before them. It lies on this side of anything that stops a player who leaves by the keepers' stair instead of crossing the hall
-  enabled: true
-  past: thing.mn05.carving-warriors
-  arrivalSets: flag.mn05.saw-warriors
 - ref: mark.mn05.lake-in
   kind: marker
   name: The Way Up
@@ -1662,8 +1642,11 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: the great stone tablet on which a carver cuts one red jewel from the hard sap of a weeping Hist; blank and grey until it is wet
+    need: the great stone tablet on which a carver cuts one red jewel from the hard sap of a weeping Hist; blank and grey until it is wet. The
+      carver's words are cut under her painted hand, and they can be read only while the stone is in colour
   enabled: true
+  readSets: flag.mn05.read-jewel
+  readCounts: counter.mn05.tablets
 - ref: thing.mn05.carving-power
   kind: thing
   name: Tablet of the Trees
@@ -1675,8 +1658,10 @@ placements:
     rule: surface
     need: the great stone tablet that stands half above the water and half under it. Above, every tree is full. Under the water are the same trees
       and the same jewel, upside down, with every tree cut off from the rest and the pools cold; the lower half is the larger. It's blank and
-      grey until it is wet
+      grey until it is wet. The carver's words are cut under her painted hand, and they can be read only while the stone is in colour
   enabled: true
+  readSets: flag.mn05.read-trees
+  readCounts: counter.mn05.tablets
 - ref: thing.mn05.carving-root
   kind: thing
   name: Tablet of the Knot
@@ -1687,8 +1672,10 @@ placements:
     place: outpost-9-m85
     rule: surface
     need: the great stone tablet with the roots of all the trees meeting in one knot, deep under water, below a great stone house; blank and grey
-      until it is wet
+      until it is wet. The carver's words are cut under her painted hand, and they can be read only while the stone is in colour
   enabled: true
+  readSets: flag.mn05.read-knot
+  readCounts: counter.mn05.tablets
 - ref: thing.mn05.carving-guardian
   kind: thing
   name: Tablet of the Coils
@@ -1699,8 +1686,11 @@ placements:
     place: outpost-9-m85
     rule: surface
     need: the great stone tablet with something enormous in coils; it has no face, and no number of heads can be made out; blank and grey until
-      it is wet
+      it is wet. It shuts the way to the lake, and it opens when its words have been read. The carver's words are cut under her painted hand,
+      and they can be read only while the stone is in colour
   enabled: true
+  readSets: flag.mn05.read-coils
+  readCounts: counter.mn05.tablets
 - ref: thing.mn05.carving-warriors
   kind: thing
   name: Tablet of the Warriors
@@ -1710,9 +1700,25 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: the great stone tablet with a row of nine warriors who drink before they go down to it, over the door that the player comes in by. Across
-      the hall, on the far wall, the same nine are shown afterwards, and seven of them lie dead. Blank and grey until it is wet
+    need: the great stone tablet with a row of nine warriors who drink before they go down to it, on the outside of the leaf of stone that shuts
+      the hall. The leaf opens when its words have been read. Blank and grey until it is wet. The carver's words are cut under her painted hand,
+      and they can be read only while the stone is in colour
   enabled: true
+  readSets: flag.mn05.read-warriors
+  readCounts: counter.mn05.tablets
+- ref: thing.mn05.carvers-table
+  kind: thing
+  name: The Carver's Table
+  base:
+    kind: existing_base
+    id: one of the dungeon's own tables, bound by its reference once Xal-Bok is built
+  anchor:
+    place: outpost-9-m85
+    rule: surface
+    need: the stone table in the carver's workroom, with her words scratched into its top. They can always be read. The room can always be come
+      back to
+  enabled: true
+  readSets: flag.mn05.read-table
 - ref: thing.mn05.unbound-jar
   kind: thing
   name: Empty Sap Jar
@@ -1731,7 +1737,7 @@ placements:
   name: Dead Argonian
   base:
     kind: existing_base
-    id: a dead Argonian man of the Unbound in a coat, as Skyrim lays a dead person whose body can be searched; his letter is in the coat
+    id: a dead Argonian man of the Unbound in a coat; his letter is a thing of its own, tucked into the front of it
   anchor:
     place: outpost-9-m85
     rule: surface
@@ -1744,8 +1750,12 @@ placements:
   base:
     kind: template_item
     id: a note under our name, Skyrim's note
-  container: thing.mn05.dead-unbound
   enabled: true
+  readSets: flag.mn05.read-letter
+  anchor:
+    place: outpost-9-m85
+    rule: surface
+    need: folded and tucked into the front of the dead man's coat with its edge showing, so that it can be used and read by itself
 - ref: npc.mn05.find-okeem-zuul
   kind: person
   formKey: helstrom:actor:helstrom.0J7C4M95NPCBJYGSFHACG9FWP5
@@ -2088,6 +2098,7 @@ clues:
   form: carving
   carrier: thing.mn05.carving-warriors
   gives:
+  - fact.mn05.warriors
   - fact.mn05.draught
   supports:
   - c1
@@ -2105,6 +2116,7 @@ clues:
   carrier: item.mn05.letter-old-knot
   gives:
   - fact.mn05.draught
+  - fact.mn05.more-sap
   supports:
   - c1
 - id: k6
@@ -2131,7 +2143,7 @@ shapeData:
   - Wuleen-Ja, who sells potions that let somebody breathe the lake, and says that they won't stop anything in it from eating them
   - 'Nedhiel''s second drink: her husband''s people said that the carvers put what must never be forgotten under the water'
   pointOfNoReturn: the lake coming in, past the fifth tablet. The fourth and fifth tablets, the jar, the dead man and his letter are under it
-    for good. The player has already been past all five tablets by then, and the quest needs nothing else from there.
+    for good. It can't come in before the fourth and fifth tablets have been read, and the quest needs nothing else from there.
   nonLethalFailure: somebody who turns back halfway loses nothing, and the next tablet waits for them; somebody who doesn't search the dead man
     loses one thing to say to Nesh-Deeka
 stages:
@@ -2629,7 +2641,7 @@ stages:
   place: outpost-9-m85
   journal: text.journal.mn05.40
   journalText: I'm on the island. The House of the Eye is a stone pyramid, and the eye over its door is as wide as a fishing boat is long. I'll
-    go in and find out what the old people knew.
+    go in, find what the old people left there, and read it.
   sends:
     from: truowa
     to: outpost-9-m85
@@ -2641,7 +2653,7 @@ stages:
   objectives:
   - id: inside-40
     text: text.objective.mn05.inside-40
-    objectiveText: Go deeper into the House of the Eye and find out what the old people knew.
+    objectiveText: Find the great tablets in the House of the Eye and read them.
     target: thing.mn05.carving-eye
     completeWhen:
       questStage:
@@ -2651,10 +2663,9 @@ stages:
   successors:
   - to: 50
     when:
-      placeEntered: mark.mn05.past-jewel
-  - to: 70
-    when:
-      placeEntered: mark.mn05.past-warriors
+      flag:
+      - flag.mn05.read-jewel
+      - true
   failForward:
   - to: 95
     when:
@@ -2675,14 +2686,14 @@ stages:
 - id: 50
   place: outpost-9-m85
   journal: text.journal.mn05.50
-  journalText: I'm inside the House of the Eye, and I've found the first of its great tablets. It shows a Hist tree weeping sap that has gone
-    hard, and a carver who cuts one red jewel out of it. That jewel must be the Eye. There must be more tablets further in.
+  journalText: I've read the first of the great tablets. A Hist tree wept red sap that went as hard as stone, and a carver cut it into one jewel
+    for the old kings. She called it the Eye. The tree has made no more of it since. There's more to find in here and read.
   learns:
   - fact.mn05.eye
   objectives:
   - id: inside-50
     text: text.objective.mn05.inside-50
-    objectiveText: Go deeper into the House of the Eye and find out what the old people knew.
+    objectiveText: Find the next great tablet and read it.
     target: thing.mn05.carving-power
     completeWhen:
       questStage:
@@ -2692,17 +2703,16 @@ stages:
   successors:
   - to: 55
     when:
-      placeEntered: mark.mn05.past-trees
-  - to: 70
-    when:
-      placeEntered: mark.mn05.past-warriors
+      flag:
+      - flag.mn05.read-trees
+      - true
   failForward:
   - to: 95
     when:
       not:
         npcAlive: npc.mn.nesh-deeka
   information:
-    going: The Eye is a red jewel cut from hard sap.
+    going: The Eye is a red jewel that a carver cut from hard sap.
     next: Find the next tablet.
     ways: Deeper.
     carriers:
@@ -2717,15 +2727,15 @@ stages:
 - id: 55
   place: outpost-9-m85
   journal: text.journal.mn05.55
-  journalText: The second tablet shows what the Eye can do. It stands half above the water and half under it. Above, every tree is full. Under
-    the water it's the same trees and the same jewel, but every tree is cut off from all the rest and the sap pools are cold. That lower half
-    is much the larger. Nothing on it says what makes the difference.
+  journalText: The second tablet is a promise and a warning. With the Eye, the carver saw every tree in the marsh stand full. With the same Eye
+    she saw every tree alone, its sap cold, and the hatchlings wouldn't wake. She painted the warning larger. A piece as big as a person has been
+    cut out of the warning, and nothing on the tablet says what it showed or what makes the difference. There's more to read down here.
   learns:
   - fact.mn05.power
   objectives:
   - id: inside-55
     text: text.objective.mn05.inside-55
-    objectiveText: Go deeper into the House of the Eye and find out what the old people knew.
+    objectiveText: Find the next great tablet and read it.
     target: thing.mn05.carving-root
     completeWhen:
       questStage:
@@ -2735,10 +2745,9 @@ stages:
   successors:
   - to: 60
     when:
-      placeEntered: mark.mn05.past-knot
-  - to: 70
-    when:
-      placeEntered: mark.mn05.past-warriors
+      flag:
+      - flag.mn05.read-knot
+      - true
   failForward:
   - to: 95
     when:
@@ -2759,14 +2768,14 @@ stages:
 - id: 60
   place: outpost-9-m85
   journal: text.journal.mn05.60
-  journalText: The third tablet shows where the Eye lies. It's deep under water, below a great stone house, where the roots of all the trees meet
-    in one knot. Nothing says where in the world that is.
+  journalText: The third tablet says where the Eye lies. It's deep under water, below the house that the old kings built, where every tree sends
+    down a root and the roots close round it like fingers. Nothing says where in the world that is. There's more to read down here.
   learns:
   - fact.mn05.root
   objectives:
   - id: inside-60
     text: text.objective.mn05.inside-60
-    objectiveText: Go deeper into the House of the Eye and find out what the old people knew.
+    objectiveText: Find the next great tablet and read it.
     target: thing.mn05.carving-guardian
     completeWhen:
       questStage:
@@ -2776,10 +2785,9 @@ stages:
   successors:
   - to: 65
     when:
-      placeEntered: mark.mn05.past-coils
-  - to: 70
-    when:
-      placeEntered: mark.mn05.past-warriors
+      flag:
+      - flag.mn05.read-coils
+      - true
   failForward:
   - to: 95
     when:
@@ -2800,14 +2808,15 @@ stages:
 - id: 65
   place: outpost-9-m85
   journal: text.journal.mn05.65
-  journalText: Something guards the Eye. The fourth tablet shows it in the water round the knot of roots, enormous and in coils. It was there
-    before the first carver came. They gave it no face.
+  journalText: Something guards the Eye. It was there before the first carvers came. They took one loop of it for a ledge, tied their boat to
+    it, and walked along it to the end of their lamplight. The carver never saw a face, so she gave it none. There's one more great tablet to
+    find and read.
   learns:
   - fact.mn05.guardian
   objectives:
   - id: inside-65
     text: text.objective.mn05.inside-65
-    objectiveText: Go deeper into the House of the Eye and find out what the old people knew.
+    objectiveText: Find the last great tablet and read it.
     target: thing.mn05.carving-warriors
     completeWhen:
       questStage:
@@ -2817,7 +2826,9 @@ stages:
   successors:
   - to: 70
     when:
-      placeEntered: mark.mn05.past-warriors
+      flag:
+      - flag.mn05.read-warriors
+      - true
   failForward:
   - to: 95
     when:
@@ -2838,11 +2849,11 @@ stages:
 - id: 70
   place: outpost-9-m85
   journal: text.journal.mn05.70
-  journalText: 'The fifth tablet shows nine warriors who drink Hist sap before they go down to the thing in the coils. Most of them died anyway:
-    on the wall across the hall, seven of the nine lie dead. There''s a sap jar under the tablet, and it''s the same kind that the Unbound fill
-    at the wooden crocodile. They''ve been here, and they''ve seen this. I know what the draught is for now. Nesh-Deeka has to hear all of it,
-    as soon as I find a way out.'
+  journalText: 'The fifth tablet is about nine warriors who drank Hist sap before they went down to the thing in the coils. It made them strong
+    and slow to be afraid, and seven of them still died. So that''s what the Unbound want their draught for: they mean to drink it and face the
+    same thing. Nesh-Deeka has to hear all of it, as soon as I find a way out.'
   learns:
+  - fact.mn05.warriors
   - fact.mn05.draught
   objectives:
   - id: out
@@ -2876,7 +2887,6 @@ stages:
     - know: what the draught is for
       by:
       - journal
-      - name:thing.mn05.unbound-jar
     - know: what to do next
       by:
       - journal
@@ -2890,7 +2900,7 @@ stages:
     - 0
   journal: text.journal.mn05.72
   journalText: 'I had been through the House of the Eye before Nesh-Deeka could send me there. I told her so, and she wants to hear all of it,
-    from the start: the five tablets, and the sap jar that the Unbound left under the last one.'
+    from the start: all five of the great tablets.'
   objectives:
   - id: tell-now
     text: text.objective.mn05.tell-now
@@ -2932,12 +2942,13 @@ stages:
   - fact.mn05.power
   - fact.mn05.root
   - fact.mn05.guardian
+  - fact.mn05.warriors
   - fact.mn05.draught
 - id: 75
   place: helstrom
   journal: text.journal.mn05.75
-  journalText: I've been through the House of the Eye and I'm out again. I've seen all five of its tablets, and the sap jar that the Unbound left
-    under the last one. Nesh-Deeka has to hear it, in the Runners' Room of the Xanmeer in Helstrom. The raft from Truowa's front landing goes
+  journalText: I've been through the House of the Eye and I'm out again. I've read all five of its great tablets, and I know what the Unbound
+    want their draught for. Nesh-Deeka has to hear it, in the Runners' Room of the Xanmeer in Helstrom. The raft from Truowa's front landing goes
     to Helstrom for thirty gold.
   sends:
     from: truowa
@@ -3157,9 +3168,10 @@ topics:
   - 12
   essential: true
   when:
-    flag:
-    - flag.mn05.saw-warriors
-    - false
+    not:
+      counterAtLeast:
+      - counter.mn05.tablets
+      - 5
   intent: 'Nesh-Deeka. Tells: she hears the player out: the sealed scar, the hide, the camp, and the names that Sesk gave. She had heard of sap-takers,
     and she hadn''t heard of a draught or of anybody looking for an eye. She asks the player to say that part again. Does: nothing.'
   replies:
@@ -3173,10 +3185,6 @@ topics:
   - 10
   - 12
   essential: true
-  when:
-    flag:
-    - flag.mn05.saw-warriors
-    - false
   intent: 'Nesh-Deeka. Tells: "the Eye" means only one thing to her. The boat people of Truowa, a town that stands on posts in Lake Ulaish, call
     the old stone house on their lake the House of the Eye, because a great eye is carved over its door. Nobody living knows what''s inside. She
     wants the player to go and find out what the old people knew. Boats go to Truowa from the city landing: leave the Hist Square on its south-east
@@ -3194,26 +3202,22 @@ topics:
   - 12
   essential: true
   when:
-    flag:
-    - flag.mn05.saw-warriors
-    - true
+    counterAtLeast:
+    - counter.mn05.tablets
+    - 5
   intent: 'Nesh-Deeka. Tells: she hears the player out, as at topic.mn05-report. Sesk said that the draught had something to do with "the Eye".
     She asks what the player knows about the Eye. Does: nothing.'
   replies:
   - topic.mn05-early
   new: true
 - id: topic.mn05-early
-  label: I've been inside the House of the Eye.
+  label: I've been inside the House of the Eye, and I've read what's there.
   person: npc.mn.nesh-deeka
   core: true
   stages:
   - 10
   - 12
   essential: true
-  when:
-    flag:
-    - flag.mn05.saw-warriors
-    - true
   intent: 'Nesh-Deeka. Tells: she puts down what she''s doing. She was about to send somebody there, because nobody living knows what''s inside.
     She wants to hear all of it, from the start. Does: sets stage 72.'
   replies:
@@ -3231,7 +3235,7 @@ topics:
     nothing.'
   new: true
 - id: topic.mn05-seen
-  label: I can tell you what's in the House of the Eye.
+  label: I can tell you what's written in the House of the Eye.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3239,12 +3243,12 @@ topics:
   - 72
   - 75
   essential: true
-  intent: 'Nesh-Deeka. Tells: she has been waiting for this. She asks what the player saw first. Does: nothing.'
+  intent: 'Nesh-Deeka. Tells: she has been waiting for this. She asks what the player read first. Does: nothing.'
   replies:
   - topic.mn05-told-jewel
   new: true
 - id: topic.mn05-told-jewel
-  label: A carver cuts a red jewel from the hard sap of a weeping Hist.
+  label: A Hist wept red sap, it went hard, and a carver cut it into one jewel. She called it the Eye.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3260,7 +3264,7 @@ topics:
   - topic.mn05-told-power
   new: true
 - id: topic.mn05-told-power
-  label: It makes every tree strong, or it cuts every tree off and the pools go cold.
+  label: With it the carver saw every tree stand full. With the same Eye she saw every tree alone.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3268,15 +3272,38 @@ topics:
   - 72
   - 75
   essential: true
-  intent: 'Nesh-Deeka. Tells: she asks which, and what decides it. The player can only say that the tablets don''t tell, and that the warning
-    is the larger half. She doesn''t like that. She asks whether they show where it is. Does: nothing.'
+  intent: 'Nesh-Deeka. Tells: she asks which, and what decides it. The player can only say that the tablet doesn''t tell, that the carver painted
+    the warning larger, and that a piece of the warning has been cut out. She doesn''t like that. She asks whether the tablets show where the
+    Eye is. Does: nothing.'
   uses:
   - fact.mn05.power
   replies:
+  - topic.mn05-told-carver
   - topic.mn05-told-place
   new: true
+- id: topic.mn05-told-carver
+  label: The carver cut that piece out herself. A man with a chain was learning from it.
+  person: npc.mn.nesh-deeka
+  core: true
+  stages:
+  - 70
+  - 72
+  - 75
+  essential: false
+  intent: 'Nesh-Deeka. Tells: then somebody looked at that warning once and wanted it, and somebody else could want it now. She asks what was
+    cut out. The player can''t say, because the carver never told, and Nesh-Deeka doesn''t know either. She doesn''t guess. She asks whether the
+    tablets show where the Eye is. Does: nothing.'
+  uses:
+  - fact.mn05.cut-out
+  replies:
+  - topic.mn05-told-place
+  new: true
+  when:
+    flag:
+    - flag.mn05.read-table
+    - true
 - id: topic.mn05-told-place
-  label: Deep under water, where the roots of all the trees meet.
+  label: Deep under water. Every tree sends a root down to it, and they close round it like fingers.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3293,7 +3320,7 @@ topics:
   - topic.mn05-told-guard
   new: true
 - id: topic.mn05-told-guard
-  label: Something guards it. It was huge, and they gave it no face.
+  label: Something lies round it in coils. The carvers took one loop for a ledge. They saw no face.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3309,7 +3336,7 @@ topics:
   - topic.mn05-told-warriors
   new: true
 - id: topic.mn05-told-warriors
-  label: Nine warriors drank sap before they faced it, and seven died. An Unbound jar stood under them.
+  label: Nine warriors drank sap before they faced it, and seven of them died.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3317,16 +3344,16 @@ topics:
   - 72
   - 75
   essential: true
-  intent: 'Nesh-Deeka. Tells: seven of nine. Then the Unbound have stood where the player stood, and they saw the same thing. She says that the
-    draught is made of sap. She stops there and looks at the player. Does: nothing.'
+  intent: 'Nesh-Deeka. Tells: two out of nine. And the Unbound''s draught is made of sap. She stops there and looks at the player. Does: nothing.'
   uses:
+  - fact.mn05.warriors
   - fact.mn05.draught
   replies:
   - topic.mn05-told-letter
   - topic.mn05-together
   new: true
 - id: topic.mn05-told-letter
-  label: A dead man there had a letter for Cuts-the-Old-Knot. He says she'll need far more sap.
+  label: The Unbound have been there. One of them died writing to Cuts-the-Old-Knot that she needs far more sap.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3335,15 +3362,17 @@ topics:
   - 75
   essential: false
   when:
-    hasItem:
-    - item.mn05.letter-old-knot
-    - 1
+    flag:
+    - flag.mn05.read-letter
+    - true
   intent: 'Nesh-Deeka. Tells: she reads it and gives it back. So Cuts-the-Old-Knot had worked it out already, and she sent people there to be
     certain. And if seven in nine of the old warriors died on what they drank, she''ll need far more sap than they had, so the Unbound won''t
     stop at the trees that they''ve drained. That''s worth knowing. It gives the order some time, and it costs more trees. Does: nothing.'
   replies:
   - topic.mn05-together
   new: true
+  uses:
+  - fact.mn05.more-sap
 - id: topic.mn05-together
   label: Cuts-the-Old-Knot means to kill it and take the Eye.
   person: npc.mn.nesh-deeka

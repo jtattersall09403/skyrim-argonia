@@ -94,7 +94,7 @@ player's.
 player); `speaker_at` {ref} (the speaker stands at a marker of the form); `kind_count_at_least` {kind, count} (the player holds so many items of a kind
 of the form's `kinds`). The last two are designed and not built ([blocks](blocks.md), "Designed, not built").
 
-**Results** (`do`): `set_stage` {stage} (this quest), with optional `if_held` {item} (a stage's result only: set
+**Results** (`do`): `set_stage` {stage} (this quest), with optional `if_number` {number} (a stage's result only: it moves on only if that number is set already, for a thing whose reading, or a spot whose arrival, is counted) or `if_held` {item} (a stage's result only: set
 the stage as this stage begins if the player already holds the item); `give_item`, `take_item` {item, count}; `give_gold`,
 `take_gold` {amount}; `set_number`, `add_number` {number, value} (a stored number: a flag, a counter, a standing, a
 quest's own liking); `join_faction`, `leave_faction` {faction}; `set_rank` {faction, rank}; `make_enemy`,
@@ -120,7 +120,7 @@ failure is one line naming its rule.
 
 | Rule | Fails when |
 |---|---|
-| `schema`, `vocabulary` | a field is missing, of the wrong type or not in the form; a condition or result word is not in its vocabulary; `speaker_hostile` is a stage's result; `if_held` is a line's; `not` is on `number_compare` |
+| `schema`, `vocabulary` | a field is missing, of the wrong type or not in the form; a condition or result word is not in its vocabulary; `speaker_hostile` is a stage's result; `if_held` or `if_number` is a line's; `not` is on `number_compare` |
 | `unique-ids` | two stages, objectives, refs, lines, triggers or who-must-live rows share an id |
 | `stages-exist`, `refs-exist` | a stage or ref named anywhere is not in the form; an answer is not a line; a locked door is not a door |
 | `not-placed` | a ref anchored at a place has no `at`: its spot is not set yet (at a new-world place, in the place studio's Quests layer) |

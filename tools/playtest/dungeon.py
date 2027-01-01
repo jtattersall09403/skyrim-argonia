@@ -106,6 +106,11 @@ def after(stop: dict) -> str:
     return "\n".join(stop[k] for k in ("answer", "then") if stop.get(k))
 
 
+def written(stop: dict) -> list[dict]:
+    """What can be read at a stop: [{name, by, words}], the words as one text."""
+    return [{"name": r.get("name") or "", "by": r.get("by"), "words": "\n\n".join(listed(r.get("words")))} for r in stop.get("read") or []]
+
+
 def begins(design: dict, qid: str) -> dict:
     """{stage: the first number where the quest reaches it}"""
     out = {}
@@ -225,6 +230,8 @@ def page_faults(R, d: dict, design: dict) -> list[str]:
             out.append(f"{w}: {R.topic[by].get('person')} says it, and isn't at this number (`has`)")
         if how == "read" and not (R.known(by) and R.text(by)):
             out.append(f"{w}: read, and by {by} is not a thing of the record with words on it")
+        if how == "read" and g.get("words") and not any(x["by"] == by and g["words"] in x["words"] for x in written(s)):
+            out.append(f"{w}: {by} doesn't say \"{g['words']}\" at this number (`read`)")
         if how in ("seen", "done"):
             if not by and not g.get("words"):
                 out.append(f"{w}: {how}, with neither the page's words nor a person or thing of the record")
@@ -259,6 +266,12 @@ def page_faults(R, d: dict, design: dict) -> list[str]:
             if firm and None not in tellers and not tellers & live and len(tellers) < 2:
                 out.append(f"{w}: the quest can't go on without it, and it's gone when {R.label(next(iter(tellers)))} is killed: give it a second place, or make the quest fail on that death")
     told = [(f"number {n}", shown(s) + "\n" + after(s)) for n, s in enumerate(stops, 1)]
+    for n, s in enumerate(stops, 1):
+        for x in written(s):
+            told.append((f"number {n}, {x['name']}", x["words"]))
+            mine = R.text(x["by"]) if R.known(x["by"]) else None
+            if mine is not None and mine.split() != x["words"].split():
+                out.append(f"{at} number {n}: the words of {x['by']} on the page aren't the record's (`text`)")
     here = set(stand) | {r for r, p in R.rows.items() if (p.get("container") or p.get("carriedBy")) in stand}
     told += [(r, R.text(r)) for r in sorted(here) if R.text(r)]
     told += [(t["id"], f"{t.get('intent') or ''}\n{t.get('fallback') or ''}") for t in R.topics if t.get("person") in here]
@@ -320,6 +333,12 @@ class Walk:
         """Whether the player has gone past the place where `ref` stands: it has been shown as it goes, or lies behind them."""
         n = next((i for i, s in enumerate(self.stops, 1) if ref in (part(s, self.g.R.id).get("has") or [])), None)
         return self.s["in"] and n is not None and (self.s["at"] > n or self.s["at"] == n and str(n) in self.s["tried"])
+
+    def reads(self, arg) -> str | None:
+        """The words of something here that only the page has: nothing of the quest's waits on it."""
+        want = arg.strip().strip("'\"").lower().removeprefix("the ")
+        x = next((x for x in written(self.stop) if want and want in x["name"].lower() and not self.g.R.known(x["by"])), None)
+        return x and f"{x['name']}:\n{x['words']}"
 
     def sides(self) -> list[int]:
         """The side branches that hang on the place the player stands in."""

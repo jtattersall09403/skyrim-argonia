@@ -322,8 +322,8 @@ def form_shapes(form: dict) -> set[str]:
             if op == "fight_to_yield":    # the fight's start: its shape is the yield trigger's
                 continue
             if op == "set_stage":
-                if s.get("shown") is not False or not r.get("if_held"):
-                    out.add("result.set_stage") if not r.get("if_held") else None
+                if not r.get("if_held") and not r.get("if_number"):
+                    out.add("result.set_stage")
             elif op == "teach_spell":
                 out.add("result.teach_spell:load_order_spell")
             elif op in ("switch_on", "switch_off") and R.kind(r.get("ref")) == "marker":

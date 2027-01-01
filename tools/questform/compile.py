@@ -182,6 +182,9 @@ class Compiler:
                       for r in w.query("SELECT * FROM thing_hook WHERE quest_id = ?", qid)}
         for h in (rec or {}).get("hooks") or []:     # a YAML view's hooks: its thing_hook rows once imported
             self.hooks.setdefault(h["setsFlag"], (h["thing"], h.get("hook") or "activate"))
+        for p in (rec or {}).get("placements") or []:       # a thing whose reading is counted is its own hook
+            if p.get("readSets"):
+                self.hooks.setdefault(p["readSets"], (p["ref"], "read"))
         self.rows = {r["ref"]: dict(r) for r in w.query("SELECT * FROM quest_placement WHERE quest_id = ? ORDER BY ord",
                                                          qid)}
         self.things = {r["id"]: dict(r) for r in w.query("SELECT * FROM quest_thing WHERE quest_id = ? ORDER BY ord", qid)}
@@ -805,9 +808,17 @@ class Compiler:
     # -- a thing already held: the take trigger's stage checks the count as it begins ----------------------------
     def _held(self, stages):
         """A take trigger moves the quest only when the thing is taken while it is open; a player who already holds it
-        as its prerequisite stage begins is moved on by that stage's own result (set_stage if_held)."""
+        as its prerequisite stage begins is moved on by that stage's own result (set_stage if_held). So is a player who
+        has read a thing whose reading is counted (`readSets`), or come to a spot whose arrival is (`arrivalSets`), before
+        its stage waits for it (set_stage if_number)."""
         by = {s["number"]: s for s in stages}
+        counted = {self.use(p["ref"], "readSets"): p["readSets"] for p in self.rec.get("placements") or [] if p.get("readSets")}
+        counted |= {self.zone(p["ref"]): p["arrivalSets"] for p in self.rec.get("placements") or [] if p.get("arrivalSets")}
         for t in self.triggers:
+            if t["kind"] in ("use", "arrive") and t["ref"] in counted and t["prerequisite"] in by:
+                row = {"do": "set_stage", "stage": t["sets"], "if_number": counted[t["ref"]]}
+                if row not in by[t["prerequisite"]]["results"]:
+                    by[t["prerequisite"]]["results"].append(row)
             if t["kind"] == "take" and t["prerequisite"] in by:
                 r = self.rows.get(t["ref"])
                 item = t["ref"] if r is None or self.unique(t["ref"]) else r["base"]
@@ -963,16 +974,18 @@ class Compiler:
                 if not later:
                     continue
                 g = self.gate(o["when"], f"topic {r} (an optional step)")
-                if len(g) != 1 or g[0]["is"] == "number_compare":
-                    self.refuse("optional step", f"topic {r}", "an optional step in a chain has one gate the player "
-                                "holds or not (hasItem, goldAtLeast, a skill): the steps after it are said when it "
+                if len(g) != 1:
+                    self.refuse("optional step", f"topic {r}", "an optional step in a chain has one gate that the player "
+                                "meets or not (hasItem, goldAtLeast, a skill, a flag): the steps after it are said when it "
                                 "does not hold")
                     continue
                 flag = f"chain.{r.split('.', 1)[-1]}"
                 opt_flag[(r, t["person"])] = flag
                 resets.setdefault((t["id"], t["person"]), set()).add(flag)
                 for x in later:
-                    after_opt[(x, t["person"])] = (flag, {**g[0], "not": not g[0].get("not", False)})
+                    other = {**g[0], "op": {"=": "!=", "!=": "=", "<": ">=", ">=": "<", ">": "<=", "<=": ">"}[g[0]["op"]]} \
+                        if g[0]["is"] == "number_compare" else {**g[0], "not": not g[0].get("not", False)}
+                    after_opt[(x, t["person"])] = (flag, other)
         out, ids_of = [], {}
         for t in rows:
             topic, npc = t["id"], self.use(t["person"], f"topic {t['id']}")
@@ -1304,6 +1317,13 @@ class Compiler:
         if uses := self._view_word(ref, "uses"):
             o["uses"] = [{"conditions": self.gate(u["when"], f"{where} use") if u.get("when") else [],
                           "results": self.results(u["does"], f"{where} use")} for u in uses]
+        if flag := self._view_word(ref, "readSets"):        # words that can be read: a stone shows them, a book opens by itself
+            shows = [] if (self.things.get(ref) or {}).get("kind") == "item" else [{"showMessage": (self.rows[ref].get("text") or (self.things.get(ref) or {}).get("text") or "")}]
+            count = self._view_word(ref, "readCounts")
+            o["uses"] = [{"conditions": self.gate({"flag": [flag, False]}, f"{where} read"), "results": self.results(
+                shows + [{"setFlag": [flag, True]}] + ([{"addCounter": [count, 1]}] if count else []), f"{where} read")}]
+            if shows:
+                o["uses"].append({"conditions": [], "results": self.results(shows, f"{where} read")})
         if sells := self._view_word(ref, "sells"):
             o["sells"] = list(sells)
 

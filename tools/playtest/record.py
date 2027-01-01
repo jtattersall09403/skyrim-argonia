@@ -140,6 +140,7 @@ class Record:
                 self.rows[p["ref"]] = {"kind": "thing", **self.rows.get(p["ref"], {}), **p}
         self.endings = {e["id"]: e for e in q.get("endings") or [] if isinstance(e, dict) and "id" in e}
         self.hooks = [h for h in q.get("hooks") or [] if isinstance(h, dict)]
+        self.hooks += [{"thing": r, "hook": "read", "setsFlag": p["readSets"]} for r, p in self.rows.items() if p.get("readSets")]
         self.terms = [t for t in q.get("terms") or [] if isinstance(t, dict)]
         self.messages = {m["id"]: m.get("text") for m in q.get("messages") or [] if isinstance(m, dict) and "id" in m}
         names = {}
@@ -322,6 +323,8 @@ def check(q: dict, pages: dict | None = None) -> list[str]:
             bad.append(f"hook on {h.get('thing')}: hook is activate, read or open, not {h.get('hook')!r}")
         if not h.get("setsFlag"):
             bad.append(f"hook on {h.get('thing')}: no setsFlag")
+    bad += [f"placement {r}: its reading is counted (readSets), and it has no words (text)" for r, p in R.rows.items()
+            if p.get("readSets") and not R.text(r)]
     for ref, r in R.rows.items():
         for what in ("day", "errands"):
             bad += [f"placement {ref}: {what} at {x.get('at')} is not a marker of the record" for x in r.get(what) or []
@@ -553,8 +556,6 @@ class Game:
         w, d = self.where(ref), self.walk()
         if d and w == d.place:
             up = self.R.rows[ref]
-            if up.get("past"):
-                return d.past(up["past"])
             while up.get("container") or up.get("carriedBy"):
                 ref = up.get("container") or up["carriedBy"]
                 up = self.R.rows[ref]
@@ -652,7 +653,8 @@ class Game:
         if k == "takenInSight":
             return list(args) in s.get("in_sight", [])
         if k == "placeEntered":
-            return self._came(args[0])
+            counts = (self.R.rows.get(args[0]) or {}).get("arrivalSets")       # the player has been there already
+            return self._came(args[0]) or bool(counts and s["flags"].get(counts))
         if k == "speakerAt":
             who = s["talking"]
             return who is not None and (self._mark(who) == args[0] or not self._mark(who) and self.where(who) == self.where(args[0]))
@@ -1289,6 +1291,8 @@ class Game:
             self._hook(r, "activate")
             self._hook(r, "open")
             return "\n".join(pre + [f"You go through {self.R.must_name(r)}.", "", self._arrive()] + self._speaks_first())
+        if (self.R.rows.get(r) or {}).get("readSets"):        # a stone with words on it: using it shows them
+            return "\n".join(pre + [self.c_read(arg)])
         contents = [x for x, row in self.R.rows.items() if row.get("container") == r and x not in self.s["taken"]
                     and self._enabled(x)]
         self._hook(r, "activate")
@@ -1341,10 +1345,15 @@ class Game:
         held = [x for x in list(self.R.rows) + list(self.R.things) if self.R.item_id(x) in self.s["items"]]
         r = self._find(arg, self.visible() + self.loose() + held)
         if r is None:
-            return f"There is no '{arg}' here to read."
+            return self.walk() and self.walk().reads(arg) or f"There is no '{arg}' here to read."
         text = self.R.text(r)
         if not text:
             return f"There is nothing written on {self.R.must_name(r)}."
+        row, d = self.R.rows.get(r) or {}, self.walk()
+        if row.get("readSets") and d and self.where(r) == d.place and (self.R.things.get(r) or {}).get("kind") != "item" and not d.past(r):
+            return "You can't make out any words on it yet. Say first what you make of this place and what you'd try: try '...'"
+        if row.get("readCounts") and not self.s["flags"].get(row.get("readSets")):
+            self.s["counters"][row["readCounts"]] = self.s["counters"].get(row["readCounts"], 0) + 1
         self._hook(r, "read")
         self.s["read"] += [] if r in self.s["read"] else [r]
         return f"{self.R.must_name(r)}:\n{text}"

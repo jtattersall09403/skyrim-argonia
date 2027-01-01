@@ -1304,6 +1304,8 @@ class Game:
             out += self._open(e)
         elif self._text(e):
             out += [f"You read {self.name(e)}:", self._text(e)]
+            row = next((u for u in self.ents[e].get("uses") or [] if self.holds(self.ents[e]["quest"], u["conditions"], None)), None)
+            out += self._apply(self.ents[e]["quest"], [r for r in row["results"] if r["do"] != "show_message"], None) if row else []    # a counted reading
         elif self.ents[e].get("uses"):          # a thing worked again and again: the first row that holds now
             row = next((u for u in self.ents[e]["uses"] if self.holds(self.ents[e]["quest"], u["conditions"], None)), None)
             out += [f"You use {self.name(e)}."] + (self._apply(self.ents[e]["quest"], row["results"], None) if row else [])

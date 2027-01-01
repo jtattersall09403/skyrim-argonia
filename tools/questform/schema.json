@@ -625,7 +625,7 @@
     },
     "r_stage": {
       "type": "object", "additionalProperties": false, "required": ["do", "stage"],
-      "properties": {"do": {"const": "set_stage"}, "stage": {"$ref": "#/$defs/stage"}, "if_held": {"$ref": "#/$defs/id"}}
+      "properties": {"do": {"const": "set_stage"}, "stage": {"$ref": "#/$defs/stage"}, "if_held": {"$ref": "#/$defs/id"}, "if_number": {"$ref": "#/$defs/id"}}
     },
     "r_item": {
       "type": "object", "additionalProperties": false, "required": ["do", "item", "count"],

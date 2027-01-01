@@ -123,8 +123,10 @@ def test_somebody_who_meets_her_before_the_errand_is_taken_over(form):
     persuade(g)
     say(g, "ready")
     assert g.stage(MN05) == 0 and g.beside(NED, "mark.mn05.isle-nedhiel")
-    g.do("go #mark.mn05.past-warriors")
-    assert g.s["numbers"]["flag.mn05.saw-warriors"] == 1 and g.stage(MN05) == 0
+    g.do("go #thing.mn05.carving-warriors")
+    for _ in range(2):
+        g.do("use #thing.mn05.carving-warriors")
+    assert g.s["numbers"]["counter.mn05.tablets"] == 1 and g.stage(MN05) == 0       # read twice, counted once
 
 
 def test_the_record_plays_the_same_evening():
@@ -189,7 +191,28 @@ def test_the_island_is_asked_about_before_anybody_has_sent_the_player(form):
     assert any("mn05-that-island" in t for t in there) and not any("where-nedhiel" in t for t in there), there
 
 
-def test_a_tablet_counts_only_once_the_player_has_gone_past_it():
+def read(g, *tablets):
+    for t in tablets:
+        g.do(f"go #thing.mn05.{t}")
+        g.do(f"use #thing.mn05.{t}")
+
+
+def test_each_tablet_read_moves_the_quest_and_one_read_early_counts_when_its_turn_comes(form):
+    g = sent(form)
+    g._apply(MN05, [{"do": "set_stage", "stage": 40}], None)
+    read(g, "carving-eye", "carving-root")
+    assert g.stage(MN05) == 50                  # the second is still unread, and the journal still asks for it
+    read(g, "carving-power")
+    assert g.stage(MN05) == 60
+    read(g, "carving-warriors", "carving-guardian")
+    assert g.stage(MN05) == 70
+    for small in ("thing.mn05.carvers-table", "item.mn05.letter-old-knot"):        # optional: no stage moves
+        g.do(f"go #{small}")
+        g.do(f"use #{small}")
+    assert g.stage(MN05) == 70
+
+
+def test_a_grey_tablet_has_no_words_and_one_in_colour_moves_the_quest_when_it_is_read():
     from tools.playtest import dungeon as D
     rec = R.load(REPO / "newworld/story/quests/main/mn05.yaml")
     g = R.Game(rec, pages=D.pages_for(rec))
@@ -197,7 +220,9 @@ def test_a_tablet_counts_only_once_the_player_has_gone_past_it():
     w = g.walk()
     w.enter()
     w.s["at"] = next(i for i, s in enumerate(w.stops, 1) if "thing.mn05.carving-eye" in (D.part(s, MN05).get("has") or []))
-    g.do("look")
-    assert g.s["stage"] == 40
+    assert "can't make out any words" in g.do("read tablet of the jewel") and g.s["stage"] == 40
+    assert "Leave your sandals" in g.do("read keepers' slab")        # the page's own, and no stage waits on it
     g.do("try 'wet the wall'")
-    assert g.s["stage"] == 50
+    assert g.s["stage"] == 40
+    g.do("read tablet of the jewel")
+    assert g.s["stage"] == 50 and g.s["counters"]["counter.mn05.tablets"] == 1

@@ -317,7 +317,8 @@ take them over again. If she's dead, the boat itself takes them, and nothing in 
 swim it, though large things live in that water.
 
 *Xal-Bok.* The dungeon is a major one, of middling size, in danger band D2. Its pyramid stands on the island, and most of it goes down below
-the lake. Water is part of how it works. What the player learns there they learn by going deeper, each part in its own place:
+the lake. Water is part of how it works. What the player learns there they learn by finding it and reading it. Each
+great tablet has words as well as its picture, each in its own place, and the quest moves on as each one is read:
 
 1. *What the Eye is.* A carver cuts one red jewel from the hard sap of a weeping Hist.
 2. *What it can do.* With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other, and the pools are cold.
@@ -328,21 +329,21 @@ the lake. Water is part of how it works. What the player learns there they learn
 5. *What the draught is for.* A row of warriors drink sap before they go down to it. In front of that carving stands an Unbound sap jar, like
    the ones at the wooden crocodile. That's enough to work it out. An Unbound man sits dead with his hand on it, and a player who searches him finds a letter to
    Cuts-the-Old-Knot. She was right, he writes. The old people drank sap before they faced it, and most of them died
-   anyway. They'll need far more than they have. Nothing waits on the letter.
+   anyway. They'll need far more than they have. The jar and the letter are there for whoever looks. Nothing in the quest waits on them or points to them.
 
 The pictures are set in great stone tablets. They're blank and grey until they're wet, and then they turn to colour.
 
 The player isn't told the seal's purpose, and nobody guesses at it. Nothing there shows a stone, a socket, a route, a tower's
 name, the thing's heads, or that lifting the Eye from its place is what does the harm. Those belong to quests 9 to 18.
 
-*The report.* The player tells Nesh-Deeka what they saw. She knows the place from the old songs. They call it the
+*The report.* The player tells Nesh-Deeka what they read and saw, one tablet at a time. She knows the place from the old songs. They call it the
 Root, and they say that the last king shut it behind a gate under the sea. She puts the rest together with the player. Cuts-the-Old-Knot is brewing a
 draught to kill what guards the Eye. Then she'll take it, and Nesh-Deeka believes that she wants the great destruction the
 tablets warned of. So the player must find the Root first, use the Eye to heal the trees, and kill Cuts-the-Old-Knot. She makes
 them a Voh-Vastei, the order's first rank. *Leads on:* she has one lead. An "Eye of Argonia" is for sale in Gideon. She tells the
 player that the rootworm runs from Helstrom's city tree to Gideon.
 
-*Out of order.* Somebody may find the island before anyone sends them. Xal-Bok is open and whole without the quest, and what they saw
+*Out of order.* Somebody may find the island before anyone sends them. Xal-Bok is open and whole without the quest, and what they read
 there counts: Nesh-Deeka asks what they know of the Eye, and they can tell her at once. Somebody who meets Nedhiel first can buy
 her the same three drinks.
 
