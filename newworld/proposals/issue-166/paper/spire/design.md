@@ -43,7 +43,7 @@ The page used to say that the Root-Whisper built this pyramid. The lore gives th
 
 ## What was studied, and what was dropped
 
-An earlier version of this dungeon looked at 24 ways of using one light, each with its source. The whole list is in [that design](../puzzle/design.md), section 11. This is what became of it here.
+An earlier version of this dungeon looked at 24 ways of using one light, each with its source. The whole list is in git, in section 11 of `newworld/proposals/issue-166/paper/puzzle/design.md` at commit fab77f253. This is what became of it here.
 
 | Variant | Where it's from | Here |
 |---|---|---|

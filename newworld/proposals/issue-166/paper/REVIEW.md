@@ -6,7 +6,7 @@ Read, in this order:
 
 1. The guide, whole. In [the examples](../../../../docs/design/dungeon-examples.md), only the one of this kind.
 2. [The owner's words](../../../../docs/research/dungeon-design/v2/owner-brief.md), whole. They win over the guide.
-3. The place's record (`newworld/story/data/db/place.jsonl` and the other `place_*.jsonl` rows with its id), and `paper/list.md`.
+3. The place's record (`newworld/story/data/db/place.jsonl` and the other `place_*.jsonl` rows with its id), and the other dungeons' cards (`newworld/sources/dungeons/`).
 4. The design: `paper/<kind>/design.md`, whole, and `plan.json` where you need it. Don't read `<kind>.js`: that's the version for playing, and it follows the design.
 
 Mark it first, cold. Only then read `paper/<kind>/rounds.md`, if there is one, and check that the last round's faults have gone.

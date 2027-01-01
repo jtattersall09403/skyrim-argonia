@@ -13,19 +13,19 @@ One kind each. Choose one place from your row, whichever gives the best dungeon.
 | Kind | Folder | Places to choose from |
 |---|---|---|
 | Plain | `paper/plain/` | Mudmoth (`imperial-ruin-2-m109`, Dangerous), Ninth Shaft (`mine-m17-m112`, Dangerous), Kitsa Burrow (`lilmothiit-ruin-14-m113`, Wild) |
-| Small puzzle | `paper/puzzle/` | Sunstone Spire (`sunken-ruin-30-m101`), Moonstone Hill (`kothringi-ruin-m14-m71`), Vanua Nen (`ayleid-ruin-m8-m65`), Virtluush (`virtluush`), all Dangerous |
+| Small puzzle | `paper/spire/` | Sunstone Spire (`sunken-ruin-30-m101`), Moonstone Hill (`kothringi-ruin-m14-m71`), Vanua Nen (`ayleid-ruin-m8-m65`), Virtluush (`virtluush`), all Dangerous |
 | Dark Souls level | `paper/souls/` | Fort Chalkmoth (`fort-chalkmoth`, Deadly), Vaults of Gemin (`gemin`, Deadly), Vorannuhl (`velothi-ruin-23-m73`, Lethal), Kaochalit (`kaochalit`, Lethal) |
-| Major | `paper/major/` | Gandranen (`gandranen`, Deadly), Loriasel (`loriasel`, Deadly), Zeshul-Tha Spire (`sunken-ruin-27-m111`, Deadly), Orestheia (`orestheia`, Lethal) |
+| Major | `paper/root/` | Gandranen (`gandranen`, Deadly), Loriasel (`loriasel`, Deadly), Zeshul-Tha Spire (`sunken-ruin-27-m111`, Deadly), Orestheia (`orestheia`, Lethal) |
 | Stealth | `paper/stealth/` | Ald Sethan (`velothi-ruin-28-m82`), Andalas Manor (`velothi-ruin-24-m84`), Fort Blackdoor (`imperial-ruin-22-m105`), all Dangerous |
 
-(All under `newworld/proposals/issue-166/`.) As soon as you've chosen, append one row to `paper/list.md`: name, kind, what the player does there (a mechanic only for a small puzzle or a major dungeon; never for a plain place or a stealth dungeon), boss, how it opens, how it ends, the light. Read the others' rows there before you settle yours and again before you finish, and keep yours unlike theirs and unlike the worked examples.
+(All under `newworld/proposals/issue-166/`.) Every dungeon has a card. Read them all before you have an idea and keep your own as the guide says ([dungeon-design](../../../../docs/design/dungeon-design.md), "Each dungeon has a card").
 
 ## What binds you
 
 1. [dungeon-design](../../../../docs/design/dungeon-design.md), read whole, and only the worked example of your own kind in [dungeon-examples](../../../../docs/design/dungeon-examples.md). Follow the guide's own order for your kind. Open a catalogue when the guide sends you there.
 2. [danger](../../../../docs/design/danger.md), "The bands", for every number.
 3. The owner's writing rules (`story/design/owner-bar.md`, "Writing"): plain English in full sentences, no jargon, "they" for people, no em dashes, British spelling.
-4. It's a proposal. Change no place record, quest, lore, built thing or skill. Write only inside your own folder and your row of `paper/list.md`. Don't commit, don't touch git, post nothing anywhere.
+4. It's a proposal. Change no place record, quest, lore, built thing or skill. Write only inside your own folder and your dungeon's card. Don't commit, don't touch git, post nothing anywhere.
 
 ## What the first round got wrong
 
