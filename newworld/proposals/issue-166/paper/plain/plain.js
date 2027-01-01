@@ -39,8 +39,8 @@ shaft: { legend: {"a": {"h": -5.14, "say": "timber landing on the stair"}, "b": 
                              #vvllllllllww#
                              #xxllllllllyy#
                              #zzllllllllAA#
-                             #BBCDEFlGGGGG#
-                             #BBCDEFlGGGGG#
+                             #BBCDEF#GGGGG#
+                             #BBCDEF#GGGGG#
                      #############HH#######
                      #IIIIIIIIIIIII##
                      #IIIIIIIIIIIII#
@@ -69,7 +69,7 @@ shaft: { legend: {"a": {"h": -5.14, "say": "timber landing on the stair"}, "b": 
  
  
  ` },
-mine: { legend: {"a": {"h": -12}, "b": {"h": -39, "pool": "well", "ceil": 33, "say": "the hauling well, black water 22.6 metres down"}, "c": {"h": -9, "noclimb": 1, "say": "a timber platform, 3 metres up, boarded in underneath, with the boards leaning out"}, "d": {"h": -35.2, "pool": "well", "ceil": 29, "say": "a step cut in the rock, under the water"}, "e": {"h": -34.7, "pool": "well", "ceil": 29, "say": "a step cut in the rock, just under the water"}, "f": {"h": -33.2, "pool": "well", "ceil": 28, "say": "a stone sill at the foot of the well, a metre and a half above the water"}, "g": {"h": -33.7, "pool": "well", "ceil": 28, "say": "the sill, going down in steps"}, "h": {"h": -34.2, "pool": "well", "ceil": 28, "say": "the lowest dry step of the sill"}, "i": {"h": -9.0, "say": "steps"}, "j": {"h": -9.6, "say": "steps"}, "k": {"h": -10.2, "say": "steps"}, "l": {"h": -10.8, "say": "steps"}, "m": {"h": -11.4, "say": "steps"}, "n": {"h": -12, "ceil": 1.9, "say": "a crawl of a passage through fallen rock"}, "o": {"h": -12, "noclimb": 1, "say": "old staging, 8 metres above the floor of the cavern"}, "p": {"h": -20, "pool": "drop", "say": "burnt timbers, some of them on end: the lower staging, where it fell"}, "q": {"h": -10.2, "say": "a shelf of rock, 10 metres above the floor of the cavern"}, "r": {"h": -15.33, "say": "a refuge hole cut in the side wall"}, "s": {"h": -20, "pool": "drop"}, "t": {"h": -20}, "u": {"h": -20, "say": "old planks over a hole, wall to beam"}, "v": {"h": -20.0, "say": "the ore track, falling one metre in three"}, "w": {"h": -19.67, "say": "the ore track, falling one metre in three"}, "x": {"h": -19.33, "say": "the ore track, falling one metre in three"}, "y": {"h": -19.0, "say": "the ore track, falling one metre in three"}, "z": {"h": -18.67, "say": "the ore track, falling one metre in three"}, "A": {"h": -18.33, "say": "the ore track, falling one metre in three"}, "B": {"h": -18.0, "say": "the ore track, falling one metre in three"}, "C": {"h": -17.67, "say": "the ore track, falling one metre in three"}, "D": {"h": -17.33, "say": "the ore track, falling one metre in three"}, "E": {"h": -17.0, "say": "the ore track, falling one metre in three"}, "F": {"h": -16.67, "say": "the ore track, falling one metre in three"}, "G": {"h": -16.33, "say": "the ore track, falling one metre in three"}, "H": {"h": -16.0, "say": "the ore track, falling one metre in three"}, "I": {"h": -15.67, "say": "the ore track, falling one metre in three"}, "J": {"h": -15.33, "say": "the ore track, falling one metre in three"}, "K": {"h": -15.0, "say": "the ore track, falling one metre in three"}, "L": {"h": -14.67, "say": "the ore track, falling one metre in three"}, "M": {"h": -14.33, "say": "the ore track, falling one metre in three"}, "N": {"h": -14.0, "say": "the ore track, falling one metre in three"}, "O": {"h": -13.67, "say": "the ore track, falling one metre in three"}, "P": {"h": -13.33, "say": "the ore track, falling one metre in three"}, "Q": {"h": -13.0, "say": "the ore track, falling one metre in three"}, "R": {"h": -12.67, "say": "the ore track, falling one metre in three"}, "S": {"h": -12.33, "say": "the ore track, falling one metre in three"}, "T": {"h": -20, "say": "planks lying on a thick beam"}, "U": {"h": -19.0, "say": "a refuge hole cut in the side wall"}},
+mine: { legend: {"a": {"h": -12}, "b": {"h": -39, "pool": "well", "ceil": 33, "say": "the hauling well, black water 22.6 metres down"}, "c": {"h": -9, "noclimb": 1, "say": "a timber platform, 3 metres up, boarded in underneath, with the boards leaning out"}, "d": {"h": -35.2, "pool": "well", "ceil": 29, "say": "a step cut in the rock, under the water"}, "e": {"h": -34.7, "pool": "well", "ceil": 29, "say": "a step cut in the rock, just under the water"}, "f": {"h": -33.2, "pool": "well", "ceil": 28, "say": "a stone sill at the foot of the well, a metre and a half above the water"}, "g": {"h": -33.7, "pool": "well", "ceil": 28, "say": "the sill, going down in steps"}, "h": {"h": -34.2, "pool": "well", "ceil": 28, "say": "the lowest dry step of the sill"}, "i": {"h": -9.0, "say": "steps"}, "j": {"h": -9.6, "say": "steps"}, "k": {"h": -10.2, "say": "steps"}, "l": {"h": -10.8, "say": "steps"}, "m": {"h": -11.4, "say": "steps"}, "n": {"h": -12, "ceil": 1.9, "say": "a crawl of a passage through fallen rock"}, "o": {"h": -12, "noclimb": 1, "say": "old staging, 8 metres above the floor of the cavern"}, "p": {"h": -20, "pool": "drop", "say": "burnt timbers, some of them on end: the lower staging, where it fell"}, "q": {"h": -10.2, "say": "a shelf of rock, 10 metres above the floor of the cavern"}, "r": {"h": -15.33, "say": "a refuge hole cut in the side wall"}, "s": {"h": -20, "pool": "drop"}, "t": {"h": -20}, "u": {"h": -20, "say": "old planks over a hole"}, "v": {"h": -20.0, "say": "the ore track, falling one metre in three"}, "w": {"h": -19.67, "say": "the ore track, falling one metre in three"}, "x": {"h": -19.33, "say": "the ore track, falling one metre in three"}, "y": {"h": -19.0, "say": "the ore track, falling one metre in three"}, "z": {"h": -18.67, "say": "the ore track, falling one metre in three"}, "A": {"h": -18.33, "say": "the ore track, falling one metre in three"}, "B": {"h": -18.0, "say": "the ore track, falling one metre in three"}, "C": {"h": -17.67, "say": "the ore track, falling one metre in three"}, "D": {"h": -17.33, "say": "the ore track, falling one metre in three"}, "E": {"h": -17.0, "say": "the ore track, falling one metre in three"}, "F": {"h": -16.67, "say": "the ore track, falling one metre in three"}, "G": {"h": -16.33, "say": "the ore track, falling one metre in three"}, "H": {"h": -16.0, "say": "the ore track, falling one metre in three"}, "I": {"h": -15.67, "say": "the ore track, falling one metre in three"}, "J": {"h": -15.33, "say": "the ore track, falling one metre in three"}, "K": {"h": -15.0, "say": "the ore track, falling one metre in three"}, "L": {"h": -14.67, "say": "the ore track, falling one metre in three"}, "M": {"h": -14.33, "say": "the ore track, falling one metre in three"}, "N": {"h": -14.0, "say": "the ore track, falling one metre in three"}, "O": {"h": -13.67, "say": "the ore track, falling one metre in three"}, "P": {"h": -13.33, "say": "the ore track, falling one metre in three"}, "Q": {"h": -13.0, "say": "the ore track, falling one metre in three"}, "R": {"h": -12.67, "say": "the ore track, falling one metre in three"}, "S": {"h": -12.33, "say": "the ore track, falling one metre in three"}, "T": {"h": -19.0, "say": "a refuge hole cut in the side wall"}},
   tiles: `
  
  
@@ -111,31 +111,31 @@ mine: { legend: {"a": {"h": -12}, "b": {"h": -39, "pool": "well", "ceil": 33, "s
                                     #aaaaa# #aaaaaaa#
                                     #aaaaa# #aaaaaaa#                  ##########
                                     ####aa# #aaaaaaa#                  #aaaaaaaa#
-                                       #aa# #########                  #aaaaaaaa#######
-                                     ###aa##############################aaaaaaaannnnnn#
-                                     #aaaaaaaaaaaa##ooooooooooooooooooaaaaaaaaaa#####n#
-                                     #aaaaaaaaaaaa##ooooooooooooooooooaaaaaaaaaa#   #n#
-                                     #aaaaaaaaaaaa##ooppppppppppppppp###aaaaaaaa#   #n#
-                                     #aaaaaaaaaaaaaaooppppppppppppppp###aaaaaaaa#   #n######
-                                     #aaaaaaaaaaaaaaoopppppppppppppppp####m######   #nnnnnn# ############
-                                     #aaaaaaaaaaaa##pppppppppppppppppp####l#        ######n# #aaaaaaaaaa#
-                                     #aaaaaaaaaaaa##ppppppppppppppppppqqqqq#             #n###aaaaaaaaaa#
-                                     #aaaaaaaaaaaa##ppppppppppppppppppqqqqq#             #nnnnaaaaaaaaaa#
-                                     #aaaaaaaaaaaa##ppppppppppppppppppqqqqq#             #####aaaaaaaaaa#
+                                       #aa# #########                  #aaaaaaaa####
+                                     ###aa##############################aaaaaaaannn#
+                                     #aaaaaaaaaaaa##ooooooooooooooooooaaaaaaaaaa##n#
+                                     #aaaaaaaaaaaa##ooooooooooooooooooaaaaaaaaaa##n#
+                                     #aaaaaaaaaaaa##ooppppppppppppppp###aaaaaaaa##n#
+                                     #aaaaaaaaaaaaaaooppppppppppppppp###aaaaaaaa##n#
+                                     #aaaaaaaaaaaaaaoopppppppppppppppp####m#######n#         ############
+                                     #aaaaaaaaaaaa##pppppppppppppppppp####l#     #n#         #aaaaaaaaaa#
+                                     #aaaaaaaaaaaa##ppppppppppppppppppqqqqq#     #n###########aaaaaaaaaa#
+                                     #aaaaaaaaaaaa##ppppppppppppppppppqqqqq#     #nnnnnnnnnnnnaaaaaaaaaa#
+                                     #aaaaaaaaaaaa##ppppppppppppppppppqqqqq#     #############aaaaaaaaaa#
                                      #aaaaaaaaaaaa##ppppppppppppppppppqqqqq#      ####       #aaaaaaaaaa#
                                      ###############pppppppppppppppppp######      #rr#       #aaaaaaaaaa#
                           ##########################ssssssssssssssssss#############rr#########aaaaaaaaaa#
                           #ttttttttttttttttuuuttttttssssssssssssssssssvwxyzABCDEFGHIJKLMNOPQRSaaaaaaaaaa#
                           #ttttttttttttttttuuuttttttssssssssssssssssssvwxyzABCDEFGHIJKLMNOPQRSaaaaaaaaaa#
-                          #ttttttttttttttttTTTttttttssssssssssssssssssvwxyzABCDEFGHIJKLMNOPQRSaaaaaaaaaa#
-                          ###########################ssssssssssssssss###UU####################aaaaaaaaaa#
-                                                    #ssssssssssssssss# #UU#                  ############
+                          #tttttttttttttttttttttttttssssssssssssssssssvwxyzABCDEFGHIJKLMNOPQRSaaaaaaaaaa#
+                          ###########################ssssssssssssssss###TT####################aaaaaaaaaa#
+                                                    #ssssssssssssssss# #TT#                  ############
                                                     ##ssssssssssssss## ####
                                                      ###ssssssssss###
                                                        ############
  
  ` },
-vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake", "say": "shallows"}, "c": {"h": -40, "pool": "lake", "say": "the lake"}, "d": {"h": -32, "say": "a stone step of the xanmeer, 2 metres up"}, "e": {"h": -30, "say": "the upper step of the xanmeer"}, "f": {"h": -34, "ceil": 3}, "g": {"h": -38, "pool": "lake", "say": "a bank under the lake, where a bird went down"}, "h": {"h": -34, "ceil": 2.4}, "i": {"h": -20, "say": "the ledge, over the water"}, "j": {"h": -34, "say": "black sand"}, "k": {"h": -34, "ceil": 1.3, "say": "ferns higher than a person: nothing is seen through them but under the fronds"}, "l": {"h": -20, "say": "the ledge"}, "m": {"h": -24, "wall": 1, "say": "the trunk of a tree fern"}, "n": {"h": -30, "say": "the top of the rock, 4 metres up"}, "o": {"h": -20.58, "say": "steps"}, "p": {"h": -21.17, "say": "steps"}, "q": {"h": -21.75, "say": "steps"}, "r": {"h": -22.33, "say": "steps"}, "s": {"h": -34.0, "say": "steps"}, "t": {"h": -22.92, "say": "steps"}, "u": {"h": -33.42, "say": "steps"}, "v": {"h": -23.5, "say": "steps"}, "w": {"h": -32.83, "say": "steps"}, "x": {"h": -24.08, "say": "steps"}, "y": {"h": -32.25, "say": "steps"}, "z": {"h": -24.67, "say": "steps"}, "A": {"h": -31.67, "say": "steps"}, "B": {"h": -25.25, "say": "steps"}, "C": {"h": -31.08, "say": "steps"}, "D": {"h": -25.83, "say": "steps"}, "E": {"h": -30.5, "say": "steps"}, "F": {"h": -26.42, "say": "steps"}, "G": {"h": -29.92, "say": "steps"}, "H": {"h": -27.0, "say": "steps"}, "I": {"h": -29.33, "say": "steps"}, "J": {"h": -28.75, "say": "steps"}, "K": {"h": -27.58, "say": "steps"}, "L": {"h": -28.17, "say": "steps"}, "M": {"h": -34, "ceil": 2.2}},
+vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake", "say": "shallows"}, "c": {"h": -40, "pool": "lake", "say": "the lake"}, "d": {"h": -32, "say": "a stone step of the xanmeer, 2 metres up"}, "e": {"h": -36.6, "pool": "lake", "say": "a bank under the lake, with the skeleton of a bird standing on it"}, "f": {"h": -30, "say": "the upper step of the xanmeer"}, "g": {"h": -34, "ceil": 3}, "h": {"h": -34, "ceil": 2.4}, "i": {"h": -20, "say": "the ledge, over the water"}, "j": {"h": -34, "say": "black sand"}, "k": {"h": -34, "ceil": 1.3, "say": "ferns higher than a person: nothing is seen through them but under the fronds"}, "l": {"h": -20, "say": "the ledge"}, "m": {"h": -34, "say": "the trunk of a tree fern"}, "n": {"h": -30, "say": "the top of the rock, 4 metres up"}, "o": {"h": -20.58, "say": "steps"}, "p": {"h": -21.17, "say": "steps"}, "q": {"h": -21.75, "say": "steps"}, "r": {"h": -22.33, "say": "steps"}, "s": {"h": -34.0, "say": "steps"}, "t": {"h": -22.92, "say": "steps"}, "u": {"h": -33.42, "say": "steps"}, "v": {"h": -23.5, "say": "steps"}, "w": {"h": -32.83, "say": "steps"}, "x": {"h": -24.08, "say": "steps"}, "y": {"h": -32.25, "say": "steps"}, "z": {"h": -24.67, "say": "steps"}, "A": {"h": -31.67, "say": "steps"}, "B": {"h": -25.25, "say": "steps"}, "C": {"h": -31.08, "say": "steps"}, "D": {"h": -25.83, "say": "steps"}, "E": {"h": -30.5, "say": "steps"}, "F": {"h": -26.42, "say": "steps"}, "G": {"h": -29.92, "say": "steps"}, "H": {"h": -27.0, "say": "steps"}, "I": {"h": -29.33, "say": "steps"}, "J": {"h": -28.75, "say": "steps"}, "K": {"h": -27.58, "say": "steps"}, "L": {"h": -28.17, "say": "steps"}, "M": {"h": -34, "ceil": 2.2}},
   tiles: `
  
  
@@ -143,20 +143,20 @@ vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake
    ############################################################
    #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbcccccccccccccccccccccccccc#
    #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaddddddddddddddddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaddddddddddddddddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaddeeeeeeeeeeeeddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aadde##########eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aadde##########eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aadde##ffffff##eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aadde##ffffff#####aaaaaaaaaaaabbcccccccccccccccccggggccccc#
-   #aadde##ffffffhhhhhaaaaaaaaaaaabbcccccccccccccccccggggccccc#
-   #aadde##ffffffhhhhhaaaaaaaaaaaabbcccccccccccccccccggggccccc#
-   #aadde##ffffff#####aaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aadde##ffffff##eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aadde##########eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aadde##########eddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aaddeeeeeeeeeeeeddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+   #aaddddddddddddddddaaaaaaaaaaaabbccccccccceeeeccccccccccccc#
+   #aaddddddddddddddddaaaaaaaaaaaabbccccccccceeeeccccccccccccc#
+   #aaddffffffffffffddaaaaaaaaaaaabbcceeeeccceeeeccccccccccccc#
+   #aaddf##########fddaaaaaaaaaaaabbcceeeecccccccccccccccccccc#
+   #aaddf##########fddaaaaaaaaaaaabbcceeeecccccccccccccccccccc#
+   #aaddf##gggggg##fddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+   #aaddf##gggggg#####aaaaaaaaaaaabbccccccccccccccccceeeeccccc#
+   #aaddf##gggggghhhhhaaaaaaaaaaaabbccccccccccccccccceeeeccccc#
+   #aaddf##gggggghhhhhaaaaaaaaaaaabbccccccccccccccccceeeeccccc#
+   #aaddf##gggggg#####aaaaaaaaaaaabbcccceeeecccccccccccccccccc#
+   #aaddf##gggggg##fddaaaaaaaaaaaabbcccceeeecccccccccccccccccc#
+   #aaddf##########fddaaaaaaaaaaaabbcccceeeecccccccccccccccccc#
+   #aaddf##########fddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
+   #aaddffffffffffffddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
    #aaddddddddddddddddaaaaaaaaaaaabbcccccccccccccccccccccccccc#
    #aaddddddddddddddddaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccccc##
    #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccciii#
@@ -239,6 +239,7 @@ const T = (map, kind, id, at, more) => ({ id, kind, map, at, name: id, ...more }
 const F = (map, id, at, face, name, more) => ({ id, map, at, face, name, look: name, truth: name, life: 2, state: "still", ...more });
 // clumps of fern, drawn over the fern squares
 const FERN = "ferns higher than a person: nothing is seen through them but under the fronds", FERNS = []; GRID.vale.tiles.replace(/^\n+/, "").split("\n").forEach((r, y) => [...r].forEach((c, x) => { if ((GRID.vale.legend[c] || {}).say === FERN && !FERNS.some(a => Math.hypot(a[0] - x, (a[1] - y) * 1.2) < 2.4)) FERNS.push([x, y]); }));
+const TRUNKS = []; GRID.vale.tiles.replace(/^\n+/, "").split("\n").forEach((r, y) => [...r].forEach((c, x) => { if ((GRID.vale.legend[c] || {}).say === "the trunk of a tree fern") TRUNKS.push([x, y]); }));
 const beams = L => L.map(([x, y, w, d]) => [[x, y], { size: [w, d, .3], colour: "#4a3a2c" }]);
 const walk = L => L.map(at => ({ at, wait: 3 }));
 
@@ -252,34 +253,35 @@ Paper.dungeon({
     drown: { name: "The flooded tunnel", light: .1, ...GRID.drown, pools: [{ id: "gallery", level: -34.6 }] }
   },
   things: [
-    T("shaft", "body", "sailor", [35, 28]),
+    T("shaft", "body", "sailor", [35, 28]), T("shaft", "box", "lamp", [33, 37], { size: [.5, .5, .8], colour: "#8fb3bd" }),
     ...beams([[33, 27, 3, .3], [37, 29, .3, 3], [33, 31, .3, 2.4], [36, 32, 2.6, .3], [38, 26, 1.6, .3]]).map(([a, m], i) => T("shaft", "box", "burnt" + i, a, m)),
     T("mine", "gate", "gate", [44, 33.5], { turn: 90, size: [2, .3, 2.4], solid: true, colour: DARK }),
     // the bunk room
     ...[[41, 44], [45, 44], [48, 45], [41, 49], [45, 49], [48, 49]].map((a, i) => T("mine", "pillar", "prop" + i, a, { size: [.4, .4, 2.6], solid: true, colour: WOOD })),
     ...[[43, 44], [46, 49], [46, 45]].map((a, i) => T("mine", "box", "hammock" + i, a, { size: [2.6, .8, .5], colour: "#d8c9a4" })), T("mine", "box", "cups", [41.5, 51.3], { size: [2.4, .3, .3], colour: DARK }),
     // the walkway
-    ...[[55, 42], [61, 42]].map((a, i) => T("mine", "ore", "vein" + i, a, { size: [1.8, .5, .5], colour: RED })), ...[[56.5, 43], [65, 43]].map((a, i) => T("mine", "cart", "tub" + i, a, { size: [1.8, .8, 1.1], solid: true, colour: WOOD })),
+    ...[[55, 42], [61, 42], [102, 57], [68, 50]].map((a, i) => T("mine", "ore", "vein" + i, a, { size: [1.8, .5, .5], colour: RED })), ...[[56.5, 43], [65, 43]].map((a, i) => T("mine", "cart", "tub" + i, a, { size: [1.8, .8, 1.1], solid: true, colour: WOOD })),
     T("mine", "box", "slab", [61.2, 42.6], { size: [2.6, 1.6, .4], colour: ROCK }), T("mine", "pillar", "post", [62.6, 43.1], { size: [.4, .4, 2.4], solid: true, colour: WOOD }),
     // the foreman's old room, and the archer's ledge
     T("mine", "bed", "bed", [73, 39]), T("mine", "table", "desk", [76, 41.5], { turn: 90, solid: true }), T("mine", "stone", "boulder", [70.6, 48.6], { size: [1.2, 1, 1.2], solid: true, colour: ROCK }), T("mine", "barrel", "sack", [73, 51], { size: [.7, .7, .6], colour: RED }),
     // the ore cart and its track
     T("mine", "cyl", "drum", [99, 49.5], { size: [3, 2.4, 2.2], solid: true, colour: DARK }), T("mine", "lever", "brake", [99, 52], { size: [.3, 1.6, 1.4], solid: true, colour: DARK }), T("mine", "cart", "orecart", [97, 55], { size: [2.4, 1.8, 1.5], solid: true, colour: RED }),
-    T("mine", "box", "beam", [54, 55], { size: [.3, 2.6, .3], colour: WOOD }), T("mine", "box", "plankwall", [51, 55], { size: [.4, 3, 2.8], solid: true, colour: WOOD }),
+    T("mine", "box", "plankwall", [51, 55], { size: [.4, 3, 2.8], solid: true, colour: WOOD }),
     // the cavern floor
     T("mine", "cart", "row1", [57, 48.5], { size: [1, 9, 1.2], solid: true, colour: WOOD }), T("mine", "cart", "row2", [57, 58], { size: [1, 1.6, 1.2], solid: true, colour: WOOD }),
     ...[48, 49.4, 50.8, 52.2, 53].map((y, i) => T("mine", "bones", "guard" + i, [i % 2 ? 54.6 : 55.6, y - 1], { size: [1.6, .5, .3], colour: BONE })), T("mine", "box", "pictures", [60, 60], { size: [5, .3, 1], colour: "#c9a13b" }),
     ...beams([[59, 45, 3, .3], [63, 46, .3, 2.6], [66, 45, 2.8, .3], [61, 48, .3, 2.4], [67, 49, .3, 2.6], [64, 50, 2.6, .3]]).map(([a, m], i) => T("mine", "box", "fallen" + i, [a[0], a[1]], m)),
     // the boards over the hole
-    T("mine", "box", "boards", [44, 54.5], { size: [3, 2, .1], colour: WOOD, solid: true }), T("mine", "box", "underbeam", [44, 56], { size: [3, .5, .1], colour: "#5b4128", solid: true }),
+    T("mine", "box", "boards", [44, 54.5], { size: [3, 2, .1], colour: WOOD, solid: true }),
     // the hall, and the well
+    T("mine", "crate", "screen", [46, 33.5], { size: [.9, 3, 2], solid: true, colour: WOOD }),
     T("mine", "bones", "bigbird", [54, 26.5], { size: [8, 2, 4.6], solid: true, colour: BONE }), T("mine", "crate", "crates", [61, 26.5], { size: [5.6, .9, 1], solid: true, colour: WOOD }), T("mine", "table", "sawbench", [61, 31], { size: [2.8, .8, .9], solid: true, colour: WOOD }),
     T("mine", "wheel", "handle", [57.6, 21], { size: [1, .8, 1.2], solid: true, colour: DARK }), ...[22.2, 23.1, 24].map((y, i) => T("mine", "block", "stone" + i, [59, y - .2], { size: [.8, .8, .8], solid: true, colour: ROCK })),
     T("mine", "chest", "strongbox", [61, 22], { z: -39, size: [1.4, .9, .8], colour: DARK }),
     // the valley
     ...FERNS.map((a, i) => T("vale", "cyl", "fern" + i, a, { size: [3, 2.5, 2], colour: "#7d9a52" })),
-    T("vale", "bed", "bedroll", [61, 28]), T("vale", "bones", "stander", [37, 22], { size: [4, 2, 4.6], solid: true, colour: BONE }), T("vale", "bones", "lier", [46, 24], { size: [7, 1.6, 1.2], solid: true, colour: BONE }), T("vale", "bones", "sunkbird", [54.5, 13], { z: -38, size: [2, 3, 3.2], colour: BONE }),
-    T("vale", "cyl", "ring", [54, 24], { size: [.7, .7, .7], solid: true, colour: DARK }), T("vale", "plant", "nest", [24, 13], { size: [4, 4, .6], colour: "#a08a55" }), T("vale", "chest", "guardchest", [30, 35], { z: -30 }), T("vale", "body", "deadman", [34, 36]),
+    T("vale", "bed", "bedroll", [61, 28]), ...[[39.5, 9], [46.5, 7], [41.5, 16], [54.5, 13]].map((a, i) => T("vale", "bones", "bird" + i, a, { z: -36.6, size: [3.4, 1.2, 4.6], solid: true, colour: BONE })), ...TRUNKS.map((a, i) => T("vale", "cyl", "trunk" + i, a, { size: [.7, .7, 7], solid: true, colour: "#6b5237" })),
+    T("vale", "plant", "nest", [24, 13], { size: [4, 4, .6], colour: "#a08a55" }), T("vale", "chest", "guardchest", [30, 35], { z: -30 }), T("vale", "body", "deadman", [31, 34], { z: -30 }),
     T("vale", "altar", "shelf", [11, 14], { turn: 90, size: [3, .5, .9], solid: true, colour: ROCK }), T("vale", "box", "slabfloor", [13.5, 13.5], { size: [2, 6, .02], colour: "#d9d0b8" }),
     // the flooded tunnel
     T("drown", "chest", "smallchest", [41, 27], { size: [.8, .6, .4] }), T("drown", "body", "drowned", [42, 15])
@@ -287,9 +289,9 @@ Paper.dungeon({
   foes: [
     F("shaft", "lookout", [38, 24], "W", "The lookout with the long spear"),
     F("mine", "sewer", [42, 49], "S", "The smuggler who's awake"), F("mine", "sleeper1", [43, 44], "S", "A sleeping smuggler", { state: "asleep" }), F("mine", "sleeper2", [46, 49], "N", "A sleeping smuggler", { state: "asleep" }),
-    F("mine", "archer", [71, 50], "W", "The archer"), F("mine", "cartman", [102, 49], "W", "The man at the cart"), F("mine", "holeman", [83, 52], "S", "The man in the hole"),
+    F("mine", "archer", [71, 50], "W", "The archer"), F("mine", "cartman", [100, 52], "W", "The man at the brake"), F("mine", "holeman", [81, 55], "W", "The man with the shovel"),
     F("mine", "alit1", [48, 54], "E", "An alit", { state: "asleep", size: [1.2, 2.1, 1.6] }), F("mine", "alit2", [36, 54], "E", "A second alit", { state: "asleep", size: [1.2, 2.1, 1.6] }),
-    F("mine", "safiya", [47, 29], "E", "Safiya, the smugglers' leader", { life: 8 }), F("mine", "hammer", [58, 31], "E", "The big man with the hammer", { life: 4 }), F("mine", "pole", [63, 31], "W", "The Khajiit with the long pole"),
+    F("mine", "safiya", [47, 30], "E", "Safiya, the smugglers' leader", { life: 8 }), F("mine", "hammer", [58, 31], "E", "The big man with the hammer", { life: 4 }), F("mine", "pole", [63, 31], "W", "The Khajiit with the long pole"),
     F("mine", "teeba", [62, 24], "W", "Teeba-Lan, the diver", { friend: true }),
     F("vale", "alit3", [30, 29], "S", "An alit", { state: "patrol", pace: 1.6, speed: 6.2, patrol: walk([[30, 29], [44, 34], [47, 40], [38, 48], [24, 50], [21, 40], [24, 30]]) }),
     F("vale", "alit4", [48, 27], "S", "An alit", { state: "patrol", pace: 1.6, speed: 6.2, patrol: walk([[48, 27], [38, 28], [27, 28], [27, 38], [36, 40], [47, 36]]) }),

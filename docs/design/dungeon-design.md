@@ -1118,7 +1118,7 @@ By the time they go in, the player should know that this is the boss. Zelda has 
 
 It's never writing on the screen. A miniboss needs none of this. Now and then a boss should come as a surprise, such as the thing in the first room that wasn't dead after all. That's worth doing once in a long while, on purpose, with the reason written down.
 
-*For instance:* at the bottom of Ninth Shaft's well the frogs can't be heard for the first time since the surface. There's a saw, a square of lamplight a long way up, and a man on the steps who tells you who's up there. You heard her voice through a gate at the start.
+*For instance:* at the bottom of Ninth Shaft's well the frogs can't be heard for the first time since the surface. There's a saw, a square of lamplight a long way up, and a man on the steps who tells you who's up there. You heard the saw through a gate at the start.
 
 **Using the room**
 

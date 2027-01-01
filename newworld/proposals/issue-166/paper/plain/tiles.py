@@ -63,6 +63,7 @@ def shaft():
                 n += 1
                 h = round(-12 * n / 28, 2)
             m.put(*sq, h=h, say="steps" if len(f) > 1 else "timber landing on the stair")
+    m.put(36, 34, 1, 2, wall=1)                                                            # rock, between the top of the stair and the landing
     m.put(34, 36, 2, 1, h=0, say="the top of the stair")
     m.put(37, 34, 5, 2, h=-12, say="the landing")
     return m
@@ -100,7 +101,7 @@ def mine():
     m.put(74, 46, 1, 1, h=-11.4, say="steps")
     m.put(74, 47, 1, 1, h=-10.8, say="steps")
     m.put(70, 48, 5, 4, h=-10.2, say="a shelf of rock, 10 metres above the floor of the cavern")
-    for x, y, w, d in ((80, 41, 6, 1), (85, 42, 1, 5), (86, 46, 5, 1), (90, 47, 1, 3), (91, 49, 3, 1)):
+    for x, y, w, d in ((80, 41, 3, 1), (82, 42, 1, 8), (83, 49, 11, 1)):
         m.put(x, y, w, d, h=-12, ceil=1.9, say="a crawl of a passage through fallen rock")
     m.put(94, 47, 10, 11, h=-12)                                                           # the winding floor
     for i in range(24):
@@ -108,8 +109,7 @@ def mine():
     m.put(83, 52, 2, 2, h=round(-12 - 8 * 10 / 24, 2), say="a refuge hole cut in the side wall")
     m.put(72, 57, 2, 2, h=round(-12 - 8 * 21 / 24, 2), say="a refuge hole cut in the side wall")
     m.put(27, 54, 25, 3, h=-20)                                                            # the lower gallery
-    m.put(43, 54, 3, 2, h=-20, say="old planks over a hole, wall to beam")
-    m.put(43, 56, 3, 1, h=-20, say="planks lying on a thick beam")
+    m.put(43, 54, 3, 2, h=-20, say="old planks over a hole")
     return m
 
 
@@ -122,7 +122,8 @@ def vale():
     for y in range(4, 24):
         m.put(34, y, 2, 1, h=-35.2, pool="lake", say="shallows")
     m.put(34, 24, 22, 2, h=-34, say="black sand")
-    m.put(53, 12, 4, 3, h=-38, pool="lake", say="a bank under the lake, where a bird went down")
+    for x, y in ((38, 8), (45, 6), (40, 15), (53, 12)):                                     # where the birds stand, two metres deep
+        m.put(x, y, 4, 3, h=-36.6, pool="lake", say="a bank under the lake, with the skeleton of a bird standing on it")
     m.put(56, 26, 7, 13, h=-20, say="the ledge")
     m.put(60, 22, 3, 4, h=-20, say="the ledge, over the water")
     n = 24                                                                                  # the cut path: 24 steps, south down the cleft and back north
@@ -153,7 +154,7 @@ def vale():
     for _ in range(40):
         x, y = r.randint(5, 53), r.randint(27, 55)
         if m.c[x, y].get("say", "").startswith(("moss", "ferns")) and not (26 <= x <= 35 and 30 <= y <= 39) and not 29 <= x <= 32:
-            m.put(x, y, 1, 1, h=-24, wall=1, say="the trunk of a tree fern")
+            m.put(x, y, 1, 1, h=-34, say="the trunk of a tree fern")
     return m
 
 
@@ -183,8 +184,8 @@ ROOMS = {
     "drown": [["20", 26, 23, 14, 3], ["20", 40, 20, 7, 9], ["20", 42, 14, 2, 6], ["20", 47, 21, 13, 5]],
 }
 MARKS = {
-    "mine": [["hid", 37, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 70, 49], ["hid", 102, 49], ["hid", 83, 52], ["foe", 46, 29], ["foe", 59, 31], ["foe", 63, 31], ["foe", 62, 24], ["foe", 48, 54], ["foe", 36, 54],
-             ["trap", 40, 40], ["trap", 62, 43], ["trap", 96, 55], ["trap", 44, 54], ["work", 44, 33], ["work", 58, 21], ["work", 99, 52], ["ore", 55, 42], ["ore", 61, 42], ["ore", 73, 51], ["ore", 43, 55],
+    "mine": [["hid", 37, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 70, 49], ["foe", 100, 52], ["foe", 81, 55], ["foe", 47, 30], ["foe", 59, 31], ["foe", 63, 31], ["foe", 62, 24], ["foe", 48, 54], ["foe", 36, 54],
+             ["trap", 40, 40], ["trap", 62, 43], ["trap", 96, 55], ["trap", 44, 54], ["work", 44, 33], ["work", 58, 21], ["work", 99, 52], ["ore", 55, 42], ["ore", 61, 42], ["ore", 73, 51], ["ore", 102, 57], ["ore", 68, 50], ["ore", 43, 55],
              ["key", 46, 27], ["prize", 61, 22], ["prize", 46, 51], ["bed", 73, 39]],
     "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 24, 13], ["trap", 14, 13], ["prize", 11, 13], ["prize", 30, 35], ["bed", 61, 28], ["stair", 61, 5], ["stair", 30, 60]],
     "drown": [["hid", 41, 21], ["hid", 42, 27], ["hid", 45, 22], ["hid", 43, 24], ["prize", 41, 27], ["prize", 42, 15]],
@@ -193,7 +194,7 @@ NAMES = {"mine": "The mine, at 0, -12 and -20", "vale": "The valley, at -34", "d
 STATE = {"safiya": "up", "gate": "barred", "key": "no", "box": "down", "wall": "whole", "cartman": "alive", "pick": "no"}
 LINKS = [
     ["1", "2", {}], ["2", "3", {}], ["3", "4", {}], ["4", "5", {}], ["5", "6", {}], ["6", "8", {}], ["8", "8a", {}], ["8", "9", {}], ["9", "10", {}], ["10", "11", {}], ["11", "12", {}],
-    ["8a", "12", {}], ["12", "6", {}, "climb"], ["6", "12", {}, "oneway", "a fall of 8 metres on to burnt posts, about 130 health"], ["12", "13", {"wall": "broken"}], ["13", "14", {}],
+    ["8a", "12", {}], ["12", "6", {}, "climb"], ["6", "12", {}, "oneway", "a fall of 8 metres on to burnt posts, about 130 health"], ["2", "3", {}, "oneway", "a fall on to burnt beams, about 130 health from halfway, and a climb of 5 metres"], ["12", "13", {"wall": "broken"}], ["13", "14", {}],
     ["14", "15", {}], ["14", "19", {}, "oneway", "a jump of 14 metres into deep water"], ["15", "16", {}], ["15", "18", {}], ["15", "19", {}], ["15", "R", {}], ["19", "20", {}], ["20", "21", {}], ["21", "23", {}],
     ["3", "23", {"gate": "open"}], ["1", "out", {"safiya": "beaten"}, "oneway", "finished"]]
 ACTS = [
@@ -216,7 +217,7 @@ def V(x, y, w, d):
 BOXES = [["1", 22, 37, 13, 11, 0, 9], ["way in", 34, 36, 2, 1, 0, 2.2], ["2", 30, 24, 12, 12, -17, 2.5], ["3", 37, 34, 5, 2, -12, -9.6], ["4", 37, 36, 5, 6, -12, -10], ["5", 38, 42, 12, 10, -12, -9.4],
          ["5, way out", 50, 45, 2, 2, -12, -10], ["6 and 12", 52, 42, 18, 19, -20, -5], ["6, east end", 70, 42, 2, 2, -12, -9.8], ["8", 72, 39, 8, 7, -12, -9.4], ["8a, steps", 74, 46, 1, 2, -11.4, -8.4],
          ["8a", 70, 48, 5, 4, -10.2, -6], ["9", 80, 41, 14, 9, -12, -10.1], ["10", 94, 47, 10, 11, -12, -7], ["11", 70, 54, 24, 3, -20, -9.4], ["11, first hole", 83, 52, 2, 2, -15.4, -13.2],
-         ["11, second hole", 72, 57, 2, 2, -19, -16.8], ["13", 27, 54, 25, 3, -20, -17.2], ["13, the hole", 43, 54, 3, 3, -28, -20],
+         ["11, second hole", 72, 57, 2, 2, -19, -16.8], ["13", 27, 54, 25, 3, -20, -17.2], ["13, the hole", 43, 54, 3, 2, -31, -20],
          ["14", *V(56, 22, 7, 17), -20, -8], ["14a", *V(58, 39, 5, 14), -34, -17.4], ["15", *V(4, 4, 52, 54), -34, -8], ["19", *V(34, 4, 28, 22), -40, -8], ["18", *V(6, 6, 16, 16), -34, -30], ["16", *V(29, 33, 4, 4), -34, -30],
          ["R", *V(30, 58, 2, 3), -34, -31.8], ["sky hole, north", *V(24, 12, 6, 6), -8, 7], ["sky hole, west", *V(12, 40, 5, 5), -8, 6], ["sky hole, over the lake", *V(44, 10, 6, 5), -8, 4],
          ["20, mouth", 26, 23, 14, 3, -37.2, -33.6], ["20, wide room", 40, 20, 7, 9, -37.2, -33.6], ["20, dead end", 42, 14, 2, 6, -37.2, -35], ["20, last part", 47, 21, 13, 5, -37.2, -33.6], ["21 and 22", 60, 21, 3, 4, -39, -12],

@@ -141,19 +141,19 @@
        49.5
       ],
       [
-       "hid",
-       102.5,
-       49.5
-      ],
-      [
-       "hid",
-       83.5,
+       "foe",
+       100.5,
        52.5
       ],
       [
        "foe",
-       46.5,
-       29.5
+       81.5,
+       55.5
+      ],
+      [
+       "foe",
+       47.5,
+       30.5
       ],
       [
        "foe",
@@ -229,6 +229,16 @@
        "ore",
        73.5,
        51.5
+      ],
+      [
+       "ore",
+       102.5,
+       57.5
+      ],
+      [
+       "ore",
+       68.5,
+       50.5
       ],
       [
        "ore",
@@ -594,8 +604,8 @@
      43,
      54,
      3,
-     3,
-     -28,
+     2,
+     -31,
      -20
     ],
     [
@@ -1024,6 +1034,13 @@
      {},
      "oneway",
      "a fall of 8 metres on to burnt posts, about 130 health"
+    ],
+    [
+     "2",
+     "3",
+     {},
+     "oneway",
+     "a fall on to burnt beams, about 130 health from halfway, and a climb of 5 metres"
     ],
     [
      "12",
