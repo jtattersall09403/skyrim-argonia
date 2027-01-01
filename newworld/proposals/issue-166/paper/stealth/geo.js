@@ -30,13 +30,14 @@ function geometry() {
   h.r(37, 15, 1, 1, "."); h.r(35, 16, 4, 11, "."); h.r(40, 0, 1, 28, "e"); h.r(39, 6, 1, 1, "v"); h.r(39, 12, 1, 1, "W"); h.r(39, 20, 1, 1, "w"); h.r(40, 20, 1, 8, "T"); h.r(34, 18, 1, 1, "z");
   /* the second floor, ten metres up: the wall walk, the rooms inside it, and the soldiers' room in the tower */
   const t = grid(40, 30); t.r(13, 0, 27, 30, "#"); t.r(0, 24, 40, 6, "#");
-  t.r(1, 25, 38, 4, "."); t.r(35, 1, 4, 28, "."); t.r(36, 25, 3, 4, "#"); t.r(37, 27, 2, 2, "."); t.r(36, 28, 1, 1, "."); t.r(34, 15, 1, 1, "."); t.r(27, 13, 7, 10, "."); t.r(31, 12, 1, 1, "."); t.r(27, 1, 7, 11, ".");
+  t.r(1, 25, 38, 4, "."); t.r(35, 1, 4, 28, "."); t.r(36, 25, 3, 4, "#"); t.r(37, 27, 2, 2, "."); t.r(36, 28, 1, 1, "."); t.r(34, 15, 1, 1, "."); t.r(27, 13, 7, 10, "."); t.r(31, 12, 1, 1, "."); t.r(27, 1, 7, 11, "."); t.r(27, 1, 4, 7, "p");   // smashed pots all round the slop hole
+  t.r(27, 13, 7, 10, "k"); for (const [x, y] of [[33, 15], [33, 14], [33, 13], [32, 13], [31, 13]]) t.r(x, y, 1, 1, ".");   // coins and crockery, and the bare boards between them
   t.r(14, 13, 11, 10, "."); t.r(22, 23, 1, 2, "."); t.r(24, 3, 2, 2, "V"); t.r(26, 4, 1, 1, "H"); "abcdefghi".split("").forEach((k, i) => t.r(14, 14 + i, 1, 1, k));
   /* the top, eighteen metres up: the soldiers' room, with the mouth of the well, the strongroom, and the hall */
   const p = grid(40, 30); p.r(12, 0, 20, 26, "#"); p.r(16, 1, 11, 5, ":"); p.r(24, 3, 2, 2, "V"); p.r(18, 6, 1, 1, ":"); p.r(16, 7, 11, 5, ":"); p.r(24, 7, 1, 4, "#"); p.r(24, 11, 1, 1, ":"); p.r(25, 7, 2, 5, ":"); p.r(19, 12, 1, 1, ":");
   p.r(14, 13, 17, 11, "_"); p.r(15, 13, 1, 9, "#"); p.r(17, 17, 5, 3, "o"); p.r(26, 17, 1, 5, "#"); p.r(18, 24, 3, 1, "y"); p.r(28, 13, 1, 1, "_");
   /* under the cells: the gutter, at the level of the vault's walk, with the passage two metres over it. "g" is where there's iron overhead instead of stone */
-  const u = grid(40, 30); u.r(0, 0, 40, 30, "#"); u.r(27, 25, 12, 4, "."); u.r(27, 26, 3, 1, "#"); u.r(26, 27, 1, 1, "."); u.r(27, 7, 2, 18, "."); u.r(29, 14, 2, 1, "."); u.r(27, 7, 8, 1, "."); u.r(34, 6, 1, 1, "."); u.r(33, 1, 6, 6, "."); for (const y of [9, 13, 20]) u.r(27, y, 2, 2, "g");
+  const u = grid(40, 30); u.r(0, 0, 40, 30, "#"); u.r(27, 7, 2, 18, "."); u.r(29, 14, 2, 1, "."); u.r(27, 7, 8, 1, "."); u.r(34, 6, 1, 1, "."); for (const y of [9, 13, 20]) u.r(27, y, 2, 2, "g");
   /* solid stone with nothing but stone round it is left empty, which is the same to walk in and quicker to look through */
   for (const m of [f, c, u, g, h, t, p]) { const o = m.map(r => r.slice()), at = (x, y) => (o[y] || [])[x] || " "; for (let y = 0; y < o.length; y++) for (let x = 0; x < o[y].length; x++) if (o[y][x] === "#") { let all = true; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) if (!"# ".includes(at(x + i, y + j))) all = false; if (all) m[y][x] = " "; } }
   return { field: f, cellar: c, gutter: u, ground: g, first: h, third: t, top: p };
@@ -46,12 +47,12 @@ const TRUNKS = [[12, 56], [16, 52], [21, 49], [16, 44], [22, 43], [27, 52], [31,
 const at = (x, y, wait, face, say) => ({ at: [x, y], wait: wait || 0, face, say });
 const ROUNDS = {
   lookout: { map: "field", at: [40, 45], see: 140, sneak: 8, patrol: [at(40, 45, 28, "E", "watches the road, facing east"), at(39, 45, 8, "W", "drinks from the jug on the west rail, facing west over the stumps")] },
-  spear: { map: "field", at: [20, 7], sneak: 8, patrol: [at(20, 7, 6, "N", "looks over the ring wall, facing north"), at(20, 35, 25, "S", "warms his hands at the fire, with his back to the yard")] },
+  spear: { map: "field", at: [20, 12], sneak: 8, patrol: [at(20, 12, 3, "N", "stops at the coal hatch and looks up the yard, facing north"), at(20, 26, 31, "S", "turns his fish over the fire, with his back to the yard")] },
   carrier: { map: "cellar", at: [10, 13], torch: 4, patrol: [at(10, 13, 26, "E", "packs mud into the first rat hole, facing the east wall"), at(10, 13, 8, "W", "turns round and looks across the room, facing west"), at(10, 21, 26, "E", "packs mud into the second rat hole, facing the east wall"), at(10, 21, 8, "W", "turns round and looks across the room, facing west")] },
-  bucket: { map: "cellar", at: [24, 25], see: 60, patrol: [at(24, 25, 8, "W", "fills two buckets, facing west over the water"), at(24, 14, 0), at(15, 14, 20, "N", "strains them through a cloth into the cask, for leeches, facing north"), at(24, 14, 0)] },
-  jailer: { map: "cellar", at: [27, 3], torch: 4, patrol: [at(27, 3, 14, "N", "drinks at his table at the north end, facing north"), at(28, 9, 5, "S", "holds the lantern over the first grating and looks down"), at(28, 13, 5, "S", "holds it over the second, by the prisoner's door"), at(28, 20, 5, "S", "holds it over the third"), at(28, 23, 22, "S", "warms his hands at the brazier at the south end, facing south")] },
+  bucket: { map: "cellar", at: [24, 25], see: 60, patrol: [at(24, 25, 5, "W", "fills two buckets, facing west over the water"), at(24, 14, 0), at(15, 14, 18, "N", "strains them through a cloth into the cask, for leeches, facing north"), at(24, 14, 0)] },
+  jailer: { map: "cellar", at: [27, 3], torch: 4, patrol: [at(27, 3, 5, "N", "stops at the table at the north end, facing north"), at(28, 9, 3, "S", "holds the lantern over the first grating and looks down"), at(28, 13, 3, "S", "holds it over the second, by the prisoner's door"), at(28, 20, 3, "S", "holds it over the third"), at(28, 23, 8, "S", "warms his hands at the brazier at the south end, facing south")] },
   drafts: { map: "cellar", at: [37, 1], patrol: [at(37, 1, .1, "S", "comes down the stair"), at(34, 3, 25, "W", "sits down at the board to wait for the jailer, facing west"), at(28, 3, 400, "W", "plays at the jailer's own table")] },
-  cook: { map: "ground", at: [37, 12], patrol: [at(37, 12, 10, "E", "fills a bowl at the hearth, facing east"), at(36, 27, 0), at(27, 27, 0), at(16, 27, 13, "W", "puts the bowl on the bench by the front door, facing west"), at(25, 27, 0), at(36, 27, 0)] },
+  cook: { map: "ground", at: [37, 12], patrol: [at(37, 12, 10, "E", "fills a bowl at the hearth, facing east"), at(36, 27, 0), at(27, 27, 0), at(16, 27, 13, "W", "puts the bowl on the supper bench by the front door, facing west"), at(25, 27, 0), at(36, 27, 0)] },
   mender: { map: "ground", at: [15, 14], patrol: [at(15, 14, 8, "E", "holds the harness up to the firelight to see his stitches, facing east"), at(15, 14, 14, "N", "stitches at his bench against the north wall, facing north")] },
   porter: { map: "ground", at: [20, 15], patrol: [at(20, 15, 9, "N", "warms himself at the fire, facing north"), at(19, 28, 12, "S", "looks out through the hole in the front door, facing south")] },
   groom: { map: "ground", at: [7, 3], sneak: 8, patrol: [at(7, 3, 10, "N", "fills the manger, facing north"), at(2, 18, 14, "S", "forks straw, facing south")] },
@@ -63,20 +64,20 @@ const ROUNDS = {
   stairman: { map: "first", at: [37, 17], face: "S", patrol: null },
   sentry1: { map: "third", out: 1, sneak: 8, at: [33, 26], patrol: [at(33, 26, 8, "E", "stands at the corner end of his stretch, facing east"), at(20, 26, 8, "W", "leans on the parapet at the west end of his stretch, facing west")] },
   sentry2: { map: "third", out: 1, sneak: 8, at: [37, 20], patrol: [at(37, 20, 6, "S", "stands at the corner end of his stretch, facing south"), at(37, 2, 6, "N", "looks out at the north end, facing north")] },
-  thief: { map: "third", at: [28, 18], patrol: [at(28, 18, 9, "W", "picks through the silver on the table, standing, facing west"), at(28, 18, 5, "E", "turns round and looks at the room and the door")] },
+  thief: { map: "third", at: [28, 18], patrol: [at(28, 18, 10, "W", "picks through the silver on the table, standing, facing west"), at(28, 18, 5, "E", "turns round and looks at the room and the door")] },
   beer: { map: "third", at: [15, 13], torch: 3, gone: 1, patrol: null },   // the man who fetches the beer, down from the hall with a candle: up there he's dice2, and prove.js sends him down when the leader leaves his workbench
   slops: { map: "third", at: [28, 5], face: "W", patrol: null },
-  leader: { map: "top", at: [19, 16], patrol: [at(19, 16, 34, "S", "sits in his chair, facing south"), at(16, 19, 0), at(21, 22, 17, "S", "looks over the tools on his workbench by the south wall, facing south"), at(16, 19, 0), at(19, 14, 10, "N", "beats on the iron door, facing north, and nobody on the two top floors hears anything else")] },
-  guard: { map: "top", at: [17, 21], face: "W", patrol: null },
+  leader: { map: "top", at: [19, 16], deaf: 1, patrol: [at(19, 16, 44, "S", "sits in his chair, facing south"), at(16, 19, 0), at(21, 22, 8, "S", "looks over the tools on his workbench by the south wall, facing south"), at(16, 19, 0), at(19, 14, 10, "N", "beats on the iron door, facing north, and nobody on the two top floors hears anything else")] },
+  guard: { map: "top", at: [17, 21], patrol: [at(17, 21, 11, "W", "watches the stair, facing west"), at(17, 21, 5, "N", "turns round and looks over the hall, facing north")] },
   dice1: { map: "top", at: [28, 18], face: "S", patrol: null },
   dice2: { map: "top", at: [28, 21], face: "N", patrol: null }   // goes down for beer when the leader leaves his workbench, and brings it to the front of the chair
 };
 for (const r of Object.values(ROUNDS)) { r.see = r.see || 44; r.wide = r.wide || 90; r.hear = r.hear || 2; }
 const BOXES = [ // what hides somebody, [id, kind, map, x, y, wide, deep, high]
   ["dresser", "shelf", "ground", 28, 12, 2, 1.6, 2.2], ["barrels", "barrel", "ground", 29, 24, 3, 1.6, 2], ["wood", "crate", "ground", 32, 21, 1, 5, 2.2], ["benches", "crate", "ground", 23, 25, 2, 1, 2], ["cart", "cart", "ground", 15, 20, 1.2, 3, 2.2], ["rack", "cart", "ground", 7, 18, 1, 3, 2.2], ["shelves", "shelf", "first", 31, 6, .5, 4, 2.2], ["crates", "crate", "third", 31, 16, 2, 1.6, 2], ["lead", "crate", "third", 35, 21, 1.6, 1.6, 1.4], ["heap", "crate", "third", 32, 20, 3, 1, 1.2], ["ovenE", "crate", "third", 30.5, 9, 3, 1.8, 2], ["kegs", "barrel", "cellar", 37, 4, 3, 1, 1.6], ["tipped", "crate", "third", 23, 19, 2.2, .5, 1.3],
-  ["chair", "shelf", "top", 19, 15, 1.8, .3, 2]
+  ["chair", "shelf", "top", 19, 15, 1.6, .3, 2]
 ];
-const DOORS = [["ground", 26, 27], ["first", 29, 9], ["first", 33, 4], ["first", 36, 9], ["first", 37, 15], ["third", 34, 15], ["third", 31, 12], ["third", 22, 23], ["top", 19, 12]];   // shut unless somebody's in them
-const LAMPS = [["postlamp", "field", 40, 46, 5], ["doorfire", "field", 43, 36, 9], ["yardfire", "field", 21, 34, 7], ["casklamp", "cellar", 16, 13, 9], ["walklamp", "cellar", 25, 22, 9], ["jaillamp", "cellar", 27, 2, 4], ["jailfire", "cellar", 27, 23, 4], ["boardlamp", "cellar", 35, 1, 5],
-  ["kitchenfire", "ground", 38, 12, 11], ["kitchenlamp", "ground", 32, 24, 8], ["hallfire", "ground", 20, 13, 10], ["benchlamp", "ground", 14, 14, 6], ["stablelow", "ground", 7, 10, 9], ["stablelamp", "first", 7, 10, 9], ["coals", "first", 38, 13, 4], ["stairlamp", "first", 37, 23, 6], ["wallfire", "third", 28, 27, 7], ["postlight", "third", 38, 23, 7], ["desklamp", "third", 27, 18, 4], ["slopslamp", "third", 27, 7, 8], ["hanging", "top", 19, 17, 9], ["dicelamp", "top", 28, 20, 5]];
+const DOORS = [["ground", 26, 27], ["first", 37, 15], ["third", 34, 15], ["third", 31, 12], ["third", 22, 23], ["top", 19, 12]];   // shut unless somebody's in them
+const LAMPS = [["postlamp", "field", 40, 46, 5], ["doorfire", "field", 43, 36, 9], ["yardfire", "field", 20, 28, 7], ["casklamp", "cellar", 16, 13, 9], ["walklamp", "cellar", 25, 22, 9], ["jaillamp", "cellar", 27, 2, 4], ["jailfire", "cellar", 27, 23, 4], ["boardlamp", "cellar", 35, 1, 5],
+  ["kitchenfire", "ground", 38, 12, 11], ["kitchenlamp", "ground", 32, 24, 8], ["hallfire", "ground", 20, 13, 10], ["benchlamp", "ground", 14, 14, 6], ["stablelow", "ground", 7, 10, 9], ["stablelamp", "first", 7, 10, 9], ["coals", "first", 38, 13, 4], ["stairlamp", "first", 37, 23, 6], ["wallfire", "third", 28, 27, 7], ["postlight", "third", 38, 23, 7], ["desklamp", "third", 27, 18, 4], ["slopslamp", "third", 27, 7, 8], ["hanging", "top", 19, 18, 3], ["dicelamp", "top", 28, 20, 5]];
 if (typeof module !== "undefined") module.exports = { geometry, TRUNKS, ROUNDS, BOXES, LAMPS, DOORS };
