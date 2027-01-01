@@ -7,7 +7,7 @@
  "does": "They put water on blank stone, or take it away, and use the picture that comes up to get through the next door.",
  "idea": "Tablets of plain grey stone show their colours only when they're wet. It's true of walls, floors and footprints, so colour always means wet.",
  "tricks": [
-  "The great doors under a carved eye don't stir. Small birds fly in and out of the pupil. Climb up and walk in through it.",
+  "The great doors under a carved eye don't stir. Small birds with grass in their beaks fly straight at it. Climb up and walk in through it.",
   "Tip a trough of rain over a grey wall and a picture comes up. The painted tree's trunk stays grey, because it's a door.",
   "Half the slabs of a floor drop you into water. Come back up with wet feet and painted footprints show under your own, with the toes pointing to the next sound slab.",
   "A pool seems to reflect the picture over it. It's another picture, cut upside down under the water. It has nine doorways where the wall has eight. The ninth is real and the rest have spikes in them.",
@@ -24,7 +24,7 @@
   "Blocks fall from the lintel on anybody who pulls the great door's rings. One row of paving under it is cracked.",
   "A block falls by the painted jewel and kills. The flagstones there are chipped.",
   "Spikes swing out over a step that's still flat where every other step is worn hollow.",
-  "Spears come through four false doors. The painted eyes have small dark holes in them.", "Spikes shut in eight doorways under the pool. Their sills are scratched.", "Gas burns across a passage with a low blue flame. A splash puts it out for a few seconds.",
+  "Spears come through four false doors. Their pictures have small dark holes in them.", "Spikes shut in eight doorways under the pool. Their sills are scratched.", "Gas burns across a passage with a low blue flame. A splash puts it out for a few seconds.",
   "Darts fly from seven painted mouths, which are open and black."
  ],
  "ambushes": [
@@ -39,7 +39,7 @@
   "A cart-leech, which is as long as a cart, in a full tank. Let the water out and it's slow."
  ],
  "boss": [
-  "A priest shut under a stone lid, first as bones, then as a faint ghost, then in plain sight. Get a high stone bench between you and his mace. As a ghost he leaves coloured wet footprints on dry stone."
+  "A priest shut under a stone lid, first as bones, then as a faint ghost. Get a high stone bench between you and his mace. As a ghost he leaves coloured wet footprints on dry stone. His last swing breaks the wall."
  ],
  "found": "The carver's gourd, taken from a dead keeper's lap halfway through. It throws a splash of water that wets whatever's in front of you, puts out fire and stops a swing.",
  "people": [
@@ -47,7 +47,7 @@
  ],
  "story": "A carver cut a red jewel, then made five tablets with pictures and words to warn people. A priest wanted it used. She shut him under a lid and guarded it till death. The tablets tell all that's needed. Smaller writings are flavour.",
  "opens": "A dark stone pyramid topped with a wide dripping bowl of rain, on a small island. A great eye is carved over two tall doors. Birds fly out of its pupil.",
- "turn": "The priest breaks the wall and the lake comes in. It climbs the shaft that you've been walking round all along. All the blank walls turn into one painted tree.",
+ "turn": "The priest's last swing breaks the wall and the lake comes in. It climbs the shaft that you've been walking round all along. All the blank walls turn into one painted tree.",
  "best": "At the still pool, when you see that the trees on the wall have leaves and the trees in the water have none.",
  "ends": "You swim up through a painted tree from its roots to its crown, unbar the great door from inside and walk out under the eye.",
  "prize": "The priest's great mace, the carver's chisel (a dagger), her chest behind the wall that he breaks, two small stores and the gourd.",

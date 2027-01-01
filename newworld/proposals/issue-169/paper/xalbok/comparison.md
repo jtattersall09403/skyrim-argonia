@@ -14,11 +14,11 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | A change to the whole building | The water goes up and down as often as you like | The lake comes in once, at the very end | No |
 | The hardest puzzle | A timed run through water that's going down | A ninth doorway in a reflection of eight | No |
 | The boss | A crocodile eight metres long | A dead priest with a mace | No |
-| The stages | Three | Three | The guide asks for it |
-| What changes the last stage | The boss breaks the wall and water comes in | The boss breaks the wall and water comes in | **Yes.** It stays, because it's what makes the ending. There it gives the crocodile water to swim in. Here it lights the walls |
+| The stages | Three | Two | No |
+| The wall that breaks | The boss breaks it in the middle of the fight and swims in the water | His last swing breaks it and the fight is over | **Half.** There it gives the crocodile water to swim in. Here it lights the walls and carries you out |
 | How it ends | A hoist to a false wall | A swim up through a painted tree | No |
 
-One is the same and two are by half. The guide's line is three.
+Three are the same by half and none is the same outright. The guide's line is three.
 
 ## Beside our other dungeons
 

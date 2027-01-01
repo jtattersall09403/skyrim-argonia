@@ -381,7 +381,7 @@
     ],
     [ "the back", "far shore", {}
     ],
-    [ "far shore", "hall of nine, near end", {}
+    [ "far shore", "hall of nine, near end", {}, "oneway", "the leaf shuts behind them, and the priest past it never heals"
     ],
     [ "hall of nine, near end", "hall of nine, far end", { "lane": 1 }
     ],

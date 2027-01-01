@@ -1,7 +1,7 @@
 # Xal-Bok, the House of the Eye
 
 Place `outpost-9-m85`, an island in Lake Ulaish. A major dungeon in Wild country (D2), for a character of about level 15: 27 rooms, twelve puzzles, a
-miniboss and a boss in three stages. [The page](../../../../sources/dungeons/outpost-9-m85/page/xalbok.js) has the maps, the numbered places and the 3D rooms. [plan.md](plan.md) came first. Where the two
+miniboss and a boss in two stages. [The page](../../../../sources/dungeons/outpost-9-m85/page/xalbok.js) has the maps, the numbered places and the 3D rooms. [plan.md](plan.md) came first. Where the two
 differ, this is right.
 
 Heights are in metres from the face of the lake (0). The maps are drawn with the front at the bottom. In the game the whole building is turned so that its front faces south-east, towards Truowa.
@@ -90,7 +90,7 @@ eye there. The steps and the paving are ordinary stone and never colour.
 | Hall of nine (21) | 18 by 22, -25 | Spray and mushrooms | Plates and darts | The fallen roof fills one lane from end to end. The dead man in the middle lane is the one thing to stand behind, and he's in a wrong lane |
 | Last quiet room (22) | 8 by 7, -34 | One lamp | | Safe |
 | Priest's pool (23, 24) | 22 across, rim -34, pool floor -38, dome -27 | Mushrooms, then every wall lit | The lid, the water, the wall | Four high benches, made for this fight. Their tops slope like a roof, so nobody stands on one |
-| Broken stair (25) | 2 wide, -34 to -26 | | Water | |
+| Old stair (25) | 2 wide, -34 to -26. A stone door at the top, barred on the stair's side | | Water, the bar | |
 
 ## The puzzles, as the player meets them
 
@@ -115,7 +115,7 @@ The words are on the page, at the number. This is only what somebody is looking 
 
 ### 1. The front
 **The player has to realise that** the pupil of the eye isn't a carving. It's an open hole and it's the way in.
-**Tried first:** the rings. The doors don't stir, and blocks fall from the lintel. Next, a key: there's no keyhole. **What draws the eye:** birds going in and out.
+**Tried first:** the rings. The doors don't stir, and blocks fall from the lintel. Next, a key: there's no keyhole. **What draws the eye:** birds with grass in their beaks, flying straight at it.
 **Climbing** is the answer. The flat face is 7 metres up to the pupil and everybody at this band climbs 15 at least. Somebody who won't climb can go up the steps at the side and along the ledge under the eye.
 
 ### 2. The blank hall
@@ -126,12 +126,12 @@ The words are on the page, at the number. This is only what somebody is looking 
 ### 3. The floor that drops (5)
 **The player has to realise that** the floor shows its marks to somebody with wet feet, so a swim is what they need.
 **Tried first:** the worn slabs, which are worn because that's where people fell. Then falling and remembering, which works in the end for somebody patient. Each fall costs them the walk back with an archer shooting. **What draws the eye:** two painted footprints under their own feet as they come back up the steps, with the toes pointing on. Dry slabs are all alike. Nothing colours but the slab they're standing on.
-**Choosing blindly,** a fresh guess in each row gets across about once in 4,900 tries (one safe slab in five in three rows, two in five in four). **Climbing** along the side walls: they're the same polished stone and FreeClimb is refused there (to be tried). If it isn't refused, they may have it. They miss nothing by it. **Running:** a slab drops in less time than a stride. **Jumping** two rows lands on a guess.
+**Choosing blindly,** a fresh guess in each row gets across about once in 9,800 tries (one safe slab in five in four rows, two in five in three). **Climbing** along the side walls: they're polished smooth, which the page says, and FreeClimb is refused there (to be tried). If it isn't refused, they may have it. They miss nothing by it. **The safe path** is the same on the map and in the 3D room. **Running:** a slab drops in less time than a stride. **Jumping** two rows lands on a guess.
 
 ### 4. The still pool (7)
 **The player has to realise that** it isn't a reflection. It's the other half of the picture.
 **Tried first:** the eight doorways above the water, which are painted on solid stone. Then the nearest one below, which is a hole with spikes in it. **What failing shows:** leaves above and none below, roots joined above and cut below. Once they've seen that it isn't a reflection, they can look for what has nothing over it. That's the ninth doorway, under the robed figure.
-**A blind guess** is one in nine and the other eight kill. In the 3D room, keys pressed at random got through in 6 lives of 200 at most. Somebody who swims straight at things got through in 8 of 200 at most.
+**A blind guess** is one in nine and the other eight kill. In the 3D room, keys pressed at random got through in 6 lives of 200 at most. Somebody who swims straight at things got through in 9 of 200 at most.
 **From above it has to pass for a mirror.** The tablet is in full colour, since rain runs down it, and the lower half is darker with depth as a reflection would be.
 
 ### 5. Five painted doors (9)
@@ -141,7 +141,7 @@ The words are on the page, at the number. This is only what somebody is looking 
 
 ### 6. The great stone (11)
 **The player has to realise that** the stone is what holds the water up, and they want it down again with themselves beyond it.
-**Tried first:** winding it up and walking over. The doorway is 3.75 above the floor, under a wall that leans out. Then climbing the chains, which hang from the roof with nothing beside them. **What failing shows:** a pale line that the water has left along the walls, level with the doorway's sill.
+**Tried first:** winding it up and walking over. The doorway is 3.75 above the floor, under a wall that leans out. Then climbing the chains, which hang from the roof with nothing beside them. The pit's walls are wet polished stone and FreeClimb is refused there, as at 5. **What failing shows:** a pale line that the water has left along the walls, level with the doorway's sill.
 **Time.** The chain runs for 12 seconds. The way is 1.5 down the steps and about 14 across. A walk of 1.1 takes 14 seconds, so somebody who walks is killed, and somebody who runs at 5.3 has 9 seconds left.
 **Random play:** the wheel has one thing to do. Winding it up and down from the ledge for ever does nothing. In the 3D room, 1 of 200 lives at random at most and 19 of 200 at most for somebody who turns the wheel and runs straight on.
 
@@ -167,7 +167,7 @@ The words are on the page, at the number. This is only what somebody is looking 
 
 ### 11. The hall of nine (21)
 **The player has to realise that** both walls show the same nine people.
-**Tried first:** the lane that leads straight to one of the two who are standing. It's a wrong one, both times. Of the two lanes that are right, the crab's is buried from end to end under fallen roof, so one is left. Then running, which meets five plates. **What failing shows:** the darts come from the mouths of the ones lying down.
+**Tried first:** the lane that leads straight to one of the two who are standing. It's a wrong one, both times. Of the two lanes that are right, the crab's is buried under fallen roof from end to end and up to the ceiling, so one is left and nobody climbs over the other. Then running, which meets five plates. **What failing shows:** the darts come from the mouths of the ones lying down.
 **Random:** one in nine, and the wrong ones kill. A volley is poisoned and costs 110 after armour. The second kills a warrior of 198 as well as a thief or a mage. In the 3D room nobody got across in 400 lives. **Climbing:** the side walls lean out as they go up. **The plates** feel everybody. Light Foot doesn't help.
 
 ### 12. The carver's seat (23)
@@ -190,9 +190,10 @@ The words are on the page, at the number. This is only what somebody is looking 
 | Use up the gourd | It fills at any water. There's some in every room where it's wanted: the drips on the ledge, the trickles in the passages, the basin in the last quiet room and the priest's own pool |
 | Fall in the black lake | The near shore slopes, and anybody who gets a foot on the back can stand up |
 | Cross the lake and want to go back | The same back |
-| Cross the hall of nine and want to go back | The same lane. The plates in the right lanes don't move from either side |
-| Want to leave before the end | From 15 on, the keepers' stair to the great door. Before that, the way they came |
-| Press the hand and lose heart | The doorway stays open. He doesn't leave his hall. If they come back he's at full health in the stage they'd reached |
+| Want to leave before the fifth tablet | From 15 on, the keepers' stair to the great door. Before that, the way they came |
+| Want to leave once they're through the leaf at 21 | They can't go back. The way out is past the priest. See the next row |
+| Are too weak for the priest | They go back through the gap to 22. He won't leave his hall or the passage up to the gap. He never heals, neither his bones nor his ghost, and a stage that's beaten stays beaten. They rest in 22 for as long as they like, fill the gourd at the basin and go again. Fists hurt him too. One blow a visit is enough to beat him in the end, so nobody can be stuck |
+| Press the hand and lose heart | The same |
 | Save anywhere and load | Every moving thing has two places and remembers which |
 
 ## The carver's gourd
@@ -235,7 +236,7 @@ Every one is an Argonian unless it's a beast. Hit for hit: 35 on the record is 2
 
 *He wanted everything to end, and he's the one who hasn't.*
 
-**In three sentences.** An Argonian priest made of bones swings a great mace at you, and high stone benches stop it. His ghost does the same when you can hardly see it, though water still runs off it, and its feet leave coloured prints on dry stone. Then he breaks the wall, the lake comes in and he fights you once more in plain sight.
+**In three sentences.** An Argonian priest made of bones swings a great mace at you, and high stone benches stop it. His ghost does the same when you can hardly see it, though its wet feet leave coloured prints on dry stone. When the ghost is beaten too, his last swing breaks the wall and the lake comes in.
 
 **Every part of it, and what was cut:**
 
@@ -244,9 +245,9 @@ Every one is an Argonian unless it's a beast. Hit for hit: 35 on the record is 2
 | What he does to you | The mace | Fire from his hand, fire left on the floor, bowls of fire to put out. They made the benches do two jobs |
 | What you use | The high benches, with tops that slope so that nobody can stand on one | The gourd as a special answer. It still staggers him, as it does anybody, and no stage asks for it |
 | Stage 1 to 2 | You can't see him well | A ghost that goes through benches |
-| Stage 2 to 3 | You can see him, and the water's at your ankles | A harder last stage with new attacks. It's the first stage again with the walls lit |
+| The end | He's beaten, and the wall goes | A third stage in plain sight. It was the first stage again and asked for nothing new |
 
-Made again after the second round of readers, this list is no longer than it was. The two things they asked for (sloping tops and a wall that leans out) are shapes of what was there. The five tablets, the chisel and the chest play no part in the fight.
+Made again after each round of readers, this list has only got shorter. The two things they asked for (sloping tops and a wall that leans out) are shapes of what was there. The five tablets, the chisel and the chest play no part in the fight.
 
 **Nowhere is out of his reach.** A band of polished stone leans out all round the wall from 2 metres up. The stair out is behind the wall that he breaks, and the doorway to 22 is a place he can walk up to.
 
@@ -258,15 +259,16 @@ Made again after the second round of readers, this list is no longer than it was
 | The great swing | He sets his feet and turns right round with it | 69, 52 | Step back out of reach, or a bench. He's slow to lift it again: hit him |
 | A running swing | He comes at a run with the mace behind him | 69, 52 | Go round the end of a bench. It carries him past |
 
-- **Health.** 330, 330 and 330. In good blows that's 22 a stage for a warrior, 10 for a thief and 11 for a mage.
+- **Health.** 330 and 330, which makes 660 in all. That's between the guide's lesser boss (430) and a major boss of three stages (990). In good blows that's 22 a stage for a warrior, 10 for a thief and 11 for a mage.
 - **Openings.** After the great swing and after the running one. At two quick blows or one heavy one to each opening, a warrior needs about eleven openings a stage, a thief five to ten. How long each lasts is timed in the game before any number is set.
 - **Run straight at him.** He gets up in the middle of the pool, 8 metres from the doorway and 4 below it. They can meet him on the steps, and he has the swing to do it with. It's a brave way to take the first few blows.
 - **Stand still with a bow.** The furthest they can be is 20 metres. He runs at them. That's three or four seconds and one arrow, or two. Then he's there. The benches stop their arrows as well as his mace.
 - **Stage 2.** His bones fall. Three seconds later prints start up the steps towards them. He's a faint shape, a little brighter as he swings. In the pool everything's wet, so there are no prints to see, and an open pit is a bad place to be anyway. Three swings land on a bench with a crack that tells them where he is.
-- **Stage 3.** He walks to the cracked wall and nobody can hurt anybody for four seconds. The wall goes. Water comes over the rim to the ankle and runs into the pool. Every tablet in the hall lights. The water stays at the ankle until he's dead.
+- **The end.** When the ghost is beaten there's nothing left to fight. Three seconds later prints run across the floor in a straight line to the cracked wall. The mace is seen once, swinging. The wall goes, the roof of the passage behind it gives way and the lake comes in through that. Every tablet in the hall lights. The mace lies under the broken wall.
 - **They can't be taken for the thing that guards the Eye.** He's a man, he talks to nobody, he's shut in, and the picture at 19 is of coils.
 - **How they know it's him.** The dripping stops in 22. The doorway has been blocked in a hurry from the other side. They've seen him twice: in the practice pieces at 10, and his knock under the lid. There's a bench and a basin of water.
-- **Nobody skips him.** The one way on is the wall that he breaks.
+- **Nobody skips him.** The leaf at 21 shuts behind them, and the one way on from there is the wall that he breaks. The old stair beyond it comes up at the foot of the shaft behind a stone door that's barred on the stair's side, so nobody gets to her chest or the back of the wall from there.
+- **Shot from 22.** The gap is at the quiet room's end of an L-shaped passage, 5 metres and then 5 more, so nobody standing behind the gap has a line to his hall. He comes as far as the gap after somebody in the passage.
 
 ## Traps, and the sign of each
 
@@ -278,7 +280,7 @@ Each can be seen by somebody who looks hard. Nobody says a word about any of the
 | 2. A block by the picture | Kills | Chipped flagstones along that stretch | Press from the far side of the trunk |
 | 8. The flat step | 47 | Every other step is worn hollow | Step over |
 | 7. Spikes in eight doorways under the water | Kill | Pale scratches on the eight sills | The ninth |
-| 9. Spears | Kill | Dark holes in the painted eyes of the four false doors (the page says "some"), and fine scratches on the floor straight out from them | Her door |
+| 9. Spears | Kill | Small dark holes in the pictures on the four false doors, and thin scratches on the floor straight out from them. The pot has neither | Her door |
 | 11. The stone | Kills | Crushed shell in the floor of the pit. The chains rattle for 12 seconds | Run, or don't be there |
 | 13. The ring | Kills | Smooth silt over it, and a circle of small holes under the silt | Leave it |
 | 15. The chain | 110 | A groove worn in the wall where it has struck | The gap |
@@ -319,9 +321,9 @@ The owner, on #169: "I'm imagining reading stone tablets and slabs, maybe some b
 
 | To be read | Where | What asks for it | When it counts as read | If they go past |
 |---|---|---|---|---|
-| The Tablet of the Jewel | 2 | Three of the four things they can press kill them, and the words say which to leave | Their hand on hers | The journal sends them back. The Dry House never floods |
-| The Tablet of the Trees | 7 | Her hand is where the steps go down, and the words say that it isn't one picture twice | Their hand on hers | As above |
-| The Tablet of the Knot | 11 | They stand beside it while the chains rattle | Their hand on hers | The journal sends them back. The Tanks never flood |
+| The Tablet of the Jewel | 2 | Her hand is at the near end of the wall that they have to look at | Their hand on hers | The journal sends them back. The Dry House never floods |
+| The Tablet of the Trees | 7 | Her hand is where the steps go down into the pool | Their hand on hers | As above |
+| The Tablet of the Knot | 11 | They walk right up to it when they cross under the raised stone. It stays up until they turn the wheel, so there's no hurry | Their hand on hers | The journal sends them back. The Tanks never flood |
 | The Tablet of the Coils | 19 | It shuts the way to the lake and turns under their hand | The same press that opens it | Nobody can |
 | The Tablet of the Warriors | 21 | It's on the leaf that shuts the hall, which swings in under their hand | The same press that opens it | Nobody can |
 | The keepers' slab | 2 | It's beside the way in | Using it | Nothing waits on it |
@@ -332,15 +334,15 @@ The owner, on #169: "I'm imagining reading stone tablets and slabs, maybe some b
 
 The quest isn't finished until the first three have been read as well. Somebody who swam out with the lake and had walked past one comes back in through the eye for it. The fourth and fifth are behind the lake by then, but nobody gets that far without them. The letter goes under as well. The slab, the notebook, the table and the scroll stay dry for good.
 
-**Help for the rooms in the words:** 2 (it was the tree that let them in), 7 (a picture that isn't done twice), 19 (they walked on the thing), 21 (the way of somebody who came back). 11's tablet is read after its puzzle, so there's none in it. The notebook at 6 mentions a door too many, which anybody can count for themselves at 7.
+**Help for the rooms in the words,** each a step short of the answer: 2 (water does nothing for stone that isn't hers), 7 (the second picture is larger), 19 (they walked on the thing), 21 (the way of somebody who came back). 11's tablet is read after its puzzle, so there's none in it. The notebook at 6 mentions a door too many, which anybody can count for themselves at 7.
 
 ### The Tablet of the Jewel (2)
 
 *Under her painted hand. Cut in the tablet's own stone and painted, so it shows as the picture does.*
 
-> A great tree wept and nobody had hurt it. Its sap ran red and went as hard as stone. The kings gave me the lump and I cut it into a jewel. I call it the Eye because it seemed to look at me while I worked. The tree has made no more of it since.
+> A great Hist tree wept, though nobody had hurt it. Its red sap ran down into a lump as hard as stone. The kings gave me the lump and I cut it into a jewel. I call it the Eye because it seemed to look at me while I worked. The tree has made no more since.
 >
-> Ask nothing of the jewel, the bowl or the knife. I've finished with them. It was the tree that let us in.
+> Rain brings out the colours in my stone. It does nothing for other stone.
 
 ### The keepers' slab (2)
 
@@ -362,11 +364,9 @@ The quest isn't finished until the first three have been read as well. Somebody 
 
 *Under her painted hand, where the steps go down into the pool. Cut in the tablet's own stone and painted, so it shows as the picture does.*
 
-> With the Eye I saw every tree in the marsh stand full. None was alone. Their hatchlings woke already knowing them. The kings asked me to paint that.
+> The Eye joined the trees together. I saw it. Every tree in the marsh was in leaf and none was alone. Our young hatched already knowing their tree. The kings asked me to paint that.
 >
-> With the same Eye I saw every tree alone. The sap was cold in the bowls and the hatchlings wouldn't wake. Nobody asked me to paint that. I've painted it larger.
->
-> People tell me that I've done one picture twice. They haven't looked for long enough.
+> The same Eye cut every tree off from the rest. I saw that too. The sap went cold in our bowls. Our young lay in their eggs and wouldn't wake. Nobody asked me to paint that. I've painted it larger.
 
 ### What the carver scratched on her table (10)
 
@@ -380,7 +380,7 @@ The quest isn't finished until the first three have been read as well. Somebody 
 
 *Under her painted hand, in the narrow place beyond the stone. Cut in the tablet's own stone and painted, so it shows as the picture does.*
 
-> The kings have another house, far greater than this one. They built it over deep water and were proud of it. The roots were there first. Every tree sends one down, however far it has to go. They meet in the dark and close round the Eye like fingers.
+> The kings have another house, far greater than this one. They built it over deep water and were proud of it. The roots were there first. Every tree in the marsh sends one down there, however far it has to go. They meet in the dark and close round the Eye like fingers.
 >
 > They let me down on a rope to draw it. I could hear the house above me creak. I could hear my own blood. I've never been so far from a fire.
 
@@ -398,31 +398,31 @@ The quest isn't finished until the first three have been read as well. Somebody 
 
 *Under her painted hand, on the tablet that shuts the cave. Cut in the tablet's own stone and painted, so it shows as the picture does.*
 
-> It was lying there before we came. We took the first loop for a ledge and tied the boat to it. Four of us got out and walked. We walked to the end of the lamplight and it was still under our feet. Then it breathed in.
+> We went down to the roots in a boat. It was lying there before we came. We took the first loop for a ledge and tied the boat to it. Four of us got out and walked. We walked to the end of the lamplight and it was still under our feet. Then it breathed in.
 >
-> It lies in coils round the roots, and the Eye is in the middle. I've carved as much of it as I saw. They want me to give it a face. I didn't see one and I won't invent it.
+> It lies in coils round the roots with the Eye in the middle. I've carved as much of it as I saw. The kings want me to give it a face. I didn't see one and I won't invent it.
 
 ### The Tablet of the Warriors (21)
 
 *On the outside of the leaf of stone that shuts the hall, under her painted hand. Cut in the tablet's own stone and painted, so it shows as the picture does.*
 
-> I painted the nine of them while they drank their sap, because it made them stand still. It makes you strong. It makes you slow to be afraid. They went down to the thing in the coils singing.
+> I painted the nine warriors while they drank their sap. They stood still for that. Hist sap makes you strong and slow to be afraid. They went singing down to the thing in the coils.
 >
-> I painted them again when it was over, on the wall across from the first. Seven didn't get up. They had all been so sure of the way.
+> I painted them again when it was over, on the wall across from the first. Seven of them didn't get up. They had all been so sure of the way.
 >
-> If you have to go down, drink. Then go the way of somebody who came back.
+> If you have to go down there, drink first. Then go the way of somebody who came back.
 
 ### The letter to Cuts-the-Old-Knot (21)
 
 *Paper, folded and tucked into the front of the dead man's coat with its edge showing. The coat is oiled and he hasn't been dead long.*
 
-> To Cuts-the-Old-Knot.
+> To Cuts-the-Old-Knot, who leads us.
 >
 > You were right. They drank sap before they went down to it. There's a wall of them here with their bowls, nine in a row, and it's the last thing that I needed to see.
 >
 > You should know the rest. Most of them died anyway. They drank what we drink, and it wasn't enough. We'll need far more than we have.
 >
-> I can't bring you this myself. The crack that we swam in by has fallen in, and one of us is under the stones. The other tried to cross this hall. Something in the water got its teeth into my leg, and I can't climb.
+> I can't bring you this myself. The crack that we swam in by has fallen in and one of us is under the stones. The door has shut behind me. The other one tried to cross this hall. Something in the water got its teeth into my leg and I can't stand.
 >
 > Walks-at-Low-Water
 
@@ -430,6 +430,7 @@ The quest isn't finished until the first three have been read as well. Somebody 
 
 `mn05`, *The House of the Eye*. The needs are met at 2, 7, 11, 19 and 21, and the way out at 26 ends this part of it. [One command](../../../../../docs/design/paper-playtest.md) puts the two side by side.
 
+- Nobody finishes without beating the priest. The fifth tablet's leaf shuts behind them, and from there the way out is the wall that he breaks. The stage after the fifth tablet begins once they've read it and are standing in the hall, with the leaf shut. Somebody who reads it and turns away is still at the stage before.
 - All five tablets are on the way through, so nobody reaches the end without them. Each counts once it's been read, sent or not, in any order.
 - The five tablets' words are what the quest must have. The dead man, his jar and his letter can be missed.
 - Nedhiel waits on the broken jetty. She doesn't come inside. She has never brought anybody here before, and she still stands there after she's felt the island shake. Somebody who swam finds nobody.
@@ -444,7 +445,7 @@ The page has the scene at each number. What follows is what the room's builder n
 - **5.** Only the slab under their feet colours. It lasts 20 seconds after they leave the water. Crossing takes 14 metres of walking, 13 seconds at a walk of 1.1, 3 at a run.
 - **7.** The water has to be clear to the bottom. One lamp is hidden under it, shining on the lower half. The water's surface mustn't reflect here, or there'd be two reflections. All nine doorways are equally black from in front. The eight false ones are an arm's length deep.
 - **11.** The water rises and falls in four steps of about 0.7.
-- **13.** The tank empties in four steps, over ten seconds, with a roar from under the floor. The leech comes to rest wherever it is.
+- **13.** The tank empties in four steps, over ten seconds, with a roar from under the floor. The stream from the pipe runs on into it for good and straight down the drain, which is 2 metres wide. Before that the stream spilt through the slot in the rim. Both lead down to the black lake at 19, which seeps away through the rock as fast as it fills. The leech comes to rest wherever it is.
 - **15.** From here the sound of the birds can be heard again, far up.
 - **19.** The back is half a metre under, the colour of the water, with weed on both sides of it.
 - **23.** Nothing starts until the hand is pressed. There's no time limit.
@@ -470,15 +471,18 @@ The page has the scene at each number. What follows is what the room's builder n
 | 17 | Shoot down the grating | No | The same place. The arrow lands in water | | |
 | 19 | Fall in | In a few seconds, unless they get back on the back or the shore | Deep water, eight leeches | The back, or the near shore | |
 | 21 | Step into a neighbouring lane | A volley, 110. The second kills | That lane | Back, or on | |
+| 21 | Read the fifth tablet and turn away | No | The fallen passage | The leaf stays open. They can leave by 15 and come back. The quest waits at the stage before | Nothing |
+| 21 | Go in and want to go back | No | The hall, with the leaf shut and no handle | On to 22, where they can rest | |
 | 21 | Run past the dead man | No | | On | The letter |
-| 24 | Run back out | No | 22 | He stays. They can come back | |
+| 24 | Run back out | No | 22 | He stays and doesn't heal. They rest and go again | |
+| 17 | Try the stone door | No | The same place. It's barred from the other side | On to 18 | Nothing |
 | 25 | Stay below | No. It rises to the ceiling. Somebody who can't breathe water drowns after about ten seconds without air | The shaft | Swim up. There's air over the water the whole way | |
 
 **Joins.** The short cut is the one place where two ways meet. From the great door by the keepers' stair they come to the ledge at 15 with everything above either done or skipped. Nobody can come that way first, because both doors are barred on the inside. Somebody who comes back by it finds 1 to 14 as they left them. The stores are then a minute's walk away.
 
 ## The way out
 
-The stair behind the broken wall leads to the foot of the shaft. The water follows. In the shaft they swim up, and the water goes up ahead of them in steps, so there's no wait. Somebody in heavy armour walks up the keepers' stair round the walls. Both come out at +0.5, a step above the lake, and go along the passage to the great door, which unbars from this side.
+The stair behind the broken wall leads to a stone door, barred on the stair's side, and the foot of the shaft. The water follows. It comes in through the roof of the passage behind the wall. In the shaft they swim up, and the water goes up ahead of them in steps, so there's no wait. Somebody in heavy armour walks up the keepers' stair round the walls. Both come out at +0.5, a step above the lake, and go along the passage to the great door, which unbars from this side.
 
 ## Who might come, and when
 
@@ -512,13 +516,13 @@ Four things here are untried by us. The plan had six.
 | The chain at ten places | Ten boxes along one chain. Nine fling it back | Made of known parts. Each is an ordinary press | | Three places |
 | A blue flame that a splash puts out | A flame and its harm, hidden when the splash hits and shown again 4 seconds later | The same script as the tablets | | It burns in bursts, and they run between two |
 | Darts from plates in seven lanes | Skyrim's plates and dart traps | `docs/research/skyrim/moving-things.md:66` | | |
-| The priest in three stages | Three creatures. As one dies the next stands up | The guide asks for a trial of this before any major boss: `docs/phases/next-big-session.md` | | One creature with three times the health, whose look changes |
+| The priest in two stages | Two creatures that don't heal. As one dies the other stands up. His last swing is prints set down in a line, the mace shown once and the wall hidden | The guide asks for a trial of this before any major boss: `docs/phases/next-big-session.md` | | One creature with twice the health, whose look changes |
 | **A faint ghost who leaves coloured prints** | Our own ghost shader at its faintest. A print is put down where he is every half second and taken away after 10 | Ghosts: `docs/design/blocks.md:94`. The prints are made of known parts. The Practice Ground's one | A wet footprint | He's only faint. He's seen well enough to fight |
 | The lake climbs the shaft | The same sheets as at 11, ten of them. The player swims by themselves. Nothing carries them | As at 11 | | They walk up the stair with water falling in beside them |
 | A door held shut by water for good | It locks | Ordinary | | |
 | The gourd | A power with a thrown splash, and a quest thing in the pack | Made of known parts, as a power of ours: `docs/design/blocks.md:380`. The hit on a tablet is to be tried | The gourd | A press on each tablet |
 
-**Untried by us, to be tried before anything is built, in this order:** a thrown splash that changes a tablet; water that changes height with the player in it; three creatures, one after another, as one boss; climbing refused on polished stone. The smaller questions go with them: how well the picture under the pool reads, how far somebody jumps, how long the priest's openings last.
+**Untried by us, to be tried before anything is built, in this order:** a thrown splash that changes a tablet; water that changes height with the player in it; two creatures, one after the other, as one boss, with neither of them healing; climbing refused on polished stone. The smaller questions go with them: how well the picture under the pool reads, how far somebody jumps, how long the priest's openings last.
 
 ### What has to be made
 
@@ -543,5 +547,6 @@ Six tablets with two looks each, the front with the eye, the trough, the slab, f
 | The place's record | The bowl drips all round | The eye is sheltered by the rim, apart from one drip |
 | My own walk through the page and the 3D rooms | Ceilings near the edge stood higher than the pyramid. The door in the hall of nine was behind the picture. Map labels gave away the still pool | Lower ceilings. The picture is over the door. The labels say what's seen |
 | Two fresh readers and the quest's own reviewer | Seven puzzles could be passed by pressing everything or swimming at it. One lane in four was safe. The chest could be taken before the fight. The gourd did little. Nothing to fight from 6 to 11 | Nine doorways under the pool and one of them real. One lane. Leeches and sheer sides at the lake. Wrong presses kill at 2, 9, 13 and 23. 13 has a false ring and 23 has four false tablets. A fight on the long stair. The gourd puts out a flame and stops a swing. Chisel and chest wait for him |
+| A fresh walk through the page and the 3D rooms | The old stair gave a way to the chest and round the boss. Somebody could finish without meeting him. The first two tablets told their own rooms' answers. His third stage asked for nothing new. The room and the map had two different safe paths | A barred door at the top of the old stair. The fifth tablet's leaf shuts behind you. The words of all five tablets made plainer. Two stages. One safe path |
 | The owner | The player should read as well as look: tablets, slabs, books, scrolls and notes | Words on all five tablets and five smaller things to read. The fourth and fifth tablets are doors that open under the reader's hand |
 | The owner | Ten things to read was a lot. Five tablets for what matters, the rest as flavour | Nothing waits on the smaller things. The gap in the warning can be seen on the great tablet itself |
