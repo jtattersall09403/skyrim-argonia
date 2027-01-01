@@ -115,3 +115,21 @@ You raise and lower the water inside an old pyramid, and every change opens some
 **Where it's done already:** Nchardak slides a hall's water between set heights, and Skyrim's tombs have dead who lie still until a script stands them up. King of the Murkmire, which we hold, has an Argonian skeleton and an ancient Argonian for the captain. The dead dropping when the water covers them, and getting up again when it doesn't, need a small script and a trial.
 
 **What it could stand beside:** New Londo Ruins and the Catacombs in Dark Souls, for the drowned dead under the floodgate and the bones that won't stay down, or Labyrinthian for a great old house of the dead.
+
+---
+
+# What the readers said
+
+Two fresh readers compared these on 2 January 2027 without seeing each other's answer. One read from A to G and the other from G to A. They used the owner's question: could Bethesda or FromSoftware have made this, here?
+
+| | First reader's order | Second reader's order |
+|---|---|---|
+| C. The god in the well | 1 | 1 |
+| B. The house that lifted stone | 3 | 3 |
+| E. The water stone and the turtle | 2 | 4 |
+| G. The drowned dead | 4 | 2 |
+| F. What comes up with the water | 5 | 7 |
+| D. The one who came home | 6 | 5 |
+| A. The dead who won't lie still | 7 | 6 |
+
+**C was chosen.** It takes the log floor from E and the plug from B. A, D and F lost mostly because their puzzles need an enemy to follow you or stand on a certain spot, which the guide doesn't allow. G would have repeated itself: every hall is either full and asleep or empty and awake.
