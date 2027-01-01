@@ -1250,16 +1250,6 @@
      }
     },
     {
-     "at": 28,
-     "do": "put the bar back",
-     "if": {
-      "bar": "lifted"
-     },
-     "set": {
-      "bar": "down"
-     }
-    },
-    {
      "at": 29,
      "do": "kill the leader and take his black key",
      "set": {

@@ -532,7 +532,7 @@ The outer wall is 3 metres of plain stone, and anybody can climb it. That's mean
 | 15 to 16 | The corridor | Unseen |
 | 17 to 18, 18 to 19 | The window, which you use and are outside. Then up the fig's trunk on foot, because both ends of it are out of doors | On the ledge, and in the turret, unseen |
 | 20 to 21 | The north door. You shut it behind you, with one press | Behind the oven |
-| 21 to 22 | The hole, which you use and are inside. Its shutter falls closed behind you | Standing on the lip, with your stamina as it was. The tanner faces the hole when she comes back, and the shutter hides you and your light from her |
+| 21 to 22 | The hole, which you use and are inside. Its shutter always hangs shut | Standing on the lip, with your stamina as it was. The tanner faces the hole when she comes back, and the shutter hides you and your light from her |
 | 22 to 23 | A jump of 2 metres to the far wall and a climb of 6 | Unseen |
 | 23 to 24 | The iron door | Behind his chair |
 
@@ -668,7 +668,7 @@ Deetum sits for 44 seconds, goes to his workbench, hammers on the iron door for 
 
 **The blow.** You stand in the square beside the back of the chair, 1.4 metres from him, and strike past it. That's 135 degrees round from the way he faces, with nothing in between, which `prove.js` checks. It kills only him, only while he's sitting in that chair, and only from somebody who hasn't been noticed. An arrow from the door hits the chair.
 
-**If you're seen,** both of them fight. If you get through the iron door and drop the bar, they can't get in and you can't shoot out. They search, and then they go back to what they were doing. Somebody who has killed Deetum and is then heard by the guard has one fight on their hands, or the bar to drop.
+**If you're seen,** both of them fight. You can run back through the iron door and drop down the well. They don't follow you down. They search, and then they go back to the hall. The door stays open from then on, so Deetum doesn't hammer any more, and somebody who comes back has to fight the tanner at the slop hole or come up the stair. Somebody who has killed Deetum and is then heard by the guard can fight her or run the same way.
 
 ### Deetum in a fight
 
@@ -710,7 +710,7 @@ The front door is barred. You use it, which is banging on it, and that takes you
 
 ## Can we build it?
 
-No new creatures, no new moving models, and nothing that needs our own plugin. Five small still models are new: the tail bands, the reed mat with the game laid out on it, the iron door with its slot, the shutter over the slop hole, and the nails with their rings of rust. The field, the yards, the ledge and the wall walk are out in the world. The rest is three indoor places: the cellars with the drain under the cells; the ground and first floors together; and the second floor and the top with the tower, its well and the water. "Trial" means it's tried in the game before anything rests on it.
+No new creatures, no new movements, and nothing that needs our own plugin. Five small models are new. Four never move: the tail bands, the reed mat with the game laid out on it, the shutter over the slop hole, and the nails with their rings of rust. The fifth is the iron door, a copy of Skyrim's own barred door with a slot cut in it, which opens with the movement that door already has. The field, the yards, the ledge and the wall walk are out in the world. The rest is three indoor places: the cellars with the drain under the cells; the ground and first floors together; and the second floor and the top with the tower, its well and the water. "Trial" means it's tried in the game before anything rests on it.
 
 | What you see | How it's done | How sure | The plainer version |
 |---|---|---|---|
@@ -748,10 +748,10 @@ No new creatures, no new moving models, and nothing that needs our own plugin. F
 | Walls that lean out, and brackets | Plain pieces of the fort's own kit | They're built with the keep. The climbing mod lets go at that lean | None needed |
 | Walking up the fig's trunk (18) | A leaning trunk with a plain ramp inside it | Skyrim does it | A broken stair |
 | The bow with burning arrows, and the breastplate (18, 23) | Skyrim's own fire damage and fire resistance on a held bow and a held breastplate | Skyrim does it | None needed |
-| In at the slop hole and the office window | You use them, and you're somewhere else | We've done it with a hatch | None needed |
+| In at the slop hole and the office window | You press use on them, and you're somewhere else. To the game the shutter is a door that never swings | We've done it with a hatch | None needed |
 | The climb in the well (22) | The climbing mod, on rough stone | We use it. Trial, from the lip | A ladder |
 | The slot in the iron door (23) | A hole in the model with an unseen wall behind it. You see out, nobody sees in, and nothing can be shot through | Skyrim does it | A gap beside the hinge |
-| The bar on the iron door (23, 24) | Skyrim's own barred door. Our hammer's script knows whether he's hammering when it's used. If he isn't, the guard is sent after you | Made of known parts. Trial | The guard is left out of it and the bar is silent |
+| The iron door and its bar (23, 24) | A copy of Skyrim's own barred door with the slot cut in it, hung so that it opens into the hall. You lift the bar, and from then on the door opens and stays unbarred. Our hammer's script knows whether he's hammering when the bar is lifted. If he isn't, the guard is sent after you | Made of known parts. Trial | The guard is left out of it and the bar is silent |
 | The blow that kills him in his chair (24) | A perk of ours on the player, like the one that Skyrim has for daggers: a blow from hiding on him, while he sits, does enough to kill | Skyrim does it. Trial | A box beside the chair, which does it when he's hit from inside |
 | His body stays in the chair (24) | He dies in the seat and isn't thrown | Trial | He's swapped for a body already posed in the chair |
 | The key comes only when he's dead (24, 26) | It's put on his body as he dies, by a few lines on him. Until then he hasn't got it, so nobody can steal it | Skyrim does it | None needed |
@@ -773,7 +773,7 @@ None of this is made until the owner signs the design off.
 | What's written now | This proposes | Why |
 |---|---|---|
 | The record: one windowless block is left, in low broken walls | Three floors of the keep still stand round it. The block is the black tower | There was nothing to climb |
-| The record: six bandits, five of them on the road with the lookout, and their leader | Twenty-two, never more than three in one fight: nineteen Argonians, a Khajiit, an Imperial and a Breton, twelve women and ten men ("Who they are"). **The record would owe** sixteen more people, the three who aren't Argonian among its races, and food and beds for all of them. Six can only hold the field, the yard, the cellars and the hall | Five floors with a problem in each room need them |
+| The record: six bandits, five of them on the road with the lookout, and their leader | Twenty-two, never more than three in one fight, apart from the beam at 15, where the old man can bring the three from the bunkroom: nineteen Argonians, a Khajiit, an Imperial and a Breton, twelve women and ten men ("Who they are"). **The record would owe** sixteen more people, the three who aren't Argonian among its races, and food and beds for all of them. Six can only hold the field, the yard, the cellars and the hall | Five floors with a problem in each room need them |
 | The record: the hall and the iron door are at ground level | Both are on the top floor | So that the way there goes up |
 | The record: the drain runs from the flooded cellar to the strongroom | It runs from the ditch to the foot of the tower's well | It becomes the way out |
 | The record: greased swords and the bandits' pay, and what the black key opens | The swords and the pay are gone. The black key opens the pay chest and the grille | One key with one story |

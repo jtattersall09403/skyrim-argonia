@@ -1,7 +1,7 @@
 /* What these people do that isn't in their rounds: how far they notice somebody (the plan's own distances, the same as prove.js), the lights they carry, the doors, the hammer, and everybody who answers something. Nothing is kept outside g.v. */
 const DIRSOF = { E: 0, SE: Math.PI / 4, S: Math.PI / 2, W: Math.PI, N: -Math.PI / 2 };
 const CARRY = { carrier: "rattorch", jailer: "jailtorch", lamp: "torchlight" };
-const DOORID = { "ground26,27": "kitchendoor", "first29,9": "odoorA", "first33,4": "odoorB", "first36,9": "odoorC", "third34,15": "countdoor", "third31,12": "northdoor", "third22,23": "messdoor" };
+const DOORID = { "ground26,27": "kitchendoor", "first29,9": "odoorA", "first33,4": "odoorB", "first36,9": "odoorC", "third34,15": "countdoor", "third31,12": "northdoor", "third26,4": "slopshutter", "third22,23": "messdoor" };
 function minds(g) {
   const foe = id => g.s.foes[id], alive = id => foe(id).life > 0 && !foe(id).gone, calm = id => alive(id) && ["patrol", "still", "asleep", "sent"].includes(foe(id).state);
   const at = (id, i) => { const f = foe(id); return f.life > 0 && f.state === "patrol" && f.w > 0 && f.i % ROUNDS[id].patrol.length === i; };

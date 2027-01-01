@@ -63,6 +63,7 @@ const things = [
   T("walkstair", "stairs", "third", [37, 28], { size: [1, 0.8, 0.1] }),
   T("countdoor", "door", "third", [34, 15], { size: [1, 0.15, 2.2], solid: false, blind: true, turn: 90 }),
   T("messdoor", "door", "third", [22, 23], { size: [1, 0.15, 2.2], solid: false, blind: true }),
+  T("slopshutter", "door", "third", [26, 4], { size: [1, 0.15, 1.2], up: 1, solid: false, blind: true, turn: 90 }),
   T("northdoor", "door", "third", [31, 12], { size: [1, 0.15, 2.2], solid: false, blind: true }),
   T("messtable", "table", "third", [19, 18], { size: [1.2, 5, 0.8], solid: false }),
   T("messstair", "stairs", "third", [14, 15], { size: [1, 3, 0.1] }),

@@ -77,7 +77,7 @@ const BOXES = [ // what hides somebody, [id, kind, map, x, y, wide, deep, high]
   ["dresser", "shelf", "ground", 28, 12, 2, 1.6, 2.2], ["barrels", "barrel", "ground", 29, 24, 3, 1.6, 2], ["wood", "crate", "ground", 32, 21, 1, 5, 2.2], ["benches", "crate", "ground", 23, 25, 2, 1, 2], ["cart", "cart", "ground", 15, 20, 1.2, 3, 2.2], ["rack", "cart", "ground", 7, 18, 1, 3, 2.2], ["shelves", "shelf", "first", 31, 6, .5, 4, 2.2], ["crates", "crate", "third", 31, 16, 2, 1.6, 2], ["block", "crate", "third", 35, 21, 1.6, 1.6, 1.4], ["heap", "crate", "third", 32, 20, 3, 1, 1.2], ["ovenE", "crate", "third", 30.5, 9, 3, 1.8, 2], ["kegs", "barrel", "cellar", 37, 4, 3, 1, 1.6], ["tipped", "crate", "third", 23, 19, 2.2, .5, 1.3],
   ["chair", "shelf", "top", 19, 15, 1.6, .3, 2]
 ];
-const DOORS = [["ground", 26, 27], ["first", 37, 15], ["third", 34, 15], ["third", 31, 12], ["third", 22, 23], ["top", 19, 12]];   // shut unless somebody's in them
+const DOORS = [["ground", 26, 27], ["first", 37, 15], ["third", 34, 15], ["third", 31, 12], ["third", 26, 4], ["third", 22, 23], ["top", 19, 12]];   // shut unless somebody's in them
 const LAMPS = [["postlamp", "field", 40, 46, 5], ["doorfire", "field", 43, 36, 9], ["yardfire", "field", 20, 28, 7], ["casklamp", "cellar", 16, 13, 9], ["walklamp", "cellar", 25, 22, 9], ["jaillamp", "cellar", 27, 2, 4], ["jailfire", "cellar", 27, 23, 4], ["boardlamp", "cellar", 35, 1, 5],
   ["kitchenfire", "ground", 38, 12, 11], ["kitchenlamp", "ground", 32, 24, 8], ["hallfire", "ground", 20, 13, 10], ["benchlamp", "ground", 14, 14, 6], ["stablelow", "ground", 7, 10, 9], ["stablelamp", "first", 7, 10, 9], ["coals", "first", 38, 13, 4], ["stairlamp", "first", 37, 23, 6], ["wallfire", "third", 28, 27, 7], ["postlight", "third", 38, 23, 7], ["desklamp", "third", 27, 18, 4], ["slopslamp", "third", 27, 7, 8], ["hanging", "top", 19, 18, 3]];
 /* The vine in the well, above the slop hole. Anybody who's inside this box for half a second is struck. Metres, with z from the lip. The well is x 24 to 26 and y 3 to 5, and the hole is in its east wall. */
@@ -98,7 +98,7 @@ const LEGEND = {
 /* What these people do that isn't in their rounds: how far they notice somebody (the plan's own distances, the same as prove.js), the lights they carry, the doors, the hammer, and everybody who answers something. Nothing is kept outside g.v. */
 const DIRSOF = { E: 0, SE: Math.PI / 4, S: Math.PI / 2, W: Math.PI, N: -Math.PI / 2 };
 const CARRY = { carrier: "rattorch", jailer: "jailtorch", lamp: "torchlight" };
-const DOORID = { "ground26,27": "kitchendoor", "first29,9": "odoorA", "first33,4": "odoorB", "first36,9": "odoorC", "third34,15": "countdoor", "third31,12": "northdoor", "third22,23": "messdoor" };
+const DOORID = { "ground26,27": "kitchendoor", "first29,9": "odoorA", "first33,4": "odoorB", "first36,9": "odoorC", "third34,15": "countdoor", "third31,12": "northdoor", "third26,4": "slopshutter", "third22,23": "messdoor" };
 function minds(g) {
   const foe = id => g.s.foes[id], alive = id => foe(id).life > 0 && !foe(id).gone, calm = id => alive(id) && ["patrol", "still", "asleep", "sent"].includes(foe(id).state);
   const at = (id, i) => { const f = foe(id); return f.life > 0 && f.state === "patrol" && f.w > 0 && f.i % ROUNDS[id].patrol.length === i; };
@@ -214,6 +214,7 @@ const things = [
   T("walkstair", "stairs", "third", [37, 28], { size: [1, 0.8, 0.1] }),
   T("countdoor", "door", "third", [34, 15], { size: [1, 0.15, 2.2], solid: false, blind: true, turn: 90 }),
   T("messdoor", "door", "third", [22, 23], { size: [1, 0.15, 2.2], solid: false, blind: true }),
+  T("slopshutter", "door", "third", [26, 4], { size: [1, 0.15, 1.2], up: 1, solid: false, blind: true, turn: 90 }),
   T("northdoor", "door", "third", [31, 12], { size: [1, 0.15, 2.2], solid: false, blind: true }),
   T("messtable", "table", "third", [19, 18], { size: [1.2, 5, 0.8], solid: false }),
   T("messstair", "stairs", "third", [14, 15], { size: [1, 3, 0.1] }),

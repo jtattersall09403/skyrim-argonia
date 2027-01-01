@@ -34,7 +34,7 @@ The [Ninth Shaft](../../pages/plain.js) has a well at the same point in its stor
 | What you meet first | A gate with planks over it and a saw behind it | A hammer that you hear from the field on |
 | What the noise does for you | It tells you that there's somebody there. Later, when it stops, a man looks down the well, so you climb while it goes | It hides your own noise on two floors and moves the tanner out of your way. At the end it covers the noise of the bar |
 | Which side you start on | Outside. The gate is barred against you and you come round to its back | Outside, and so is the man who's making the noise. He can't get in and you can |
-| What the door is for at the end | The way out | The way at him, and then something to shut behind you |
+| What the door is for at the end | The way out | The way at him, and then the way back to the well |
 | **The likeness** | You come up a well into the leader's hall and lift a bar that was on the far side | You come up a well behind the leader and lift a bar that was on the far side |
 
 ## Beside the roots in the Vaults of Gemin
