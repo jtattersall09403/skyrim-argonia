@@ -7,8 +7,8 @@
  "does": "They move a killing light from floor to floor down a drowned pyramid, working out where it will and won't fall before they move.",
  "idea": "One sun stone's light kills anything living that's caught in it for two seconds. Each room is a different way out of its path, until the last fight, where something else is trying to kill you at the same time.",
  "tricks": [
-  "The first stair: a door with a black eye stays shut because daylight falls on it through the door you left open behind you. Shut that one.",
-  "The gallery chain slides the light along, so every shadow swings round. The door it opens rises too slowly to walk out. Work out where the last pillar's shadow will fall, pull, run back there and wait.",
+  "The first stair: a door with a black eye stays shut because light falls on it through the door that you opened at the top. Shut that one behind you.",
+  "The gallery chain hangs in a dark dead end. Pulling it slides the light in after you and opens a door slowly. Work out where the last pillar's shadow will fall, pull, run there and wait.",
   "The warden's walk: a piece of wall on rails fills the corridor. A dead man chained to it hauls it up and down. Creep behind it in its shade to the side door, or kill him and push it there.",
   "The two doors: stand a tall shield so that its shade covers the black eye and misses the doorway. The first door opens. The light that goes in with you falls on a clear eye and opens the second.",
   "The sunken garden: behind thick glass a lizard chained to a cart walks from light to light. Close both lights in time and the dark stops the cart on a slab, which holds the door up.",
@@ -24,33 +24,33 @@
   "None. The chained warden swings at whoever comes within reach of his mace. You can watch him from the dark room first."
  ],
  "enemies": [
-  "Two giant lizards that the light doesn't hurt. One roams the high gallery and is fought from inside the shadows. One is behind glass, chained to a water cart.",
+  "Two giant lizards that the light doesn't hurt. One roams the high gallery and is fought from inside the shadows. One is behind glass, chained to a cart of stones.",
   "One dead Argonian man with a mace, chained to the far side of a wall on rails. He's a hard fight and can be left alone. Killed, he stays dead.",
   "Two divers of Bell Station on the top step, an Argonian woman and an Argonian man, friendly."
  ],
  "boss": [
   "The Sunfed, the largest lizard. The wardens raised it by hand. It still wears their collar. You see it beforehand from the high gallery and through thick glass.",
-  "Its hide turns blows in the light and is soft in the dark. The stone rolls from one half of the sand to the other, so the dark half keeps moving. At half health the chain breaks and it moves twice as fast.",
-  "Bronze bars drop across the way in behind you and lift when it's dead."
+  "Its hide turns blows in the light and is soft in the dark. The stone rolls along a tipping beam over the sand, so the dark half keeps changing. At half health a chain breaks and it crosses twice as often.",
+  "Bronze bars drop behind you. A chain lifts them if you want to leave, but it has healed when you come back."
  ],
  "found": "A tall bronze shield in a rack gets you through the two doors. It can't leave those rooms. The staff at the end shoots fire afterwards.",
  "people": [
   "The head diver, an Argonian woman, and the second diver, an Argonian man, pray on the top step. Drink their offering and they stop talking; otherwise nothing changes.",
-  "Two pearl hunters from Lilmoth, a Khajiit man and an Argonian woman, went in last night. You find them dead on the way down."
+  "Two pearl hunters from Lilmoth, a Khajiit man and an Argonian woman, went in one night. You find them dead on the way down."
  ],
  "story": "A Hist had its tribe build a pyramid to gather sunlight into one stone. It began to kill. The temple's guards stood in between. Their priest chained a dead one to a wall, and the others turned their backs. Carvings and a painting tell it.",
  "opens": "You stand waist-deep on the top step of a pyramid, with two divers praying beside a basin of sap. A door behind the altar, blocked with boulders since the first divers came, has just been cleared.",
  "turn": "The way down is a cage that's only ever there when the light is. You have to climb back to where you began and send the light up past you. In the last fight the chain breaks and the light moves by itself.",
  "best": "Riding down in the cage, after the climb back up through the dark. You pull the thick chain from inside. The stone comes up the hollow as you go down and its light flashes in through the slots as you pass.",
  "ends": "The pin from the Sunfed's collar opens the temple's room. A stair climbs to a door behind the altar that opens only from inside. Afterwards the top windows are dark. The divers, if alive, have laid the pearl hunters on the top step.",
- "prize": "The last warden's staff, which shoots fire, her tall bronze shield, and a chest with sun stones and gold.",
+ "prize": "The last warden's staff, which shoots fire, her tall bronze shield, and a chest with four unlit sun stones and gold rings.",
  "shape": "One way down through seven floors round a great hollow, then back up in the dark and down again in a cage. Galleries run along the hollow's sides, with rooms cut into the stone beside it. One stair climbs from the bottom to the front.",
- "light": "One stone as bright as the sun, moved on chains. Where it hangs, the floor is white with hard black shadows. The other floors are dark. The two doors have their own small chip of the stone in a dish. Daylight reaches the first stair.",
+ "light": "One stone as bright as the sun, moved on chains. Where it hangs, the floor is white with hard black shadows. The other floors are dark. Small chips of the same stone light the first stair and the two doors.",
  "sound": "The walls tick and creak with the heat the whole way down. That stops in the last quiet room before the sand, where you hear something large breathing.",
  "moves": [
   "The sun stone, hauled by chain to five places at four heights, with its light and shadows.",
   "A wall on rails that a chained dead man hauls from stop to stop, or that you push.",
-  "Shutters over the garden's two lights, and a water cart that rolls between them with a lizard.",
+  "Shutters over the garden's two lights, and a cart of stones that rolls between them with a lizard.",
   "A cage in a shaft, on the other end of the sun stone's chain.",
   "On the sand, the stone rolling from end to end, faster once its chain breaks."
  ],
