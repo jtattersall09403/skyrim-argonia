@@ -7,9 +7,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-HERE = ROOT / "newworld/proposals/issue-166"
+CARDS = {Path(c["page"]["words"]).stem: c["page"] for c in (json.loads(f.read_text()) for f in sorted((ROOT / "newworld/sources/dungeons").glob("*.json"))) if c.get("page")}
 CORE = ROOT / "tools/newworld/design_pages/play/core.js"
-PAGES = sorted(p.stem for p in (HERE / "pages").glob("*.js"))
 SCRIPT = """
 const [core, squares, page, id] = process.argv.slice(1); globalThis.Paper = require(core); require(squares); require(page);
 const P = Paper.dungeons[id], D = DESIGNS[id], G = {}, bad = [];
@@ -27,8 +26,8 @@ console.log(JSON.stringify(bad));
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node is not here")
-@pytest.mark.parametrize("name", PAGES)
+@pytest.mark.parametrize("name", sorted(CARDS))
 def test_everything_on_the_page_stands_on_a_floor_it_draws(name):
-    r = subprocess.run(["node", "-e", SCRIPT, str(CORE), str(HERE / f"paper/{name}/{name}.js"), str(HERE / f"pages/{name}.js"), name], capture_output=True, text=True, timeout=60)
+    r = subprocess.run(["node", "-e", SCRIPT, str(CORE), str(ROOT / CARDS[name]["map"]), str(ROOT / CARDS[name]["words"]), name], capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stderr
     assert json.loads(r.stdout) == []

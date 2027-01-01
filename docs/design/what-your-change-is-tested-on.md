@@ -480,6 +480,17 @@ YAML and form ids with the change; then `bash tooling/map_check.sh <the lane's t
 `FAIL` line left is a marker the world file already holds that the change moved or dropped, or a fault of the plugin
 itself (another world file's key, a record that is not a marker, a marker in both files).
 
+## A dungeon's design
+
+- A dungeon's card: `python3 tools/newworld/dungeon_cards.py check <place id>`. Once the design has passed its reviews (`state` is
+  `reviewed` or `built`), it fails if no page opens for the dungeon from the Atlas.
+- Its page, its maps, its 3D rooms or the code that draws them: `pytest tools/tests/test_paper_play.py
+  tools/tests/test_dungeon_pages.py`. They fail when a numbered place, stair or label stands on no floor, a 3D room that the page
+  names isn't in its files, or a page's files can't be read.
+- Its plan: `~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check <plan file>`.
+- A change to the page of a design that has passed leaves the Atlas owed (`python3 tooling/pages.py status`), which the lead
+  publishes.
+
 ## Made item models
 
 - A change to `tools/newart/eye.py`, `tools/newart/nifitem/` or `newworld/sources/art/eye-of-argonia.json` lands with

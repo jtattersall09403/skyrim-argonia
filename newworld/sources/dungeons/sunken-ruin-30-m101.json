@@ -3,6 +3,7 @@
  "state": "designed",
  "length": "30 to 60 minutes, 13 areas on seven floors, seven puzzles",
  "design": "newworld/proposals/issue-166/paper/spire/design.md",
+ "page": {"map": "newworld/proposals/issue-166/paper/spire/spire.js", "words": "newworld/proposals/issue-166/pages/spire.js", "rooms": ["tools/newworld/design_pages/play/puzzle-spire.js"]},
  "friend": "There's a stone as bright as the sun inside a drowned pyramid. Its light kills you, so you haul it down on a chain and follow it. At the end you find there's been a cage on the chain's other end.",
  "does": "They move a killing light from floor to floor down a drowned pyramid, working out where it will and won't fall before they move.",
  "idea": "One sun stone's light kills anything living that's caught in it for two seconds. Each room is a different way out of its path, until the last fight, where something else is trying to kill you at the same time.",

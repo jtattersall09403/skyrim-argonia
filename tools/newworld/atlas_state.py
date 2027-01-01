@@ -50,6 +50,8 @@ def sources_hash(root: Path = ROOT, skip=()) -> str:
         h.update(str(rel).encode() + b"\0" + (p.read_bytes() if p.exists() else b"") + b"\0")
     h.update(committed_maps(root, skip).encode())
     h.update(stills_key(root).encode())
+    from tools.newworld.design_pages import dungeon_pages   # the finished dungeon designs that open from the page
+    h.update(dungeon_pages.key(root).encode())
     from tools.ingame import walkfilm   # a place's newer walk film makes the Atlas behind
     h.update(walkfilm.key().encode())
     return h.hexdigest()[:16]

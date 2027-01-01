@@ -103,3 +103,9 @@ def test_a_page_that_differs_only_by_its_build_stamp_is_not_sent_again(tmp_path)
     b.write_text('{"version":"5acc1580e4c2e172","generated":"2026-12-25 21:00 UTC","docs":[1]}')
     c.write_text('{"version":"5acc1580e4c2e172","generated":"2026-12-25 21:00 UTC","docs":[2]}')
     assert pages.content(a) == pages.content(b) != pages.content(c)
+
+
+def test_a_part_published_by_hand_moves_the_version_and_the_page_stays_owed(tree, capsys):
+    assert pages.main(["version", "atlas", "v2"]) == 0
+    assert (rec(tree)["published_hash"], rec(tree)["version"]) == ("old", "v2")
+    assert pages.main(["owed"]) == 0 and "over base_version v2" in capsys.readouterr().out

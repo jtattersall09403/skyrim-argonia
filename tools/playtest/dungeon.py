@@ -57,7 +57,8 @@ def load_page(path) -> dict:
         raise HarnessError(f"{path}: no such page")
     if not shutil.which("node"):
         raise HarnessError("node isn't on this machine, and a dungeon's page is read with it")
-    squares = p.parent.parent / "paper" / p.stem / p.name
+    squares = next((ROOT / c["page"]["map"] for c in map(json.loads, (f.read_text() for f in CARDS.glob("*.json"))) if c.get("page") and ROOT / c["page"]["words"] == p),
+                   p.parent.parent / "paper" / p.stem / p.name)
     r = subprocess.run(["node", "-e", READ, str(CORE), str(squares) if squares.exists() else "", str(p)], capture_output=True, text=True, timeout=60)
     if r.returncode:
         raise HarnessError(f"{path}: the page can't be read: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'no reason given'}")
@@ -69,7 +70,7 @@ def page_of(place: str) -> Path | None:
     f = CARDS / f"{place}.json"
     card = json.loads(f.read_text()) if f.exists() else {}
     if card.get("page"):
-        return ROOT / card["page"]
+        return ROOT / card["page"]["words"]
     d = ROOT / card["design"] if card.get("design") else None
     p = d and d.parent.parent.parent / "pages" / f"{d.parent.name}.js"
     return p if p and p.exists() else None

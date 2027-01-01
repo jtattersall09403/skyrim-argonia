@@ -2,21 +2,10 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dungeons and moving things: a review</title>
 <meta name="claude:search" content="A review page for the dungeons of a fantasy game. It has proposals for each main quest dungeon, for machines and for puzzles in other places, which the reader takes or leaves with notes. A dungeon view has a one-page design of each kind of dungeon with a map that can be looked round floor by floor, with guards who walk their rounds, and one puzzle to try in 3D. A third view is the guide to designing dungeons.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="FONTS">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#12201d);--ink:light-dark(#14211e,#e8efe9);--sky:light-dark(#cfe0d4,#1c322d);--soft:light-dark(#edf3ee,#1a2c28);--dim:light-dark(#50625b,#a3b5ac);--line:light-dark(#c4d1c8,#35504a);--hot:light-dark(#a83a16,#ff9466);--hotink:light-dark(#fff,#22100a);--sans:"Alegreya Sans",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+/*BASE*/
 .band{padding:28px max(4vw,16px)}.in{max-width:1240px;margin:auto}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700}
-h2{font-size:clamp(28px,4vw,40px);line-height:1.08;margin:0}h3{font:700 17px/1.3 var(--sans);margin:0 0 6px}
-p{margin:0 0 10px;max-width:70ch}.dim{color:var(--dim)}.s{font:15px/1.45 var(--sans)}
-button,textarea{font:500 16px/1.3 var(--sans);color:inherit}
-button{cursor:pointer;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--bg);border-radius:6px}
-button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-button[aria-pressed=true]{background:var(--hot);color:var(--hotink);border-color:var(--hot)}
-textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:16px;line-height:1.45;resize:vertical}
 #top{background:var(--sky)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px;margin-top:10px}
 .tile{max-width:260px;display:grid;grid-template-rows:84px auto;text-align:left;background:var(--soft);border:0;border-radius:0;padding:12px 14px}
@@ -40,10 +29,8 @@ table{border-collapse:collapse;width:100%;font:16px/1.4 var(--sans)}td,th{text-a
 .bar .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .idea{font-size:clamp(20px,2.4vw,26px);line-height:1.3;max-width:52ch}
 .need{display:grid;grid-template-columns:1fr 1fr;gap:4px 36px;border-top:1px solid var(--line);padding:10px 0}
-ul{margin:0;padding-left:20px}li{margin-bottom:4px}
-.mv{border-top:1px solid var(--line);padding:16px 0}.mv p{margin:0 0 8px}.mv .hd{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:6px}.mv .hd b{font-size:20px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mv{border-top:1px solid var(--line);padding:16px 0}.mv p{margin:0 0 8px}.mv .hd{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:6px}.mv .hd b{font-size:20px}
 .ans{border-left:0;background:var(--soft);padding:12px 16px;margin:12px 0 0}.q{background:var(--soft);padding:22px max(2vw,16px);margin:26px 0 30px}.q h2{font-size:clamp(25px,3.2vw,34px)}.q .step{display:grid;grid-template-columns:minmax(130px,200px) 1fr;gap:4px 28px;border-top:1px solid var(--line);padding:14px 0}.q .step p{margin:0 0 6px}.q h3{margin-top:22px}.q ol{margin:0;padding-left:22px}
-details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font:700 18px/1.3 var(--sans);min-height:44px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px 40px}
 dl{margin:0}dt{font:700 15px var(--sans);margin-top:12px}dd{margin:0}
 @media(max-width:760px){.h summary{grid-template-columns:auto 1fr}.h summary>*{grid-column:2}.h summary::before{grid-column:1;grid-row:1}.hb{padding-left:0}.hb .puz,.pz{grid-template-columns:1fr}.row .pair,.need{grid-template-columns:1fr;gap:10px}.t{display:block}.q .step{grid-template-columns:1fr}.hero .pair{gap:0 12px}.bar button{padding:6px 11px}.bar .in{gap:6px}.bar button{min-height:44px;font-size:15px}}
@@ -146,7 +133,7 @@ function show(id){cur=id;const p=by[id],W=Math.max(p.shape[0].w,p.shape[1].w),Hh
  <p class="s dim">Lore: ${esc(p.idea[2])}</p></div></div>`;
  for(const f in H)para(p,f);picks();document.body.className="one";scrollTo(0,0)}
 function para(p,f){const e=$("n-"+f),t=st[p.id]?.edits?.[f];e.innerHTML=`<span class="t">Proposed</span><p>${esc(t??p.new[f])}</p><button class="ed" data-ed="${f}">Edit</button>${t!=null?` <button class="ed" data-un="${f}">Undo my edit</button>`:""}`}
-let pl=0;async function play(){cur=null;$("place").innerHTML="";document.body.className="pl";fresh();scrollTo(0,0);if(pl===2){DungeonView.open();return}if(pl)return;pl=1;const V="?"+D.play.v,css=document.createElement("link");css.rel="stylesheet";css.href="play/view.css"+V;document.head.append(css);window.PAPER_BASE="play/";window.PAPER_V=V;try{for(const f of ["bands","core","view"])await new Promise((ok,no)=>{const e=document.createElement("script");e.src="play/"+f+".js"+V;e.onload=ok;e.onerror=no;document.head.append(e)});pl=2;DungeonView.open()}catch(e){pl=0;$("play").innerHTML=`<div class="band"><p>The dungeons didn't load. Reload the page to try again.</p></div>`}}
+let pl=0;async function play(){cur=null;$("place").innerHTML="";document.body.className="pl";fresh();scrollTo(0,0);if(pl===2){DungeonView.open();return}if(pl)return;pl=1;const V="?"+D.play.v,css=document.createElement("link");css.rel="stylesheet";css.href="play/view.css"+V;document.head.append(css);window.PAPER_BASE="play/";try{for(const f of ["list","bands","core","view"])await new Promise((ok,no)=>{const e=document.createElement("script");e.src="play/"+f+".js"+V;e.onload=ok;e.onerror=no;document.head.append(e)});pl=2;DungeonView.open()}catch(e){pl=0;$("play").innerHTML=`<div class="band"><p>The dungeons didn't load. Reload the page to try again.</p></div>`}}
 function route(){const id=location.hash.slice(1);if(id!=="play"&&pl===2)DungeonView.close();if(id==="play")play();else if(id==="guide"){cur=null;$("place").innerHTML="";document.body.className="gd";fresh();scrollTo(0,0)}else if(by[id])show(id);else{const was=cur;cur=null;document.body.className="";$("place").innerHTML="";fresh();if(was)$("t-"+was)?.scrollIntoView({block:"center"});else if($("h-"+id)){$("h-"+id).open=true;$("h-"+id).scrollIntoView()}}}
 document.addEventListener("click",e=>{const to=e.target.closest("[data-to]");if(to){e.preventDefault();const x=$(to.dataset.to);if(x.tagName==="DETAILS")x.open=true;x.scrollIntoView();return}const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(b.id==="gback"){location.hash="top";scrollTo(0,0)}else if(d.go)location.hash=d.go;else if(b.id==="all")location.hash="p-pl";

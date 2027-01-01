@@ -1,8 +1,9 @@
 {
  "kind": "stealth",
- "state": "designed",
+ "state": "reviewed",
  "length": "27 places, about an hour to an hour and a half",
  "design": "newworld/proposals/issue-166/paper/stealth/design.md",
+ "page": {"map": "newworld/proposals/issue-166/paper/stealth/stealth.js", "words": "newworld/proposals/issue-166/pages/stealth.js"},
  "friend": "There's a hole into the tower, but their leader is too big for it and everybody else is too scared. He's been hammering on the door for eleven years. I came out of it behind his chair.",
  "does": "Watches what each bandit is busy with, works out when their back is turned or their light is elsewhere, and creeps to the next hiding place, up five floors from the cellars to the top floor.",
  "idea": "Where the guards are and when they move. Worked with one noise, the leader's hammer, which hides yours on the top two floors for ten seconds in every minute and a half.",

@@ -22,6 +22,7 @@ stands for what was built, and the page is owed again for what is newer.
 
     python3 tooling/pages.py owe [<tree>]    # record what <tree> (default this one) owes: run by tooling/land.sh
     python3 tooling/pages.py status          # what is owed, exit 1 when anything is
+    python3 tooling/pages.py version atlas V # part of the page was published by hand as version V: the next whole publish goes over it, and the page stays owed
 """
 from __future__ import annotations
 
@@ -179,6 +180,14 @@ def cmd_mark(page: str, version: str | None) -> int:
     return 0
 
 
+def cmd_version(page: str, version: str) -> int:
+    """A publish of some of a page's files, from a machine that can't build the whole: what it was made from isn't touched, so the page stays owed."""
+    path = record_path(page)
+    path.write_text(json.dumps({**_load(path), "version": version}, indent=2) + "\n")
+    rel = path.relative_to(REPO).as_posix()
+    return subprocess.run(["bash", str(REPO / "tooling" / "lane_commit.sh"), "-m", f"The {page} page's live version", "--", rel], cwd=REPO).returncode
+
+
 def main(argv: list[str]) -> int:
     cmd = argv[0] if argv else "status"
     if cmd == "owe":
@@ -189,6 +198,8 @@ def main(argv: list[str]) -> int:
         return cmd_owed(Path(argv[argv.index("--out") + 1]) if "--out" in argv[:-1] else None)
     if cmd == "mark" and len(argv) >= 2 and argv[1] in PAGES:
         return cmd_mark(argv[1], argv[argv.index("--version") + 1] if "--version" in argv[:-1] else None)
+    if cmd == "version" and len(argv) == 3 and argv[1] in PAGES:
+        return cmd_version(argv[1], argv[2])
     if cmd == "status":
         o = _load(OWED)
         print("pages owed: " + (", ".join(sorted(o)) or "none"))

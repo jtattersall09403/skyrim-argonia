@@ -21,6 +21,7 @@ from PIL import Image
 
 from tools.argonia_world import db
 from tools.newworld import atlas_state, frame as f, outlines, place_record
+from tools.newworld.design_pages import dungeon_pages
 
 OUT = f.OUT / "map"
 TEMPLATE = f.REPO / "tools" / "newworld" / "map_page.html"
@@ -649,6 +650,7 @@ def main() -> None:
              for x, y, deg, k, *pts in arrows], separators=(",", ":")))
     d["placeMaps"] = place_maps()
     d["designs"] = place_designs()
+    dungeon_pages.atlas(OUT / "designs")
     html = html.replace("/*__DATA__*/null", json.dumps(d, separators=(",", ":")))
     (OUT / "index.html").write_text(html)
     atlas_state.record_build()   # what this build was made from: mark-published refuses it once its sources move

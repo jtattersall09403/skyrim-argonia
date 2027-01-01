@@ -1,8 +1,9 @@
 {
  "kind": "Dark Souls",
- "state": "designed",
+ "state": "reviewed",
  "length": "About 90 minutes, 31 numbered places",
  "design": "newworld/proposals/issue-166/paper/souls/design.md",
+ "page": {"map": "newworld/proposals/issue-166/paper/souls/souls.js", "words": "newworld/proposals/issue-166/pages/souls.js"},
  "friend": "A waterfall was hiding me from the blind things down there. I had to switch it off to get to the bottom, then walk back past everything I'd left alive.",
  "does": "They choose how much noise to make by what the room already covers: creep on the silent floor, run beside the waterfall, walk in the hum, swim under the drips, then creep back through the same rooms in silence.",
  "idea": "Blind spiders and centipedes hunt by hearing. A river's fall and its hum hide your steps on two floors and drips hide you on a third. Stopping the river is the only way down, so you take away your own cover.",

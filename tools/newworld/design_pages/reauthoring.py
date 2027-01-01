@@ -10,14 +10,13 @@ His answers are in the page's own database, collection `choices`: `guide`, `hunt
 `quest-<id>` ({choice: new|old, note}), one document a place ({choice: new|old|mix, note, edits: {field: text}}) and `general` ({note}).
 Answers to sections that have left the page (`fixes`, `province`, the other places) stay in the database untouched."""
 import html
-import hashlib
 import json
 import re
-import shutil
 import sys
 from pathlib import Path
 
 from tools.newworld import outlines, place_record as R
+from tools.newworld.design_pages import dungeon_pages
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / "newworld/proposals/issue-166"
@@ -140,24 +139,13 @@ def data():
 
 def play(out: Path):
     """The dungeon designs: their files beside the page, and the stamp that makes a browser fetch the new ones."""
-    from tools.newworld import bands
-    src, to = Path(__file__).parent / "play", out.parent / "play"
-    shutil.rmtree(to, ignore_errors=True)
-    to.mkdir()
-    for f in ("core.js", "view.js", "view.css", "puzzle.js", "puzzle-spire.js", "puzzle-root.js"):
-        shutil.copy(src / f, to / f)
-    shutil.copy(ROOT / "tools/places/studio/web/vendor/three-0.170.0/three.module.min.js", to)
-    (to / "bands.js").write_text(f"window.PAPER_BANDS={json.dumps(bands.play())}")
-    for page in sorted((HERE / "pages").glob("*.js")):
-        shutil.copy(page, to / f"{page.stem}-page.js")
-        shutil.copy(HERE / "paper" / page.stem / page.name, to)
-    return {"v": hashlib.sha256(b"".join(f.read_bytes() for f in sorted(to.iterdir()))).hexdigest()[:10]}
+    return {"v": dungeon_pages.put(out.parent / "play", {i: c for i, c in dungeon_pages.cards().items() if c.get("page")})}
 
 
 def main(argv):
     out = Path(argv[0]) if argv else ROOT / "out/newworld/reauthoring/index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    page = Path(__file__).with_suffix(".html").read_text()
+    page = Path(__file__).with_suffix(".html").read_text().replace("/*BASE*/", (ROOT / dungeon_pages.PLAY / "base.css").read_text()).replace("FONTS", dungeon_pages.FONTS, 1)
     out.write_text(page.replace("/*DATA*/null", json.dumps(data() | {"play": play(out)}, ensure_ascii=False).replace("<", "\\u003c")))
     print(out, out.stat().st_size)
 

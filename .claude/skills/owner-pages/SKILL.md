@@ -11,7 +11,7 @@ the tick clerk's ([tick-clerk](../../../tooling/tick-clerk.md)).
 
 | Page | Shows | Its generator | Its record |
 |---|---|---|---|
-| Atlas | the world: relief, water, roads, places, their records and stills | `tools/newworld/map_page.py`, `map_page.html` | `tools/newworld/atlas.json` |
+| Atlas | the world: relief, water, roads, places, their records and stills, the finished dungeon designs | `tools/newworld/map_page.py`, `map_page.html` | `tools/newworld/atlas.json` |
 | Story explorer | the plots, every quest, people, places, spells, every line of dialogue | `tools/newworld/story_explorer.py`, `dialogue_explorer.py` | `tools/newworld/story_explorer.json` (its url with it) |
 
 Both are generated from the sources: never edit a page's data by hand.
@@ -39,7 +39,7 @@ counts for nothing (`told` in `story_explorer.py`), and a build equal to the pub
 
 ## Change the Atlas
 
-The Atlas is a page and its files (index.html, js/, css/, places/, stills/, tiles/, the water files). A change to its code or to
+The Atlas is a page and its files (index.html, js/, css/, places/, stills/, tiles/, designs/, the water files). A change to its code or to
 what it shows is checked in the lane before it lands:
 
 1. **Build**: `~/.argonia/venv/bin/python -m tools.newworld.map_page` writes `out/newworld/map`. It refuses water rings that are open
@@ -48,6 +48,25 @@ what it shows is checked in the lane before it lands:
 2. **Test**: `pytest tools/tests/test_atlas_*.py tools/tests/test_newworld_atlas_state.py` (the page's script parses).
 3. **Look**: serve `out/newworld/map` with a static server and open it in the browser tools: no console error, the places and
    search work, the water layer on at several zooms. A lane that changed places reads those places' own pages.
+
+## A dungeon's design in the Atlas
+
+A dungeon whose card says `reviewed` or `built` (`newworld/sources/dungeons/<place id>.json`) opens from its place in the Atlas and
+from the list "Designed dungeons" on its first page. The dungeon guide says when a design has passed
+([section 15](../../../docs/design/dungeon-design.md)). Everything is made from the card and the files that it names, by
+`tools/newworld/design_pages/dungeon_pages.py`. The review page shows the same files, so a page's words, maps and code are changed
+in one place.
+
+1. **Check** the card: `python3 tools/newworld/dungeon_cards.py check <place id>`, then
+   `pytest tools/tests/test_dungeon_pages.py tools/tests/test_paper_play.py`.
+2. **Build** the Atlas, as above. Where the world's own files aren't on the machine,
+   `~/.argonia/venv/bin/python -m tools.newworld.design_pages.dungeon_pages <an empty folder>` builds the designs alone and prints
+   their files.
+3. **Look** at 390 and 1280 pixels wide: open the dungeon from its place and from the list, step through three places, show an
+   answer, and walk a few steps in a 3D room. Nothing but `designs/list.js` loads before a design is opened.
+4. **Publish** with the Atlas. The designs alone can be sent from any machine, as the files that step 2 prints, in patch mode over
+   the live version (`get_artifact`). `python3 tooling/pages.py version atlas <the version the publish answered>` then records it,
+   and the Atlas stays owed for the rest.
 
 ## Change the story explorer
 

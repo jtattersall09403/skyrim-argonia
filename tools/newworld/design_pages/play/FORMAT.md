@@ -7,7 +7,7 @@ The paper game is a designed dungeon played in words on a phone, with Claude as 
 - **The narrator** (Claude) tells what happened. It is given only what the character can perceive, so it can't give anything away.
 - **The page** (`view.js`) draws the map as it's explored, the room from above, and a side view.
 
-You write one file, `play/<kind>.js`, from your finished design. Everything in your design has to be in it, because the referee knows nothing else about the dungeon. You write facts, not a script: the player will try things you never thought of, and the referee can only be fair about them if your `truth` says how things really work.
+You write one file, `<name>.js`, from your finished design. Everything in your design has to be in it, because the referee knows nothing else about the dungeon. You write facts, not a script: the player will try things you never thought of, and the referee can only be fair about them if your `truth` says how things really work.
 
 ```js
 var Paper = (typeof globalThis !== "undefined" ? globalThis : window).Paper;
@@ -97,6 +97,6 @@ What the place was and what happened (so that people and finds agree), the one h
 
 ## The page and its map (`pages/<kind>.js`)
 
-The words, floors, stairs, numbered places and pictures that the owner sees are in `newworld/proposals/issue-166/pages/`, one file a kind. Copy the shape of one that's there. `floors` go from the highest to the lowest, each made of `parts` (a map, its offset so that the floors lie over one another, and the heights `lo` to `hi` that belong to it). `tools/tests/test_paper_play.py` fails if a numbered place, stair, guard or label isn't on a floor that the page draws. The text keeps the writing rules, and explains every person and thing where it first comes up.
+The words, floors, stairs, numbered places and pictures that the owner sees are in a second file with the same name. Both are in the dungeon's own folder, `newworld/sources/dungeons/<place id>/`, and its card names them as `page` (`tools/newworld/design_pages/dungeon_pages.py` says how). The first five dungeons' files are where their cards say. Copy the shape of one that's there. `floors` go from the highest to the lowest, each made of `parts` (a map, its offset so that the floors lie over one another, and the heights `lo` to `hi` that belong to it). `tools/tests/test_paper_play.py` fails if a numbered place, stair, guard or label isn't on a floor that the page draws. The text keeps the writing rules, and explains every person and thing where it first comes up.
 
 A numbered place that the player can leave out has `side`, which says what shows that there's somewhere to look. When a quest goes into the dungeon, a place also has `quest`, which says what it gives that quest. Both are described in [the paper playtest](../../../../docs/design/paper-playtest.md#a-dungeon-in-the-quest). The viewer doesn't show them.

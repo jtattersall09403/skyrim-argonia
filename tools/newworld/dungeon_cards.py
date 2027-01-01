@@ -5,18 +5,22 @@
     python3 tools/newworld/dungeon_cards.py check [PLACE]  each card is whole, and says how it differs from the dungeons nearest to it; exits 1 if not
 
 A card is newworld/sources/dungeons/<place id>.json, one for each dungeon, and the fields are FIELDS below. The designer owns their dungeon's card and changes it in the
-same commit as the design. How a card is used is in docs/design/dungeon-design.md, section 13."""
+same commit as the design. `page` names the files of its page, as
+tools/newworld/design_pages/dungeon_pages.py says. How a card is used is in docs/design/dungeon-design.md, section 13, and when its state changes in section 15."""
 import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "design_pages"))
+import dungeon_pages  # noqa: E402 - by its own folder: this tool runs on a plain python3
 
 ROOT = Path(__file__).resolve().parents[2]
 CARDS = ROOT / "newworld/sources/dungeons"
 PLACES = ROOT / "newworld/story/data/db/place.jsonl"
 HUNT = ROOT / "newworld/proposals/issue-166/hunt.json"
 KINDS = ["plain", "small puzzle", "Dark Souls", "major", "stealth"]
-STATES = ["being designed", "designed", "built"]
+STATES = ["being designed", "designed", "reviewed", "built"]                       # reviewed: it has passed every review (the guide, section 15), so its page opens from the Atlas
 NEAREST = 3                                                                      # how many of the nearest dungeons a card has to tell itself apart from
 WORDS = 45                                                                       # one thing said once: a longer entry is a second telling of the design
 
@@ -73,7 +77,7 @@ def faults(place, all_cards, where):
     if c.get("state") not in STATES:
         out.append(f"{place}: state is one of {', '.join(STATES)}")
     for k in c:
-        if k not in FIELDS and k not in ("kind", "state", "length", "design", "differs"):
+        if k not in FIELDS and k not in ("kind", "state", "length", "design", "page", "differs"):
             out.append(f"{place}: {k} isn't a field")
     if c.get("state") == "being designed":
         need = ["friend", "does", "idea"]                                         # all that's known on the first day
@@ -92,6 +96,7 @@ def faults(place, all_cards, where):
                 out.append(f"{place}: {k} has {len(line.split())} words in one entry, and {WORDS} is the most: {line[:60]}")
     if c.get("design") and not (ROOT / c["design"]).exists():
         out.append(f"{place}: no design at {c['design']}")
+    out += dungeon_pages.faults(place, c)
     for other in near(place, all_cards, where)[:NEAREST]:
         if not (c.get("differs") or {}).get(other) and not (all_cards[other].get("differs") or {}).get(place):
             out.append(f"{place}: differs doesn't say how it's unlike {where[other]['name']} ({other}), one of the {NEAREST} nearest to it")

@@ -1662,6 +1662,14 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 **It passes** when every row in the table below is a 10 and everything it needs can be built. A 10 means that the reviewer went through what this guide and the owner ask for in that row and found nothing missing. It doesn't mean that nobody could imagine anything better. So no rule is broken, the walk through the map finds nothing that doesn't make sense, and the small faults are mended as well as the serious ones. **A row may stay under a 10 only when nothing can be done about it on paper,** such as a thing that has to be tried in the game first. The design then says which row, which line isn't met yet and why. Whether it can be built is a yes or a no, so a high mark for anything else doesn't make up for a no. A dungeon may pass with something still to be tried in the game, as long as its plainer version is designed as well and would be nearly as good. That trial then comes before anything else is built. After a round that only mended small faults, the next readers read what was changed and what it touches, rather than the whole dungeon again.
 
+**A design is finished only when its page opens from the Atlas.** The owner looks there for every dungeon that has been designed. The page opens from the dungeon's own place and from the list of designed dungeons, with its maps, its steps, its answers hidden until they're asked for, its pictures and its 3D rooms. So when a dungeon passes, whoever ran the last round does three things:
+
+1. They set `state` to `reviewed` in its card. Once it has been built in the game, that becomes `built`. The page says which.
+2. They make sure that the card's `page` names the page's files: `map`, `words`, and `rooms` if there are any (`tools/newworld/design_pages/dungeon_pages.py`). A new dungeon's files go in `newworld/sources/dungeons/<place id>/`.
+3. They open it from the Atlas as the skill [owner-pages](../../.claude/skills/owner-pages/SKILL.md) says, then commit it. The Atlas is then owed, and the lead publishes it.
+
+`python3 tools/newworld/dungeon_cards.py check` fails for a design that has passed and has no page to open. Any later change to the page makes the Atlas owed again.
+
 ### When a quest goes into it
 
 **The quest and its dungeon are read together, in one round.** A quest dungeon can be excellent and still leave the player not knowing why they came. So the readers above and the quest's own readers all take the same version of both:

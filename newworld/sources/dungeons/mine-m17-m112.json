@@ -1,8 +1,9 @@
 {
  "kind": "plain",
- "state": "designed",
+ "state": "reviewed",
  "length": "About 40 minutes, 25 numbered places",
  "design": "newworld/proposals/issue-166/paper/plain/design.md",
+ "page": {"map": "newworld/proposals/issue-166/paper/plain/plain.js", "words": "newworld/proposals/issue-166/pages/plain.js"},
  "friend": "There's a valley at the bottom of the mine with skeletons in it as big as houses. Then I climbed a well in the dark, each time the man with the torch walked away from the top. When I came out there was another one.",
  "does": "They go down through an old mine full of smugglers, cross a hidden valley, swim a flooded tunnel and climb up into the smugglers' hall from underneath.",
  "idea": "The last giant birds were shot in a valley under an iron mine. Smugglers are now selling the bones. Each third is moved through differently: on foot in the dark, on foot in daylight, then under water.",
