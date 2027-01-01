@@ -569,7 +569,7 @@ Every one of them is an ordinary bandit with a weapon and a fighting style of hi
 | Who | With | What it's like |
 |---|---|---|
 | The lookout (1) | A longbow, and a dagger close up | Shoots all the way. Keep a trunk between you |
-| The guard in the yard (3) | A spear | Keeps you at arm's length. Get close, in the gap |
+| The guard in the yard (3) | A spear | Keeps you at arm's length. Get close, by the outer wall and off the nails |
 | The rat man (5) | The iron bar he kills rats with | Heavy and slow. Step aside |
 | The young man with the buckets (6) | A knife | Keeps back and shouts until the jailer comes |
 | The jailer (7) | A mace and a shield | Blocks, then hits you with the shield |
@@ -675,7 +675,7 @@ The front door is barred. You use it, which is banging on it, and that takes you
 - **Captain Varro's breastplate.** An officer's steel, good for its level. It halves what fire does to you.
 - **No Answer,** the signaller's bow, in the niche on the ledge. Its arrows burn.
 - **About 640 gold** in the chest.
-- **Heedul.** You undo the wire on his grating. He stays in his cell while you're in the fort, so the jailer sees nothing wrong. He goes that night, when the bandits are asleep, out through the drain and up by the coal hatch as you came in. All of that is out of sight: once you've left, he's gone from the cell and he's at Sal-Axan.
+- **Heedul.** You undo the wire on his grating. He stays in his cell while you're in the fort, so the jailer sees nothing wrong. He goes once you've left the fort, out through the drain and up by the coal hatch. All of that is out of sight: once you've left, he's gone from the cell and he's at Sal-Axan.
 
 ## If you come at another time
 
@@ -718,7 +718,7 @@ No new creatures, no new moving models, and nothing that needs our own plugin. T
 | The man who fills the stair (19, 26) | He stands in a gap one metre wide. A box halfway up the stair starts the fight at 26 whoever walks into it: he shouts, backs to a marker in the hall, and Deetum speaks | Skyrim does it. Trial, that the man with the beer gets past him | A barred gate in the gap. He opens it for the beer and when you walk into the box |
 | Swimming past him unseen (6) | The south side is dark and he's Sneak 15 to 20 | Trial, high on the list | **A broken wall stands in the water along the walkway,** so he can't see the south side. Or the water there is only waist deep and you wade |
 | Coins, crockery and smashed pots (20, 21) | The same boxes that make a noise as in the bunkroom, over crockery that Skyrim has | Skyrim does it, as its bone alarms do | Skyrim's bone alarms |
-| The nails (2) | An unseen box across the gap, low enough to jump over. Anybody whose feet are in it loses 60 health and has half their speed for 60 seconds, once in a minute. The slowing is a spell effect, as in Skyrim's frost spells, which slow by 50 (`skyrim-measured.md`, "Ice Spike"). The nails and the rings of rust are one small flat piece and a mark on the ground | Skyrim does each part. Trial, for the height you have to jump | The harm without the limp |
+| The nails (2) | An unseen box across the gap, low enough to jump over. Anybody whose feet are in it loses 88 health, as the guide asks of a trap in this band, and has half their speed for 60 seconds, once in a minute. The slowing is a spell effect, as in Skyrim's frost spells, which slow by 50 (`skyrim-measured.md`, "Ice Spike"). The bandits come and go by the front door and never use the gap, so the nails are in nobody's way. The nails and the rings of rust are one small flat piece and a mark on the ground | Skyrim does each part. Trial, for the height you have to jump | The harm without the limp |
 | Goats (13) | Skyrim's own | Skyrim does it | None needed |
 | Men who cook, sew, wash pots, fork straw and put out bowls | Skyrim's work markers. Where it has none for the job, he uses the nearest one, and the thing he works on lies in front of him | Skyrim does it | He stands at it |
 | Walls that lean out, brackets and a stone hood | Plain pieces of the fort's own kit | They're built with the keep. The climbing mod lets go at that lean | None needed |
@@ -738,7 +738,7 @@ No new creatures, no new moving models, and nothing that needs our own plugin. T
 | Deetum speaks before he fights (26) | Our block for somebody who speaks first and then turns on you | We've done it | He attacks at once |
 | The top four don't come down | Each man helps only his own party | Skyrim does it. Trial, with two parties | The top floor is an indoor place of its own |
 
-**Two things are new,** and both are made of known parts: the cook's door and the hammer's script. Each has a plainer version that keeps the room.
+**Two things are new,** and both are made of known parts: the cook's door and the hammer's script, which also has the sentry shout (19). Each has a plainer version that keeps the room.
 
 **The largest single thing** is the outside of the keep, 40 by 30 metres and four storeys with a tower, out of the `imperial-frontier` kit, which is only partly built.
 

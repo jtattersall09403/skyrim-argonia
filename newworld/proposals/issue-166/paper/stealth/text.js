@@ -25,6 +25,7 @@ const things = [
   ...["third"].flatMap(m => G[m].flatMap((r, y) => r.flatMap((c, x) => c === "k" || c === "p" ? [T("bits" + x + "_" + y, "plate", m, [x, y], { size: [.55, .45, .02], turn: 0, solid: false, colour: c === "k" ? "#b98b3e" : "#8a4b2e" })] : []))),
   T("boards", "plate", "first", [25, 21.5], { size: [17.6, 9.6, .01], solid: false, colour: "#c9ab78" }),
   T("oil", "cyl", "top", [19, 18], { size: [5, 3, .01], solid: false, colour: "#3b2c17" }), T("hanglamp", "cyl", "top", [19, 18], { size: [1, 1, .4], up: 4, solid: false, colour: "#e0b13a" }),
+  T("well-n", "box", "third", [24, 2.5], { size: [4, 1, 5], colour: "#1f1d1c" }), T("well-w", "box", "third", [22.5, 4], { size: [1, 4, 5], colour: "#1f1d1c" }), T("well-e", "box", "third", [25.5, 3], { size: [1, 2, 5], colour: "#1f1d1c" }),   // the tower goes on round its well
   ...["ground", "first", "third"].map(m => T("tower" + m, "box", m, [24, m === "third" ? 8.6 : 6], { size: m === "third" ? [4.8, 5.6, 5] : [5, 11, 5], colour: "#1f1d1c" })),
   T("vine", "root", "third", [25.3, 3.2], { size: [.7, 1.4, 2.6], up: 1, solid: false, colour: "#4a4a35" }), T("loose", "plate", "first", [14, 18], { size: [.9, .9, .02], solid: false, colour: "#c9ab78" }),
   T("bones", "box", "third", [25.2, 3], { size: [.8, .3, .3], solid: false, colour: "#e8e2cf" }), T("bones2", "box", "cellar", [23, 3], { size: [.8, .3, .3], solid: false, colour: "#e8e2cf" }),
@@ -69,6 +70,7 @@ const things = [
   T("bunkA", "bed", "top", [20, 1.6]),
   T("bunkB", "bed", "top", [22, 1.6]),
   T("table3", "table", "top", [19, 4], { solid: false }),
+  T("shelf-step-1", "crate", "first", [31.5, 18], { size: [1, 2, 1.5], solid: false, colour: "#b9ab90" }), T("shelf-step-2", "crate", "first", [32.5, 18], { size: [1, 2, .8], solid: false, colour: "#d2c6ab" }),   // where the shelf has broken down into steps
   T("racks", "shelf", "top", [20, 7], { size: [6, 0.4, 2], solid: false }),
   T("grille", "gate", "top", [24, 11], { size: [1, 0.1, 2.6], turn: 90 }),
   T("cuirass", "item", "top", [25, 9], { size: [0.6, 0.6, 1.6] }),

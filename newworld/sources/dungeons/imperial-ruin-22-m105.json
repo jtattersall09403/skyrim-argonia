@@ -43,15 +43,16 @@
   "A porter with a wide axe and a sewing man with a crossbow, who cover each other.",
   "A man with a torch, whose light is the danger.",
   "Two sentries with bows, one on each side of a corner.",
-  "A man with a tall shield who fills the top of a stair, so that nobody creeps up it."
+  "A man with a tall shield who fills the top of a stair, so that nobody creeps up it.",
+  "A man washing pots, who never leaves the hole you need until the hammer drives him off. He, a thief, a man carrying buckets and two dice players fight only if they see you."
  ],
  "boss": [
-  "Deetum, the bandits' leader, sixty and huge, with a two-handed hammer. One blow from behind kills him in his chair. In a fight, you get him on to spilt oil and shoot down the lamp over it. Three men help.",
+  "Deetum, the bandits' leader, sixty and huge, with a two-handed hammer. One blow from behind kills him in his chair. In a fight, get him on to spilt oil and shoot down the lamp. Three men help, and at half health he swings faster.",
   "Before the fight he says that you owe him and he'll sell your debt. Attack before he speaks and a letter in his coat tells you what he did to the young men."
  ],
  "found": "None. A bow with burning arrows lies in a niche on the outside ledge, but nothing needs it.",
  "people": [
-  "Heedul, a young prisoner who whispers through the grating in his cell floor. You undo a wire, and he goes home that night the way you came in."
+  "Heedul, a young prisoner who whispers through the grating in his cell floor. You undo a wire, and once you've left the fort he goes home by the coal hatch."
  ],
  "story": "A leader swears that village boys wronged him, sells each false debt to somebody who wants a worker, and hangs up the boys' wristbands. The tower's soldiers left by its well. A prisoner, two letters and the well's unbroken rungs tell it.",
  "opens": "Burnt tree trunks and a lookout on a platform. You go from trunk to trunk while he watches the road, and hear somebody hitting iron inside the keep.",
@@ -72,7 +73,7 @@
  ],
  "differs": {
   "mine-m17-m112": "Likeness: a noise behind a barred door, and a well up behind the leader. There the saw shows somebody's in, and you climb while it goes. Here the hammer hides your noise and moves a man, and he's the one who can't get in.",
-  "gemin": "Gemin's creatures are blind and hunt by sound. These are men with eyes and jobs, and most rooms are about where they look. Gemin's roots are passed by timing. The vine here keeps no time, so you look for the wall it can't reach.",
+  "gemin": "Gemin's hunters are mostly blind and its noise hides you all the time until you stop it. Here men look, and the noise comes and goes and moves one of them. Both have a floor that crunches, a ball on a chain and a plant that strikes, each passed in another way.",
   "sunken-ruin-30-m101": "There you move one light yourself with chains, and the light is the weapon and the key. Here you move nothing. The lights belong to men who carry them about, and you stay out of them. That one goes down, this one goes up."
  }
 }
