@@ -32,7 +32,7 @@ The page (`../../pages/plain.js`) is the design. This file adds what a builder n
 |---|---|
 | The Empire sank the mine for iron and sent convicts down it. They broke through into the valley where the last of the giant birds, the wraxu, lived | The pictures (12) |
 | The guards shot every bird for its feathers, from the flat rock. The birds had run into the lake | The pictures and the notebook (12), the chest on the rock (16), the crossbow bolts among the ribs (19) |
-| In 3E 427 the tribes rose, burned the mine, killed the guards behind a row of overturned carts and let the convicts go | The last picture and the notebook (12), burnt timber everywhere |
+| In 3E 427 the tribes rose, burned the mine, killed the guards behind a row of overturned carts and let the convicts go | The notebook (12), burnt timber everywhere |
 | Ten smugglers moved in. A collector in Soulrest offered their leader, Safiya, 900 gold for one whole bird | The letter, which is addressed to her, and the archer's half-written answer (8) |
 | A smuggler found the guards' chest on the flat rock. An alit had bitten him and he died there, before he could carry the gold home | His body, with the bite in his leg and an open sack by his hand with some of the gold in it (16) |
 | The alits come up the tunnel from the valley, along the strip of rock beside the boards. A young one, small enough for the crack, got all the way up to the hall. Since then the smugglers have barred the gate and nailed planks over it. They nailed the tunnel shut as well. An ore cart stands ready to kill anything that breaks through | Teeba-Lan says it (21). The gate (3), the plank wall and the cart (10), the bare strip beside the littered boards (13) |
@@ -193,7 +193,7 @@ From the nail it goes across the passage, down the west wall, along the north wa
 
 The lines are the same from her side, so she can't see the walkway while she works. Somebody crouching close behind either cart on the walkway is hidden from the gap. So is somebody close behind the overturned carts below.
 
-**7. The second vein.** The archer knocked the wedge half out with the back of her pickaxe, to guard the vein from the other smugglers. She pushes it in when she digs there herself. She says so in the warning under her answer to the collector (8). The slab falls a second and a half after the first stroke, once. It breaks up on the boards against the rock wall, so the way past is open and so is the vein. Pushing the wedge in stops it for good. The order is: kill the archer, push the wedge in, mine. Somebody who mines the first vein and goes on without the second loses three pieces of iron. There are enough without it.
+**7. The second vein.** The archer knocked the wedge half out with the back of her pickaxe, to guard the vein from the other smugglers. She pushes it in when she digs there herself. She says so in a warning on a scrap of its own, on the desk (8). The slab falls a second and a half after the first stroke, once. It breaks up on the boards against the rock wall, so the way past is open and so is the vein. Pushing the wedge in stops it for good. The order is: kill the archer, push the wedge in, mine. Somebody who mines the first vein and goes on without the second loses three pieces of iron. There are enough without it.
 
 **8. The bed.** It's hers. Skyrim refuses sleep with an enemy near, so it's only of use once she's dead. The page leaves it out.
 
@@ -227,8 +227,10 @@ The lines are the same from her side, so she can't see the walkway while she wor
 
 **22. The wall of the well.** Fourteen seconds of darkness at the top, twelve of torchlight. The niche is nine metres up and the top is 22, so the last part is thirteen metres, about nine seconds at FreeClimb's 1.5 metres a second. The wall you climb is over the water. It's a timed danger with one thing to watch for. It isn't a puzzle.
 
-- *The round:* the Khajiit walks eight metres between the bench and the edge of the well, round the east end of the crates, at 1.4 metres a second. That's under six seconds each way. He stands at the bench for about eight and at the edge for six. The rim is lit while he's within four metres of it, three seconds of his walk on each side, which makes the twelve. No lamp stands on that side of the crates.
+- *The round:* the Khajiit walks 9.8 metres from the bench round the east end of the crates to the east lip of the well, at a guard's walk of 1.14 metres a second. That's between eight and nine seconds each way. He stands at the bench for four and at the lip for five. The rim counts as bright while he's within four metres of his spot, three and a half seconds of his walk on each side. That makes 12 bright and 14 dark, 26 in all. `tiles.py` works it out and stops if the map's round is another one. No lamp stands on that side of the crates.
 - *When you come out:* you've used nine of the fourteen seconds. The top of the well is behind the crates and the skeleton, and it's dark. Five seconds later his light comes back round the crates. You can hit him then, or go west behind the skeleton, or go for the big Argonian's back.
+- *What he can see and what can reach him:* he stands at (63.2, 22.5), facing west, with his toes over the lip. `tiles.py` draws the lines with their heights. From every dry step the eye has the whole front of him in view, from the feet up, so an arrow reaches him. Nothing stands between his eyes or his torch and the west wall, all the way down to the water. How far down the torch really lights it is for the trial. The script goes by where you are, not by what the light shows.
+- *How you watch from below:* the ledge hides the rim from the niche. You hang on the wall beside the niche, at the same height. Holding still costs no stamina (the guide, section 10), though none comes back there. You get it back in the niche.
 - *The ledge over the niche* covers the north-west corner of the well, a metre square. The mod calls a wide ledge unclimbable, so nobody goes straight up from the niche. You go out past its south side, on to the open wall.
 - *Seen:* If you're above the niche, he shouts and pulls the lever beside him. It opens a rack of three stones on the west edge, one stone at a time. Two seconds after the shout the stone falls. If you pull the lever yourself from the top, a stone falls and nothing else happens. It kills anybody above the niche.
 - *Seen once:* he stays at the edge with his torch, so the rim stays bright. He pulls the lever again each time you leave the niche, three times in all. After the third you can climb.
@@ -295,7 +297,7 @@ Anything the player rides or flies on stays outside the mine. Nobody joins the p
 
 **The room.** The skeleton stands across the middle of the hall, eight metres long, with finished crates stacked under its ribs, so that nothing gets through up to 4.6 metres. A row of crates, waist-high, runs from its tail towards the east wall, a step south of the well. Safiya's platform is at the west end, three metres up, with steps at its south end. It's rough planks on posts, boarded in all round underneath, so nobody can get under it. Her bedroll and a lamp are on top. Once she has come down, the platform is empty. Somebody who goes up there meets her coming up the steps behind them, or her crossbow if she can't get to them. Somebody who climbs on to the skeleton gets no cover there.
 
-**Where everybody is.** Safiya is at the south end of the platform. The big Argonian is at the bench, south of the crates. The Khajiit walks between it and the well with his torch. When the fight starts he puts the torch away and takes up the pole. If nobody's been warned, none of the three attacks until one of them has been hit or has seen you, so the first blow is yours. Walking in front of them counts as being seen.
+**Where everybody is.** Safiya is at the south end of the platform. The big Argonian is at the bench, south of the crates. The Khajiit walks between it and the well with his torch. When the fight starts he drops the torch and takes up the pole. Somebody who climbs out as soon as they can has five seconds before his light is back at the rim. If nobody's been warned, none of the three attacks until one of them has been hit or has seen you, so the first blow is yours. Walking in front of them counts as being seen.
 
 **Distances, by a program on the plan's squares.** From the top of the well it's 13 metres to the big Argonian, 10 to the Khajiit and 24 to the foot of Safiya's steps. The big Argonian is 13 metres from the steps.
 
@@ -437,7 +439,7 @@ The files behind this table are [what's in Skyrim and our mods](../../../../../d
 | One person sitting and eating at the bench (23), and one sitting up and drinking (5) | Skyrim's seats, one with food and one with a drink | Skyrim does it | The same |
 | Two people asleep in hammocks | A hammock that we hold, with our own unseen bed in it ([blocks](../../../../../docs/design/blocks.md), "The hammock bed") | We have it. Needs a look in the game | Bedrolls on the floor |
 | Climbing the well | FreeClimb on plain rock, from dry steps, because it won't start from swimming | We have the mod. Needs a trial | A ledge half-way |
-| The torch that comes and goes, and who looks down the well | The Khajiit walks a round of two stops, the bench and the edge of the well, with a wait at each and a torch in his hand, as Skyrim's guards do. The torch is the only light on that side. When a fight starts he changes it for the pole. An unseen box at the edge knows that he's there, and another in the well above the niche knows that you are. Both at once means that you've been seen | Skyrim does it. Needs a trial, for the times and for how far down the torch lights the wall | He looks down at longer intervals. A light of ours at the rim goes on and off with his round |
+| The torch that comes and goes, and who looks down the well | The Khajiit walks a round of two stops, the bench and the edge of the well, with a wait at each and a torch in his hand, as Skyrim's guards do. The torch is the only light on that side. When a fight starts he drops it and takes up the pole. An unseen box at the edge knows that he's there, and another in the well above the niche knows that you are. Both at once means that you've been seen | Skyrim does it. Needs a trial, for the times and for how far down the torch lights the wall | He looks down at longer intervals. A light of ours at the rim goes on and off with his round |
 | He's shot from the dry steps | Being hit ends his round and warns the hall. He gets no more stones | Skyrim does it. Needs a trial, to see that an arrow from the steps reaches him | The edge has a board along it, and he can't be hit |
 | Nobody attacks when you climb out behind them | The three are held back by a script until one is hit or sees you. Skyrim's own people might notice at once | Made of known parts. Needs a trial | They don't attack until one of them is hit or you walk into an unseen box round the bench |
 | The stones | The Khajiit uses a lever, as Skyrim's people do when that's what their job tells them. The block on the edge is switched off, and one of Skyrim's falling rocks is let go above the water. Two seconds after the shout, an unseen box over the wall above the niche does our fixed harm, whether the rock touches anybody or not | Skyrim does it. Needs a trial | He shouts and doesn't touch the lever. No rock is seen falling. There's a crash and a splash. One block is gone from the edge. The same box does the harm |
@@ -561,11 +563,17 @@ Seven readings. What changed in each of the first six is in the file's history a
 
 - **The sign of the climb is light.** It was hammering, which is Fort Blackdoor's (hammering behind a barred iron door, and a climb up a well). Now a man walks up and down with a torch and you climb while the rim is dark. Nobody hammers. At the gate you hear Safiya.
 - **One rule for leaving the last fight.** The two men follow you out. Safiya never leaves her hall.
-- **The pictures** are on the west wall behind the overturned carts, out of the archer's line, and end with the fire. The notebook tells of the release.
+- **The pictures** are on the west wall behind the overturned carts, out of the archer's line, and end with the shooting. The notebook tells of the fire and the release.
 - **The wedge** is explained in the archer's own warning (8).
 - **The niche** has its ledge over one corner only, so there's a way past it.
 - **The build table** says which rows are made of known parts.
 - **Smaller.** Why Safiya left the gloves, when the leaves were spread, where the guards' gold is, who gives the quest, what Teeba-Lan does at the end, and the lamp at the head of the shaft left off the page.
+
+**After the last reading.** Six faults, all cured.
+
+- **The Khajiit** stands at the east lip of the well, where an arrow from the steps reaches him and he has the whole west wall in view. His round was worked out again at a guard's walk. It comes to the same 14 seconds dark and 12 bright.
+- **The niche** has its ledge over your head, so you watch the rim from the wall beside it.
+- **The pictures** end with the shooting. The archer's warning is on a scrap of its own. He drops his torch for the pole.
 - **Who has read this version.** Only the designer, since those cures.
 
 **Section 15, row by row.**

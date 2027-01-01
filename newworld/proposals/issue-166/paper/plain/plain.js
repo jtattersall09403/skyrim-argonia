@@ -279,9 +279,9 @@ Paper.dungeon({
     // the hall, and the well
     ...[[45, 25], [63, 33.5], [65, 33.5]].map((a, i) => T("mine", "bed", "hallbed" + i, a)),
     T("mine", "crate", "screen", [46, 33.5], { size: [.9, 3, 2], solid: true, colour: WOOD }),
-    T("mine", "bones", "bigbird", [54, 26.5], { size: [8, 2, 4.6], solid: true, colour: BONE }), T("mine", "crate", "crates", [61, 26.5], { size: [5.6, .9, 1], solid: true, colour: WOOD }), T("mine", "table", "bench", [61, 31], { size: [2.8, .8, .9], solid: true, colour: WOOD }),
+    T("mine", "bones", "bigbird", [54, 26.5], { size: [8, 2, 4.6], solid: true, colour: BONE }), T("mine", "crate", "crates", [60.8, 26.5], { size: [5.2, .9, 1], solid: true, colour: WOOD }), T("mine", "table", "bench", [61, 31], { size: [2.8, .8, .9], solid: true, colour: WOOD }),
     T("mine", "wheel", "handle", [57.6, 21], { size: [1, .8, 1.2], solid: true, colour: DARK }), ...[22.2, 23.1, 24].map((y, i) => T("mine", "block", "stone" + i, [59, y - .2], { size: [.8, .8, .8], solid: true, colour: ROCK })),
-    T("mine", "lever", "stonelever", [63.7, 24.3], { size: [.3, .3, 1.2], colour: DARK }),
+    T("mine", "lever", "stonelever", [63.1, 23.3], { size: [.3, .3, 1.2], colour: DARK }),
     T("mine", "chest", "strongbox", [61, 22], { z: -38.2, size: [1.4, .9, .8], colour: DARK }),
     // the valley
     ...FERNS.map((a, i) => T("vale", "cyl", "fern" + i, a, { size: [3, 2.5, 2], colour: "#7d9a52" })),
@@ -297,7 +297,7 @@ Paper.dungeon({
     F("mine", "awake", [42, 49], "S", "The smuggler who's awake"), F("mine", "sleeper1", [43, 44], "S", "A sleeping smuggler", { state: "asleep" }), F("mine", "sleeper2", [46, 49], "N", "A sleeping smuggler", { state: "asleep" }),
     F("mine", "archer", [72, 48.4], "N", "The archer"), F("mine", "cartman", [100, 52], "W", "The man at the brake"), F("mine", "picker", [83.4, 52.7], "N", "The woman with the pickaxe"),
     F("mine", "alit1", [48, 54], "E", "An alit", { state: "asleep", size: [1.2, 2.1, 1.6] }), F("mine", "alit2", [36, 54], "E", "A second alit", { state: "asleep", size: [1.2, 2.1, 1.6] }),
-    F("mine", "safiya", [47, 30], "E", "Safiya, the smugglers' leader", { life: 8 }), F("mine", "hammer", [58, 31], "E", "The big Argonian with the hammer", { life: 4 }), F("mine", "pole", [63, 32], "N", "The Khajiit with the torch", { state: "patrol", pace: 1.4, patrol: [[63, 32, 8], [65, 31, 0], [65, 26, 0], [63, 25, 6], [65, 26, 0], [65, 31, 0]].map(([x, y, wait]) => ({ at: [x, y], wait })) }),
+    F("mine", "safiya", [47, 30], "E", "Safiya, the smugglers' leader", { life: 8 }), F("mine", "hammer", [58, 31], "E", "The big Argonian with the hammer", { life: 4 }), F("mine", "pole", [63, 31], "N", "The Khajiit with the torch", { state: "patrol", pace: 1.14, patrol: [[63, 31, 4], [64, 30, 0], [64, 24, 0], [62.7, 22, 5], [64, 24, 0], [64, 30, 0]].map(([x, y, wait]) => ({ at: [x, y], wait })) }),
     F("mine", "teeba", [62, 24], "W", "Teeba-Lan, the diver", { friend: true }),
     F("vale", "alit3", [30, 29], "S", "An alit", { state: "patrol", pace: 1.6, speed: 6.2, patrol: walk([[30, 29], [44, 34], [47, 40], [38, 48], [24, 50], [21, 40], [24, 30]]) }),
     F("vale", "alit4", [48, 27], "S", "An alit", { state: "patrol", pace: 1.6, speed: 6.2, patrol: walk([[48, 27], [38, 28], [27, 28], [27, 38], [36, 40], [47, 36]]) }),

@@ -4,6 +4,7 @@
 
 Heights are metres, with the grass at the head of the shaft at 0. x runs east, y south. The shaft, the mine and the flooded tunnel use the building's own squares. A square (x, y) of the
 valley is (x - 36, y + 19) in the building. Rooms have the numbers of the places on the page (../../pages/plain.js); the archer's ledge is 8a and the path down the cliff is 14a."""
+import math
 import json
 import random
 import re
@@ -285,6 +286,38 @@ def section():
     (HERE / "ninth-shaft-section.svg").write_text("\n".join(out) + "\n</svg>\n")
 
 
+ROUND = [(63.5, 31.5), (64.5, 30.5), (64.5, 24.5), (63.2, 22.5)]                                 # the Khajiit's way from the bench to the east lip of the well
+STANDS, PACE, LIT = (4, 5), 1.14, 4                                                        # seconds at the bench and at the lip, metres a second, and how near the lip his torch counts as lighting the rim
+STEPS = {"the top step, on the west": (60, -33.2), "the middle step": (61, -33.7), "the lowest step": (62, -34.2)}
+
+
+def torch():
+    """The Khajiit at the top of the well: how long the rim is dark and bright, whether an arrow from the dry steps reaches him, and how far down the west wall his torch shows."""
+    way = sum(math.dist(a, b) for a, b in zip(ROUND, ROUND[1:]))
+    dark, bright = 2 * (way - LIT) / PACE + STANDS[0], 2 * LIT / PACE + STANDS[1]
+    print(f"the Khajiit's round: {way:.1f} m each way, dark {dark:.1f} s, bright {bright:.1f} s, {dark + bright:.1f} in all")
+    assert round(dark) == 14 and round(bright) == 12
+    f = (HERE / "plain.js").read_text()
+    drawn = [tuple(map(float, q)) for q in re.findall(r"\[([\d.]+), ([\d.]+), ([\d.]+)\]", re.search(r'"pole".*?patrol: \[(.*?)\]\.map', f)[1] + "]")]
+    there = [(x - .5, y - .5) for x, y in ROUND]
+    assert [q[:2] for q in drawn] == [(round(x, 2), round(y, 2)) for x, y in there + there[-2:0:-1]] and (drawn[0][2], drawn[3][2]) == STANDS and f"pace: {PACE}" in f
+    lip, top, (mx, my) = 63, -12, ROUND[-1]
+    for name, (x0, floor) in STEPS.items():
+        for x in (x0 + .3, x0 + .7):
+            for y in (24.3, 24.7):                                                         # the eye, 1.6 m over the step. The lip hides what's behind the plane x = 63 below the top
+                ex, eye, body = x, floor + 1.6, (mx - .25, mx)                             # the front of him, which is over the lip, and his middle
+                seen = []
+                for b in body:
+                    low = top if b <= lip else eye + (top - eye) * (b - ex) / (lip - ex)
+                    seen.append(max(0, low - top))
+                assert seen[0] == 0, (name, seen)
+            print(f"  from {name}, x {x:.1f}: the whole front of him, which faces the well. Nothing stands between it and the eye")
+    for what, x, z in (("his eyes", mx, top + 1.7), ("the torch, held out in front of him", mx - .4, top + 1.3)):
+        down = top - 22.6 if x <= lip else z - (z - top) * (x - 60) / (x - lip)
+        print(f"  {what}: nothing stands between them and the west wall down to {max(down, top - 22.6):.1f}, and the water is at -34.6")
+        assert down <= -34
+
+
 def main():
     grid = {k: f().out() for k, f in (("shaft", shaft), ("mine", mine), ("vale", vale), ("drown", drown))}
     js = "const GRID = {\n" + ",\n".join(f'{k}: {{ legend: {json.dumps(g["legend"])},\n  tiles: `{g["tiles"]}` }}' for k, g in grid.items()) + "};\n"
@@ -292,6 +325,7 @@ def main():
     f.write_text(re.sub(r"(/\* tiles:start.*?\*/\n).*?(/\* tiles:end \*/)", lambda q: q[1] + js + q[2], f.read_text(), flags=re.S))
     plan()
     section()
+    torch()
 
 
 if __name__ == "__main__":
