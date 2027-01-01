@@ -4,32 +4,282 @@
    "id": "sunstone-spire",
    "name": "Sunstone Spire",
    "levels": [
-    {"name": "The top step", "rooms": [["T", 29, 13, 22, 24], ["S0", 39, 17, 2, 3], ["E0", 45, 17, 2, 3]], "ways": [], "marks": []},
+    {
+     "name": "The top step",
+     "rooms": [
+      [
+       "T",
+       29,
+       13,
+       22,
+       24
+      ],
+      [
+       "S0",
+       39,
+       17,
+       2,
+       3
+      ],
+      [
+       "E0",
+       45,
+       17,
+       2,
+       3
+      ]
+     ],
+     "ways": [],
+     "marks": []
+    },
+    {
+     "name": "The first stair, 2 m above the sea to 8 m below",
+     "rooms": [
+      [
+       "A0",
+       38,
+       15,
+       4,
+       4
+      ],
+      [
+       "A1",
+       39,
+       2,
+       2,
+       13
+      ],
+      [
+       "A2",
+       25,
+       -2,
+       16,
+       2
+      ]
+     ],
+     "ways": [],
+     "marks": [
+      [
+       "stair",
+       40,
+       9
+      ]
+     ]
+    },
     {
      "name": "The high gallery, 8 m down",
-     "rooms": [["S", 23, 6, 3, 4], ["H", 26, 8, 29, 4], ["H2", 52, 12, 4, 23], ["K", 50, 39, 6, 4]],
+     "rooms": [
+      [
+       "H",
+       23,
+       8,
+       29,
+       4
+      ],
+      [
+       "H2",
+       52,
+       12,
+       4,
+       24
+      ],
+      [
+       "K",
+       50,
+       39,
+       6,
+       5
+      ],
+      [
+       "Xa",
+       47,
+       41,
+       3,
+       3
+      ]
+     ],
      "ways": [],
      "marks": []
     },
     {
      "name": "The walk, 22 m down, and the two doors, 18 m",
      "rooms": [
-      ["V", 42, 50, 3, 12],
-      ["walk", 38, 37, 3, 25],
-      ["W", 34, 39, 3, 4],
-      ["D0", 17, 36, 4, 6],
-      ["D1", 19, 27, 6, 8],
-      ["D2", 20, 21, 5, 5],
-      ["C3", 19, 14, 7, 6]
+      [
+       "V",
+       42,
+       50,
+       3,
+       12
+      ],
+      [
+       "walk",
+       38,
+       37,
+       3,
+       25
+      ],
+      [
+       "W",
+       34,
+       39,
+       3,
+       4
+      ],
+      [
+       "D0",
+       17,
+       36,
+       4,
+       6
+      ],
+      [
+       "D1",
+       19,
+       27,
+       6,
+       8
+      ],
+      [
+       "D2",
+       20,
+       21,
+       5,
+       5
+      ],
+      [
+       "C3",
+       19,
+       14,
+       7,
+       6
+      ]
      ],
      "ways": [],
      "marks": []
     },
-    {"name": "The garden and the cell, 28 m down", "rooms": [["GA", 12, 14, 14, 19], ["CE", 13, 37, 11, 7]], "ways": [], "marks": []},
-    {"name": "The low gallery, 36 m down", "rooms": [["L0", 17, 36, 8, 8], ["L1", 26, 37, 27, 4], ["L2", 54, 37, 4, 4]], "ways": [], "marks": []},
+    {
+     "name": "The garden, the line of wardens and the cell, 28 m down",
+     "rooms": [
+      [
+       "GA",
+       12,
+       14,
+       14,
+       19
+      ],
+      [
+       "N",
+       27,
+       36,
+       20,
+       7
+      ],
+      [
+       "CE",
+       28,
+       46,
+       11,
+       7
+      ],
+      [
+       "Xb",
+       47,
+       41,
+       3,
+       3
+      ]
+     ],
+     "ways": [
+      [
+       [
+        16,
+        33
+       ],
+       [
+        16,
+        39
+       ],
+       [
+        27,
+        39
+       ]
+      ]
+     ],
+     "marks": []
+    },
+    {
+     "name": "The low gallery, 36 m down",
+     "rooms": [
+      [
+       "L0",
+       17,
+       36,
+       8,
+       8
+      ],
+      [
+       "L1",
+       26,
+       37,
+       27,
+       4
+      ],
+      [
+       "Xc",
+       47,
+       41,
+       3,
+       3
+      ]
+     ],
+     "ways": [],
+     "marks": [
+      [
+       "work",
+       22,
+       42
+      ]
+     ]
+    },
     {
      "name": "The sand, 52 m down",
-     "rooms": [["Q", 24, 41, 10, 4], ["SA", 22, 11, 36, 27], ["PR", 26, 3, 9, 7], ["PS", 34, 42, 20, 2]],
+     "rooms": [
+      [
+       "Q",
+       24,
+       41,
+       10,
+       4
+      ],
+      [
+       "Q2",
+       34,
+       42,
+       13,
+       2
+      ],
+      [
+       "Xd",
+       47,
+       41,
+       3,
+       3
+      ],
+      [
+       "SA",
+       22,
+       11,
+       36,
+       27
+      ],
+      [
+       "PR",
+       26,
+       3,
+       9,
+       7
+      ]
+     ],
      "ways": [],
      "marks": []
     }
@@ -37,98 +287,859 @@
    "start": "T",
    "exit": "T",
    "goal": "PR",
-   "state": {"stone": "1 middle", "shield": "rack", "warden": "post", "lizard": "light near the stair", "pin": "no"},
+   "state": {
+    "top door": "open",
+    "stone": "1 middle",
+    "catch": "B2",
+    "wall": "moving",
+    "hauler": "alive",
+    "shield": "rack",
+    "cart": "at the stair end",
+    "pin": "no"
+   },
    "links": [
-    ["T", "S", {}],
-    ["S", "H", {}],
-    ["H", "K", {"stone": "1 near"}],
-    ["K", "V", {"stone": ["B2", "B3", "B5", "end"]}],
+    [
+     "T",
+     "A0",
+     {}
+    ],
+    [
+     "A0",
+     "A1",
+     {}
+    ],
+    [
+     "A1",
+     "A2",
+     {
+      "top door": "shut"
+     }
+    ],
+    [
+     "A2",
+     "A1",
+     {},
+     "oneway",
+     "the door at the foot of the stair has a handle on the passage side, so it opens from below whatever the light does"
+    ],
+    [
+     "A2",
+     "H",
+     {}
+    ],
+    [
+     "H",
+     "K",
+     {
+      "stone": "1 near"
+     }
+    ],
+    [
+     "K",
+     "V",
+     {
+      "stone": [
+       "B2",
+       "B3",
+       "B5"
+      ]
+     }
+    ],
     [
      "V",
      "W",
-     {"stone": ["B2", "B3"], "warden": "going home"},
-     "oneway",
-     "the warden's shade opens the side door, and it lies behind them only on their way home"
+     {
+      "stone": [
+       "B2",
+       "B3"
+      ],
+      "wall": "over the eye"
+     }
     ],
-    ["V", "W", {"stone": ["B5", "end"]}],
-    ["W", "D1", {}],
-    ["D1", "D2", {"shield": "beside the doorway"}],
-    ["D2", "C3", {"shield": "beside the doorway"}],
-    ["C3", "GA", {"stone": ["B3", "B5", "end"]}],
-    ["GA", "CE", {"lizard": "on the slab"}],
-    ["CE", "L0", {}],
-    ["L0", "L1", {"stone": ["B5", "end"]}],
-    ["L1", "Q", {"stone": ["B5", "end"]}],
-    ["Q", "SA", {"pin": "no"}, "oneway", "bronze bars drop in the arch behind whoever steps onto the sand, and lift when the Sunfed is dead"],
-    ["Q", "SA", {"pin": "yes"}],
-    ["SA", "PR", {"pin": "yes"}],
-    ["PR", "T", {"pin": "yes"}]
+    [
+     "V",
+     "W",
+     {
+      "stone": "B5"
+     }
+    ],
+    [
+     "W",
+     "D1",
+     {}
+    ],
+    [
+     "D1",
+     "D2",
+     {
+      "shield": "beside the doorway"
+     }
+    ],
+    [
+     "D2",
+     "C3",
+     {
+      "shield": "beside the doorway"
+     }
+    ],
+    [
+     "C3",
+     "GA",
+     {
+      "stone": [
+       "B3",
+       "B5"
+      ]
+     }
+    ],
+    [
+     "GA",
+     "N",
+     {
+      "cart": "on the slab"
+     }
+    ],
+    [
+     "N",
+     "CE",
+     {}
+    ],
+    [
+     "CE",
+     "L0",
+     {}
+    ],
+    [
+     "L0",
+     "L1",
+     {
+      "stone": "B5"
+     }
+    ],
+    [
+     "K",
+     "CG",
+     {
+      "stone": "B5"
+     }
+    ],
+    [
+     "L1",
+     "CG",
+     {
+      "stone": "B3"
+     }
+    ],
+    [
+     "CG",
+     "Q",
+     {
+      "stone": "1 near"
+     }
+    ],
+    [
+     "Q",
+     "SA",
+     {
+      "pin": "no",
+      "stone": "B5"
+     },
+     "oneway",
+     "bronze bars drop in the arch behind whoever steps onto the sand, and lift when the Sunfed is dead"
+    ],
+    [
+     "Q",
+     "SA",
+     {
+      "pin": "yes"
+     }
+    ],
+    [
+     "SA",
+     "PR",
+     {
+      "pin": "yes"
+     }
+    ],
+    [
+     "PR",
+     "T",
+     {
+      "pin": "yes"
+     }
+    ]
    ],
    "acts": [
-    {"at": "H", "do": "pull the gallery chain", "if": {"stone": "1 middle"}, "set": {"stone": "1 near"}},
-    {"at": "K", "do": "pull the thick chain", "if": {"stone": "1 near"}, "set": {"stone": "B2"}},
-    {"at": "K", "do": "pull the thick chain again", "if": {"stone": ["B2", "B3", "B5"]}, "set": {"stone": "1 near"}},
-    {"at": "V", "do": "let the warden chase you and turn back", "if": {"warden": "post"}, "set": {"warden": "going home"}},
-    {"at": "V", "do": "the warden is home", "if": {"warden": "going home"}, "set": {"warden": "post"}},
-    {"at": "D1", "do": "stand the shield beside the doorway", "if": {"shield": "rack"}, "set": {"shield": "beside the doorway"}},
-    {"at": "D1", "do": "take the shield away", "if": {"shield": "beside the doorway"}, "set": {"shield": "rack"}},
-    {"at": "C3", "do": "pull the chain beyond the two doors", "if": {"stone": "B2"}, "set": {"stone": "B3"}},
-    {"at": "C3", "do": "pull the chain beyond the two doors again", "if": {"stone": ["B3", "B5"]}, "set": {"stone": "B2"}},
-    {"at": "GA", "do": "stop the lizard on the slab", "if": {"stone": "B3", "lizard": "light near the stair"}, "set": {"lizard": "on the slab"}},
-    {"at": "GA", "do": "open a light again", "if": {"stone": "B3", "lizard": "on the slab"}, "set": {"lizard": "light near the stair"}},
-    {"at": "L0", "do": "pull the chain by the burnt wall", "if": {"stone": "B3"}, "set": {"stone": "B5"}},
-    {"at": "L0", "do": "pull the chain by the burnt wall again", "if": {"stone": "B5"}, "set": {"stone": "B3"}},
-    {"at": "SA", "do": "kill the Sunfed and take the pin", "if": {"stone": "B5"}, "set": {"pin": "yes", "stone": "end"}, "once": true}
+    {
+     "at": "A0",
+     "do": "shut the door at the top of the stair",
+     "if": {
+      "top door": "open"
+     },
+     "set": {
+      "top door": "shut"
+     }
+    },
+    {
+     "at": "A0",
+     "do": "open the door at the top of the stair",
+     "if": {
+      "top door": "shut"
+     },
+     "set": {
+      "top door": "open"
+     }
+    },
+    {
+     "at": "H",
+     "do": "pull the gallery chain",
+     "if": {
+      "stone": "1 middle"
+     },
+     "set": {
+      "stone": "1 near"
+     }
+    },
+    {
+     "at": "K",
+     "do": "pull the thick chain, the catch under B2",
+     "if": {
+      "stone": "1 near",
+      "catch": "B2"
+     },
+     "set": {
+      "stone": "B2"
+     }
+    },
+    {
+     "at": "K",
+     "do": "pull the thick chain, the catch under B3",
+     "if": {
+      "stone": "1 near",
+      "catch": "B3"
+     },
+     "set": {
+      "stone": "B3"
+     }
+    },
+    {
+     "at": "K",
+     "do": "pull the thick chain, no catch left",
+     "if": {
+      "stone": "1 near",
+      "catch": "none"
+     },
+     "set": {
+      "stone": "B5"
+     }
+    },
+    {
+     "at": "K",
+     "do": "pull the thick chain and haul the stone up",
+     "if": {
+      "stone": [
+       "B2",
+       "B3",
+       "B5"
+      ]
+     },
+     "set": {
+      "stone": "1 near"
+     }
+    },
+    {
+     "at": "V",
+     "do": "creep behind the wall to its far stop",
+     "if": {
+      "wall": "moving"
+     },
+     "set": {
+      "wall": "over the eye"
+     }
+    },
+    {
+     "at": "V",
+     "do": "the wall is hauled back",
+     "if": {
+      "wall": "over the eye",
+      "hauler": "alive"
+     },
+     "set": {
+      "wall": "moving"
+     }
+    },
+    {
+     "at": "V",
+     "do": "kill the hauler",
+     "if": {
+      "hauler": "alive"
+     },
+     "set": {
+      "hauler": "dead"
+     }
+    },
+    {
+     "at": "D1",
+     "do": "stand the shield beside the doorway",
+     "if": {
+      "shield": "rack"
+     },
+     "set": {
+      "shield": "beside the doorway"
+     }
+    },
+    {
+     "at": "D1",
+     "do": "take the shield away",
+     "if": {
+      "shield": "beside the doorway"
+     },
+     "set": {
+      "shield": "rack"
+     }
+    },
+    {
+     "at": "C3",
+     "do": "pull the chain beyond the two doors",
+     "if": {
+      "stone": "B2",
+      "catch": "B2"
+     },
+     "set": {
+      "stone": "B3",
+      "catch": "B3"
+     }
+    },
+    {
+     "at": "C3",
+     "do": "pull it again",
+     "if": {
+      "stone": "B2",
+      "catch": [
+       "B3",
+       "none"
+      ]
+     },
+     "set": {
+      "stone": "B3"
+     }
+    },
+    {
+     "at": "C3",
+     "do": "haul the stone up to the walk",
+     "if": {
+      "stone": [
+       "B3",
+       "B5"
+      ]
+     },
+     "set": {
+      "stone": "B2"
+     }
+    },
+    {
+     "at": "GA",
+     "do": "stop the cart on the slab",
+     "if": {
+      "stone": "B3",
+      "cart": "at the stair end"
+     },
+     "set": {
+      "cart": "on the slab"
+     }
+    },
+    {
+     "at": "GA",
+     "do": "open a light again",
+     "if": {
+      "stone": "B3",
+      "cart": "on the slab"
+     },
+     "set": {
+      "cart": "at the stair end"
+     }
+    },
+    {
+     "at": "L0",
+     "do": "pull the chain by the burnt wall",
+     "if": {
+      "stone": "B3"
+     },
+     "set": {
+      "stone": "B5",
+      "catch": "none"
+     }
+    },
+    {
+     "at": "L0",
+     "do": "pull the chain by the burnt wall again",
+     "if": {
+      "stone": "B5"
+     },
+     "set": {
+      "stone": "B3"
+     }
+    },
+    {
+     "at": "CG",
+     "do": "pull the thick chain from inside the cage",
+     "if": {
+      "stone": "B5"
+     },
+     "set": {
+      "stone": "1 near"
+     }
+    },
+    {
+     "at": "CG",
+     "do": "pull the chain by the bars from inside the cage",
+     "if": {
+      "stone": "1 near"
+     },
+     "set": {
+      "stone": "B5"
+     }
+    },
+    {
+     "at": "Q",
+     "do": "step out of the cage, so that the stone comes down",
+     "if": {
+      "stone": "1 near"
+     },
+     "set": {
+      "stone": "B5"
+     }
+    },
+    {
+     "at": "Q",
+     "do": "call the cage with the chain by the bars",
+     "if": {
+      "stone": "B5"
+     },
+     "set": {
+      "stone": "1 near"
+     }
+    },
+    {
+     "at": "SA",
+     "do": "kill the Sunfed and take the pin",
+     "if": {
+      "stone": "B5"
+     },
+     "set": {
+      "pin": "yes"
+     },
+     "once": true
+    }
    ],
    "needed": [
+    "shut the door at the top of the stair",
     "pull the gallery chain",
-    "pull the thick chain",
-    "let the warden chase you and turn back",
+    "pull the thick chain, the catch under B2",
+    "creep behind the wall to its far stop",
     "stand the shield beside the doorway",
     "pull the chain beyond the two doors",
-    "stop the lizard on the slab",
+    "stop the cart on the slab",
     "pull the chain by the burnt wall",
+    "pull the thick chain from inside the cage",
+    "step out of the cage, so that the stone comes down",
     "kill the Sunfed and take the pin"
    ],
    "boxes": [
-    ["hollow", 28, 12, 24, 24, 0, 50],
-    ["high gallery north", 23, 8, 29, 4, 44, 49],
-    ["high gallery east", 52, 8, 4, 28, 44, 49],
-    ["thick chain room", 50, 39, 6, 4, 44, 48],
-    ["walk", 38, 37, 3, 25, 30, 36],
-    ["room beside the walk", 42, 50, 3, 12, 30, 34],
-    ["room behind the side door", 34, 39, 3, 4, 30, 33.5],
-    ["rack room", 17, 36, 4.5, 6, 34, 38],
-    ["lit room", 19, 26.5, 6, 8.5, 34, 38],
-    ["dark room", 20, 21, 5, 5, 34, 37.4],
-    ["room beyond the two doors", 19, 14, 7, 6, 34, 38],
-    ["garden", 12, 14, 14, 19, 24, 28],
-    ["cell", 13, 37, 11, 7, 24, 27.5],
-    ["low chain room", 17, 36, 8, 8, 16, 20],
-    ["low gallery", 26, 37, 27, 4, 16, 20],
-    ["low end", 54, 37, 4, 4, 16, 20],
-    ["sand", 22, 11, 36, 27, 0, 14],
-    ["quiet room", 24, 41, 10, 4, 0, 4],
-    ["temple room", 26, 3, 9, 7, 0, 5],
-    ["passage and slot", 34, 42, 15, 2, 0, 3],
-    ["slot", 43, 38, 4, 4, 1.2, 2.3]
+    [
+     "hollow",
+     28,
+     12,
+     24,
+     24,
+     0,
+     49.5
+    ],
+    [
+     "high gallery north",
+     23,
+     8,
+     29,
+     4,
+     44,
+     49
+    ],
+    [
+     "high gallery east",
+     52,
+     8,
+     4,
+     28,
+     44,
+     49
+    ],
+    [
+     "walk",
+     38,
+     37,
+     3,
+     25,
+     30,
+     36
+    ],
+    [
+     "room beside the walk",
+     42,
+     50,
+     3,
+     12,
+     30,
+     34
+    ],
+    [
+     "room behind the side door",
+     34,
+     39,
+     3,
+     4,
+     30,
+     33.5
+    ],
+    [
+     "rack room",
+     17,
+     36,
+     4.5,
+     6,
+     34,
+     38
+    ],
+    [
+     "lit room",
+     19,
+     26.5,
+     6,
+     8.5,
+     34,
+     38
+    ],
+    [
+     "dark room",
+     20,
+     21,
+     5,
+     5,
+     34,
+     37.4
+    ],
+    [
+     "room beyond the two doors",
+     19,
+     14,
+     7,
+     6,
+     34,
+     38
+    ],
+    [
+     "garden and the lizard's run",
+     12,
+     14,
+     14,
+     19,
+     24,
+     28
+    ],
+    [
+     "low chain room",
+     17,
+     36,
+     8,
+     8,
+     16,
+     20
+    ],
+    [
+     "low gallery",
+     26,
+     37,
+     27,
+     4,
+     16,
+     20
+    ],
+    [
+     "sand",
+     22,
+     11,
+     36,
+     27,
+     0,
+     14
+    ],
+    [
+     "quiet room",
+     24,
+     41,
+     10,
+     4,
+     0,
+     4
+    ],
+    [
+     "temple room",
+     26,
+     3,
+     9,
+     7,
+     0,
+     5
+    ],
+    [
+     "room at the top of the stair",
+     38,
+     15,
+     4,
+     4,
+     54,
+     57
+    ],
+    [
+     "first stair, upper part",
+     39,
+     7.5,
+     2,
+     7.5,
+     50,
+     57
+    ],
+    [
+     "first stair, lower part",
+     39,
+     2,
+     2,
+     5.5,
+     44,
+     53
+    ],
+    [
+     "carved passage",
+     25,
+     -2,
+     16,
+     4,
+     44,
+     47
+    ],
+    [
+     "foot of the passage",
+     25,
+     2,
+     2,
+     6,
+     44,
+     47
+    ],
+    [
+     "thick chain room",
+     50,
+     39,
+     6,
+     5,
+     44,
+     48
+    ],
+    [
+     "shaft",
+     47,
+     41,
+     3,
+     3,
+     0,
+     48
+    ],
+    [
+     "garden's way out",
+     15,
+     33,
+     2,
+     7,
+     24,
+     27
+    ],
+    [
+     "way to the line",
+     17,
+     38,
+     10,
+     2,
+     24,
+     27
+    ],
+    [
+     "line of wardens",
+     27,
+     36,
+     20,
+     7,
+     24,
+     29.4
+    ],
+    [
+     "way through the shadow",
+     34,
+     43,
+     2,
+     3,
+     24,
+     26.2
+    ],
+    [
+     "cell",
+     28,
+     46,
+     11,
+     7,
+     24,
+     27.5
+    ],
+    [
+     "passage and slot",
+     34,
+     42,
+     13,
+     2,
+     0,
+     3
+    ],
+    [
+     "slot",
+     41,
+     38,
+     4,
+     4,
+     1.2,
+     2.3
+    ]
    ],
    "open": [
-    ["hollow", "high gallery north"],
-    ["hollow", "high gallery east"],
-    ["high gallery north", "high gallery east"],
-    ["hollow", "walk"],
-    ["hollow", "sand"],
-    ["hollow", "low gallery"],
-    ["rack room", "lit room"],
-    ["quiet room", "passage and slot"],
-    ["passage and slot", "slot"],
-    ["slot", "sand"]
+    [
+     "hollow",
+     "high gallery north"
+    ],
+    [
+     "hollow",
+     "high gallery east"
+    ],
+    [
+     "high gallery north",
+     "high gallery east"
+    ],
+    [
+     "hollow",
+     "walk"
+    ],
+    [
+     "hollow",
+     "sand"
+    ],
+    [
+     "hollow",
+     "low gallery"
+    ],
+    [
+     "rack room",
+     "lit room"
+    ],
+    [
+     "quiet room",
+     "passage and slot"
+    ],
+    [
+     "passage and slot",
+     "slot"
+    ],
+    [
+     "slot",
+     "sand"
+    ],
+    [
+     "room at the top of the stair",
+     "first stair, upper part"
+    ],
+    [
+     "first stair, upper part",
+     "first stair, lower part"
+    ],
+    [
+     "first stair, lower part",
+     "carved passage"
+    ],
+    [
+     "carved passage",
+     "foot of the passage"
+    ],
+    [
+     "foot of the passage",
+     "high gallery north"
+    ],
+    [
+     "thick chain room",
+     "shaft"
+    ],
+    [
+     "garden and the lizard's run",
+     "garden's way out"
+    ],
+    [
+     "garden's way out",
+     "way to the line"
+    ],
+    [
+     "way to the line",
+     "line of wardens"
+    ],
+    [
+     "line of wardens",
+     "hollow"
+    ],
+    [
+     "line of wardens",
+     "way through the shadow"
+    ],
+    [
+     "way through the shadow",
+     "cell"
+    ],
+    [
+     "line of wardens",
+     "shaft"
+    ],
+    [
+     "low gallery",
+     "shaft"
+    ],
+    [
+     "passage and slot",
+     "shaft"
+    ]
    ],
    "falls": [
-    ["H", "death", "over the edge of the hollow, 44 m down to the sand"],
-    ["H2", "death", "over the edge of the hollow, 44 m"],
-    ["L1", "death", "over the low wall, 16 m"]
+    [
+     "H",
+     "death",
+     "over the edge of the hollow, 44 m down to the sand"
+    ],
+    [
+     "H2",
+     "death",
+     "over the edge of the hollow, 44 m"
+    ],
+    [
+     "L1",
+     "death",
+     "over the low wall, 16 m"
+    ],
+    [
+     "N",
+     "death",
+     "over the edge of the hollow, 24 m"
+    ]
    ]
   }
  ]
