@@ -1502,7 +1502,7 @@
    "name": "Floating reed and rafts",
    "minor": 4,
    "major": "Uluo, a whole floating town",
-   "note": "Luntoc and Basket Willow would make six, with their islands taken away."
+   "note": "Luntoc would make five, with its island taken away."
   },
   {
    "id": "shaped-earth",
@@ -1521,7 +1521,7 @@
   {
    "id": "xanmeer",
    "name": "In, on or under a xanmeer",
-   "minor": 6,
+   "minor": 7,
    "major": "Tsonac (in building) and Soulrest",
    "note": null
   },

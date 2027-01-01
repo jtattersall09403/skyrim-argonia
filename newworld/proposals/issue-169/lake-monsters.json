@@ -1,0 +1,856 @@
+{
+ "about": "The large beasts of Lake Ulaish between Truowa and Xal-Bok, round the island and in the gaps to the nearest islets. A plan for the next game session: nothing here is built. Written by lake_monsters.py beside it; `--check` proves it. Owner, #169, 2027-01-01: \"The water areas of lake Ulaish are mostly D4 which are probably going to kill you if you swim them (check and make sure we have dangerous lake monsters between truowa and the island).\"",
+ "near_m": 20.0,
+ "widest_gap_m": 18.7,
+ "rules": [
+  "Only what fights in water is used (docs/research/skyrim/minor-place-promises.md, 1b): the crocodiles swim and never leave it, the swamp leviathan swims and walks, slaughterfish and giant leeches swim. No wamasu: the one we hold that can swim cannot attack in water.",
+  "Each is the D4 actor of its base (`<base>@D4` in newworld/sources/world_formids.json), never one that follows the player's level.",
+  "`below_m` is how far under the lake's surface the spot is. The depths are the bed rule's: read the built ground at each spot before it is laid.",
+  "A leviathan can walk ashore, so it stands at least 120 metres from the island. Nothing stands within 30 metres of the island's shore, where Nedhiel's boat comes in, or within 40 metres of Truowa's own water.",
+  "The boat crosses in a fade to black, so nothing needs to be cleared for it.",
+  "Measure on the build machine before laying: how far off each of the two notices a swimmer (foes.reach_m of its record). The spacing is made for 20 metres; if either notices at less, add to the ring and the rows until `--check` holds at the measured figure (NEAR).",
+  "Measure too that the crocodiles' and the leviathan's factions do not fight each other. If they do, give both the lake's own faction."
+ ],
+ "spots": [
+  {
+   "id": "ring-1",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2042.7,
+    1495.6
+   ],
+   "x": 49700,
+   "y": -19580,
+   "cell": [
+    12,
+    -5
+   ],
+   "depth_m": 8.7,
+   "below_m": 4.4,
+   "from_island_shore_m": 43
+  },
+  {
+   "id": "ring-2",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2031.3,
+    1500.1
+   ],
+   "x": 47364,
+   "y": -20507,
+   "cell": [
+    11,
+    -6
+   ],
+   "depth_m": 8.8,
+   "below_m": 4.4,
+   "from_island_shore_m": 44
+  },
+  {
+   "id": "ring-3",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2019.0,
+    1499.9
+   ],
+   "x": 44852,
+   "y": -20469,
+   "cell": [
+    10,
+    -5
+   ],
+   "depth_m": 8.9,
+   "below_m": 4.5,
+   "from_island_shore_m": 45
+  },
+  {
+   "id": "ring-4",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2007.7,
+    1495.1
+   ],
+   "x": 42545,
+   "y": -19472,
+   "cell": [
+    10,
+    -5
+   ],
+   "depth_m": 11.6,
+   "below_m": 5,
+   "from_island_shore_m": 58
+  },
+  {
+   "id": "ring-5",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    1999.2,
+    1486.3
+   ],
+   "x": 40795,
+   "y": -17669,
+   "cell": [
+    9,
+    -5
+   ],
+   "depth_m": 12.0,
+   "below_m": 5,
+   "from_island_shore_m": 60
+  },
+  {
+   "id": "ring-6",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    1994.7,
+    1474.9
+   ],
+   "x": 39868,
+   "y": -15333,
+   "cell": [
+    9,
+    -4
+   ],
+   "depth_m": 11.4,
+   "below_m": 5,
+   "from_island_shore_m": 57
+  },
+  {
+   "id": "ring-7",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    1994.9,
+    1462.6
+   ],
+   "x": 39906,
+   "y": -12821,
+   "cell": [
+    9,
+    -4
+   ],
+   "depth_m": 10.5,
+   "below_m": 5,
+   "from_island_shore_m": 53
+  },
+  {
+   "id": "ring-8",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    1999.7,
+    1451.3
+   ],
+   "x": 40903,
+   "y": -10514,
+   "cell": [
+    9,
+    -3
+   ],
+   "depth_m": 8.4,
+   "below_m": 4.2,
+   "from_island_shore_m": 42
+  },
+  {
+   "id": "ring-9",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2008.5,
+    1442.8
+   ],
+   "x": 42706,
+   "y": -8764,
+   "cell": [
+    10,
+    -3
+   ],
+   "depth_m": 8.1,
+   "below_m": 4.1,
+   "from_island_shore_m": 41
+  },
+  {
+   "id": "ring-10",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2019.9,
+    1438.3
+   ],
+   "x": 45042,
+   "y": -7838,
+   "cell": [
+    10,
+    -2
+   ],
+   "depth_m": 9.4,
+   "below_m": 4.7,
+   "from_island_shore_m": 47
+  },
+  {
+   "id": "ring-11",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2032.2,
+    1438.5
+   ],
+   "x": 47554,
+   "y": -7876,
+   "cell": [
+    11,
+    -2
+   ],
+   "depth_m": 10.9,
+   "below_m": 5,
+   "from_island_shore_m": 55
+  },
+  {
+   "id": "ring-12",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2043.5,
+    1443.3
+   ],
+   "x": 49861,
+   "y": -8872,
+   "cell": [
+    12,
+    -3
+   ],
+   "depth_m": 10.9,
+   "below_m": 5,
+   "from_island_shore_m": 54
+  },
+  {
+   "id": "ring-13",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2052.0,
+    1452.1
+   ],
+   "x": 51611,
+   "y": -10675,
+   "cell": [
+    12,
+    -3
+   ],
+   "depth_m": 12.1,
+   "below_m": 5,
+   "from_island_shore_m": 60
+  },
+  {
+   "id": "ring-14",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2056.5,
+    1463.5
+   ],
+   "x": 52537,
+   "y": -13011,
+   "cell": [
+    12,
+    -4
+   ],
+   "depth_m": 11.0,
+   "below_m": 5,
+   "from_island_shore_m": 55
+  },
+  {
+   "id": "ring-15",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2056.3,
+    1475.8
+   ],
+   "x": 52500,
+   "y": -15523,
+   "cell": [
+    12,
+    -4
+   ],
+   "depth_m": 10.0,
+   "below_m": 5.0,
+   "from_island_shore_m": 50
+  },
+  {
+   "id": "ring-16",
+   "part": "ring",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2051.5,
+    1487.1
+   ],
+   "x": 51503,
+   "y": -17830,
+   "cell": [
+    12,
+    -5
+   ],
+   "depth_m": 9.6,
+   "below_m": 4.8,
+   "from_island_shore_m": 48
+  },
+  {
+   "id": "crossing-1",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2084.4,
+    1495.5
+   ],
+   "x": 58250,
+   "y": -19551,
+   "cell": [
+    14,
+    -5
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 144
+  },
+  {
+   "id": "crossing-2",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2075.8,
+    1503.8
+   ],
+   "x": 56492,
+   "y": -21257,
+   "cell": [
+    13,
+    -6
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 132
+  },
+  {
+   "id": "crossing-3",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2067.3,
+    1512.1
+   ],
+   "x": 54734,
+   "y": -22963,
+   "cell": [
+    13,
+    -6
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 130
+  },
+  {
+   "id": "crossing-4",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2058.7,
+    1520.5
+   ],
+   "x": 52976,
+   "y": -24670,
+   "cell": [
+    12,
+    -7
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 130
+  },
+  {
+   "id": "crossing-5",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2050.1,
+    1528.8
+   ],
+   "x": 51217,
+   "y": -26376,
+   "cell": [
+    12,
+    -7
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 139
+  },
+  {
+   "id": "crossing-6",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2099.3,
+    1519.1
+   ],
+   "x": 61296,
+   "y": -24399,
+   "cell": [
+    14,
+    -6
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 217
+  },
+  {
+   "id": "crossing-7",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2090.7,
+    1527.5
+   ],
+   "x": 59538,
+   "y": -26105,
+   "cell": [
+    14,
+    -7
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 210
+  },
+  {
+   "id": "crossing-8",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2082.1,
+    1535.8
+   ],
+   "x": 57780,
+   "y": -27811,
+   "cell": [
+    14,
+    -7
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 209
+  },
+  {
+   "id": "crossing-9",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2073.5,
+    1544.1
+   ],
+   "x": 56021,
+   "y": -29517,
+   "cell": [
+    13,
+    -8
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 213
+  },
+  {
+   "id": "crossing-10",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2065.0,
+    1552.5
+   ],
+   "x": 54263,
+   "y": -31223,
+   "cell": [
+    13,
+    -8
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 220
+  },
+  {
+   "id": "crossing-11",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2124.9,
+    1537.2
+   ],
+   "x": 66537,
+   "y": -28091,
+   "cell": [
+    16,
+    -7
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 307
+  },
+  {
+   "id": "crossing-12",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2116.3,
+    1545.5
+   ],
+   "x": 64779,
+   "y": -29797,
+   "cell": [
+    15,
+    -8
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 303
+  },
+  {
+   "id": "crossing-13",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2107.7,
+    1553.8
+   ],
+   "x": 63021,
+   "y": -31504,
+   "cell": [
+    15,
+    -8
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 298
+  },
+  {
+   "id": "crossing-14",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh01",
+   "count": 1,
+   "px": [
+    2099.1,
+    1562.2
+   ],
+   "x": 61263,
+   "y": -33210,
+   "cell": [
+    14,
+    -9
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 301
+  },
+  {
+   "id": "crossing-15",
+   "part": "crossing",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2090.5,
+    1570.5
+   ],
+   "x": 59504,
+   "y": -34916,
+   "cell": [
+    14,
+    -9
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 303
+  },
+  {
+   "id": "deep-1",
+   "part": "deep",
+   "kind": "swamp-leviathan",
+   "base": "King of the Murkmire.esp:SwampLeviathan",
+   "count": 1,
+   "px": [
+    2097.0,
+    1542.8
+   ],
+   "x": 60827,
+   "y": -29243,
+   "cell": [
+    14,
+    -8
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 255
+  },
+  {
+   "id": "deep-2",
+   "part": "deep",
+   "kind": "swamp-leviathan",
+   "base": "King of the Murkmire.esp:SwampLeviathan",
+   "count": 1,
+   "px": [
+    1962.9,
+    1452.4
+   ],
+   "x": 33356,
+   "y": -10730,
+   "cell": [
+    8,
+    -3
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 147
+  },
+  {
+   "id": "deep-3",
+   "part": "deep",
+   "kind": "swamp-leviathan",
+   "base": "King of the Murkmire.esp:SwampLeviathan",
+   "count": 1,
+   "px": [
+    2094.9,
+    1450.6
+   ],
+   "x": 60402,
+   "y": -10368,
+   "cell": [
+    14,
+    -3
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 172
+  },
+  {
+   "id": "gaps-1",
+   "part": "gaps",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2039.4,
+    1431.3
+   ],
+   "x": 49028,
+   "y": -6410,
+   "cell": [
+    11,
+    -2
+   ],
+   "depth_m": 13.2,
+   "below_m": 5,
+   "from_island_shore_m": 80
+  },
+  {
+   "id": "gaps-2",
+   "part": "gaps",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    2006.7,
+    1506.4
+   ],
+   "x": 42326,
+   "y": -21781,
+   "cell": [
+    10,
+    -6
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 83
+  },
+  {
+   "id": "gaps-3",
+   "part": "gaps",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    1993.1,
+    1498.5
+   ],
+   "x": 39544,
+   "y": -20168,
+   "cell": [
+    9,
+    -5
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 97
+  },
+  {
+   "id": "gaps-4",
+   "part": "gaps",
+   "kind": "crocodile",
+   "base": "King of the Murkmire.esp:EncCrocodileBlackMarsh02",
+   "count": 1,
+   "px": [
+    1982.5,
+    1488.4
+   ],
+   "x": 37378,
+   "y": -18101,
+   "cell": [
+    9,
+    -5
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 105
+  },
+  {
+   "id": "small-1",
+   "part": "small",
+   "kind": "slaughterfish",
+   "base": "Skyrim.esm:EncSlaughterfish",
+   "count": 4,
+   "px": [
+    2072.6,
+    1523.6
+   ],
+   "x": 55837,
+   "y": -25307,
+   "cell": [
+    13,
+    -7
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 163
+  },
+  {
+   "id": "small-2",
+   "part": "small",
+   "kind": "slaughterfish",
+   "base": "Skyrim.esm:EncSlaughterfish",
+   "count": 4,
+   "px": [
+    2111.9,
+    1564.0
+   ],
+   "x": 63881,
+   "y": -33596,
+   "cell": [
+    15,
+    -9
+   ],
+   "depth_m": 15.0,
+   "below_m": 5,
+   "from_island_shore_m": 329
+  },
+  {
+   "id": "small-3",
+   "part": "small",
+   "kind": "giant-leech",
+   "base": "BirbWalker21_Leeches.esp:BW21_EncLeechGiant0",
+   "count": 2,
+   "px": [
+    2041.7,
+    1436.9
+   ],
+   "x": 49506,
+   "y": -7553,
+   "cell": [
+    12,
+    -2
+   ],
+   "depth_m": 13.9,
+   "below_m": 5,
+   "from_island_shore_m": 69
+  },
+  {
+   "id": "small-4",
+   "part": "small",
+   "kind": "giant-leech",
+   "base": "BirbWalker21_Leeches.esp:BW21_EncLeechGiant0",
+   "count": 2,
+   "px": [
+    2001.7,
+    1496.2
+   ],
+   "x": 41299,
+   "y": -19711,
+   "cell": [
+    10,
+    -5
+   ],
+   "depth_m": 14.8,
+   "below_m": 5,
+   "from_island_shore_m": 74
+  }
+ ]
+}

@@ -657,8 +657,12 @@
 {"place_id":"outpost-7-m69","seq":1,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.voriplasm-bantam-guar","rests":"A voriplasm is a pool of living slime that slides out to feed and leaves the bones."}
 {"place_id":"outpost-7-m69","seq":2,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Building; Craft and materials","rests":"Settlements of Murkmire are woven from reeds, and sturdy weaving is a guarded craft."}
 {"place_id":"outpost-7-m69","seq":3,"rests":"A village lives round the walls of such a grove, out of the wind."}
-{"place_id":"outpost-9-m85","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","rests":"Argonians train living root and wood into shape."}
-{"place_id":"outpost-9-m85","seq":1,"rests":"A family trained one willow into a house. Its roots have gathered so much reed and mud that the tree floats on an island of its own."}
+{"place_id":"outpost-9-m85","seq":0,"source_id":"dossier-story-lore-regions-secondary-settlements-md-30","locator":"Norg-Tzel","rests":"Norg-Tzel is a cursed island with a xanmeer on it, in which one dangerous thing was shut away."}
+{"place_id":"outpost-9-m85","seq":1,"source_id":"dossier-story-lore-topics-material-culture-md-37","locator":"Building","rests":"Xanmeers are stepped pyramids, far larger inside than they look and full of traps that still work."}
+{"place_id":"outpost-9-m85","seq":2,"source_id":"dossier-story-lore-topics-moving-things-md-22","rests":"Argonians cannot drown, so dry rooms and air serve other people."}
+{"place_id":"outpost-9-m85","seq":3,"source_id":"dossier-docs-research-place-names-md-39","rests":"The old builders called a xanmeer a bowl, as at Vakka-Bok, the bowl of the sun."}
+{"place_id":"outpost-9-m85","seq":4,"source_id":"dossier-story-lore-topics-fauna-hazards-md-15","locator":"Apex and set-piece creatures","rests":"Swamp leviathans and crocodiles two men long are among the worst beasts of the marsh."}
+{"place_id":"outpost-9-m85","seq":5,"rests":"The builders of this island xanmeer put most of it below the lake, where only those who breathe water could easily reach it."}
 {"place_id":"outpost-m1-m61","seq":0,"source_id":"dossier-story-lore-regions-murkmire-md","locator":"Notable places: Ixtaxh Xanmeer","rests":"a xanmeer buried until its topmost chamber alone stood above the silt"}
 {"place_id":"outpost-m1-m61","seq":1,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Building","rests":"that Argonians look after the old xanmeers as warnings"}
 {"place_id":"outpost-m1-m61","seq":2,"source_id":"uesp-lore-turtle","rests":"the turtles that pre-Duskfall Argonians carved in amber, and what collectors pay for them"}

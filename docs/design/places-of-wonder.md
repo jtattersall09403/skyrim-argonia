@@ -223,7 +223,7 @@ inside the place.
 | **Afloat** | 4 | Rafts, boats and beds of reed moored together. Hixinoag drifts on the caravan route (`regions/secondary-settlements.md`). Real one: the reed islands of Lake Titicaca | rafts, reed ground, moored boats that may bob, a floor that lies still | still water |
 | **Shaped earth** | 10 | Connected clay: domes, stairs, walls, kilns, tunnels. Shadowfen's mud huts (`topics/material-culture.md`) | clay masses with rooms in them | a bank or a mound |
 | **Woven reed** | 9 | One very large light thing of reed over bent poles. Murkmire weaves its houses (`topics/material-culture.md`) | hoops, thatch, screens | any low ground |
-| **On, in or under a xanmeer** | 6 | A pyramid lived in, buried, cut open, stormed, flooded or upside down (`topics/material-culture.md`) | stepped stone, halls, reed houses upon it | a mound, or ground to bury it in |
+| **On, in or under a xanmeer** | 7 | A pyramid lived in, buried, cut open, stormed, flooded or upside down (`topics/material-culture.md`) | stepped stone, halls, reed houses upon it | a mound, or ground to bury it in |
 | **Bone, shell and carapace** | 10 | Lived in or worked. Rats hollow out a swamp leviathan's remains (`topics/fauna-hazards.md`); a strider's shell carries passengers | the remains at a size that the lore records | shore, mire or bank |
 | **Under great fungus** | 2 | Halls beneath caps, with lit gardens. The Telvanni way of building is never copied | stems, caps, white halls | damp dark ground |
 | **Ships on land** | 6 | Hulls upturned, stranded, sliced or taken apart and lived in | hulls and parts of them | a shore, or a river that has moved |
@@ -269,7 +269,7 @@ places of a rare form (cliff, pit, trunk, canopy, half in the water) are within 
 | Chixathe Mesa | 13 | cliff: Sawbeak Cliff; pit or sinkhole: **Sunken Grove**, **Hirecan** (also half in the water); flooded pit: Daystone Cut; canopy: **Cypress Edge**; xanmeer: Ayiin; bone and shell: Jawbone Kiln; delve: Undercut Hill |
 | Hatandros Bight | 8 | canopy: Yuva-Goli; delve: Coldbrine Mine |
 | Kotherra Mangroves | 5 | living root: Leafstone Shrine; afloat: Hixinoag; delve: Ropewalk |
-| Lake Ulaish | 7 | hollow trunk: **Heartwood**; shaped earth: Marzai; bone and shell: The Ribcage |
+| Lake Ulaish | 7 | hollow trunk: **Heartwood**; shaped earth: Marzai; bone and shell: The Ribcage; xanmeer: Xal-Bok |
 | Murkwood | 11 | living root: Bled Root, The Spine; half in the water: **Nemeon**; shaped earth: Clay-Face Mere; xanmeer: Tumbled Xanmeer; bone and shell: Black-Bone Ferry; delve: Wamasu-Uxith, White-Tooth Mound, Medusa Fig, Thtithil-Gah |
 | Nha Enasa | 10 | half in the water: **Shellcutters' Landing**; shaped earth: Armanias; woven reed: Xal-Jum, Long Blind; delve: Boatbuilders' Slip, Ring Cairn, Knocking Gate |
 | Nushara Bayou | 9 | canopy: Oju; afloat: Xi-Inou; shaped earth: Badal; woven reed: Siluo, Tapauo; bone and shell: Inoio, Shalaia; delve: Dralas Tomb |

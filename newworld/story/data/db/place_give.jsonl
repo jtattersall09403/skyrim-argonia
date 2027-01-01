@@ -1221,14 +1221,8 @@
 {"place_id":"outpost-7-m69","seq":4,"give_kind_id":"harvest-common","detail":"ferns and mushrooms on the floor of the wood","count":5}
 {"place_id":"outpost-7-m69","seq":5,"give_kind_id":"cooking-pot","detail":"a cooking pot on the middle of the ledge","count":1}
 {"place_id":"outpost-7-m69","seq":6,"give_kind_id":"free-bed","detail":"a hammock in the last house on the ledge","count":1}
-{"place_id":"outpost-9-m85","seq":0,"give_kind_id":"unique-item","detail":"the Green Shield, a light round shield grown in one piece on the tree, which makes its bearer better at blocking, still on its stem above the dry shelf of the trap","count":1}
-{"place_id":"outpost-9-m85","seq":1,"give_kind_id":"combat-creature","detail":"giant leeches in the root-trap, waist deep","count":4,"reward_kind_id":"treasure","setting":"interior"}
-{"place_id":"outpost-9-m85","seq":2,"give_kind_id":"treasure","detail":"a bundle caught in the back of the trap, with a drowned trader's gold, garnets and glass arrows","count":1}
-{"place_id":"outpost-9-m85","seq":3,"give_kind_id":"trader-innkeeper","detail":"the aunt: hot eel pie and willow beer that restore health and stamina, and willow-bark salves","count":1}
-{"place_id":"outpost-9-m85","seq":4,"give_kind_id":"inn-room","detail":"the second room, let to travellers","count":1}
-{"place_id":"outpost-9-m85","seq":5,"give_kind_id":"fishing","detail":"fishing for eels from the kitchen step","count":1}
-{"place_id":"outpost-9-m85","seq":6,"give_kind_id":"harvest-common","detail":"willow bark and lake reeds","count":4}
-{"place_id":"outpost-9-m85","seq":7,"give_kind_id":"combat-creature","detail":"slaughterfish round the island","count":3,"reward_kind_id":"treasure"}
+{"place_id":"outpost-9-m85","seq":0,"give_kind_id":"unique-item","detail":"the Carver's Gourd, which throws a splash of water that staggers whatever it hits and puts out fire, and fills again at any water, deep inside","count":1}
+{"place_id":"outpost-9-m85","seq":1,"give_kind_id":"treasure","detail":"a drowned trader's bundle in a sunken boat, with gold, garnets and glass arrows","count":1}
 {"place_id":"outpost-m1-m61","seq":0,"give_kind_id":"treasure","detail":"amber turtles, carved before the Duskfall and worth a great deal to any trader, on the offering shelves of the great gate at the pyramid's foot","count":5}
 {"place_id":"outpost-m1-m61","seq":1,"give_kind_id":"combat-creature","detail":"pale spiders on the terraces below the fourth","count":8,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"outpost-m1-m61","seq":2,"give_kind_id":"trader-general","detail":"the trader under the striped awning sells jade necklaces that ease the breath, torches, arrows, healing potions, lockpicks and food","count":1}
@@ -1332,6 +1326,7 @@
 {"place_id":"outpost-m21-m74","seq":2,"give_kind_id":"combat-creature","detail":"snakes in the wet end of the root room","count":3,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"outpost-m21-m74","seq":3,"give_kind_id":"treasure","detail":"the dead raider's bag of silver among the roots","count":1}
 {"place_id":"outpost-m21-m74","seq":4,"give_kind_id":"free-bed","detail":"a guest's bed in the second reed house","count":1}
+{"place_id":"outpost-m21-m74","seq":5,"give_kind_id":"unique-item","detail":"the Green Shield, a light round shield grown in one piece on the willow, which makes its bearer better at blocking, still on its stem at the look-out behind the tallest warrior's shoulder","count":1}
 {"place_id":"outpost-m22-m98","seq":0,"give_kind_id":"unique-item","detail":"the Kothringi Knife, a dagger with a grip of plaited metal rope that takes the magicka of whoever it cuts, on the drowned hearth of the round house","count":1}
 {"place_id":"outpost-m22-m98","seq":1,"give_kind_id":"combat-creature","detail":"the crocodile penned in the round house","count":1,"reward_kind_id":"unique-item","setting":"interior"}
 {"place_id":"outpost-m22-m98","seq":2,"give_kind_id":"trader-general","detail":"the elder son, who sells his grandmother's quiet boots of fish skin, smoked fish, fishing spears, bone arrows and river herbs for potions","count":1}
@@ -1829,15 +1824,15 @@
 {"place_id":"truowa","seq":2,"give_kind_id":"trader-blacksmith","detail":"the harbour smith: tridents, spears and scaled armour light enough to swim in, with iron and steel","count":1}
 {"place_id":"truowa","seq":3,"give_kind_id":"trader-clothier","detail":"a clothier from Lilmoth's coast: oilskin coats, light robes, sandals and hoods","count":1}
 {"place_id":"truowa","seq":4,"give_kind_id":"trader-apothecary","detail":"the diver's herb seller: waterbreathing potions and tomes, sap and healing herbs","count":1}
-{"place_id":"truowa","seq":5,"give_kind_id":"trader-innkeeper","detail":"the quay tavern, half way up the front stair: fish stew, rice and ale","count":1}
-{"place_id":"truowa","seq":6,"give_kind_id":"inn-room","detail":"the quay tavern","count":1}
+{"place_id":"truowa","seq":5,"give_kind_id":"trader-innkeeper","detail":"Hums-at-Dusk, who runs the Half-Stair, the tavern half way up the quay stair: hot eel pie and fish stew, with rice, ale, willow beer and brandy, open every evening","count":1}
+{"place_id":"truowa","seq":6,"give_kind_id":"inn-room","detail":"the back room of the Half-Stair","count":1}
 {"place_id":"truowa","seq":7,"give_kind_id":"fence","detail":"a smuggler at the back of the harbour, under the town","count":1}
 {"place_id":"truowa","seq":8,"give_kind_id":"forge","detail":"the harbour smithy","count":1}
 {"place_id":"truowa","seq":9,"give_kind_id":"anvil","detail":"the harbour smithy","count":1}
 {"place_id":"truowa","seq":10,"give_kind_id":"armour-workbench","detail":"the harbour smithy","count":1}
 {"place_id":"truowa","seq":11,"give_kind_id":"grindstone","detail":"the harbour smithy","count":1}
 {"place_id":"truowa","seq":12,"give_kind_id":"tanning-rack","detail":"the harbour smithy","count":1}
-{"place_id":"truowa","seq":13,"give_kind_id":"cooking-pot","detail":"the quay tavern","count":1}
+{"place_id":"truowa","seq":13,"give_kind_id":"cooking-pot","detail":"the Half-Stair","count":1}
 {"place_id":"truowa","seq":14,"give_kind_id":"trainer","detail":"Expert Speech (a council merchant)","count":1}
 {"place_id":"truowa","seq":15,"give_kind_id":"trainer","detail":"Journeyman Light Armor (the harbour watch captain)","count":1}
 {"place_id":"truowa","seq":16,"give_kind_id":"fishing","detail":"the quay","count":1}

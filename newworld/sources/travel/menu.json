@@ -1271,10 +1271,6 @@
    "title": "Lake Ulaish (1 of 2)",
    "buttons": [
     {
-     "label": "Basket Willow",
-     "cell": "ANWBasketWillow"
-    },
-    {
      "label": "Fort Gysilla",
      "cell": "ANWFortGysilla"
     },
@@ -1295,6 +1291,10 @@
      "cell": "ANWMarzai"
     },
     {
+     "label": "The Ribcage",
+     "cell": "ANWTheRibcage"
+    },
+    {
      "label": "More...",
      "page": "r-lake-ulaish-2"
     },
@@ -1308,12 +1308,12 @@
    "title": "Lake Ulaish (2 of 2)",
    "buttons": [
     {
-     "label": "The Ribcage",
-     "cell": "ANWTheRibcage"
-    },
-    {
      "label": "Truowa",
      "cell": "ANWTruowa"
+    },
+    {
+     "label": "Xal-Bok",
+     "cell": "ANWXalBok"
     },
     {
      "label": "Yalugo",

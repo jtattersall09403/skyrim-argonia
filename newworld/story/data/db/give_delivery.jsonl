@@ -1221,14 +1221,8 @@
 {"place_id":"outpost-7-m69","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: ferns and mushrooms on the floor of the wood)"}
 {"place_id":"outpost-7-m69","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot on the middle of the ledge)"}
 {"place_id":"outpost-7-m69","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a hammock in the last house on the ledge)"}
-{"place_id":"outpost-9-m85","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Green Shield, a light round shield grown in one piece on the tree, which makes its bearer better at blocking, still on its stem above the dry shelf of the trap)"}
-{"place_id":"outpost-9-m85","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant leeches in the root-trap, waist deep)"}
-{"place_id":"outpost-9-m85","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a bundle caught in the back of the trap, with a drowned trader's gold, garnets and glass arrows)"}
-{"place_id":"outpost-9-m85","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the aunt: hot eel pie and willow beer that restore health and stamina, and willow-bark salves)"}
-{"place_id":"outpost-9-m85","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: the second room, let to travellers)"}
-{"place_id":"outpost-9-m85","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing for eels from the kitchen step)"}
-{"place_id":"outpost-9-m85","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: willow bark and lake reeds)"}
-{"place_id":"outpost-9-m85","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish round the island)"}
+{"place_id":"outpost-9-m85","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Carver's Gourd, which throws a splash of water that staggers whatever it hits and puts out fire, and fills again at any water, deep inside)"}
+{"place_id":"outpost-9-m85","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a drowned trader's bundle in a sunken boat, with gold, garnets and glass arrows)"}
 {"place_id":"outpost-m1-m61","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: amber turtles, carved before the Duskfall and worth a great deal to any trader, on the offering shelves of the great gate at the pyramid's foot)"}
 {"place_id":"outpost-m1-m61","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: pale spiders on the terraces below the fourth)"}
 {"place_id":"outpost-m1-m61","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the trader under the striped awning sells jade necklaces that ease the breath, torches, arrows, healing potions, lockpicks and food)"}
@@ -1332,6 +1326,7 @@
 {"place_id":"outpost-m21-m74","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: snakes in the wet end of the root room)"}
 {"place_id":"outpost-m21-m74","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the dead raider's bag of silver among the roots)"}
 {"place_id":"outpost-m21-m74","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a guest's bed in the second reed house)"}
+{"place_id":"outpost-m21-m74","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Green Shield, a light round shield grown in one piece on the willow, which makes its bearer better at blocking, still on its stem at the look-out behind the tallest warrior's shoulder)"}
 {"place_id":"outpost-m22-m98","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Kothringi Knife, a dagger with a grip of plaited metal rope that takes the magicka of whoever it cuts, on the drowned hearth of the round house)"}
 {"place_id":"outpost-m22-m98","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the crocodile penned in the round house)"}
 {"place_id":"outpost-m22-m98","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the elder son, who sells his grandmother's quiet boots of fish skin, smoked fish, fishing spears, bone arrows and river herbs for potions)"}
@@ -1829,15 +1824,15 @@
 {"place_id":"truowa","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the harbour smith: tridents, spears and scaled armour light enough to swim in, with iron and steel)"}
 {"place_id":"truowa","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-clothier: a clothier from Lilmoth's coast: oilskin coats, light robes, sandals and hoods)"}
 {"place_id":"truowa","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: the diver's herb seller: waterbreathing potions and tomes, sap and healing herbs)"}
-{"place_id":"truowa","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the quay tavern, half way up the front stair: fish stew, rice and ale)"}
-{"place_id":"truowa","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: the quay tavern)"}
+{"place_id":"truowa","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: Hums-at-Dusk, who runs the Half-Stair, the tavern half way up the quay stair: hot eel pie and fish stew, with rice, ale, willow beer and brandy, open every evening)"}
+{"place_id":"truowa","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: the back room of the Half-Stair)"}
 {"place_id":"truowa","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fence: a smuggler at the back of the harbour, under the town)"}
 {"place_id":"truowa","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the harbour smithy)"}
 {"place_id":"truowa","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (anvil: the harbour smithy)"}
 {"place_id":"truowa","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: the harbour smithy)"}
 {"place_id":"truowa","give_seq":11,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: the harbour smithy)"}
 {"place_id":"truowa","give_seq":12,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: the harbour smithy)"}
-{"place_id":"truowa","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the quay tavern)"}
+{"place_id":"truowa","give_seq":13,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the Half-Stair)"}
 {"place_id":"truowa","give_seq":14,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Expert Speech (a council merchant))"}
 {"place_id":"truowa","give_seq":15,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Light Armor (the harbour watch captain))"}
 {"place_id":"truowa","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: the quay)"}

@@ -159,6 +159,20 @@
    "cite": "story/lore/topics/fauna-hazards.md#Everyday hazards (giant leeches)"
   },
   {
+   "kind": "swamp-leviathan",
+   "size_class": "giant",
+   "hostility": "hostile",
+   "habitat": "water-fresh",
+   "time": "any",
+   "group": [
+    1,
+    1
+   ],
+   "signature": false,
+   "asset": "bmv",
+   "cite": "story/lore/topics/fauna-hazards.md#Apex and set-piece creatures ; newworld/story/data/db/region_note.jsonl#lake-ulaish/ecology"
+  },
+  {
    "kind": "wamasu",
    "size_class": "giant",
    "hostility": "hostile",

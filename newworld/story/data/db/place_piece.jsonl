@@ -521,10 +521,11 @@
 {"place_id":"outpost-7-m69","seq":2,"kind":"piece","piece":"tall narrow tree seen from above and below"}
 {"place_id":"outpost-7-m69","seq":3,"kind":"piece","piece":"reptile-headed lintel and door"}
 {"place_id":"outpost-7-m69","seq":4,"kind":"piece","piece":"carved plan floor with basins"}
-{"place_id":"outpost-9-m85","seq":0,"kind":"piece","piece":"woven willow room, in four sizes"}
-{"place_id":"outpost-9-m85","seq":1,"kind":"piece","piece":"hanging crown"}
-{"place_id":"outpost-9-m85","seq":2,"kind":"piece","piece":"root net seen from below"}
-{"place_id":"outpost-9-m85","seq":3,"kind":"piece","piece":"long mooring root"}
+{"place_id":"outpost-9-m85","seq":0,"kind":"piece","piece":"stepped foot in four courses, at most 46 metres square"}
+{"place_id":"outpost-9-m85","seq":1,"kind":"piece","piece":"bowl of stone courses that lean outward, in four corners and a straight"}
+{"place_id":"outpost-9-m85","seq":2,"kind":"piece","piece":"still sheet of rain water for the bowl"}
+{"place_id":"outpost-9-m85","seq":3,"kind":"piece","piece":"carved eye as wide as a fishing boat is long, over a tall doorway"}
+{"place_id":"outpost-9-m85","seq":4,"kind":"piece","piece":"low stone landing for one boat"}
 {"place_id":"outpost-m1-m61","seq":0,"kind":"piece","piece":"a small top gate with a worn turtle on the lintel"}
 {"place_id":"outpost-m1-m61","seq":1,"kind":"piece","piece":"the same turtle as large as a house, over the great gate"}
 {"place_id":"outpost-m1-m61","seq":2,"kind":"piece","piece":"cavern walls of banded silt with a root roof"}
@@ -792,6 +793,7 @@
 {"place_id":"truowa","seq":1,"kind":"piece","piece":"floor section with a light hole, a stair and a hoist"}
 {"place_id":"truowa","seq":2,"kind":"piece","piece":"narrow plastered house, five fronts"}
 {"place_id":"truowa","seq":3,"kind":"piece","piece":"crane-house over a trapdoor"}
+{"place_id":"truowa","seq":4,"kind":"piece","piece":"tavern half way up a stair, open to it along one side"}
 {"place_id":"tselan","seq":0,"kind":"piece","piece":"terrace house whose roof is a street, on a xanmeer's step"}
 {"place_id":"tselan","seq":1,"kind":"piece","piece":"roofed Velothi street with shopfronts and smoke-holes"}
 {"place_id":"tselan","seq":2,"kind":"piece","piece":"stone quay crane"}

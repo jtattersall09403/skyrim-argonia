@@ -134,8 +134,8 @@
 {"place_id":"outpost-6-m77","seq":1,"word":"fig","means":"the tree","source":"plain English"}
 {"place_id":"outpost-7-m69","seq":0,"word":"sunken","means":"below the level of the grass","source":"plain English"}
 {"place_id":"outpost-7-m69","seq":1,"word":"grove","means":"the wood in the hole","source":"plain English"}
-{"place_id":"outpost-9-m85","seq":0,"word":"basket","means":"the woven rooms, and the trap below","source":"plain English for what is seen there"}
-{"place_id":"outpost-9-m85","seq":1,"word":"willow","means":"the tree that the house is","source":"plain English for what is seen there"}
+{"place_id":"outpost-9-m85","seq":0,"word":"xal","means":"sacred","source":"story/lore/topics/material-culture.md (Language notes); docs/research/place-names.md"}
+{"place_id":"outpost-9-m85","seq":1,"word":"bok","means":"bowl","source":"book The Sharper Tongue: A Jel Primer; docs/research/place-names.md"}
 {"place_id":"outpost-m1-m61","seq":0,"word":"Turtle","means":"the stone turtle on the lintel","source":"plain English for what is carved there"}
 {"place_id":"outpost-m1-m61","seq":1,"word":"Gate","means":"a way in between two posts","source":"plain English for what stands there"}
 {"place_id":"outpost-m11-m102","seq":0,"word":"black","means":"the colour of the smoked clay","source":"plain English"}

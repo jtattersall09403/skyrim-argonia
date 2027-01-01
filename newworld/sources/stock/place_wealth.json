@@ -2005,15 +2005,15 @@
   },
   {
    "id": "outpost-9-m85",
-   "name": "Basket Willow",
-   "disposition_id": "friendly",
-   "reward_band_id": "D4",
-   "danger_tier": "T4",
-   "wealth_score": 26,
-   "band": "P1",
+   "name": "Xal-Bok",
+   "disposition_id": "abandoned",
+   "reward_band_id": "D2",
+   "danger_tier": "T2",
+   "wealth_score": null,
+   "band": null,
    "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 26 = outpost 6 + importance 2 10 + population 5 8 + trade 2 (0 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D4 T4)",
+   "ceiling_tier": "T2",
+   "why": "abandoned: no residents' wealth; the reward band D2 sets it (T2 at the hardest spot, T1 along the way)",
    "owner": null
   },
   {

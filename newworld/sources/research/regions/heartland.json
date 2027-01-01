@@ -254,7 +254,7 @@
     },
     {
      "aspect": "history",
-     "text": "No song or stake about the lake survives from before the Empire. The interior rivers pool here, so traders met on its shores long before the Empire built a post at Gysilla.",
+     "text": "No song or stake about the lake survives from before the Empire, though a xanmeer older than the Duskfall stands on an island in the middle of it. The interior rivers pool here, so traders met on its shores long before the Empire built a post at Gysilla.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -369,7 +369,7 @@
     },
     {
      "aspect": "look",
-     "text": "A wide pale-grey lake fringed with reed, silt islets with lantern posts, stilt quays on the south-east shore and stone-footed farmhouses on the northern deltas.",
+     "text": "A wide pale-grey lake fringed with reed, silt islets with lantern posts, stilt quays on the south-east shore and stone-footed farmhouses on the northern deltas. Far out on the open water a dark stone pyramid spreads into a bowl at the top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -392,7 +392,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish in the deep water, boat-robbers and smugglers; the Gysilla toll and Truowa's quarrels are the social hazards.",
+     "text": "Crocodiles and swamp leviathans hunt in the open lake, and most swimmers who leave the shore die there. Slaughterfish gather in packs. Boat-robbers and smugglers work the shores; the Gysilla toll and Truowa's quarrels are the social hazards.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -438,7 +438,7 @@
     },
     {
      "aspect": "ecology",
-     "text": "Eels, reed fish, crocodiles in the delta, water-birds in the reed beds and rice paddies on raised banks.",
+     "text": "Eels, reed fish, crocodiles in the delta and the deep water, swamp leviathans in the middle of the lake, water-birds in the reed beds and rice paddies on raised banks.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

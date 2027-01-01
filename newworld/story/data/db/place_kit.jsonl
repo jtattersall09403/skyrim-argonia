@@ -321,9 +321,8 @@
 {"place_id":"outpost-7-m69","seq":0,"kit_id":"wild-deep","part":"sinkhole"}
 {"place_id":"outpost-7-m69","seq":1,"kit_id":"woven-reed","part":"houses"}
 {"place_id":"outpost-7-m69","seq":2,"kit_id":"xanmeer-stone","part":"ritual chamber"}
-{"place_id":"outpost-9-m85","seq":0,"kit_id":"canopy"}
-{"place_id":"outpost-9-m85","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"outpost-9-m85","seq":2,"kit_id":"floating"}
+{"place_id":"outpost-9-m85","seq":0,"kit_id":"xanmeer-stone","part":"the stepped foot, the bowl, the eye and its door"}
+{"place_id":"outpost-9-m85","seq":1,"kit_id":"drowned-xanmeer","part":"the halls below the lake"}
 {"place_id":"outpost-m1-m61","seq":0,"kit_id":"xanmeer-stone","part":"the gate, the terraces and the great gate"}
 {"place_id":"outpost-m1-m61","seq":1,"kit_id":"wild-deep","part":"the silt cavern and its roof of roots"}
 {"place_id":"outpost-m1-m61","seq":2,"kit_id":"red-clay-mound","part":"the two huts, in brown mud"}

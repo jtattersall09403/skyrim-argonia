@@ -139,7 +139,7 @@
 {"place_id":"outpost-6-m65","role":"waypost","role_why":"D2 ground, 990 m from Karsh-Naal Camp, where the main quest goes early"}
 {"place_id":"outpost-6-m77","role":"later goal","role_why":"D5 ground, 1260 m from Helstrom, where the main quest goes early"}
 {"place_id":"outpost-7-m69","role":"later goal","role_why":"D4 ground, 1030 m from Karsh-Naal Camp, where the main quest goes early"}
-{"place_id":"outpost-9-m85","role":"later goal","role_why":"D4 ground, 2030 m from Helstrom, where the main quest goes early"}
+{"place_id":"outpost-9-m85","role":"waypost","role_why":"D2 ground, 2030 m from Helstrom, where the main quest goes early"}
 {"place_id":"outpost-m1-m61","role":"early warning","role_why":"D3 ground, 740 m from Jal-Veesa, where the main quest goes early"}
 {"place_id":"outpost-m11-m102","role":"later goal","role_why":"D4 ground, 2520 m from Gideon South Watch, where the main quest goes early"}
 {"place_id":"outpost-m11-m63","role":"early help","role_why":"D1 ground, on the main quest's first road"}

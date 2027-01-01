@@ -229,8 +229,8 @@
 {"place_id":"outpost-6-m77","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the hummock"}
 {"place_id":"outpost-6-m77","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing at the bend"}
 {"place_id":"outpost-7-m69","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the rim of the sinkhole"}
-{"place_id":"outpost-9-m85","terrain_need_id":"island","radius_m":40.0,"why":"the station is on its own islet"}
-{"place_id":"outpost-9-m85","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}
+{"place_id":"outpost-9-m85","terrain_need_id":"island","radius_m":40.0,"why":"the pyramid stands on its own island in the lake"}
+{"place_id":"outpost-9-m85","terrain_need_id":"shore-access","radius_m":30.0,"why":"a boat lands below the door"}
 {"place_id":"outpost-m1-m61","terrain_need_id":"flat-pad","radius_m":35.0,"why":"the gate, the stall and the two huts"}
 {"place_id":"outpost-m11-m102","terrain_need_id":"flat-pad","radius_m":40.0,"why":"platform and landing"}
 {"place_id":"outpost-m11-m63","terrain_need_id":"shore-access","radius_m":40.0,"why":"the pool that the lotus rose through"}

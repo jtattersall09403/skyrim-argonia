@@ -5767,6 +5767,11 @@
      "kind": "free-bed",
      "detail": "a guest's bed in the second reed house",
      "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Green Shield, a light round shield grown in one piece on the willow, which makes its bearer better at blocking, still on its stem at the look-out behind the tallest warrior's shoulder",
+     "count": 1
     }
    ],
    "made": {

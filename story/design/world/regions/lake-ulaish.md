@@ -10,7 +10,7 @@ A shallow basin with flat shores, silt islets and a delta of river arms at the n
 
 Its water: 12 lakes, 6 streams and 24 open reed marshes. <!-- water_body:region=lake-ulaish -->
 
-Eels, reed fish, crocodiles in the delta, water-birds in the reed beds and rice paddies on raised banks. <!-- region_note:lake-ulaish/ecology --> A wide pale-grey lake fringed with reed, silt islets with lantern posts, stilt quays on the south-east shore and stone-footed farmhouses on the northern deltas. <!-- region_note:lake-ulaish/look -->
+Eels, reed fish, crocodiles in the delta and the deep water, swamp leviathans in the middle of the lake, water-birds in the reed beds and rice paddies on raised banks. <!-- region_note:lake-ulaish/ecology --> A wide pale-grey lake fringed with reed, silt islets with lantern posts, stilt quays on the south-east shore and stone-footed farmhouses on the northern deltas. Far out on the open water a dark stone pyramid spreads into a bowl at the top. <!-- region_note:lake-ulaish/look -->
 
 Its air is modelled as Green marsh and backwater, after kerala's backwaters and Kuttanad's paddies; Borneo's open freshwater marsh: bright green reed and paddy under a luminous white sky. A wide pale lake fringed with reed and delta marsh, squalls over open water and fog on the shores; 77 green-marsh cells round the lake. <!-- region_atmosphere:lake-ulaish; atmosphere_class:green-marsh -->
 
@@ -20,11 +20,11 @@ What grows commonest, by share of its plants: reed (19%), lily (15%), kelp (14%)
 
 A mix: the Root-Folk's islet stations, stone-footed farm hamlets in the Stormhold manner, clay-mound people at Marzai, Tumnatu fishers, the Archein garrison at Gysilla and Truowa's Lilmoth-linked merchants. <!-- region_note:lake-ulaish/people -->
 
-The places here belong to The Shadowfen Border (Stormhold) (3 places, about 20 people), The Root-Folk of Helstrom (2 places, about 10 people), Lilmoth and the Murkmire Coast (1 place, about 31 people), The Warden Marches (1 place, about 20 people) and The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 16 people); 1 place carries no culture in the data. <!-- place:region=lake-ulaish -->
+The places here belong to The Shadowfen Border (Stormhold) (3 places, about 20 people), Lilmoth and the Murkmire Coast (1 place, about 31 people), The Warden Marches (1 place, about 20 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 16 people) and The Root-Folk of Helstrom (1 place, about 5 people); 2 places carry no culture in the data. <!-- place:region=lake-ulaish -->
 
 ## Its history, faith, trade and the present
 
-No song or stake about the lake survives from before the Empire. The interior rivers pool here, so traders met on its shores long before the Empire built a post at Gysilla. <!-- region_note:lake-ulaish/history -->
+No song or stake about the lake survives from before the Empire, though a xanmeer older than the Duskfall stands on an island in the middle of it. The interior rivers pool here, so traders met on its shores long before the Empire built a post at Gysilla. <!-- region_note:lake-ulaish/history -->
 
 The Hist at each village tree; Sithis in private. Foreign factors at Truowa and a few Archein households tend shrines of the Nine. <!-- region_note:lake-ulaish/faith -->
 
@@ -32,7 +32,7 @@ Gear for fighting in water comes from Truowa, bows from the lake's black cypress
 
 In 4E 201 boats cross the lake between Helstrom, Aroxhu and Truowa and head on toward the waters of Korydon and Blackrose. From Fort Gysilla, Archein families collect tolls on the lake in the Archwardens' name. Truowa's merchants and the mound people of Aroxhu compete for its trade. <!-- region_note:lake-ulaish/present -->
 
-Law here, place by place: 9 under native law. <!-- place_law:region=lake-ulaish -->
+Law here, place by place: 8 under native law and 1 under no law. <!-- place_law:region=lake-ulaish -->
 
 ## Its places
 
@@ -42,13 +42,13 @@ Each place below says what its record promises the player, how it is reached, an
 
 A small city, about 320 m across, sited on lakeshore, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a merchant council allied to Lilmoth's; 31 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:truowa -->
 
-About thirty, most of them Argonian, with a few Imperial, Khajiit and Bosmer traders. The merchants' council meets in the crane-house over its open trapdoor. The Lampbearers live on the front landing. People worship Sithis in private. Foreigners have a shrine of Zenithar on the quay. A tree-minder looks after the Hist from a boat. A person who does harm here pays for it with an Owing, days of labour laying new planks in the floor. <!-- place_note:truowa/people --> Truowa grew from a landing on the lake. In the generations after Umbriel, traders came here who would not live under the Xeech-Leel. Storms broke up their first platforms, so they built one floor in place of many. <!-- place_note:truowa/history -->
+About thirty, most of them Argonian, with a few Imperial, Khajiit and Bosmer traders. The merchants' council meets in the crane-house over its open trapdoor. The Lampbearers live on the front landing. People worship Sithis in private. Foreigners have a shrine of Zenithar on the quay. A tree-minder looks after the Hist from a boat. <!-- place_note:truowa/people --> Truowa grew from a landing on the lake. In the generations after Umbriel, traders came here who would not live under the Xeech-Leel. Storms broke up their first platforms, so they built one floor in place of many. <!-- place_note:truowa/history -->
 
 From the lake it is a long table on dark legs, with tall narrow houses crowded on top, plastered rose, white and ochre. A crane-house with a striped roof stands at the edge. Closer, the legs are whole trunks with the bark on, set as thick as a wood. Lamps burn far in between them. That is the harbour. Shafts of daylight come down through holes in the street, each with a stair, a hoist and a landing. The Hist grows on a mud islet down among the posts, and its crown comes up through the largest hole into the square. <!-- place_note:truowa/look --> The harbour goes back a long way and grows darker and lower. The ferry and the merchants have the front landings. Behind them are fishers' berths and net-lofts, and the smugglers are behind those. Old trunks have fallen there, with slaughterfish living among them. Sunken boats lie on the bottom under the hoists. <!-- place_note:truowa/under --> Gear for fighting in water. The smith makes tridents, spears and scaled armour that doesn't drag a swimmer down. The herb seller has potions and spell tomes of waterbreathing. Hunters and salvagers outfit themselves here before they go out on the lake. <!-- place_note:truowa/economy -->
 
 Built custom from the kits Argonian stilt and reed, Imperial frontier (the Gideon kit) with its merchants' houses and Floating villages with its landings and boats. <!-- place_design:truowa -->
 
-It promises the player: Boat stop: the lake ferry at the front landing under the town; General goods trader: a quay merchant: tin, salt and tools coming up from Lilmoth, iron arrows and hunting bows, lockpicks, feathers and sap from the lake; Blacksmith trader: the harbour smith: tridents, spears and scaled armour light enough to swim in, with iron and steel; Clothier: a clothier from Lilmoth's coast: oilskin coats, light robes, sandals and hoods; Apothecary: the diver's herb seller: waterbreathing potions and tomes, sap and healing herbs; Innkeeper or food seller: the quay tavern, half way up the front stair: fish stew, rice and ale; Rented room: the quay tavern; Fence: a smuggler at the back of the harbour, under the town; Forge: the harbour smithy; Anvil: the harbour smithy; Workbench: the harbour smithy; Grindstone: the harbour smithy; Tanning rack: the harbour smithy; Cooking pot: the quay tavern; Skill trainer: Expert Speech (a council merchant); Skill trainer: Journeyman Light Armor (the harbour watch captain); Fish and clams: the quay; Shrine blessing: a blessing of the Hist (Fortify Health for eight hours), given at the tree-minder's Hist; Hist communion: the Hist's communion, Healing Sap (health returns 10 a second for 30 seconds), given once by the tree-minder for a deed. The garrison of Fort Gysilla has the boat carrying Truowa's eggs; the deed is to talk the commander round, steal the boat-shed key or fight. <!-- place_give:truowa/0; place_give:truowa/1; place_give:truowa/2; place_give:truowa/3; place_give:truowa/4; place_give:truowa/5; place_give:truowa/6; place_give:truowa/7; place_give:truowa/8; place_give:truowa/9; place_give:truowa/10; place_give:truowa/11; place_give:truowa/12; place_give:truowa/13; place_give:truowa/14; place_give:truowa/15; place_give:truowa/16; place_give:truowa/17; place_give:truowa/18 -->
+It promises the player: Boat stop: the lake ferry at the front landing under the town; General goods trader: a quay merchant: tin, salt and tools coming up from Lilmoth, iron arrows and hunting bows, lockpicks, feathers and sap from the lake; Blacksmith trader: the harbour smith: tridents, spears and scaled armour light enough to swim in, with iron and steel; Clothier: a clothier from Lilmoth's coast: oilskin coats, light robes, sandals and hoods; Apothecary: the diver's herb seller: waterbreathing potions and tomes, sap and healing herbs; Innkeeper or food seller: Hums-at-Dusk, who runs the Half-Stair, the tavern half way up the quay stair: hot eel pie and fish stew, with rice, ale, willow beer and brandy, open every evening; Rented room: the back room of the Half-Stair; Fence: a smuggler at the back of the harbour, under the town; Forge: the harbour smithy; Anvil: the harbour smithy; Workbench: the harbour smithy; Grindstone: the harbour smithy; Tanning rack: the harbour smithy; Cooking pot: the Half-Stair; Skill trainer: Expert Speech (a council merchant); Skill trainer: Journeyman Light Armor (the harbour watch captain); Fish and clams: the quay; Shrine blessing: a blessing of the Hist (Fortify Health for eight hours), given at the tree-minder's Hist; Hist communion: the Hist's communion, Healing Sap (health returns 10 a second for 30 seconds), given once by the tree-minder for a deed. The garrison of Fort Gysilla has the boat carrying Truowa's eggs; the deed is to talk the commander round, steal the boat-shed key or fight. <!-- place_give:truowa/0; place_give:truowa/1; place_give:truowa/2; place_give:truowa/3; place_give:truowa/4; place_give:truowa/5; place_give:truowa/6; place_give:truowa/7; place_give:truowa/8; place_give:truowa/9; place_give:truowa/10; place_give:truowa/11; place_give:truowa/12; place_give:truowa/13; place_give:truowa/14; place_give:truowa/15; place_give:truowa/16; place_give:truowa/17; place_give:truowa/18 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. The streets and front landings are safe. Slaughterfish and smugglers are at the back of the harbour. <!-- place_note:truowa/dangers --> <!-- place_law:truowa; place_danger:truowa -->
 
@@ -89,6 +89,23 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Alten Corimont, 560 m away over water. <!-- travel_approach:marzai -->
 
 
+### Xal-Bok (also called The House of the Eye)
+
+A sunken ruin, about 80 m across, sited on island, whose culture the data does not say. In 4E 201 it is abandoned, held by Unclaimed. The boat people of Truowa do not land here; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-9-m85 -->
+
+None live here. The boat people of Truowa call it the House of the Eye. Its Argonian fishing families believe that carvers worked there for the old kings. A stranger who asks for passage is taken for a fool. <!-- place_note:outpost-9-m85/people --> Argonians built it before the Duskfall. They put what they carved below the lake on purpose, because water lets an Argonian through and drowns other people. No song about it survives. The fishing families have only a saying. <!-- place_note:outpost-9-m85/history -->
+
+Tall steps of dark wet stone go up from the grass, each smaller than the last. Above them the walls lean outward again to the rim of the bowl, which drips all round. The eye is as wide as a fishing boat is long. From the water it can be seen looking out over the doorway. <!-- place_note:outpost-9-m85/look --> Most of it goes down below the lake, and water is part of how it works. <!-- place_note:outpost-9-m85/under --> Nothing is made or sold here. Strangers talk of treasure in it. <!-- place_note:outpost-9-m85/economy -->
+
+Built custom from the kits Xanmeer stone with its the stepped foot, the bowl, the eye and its door and Drowned Xanmeer with its the halls below the lake. <!-- place_design:outpost-9-m85 -->
+
+It promises the player: Unique item: the Carver's Gourd, which throws a splash of water that staggers whatever it hits and puts out fire, and fills again at any water, deep inside; Lesser treasure: a drowned trader's bundle in a sunken boat, with gold, garnets and glass arrows. <!-- place_give:outpost-9-m85/0; place_give:outpost-9-m85/1 -->
+
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. Crocodiles and swamp leviathans hunt in the lake all round it. Traps and beasts wait inside. <!-- place_note:outpost-9-m85/dangers --> <!-- place_law:outpost-9-m85; place_danger:outpost-9-m85 -->
+
+The nearest stop is the boat stop at Truowa, 580 m away over water. <!-- travel_approach:outpost-9-m85 -->
+
+
 ### The Ribcage
 
 A tribal camp, about 60 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by the headwoman of the Ribcage; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tribal-camp-9-m83 -->
@@ -121,23 +138,6 @@ It promises the player: Unique item: the Egg-Tooth, an axe edged with a hatchlin
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The blind leviathan hunts by sound in her tunnel. Giant leeches live in its wet end. <!-- place_note:yalugo/dangers --> <!-- place_law:yalugo; place_danger:yalugo -->
 
 The nearest stop is the boat stop at Shalaia, 470 m away across the marsh on foot. Roads run from it to Myroleon (track, 1.0 km south-west), Nemeon (track, 1.3 km north-west), Tydeos (track, 1.6 km west), Leaning Stakes (track, 2.6 km north-west) and Nacydes (track, 2.7 km north-west). <!-- travel_approach:yalugo; road_node:place=yalugo -->
-
-
-### Basket Willow
-
-An outpost, about 80 m across, sited on island, of The Root-Folk of Helstrom. In 4E 201 it is inhabited, held by an eel-trapping family of the Root-Folk; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-9-m85 -->
-
-A mother and father, their grown son and his wife, and an aunt who cooks. All are Root-Folk and belong to Helstrom's Hist. Each generation trains a room of its own. <!-- place_note:outpost-9-m85/people --> The great-grandmother tied the first saplings together to have a dry place to sleep. They grew into one trunk, and her knots can still be seen in the bark of the lowest room. The island formed round the roots later. <!-- place_note:outpost-9-m85/history -->
-
-Out on the open lake a wide green crown hangs down to the water. Under it is a leaning stack of woven balls, each a room, with a stair of living stems up the outside. Smoke comes from the lowest. The ground round it is soft and a few steps wide, with the lake on every side. <!-- place_note:outpost-9-m85/look --> The roots hang down like a net with light coming through them. The family trained them into an eel trap. In the middle is a woven room, waist deep in water, with a dry shelf round it. Three long roots moor the island to the lake bed. <!-- place_note:outpost-9-m85/under --> Food that heals, and a grown shield. The aunt's hot eel pie and willow beer restore a traveller's strength. Willow bark and resin from the tree go into her salves. The father grows shields on the branches, which takes him years for each. <!-- place_note:outpost-9-m85/economy -->
-
-Built custom from the kits Canopy and hung rooms, Root and Sap (the Root-Roads) and Floating villages. <!-- place_design:outpost-9-m85 -->
-
-It promises the player: Unique item: the Green Shield, a light round shield grown in one piece on the tree, which makes its bearer better at blocking, still on its stem above the dry shelf of the trap; Dangerous wildlife: giant leeches in the root-trap, waist deep (x4), inside; Lesser treasure: a bundle caught in the back of the trap, with a drowned trader's gold, garnets and glass arrows; Innkeeper or food seller: the aunt: hot eel pie and willow beer that restore health and stamina, and willow-bark salves; Rented room: the second room, let to travellers; Fish and clams: fishing for eels from the kitchen step; Common harvestables: willow bark and lake reeds (x4); Dangerous wildlife: slaughterfish round the island (x3). <!-- place_give:outpost-9-m85/0; place_give:outpost-9-m85/1; place_give:outpost-9-m85/2; place_give:outpost-9-m85/3; place_give:outpost-9-m85/4; place_give:outpost-9-m85/5; place_give:outpost-9-m85/6; place_give:outpost-9-m85/7 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. Giant leeches in the roots. Slaughterfish in the lake. <!-- place_note:outpost-9-m85/dangers --> <!-- place_law:outpost-9-m85; place_danger:outpost-9-m85 -->
-
-The nearest stop is the boat stop at Truowa, 580 m away over water. <!-- travel_approach:outpost-9-m85 -->
 
 
 ### Heartwood
@@ -193,9 +193,11 @@ It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with
 
 ## What ranges it
 
-Slaughterfish in the deep water, boat-robbers and smugglers; the Gysilla toll and Truowa's quarrels are the social hazards. <!-- region_note:lake-ulaish/dangers -->
+Crocodiles and swamp leviathans hunt in the open lake, and most swimmers who leave the shore die there. Slaughterfish gather in packs. Boat-robbers and smugglers work the shores; the Gysilla toll and Truowa's quarrels are the social hazards. <!-- region_note:lake-ulaish/dangers -->
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 1% safe, 2% wild, 33% dangerous and 64% deadly. <!-- region:lake-ulaish; cell:region=lake-ulaish -->
+
+Places that fight a visitor: Xal-Bok (abandoned, wild: abandoned and empty: Unclaimed. The boat people of Truowa do not land here). <!-- place_danger:outpost-9-m85 -->
 
 ## Hooks the data already holds
 

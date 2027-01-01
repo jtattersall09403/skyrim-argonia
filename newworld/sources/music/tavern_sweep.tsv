@@ -28,7 +28,6 @@ oju	village	yes	trader-innkeeper: hostel kitchen: fish, rice, ale; inn-room: a h
 olvani	village	no	trader-innkeeper: a fish-seller selling salt-fish, dried eel and ale (food sold at a door or stall; no room let for the night)
 outpost-2-m68	outpost	yes	trader-innkeeper: the roadhouse: smoked meat and saltrice; inn-room: a room in the roadhouse
 outpost-23-m64	outpost	no	trader-innkeeper: the guards sell water, dried fish and bread (food sold at a door or stall; no room let for the night)
-outpost-9-m85	outpost	no	trader-innkeeper: the keepers sell smoked eel (food sold at a door or stall; no room let for the night)
 outpost-m14-m89	outpost	no	trader-innkeeper: a Naka-Desh fisher selling smoked gar and buying food (food sold at a door or stall; no room let for the night)
 outpost-m17-m97	outpost	no	trader-innkeeper: a Root-Folk hunter selling dried fish (food sold at a door or stall; no room let for the night)
 renhu	village	yes	trader-innkeeper: grilled fish, eel and rice at the guesthouse; inn-room: a room in the guesthouse
