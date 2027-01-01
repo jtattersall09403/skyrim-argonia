@@ -93,7 +93,7 @@
    "boxes": [
     ["hollow", 28, 12, 24, 24, 0, 50],
     ["high gallery north", 23, 8, 29, 4, 44, 49],
-    ["high gallery east", 52, 8, 4, 29, 44, 49],
+    ["high gallery east", 52, 8, 4, 28, 44, 49],
     ["thick chain room", 50, 39, 6, 4, 44, 48],
     ["walk", 38, 37, 3, 25, 30, 36],
     ["room beside the walk", 42, 50, 3, 12, 30, 34],

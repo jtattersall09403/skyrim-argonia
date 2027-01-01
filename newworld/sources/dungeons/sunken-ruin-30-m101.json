@@ -7,17 +7,18 @@
  "does": "They move a killing light from floor to floor down a drowned pyramid, working out where it will and won't fall before they move.",
  "idea": "One sun stone's light kills anybody caught in it for two seconds. Each room is a different way out of its path, until the last fight, where something else is trying to kill you at the same time.",
  "tricks": [
-  "The gallery chain slides the light along, so every shadow in the gallery swings round. Before pulling, work out where the last pillar's shadow will fall. Run there at once.",
-  "The warden's walk: a guard who can't be killed for good is used as moving cover. Let them chase you to a dark room, then follow close behind in their shield's shade as they walk home, and slip out at the side door.",
-  "The two doors: stand a tall shield so that its shade covers the black eye and misses the doorway. The first door opens, and the light that goes in with you falls on a clear eye and opens the second.",
-  "The garden: shut the light that a lizard sleeps in, and it walks to the other one. Shut that as its head reaches the slab. It stops there, stiff, and its weight opens the door.",
+  "The gallery chain slides the light along, so every shadow swings round. The door it opens rises too slowly to walk out. Work out where the last pillar's shadow will fall, pull, run back there and wait.",
+  "The warden's walk: a guard who can't be killed for good is used as moving cover. Let them chase you to a dark room, then follow close behind in their shield's shade as they walk home. Slip out at the side door.",
+  "The two doors: stand a tall shield so that its shade covers the black eye and misses the doorway. The first door opens. The light that goes in with you falls on a clear eye and opens the second.",
+  "The garden: shut the light that a lizard sleeps in. It walks to the other one. Shut that as its head reaches the slab. It stops there, stiff. Its weight opens the door.",
   "Doors worked by light. One with a clear eye is open while the eye is lit. One with a black eye is open while the eye is dark."
  ],
  "traps": [
-  "The low gallery: pulling the chain brings the light down past the doorway, straight across whoever stays at the chain to watch. The sign is a pale shape of somebody with one arm up on the burnt wall behind it."
+  "The low gallery: pulling the chain brings the light down past the doorway, straight across whoever stays at the chain to watch. The sign is a pale shape of somebody with one arm up on the burnt wall behind it.",
+  "Nobody who falls into the hollow reaches the bottom. The light kills them on the way down."
  ],
  "ambushes": [
-  "None. The warden comes for you as soon as you step onto the walk, and you can see them from the dark room before you do."
+  "None. The warden comes for you as soon as you step onto the walk. You can see them from the dark room before you do."
  ],
  "enemies": [
   "Giant lizards that go to the light and sleep in it. They're stiff in the dark and can be hurt only then. One has to be stopped on a slab as a weight.",
@@ -25,21 +26,22 @@
   "Two divers on the top step, friendly, waiting for their friends."
  ],
  "boss": [
-  "The Sunfed, the largest lizard. The wardens raised it from a hatchling, and it still wears their collar. You see it beforehand from the high gallery and through thick glass.",
-  "A chain slides the light from one half of the sand to the other. The Sunfed crawls after it, slower and slower in the dark, which is when to hit it. At half health the chain breaks and the light swings by itself."
+  "The Sunfed, the largest lizard. The wardens raised it from a hatchling. It still wears their collar. You see it beforehand from the high gallery and through thick glass.",
+  "A chain slides the light from one half of the sand to the other. The Sunfed crawls after it, slower and slower in the dark, which is when to hit it. At half health the chain breaks and the light swings by itself.",
+  "Bronze bars drop across the way in behind you and lift when it's dead."
  ],
- "found": "None used to get through the building. The staff at the end shoots fire afterwards.",
+ "found": "A tall bronze shield in a rack gets you through the two doors. It can't leave those rooms. The staff at the end shoots fire afterwards.",
  "people": [
   "Two divers pray on the top step for two friends who died going in the day before. Drink their offering and they stop talking; otherwise nothing changes. You find the two friends, burnt, on the way down."
  ],
- "story": "A Hist had its tribe build a pyramid to gather sunlight into one stone. It began to kill people. The temple's guards swore to stand in between, and stayed until the sea covered the roof. Carvings, a painting and the last guard's body tell it.",
+ "story": "A Hist had its tribe build a pyramid to gather sunlight into one stone. It began to kill people. The temple's guards swore to stand in between. They stayed until the sea covered the roof. Carvings, a painting and the last guard's body tell it.",
  "opens": "You stand waist-deep on the top step of a pyramid, with two divers praying beside a basin of sap. A door behind the altar, blocked with boulders for generations, has just been cleared.",
  "turn": "Beyond the two doors, a pull of the chain moves the light up the wall to a carving that was too dark to see. In the last fight the chain breaks and the light starts moving by itself.",
- "best": "Pulling the thick chain, after running from shadow to shadow in the high gallery. The stone rattles away down the hollow, the room goes dark, and a door opens on a black stair with light at the bottom of it.",
- "ends": "The pin from the Sunfed's collar opens the gate to the temple's room, where the last warden still stands. A narrow stair climbs from there to a door behind the altar that opens only from inside.",
+ "best": "Pulling the thick chain, after running from shadow to shadow in the high gallery. The stone rattles away down the hollow. The room goes dark. A door opens on a black stair with light at the bottom of it.",
+ "ends": "The pin from the Sunfed's collar opens the gate to the last warden's room. A stair climbs to a door behind the altar that opens only from inside. Afterwards the top windows are dark at night and the dead divers lie on the top step.",
  "prize": "The last warden's staff, which shoots fire, their tall bronze shield, and a chest with sun stones and gold.",
- "shape": "One way down through six floors round a great hollow. Galleries run along its sides and rooms are cut into the stone beside it. Two puzzles share the third floor, and the fifth has a trap. One stair climbs from the bottom to the front.",
- "light": "One stone as bright as the sun, moved on chains. Where it hangs, the floor is white with hard black shadows, and the other floors are dark. The two doors have their own small chip of the stone in a dish.",
+ "shape": "One way down through six floors round a great hollow. Galleries run along its sides and rooms are cut into the stone beside it. Two puzzles share the third floor. The fifth has a trap. One stair climbs from the bottom to the front.",
+ "light": "One stone as bright as the sun, moved on chains. Where it hangs, the floor is white with hard black shadows. The other floors are dark. The two doors have their own small chip of the stone in a dish.",
  "sound": "The walls tick and creak with the heat the whole way down. That stops in the last quiet room before the sand, where you hear something large breathing.",
  "moves": [
   "The sun stone, hauled by chain to five places at four heights, with its light and shadows.",
@@ -48,8 +50,8 @@
   "On the sand, the stone swinging from end to end by itself once its chain breaks."
  ],
  "differs": {
-  "mine-m17-m112": "Ninth Shaft is full of people at work, who can be talked to or fought. Here the danger is one light, which the player moves, and nearly every room is empty. The guard and the lizards are parts of the puzzles.",
-  "gemin": "In both, one thing that you move changes every floor. Gemin moves water, and its noise hides you from creatures that listen. Here you move a light that kills, you hide from it in shade, and the creatures follow it.",
-  "imperial-ruin-22-m105": "In Fort Blackdoor the dark hides you from people, and lanterns give you away. Here nobody is looking for you. The light itself burns, and you have to send it where you need it."
+  "mine-m17-m112": "Ninth Shaft is full of people at work, who can be talked to or fought. Here the danger is one light, which the player moves. Nearly every room is empty. The guard and the lizards are parts of the puzzles.",
+  "gemin": "In both, one thing that you move changes every floor. Gemin moves water. Its noise hides you from creatures that listen. Here you move a light that kills and hide from it in shade. The creatures follow it.",
+  "imperial-ruin-22-m105": "In Fort Blackdoor the dark hides you from people. Lanterns give you away. Here nobody is looking for you. The light itself burns. You have to send it where you need it."
  }
 }
