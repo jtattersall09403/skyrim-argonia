@@ -235,7 +235,7 @@ market who has sold guar." Markers lead to the farm and to Lilmoth's market walk
 
 **4. What the Family Walled Up** (Daubed Hall, a rice estate north-west of Lilmoth). The family walled up the old
 cellar years ago, with the planters' strongbox and two of the Breton planters buried in its floor (the design has the planter's mansion, half of it clad in red clay and half a bare timber frame; its brick cellar is walled up with placed boards and
-stone). Three nights ago someone pried the boards loose and took the strongbox, and the family's old watchman was
+stone). Someone has pried the boards loose and took the strongbox, and the family's old watchman was
 found dead at the cellar door with his head broken. It is the player's first death. The suspects are a son of the
 rival family that claims the estate's east fields, a tenant whose wife the watchman once had beaten, and the
 family's steward, who owes a Lilmoth moneylender. The journal says: "Search the cellar and its door. Speak to the

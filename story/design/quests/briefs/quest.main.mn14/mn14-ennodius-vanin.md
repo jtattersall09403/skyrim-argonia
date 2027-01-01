@@ -283,9 +283,9 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### What do you know about Orestheia? (`topic.mn14-collector-orestheia`; stages [10, 11, 12, 13, 20, 22, 30]; not essential)
-- Intent: The Collector. Tells: Orestheia, a dead Kothringi city in the middle of Murkwood. He knew that one of the three stones went there, behind a door that opens to music, and he sold that to the Unbound a month ago for a very good price. He told them about the music for nothing, since they'd already paid, and he could see that they didn't believe a word of it. Does: nothing.
+- Intent: The Collector. Tells: Orestheia, a dead Kothringi city in the middle of Murkwood. He knew that one of the three stones went there, behind a door that opens to music, and he recently sold that to the Unbound for a very good price. He told them about the music for nothing, since they'd already paid, and he could see that they didn't believe a word of it. Does: nothing.
 - May state:
-  - `fact.mn14.sold-orestheia`: The Collector sold the Unbound what he knew about Orestheia, a month ago.
+  - `fact.mn14.sold-orestheia`: The Collector sold the Unbound what he knew about Orestheia, recently.
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Speech: persuade (npc.mn.corvus-ulvius)
   - One-Handed: duel (npc.mn.corvus-ulvius)

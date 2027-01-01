@@ -1,13 +1,13 @@
 place: outpost-m6-m66
 scenes:
 - id: arrival
-  heard: '4a87d71e2275'
+  heard: 'b3677abdcb35'
   kind: arrival
   near: ref:outpost-m6-m66.LOOK022PLACE
   cites: place_note:outpost-m6-m66/arrival
   lines:
   - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "Heem-Jasa, you have not left the young tree since the strangers cut it. I've brought you fish from my pot. Eat it while it's warm."]
   - [outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V, "Put it down by the roots. I'm not hungry."]
-  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "You said so yesterday. At dusk the fish was still lying here. You can't watch the tree day and night without eating."]
+  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "You said so the last time, and at dusk the fish was still lying here. You can't watch the tree day and night without eating."]
   - [outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V, "They cut it while I slept. They drained its sap and filled the cut with grey paste. I grew all these wooden figures to protect it, Paa-shei. They did nothing."]
   - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "They're made of wood. Hulzeeth isn't. He walks among them all night with a lantern. So eat this. Then sleep."]

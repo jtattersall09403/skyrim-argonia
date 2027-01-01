@@ -451,7 +451,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "My name is Okeeh. I cook for this gang because I am paid to, not because I owe days. I have cooked for Dralin Uveran's gangs these four seasons.",
+     "My name is Okeeh. I cook for this gang because I am paid to, not because I owe days. I have cooked for Dralin Uveran's gangs a long while.",
      "I sell dried fish and salted meat here in the hold of the barge, where I cook and sleep.",
      "Anyone who comes down hungry can buy a bowl of my stew here, and it puts strength back."
     ],
@@ -484,7 +484,7 @@
      "The Argonians call their great trees Hist. Each one is the size of a tower. Nobody can say how old they are.",
      "They lay their eggs in a pool at the foot of the tree. You will not find an Argonian village without a Hist in the middle of it.",
      "They say the trees think. I have seen a man stand with a hand on one for an hour.",
-     "Jal-Veesa, the town along the road, has one of its own. It has looked poorly since the rains."
+     "Jal-Veesa, the town along the road, has one of its own. It has looked poorly of late."
     ],
     "facts": [
      "fact.mn01.hist"
@@ -517,8 +517,8 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "You, off the barge. I am Dralin Uveran, gang-master. This morning I struck you from my roll, because Vosh-Leera of Jal-Veesa ordered it. She is the town's root-herald, the one who speaks to outsiders for its elders.",
-     "She will have work for you if you bring her Sithis' beard, a warm grey moss that grows at Risen Lotus. Her town stands round a Hist, one of the great trees that the Argonians worship. It is as tall as a tower. They say that it thinks. Their eggs lie in a pool at its foot. The tree is sick this season, so the pool is losing its heat. The tree-minder warms the water with the moss.",
+     "You, off the barge. I am Dralin Uveran, gang-master. I have struck you from my roll, because Vosh-Leera of Jal-Veesa ordered it. She is the town's root-herald, the one who speaks to outsiders for its elders.",
+     "She will have work for you if you bring her Sithis' beard, a warm grey moss that grows at Risen Lotus. Her town stands round a Hist, one of the great trees that the Argonians worship. It is as tall as a tower. They say that it thinks. Their eggs lie in a pool at its foot. The tree is sick, so the pool is losing its heat. The tree-minder warms the water with the moss.",
      "Take the road north-east out of the landing. Nothing branches off at the first signpost, so go on past it. Look for a pink flower over the trees, and then a row of leaves standing in the air, each as wide as a barn. The moss on the last leaf looked dead when I went by. Ask the people who live in the flower. They can tell you where there's some alive. After that, carry on along the road to the next signpost. Take its arm marked Jal-Veesa. You will see the Hist over the walkways before you see a single house. Vosh-Leera lives there.",
      "Cutters of mine who died left their weapons with me. I have a flint warhammer that takes both hands, a flint sword for one hand, and a bow that comes with a knife. The last thing is a spell tome that teaches Sparks, which throws lightning. Take one of them, or none."
     ],
@@ -641,7 +641,7 @@
     "prompt": "Who is Vosh-Leera?",
     "lines": [
      "The elders of Jal-Veesa do not deal with outsiders themselves. They send her instead. Whatever she orders, the people of the town treat as the elders' own order.",
-     "She walked down this morning, gave me the order and went straight back. She never said what she wants with you."
+     "She walked down, gave me the order and went straight back. She never said what she wants with you."
     ],
     "facts": [
      "fact.mn01.struck"

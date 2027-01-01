@@ -1382,7 +1382,7 @@ topics:
     - stageEverReached:
       - quest.main.mn02
       - 25
-  intent: "Sinks-Slowly, long after, when the moss was taken without her leave. Tells: nothing has grown on the big stalk since it was torn; that makes two bare ones, and she had to turn a man with swamp fever away last week. Does: nothing. Checks: she gave no leave and the moss reached the town."
+  intent: "Sinks-Slowly, long after, when the moss was taken without her leave. Tells: nothing has grown on the big stalk since it was torn; that makes two bare ones, and she had to turn a man with swamp fever away. Does: nothing. Checks: she gave no leave and the moss reached the town."
   new: true
 - id: topic.mn02-vosh-early
   label: "Dralin Uveran said you would have work for me."
@@ -1410,8 +1410,7 @@ topics:
   essential: true
   intent: "Vosh-Leera, in her house. Checks: hasItem [thing.mn02.sithis-beard, 1]. Tells: she greets the player: she is
     Vosh-Leera, root-herald of Jal-Veesa; a root-herald speaks for a town's elders and its tree to anyone from outside,
-    so it was her order that struck the player's name from Dralin's roll. She says the town's Hist is sick this
-    season. The moss is not for her: Weeltul, the tree-minder, needs it to warm the tree's egg-pool. She gives work only
+    so it was her order that struck the player's name from Dralin's roll. She says the town's Hist is sick. The moss is not for her: Weeltul, the tree-minder, needs it to warm the tree's egg-pool. She gives work only
     to one who helps the tree-minder first, so take it to Weeltul at the Hist, let her show you the tree, then come
     back here and Vosh-Leera will tell the player what they were freed for. Does: sets stage 25."
   uses: []
@@ -1518,7 +1517,7 @@ topics:
   essential: false
   intent: 'Weeltul. Tells: every Hist has one place in its bark, low on the trunk, where its minder cuts a little and the
     tree gives sap there and nowhere else; that is the scar. A healthy tree''s scar weeps sap when it is opened. A sick
-    tree''s scar closes over and gives nothing. Jal-Veesa''s closed this season. Checks: nothing. Does: nothing.'
+    tree''s scar closes over and gives nothing. Jal-Veesa''s has closed. Checks: nothing. Does: nothing.'
   uses:
   - fact.mn02.sick
   new: true

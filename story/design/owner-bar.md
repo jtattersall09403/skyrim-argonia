@@ -564,10 +564,16 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - **No "the only x for y" and no "the last x before y"** (owner, #166 review page, 2026-12-27): "It's overused and almost always wrong anyway as you always seem to write it without actually checking if it's true." Say where the thing is and what is round it. The same day he said again that "stopped in a day" is banned. [B79, B80]
 - **The dead are a key theme** (owner, chat, 2026-12-30): "they don't have to be [rare], the dead are a key theme of
   Argonia identity and lore". Use them where they suit a quest or a place, each with its cause in the lore and a character
-  of its own.
+  of its own. [not a line rule]
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass. [not a line rule]
+- **No set time before now** (owner, #169 and chat, 2027-01-01): "In general avoid referring to specific time periods
+  ago as player could always have gone off and done something else for a while." A line, a journal entry, a note, and
+  the intent or claim it is worded from, say what happened with no date ("Someone has cut the tree"), or "recently" or
+  "of late", never "a month ago", "last night", "this morning", "yesterday", "last week", "the other day" or "three
+  days since". A daily round said in the present ("The nets came up heavy this morning"), a time the game itself keeps
+  and old history may stand. [B81]
 
 ## A sick Hist named in talk is sick in the game
 

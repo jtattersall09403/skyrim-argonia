@@ -149,6 +149,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 
 ## 4. Voice rules
 
+- **No set time before now** (owner-bar, "People and talk"; B81): a line or entry may be met weeks later, so it says
+  what happened with no date, or "recently". `python -m tools.argonia_world.times_ago check <files>` passes; a daily
+  round, a time the game keeps or old history stands with its reason in `story/data/times_ago_allow.json`.
 - **A line about a village's sick Hist** (a hearing, rumour, talk or journal line) is a row in `story/data/sick-hist-lines.jsonl` with the stage it speaks from, and is said only from that stage on, when the tree is built sick (place-story, Quest states); `python3 -m tools.places.sick_hist` passes.
 - **A line tells; a question is a choice.** A speaker asks the player something ("What name?", "Did you see?", "Give
   me a reason", "Are you crossing?") only when the brief lists the reply topics. With none, the speaker says what

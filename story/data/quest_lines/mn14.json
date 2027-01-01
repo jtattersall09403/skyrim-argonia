@@ -41,7 +41,7 @@
     "lines": [
      "The Rose is Blackrose Prison. We call it that if we were born in it, as I was. There are two ways to get my leave. You can put three hundred gold in my hand, or you can beat me in a fair fight. I haven't lost one in eleven years.",
      "After that you're my guest. My people won't touch a guest who doesn't steal or draw blood.",
-     "If you've come about the old warden's vault, you're the second this week. An Imperial is up in the hall now, waiting to buy what's in it. The vault is off that hall. Our raj-kaal, which means war-chief, is a big Naga called Okaz-Teel. He wears the key on his belt.",
+     "If you've come about the old warden's vault, you're not the first. An Imperial is up in the hall now, waiting to buy what's in it. The vault is off that hall. Our raj-kaal, which means war-chief, is a big Naga called Okaz-Teel. He wears the key on his belt.",
      "So, gold or a fight?"
     ],
     "facts": [
@@ -363,7 +363,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Corvus has sent another one up to me. It must be a good week for old stones. What will you pay for mine?"
+     "Corvus has sent another one up to me. Old stones must be selling well. What will you pay for mine?"
     ],
     "facts": []
    }
@@ -592,7 +592,7 @@
     "prompt": "What do you know about Orestheia?",
     "lines": [
      "It's a dead Kothringi city in the middle of Murkwood. One of the three stones went there. It was put behind a door that opens to music.",
-     "A month ago, the Unbound paid me a very good price to tell them which city the stone was in.",
+     "The Unbound recently paid me a very good price to tell them which city the stone was in.",
      "They'd already paid, so I told them about the music for nothing. I could see that they didn't believe a word of it."
     ],
     "facts": [

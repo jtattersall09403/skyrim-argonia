@@ -150,7 +150,7 @@ facts:
     the raj-kaal's chair.
   from: t4
 - id: fact.mn14.sold-orestheia
-  claim: The Collector sold the Unbound what he knew about Orestheia, a month ago.
+  claim: The Collector sold the Unbound what he knew about Orestheia, recently.
   from: t5
 cast:
 - id: npc.mn.corvus-ulvius
@@ -1843,7 +1843,7 @@ topics:
   intent: 'Corvus Ulvius, told that the player wants to go in. Tells: the Rose is what people call Blackrose Prison when they
     were born in it, as he was. There are two ways to have his leave: three hundred gold in his hand, or beating him in a
     fair fight, which nobody has done in eleven years. Then the player is a guest, and nobody touches a guest who doesn''t
-    steal or draw blood. If it''s the old warden''s vault they''ve come about, they are the second this week. An Imperial
+    steal or draw blood. If it''s the old warden''s vault they''ve come about, they are not the first. An Imperial
     is up in the hall now, waiting to buy what''s in it. The vault is off that hall. The raj-kaal, which means war-chief,
     is a big Naga called Okaz-Teel, and he wears the key on his belt. So, gold or a fight. Does: sets stage 12.'
   uses:
@@ -2354,7 +2354,7 @@ topics:
   - 30
   essential: false
   intent: 'The Collector. Tells: Orestheia, a dead Kothringi city in the middle of Murkwood. He knew that one of the three
-    stones went there, behind a door that opens to music, and he sold that to the Unbound a month ago for a very good price.
+    stones went there, behind a door that opens to music, and he recently sold that to the Unbound for a very good price.
     He told them about the music for nothing, since they''d already paid, and he could see that they didn''t believe a word
     of it. Does: nothing.'
   uses:

@@ -266,7 +266,7 @@ terms: []
 rumours:
 - place: outpost-m13-m65
   person: outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18
-  text: The herald left more than an order here this morning. Dralin put the rest of it in the strongbox in his hut, and he has been sniggering ever since.
+  text: The herald left more than an order here. Dralin put the rest of it in the strongbox in his hut, and he has been sniggering ever since.
 topics:
 - id: topic.ms01-dralin-lost
   label: (greeting)

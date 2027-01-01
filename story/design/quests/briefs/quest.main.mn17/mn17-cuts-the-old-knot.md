@@ -13,7 +13,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Invented, for 2.4 to write back to the registry: the whole persona
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
-- situation now: she has spent two days in front of a gate that she cannot open
+- situation now: she has stood in front of a gate that she cannot open
 - attitude to a stranger: frank, tired, quick to admit what she has done wrong; she does not plead, and she makes a dry joke now and then
 - knows and cares about: the people still in the cellar
 - register: plain; replies sit at the middle of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
@@ -46,7 +46,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### (speaks first) (`topic.mn17-cuts-meets`; stages [20, 25]; essential: no refusal band)
-- Intent: Cuts-the-Old-Knot, before the Kings' Gate, with her hands where the player can see them. She speaks first. She is Cuts-the-Old-Knot. She told her four to stop whoever came down those halls, because she was expecting the order's fighters. The player has got past them, and she won't ask how. Nobody would come this far without the stones, so she supposes that the player has them; she hasn't, and she has been looking at this gate for two days. Never-Writes-Twice will have said that there'd be no Unbound down here. She is usually right about that kind of thing, so did the player never wonder how she knows it, or why she was wrong this time (its answers are topic.mn17-cuts-truth and topic.mn17-fight). Does: nothing.
+- Intent: Cuts-the-Old-Knot, before the Kings' Gate, with her hands where the player can see them. She speaks first. She is Cuts-the-Old-Knot. She told her four to stop whoever came down those halls, because she was expecting the order's fighters. The player has got past them, and she won't ask how. Nobody would come this far without the stones, so she supposes that the player has them; she hasn't, and she has been looking at this gate. Never-Writes-Twice will have said that there'd be no Unbound down here. She is usually right about that kind of thing, so did the player never wonder how she knows it, or why she was wrong this time (its answers are topic.mn17-cuts-truth and topic.mn17-fight). Does: nothing.
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Alchemy: brew-or-buy-a-potion (the dive)

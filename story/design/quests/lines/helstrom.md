@@ -99,7 +99,7 @@ river water to the houses in some weeks and will not say what is wrong with the 
    (X, from `helstrom.md:59-65`).
 8. Books in the rest of Tamriel still name King Germanus of Helstrom. A stranger can arrive knowing the one fact
    that the city has buried. That is the real reason for Ooxa-Leet's stand at the landing.
-9. This season a Nisswo, Uta-Tei, lodged for a week at the Pilgrims' Rest, in the family's own house. The
+9. A Nisswo, Uta-Tei, lodged for a week at the Pilgrims' Rest, in the family's own house. The
    grave-singer Ekaneesh had told her about the gap in the city's row of stakes. A Nisswo's way of preaching is to
    steal a thing and leave clues so that it can be found (`topics/sithis-nisswo-shadowscales.md:19`). Uta-Tei took
    the king's stake from Ooxa-Leet's keeping and hid it in the Xanmeer, in the room behind the throne. She paid the
@@ -294,7 +294,7 @@ fight until one yields, the loser pays a forfeit, and the matter is over by morn
 are meant to be (`tribes.md:117-121`). Raft crews from three rivers come to try the Helstrom night and call the
 night watch the Pit Daemons.
 
-*Tzalun's case.* Last season the night watch called out an old pilgrim who did not know that she could refuse.
+*Tzalun's case.* The night watch once called out an old pilgrim who did not know that she could refuse.
 She has not walked since, and Taleeka-Ma still tends her. The elders blamed the whole levy. The Root Talk is coming
 and the city will be full of old people from other tribes. He cannot order the night watch to stop, because a
 tribal levy has no captain.
@@ -337,7 +337,7 @@ rage (`topics/hist-and-sap.md:34-39`).
 *Taleeka-Ma's case.* A pilgrim who is told a comfortable lie in the tree's name goes home knowing less than when
 they came, and their own tree is still sick.
 
-*Kuxeesh's case.* They have walked three weeks. He gives them one good night for the price of a mat. The
+*Kuxeesh's case.* They walked three weeks to get here. He gives them one good night for the price of a mat. The
 tree-minders give them nothing at all, and the pilgrims then go to the tree by night and drink raw sap.
 
 *What is not what it seems.* The fraud is the safe thing and the real thing is the poison.

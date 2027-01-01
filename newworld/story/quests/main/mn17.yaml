@@ -212,7 +212,7 @@ cast:
     sex: female
     role: leader of the Unbound; a dreamer of Fort Chalkmoth for nine years
     personality:
-      situation: she has spent two days in front of a gate that she cannot open
+      situation: she has stood in front of a gate that she cannot open
       attitude: frank, tired, quick to admit what she has done wrong; she does not plead, and she makes a dry joke now and
         then
       cares: the people still in the cellar
@@ -1616,7 +1616,7 @@ topics:
   intent: 'Cuts-the-Old-Knot, before the Kings'' Gate, with her hands where the player can see them. She speaks first. She
     is Cuts-the-Old-Knot. She told her four to stop whoever came down those halls, because she was expecting the order''s
     fighters. The player has got past them, and she won''t ask how. Nobody would come this far without the stones, so she
-    supposes that the player has them; she hasn''t, and she has been looking at this gate for two days. Never-Writes-Twice
+    supposes that the player has them; she hasn''t, and she has been looking at this gate. Never-Writes-Twice
     will have said that there''d be no Unbound down here. She is usually right about that kind of thing, so did the player
     never wonder how she knows it, or why she was wrong this time (its answers are topic.mn17-cuts-truth and topic.mn17-fight).
     Does: nothing.'

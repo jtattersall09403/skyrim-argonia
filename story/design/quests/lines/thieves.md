@@ -247,7 +247,7 @@ The player does any two of these, and then Swims calls the plan set. Each one re
 Lilmothiit ruin of the Banujha Basin). This quest holds the line's choice, written as the player meets it.
 
 1. *In the hall*, Swims-Without-Ripples speaks first. J'zahri of the Lampbearers' Truowa branch has squeezed the
-   Truowa merchant who hired the Fort Gysilla job, and she is a few days from naming Swims before the arbiter for it.
+   Truowa merchant who hired the Fort Gysilla job, and she is about to name Swims before the arbiter for it.
    A Swims sent to the Owing robs nobody. Two offers have come through the guild's fences. The journal says: "Hear
    the Shadowscale at Black-Tongue Brews and Marcella Dovi at the Lamp-Hall in Soulrest, then give one of them your
    word." Markers lead to both doors.

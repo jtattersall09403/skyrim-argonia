@@ -139,7 +139,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "They call me Leaves-Two-Tracks. I do the hunting for Noota Nara. Some Sarpa made a camp in Vorannuhl this season. They have shot at people. I'm telling you in case you were thinking of going there."
+     "They call me Leaves-Two-Tracks. I do the hunting for Noota Nara. Some Sarpa have made a camp in Vorannuhl. They have shot at people. I'm telling you in case you were thinking of going there."
     ],
     "facts": []
    }
@@ -191,7 +191,7 @@
     "variant": "main",
     "prompt": "What do you do here?",
     "lines": [
-     "I hunt for the village, but until this season I earned more from Vorannuhl than I did from the marsh.",
+     "I hunt for the village, but until the Sarpa came I earned more from Vorannuhl than I did from the marsh.",
      "The old armoury is at the top of the tower that is still standing. There are bronze arrowheads in the racks up there. When I bring some down, the smiths pay me for them."
     ],
     "facts": []
@@ -205,7 +205,7 @@
     "variant": "main",
     "prompt": "What do you do here?",
     "lines": [
-     "I'm the village's hunter. Hunting in the marsh was never my best trade, though. Before this season, I did better out of the ruin at Vorannuhl.",
+     "I'm the village's hunter. Hunting in the marsh was never my best trade, though. Before the Sarpa came, I did better out of the ruin at Vorannuhl.",
      "One of its towers hasn't fallen. If you climb to the top, you come to an old armoury with racks of bronze arrowheads in it. The smiths pay me for those."
     ],
     "facts": []

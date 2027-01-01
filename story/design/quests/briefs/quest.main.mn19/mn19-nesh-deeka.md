@@ -78,7 +78,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `only if the player heard Cuts-the-Old-Knot out (or read the letter on her body): that the Eye, used while Cuts-the-Old-Knot lives, will kill her through the sap in her blood`: only if the player heard Cuts-the-Old-Knot out (or read the letter on her body): that the Eye, used while Cuts-the-Old-Knot lives, will kill her through the sap in her blood
 
 ### (greeting) (`topic.mn19-nesh-greets`; stages [32, 90, 91]; not essential)
-- Intent: Nesh-Deeka, after the trees are healed. Tells: a runner came in from Jal-Veesa this morning, and he could hardly speak; the pool is warm, and nobody there has been to bed. Does: nothing.
+- Intent: Nesh-Deeka, after the trees are healed. Tells: a runner came in from Jal-Veesa, and he could hardly speak; the pool is warm, and nobody there has been to bed. Does: nothing.
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - One-Handed: fight (npc.mn19.avenger-1)

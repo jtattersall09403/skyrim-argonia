@@ -154,7 +154,7 @@ facts:
     whole stock aboard.
   from: t1
 - id: fact.mn06.unbound-asked
-  claim: Two Unbound asked after the Eye in Gideon's market a month ago.
+  claim: Two Unbound asked after the Eye in Gideon's market recently.
   from: t3
 - id: fact.mn06.hatch
   claim: The smugglers' cellar under the South Watch is reached only by a hidden hatch in the ground east of the tower, by
@@ -165,7 +165,7 @@ facts:
     the old drain opens off the foot of the stair, through the arch on the left, and runs behind the cellar's wall to the strongroom, out of his sight.
   from: t5
 - id: fact.mn06.keykeeper-guided
-  claim: Giovesse's old keykeeper guided the Collector to the South Watch's hatch a few days ago.
+  claim: Giovesse's old keykeeper guided the Collector to the South Watch's hatch.
   from: t4
 playerStart:
 - the Hist
@@ -696,7 +696,7 @@ stages:
   place: imperial-ruin-m25-m85
   journal: text.journal.mn06.25
   sends: {"from": "giovesse", "to": "imperial-ruin-m25-m85", "lines": ["topic.mn06-neetra-persuade", "topic.mn06-neetra-pay"], "routes": [[{"by": "foot", "to": "gideon", "note": "back down Castle Road into Gideon"}, {"by": "foot", "to": "imperial-ruin-m25-m85", "note": "out of the Coach Gate, then the Watch Track that forks south off the East Road, over the little two-arch bridge to the leaning tower; the hatch is east of it by the crates"}]]}
-  journalText: "Neetra-Lai of Giovesse, who carries the castle keys, told me how to get into the smugglers' cellar. There is a hatch in the ground east of the tower, beside the smugglers' stacked crates, and a ladder goes down from it to a long cellar with a strongroom at the far end. I need the old silver setting from the chest in the strongroom. The chest is locked, and the smugglers' boss carries its key on the lantern floor at the top of the tower. Two smugglers with crossbows watch the channel from the landing and the pier, and a third stands guard at the watch post halfway along the cellar, facing the strongroom. Behind the cellar's wall runs a drain that comes out in the strongroom, through the arch on the left at the foot of the stair below the ladder. She led the Collector that way a few days ago. To reach the tower, I should leave Gideon by the Coach Gate, take the Watch Track that forks south off the East Road, and cross the little two-arch bridge."
+  journalText: "Neetra-Lai of Giovesse, who carries the castle keys, told me how to get into the smugglers' cellar. There is a hatch in the ground east of the tower, beside the smugglers' stacked crates, and a ladder goes down from it to a long cellar with a strongroom at the far end. I need the old silver setting from the chest in the strongroom. The chest is locked, and the smugglers' boss carries its key on the lantern floor at the top of the tower. Two smugglers with crossbows watch the channel from the landing and the pier, and a third stands guard at the watch post halfway along the cellar, facing the strongroom. Behind the cellar's wall runs a drain that comes out in the strongroom, through the arch on the left at the foot of the stair below the ladder. She led the Collector that way. To reach the tower, I should leave Gideon by the Coach Gate, take the Watch Track that forks south off the East Road, and cross the little two-arch bridge."
   objectives:
   - id: setting
     text: text.objective.mn06.setting
@@ -838,7 +838,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn06.90
-  journalText: "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. She told me that two of the Unbound asked after the glass Eye in Gideon's market a month ago. She paid me a hundred gold for the work."
+  journalText: "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. She told me that two of the Unbound asked after the glass Eye in Gideon's market. She paid me a hundred gold for the work."
   onEnter:
   - giveGold: 100
   learns:
@@ -967,8 +967,7 @@ topics:
     - 25
   intent: 'Ovinius. Tells: it is glass, cheap red glass; he bought it from the smugglers of Gideon South Watch, the
     leaning Imperial tower on the mud bank south-east of the town; they kept the old silver setting it came in, to melt.
-    Their goods are in a cellar under the tower, and he has never known the way down. Two Unbound came asking after it
-    a month ago and went away when they saw it was glass. A man called the Collector asked too, and Ovinius heard he
+    Their goods are in a cellar under the tower, and he has never known the way down. Two Unbound came asking after it and went away when they saw it was glass. A man called the Collector asked too, and Ovinius heard he
     hired Neetra-Lai, the old keykeeper of Giovesse (the hamlet under the ruined castle, up Castle Road from the
     Castle Gate in the north wall), to guide him to the tower. Does: sets stage 20.'
   fallback: He is an honest dealer and the price is the price; for twenty gold he might remember more.
@@ -1003,7 +1002,7 @@ topics:
   - 30
   essential: false
   intent: 'Ovinius. Tells: Ennodius Vanin, an Imperial relic-hunter who has chased the Eye of Argonia for twenty years;
-    courteous, rich, and he tells what he learns to whoever pays him. He passed through Gideon a few days ago. Does: nothing.'
+    courteous, rich, and he tells what he learns to whoever pays him. He has passed through Gideon. Does: nothing.'
   new: true
 - id: topic.mn06-south-watch
   label: What is Gideon South Watch?
@@ -1062,7 +1061,7 @@ topics:
     guard at the watch post halfway along the cellar by a lit brazier, facing the strongroom, so the lit aisle passes
     behind him; the old drain opens off the foot of the stair through the arch on the left, runs behind the cellar''s
     wall, dry underfoot, and comes out in the strongroom in front of him but far off. She learnt the drain prising iron
-    from the watch for scrap, and led the Collector along it past the post a few days ago, while the rest were out on
+    from the watch for scrap, and led the Collector along it past the post, while the rest were out on
     the pier. Do not tell them who showed you. Does: sets stage 25.'
   fallback: Her way costs ten gold, the same as anyone pays her.
   uses:
@@ -1119,7 +1118,7 @@ topics:
     - 1
   intent: "Nesh-Deeka. Tells: she turns it to the light and reads the name scratched inside: the Pale Harvest. She
     knows it: an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer's whole stock aboard. Then she says
-    the Unbound were in Gideon's market a month ago, two of them, asking after that same glass. She says it as a thing
+    the Unbound were in Gideon's market recently, two of them, asking after that same glass. She says it as a thing
     she simply knows, and does not say how; only if the player asks how she knows does she answer \"We listen\" and
     change the subject. She turns to the wreck, pays a hundred gold and gives the setting back. Does: sets stage 90."
   new: true

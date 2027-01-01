@@ -24,7 +24,7 @@
     "lines": [
      "Let me see it in the light. A name is scratched inside the band. It is the Pale Harvest. I know that ship.",
      "She was a cargo ship of the East Empire Company, the Empire's merchants, from before Black Marsh left the Empire. She sank in Hatandros Bight, a bay on the east coast south of Thorn. One of Gideon's dealers had his whole stock aboard her when she went down.",
-     "Two of the Unbound were in Gideon's market a month ago. They were asking after that same glass Eye.",
+     "Two of the Unbound were in Gideon's market recently. They were asking after that same glass Eye.",
      "So the wreck is where we look next. Here is a hundred gold for your work. Take the setting back as well. I have read what I needed from it, so it is yours now."
     ],
     "facts": [
@@ -90,7 +90,7 @@
      "Lower your voice, please. If the council hears that I sold glass as the Eye, they'll have me up in the courthouse. Yes, it's glass. It's cheap red glass. Anyone who looks at it closely in daylight can see that.",
      "I bought it from the smugglers of Gideon South Watch. That's the Imperial watch-tower that leans on the mud bank south-east of the town. The stone came to them in a silver setting. They sold me only the stone. They mean to melt the silver down, so the setting stayed with them.",
      "Their goods are stored in a cellar under the tower. I've never known the way down to it. I've never wanted to.",
-     "A month ago two of the Unbound came to my stall asking after it. They saw it was glass and walked away. A man called the Collector came asking too. I heard he paid Neetra-Lai to guide him to the tower. She keeps the door-keys to the ruined castle and lives at Giovesse, the hamlet below it. Leave the town by the Castle Gate in the north wall and follow Castle Road."
+     "Two of the Unbound have been to my stall asking after it. They saw it was glass and walked away. A man called the Collector came asking too. I heard he paid Neetra-Lai to guide him to the tower. She keeps the door-keys to the ruined castle and lives at Giovesse, the hamlet below it. Leave the town by the Castle Gate in the north wall and follow Castle Road."
     ],
     "facts": [
      "fact.mn06.glass",
@@ -120,7 +120,7 @@
      "Thank you. It's all coming back to me now. The Eye is a fake, made of red glass and worth a few coins at most. Don't repeat that in the market, I beg you. The council hears cases of false relics at the courthouse.",
      "A band of smugglers sold it to me. They work out of Gideon South Watch. The Imperials built that tower long ago, on the mud south and east of town. These days it leans badly. The stone reached them set in old silver. They let me have the glass, but they wouldn't part with the setting. They want it for the silver, to melt down.",
      "Whatever they bring ashore goes into a cellar beneath that tower. How a person gets down there, I couldn't tell you.",
-     "You aren't the first to ask after the stone. Two Unbound came by my stall a month back, and one look told them it was glass. After them came a man called the Collector. I was told he hired Neetra-Lai to take him out to the tower. She carries the keys to the doors of the old castle north of the town, and she lives at Giovesse, a few huts under it. Leave by the Castle Gate on the town's north side. The road beyond it is Castle Road, and her huts stand beside it."
+     "You aren't the first to ask after the stone. Two Unbound came by my stall, and one look told them it was glass. After them came a man called the Collector. I was told he hired Neetra-Lai to take him out to the tower. She carries the keys to the doors of the old castle north of the town, and she lives at Giovesse, a few huts under it. Leave by the Castle Gate on the town's north side. The road beyond it is Castle Road, and her huts stand beside it."
     ],
     "facts": [
      "fact.mn06.glass",
@@ -162,7 +162,7 @@
     "lines": [
      "His name is Ennodius Vanin, though most of the market only ever calls him the Collector. He's an Imperial relic-hunter. He has been chasing the Eye of Argonia for twenty years.",
      "He has fine manners. He's rich, too. I've never seen him argue over a price.",
-     "Be careful what you tell him. Whatever he learns, he'll pass on to anyone who pays him for it. He came through Gideon not long before you turned up at my stall."
+     "Be careful what you tell him. Whatever he learns, he'll pass on to anyone who pays him for it. He has come through Gideon too."
     ],
     "facts": [
      "fact.mn06.collector"
@@ -240,7 +240,7 @@
      "I did take him there. You ask it fairly, so I will tell you the way I showed him. Go back down Castle Road and in through Gideon's Castle Gate. Leave the town again by the Coach Gate and follow the East Road until the Watch Track forks off it to the south. Take that track over a little bridge with two arches to the leaning tower on the mud bank. That is the South Watch.",
      "Do not try the tower's own door. Its stair goes only up. The way down to their cellar is a hatch in the ground east of the tower, beside the smugglers' stacked crates by the track from the landing. Two of them watch the channel with crossbows, one from the landing and one from the pier. Stay on the bank east of the tower and both have their backs to you. If either one sees you, the whole band comes for you. Their boss stands watch on the lantern floor at the top of the tower, and he carries the key to their chest.",
      "A ladder goes down from the hatch into a long cellar. Their chest is in the strongroom at the far end. Halfway along, a third smuggler stands guard at a post by a lit brazier, facing the strongroom. There are two ways past him. The lit aisle is the straight way, behind his back, but the brazier lights you as you walk it, and if he sees you, you must fight him. The other way is the drain, through the arch on the left at the foot of the stair below it. It runs behind the cellar's wall and is dry underfoot, and he cannot see you in it. But it ends in the strongroom, and you come out facing him, far from him but in plain view of him. Whichever way you go, the chest is locked. You must take the key from the boss at the top of the tower, or open the lock without it.",
-     "I learnt that drain when I went into the South Watch to prise out old iron and sell it for scrap. A few days ago I led the Collector along it past the guard, while the rest of them were out on the pier. Do not tell the smugglers who showed you."
+     "I learnt that drain when I went into the South Watch to prise out old iron and sell it for scrap. I led the Collector along it past the guard, while the rest of them were out on the pier. Do not tell the smugglers who showed you."
     ],
     "facts": [
      "fact.mn06.hatch",
@@ -269,7 +269,7 @@
      "That is the whole fee. Here is the way. From here, walk down Castle Road to Gideon and go in by the Castle Gate. Cross the town to the Coach Gate and go out along the East Road. Where the Watch Track turns south off that road, take it. You cross a little two-arched bridge. Past it, on the mud bank, stands the South Watch. It is the tower that leans.",
      "The door in the tower is no use to you, because the stair inside only climbs. The smugglers' cellar is under the ground, and its hatch is east of the tower, beside the crates they stack by their track up from the landing. Two of the band carry crossbows. One watches the channel from the landing and the other from the pier. Come to the hatch along the bank east of the tower, so that both have their backs to you. If one of them sees you, all of them come. Their boss stands high on the tower, on its open lantern floor, and the key to their chest is on him.",
      "Climb down the ladder under the hatch into a long cellar. The strongroom with their chest is at its far end. Halfway along, a third smuggler guards a post beside a lit brazier, facing the strongroom. You can pass him two ways. The lit aisle is the shortest and takes you behind his back, but the brazier lights you as you go, and if he sees you, you will have to fight him. The other way is the drain. At the foot of the stair below it, an arch on your left opens on it. It is dry, it runs behind the cellar wall, and he cannot see you the whole length of it. It brings you out in the strongroom facing him, a long way off. Either way the chest has a lock. Take its key from the boss up the tower, or open it without one.",
-     "I found that drain when I went into the South Watch for old iron, which I sell as scrap. By that drain I took the Collector past their guard a few days ago, when the others were out on the pier. If the smugglers ask, none of this came from me."
+     "I found that drain when I went into the South Watch for old iron, which I sell as scrap. By that drain I took the Collector past their guard, when the others were out on the pier. If the smugglers ask, none of this came from me."
     ],
     "facts": [
      "fact.mn06.hatch",
@@ -311,7 +311,7 @@
     "lines": [
      "A worm from this landing will take you to Gideon. It runs through the tunnels along the Hist roots and comes up in the Hist garden there.",
      "It costs twenty-five gold to ride. I will bring you to the root where riders go down.",
-     "These last days the worms have been slow to come up to this landing, so I watch the mud closely. I want every rider who pays me to get aboard safely."
+     "The worms have been slow of late to come up to this landing, so I watch the mud closely. I want every rider who pays me to get aboard safely."
     ],
     "facts": []
    }

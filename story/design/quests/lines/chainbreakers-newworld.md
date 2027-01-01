@@ -449,7 +449,7 @@ Stormhold, and the journal marks her hall.
 
 **13. A Cargo of Shackles** (Stormhold; Fort Willowmoth, an Archwarden fort east of the city). Speaks-at-the-Falls
 hears the player in her hall (the design has the Dunmer stone halls on the upper shelves of the ravine). She
-will not take a band of roll-thieves at their word. For a week she has had a Dunmer trader's flat barge held at Fort
+will not take a band of roll-thieves at their word. She has had a Dunmer trader's flat barge held at Fort
 Willowmoth's jetty, on a cargo of slaves' shackles that its crew will not explain (the record's hook). She thinks the
 barge carries people whose Owings were bought at the fort's crossing for House Ulvarys' factor. If the Chainbreakers can show her what it carries, she will
 hear their case against House Ulvarys when they bring her the great roll. At the jetty the barge's master speaks first

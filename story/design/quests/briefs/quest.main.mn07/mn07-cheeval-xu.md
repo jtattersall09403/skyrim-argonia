@@ -12,7 +12,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Fears: unknown
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
-- situation now: the rootworm has been slow to come up at the root landing these last days
+- situation now: the rootworm has been slow to come up at the root landing of late
 - attitude to a stranger: civil
 - knows and cares about: each worm's temper and route; seeing travellers safely aboard
 - register: plain; replies sit at the middle of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences

@@ -1,7 +1,7 @@
 place: jal-veesa
 scenes:
 - id: arrival
-  heard: 'd9768757056d'
+  heard: '9e3c4c26e01d'
   kind: arrival
   near: ref:jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST
   cites: place_note:jal-veesa/arrival
@@ -11,7 +11,7 @@ scenes:
   - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
     - "It will not spoil because nobody can bite through it. Buy my smoked fish instead, buyers. It is soft enough to eat on the road."
   - - jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
-    - "Her fish is soft because it went off yesterday. Ask her where it sat all night."
+    - "Her fish is soft because it has gone off. Ask her where it sat all night."
   - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
     - "It sat all night over my fire, where everyone in Jal-Veesa eats. Taste a piece of each before you buy. Then choose for yourselves which of us to pay."
 - id: town-02
@@ -33,14 +33,14 @@ scenes:
   - - jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC
     - Bring me the rest before the next market day, Pezuul-Ja. If you do not, set your traps somewhere else.
 - id: town-03
-  heard: 'c2f7cf5b1fcf'
+  heard: '218c0a5dd781'
   kind: town
   near: ref:jal-veesa.XP3JHQY8EH33EMN1R36V8AC8RG
   cites: place_note:jal-veesa/idea
   lines:
   - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, "Walk wide of the pool under the Hist tonight, Neexa-Sul. The holy tree is mine to tend. So are the eggs in its pool. Leave them in peace."]
   - [jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK, 'I walk the banks round the tree every night on my watch, Weeltul. Why tonight? Is something wrong with the eggs, or with the tree?']
-  - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, It is the tree. Its sap is colder than it was last week. Last week it was colder than the week before that.]
+  - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, It is the tree. Its sap is colder than it used to be. It grows colder every week.]
   - [jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK, 'The bark is darker as well. I can see that much even by night, from the banks where I walk my rounds.']
   - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, "So you see what the rest of us see. The Hist is sick, but none of us in the town will say it aloud."]
   - [jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK, "I will walk wide of the pool tonight, as you ask. I will not speak of the tree to anyone on my rounds."]
@@ -98,17 +98,17 @@ scenes:
   - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, "Then you have made your sale. But we stand at the foot of the Hist. People come to this tree for a blessing, not to hear quarrels over fish. Take your quarrel with Mizeera back to the market."]
   - [jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF, "Then I will say no more of it here. Tomorrow I will tell it at the jetty instead, where every buyer from Stormhold can hear it."]
 - id: town-08
-  heard: '1bc5064d457d'
+  heard: 'f14b0b75ce53'
   kind: town
   near: ref:jal-veesa.LOOK033PLACE
   cites: person_note:jal-veesa.PT329S5J02ND56EMP6XQYX391H/news
   lines:
   - [jal-veesa.PT329S5J02ND56EMP6XQYX391H, 'Mizeera, I have eels for your smoke racks. I need a good price for them, since I have just paid Jeshun-Tal his fee for each of my traps.']
   - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, 'You complain every time you pay him, Pezuul-Ja. Lay the eels here where I can see them. Why is this time any worse than the others?']
-  - [jal-veesa.PT329S5J02ND56EMP6XQYX391H, "He has raised the fee for each trap again this season, as he does every season. Yet he does nothing more for the town with all that coin."]
+  - [jal-veesa.PT329S5J02ND56EMP6XQYX391H, "He has raised the fee for each trap again, as he does every season. Yet he does nothing more for the town with all that coin."]
   - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "So you want me to pay more for your eels to make up for Jeshun-Tal's fee. I pay for eels by how good they are, not by what your traps cost you."]
-  - [jal-veesa.PT329S5J02ND56EMP6XQYX391H, 'I ask only what they were worth last season. My traps and channels catch as much as they always did, but I take less coin home.']
-  - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "If you bring me your gar as well, I will pay last season's price for the eels and the gar together. Lay them down away from my smoke."]
+  - [jal-veesa.PT329S5J02ND56EMP6XQYX391H, 'I ask only what they used to be worth. My traps and channels catch as much as they always did, but I take less coin home.']
+  - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "If you bring me your gar as well, I will pay the old price for the eels and the gar together. Lay them down away from my smoke."]
 - id: town-09
   heard: '1d83e9ef0645'
   kind: town

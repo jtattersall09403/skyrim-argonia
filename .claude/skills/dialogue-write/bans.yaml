@@ -875,3 +875,17 @@
   good:
     - The tribes burned the mines, so the carters had no more gold to haul.
   detect: '(?i)\b(?:stopped|ended|gone|over|died|emptied|finished|fell|vanished|lost)\s+in\s+(?:a|one|a\s+single)\s+(?:day|night|hour|week|morning|season)\b'
+- id: B81-set-time-ago
+  rule: >-
+    No set time before now: the player may hear the line or read the entry weeks or seasons later. Say what happened
+    with no date, or "recently" or "of late" (not twice close together). A daily round said in the present, a time the
+    game keeps and old history may stand, each with its row in story/data/times_ago_allow.json.
+  bad:
+    - Two of the Unbound were in Gideon's market a month ago.
+    - A few nights ago someone cut the tree.
+    - Last week a man came down here with swamp fever.
+  good:
+    - Two of the Unbound were in Gideon's market recently.
+    - Someone has cut the tree.
+    - A man came down here with swamp fever.
+  detect: '(?i)(?<!\blong )(?<!\byears )(?<!\byear )(?<!\bcenturies )(?<!\bcentury )(?<!\bgenerations )(?<!\bgeneration )(?<!\blong time )(?<!\bsome time )\bago\b|\byesterday\b|\blast (?:night|week|month|season|year|spring|summer|autumn|winter)\b(?! of\b)|\bthis (?:morning|afternoon|week|month|season|year)\b|\bthe other (?:day|night|morning|evening)\b|\b(?:these|the) (?:last|past) (?:few )?(?:days|nights|weeks|months)\b|\b(?:days?|weeks?|nights?|months?|seasons?) (?:since\b|back\b(?! along))'

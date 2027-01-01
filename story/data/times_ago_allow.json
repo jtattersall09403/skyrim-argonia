@@ -1,0 +1,224 @@
+{
+ "allow": [
+  {
+   "file": "newworld/story/scenes/helstrom.yaml",
+   "text": "What went wrong at the river this morning?",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/scenes/helstrom.yaml",
+   "text": "Have you eaten anything this morning?",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/scenes/jal-veesa.yaml",
+   "text": "I dried it this morning.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/gideon/gideon.00VGN61H54DBBTYDY7P9TAMMN3.tsv",
+   "text": "It's all fresh this week.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/gideon/gideon.T0QH5ZSNK00FZ65YKXRFHQH0FW.tsv",
+   "text": "I sell to anyone who brings the coin, whether they were born in Gideon or arrived yesterday.",
+   "why": "a saying, dating nothing"
+  },
+  {
+   "file": "newworld/story/talk/gideon/gideon.VCZM2NTTST2TNH3F2DQTTVKBM6.tsv",
+   "text": "Business is brisk this week.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/gideon/gideon.X4BVTJG92MYC7NSKV32JWV7JS9.tsv",
+   "text": "My eels sold well this week.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/helstrom/helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT.tsv",
+   "text": "The snares were full last night.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/helstrom/helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097.tsv",
+   "text": "All the eggs reached the market whole this morning.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/helstrom/helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1.tsv",
+   "text": "The nets came up heavy this morning.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/helstrom/helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P.tsv",
+   "text": "They are fresh this morning.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/helstrom/helstrom.VPMG44DPGP6JWZDYSAW9DBG459.tsv",
+   "text": "This morning every snare on my short lines had caught something.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/thorn/thorn.3JZJB0Y43NKE7NK8PZKGA94K2H.tsv",
+   "text": "That crab was alive this morning.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/thorn/thorn.4EF81MDKWFBMP8B8M6H00W0K46.tsv",
+   "text": "You had fish this morning.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/thorn/thorn.7EWS0SXZMTG0TMDCC5WXKXKA15.tsv",
+   "text": "You weren't here last night, were you?",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/thorn/thorn.J4DD66Q6TFW4DY5PN2EDF534TH.tsv",
+   "text": "It was fish yesterday.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/thorn/thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M.tsv",
+   "text": "The saltrice is this year's and the chitin is from Tear.",
+   "why": "names the crop, not a time before now"
+  },
+  {
+   "file": "newworld/story/talk/thorn/thorn.ZHT5YGCYZNZY1FZC6DB03K3NXK.tsv",
+   "text": "I counted again last night.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/tsonac/tsonac.0HWSQR121JT2BWPDV7CW3BSS8S.tsv",
+   "text": "Were you on the quay last night?",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "newworld/story/talk/tsonac/tsonac.9AAAF05JP02BAF8SKNX52H16WJ.tsv",
+   "text": "It's only until I've won my four days back.",
+   "why": "not a time before now: days of leave to be won back"
+  },
+  {
+   "file": "newworld/story/talk/tsonac/tsonac.K1WFVTPY5ZJ4B19D7G69PWEGEZ.tsv",
+   "text": "I found nothing again last night.",
+   "why": "a daily or weekly round said in the present, true on whatever day it is heard"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "Its old mechanisms keep working for whoever holds it this year.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "This year the flooding got worse.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "This season the count is wrong.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "A patron wants a single piece from this year kept.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "A collector has paid for this year's clay wraxu.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "The stocker stopped this season.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "A boat has lain at the creek for eleven nights.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "Its neighbours lost the objects this year.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "This year it has not stopped.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "This season the rent doubles.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "This season the stations are empty.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest.jsonl",
+   "text": "This year the lake bed holds a body.",
+   "why": "a concept premise, not yet worded into any line; named without a time when it is written up"
+  },
+  {
+   "file": "story/data/db/quest_stage.jsonl",
+   "text": "The crew are free of the last season.",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/db/quest_stage.jsonl",
+   "text": "Heavy-Rope will sail the last season, for the eleven at Thorn.",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/db/quest_stage.jsonl",
+   "text": "I told Never-Sold that Heavy-Rope will sail the last season for the eleven at Thorn.",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/db/quest_thing.jsonl",
+   "text": "\"Heavy-Rope's crew, this season's hire, paid by Ra'Jhan when sailed.\"",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/db/quest_topic.jsonl",
+   "text": "this season's hire is the price of eleven at Thorn, where it is worst;",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/db/quest_topic.jsonl",
+   "text": "this one pays for a season when it is sailed, and Heavy-Rope's crew are his this season.",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/quest_lines/bc03.json",
+   "text": "A last season that turns into two is only an Owing under a new name.",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/quest_lines/bc03.json",
+   "text": "Because I cannot let the crew go before they have sailed this last season.",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/quest_lines/bc03.json",
+   "text": "Ra'Jhan, the berth-master, pays me the hire for this season once the crew have sailed it.",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/quest_lines/bc03.json",
+   "text": "Your coin comes to as much as the crew would have earned by sailing this season.",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  },
+  {
+   "file": "story/data/quest_lines/bc03.json",
+   "text": "If this one falls, nobody pays the hire for this season.",
+   "why": "timed by the game: the season is the crew's hire, which the quest itself ends"
+  }
+ ]
+}

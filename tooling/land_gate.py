@@ -126,6 +126,12 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     # schema gained two result words and test_playtest.py, which reads the schema, was never picked)
     for df in sorted(p for p in paths if p.endswith(".json") and p.startswith("tools/")):
         picked += [t for t in pool if df in (REPO / t).read_text(errors="ignore")]
+    # a dungeon's page (the files that its card names, or the code that draws them) is opened by these two
+    page = [p for p in paths if p.endswith((".js", ".css"))]
+    if page:
+        cards = "".join(c.read_text(errors="ignore") for c in (REPO / "newworld/sources/dungeons").glob("*.json"))
+        if any(p in cards or p.startswith("tools/newworld/design_pages/play/") for p in page):
+            picked += [t for t in pool if Path(t).name in ("test_dungeon_pages.py", "test_paper_play.py")]
     # a skill or an agent definition is read by the tests that name its path or its folder (2026-12-11: text-review's
     # SKILL.md was rewritten and test_writing_rules_source.py, which reads it, was never picked)
     for sk in sorted(p for p in paths if p.startswith((".claude/skills/", ".claude/agents/"))):
@@ -1280,6 +1286,15 @@ def _main(argv=None) -> int:
         ok = step("every settlement has a way", [_py(), "-m", "tools.newworld.roadnet", "check"],
                   "a `link` row of newworld/sources/road_corrections.json for a road, or a row of "
                   "newworld/sources/roads/ways.jsonl for a way that is none (world-build, changes.md, Roads)")
+    if ok and (REPO / "tools/argonia_world/times_ago.py").is_file() and any(
+            p.startswith(("story/", "newworld/story/")) for p in paths):
+        # no changed line, entry or note dates a thing from now ("a month ago"): the changed files only
+        from tools.argonia_world import times_ago
+        read = [p for p in paths if times_ago.mode_of(p) != "none"]
+        if read:
+            ok = step("no set time before now", [_py(), "-m", "tools.argonia_world.times_ago", "check", *read],
+                      "say what happened with no date, or \"recently\" (owner-bar, People and talk, B81); a daily round or "
+                      "a time the game keeps gets its row in story/data/times_ago_allow.json")
     texts = [p for p in paths if (REPO / p).is_file()]
     if ok and texts and (REPO / "story/design/retired-names.json").exists():
         # a retired faction or office name in a changed file (the deploy check's names family, cut to the change)

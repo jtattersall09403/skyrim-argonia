@@ -431,7 +431,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 
 ### What do you do here? (`topic.mn16-hunter-who`; stages [20, 30]; not essential)
-- Intent: Leaves-Two-Tracks. Tells: she hunts for the village, and until this season she did better out of Vorannuhl than out of the marsh. The old armoury is at the top of the tower that is still standing, and the smiths pay her for the bronze arrowheads that are racked there. Does: nothing.
+- Intent: Leaves-Two-Tracks. Tells: she hunts for the village, and until the Sarpa came she did better out of Vorannuhl than out of the marsh. The old armoury is at the top of the tower that is still standing, and the smiths pay her for the bronze arrowheads that are racked there. Does: nothing.
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Sneak: sneak-past (npc.mn16.sarpa-1)
@@ -476,7 +476,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
 
 ### What do you do here? (`topic.mn16-hunter-who-late`; stages [90, 95]; not essential)
-- Intent: Leaves-Two-Tracks. Tells: she hunts for the village, and until this season she did better out of Vorannuhl than out of the marsh. The old armoury is at the top of the tower that is still standing, and the smiths pay her for the bronze arrowheads that are racked there. Does: nothing.
+- Intent: Leaves-Two-Tracks. Tells: she hunts for the village, and until the Sarpa came she did better out of Vorannuhl than out of the marsh. The old armoury is at the top of the tower that is still standing, and the smiths pay her for the bronze arrowheads that are racked there. Does: nothing.
 - May state:
 - Leaves-Two-Tracks's knowledge at stage 90:
   - `fact.mn16.key-on-raider`: knows

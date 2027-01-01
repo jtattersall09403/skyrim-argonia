@@ -285,7 +285,7 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    1. Every fact in the entry has another carrier at or before that stage (rule 10), so nothing is learnt first
       from the journal.
    2. Write the entry to [dialogue-write](../dialogue-write/SKILL.md) section 4 (Voice rules, B01, B24, B25); it applies to
-      `claim` and plot prose too.
+      `claim` and plot prose too. No entry, intent or claim dates a thing from now (B81).
    3. End with the call to action of rule 10; "I'm to" at most once a record (lint B19).
    4. The objective (the toast and the quest list) follows rule 10.
    5. Every journal entry and objective said at a drafted place is a sentence of that place's promise rows: add its

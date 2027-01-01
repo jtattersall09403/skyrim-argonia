@@ -20,7 +20,7 @@
     "variant": "main",
     "prompt": "What will you do with the moss?",
     "lines": [
-     "I will lay it in the water among the roots as a poultice. It is still warm from the stalk that it grew on. For a few days it will stop the cold getting into our pool.",
+     "I will lay it in the water among the roots as a poultice. It holds the warmth of the stalk that it grew on. For a few days it will stop the cold getting into our pool.",
      "My pool is cooling. I have been turning the eggs twice a day, but the water still loses its warmth.",
      "Give it to me. Then I will show you the tree."
     ],
@@ -106,7 +106,7 @@
      "Every Hist has a place low on its trunk where its minder cuts the bark a little.",
      "That cut is the only place from which a minder draws sap. We call it the scar.",
      "When the tree is healthy, sap runs from the scar each time the minder opens it. When the tree is sick, the bark grows shut over the scar. Then no sap runs at all.",
-     "The scar on Jal-Veesa's Hist closed this season."
+     "The scar on Jal-Veesa's Hist has closed."
     ],
     "facts": [
      "fact.mn02.sick"
@@ -606,7 +606,7 @@
     "prompt": null,
     "lines": [
      "Nothing has grown where that hank was torn off. I have two bare stalks now.",
-     "Last week a man came down here with swamp fever. I had to turn him away."
+     "A man came down here with swamp fever. I had to turn him away."
     ],
     "facts": []
    }

@@ -1,7 +1,7 @@
 place: helstrom
 scenes:
 - id: arrival-landing
-  heard: '370c36f0d6d7'
+  heard: '3fe0296db9b6'
   kind: arrival
   near: ref:helstrom.VDTYP8WWAPBNMXCV42TNCD9RH3
   cites: place_note:helstrom/arrival
@@ -11,7 +11,7 @@ scenes:
   - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
     - "I speak for him, Ooxa-Leet. He brings feathers from upriver. The buyers at the market have been waiting all month for them."
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
-    - "You spoke for three strangers last week. One of them left the city without paying what he owed the lodge."
+    - "You have spoken for three strangers already. One of them left the city without paying what he owed the lodge."
   - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
     - "The other two paid. The elders and tree-minders gather here soon for the Root Talk. If you turned every stranger away before it, the market would starve."
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
@@ -96,7 +96,7 @@ scenes:
   - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
     - "Then this stake will be ready for them soon. I will stand beside you while you sing the final song over it, as I always do."
 - id: town-05
-  heard: 'c3faa1b023ee'
+  heard: 'be3004741b1b'
   kind: town
   near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
   cites: person_note:helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A/relationships
@@ -108,7 +108,7 @@ scenes:
   - - helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A
     - "You will have your load. If you send the bundles down first, I will cut the shingles while they travel."
   - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
-    - No. Two rafts went down the river fork last month, but only one came back. I want my shingle before I risk a raft for
+    - No. Two rafts went down the river fork, but only one came back. I want my shingle before I risk a raft for
       you.
 - id: town-06
   heard: '83b812f96121'
@@ -230,7 +230,7 @@ scenes:
   - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
     - Good. Bring the rest as soon as your father lets you.
 - id: town-14
-  heard: '671b35cb5e9c'
+  heard: '9793c96d5bcc'
   kind: town
   near: ref:helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ
   cites: person_note:helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55/news
@@ -240,11 +240,11 @@ scenes:
   - - helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
     - "These feathers are wet through and muddy. I will not put them on the stall until I have cleaned them."
   - - helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT
-    - "Then clean them quickly, Nuexa-Lei. This year the traders who bring feathers from upriver arrived early. They are already at the stalls."
+    - "Then clean them quickly, Nuexa-Lei. The traders who bring feathers from upriver have arrived early. They are already at the stalls."
   - - helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
     - Already? Then they will be selling against us all morning, and ours must be the cleanest feathers in the market.
   - - helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT
-    - "Mine came out of the Murkwood only yesterday. Theirs have been in a sack all the way down the river. Any buyer can see the difference."
+    - "Mine came fresh out of the Murkwood. Theirs have been in a sack all the way down the river. Any buyer can see the difference."
   - - helstrom.27HEYZ8JQ16G29JJ49V6PW551Z
     - "Any buyer will see it once I have cleaned them. Here is your coin. Go back to your snare lines. Leave the cleaning to me."
 - id: town-15
@@ -373,18 +373,18 @@ scenes:
   - [helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q, 'Quick work is not always good work, as any weaver at the Weavers'' Hall will tell you. Does he cut the stakes well, or only fast?']
   - [helstrom.E4G7P7W1SB055JJNA9BMYTA5FC, "He cuts them well. The families ask for Huzeel-Tan by name, which they would not do otherwise. I have never heard a family complain about a stake that he carved."]
 - id: town-23
-  heard: '4ed243acd8f2'
+  heard: 'ebc0e9f4643e'
   kind: town
   near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
   cites: person_note:helstrom.TQRTJ0F942RQNR31D17MBB4J60/news
   lines:
   - [helstrom.TQRTJ0F942RQNR31D17MBB4J60, 'Still nothing, Kehluk-Aa. I have stood here at the root landing so long that my legs are stiff, waiting for the rootworm to come up.']
   - [helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ, 'The rootworm, the creature that carries you and your parcels through the tunnels? I thought you would be down in the tunnels by now, Tsaxi-Rei.']
-  - [helstrom.TQRTJ0F942RQNR31D17MBB4J60, 'So did I. These last few days it has been slow to come up, so every order I am meant to carry will reach the buyers late.']
+  - [helstrom.TQRTJ0F942RQNR31D17MBB4J60, 'So did I. Of late it has been slow to come up, so every order I am meant to carry will reach the buyers late.']
   - [helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ, I am glad I do not have to wait like that. I gather eggs. My friend Meesha-Rul carries them to the market for me without any rootworm.]
   - [helstrom.TQRTJ0F942RQNR31D17MBB4J60, 'Then be glad of your friend. If the rootworm is slow again tomorrow, I will bring something to sit on while I wait at the landing.']
 - id: town-24
-  heard: 'b4f945b0f9ee'
+  heard: 'ccf6f9cccc89'
   kind: town
   near: ref:helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z
   cites: person_note:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN/news
@@ -394,7 +394,7 @@ scenes:
   - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
     - "You had mats from us for the pilgrims who stay with you. Have they worn through?"
   - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
-    - "None of them has worn through. My pilgrims sleep on every mat each night. More pilgrims are staying in my house this month than last, so the newest ones are lying on the bare floor."
+    - "None of them has worn through. My pilgrims sleep on every mat each night. More pilgrims are staying in my house than ever before, so the newest ones are lying on the bare floor."
   - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
     - He needs stalks first. I will wade in at low water and cut more.
   - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
@@ -402,7 +402,7 @@ scenes:
   - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
     - "Nothing in the reed beds has bitten me yet. You look after your pilgrims. Leave the water to me."
 - id: town-25
-  heard: '42ca036e62e2'
+  heard: 'be6da2e018ae'
   kind: town
   near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
   cites: person_note:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B/news
@@ -414,7 +414,7 @@ scenes:
   - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
     - "Could you not set your net further along the river, where she does not fish? When my father and I have drawn as much sap from a tree as we can for now, we let it rest and climb another."
   - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
-    - "A tree stays where it grows. The trodh swim wherever they please. This month they have chosen that bend, so any other bend would give me an empty net."
+    - "A tree stays where it grows. The trodh swim wherever they please. Now they have chosen that bend, so any other bend would give me an empty net."
   - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
     - Then go down to the river before her tomorrow, and let her find you there for once.
 - id: town-26
@@ -462,7 +462,7 @@ scenes:
   - - helstrom.C96468PJHSE2DMV1HV8BR6P8D1
     - "Pilgrims have the coin today. That is why I weave for them. Finish your gutting first. Then we can talk about an old basket for the fish."
 - id: town-29
-  heard: '7f5dfa9e8a71'
+  heard: '7c973ea98762'
   kind: town
   near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
   cites: person_note:helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8/news
@@ -472,7 +472,7 @@ scenes:
   - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
     - You are pulling much harder than usual. Is something wrong with your lashings?
   - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
-    - "I cannot say. Last month a raft that I had lashed went out to the river fork. It never came back."
+    - "I cannot say. A raft that I had lashed went out to the river fork. It never came back."
   - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
     - I am at the river fork whenever goods are landed. I did not see it come in.
   - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
@@ -494,13 +494,13 @@ scenes:
   - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
     - "He lets me redo a bad knot. I will be quick about it, so I will still finish first."
 - id: town-31
-  heard: '23718b118de5'
+  heard: 'fc2b78f74023'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: person_note:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H/relationships
   lines:
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
-    - Lieshu, smell this hide. I scraped it clean this morning. Now it stinks of your drying herbs.
+    - Lieshu, smell this hide. I scraped it clean. Now it stinks of your drying herbs.
   - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
     - It smells of a dead beast, as every hide does. My roots have done nothing to it.
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
@@ -611,12 +611,12 @@ scenes:
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
     - "Then sell as many as you can today, while strangers are still let in. I have a hide to scrape. None of your visitors will scrape it for me."
 - id: town-39
-  heard: '474569598170'
+  heard: 'd2665c2cdc79'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: place_note:helstrom/idea
   lines:
-  - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'Rest your load on my bench, Kassa-Weel. A stranger bought a depth-stick from me this morning. Now my neighbours say I let that stranger into the city.']
+  - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'Rest your load on my bench, Kassa-Weel. A stranger bought a depth-stick from me. Now my neighbours say I let that stranger into the city.']
   - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Your neighbours want to know which of the naheesh, the elders of the assembly, vouched for that stranger. No stranger may stay in the city without one. I saw the stranger at the landing, but nobody there could say who had vouched."]
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, I only sold them a stick. I never asked whose word had let them in until the coin was in my hand.]
   - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Be glad a stick is all you sold. Weighs-Every-Coin, the trader in the Market Cave, paid the household I harmed for my sixty days. Now those days are hers, so I carry her loads until they are served. I cannot afford trouble over a stranger."]
@@ -923,7 +923,7 @@ scenes:
     - person: helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
       won: false
       told: Neeshal has to sell his bones to Fuleeka first now. The snare-minders get the rest.
-      own: The snare-minders were good buyers. Now Fuleeka picks over my bones first and pays me what she must. Ask her where she was when she owed me last season.
+      own: The snare-minders were good buyers. Now Fuleeka picks over my bones first and pays me what she must. Ask her where she was when she owed me.
 - id: hearing-favour
   heard: '1225d7cd09eb'
   kind: hearing

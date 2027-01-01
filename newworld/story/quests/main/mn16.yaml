@@ -1329,7 +1329,7 @@ topics:
   - 20
   - 30
   essential: false
-  intent: 'Leaves-Two-Tracks. Tells: she hunts for the village, and until this season she did better out of Vorannuhl than
+  intent: 'Leaves-Two-Tracks. Tells: she hunts for the village, and until the Sarpa came she did better out of Vorannuhl than
     out of the marsh. The old armoury is at the top of the tower that is still standing, and the smiths pay her for the bronze
     arrowheads that are racked there. Does: nothing.'
   new: true
@@ -1340,7 +1340,7 @@ topics:
   - 90
   - 95
   essential: false
-  intent: 'Leaves-Two-Tracks. Tells: she hunts for the village, and until this season she did better out of Vorannuhl than
+  intent: 'Leaves-Two-Tracks. Tells: she hunts for the village, and until the Sarpa came she did better out of Vorannuhl than
     out of the marsh. The old armoury is at the top of the tower that is still standing, and the smiths pay her for the bronze
     arrowheads that are racked there. Does: nothing.'
   new: true

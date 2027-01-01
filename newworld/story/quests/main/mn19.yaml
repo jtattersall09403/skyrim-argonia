@@ -1891,7 +1891,7 @@ topics:
   - 90
   - 91
   essential: false
-  intent: 'Nesh-Deeka, after the trees are healed. Tells: a runner came in from Jal-Veesa this morning, and he could hardly
+  intent: 'Nesh-Deeka, after the trees are healed. Tells: a runner came in from Jal-Veesa, and he could hardly
     speak; the pool is warm, and nobody there has been to bed. Does: nothing.'
   new: true
 - id: topic.mn19-nesh-teach
