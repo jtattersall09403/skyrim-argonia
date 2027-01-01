@@ -838,6 +838,74 @@ things:
   kind: item
   name: Voh-Vastei Armour (cuirass, boots, gauntlets, helm)
   source: Sign of Cipactli's Xanmeer light set (reward-gear), given as its four pieces by their keys in ArgoniaNewWorld.esm (0210CA cuirass, 0210C8 boots, 0210CC gloves, 0210CE helmet)
+# The dungeon the quest goes into (docs/design/paper-playtest.md, "A dungeon in the quest"). The stages inside it, in the order of its
+# carvings: 40 the player lands on the island; 50 what the Eye is; 55 what it can do; 60 the sort of place it's in; 65 what guards it;
+# 70 the warriors who drink, with the jar and the dead man; 75 the letter read. Then back to Nesh-Deeka.
+# What stands in it: thing.mn05.carving-eye, -power, -root, -guardian and -warriors (the five carvings); thing.mn05.unbound-jar and
+# thing.mn05.dead-unbound (the dead man) in front of the last one, with item.mn05.letter-old-knot on him.
+dungeons:
+- place: outpost-9-m85
+  needs:
+  - id: eye-what
+    kind: fact
+    what: The Eye is one red jewel. A carver cut it from the hard sap of a weeping Hist.
+    before: 50
+    must: true
+  - id: eye-power
+    kind: fact
+    what: With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other and the pools are cold. The
+      carvings don't say what makes the difference, and the warning is larger than the promise.
+    before: 55
+    must: true
+  - id: root-sort
+    kind: fact
+    what: The Eye is deep under water, below a great stone house, where the roots of all the trees meet in one knot. Nothing says where.
+    before: 60
+    must: true
+  - id: guardian
+    kind: fact
+    what: Something enormous, in coils, guards it. It was there before the first carver came, and they gave it no face.
+    before: 65
+    must: true
+  - id: warriors-drink
+    kind: fact
+    what: A row of warriors drink sap before they go down to face the thing that guards the Eye.
+    before: 70
+    must: true
+  - id: unbound-came
+    kind: event
+    what: The Unbound have been here. One of them lies dead in front of the carving of the warriors, with one of their sap jars beside him.
+    before: 70
+    must: true
+  - id: letter
+    kind: thing
+    ref: item.mn05.letter-old-knot
+    what: The dead man's letter to Cuts-the-Old-Knot. She was right, he writes. The old people drank sap before they faced it, and most of
+      them died anyway. They'll need far more than they have.
+    before: 75
+    must: true
+    safe: It's a quest thing, so it can't be sold or dropped while the quest runs. Somebody who reads it and leaves it finds it again on the
+      dead man, who stays where he is.
+  notYet:
+  - what: What the grey paste that the Unbound call the seal is for
+    words: [seal is for, seal keeps, seal stops, seals the tree, paste keeps, paste stops, paste is for, paste cuts]
+  - what: The order's dreamers, and that the order listens through them
+    words: [dreamer, listens through, listen through the trees, hears through the trees]
+  - what: The seal-stones, and the sockets of the gate
+    words: [seal-stone, sealstone, seal stone, socket, three stones, keystone]
+  - what: Where the Root is, or the name of any tower
+    words: [Teku-Sul, Bell Station, Lilmoth, drowned tower, sunken tower]
+  - what: That lifting the Eye from its place is what does the harm
+    words: [lifted out, lift it out, lifting the Eye, lifted the Eye, out of its place, from its place, taken out of the knot, left in its place]
+  - what: That the Eye was ever lifted before
+    words: [lifted once, moved once, once before, the last time it was, put it back]
+  - what: That the thing in coils has many heads
+    words: [hydra, its heads, many heads, more than one head, three heads, seven heads, nine heads]
+  - what: What the old writing says. Neither the player nor Nesh-Deeka can read it
+    words: [writing says, writing reads, glyphs say, glyphs read, inscription says, inscription reads, words say]
+  differs:
+  - Nedhiel waits with her boat on the shore, if she brought the player.
+  - Somebody who came before they were sent, or who swam, finds all of it the same.
 placements:
 - ref: npc.mn.nesh-deeka
   kind: person
