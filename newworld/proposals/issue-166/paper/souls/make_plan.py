@@ -332,6 +332,56 @@ def line():
     if follow[1] or min(n for _, n, _ in past) < 1 or along[1] < SIX:
         raise SystemExit("running past the line is no worse than following it")
 
+    # Somebody who can't be bothered: a sprint from the passage's mouth along the edge of the hole to the diggers' doorway, begun at every second of the six's round and of the seventh's.
+    ring = [(70.5, 53.5), (70.5, 41.5), (61.5, 41.5), (61.5, 53.5)]
+    hops = [far(a, b) for a, b in zip(ring, ring[1:])]
+
+    def seventh(t):
+        s = t * walk % (2 * sum(hops))
+        s = min(s, 2 * sum(hops) - s)
+        for a, b, n in zip(ring, ring[1:], hops):
+            if s <= n:
+                return a[0] + (b[0] - a[0]) * s / n, a[1] + (b[1] - a[1]) * s / n
+            s -= n
+        return ring[-1]
+    off = (door / walk - 1, (back + last) / walk + 1)       # the watch is in the side room from a second before the first comes until the last has come back
+    found = {"into the watch, with nobody woken": [], "into the watch, with somebody woken": [], "past the watch, with somebody woken": [], "past the watch, with nobody woken": []}
+    wakes = []
+    way = [(76.3, 38.5), (71, 40.75), (61, 40.75), (60.8, 45), (56, 45)]
+    for a in range(int(whole / walk)):
+        for b in range(int(2 * sum(hops) / walk)):
+            p, t, todo, up = way[0], 0, list(way[1:]), set()
+            while todo:
+                t += .05
+                d = far(p, todo[0])
+                p = todo.pop(0) if d <= 7.1 * .05 else (p[0] + (todo[0][0] - p[0]) * 7.1 * .05 / d, p[1] + (todo[0][1] - p[1]) * 7.1 * .05 / d)
+                up |= {i for i in range(SIX) if far(at((a + t) * walk - i * GAP), p) < WAKES} | ({6} if far(seventh(b + t), p) < WAKES else set())
+            away = off[0] <= (a + t) % (whole / walk) <= off[1]
+            found[("past the watch" if away else "into the watch") + (", with somebody woken" if up else ", with nobody woken")].append(a)
+            wakes.append(len(up))
+    n = len(wakes)
+    print(f"  sprinting along the edge of the hole, {n} starts, {t:.1f} s: " + "; ".join(f"{k} {100 * len(v) / n:.0f}%" for k, v in found.items()) + f"; most woken {max(wakes)}")
+    clean = sorted(set(found["past the watch, with nobody woken"]))
+    print(f"  the clean starts: the first of the six is then {clean[0] * walk - door:.0f} to {clean[-1] * walk - door:.0f} m past the doorway, and the last {clean[0] * walk - door - last:.0f} to {clean[-1] * walk - door - last:.0f} m" if clean else "  no clean start")
+    if len(found["past the watch, with nobody woken"]) > .1 * n or clean and clean[-1] * walk - door - last > 7:
+        raise SystemExit("somebody who sprints through the hall of the six without waiting for them gets away with it")
+
+
+REACH = 22                                              # metres: how far a noise of the player's carries (`v2/stealth.md`, line 150), one figure for the whole level
+
+
+def heard():
+    """How many of the centipedes hear a noise from each square of the hall of pipes, while the hum lasts and after it. Then how far the loud things are from whoever they bring: those further than REACH are sent by a switch of their own."""
+    far = lambda p, q: ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** .5
+    hall = [(x + .5, y + .5) for x in range(50, 80) for y in range(26, 42)]
+    for when, spots in (("while the pipes hum", [[(72, 30.5)], [(60, 36)], [(54, 30)]]), ("after the wheel", [[(68, 30.5), (75, 27.6)], [(55, 32), (66, 35)], [(55, 32), (66, 35)]])):
+        least = min(sum(all(far(c, s) <= REACH for s in two) for two in spots) for c in hall)
+        print(f"  the hall of pipes, {when}: at least {least} of the three are within {REACH} m of every square, wherever they are on their round")
+        if least < 1:
+            raise SystemExit("somebody can make a noise in the hall of pipes that nobody hears")
+    for name, a, to in (("the block", (102.5, 38), [(95, 60), (93, 69), (81, 65), (78, 46)]), ("the bones", (78.6, 44), [(95, 60), (93, 69), (81, 65), (78, 46)]), ("the shells", (25.5, 60), [(36, 93), (62, 97)]), ("the shelves", (23, 81), [(36, 93), (62, 97)])):
+        print(f"  {name}: " + ", ".join(f"{far(a, b):.0f}" for b in to) + " m from whoever it brings")
+
 
 def main():
     sys.path.insert(0, str(HERE.parents[4]))
@@ -341,6 +391,7 @@ def main():
     wet(bs)
     barrier(bs)
     line()
+    heard()
     for i, lv in enumerate(LEVELS):
         g, _ = grid(lv)
         first = next(iter(g))

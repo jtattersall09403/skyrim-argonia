@@ -40,6 +40,7 @@ def level(i, name):
         put(rect(82, 94, 16, 6), h=-.6, say="a dry stream bed")
         put(rect(76, 84, 6, 18), h=-3.5, pool="pond", say="black water")
         put(rect(78, 102, 3, 10), h=-2.5, pool="pond", say="the river, coming in")
+        flight(77, 94, 5, 6, -3, .6, "x", pool="pond")
         flight(88, 72, 3, 12, -6, .5, "y")
         put(squares(0, "5"), h=-7)
         flight(79, 23, 18, 3, -17.8, .6, "x")
@@ -52,6 +53,7 @@ def level(i, name):
         put(squares(1), h=-18)
         put(squares(1, "9"), h=-22, pool="sump", say="ankle-deep water")
         put(rect(86, 39, 7, 7), h=-26, pool="sump", say="deep water, under the boards")
+        flight(86, 39, 2, 7, -22.5, -.55, "y", pool="sump")      # out of it for somebody in heavy armour, who sinks and walks along the bed
         flight(41, 24, 3, 20, -30, .6, "y")
         put(rect(62, 42, 8, 12), h=-52, pool="deep", ceil=48, noclimb=1, say="the open shaft: 27 metres down to water")
         put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, noclimb=1, say="the shaft of the climb")
@@ -76,6 +78,8 @@ def level(i, name):
         tube = {"h": -48, "pool": "deep", "ceil": 2.5, "say": "a flooded tube, its roof at -45.5"}
         put(rect(57, 5, 10, 3) + rect(47, 14, 4, 28) + rect(52, 55, 10, 3) + rect(42, 18, 5, 2), **tube)
         put(rect(49, 24, 2, 2) + rect(47, 31, 4, 5), h=-48, pool="deep", ceil=5.5, say="air above the water")
+        put(rect(49, 23, 2, 1) + rect(49, 26, 2, 1), h=-47.2, pool="deep", ceil=2.5, say="steps")
+        put(rect(49, 24, 2, 2), h=-46.5, pool="deep", ceil=4, say="a mound: you can stand here with your head in the air")
         put([(49, 31), (49, 35)], h=-46.8, pool="deep", ceil=5.5, say="steps")
         put(rect(49, 32, 1, 3), h=-45.7, pool="deep", ceil=5.5, say="steps")
         put(rect(47, 32, 2, 3), h=-44.6, ceil=2.1, say="a dry shelf of rock")
@@ -93,7 +97,7 @@ def level(i, name):
         flight(48, 48, 6, 3, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
         flight(62, 55, 5, 1, -47, .6, "x", ceil=40, noclimb=1, **wet)
         put(rect(67, 55, 3, 1) + rect(62, 56, 8, 1), h=-44.2, ceil=40, say="a wet ledge at the foot of the wall")
-        flight(59, 36, 3, 5, -44.6, -.6, "y", ceil=40, noclimb=1, **wet)
+        flight(59, 36, 3, 13, -44.6, -.6, "y", ceil=40, noclimb=1, **wet)
         flight(59, 19, 3, 17, -34.4, -.6, "y")
         put(rect(40, 49, 2, 3), h=-44.3, say="under the gate")
         for c in g:                              # nobody climbs out of the water but by steps
