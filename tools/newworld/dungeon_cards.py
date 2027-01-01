@@ -1,8 +1,8 @@
 """What every dungeon of ours already does, so that the next one is unlike them all from its first idea.
 
-    python3 -m tools.newworld.dungeon_cards read PLACE     everything a designer of PLACE reads before having an idea: each thing already used, by kind of thing
-    python3 -m tools.newworld.dungeon_cards start PLACE KIND  a blank card, written as soon as the idea is settled, so that a designer working at the same time sees it
-    python3 -m tools.newworld.dungeon_cards check [PLACE]  each card is whole, and says how it differs from the dungeons nearest to it; exits 1 if not
+    python3 tools/newworld/dungeon_cards.py read PLACE     everything a designer of PLACE reads before having an idea: each thing already used, by kind of thing
+    python3 tools/newworld/dungeon_cards.py start PLACE KIND  a blank card, written as soon as the idea is settled, so that a designer working at the same time sees it
+    python3 tools/newworld/dungeon_cards.py check [PLACE]  each card is whole, and says how it differs from the dungeons nearest to it; exits 1 if not
 
 A card is newworld/sources/dungeons/<place id>.json, one for each dungeon, and the fields are FIELDS below. The designer owns their dungeon's card and changes it in the
 same commit as the design. How a card is used is in docs/design/dungeon-design.md, section 13."""
