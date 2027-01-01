@@ -1,12 +1,13 @@
 """The review page of the kits for every people (issue 168): by kit and people, its scenes as they stand, each with its score, its pictures and a walk in 3D.
 
-    ~/.argonia/venv/bin/python -m tools.newworld.design_pages.people_kits add <kit> [--scenes a,b] [--latest] [--checkout DIR] [--no-rooms] [--same-pictures] [--again a,b]
+    ~/.argonia/venv/bin/python -m tools.newworld.design_pages.people_kits add <kit> [--scenes a,b] [--latest] [--checkout DIR] [--no-rooms] [--same-pictures] [--again a,b] [--whole]
         a kit whose export is pushed, onto the page: the export fetched and checked, its review scenes packed, pictured and
         walked through every door, their rooms drawn with the game's own furniture, and the page made again. --latest: its branch's
         records of today, with the export's models. DIR: a checkout that has the kit built already, used as it stands.
         --no-rooms: without the pictures with the game's furniture. --same-pictures: the 3D walk alone is made again and walked through,
         beside the pictures that are on the page, where the kit has not changed since they were drawn. --again: of those, only the
         scenes named, which hold what has changed; the others stay as they are on the page.
+        A scene that packs to the very bytes the page has is neither drawn nor walked again; --whole draws every one.
     ... scores [kit]    the scores as the readers last left them on each kit's branch, and the page made again; nothing else is touched
     ... page [kit]      every page, or the one that kit is on, made again from what has been added
     ... published [--page people-kits-2]   after every call of a page's publish list went through: what the page holds now, so that the next list has only what changed
@@ -256,6 +257,32 @@ def pack(files: list, to: Path) -> list:
     return rows
 
 
+def print_of(scene: Path) -> str:
+    """What a packed scene comes to, whatever its sheets' files are called and whenever they were written."""
+    said = (scene / "scene.json").read_text()
+    row, h = json.loads(said), hashlib.sha1(re.sub(r'"(sheets\d*)\.(webp|jpg)"', r'"\1.bin"', said).encode())
+    for f in sorted(f for f in scene.iterdir() if f.name != "scene.json"):
+        b = bytearray(f.read_bytes())
+        for q in [row["world"], *row["rooms"].values()]:
+            if q["file"] == f.name:
+                b[q["at"] + 4:q["at"] + 8] = bytes(4)          # when it was packed
+        h.update(b)
+    return h.hexdigest()
+
+
+def unpacked(shown: Path, s: dict, to: Path) -> list:
+    """The pictures of a scene of the page as files again: [(name, file, real, room)]."""
+    to.mkdir(parents=True, exist_ok=True)
+    out = []
+    for n, p in enumerate(s["pictures"]):
+        at, size = p["at"]
+        with (shown / f"{'rooms' if p['real'] else 'pictures'}-{s['id']}.jpg").open("rb") as f:
+            f.seek(at)
+            (g := to / f"{s['id']}-was-{n}.jpg").write_bytes(f.read(size))
+        out.append((p["name"], g, p["real"], p.get("room")))
+    return out
+
+
 def named(scene: Path) -> None:
     """The scene's sheets, pictures one after another too, under a picture's name: the publisher refuses a picture called .bin."""
     said = scene / "scene.json"
@@ -283,14 +310,16 @@ def ours(scene: Path, held: set = frozenset()) -> list:
     return sorted(f.name for f in scene.iterdir() if not WALK.fullmatch(f.name)) + sorted(q for q in sheets if q not in held and not q.lower().startswith(("argonia\\", "explorer\\")))
 
 
-def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True, latest: bool = False, same: bool = False, again: str = "") -> int:
+def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True, latest: bool = False, same: bool = False, again: str = "", whole: bool = False) -> int:
     city, own = f"show-{lane}", kit is None
     kit = kit or checkout(lane, latest)
     every = json.loads((kit / "cities" / city / "scenes.json").read_text())["scenes"]
     want = [s for s in every if not scenes or s["id"] in scenes.split(",")]           # every scene as it stands, finished or not
     if not want:
         raise SystemExit(f"no scene to show: there are {[s['id'] for s in every]}")
-    was = json.loads((STORE / lane / "kit.json").read_text()) if same else {}
+    was = json.loads(f.read_text()) if (f := STORE / lane / "kit.json").exists() else {}
+    on = {s["id"]: s for s in was.get("scenes", []) if s.get("pictures")}
+    was = was if same else {}
     had, pin = {s["id"]: s for s in was.get("scenes", [])}, git(REPO, "rev-parse", f"origin/export/{city}") if own else git(kit, "rev-parse", "HEAD")
     if same and was.get("pin", pin) != pin:
         raise SystemExit(f"{lane} has changed since its pictures were drawn ({was['pin'][:9]}, now {pin[:9]}): add it without --same-pictures")
@@ -303,15 +332,22 @@ def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True
     heavy, lib = [heavy] if heavy.exists() else [], HELD / city
     if run(*heavy, PY, "-m", "tools.newworld.design_pages.held_models", kit, city, at=ROOT, HEAVY_NEED_MB="1200"):
         raise SystemExit("the game's own furniture could not be read")
-    if run(*heavy, PY, Path(tree) / "tools/explore.py", city, "--folder", kit / "cities" / city, "--out", kit / "work/explore" / city, "--library", lib, "--scenes", ",".join(redo), *([] if same else ["--pictures"]), "--walk", at=kit, HEAVY_NEED_MB="3300"):
+    packed, shown = kit / "work/explore" / city, STORE / lane
+    explore = lambda ids, *how: run(*heavy, PY, Path(tree) / "tools/explore.py", city, "--folder", kit / "cities" / city, "--out", packed, "--library", lib, "--scenes", ",".join(ids), *how, at=kit, HEAVY_NEED_MB="3300")
+    bad = explore(redo)
+    moved = redo if same or whole else [i for i in redo if i not in on or print_of(packed / i) != print_of(shown / i)]
+    if left := [i for i in redo if i not in moved]:
+        print(f"as they were, to the byte, and not drawn or walked again: {', '.join(left)}")
+    if bad or moved and explore(moved, "--drawn", "--walk", *([] if same else ["--pictures"])):
         print("STOPPED: the scenes have faults, told above with their cures in docs/explorer.md of the kit repository; nothing went onto the page")
         return 1
-    inside, real = sorted({r for s in want for r in s.get("rooms") or []}), {}
+    inside, real = sorted({r for s in want if s["id"] in moved for r in s.get("rooms") or []}), {}
     if rooms and inside and not same:
         run(PY, "-m", "tools.places.placing", "stills", city, city, "--kit", kit, "--rooms", ",".join(inside), at=ROOT)
         f = STILLS / city / "pictures/pictures.json"
         real = json.loads(f.read_text()) if f.exists() else {}
-    dst, packed = STORE / f"{lane}.new", kit / "work/explore" / city
+    drawn = {i: unpacked(shown, on[i], packed / "pictures") for i in redo if i not in moved}
+    dst = STORE / f"{lane}.new"
     shutil.rmtree(dst, ignore_errors=True)
     dst.mkdir(parents=True)
     out, known = [], set(json.loads((lib / "index.json").read_text())["sheets"])
@@ -327,14 +363,17 @@ def add(lane: str, scenes: str = "", kit: Path | None = None, rooms: bool = True
             out.append(had[s["id"]] | {k: s[k] for k in ("title", "line", "peoples")})
             continue
         pics = [(v["name"], packed / "pictures" / f"{s['id']}-{n}.jpg", False, v.get("room")) for n, v in enumerate(s["views"], 1)]
+        if was_drawn := drawn.get(s["id"]):
+            pics = [p for p in was_drawn if not p[2] and not p[0].startswith("the view ")]
         pics = [p for p in pics if p[1].exists()] + compared(lane, s, packed / "pictures")
         shutil.copy(pics[0][1], dst / f"first-{s['id']}.jpg")
         views = {v["name"] for v in s["views"]}
         held = [(p["name"], STILLS / city / "pictures" / p["file"], True, r) for r in s.get("rooms") or [] for p in real.get(r) or [] if p["name"] in views or p["name"] == "in the room"]
+        held = [p for p in was_drawn if p[2]] if was_drawn else held
         where = pack([p[1] for p in pics], dst / f"pictures-{s['id']}.jpg"), pack([p[1] for p in held], dst / f"rooms-{s['id']}.jpg")
         thumbs([p[1] for p in [*pics, *held]], dst / f"thumbs-{s['id']}.jpg")
         out.append({k: s[k] for k in ("id", "title", "line", "peoples")} | {"pictures": [{"name": n, "real": r, "room": w, "at": a} for (n, _, r, w), a in zip([*pics, *held], [*where[0], *where[1]], strict=True)]})
-        if rooms and (none := [r for r in s.get("rooms") or [] if not real.get(r)]):
+        if rooms and not was_drawn and (none := [r for r in s.get("rooms") or [] if not real.get(r)]):
             print(f"{s['id']}: no picture with the game's own furniture of {', '.join(none)}")
     (dst / "kit.json").write_text(json.dumps({"scenes": out, "pin": pin}, ensure_ascii=False, indent=1))
     keep(dst, readings(lane, places_of(dst), kit if not own and studied(kit, lane) else None))
@@ -528,12 +567,13 @@ def main(argv: list) -> int:
     ap.add_argument("--no-rooms", action="store_true")
     ap.add_argument("--same-pictures", action="store_true")
     ap.add_argument("--again", default="")
+    ap.add_argument("--whole", action="store_true")
     ap.add_argument("--page", help="published: the page whose calls went through")
     a = ap.parse_args(argv)
     if a.do in ("add", "drop") and not a.kit:
         ap.error("which kit?")
     if a.do == "add":
-        return add(a.kit, a.scenes, a.checkout and a.checkout.resolve(), not a.no_rooms, a.latest, a.same_pictures, a.again)
+        return add(a.kit, a.scenes, a.checkout and a.checkout.resolve(), not a.no_rooms, a.latest, a.same_pictures, a.again, a.whole)
     if a.do == "scores":
         scores([a.kit] if a.kit else list(KITS))
     if a.do == "drop":

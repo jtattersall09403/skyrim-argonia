@@ -41,7 +41,7 @@ are stored once for the page.
    `~/.argonia/venv/bin/python -m tools.newworld.design_pages.people_kits add <kit>`. It fetches the export and checks it by
    hash, reads the game's and the mods' own furniture and loose things, packs each scene for the 3D walk with them, draws its pictures in their designed light, opens every door both ways, draws the
    rooms from the same views with the game's own furniture (`placing stills`), and makes the page again with every kit added so
-   far. `--scenes a,b` chooses the scenes; `--checkout DIR` takes a checkout that has the kit built where no export is pushed
+   far. A scene that packs to the very bytes the page has keeps its pictures and is not walked again (`--whole` draws all). `--scenes a,b` chooses the scenes; `--checkout DIR` takes a checkout that has the kit built where no export is pushed
    (`ARGONIA_EXPLORER=<a checkout of the kit repository's main>` packs it with today's explorer). `--same-pictures` makes the 3D walk
    alone again, when the explorer has changed and the kit has not, and `--again a,b` with it only the scenes that hold what the
    change is about, the others staying as they are on the page. A kit whose session pushes an export the same day waits for that.

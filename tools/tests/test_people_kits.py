@@ -176,3 +176,19 @@ def test_only_its_own_checkouts_are_taken_away(tmp_path, monkeypatch):
     assert (tmp_path / "work").exists()
     P.away(tmp_path / "kits/velothi")
     assert not (tmp_path / "kits/velothi").exists()
+
+
+def test_a_scene_is_the_same_whenever_it_was_packed_and_its_pictures_come_back(tmp_path):
+    row = {"world": {"file": "world.bin", "at": 0, "bytes": 12}, "rooms": {}, "sheets": "sheets.bin"}
+    for name, when, sheets in (("a", b"1111", "sheets.bin"), ("b", b"2222", "sheets.webp")):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "scene.json").write_text(json.dumps(row | {"sheets": sheets}))
+        (tmp_path / name / "world.bin").write_bytes(b"head" + when + b"body")
+        (tmp_path / name / sheets).write_bytes(b"RIFF")
+    assert P.print_of(tmp_path / "a") == P.print_of(tmp_path / "b")
+    (tmp_path / "b/world.bin").write_bytes(b"head2222BODY")
+    assert P.print_of(tmp_path / "a") != P.print_of(tmp_path / "b")
+    (tmp_path / "pictures-a.jpg").write_bytes(b"onetwo")
+    (tmp_path / "rooms-a.jpg").write_bytes(b"three")
+    got = P.unpacked(tmp_path, {"id": "a", "pictures": [{"name": "x", "real": False, "room": None, "at": [3, 3]}, {"name": "y", "real": True, "room": "R", "at": [0, 5]}]}, tmp_path / "out")
+    assert [(n, f.read_bytes(), r, q) for n, f, r, q in got] == [("x", b"two", False, None), ("y", b"three", True, "R")]
