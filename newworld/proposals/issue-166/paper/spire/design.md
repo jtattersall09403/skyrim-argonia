@@ -1,51 +1,95 @@
 # Sunstone Spire
 
-**Kind.** Small puzzle dungeon. **Where.** `sunken-ruin-30-m101`, the stepped pyramid on the sea bed off Yobesh. **Danger band.** Dangerous (D3), for a character of about level 25. **Length.** Eleven areas on six floors. 25 to 45 minutes the first time is an estimate, and nobody has played it. The page is [spire.js](../../pages/spire.js), the plan is [spire.js](spire.js), the section is [section.svg](section.svg), the proof that it can be finished is [plan.json](plan.json), and the comparison with the guide's example is [comparison.md](comparison.md).
+**Kind.** Small puzzle dungeon. **Where.** `sunken-ruin-30-m101`, the stepped pyramid on the sea bed off Yobesh. **Danger band.** Dangerous (D3), for a character of about level 25. **Length.** Eleven areas on six floors. 25 to 45 minutes the first time is an estimate. It hasn't been played by you or by any agents. The page is [pages/spire.js](../../pages/spire.js), the plan is [spire.js](spire.js), the section is [section.svg](section.svg), the proof that it can be finished is [plan.json](plan.json), and the comparison with the guide's example is [comparison.md](comparison.md).
 
 **In a sentence.** A stone as bright as the sun hangs in the middle of a hollow pyramid, its light kills in two seconds, and you let it down from floor to floor and follow it.
 
+**What everything is called.** The page, the plan, the 3D rooms and this file use the same names. The chains are the gallery chain, the thick chain, the chain beyond the two doors, the chain by the burnt wall and the chain over the last stone. The bronze door at the end of the high gallery is the gallery door. The garden has the lever near the stair and the lever near the slab, with the light near the stair and the light near the door. The warden on the walk is the dead warden. The one in the temple's room is the last warden.
+
 **The seven answers** (guide section 13).
 
-1. *What will somebody tell a friend?* "You move the sun. I'm not joking, there's a stone as bright as the sun hanging inside this pyramid and you haul it down on a chain, and wherever it isn't, you can stand. It's the only light in the place and it's the thing trying to kill you."
-2. *The best moment,* in the high gallery, in the first two minutes: you pull the first chain, the stone rattles away down the hollow, every shadow in the room swings round at once, and the door opens on a black stair with light at the bottom of it.
-3. *What it looks like from the door, and its one colour.* A drowned pyramid with a yellow light burning in its windows, lit from inside by one hard white point that throws every shadow razor-sharp and black. No other dungeon of ours is lit by one moving star.
-4. *What it sounds like, and where that stops.* The stone ticks and creaks with heat the whole way down. It stops at the room before the sand, where all that's left is something large breathing.
-5. *Who's in it, and what they want.* Two divers on the top step want their friends back. One dead warden wants the sun kept behind him and nothing else, and doesn't know you from a threat. Lizards want the light and nothing more. The Sunfed wants the same thing, only bigger.
-6. *The prize, and would you walk back for it.* The warden's staff, which shoots fire, and his tall shield, one of two in Argonia. Yes: it's a caster's weapon and a real shield in one visit, from a dungeon with no enemies worth fearing except the last.
-7. *What the player does here that they don't do anywhere else.* They choose where the light falls, over and over, in a building where the light is the only thing that can kill them, and the last choice is made for them in the middle of a fight.
+1. *What will somebody tell a friend?* "There's a stone as bright as the sun hanging inside this pyramid. Its light kills you, and you have to haul it down on a chain and follow it. At one point I got past a dead guard by walking home behind them in the shadow of their shield."
+2. *The best moment.* You've just run from shadow to shadow along the high gallery. Then you pull the thick chain. The stone rattles away down the hollow, the room goes dark, and a door opens on a black stair with light at the bottom of it.
+3. *What it looks like from the door, and its one colour.* A drowned pyramid with yellow light in its windows. Inside, one hard white light throws every shadow black and sharp-edged.
+4. *What it sounds like, and where that stops.* The walls tick and creak with the heat the whole way down. That stops in the room before the sand, where you hear something large breathing.
+5. *Who's in it, and what they want.* Two divers on the top step want their friends back. The dead warden wants everybody out of the light. The lizards want the light, and so does the Sunfed.
+6. *The prize, and would you walk back for it.* The last warden's staff, which shoots fire, and their tall shield, which is one of the two in the pyramid. The other never leaves its two rooms. A mage would come back for the staff, and a fighter for the shield.
+7. *What the player does here that they don't do anywhere else.* They choose where a killing light falls. In the last fight the choice is taken away from them halfway through.
 
-**Where this stands in the lore.** The Elder Scrolls' own: a Hist ordering a pyramid built to gather sunlight, and vakka stones as its sun stones, holding raw magicka from it (`story/lore/topics/loading-facts.md`, 479 and 480, CANON_EXPLICIT). From our own records: the place itself, its dressing and its people, `sunken-ruin-30-m101`. New to this design: the warden who stays on guard after death, and that the Sunfed and its kind live on what leaks out of a sun stone into its light. That last is ours, and it's why nobody has to ask what a lizard the size of a bus has eaten for a thousand years.
+**Where this stands in the lore.**
 
-**The rules, nearly all seen on the first floor.** The light kills anybody who stands in it for two seconds. Walls, pillars, standing stones and tall shields make shade. Bodies don't, whether the player's own, a lizard's or a dead one's. Nor does anything dropped. A bronze door with a clear eye is open while there's light on the eye, and one with a black eye while there isn't. Lizards go wherever the light is and sleep in it. In the dark they're stiff, and only then does a weapon get through their hide. The Sunfed is the one exception: it's so big that the dark only slows it. Round 4 had the page say so in "The last fight" before the garden had been reached. Round 5 cut that line, because it gave a page reader the garden's answer early; the player now learns it only from the Sunfed's own stop, after the garden, and by watching it at the first pull.
+| What | Whose it is |
+|---|---|
+| The Root-Whisper Hist willed its tribe to build a xanmeer that collects sunlight, called Vakka-Bok | The Elder Scrolls' own (`story/lore/topics/loading-facts.md`, 479). That one is in Murkmire, so it isn't this one |
+| Some tribes were told by their Hist to worship the sun or collect its power | The Elder Scrolls' own (the same file, 723) |
+| Vakka stones are sun stones, and raw magicka from the sun was stored in them | The Elder Scrolls' own (the same file, 480) |
+| A pyramid of the same kind off Yobesh, with the top step, the posts, the basin of sap, the divers, the pearls, the chains, the dried wardens, the largest lizard and the staff | Our own record of this place, `sunken-ruin-30-m101` |
+| One stone that's huge, the doors with eyes, the warden who stands guard after death, and lizards that live on the magic in the light | New in this design |
 
-**What the lizards live on.** Nobody feeds them. In our lore a sun stone stores raw magicka drawn from the sun (`story/lore/topics/loading-facts.md`, 479 to 480), and this design has the lizards live on what leaks out of it into the light, which is why they go to it, why they stop wherever it doesn't reach, and why a thousand years in the dark between visits hasn't starved them. It's ours, not quoted from a source. Round 5 put it in "What the enemies are for" and gave the wardens' cell a detail to find it by: every clay bowl now holds a dull chip of sun stone with tooth marks in it.
+The page used to say that the Root-Whisper built this pyramid. The lore gives them another one, so the page now says "an Argonian tribe".
 
-**Why the doors have eyes.** The people made them for safety. A black eye shuts a door that has light behind it, so nobody walked out into it. A clear eye shuts a door when the light has left, so the lizards couldn't wander after it. The third carving on the first stair shows the black one.
+**The rules.** The light kills anybody who stands in it for two seconds. Walls, pillars, standing stones and tall shields throw a safe shade. Bodies don't, whether the player's own, a lizard's or a dead one's. Nor does anything dropped. A bronze door with a clear eye is open while there's light on the eye. One with a black eye is open while the eye is in the dark. Lizards go wherever the light is and sleep in it. In the dark they're stiff, and that's when a weapon gets through their hide. The Sunfed is different: it's so big that the dark slows it and never makes it stiff. In the light its hide turns most of a blow. In the dark, once it has slowed, a blow goes deep. Nearly all of this is seen on the first floor. The page says that the biggest lizard is another matter, and how is learnt in the fight.
 
-**From the lore.** The Root-Whisper Hist had its tribe build a pyramid to gather sunlight, and vakka stones are sun stones (`story/lore/topics/loading-facts.md`, 479 and 480). The top step, the posts, the basin of sap, the divers, the pearls, the chains, the dried wardens, the largest lizard and the staff are in the place record.
+**What the lizards live on.** Magic from the sun, which gets out of the stone in its light. So they go to the light, and that's how they've lived for a thousand years with nobody to feed them. Each clay bowl in the wardens' cell has a chip of sun stone in it with tooth marks, which is how the player can find it out.
+
+**Why the doors have eyes.** The people made them for safety. A black eye shuts a door that has light behind it, so nobody walked out into it. A clear eye shuts a door when the light has left, so the lizards couldn't wander after it. The third carving on the first stair shows a door with a black eye.
 
 **What changes in the place record.** Four things, when this is built:
 
 - It has five giant lizards, apart from the largest. This design has two to meet, the Sunfed, and a spare for the garden. The record's count comes down to three.
-- It says that a door behind the altar opens on a dry stair, and that the top step is waist-deep. Both stay true, because the door is now in a low stone house on a plinth. Its floor is two metres above the sea, and steps lead up to it. Check that against the highest tide at Yobesh before it's built. The second door is in the same house.
+- It says that a door behind the altar opens on a dry stair, and that the top step is waist-deep. Both stay true, because the door is in a low stone house on a plinth. Its floor is two metres above the sea, and steps lead up to it. Check that against the highest tide at Yobesh before it's built. The second door is in the same house.
 - It has the staff on the lowest terrace. Here it's in the temple's room beside the sand.
 - Its mirror shield is the last warden's tall shield. The one in the rack never leaves its two rooms.
+
+## What was studied, and what was dropped
+
+An earlier version of this dungeon looked at 24 ways of using one light, each with its source. The whole list is in [that design](../puzzle/design.md), section 11. This is what became of it here.
+
+| Variant | Where it's from | Here |
+|---|---|---|
+| The light is the danger, and you go from shade to shade | Twilight Sepulcher in Skyrim ([measured](../../../../../docs/research/dungeon-design/v2/skyrim-measured.md), line 301) | The high gallery |
+| You move the light, and never the thing that it falls on | Our [mechanics](../../../../../docs/research/dungeon-design/v2/mechanics.md), number 27, turned round | The chains |
+| Walk in a big enemy's shadow | A design note by a small developer. The earlier version dropped it, because the enemy would have to be harmless | The warden's walk. This enemy isn't harmless. They're calm on the way home and no longer |
+| One thing that blocks the light and has two jobs | The Talos Principle | The two doors. The shield covers you, and then it has to shade an eye and leave a doorway lit |
+| Light that opens the way and shuts it | The sun switches of the Spirit Temple in Ocarina of Time | The clear eyes and the black ones |
+| Light turns an enemy to stone, and the stone is a weight | The Earth Temple in The Wind Waker ([enemies in puzzles](../../../../../docs/research/dungeon-design/v2/enemies-in-puzzles.md), line 101). The earlier version dropped it, because it rested on real physics | The garden, turned round: the dark does it. A script stops the lizard, so no physics is needed |
+| Take the enemy's light away and it changes | Jalhalla in the same temple, turned round | The Sunfed |
+
+**Dropped:** chains of mirrors, because Skyrim has no beam that bounces. Two eyes lit at once from one source, because it came out as the same room again. Discs with holes that must line up, because it's about waiting. Harm in pulses, because it turns "where do I stand?" into "when do I go?". Light that grows by itself over minutes, because players of V Rising say that it takes the game out of their hands. A beam carried from stand to stand, because the player only follows it. Sun blocks that vanish in light, because they'd make the eyes pointless.
+
+**What players disliked elsewhere.** Too many alike puzzles in The Talos Principle, so each idea here is used in one room. Time limits on puzzles that need thought, so in all three 3D rooms the player can stand in the dark and look for as long as they like.
 
 ## The areas
 
 | Area | The player has to realise that… | What makes the shade | Who's there |
 |---|---|---|---|
-| 1 Top step and stair | Nothing. They hear of the place and see a burnt diver | The stair | Two divers, friendly |
+| 1 Top step and first stair | Nothing. They hear of the place and see a burnt diver | The stair | Two divers, friendly |
 | 2 High gallery | the shadow will move, and they have to be where it's going | Pillars | One stiff lizard |
-| 3 The second chain's room | Nothing. They let the stone down for the first time, and the room goes dark | The walls | Nobody |
+| 3 The thick chain's room | Nothing. They let the stone down for the first time, and the room goes dark | The walls | Nobody |
 | 4 Warden's walk | the only safe place is right behind the guard, on the guard's way home | The warden's shield | The dead warden |
 | 5 The two doors | the light that they're hiding from has to come in with them | A shield that they stand on the floor | Nobody |
-| 6 The third chain's room | Nothing. The line of light climbs the wall and shows them the Sunfed as a hatchling | The walls | Nobody |
+| 6 The room beyond the two doors | Nothing. The line of light climbs the wall and shows them the Sunfed as a hatchling | The walls | Nobody |
 | 7 Sunken garden | the lizard stops where the dark catches it | None is needed | One lizard |
 | 8 Wardens' cell | Nothing. They learn who the wardens were | No light here | Nobody |
 | 9 Low gallery | the light is about to come in where they're standing | The wall of the room, then the floor | Nobody |
 | 10 The sand | No new idea. They take a lizard's light away again, in a fight | Four standing stones | The Sunfed |
 | 11 Temple's room and way out | Nothing. The reward | No light here | Nobody |
+
+What each is like to be in. Sizes are in metres.
+
+| | Size | Height | Shape | Way through | Light | Surroundings | What's done there |
+|---|---|---|---|---|---|---|---|
+| 1 | 22 by 24, then a stair | Open sky, then 3 | A square terrace in the sea, then a narrow stair | Wade, climb out, go down | Daylight, then none but a glow from below | Sea, carved posts, an altar. Hot carved walls | Talk, and look at four carvings |
+| 2 | 24 and 29 long, 4 wide | 5 | An L with one side open to the hollow | Run from pillar to pillar | White glare with eight black shadows | Bare stone, a drop of 44 | Run, then pull a chain and move with the shadow |
+| 3 | 6 by 4 | 4 | A small box | In at one side, out at another | One thin slanting line, then dark | A chain as thick as a leg, an eye in the floor | Pull, and listen |
+| 4 | 25 by 3, with a dark room of 12 by 3 along it | 6, and 4 in the dark room | A long straight hall with the light at its far end | Out on the walk, back, and out again behind the warden. Leave by the side | Glare down the whole length, shade behind one shield | Scorched walls, bronze rails, a burnt skeleton | Lure, wait, and walk close behind somebody |
+| 5 | 4 by 5, 6 by 8 and 5 by 5 | 4 | Three rooms in a line, dark, bright, dark | Straight through both doors | A chip in a dish, low on the near wall | A rack, a lit floor, two eyes | Carry a shield and choose where to stand it |
+| 6 | 7 by 6 | 4 | Nearly square, one side to the hollow | In at the south, out at the north | One line, which crosses the floor and climbs the wall | A carving high on the wall | Pull, and watch the line move |
+| 7 | 14 by 19 | 4 | A long low room | Along its length, in the dark beside two pools of light | Two pools of light, each 4 across, in a dim room | Dead plant beds, a pale slab, bronze rods along the ceiling | Work two shutters and lead a beast |
+| 8 | 11 by 7 | 3.5 | A plain room | Past the painting and down | Dark. The player brings a light | A bed, bowls, a painted wall, somebody dead | Sleep, look, save |
+| 9 | 8 by 8, then 27 by 4 | 4 | A dark room, then a long gallery behind a low wall | Pull in the room, then walk the gallery in the dark | From high above, then straight in at the door for three seconds, then none | A burnt wall with a pale shape, seated dead | Pull, and get out of the way |
+| 10 | 36 by 27 | 14 | One great hall, cut in two by a row of stones | In by an arch on one side, out by a gate on the other | One half bright, one half dark, and they change places | Sand, standing stones, the hollow overhead | Fight |
+| 11 | 9 by 7, then a stair | 5, then 3 | A small room, then a long winding climb | Up, for about a minute and a half | Dim yellow through thick panes | A figure on its feet, a chest | Take the prize, and go home |
 
 Areas 4, 5 and 7 can be played on the page in 3D. Its walking speed is 3.6 metres a second and the game's run is 5.3, so the rooms there are shorter.
 
@@ -55,26 +99,28 @@ The stone hangs at 5, 14, 20 and 44 metres below the sea. At 5 it has two places
 
 | Chain | Where it is | First pull | Pulled again | The door that it works |
 |---|---|---|---|---|
-| First | End of the high gallery | To the near end, in three seconds | It can't be. The old chain jams | Clear eye: open only with the stone at the near end |
-| Second | The room behind that door | Down to 14 | Up to the near end | Black eye, lit through a slot: open once the stone has gone down |
-| Third | The room behind the two doors | Down to 20 | Up to 14 | Black eye, lit through a slot. The stone sinks past the line to the eye, and its light climbs the far wall instead |
-| Last | Over the south stone of the row on the sand, with an end on each side | To the west end, in two seconds | Back to the east end | None |
-| Fourth | The low gallery's small room | Down to 44 | Up to 20 | Black eye in the gallery's floor: open once the stone is below the gallery |
+| The gallery chain | End of the high gallery | To the near end, in three seconds | It can't be. It jams | The gallery door, clear eye: open only with the stone at the near end |
+| The thick chain | The room behind the gallery door | Down to 14 | Up to the near end | Black eye, lit through a slot: open once the stone has gone down |
+| The chain beyond the two doors | The room behind them | Down to 20 | Up to 14 | Black eye, lit through a slot. The stone sinks past the line to the eye, and its light climbs the far wall instead |
+| The chain over the last stone | Over the south stone of the row on the sand, with an end on each side | To the west end, in two seconds | Back to the east end | None |
+| The chain by the burnt wall | The dark room beside the low gallery | Down to 44 | Up to 20 | Black eye in the gallery's floor: open once the stone is below the gallery |
 
 - **If you don't pull it,** the door down stays shut. So nobody reaches a floor before its light does.
-- **If you pull it twice,** you're where you started. The first chain can only be pulled once.
-- **If you pull the first chain and run back to the stair,** you can still come back. With the stone at the near end, the longest stretch in the light between the stair and the open door is five metres, which is one second. It was six before the pull.
-- **If you come back up,** it depends on the stone. At 14 or 20 there's light on the walk and nobody to follow southwards, so you can't get past the warden. With the stone at 44 every floor above is dark, and you can walk up to the second chain's room. That chain then brings the stone up and opens the last door. So nobody is ever shut in, and there's always a way on.
+- **If you pull it twice,** you're where you started. The gallery chain can only be pulled once.
+- **If you pull the gallery chain and run back to the stair,** you can still come back. With the stone at the near end, the longest stretch in the light between the stair and the open door is five metres, which is one second. It was six before the pull.
+- **If you come back up,** it depends on the stone. At 14 or 20 there's light on the walk and nobody to follow southwards, so you can't get past the warden. With the stone at 44 every floor above is dark, and you can walk up to the thick chain. Pulling it brings the stone up to the near end and opens the gallery door. Then you run back along the gallery. So nobody is ever shut in, and there's always a way on.
 - **After the Sunfed dies** the stone stays at the bottom and the chains do nothing. The upper floors are dark. The door behind the altar that had no handle stays open once you've opened it, and that's the way in and out from then on.
 
-The checker played all 167 states of this and found no fault. It also found that none of the eight acts can be left out: three chains on the way down and the first one, the warden's way home, the shield, the lizard on the slab, and the Sunfed.
+The checker played all 167 states of this and found no fault. It also found that none of the eight acts can be left out: the gallery chain, the three that let the stone down, the warden's way home, the shield, the lizard on the slab, and the Sunfed.
+
+In the plan file, the 12 by 3 box is the dark room beside the walk, and the 3 by 4 box is the small room behind the side door. They had names that were easy to mix up, so they've been given these.
 
 | Where | What the line from the stone does |
 |---|---|
 | High gallery, stone at 5, floor at 8 | The pillars reach the ceiling, so each shadow runs right across the floor |
 | High gallery after the stone goes down to 14 | A line past the edge of the floor is 2.7 m above the floor at the back wall, and 0.7 m at 1 m in. Anybody standing there is in the dark |
-| Second and third chain, the slot | Its sill is half a metre up. The line to the eye in the floor crosses it between 0.8 and 1.3 m up. The map draws the slots a metre wide, because its squares are a metre |
-| Third chain, stone two metres below the floor | Through the same slot, whose top is 1.4 m up, the line meets the far wall between 2.4 and 3.1 m up. That's over everybody's head, and it's where the carving is |
+| The thick chain and the chain beyond the two doors, the slot | Its sill is half a metre up. The line to the eye in the floor crosses it between 0.8 and 1.3 m up. The map draws the slots a metre wide, because its squares are a metre |
+| The chain beyond the two doors, stone two metres below the floor | Through the same slot, whose top is 1.4 m up, the line meets the far wall between 2.4 and 3.1 m up. That's over everybody's head, and it's where the carving is |
 | Warden's walk, warden 18 m from the stone, 8 m up | Somebody 1.75 m tall is in the shade up to 2.5 m behind the shield |
 | Warden's walk, warden 39 m from the stone, 8 m up | The same up to 5.5 m behind the shield |
 | The two doors | The stone doesn't reach them. Their light is a chip of sun stone in a dish, 1.5 m up on the near wall |
@@ -100,84 +146,116 @@ The checker played all 167 states of this and found no fault. It also found that
 
 ## The puzzles
 
-**The first chain.** *Answer:* look where the last pillar's shadow will fall once the stone has moved, pull, and run there. That's 2.5 metres, and you're never in the light on the way if you go within a second of the pull. *Wrong tries:* stay where you are, and burn; pull first and then look for shade, which takes too long. **The lizard's job here** is to teach the rule about its hide. It lies stiff in front of the chain, so nearly everybody hits it, and the blade goes in. That's a right answer. Somebody who leaves it alone finds that a blade slides off it once it's awake. It bites whoever's in reach, crosses to the edge of the hollow in front of the stone, and goes to sleep there. That leaves two metres clear on the way to the door, so it never stands in it. Nobody sees a lizard stopped while it's walking. The garden's shutters are the first thing that can do that.
+**The gallery chain.** *The player has to realise that* the shadow is going to move. *Answer:* look where the last pillar's shadow will fall once the stone has moved, pull, and run there. That's 2.5 metres, and you're never in the light on the way if you go within a second of the pull.
 
-**The warden's walk.** *Answer:* step out, let them chase you back to your doorway, then follow close behind in the shade. As they get home the shade falls on the black eye at their post, the side door opens, and you slip out. *Wrong tries:* everything that leaves the eye in the light. A box on the floor of the walk makes them lower the shield as soon as anybody steps on it, seen or not, so creeping and being invisible don't help. The door is shut within half a second and stays shut while they hunt you, lie on the floor or get up. So dodging, felling, sprinting and the shout that throws you forwards (Whirlwind Sprint) all end at a shut door, and no distance has to be measured. *What draws the eye:* from the dark side room you look through a long opening, railed against the light with five bronze bars laid flat, and see the post, the warden, the shield and the black eye, all before you step onto the walk. Round 4's doorway only showed the walk running off sideways; round 5 cut a real opening in the wall, checked with a straight line from a standing spot in the shade to the post and the eye, so nobody has to lean into the light to see what they're up against.
+- *Wrong tries:* stay where you are, and burn. Pull first and then look for shade, which takes too long.
+- *What draws the eye:* standing at the chain and looking back along the gallery, you see every pillar's shadow pointing straight away from the stone. You've just run through all of them. The chain and the clear eye are both at the near end of the hollow, and the stone isn't yet.
+- *How far climbing gets them:* nowhere. A pillar's top is in the ceiling, and its sides are in the light except for the one that you can stand behind anyway.
+- *The lizard's job* is to teach the rule about its hide. It lies stiff in front of the chain, so nearly everybody hits it, and the blade goes in. That's a right answer. Somebody who leaves it alone finds that a blade slides off it once it's awake. It bites whoever's in reach, crosses to the edge of the hollow and goes to sleep there. That leaves two metres clear on the way to the door.
 
-**The two doors.** *Answer:* stand the shield off to one side, so that its shade covers the black eye and misses the doorway.
+**The warden's walk.** *The player has to realise that* the safe place on the walk is right behind the guard. *Answer:* step out, let them chase you back to your doorway, then follow close behind in the shade as they walk home. The shade falls on the black eye at their post, the side door opens, and you slip out.
+
+- *Wrong tries:* everything that leaves the eye in the light. A box on the floor of the walk makes them lower the shield as soon as anybody steps on it, seen or not, so creeping and being invisible don't help. The side door is barred the moment the eye is lit, and stays so while they hunt you, lie on the floor or get up. So dodging, felling, sprinting and the shout that throws you forwards (Whirlwind Sprint) all end at a shut door.
+- *What draws the eye:* from the dark room you look through a long opening with bronze rails across it and see the post, the warden, the shield and the black eye, before you step onto the walk. The shade lies across the eye and a strip of bronze runs from the eye to the open door. When the warden leaves the post, all three change at once. When they come home with the shield up, the same shade slides along the floor behind them, past the opening that you're standing at.
+- *How far climbing gets them:* the walls of the walk are lit from end to end. A climber has two seconds, which is three metres of wall. The rails are too close together to squeeze through, and the bars at the hollow's end run from floor to ceiling.
+
+**The two doors.** *The player has to realise that* the light they're hiding from has to come in with them. *Answer:* stand the shield off to one side, so that its shade covers the black eye and misses the doorway. Light goes in through the first door and opens the second.
 
 | Wrong idea | What happens |
 |---|---|
 | Carry it to the door | The shade shrinks as you leave the light, slips off the eye and the door drops. The shield can't go through the doorway in any case. It's too wide, and in our game a box there takes it off you and puts it back in the rack |
-| Stand it near the light as soon as the door opens | The shade covers the whole wall, the doorway too, so the second eye is dark |
-| Stand it in front of the doorway | The second eye is dark, or the first is lit |
-| Stand it against the wall under the eye | The shield is 2.45 m tall and the eye is 3 m up, so the shade is too low. **This was the lead's answer, and it's changed:** with an eye low enough for that, any shield beside the wall worked, and nobody had to look at the shade |
+| Stand it near the light as soon as the door opens | The shade covers the whole wall, the doorway too, so the clear eye is dark |
+| Stand it in front of the doorway | The clear eye is dark, or the black one is lit |
+| Stand it against the wall under the black eye | The shield is 2.45 m tall and the eye is 3 m up, so the shade is too low |
 | Put your own body, or something from your pack, in the way | The eye is too high for a body. What you drop makes no shade |
 | Run without it | You burn before the first door |
 
+- *What draws the eye:* the black eye has a white glint in it, high on the far wall, and you can see it from the opening beside the rack. As you walk in with the shield, a huge black shape with a hard edge moves across that wall. When the edge passes the eye, the glint goes out and the door grinds up. When the edge moves on, the glint comes back and the door drops. So the thing to watch is the edge. Through the open door you can see a strip of light on the floor of the dark room, and the clear eye at the end of it.
+- *How far climbing gets them:* nowhere. The walls go up to the ceiling, and a climber beside the eye is in the light and throws no shade on it.
+
 There's no hole back to the rack room, because the shield can't go through and both doors stay open while it stands. So nobody can be on the wrong side of it.
 
-**The garden.** *Answer:* shut the light that the lizard is in, go to the second lever, and shut the other light when its head comes to the slab. It slows down over about three steps and turns stiff on the slab. The door only starts to open once it has stopped moving there, not before; round 4's door lifted while the lizard only walked across, which gave the timing away by itself and is cured in round 5.
+**The garden.** *The player has to realise that* the lizard stops where the dark catches it. *Answer:* shut the light that the lizard is in, go to the lever near the slab, and shut the other light when its head comes to the slab. It slows down over about three steps and turns stiff on the slab. The door opens once it has stopped there.
 
 | Wrong idea | What happens |
 |---|---|
-| Wait by the door while it crosses | The slab sinks under its feet and comes back up, but the door doesn't move until it stops there |
+| Wait by the door while it crosses | The slab sinks under its feet and comes back up. The door doesn't move |
 | Stand on the slab | You aren't heavy enough, and it says so |
 | Shut both lights at once | It goes stiff in its bed |
-| Run to the second lever and pull at once | It stops short of the slab |
-| Pull when the door begins to lift | It stops past the slab |
-| Open the nearest light again | It wakes beside you and bites. Open the first light from the first lever, and it goes back to bed |
+| Run to the lever near the slab and pull at once | It stops short of the slab |
+| Pull after its head has passed the slab | It stops beyond the slab |
+| Open the light near the door again from the lever near the slab | It wakes beside you and bites |
 
-**If somebody kills it.** Awake, its hide turns weapons, so it can only be killed while it's stiff. On the slab, the body holds the door open, which is fair because the puzzle is already solved. The page says this behind the button, because it gives the answer away. Anywhere else, another one comes in by the gap behind the bed after a minute, out of sight.
+- *How to try again:* use the lever near the stair to open that light again, and the lizard goes back to bed there. Then open the light near the door too, and everything stands as it did at the start. If you forget the second part and shut the light near the stair again, the lizard goes stiff in its bed, because there's no other light to go to. Nothing is lost, and you can still open both.
+- *What draws the eye:* from the lever near the slab, the lizard walks past about two metres away. When the last light goes, its brown hide turns grey as it slows, and you see it stop halfway through a step. The pale slab sinks a little when it walks over it, and the strip of bronze runs from the slab straight to the door.
+- *How far climbing gets them:* the walls go up to the ceiling. The two openings that the light comes in by lead out into the hollow, where the light kills. Standing on a plant bed gets them out of the lizard's way and no further. The door stays shut in every case.
+
+**If somebody kills it.** Awake, its hide turns weapons, so it can only be killed while it's stiff. On the slab, the body weighs the door open, which is fair because the puzzle is already solved. Anywhere else, another one comes in by the gap behind the bed after a minute, out of sight.
 
 **It's the same thing that the last fight needs.** A lizard on its way to the light slows down when the light goes. In the garden that decides where it stops. On the sand it decides when you can hurt it.
 
-**The low gallery** costs a life instead of being cut. You pull the chain and watch what happens, which is what three chains have taught you to do, and the light comes in across the chain for three seconds. The pale shape of a person on the burnt wall behind the chain is the sign. It's hard to read beforehand and plain afterwards.
+**The low gallery.** You pull the chain and watch what happens, as the other chains have taught you to do, and the light comes in across the chain for three seconds. The pale shape of a person on the burnt wall behind the chain is the sign. It's hard to read beforehand and plain afterwards. *Answer:* pull, and go straight back to the foot of the stair. *How far climbing gets them:* up the walls of the same dark room, which is no better than standing at the foot of the stair.
 
-**Climbing and falling.** The stone is always somewhere in the hollow, and nothing in the hollow shades its sides. So one killing area fills the whole hollow, whatever the height of the stone, and a climber has two seconds. That's three metres at the mod's climbing speed, and no opening is closer than that to another. **Falls are fatal by the light and not by the fall.** A box lies across the hollow three metres below each gallery's edge, and whoever goes through it dies of the light at once. So it makes no difference that heavy armour or a shout can soften a fall. Standing on a pillar, on the low gallery's wall or on a stone on the sand puts you in the light. The bars at the hollow's end of the walk run from floor to ceiling.
+**Climbing and falling.** The stone is always somewhere in the hollow, and nothing in the hollow shades its sides. So one killing area fills the whole hollow, whatever the height of the stone, and a climber has two seconds. That's three metres at the mod's climbing speed, and no opening is closer than that to another. **The light kills somebody who falls, before they land.** A box lies across the hollow three metres below each gallery's edge, and whoever goes through it dies of the light at once. So it makes no difference that heavy armour or a shout can soften a fall. Standing on a pillar, on the low gallery's wall or on a stone on the sand puts you in the light. The bars at the hollow's end of the walk run from floor to ceiling.
 
-**What was measured in the 3D rooms,** in the page's own code:
+**What was measured in the 3D rooms,** in the page's own code, on this version:
 
 | Room | The answer | Wrong ideas | Random moves, 300 runs of three minutes each |
 |---|---|---|---|
-| Warden's walk, with the longer side room | Wins in 26 seconds, following 0.9 to 2 m behind | Running, felling and running: lose. 540 ways of leading them out, waiting and running: none won. 1,394 other ways lost in the round before | No wins, 300 runs, 7.1 deaths a run |
-| The two doors | Wins in 5 to 7 seconds | The shield was stood in 638 places: 172 opened the first door and 18 opened both. All 18 can be walked through. Putting it down when something first changes and then going straight on: 165 routes, none won. One won in the round before | No wins, 300 runs, 7.2 deaths a run. In a first set, whose random numbers repeated themselves, one path won after 115 seconds |
-| The garden | Wins in 13 seconds at the quickest. The pull has to come between about 4.2 and 5.6 seconds after the first | Every wrong idea in the table: loses. Pulling the second lever over and over, at 29 different speeds: never opened it | No wins, 300 runs, 3.0 deaths a run. One win in the first set, after 54 seconds |
-
-The one exception in the two doors is somebody who walks in zigzags from the left, and puts the shield down as the first door opens for the second time. They're standing in the right place by then.
+| Warden's walk | Wins. 15 seconds from the moment the warden turns for home, and no more than 0.9 seconds of light in one go | Running, and felling and running: lose. 540 ways of leading them out, waiting and running: none won | No wins, 7.1 deaths a run |
+| The two doors | Wins in 5 seconds | The shield was stood in 638 places: 172 opened the first door and 18 opened both. All 18 can be walked through. Putting it down when something first changes and then going straight on: 165 routes, none won | No wins, 7.2 deaths a run |
+| The garden | Wins. The second pull has to come between about 4.2 and 5.6 seconds after the first | Every wrong idea in the table: loses. Pulling the lever near the slab over and over, at 29 different speeds: never opened it | No wins, 3.0 deaths a run |
+| The garden, after a pull that came too early or too late | Wins at the next try, by "How to try again" above. Six different misses, from 1.7 seconds too early to 1.8 too late, and no deaths | Opening the light near the door while beside the lizard: it bites | |
 
 ## The enemies
 
 The lizards are our own copies of the Megalania (21 in the enemy list) at half size, apart from the Sunfed. The warden is the Argonian skeleton (53) with a dried skin of our own, if we make one.
 
-| Who and where | What the room asks | Their job in it | What answers them | Killed early, led away or never woken |
+| Who and where | What the room asks of you | Their job in it | What answers them | Killed early, led away or never woken |
 |---|---|---|---|---|
-| First lizard, by the chain in the high gallery | Notice that it's stiff, and step into the coming shadow as you pull | Shows that lizards are stiff in the dark, can only be hurt then, and wake in the light. Without it nobody would know how to hurt the Sunfed | A blade before the pull, or leaving it alone after | Killed while stiff: the door still opens. Left alive: it sleeps at the edge, and the door shuts behind you when the stone goes down |
+| The first lizard, by the gallery chain | Notice that it's stiff, and step into the coming shadow as you pull | Shows that lizards are stiff in the dark, can only be hurt then, and wake in the light. Without it nobody would know how to hurt the Sunfed | A blade before the pull, or leaving it alone after | Killed while stiff: the door still opens. Left alive: it sleeps at the edge, and the door shuts behind you when the stone goes down |
 | The dead warden, on the walk | Find out what they're for | They carry the shade, and they chase you off it | Nothing. You need them | Killed: they get up where they fell after seven seconds. They won't leave the walk |
 | The garden's lizard | Get something heavy to lie on the slab | It's the weight, and it stands in your way | The two levers | See "If somebody kills it" above |
 | The Sunfed, on the sand | Take its light away, then stay in the moving dark | The last test, and the pin is on its collar | The chain and the stones | It can't be skipped, because the gate needs the pin |
 
-**Nobody on purpose:** the foot of the stair, both chain rooms, the two doors, the cell, the low gallery, the room before the sand, the temple's room and the way out.
+**If you run straight at them.** At the game's run of 5.3 metres a second and its sprint of 7.1, on the plan:
 
-**Figures, all to be tried.** A lizard has 130 health and its bite does 39, apart from the garden's, which kills. The warden has 170 health, and three blows of the mace kill. They chase at about 2.8 metres a second and walk home at 1.1, which is the player's own walk. In the 3D room they walk home at 1.5, because the player there has only one speed.
+| Who | The run | What happens |
+|---|---|---|
+| The first lizard | It lies in the same shade as you, two steps away | The blade goes in. This is the one time that running in is right |
+| The dead warden | 21 metres from the doorway, all of it lit | You burn after about 11. So they have to come to you, which takes them seven seconds. You can beat them in the dark with about six blows. They get up again, and the door was shut the whole time |
+| The garden's lizard | Under a second from the lever | It's in the light, so the blade slides off, and one bite kills |
+| The Sunfed | 19 metres from the arch round the south end of the row, 3.6 seconds or 2.7 at a sprint. The last 5 metres are lit | You arrive with about one second of light left. A sword does 7 of its 1,380 health, it wakes, and running back is another second in the light. So you burn, or you pull the chain's other end, which hangs on your way. That's the fight's answer |
+
+**Nobody on purpose:** the foot of the stair, both chain rooms, the two doors, the cell, the low gallery, the room before the sand, the temple's room and the way out. "Leave it empty when the room is the machine, when the thinking takes a lot of moves, when the trap is the opponent, or when they need to breathe" (guide, section 9). The two doors are the machine, and in the low gallery the trap is the opponent. The others are for breathing.
+
+**Figures, all to be tried.** A lizard has 170 health and its bite takes 39, apart from the garden's, which kills. The warden has 170 health, and three blows of the mace kill. They chase at about 2.8 metres a second and walk home at 1.1, which is the player's own walk. In the 3D room they walk home at 1.5, because the player there has one speed.
 
 ## The Sunfed
 
-It's about nine metres long and has 1,380 health. It doesn't heal. In the light it takes a quarter of the harm, and in the dark, once it has slowed, three times. The room is 36 by 27 metres. The hollow is in the middle of its roof, and the roof on each side of it is 14 metres up. The four stones stand edge to edge, and the row leaves a gap of 4.2 metres at each end. The Sunfed is 2.5 wide. Its name comes up over its health when the fight starts. Nothing in the building has it written down.
+It's about nine metres long and has 1,380 health. It doesn't heal. In the light it takes a quarter of the harm, and in the dark, once it has slowed, three times. The room is 36 by 27 metres. The hollow is in the middle of its roof, and the roof on each side of it is 14 metres up. The four stones stand edge to edge, and the row leaves a gap of 4.2 metres at each end. The Sunfed is 2.5 wide. Its name comes up over its health when the fight starts. It isn't written anywhere in the building.
 
 Its attacks are the Megalania's (`docs/research/dungeon-design/v2/skyrim-measured.md`, line 1330).
 
-| Attack | In the file | What you see first | What answers it |
+| Attack | In the file | What you see first | What answers it | What you get for it |
+|---|---|---|---|---|
+| Two bites, left and right | Attack1 and Attack2, 20 each | It growls and turns its head | Step back into the dark | It has followed you out of the light. It slows, and the next blow counts three times |
+| A slash in front | AttackLeft2, 32 | It lifts a foot | Step to its side | A second and a half at its flank, for one blow |
+| A slash to either side | AttackLeft1 and AttackRight1, 32 each | It turns its shoulder to you | Stand behind the back leg | The same, and nothing of its set reaches behind it, so one more blow if you stay there |
+| A short lunge | ForwardPowerShort, no blow in the file | It sinks down | Put a stone between you | It stops against the stone. Two blows while it draws back |
+| A long lunge | ForwardPower, no blow in the file | It sinks down and draws back | The same | The same. Or it has come right through into the dark, and it's slow for as long as the dark lasts |
+
+That's six, with the two side slashes as one. Every blow is raised on our copy to the boss figure for this band, which takes 65 from somebody in armour. The second and a half is ours, and has to be tried. **The two lunges have no blow in the file,** so we set one on our copy, and that has to be tried too. The plainer version is a running bite.
+
+**How many openings it needs.** The blows are the band's own: 29 for a sword, 67 for an arrow and 60 for a fire spell ([danger](../../../../../docs/design/danger.md)). In the dark they count three times. Each half is 690 health.
+
+| | Blows for each half | In one crossing, or one swing | So each half takes |
 |---|---|---|---|
-| Two bites, left and right | Attack1 and Attack2, 20 each | It growls and turns its head | Step back into the dark |
-| A slash in front | AttackLeft2, 32 | It lifts a foot | Step to its side |
-| A slash to either side | AttackLeft1 and AttackRight1, 32 each | It turns its shoulder to you | Stand behind the back leg |
-| A short lunge | ForwardPowerShort, no blow in the file | It sinks down | Put a stone between you |
-| A long lunge | ForwardPower, no blow in the file | It sinks down and draws back | The same |
+| Sword | 8 | Two. It crawls for six seconds, and it takes one to reach it | Four |
+| Bow | 4 | One | Four |
+| Fire spells | 4 | One | Four |
 
-That's six, with the two side slashes as one. Every blow is raised on our copy to the boss figures for this band. **The two lunges have no blow in the file,** so we set one on our copy, and that has to be tried. The plainer version is a running bite.
-
-- **First half.** Your chain swaps the bright half and the dark half. The stone takes two seconds to slide, and you run four and a half metres round the south end of the row to the other face, where the other end of the chain hangs. You're in the light for less than a fifth of a second on the way if you run at once. The Sunfed goes after the light round the north end, fast at first and then slower and slower. Pull while it's far from the gap, and it's crawling in the dark for about six seconds. Pull while it's near, and it's through. It takes three or four crossings.
+- **First half.** Your chain swaps the bright half and the dark half. The stone takes two seconds to slide, and you run four and a half metres round the south end of the row to the other face, where the other end of the chain hangs. You're in the light for less than a fifth of a second on the way if you run at once. The Sunfed goes after the light round the north end, fast at first and then slower and slower. Pull while it's far from the gap, and it's crawling in the dark for about six seconds. Pull while it's near, and it's through. It takes about four crossings.
 - **Second half.** At half health a script plays its growl and the chain falls. The stone swings by itself, about ten seconds each way. Now it hunts you. You stand in the moving dark, let it come in, hit it as it slows, and go before the light does.
 - **When it dies** the stone rolls to the east end and stays there, so the gate is in the dark.
 
@@ -196,16 +274,16 @@ That's six, with the two side slashes as one. Every blow is raised on our copy t
 
 1. **Top step,** 22 by 24, water to the waist. Altar, two divers. Steps up to a stone house on a plinth, with two doors.
 2. **Foot of the stair,** 3 by 4. Carvings on the left as you go down. A burnt diver two steps out in the light. A rest.
-3. **High gallery,** 24 and 29 metres long, four wide, five high. Eight pillars. Each run is about five metres, one second. The second diver lies between the last two shadows. The lizard is by the chain. Three seconds for the stone to slide.
-4. **The second chain's room,** 6 by 4. Nine seconds of rattle, dark, and the door opens.
-5. **The warden's walk,** 25 by 3, six high. A side room now runs beside it for twelve of those metres, three metres wide, joined by a doorway at its near end and a long railed opening further along; round 4's doorway-only room was too short to see anything from. The side door is 19 metres along on the left. Its eye is in the floor three metres past it, just behind the warden's post. Steps behind the door climb four metres.
+3. **The high gallery,** 24 and 29 metres long, four wide, five high. Eight pillars. Each run is about five metres, one second. The second diver lies between the last two shadows. The lizard is by the chain. Three seconds for the stone to slide.
+4. **The thick chain's room,** 6 by 4, four high. Nine seconds of rattle, dark, and the door opens.
+5. **The warden's walk,** 25 by 3, six high. A dark room runs beside it for twelve of those metres, three wide, with a doorway onto the walk at its near end and a long opening with rails across it further along. The side door is 19 metres along on the left, and a small room of 3 by 4 is behind it. The eye is in the floor three metres past the door, just behind the warden's post. From the small room, steps climb four metres.
 6. **The two doors.** Rack room 4 by 5, lit room 6 by 8, dark room 5 by 5, all four high. The chip is in a dish on the near wall, behind the opening from the rack room, so the rack is in the dark.
-7. **The third chain's room,** 7 by 6, beside the hollow. Nine seconds of rattle, while the line of light goes from the eye across the floor and up the west wall to the carving.
-8. **The garden,** 14 by 19, four high. Two lights, each four metres across, twelve metres apart. The slab is between them, 7.6 metres from the first. The second lever is two metres from the lizard's path.
-9. **The cell,** 11 by 7. A bed, bowls, the painted wall, a dead warden.
-10. **The low gallery.** A room 8 by 8 with the chain in its far corner. Ten seconds from the pull until the light comes in, three seconds of light, then dark. The walk is 27 by 4, with a wall 1.2 metres high.
+7. **The room beyond the two doors,** 7 by 6, four high, beside the hollow. Nine seconds of rattle, while the line of light goes from the eye across the floor and up the west wall to the carving.
+8. **The garden,** 14 by 19, four high. Two lights, each four metres across, twelve metres apart. The slab is between them, 7.6 metres from the one near the stair. The lever near the slab is two metres from the lizard's path.
+9. **The cell,** 11 by 7, three and a half high. A bed, bowls, the painted wall, a dead warden.
+10. **The low gallery.** A dark room 8 by 8 with the chain in its far corner, four high. Ten seconds from the pull until the light comes in, three seconds of light, then dark. The gallery is 27 by 4, with a wall 1.2 metres high.
 11. **The room before the sand.** A passage 15 by 2 from the stair, with the slot and its glass four metres wide in the north wall. Then the room, 10 by 4, its arch, then **the sand.**
-12. **The temple's room,** 9 by 7, then the stair up, about 90 seconds.
+12. **The temple's room,** 9 by 7, five high, then the stair up, about 90 seconds.
 
 ## The branches
 
@@ -215,7 +293,7 @@ That's six, with the two side slashes as one. Every blow is raised on our copy t
 | attacks the divers | They fight back and can die. What they know is lost, and the way in is open all the same |
 | falls into the hollow | The light kills them three metres down, on every floor |
 | is killed or runs out of potions on the sand | They load the save from the room before it. Once the bars have dropped, the way out is past the Sunfed |
-| goes back up | See "Where the stone hangs" |
+| goes back up | They can leave once the stone is at the very bottom, and not before. See "If you come back up" |
 | dies with the shield, or leaves it standing | It's where it was. At the doorway and at the rack room's stair it's taken off and put back in the rack |
 | saves, loads or leaves halfway | The stone is at one of five places, each shutter is open or shut, and the shield is somewhere. Those are kept, and the lamps, shade and doors are set from them on loading. The warden starts from the post and the lizard from the biggest open light |
 | comes back later | The Spire never resets. What's dead stays dead, apart from the warden on the walk |
@@ -226,15 +304,15 @@ That's six, with the two side slashes as one. Every blow is raised on our copy t
 
 | What | Where |
 |---|---|
-| A Hist had the Root-Whisper build this, for the sun | The first carving on the stair |
+| A Hist had its tribe build this, for the sun | The first carving on the stair |
 | They moved the stone from floor to floor | The second carving, and every chain |
 | It began to kill them, and the doors were made to shut it out | The third carving |
 | The wardens stood in between | The fourth carving, and the walk |
-| A warden's work was to stand in the light so that the door stayed open for others | The eye at the warden's post |
+| A warden at that post shaded the eye, so the door stayed open for everybody else | The eye, the strip and the side door |
 | They raised the lizards, and stayed to the last | The cell: bowls, painting, bed |
 | The sea came over the roof while one was still there, leaning on a staff | The last picture in the cell |
 | That one is the last warden | The temple's room, where they still lean on the staff. Nobody else is called that |
-| The Sunfed was hand-raised | The carving in the third chain's room, and the same collar on it now |
+| The Sunfed was hand-raised | The carving beyond the two doors, and the same collar on it now |
 | Why the dead warden still stands guard | The start of the painting in the cell: the wardens swear an oath to the temple's priest. Later some of them are bones and still standing. In our lore the old priests' attendants are among the dead who walk (`docs/design/ecology.md`, "The walking dead") |
 | The divers' grandparents blocked the door, because people who went in didn't come out | The divers |
 | The black bones on the walk are somebody from the people's own time | The bronze arm rings, which the people in the carvings wear too |
@@ -255,26 +333,28 @@ The files are [how things move](../../../../../docs/research/skyrim/moving-thing
 | **The light:** it kills | Flat areas for each height, and one script that looks up the player, the lizards and summoned creatures four times a second | Made of known parts. C, 26 and 27: read which lamp is lit and never how bright a spot is | One script, flat pieces | Real shadows |
 | The light: shade that moves with somebody | A flat dark piece moved by the same script | Part of the light. M, "How the game does it": a script moves a thing between markers | One piece | Real shadows |
 | The light: the sun stone on its chains | A bright ball with no solid part, moved between markers. Lamps change over as it goes | Part of the light. M, section 2, and Sirenroot's stones in section 3 | One model | The same |
-| The light: the line that climbs the wall by the third chain | Four flat bright pieces, from the floor to the carving, switched in turn | Part of the light | Flat pieces | One lamp that moves |
+| The light: the line that climbs the wall beyond the two doors | Four flat bright pieces, from the floor to the carving, switched in turn | Part of the light | Flat pieces | One lamp that moves |
 | The light: the last fight's swing | Seven places for the stone, each with its own flat areas | Part of the light | Flat pieces | One lamp that moves |
 | The light: a lizard that slows and stops | A strong slow, then its thinking turned off. A frozen creature may let people walk through it, and no room here minds | Part of the light. Trial | None | The same |
 | The light: a lizard that leaves a fight for the light, and the Sunfed going back to lie by the stones | Its routine is swapped, and its fight stopped | Part of the light. B, the fight that ends, for the stopping. Trial, for a beast | None | The same |
+| The garden's lizard bites, though its fight is stopped | A box moves with its head, and the light script asks whether the player is in it. If so it plays the bite, and the script ends the player. It does the same to whoever's near when a light comes back | Part of the light. Trial, for the bite played on order. Plainer: the script ends the player with the lizard's growl and no bite | None | The same |
 | The light: hide that turns weapons | One perk of ours, switched by the script. A quarter of the harm for the Sunfed in the light, and three times once it has slowed | Part of the light. Trial | One perk | The same |
-| **The warden's walk home** | A script ends the fight, makes them blind to the player on the way home, and watches for somebody within touching distance. Then they hunt again | Made of known parts. Nobody has tried whether a creature stays calm, so it's the first trial. Plainer: they don't fight. The box on the floor still lowers the shield, and they walk down to the doorway and back and hurt whoever they touch. So the door is shut from the moment you step out until they're home with you behind them, and it still has to be solved | One script | The same |
+| **The warden's walk home** | A script ends the fight, makes them blind to the player on the way home, and watches for somebody within touching distance. Then they hunt again | Made of known parts. Whether a creature stays calm hasn't been tried, so it's the first trial. Plainer: they don't fight. The box on the floor still lowers the shield, and they walk down to the doorway and back and hurt whoever they touch. So the door is shut from the moment you step out until they're home with you behind them, and it still has to be solved | One script | The same |
 | The warden lowers the shield when you step out | A box over the whole floor of the walk. It doesn't ask whether they've noticed you | Skyrim does it. S, `TrapTriggerBox`, for the box | None | The same |
 | The warden hunts inside the walk only | The same script turns them home when you've left the box | Part of the warden | None | The same |
 | The warden gets up | They fall, and after seven seconds the script raises them with full health | Part of the warden. Plainer: they kneel for seven seconds and can't be hurt | None | The same |
 | The warden's shield | A worn piece, upright in front of them. Its shade goes off while they hunt | Part of the warden. Trial, for how it looks | One worn shield | Held up to the light, and lowered |
-| Eye doors, and the bars of the arch | Gates with two states, worked by a signal. The bars drop once, from a box on the sand, and rise when the Sunfed dies | Skyrim does it. S, section 2: an Argonian gate (`default2stateactivator`, `XanmeerPortcullisLarge01`), and 1,035 pieces placed indoors elsewhere make 343 working gates | An eye, clear and black. An arch with bars | The same |
+| Eye doors | Gates with two states, worked by a signal from the light script. How long such a gate takes to shut hasn't been measured, so nothing rests on it: an unseen solid stands in the doorway from the moment the eye is lit until the gate is up | Skyrim does it. S, section 2: an Argonian gate (`default2stateactivator`, `XanmeerPortcullisLarge01`), and 343 working gates indoors. M, line 69: the gate's own script switches a linked solid. Trial, for the time and for how the solid feels. Plainer: the unseen solid alone decides, and the gate follows as fast as it can | An eye, clear and black | A gate that shuts within half a second |
+| The bars of the arch | The same kind of gate. A box on the sand drops them once. When the Sunfed dies, its own script sends the gate the signal to rise | Skyrim does the gate. Our scripts already run a list of effects when somebody dies (`papyrus/ARG_AliasEffects.psc`, line 72). Trial, for the two together. Plainer: the bars stay down, and the way out is past the temple's room | An arch with bars | The same |
 | A door that drops | It only shuts. Nothing that moves in Skyrim hurts by itself (S, section 2) | Skyrim does it | None | It hurts whoever's under it, as in the 3D rooms |
-| Chains, levers and shutters | Skyrim's pull chains and levers. The first chain works once | Skyrim does it. S, section 2: 202 chains and 192 levers indoors. Our tool change comes first (M, section 2) | None | The same |
-| The player's tall shield | Worn while it's carried. Let go of it anywhere on the floor of the two rooms and a script puts a still copy of it standing there, using the same `MoveTo` our scripts already use to put a person beside the player and to step one toward a mark (`papyrus/ARG_Effects.psc`, lines 274 and 318). From the height and place of the lamp, the shield and the eye, the script works out the top and the width of the shade and tests the eye, the second eye and the player's own spot against it, with no fixed sockets to guess between | Part of the light. Trial, for the sum and for how a dark fan of pieces looks moving with it | One shield | The sum is the same and the shield can still stand anywhere, but the dark is shown by a fixed fan of floor and wall pieces switched in steps instead of sliding smoothly. Tried against the 3D room's own numbers, 18 of 638 spots on the floor solve it, about one try in 35, so trying spots without thinking still isn't a way out |
+| Chains, levers and shutters | Skyrim's pull chains and levers. The gallery chain works once | Skyrim does it. S, section 2: 202 chains and 192 levers indoors. Our tool change comes first (M, section 2) | None | The same |
+| The player's tall shield | **Taking it up:** the player presses the use button on the standing shield. It goes into the pack and onto the arm, and the standing copy is switched off. **Letting go:** they drop it from the pack, as they would any shield. Our scripts already notice a thing that changes hands (`OnContainerChanged`, `papyrus/ARG_AliasEffects.psc`, line 78). The script takes the dropped shield away and moves the standing copy to just in front of the player, facing them, with the `MoveTo` that we already use (`papyrus/ARG_Effects.psc`, lines 274 and 318). From the place and height of the chip, the shield and each eye, it works out the edges of the shade and who's in it. The shade is shown by flat pieces on the floor and wall, switched in steps | Part of the light. Trial, for the drop, the sum and the look. Plainer: pressing use on the floor of the lit room stands the shield there, by an unseen plate in each of its 48 squares. The player still has to choose the place. In the 3D room 18 places of the 638 tried are right | One shield | One press lets go of it, and the dark slides smoothly |
 | Falls into the hollow | A box across it, three metres below each edge. The light script ends whoever goes in, and it asks no armour, perk or shout | Part of the light. Trial, with a perk and a shout that soften falls | None | The same |
-| The slab | The script opens the door when the lizard is on it | Part of the light | One slab | The same |
+| The slab | The script opens the door once the lizard on it has stopped, which is when its thinking has been turned off. A lizard that walks over it makes it sink a little, and the door stays shut | Part of the light. Plainer: the slab doesn't sink | One slab | The same |
 | Lizards curled up asleep | The sabre cat's sleeping pose. The Megalania has the sabre cat's body (S, line 1330) | Skyrim does it, for the sabre cat. Trial, for this body. Plainer: a smaller lizard, lying flat with its eyes shut | None | The same |
 | The spare lizard | It waits out of sight and is let in | Skyrim does it. S, the ambushes | None | The same |
 | The Sunfed's first and second half | At half health a growl, a sound, and the chain is swapped for a broken one | Skyrim does it. M, section 8 | A broken chain | The chain falls |
-| The Sunfed seen before the fight | A still pane with a solid body, in a slot in the wall. The passage and the sand are one indoor place | Our own still model. Trial, for the view through it | One pane | A painted panel instead of glass, lit from behind, if the view through real glass doesn't read |
+| The Sunfed seen before the fight | A still pane with a solid body, in a slot in the wall. The passage and the sand are one indoor place | Our own still model. Trial, for the view through it | One pane | The same. Plainer, if the view doesn't read: a panel painted with the Sunfed asleep, lit from behind |
 | The collar and its pin | The Sunfed wears the collar. The pin is in its body when it dies | Made of known parts. Plainer: the collar is a still piece on the sleeping Sunfed, and it's gone when it wakes | One collar, one pin | The same |
 | The last warden, leaning on the staff | A still figure, with the staff as a thing beside it that you take | Our own still model | One figure | The same |
 | The divers' bodies | Gone from the gallery once the Sunfed is dead and the player is away, and laid on the top step. Nobody is seen to carry them | Skyrim does it. B, a set that changes together | None | The same |
@@ -285,62 +365,51 @@ The files are [how things move](../../../../../docs/research/skyrim/moving-thing
 | Carvings and paintings | Held Argonian pieces where they fit | Our own pictures | See below | The same |
 | The staff | A held staff with its own fire spell | Skyrim does it | None | Our own spell |
 
-**What has to be made:** the stone, its chain and its broken chain, the chip in its dish, the eye (clear and black), the flat pieces, two shields, the slab, the panes, the arch and its bars, the collar and pin, the last warden's figure, the dried skin and the plant beds. Seven pictures: four carvings on the stair, the carving by the third chain, the painted wall, and the pale shape by the fourth chain. Five scripts: the light and shade, the stone and its lamps, the warden, the shield, the Sunfed. That's a lot for a small dungeon, and nearly all of it is the light.
+**What has to be made:** the stone, its chain and its broken chain, the chip in its dish, the eye (clear and black), the flat pieces, two shields, the slab, the panes, the arch and its bars, the collar and pin, the last warden's figure, the dried skin and the plant beds. Seven pictures: four carvings on the stair, the carving beyond the two doors, the painted wall, and the pale shape on the burnt wall. Five scripts: the light and shade, the stone and its lamps, the warden, the shield, the Sunfed. That's a lot for a small dungeon, and nearly all of it is the light.
 
 **Who else could use it.** The lit and dark floor pieces with their script suit Fort Blackdoor's lanterns. Levers and chains, the gates with two states, the creature that's let in out of sight and the guard who calms down and goes home are needed by nearly every dungeon.
 
-## Review, 1 January 2027
+## The reviews
 
-| What was wrong | What changed |
+**Rounds 1 to 5, up to 1 January 2027.** What they changed, for whoever wonders why something is as it is:
+
+| What was wrong | What it is now |
 |---|---|
-| The page gave the warden, the two doors and the garden away | "The best moment" is now the building going dark. The head of the page, the stops, the picture of the garden and the 3D help say only what's seen at first and what the first wrong tries do |
-| "Anything solid makes shade" wasn't true | The rule says what makes shade, and that bodies and dropped things don't |
-| "Nothing is added later" wasn't true | The sentence is gone, and the Sunfed's difference is stated in "The last fight" |
-| The first chain showed the garden's answer | It can be pulled once. The lizard is met stiff, and killing it there is a right answer. Measured: nobody is stuck after one pull |
-| Nobody could see the Sunfed before the fight | A slot with thick glass in the passage. The arch shows the row, the chain and the gate |
-| Somebody could shoot it from safety | The glass, the bars of the arch, stones that stand edge to edge, and a bed close behind them. See "Shooting from safety" |
-| The sand's chain was in the light for every second pull | It hangs over the last stone, with an end on each side |
-| The two chain rooms were the same | At the third chain the light climbs the wall to a carving of the Sunfed as a hatchling |
-| Nothing made the warden lower the shield for somebody unseen | A box on the floor of the walk. The plainer version has to be solved too |
-| Falls depended on fall damage | The light kills, three metres down |
-| The build table didn't use the guide's words or say where anything was found | Made again, with two new things and the plainer version of the rest |
-| The map had the warden walking up and down | They stand at their post |
-| The slots were drawn wrong and the garden's hollow was the darkest thing on its floor | The first slot runs on a slant with the light, and the hollow is bright |
-| The start rooms in 3D seemed to have another piece of the sun stone in them | The lamps are small flames in a pan |
-| Small things | The reason about the sap, the oath in the cell, slide times, the stairs' carving, the wall that doesn't shade you, and the divers, who are carried out while you're away |
+| The gallery chain could be pulled over and over, and a lizard could be seen to stop in the gallery, which gave the garden away | It can be pulled once, and the lizard there is met stiff |
+| The Sunfed couldn't be seen before the fight, and could then be shot from safety | The slot with the thick glass. The bars, the row of stones set edge to edge, and the bed close behind them |
+| The chain on the sand was in the light for every second pull | It hangs over the last stone, with an end on each side |
+| The two chain rooms were the same | Beyond the two doors the light climbs the wall to a carving |
+| A warden who didn't see you kept the shield up | The box on the floor of the walk |
+| Falls depended on damage from the fall | The light kills, three metres down |
+| The warden's post couldn't be seen from the dark | The dark room with its long opening |
+| The shield had seven sockets in the floor, two of them right, so trying them all worked | It can stand anywhere |
+| The garden door lifted while the lizard walked over the slab | It opens once the lizard has stopped |
 
-**What was left, and why.**
+**Round 6.** The fifth reading found the design file behind the page and the page hard to follow in places. The rooms and the three 3D puzzles are as they were. What changed:
 
-- The 3D warden walks home at 1.5 metres a second, because the page's walking speed is shared by every puzzle there.
-- In the 3D rooms a dropping door kills whoever's under it. In our game it only shuts; that's the 3D room's own simplification, kept because a drop that can kill is more fun to play than one that just refuses to open.
-- The low gallery still catches only somebody who stays to watch. That's its sign and its lesson, and the guide lets a trap be fair to somebody who walks away.
+| What was short | What was done |
+|---|---|
+| Two stops told the answer | The gallery chain and the low gallery now have theirs behind the button, and so does the fight. The pictures and labels beside them no longer show where to stand |
+| "The second chain", "the last door to the top" | Every chain, door and lever has one name, listed at the top of this file |
+| The build row opened the garden door for a walking lizard | The row, the wrong ideas and the code agree |
+| The printed answer for a failed try in the garden left out half of it | Both printed answers now say to open both lights. It was played after six different misses, and each time the next try won |
+| No sizes, shapes or ways through in one place | The second table of areas |
+| No eye line or climbing for the two doors, the garden and the gallery | Added to each puzzle |
+| No run straight at the enemies, and nothing gained for answering an attack | The table of runs, the column in the attacks, and the count of openings |
+| The seven answers disagreed with the page | Written again |
+| Two lines quoted from the guide that aren't in it | Taken out |
+| The eye doors rested on a gate that shuts in half a second, which hasn't been measured. No press was named for the shield, and nothing made the garden's lizard bite | The unseen solid in the doorway, the press, and a row for the bite |
+| The tribe was given the name of one that built another pyramid | The name is gone. See "Where this stands in the lore" |
+| The lizards had 130 health here and 170 on the plan | 170, which is what the band gives an ordinary enemy |
+
+**Answered with a line of the guide.**
+
+- *There's one trap.* "What we ask is that everything is on purpose" is the test in section 1, and it gives no number. The low gallery's trap keeps section 8's rule: "It must be possible to spot a trap before it goes off, but very hard to."
+- *The box in the plan that was still 3.5 by 4.* That's the small room behind the side door, and it's right to within half a metre of wall, which has been taken off. The dark room is the other box, and it was already 12 by 3.
+
+**What's left, and why.**
+
+- This version hasn't been read by you or by any reviewer. The 3D rooms were played by script, in a browser and without one, and not yet by hand.
+- The times of the fight, the lunges, and how the moving dark looks can only be settled in the game. Each has its trial and its plainer version above.
+- The 3D warden walks home at 1.5 metres a second, because the page's walking speed is shared by every puzzle there. In the 3D rooms a dropping door kills whoever's under it. In our game it only shuts.
 - The staff isn't seen before the end, except in the last picture in the cell. The temple's room is behind a gate, so there's nowhere to show it from.
-- Round 4's "The last fight" said the dark "only slows it down" before the garden was reached, which handed a page reader the garden's trick. Round 5 cut that sentence. Stop 13 still says the Sunfed goes "slower with every step", but that's after the garden on the page, so it isn't a spoiler any more.
-- Nobody has played the 3D rooms by hand on a phone. The pictures were looked at in both sizes, and the answers were played by script.
-
-## Review, round 5 (1 January 2027)
-
-Read against `rv4-spire.md` and `wk4-spire.md` in full, row by row, against the bar of 10 in every row.
-
-| Row | What was short of a 10 | What round 5 did |
-|---|---|---|
-| Idea | What the lizards live on was never said | Said now: they live on the light itself, out of the sun stone, and a bowl of it with tooth marks shows it. See "Seven answers" |
-| Pull | Nothing owed | — |
-| Areas | Two chain rooms read alike | They still are close: both are a slot, a black eye and a chain. What's different is what the light does there: it just goes out at the second, and climbs a wall to a picture at the third. That's the shape of this dungeon, a rule taught twice and then bent once, and the guide allows a room to repeat a thing while it's still being taught (section 4.8, "a simple idea that's hard to spot") |
-| Challenge | The door lifted whenever the lizard's weight was on the slab, walking or not, and only held open long enough by the timing to need it stopped; the words on the page and in the build row didn't say that stopping was the rule, only that it happened | The door's own rule is now "only once it's stopped", in the code, the words and the build row alike, so it holds however the timing is tuned later. Waiting by the door or mashing the second lever still loses, as before |
-| Enemies and bosses | The Sunfed's first half asks for one thing, twice | Answered, not cured: the first half's one thing, swap the light and get round the row, is asked at two different distances from the gap, which changes whether it's "crawl for a hit" or "get through before it's slow". Another new ask in this fight would be a second mechanic to teach in the last room, which is what the two smaller puzzles are already for |
-| Traps and surprises | Only one trap to notice | Answered, not cured: section 1's rule is one or two surprises for a small dungeon, not a count to hit; the low gallery is the one, and the warden coming out of the corner of your eye in round 5's new window is a second surprise, not a trap |
-| Making sense | Sockets on the shield; the garden's door opening while the lizard only walked across | Both cured: no sockets anywhere, and the door now waits for it to stop |
-| Pace and length | No figure for how long a fight or the garden takes to play | Nobody has played it, and a guess dressed as a measurement is worse than none (guide, "nothing is said about the engine until it's measured"). Left as an honest estimate, 25 to 45 minutes, until it's walked in the game |
-| Story and people | Nothing owed | — |
-| Reward and end | Nothing owed | — |
-| Being remembered | Nothing owed | — |
-
-**The walk-through's three open faults.**
-
-- *From the warden's doorway, you couldn't see him, his post or the eye without standing in the light* (wk4, "small" 2, three spots tried). Cured. The side room now runs the length of the walk beside it, with a long opening railed in bronze; from the start you look straight down it to the post and the eye, standing in the dark. Checked on the plan from several standing spots, not only the one tried before: clear lines to the post and the eye from most of the room near the opening, none of it lit.
-- *Two strips on the sand's first picture were neither marked dark nor bright, right where the chain and the gaps are* (wk4, "small" 3). Cured: every strip on both pictures of the first half is now marked, worked out from where the light actually falls, not guessed.
-- *The swinging light, second half, was shown with the same two arrows at every moment* (wk4, "small" 4). Cured: two pictures now show the light at its two extremes, which is what changes what's safe.
-- *Nothing says you still can't go back to the top until the stone's at the very bottom* (wk4, "small" 5). Cured on stop 8 of the page and in the branches table below.
-
-**Left at less than a 10, and why nothing on paper fixes it.** The Sunfed's weight shifting back and forth is set by what a copied Megalania body can do, which is measured but not yet tried with the lunges given a real blow; that trial is the one row under "How sure" still marked Trial with no fight behind it. Everything else in the two readings is cured above or answered with a line from the guide.
