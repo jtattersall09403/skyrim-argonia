@@ -146,7 +146,7 @@ In the plan file, the 12 by 3 box is the dark room beside the walk. The 3 by 4 b
 
 ## The puzzles
 
-**The gallery chain.** *The player has to realise that* the shadow is going to move and the door won't be open in time. *Answer:* before you pull the chain, work out where the last pillar's shadow will fall, three metres back along the gallery. Pull, run there at once and wait until the door is up.
+**The gallery chain.** *The player has to realise that* they must wait for the door where the shadow is going to be. *Answer:* before you pull the chain, work out where the last pillar's shadow will fall, three metres back along the gallery. Pull, run there at once and wait until the door is up.
 
 | Wrong idea | What happens |
 |---|---|
