@@ -4,6 +4,9 @@ For every place built custom from kits. The kits lane (Opus 5.6) owns this page.
 in [skyrim-asset-methods](skyrim-asset-methods.md); how a finished kit enters our world is in
 [kit-built-places](kit-built-places.md). The kit repository's `docs/light-kit.md` says the same to its authors.
 
+**No kit is made for one place alone.** Whether a place uses a kit, extends one or needs a new one, and what each part's general
+case is, are settled first, by the skill `place-kit-session`, "Use, extend or make new".
+
 ## The order
 
 1. **The whole place, coarse.** Every building, street, wall, stair, quay and door at its true size, with the shared

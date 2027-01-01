@@ -10,6 +10,8 @@ A custom-built place has its structures from its own kit, made in the kit reposi
 (`place-source`, `place-adapt`). Where one more is wanted and a held stone kit has the pieces, it is built here by hand,
 the whole of it set out coarse and looked at from its ways in before any face is dressed: the agent chooses each piece, sets it and looks. This skill owns
 the stone outside and the growth on it. It passes on:
+- which kit it is built from, and a piece the kit lacks, which is added to the kit for its general case, since no kit is made for
+  one place alone: [place-kit-session](../place-kit-session/SKILL.md), "Use, extend or make new";
 - rooms inside a kit: `place-kit-rooms`; a house built here needs a room behind its door, made there;
 - the door of a stone building, and its pair into the room: `place-doors`;
 - the open ground beyond the structure's feet (paths, stations, sap pools): `place-grounds`;

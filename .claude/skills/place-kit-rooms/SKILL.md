@@ -10,6 +10,9 @@ chamber. The rooms of a place whose buildings are custom made are built with its
 order of work in `docs/design/kit-approach.md`, and come in through `place-kit-intake`. A carried place's rooms are
 carried (`place-rooms`).
 
+Which kit, and what to do where it lacks a piece, is settled by [place-kit-session](../place-kit-session/SKILL.md), "Use, extend or make new":
+no kit is made for one place alone, so a piece added is made for every ruin that could want it.
+
 A ruin here is made in the same order as a kit-built place: every hall, chamber and way of the whole run set out
 coarse and walked first, then the worst thing seen from the entrances mended until each chamber
 stands to the 90 per cent bar (`place-system`). The agent chooses each piece, sets it and looks; the kit tool measures and checks openings, it

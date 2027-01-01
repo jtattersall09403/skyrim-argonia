@@ -5,6 +5,9 @@ the machine what a Skyrim city costs, by every means Skyrim uses and not by tria
 How a place looks is the owner's bar and is never spent to save cost: a cost change that can be seen in stills from the
 same eye is undone.
 
+**No kit is made for one place alone**: a piece that is made is made for its general case, in the kit it belongs to ("Use, extend or make new",
+the skill `place-kit-session`).
+
 **When a piece is worth making** (owner, chat, 2026-12-23: "I'm not saying build everything ourselves, or always use
 owned assets if they exist, I'm saying something smarter in between"). Piece by piece, in this order:
 

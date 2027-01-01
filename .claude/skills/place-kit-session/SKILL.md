@@ -92,7 +92,7 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    and in the same push give it a row of its own (kind `rocks`: picture, pieces, measured cost, how to take it, and the
    start of its models' names in `models`), so that the next place finds it.
 9. **Work in the order** of `docs/design/kit-approach.md`: the whole place coarse and walked, the list of its materials
-   and parts, then all three levels raised together in rounds.
+   and parts, each part on it with its general case beside it (Use, extend or make new, step 4), then all three levels raised together in rounds.
 10. **Compare it with its design** once the kit has laid the place out:
    `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`.
 11. **A kit for a people, before any of its places is built**: `docs/identities/README.md` in the kit repository is the whole recipe. Its
