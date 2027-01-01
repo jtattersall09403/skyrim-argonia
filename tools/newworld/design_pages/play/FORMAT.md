@@ -98,3 +98,5 @@ What the place was and what happened (so that people and finds agree), the one h
 ## The page and its map (`pages/<kind>.js`)
 
 The words, floors, stairs, numbered places and pictures that the owner sees are in `newworld/proposals/issue-166/pages/`, one file a kind. Copy the shape of one that's there. `floors` go from the highest to the lowest, each made of `parts` (a map, its offset so that the floors lie over one another, and the heights `lo` to `hi` that belong to it). `tools/tests/test_paper_play.py` fails if a numbered place, stair, guard or label isn't on a floor that the page draws. The text keeps the writing rules, and explains every person and thing where it first comes up.
+
+A numbered place that the player can leave out has `side`, which says what shows that there's somewhere to look. When a quest goes into the dungeon, a place also has `quest`, which says what it gives that quest. Both are described in [the paper playtest](../../../../docs/design/paper-playtest.md#a-dungeon-in-the-quest). The viewer doesn't show them.

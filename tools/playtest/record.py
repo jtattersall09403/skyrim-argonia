@@ -10,7 +10,8 @@ What it reads of the record: `id`, `title`, `start`; `stages[]` (`id`, `place`, 
 `kind`, `stages`, `when`, `intent`, `fallback`); `things[]` (`id`, `kind`, `name`, `text`); `cast[]` (`id`, `name`);
 `placements[]` (`ref`, `kind`, `name`, `base`, `anchor.place`, `container`, `carriedBy`, `count`, `lock`, `enabled`,
 `text`, `placeName`); `placeHas[]` (what the built place already gives a ref, in the same fields: a lock, a key's
-bearer, or `carriedBy: player` for what an earlier quest put in the pack; the paper game alone reads it, nothing is placed from it); `hooks[]` (`thing`, `hook` activate or read, `setsFlag`); `terms[]`; `messages[]` (`id`, `text`).
+bearer, or `carriedBy: player` for what an earlier quest put in the pack; the paper game alone reads it, nothing is placed from it); `hooks[]` (`thing`, `hook` activate or read, `setsFlag`); `terms[]`; `messages[]` (`id`, `text`);
+`dungeons[]` (tools/playtest/dungeon.py: what the quest needs of a dungeon; the dungeon itself is walked by its page's numbered places).
 """
 from __future__ import annotations
 
@@ -21,6 +22,7 @@ from pathlib import Path
 
 import yaml
 
+from tools.playtest import dungeon as D
 from tools.playtest import milestone as M
 from tools.playtest.game import HarnessError
 
@@ -37,7 +39,7 @@ ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "remo
              "changeDisposition", "fightToYield", "giveAlly", "removeAbility",
              "speakerHostile"}
 COMMANDS = ("look", "journal", "talk", "say", "take", "use", "read", "fight", "pick", "pickpocket", "go", "answer",
-            "choose", "name")
+            "choose", "name") + D.COMMANDS
 HELP = ("Commands: look, journal, talk <person>, say <topic or number> [pass|fail], take <thing>, use <thing or door>, "
         "read <thing>, fight <who> win|lose, pick <lock> win|fail, pickpocket <person> win|fail, "
         "go <place, person, thing or marker N>, choose <button label or number> (when a message box has buttons), "
@@ -257,10 +259,10 @@ class Record:
 
 
 # -- the check: a record the game can play -------------------------------------------------------------------------
-def check(q: dict) -> list[str]:
-    """Every fault that would stop or mislead the game, one line each."""
+def check(q: dict, pages: dict | None = None) -> list[str]:
+    """Every fault that would stop or mislead the game, one line each. `pages` are its dungeons' designs, looked up by their cards when not given."""
     R = Record(q)
-    bad = []
+    bad = D.faults(R, D.pages_for(q) if pages is None else pages) if q.get("dungeons") else []
     if q.get("start") is not None and q["start"] not in R.stages:
         bad.append(f"start: stage {q['start']} is not a stage of the record")
     for sid, s in R.stages.items():
@@ -447,8 +449,9 @@ def _carrier_faults(R, sid, carriers) -> list[str]:
 
 # -- the game ----------------------------------------------------------------------------------------------------
 class Game:
-    def __init__(self, q: dict, state: dict | None = None, earlier=()):
+    def __init__(self, q: dict, state: dict | None = None, earlier=(), pages: dict | None = None):
         self.R = Record(q)
+        self.pages = pages or {}                       # {place: the design of its page}, for the dungeons walked number by number
         self.earlier_qs = list(earlier or ())          # earlier quest records (--after), their state in s["loaded"]
         self.earlier = {x["id"]: Record(x) for x in self.earlier_qs}
         self.s = state if state is not None else self._fresh()
@@ -461,7 +464,7 @@ class Game:
                 "at": None, "taken": [], "enabled": {}, "unlocked": [], "opened": [], "talking": None, "menu": [],
                 "ended": None, "pending": [], "want_notes": False, "over": False, "milestones": [], "commands": 0,
                 "choice": None, "ask_name": False, "name": None, "counters": {}, "doors": {}, "skills": {},
-                "ranks": {}, "peace": {}, "spells": [], "scenes": [], "loaded": {}}
+                "ranks": {}, "peace": {}, "spells": [], "scenes": [], "loaded": {}, "dungeons": {}, "read": []}
 
     # -- state reads
     def stage(self) -> dict:
@@ -482,10 +485,21 @@ class Game:
             return self.where(r["container"])
         if r.get("carriedBy"):
             return self.where(r["carriedBy"])
-        return self.R.home(ref)
+        pl = (r.get("anchor") or {}).get("place")
+        return pl if pl in self.pages else self.R.home(ref)
+
+    def walk(self):
+        """The dungeon the player stands in, when it's one that is walked by its page."""
+        return D.Walk(self, self.s["at"], self.pages[self.s["at"]]) if self.s["at"] in self.pages else None
 
     def _here(self, ref) -> bool:
-        w = self.where(ref)
+        w, d = self.where(ref), self.walk()
+        if d and w == d.place:
+            up = self.R.rows[ref]
+            while up.get("container") or up.get("carriedBy"):
+                ref = up.get("container") or up["carriedBy"]
+                up = self.R.rows[ref]
+            return d.has(ref)
         return w is None or w == self.s["at"]
 
     def _alive(self, ref) -> bool:
@@ -579,7 +593,8 @@ class Game:
         if k == "takenInSight":
             return list(args) in s.get("in_sight", [])
         if k == "placeEntered":
-            return self.s["at"] == args[0]
+            d = self.walk()
+            return self.s["at"] == args[0] or bool(d) and d.s["in"] and D.part(d.stop, self.R.id).get("enters") == args[0]
         if k in ("sequenceStruck", "sequenceWrong"):
             # the game's count (QuestForm's sequence): a right piece counts on, the first begins
             # the order again whenever it is struck, any other out of its place is wrong and resets it
@@ -778,8 +793,12 @@ class Game:
             kind = "ending" if st.get("ending") else "start" if first else "stage"
             self.s["pending"].insert(slot, {"stage": n, "kind": kind, "ending": st.get("ending"), "title": self.R.title,
                                       "journal": st.get("journalText") or "", "objectives": objs,
-                                      "plan": M.plan_of(st, self.R.terms)})
+                                      "plan": M.plan_of(st, self.R.terms), "missed": self._missed(n)})
         return out
+
+    def _missed(self, stage) -> list[str]:
+        """What the quest needed the player to have from a dungeon before this stage, and they haven't."""
+        return [x["what"] for p in self.s["dungeons"] if p in self.pages for x in D.Walk(self, p, self.pages[p]).missing(stage)]
 
     def advance(self) -> list[str]:
         out = []
@@ -820,7 +839,7 @@ class Game:
             raise HarnessError(f"the earlier quests' state does not satisfy {self.R.id}'s startWhen {sw}")
         self.s["at"] = at or st0.get("place") or (self.R.places() or [None])[0]
         out = self.enter(first) + self.advance()
-        return "\n".join(["A new game."] + out + ["", self.c_look()] + self._speaks_first() + self._gate())
+        return "\n".join(["A new game."] + out + ["", self._arrive()] + self._speaks_first() + self._gate())
 
     # -- message boxes the player must answer
     @staticmethod
@@ -882,6 +901,11 @@ class Game:
             self.s["milestones"].append(m)
             if self.s["pending"]:
                 return "Noted.\n\n" + M.ask(self.s["pending"][0])
+            d = self.walk()
+            if self.s["ended"] and d and not d.s["left"]:      # the quest ended inside: the dungeon's own questions come before the notes
+                d.s["left"] = True
+                self.s["pending"].append(d.milestone())
+                return "Noted.\n\n" + M.ask(self.s["pending"][0])
             if self.s["ended"]:
                 self.s["want_notes"] = True
                 return "Noted.\n\n" + M.NOTES_ASK
@@ -909,8 +933,10 @@ class Game:
             return M.NOTES_ASK
         if self._blocked() and verb not in ("choose", "name"):
             return self._blocked()
-        if verb not in COMMANDS:
-            return f"'{verb}' is not something you can do here. {HELP}"
+        d = self.walk()
+        inside = bool(d) and d.s["in"]
+        if verb not in COMMANDS or verb in D.COMMANDS and not inside:
+            return f"'{verb}' is not something you can do here. {HELP}" + (f"\n{D.HELP}" if inside else "")
         self.s["commands"] += 1
         self.word = None
         m = re.search(r"\s+(pass|fail)$", arg, re.I)
@@ -926,7 +952,34 @@ class Game:
             self.s = before
             return (f"That needs a check ({e}). Say how it goes by adding pass or fail at the end: "
                     f"{verb} {arg} pass, or {verb} {arg} fail.")
+        if self.walk():
+            self.walk().mark()
         return "\n".join([out] + self._gate())
+
+    # -- a dungeon, walked by its page's numbered places (tools/playtest/dungeon.py)
+    def _arrive(self) -> str:
+        d = self.walk()
+        return f"{D.HELP}\n\n{d.enter()}" if d else self.c_look()
+
+    def c_try(self, arg) -> str:
+        return self.walk().tried(arg.strip().strip("'\""))
+
+    def c_on(self, _arg="") -> str:
+        return self._out_of(self.walk(), self.walk().on())
+
+    def c_explore(self, arg) -> str:
+        return self.walk().explore(arg)
+
+    def c_leave(self, _arg="") -> str:
+        d = self.walk()
+        if d.main(d.s["at"], 1) is None and "side" not in d.stop:
+            return self.c_on()
+        return self._out_of(d, d.out(f"You go back out of {d.design['name']} the way you came."))
+
+    def _out_of(self, d, said) -> str:
+        if not d.s["in"]:
+            self.s["at"] = f"Outside {d.design['name']}"
+        return said
 
     def _find(self, text, pool) -> str | None:
         t = text.lower().strip().strip("'\"")
@@ -942,6 +995,12 @@ class Game:
         return None
 
     def c_look(self, _arg="") -> str:
+        d = self.walk()
+        return d.look() if d and d.s["in"] else self.here_lines()
+
+    def here_lines(self) -> str:
+        """Who and what of the quest is where the player stands."""
+        d = self.walk()
         here = self.visible()
         mk = set(self.markers())
         tag = lambda r: " (quest marker)" if r in mk else ""   # noqa: E731
@@ -949,7 +1008,7 @@ class Game:
         things = [r for r in here if self.R.kind(r) in ("thing", "container")]
         doors = [r for r in here if self.R.kind(r) == "door"]
         who = f"You are {self.s['name']}, at" if self.s["name"] else "You are at"
-        out = [f"{who} {self.R.place_name(self.s['at'])}."]
+        out = [] if d else [f"{who} {self.R.place_name(self.s['at'])}."]
         if people:
             out.append("People: " + "; ".join(
                 (self.R.must_name(r) if self._alive(r) else f"the body of {self.R.must_name(r)}") + tag(r)
@@ -965,7 +1024,9 @@ class Game:
         off = [r for r in mk if r not in here and self.where(r) and self.where(r) != self.s["at"]]
         for r in off:
             out.append(f"A quest marker points to {self.R.must_name(r)}, at {self.R.place_name(self.where(r))}.")
-        if not (people or things or doors):
+        if d:
+            out += [f"A quest marker points to {self.R.must_name(r)}, somewhere else in here." for r in mk if r not in here and self.where(r) == d.place]
+        elif not (people or things or doors):
             out.append("Nobody and nothing of note is here.")
         return "\n".join(out)
 
@@ -1127,6 +1188,10 @@ class Game:
                 return f"{self.R.must_name(r)} is locked ({lvl}). Pick it (pick <lock> win|fail) or find its key."
         else:
             pre = []
+        if k == "door" and self.walk():
+            self._hook(r, "activate")
+            self._hook(r, "open")
+            return "\n".join(pre + [f"You open {self.R.must_name(r)}. To go through it: on"])
         if k == "door":
             to = self.R.door_to(r)
             if not to:
@@ -1134,7 +1199,7 @@ class Game:
             self.s["at"] = to
             self._hook(r, "activate")
             self._hook(r, "open")
-            return "\n".join(pre + [f"You go through {self.R.must_name(r)}.", "", self.c_look()] + self._speaks_first())
+            return "\n".join(pre + [f"You go through {self.R.must_name(r)}.", "", self._arrive()] + self._speaks_first())
         contents = [x for x, row in self.R.rows.items() if row.get("container") == r and x not in self.s["taken"]
                     and self._enabled(x)]
         self._hook(r, "activate")
@@ -1161,6 +1226,7 @@ class Game:
         if not text:
             return f"There is nothing written on {self.R.must_name(r)}."
         self._hook(r, "read")
+        self.s["read"] += [] if r in self.s["read"] else [r]
         return f"{self.R.must_name(r)}:\n{text}"
 
     def _outcome(self, arg, words):
@@ -1224,6 +1290,8 @@ class Game:
         return "You lift: " + ("; ".join(self.R.must_name(x) for x in on) or "nothing") + "."
 
     def c_go(self, arg) -> str:
+        if self.walk():
+            return "You can't travel from in here. Go on, or go back out: leave"
         a = arg.lower().strip().strip("'\"")
         to = None
         m = re.fullmatch(r"(?:marker\s*)?(\d+)", a)
@@ -1248,7 +1316,7 @@ class Game:
         if to is None:
             return f"You do not know a way to '{arg}'. Go to a place, a person or thing you know of, or a marker."
         self.s["at"] = to
-        return "\n".join([f"You travel to {self.R.place_name(to)}.", "", self.c_look()] + self._speaks_first())
+        return "\n".join([f"You travel to {self.R.place_name(to)}.", "", self._arrive()] + self._speaks_first())
 
     def _speaks_first(self) -> list[str]:
         out = []
@@ -1269,7 +1337,7 @@ class Game:
     def summary(self) -> dict:
         return {"stage": self.s["stage"], "at": self.s["at"], "items": dict(self.s["items"]), "gold": self.s["gold"],
                 "flags": dict(self.s["flags"]), "dead": list(self.s["dead"]), "heard": [h[0] for h in self.s["heard"]],
-                "ended": self.s["ended"]}
+                "ended": self.s["ended"], **({"number": self.walk().s["at"]} if self.walk() else {})}
 
 
 # -- the session: a run folder story/playtests/<quest id>/<utc>-designed/ -----------------------------------------
@@ -1331,12 +1399,13 @@ def auto_after(path) -> list[str]:
 
 
 def new(path, *, root: Path, know=None, way=None, choose=None, model=None, effort=None,
-        max_commands=60, after=(), gold=0) -> tuple[Path, str]:
+        max_commands=60, after=(), gold=0, page=None) -> tuple[Path, str]:
     """A new record session: (its run folder, the opening screen). A record with faults is refused, each fault
     a line of the HarnessError."""
     from tools.playtest import session as S
     q = load(path)
-    bad = check(q)
+    pages = D.pages_for(q, page) if q.get("dungeons") else {}
+    bad = check(q, pages)
     if bad:
         raise HarnessError(f"{path}: the record has {len(bad)} fault(s):\n  " + "\n  ".join(bad))
     earlier, state = [], None
@@ -1345,7 +1414,7 @@ def new(path, *, root: Path, know=None, way=None, choose=None, model=None, effor
     if after:
         from tools.playtest import record_after as A
         earlier, state = A.play_before([(load(p), n, p, g) for p, n, g in parse_after(after)])
-    g = Game(q, state, earlier=[e["record"] for e in earlier])
+    g = Game(q, state, earlier=[e["record"] for e in earlier], pages=pages)
     if state is None:       # what the record says the player already carries, and the purse the run is given
         for t in q.get("things") or []:
             if str(t.get("where") or "").startswith("carried by the player"):
@@ -1361,9 +1430,9 @@ def new(path, *, root: Path, know=None, way=None, choose=None, model=None, effor
         n += 1
         folder = folder.with_name(f"{folder.name.split('~')[0]}~{n}")
     folder.mkdir(parents=True)
-    sess = {"quest": q["id"], "record_path": _rel(path), "record": q, "state": g.s, "know": know,
+    sess = {"quest": q["id"], "record_path": _rel(path), "record": q, "state": g.s, "know": know, "pages": pages,
             "know_text": S.know_text(know), "way": way, "choose": choose, "model": model, "effort": effort,
-            "max_commands": max_commands, "created": S.utc_stamp(), "broken": None,
+            "max_commands": max_commands + D.COMMANDS_A_PLACE * sum(len(p["stops"]) for p in pages.values()), "created": S.utc_stamp(), "broken": None,
             "after": [{"path": _rel(e["path"]), "ending": e["ending"], "record": e["record"]} for e in earlier]}
     _save(folder, sess)
     _append(folder, {"time": S.utc_stamp(), "think": None, "command": "(new game)", "result": screen,
@@ -1385,7 +1454,7 @@ def do(folder, command: str, think: str | None) -> tuple[int, str]:
     if st["commands"] >= sess["max_commands"] and not command.strip().lower().startswith("answer"):
         return 2, (f"You have used all {sess['max_commands']} commands. Stop now and give your notes: "
                    "play end '<what you now know and have>'")
-    g = Game(sess["record"], st, earlier=[e["record"] for e in sess.get("after") or []])
+    g = Game(sess["record"], st, earlier=[e["record"] for e in sess.get("after") or []], pages=sess.get("pages"))
     try:
         screen, code = g.do(command), 0
     except HarnessError as e:
@@ -1415,6 +1484,10 @@ def _keep(folder, sess, extra: dict | None = None) -> dict:
     st = sess["state"]
     rows = list(st["milestones"]) + [dict(m, answers=None) for m in st["pending"]]
     M.write(folder, sess["quest"], rows)
+    g = Game(sess["record"], st, pages=sess.get("pages"))
+    walks = [D.Walk(g, p, g.pages[p]) for p in st.get("dungeons") or {} if p in g.pages]
+    if walks:
+        (folder / "dungeon.md").write_text("\n".join(w.report() for w in walks), encoding="utf-8")
     if st.get("notes"):
         (folder / "notes.md").write_text(st["notes"] + "\n", encoding="utf-8")
     tr = folder / "transcript.jsonl"
@@ -1427,7 +1500,7 @@ def _keep(folder, sess, extra: dict | None = None) -> dict:
            "stages": st["done"], "ended": st["ended"] or ("harness error" if sess["broken"] else
                                                         "stopped" if st.get("over") else "open"),
            "after": [{"record": e["path"], "ending": e["ending"]} for e in sess.get("after") or []],
-           "milestones": len(st["milestones"]), "notes": bool(st.get("notes")),
+           "milestones": len(st["milestones"]), **({"needs_missed": [x["id"] for w in walks for x in w.missing()]} if walks else {}), "notes": bool(st.get("notes")),
            "commands_used": [c for c in cmds if c != "(new game)"], **(extra or {})}
     (folder / "run.json").write_text(json.dumps(run, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return run

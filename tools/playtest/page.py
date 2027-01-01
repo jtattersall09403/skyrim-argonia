@@ -85,7 +85,7 @@ def _run(r) -> str:
         if m.get("journal"):
             out.append(f"<p class=\"muted\">Journal: {_e(m['journal'])}</p>")
         rows = "".join(f"<tr><th>{_e(lbl)}</th><td>{_cell(plan.get(k))}</td><td>{_cell(a)}</td></tr>"
-                       for lbl, k, a in zip(M.SHORT, ("going", "next", "ways", "terms"), ans))
+                       for (lbl, k), a in zip(M.table(m), ans))
         out.append(f"<div class=\"scroll\"><table><tr><th></th><th>Plan</th><th>Player</th></tr>{rows}</table></div>")
     out.append(f"<h3>Notes</h3><p>{_e(r['notes']) if r['notes'] else '<span class=muted>(none)</span>'}</p>")
     out.append("</details>")

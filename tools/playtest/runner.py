@@ -62,6 +62,16 @@ COMMANDS_RECORD = """  {play} 'look'                     where you are, who and 
   {play} 'choose <button label or number>'   pick a button when a message box offers choices
   {play} 'name <your name>'         answer when the game asks your name"""
 
+COMMANDS_DUNGEON = """
+In a dungeon you go through its rooms in order, and these take the place of go:
+  {play} 'try <what you make of this place, and what you would do>'   say it before you go on; the game then tells you how it goes
+  {play} 'on'                       go further in (from a side way: back to where you turned aside)
+  {play} 'look'                     look about for anything you have not noticed, only when you would as a player
+  {play} 'explore <n>'              go and see something that looking showed you
+  {play} 'leave'                    go back out
+Solving, fighting and sneaking always come out well once you have said what you would do. What matters is what you \
+understood. Say so when something makes no sense to you."""
+
 COMMANDS_FORMS = """  {play} 'look'                     where you are, who and what is near you, the doors
   {play} 'journal'                  your quests: journal entries and active objectives
   {play} 'magic'                    the spells and powers you have learned on your travels
@@ -98,8 +108,8 @@ def steer_text(way: str | None = None, choose: str | None = None) -> str:
     return out
 
 
-def brief(play: str, know: str, mode: str = "forms", way: str | None = None, choose: str | None = None) -> str:
-    cmds = (COMMANDS_RECORD if mode == "record" else COMMANDS_FORMS).format(play=play)
+def brief(play: str, know: str, mode: str = "forms", way: str | None = None, choose: str | None = None, dungeon: bool = False) -> str:
+    cmds = (COMMANDS_RECORD + (COMMANDS_DUNGEON if dungeon else "") if mode == "record" else COMMANDS_FORMS).format(play=play)
     return BRIEF.format(play=play, commands=cmds, steer=steer_text(way, choose),
                         know=(f"What you already know: {know}\n") if know else "You know nothing else about this game.")
 
@@ -211,16 +221,16 @@ def run(forms, know: str | None = None, names=(), at=None, start=None, source="d
 
 
 def run_record(path, know: str | None = None, way: str | None = None, choose: str | None = None,
-               max_commands=60, root: Path = S.RUNS, after=(), gold: int = 0) -> Path:
+               max_commands=60, root: Path = S.RUNS, after=(), gold: int = 0, page=None) -> Path:
     """A record run (moment 1): the paper player plays the record's YAML view."""
     from tools.playtest import record as R
     model, effort = agent_settings()
 
     def make():
         folder, screen = R.new(path, root=root, know=know, way=way, choose=choose, model=model, effort=effort,
-                               max_commands=max_commands, after=after, gold=gold)
+                               max_commands=max_commands, after=after, gold=gold, page=page)
         sess = json.loads((folder / "session.json").read_text(encoding="utf-8"))
-        return folder, screen, brief("{play}", sess.get("know_text") or "", "record", way, choose)
+        return folder, screen, brief("{play}", sess.get("know_text") or "", "record", way, choose, bool(sess.get("pages")))
     return _play(make, model, effort, R)
 
 

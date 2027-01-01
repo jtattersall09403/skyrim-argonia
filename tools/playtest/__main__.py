@@ -2,7 +2,8 @@
 
     python3 -m tools.playtest record <record.yaml> [--know <notes.md>] [--way <approach id>] [--choose <ending id>]
                                      [--after <earlier.yaml>[@<ending stage>] ...] [--check] [--new]   # a headless run of the record; --check only validates it;
-                                                         # --new makes the session for a hand to play
+                                                         # --new makes the session for a hand to play; --page <page.js> is the page of a dungeon whose card names none yet
+    python3 -m tools.playtest needs <record.yaml> [--page <page.js>]      # what the quest needs of its dungeons, and the numbered places that give it
     python3 -m tools.playtest new --forms <dir|files...> [--start <quest id>|--new-game] [--at <ref id>]
                                   [--sheet race=Argonian,sex=female,Speech=30] [--know <file>] [--names <file>...]
                                   [--source designed|built] [--no-db] [--max-commands N]
@@ -55,6 +56,10 @@ def main(argv=None) -> int:
                     help="earlier records, each played to a completed ending (or the named ending stage) first; @STAGE! takes one as ended there unplayed")
     rr.add_argument("--max-commands", type=int, default=60)
     rr.add_argument("--out", default=str(S.RUNS), help="the runs folder (default story/playtests)")
+    rr.add_argument("--page", help="the page of a dungeon whose card names none yet (pages/<kind>.js)")
+    nd = sub.add_parser("needs", help="what the quest needs of its dungeons and where each need is met")
+    nd.add_argument("record")
+    nd.add_argument("--page", help="the page of a dungeon whose card names none yet")
     n = sub.add_parser("new")
     _common(n)
     n.add_argument("--max-commands", type=int, default=G.MAX_COMMANDS)
@@ -83,21 +88,36 @@ def main(argv=None) -> int:
     pg.add_argument("--runs", default=str(S.RUNS), help="the runs folder (default story/playtests)")
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "needs":
+            from tools.playtest import dungeon as D
+            q = R.load(a.record)
+            if not q.get("dungeons"):
+                print(f"needs: {a.record}: the record has no dungeons")
+                return 1
+            pages = D.pages_for(q, a.page)
+            bad = D.faults(R.Record(q), pages)
+            print(D.sheet(q, pages))
+            for b in bad:
+                print(f"needs: {b}")
+            print(f"needs: {a.record}: " + (f"{len(bad)} fault(s)" if bad else "every need is met in time, and nothing is told too early"))
+            return 1 if bad else 0
         if a.cmd == "record":
             if a.check:
-                bad = R.check(R.load(a.record))
+                q = R.load(a.record)
+                from tools.playtest import dungeon as D
+                bad = R.check(q, D.pages_for(q, a.page) if q.get("dungeons") else None)
                 for b in bad:
                     print(f"check: {b}")
                 print(f"check: {a.record}: " + (f"{len(bad)} fault(s)" if bad else "the paper game can play it"))
                 return 1 if bad else 0
             if a.new:
                 folder, screen = R.new(a.record, root=Path(a.out), know=a.know, way=a.way, choose=a.choose,
-                                       max_commands=a.max_commands, after=a.after, gold=a.gold)
+                                       max_commands=a.max_commands, after=a.after, gold=a.gold, page=a.page)
                 print(f"session: {folder}\n\n{screen}")
                 return 0
             from tools.playtest import runner
             folder = runner.run_record(a.record, know=a.know, way=a.way, choose=a.choose,
-                                       max_commands=a.max_commands, root=Path(a.out), after=a.after, gold=a.gold)
+                                       max_commands=a.max_commands, root=Path(a.out), after=a.after, gold=a.gold, page=a.page)
             print(f"run: {folder}")
             print((folder / "run.json").read_text())
             return 0

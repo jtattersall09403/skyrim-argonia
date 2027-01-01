@@ -20,6 +20,21 @@ QUESTIONS = (
 NOTES_ASK = ("The quest is over. Write your notes: what you now know and have, as you would tell a friend picking up "
              "your save. Give them in one command: answer '...'")
 SHORT = ("Going on", "Next", "Ways", "Not understood")
+DUNGEON_QUESTIONS = (
+    "What happened in this place long ago?",
+    "Who or what is in it now, and what are they doing there?",
+    "What have you learnt or got in here that matters to your quest?",
+    "What about this place or your quest do you still not know?",
+)
+
+
+def table(entry: dict) -> list[tuple[str, str]]:
+    """(the row's heading, its key in the plan) for a milestone's four answers."""
+    if entry.get("kind") == "dungeon":
+        return [("Long ago", "ago"), ("Who's here now", "who"), ("Learnt", "learnt"), ("Still not known", "unknown")]
+    return list(zip(SHORT, ("going", "next", "ways", "terms")))
+
+
 # How the grader reads the Ways row (quest-playtest §1): the ways the player names are judged from what the world and
 # people showed them; a journal entry is never marked down for not listing ways, only for leaving the thing to get or
 # do, the place or the obstacle vague.
@@ -33,13 +48,13 @@ GRADE_NOTE = ("Grading the Ways row: judge the ways from what the world and peop
 def ask(entry: dict) -> str:
     """The toast for a milestone and the four questions."""
     head = {"start": "Quest started", "stage": "Journal updated", "ending": "Quest " + str(entry.get("ending") or "ended")}
-    out = [f"*** {head.get(entry['kind'], 'Journal updated')}: {entry['title']} ***"]
+    out = [f"*** {head.get(entry['kind'], 'Journal updated')}: {entry['title']} ***"] if entry["kind"] != "dungeon" else [f"*** You leave {entry['title']} ***"]
     if entry.get("journal"):
         out.append(f"Journal: {entry['journal']}")
     out += [f"Objective: {o}" for o in entry.get("objectives") or []]
     out += ["", "The game pauses. Answer these four questions from what the game has shown you, in your own words, "
             "numbered, in one command: answer '1. ... 2. ... 3. ... 4. ...'"]
-    out += [f"{i}. {q}" for i, q in enumerate(QUESTIONS, 1)]
+    out += [f"{i}. {q}" for i, q in enumerate(DUNGEON_QUESTIONS if entry["kind"] == "dungeon" else QUESTIONS, 1)]
     return "\n".join(out)
 
 
@@ -75,9 +90,11 @@ def markdown(quest: str, rows: list[dict]) -> str:
         out += [f"## {i}. Stage {m['stage']} ({m['kind']}): {m['title']}", ""]
         if m.get("journal"):
             out += [f"Journal: {m['journal']}", ""]
+        if m.get("missed"):
+            out += ["Needed from the dungeon before this stage, and this player went on without it: " + " ".join(m["missed"]), ""]
         out += ["| | Plan | Player |", "|---|---|---|"]
         ans = m.get("answers") or ["", "", "", ""]
-        for k, (label, key) in enumerate(zip(SHORT, ("going", "next", "ways", "terms"))):
+        for k, (label, key) in enumerate(table(m)):
             p = plan.get(key) if key != "terms" else plan.get("terms")
             if p is None and key != "terms" and not plan:
                 p = "(no information plan)"

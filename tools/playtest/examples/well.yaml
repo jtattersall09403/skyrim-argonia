@@ -1,0 +1,115 @@
+# The paper game's fixture for a quest that goes into a dungeon (tools/playtest/dungeon.py; tests in tools/tests/test_playtest_dungeon.py).
+# The dungeon's page is well-page.js beside it. Nothing here is a place, person or quest of Argonia.
+id: quest.example.well
+code: EX02
+title: The Bitter Well
+line: quest.line.example
+group: local
+tier: 3
+status: concept
+settlement: yulca
+premise: The well at Yulca has turned bitter, and the spring that feeds it was sealed by people who knew what was in it.
+start: 10
+recordStatus: design
+dungeons:
+- place: example-well-house
+  needs:
+  - {id: water-maddens, kind: fact, what: The spring behind the seal drives anybody who drinks it out of their mind., before: 30, must: true}
+  - {id: who-cracked-it, kind: fact, what: The roots of the swamp have cracked the seal., before: 30, must: false}
+  - {id: clay, kind: thing, ref: thing.example.clay, what: The pot of wet clay that closes the crack., before: 50, must: false}
+  notYet:
+  - {what: Who the people behind the seal were praying to., words: [Sithis, the Dark Father]}
+cast:
+- {id: npc.example.teeka, name: Old Teeka}
+- {id: npc.example.weeps, name: Weeps-At-Wells}
+things:
+- {id: thing.example.tablet, kind: item, name: Carved Door}
+- {id: thing.example.clay, kind: item, name: Pot of Wet Clay}
+- {id: thing.example.seal, kind: item, name: Stone Seal}
+placements:
+- ref: npc.example.teeka
+  kind: person
+  anchor: {place: yulca}
+  placeName: Yulca
+- ref: npc.example.weeps
+  kind: person
+  anchor: {place: example-well-house}
+  placeName: The Well House
+- ref: thing.example.tablet
+  kind: thing
+  anchor: {place: example-well-house}
+  text: We drank, and we didn't know our own children. So we shut the spring behind us. Whoever comes here, say the word SHUT and mean it.
+- ref: thing.example.clay
+  kind: thing
+  anchor: {place: example-well-house}
+- ref: thing.example.seal
+  kind: thing
+  anchor: {place: example-well-house}
+hooks:
+- {thing: thing.example.seal, hook: activate, setsFlag: flag.example.at-seal}
+stages:
+- id: 10
+  place: yulca
+  journalText: The well at Yulca has turned bitter. Old Teeka is standing beside it and won't let anybody drink.
+  objectives:
+  - {id: teeka, objectiveText: Ask Old Teeka about the well, target: npc.example.teeka}
+  information:
+    going: Yulca's well has turned bitter and Old Teeka is keeping people from it.
+    next: Ask Old Teeka about the well.
+    ways: Talk to her.
+    carriers:
+    - {know: the well is bitter, by: [journal]}
+  successors:
+  - {to: 20, when: {topicHeardFrom: [topic.example.ask-well, npc.example.teeka]}}
+- id: 20
+  place: example-well-house
+  journalText: Old Teeka says that the well is fed from an old well house under the hill, and that the trouble must be down there.
+  objectives:
+  - {id: seal, objectiveText: Find out what has turned the water bitter, target: thing.example.seal}
+  information:
+    going: The well is fed from an old well house under the hill, and something down there has turned the water bitter.
+    next: Go into the well house and find the cause.
+    ways: Go in and look. Nobody has said what's inside.
+    carriers:
+    - {know: where the water comes from, by: [journal, line:topic.example.ask-well]}
+  successors:
+  - {to: 30, when: {flag: [flag.example.at-seal]}}
+- id: 30
+  place: example-well-house
+  journalText: The water is coming through a crack in an old stone seal at the bottom of the well house.
+  objectives:
+  - {id: seal, objectiveText: Decide what to do about the seal, target: thing.example.seal}
+  onEnter:
+  - showChoice:
+    - text: The stone is cracked from side to side, and the bitter water runs through it.
+      buttons:
+      - {label: Break the seal and let the spring run, sets: 40}
+      - {label: Close the crack with clay, sets: 50, when: {hasItem: [thing.example.clay, 1]}}
+      - {label: Wedge the crack with loose stones, sets: 50}
+  information:
+    going: The seal has cracked and the spring behind it, which drives people mad, is leaking into Yulca's well.
+    next: Decide what to do with the seal.
+    ways: Break it and let all the water run, or close the crack again.
+    carriers:
+    - {know: the seal is cracked, by: [journal]}
+- id: 40
+  place: example-well-house
+  ending: complete
+  journalText: I broke the seal. The whole spring runs down to Yulca now.
+  information: {going: The player let the spring run into Yulca's well.}
+- id: 50
+  place: example-well-house
+  ending: complete
+  journalText: I closed the crack in the seal. The water will run clean again in a few days.
+  information: {going: The player closed the crack and the well will recover.}
+endings: []
+topics:
+- id: topic.example.ask-well
+  label: What's wrong with the well?
+  person: npc.example.teeka
+  stages: [10]
+  intent: It tastes of copper. The water comes down from the old well house under the hill, so go and see what's happened in there.
+- id: topic.example.ask-roots
+  label: What are you doing down here?
+  person: npc.example.weeps
+  intent: She came down to listen to the water. She heard the big stone at the bottom crack last night, when the roots pushed through it.
