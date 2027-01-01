@@ -4,21 +4,19 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 
 | The job | In the Root Cistern | Here | The same? |
 |---|---|---|---|
-| The machine | Water that you set at three heights with wheels | Water that shows pictures | No |
-| The building | A round well with doors on three rings | Rooms in a string, round a square shaft | **Half.** Both have a shaft in the middle that you come back to |
-| What you see from the start and can't reach | A face under clear water | The bottom of the shaft | The guide asks for it |
-| Something carved seen through clear water | The face | The lower half of the second tablet | **Half.** There it's where you're going. Here it's a picture that you take for a reflection |
-| The first miniboss | A dead Naga who uses the crank as a club | A leech as long as a cart, in a tank | No |
-| The found item | Pulled out of the miniboss's hands | Taken from a dead man who sits on a drain | No |
-| What the item does | Turns things | Wets things | No |
-| A change to the whole building | The water goes up and down as often as you like | The lake comes in once, at the very end | No |
-| The hardest puzzle | A timed run through water that's going down | A ninth doorway in a reflection of eight | No |
-| The boss | A crocodile eight metres long | A dead priest with a mace | No |
-| The stages | Three | Two | No |
-| The wall that breaks | The boss breaks it in the middle of the fight and swims in the water | His last swing breaks it and the fight is over | **Half.** There it gives the crocodile water to swim in. Here it lights the walls and carries you out |
-| How it ends | A hoist to a false wall | A swim up through a painted tree | No |
+| The machine | Water set at three heights with wheels, in a round well | Water set at three heights with wheels, in a square well | **Yes.** Water that goes up and down is what was ordered for this place |
+| What the height does | Opens and drowns doors on three rings, and wets roots | Moves one great floating thing, and that's the bridge | No |
+| The building | One stair joins all three rings | You're on one side and the doors are on the other | **Half.** Both have a well in the middle that you come back to |
+| What you see from the start and can't reach | A face at the bottom | A door across the top | The guide asks for it |
+| The second mechanic | Roots that swell when they're wet | Clay that keeps water in or out, until you break it | No |
+| The miniboss | A dead Naga who swings the crank | A heap of slime with the maul inside it, where you can see it | No |
+| The found item | A crank that turns wheels | A bronze maul that breaks clay | No |
+| The hardest puzzle | A timed run through water that's going down | Seeing what the water can't get past | No |
+| The boss | A crocodile in a flooded court that you drain | A wamasu in a dry cavern that you flood from above | **Half.** In both, the water in the boss's room is yours to work |
+| The stages | The wave, the drained floor, the broken wall | The dry floor, the wet floor, the silence after the god comes down | No |
+| How it ends | A hoist to a false wall | A float in a shaft, with the lake let in under it | No |
 
-Three are the same by half and none is the same outright. The guide's line is three.
+One is the same and two are the same by half. The guide's line is three.
 
 ## Beside our other dungeons
 
@@ -26,11 +24,10 @@ These are read from their cards in `newworld/sources/dungeons/`.
 
 | Dungeon | What's alike | How it's used differently |
 |---|---|---|
-| The Bled Root | Water comes in once, for good | There it comes in the middle and floats a cup. Here it comes at the end, and what matters is what it shows |
-| | You come back to a shaft | There you climb round it. Here you swim up it |
-| Sunstone Spire | A stepped pyramid with a hollow down the middle | There a light goes down it and kills. Here nothing in the shaft hurts anybody |
-| | A heavy thing on chains | There it's your lift. Here it's what you run under |
-| Gemin | Water sinks in a room and a door can be used | There a stone ball does it. Here a dead man is sitting on the drain |
-| Ninth Shaft | A flooded way with a door in it | There it's a tunnel to get through. Here it's a picture |
+| Gemin | Water sinks once in a room, and a stone ball that floats on it lifts a gate | Here the water goes both ways, as often as you like, and nothing that floats opens a gate |
+| The Bled Root | A river comes in once and floats a cup | There it's how the cup got where it is. Here you move the thing that floats |
+| Sunstone Spire | A heavy thing goes up and down a hollow in the middle of a stepped pyramid | There it lights and burns whatever is near it. Here you walk through it |
+| Ninth Shaft | A flooded way to swim | There it's a tunnel with pockets of air. Here the water is as high as you set it |
 | Fort Blackdoor | Nothing worth a row | |
-| The guide's long floor | A floor to be crossed by the right squares | There you look at it. Here you have to be wet to see it |
+| The guide's gallery, the second 3D puzzle | The thing that you took for the floor is something else | There a ramp is the lid of a stair. Here a floor comes up with the water, and you come up through it |
+| The guide's house on one chain | One thing moves and every room changes | There it's a stone in a slot and four rooms. Here it's the height of the water, and you can see it from the gallery |

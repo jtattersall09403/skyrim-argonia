@@ -4,444 +4,492 @@
    "id": "xalbok",
    "name": "Xal-Bok",
    "levels": [
-    { "name": "The Dry House", "rooms": [ [ "pupil passage", 23, 40, 2, 6 ], [ "blank hall", 14, 30, 20, 10 ], [ "trunk door", 34, 34, 1, 2 ], [ "waiting room", 35, 30, 8, 9 ], [ "way north", 36, 27, 2, 3 ], [ "barred gallery", 29, 19, 9, 8 ], [ "first store", 39, 21, 3, 4 ], [ "way to the floor", 36, 16, 2, 3 ], [ "dropping floor", 20, 6, 20, 10 ], [ "way west", 16, 9, 4, 3 ], [ "room of stools", 9, 6, 7, 9 ], [ "second store", 5, 8, 3, 4 ], [ "way down to the pool", 13, 15, 3, 3 ], [ "still pool", 4, 18, 14, 11 ] ], "ways": [], "marks": []
+    { "name": "The Ledge and the Kings' Rooms", "rooms": [ [ "front passage", 10, 43, 15, 3 ], [ "washing place", 10, 35, 24, 7 ], [ "first stair", 35, 31, 3, 11 ], [ "way to the ledge", 31, 31, 4, 2 ], [ "ledge", 15, 31, 16, 3 ], [ "near stair, top", 11, 18, 3, 16 ], [ "great doorway", 21, 13.5, 4, 1.5 ], [ "robing room", 16, 2, 14, 11.5 ], [ "kings' way", 30.5, 8, 13.5, 3 ], [ "kings' passage", 41, 11, 3, 6 ], [ "kings' stair", 41, 17, 3, 12 ], [ "kings' bath", 33, 17, 7, 13 ], [ "way to the washing place", 38.5, 39, 4, 2 ] ], "ways": [], "marks": []
     },
-    { "name": "The keepers' stair and the great door", "rooms": [ [ "way to the great door", 23, 28, 2, 20 ] ], "ways": [], "marks": []
+    { "name": "The Hall of Roots", "rooms": [ [ "over the float", 3, 2, 10, 10 ], [ "hall of roots", 14, 2, 18, 9 ], [ "slime room", 33, 1, 11, 15 ], [ "balcony passage", 24, 11.5, 9, 2 ], [ "balcony", 24, 13.5, 3, 1.5 ] ], "ways": [], "marks": []
     },
-    { "name": "The cistern", "rooms": [ [ "cistern", 23, 6, 14, 10 ], [ "cistern steps", 37, 7, 4, 3 ], [ "cistern stair", 41, 7, 3, 9 ] ], "ways": [], "marks": []
+    { "name": "The Upper Gallery", "rooms": [ [ "near stair", 7, 18, 3, 16 ], [ "way to the upper gallery", 10, 32, 5, 2 ], [ "upper gallery", 15, 31, 16, 3 ], [ "way down", 31, 32, 2, 2 ], [ "west gallery", -6, 30, 6.5, 20 ], [ "west shortcut", 0.5, 31, 6.5, 2 ], [ "dry store", -15, 36, 8, 8 ], [ "over the rooms", 4, -21, 3, 16 ], [ "north passage", 7, -21, 13, 2 ], [ "hall of trees", 20, -25, 10, 8.5 ], [ "upper doorway", 22, 12, 2, 3 ], [ "upper hall", 14, 2, 18, 10 ], [ "pin room", 3, 2, 10, 10 ] ], "ways": [], "marks": []
     },
-    { "name": "The Tanks", "rooms": [ [ "door under the water", 1, 21, 3, 2 ], [ "far steps", -5, 21, 6, 2 ], [ "landing", -9, 21, 4, 5 ], [ "long stair", -9, 26, 3, 14 ], [ "way to the doors", -9, 40, 9, 3 ], [ "five doors", 0, 33, 14, 14 ], [ "right door", 14, 43, 2, 2 ], [ "workroom", 16, 37, 10, 9 ], [ "way to the pit", 26, 40, 3, 2 ], [ "near ledge", 29, 37, 3, 8 ], [ "the pit", 32, 37, 12, 8 ], [ "far door", 44, 40, 3, 2 ], [ "broken pipe", 45, 24, 3, 16 ], [ "keeper's tank", 32, 6, 16, 16 ], [ "way in to the tank", 44, 20, 3, 4 ] ], "ways": [], "marks": []
+    { "name": "The Lower Gallery", "rooms": [ [ "well", 15, 15, 16, 16 ], [ "lower stair, top", 33, 19, 3, 15 ], [ "lower stair", 37, 19, 3, 15 ], [ "way to the lower gallery", 31, 32, 6, 2 ], [ "lower gallery", 15, 31, 16, 3 ], [ "wheel room", 18, 35, 10, 7 ], [ "way to the logs", 15, 34, 2, 4 ], [ "hall of logs", 1, 36, 14, 13 ], [ "chimney", -1, 42, 1.5, 1.5 ], [ "lower doorway", 22, 12, 2, 3 ], [ "hall of the bowl", 14, 1, 18, 11 ], [ "bowl gate", 22, -1, 2, 2 ], [ "hatching hall", 13, -15, 20, 14 ], [ "way to the filling room", 11, -10, 2, 2 ], [ "filling room", 4, -12, 7, 7 ], [ "round door room", 31, -25, 9, 8.5 ], [ "key cistern", 34, -15.5, 7, 9 ] ], "ways": [], "marks": []
     },
-    { "name": "The quiet room and the haulers' ledge", "rooms": [ [ "bottom door", 30, 13, 3, 2 ], [ "quiet room", 18, 9, 12, 7 ], [ "way to the ledge", 20, 16, 2, 4 ], [ "shaft", 20, 20, 8, 8 ] ], "ways": [], "marks": []
+    { "name": "The Foot of the Well", "rooms": [ [ "foot of the well", 17, 15, 12, 16 ], [ "foot stair, top", 11, 18, 3, 16 ], [ "foot stair", 7, 18, 3, 16 ], [ "way to the foot", 10, 28, 7, 2 ], [ "keepers' door", 22, 12, 2, 3 ], [ "keepers' stair", 22, -1, 2, 13 ] ], "ways": [], "marks": []
     },
-    { "name": "The Practice Ground", "rooms": [ [ "foot hall", 16, 16, 16, 16 ], [ "first passage", 32, 23, 8, 2 ], [ "first turning", 40, 10, 2, 24 ], [ "first dead end", 38, 34, 9, 7 ], [ "second dead end way", 36, 10, 4, 2 ], [ "second dead end", 29, 8, 7, 7 ], [ "second passage", 42, 10, 11, 2 ], [ "third turning", 53, -7, 2, 32 ], [ "third dead end", 50, 25, 8, 7 ], [ "way to the lake", 47, -7, 6, 2 ], [ "cave of the coils", 43, -11, 4, 9 ], [ "black lake", 6, -22, 37, 26 ], [ "fallen passage", 6, 4, 4, 5 ], [ "hall of nine", -5, 9, 18, 22 ], [ "top of the broken stair", 20, 12, 2, 4 ] ], "ways": [], "marks": []
-    },
-    { "name": "The priest's pool", "rooms": [ [ "down from the hall", 3, 31, 2, 10 ], [ "down again", 5, 39, 7, 2 ], [ "last quiet room", 12, 37, 8, 7 ], [ "last way", 20, 40, 5, 2 ], [ "last door", 23, 35, 2, 5 ], [ "the priest's pool", 13, 13, 22, 22 ], [ "broken wall", 23, 5, 2, 8 ], [ "turn", 20, 5, 3, 3 ], [ "up to the foot", 20, 8, 2, 4 ] ], "ways": [], "marks": []
+    { "name": "The Cavern", "rooms": [ [ "quiet room", 18, -11, 10, 9.5 ], [ "way in", 28, -8, 3, 22 ], [ "drain", 21.5, 21.5, 3, 3 ], [ "the cavern", -3, 14, 44, 32 ], [ "the deep cave", -62, 6, 58.5, 46 ], [ "room of warriors", 42, 26, 10, 9 ], [ "float shaft", 42.5, 36, 3, 6 ] ], "ways": [], "marks": []
     }
    ],
    "boxes": [
-    [ "pupil passage", 23, 40, 2, 6, 4, 11
+    [ "front passage", 10, 43, 15, 3, 2, 5
     ],
-    [ "blank hall", 14, 30, 20, 10, 4, 10.5
+    [ "washing place", 10, 35, 24, 7, -4, 5
     ],
-    [ "trunk door", 34, 34, 1, 2, 4, 7
+    [ "first stair", 35, 31, 3, 11, 0.5, 10.5
     ],
-    [ "waiting room", 35, 30, 8, 9, 4, 7
+    [ "way to the ledge", 31, 31, 4, 2, 7, 10.5
     ],
-    [ "way north", 36, 27, 2, 3, 4, 7
+    [ "ledge", 15, 31, 16, 3, 7, 12
     ],
-    [ "barred gallery", 29, 19, 9, 8, 4, 10
+    [ "well", 15, 15, 16, 16, -19, 13
     ],
-    [ "first store", 39, 21, 3, 4, 4, 7
+    [ "foot of the well", 17, 15, 12, 16, -30, -19
     ],
-    [ "way to the floor", 36, 16, 2, 3, 4, 7
+    [ "near stair, top", 11, 18, 3, 16, -0.5, 10.5
     ],
-    [ "dropping floor", 20, 6, 20, 10, 3.5, 10
+    [ "near stair", 7, 18, 3, 16, -8, 3
     ],
-    [ "way west", 16, 9, 4, 3, 4, 7
+    [ "way to the upper gallery", 10, 32, 5, 2, -8, -5
     ],
-    [ "room of stools", 9, 6, 7, 9, 4, 9
+    [ "upper gallery", 15, 31, 16, 3, -8, -4
     ],
-    [ "second store", 5, 8, 3, 4, 4, 7
+    [ "way down", 31, 32, 2, 2, -8, -5
     ],
-    [ "way down to the pool", 13, 15, 3, 3, 1, 7
+    [ "lower stair, top", 33, 19, 3, 15, -12.5, -5
     ],
-    [ "still pool", 4, 18, 14, 11, -7, 7
+    [ "lower stair", 37, 19, 3, 15, -17, -9
     ],
-    [ "cistern", 23, 6, 14, 10, -2, 3
+    [ "way to the lower gallery", 31, 32, 6, 2, -17, -14
     ],
-    [ "cistern steps", 37, 7, 4, 3, -2, 2.5
+    [ "lower gallery", 15, 31, 16, 3, -17, -13
     ],
-    [ "cistern stair", 41, 7, 3, 9, 0.5, 7.5
+    [ "wheel room", 18, 35, 10, 7, -17, -13
     ],
-    [ "door under the water", 1, 21, 3, 2, -3.5, -1.25
+    [ "way to the logs", 15, 34, 2, 4, -17, -7.5
     ],
-    [ "far steps", -5, 21, 6, 2, -3.5, 2.5
+    [ "hall of logs", 1, 36, 14, 13, -17.5, -5
     ],
-    [ "landing", -9, 21, 4, 5, 0.5, 3.5
+    [ "chimney", -1, 42, 1.5, 1.5, -17.5, -8.5
     ],
-    [ "long stair", -9, 26, 3, 14, -9, 3
+    [ "west gallery", -6, 30, 6.5, 20, -8.5, -5
     ],
-    [ "way to the doors", -9, 40, 9, 3, -9, -6
+    [ "west shortcut", 0.5, 31, 6.5, 2, -8, -5
     ],
-    [ "five doors", 0, 33, 14, 14, -9, -3
+    [ "dry store", -15, 36, 8, 8, -8.5, -5
     ],
-    [ "right door", 14, 43, 2, 2, -9, -6.5
+    [ "lower doorway", 22, 12, 2, 3, -14, -11.5
     ],
-    [ "workroom", 16, 37, 10, 9, -9, -5
+    [ "hall of the bowl", 14, 1, 18, 11, -14, -6
     ],
-    [ "way to the pit", 26, 40, 3, 2, -9, -6
+    [ "bowl gate", 22, -1, 2, 2, -14, -11
     ],
-    [ "near ledge", 29, 37, 3, 8, -9, -1
+    [ "hatching hall", 13, -15, 20, 14, -14, -7
     ],
-    [ "the pit", 32, 37, 12, 8, -13, -1
+    [ "way to the filling room", 11, -10, 2, 2, -14, -11.5
     ],
-    [ "far door", 44, 40, 3, 2, -9.25, -6.5
+    [ "filling room", 4, -12, 7, 7, -14, -7.5
     ],
-    [ "broken pipe", 45, 24, 3, 16, -9.75, -6
+    [ "over the rooms", 4, -21, 3, 16, -7, -4.5
     ],
-    [ "keeper's tank", 32, 6, 16, 16, -13, -4
+    [ "north passage", 7, -21, 13, 2, -9, -4.5
     ],
-    [ "way in to the tank", 44, 20, 3, 4, -9, -6
+    [ "hall of trees", 20, -25, 10, 8.5, -9, -5
     ],
-    [ "bottom door", 30, 13, 3, 2, -13, -10.5
+    [ "round door room", 31, -25, 9, 8.5, -14, -5
     ],
-    [ "quiet room", 18, 9, 12, 7, -13, -9
+    [ "key cistern", 34, -15.5, 7, 9, -14, -9
     ],
-    [ "way to the ledge", 20, 16, 2, 4, -14, -10
+    [ "upper doorway", 22, 12, 2, 3, -5, -2.5
     ],
-    [ "shaft", 20, 20, 8, 8, -26, 8
+    [ "upper hall", 14, 2, 18, 10, -5, 0
     ],
-    [ "way to the great door", 23, 28, 2, 20, 0.5, 3.25
+    [ "pin room", 3, 2, 10, 10, -9, 1
     ],
-    [ "foot hall", 16, 16, 16, 16, -26, -19
+    [ "over the float", 3, 2, 10, 10, 2, 5.5
     ],
-    [ "first passage", 32, 23, 8, 2, -26, -23
+    [ "hall of roots", 14, 2, 18, 9, 2, 6.5
     ],
-    [ "first turning", 40, 10, 2, 24, -26, -23
+    [ "slime room", 33, 1, 11, 15, 2, 5.5
     ],
-    [ "first dead end", 38, 34, 9, 7, -26, -22
+    [ "balcony passage", 24, 11.5, 9, 2, 2.5, 5
     ],
-    [ "second dead end way", 36, 10, 4, 2, -26, -23
+    [ "balcony", 24, 13.5, 3, 1.5, 2.5, 5
     ],
-    [ "second dead end", 29, 8, 7, 7, -26, -22
+    [ "great doorway", 21, 13.5, 4, 1.5, 7, 11
     ],
-    [ "second passage", 42, 10, 11, 2, -26, -23
+    [ "robing room", 16, 2, 14, 11.5, 7, 11.5
     ],
-    [ "third turning", 53, -7, 2, 32, -26.5, -23
+    [ "kings' way", 30.5, 8, 13.5, 3, 7, 10
     ],
-    [ "third dead end", 50, 25, 8, 7, -26, -22
+    [ "kings' passage", 41, 11, 3, 6, 7, 10
     ],
-    [ "way to the lake", 47, -7, 6, 2, -27, -23.5
+    [ "kings' stair", 41, 17, 3, 12, 0.5, 10
     ],
-    [ "cave of the coils", 43, -11, 4, 9, -27, -22
+    [ "kings' bath", 33, 17, 7, 13, -4, 5
     ],
-    [ "black lake", 6, -22, 37, 26, -34, -14
+    [ "foot stair, top", 11, 18, 3, 16, -23.5, -13
     ],
-    [ "fallen passage", 6, 4, 4, 5, -25, -21
+    [ "foot stair", 7, 18, 3, 16, -30, -20
     ],
-    [ "hall of nine", -5, 9, 18, 22, -25, -17
+    [ "way to the foot", 10, 28, 7, 2, -30, -27
     ],
-    [ "down from the hall", 3, 31, 2, 10, -30, -21.5
+    [ "keepers' door", 22, 12, 2, 3, -30, -27
     ],
-    [ "down again", 5, 39, 7, 2, -34, -26.5
+    [ "keepers' stair", 22, -1, 2, 13, -38, -27
     ],
-    [ "last quiet room", 12, 37, 8, 7, -34, -29
+    [ "quiet room", 18, -11, 10, 9.5, -38, -34
     ],
-    [ "last way", 20, 40, 5, 2, -34, -30
+    [ "way in", 28, -8, 3, 22, -41, -34
     ],
-    [ "last door", 23, 35, 2, 5, -34, -30
+    [ "drain", 21.5, 21.5, 3, 3, -33, -30
     ],
-    [ "the priest's pool", 13, 13, 22, 22, -38, -27
+    [ "the cavern", -3, 14, 44, 32, -44, -33
     ],
-    [ "broken wall", 23, 5, 2, 8, -34, -27.5
+    [ "the deep cave", -62, 6, 58.5, 46, -52, -40
     ],
-    [ "turn", 20, 5, 3, 3, -30, -26.75
+    [ "room of warriors", 42, 26, 10, 9, -42, -37.5
     ],
-    [ "up to the foot", 20, 8, 2, 4, -30, -22.5
+    [ "float shaft", 42.5, 36, 3, 6, -42, 3.5
     ],
-    [ "top of the broken stair", 20, 12, 2, 4, -26, -22.5
+    [ "way to the washing place", 38.5, 39, 4, 2, 0.5, 3.5
     ]
    ],
    "open": [
-    [ "pupil passage", "blank hall"
+    [ "front passage", "washing place"
     ],
-    [ "blank hall", "trunk door"
+    [ "washing place", "first stair"
     ],
-    [ "trunk door", "waiting room"
+    [ "first stair", "way to the ledge"
     ],
-    [ "waiting room", "way north"
+    [ "way to the ledge", "ledge"
     ],
-    [ "way north", "barred gallery"
+    [ "ledge", "near stair, top"
     ],
-    [ "barred gallery", "way to the floor"
+    [ "near stair, top", "near stair"
     ],
-    [ "way to the floor", "dropping floor"
+    [ "near stair", "way to the upper gallery"
     ],
-    [ "dropping floor", "way west"
+    [ "way to the upper gallery", "upper gallery"
     ],
-    [ "way west", "room of stools"
+    [ "upper gallery", "way down"
     ],
-    [ "room of stools", "way down to the pool"
+    [ "way down", "lower stair, top"
     ],
-    [ "way down to the pool", "still pool"
+    [ "lower stair, top", "lower stair"
     ],
-    [ "still pool", "door under the water"
+    [ "lower stair", "way to the lower gallery"
     ],
-    [ "door under the water", "far steps"
+    [ "way to the lower gallery", "lower gallery"
     ],
-    [ "far steps", "landing"
+    [ "lower gallery", "way to the logs"
     ],
-    [ "landing", "long stair"
+    [ "way to the logs", "hall of logs"
     ],
-    [ "long stair", "way to the doors"
+    [ "hall of logs", "chimney"
     ],
-    [ "way to the doors", "five doors"
+    [ "chimney", "west gallery"
     ],
-    [ "five doors", "right door"
+    [ "west gallery", "west shortcut"
     ],
-    [ "right door", "workroom"
+    [ "west shortcut", "near stair"
     ],
-    [ "workroom", "way to the pit"
+    [ "lower gallery", "foot stair, top"
     ],
-    [ "way to the pit", "near ledge"
+    [ "foot stair, top", "foot stair"
     ],
-    [ "near ledge", "the pit"
+    [ "foot stair", "way to the foot"
     ],
-    [ "the pit", "far door"
+    [ "way to the foot", "foot of the well"
     ],
-    [ "far door", "broken pipe"
+    [ "foot of the well", "keepers' door"
     ],
-    [ "broken pipe", "way in to the tank"
+    [ "keepers' door", "keepers' stair"
     ],
-    [ "way in to the tank", "keeper's tank"
+    [ "keepers' stair", "quiet room"
     ],
-    [ "keeper's tank", "bottom door"
+    [ "quiet room", "way in"
     ],
-    [ "bottom door", "quiet room"
+    [ "way in", "the cavern"
     ],
-    [ "quiet room", "way to the ledge"
+    [ "the cavern", "room of warriors"
     ],
-    [ "way to the ledge", "shaft"
+    [ "room of warriors", "float shaft"
     ],
-    [ "shaft", "foot hall"
+    [ "float shaft", "way to the washing place"
     ],
-    [ "foot hall", "first passage"
+    [ "way to the washing place", "first stair"
     ],
-    [ "first passage", "first turning"
+    [ "foot of the well", "drain"
     ],
-    [ "first turning", "second passage"
+    [ "drain", "the cavern"
     ],
-    [ "second passage", "third turning"
+    [ "the cavern", "the deep cave"
     ],
-    [ "third turning", "way to the lake"
+    [ "well", "lower doorway"
     ],
-    [ "way to the lake", "cave of the coils"
+    [ "lower doorway", "hall of the bowl"
     ],
-    [ "cave of the coils", "black lake"
+    [ "hall of the bowl", "bowl gate"
     ],
-    [ "black lake", "fallen passage"
+    [ "bowl gate", "hatching hall"
     ],
-    [ "fallen passage", "hall of nine"
+    [ "hatching hall", "way to the filling room"
     ],
-    [ "hall of nine", "down from the hall"
+    [ "way to the filling room", "filling room"
     ],
-    [ "down from the hall", "down again"
+    [ "filling room", "over the rooms"
     ],
-    [ "down again", "last quiet room"
+    [ "over the rooms", "north passage"
     ],
-    [ "last quiet room", "last way"
+    [ "north passage", "hall of trees"
     ],
-    [ "last way", "last door"
+    [ "hall of trees", "round door room"
     ],
-    [ "last door", "the priest's pool"
+    [ "round door room", "key cistern"
     ],
-    [ "the priest's pool", "broken wall"
+    [ "key cistern", "hatching hall"
     ],
-    [ "broken wall", "turn"
+    [ "well", "upper doorway"
     ],
-    [ "turn", "up to the foot"
+    [ "upper doorway", "upper hall"
     ],
-    [ "up to the foot", "top of the broken stair"
+    [ "upper hall", "pin room"
     ],
-    [ "top of the broken stair", "foot hall"
+    [ "pin room", "over the float"
     ],
-    [ "barred gallery", "first store"
+    [ "over the float", "hall of roots"
     ],
-    [ "barred gallery", "shaft"
+    [ "hall of roots", "slime room"
     ],
-    [ "room of stools", "second store"
+    [ "slime room", "balcony passage"
     ],
-    [ "dropping floor", "cistern"
+    [ "balcony passage", "balcony"
     ],
-    [ "cistern", "cistern steps"
+    [ "balcony", "well"
     ],
-    [ "cistern steps", "cistern stair"
+    [ "well", "great doorway"
     ],
-    [ "cistern steps", "dropping floor"
+    [ "great doorway", "robing room"
     ],
-    [ "cistern stair", "dropping floor"
+    [ "robing room", "kings' way"
     ],
-    [ "shaft", "way to the great door"
+    [ "kings' way", "kings' passage"
     ],
-    [ "first turning", "first dead end"
+    [ "kings' passage", "kings' stair"
     ],
-    [ "first turning", "second dead end way"
+    [ "kings' stair", "kings' bath"
     ],
-    [ "second dead end way", "second dead end"
+    [ "well", "foot of the well"
     ],
-    [ "third turning", "third dead end"
+    [ "well", "ledge"
     ],
-    [ "foot hall", "the priest's pool"
+    [ "well", "way to the ledge"
     ],
-    [ "broken pipe", "keeper's tank"
+    [ "upper gallery", "way to the logs"
     ],
-    [ "far door", "the pit"
+    [ "way to the upper gallery", "way to the logs"
+    ],
+    [ "well", "upper gallery"
+    ],
+    [ "well", "lower gallery"
+    ],
+    [ "wheel room", "lower gallery"
+    ],
+    [ "west gallery", "hall of logs"
+    ],
+    [ "west gallery", "dry store"
     ]
    ],
    "start": "shore",
-   "goal": "out, with the lake behind",
+   "goal": "out, with all five read",
    "exit": "shore",
+   "outside": [
+    "shore",
+    "out, with all five read"
+   ],
+   "locked": [
+    "slime room",
+    "the cavern"
+   ],
+   "fights": [
+    "beat the voriplasm",
+    "beat the wamasu"
+   ],
    "state": {
-    "trunk": 0,
-    "wet": 0,
-    "floor": 0,
-    "door4": 0,
-    "door5": 0,
-    "stone": "down",
-    "run": 0,
-    "tank": "full",
-    "gourd": 0,
-    "leaves": 0,
-    "gate": 0,
-    "greatdoor": 0,
-    "lane": 0,
+    "water": "low",
+    "arms": "in",
+    "wash": 0,
+    "t1": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "bowl": 0,
+    "filled": 0,
+    "round": 0,
+    "wheelkey": 0,
+    "hubbar": 0,
+    "bolt": 0,
+    "tagkey": 0,
+    "westbar": 0,
     "lid": 0,
-    "boss": 0,
-    "flood": 0
+    "slime": 0,
+    "maul": 0,
+    "handle": 0,
+    "clay": 0,
+    "bath": 0,
+    "kingskey": 0,
+    "boss": 0
    },
    "links": [
-    [ "shore", "pupil passage", {}
+    [ "shore", "washing place, near side", {}
     ],
-    [ "pupil passage", "blank hall", {}
+    [ "washing place, near side", "washing place, far side", { "wash": 1 }
     ],
-    [ "blank hall", "waiting room", { "trunk": 1 }
+    [ "washing place, far side", "ledge", {}
     ],
-    [ "waiting room", "barred gallery", {}
+    [ "ledge", "near stair", { "t1": 1 }
     ],
-    [ "barred gallery", "near landing", {}
+    [ "near stair", "upper gallery", { "water": [ "low", "high", "empty" ] }
     ],
-    [ "barred gallery", "first store", { "gourd": 1, "flood": [ 0, 1 ] }
+    [ "upper gallery", "stair landing", {}
     ],
-    [ "near landing", "cistern", {}, "oneway", "a slab drops them"
+    [ "stair landing", "lower gallery", {}
     ],
-    [ "cistern", "near landing", {}
+    [ "lower gallery", "wheel room", { "wheelkey": 1 }
     ],
-    [ "far landing", "near landing", { "floor": 1 }
+    [ "lower gallery", "hall of the bowl", { "water": "low" }
     ],
-    [ "far landing", "cistern", {}, "oneway", "a slab drops them"
+    [ "hall of the bowl", "hatching hall", { "bowl": 1 }
     ],
-    [ "far landing", "room of stools", {}
+    [ "hatching hall", "filling room", {}
     ],
-    [ "room of stools", "second store", { "gourd": 1 }
+    [ "filling room", "over the rooms", { "filled": 1 }
     ],
-    [ "room of stools", "pool shore", {}
+    [ "over the rooms", "hall of trees", {}
     ],
-    [ "pool shore", "landing", { "door4": 1 }
+    [ "hall of trees", "round door room", { "t2": 1 }
     ],
-    [ "landing", "five doors", {}
+    [ "round door room", "key cistern", { "round": 1 }
     ],
-    [ "five doors", "workroom", { "door5": 1 }
+    [ "key cistern", "hatching hall", { "hubbar": 1 }
     ],
-    [ "workroom", "near ledge", {}
+    [ "lower gallery", "hall of logs", {}
     ],
-    [ "near ledge", "pit floor", { "stone": "up" }
+    [ "hall of logs", "west gallery", { "bolt": 1, "water": "high" }
     ],
-    [ "pit floor", "pit bay", { "stone": "up" }
+    [ "west gallery", "dry store", {}
     ],
-    [ "pit bay", "far side", { "stone": "down" }
+    [ "west gallery", "near stair", { "westbar": 1 }
     ],
-    [ "far side", "pit bay", {}, "oneway", "a drop of less than four metres into water"
+    [ "upper gallery", "upper hall", { "water": [ "high", "empty" ] }
     ],
-    [ "pit bay", "far side", { "stone": "up" }, "climb"
+    [ "upper hall", "pin room", { "tagkey": 1 }
     ],
-    [ "far side", "tank rim", {}
+    [ "pin room", "hall of roots", { "lid": 1 }
     ],
-    [ "tank rim", "tank floor", {}
+    [ "hall of roots", "slime room", { "t3": 1, "slime": 0 }, "oneway", "bars drop behind them until one of the two is dead"
     ],
-    [ "tank floor", "quiet room", { "tank": "empty" }
+    [ "hall of roots", "slime room", { "slime": 1, "t3": 1 }
     ],
-    [ "quiet room", "ledge", { "flood": 0 }
+    [ "slime room", "balcony", { "slime": 1 }
     ],
-    [ "ledge", "great door, inside", { "gate": 1, "flood": 0 }
+    [ "balcony", "upper gallery", { "water": [ "high", "empty" ] }, "oneway", "a drop of five metres onto the god's head, and another of six to the gallery"
     ],
-    [ "great door, inside", "shore", { "greatdoor": 1 }
+    [ "upper gallery", "under the tongue", { "water": "high" }
     ],
-    [ "ledge", "foot hall", { "leaves": 1, "flood": 0 }
+    [ "ledge", "god's crown", { "water": "brim" }
     ],
-    [ "foot hall", "first turning", { "flood": 0 }
+    [ "god's crown", "robing room", { "water": "brim", "clay": 1 }
     ],
-    [ "first turning", "first dead end", {}
+    [ "robing room", "kings' bath", { "t4": 1 }
     ],
-    [ "first turning", "second turning", {}
+    [ "kings' bath", "kings' shelf", { "bath": 1 }
     ],
-    [ "second turning", "second dead end", {}
+    [ "lower gallery", "foot of the well", { "water": "empty" }
     ],
-    [ "second turning", "third turning", {}
+    [ "foot of the well", "quiet room", { "kingskey": 1 }
     ],
-    [ "third turning", "third dead end", {}
+    [ "quiet room", "the cavern", { "boss": 0 }, "oneway", "a bronze gate drops behind them until one of the two is dead"
     ],
-    [ "third turning", "lake shore", {}
+    [ "quiet room", "the cavern", { "boss": 1 }
     ],
-    [ "lake shore", "black water", {}, "oneway", "they fall or swim off"
+    [ "the cavern", "room of warriors", { "boss": 1 }
     ],
-    [ "black water", "the back", {}
+    [ "room of warriors", "washing place, far side", { "t5": 1 }, "oneway", "the float takes them up, and the stone door at the top has no handle outside"
     ],
-    [ "lake shore", "the back", {}
-    ],
-    [ "the back", "far shore", {}
-    ],
-    [ "far shore", "hall of nine, near end", {}, "oneway", "the leaf shuts behind them, and the priest past it never heals"
-    ],
-    [ "hall of nine, near end", "hall of nine, far end", { "lane": 1 }
-    ],
-    [ "hall of nine, far end", "last quiet room", {}
-    ],
-    [ "last quiet room", "the priest's pool", { "flood": 0 }
-    ],
-    [ "the priest's pool", "great door, inside", { "flood": 1 }, "oneway", "they swim or walk up as the lake comes in, and it covers the way back"
-    ],
-    [ "near ledge", "pit bay", { "run": 1, "stone": "down" }, "oneway", "the stone has come down behind them"
-    ],
-    [ "great door, inside", "out, with the lake behind", { "boss": 1, "greatdoor": 1 }
+    [ "washing place, far side", "out, with all five read", { "boss": 1, "t5": 1 }
     ]
    ],
    "acts": [
-    { "at": "blank hall", "do": "run the trough and open the trunk", "set": { "trunk": 1 }, "once": true
+    { "at": "washing place, near side", "do": "fill the washing place", "set": { "wash": 1 }, "once": true
     },
-    { "at": "near landing", "do": "cross with wet feet", "if": { "wet": 1 }, "set": { "floor": 1 }, "once": true
+    { "at": "ledge", "do": "read the Tablet of the Jewel", "set": { "t1": 1 }, "once": true
     },
-    { "at": "cistern", "do": "get wet", "set": { "wet": 1 }, "once": true
+    { "at": "hall of the bowl", "do": "weigh the bowl down until it fills", "set": { "bowl": 1 }, "once": true
     },
-    { "at": "pool shore", "do": "go through the ninth doorway", "set": { "door4": 1 }, "once": true
+    { "at": "filling room", "do": "shut the door and let the room fill", "set": { "filled": 1 }, "once": true
     },
-    { "at": "five doors", "do": "open her door", "set": { "door5": 1 }, "once": true
+    { "at": "hall of trees", "do": "read the Tablet of the Trees", "set": { "t2": 1 }, "once": true
     },
-    { "at": "near ledge", "do": "wind the stone up", "if": { "stone": "down" }, "set": { "stone": "up" }
+    { "at": "round door room", "do": "fill the room so the round door swings", "set": { "round": 1 }, "once": true
     },
-    { "at": "near ledge", "do": "let it down and stay", "if": { "stone": "up" }, "set": { "stone": "down" }
+    { "at": "key cistern", "do": "take the wheel key", "set": { "wheelkey": 1 }, "once": true
     },
-    { "at": "near ledge", "do": "let it down and run under", "if": { "stone": "up" }, "set": { "stone": "down", "run": 1 }
+    { "at": "key cistern", "do": "lift the bar to the hatching hall", "set": { "hubbar": 1 }, "once": true
     },
-    { "at": "far side", "do": "pull the ring and wind it up again", "if": { "stone": "down" }, "set": { "stone": "up" }
+    { "at": "wheel room", "do": "let the lake in", "if": { "water": [ "low", "empty" ] }, "set": { "water": "high" }
     },
-    { "at": "tank floor", "do": "roll the keeper's stone away", "if": { "tank": "full" }, "set": { "tank": "empty", "gourd": 1 }, "once": true
+    { "at": "upper gallery", "do": "let the water out", "if": { "water": "high", "arms": "in" }, "set": { "water": "low" }
     },
-    { "at": "ledge", "do": "stand in the tenth place and haul", "set": { "leaves": 1 }, "once": true
+    { "at": "upper gallery", "do": "let the water out under the hung god", "if": { "water": "high", "arms": "out" }, "set": { "water": "empty" }
     },
-    { "at": "ledge", "do": "lift the bar of the stair up", "set": { "gate": 1 }, "once": true
+    { "at": "hall of logs", "do": "draw the bolt", "if": { "water": [ "low", "empty" ] }, "set": { "bolt": 1 }, "once": true
     },
-    { "at": "great door, inside", "do": "unbar the great door", "set": { "greatdoor": 1 }, "once": true
+    { "at": "west gallery", "do": "take the key with the wooden tag", "if": { "water": "high" }, "set": { "tagkey": 1 }, "once": true
     },
-    { "at": "hall of nine, near end", "do": "walk in the heron's lane", "set": { "lane": 1 }, "once": true
+    { "at": "west gallery", "do": "lift the bar to the stair", "set": { "westbar": 1 }, "once": true
     },
-    { "at": "the priest's pool", "do": "wet her wall and press the hand", "if": { "gourd": 1 }, "set": { "lid": 1 }, "once": true
+    { "at": "pin room", "do": "let the float go under a full room", "set": { "lid": 1 }, "once": true
     },
-    { "at": "the priest's pool", "do": "beat the priest", "if": { "lid": 1, "boss": 0 }, "set": { "boss": 1, "flood": 1 }, "once": true
+    { "at": "hall of roots", "do": "read the Tablet of the Knot", "set": { "t3": 1 }, "once": true
+    },
+    { "at": "slime room", "do": "beat the voriplasm", "set": { "slime": 1, "maul": 1 }, "once": true
+    },
+    { "at": "under the tongue", "do": "take the handle", "set": { "handle": 1 }, "once": true
+    },
+    { "at": "ledge", "do": "fill the well to the brim", "if": { "handle": 1, "water": [ "low", "high", "empty" ] }, "set": { "water": "brim" }
+    },
+    { "at": "ledge", "do": "let it down from the brim", "if": { "handle": 1, "water": "brim" }, "set": { "water": "high" }
+    },
+    { "at": "god's crown", "do": "break the clay round the great door", "if": { "maul": 1 }, "set": { "clay": 1 }, "once": true
+    },
+    { "at": "robing room", "do": "read the Tablet of the Coils", "set": { "t4": 1 }, "once": true
+    },
+    { "at": "kings' bath", "do": "break the clay shield", "if": { "maul": 1 }, "set": { "bath": 1 }, "once": true
+    },
+    { "at": "kings' shelf", "do": "take the kings' key", "set": { "kingskey": 1 }, "once": true
+    },
+    { "at": "stair landing", "do": "send the arms out under him", "if": { "water": "high", "arms": "in" }, "set": { "arms": "out" }
+    },
+    { "at": "stair landing", "do": "draw the arms in", "if": { "water": "high", "arms": "out" }, "set": { "arms": "in" }
+    },
+    { "at": "the cavern", "do": "beat the wamasu", "set": { "boss": 1, "water": "low", "arms": "in" }, "once": true
+    },
+    { "at": "room of warriors", "do": "read the Tablet of the Warriors", "set": { "t5": 1 }, "once": true
     }
    ],
    "needed": [
-    "run the trough and open the trunk",
-    "cross with wet feet",
-    "go through the ninth doorway",
-    "open her door",
-    "wind the stone up",
-    "let it down and run under",
-    "roll the keeper's stone away",
-    "stand in the tenth place and haul",
-    "walk in the heron's lane",
-    "wet her wall and press the hand",
-    "beat the priest"
+    "fill the washing place",
+    "read the Tablet of the Jewel",
+    "weigh the bowl down until it fills",
+    "shut the door and let the room fill",
+    "read the Tablet of the Trees",
+    "fill the room so the round door swings",
+    "take the wheel key",
+    "let the lake in",
+    "let the water out under the hung god",
+    "draw the bolt",
+    "take the key with the wooden tag",
+    "let the float go under a full room",
+    "read the Tablet of the Knot",
+    "beat the voriplasm",
+    "take the handle",
+    "fill the well to the brim",
+    "break the clay round the great door",
+    "read the Tablet of the Coils",
+    "break the clay shield",
+    "take the kings' key",
+    "send the arms out under him",
+    "beat the wamasu",
+    "read the Tablet of the Warriors"
    ]
   }
  ]
