@@ -2,8 +2,10 @@
 (() => {
 "use strict";
 const { all, sets, scraper } = window.PUZZLES3D, LIFE = 2;
-const LIGHT = `<p>The light of the sun stone kills anybody who stands in it for two seconds. Anything solid makes a safe shade behind it.</p>`, BLACK = `<p>A bronze door with a black eye is open while the eye is in the dark.</p>`;
+const LIGHT = `<p>The light of the sun stone kills anybody who stands in it for two seconds. Walls, pillars, standing stones and tall shields throw a safe shade. Bodies don't.</p>`, BLACK = `<p>A bronze door with a black eye is open while the eye is in the dark.</p>`;
 const box = (T, g, m, w, h, d, x, y, z) => { const q = new T.Mesh(new T.BoxGeometry(w, h, d), m); q.position.set(x, y, z); g.add(q); return q; };
+/* the lamp that was hung last is a small flame in a pan, so that nobody takes it for another piece of the sun stone */
+const flame = sc => { const b = sc.children[sc.children.length - 1]; b.scale.set(.3, .5, .3); b.position.y -= .06; b.material.color.set("#d9772a"); };
 /* the burning: two seconds in one go kills, and shade puts it right */
 const burning = (T, sc, say) => { let b = 0, q = null, told = 0; return { get b() { return b; }, reset() { b = told = 0; if (q) q.material.opacity = 0; },
   tick(dt, lit, cm) { if (!q) { q = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ color: "#ff8a1e", transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false })); q.position.z = -.2; q.renderOrder = 99; cm.add(q); sc.add(cm); } b = lit ? b + dt : Math.max(0, b - dt * 1.4); if (lit && !told) { told = 1; say("The light is burning you.", 1300); } if (!b) told = 0; q.material.opacity = Math.min(.8, b * .38); return b >= LIFE; } }; };
@@ -17,7 +19,7 @@ const bronze = T => new T.MeshPhongMaterial({ color: "#a8742f", specular: "#5c45
 
 /* The warden's walk. The walk runs along z from 0 to 26, straight towards the sun stone, which hangs out in the hollow at SY, SZ. The player starts in a room off the near end, and the way out is a side door just short of the warden's post. */
 all.warden = function ({ T, sc, M, mat, put, wall, lamp, say }) {
-  const oil = (x, y, z, p) => { lamp(x, y, z, p); const br = mat("#8a5a24"); put(br, .62, .16, .62, x, y - .2, z); put(br, .05, 1.6, .05, x, y + .9, z); };
+  const oil = (x, y, z, p) => { lamp(x, y, z, p); flame(sc); const br = mat("#8a5a24"); put(br, .62, .16, .62, x, y - .2, z); put(br, .05, 1.6, .05, x, y + .9, z); };
   const L = 26, W = 1.5, UP = 6, SY = 8, SZ = 41, HEAD = 1.75, IN = [1, 3.4], OUT = [20.2, 21.8], EYE = [.2, 23.7], POST = 24.6, HOME = 1.5, HUNT = 2.8, br = bronze(T), iron = mat("#8a6229"), bone = mat("#a08a66"), dry = mat("#5b4634"), burnt = mat("#17130f"), dim = mat("#6d675a"), void_ = new T.MeshBasicMaterial({ color: "#171410" });
   const bar = x => Math.abs((x * (SZ - L) / SZ + 60) % .75 - .375) > .33;
   painted(T, sc, 2 * W, L, 26, () => 1, q => { q.rotation.x = -Math.PI / 2; q.position.set(0, 0, L / 2); });
@@ -71,7 +73,7 @@ all.warden = function ({ T, sc, M, mat, put, wall, lamp, say }) {
 
 /* The two doors. A chip of the sun stone burns in a bronze dish on the near wall, at 0, 0. The lit room is z 0 to 8, and the first door is in its end wall with a black eye high up beside it. Behind that is a short dark room, z 8.4 to 13.4, and the second door, whose clear eye only the light from the first doorway can reach. */
 all.doors = function ({ T, sc, M, mat, put, wall, lamp, say }) {
-  const oil = (x, y, z, p) => { lamp(x, y, z, p); const br = mat("#8a5a24"); put(br, .62, .16, .62, x, y - .2, z); put(br, .05, 1.6, .05, x, y + .9, z); };
+  const oil = (x, y, z, p) => { lamp(x, y, z, p); flame(sc); const br = mat("#8a5a24"); put(br, .62, .16, .62, x, y - .2, z); put(br, .05, 1.6, .05, x, y + .9, z); };
   const X0 = -2.8, X1 = 3.2, D = 8, IN = 8.4, E = 13.4, UP = 4, H = 1.5, TOP = 2.45, WIDE = 1.05, BACK = .5, A = { x: -.95, y: 3, half: .7 }, B = { x: -.4, y: 2.3, lo: -.1, hi: 1.3 }, GAP = [1, 3.2], LO = 2.1, RACK = [4.28, -.62], br = bronze(T), iron = mat("#8a6229"), dim = mat("#6d675a"), dark = mat("#4b473e");
   const SL = A.half / IN, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   /* the lit room */
@@ -128,7 +130,7 @@ all.doors = function ({ T, sc, M, mat, put, wall, lamp, say }) {
 
 /* The sunken garden. A dark room, x 0 to 14 and z 0 to 19. The sun stone hangs in the hollow beyond the wall at x 14, and two big openings in that wall let light down on the floor at the two ends of the lizard's walk. Half-way between them is a slab, and the door at the far end is open while the lizard's weight is on it. */
 all.garden = function ({ T, sc, M, mat, put, wall, lamp, say }) {
-  const oil = (x, y, z, p) => { lamp(x, y, z, p); const br = mat("#8a5a24"); put(br, .62, .16, .62, x, y - .2, z); put(br, .05, 1.6, .05, x, y + .9, z); };
+  const oil = (x, y, z, p) => { lamp(x, y, z, p); flame(sc); const br = mat("#8a5a24"); put(br, .62, .16, .62, x, y - .2, z); put(br, .05, 1.6, .05, x, y + .9, z); };
   const X = 14, Z = 19, UP = 4.4, SUN = [27, 8, 9.6], BED = [[10, 3.6, 2], [10, 15.4, 2]], SLAB = [10, 11.2], HOLD = 1.1, DOOR = 10, LA = [4.7, 1.5], LB = [8, 8.4], PL = [[1.2, 5.4, 7, 8.6], [3, 7.2, 13, 14.6]], LIFT = 5.5, FADE = 3.5, REACH = 3.6, br = bronze(T), iron = mat("#8a6229"), stone = mat("#6f6a5c"), pale = mat("#a39a80"), soil = mat("#3a2d20"), leaf = mat("#4f6b3a"), hide = mat("#8c6a35"), belly = mat("#b39a63"), dark = mat("#3b2c19");
   put(stone, X, .3, Z, X / 2, -.15, Z / 2); put(M.under, X + 1, .3, Z + 1, X / 2, UP + .15, Z / 2); wall(-.3, 0, -3.3, Z + .3, 0, UP); wall(X, X + .3, -.3, Z + .3, 0, UP); wall(0, .8, -.3, 0, 0, UP); wall(3.2, X, -.3, 0, 0, UP); wall(.8, 3.2, -.3, 0, 2.5, UP); wall(0, DOOR - .9, Z, Z + .4, 0, UP); wall(DOOR + .9, X, Z, Z + .4, 0, UP); wall(DOOR - .9, DOOR + .9, Z, Z + .4, 2.3, UP);
   put(stone, 2.4, .3, 3, 2, -.15, -1.5); wall(.5, .8, -3, 0, 0, UP); wall(3.2, 3.5, -3, 0, 0, UP); wall(.5, 3.5, -3.3, -3, 0, UP); put(M.under, 3, .3, 3.3, 2, 2.9, -1.5); put(M.pit, 1.5, 2.3, .1, 2, 1.15, -2.94); oil(3, 2.3, -2.6, 3);
