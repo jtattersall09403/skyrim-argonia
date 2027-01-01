@@ -68,10 +68,12 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    to outsides, that use most of those parts. Its kit folders and its show stand together in `folders` of its register row, or no check
    reads the kit's own code. How far each people's kit is, what holds them back and how its sessions are started and directed:
    `docs/identities/handover.md` there, read before any of them is started again.
-12. **Each round begins with the kit's own pictures, gone over square by square**: every view, drawn large, by a fresh reader with
-   `tools/ownlook.py` in the kit repository, who is told nothing of what it should be and names what is badly made or placed
-   (`docs/studies.md` there, "Look closely at your own"). It finds what no study shows. All of it is cured before the next step, and the
-   hand-over's check refuses a scene or room not gone over so, or with something wrong still in it.
+12. **Each round begins with the kit's own pictures, gone over square by square** by a fresh reader with `tools/ownlook.py` in the kit
+   repository, who is told nothing of what it should be and names what is badly made or placed (`docs/studies.md` there, "Look closely at
+   your own"). The builder chooses enough pictures that everything built is seen large once, and no more, and says why they are enough.
+   Each is also scored beside the study, 95 the bar. What a player walking by would see is wrong is cured before the next step, lesser
+   things are written down, and after a cure only the squares that changed are looked at again. The hand-over's check refuses a scene or
+   room without it.
 13. **Every render is then held against its study whole and square by square**, by a fresh reader with `tools/closeup.py` in the kit
    repository: the study is cut in twelve squares, each square's thing is named, found in the kit's own picture wherever it stands, and the
    two are compared enlarged (`docs/studies.md` there, "Hold your render against it"). It scores quality and detail, never likeness:
