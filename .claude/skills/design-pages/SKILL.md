@@ -28,7 +28,7 @@ its published copy: a scratch folder is deleted by the tidy, and a page without 
 The page is `tools/newworld/design_pages/people_kits.py`. A kit goes on it
 as it stands, whatever its scores, each scene and room with its own.
 
-A version of an artifact holds 256 MiB, so the kits stand on several pages of one look, never at a lower quality. Which kit
+A version of an artifact holds 256 MiB, so each kit stands on a page of its own, all of one look, never at a lower quality. Which kit
 is on which page is the `kits` of the `people-kits` rows in `tools/newworld/note_pages.json`; every page lists all twelve kits
 with how many of each pass, and a kit on another page is a link to it. A new page is a new row, made private with `db` and
 `user` declared, its slug and link written in the row before the pages are made. Textures alike in several scenes of a page

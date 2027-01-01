@@ -7,7 +7,7 @@
         --no-rooms: without the pictures with the game's furniture. --same-pictures: the 3D walk alone is made again and walked through,
         beside the pictures that are on the page, where the kit has not changed since they were drawn.
     ... scores [kit]    the scores as the readers last left them on each kit's branch, and the page made again; nothing else is touched
-    ... page            the page made again from what has been added
+    ... page [kit]      every page, or the one that kit is on, made again from what has been added
     ... published [--page people-kits-2]   after every call of a page's publish list went through: what the page holds now, so that the next list has only what changed
     ... drop <kit>      a kit off the page
 
@@ -15,8 +15,8 @@ A score is a reader's (docs/studies.md of the kit repository): the whole picture
 its squares; both are to reach 95. A place read by more than one study has its latest reading, the lowest of those left together, and the
 others under it. The 3D walk's own code is one copy for every kit, the kit repository's main (ARGONIA_VIEWER: a folder instead).
 
-What was added waits in ~/.argonia/state/people-kits/<kit>. One artifact holds 256 MiB, so the kits stand on several private pages, the rows of
-tools/newworld/note_pages.json with `kits` (slug, link and the kits on each); every page lists all twelve and links to those on the others.
+What was added waits in ~/.argonia/state/people-kits/<kit>. One artifact holds 256 MiB, so each kit stands on a private page of its own, the rows of
+tools/newworld/note_pages.json with `kits` (slug, link and the kits on each); every page lists all twelve and links to the others.
 Each is out/newworld/<its page name>, and beside it <its page name>-publish.json: `slug` and `calls`, each the `files` and `remove` of one
 publish_files call, the page itself in the last. A sheet that several scenes wear, byte for byte the same, is on the page once.
 
@@ -532,7 +532,7 @@ def main(argv: list) -> int:
         out = OUT / q["page"]
         noted(q).write_text(json.dumps({str(f.relative_to(out)): digest(f) for f in sorted(out.rglob("*")) if f.is_file()}, indent=0))
         return 0
-    return page(OUT)
+    return page(OUT, a.kit)
 
 
 if __name__ == "__main__":
