@@ -4,15 +4,15 @@ The Cliff of Doors is the guide's own example of a stealth dungeon ([the example
 
 | The job | In the Cliff of Doors | Here | The same? |
 |---|---|---|---|
-| The way in | An arch they don't watch, up behind something solid | A coal hatch in a watched yard, behind a man's back | No |
-| The first hall | Three stacks, two gaps, and a man who goes to his ledger | The rice store: nothing to hide behind, and dark that works only while you stand still | No |
+| The way in | An arch they don't watch, up behind something solid | A cellar hatch in a watched yard, behind a guard's back | No |
+| The first hall | Three stacks, two gaps, and a man who goes to his ledger | The rice store: a dark room with almost nothing to hide behind, and dark that works only while you stand still | No |
 | Letting a man walk by | Step out of a long passage, and let him pass | You're under the floor of the passage, and his light comes down to you | No |
 | A trap on a climb | A loose stone falls on somebody climbing 6 metres, and a line of dust gives it away | A vine that grows by the rungs in a well. It's always there, nothing falls, and there's no moment to wait for. You find the wall it can't reach and jump to it | No. Both are climbs with a danger on them, but what you look for and what you do are different |
-| A noise that covers yours | It comes and goes by itself over a floor of bones | Deetum's hammer. It moves another man as well, and it's the story | **Yes** |
-| A man who never leaves | He turns his back on a beat, and you cross open floor | The man at the slop hole doesn't turn. Only the hammer moves him, he goes where you'd hide, and the floor is quiet only then | No |
-| An earlier room again | The first row, with smaller gaps | The stable again, from the beams over it | No. Many good dungeons come back to a room |
-| The owner's room | He goes to the window and back, and you're at his chest in that gap | You wait until he's **in** his chair and go to him, in the dark, before a torch comes | **Yes,** in that his round is the clock. No in what you do |
-| The way out | Lift a bar on a door that stays open | Drop a bar behind you, and go down a well | No |
+| A noise that covers yours | It comes and goes by itself over a floor of bones | Deetum's hammer. It moves the tanner as well, and it's the story | **Yes** |
+| A man who never leaves | He turns his back on a beat, and you cross open floor | The tanner at the slop hole doesn't turn. Only the hammer moves her, she goes where you'd hide, and the floor is quiet only then | No |
+| An earlier room again | The first row, with smaller gaps | The stable again, from the beam over it | No. Many good dungeons come back to a room |
+| The owner's room | He goes to the window and back, and you're at his chest in that gap | You wait until he's **in** his chair and go to him | **Yes,** in that his round is the clock. No in what you do |
+| The way out | Lift a bar on a door that stays open | Go down a well | No |
 
 ## Beside the Ninth Shaft's well
 
@@ -32,9 +32,9 @@ The [Ninth Shaft](../../pages/plain.js) has a well at the same point in its stor
 | | In the Ninth Shaft | Here |
 |---|---|---|
 | What you meet first | A gate with planks over it and a saw behind it | A hammer that you hear from the field on |
-| What the noise does for you | It tells you that there's somebody there. Later, when it stops, a man looks down the well, so you climb while it goes | It hides your own noise on two floors and moves a man out of your way. At the end it tells you when he's going back to his chair |
+| What the noise does for you | It tells you that there's somebody there. Later, when it stops, a man looks down the well, so you climb while it goes | It hides your own noise on two floors and moves the tanner out of your way. At the end it covers the noise of the bar |
 | Which side you start on | Outside. The gate is barred against you and you come round to its back | Outside, and so is the man who's making the noise. He can't get in and you can |
-| What the door is for at the end | The way out | The way at him, and then the thing that keeps his men off you |
+| What the door is for at the end | The way out | The way at him, and then something to shut behind you |
 | **The likeness** | You come up a well into the leader's hall and lift a bar that was on the far side | You come up a well behind the leader and lift a bar that was on the far side |
 
 ## Beside the roots in the Vaults of Gemin

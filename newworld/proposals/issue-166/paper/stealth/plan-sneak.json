@@ -440,11 +440,6 @@
       ],
       [
        "foe",
-       15.5,
-       13.5
-      ],
-      [
-       "foe",
        28.5,
        5.5
       ],
@@ -462,11 +457,6 @@
        "stair",
        26.5,
        4.5
-      ],
-      [
-       "stair",
-       20.5,
-       28.5
       ],
       [
        "prize",
@@ -516,16 +506,6 @@
        "foe",
        15.5,
        22.5
-      ],
-      [
-       "foe",
-       28.5,
-       18.5
-      ],
-      [
-       "foe",
-       28.5,
-       21.5
       ],
       [
        "work",
@@ -1218,7 +1198,7 @@
      3,
      {},
      "oneway",
-     "the hoist on the wall walk, which only lets somebody down, or a twelve metre fall"
+     "a twelve metre fall off the wall"
     ],
     [
      22,
