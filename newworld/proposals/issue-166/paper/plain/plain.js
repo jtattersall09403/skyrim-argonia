@@ -135,7 +135,7 @@ mine: { legend: {"a": {"h": -12}, "b": {"h": -38, "pool": "well", "ceil": 32, "s
                                                        ############
  
  ` },
-vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake", "say": "shallows"}, "c": {"h": -40, "pool": "lake", "say": "the lake"}, "d": {"h": -39.5, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "e": {"h": -38.8, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "f": {"h": -38.1, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "g": {"h": -37.4, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "h": {"h": -32, "say": "a stone step of the xanmeer, 2 metres up"}, "i": {"h": -36.6, "pool": "lake", "say": "a bank under the lake, with the skeleton of a bird lying on it"}, "j": {"h": -30, "say": "the upper step of the xanmeer"}, "k": {"h": -34, "ceil": 3}, "l": {"h": -34, "ceil": 2.4}, "m": {"h": -39.4, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "n": {"h": -38.7, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "o": {"h": -38.0, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "p": {"h": -37.3, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "q": {"h": -36.6, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "r": {"h": -35.9, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "s": {"h": -20, "say": "the ledge, over the water"}, "t": {"h": -34, "say": "black sand"}, "u": {"h": -34, "ceil": 1.3, "say": "ferns higher than a person: nothing is seen through them but under the fronds"}, "v": {"h": -20, "say": "the ledge"}, "w": {"h": -34, "say": "the trunk of a tree fern"}, "x": {"h": -30, "say": "the top of the rock, 4 metres up"}, "y": {"h": -20.58, "say": "steps"}, "z": {"h": -21.17, "say": "steps"}, "A": {"h": -21.75, "say": "steps"}, "B": {"h": -22.33, "say": "steps"}, "C": {"h": -34.0, "say": "steps"}, "D": {"h": -22.92, "say": "steps"}, "E": {"h": -33.42, "say": "steps"}, "F": {"h": -23.5, "say": "steps"}, "G": {"h": -32.83, "say": "steps"}, "H": {"h": -24.08, "say": "steps"}, "I": {"h": -32.25, "say": "steps"}, "J": {"h": -24.67, "say": "steps"}, "K": {"h": -31.67, "say": "steps"}, "L": {"h": -25.25, "say": "steps"}, "M": {"h": -31.08, "say": "steps"}, "N": {"h": -25.83, "say": "steps"}, "O": {"h": -30.5, "say": "steps"}, "P": {"h": -26.42, "say": "steps"}, "Q": {"h": -29.92, "say": "steps"}, "R": {"h": -27.0, "say": "steps"}, "S": {"h": -29.33, "say": "steps"}, "T": {"h": -28.75, "say": "steps"}, "U": {"h": -27.58, "say": "steps"}, "V": {"h": -28.17, "say": "steps"}, "W": {"h": -34, "ceil": 2.2}},
+vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake", "say": "shallows"}, "c": {"h": -40, "pool": "lake", "say": "the lake"}, "d": {"h": -39.5, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "e": {"h": -38.8, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "f": {"h": -38.1, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "g": {"h": -37.4, "pool": "lake", "say": "fallen rock, sloping up to the mouth of the tunnel"}, "h": {"h": -32, "say": "a stone step of the xanmeer, 2 metres up"}, "i": {"h": -36.6, "pool": "lake", "say": "a bank under the lake, with the skeleton of a bird lying on it"}, "j": {"h": -30, "say": "the upper step of the xanmeer"}, "k": {"h": -39.4, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "l": {"h": -38.7, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "m": {"h": -34, "ceil": 3}, "n": {"h": -38.0, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "o": {"h": -37.3, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "p": {"h": -34, "ceil": 2.4}, "q": {"h": -36.6, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "r": {"h": -35.9, "pool": "lake", "say": "the shore, sloping down to the bed of the lake"}, "s": {"h": -35.2, "pool": "lake", "say": "shallows, with the stones showing"}, "t": {"h": -34, "say": "black sand"}, "u": {"h": -34, "ceil": 1.3, "say": "ferns higher than a person: nothing is seen through them but under the fronds"}, "v": {"h": -20, "say": "the ledge"}, "w": {"h": -34, "say": "the trunk of a tree fern"}, "x": {"h": -30, "say": "the top of the rock, 4 metres up"}, "y": {"h": -20.58, "say": "steps"}, "z": {"h": -21.17, "say": "steps"}, "A": {"h": -21.75, "say": "steps"}, "B": {"h": -22.33, "say": "steps"}, "C": {"h": -34.0, "say": "steps"}, "D": {"h": -22.92, "say": "steps"}, "E": {"h": -33.42, "say": "steps"}, "F": {"h": -23.5, "say": "steps"}, "G": {"h": -32.83, "say": "steps"}, "H": {"h": -24.08, "say": "steps"}, "I": {"h": -32.25, "say": "steps"}, "J": {"h": -24.67, "say": "steps"}, "K": {"h": -31.67, "say": "steps"}, "L": {"h": -25.25, "say": "steps"}, "M": {"h": -31.08, "say": "steps"}, "N": {"h": -25.83, "say": "steps"}, "O": {"h": -30.5, "say": "steps"}, "P": {"h": -26.42, "say": "steps"}, "Q": {"h": -29.92, "say": "steps"}, "R": {"h": -27.0, "say": "steps"}, "S": {"h": -29.33, "say": "steps"}, "T": {"h": -28.75, "say": "steps"}, "U": {"h": -27.58, "say": "steps"}, "V": {"h": -28.17, "say": "steps"}, "W": {"h": -34, "ceil": 1.9}},
   tiles: `
  
  
@@ -146,23 +146,23 @@ vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake
    #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbccccccccciiiicccccccccdefg#
    #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbccccccccciiiiccccccccccccc#
    #aahhjjjjjjjjjjjjhhaaaaaaaaaaaabbcciiiiccciiiiccccccccccccc#
-   #aahhj##########jhhaaaaaaaaaaaabbcciiiicccccccccccccccccccc#
-   #aahhj##########jhhaaaaaaaaaaaabbcciiiicccccccccccccccccccc#
-   #aahhj##kkkkkk##jhhaaaaaaaaaaaabbcccccccccccccccccccccccccc#
-   #aahhj##kkkkkk#####aaaaaaaaaaaabbccccccccccccccccciiiiccccc#
-   #aahhj##kkkkkklllllaaaaaaaaaaaabbccccccccccccccccciiiiccccc#
-   #aahhj##kkkkkklllllaaaaaaaaaaaabbccccccccccccccccciiiiccccc#
-   #aahhj##kkkkkk#####aaaaaaaaaaaabbmmmmiiiimmmmmmmmmmmmcccccc#
-   #aahhj##kkkkkk##jhhaaaaaaaaaaaabbnnnniiiinnnnnnnnnnnncccccc#
-   #aahhj##########jhhaaaaaaaaaaaabbooooiiiioooooooooooocccccc#
-   #aahhj##########jhhaaaaaaaaaaaabbppppppppppppppppppppcccccc#
-   #aahhjjjjjjjjjjjjhhaaaaaaaaaaaabbqqqqqqqqqqqqqqqqqqqqcccccc#
-   #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbrrrrrrrrrrrrrrrrrrrrcccccc#
-   #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbcccccc##
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbccccsss#
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbccccsss#
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaattttttttttttttttttttttccccsss#
-   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaattttttttttttttttttttttccccsss#
+   #aahhj##########jhhaaaaaaaaaaaabbcciiiicckkkkkkkkkkkkcccccc#
+   #aahhj##########jhhaaaaaaaaaaaabbcciiiiccllllllllllllcccccc#
+   #aahhj##mmmmmm##jhhaaaaaaaaaaaabbccccccccnnnnnnnnnnnncccccc#
+   #aahhj##mmmmmm#####aaaaaaaaaaaabbccccccccoooooooooiiiiccccc#
+   #aahhj##mmmmmmpppppaaaaaaaaaaaabbccccccccqqqqqqqqqiiiiccccc#
+   #aahhj##mmmmmmpppppaaaaaaaaaaaabbccccccccrrrrrrrrriiiiccccc#
+   #aahhj##mmmmmm#####aaaaaaaaaaaabbkkkkiiiissssssssssssssssss#
+   #aahhj##mmmmmm##jhhaaaaaaaaaaaabblllliiiissssssssssssssssss#
+   #aahhj##########jhhaaaaaaaaaaaabbnnnniiiissssssssssssssssss#
+   #aahhj##########jhhaaaaaaaaaaaabboooooooossssssssssssssssss#
+   #aahhjjjjjjjjjjjjhhaaaaaaaaaaaabbqqqqqqqqssssssssssssssssss#
+   #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbrrrrrrrrssssssssssssssssss#
+   #aahhhhhhhhhhhhhhhhaaaaaaaaaaaabbbbbbbbbbssssssssssssssssss#
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbssssssssssssssssss#
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbssssssssssssssssss#
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaattttttttttttttttttttttssssss#
+   #aaaaaaaaaaaaaaaaaaaaaaaaaaaaaattttttttttttttttttttttssssss##
    #aaaaaaaaaaaaaaaaauuuaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaavvvvvvv#
    #aaaaaaawaaaaaaaaauuuaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaavvvvvvv#
    #aaaaaaaaaaaaaaaaaauawaaaaaaaaaaaaaaaaauuuuuuaaaaaaaavvvvvvv#
@@ -195,10 +195,10 @@ vale: { legend: {"a": {"h": -34, "say": "moss"}, "b": {"h": -35.2, "pool": "lake
    #aaaaauuuuuaaaaaaaaaaaaawuauaaaaaaaaaaaaaaaaaaaaaaaaa#
    #aaaaaauauaaaaaaaaaaaaaaaaauaaaaaaaaaaaaaaaaaaaaaaaaa#
    #aaaaaauauaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#
-   ###########################WW#########################
-                             #WW#
-                             #WW#
-                             ####` },
+   ############################W#########################
+                              #W#
+                              #W#
+                              ###` },
 drown: { legend: {"a": {"h": -37.2, "ceil": 2.2, "pool": "gallery"}, "b": {"h": -37.2, "ceil": 2.4, "pool": "gallery"}, "c": {"h": -36.5, "ceil": 2.4, "say": "fallen rock, sloping up to the air", "pool": "gallery"}, "d": {"h": -35.8, "ceil": 3.6, "say": "air under the roof, and a white rag on the rope", "pool": "gallery"}, "e": {"h": -35.0, "ceil": 2.8, "say": "a step of rock under the water", "pool": "gallery"}, "f": {"h": -34.3, "ceil": 2.1, "say": "a dry ledge of rock", "pool": "gallery"}},
   tiles: `
  
@@ -286,6 +286,7 @@ Paper.dungeon({
     ...FERNS.map((a, i) => T("vale", "cyl", "fern" + i, a, { size: [3, 2.5, 2], colour: "#7d9a52" })),
     ...[[39.5, 9], [46.5, 7], [41.5, 16], [54.5, 13]].map((a, i) => T("vale", "bones", "bird" + i, a, { z: -36.6, size: [3.4, 1.2, 4.6], solid: true, colour: BONE })), ...TRUNKS.map((a, i) => T("vale", "cyl", "trunk" + i, a, { size: [.7, .7, 7], solid: true, colour: "#6b5237" })),
     T("vale", "plant", "nest", [26, 13], { size: [4, 4, .6], colour: "#a08a55" }), T("vale", "chest", "guardchest", [30, 35], { z: -30 }), T("vale", "body", "deadman", [31, 34], { z: -30 }), T("vale", "barrel", "goldsack", [31.6, 35], { z: -30, size: [.6, .6, .5], colour: RED }),
+    T("vale", "gate", "lowdoor", [31, 57.6], { size: [1, .2, 1.9], solid: true, colour: WOOD }),
     T("vale", "altar", "shelf", [11, 14], { turn: 90, size: [3, .5, .9], solid: true, colour: ROCK }), T("vale", "box", "slabfloor", [13.5, 13.5], { size: [2, 6, .02], colour: "#d9d0b8" }),
     // the flooded tunnel
     T("drown", "chest", "smallchest", [41, 27], { size: [.8, .6, .4] }), T("drown", "body", "drowned", [42, 15]), T("drown", "box", "net", [40, 23.6], { size: [3, .15, 2], colour: "#b9a779" }), T("drown", "box", "net2", [44.4, 23.3], { size: [2.4, .15, 2], colour: "#b9a779" })

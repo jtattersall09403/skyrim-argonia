@@ -123,13 +123,16 @@ def vale():
         m.put(34, y, 2, 1, h=-35.2, pool="lake", say="shallows")
     m.put(34, 24, 22, 2, h=-34, say="black sand")
     for i in range(6):                                                                      # for somebody whose armour sinks: the shore goes down to the bed, and fallen rock goes up from it to the mouth of the tunnel
-        m.put(36, 20 - i, 20, 1, h=round(-35.9 - .7 * i, 2), pool="lake", say="the shore, sloping down to the bed of the lake")
+        m.put(36, 20 - i, 8, 1, h=round(-35.9 - .7 * i, 2), pool="lake", say="the shore, sloping down to the bed of the lake")
     for i in range(4):
         m.put(61 - i, 4, 1, 3, h=round(-37.4 - .7 * i, 2), pool="lake", say="fallen rock, sloping up to the mouth of the tunnel")
+    m.put(44, 15, 18, 11, h=-35.2, pool="lake", say="shallows, with the stones showing")       # under and round the north end of the ledge, further out than a running jump, so that nobody can jump in from up there
+    m.put(44, 24, 12, 2, h=-34, say="black sand")
+    for i in range(6):
+        m.put(44, 14 - i, 12, 1, h=round(-35.9 - .7 * i, 2), pool="lake", say="the shore, sloping down to the bed of the lake")
     for x, y in ((38, 8), (45, 6), (40, 15), (53, 12)):                                     # where the birds stand, two metres deep
         m.put(x, y, 4, 3, h=-36.6, pool="lake", say="a bank under the lake, with the skeleton of a bird lying on it")
     m.put(56, 26, 7, 13, h=-20, say="the ledge")
-    m.put(60, 22, 3, 4, h=-20, say="the ledge, over the water")
     n = 24                                                                                  # the cut path: 24 steps, south down the cleft and back north
     for i in range(14):
         m.put(61, 39 + i, 2, 1, h=round(-20 - 14 * (i + 1) / n, 2), say="steps")
@@ -148,7 +151,7 @@ def vale():
         for y in (12, 15):
             m.put(x, y, 1, 1, wall=1)
     m.put(29, 33, 4, 4, h=-30, say="the top of the rock, 4 metres up")
-    m.put(30, 58, 2, 3, h=-34, ceil=2.2)                                                   # to Red Chimney
+    m.put(31, 58, 1, 3, h=-34, ceil=1.9)                                                   # to Red Chimney
     for _ in range(46):                                                                     # the fern wood
         x, y = r.randint(5, 52), r.randint(26, 54)
         for i in range(r.randint(3, 6)):
@@ -191,22 +194,22 @@ AIR = [(34, 24, 2, 2), (44, 26, 3, 3), (52, 22, 2, 2)]
 ROOMS = {
     "mine": [["1", 22, 37, 13, 11], ["2", 30, 24, 12, 12], ["3", 37, 34, 8, 2], ["4", 37, 36, 5, 6], ["5", 38, 42, 12, 10], ["6", 52, 42, 18, 4], ["8", 72, 39, 8, 7], ["8a", 70, 48, 5, 4], ["9", 80, 41, 14, 9],
              ["10", 94, 47, 10, 11], ["11", 70, 54, 24, 3], ["12", 52, 46, 18, 15], ["13", 27, 54, 25, 3], ["21", 60, 21, 3, 4], ["23", 45, 20, 22, 16]],
-    "vale": [["14", 56, 22, 7, 17], ["14a", 58, 39, 5, 14], ["15", 5, 22, 51, 36], ["16", 29, 33, 4, 4], ["18", 6, 6, 16, 16], ["19", 34, 4, 26, 20], ["R", 30, 58, 2, 3]],
+    "vale": [["14", 56, 26, 7, 13], ["14a", 58, 39, 5, 14], ["15", 5, 22, 51, 36], ["16", 29, 33, 4, 4], ["18", 6, 6, 16, 16], ["19", 34, 4, 26, 20], ["R", 31, 58, 1, 3]],
     "drown": [["20", 26, 23, 14, 3], ["20", 40, 20, 7, 9], ["20", 42, 14, 2, 6], ["20", 47, 21, 13, 5]],
 }
 MARKS = {
     "mine": [["hid", 37, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 72, 48], ["foe", 100, 52], ["foe", 83, 52], ["foe", 47, 30], ["foe", 59, 31], ["foe", 63, 31], ["foe", 62, 24], ["foe", 48, 54], ["foe", 36, 54],
              ["trap", 40, 39], ["trap", 62, 43], ["trap", 96, 55], ["trap", 44, 54], ["work", 44, 33], ["work", 58, 21], ["work", 99, 52], ["ore", 55, 42], ["ore", 61, 42], ["ore", 73, 50], ["ore", 102, 57], ["ore", 68, 50], ["ore", 43, 55],
              ["key", 46, 27], ["prize", 61, 22], ["prize", 46, 51], ["bed", 73, 39], ["bed", 45, 25], ["bed", 63, 33], ["bed", 65, 33]],
-    "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 26, 13], ["trap", 14, 13], ["prize", 11, 13], ["prize", 30, 35], ["stair", 61, 5], ["stair", 30, 60]],
+    "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 26, 13], ["trap", 14, 13], ["prize", 11, 13], ["prize", 30, 35], ["stair", 61, 5], ["stair", 31, 60], ["work", 31, 57]],
     "drown": [["hid", 41, 21], ["hid", 42, 27], ["hid", 45, 22], ["hid", 43, 24], ["prize", 41, 27], ["prize", 42, 15]],
 }
 NAMES = {"mine": "The mine, at 0, -12 and -20", "vale": "The valley, at -34", "drown": "The flooded tunnel, at -37"}
-STATE = {"safiya": "up", "gate": "barred", "key": "no", "box": "down", "wall": "whole", "cartman": "alive", "pick": "no", "hall": "quiet"}
+STATE = {"safiya": "up", "gate": "barred", "key": "no", "box": "down", "wall": "whole", "cartman": "alive", "pick": "no", "hall": "quiet", "low door": "barred"}
 LINKS = [
     ["1", "2", {}], ["2", "3", {}], ["3", "4", {}], ["4", "5", {}], ["5", "6", {}], ["6", "8", {}], ["8", "8a", {}], ["8", "9", {}], ["9", "10", {}], ["10", "11", {}], ["11", "12", {}],
     ["8a", "12", {}], ["12", "6", {}, "climb"], ["6", "12", {}, "oneway", "a fall of 8 metres on to burnt posts, about 130 health"], ["2", "3", {}, "oneway", "a fall on to burnt beams, about 130 health from halfway, and a climb of 5 metres"], ["12", "13", {"wall": "broken"}], ["13", "14", {}],
-    ["14", "15", {}], ["14", "19", {}, "oneway", "a jump of 14 metres into deep water"], ["15", "16", {}], ["15", "18", {}], ["15", "19", {}], ["15", "R", {}], ["19", "20", {}], ["20", "21", {}], ["21", "23", {}],
+    ["14", "15", {}], ["15", "16", {}], ["15", "18", {}], ["15", "19", {}], ["15", "R", {"low door": "open"}], ["19", "20", {}], ["20", "21", {}], ["21", "23", {}],
     ["3", "23", {"gate": "open"}], ["1", "out", {"safiya": "beaten"}, "oneway", "finished"]]
 ACTS = [
     {"at": "6", "do": "take the pickaxe out of the first vein", "if": {"pick": "no"}, "set": {"pick": "yes"}},
@@ -218,6 +221,7 @@ ACTS = [
     {"at": "23", "do": "beat Safiya and take her key", "if": {"safiya": "up"}, "set": {"safiya": "beaten", "key": "yes"}},
     {"at": "23", "do": "wind up the box", "if": {"safiya": "beaten", "box": "down"}, "set": {"box": "up"}},
     {"at": "23", "do": "open the box", "if": {"key": "yes", "box": "up"}, "set": {"box": "open"}},
+    {"at": "15", "do": "lift the bar of the plank door in the south wall", "if": {"low door": "barred"}, "set": {"low door": "open"}},
     {"at": "23", "do": "lift the bar, whether Safiya is dead or not", "if": {"gate": "barred"}, "set": {"gate": "open"}}]
 PLAY = {"start": "1", "exit": "1", "goal": "out", "state": STATE, "links": LINKS, "acts": ACTS, "needed": ["beat Safiya and take her key"]}
 
@@ -231,8 +235,8 @@ BOXES = [["1", 22, 37, 13, 11, 0, 9], ["way in", 34, 36, 2, 1, 0, 2.2], ["2", 30
          ["5, way out", 50, 45, 2, 2, -12, -10], ["6 and 12", 52, 42, 18, 19, -20, -5], ["6, east end", 70, 42, 2, 2, -12, -9.8], ["8", 72, 39, 8, 7, -12, -9.4], ["8a, steps", 74, 46, 1, 2, -11.4, -8.4],
          ["8a", 70, 48, 5, 4, -10.2, -6], ["9", 80, 41, 14, 9, -12, -10.1], ["10", 94, 47, 10, 11, -12, -7], ["11", 70, 54, 24, 3, -20, -9.4], ["11, first hole", 83, 52, 2, 2, -15.4, -13.2],
          ["11, second hole", 72, 57, 2, 2, -19, -16.8], ["13", 27, 54, 25, 3, -20, -17.2], ["13, the hole", 43, 54, 3, 2, -31, -20],
-         ["14", *V(56, 22, 7, 17), -20, -8], ["14a", *V(58, 39, 5, 14), -34, -17.4], ["15", *V(4, 4, 52, 54), -34, -8], ["19", *V(34, 4, 28, 22), -40, -8], ["18", *V(6, 6, 16, 16), -34, -30], ["16", *V(29, 33, 4, 4), -34, -30],
-         ["R", *V(30, 58, 2, 3), -34, -31.8], ["sky hole, north", *V(24, 12, 6, 6), -8, 7], ["sky hole, west", *V(12, 40, 5, 5), -8, 6], ["sky hole, over the lake", *V(44, 10, 6, 5), -8, 4],
+         ["14", *V(56, 26, 7, 13), -20, -8], ["14a", *V(58, 39, 5, 14), -34, -17.4], ["15", *V(4, 4, 52, 54), -34, -8], ["19", *V(34, 4, 28, 22), -40, -8], ["18", *V(6, 6, 16, 16), -34, -30], ["16", *V(29, 33, 4, 4), -34, -30],
+         ["R", *V(31, 58, 1, 3), -34, -32.1], ["sky hole, north", *V(24, 12, 6, 6), -8, 7], ["sky hole, west", *V(12, 40, 5, 5), -8, 6], ["sky hole, over the lake", *V(44, 10, 6, 5), -8, 4],
          ["20, mouth", 26, 23, 14, 3, -37.2, -32.2], ["20, wide room", 40, 20, 7, 9, -37.2, -32.2], ["20, dead end", 42, 14, 2, 6, -37.2, -35], ["20, last part", 47, 21, 13, 5, -37.2, -32.2], ["21 and 22", 60, 21, 3, 4, -39, -12],
          ["23", 45, 20, 22, 16, -12, -4], ["23, south-west corner", 45, 36, 7, 4, -12, -4], ["3, the gate", 42, 33, 3, 2, -12, -9.6]]
 OPEN = [["1", "way in"], ["way in", "2"], ["2", "3"], ["3", "4"], ["3", "3, the gate"], ["2", "4"], ["2", "3, the gate"], ["3, the gate", "23"], ["4", "5"], ["5", "5, way out"], ["5, way out", "6 and 12"], ["6 and 12", "6, east end"], ["6, east end", "8"],
@@ -245,7 +249,8 @@ def plan():
     levels = [{"name": NAMES[k], "rooms": ROOMS[k], "ways": [], "marks": [[m, x + .5, y + .5] for m, x, y in MARKS[k]]} for k in ROOMS]
     d = {"id": "ninth-shaft", "name": "Ninth Shaft", "levels": levels, "boxes": BOXES, "open": OPEN, **PLAY}
     (HERE / "plan.json").write_text(json.dumps({"dungeons": [d]}, indent=1) + "\n")
-    back = {**d, "id": "ninth-shaft-from-red-chimney", "name": "Ninth Shaft, by way of Red Chimney", "start": "R"}
+    back = {**d, "id": "ninth-shaft-from-red-chimney", "name": "Ninth Shaft, coming back by way of Red Chimney", "start": "R",
+            "state": {**STATE, "low door": "open", "wall": "broken"}}                          # the door is barred on the valley's side, and nobody reaches that side without the plank wall broken or the gate open
     (HERE / "plan-from-red-chimney.json").write_text(json.dumps({"dungeons": [back]}, indent=1) + "\n")
 
 
