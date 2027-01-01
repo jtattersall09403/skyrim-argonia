@@ -70,5 +70,7 @@
   "A strongbox comes up a well on a chain when you turn a handle.",
   "A slab, three stones and some rotten boards fall, each once. The water never moves."
  ],
- "differs": {}
+ "differs": {
+  "outpost-1-m75": "Ninth Shaft is short and plain. Nothing in it works by a rule that you have to find out, and its dangers are people and animals that you fight. Bled Root is long, and everything in it comes back to one huge worm."
+ }
 }
