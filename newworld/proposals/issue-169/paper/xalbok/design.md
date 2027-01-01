@@ -431,7 +431,7 @@ The quest isn't finished until the first three have been read as well. Somebody 
 `mn05`, *The House of the Eye*. The needs are met at 2, 7, 11, 19 and 21, and the way out at 26 ends this part of it. [One command](../../../../../docs/design/paper-playtest.md) puts the two side by side.
 
 - All five tablets are on the way through, so nobody reaches the end without them. Each counts once it's been read, sent or not, in any order.
-- The five tablets' words, the Unbound's jar and the warriors' wall are what the quest must have. The dead man and his letter are beside them and can be missed.
+- The five tablets' words are what the quest must have. The dead man, his jar and his letter can be missed.
 - Nedhiel waits on the broken jetty. She doesn't come inside. She has never brought anybody here before, and she still stands there after she's felt the island shake. Somebody who swam finds nobody.
 
 ## Each room, in the order it's walked
