@@ -83,11 +83,11 @@ Only what the page leaves out, or says more loosely.
 
 **5. The bunk room.** They're the three whose turn it is to rest. All three have 170 health. A power attack from a warrior does 58 and an arrow from hiding 133, so a sleeper doesn't die in one ordinary blow. A very good sneak thief with a dagger may manage it, because Skyrim allows that.
 
-**6. The walkway and the archer.** She's chipping iron out of the rock, which is the tapping. That's where the three pieces in her sack come from. Four things make her notice somebody: the first use of any of the three veins in the cavern (two on the walkway and one under her ledge), landing on the burnt posts, a hit, and stepping onto her ledge, where nobody can stand more than four metres from her. Nothing else does. Footsteps on the walkway, a miss, and somebody walking through the foreman's room all leave her at work. The nearest a walker comes to her in that room is about five metres. Each of the four also makes her shout, and so does her death, so that nobody can kill her too fast for it. She never leaves the ledge. The way on is the opening at the east end of the walkway. Once she's noticed you she shoots at the walkway and at the cavern floor until she's dead.
+**6. The walkway and the archer.** She's chipping iron out of the rock, which is the tapping. That's where the three pieces in her sack come from. Four things make her notice somebody: the first use of any of the three veins in the cavern (two on the walkway and one under her ledge), landing on the burnt posts, a hit, and stepping onto her ledge, where nobody can stand more than four metres from her. Nothing else does. Footsteps on the walkway, a miss, and somebody walking through the foreman's room all leave her at work. The nearest a walker comes to her in that room is about five metres. Each of the four also makes her shout, and so does her death, so that nobody can kill her too fast for it. She never leaves the ledge: the walking mesh stops at the top of the steps. She works by a stub of candle behind a spur of rock, so from the walkway you hear her and don't see her. The way on is the opening at the east end of the walkway. Once she's noticed you she shoots at the walkway and at the cavern floor until she's dead.
 
 **7. The loose slab.** It falls a second and a half after the first stroke, once. It breaks up on the boards against the rock wall, so the way past is open and so is the vein. Pushing the wedge in stops it for good. The order is: kill the archer, push the wedge in, mine. Somebody who mines the first vein and goes on without the second loses three pieces of iron, and there are enough without it.
 
-**8. The bed.** Skyrim refuses sleep with an enemy near, and the archer is near.
+**8. The bed.** It's hers. Skyrim refuses sleep with an enemy near, so it's only of use once she's dead. The page leaves it out.
 
 *From her ledge down to the cavern.* The plank wall is still shut, so the cart track is the way on. If the man at the brake is alive, he sees you in the tunnel and lets the cart go. You step out of its line on the cavern floor, or into the lower hole, and the wall is broken. Then you can go straight on to the valley, and you've missed only the vein at the top of the track. If he's dead, you walk up and pull the brake yourself.
 
@@ -122,7 +122,7 @@ Only what the page leaves out, or says more loosely.
 - *Warned,* in any of these ways: Safiya walks to the north spot, from where she can see the top of the well. The big man stands four metres south of it, and so does the Khajiit when he has no more stones to drop.
 - *Not seen:* the two at the saw have their backs to you, and Safiya is at the south end of her platform, from where the skeleton hides the top of the well.
 
-**24. The strongbox.** It's locked, it's under the water until it's wound up, and Safiya has the key. The handle that winds it up is beside the top of the well.
+**24. The strongbox.** It's locked, it's under the water until it's wound up, and Safiya has the key. Nobody can take it from her while she's alive: it's put on her body as she dies. The handle that winds it up is beside the top of the well.
 
 **25. The gate.** It opens once the chain is off, and stays open.
 
@@ -146,14 +146,14 @@ So each side is mostly safe while she's at the other end, and stops being safe w
 
 **First half: the big man.** He has 460 health and the Khajiit 170. His hammer does 66 through armour and the pole 39. A warrior needs about sixteen blows, two each time the hammer misses, so about 40 seconds. An archer needs six arrows when the first is from hiding, and a mage four spells from both hands.
 
-**Second half: Safiya.** She has 870 health. She puts down the crossbow and comes down the steps when the big man falls, which takes five seconds. She also comes down if she's lost half her health. If somebody reaches her platform first, she puts the crossbow down and fights them there. The Khajiit fights on if he's still alive.
+**Second half: Safiya.** She has 870 health. She slings the crossbow and comes down the steps when the big man falls, which takes five seconds. She also comes down if she's lost half her health. If somebody reaches her platform first, she fights them there with the sword and the hook. **If somebody is where she can't reach them,** on the skeleton, a wall or a stack of crates, she takes the crossbow up again within two seconds and shoots until they're down. The skeleton gives no cover to somebody who's on top of it. The Khajiit fights on if he's still alive.
 
 | Her attack | What you see | What to do | The opening |
 |---|---|---|---|
 | Crossbow bolt, 66 through armour | It comes level. "There you are." | Get the skeleton in between | The time she takes to walk |
 | Two cuts, 39 each | "One. Two." | Wait for the second | 2 blows |
 | The hook, 66, a heavy blow that staggers | "Give me that." | Step to her right | 3 blows |
-| A running blow with both, 66 | "Got you!" | Put a corner of the skeleton in her way | 3 blows |
+| A heavy blow at the end of a run, 66 | "Got you!" | Put a corner of the skeleton in her way | 3 blows |
 | A drink, once, for a quarter of her health | She backs off. "Wait." | Hit her | 2.5 seconds |
 
 **Standing still and hitting.** It doesn't work for anybody. In the open a bolt comes every five seconds, and both of the others arrive within three seconds. An archer, with 196 health, is dead at about eight seconds with the big man still up. A mage, with 172, is dead at about six. A warrior, with 268, lasts about 25 seconds and needs 40.
@@ -213,7 +213,7 @@ The files behind this table are [what's in Skyrim and our mods](../../../../../d
 | The cups on a string | Skyrim's tripwire, held cups hung in a row, a sound, and three people woken. No new model | Skyrim does it | Hanging bones |
 | The archer works and takes no notice of you | Skyrim's ambush script (`masterAmbushScript`). While it waits she starts no fight, and a hit or an unseen box wakes her. The box takes in the ledge. She works at one of Skyrim's mining markers, with a pickaxe | Skyrim does it. Needs a trial, for whether she stays at her work | She stands at the edge with her back to the steps |
 | She shouts a warning | The same waking plays her shout and turns on one switch, which the man at the brake reads. Her death turns it on as well | Skyrim does it | The same |
-| A light goes out and arrows come | The lamp is switched off and she's woken by the first use of a vein | Skyrim does it. The vein as a switch needs a trial | An unseen box in front of the vein |
+| The tapping stops and arrows come | She's woken by the first use of a vein | Skyrim does it. The vein as a switch needs a trial | An unseen box in front of the vein |
 | The slab, the wedge and the heap of grit | Skyrim's rigged rockfall, set off as its other rockfalls are, with our fixed harm in a box under it. Using the wedge switches the rockfall and the box off. The grit is a held heap of rubble. What's left of the slab lies against the wall, off the way | Skyrim does it. Needs a trial, for where the pieces lie | The fallen pieces vanish in the dust |
 | The man at the brake in one of two places | He's placed twice and one is switched on by the crack's first step | Skyrim does it | He's always at the brake |
 | The man with the shovel | One man in the hole, with the same ambush script as the archer and an unseen box across the track outside. We haven't found a movement for shovelling in our files | Skyrim does the ambush. The shovelling needs a trial | He works at the heap with the pickaxe, at a mining marker |
@@ -245,6 +245,8 @@ The files behind this table are [what's in Skyrim and our mods](../../../../../d
 | Nobody attacks when you climb out behind them | The three are held back by a script until one is hit or sees you. Skyrim's own people might notice at once | Needs a trial | They don't attack until one of them is hit or you walk into an unseen box round the saw |
 | The stones | The block on the edge is switched off, and one of Skyrim's falling rocks is let go above the water. Nobody pushes anything. Two seconds after the shout, an unseen box over the wall above the niche does our fixed harm, whether the rock touches anybody or not | Skyrim does it. Needs a trial | No rock is seen falling. There's a crash and a splash, one block is gone from the edge, and the same box does the harm |
 | Safiya walks between three spots | A script sends her after each shot | Needs a trial | She walks every six seconds |
+| Safiya takes the crossbow up again | The same script, when the player is more than two metres above the floor and off her platform, or she can't get to them for two seconds | Needs a trial | The Khajiit keeps a bow for it and stays back in that half of the fight |
+| The key can't be stolen | The script that runs as she dies puts it on her body | Skyrim does it | The same |
 | Her hook | A power attack with the left hand, which staggers if her kind of body's does | Skyrim does it | An ordinary blow |
 | She says a line with each attack, and drinks once | The hall's script plays the line as the attack starts. At a quarter of her health it has her step back and drink | Needs a trial | No lines and no drink. You read each attack from her body |
 | She comes down when he falls | The script changes her weapons and lets her use the steps. Her crossbow is taken from her, and one that was lying hidden on the platform is switched on for you to take. Her death does the same, if it comes first | Skyrim does it | She has only the sword, and the crossbow is on her body |
@@ -381,3 +383,11 @@ It passed its walk. The rules review had two serious faults and the builders' ch
 
 - **The frogs that stop near an alit.** They're how you find the alits in the ferns. With the cart that makes two things of known parts, each with a plainer version. The lead kept both.
 - **How far somebody in heavy armour can walk on one breath.** It's worked out at a run, and the trial swim settles it.
+
+**After the fifth reading.** Its walk and its build reading passed. The rules reading found three things, and all are mended above:
+
+- **Safiya takes the crossbow up again** when somebody is where she can't reach them, so climbing the skeleton isn't a safe place to kill her from.
+- **Her key is put on her body as she dies,** so nobody can pick her pocket and leave without the fight.
+- **The archer has no light in view.** An archer by a light across a drop is the Pitch Cut's, and with the way up the well and the gate seen early it made three jobs in common. Now you hear her and can't see her.
+
+The harm boxes over the burnt beams and posts ask first whether the player has fallen, so walking or climbing down there costs nothing. The string tunnel is 2.6 metres high, for the jump. Nobody made the slab or the boards as a trap: they're rot, and the smugglers left them because they keep strangers out. The door that loads the mine is at the frame on the hillside, and the frogs are a recording on the hillside side of it. The string is a run of Skyrim's own trip wire.
