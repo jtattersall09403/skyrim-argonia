@@ -380,7 +380,7 @@ The quest isn't finished until the first three have been read as well. Somebody 
 
 *Under her painted hand, in the narrow place beyond the stone. Cut in the tablet's own stone and painted, so it shows as the picture does.*
 
-> The kings built their house over deep water and were proud of it. The roots were there first. Every tree sends one down, however far it has to go. They meet in the dark and close round the Eye like fingers.
+> The kings have another house, far greater than this one. They built it over deep water and were proud of it. The roots were there first. Every tree sends one down, however far it has to go. They meet in the dark and close round the Eye like fingers.
 >
 > They let me down on a rope to draw it. I could hear the house above me creak. I could hear my own blood. I've never been so far from a fire.
 
