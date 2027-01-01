@@ -1,14 +1,14 @@
 # Xal-Bok: the idea
 
-You raise and lower the water inside a drowned pyramid, and every change opens some ways, drowns others and moves whatever floats. Its middle is one great shaft with a landing at the top, halfway and at the bottom, and the wheel on each landing brings the water to that landing. A great barge that once carried stone floats in the shaft and comes with the water, so its deck is your bridge at whichever landing you've chosen. The halls off the shaft fill and empty with it.
+You raise and lower the water inside an old pyramid, and every change opens some ways, drowns others and moves whatever floats. In the middle is one great shaft with a landing at the top, halfway and at the bottom, and the wheel on each landing brings the water there, along with a great barge whose deck is your bridge to the doors across from you. The halls off the shaft fill and empty with it.
 
-**The water.** None comes in and none goes out. The wheels lower a block of stone as big as a house into a second well joined to the shaft, which pushes the water up, or haul it out again, which lets the water sink.
+**The water.** None comes in and none goes out. The wheels lower a stone as big as a house into a second well joined to the shaft, which pushes the water up, or haul it out again, which lets the water sink.
 
-**A puzzle.** There's a hatch in the floor of the shaft: when the shaft is full the weight of the water holds it shut, and when it's empty the barge comes down and sits on it. The stone bridge that slides out across the shaft halfway up isn't only for walking on, so slide it out while the barge is above it, let the water go, and the barge is left sitting on the bridge.
+**A puzzle.** There's a hatch in the floor of the shaft: when the shaft is full the water's weight holds it shut, and when it's empty the barge is sitting on it. Slide out the stone bridge halfway up while the barge is above it, let the water go, and the barge comes to rest on the bridge.
 
-**Another.** A hall has doors high in its walls, a floor of logs, and a bolted trapdoor in the floor with nothing under it but rock. The whole floor is a raft: draw the bolt, fill the hall from the shaft, swim in underneath and come up through the trapdoor, level with the high doors.
+**Another.** A hall has doors high in its walls, a floor of logs, and a bolted trapdoor with nothing under it but rock. The whole floor is a raft: draw the bolt, fill the hall, swim in underneath and come up through the trapdoor, level with the high doors.
 
-**The boss.** Through bars at the bottom of the shaft you see an old champion's bones lying in armour under the water, and emptying the shaft lets him get up. He fights with a sword, then gets up again with a two-handed mace, slower to rise each time he falls, until you reach the wheel while he's down and bring the water back over him, which also lifts you to the way out.
+**The boss.** Through bars at the bottom of the shaft you see a dead Argonian champion lying in armour under the water, and emptying the shaft lets him get up. Each time he falls he gets up again, the second time with a two-handed mace, until you reach the wheel while he's down and bring the water back over him, which also lifts you to the way out.
 
 ---
 
@@ -30,5 +30,7 @@ You raise and lower the water inside a drowned pyramid, and every change opens s
 **Jumping on the barge as it starts.** Nothing stops you. The wheel is on the landing, so you're never on the deck when you turn it. Whether a moving deck carries you hasn't been tried. If it doesn't, you end up in the water beside it, and no puzzle needs it.
 
 **Swimming under it as it comes down.** It kills you if you stay there. It comes down slower than you swim, with two metres of open water all round it, and the bottom wheel is in a niche that it can't reach.
+
+**How he can be beaten.** He takes longer to get up each time he falls. The first time is too short for anybody to reach the wheel. The second is long enough for somebody who runs straight there.
 
 **Going in any order.** Somebody who dives first finds the hatch and can't lift it. Somebody who empties the shaft first finds the barge on top of it. What gives it away is a pair of worn grooves across the top of the bridge, as far apart as the two keels under the barge. Somebody who swims under the log floor first finds the trapdoor bolted from above. What gives that one away is the line that high water has left on the walls, level with the doors.
