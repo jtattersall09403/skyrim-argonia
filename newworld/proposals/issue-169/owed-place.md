@@ -1,0 +1,68 @@
+# Main quest 5: what the next game session owes for Xal-Bok, Lake Ulaish and Truowa
+
+Nothing here is built. The steps are in order. Everything is for issue 169 (ask i169-2 is the site, i169-3 is Basket Willow).
+The lake monsters are measured against the lake bed's rule, not against the built ground, so step 3 begins with a measurement.
+
+## 1. The world's names follow the record
+
+| What | Source |
+|---|---|
+| The place `outpost-9-m85` is now Xal-Bok, a sunken ruin. Its name and its type of map marker change. Run the `markers` step of skill `world-markers`, and commit the plugin and its form ids. | `newworld/story/data/db/place.jsonl`, `tools/newworld/world/mapdata.py` |
+| Its named cell changes from `ANWBasketWillow` to `ANWXalBok`. The travel menu already names the new one, so the cell and the menu must go onto the play machine in the same update. Run `python3 -m tools.newworld.travel_menu check --plugin <plugin>` against the fresh `teleports.json`. | `newworld/sources/travel/menu.json` |
+| The island stays. No order to remove it is left in any record. Lay nothing on it that removes or lowers it. | `newworld/sources/research/places/heartland.json` (`outpost-9-m85`, `made.brief`) |
+
+## 2. Xal-Bok on its island
+
+1. Read the built heights of the island. The record says 82 by 94 metres from the map, and the ground doesn't move. If a door or the landing can't be seated on it, the owner has to order the ground edit first (`newworld/sources/ground_ordered.jsonl`).
+2. Build the outside from the kit `xanmeer-stone`: a stepped foot at most 46 metres square, the waist, and the stone bowl leaning outward on top. The great door, the eye over it and the landing face Truowa (bearing 136 from the island). Source: the record's `made`.
+3. Make the landing for Nedhiel's boat on that side, with a dry walk from it to the door. Source: the record's `quest_needs`, asked by mn05.
+4. Take the wild plants and creatures off the ground that the pyramid covers (skills `world-plants`, `world-creatures`).
+5. Build the inside from `drowned-xanmeer` to the dungeon lane's design (`newworld/sources/dungeons/outpost-9-m85.json`). The mn05 needs are the five carvings, the jar, the dead Unbound man and his letter.
+6. When the dungeon is settled, give the record's `gives` its boss and its other prizes. Today it names only the Carver's Gourd and the drowned trader's bundle, and the gourd came from the dungeon plan.
+7. Put it on the far landscape and the world map (`lod.sh catch-up`).
+
+## 3. The monsters in the lake
+
+Plan: `newworld/proposals/issue-169/lake-monsters.json`. Written and proved by `lake_monsters.py` beside it (`--check`). It has 42 spots and 50 creatures, all at D4:
+
+| Where | What |
+|---|---|
+| A ring 92 metres from the island's centre | 16 crocodiles, half of them bulls |
+| Three rows across the line from Truowa, 175, 255 and 345 metres out | 15 crocodiles |
+| Deep water, 300 metres towards Truowa and two more spots west and east | 3 swamp leviathans |
+| The gaps to the four nearest islets (the nearest is 146 metres) | 4 bull crocodiles |
+| Near the line and the gaps | 8 slaughterfish, 4 giant leeches |
+
+The widest gap that any swimmer can find, from any land, passes 18.7 metres from a crocodile or a leviathan. No wamasu is used: the one we hold that can swim can't attack in water (`docs/research/skyrim/minor-place-promises.md`, 1b).
+
+1. First read which creatures already stand in those cells, and the built depth at every spot.
+2. Measure how far off the crocodile and the leviathan notice a swimmer. The spacing is made for 20 metres. If it's less, add rows until `--check` passes at the measured figure (`NEAR`).
+3. Measure that the two kinds don't fight each other.
+4. Add one operation to the creature patches that places a creature at a given spot. None of today's operations does. It wasn't written now because changing that code makes every cell lay again. Source to write the rows into: `newworld/sources/ecology_patches.jsonl`.
+5. Lay them with `tools/newworld/edit.sh creatures --why ... --cells ...`, those cells alone.
+6. Check that nothing hostile stands within 30 metres of the island's shore or 40 metres of Truowa's water. Nedhiel's crossing is a fade, so the boat itself needs nothing cleared.
+
+The swamp leviathan is now in the lake's roster (`newworld/sources/ecology/regions/lake-ulaish.json`). That alone places none.
+
+## 4. Truowa, which isn't built
+
+The quest can't be played until this much of it stands. Source for every row: `newworld/sources/research/places/heartland.json`, record `truowa` (`quest_needs` asked by mn05, and `gives`).
+
+- The quay stair, from the front landing to the street.
+- The Half-Stair half way up it: one drinking room open to the stair with no door, a counter, and a rented room behind. Hums-at-Dusk (Argonian man) sells ale, willow beer and brandy there every evening. The quest asks for three drinks, so he must carry at least three.
+- Nedhiel's net-loft over the first fishers' berth, and her boat in that berth. The quest lane owns her as a person.
+- A walk from her seat to her boat with no door, jump or swim. Prove it with `python -m tools.places reach truowa --from <her seat> --to <the berth>`.
+- Sounds-the-Lake (Argonian man), raft-master. He needs the service `boat-stop` with Helstrom among its destinations.
+- People who can be asked about the island and Nedhiel: those two, the quay merchant, the smith, the herb seller, the watch captain and the tree-minder.
+
+**Helstrom needs no change.** Poles-Upriver already has Truowa among her destinations (`newworld/places/helstrom/people.jsonl`) and already says "Truowa thirty" in her talk. Her ride isn't offered in the game because nobody in Truowa can send the player back (`return_operator` in `tools/places/build.py`). Once Sounds-the-Lake is placed, build her again and check that the ride is offered both ways.
+
+## 5. Basket Willow's things
+
+- The Green Shield now grows at Spear Willows, still on its stem at the look-out (`newworld/sources/research/places/northwest.json`, `outpost-m21-m74`). It's owed when Spear Willows is built.
+- The aunt's eel pie and willow beer are sold at the Half-Stair.
+- The room to let, the fishing and the cooking fire are not replaced. Truowa, Heartwood and Marzai have them.
+
+## 6. Pages
+
+The Atlas and the story explorer both need republishing by the lead (`python3 tooling/pages.py owed`).
