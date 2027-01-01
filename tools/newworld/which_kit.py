@@ -82,7 +82,8 @@ def words(score: dict | None) -> str:
         return "NEVER SCORED: read it against its studies first, then bring it to 95"
     how = f"{score['passed']} of {score['of']} scenes and rooms passed" if "of" in score else score["from"]
     return (f"{score['is']:g} of 100, {how}, {score['at']}: "
-            + ("at the bar" if at_bar(score) else "UNDER 95: bringing this kit to 95 is part of building the place"))
+            + ("at the bar" if at_bar(score) else "UNDER 95: bringing this kit to 95 is part of building the place" if score["is"] < BAR
+               else f"{score['of'] - score['passed']} NOT PASSED YET: bringing them to 95 is part of building the place"))
 
 
 def short(score: dict | None) -> str:

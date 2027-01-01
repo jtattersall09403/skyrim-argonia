@@ -64,6 +64,9 @@ def test_a_kit_under_the_bar_is_brought_up_with_the_place(tmp_path):
     kits["reed"]["score"] = {"is": 84.4, "passed": 1, "of": 3, "at": "2027-01-01", "short": {"Hall": 70, "Loft": 84}, "unread": ["Den"]}
     said = "\n".join(w.answer("a", REC, kits, r))
     assert "84.4 of 100, 1 of 3" in said and "UNDER 95" in said and "Hall 70, Loft 84; never read: Den" in said and "AND:" in said
+    kits["reed"]["score"] = {"is": 95.4, "passed": 2, "of": 3, "at": "2027-01-01", "short": {"Hall": 91}, "unread": []}
+    said = "\n".join(w.answer("a", REC, kits, r))
+    assert "1 NOT PASSED YET" in said and "UNDER 95" not in said and "AND:" in said
     kits["reed"]["score"] = {"is": 96, "passed": 3, "of": 3, "at": "2027-01-01", "short": {}, "unread": []}
     said = "\n".join(w.answer("a", REC, kits, r))
     assert "at the bar" in said and "AND:" not in said
