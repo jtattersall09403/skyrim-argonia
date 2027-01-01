@@ -1,0 +1,11 @@
+# Xal-Bok: the idea
+
+There's a barge inside the pyramid, and you send it up and down by changing the water. A great square shaft runs from the entrance hall to far below the lake. The old Argonians used it as a lift for their stone: they let the lake in to raise the barge, and let the water out into the caves underneath to lower it. There's a landing at the top, one in the middle and one at the bottom, each with a wheel, and whichever wheel you turn brings the water and the barge to that landing, even if you had to swim down to reach it. The barge's deck is your bridge to the doors on the far side, which are too high above the water for a swimmer, and the halls off the shaft fill and empty with it, so rafts in them rise and sink, rooms you've walked through are drowned and ledges you couldn't reach are a short swim away.
+
+**A puzzle.** You let all the water out to look for a way further down, and find nothing but bare walls and the barge sitting on the floor. It's sitting on the way down, so fill the shaft again and swim down through the hole that it was covering.
+
+**Another.** At the top landing there's a heavy stone door with no lever, only a thick beam that sticks out from it over the shaft, well above the barge's deck. On the middle landing a stone statue of a king stands on rails that run to the edge: push him on to the barge, bring it to the top, and his head lifts the beam and the door with it.
+
+**The boss.** He's the old kings' champion, a huge dead Argonian man with a two-handed mace, and you fight him on the floor of the lowest hall among rafts loaded with blocks of stone, which you get behind. When he falls the lake comes in and lifts you and the rafts to a ledge high round the walls, where he gets up again with a bow, and the rafts that you hid behind are now your way across to him.
+
+**Where it's already done:** Nchardak, in Skyrim's Dragonborn expansion, moves the water in one hall between three heights that the player sets; Sirenroot, a mod we have, raises water to lift the player to a higher floor and slides big stone blocks with the same kind of script, which is how the barge would move in step with the water (nobody has joined the two yet, so that's the first thing to try, and bars shut off the landings while it moves so that nobody rides it).
