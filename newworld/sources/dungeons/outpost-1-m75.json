@@ -38,7 +38,7 @@
   "A giant centipede bursts out of a soft wall three seconds after you step into a hollow.",
   "A zealot with a shield is already standing in the one space where you could hide.",
   "A bigger voriplasm slides out of a side room behind you, halfway down a long gallery.",
-  "Leeches lie half sunk in mud like roots. They wake when you step near."
+  "Leeches lie still in the mud round a chest. They wake when you step near."
  ],
  "enemies": [
   "One rootworm, never killed, that is the danger, the way about and the tool.",
@@ -54,7 +54,7 @@
  "boss": [
   "An old gatherer with a long axe attacks beside the worm's bowl. Both of you have a handle that pours sticky sap on the road between you. Hold them in it as the worm comes.",
   "A dreugh in a round cave, kept by the families for its wax until it was too big to get out. It always faces you. Stick it to the floor with sap and hit it from behind. A small barred door is the way out.",
-  "Listens-Below, a behemoth who talks, in a hall with four pillars and a ledge that their arms reach. First drop hanging cups of sap on them. Then throw sap. Then sap also brings the worm through them, if no pillar is in its way."
+  "Listens-Below, a behemoth who talks, in a hall with four pillars. They uncover two bowls to drink and the worm beats on the wall. First drop hanging cups of sap on them, then throw sap. At last thrown sap brings the worm through them too."
  ],
  "found": "A gatherer's sap pot, lying by a dead gatherer halfway through. The sap thrown from it holds people and beasts, calls the worm, fills dry bowls and mends a floor.",
  "people": [
@@ -67,7 +67,7 @@
  "best": "At the benches, when you see what the people were waiting for and walk into the mouth of the thing that has been killing you.",
  "ends": "You kill Listens-Below, take the key from the body and open a small room. Then you ride home in the worm and come out through a bank of mud beside where you started. The worm slides back down and the mud shuts the hole.",
  "prize": "The First Tap, a hollow bronze spike that takes health from whoever it stabs, with a chest of gifts and the last skin of sap. You keep the sap pot.",
- "shape": "Six levels of a root, down to 50 metres. One round road goes down through all of them. Each level's rooms open off it. Smooth humps stop a person but not the worm.",
+ "shape": "Six levels of a root, down to 50 metres. The worm's road goes down through all of them. Each level's rooms open off it. Smooth humps stop a person but not the worm.",
  "light": "Brown sap like glass that glints in your torch. The homes have small lamps, the cave has none, and the zealots' road has one oil lamp at each end.",
  "sound": "A rumble and then falling dust, about every half minute. It stops on the upper road once the lower one is open. It can't be heard in the last quiet room.",
  "moves": [
@@ -77,7 +77,9 @@
   "A floor that breaks and a ledge that falls.",
   "A log full of spikes that swings into a hollow.",
   "A slab of stone that takes five seconds to push open.",
-  "A roof and a way in that fall shut behind you, each once."
+  "A roof and a way in that fall shut behind you, each once.",
+  "Cups of sap on cords that fall in the last fight.",
+  "Two handles that each pour sap over the road."
  ],
  "differs": {
   "gemin": "One huge beast is the danger here. You learn to call it, ride it and use it. In Gemin many blind creatures hunt by sound and you keep quiet. There you take away your own cover. Here you're given a tool.",

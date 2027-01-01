@@ -75,7 +75,7 @@ The worm turns round only where the road is wide: the foot of the round road, th
 
 **It fits.** The worm is 3.2 metres across and 14 long. The program that writes the plan goes along every metre of its road and measures how near the rock comes to the middle of it. It never comes nearer than 1.5 metres, which is enough because a worm is soft. It leaves out the last six and a half metres at each end of a part, where one map stops and the next goes on, and the way up to the bank, which no map draws. Those have to be drawn to the same width. Part 8 is as wide as the rest. An opening that the worm breaks is as wide as its road.
 
-**Why it can't break the black sap from the road.** The black sap is in the side wall of a road four metres wide. A worm 14 metres long can only slide along it there. Coming through the hearth room it has a straight run of more than ten metres and hits it head first. Clay, boards and bark give way to less. The black sap in the heart's wall is at the end of a short straight piece of the same kind and takes it longer: it has been beating on that since the player came in.
+**Why it can't break the black sap from the road.** The black sap is in the side wall of a road four metres wide. A worm 14 metres long can only slide along it there. Coming through the hearth room it has a straight run of more than ten metres and hits it head first. Clay, boards and bark give way to less. The black sap in the heart's wall is at the end of a short straight piece of the same kind and takes it longer: it has been beating on that since the lids came off the bowls in there.
 
 **At each bench the room is open to the road** where the worm's mouth stops, with two worn steps down. The program walks it on the squares of the plan, with no step higher than 0.6 metres: 10 squares at the benches, 6 at the landing, 4 at the last bench and 5 on the bank once the mud has gone, and back again at each.
 
@@ -85,14 +85,15 @@ The worm turns round only where the road is wide: the foot of the round road, th
 |---|---|---|
 | The old gatherer's alive | The old gatherer keeps the bowls at the top and bottom of the round road full | Runs up and down between them. It turns round at the bottom one. Nothing else is nearer |
 | The old gatherer's dead (14 to 20) | Drips at the old gatherer's bowl, the benches and the landing. Each takes about two minutes to fill | The bottom bowl is empty, so it goes on down. It goes from one bowl to the next. In between it lies in its hole at the bowl hall, as near as it can get to the bowls in the side room |
-| A bowl is carried (19) | In the player's hands | Comes for whoever's carrying it |
+| A bowl is carried (19) | On the player | Comes for whoever's carrying it |
 | A bowl is put down within four metres of the clay (19) | On the floor | Goes at it so hard that it can't stop, so it breaks through. It goes on round part 4 to the landing, drinks there and takes up its round again |
 | A bowl is put down anywhere else (19) | On the floor | Drinks it dry and goes back to its hole. If that's less than seven metres from the clay, its head hits the clay as it turns away and a piece falls out |
 | A potful lands in the cave (20) | On the cave floor | Comes along part 4. The small door and the side passage are too narrow for it. It beats on the rock until the sap has set, then goes away |
 | A potful lands behind the black sap (21) | In the dry bowl there | It has just gone up to the old gatherer's bowl. It comes down part 8 and straight at it. If it's still below when the sap lands, it drinks what's on its way, goes up to the old gatherer's bowl as always and then comes |
 | The third way's open | The bowl by the green door, under the fastest drip in the root. It's full again each time the worm has gone round | Goes round the old road |
 | A potful lands at 23 or 24 | On the floor of a room that it can't get into | Beats on the wall until the sap has set |
-| In the heart, before the last part (29) | Two full bowls in the hall | Beats on the black sap in the east wall from the moment the player comes in |
+| Before the heart (27, 28) | Two full bowls in the hall, each with a lid on | Nothing. A lid keeps sap from it, as the pot's does, so it goes on round the old road. The drips run off the lids and away down a crack |
+| In the heart, before the last part (29) | The same two bowls. Listens-Below lifts both lids to drink as the player comes in | Comes to the far side of the east wall and beats on the black sap from that moment |
 | The black sap bursts | The same two bowls | Comes in, smashes them and goes back into its hole. The drips now run away down the cracks, so nothing calls it but the player |
 | In the last part | At their feet | Comes straight across |
 | The last bench (31) | The bench's bowl, and then the one outside | The road is too narrow to turn round in, so it goes on to the bank. It drinks there, with its head out of the mud and the rest of it in the road |
@@ -176,7 +177,7 @@ Sizes are in metres, floor first, then from the floor to the roof. "Down" is bel
 | 3 Under the root | Backs away from the spear into the line of the bow | Walks right up to the zealot with the spear and stays there |
 | 4 Bench facing mud | The bowman on the rock, if nobody has dealt with them | Sits down behind the bench and shoots back |
 | 5 The climb | Is shot while climbing and falls nine metres | Shows themselves on one side, then climbs the other |
-| 6 Tapping room | A rest: nobody comes in | Lifts the bar on the door to the bank |
+| 6 Tapping room | A rest: nothing attacks | Lifts the bar on the door to the bank |
 | 7 Round tunnel | The worm, within half a minute | Follows it up as soon as it has passed |
 | 8 Baskets | A rest, as long as they're in it | Counts one pass, then leaves as it goes up |
 | 9 A second hollow | Stops here and is crushed | Sees the polish and runs on |
@@ -252,7 +253,7 @@ There's one pot. It's filled at any drip and holds one throw. The sap is thrown 
 |---|---|---|---|---|
 | **The benches** | This is where people waited. They let it swallow them | Keep off the road until it has settled, then walk into the open mouth | The door won't move. Both ends of the road go up a slope that nobody can climb. Whoever's beside it before it settles is crushed | Three benches facing an empty bit of road |
 | **The bowl** | It comes for the bowl wherever they put it | Put a bowl down in front of the clay wall, no more than four metres from it. Then get out of the way | The empty place in the shrine, where it catches them on the way. Or a bowl put down a little too far from the clay: the worm drinks it and its head knocks a piece out of the clay, so they see what would work | Lamplight through thin cracks, and the same round frame as its hole. It and the shrine can both be seen through the door from the shelf where they pick up the bowl |
-| **The gap** | It's only a bridge while it's drinking | Between two arrows, throw sap into the hollow of the post that it passes over. Then walk across its back | They jump on as it goes by. It scrapes them off. Or they throw sap on the ledge to stop it there: the worm can't get up. The sap holds them in front of the bowman | Old posts in plain view from where they first stand. The page says that no two are broken the same way. The room shows that one has a hollow |
+| **The gap** | It's only a bridge while it's drinking | Between two arrows, throw sap into the hollow of the post that it passes over. Then walk across its back | They jump on as it goes by. It scrapes them off. Or they throw sap on the ledge to stop it there: the worm can't get up. The sap holds them in front of the bowman | Old posts in plain view from where they first stand. One has a hollow top, right under where the worm passes. The page, the map and the 3D room all show it |
 | **The green door** | What they're looking for is inside the worm | Get swallowed, stay in when the mouth opens, take the key from the body and get out | Sap at the door. It beats on the bronze. The door holds. Searching the room finds nothing | Food left half eaten, a spear where it fell, and a scrape to the edge of the road |
 
 **How they were tried**, in the real code of the 3D rooms. The naive player presses whatever can be pressed, tries whatever they hold, and walks to every open spot, for five minutes at a time. At the benches, walking into the mouth is the answer, so the naive player stays away from it while it's open. Three times in thirty it was still swallowed by accident. The random player walks and presses without any plan, mouth and all, for five minutes.
@@ -304,7 +305,7 @@ Somebody who leaves at the best moment can pass two hollows at once if they spri
 
 ## Who's here, and why
 
-Health and attacks are from `docs/research/dungeon-design/v2/enemies.md` and `skyrim-measured.md`. In their own mods the levels of the voriplasms, the dreugh, the centipede and the behemoth follow the player's. Ours are fixed: level 50 for the dreugh, the voriplasms, the old gatherer and the centipede, 45 for the zealots and the leeches, and 60 for Listens-Below.
+Health and attacks are from `docs/research/dungeon-design/v2/enemies.md` and `skyrim-measured.md`. In their own mods the levels of the voriplasms, the dreugh, the centipede and the behemoth follow the player's. Ours are fixed: level 50 for the dreugh, the voriplasms, the old gatherer and the centipede, 45 for the zealots and the leeches, and 60 for Listens-Below. Their health is the guide's for this band (section 1, the last table). The zealots and the leeches are ordinary enemies with 410 each. The centipede and the voriplasm at 10 are strong ones with 1,200 each. The bigger voriplasm at 24 has 2,300, because nobody is meant to fight it. The rest have theirs in the table.
 
 | Who | Where | Their job | Lost without them | What answers them | Killed early, or never met |
 |---|---|---|---|---|---|
@@ -321,7 +322,7 @@ Health and attacks are from `docs/research/dungeon-design/v2/enemies.md` and `sk
 | Dreugh broodmother (1,200 health) | 20 | It always faces whoever's nearest, so the sap is what gets them behind it. It lies between them and the door | The pot is a gift. Nobody learns what it does | Hold it, then go round | It's shut in, so it's always there. Killed without the sap, the pot is still beside the door |
 | Great voriplasm | 24 | Takes away the five seconds that the door needs | A door that's slow to open | Hold it | It can't pass the shut door |
 | Zealot with a bow | 25 | Makes them throw between two arrows | Aiming takes no nerve | The stump and keep moving | Shot across the gap: a good archer's reward |
-| Listens-Below (5,700 health) | 29 | The end of the story and of the worm | No ending | Below | Can't be missed. Shot or stabbed before they speak, they say nothing and attack. Their words are on the wall at 28 as well |
+| Listens-Below (5,700 health) | 29 | The end of the story and of the worm | No ending | Below | Can't be missed. As the player comes in they lift the lids and speak. The player has one of two answers: "Come up with me" or "Let me past". Both end in the fight. So does walking away. Shot or stabbed before they speak, they say nothing and attack. The lids are off by then, because one pull lifts both and it's the first thing they do. Their words are on the wall at 28 as well |
 
 **Nobody is at** 6, 8, 15 to 17, 21, 23, 27, 28, 30 and 31, so that they can look, rest or think. The worm, a trap or a drop is enough at the others.
 
@@ -329,7 +330,7 @@ Seven zealots are alive when the player comes: four outside, one by the cart, on
 
 **How the zealots got to the old road.** They told the old gatherer that they'd come to pray at the heart. The old gatherer let them through (14 and the wall at 28), which is why the old gatherer now lets nobody through. They went down past the benches and in by the third way, which was open then. They closed it behind them from inside with black sap, to keep the worm out. Then they broke the ways behind them, as Listens-Below told them to on the wall: they chopped six metres out of the root under the amber floor (23) and pulled down the bridge (25). The big voriplasm came up out of a side hollow since. They can't leave and don't mean to. They brought sacks of dried fish (23) and there's water on the far ledge (25), the trickle from the flooded cave. There are no ropes, no holes to the surface and no daylight down there. They light it with oil lamps, one at each end.
 
-**What the others eat and drink.** The zealots outside fish in the river. The old gatherer eats from the same river, which is just outside the tapping room's door. The leeches, the centipede and the voriplasms live on what comes into the root. The rest is dark and needs a torch.
+**What the others eat and drink.** The zealots outside fish in the river. The old gatherer fishes in the same river, from the bank outside the tapping room's door. They walk there through the tapping room and bar the door to their hall again when they're back. While the player is here they stay in the hall. The leeches, the centipede and the voriplasms live on what comes into the root. The rest is dark and needs a torch.
 
 **How the dreugh got there.** The families kept it. Dreughs are hunted for their wax (`docs/research/dungeon-design/v2/enemies.md`, 10). The skins of sap were sealed with it. Argonians have lived beside them before: "At Bogmother ... dreugh lived peacefully beside the Argonians" ([loading-facts.md](../../../../../story/lore/topics/loading-facts.md), line 242). Keeping one for its wax is ours. It was carried in small, by the side passage. It has lived on the drip in its cave ever since, which is why that drip never leaves a puddle. Now it's 3.3 metres across. The side passage is 2.2 and the door is one, so it can't leave. The gatherer came by the small door with a pot to fetch sap, barred it against the worm and was killed.
 
@@ -408,7 +409,7 @@ The body is the spiny behemoth's, 4.2 by 5.3 by 3.8 metres, with a reach of 2.1.
 | Howl | They stand still and the hall shakes | Run in, or drink a potion |
 
 1. **The cups (1,900).** Four clay cups full of fresh sap hang on cords. Each cord runs over the roof and is tied off at chest height on a pillar. Shoot a cup, or cut its cord with any weapon, when they're under it. The sap falls and holds them for about six seconds. *It ends* when they howl and every cup in the hall falls and smashes. There are no cups left, so the player can see why that stops working. Each leaves a small puddle that holds whoever steps in it for about six seconds.
-2. **The pot (1,900).** The player throws the sap. There's a drip with a full bowl at the north-west and another at the south-east. Filling the pot takes a second with their back to the hall. Since they came in, the worm has been beating on the black sap in the east wall, louder each time, because it wants those two bowls. *It ends* at the next howl, when the black sap bursts. The worm comes in, smashes both bowls and goes back.
+2. **The pot (1,900).** The player throws the sap. There's a drip with a full bowl at the north-west and another at the south-east. Filling the pot takes a second with their back to the hall. Since the lids came off, the worm has been beating on the black sap in the east wall, louder each time, because it wants those two bowls. *It ends* at the next howl, when the black sap bursts. The worm comes in, smashes both bowls and goes back.
 3. **Both (1,900).** The same throw holds them and brings the worm, in about five seconds. A hit takes a third of this part, so three hits finish them. The player's own blows count as well, in any mixture. Anybody in the worm's way dies. The pillars stop the worm too. From its hole it has a clear way to two thirds of the floor (494 of 749 squares), so the player has to lead them out from behind one. That turns the pillars round: in the first two parts they help the player. In the last they get in the way.
 
 Without a bow or a spell, they cut the cords. Whoever does it stands at a pillar with their back to somebody who runs.
@@ -436,7 +437,7 @@ Without a bow or a spell, they cut the cords. Whoever does it stands at a pillar
 
 The band asks for a fight of five and a half to seven and a half minutes.
 
-**Run straight at them.** It's 25 metres from the foot of the slope to the middle of the hall, five seconds at a run. They come out of the dark to meet whoever does it, so they meet halfway with a pillar on each side. The first cup hangs nearer to the door than that. Nothing is skipped.
+**Run straight at them.** It's 25 metres from the foot of the slope to the middle of the hall, five seconds at a run. They come to meet whoever does it, so they meet halfway with a pillar on each side. The first cup hangs nearer to the door than that. Nothing is skipped.
 
 **Stand off with a bow.** The hall is 30 metres long, which is under six seconds at a run. We count one arrow in eight seconds for an archer on a boss. So somebody who stands still gets an arrow or two for each run. The slope bends before it reaches the hall, so nobody can shoot in from it. They're too big for it. If they can't get at anybody for eight seconds, they go back behind the pillars and heal.
 
@@ -457,7 +458,7 @@ The band asks for a fight of five and a half to seven and a half minutes.
 | Put the bowl down in the wrong place (19) | Perhaps | The hall | The drip over the shelf keeps the bowls there full, however many are taken | Nothing |
 | Kill the dreugh themselves (20) | No | The cave | Out by the small door, with the pot beside it | They see what the pot does at 21 |
 | Leave the cave without the pot (20) | No | The landing | Back in by the small door, which is open now | Nothing |
-| Carry a bowl out of the hall (19) | No | The broken clay | It's held in both hands, so they set it down there and it's back on its shelf | Nothing |
+| Carry a bowl out of the hall (19) | No | The broken clay | It's in their pack. The script takes it out there and puts it back on its shelf | Nothing |
 | Throw the sap early at 21, with the worm below | No | The room with the benches | It comes when it has been up to the old gatherer's bowl | Nothing |
 | Step on the patch before it has set (23) | No | Stuck for a few seconds | It sets | Nothing |
 | Don't hold the voriplasm (24) | Yes, if it catches them | The gallery | Again | Nothing |
@@ -546,9 +547,10 @@ The grades are the guide's (section 14). Where the file doesn't settle it, the r
 | The player's handle | A handle that works something in its own room | Made of known parts. Our quest tools refuse a switch and its work in one room today (`tools/questform/rules.py`, lines 1083 and 1084), so that rule has to be changed first. Count on it and list it | The same |
 | The centipede breaks out of its wall (11) | The same swap as any broken wall, with the creature behind it. The bulge and the crumbs are part of the wall's own model | Skyrim does it | Plainer from the start |
 | The zealot with the spear stays on the shelf (3) | They're told to hold their spot until somebody is within three metres or hits them | Skyrim does it | They stand on a shelf that their walking ground doesn't join to |
-| They stop the bowman's arrows (3) | Nothing is made for it. Somebody's body is in the way. Nobody has tried whether our arrows stop in it. The guide lists it as cover (section 10, "Somebody else") | To be tried | A screen of hide stands beside the spot and hides one person from the rock |
-| Leeches that lie like roots (26) | They lie still, half in the mud, until somebody steps near. The script that wakes things in ambush does that (`skyrim-measured.md`, "How it is built"). Nothing that we've read shows a leech posed as a root, so how they look has to be tried | Made of known parts | A leech lying still in plain sight |
-| The puddle that gets up (10) | The voriplasm, lying still, in a dip in the floor as deep as it is. The bones are ours | Skyrim does it | A puddle that's switched off as the voriplasm rises from under it |
+| They stop the bowman's arrows (3) | Nothing is made for it. Somebody's body is in the way. Nobody has tried whether our arrows stop in it, so that comes first. The guide lists it as cover (section 10, "Somebody else") | Made of known parts | A screen of hide stands beside the spot and hides one person from the rock |
+| Leeches that lie still in the mud (26) | They lie in plain sight until somebody steps near. The script that wakes things in ambush does that (`skyrim-measured.md`, "How it is built") | Made of known parts | Plainer from the start |
+| The lids over the two bowls (29) | Two lids hang on one cord. As the player comes in, the lids go up and the sound of the worm in the wall is switched on | Skyrim does it (`docs/research/skyrim/moving-things.md`) | The lids are switched off behind a pillar's edge with a creak |
+| The puddle that gets up (10) | The voriplasm, lying still, in a dip in the floor as deep as it is. The bones are ours. It's 3.3 metres by 4.7 and 2.1 high when it's up (`skyrim-measured.md`, section 7), so how flat it lies has to be tried | Made of known parts | A puddle that's switched off as the voriplasm rises from under it |
 | The voriplasm and the centipede after the change | If they're alive, they're moved onto the road when the third way opens | Skyrim does it | The same |
 | **Homes and deep root.** The rotten ledge (and later the amber floor) | Our own pieces, that fall when stepped on | Made of known parts | A gap in the ledge, and openings with thin sap drawn over them |
 | The falling roof (15) and the shutting way in (19) | A heap of rubble switched on behind dust and a loud noise, out of the player's sight | Skyrim does it | Plainer from the start |
@@ -564,14 +566,14 @@ The grades are the guide's (section 14). Where the file doesn't settle it, the r
 | The bowman stops when they can't see | Ordinary sight, with a solid stump | Skyrim does it | The same |
 | Smooth walls, humps and pillars that nobody can climb | Their shape is on a layer that the climbing mod refuses. It never looks at what a wall is made of (`docs/research/mods/climb-anything.md`, section 1). The walls also lean out by a third of a right angle or more, which it can't take hold of | Made of known parts | Killing boxes lie above the humps |
 | The swinging log (13) | Skyrim's own trap with our model | Skyrim does it | The same |
-| The voice | A speaker in the dark | Skyrim does it | On the wall only |
+| Listens-Below speaks, the player answers, then they fight (29) | Our block for a person speaking first, with two answers. Each one turns the speaker on the player (`docs/design/blocks.md`, "a person speaking first" and `speaker_hostile`). It has been used for people. A behemoth's body has to be tried | Made of known parts | The lines are a voice in the hall with nothing to answer, then the fight |
 | Three parts to the fight, and healing when nobody can be reached | Their health stops at each third until the howl is over | Made of known parts | Plainer if the trial fails: one long fight. The worm comes from the start. The stages aren't a new thing of the heart's own. They're the worm and the sap, which are counted already |
 
 The worm and the patch of sap are tried first. The plainer versions carry the dungeon if either fails.
 
 **Why not the rootworm that we already hold.** One of our mods has a rootworm, 2.4 by 4.1 by 8.9 metres (`skyrim-measured.md`). It's a living creature with legs, on a chaurus's body. Ours has to fill a tunnel, lie across a gap of eight and a half metres with its tail still in the rock, be walked on, and be hollow. None of that is something a living creature's body can do here. So ours is a moved model about 14 metres long. The held one's skin is the look to match.
 
-**What has to be made.** The long worm: one that moves, and four still ones (mouth open, across the gap, curled in its hole, head out of the mud). The room inside it, with a ring in two states. The pot, and the patch of sap. Seven broken walls: the clay (with a cracked state), the boards behind the old gatherer's bed, the wall by the benches, the black sap, the black sap at the heart, the centipede's wall and the mud bank. The amber floor with its missing piece, the rotten ledge in two states, the posts and the stump at the gap, the cups, the log trap, the green door with its bronze and its dents, and the glazed humps. About 30 killing boxes for the round road and ten for the other rooms. Scripts: the worm's round, the pot and its patch, the bowl, the inside of the worm, the handles, the slow door, the third way's change, and the boss.
+**What has to be made.** The long worm: one that moves, and four still ones (mouth open, across the gap, curled in its hole, head out of the mud). The room inside it, with a ring in two states. The pot, and the patch of sap. Seven broken walls: the clay (with a cracked state), the boards behind the old gatherer's bed, the wall by the benches, the black sap, the black sap at the heart, the centipede's wall and the mud bank. The amber floor with its missing piece, the rotten ledge in two states, the posts and the stump at the gap, the cups, two bowls with lids on a cord, the log trap, the green door with its bronze and its dents, and the glazed humps. About 30 killing boxes for the round road and ten for the other rooms. Scripts: the worm's round, the pot and its patch, the bowl, the inside of the worm, the handles, the slow door, the third way's change, and the boss.
 
 ## Owed once this is signed off
 
@@ -584,7 +586,18 @@ The worm and the patch of sap are tried first. The plainer versions carry the du
 
 ## Review, 1 January 2027
 
-**This is the sixth version. Nobody but its designer has read it.** The fifth was read by two people. One read it for the rules and for whether it can be built. The other walked through the map and played the four rooms. They gave a 10 to the idea, the pull, the areas and the pace, so what earned those is as it was.
+**This is the seventh version. Nobody but its designer has read it.**
+
+**What was wrong with the sixth, and what was changed.**
+
+- *The gap (25).* The answer needs a hollow post and only the 3D room showed one. The page and the map now show it. They don't say what it's for.
+- *The amber floor (23).* A sentence there said that every room on the old road wants sap. It wasn't true and it gave the gap away. It's gone.
+- *The heart (29).* The two bowls stood open while the worm went round elsewhere, which broke the first rule. Now they have lids. Listens-Below lifts them to drink and the worm comes at once.
+- *Listens-Below* says why they drank. The player has an answer.
+- *The bowl (19)* is in the pack everywhere. *The leeches (26)* lie in plain sight. Every enemy has its health. *The gatherer* fishes outside the tapping room.
+- *The worm in four puzzles.* The guide lets a major dungeon come back to its one big thing "as long as each room makes the player realise something new about it" (section 4). Here it can carry them (16), it goes where they put the sap (19), its back is a floor (25) and what it swallowed is still inside it (27).
+
+**The sixth version,** from here down, answered the fifth. The fifth was read by two people. One read it for the rules and for whether it can be built. The other walked through the map and played the four rooms. They gave a 10 to the idea, the pull, the areas and the pace, so what earned those is as it was.
 
 **What was wrong with the fifth.** Nothing could bring the worm back to the bank for a ride down. Nothing said how it left the bank. Three walls in a row were broken by putting sap behind or in front of them (19, 20, 21), with a fourth at 22. Three places had names that said what the trap was. The map showed water at 26, where the words say mud. A bowl put down three metres from the clay failed, with no sign of why. The dreugh couldn't have got into its cave. In the gap's room, looking straight at the hollow threw short. Several things were too much like something in another dungeon.
 
