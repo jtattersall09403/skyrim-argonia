@@ -50,12 +50,12 @@ LEVELS = [
         ["hid", 80, 29, "Vant, seven metres up"], ["bed", 84, 28, "the hidden bed"], ["key", 29, 36, "third niche: the Orma Shoes"],
         ["trap", 30, 35, "the shoes stop the pipe"], ["work", 72, 68, "hoist"]]},
     {"name": "The fourth level, which starts under water", "z": -44, "rooms": [
-        ["16", 67, 2, 10, 8, -44], ["16a", 57, 5, 10, 3, -48], ["17", 47, 4, 10, 10, -44], ["17a", 47, 14, 4, 28, -48], ["18", 42, 42, 6, 16, -44], ["18w", 48, 42, 7, 12, -48], ["18v", 48, 54, 4, 4, -48], ["18a", 52, 55, 10, 3, -48], ["20", 62, 55, 8, 2, "-52 to -14"],
+        ["16", 67, 2, 10, 8, -44], ["16a", 57, 5, 10, 3, -48], ["17", 41, 4, 16, 10, -44], ["17a", 47, 14, 4, 28, -48], ["18", 42, 42, 6, 16, -44], ["18w", 48, 42, 8, 12, -48], ["18v", 48, 54, 4, 4, -48], ["18a", 52, 55, 10, 3, -48], ["20", 62, 55, 8, 2, "-52 to -14"],
         ["19", 57, 36, 15, 18, -52], ["19s", 59, 19, 3, 17, (-32, -44)]],
-     "holes": [], "water": [(57, 5, 10, 3), (47, 14, 4, 28), (48, 42, 7, 12), (48, 54, 4, 4), (52, 55, 10, 3), (62, 55, 8, 2), (57, 36, 15, 18)],
+     "holes": [], "water": [(57, 5, 10, 3), (47, 5, 10, 4), (47, 14, 4, 28), (48, 42, 8, 12), (48, 54, 4, 4), (52, 55, 10, 3), (62, 55, 8, 2), (57, 36, 15, 18)],
      "marks": [
         ["foe", 61, 6, "slaughterfish"], ["foe", 48, 30, "slaughterfish"], ["foe", 49, 37, "slaughterfish"], ["foe", 52, 47, "slaughterfish"],
-        ["foe", 57, 6, "the crocodile, by the middle steps"], ["work", 47, 18, "the drain: where the river goes"], ["work", 49, 24, "first pocket of air"], ["work", 47, 32, "dry shelf: Ress"],
+        ["foe", 49, 6, "the crocodile, by the wide steps"], ["work", 47, 18, "the drain: where the river goes"], ["work", 49, 24, "first pocket of air"], ["work", 47, 32, "dry shelf: Ress"],
         ["work", 44, 46, "the ball in its well"], ["work", 48, 49, "the steps, and the crocodile after the wheel"], ["key", 44, 55, "fourth niche: three rattles"], ["work", 42, 50, "the water gate"],
         ["work", 62, 56, "steps out of the water, foot of the climb. Later, buried in stone from the hall"]]},
     {"name": "The fifth level, the silence", "z": -50, "rooms": [
@@ -88,12 +88,12 @@ EXTRA = [
     ["river in.3", 62.5, 53, 3.5, 3, -4, -2.5], ["ress", 47, 31, 4, 5, -48, -42.5], ["drain", 42, 18, 5, 2, -80, -47], ["tank", 46, 92, 15, 11.5, -41.7, -38.5], ["bowl 1", 62, 102, 4, 4, -43.5, -42.2], ["bowl 2", 43, 102, 4, 4, -43.5, -42.2],
     ["bowl 3", 43, 90, 4, 4, -43.5, -42.2], ["bowl 4", 62, 90, 4, 4, -43.5, -42.2], ["bowl pipe", 62.5, 90, 0.5, 16, -42.2, -41.7], ["bowl pipe s", 43, 103.5, 19.5, 0.5, -42.2, -41.7], ["bowl pipe n", 43, 91.5, 19.5, 0.5, -42.2, -41.7],
     ["clock pipe", 20, 103.5, 23, 0.5, -42.2, -41.7], ["clock pipe n", 20, 96, 0.5, 7.5, -42.2, -41.7], ["clock jar", 19.5, 93.6, 2, 2.4, -50, -41.7], ["vault drain", 44, 20, 1, 61, -64, -62.4], ["shutter", 65.6, 54.9, 0.3, 1.2, -2.5, 0],
-    ["pit", 51, 40, 2, 2, -19.5, -18], ["pond", 76, 84, 6, 28, -3.5, 0], ["slots", 63, 54, 6, 1, -47, -46], ["old bed", 82, 94, 16, 6, -1.5, 0]]
+    ["quay hole", 48, 43, 8, 5, -50, -48], ["second landing's water", 47, 5, 10, 4, -48, -44], ["pit", 51, 40, 2, 2, -19.5, -18], ["pond", 76, 84, 6, 28, -3.5, 0], ["slots", 63, 54, 6, 1, -47, -46], ["old bed", 82, 94, 16, 6, -1.5, 0]]
 OPEN = [["1", "2"], ["2", "3"], ["3", "3a"], ["3a", "6"], ["3", "4a"], ["4a", "4"], ["4", "4b"], ["4b", "4c"], ["4", "4c"], ["4", "4d"], ["4d", "4h"], ["4", "4h"], ["4", "4e"], ["4e", "4g"], ["4", "4g"], ["4h", "bowl shaft"], ["9", "bowl shaft"],
         ["4c", "5"], ["5", "5a"], ["5a", "7"], ["7", "9a"], ["9", "9a"], ["7", "8"], ["8", "10"], ["8", "21a"], ["21", "21a"], ["8", "20"], ["21", "20"], ["21a", "20"], ["8", "shaft"], ["20", "shaft"], ["8", "river in.3"], ["river in.1", "river in.2"], ["river in.2", "river in.3"], ["1", "river in.1"], ["7", "7n"], ["17a", "ress"], ["air slot", "river in.3"], ["8", "air slot"], ["17a", "drain"], ["8", "8c"], ["8c", "bore.a"], ["bore.a", "bore.b"], ["bore.b", "bore.c"], ["bore.c", "bore.d"], ["bore.d", "25"],
         *[["10", x] for x in ("10ad", "10bd", "10cd", "10dd", "10s", "10a", "10b", "10c", "10d")], ["10a", "10ad"], ["10b", "10bd"], ["10c", "10cd"], ["10d", "10dd"], ["10s", "11"], ["11", "11a"], ["11", "11c"], ["11a", "12"], ["11a", "11c"],
         ["11b", "11c"], ["19s", "11b"], ["19s", "19"], ["19", "shaft"], ["12", "shaft"], ["12", "13"], ["12", "15a"], ["15a", "15b"], ["15", "15b"], ["15", "hoist shaft"], ["6", "hoist shaft"],
-        ["12", "14"], ["14", "14a"], ["12", "12s"], ["12s", "16"], ["16", "16a"], ["16a", "17"], ["17", "17a"], ["17a", "18"], ["18", "18w"], ["18", "18v"], ["18w", "18v"], ["17a", "18w"], ["18v", "18a"], ["10c", "pit"], ["1", "old bed"], ["1", "pond"], ["pond", "old bed"], ["pond", "river in.1"], ["slots", "19"], ["slots", "20"], ["shutter", "river in.3"], ["shutter", "8"], ["shutter", "20"], ["26b", "26c"], ["26c", "25"], ["26c", "26s"], ["25", "vault drain"], ["drain", "vault drain"], ["24", "clock jar"], ["clock jar", "clock pipe n"], ["clock pipe n", "clock pipe"], ["clock pipe", "bowl 2"], ["clock pipe", "bowl pipe s"], ["bowl pipe", "bowl pipe s"], ["bowl pipe", "bowl pipe n"], ["tank", "bowl pipe s"], ["tank", "bowl pipe n"], *[["25", f"bowl {i}"] for i in (1, 2, 3, 4)], *[[p, f"bowl {i}"] for p in ("bowl pipe", "bowl pipe s", "bowl pipe n") for i in (1, 2, 3, 4)], ["18a", "20"], ["18", "22"], ["22", "23"], ["23", "24"], ["24", "24a"], ["24a", "26a"], ["26a", "26b"], ["26b", "26s"], ["24a", "25"], ["26a", "25"], ["26b", "25"], ["26s", "25"], ["24", "26a"],
+        ["12", "14"], ["14", "14a"], ["12", "12s"], ["12s", "16"], ["16", "16a"], ["16a", "17"], ["17", "17a"], ["17a", "18"], ["18", "18w"], ["18w", "quay hole"], ["18", "quay hole"], ["17a", "quay hole"], ["17", "second landing's water"], ["16a", "second landing's water"], ["17a", "second landing's water"], ["18", "18v"], ["18w", "18v"], ["17a", "18w"], ["18v", "18a"], ["10c", "pit"], ["1", "old bed"], ["1", "pond"], ["pond", "old bed"], ["pond", "river in.1"], ["slots", "19"], ["slots", "20"], ["shutter", "river in.3"], ["shutter", "8"], ["shutter", "20"], ["26b", "26c"], ["26c", "25"], ["26c", "26s"], ["25", "vault drain"], ["drain", "vault drain"], ["24", "clock jar"], ["clock jar", "clock pipe n"], ["clock pipe n", "clock pipe"], ["clock pipe", "bowl 2"], ["clock pipe", "bowl pipe s"], ["bowl pipe", "bowl pipe s"], ["bowl pipe", "bowl pipe n"], ["tank", "bowl pipe s"], ["tank", "bowl pipe n"], *[["25", f"bowl {i}"] for i in (1, 2, 3, 4)], *[[p, f"bowl {i}"] for p in ("bowl pipe", "bowl pipe s", "bowl pipe n") for i in (1, 2, 3, 4)], ["18a", "20"], ["18", "22"], ["22", "23"], ["23", "24"], ["24", "24a"], ["24a", "26a"], ["26a", "26b"], ["26b", "26s"], ["24a", "25"], ["26a", "25"], ["26b", "25"], ["26s", "25"], ["24", "26a"],
         ["25", "27"], ["27", "b1"], ["b1", "b2"], ["b2", "b3"], ["b3", "b4"], ["b4", "b5"], ["b5", "b6"], ["b6", "b7"], ["b7", "b8"], ["b8", "1"]]
 
 
@@ -129,7 +129,7 @@ def boxes():
 
 # The water: [where, x, y, w, h, its bed, its surface], in the order in which it runs. `wet` checks it against the rooms.
 RUNNING = [["the pond", 76, 84, 6, 28, -3.5, -1.5], ["through the bars", 62.5, 100, 13.5, 1, -3, -2], ["the channel", 62.5, 56, 1, 44, -4, -2.6], ["the lip", 62.5, 53, 3.5, 3, -4, -3.2], ["the fall", 62, 52, 8, 2, -36, -4], ["the pool", 62, 42, 8, 12, -52, -45], ["slots in the foot of the wall", 63, 54, 6, 1, -47, -45], ["the foot of the climb", 62, 55, 8, 2, -52, -45],
-           ["dive three", 52, 55, 10, 3, -48, -45], ["the channel at the gate landing, its south end", 48, 54, 4, 4, -48, -45], ["the same, the wide part", 48, 42, 7, 12, -48, -45], ["dive two", 47, 14, 4, 28, -48, -45], ["the drain's sill", 42, 18, 5, 2, -80, -47]]
+           ["dive three", 52, 55, 10, 3, -48, -45], ["the channel at the gate landing, its south end", 48, 54, 4, 4, -48, -45], ["the same, the wide part", 48, 42, 8, 12, -48, -45], ["dive two", 47, 14, 4, 28, -48, -45], ["the drain's sill", 42, 18, 5, 2, -80, -47]]
 STOPPED = [["the pond, brimming", 76, 84, 6, 28, -3.5, -0.8], ["the old bed, under the path", 82, 94, 16, 6, -1.5, -0.9], ["the real stream, outside the clearing", 98, 94, 27, 6, -2, -1.5]]
 RAIN = [["the tank in the roof, filled by drips", 46, 92, 15, 11.5, -41.7, -39], ["the ring of pipes", 43, 103.5, 19.5, 0.5, -42.2, -41.8], ["the four bowls", 62, 102, 4, 4, -43.5, -42.3], ["the vault's floor", 28, 80, 48, 36, -62, -61.9], ["slots under the north wall", 44, 20, 1, 61, -64, -62.5], ["the hole with no bottom", 42, 18, 5, 2, -80, -64]]
 CLOCK = [["the second bowl, brimming", 43, 102, 4, 4, -43.5, -41.8], ["the pipe over the gallery", 20, 103.5, 23, 0.5, -42.2, -41.9], ["the same, turning north", 20, 96, 0.5, 7.5, -42.2, -42], ["the jar behind the tablet hall", 19.5, 93.6, 2, 2.4, -50, -43]]
@@ -383,6 +383,21 @@ def heard():
         print(f"  {name}: " + ", ".join(f"{far(a, b):.0f}" for b in to) + " m from whoever it brings")
 
 
+def water():
+    """The splash in the pool and the line past the crocodile, both from the plan."""
+    far = lambda p, q: ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** .5
+    door, lure, weed = (56.5, 26.5), (61, 38), 26.7
+    out = far((66, 46), (60.5, 37.5)) / 1.1, (17 + walk(2, (59, 18), (56, 25))) / 7.1
+    print(f"  the splash: {out[0]:.0f} s to swim to the pool's stair and {out[1]:.0f} s up it at a sprint to the door of the hall of pipes. The centipedes are {', '.join(f'{far(s, door):.0f}' for s in ((72, 30.5), (60, 36), (54, 30)))} m from that door, out of sight from the pool")
+    print(f"  a rattle from the door to the south side: thrown {far(door, lure):.0f} m, and the centipedes at it are {lure[1] - weed:.0f} m from the weed")
+    body, narrow = [(47.2 + i / 10, 6.5) for i in range(47)], [(66, 7.3), (57, 7.3), (56.5, 8.5), (56.5, 13)]
+    near = lambda pts: min(far(b, (p[0] + (q[0] - p[0]) * k / 20, p[1] + (q[1] - p[1]) * k / 20)) for b in body for p, q in zip(pts, pts[1:]) for k in range(21))
+    a, b = near(narrow), near([(57, 6.5), (43, 6.5)])
+    print(f"  the crocodile: {a:.1f} m from the way to the narrow steps, {b:.1f} m from the way to the wide ones; it wakes at 3")
+    if a < 4 or b > 3:
+        raise SystemExit("the crocodile lies in the wrong place")
+
+
 def main():
     sys.path.insert(0, str(HERE.parents[4]))
     from tools.newworld import dungeon_plan
@@ -392,6 +407,7 @@ def main():
     barrier(bs)
     line()
     heard()
+    water()
     for i, lv in enumerate(LEVELS):
         g, _ = grid(lv)
         first = next(iter(g))

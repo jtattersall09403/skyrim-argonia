@@ -61,6 +61,8 @@ def level(i, name):
         put(squares(1, "21"), h=-14)
         flight(58, 54, 3, 6, -17.4, .6, "y")
         put(rect(60, 34, 6, 1), h=-18, say="a patch of pale clay in the wall")
+        for c in rect(60, 27, 6, 7):             # what is behind the clay isn't drawn: nobody in the hall can see it
+            g.pop(c)
     if name == "three":
         put(squares(2), h=-32)
         put(squares(2, "13"), h=-25, say="a ledge")
@@ -83,16 +85,19 @@ def level(i, name):
         put([(49, 31), (49, 35)], h=-46.8, pool="deep", ceil=5.5, say="steps")
         put(rect(49, 32, 1, 3), h=-45.7, pool="deep", ceil=5.5, say="steps")
         put(rect(47, 32, 2, 3), h=-44.6, ceil=2.1, say="a dry shelf of rock")
-        put(rect(48, 42, 7, 12), h=-48, pool="deep", ceil=9, say="deep water, beside the quay")
+        put(rect(48, 42, 8, 12), h=-48, pool="deep", ceil=9, say="deep water, beside the quay")
+        for y, h in ((43, -48.6), (44, -49.2), (45, -49.8), (46, -50), (47, -50)):
+            put(rect(48, y, 8, 1), h=h, pool="deep", ceil=9, say="a hole in the bed, at the foot of the steps")
+        flight(54, 48, 1, 3, -49.4, .6, "y", ceil=9, pool="deep")
         put(rect(48, 54, 4, 4), h=-48, pool="deep", ceil=9, say="deep moving water")
-        put(rect(54, 5, 3, 4), h=-48, pool="deep", ceil=8, say="deep water")
-        put(rect(54, 5, 1, 4) + rect(66, 5, 1, 3) + rect(47, 14, 2, 1) + rect(61, 55, 1, 2), h=-47.6, pool="deep", ceil=2.5, say="the lowest step")
+        put(rect(47, 5, 10, 4), h=-48, pool="deep", ceil=8, say="deep water")
+        put(rect(47, 5, 1, 4) + rect(56, 8, 1, 1) + rect(66, 5, 1, 3) + rect(47, 14, 2, 1) + rect(61, 55, 1, 2), h=-47.6, pool="deep", ceil=2.5, say="the lowest step")
         put(rect(57, 36, 15, 18), h=-52, pool="deep", ceil=48, say="the pool")
         put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, say="white water, at the foot of the climb")
         wet = {"pool": "deep"}
         flight(67, 5, 5, 3, -47, .6, "x", ceil=7, noclimb=1, **wet)
-        flight(49, 5, 5, 2, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
-        flight(49, 8, 5, 1, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
+        flight(42, 5, 5, 4, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
+        flight(56, 9, 1, 5, -47, .6, "y", ceil=7, noclimb=1, **wet)
         flight(47, 9, 2, 5, -44.6, -.6, "y", ceil=7, noclimb=1, **wet)
         flight(48, 48, 6, 3, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
         flight(62, 55, 5, 1, -47, .6, "x", ceil=40, noclimb=1, **wet)
