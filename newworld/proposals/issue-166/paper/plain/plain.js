@@ -263,7 +263,7 @@ Paper.dungeon({
     ...[[55, 42], [61, 42], [102, 57], [68, 50]].map((a, i) => T("mine", "ore", "vein" + i, a, { size: [1.8, .5, .5], colour: RED })), ...[[56.5, 43], [65, 43]].map((a, i) => T("mine", "cart", "tub" + i, a, { size: [1.8, .8, 1.1], solid: true, colour: WOOD })),
     T("mine", "box", "slab", [61.2, 42.6], { size: [2.6, 1.6, .4], colour: ROCK }), T("mine", "pillar", "post", [62.6, 43.1], { size: [.4, .4, 2.4], solid: true, colour: WOOD }),
     // the foreman's old room, and the archer's ledge
-    T("mine", "bed", "bed", [73, 39]), T("mine", "table", "desk", [76, 41.5], { turn: 90, solid: true }), T("mine", "stone", "boulder", [70.6, 48.6], { size: [1.2, 1, 1.2], solid: true, colour: ROCK }), T("mine", "barrel", "sack", [73, 51], { size: [.7, .7, .6], colour: RED }),
+    T("mine", "bed", "bed", [73, 39]), T("mine", "table", "desk", [76, 41.5], { turn: 90, solid: true }), T("mine", "stone", "boulder", [70.6, 48.6], { size: [1.2, 1, 1.2], solid: true, colour: ROCK }), T("mine", "stone", "spur", [70.6, 51.2], { size: [.8, 1.6, 2.4], solid: true, colour: ROCK }), T("mine", "barrel", "sack", [73.8, 51.2], { size: [.7, .7, .6], colour: RED }),
     // the ore cart and its track
     T("mine", "cyl", "drum", [99, 49.5], { size: [3, 2.4, 2.2], solid: true, colour: DARK }), T("mine", "lever", "brake", [99, 52], { size: [.3, 1.6, 1.4], solid: true, colour: DARK }), T("mine", "cart", "orecart", [97, 55], { size: [2.4, 1.8, 1.5], solid: true, colour: RED }),
     T("mine", "stone", "oreheap", [83.5, 51.9], { size: [1.8, .7, .8], solid: true, colour: RED }),
@@ -286,12 +286,12 @@ Paper.dungeon({
     T("vale", "plant", "nest", [24, 13], { size: [4, 4, .6], colour: "#a08a55" }), T("vale", "chest", "guardchest", [30, 35], { z: -30 }), T("vale", "body", "deadman", [31, 34], { z: -30 }), T("vale", "barrel", "goldsack", [31.6, 35], { z: -30, size: [.6, .6, .5], colour: RED }),
     T("vale", "altar", "shelf", [11, 14], { turn: 90, size: [3, .5, .9], solid: true, colour: ROCK }), T("vale", "box", "slabfloor", [13.5, 13.5], { size: [2, 6, .02], colour: "#d9d0b8" }),
     // the flooded tunnel
-    T("drown", "chest", "smallchest", [41, 27], { size: [.8, .6, .4] }), T("drown", "body", "drowned", [42, 15])
+    T("drown", "chest", "smallchest", [41, 27], { size: [.8, .6, .4] }), T("drown", "body", "drowned", [42, 15]), T("drown", "box", "net", [40, 23.6], { size: [3, .15, 2], colour: "#b9a779" }), T("drown", "box", "net2", [44.4, 23.3], { size: [2.4, .15, 2], colour: "#b9a779" })
   ],
   foes: [
     F("shaft", "lookout", [38, 24], "W", "The lookout with the long spear"),
     F("mine", "sewer", [42, 49], "S", "The smuggler who's awake"), F("mine", "sleeper1", [43, 44], "S", "A sleeping smuggler", { state: "asleep" }), F("mine", "sleeper2", [46, 49], "N", "A sleeping smuggler", { state: "asleep" }),
-    F("mine", "archer", [71, 50], "S", "The archer"), F("mine", "cartman", [100, 52], "W", "The man at the brake"), F("mine", "holeman", [83.4, 52.7], "N", "The man with the shovel"),
+    F("mine", "archer", [72, 51], "S", "The archer"), F("mine", "cartman", [100, 52], "W", "The man at the brake"), F("mine", "holeman", [83.4, 52.7], "N", "The man with the shovel"),
     F("mine", "alit1", [48, 54], "E", "An alit", { state: "asleep", size: [1.2, 2.1, 1.6] }), F("mine", "alit2", [36, 54], "E", "A second alit", { state: "asleep", size: [1.2, 2.1, 1.6] }),
     F("mine", "safiya", [47, 30], "E", "Safiya, the smugglers' leader", { life: 8 }), F("mine", "hammer", [58, 31], "E", "The big man with the hammer", { life: 4 }), F("mine", "pole", [63, 31], "W", "The Khajiit with the long pole"),
     F("mine", "teeba", [62, 24], "W", "Teeba-Lan, the diver", { friend: true }),
