@@ -40,7 +40,7 @@ LEVELS = [
         ["foe", 75, 44, "drowned, one of six in a line"], ["foe", 75, 42, "drowned, one of six in a line"], ["foe", 71, 53, "drowned, alone"], ["foe", 78, 25, "drowned, walking"], ["hid", 75, 29, "drowned, in a niche"],
         ["hid", 92, 45, "drowned, lying in the water"], ["hid", 85, 38, "drowned, lying in the water"], ["hid", 91, 36, "drowned, lying in the water"], ["foe", 52, 45, "digger on watch"], ["foe", 46, 49, "digger"], ["foe", 51, 41, "the diggers' leader"], ["hid", 52, 47, "after the wheel: digger with a pick"], ["work", 54, 45, "lamp with a lid"], ["prize", 46, 50, "strongbox"], ["work", 51, 50, "bedrolls"], ["key", 45, 39, "second niche: three rattles"],
         ["foe", 65, 60, "the Keeper"], ["work", 65, 62, "the wheel"], ["work", 60, 58, "bar, this side of the door"],
-        ["work", 68, 63, "a drawing: the long thing under the water"], ["work", 65, 41, "where the giant centipede climbs out of the hole"]]},
+        ["work", 68, 63, "a drawing: the long thing under the water"], ["work", 71, 50, "where the giant centipede comes up out of the hole, beside the bars"]]},
     {"name": "The third level, the hum", "z": -32, "rooms": [
         ["11", 41, 21, 17, 3, -32], ["11a", 55, 24, 3, 2, -32], ["11b", 55, 17, 7, 2, -32], ["11c", 55, 19, 3, 2, -32], ["12", 50, 26, 30, 16, -32], ["13", 80, 27, 6, 5, -25], ["15a", 80, 37, 3, 32, -32],
         ["15b", 79, 66, 1, 3, -32], ["15", 69, 64, 10, 10, -32], ["14", 34, 36, 16, 3, -32], ["14a", 28, 33, 6, 7, -32], ["12s", 73, 10, 3, 16, (-44, -32)], ["shaft", 62, 42, 8, 12, "open"]],
@@ -84,13 +84,13 @@ HIGH = {"1": 20, "3": 5, "4b": 8, "4c": 8, "4h": 5, "4d": 3, "4g": 2.4, "4e": 2.
 BOTH = {"20": (-52, -10), "shaft": (-36, -18)}                      # floor and top of the two shafts
 EXTRA = [
     ["hoist shaft", 71, 68, 3, 3, -26, -6], ["bowl shaft", 88, 41, 4, 4, -15, -6], ["air slot", 63, 52.6, 6, 0.4, -4, 6], ["bore.a", 63, 43, 6, 10, -54, -52],
-    ["bore.c", 63, 43, 4, 18, -66, -53.5], ["bore.d", 63, 61, 4, 22, -62.5, -50], ["river in.1", 62.5, 100, 13.5, 1, -3, -1.5], ["river in.2", 62.5, 56, 1, 44, -4, -2],
+    ["bore.c", 63, 43, 4, 18, -66, -53.5], ["bore.d", 63, 61, 4, 22, -62.5, -50], ["crack.1", 46, 43, 17, 0.5, -67, -65], ["crack.2", 46, 20, 0.5, 23.5, -68, -65.5], ["river in.1", 62.5, 100, 13.5, 1, -3, -1.5], ["river in.2", 62.5, 56, 1, 44, -4, -2],
     ["river in.3", 62.5, 53, 3.5, 3, -4, -2.5], ["drain", 42, 18, 5, 2, -80, -47], ["tank", 46, 92, 15, 11.5, -41.7, -38.5], ["bowl 1", 62, 102, 4, 4, -43.5, -42.2], ["bowl 2", 43, 102, 4, 4, -43.5, -42.2],
     ["bowl 3", 43, 90, 4, 4, -43.5, -42.2], ["bowl 4", 62, 90, 4, 4, -43.5, -42.2], ["bowl pipe", 62.5, 90, 0.5, 16, -42.2, -41.7], ["bowl pipe s", 43, 103.5, 19.5, 0.5, -42.2, -41.7], ["bowl pipe n", 43, 91.5, 19.5, 0.5, -42.2, -41.7],
     ["clock pipe", 20, 103.5, 23, 0.5, -42.2, -41.7], ["clock pipe n", 20, 96, 0.5, 7.5, -42.2, -41.7], ["clock jar", 19.5, 93.6, 2, 2.4, -50, -41.7], ["vault drain", 44, 20, 1, 61, -64, -62.4], ["shutter", 65.6, 54.9, 0.3, 1.2, -2.5, 0],
     ["quay hole", 48, 43, 8, 5, -50, -48], ["second landing's water", 47, 5, 10, 4, -48, -44], ["the channel", 47, 9, 2, 5, -48, -44], ["pit", 51, 40, 2, 2, -19.5, -18], ["pond", 76, 84, 6, 28, -3.5, 0], ["slots", 63, 54, 6, 1, -47, -46], ["old bed", 82, 94, 16, 6, -1.5, 0]]
 OPEN = [["1", "2"], ["2", "3"], ["3", "3a"], ["3a", "6"], ["3", "4a"], ["4a", "4"], ["4", "4b"], ["4b", "4c"], ["4", "4c"], ["4", "4d"], ["4d", "4h"], ["4", "4h"], ["4", "4e"], ["4e", "4g"], ["4", "4g"], ["4h", "bowl shaft"], ["9", "bowl shaft"],
-        ["4c", "5"], ["5", "5a"], ["5a", "7"], ["7", "9a"], ["9", "9a"], ["7", "8"], ["8", "10"], ["8", "21a"], ["21", "21a"], ["8", "20"], ["21", "20"], ["21a", "20"], ["8", "shaft"], ["20", "shaft"], ["8", "river in.3"], ["river in.1", "river in.2"], ["river in.2", "river in.3"], ["1", "river in.1"], ["7", "7n"], ["17a", "17r"], ["air slot", "river in.3"], ["8", "air slot"], ["17a", "drain"], ["19", "bore.a"], ["bore.a", "bore.c"], ["bore.c", "bore.d"], ["bore.d", "25"],
+        ["4c", "5"], ["5", "5a"], ["5a", "7"], ["7", "9a"], ["9", "9a"], ["7", "8"], ["8", "10"], ["8", "21a"], ["21", "21a"], ["8", "20"], ["21", "20"], ["21a", "20"], ["8", "shaft"], ["20", "shaft"], ["8", "river in.3"], ["river in.1", "river in.2"], ["river in.2", "river in.3"], ["1", "river in.1"], ["7", "7n"], ["17a", "17r"], ["air slot", "river in.3"], ["8", "air slot"], ["17a", "drain"], ["19", "bore.a"], ["bore.a", "bore.c"], ["bore.c", "bore.d"], ["bore.c", "crack.1"], ["crack.1", "crack.2"], ["crack.2", "drain"], ["bore.d", "25"],
         *[["10", x] for x in ("10ad", "10bd", "10cd", "10dd", "10s", "10a", "10b", "10c", "10d")], ["10a", "10ad"], ["10b", "10bd"], ["10c", "10cd"], ["10d", "10dd"], ["10s", "11"], ["11", "11a"], ["11", "11c"], ["11a", "12"], ["11a", "11c"],
         ["11b", "11c"], ["19s", "11b"], ["19s", "19"], ["19", "shaft"], ["12", "shaft"], ["12", "13"], ["12", "15a"], ["15a", "15b"], ["15", "15b"], ["15", "hoist shaft"], ["6", "hoist shaft"],
         ["12", "14"], ["14", "14a"], ["12", "12s"], ["12s", "16"], ["16", "16a"], ["16a", "17"], ["17", "17a"], ["17a", "18"], ["18", "18w"], ["18w", "quay hole"], ["18", "quay hole"], ["17a", "quay hole"], ["17", "second landing's water"], ["16a", "second landing's water"], ["17a", "second landing's water"], ["the channel", "second landing's water"], ["the channel", "17a"], ["the channel", "17"], ["18", "18v"], ["18w", "18v"], ["17a", "18w"], ["18v", "18a"], ["10c", "pit"], ["1", "old bed"], ["1", "pond"], ["pond", "old bed"], ["pond", "river in.1"], ["slots", "19"], ["slots", "20"], ["shutter", "river in.3"], ["shutter", "8"], ["shutter", "20"], ["26b", "26c"], ["26c", "25"], ["26c", "26s"], ["25", "vault drain"], ["drain", "vault drain"], ["24", "clock jar"], ["clock jar", "clock pipe n"], ["clock pipe n", "clock pipe"], ["clock pipe", "bowl 2"], ["clock pipe", "bowl pipe s"], ["bowl pipe", "bowl pipe s"], ["bowl pipe", "bowl pipe n"], ["tank", "bowl pipe s"], ["tank", "bowl pipe n"], *[["25", f"bowl {i}"] for i in (1, 2, 3, 4)], *[[p, f"bowl {i}"] for p in ("bowl pipe", "bowl pipe s", "bowl pipe n") for i in (1, 2, 3, 4)], ["18a", "20"], ["18", "22"], ["22", "23"], ["23", "24"], ["24", "24a"], ["24a", "26a"], ["26a", "26b"], ["26b", "26s"], ["24a", "25"], ["26a", "25"], ["26b", "25"], ["26s", "25"], ["24", "26a"],
@@ -134,12 +134,14 @@ STOPPED = [["the pond, brimming", 76, 84, 6, 28, -3.5, -0.8], ["the old bed, und
 RAIN = [["the tank in the roof, filled by drips", 46, 92, 15, 11.5, -41.7, -39], ["the ring of pipes", 43, 103.5, 19.5, 0.5, -42.2, -41.8], ["the four bowls", 62, 102, 4, 4, -43.5, -42.3], ["the vault's floor", 28, 80, 48, 36, -62, -61.9], ["slots under the north wall", 44, 20, 1, 61, -64, -62.5], ["the hole with no bottom", 42, 18, 5, 2, -80, -64]]
 CLOCK = [["the second bowl, brimming", 43, 102, 4, 4, -43.5, -41.8], ["the pipe over the gallery", 20, 103.5, 23, 0.5, -42.2, -41.9], ["the same, turning north", 20, 96, 0.5, 7.5, -42.2, -42], ["the jar behind the tablet hall", 19.5, 93.6, 2, 2.4, -50, -43]]
 
+POOL = [["the pool, once the clay is broken", 62, 42, 8, 12, -52, -45], ["the hole in its bed", 63, 43, 6, 10, -54, -52], ["the lowest part of the giant's tunnel", 63, 43, 4, 18, -66, -62], ["a crack in the rock", 46, 43, 17, 0.5, -67, -66], ["the same crack, turning north", 46, 20, 0.5, 23.5, -68, -66.5], ["the hole with no bottom", 42, 18, 5, 2, -80, -68]]
+
 
 def wet(bs):
     """Follow each run of water: every piece has to touch the last, never be higher than it, and lie in a room, a channel or a pipe over the whole of its bed."""
     touch = lambda a, b: min(a[1] + a[3], b[1] + b[3]) >= max(a[1], b[1]) and min(a[2] + a[4], b[2] + b[4]) >= max(a[2], b[2])
     bad = []
-    for name, run in (("the river, running", RUNNING), ("the river, stopped", STOPPED), ("the rain", RAIN), ("the clock", CLOCK)):
+    for name, run in (("the river, running", RUNNING), ("the river, stopped", STOPPED), ("the pool, run out", POOL), ("the rain", RAIN), ("the clock", CLOCK)):
         for a, b in zip(run, run[1:]):
             if not touch(a, b):
                 bad.append(f"{name}: no water between {a[0]} and {b[0]}")
@@ -252,7 +254,7 @@ PLAN = {
         ["1", "2", {}], ["2", "3", {}], ["3", "4", {}], ["4", "5", {}], ["5", "7", {}], ["3", "6", {"bar": "open"}], ["6", "15", {}],
         ["4", "9", {}, "oneway", "the hole comes through the middle of the roof, five metres from any wall"], ["9", "7", {}], ["7", "8", {}], ["8", "10", {}], ["10", "11", {}], ["11", "12", {}],
         ["12", "13", {}], ["12", "14", {}], ["12", "15", {}], ["12", "16", {}],
-        ["8", "19", {"water": "running"}, "oneway", "the hole goes through the floor, and the rock under it leans away all round"], ["12", "19", {"water": "running"}, "oneway", "the floor sticks out over the pool"], ["19", "11", {}],
+        ["8", "19", {"water": "running"}, "oneway", "the hole goes through the floor. The rock under it leans away on three sides and the fourth is thin bars"], ["12", "19", {"water": "running"}, "oneway", "the floor sticks out over the pool"], ["19", "11", {}],
         ["16", "17", {}], ["17", "18", {}], ["18", "20", {"water": "running"}], ["20", "21", {"water": "running"}], ["21", "20", {"water": "running"}, "climb"], ["21", "8", {"door": "open"}],
         ["18", "22", T], ["22", "23", {}], ["23", "24", {}], ["24", "26", {}], ["26", "25", {}],
         ["25", "27", {"lodger": "dead"}], ["27", "3", {}, "oneway", "the hole is in the roof, four metres from the nearest wall, and the roof curves over"], ["1", "out", {"lodger": "dead"}],
@@ -280,6 +282,30 @@ def barrier(bs):
                     if not any(t[1] <= x <= t[1] + t[3] and t[5] <= z <= t[6] and t[2] + t[4] <= b[2] for t in BARRIER):
                         raise SystemExit(f"a climber or a jumper gets from {a[0]} to {b[0]} at {x}, {z}")
     print("  rock or bars everywhere between the hall or the pool and the Keeper: no climb and no jump")
+
+
+LEAN = 3 ** -.5                                         # a third of a right angle: metres to the side for each metre up
+
+
+def leans(bs):
+    """Every wall that stops a climber by leaning out over them: how far that takes it to the side, and that the rock behind it and the room under it have space for that."""
+    def free(name, x, y, w, h, lo, hi, allowed):
+        hit = [b[0] for b in bs if b[0].split(".")[0] not in allowed and min(b[1] + b[3], x + w) > max(b[1], x) and min(b[2] + b[4], y + h) > max(b[2], y) and min(b[6], hi) > max(b[5], lo)]
+        if hit:
+            raise SystemExit(f"{name}: no rock for the lean, {hit} is there")
+    head, high = 1.9, 3                                 # the shell road is 4 m wide at the height of a head. Its feet lie further apart than that and its roof is narrower
+    out = head * LEAN
+    free("the shell road", 24 - out, 52, 4 + 2 * out, 20, -50, -50 + head, {"22", "23", "24"})
+    clear = min(28 + (head - z) * LEAN - 27.5 - half for z, half in ((1.85, .15), (1.5, .3), (1.1, .35)))
+    print(f"  the shell road leans in: {4 + 2 * out:.1f} m wide at the floor, 4 at {head} m, {4 - 2 * (high - head) * LEAN:.1f} at the roof. Somebody upright on the kerb has {clear:.2f} m beside them")
+    quay, far_side = 3 * LEAN, 4 * LEAN
+    print(f"  over the crocodile's hole: the quay's edge, 3 m over the low water, is cut back {quay:.2f} m, which leaves {2 - quay:.2f} m of stone beside the ball's well. The other walls lean in {far_side:.1f} m over their first 4 m, so {8 - far_side:.1f} m stay open between them and the quay")
+    back = 3 * LEAN
+    for side, x in (("west", 62 - back), ("east", 70)):
+        free(f"the hole in the hall, {side}", x, 42, back, 12, -36, -21, {"8", "shaft", "12"})
+    print(f"  the hole in the hall: its three edges hang {back:.2f} m over the rock below, in a floor 3 m thick")
+    if clear < .1 or quay > 1.8 or 8 - far_side < 3:
+        raise SystemExit("a wall that leans leaves no room")
 
 
 SIX, GAP, LANES = 6, 1.4, [(74.5, 36.5), (57.5, 36.5), (57.5, 53.5), (59.5, 53.5), (59.5, 38.5), (72.5, 38.5), (72.5, 53.5), (74.5, 53.5)]      # the line's round: out along the walls, back on a second path two metres nearer the hole
@@ -447,6 +473,7 @@ def main():
     bs, joined = boxes()
     wet(bs)
     barrier(bs)
+    leans(bs)
     line()
     heard()
     water()
@@ -475,7 +502,7 @@ def main():
         if "21" in reached:
             raise SystemExit(f"a climber gets to the Keeper without {gone}")
     print("  no climber gets to the wheel without 16, 17 and 18")
-    (HERE / "plan.json").write_text(json.dumps({"dungeons": [PLAN | {"levels": levels, "boxes": bs, "open": joined, "water": {"running": RUNNING, "stopped": STOPPED, "rain": RAIN, "clock": CLOCK}}]}, indent=1) + "\n")
+    (HERE / "plan.json").write_text(json.dumps({"dungeons": [PLAN | {"levels": levels, "boxes": bs, "open": joined, "water": {"running": RUNNING, "stopped": STOPPED, "pool": POOL, "rain": RAIN, "clock": CLOCK}}]}, indent=1) + "\n")
     (HERE / "grid.json").write_text(json.dumps({"levels": [
         {"name": lv["name"], "z": lv["z"], "rooms": [{"area": r[0], "z": f"{r[-1][0]} to {r[-1][1]}" if isinstance(r[-1], tuple) else r[-1], "squares": sorted(map(list, cells(r)))} for r in lv["rooms"]],
          "holes": lv["holes"], "water": lv["water"], "things": lv["marks"], "ledge": [list(c) for c in LEDGE] if i == 3 else [], "racks": [list(t) for t in RACKS] if i == 4 else []} for i, lv in enumerate(LEVELS)]}) + "\n")

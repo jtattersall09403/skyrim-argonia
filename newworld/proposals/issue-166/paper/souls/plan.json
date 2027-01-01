@@ -109,7 +109,7 @@
       "water": "running"
      },
      "oneway",
-     "the hole goes through the floor, and the rock under it leans away all round"
+     "the hole goes through the floor. The rock under it leans away on three sides and the fourth is thin bars"
     ],
     [
      "12",
@@ -759,8 +759,8 @@
       ],
       [
        "work",
-       65,
-       41
+       71,
+       50
       ]
      ]
     },
@@ -2679,6 +2679,24 @@
      -50
     ],
     [
+     "crack.1",
+     46,
+     43,
+     17,
+     0.5,
+     -67,
+     -65
+    ],
+    [
+     "crack.2",
+     46,
+     20,
+     0.5,
+     23.5,
+     -68,
+     -65.5
+    ],
+    [
      "river in.1",
      62.5,
      100,
@@ -4125,6 +4143,10 @@
      "bore.d"
     ],
     [
+     "bore.c",
+     "crack.1"
+    ],
+    [
      "bore.d",
      "25"
     ],
@@ -4199,6 +4221,14 @@
     [
      "clock pipe n",
      "clock pipe"
+    ],
+    [
+     "crack.1",
+     "crack.2"
+    ],
+    [
+     "crack.2",
+     "drain"
     ],
     [
      "drain",
@@ -4408,6 +4438,62 @@
       6,
       -2,
       -1.5
+     ]
+    ],
+    "pool": [
+     [
+      "the pool, once the clay is broken",
+      62,
+      42,
+      8,
+      12,
+      -52,
+      -45
+     ],
+     [
+      "the hole in its bed",
+      63,
+      43,
+      6,
+      10,
+      -54,
+      -52
+     ],
+     [
+      "the lowest part of the giant's tunnel",
+      63,
+      43,
+      4,
+      18,
+      -66,
+      -62
+     ],
+     [
+      "a crack in the rock",
+      46,
+      43,
+      17,
+      0.5,
+      -67,
+      -66
+     ],
+     [
+      "the same crack, turning north",
+      46,
+      20,
+      0.5,
+      23.5,
+      -68,
+      -66.5
+     ],
+     [
+      "the hole with no bottom",
+      42,
+      18,
+      5,
+      2,
+      -80,
+      -68
      ]
     ],
     "rain": [

@@ -54,8 +54,8 @@ def level(i, name):
         put(rect(86, 39, 7, 7), h=-26, pool="sump", say="deep water, under the boards")
         flight(86, 39, 2, 7, -22.5, -.55, "y", pool="sump")      # out of it for somebody in heavy armour, who sinks and walks along the bed
         flight(41, 24, 3, 20, -30, .6, "y")
-        put(rect(62, 42, 8, 12), h=-52, pool="deep", ceil=48, noclimb=1, say="the open shaft: 27 metres down to water")
-        put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, noclimb=1, say="the shaft of the climb")
+        put(rect(62, 42, 8, 12), h=-52, pool="fall", ceil=48, noclimb=1, say="the open shaft: 27 metres down to water")
+        put(rect(62, 55, 8, 2), h=-52, pool="fall", ceil=48, noclimb=1, say="the shaft of the climb")
         put(rect(62, 54, 8, 1), h=-18, wall=1, say="stone bars, a hand apart, from the rock to the roof")
         put(squares(1, "21"), h=-14)
         flight(58, 54, 3, 6, -17.4, .6, "y")
@@ -66,7 +66,7 @@ def level(i, name):
         put(rect(28, 33, 6, 7), h=-32, loud=1, say="shed skins")
         put(rect(29, 35, 3, 3), h=-32, say="swept floor before the niche")
         flight(73, 10, 3, 16, -41.6, .6, "y")
-        put(rect(62, 42, 8, 12), h=-52, pool="deep", ceil=60, noclimb=1, say="the open shaft: 13 metres down to water")
+        put(rect(62, 42, 8, 12), h=-52, pool="fall", ceil=60, noclimb=1, say="the open shaft: 13 metres down to water")
         for x, y in ((71, 29), (58, 34), (52, 28)):
             put(rect(x, y, 4, 4), h=-32, say="where the dust lies still")
         put(rect(72, 68, 1, 1), h=-32, say="the hoist's cage")
@@ -85,8 +85,8 @@ def level(i, name):
         put(rect(47, 5, 10, 4), h=-48, pool="deep", ceil=8, say="deep water")
         put(rect(47, 5, 1, 4) + rect(66, 5, 1, 3) + rect(49, 14, 1, 1) + rect(61, 55, 1, 2), h=-47.6, pool="deep", ceil=4.5, say="the lowest step")
         put(rect(47, 9, 2, 5), h=-48, pool="deep", ceil=8, say="a channel, from the pool to the tunnel")
-        put(rect(57, 36, 15, 18), h=-52, pool="deep", ceil=48, say="the pool")
-        put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, say="white water, at the foot of the climb")
+        put(rect(57, 36, 15, 18), h=-52, pool="fall", ceil=48, say="the pool")
+        put(rect(62, 55, 8, 2), h=-52, pool="fall", ceil=48, say="white water, at the foot of the climb")
         wet = {"pool": "deep"}
         flight(67, 5, 5, 3, -47, .6, "x", ceil=7, noclimb=1, **wet)
         flight(42, 5, 5, 4, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
