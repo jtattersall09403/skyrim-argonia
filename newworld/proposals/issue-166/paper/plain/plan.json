@@ -264,6 +264,21 @@
        "bed",
        73.5,
        39.5
+      ],
+      [
+       "bed",
+       45.5,
+       25.5
+      ],
+      [
+       "bed",
+       63.5,
+       33.5
+      ],
+      [
+       "bed",
+       65.5,
+       33.5
       ]
      ]
     },
@@ -705,7 +720,7 @@
      14,
      3,
      -37.2,
-     -33.6
+     -32.2
     ],
     [
      "20, wide room",
@@ -714,7 +729,7 @@
      7,
      9,
      -37.2,
-     -33.6
+     -32.2
     ],
     [
      "20, dead end",
@@ -732,7 +747,7 @@
      13,
      5,
      -37.2,
-     -33.6
+     -32.2
     ],
     [
      "21 and 22",
@@ -959,7 +974,8 @@
     "box": "down",
     "wall": "whole",
     "cartman": "alive",
-    "pick": "no"
+    "pick": "no",
+    "hall": "quiet"
    },
    "links": [
     [
@@ -1158,6 +1174,28 @@
      },
      "set": {
       "wall": "broken"
+     }
+    },
+    {
+     "at": "21",
+     "do": "shoot the man who looks down the well, and the other one warns the hall",
+     "if": {
+      "hall": "quiet",
+      "safiya": "up"
+     },
+     "set": {
+      "hall": "warned"
+     }
+    },
+    {
+     "at": "21",
+     "do": "be seen in the well, or attack the diver",
+     "if": {
+      "hall": "quiet",
+      "safiya": "up"
+     },
+     "set": {
+      "hall": "warned"
      }
     },
     {

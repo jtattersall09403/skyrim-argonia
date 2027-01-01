@@ -79,11 +79,11 @@ def mine():
     m.put(45, 22, 4, 10, h=-9, noclimb=1, say="a timber platform, 3 metres up, boarded in underneath, with the boards leaning out")
     m.put(45, 20, 4, 2, wall=1)                                                            # rock, between the platform and the north wall
     m.put(60, 21, 3, 3, h=-39, pool="well", ceil=33, say="the hauling well, black water 22.6 metres down")
+    for x, y, h in ((60, 21, -38), (61, 21, -38), (61, 22, -38.2), (61, 23, -38.2), (62, 21, -37.1), (62, 22, -36.2), (62, 23, -35.2)):    # up from the bed on foot, for somebody whose armour sinks
+        m.put(x, y, 1, 1, h=h, pool="well", ceil=round(-6 - h, 1), say="steps cut in the rock, under the water")
     m.put(60, 24, 1, 1, h=-33.2, pool="well", ceil=28, say="a stone sill at the foot of the well, a metre and a half above the water")
     m.put(61, 24, 1, 1, h=-33.7, pool="well", ceil=28, say="the sill, going down in steps")
     m.put(62, 24, 1, 1, h=-34.2, pool="well", ceil=28, say="the lowest dry step of the sill")
-    m.put(62, 23, 1, 1, h=-34.7, pool="well", ceil=29, say="a step cut in the rock, just under the water")
-    m.put(62, 22, 1, 1, h=-35.2, pool="well", ceil=29, say="a step cut in the rock, under the water")
     m.put(37, 36, 2, 3, h=-12)                                                             # the crooked passage: south, east, south
     m.put(39, 37, 3, 2, h=-12)
     m.put(40, 39, 2, 3, h=-12)
@@ -168,8 +168,13 @@ def drown():
     m.put(47, 24, 5, 2, h=-37.2, ceil=2.2, **w)                                            # on to the well, with a bend in it
     m.put(52, 21, 2, 5, h=-37.2, ceil=2.2, **w)
     m.put(54, 21, 6, 2, h=-37.2, ceil=2.2, **w)
+    for x, y, wd, d in AIR:                                                                 # the bed rises to 1.2 metres under the water, so that somebody who has sunk to it can walk up and breathe
+        for j in range(y - 1, y + d + 1):
+            for i in range(x - 1, x + wd + 1):
+                if (i, j) in m.c:
+                    m.put(i, j, 1, 1, h=-36.5, ceil=2.4, say="fallen rock, sloping up to the air", **w)
     for x, y, wd, d in AIR:
-        m.put(x, y, wd, d, h=-37.2, ceil=3.6, say="air under the roof, and a white rag on the rope", **w)
+        m.put(x, y, wd, d, h=-35.8, ceil=3.6, say="air under the roof, and a white rag on the rope", **w)
     return m
 
 
@@ -186,12 +191,12 @@ ROOMS = {
 MARKS = {
     "mine": [["hid", 37, 24], ["foe", 42, 49], ["foe", 44, 43], ["foe", 47, 50], ["hid", 70, 49], ["foe", 100, 52], ["foe", 81, 55], ["foe", 47, 30], ["foe", 59, 31], ["foe", 63, 31], ["foe", 62, 24], ["foe", 48, 54], ["foe", 36, 54],
              ["trap", 40, 40], ["trap", 62, 43], ["trap", 96, 55], ["trap", 44, 54], ["work", 44, 33], ["work", 58, 21], ["work", 99, 52], ["ore", 55, 42], ["ore", 61, 42], ["ore", 73, 51], ["ore", 102, 57], ["ore", 68, 50], ["ore", 43, 55],
-             ["key", 46, 27], ["prize", 61, 22], ["prize", 46, 51], ["bed", 73, 39]],
+             ["key", 46, 27], ["prize", 61, 22], ["prize", 46, 51], ["bed", 73, 39], ["bed", 45, 25], ["bed", 63, 33], ["bed", 65, 33]],
     "vale": [["foe", 30, 29], ["foe", 48, 27], ["foe", 24, 13], ["trap", 14, 13], ["prize", 11, 13], ["prize", 30, 35], ["bed", 61, 28], ["stair", 61, 5], ["stair", 30, 60]],
     "drown": [["hid", 41, 21], ["hid", 42, 27], ["hid", 45, 22], ["hid", 43, 24], ["prize", 41, 27], ["prize", 42, 15]],
 }
 NAMES = {"mine": "The mine, at 0, -12 and -20", "vale": "The valley, at -34", "drown": "The flooded tunnel, at -37"}
-STATE = {"safiya": "up", "gate": "barred", "key": "no", "box": "down", "wall": "whole", "cartman": "alive", "pick": "no"}
+STATE = {"safiya": "up", "gate": "barred", "key": "no", "box": "down", "wall": "whole", "cartman": "alive", "pick": "no", "hall": "quiet"}
 LINKS = [
     ["1", "2", {}], ["2", "3", {}], ["3", "4", {}], ["4", "5", {}], ["5", "6", {}], ["6", "8", {}], ["8", "8a", {}], ["8", "9", {}], ["9", "10", {}], ["10", "11", {}], ["11", "12", {}],
     ["8a", "12", {}], ["12", "6", {}, "climb"], ["6", "12", {}, "oneway", "a fall of 8 metres on to burnt posts, about 130 health"], ["2", "3", {}, "oneway", "a fall on to burnt beams, about 130 health from halfway, and a climb of 5 metres"], ["12", "13", {"wall": "broken"}], ["13", "14", {}],
@@ -202,6 +207,8 @@ ACTS = [
     {"at": "10", "do": "kill the man at the cart", "if": {"cartman": "alive"}, "set": {"cartman": "dead"}},
     {"at": "10", "do": "pull the brake", "if": {"wall": "whole"}, "set": {"wall": "broken"}},
     {"at": "11", "do": "go along the tunnel with the man at the cart alive, and he lets it go", "if": {"wall": "whole", "cartman": "alive"}, "set": {"wall": "broken"}},
+    {"at": "21", "do": "shoot the man who looks down the well, and the other one warns the hall", "if": {"hall": "quiet", "safiya": "up"}, "set": {"hall": "warned"}},
+    {"at": "21", "do": "be seen in the well, or attack the diver", "if": {"hall": "quiet", "safiya": "up"}, "set": {"hall": "warned"}},
     {"at": "23", "do": "beat Safiya and take her key", "if": {"safiya": "up"}, "set": {"safiya": "beaten", "key": "yes"}},
     {"at": "23", "do": "wind up the box", "if": {"safiya": "beaten", "box": "down"}, "set": {"box": "up"}},
     {"at": "23", "do": "open the box", "if": {"key": "yes", "box": "up"}, "set": {"box": "open"}},
@@ -220,7 +227,7 @@ BOXES = [["1", 22, 37, 13, 11, 0, 9], ["way in", 34, 36, 2, 1, 0, 2.2], ["2", 30
          ["11, second hole", 72, 57, 2, 2, -19, -16.8], ["13", 27, 54, 25, 3, -20, -17.2], ["13, the hole", 43, 54, 3, 2, -31, -20],
          ["14", *V(56, 22, 7, 17), -20, -8], ["14a", *V(58, 39, 5, 14), -34, -17.4], ["15", *V(4, 4, 52, 54), -34, -8], ["19", *V(34, 4, 28, 22), -40, -8], ["18", *V(6, 6, 16, 16), -34, -30], ["16", *V(29, 33, 4, 4), -34, -30],
          ["R", *V(30, 58, 2, 3), -34, -31.8], ["sky hole, north", *V(24, 12, 6, 6), -8, 7], ["sky hole, west", *V(12, 40, 5, 5), -8, 6], ["sky hole, over the lake", *V(44, 10, 6, 5), -8, 4],
-         ["20, mouth", 26, 23, 14, 3, -37.2, -33.6], ["20, wide room", 40, 20, 7, 9, -37.2, -33.6], ["20, dead end", 42, 14, 2, 6, -37.2, -35], ["20, last part", 47, 21, 13, 5, -37.2, -33.6], ["21 and 22", 60, 21, 3, 4, -39, -12],
+         ["20, mouth", 26, 23, 14, 3, -37.2, -32.2], ["20, wide room", 40, 20, 7, 9, -37.2, -32.2], ["20, dead end", 42, 14, 2, 6, -37.2, -35], ["20, last part", 47, 21, 13, 5, -37.2, -32.2], ["21 and 22", 60, 21, 3, 4, -39, -12],
          ["23", 45, 20, 22, 16, -12, -4], ["23, south-west corner", 45, 36, 7, 4, -12, -4], ["3, the gate", 42, 33, 3, 2, -12, -9.6]]
 OPEN = [["1", "way in"], ["way in", "2"], ["2", "3"], ["3", "4"], ["3", "3, the gate"], ["2", "4"], ["2", "3, the gate"], ["3, the gate", "23"], ["4", "5"], ["5", "5, way out"], ["5, way out", "6 and 12"], ["6 and 12", "6, east end"], ["6, east end", "8"],
         ["8", "8a, steps"], ["8a, steps", "8a"], ["8a", "6 and 12"], ["8", "9"], ["9", "10"], ["10", "11"], ["11", "6 and 12"], ["11", "11, first hole"], ["11", "11, second hole"], ["6 and 12", "13"], ["13", "13, the hole"], ["13", "14"],

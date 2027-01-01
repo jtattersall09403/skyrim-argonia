@@ -15,15 +15,15 @@
 <rect class="r" x="44" y="14" width="6" height="12"/>
 <rect class="r" x="6" y="48" width="16" height="4"/>
 <text x="6.4" y="50.8">18</text>
-<rect class="r" x="62" y="51.6" width="14" height="3.6"/>
+<rect class="r" x="62" y="50.2" width="14" height="5"/>
 <rect class="w" x="62" y="52.6" width="14" height="2.6"/>
-<text x="62.4" y="54.2">20, mouth</text>
-<rect class="r" x="76" y="51.6" width="7" height="3.6"/>
+<text x="62.4" y="53.5">20, mouth</text>
+<rect class="r" x="76" y="50.2" width="7" height="5"/>
 <rect class="w" x="76" y="52.6" width="7" height="2.6"/>
-<text x="76.4" y="54.2">20, wide room</text>
-<rect class="r" x="83" y="51.6" width="13" height="3.6"/>
+<text x="76.4" y="53.5">20, wide room</text>
+<rect class="r" x="83" y="50.2" width="13" height="5"/>
 <rect class="w" x="83" y="52.6" width="13" height="2.6"/>
-<text x="83.4" y="54.2">20, last part</text>
+<text x="83.4" y="53.5">20, last part</text>
 <rect class="r" x="66" y="15.5" width="12" height="19.5"/>
 <text x="66.4" y="26.05">2</text>
 <rect class="r" x="73" y="27.6" width="5" height="2.4"/>

@@ -15,7 +15,7 @@ The page (`../../pages/plain.js`) is the design. This file adds what a builder n
 1. **What somebody tells a friend.** "There's a valley at the bottom of the mine with skeletons in it as tall as houses. Then I climbed up a well while they were sawing over my head, and came out beside another one."
 2. **The best moment.** The ledge (14). After a long time in the dark you walk out into daylight, fourteen metres above a green valley with a lake in it.
 3. **How it looks.** A black three-legged frame with a white nine on its crossbeam, in a ring of tree ferns on a hillside. The mine is lit by a few ship's lanterns. The shape that's only here is the bird: ribs like a boat's, a neck six metres long and black quills as long as an arm.
-4. **How it sounds.** Frogs, which live in the valley and are heard through the whole mine. They get louder as you go the right way, and at the bottom of the well (21) they can't be heard at all. That's the sign that the boss is next. The other sound is the saw in the hall, heard at the gate (3) and in the well.
+4. **How it sounds.** Frogs, which live in the valley and are heard through the whole mine. They get louder as you get nearer to the lake. At the bottom of the well (21) they stop on purpose: the flooded tunnel shuts them out, so that the saw is all you can hear, and that's the sign that the boss is next. The saw is also heard at the gate (3).
 5. **Who's in it.** Ten smugglers, a diver they pay, five alits and four slaughterfish.
 6. **The prize.** Safiya's strongbox and her crossbow. See the last table of numbers.
 
@@ -24,13 +24,15 @@ The page (`../../pages/plain.js`) is the design. This file adds what a builder n
 | What happened | Where it's learnt |
 |---|---|
 | The Empire sank the mine for iron and sent convicts down it. They broke through into the valley where the last of the giant birds, the wraxu, lived | The pictures (12) |
-| The guards shot every bird for its feathers, from the flat rock. The birds had run into the lake | The pictures and the notebook (12), the rock (16), the skeletons in the lake (14, 19) |
+| The guards shot every bird for its feathers, from the flat rock. The birds had run into the lake | The pictures, one of which shows birds standing in a lake while men shoot them, and the notebook (12), the rock (16), the skeletons in the lake (14, 19) |
 | In 3E 427 the tribes rose, burned the mine, killed the guards behind a row of overturned carts and let the convicts go | The pictures and the notebook (12), burnt timber everywhere |
 | Ten smugglers moved in. A collector in Gideon offered 900 gold for one whole bird, with no bones missing | The letter (8) |
-| One of them went down alone and found the guards' chest on the flat rock. An alit bit him and he died beside the chest. He'd told nobody about it, which is why the gold is still there | His body (16) |
-| An alit then came up the tunnel, along the strip of rock beside the boards. The smugglers nailed the tunnel shut and keep an ore cart ready to kill anything that breaks through | The plank wall and the cart (10), the footprints (13) |
+| One of them went down alone and found the guards' chest on the flat rock. An alit bit him and he died beside the chest. The others keep to the water, and Safiya's one trip ashore was to the pyramid. So nobody has found him, and the gold is still there | His body, with an open sack by his hand and some of the gold in it (16) |
+| An alit then came up the tunnel, along the strip of rock beside the boards. The smugglers nailed the tunnel shut and keep an ore cart ready to kill anything that breaks through | The plank wall and the cart (10), the bare strip beside the littered boards (13) |
 | Since then they've worked in the valley only from the water, because the alits don't swim. They swim in through the flooded tunnel, take the bones along a rope and wind them up the well. They've put one bird together in the hall, to see that no bones are missing. It leaves in small crates, up the stair | The rope (19), the hall (23) |
 | Safiya went ashore once and took the black feathers from the pyramid. The war-captain at Kaal-Tzel wants them back | The letter (8), the empty shelf (18), Teeba-Lan (21) |
+| Argonians left feathers in the pyramid for Sithis. The watchers of Kaal-Tzel still touch the lamp at the head of the shaft when they pass | The feathers (18), the worn rim of the lamp (1) |
+| Safiya keeps the gate locked and the key round her neck, because she doesn't trust her own people alone with the bones and the money | The gate (3), Teeba-Lan (21) |
 
 Convicts, because the province was the Empire's prison state. Our record of the mine doesn't say who dug it. Nobody in it now is a slave or owes anybody work.
 
@@ -63,31 +65,35 @@ Worked out by [tiles.py](tiles.py), one square to a metre, with the grass at 0. 
 | The tunnel to the valley (13) | 25 by 3 | -20. The hole under the boards goes down to -31 |
 | The ledge (14) | 7 by 17 | -20 |
 | The valley (15) | 51 by 55 | -34. The lake goes down to -40, and the birds stand on four banks two metres under the water |
-| The flooded tunnel (20) | about 34 long | -37, full to the roof |
-| The well (21, 22) | 3 by 4 | Water at -34.6, dry steps at -33.2, the top at -12 |
+| The flooded tunnel (20) | about 34 long | -37, full to the roof. Under each of the three air pockets the floor rises to -35.8, which is 1.2 metres below the water |
+| The well (21, 22) | 3 by 4 | The bed at -38 to -39, with steps up the east side. Water at -34.6, dry steps from -34.2 to -33.2, the top at -12 |
 | The hall (23) | 22 by 16, with a platform at the west end | -12, and -9 |
 
 ## What happens at each place
 
 Only what the page leaves out, or says more loosely.
 
-**2. The lookout.** He waits in the low tunnel at the bottom and starts up the stair when somebody reaches the north side. From there it's a fall of ten metres, which costs about 30 health, and the burnt beams take 100 more. From near the top it's seventeen metres, and the fall alone takes about 370. His heavy blow pushes people back. If you fall he goes down to the landing. He doesn't climb down after you.
+**2. The lookout.** He waits in the low tunnel at the bottom and starts up the stair when somebody reaches the north side. You meet about seven metres down, so from there it's a fall of ten metres, which costs about 30 health, and the burnt beams take 100 more. From the north-west corner, nearly two metres higher, it's about 190 in all, which kills a mage, and from low down on the east side it's just over 100. From near the top it's seventeen metres, and the fall alone takes about 370. His heavy blow staggers, as Skyrim's do, and pushes nobody. If you fall he goes down to the landing. He doesn't climb down after you.
 
 **3. The gate.** A stack of crates, three metres long and two high, stands two metres behind it. The smugglers can't see you and you can't see them. You can hear the saw. An arrow stops on the crates.
 
+*Why it's locked.* Safiya doesn't trust her own people alone with the bones and the money. She keeps the only key round her neck, and she bars and chains the gate on her own side. Seven of the ten work on the mine side: the lookout, the three in the bunk room, the archer and the two at the cart. When they're hungry they shout through the gate, and she lets them in to eat. They sleep on their own side. The archer has the bed in the foreman's room, and the other six take turns in the three hammocks. So they don't come in to sleep. Safiya, the big man and the Khajiit sleep in the hall, where there's a bedroll on the platform and two in the south-east corner. The crates of bones go out through the gate when she opens it.
+
 **4. The cups.** Only the bunk room hears them. They make no difference later.
 
-**5. The bunk room.** All three have 170 health. A power attack from a warrior does 58 and an arrow from hiding 133, so a sleeper doesn't die in one ordinary blow. A very good sneak thief with a dagger may manage it, because Skyrim allows that.
+**5. The bunk room.** They're the three whose turn it is to rest. All three have 170 health. A power attack from a warrior does 58 and an arrow from hiding 133, so a sleeper doesn't die in one ordinary blow. A very good sneak thief with a dagger may manage it, because Skyrim allows that.
 
-**6. The walkway and the archer.** Digging at either vein wakes her. So does landing on the burnt posts, coming near her, or hitting her. She never leaves the ledge. Once she's noticed you she shoots at the walkway and at the cavern floor until she's dead.
+**6. The walkway and the archer.** Digging at either vein wakes her. So does landing on the burnt posts, coming near her, or hitting her. She never leaves the ledge. The way on is the opening at the east end of the walkway. Once she's noticed you she shoots at the walkway and at the cavern floor until she's dead.
 
-**7. The loose slab.** It falls a second and a half after the first stroke, once. Pushing the wedge in stops it for good. The order is: kill the archer, push the wedge in, mine. Somebody who mines the first vein and goes on without the second loses three pieces of iron, and there are enough without it.
+**7. The loose slab.** It falls a second and a half after the first stroke, once. It breaks up on the boards against the rock wall, so the way past is open and so is the vein. Pushing the wedge in stops it for good. The order is: kill the archer, push the wedge in, mine. Somebody who mines the first vein and goes on without the second loses three pieces of iron, and there are enough without it.
 
 **8. The bed.** Skyrim refuses sleep with an enemy near, and the archer is near.
 
-**9 to 11. The two men.** One thing decides where they are: has the archer noticed you?
+*From her ledge down to the cavern.* The plank wall is still shut, so the cart track is the way on. If the man at the brake is alive, he sees you in the tunnel whether he's been warned or not, and lets the cart go. You step out of its line on the cavern floor, or into the lower hole, and the wall is broken. Then you can go straight on to the valley, and you've missed only the vein at the top of the track. If he's dead, you walk up and pull the brake yourself.
 
-| | The first man | The second man |
+**9 to 11. The two men.** One thing decides where they are: has the archer noticed you? She shouts in the same moment, so killing her quickly afterwards doesn't undo it. If she dies before she notices you, nobody is warned.
+
+| | The man at the brake | The man with the shovel |
 |---|---|---|
 | She hasn't | At the brake (10), in the open. He attacks if he sees you | On the track near the first hole (11), shovelling, in the open |
 | She has | At the far end of the crack (9) with a crossbow. Somebody who comes up from the cavern finds him with his back to them | In the first hole |
@@ -95,11 +101,11 @@ Only what the page leaves out, or says more loosely.
 
 It's settled when you enter the crack, or when you reach the cavern floor.
 
-**10. The cart.** It runs 24 metres of track and 18 metres of cavern floor at 9 metres a second, a little under five seconds. It breaks the wall and stops on its side, north of the gap. It runs once. It kills anybody in its way. The alit behind the wall is three metres further on, so it isn't hit. If the first man is alive and sees you in the tunnel, he goes to the brake and lets the cart go, and the wall is broken just the same.
+**10. The cart.** It runs 24 metres of track and 18 metres of cavern floor at 9 metres a second, a little under five seconds. It breaks the wall and stops on its side, north of the gap. It runs once. It kills anybody in its way. The alit behind the wall is three metres further on, so it isn't hit. If the man at the brake is alive and sees you in the tunnel, he runs to it and lets the cart go, and the wall is broken just the same.
 
 **12. The cavern floor.** The alit behind the wall wakes at the crash and attacks when you come within ten metres. The row of overturned carts stops arrows from the ledge.
 
-**13. The boards.** The hole is three metres long, two wide and eleven deep, and the fall by itself takes about 65 health. The strip of solid rock along the south wall is a metre wide. The alits always use it. The boards break once.
+**13. The boards.** The hole is three metres long, two wide and eleven deep, and the fall by itself takes about 65 health. The strip of solid rock along the south wall is a metre wide. The alits always use it, so it's bare rock, and dry fern leaves and grit lie thick on the boards beside it. That's the sign. The boards break once.
 
 **14. The ledge.** Jump from the north end and you land in six metres of water. Off the front it's fourteen metres on to hard ground.
 
@@ -107,17 +113,22 @@ It's settled when you enter the crack, or when you reach the cavern floor.
 
 **17 and 18. The pyramid.** The old mother is too wide for the doorway passage, and does the same as the others when she can't reach you. The strip is two metres wide and goes from wall to wall, so you have to jump it both ways. It doesn't move. The gloves are the Wraxu Gloves, which add to the harm of a blow struck unseen.
 
-**20. The flooded tunnel.** Nobody is more than ten metres from air on the rope's own line. You don't have to fight the fish. The dead end is about thirteen metres from the nearest air and the same back, so it's for people who can breathe water.
+**20. The flooded tunnel.** Nobody is more than ten metres from air on the rope's own line. We don't say that it can't be swum in one breath, because nobody has measured how far that is. The trial decides the length: if somebody can do it easily, the tunnel gets longer and has a fourth pocket. You don't have to fight the fish. The dead end is about thirteen metres from the nearest air and the same back, so it's for people who can breathe water. If the trial shows that others can do it, that's fine too, because it's only jewels.
 
-**21. Teeba-Lan.** He whispers only while they're sawing. If he's attacked he dives and is gone, or dies if he's killed, and either way the hall is warned.
+*In a full suit of heavy armour* you sink, and walk along the bottom. A slope of fallen rock goes up to each pocket of air, and at the top of it you stand with your head out of the water. At the well, steps go from the bed up the east side to the dry ledge. Nobody has to take their armour off.
+
+**21. Teeba-Lan.** An ordinary talk, which you start. He says it in the same order as the page. If he's hit, the hall is warned. He doesn't fight back, and he can be killed.
 
 **22. The well.** Fourteen seconds of sawing, twelve of quiet. The niche is nine metres up and the top is 22, so the last part is thirteen metres, about nine seconds at FreeClimb's 1.5 metres a second. The wall you climb is over the water. It's a timed danger with one thing to watch for. It isn't a puzzle.
 
-- *Seen:* the Khajiit at the saw runs over, shouts, and two seconds later the stone falls. It kills anybody above the niche.
+- *Seen:* the one who looks is always the Khajiit. He runs over from the saw and looks. If you're above the niche, he shouts, and two seconds later the stone falls. It kills anybody above the niche.
 - *Seen once:* the sawing stops for good. He drops another stone each time you leave the niche, three in all. After the third you can climb.
+- *Shot, or hit by a spell, from the water, the steps or the niche:* he has 170 health, so an archer's first arrow (133) leaves him standing and a second kills him. If he dies he falls where he stood. If he lives he steps back from the edge and stays back. Either way the big man shouts, the sawing stops and the hall is warned. The big man won't lean out himself, so no more stones fall, and it's the same if the Khajiit is hit after he has seen you. A miss does nothing by itself.
+- *What that costs:* you can climb when you like, but you come out in front of everybody who's left, and Safiya shoots first. It's a fair way for an archer. They've killed one of three, or hurt him, and given up the first blow.
+- *Warned,* in any of these ways: Safiya walks to the north spot, from where she can see the top of the well. The big man stands four metres south of it, and so does the Khajiit when he has no more stones to drop.
 - *Not seen:* the two at the saw have their backs to you, and Safiya is at the south end of her platform, from where the skeleton hides the top of the well.
 
-**24. The strongbox.** It's locked, it's under the water until it's wound up, and Safiya has the key.
+**24. The strongbox.** It's locked, it's under the water until it's wound up, and Safiya has the key. The handle that winds it up is beside the top of the well.
 
 **25. The gate.** It opens once the chain is off, and stays open.
 
@@ -125,7 +136,7 @@ It's settled when you enter the crack, or when you reach the cavern floor.
 
 **The room.** The skeleton stands across the middle of the hall, eight metres long, with finished crates stacked under its ribs, so that nothing gets through up to 4.6 metres. A row of crates, waist-high, runs from its tail towards the east wall, a step south of the well. Safiya's platform is at the west end, three metres up, with steps at its south end. Somebody who climbs on to the skeleton gets no cover there.
 
-**Where everybody is.** Safiya is at the south end of the platform. The big man and the Khajiit are at the saw bench, south of the crates.
+**Where everybody is.** Safiya is at the south end of the platform. The big man and the Khajiit are at the saw bench, south of the crates. If nobody's been warned, none of the three attacks until one of them has been hit or has seen you, so the first blow is yours. Walking in front of them counts as being seen.
 
 **Distances, by a program on the plan's squares.** From the top of the well it's 13 metres to the big man, 10 to the Khajiit and 24 to the foot of Safiya's steps. The big man is 13 metres from the steps.
 
@@ -153,9 +164,9 @@ So each side is mostly safe while she's at the other end, and stops being safe w
 
 **Standing still and hitting.** It doesn't work for anybody. In the open a bolt comes every five seconds, and both of the others arrive within three seconds. An archer, with 196 health, is dead at about eight seconds with the big man still up. A mage, with 172, is dead at about six. A warrior, with 268, lasts about 25 seconds and needs 40.
 
-**Running straight at her.** It's 24 metres to the steps, about three and a half seconds at a sprint. The big man has 13 metres to go and is there first. Somebody who gets past him fights her with her sword and hook out, up there, with him behind them. It's allowed, and it's harder.
+**Running straight at her.** It's 24 metres to the steps, about three and a half seconds at a sprint. The big man has 13 metres to go and is there first. Somebody who gets past him fights her with her sword and hook out, up there, with him behind them. It's allowed, and it's harder. If she's lost half her health by then, nothing more changes, because she has already put the crossbow down.
 
-**Back down the well.** The water does no harm and nobody follows. Everybody keeps the health they had, and they're waiting at the top as if they'd been warned.
+**Back down the well.** The water does no harm and nobody follows. Everybody keeps the health they had, and the hall is warned (22): if the Khajiit is alive he drops whatever stones he has left, and they're all facing you at the top.
 
 **How it ends.** She dies. Nobody in the hall gives up.
 
@@ -163,7 +174,7 @@ So each side is mostly safe while she's at the other end, and stops being safe w
 
 | Who | Health | What they do |
 |---|---|---|
-| The lookout (2) | 170 | A long spear, and a push |
+| The lookout (2) | 170 | A long spear, and a heavy blow that staggers |
 | Three in the bunk room (5) | 170 each | Ordinary weapons |
 | The archer (6, 8) | 170 | Arrows at 39 through armour |
 | The man at the brake (9, 10) | 170 | The cart, or a crossbow, and then a mallet |
@@ -179,7 +190,7 @@ The most who can fight you together are three.
 | What | Number |
 |---|---|
 | A D3 player's health | Warrior 268, archer 196, mage 172 |
-| The fall at 2, from halfway | About 130: 30 for the fall and 100 from the beams. From near the top it kills |
+| The fall at 2, from where you meet him | About 130: 30 for the fall and 100 from the beams. At the north-west corner it's about 190. From near the top it kills anybody |
 | The fall at 6 | About 130, all of it from the posts. Eight metres by itself does nothing |
 | The slab (7) | 132 |
 | The fall at 13 | About 65, for eleven metres |
@@ -195,6 +206,8 @@ Nothing follows the player's level.
 
 ## Can we build it?
 
+**What's new here.** Only two things are made of known parts that nobody has put together before: the cart, and the frogs that stop singing near an alit. Everything else is the plain version. One small script of ours does a fixed harm wherever the page gives a figure for a trap or a fall, because Skyrim's own traps follow the player's level.
+
 **First of all,** our place builder can't yet make one thing set off another in the same room, and nearly everything here needs that. Every dungeon in the guide waits for the same tool. The mine, the valley and the well are one indoor place, because a loading door would cut off the sound of the saw and the frogs. It never resets.
 
 The files behind this table are [what's in Skyrim and our mods](../../../../../docs/research/dungeon-design/v2/skyrim-measured.md), [how things move](../../../../../docs/research/skyrim/moving-things.md), [the blocks we've built](../../../../../docs/design/blocks.md), [what a small place can promise](../../../../../docs/research/skyrim/minor-place-promises.md) and [how the climbing mod works](../../../../../docs/research/mods/climb-anything.md).
@@ -202,45 +215,50 @@ The files behind this table are [what's in Skyrim and our mods](../../../../../d
 | What the player sees | How it's done | How sure | The plainer version |
 |---|---|---|---|
 | A daylit valley under the ground | One very large cave room with shafts of light under three painted holes in its roof, and a pale light over everything | **Needs a trial, before anything else here.** We've never made one this big | The same room with one hole, and darker round the edges |
-| The lookout comes up the stair | Skyrim's ambush script. His push is a small script | Skyrim does it. The push needs a trial | He only hits |
-| The cups on a string | Skyrim's tripwire with a sound, and three people woken | Skyrim does it | Hanging bones |
+| The lookout comes up the stair | Skyrim's ambush script, and its ordinary heavy blow | Skyrim does it | He waits on the landing |
+| The cups on a string | Skyrim's tripwire, held cups hung in a row, a sound, and three people woken. No new model | Skyrim does it | Hanging bones |
 | A light goes out and arrows come | The lamp is switched off and she's woken by the first use of a vein | Skyrim does it. The vein as a switch needs a trial | An unseen box in front of the vein |
-| The slab and its wedge | Skyrim's rigged rockfall, which does no fixed harm by itself, with our small script that does one. Using the wedge switches both off | Made of known parts | The same |
-| The two men in one of two places | Each is placed twice and one is switched on | Skyrim does it | The first is always at the brake, the second always in the hole |
+| The slab, the wedge and the heap of grit | Skyrim's rigged rockfall, set off as its other rockfalls are, with our fixed harm in a box under it. Using the wedge switches the rockfall and the box off. The grit is a held heap of rubble. What's left of the slab lies against the wall, off the way | Skyrim does it. Needs a trial, for where the pieces lie | The fallen pieces vanish in the dust |
+| The two men in one of two places | Each is placed twice and one is switched on | Skyrim does it | The man from the brake is always at the brake, and the man with the shovel always in the hole |
 | The voices ahead when nobody's been warned | A sound that plays once | Skyrim does it | The same |
-| The cart | A block that a script slides along set points. Its way is cut into ten lengths, and each kills while the cart is in it. At the end it's swapped for a wreck | Made of known parts. Needs a trial | The cart drops out of sight in a cloud of dust and is heard all the way down. The ten lengths kill in the same order, and at the end the wreck and the broken wall are switched on |
+| The cart | Skyrim's own cart with ore in it, slid by a script along set points. Its way is cut into ten lengths, and each kills while the cart is in it. At the end it's swapped for Skyrim's broken wagon | Made of known parts. Needs a trial | The cart drops out of sight in a cloud of dust and is heard all the way down. The ten lengths kill in the same order, and at the end the wreck and the broken wall are switched on |
 | The man runs to the brake | He's sent to the brake when he sees somebody in the tunnel | Needs a trial | An unseen box in the tunnel lets the cart go while he's alive |
 | The archer shoots at somebody who has fallen | The box over the posts wakes her two seconds later | Skyrim does it | The same |
 | The plank wall | Whole planks swapped for broken ones | Skyrim does it | The same |
 | The falls at 2 and 6 | An unseen box over the beams or posts does our fixed harm, on top of the game's own | Skyrim does it | The same |
-| The rotten boards | Whole boards swapped for broken ones by an unseen box. The walking mesh goes only along the strip of rock, so the alits keep to it | Skyrim does it | The same |
+| The rotten boards | Whole boards swapped for broken ones by an unseen box. The walking mesh goes only along the strip of rock, so the alits keep to it. The dry leaves and the grit on the boards are held litter | Skyrim does it | The same |
 | The alits | The one we hold from *King of the Murkmire*, with fixed health and bite. The mother is twice the size | Skyrim does it | The same |
+| The old mother and the second alit asleep | They wait without moving until somebody comes near. Whether this alit has a lying pose hasn't been read | Needs a trial | They stand still with their backs to you |
 | They don't swim after you | The lake has no walking mesh. What this alit does at deep water needs a trial | Needs a trial | They stop at the shallows, by a script |
 | They run off when they can't reach you | A small script sends them to spots among the ferns | Needs a trial | They can't be hurt while you're out of reach |
 | The ferns hide you | An unseen wall in each clump that stops only sight | Needs a trial | The ferns are only to look at |
 | The splash brings two of them | An unseen box in the deep water wakes them and sends them to the shore | Skyrim does it | The same |
-| The frogs, and where they stop | One sound in fourteen places, and a script that stops it when something big goes by | Made of known parts. Needs a trial | They never stop |
+| The frogs, and where they stop | One sound in fourteen places, and a script that stops it when something big goes by. None of the places is past the flooded tunnel, so the well is quiet without a script | Made of known parts. Needs a trial | They never stop in the valley |
 | The jump into the lake | A fall into six metres of water does no harm | Skyrim does it | The path |
-| The dart room | A still floor with an unseen box over the strip, Skyrim's dart ports, and our script for the fixed harm. The feathers are held ones, bent and unbent | Made of known parts | The same |
-| The flooded tunnel | One height of water, with the roof raised in three places | Skyrim does it | A fourth pocket of air |
+| The dart room | The xanmeer dart ports we hold, set off by an unseen box over the strip as other traps in Skyrim are, and our fixed harm in the same box. The feathers are held ones, laid flat or standing | Skyrim does it | The same |
+| Jumping the two-metre strip, and the string | An ordinary jump. Nobody has measured how far one goes in our game | Needs a trial | A narrower strip |
+| The flooded tunnel | One height of water, with the roof raised in three places | Skyrim does it. Needs one trial swim, for the time it takes | A longer tunnel with a fourth pocket of air |
+| Somebody in heavy armour walks along the bottom | Sink Or Swim, which we have. Slopes of rock go up to each pocket of air, and steps to the dry ledge | We have the mod. Needs a trial, in the same swim | The slopes go up to half a metre below the water |
 | Fighting the fish while swimming | A mod that we have allows it. It's never been seen in our game | Needs a trial. Nobody has to do it | You swim past |
-| Teeba-Lan whispers, and warns them | Lines said by the saw's script while somebody stands near him. When he's hit, the same script sets "warned" | Made of known parts | He says it all at once |
+| Teeba-Lan | An ordinary person with an ordinary talk, sitting on a ledge. Being hit warns the hall | Skyrim does it | Only his death warns them |
 | Two people sawing, one sewing | Skyrim's own hand-work movements, at a bench with a saw in the cut and in a seat with a sail | Skyrim does it | They stand and talk |
 | Climbing the well | FreeClimb on plain rock, from dry steps, because it won't start from swimming | We have the mod. Needs a trial | A ledge half-way |
-| The saw, and who looks down the well | One script for the sound, his run to the edge and back, and "warned" | Made of known parts. His run needs a trial | Only his steps are heard |
-| The stones | The block on the edge is switched off and a loose one is let go above the water, so that it falls 22 metres. Two seconds after the shout, an unseen box over the wall above the niche does the harm, whether the block touches anybody or not | Needs a trial | No block is seen falling. There's a crash and a splash, one block is gone from the edge, and the same box does the harm |
+| The saw, and who looks down the well | The Khajiit goes on a round of two stops, the saw and the edge of the well, with a wait at each, as Skyrim's guards do. The saw is heard while he's at the bench. An unseen box at the edge knows that he's there, and another in the well above the niche knows that you are. Both at once means that you've been seen | Skyrim does it. Needs a trial, for the times | He looks down at longer intervals |
+| He's shot from below | Being hit ends his round and warns the hall. He gets no more stones | Skyrim does it. Needs a trial, to see that an arrow from the steps reaches him | The edge has a board along it, and he can't be hit |
+| Nobody attacks when you climb out behind them | The three are held back by a script until one is hit or sees you. Skyrim's own people might notice at once | Needs a trial | They don't attack until one of them is hit or you walk into an unseen box round the saw |
+| The stones | The block on the edge is switched off, and one of Skyrim's falling rocks is let go above the water. Nobody pushes anything. Two seconds after the shout, an unseen box over the wall above the niche does our fixed harm, whether the rock touches anybody or not | Skyrim does it. Needs a trial | No rock is seen falling. There's a crash and a splash, one block is gone from the edge, and the same box does the harm |
 | Safiya walks between three spots | A script sends her after each shot | Needs a trial | She walks every six seconds |
 | Her hook | A power attack with the left hand, which staggers if her kind of body's does | Skyrim does it | An ordinary blow |
-| She comes down when he falls | The script changes her weapons and lets her use the steps | Skyrim does it | She has only the sword |
+| She comes down when he falls | The script changes her weapons and lets her use the steps. Her crossbow is taken from her, and one that was lying hidden on the platform is switched on for you to take | Skyrim does it | She has only the sword, and the crossbow is on her body |
 | The skeleton stops bolts | It's solid from the floor to 4.6 metres, with crates filling the gaps | Skyrim does it | The same |
 | Arrows that fly further | A copied arrow with its own flight | Needs a trial | They do more harm instead |
 | The war-captain gives her bow | One exchange with her at Kaal-Tzel. Nothing delivers it yet in our records | Skyrim does it | She has it in her chest |
-| The strongbox comes up | A lever, a sound, and the box is at the top | Skyrim does it | The same |
+| The strongbox comes up | A handle, a sound, and the box is at the top. It's locked, and Safiya's key opens it | Skyrim does it | The same |
 | No sleep while the archer's alive | Skyrim refuses it with an enemy near. At what distance hasn't been measured for this room | Needs a trial | The bed can't be used until she's dead |
 
-**New things to make.** Scripts: the cart, the saw, Safiya, and three small ones that other dungeons can use (one fixed harm with a push, beasts sent away from somebody they can't reach, a sound that stops when something big goes by). Models, none of them moving: the frame over the shaft, the bird standing, the cart whole and wrecked, the winding drum, the sheet of pictures, the hook and two clumps of ferns. The long spear and the pole come from the weapon mods we already have. Recordings: a saw, frogs, and the words of Safiya and Teeba-Lan.
+**New things to make.** Scripts: the cart, the hall (being seen in the well, the stones, and where Safiya goes), and three small ones that other dungeons can use (a fixed harm, beasts sent away from somebody they can't reach, a sound that stops when something big goes by). Models, none of them moving: the bird standing, the sheet of pictures, the winding drum and a tree fern. The frame over the shaft is put together from Skyrim's mine scaffold, with a board that has a nine painted on it. The cart, its wreck, the low ferns, the cups, the rubble and the litter are held pieces. The spear, the pole and the hook come from the weapon mods we already have. Recordings: a saw, frogs, and the words of Safiya and Teeba-Lan.
 
-**Try first, in this order:** the daylight valley; one thing working another in the same room; the cart; the climb and the three people at the top of it; a vein as a switch; Safiya's walking.
+**Try first, in this order:** the daylight valley; one thing working another in the same room; the cart; the swim, once bare and once in heavy armour; the climb and the three people at the top of it; a vein as a switch; Safiya's walking.
 
 ## What changes in our records, once this is signed off
 
@@ -306,3 +324,32 @@ Three readers looked at it again: one for the guide's rules, one for whether it 
 - The beams at the bottom of the shaft take 100, so that with the fall it still comes to about 130 from halfway.
 - The letter says that the collector won't buy the black feathers, because the war-captain wants them. That's also why they're still in the strongbox.
 - The well keeps its rhythm, as before.
+
+### The third round
+
+Three readers again. What was left was mostly things that somebody could do and that nobody had followed to the end.
+
+**What changed**
+
+- **The man at the well.** Shooting him, or casting at him, warns the hall and ends the stones. The climb is then free, and the first blow in the last fight is lost.
+- **The gate.** Safiya keeps it locked against her own people, and it says why. They shout to be let in to eat.
+- **Known parts.** Six are down to two, the cart and the frogs. The slab, the darts, the diver, the saw, the lookout's push and the stones are all the plain version now.
+- **Breath and heavy armour.** The page no longer says that the tunnel is too long for one breath. The floor rises to each pocket of air, and steps go up from the bed of the well.
+- **The ways on.** The opening at the end of the walkway is named. The slab leaves the way and the vein open. Somebody who climbs down from the ledge is told what the man at the brake does.
+- **Signs.** The lookout's wet footprints are gone, because an ambush needs none. The clawed ones at the boards needed a new model, so the boards are covered with leaves and grit and the strip is bare.
+- **Seen in the place.** An open sack with gold in it lies by the dead smuggler, one picture shows the birds standing in the lake, the lamp's rim is worn, and the feathers were left for Sithis.
+- **The archer's shout.** It comes as soon as she notices you, and killing her before that stops it.
+- **The last fight.** The page says what happens if you run at Safiya first or drop back down the well.
+- **The map.** The plank wall is open after the cart. The well has its steps, and the hall has three bedrolls.
+
+**What was decided here, and why**
+
+- **The workers come in to eat, and not to sleep.** The lead's order said both. There are three hammocks and a bed on their side of the gate, so they'd have no reason to.
+- **The frogs stay, and the diver is plain.** He loses nothing by it. The frogs are how you find the alits in the ferns.
+- **The gate's reason is told by Teeba-Lan as well,** because the page alone can't tell the player.
+- **The saw keeps its times.** It's done with a guard's ordinary round of two stops.
+
+**What was left**
+
+- The war-captain's bow still isn't delivered by anything in our records. It's in the table.
+- The quest and the record still let the player buy Safiya's peace. That changes once this is signed off.
