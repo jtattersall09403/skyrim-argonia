@@ -72,13 +72,14 @@ def level(i, name):
     if name == "four":
         put(squares(3), h=-44)
         put(rect(44, 46, 2, 2), h=-50, pool="deep", noclimb=1, say="the ball's well")
-        tube = {"h": -50, "pool": "deep", "ceil": 4.5, "say": "a flooded tube, its roof at -45.5"}
+        tube = {"h": -48, "pool": "deep", "ceil": 2.5, "say": "a flooded tube, its roof at -45.5"}
         put(rect(57, 5, 10, 3) + rect(47, 14, 4, 28) + rect(52, 55, 10, 3) + rect(42, 18, 5, 2), **tube)
-        put(rect(49, 24, 2, 2) + rect(47, 32, 2, 2), h=-50, pool="deep", ceil=6.3, say="air above the water")
+        put(rect(49, 24, 2, 2) + rect(47, 32, 2, 2), h=-48, pool="deep", ceil=4.3, say="air above the water")
         put([(47, 33)], h=-46.2, pool="deep", ceil=2.5, say="a stone shelf under the water")
-        put(rect(48, 42, 7, 12), h=-52, pool="deep", ceil=10, say="the deepest water, beside the quay")
-        put(rect(48, 54, 4, 4), h=-50, pool="deep", ceil=10, say="deep moving water")
-        put(rect(54, 5, 3, 4), h=-50, pool="deep", ceil=10, say="deep water")
+        put(rect(48, 42, 7, 12), h=-48, pool="deep", ceil=9, say="deep water, beside the quay")
+        put(rect(48, 54, 4, 4), h=-48, pool="deep", ceil=9, say="deep moving water")
+        put(rect(54, 5, 3, 4), h=-48, pool="deep", ceil=8, say="deep water")
+        put(rect(54, 5, 1, 4) + rect(66, 5, 1, 3) + rect(47, 14, 2, 1) + rect(61, 55, 1, 2), h=-47.6, pool="deep", ceil=2.5, say="the lowest step")
         put(rect(57, 36, 15, 18), h=-52, pool="deep", ceil=48, say="the pool")
         put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, say="white water, at the foot of the climb")
         wet = {"pool": "deep"}
@@ -86,9 +87,7 @@ def level(i, name):
         flight(49, 5, 5, 2, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
         flight(49, 8, 5, 1, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
         flight(47, 9, 2, 5, -44.6, -.6, "y", ceil=7, noclimb=1, **wet)
-        flight(48, 48, 5, 3, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
-        put(rect(48, 56, 1, 2), h=-44.6, say="narrow steps", ceil=5, noclimb=1, **wet)
-        put(rect(49, 56, 1, 2), h=-45.2, say="the last of the narrow steps", ceil=5, noclimb=1, **wet)
+        flight(48, 48, 6, 3, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
         flight(62, 55, 5, 1, -47, .6, "x", ceil=40, noclimb=1, **wet)
         put(rect(67, 55, 3, 1) + rect(62, 56, 8, 1), h=-44.2, ceil=40, say="a wet ledge at the foot of the wall")
         flight(59, 36, 3, 5, -44.6, -.6, "y", ceil=40, noclimb=1, **wet)

@@ -172,12 +172,12 @@ three: { legend: {".": {"h": -31.968}, "a": {"h": -41.5584, "say": "steps"}, "b"
                       #..rrrr...........rrrr.........qqqqqq#
 ########              #.................rrrr.........#######
 #ssssss#              #.................rrrr.........#
-#ssssss################........rrrr.....rrrr.........#
-#stttssuuuuuuuuuuuuuuuu........rrrr..................#
+#ssssss#              #........rrrr.....rrrr.........#
+#stttss################........rrrr..................#
 #stttssuuuuuuuuuuuuuuuu........rrrr..................####
 #stttssuuuuuuuuuuuuuuuu........rrrr.....................#
+#ssssssuuuuuuuuuuuuuuuu.................................#
 #ssssss################.................................#
-#ssssss#              #.................................#
 ########              #.................................#
                       #.................................#
                       #############~~~~~~~~##########...#
@@ -213,65 +213,65 @@ three: { legend: {".": {"h": -31.968}, "a": {"h": -41.5584, "say": "steps"}, "b"
                                          #..........#
                                          #..........#
                                          ############` },
-four: { legend: {".": {"ceil": 48, "h": -51.948, "pool": "deep", "say": "the pool"}, "a": {"h": -43.956, "noclimb": 1}, "~": {"h": -44.5554, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "b": {"h": -45.1548, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "c": {"h": -45.7542, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "d": {"h": -46.3536, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "e": {"h": -46.953, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "f": {"h": -49.95, "pool": "deep", "ceil": 10, "say": "deep water"}, "g": {"h": -49.95, "pool": "deep", "ceil": 4.5, "say": "a flooded tube, its roof at -45.5"}, "h": {"h": -34.3656, "say": "steps"}, "i": {"h": -34.965, "say": "steps"}, "j": {"h": -35.5644, "say": "steps"}, "k": {"h": -36.1638, "say": "steps"}, "l": {"h": -36.7632, "say": "steps"}, "m": {"h": -49.95, "pool": "deep", "ceil": 6.3, "say": "air above the water"}, "n": {"h": -37.3626, "say": "steps"}, "o": {"h": -37.962, "say": "steps"}, "p": {"h": -38.5614, "say": "steps"}, "q": {"h": -39.1608, "say": "steps"}, "r": {"h": -39.7602, "say": "steps"}, "s": {"h": -40.3596, "say": "steps"}, "t": {"h": -40.959, "say": "steps"}, "u": {"h": -41.5584, "say": "steps"}, "v": {"h": -42.1578, "say": "steps"}, "w": {"h": -46.1538, "pool": "deep", "ceil": 2.5, "say": "a stone shelf under the water"}, "x": {"h": -42.7572, "say": "steps"}, "y": {"h": -43.3566, "say": "steps"}, "z": {"h": -43.956, "say": "steps"}, "A": {"h": -44.5554, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "B": {"h": -45.1548, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "C": {"h": -45.7542, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "D": {"h": -46.3536, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "E": {"h": -46.953, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "F": {"h": -51.948, "pool": "deep", "ceil": 10, "say": "the deepest water, beside the quay"}, "G": {"h": -49.95, "pool": "deep", "noclimb": 1, "say": "the ball's well"}, "H": {"h": -44.2557, "say": "under the gate"}, "I": {"h": -49.95, "pool": "deep", "ceil": 10, "say": "deep moving water"}, "J": {"h": -44.1558, "ceil": 40, "say": "a wet ledge at the foot of the wall"}, "K": {"h": -44.5554, "say": "narrow steps", "ceil": 5, "noclimb": 1, "pool": "deep"}, "M": {"h": -45.1548, "say": "the last of the narrow steps", "ceil": 5, "noclimb": 1, "pool": "deep"}},
+four: { legend: {".": {"ceil": 48, "h": -51.948, "pool": "deep", "say": "the pool"}, "a": {"h": -43.956, "noclimb": 1}, "~": {"h": -44.5554, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "b": {"h": -45.1548, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "c": {"h": -45.7542, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "d": {"h": -46.3536, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "e": {"h": -46.953, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "f": {"h": -47.5524, "pool": "deep", "ceil": 2.5, "say": "the lowest step"}, "g": {"h": -47.952, "pool": "deep", "ceil": 8, "say": "deep water"}, "h": {"h": -47.952, "pool": "deep", "ceil": 2.5, "say": "a flooded tube, its roof at -45.5"}, "i": {"h": -34.3656, "say": "steps"}, "j": {"h": -34.965, "say": "steps"}, "k": {"h": -35.5644, "say": "steps"}, "l": {"h": -36.1638, "say": "steps"}, "m": {"h": -36.7632, "say": "steps"}, "n": {"h": -47.952, "pool": "deep", "ceil": 4.3, "say": "air above the water"}, "o": {"h": -37.3626, "say": "steps"}, "p": {"h": -37.962, "say": "steps"}, "q": {"h": -38.5614, "say": "steps"}, "r": {"h": -39.1608, "say": "steps"}, "s": {"h": -39.7602, "say": "steps"}, "t": {"h": -40.3596, "say": "steps"}, "u": {"h": -40.959, "say": "steps"}, "v": {"h": -41.5584, "say": "steps"}, "w": {"h": -42.1578, "say": "steps"}, "x": {"h": -46.1538, "pool": "deep", "ceil": 2.5, "say": "a stone shelf under the water"}, "y": {"h": -42.7572, "say": "steps"}, "z": {"h": -43.3566, "say": "steps"}, "A": {"h": -43.956, "say": "steps"}, "B": {"h": -44.5554, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "C": {"h": -45.1548, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "D": {"h": -45.7542, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "E": {"h": -46.3536, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "F": {"h": -46.953, "say": "steps", "ceil": 40, "noclimb": 1, "pool": "deep"}, "G": {"h": -47.952, "pool": "deep", "ceil": 9, "say": "deep water, beside the quay"}, "H": {"h": -49.95, "pool": "deep", "noclimb": 1, "say": "the ball's well"}, "I": {"h": -47.5524, "say": "steps", "ceil": 7, "noclimb": 1, "pool": "deep"}, "J": {"h": -44.2557, "say": "under the gate"}, "K": {"h": -47.952, "pool": "deep", "ceil": 9, "say": "deep moving water"}, "M": {"h": -44.1558, "ceil": 40, "say": "a wet ledge at the foot of the wall"}},
   tiles: `
                            ############
                            #aaaaaaaaaa#
        ############        #aaaaaaaaaa#
        #aaaaaaaaaa##########aaaaaaaaaa#
-       #aa~bcdefffggggggggggedcb~aaaaa#
-       #aa~bcdefffggggggggggedcb~aaaaa#
-       #aaaaaaafffggggggggggedcb~aaaaa#
-       #aa~bcdefff##########aaaaaaaaaa#
+       #aa~bcdefgghhhhhhhhhfedcb~aaaaa#
+       #aa~bcdefgghhhhhhhhhfedcb~aaaaa#
+       #aaaaaaafgghhhhhhhhhfedcb~aaaaa#
+       #aa~bcdefgg##########aaaaaaaaaa#
        #~~aaaaaaaa#        #aaaaaaaaaa#
        #bbaaaaaaaa#        ############
        #ccaaaaaaaa#
        #ddaaaaaaaa#
        #eeaaaaaaaa#
-       #gggg#######
-       #gggg#
-       #gggg#
-  ######gggg#
-  #ggggggggg#      #####
-  #ggggggggg#      #hhh#
-  ######gggg#      #iii#
-       #gggg#      #jjj#
-       #gggg#      #kkk#
-       #gggg#      #lll#
-       #ggmm#      #nnn#
-       #ggmm#      #ooo#
-       #gggg#      #ppp#
-       #gggg#      #qqq#
-       #gggg#      #rrr#
-       #gggg#      #sss#
-       #gggg#      #ttt#
-       #gggg#      #uuu#
-       #mmgg#      #vvv#
-       #wmgg#      #xxx#
-       #gggg#      #yyy#
-       #gggg#    ###zzz###########
-       #gggg#    #..AAA..........#
-       #gggg#    #..BBB..........#
-       #gggg#    #..CCC..........#
-       #gggg#    #..DDD..........#
-       #gggg#    #..EEE..........#
-  ######gggg######...............#
-  #aaaaaaFFFFFFF##...............#
-  #aaaaaaFFFFFFF##...............#
-  #aaaaaaFFFFFFF##...............#
-  #aaaaaaFFFFFFF##...............#
-  #aaGGaaFFFFFFF##...............#
-  #aaGGaaFFFFFFF##...............#
-###aaaaaa~bcdeFF##...............#
-#HHaaaaaa~bcdeFF##...............#
-#HHaaaaaa~bcdeFF##...............#
-#HHaaaaaaFFFFFFF##...............#
-###aaaaaaFFFFFFF##...............#
-  #aaaaaaFFFFFFF##...............#
-  #aaaaaaIIII#####################
-  #aaaaaaIIIIggggggggggEDCBAJJJ#
-  #aaaaaaKMIIggggggggggJJJJJJJJ#
-  #aaaaaaKMIIgggggggggg#########
+       #ffhh#######
+       #hhhh#
+       #hhhh#
+  ######hhhh#
+  #hhhhhhhhh#      #####
+  #hhhhhhhhh#      #iii#
+  ######hhhh#      #jjj#
+       #hhhh#      #kkk#
+       #hhhh#      #lll#
+       #hhhh#      #mmm#
+       #hhnn#      #ooo#
+       #hhnn#      #ppp#
+       #hhhh#      #qqq#
+       #hhhh#      #rrr#
+       #hhhh#      #sss#
+       #hhhh#      #ttt#
+       #hhhh#      #uuu#
+       #hhhh#      #vvv#
+       #nnhh#      #www#
+       #xnhh#      #yyy#
+       #hhhh#      #zzz#
+       #hhhh#    ###AAA###########
+       #hhhh#    #..BBB..........#
+       #hhhh#    #..CCC..........#
+       #hhhh#    #..DDD..........#
+       #hhhh#    #..EEE..........#
+       #hhhh#    #..FFF..........#
+  ######hhhh######...............#
+  #aaaaaaGGGGGGG##...............#
+  #aaaaaaGGGGGGG##...............#
+  #aaaaaaGGGGGGG##...............#
+  #aaaaaaGGGGGGG##...............#
+  #aaHHaaGGGGGGG##...............#
+  #aaHHaaGGGGGGG##...............#
+###aaaaaa~bcdeIG##...............#
+#JJaaaaaa~bcdeIG##...............#
+#JJaaaaaa~bcdeIG##...............#
+#JJaaaaaaGGGGGGG##...............#
+###aaaaaaGGGGGGG##...............#
+  #aaaaaaGGGGGGG##...............#
+  #aaaaaaKKKK#####################
+  #aaaaaaKKKKhhhhhhhhhfFEDCBMMM#
+  #aaaaaaKKKKhhhhhhhhhfMMMMMMMM#
+  #aaaaaaKKKKhhhhhhhhhh#########
   ######################` },
 five: { legend: {".": {"h": -49.95}, "a": {"h": -49.95, "loud": 1, "say": "snail shells"}, "b": {"h": -49.95, "say": "steps"}, "c": {"h": -49.6503, "say": "steps"}, "d": {"h": -49.3506, "say": "steps"}, "e": {"h": -49.0509, "say": "steps"}, "f": {"h": -48.7512, "say": "steps"}, "g": {"h": -48.4515, "say": "steps"}, "h": {"h": -48.1518, "say": "steps"}, "i": {"h": -47.8521, "say": "steps"}, "j": {"h": -47.5524, "say": "steps"}, "k": {"h": -47.2527, "say": "steps"}, "l": {"h": -46.953, "say": "steps"}, "m": {"h": -46.6533, "say": "steps"}, "n": {"h": -46.3536, "say": "steps"}, "o": {"h": -46.0539, "say": "steps"}, "p": {"h": -49.95, "say": "a stone kerb, a foot wide"}, "q": {"h": -49.95, "loud": 1, "say": "the break in the kerb: shells"}, "r": {"h": -46.953, "say": "the top of a hollow stone shelf, 3 m up"}, "s": {"h": -49.95, "loud": 1, "say": "broken tablets"}},
   tiles: `
@@ -421,30 +421,31 @@ const CLAY = "#e6d3ad", STONE = "#77736a", CRUST = "#f4f1e8", WET = "#39505a", B
 
 const THINGS = [
   // the river bank
-  T("one", "block", "slab1", 87, 84, "A leaning slab", { size: [1, 1.6, 5], colour: STONE }), T("one", "block", "slab2", 91, 84, "A leaning slab", { size: [1, 1.6, 5], colour: STONE }),
+  T("one", "block", "slab1", 87, 84, "A leaning slab, with a hand and an eyeless face carved on it", { size: [1, 1.6, 5], colour: STONE }), T("one", "block", "slab2", 91, 84, "A leaning slab", { size: [1, 1.6, 5], colour: STONE }),
   T("one", "item", "torches", 93, 86, "A bundle of torches", { size: [.9, .4, .3] }), T("one", "bed", "roll0", 94.5, 88, "A bedroll"),
   T("one", "gate", "grating", 75.6, 100, "The grating where the river goes in", { turn: 90, size: [4, .5, 2] }), T("one", "box", "patch", 75.6, 86, "A patch of dry clay", { size: [.9, 2, 1.6], up: 3, colour: CLAY }),
   // the dripping floor
   ...many([[80, 66.5], [84, 60], [89, 67.5], [89, 61.5], [95, 65]], ([x, y], i) => T("one", "box", "thread" + i, x, y, "A thread across the floor", { size: [i % 2 ? 5 : 4, .25, .1], colour: "#c9c9c4" })),
   T("one", "door", "bronze", 75, 63.5, "The bronze door", { turn: 90, size: [2, .4, 2.4] }), T("one", "chest", "chest1", 77, 43, "A chest"), T("one", "bones", "bones1", 79, 42, "A string of bones"),
   T("one", "box", "boards", 89.5, 42.5, "Rotten boards", { size: [4, 4, .1], colour: "#5a4128" }), T("one", "crate", "bag", 90, 39, "A bag", { size: [.8, .6, .5] }),
-  T("one", "box", "button", 102.5, 39, "The dull stone", { size: [2, 1, .06], colour: "#8f897c" }), ...many([38, 40], (y, i) => T("one", "box", "shiny" + i, 102.5, y, "A stone worn shiny", { size: [2, 1, .06], colour: "#e9e6dc" })), T("one", "block", "ram", 102.5, 31, "The block that swings", { size: [1.9, 1.2, 1.6], colour: STONE }),
+  T("one", "box", "button", 102.5, 39, "The dull stone", { size: [2, 1, .06], colour: "#8f897c" }), ...many([38, 40], (y, i) => T("one", "box", "shiny" + i, 102.5, y, "A stone worn shiny", { size: [2, 1, .06], colour: "#e9e6dc" })), T("one", "block", "ram", 102.5, 31, "The block that swings", { size: [1.9, 1.4, 1.6], colour: STONE }),
   T("one", "bed", "bed1", 99, 22, "A bed"), T("one", "pot", "niche1", 105, 24, "Clay rattles"),
   ...many([85, 82], (x, i) => T("one", "box", "wire" + i, x, 24, "A wire", { size: [.25, 3, .1], up: 1.3, colour: "#c0392b" })), T("one", "body", "wiredead", 83.5, 24, "A dead man"),
   T("one", "table", "table1", 69, 65, "A stone table", { size: [3, 1, .9], colour: STONE }), T("one", "table", "table2", 68, 70, "A stone table", { size: [3, 1, .9], colour: STONE }), T("one", "box", "cage1", 72, 69, "The lift", { size: [3, 3, .2], colour: "#8a7a5a" }),
   // the waterfall floor
   ...many([[92, 44], [85, 37], [90, 37.5]], ([x, y], i) => T("two", "body", "laid" + i, x, y, "A dead scholar in the water")), T("two", "box", "shelf9", 89.5, 42.5, "The sloping shelf under the hole", { size: [3, 3, .3], colour: "#9b9483" }), T("two", "door", "low", 82.6, 39, "A low door", { turn: 90, size: [2, .5, 1.6] }),
   T("two", "body", "strip", 78, 39, "A dead scholar with a strip of lead"), T("two", "box", "fall", 65.5, 54.4, "The waterfall", { size: [8, 1.2, 6], colour: "#dff0f4" }), T("two", "box", "clay", 62.5, 33.6, "A patch of pale clay", { size: [6, 1.2, 4], colour: CLAY }),
-  T("two", "door", "digdoor", 55.6, 45, "The diggers' doorway", { turn: 90, size: [2.4, .5, 2.4], open: 1 }), T("two", "lamp", "lamp1", 54, 46, "A lamp with a lid", { size: [.6, .6, .6] }), T("two", "lamp", "lamp2", 52, 42, "A lamp with a lid", { size: [.6, .6, .6] }), T("two", "chest", "strong", 46, 50, "A strongbox"), ...many([50.5, 52.5], (x, i) => T("two", "bed", "dig" + i, x, 50, "A bedroll")),
-  T("two", "door", "barred", 60.6, 58.5, "The Keeper's door", { turn: 90, size: [2, .5, 2.4] }), T("two", "pillar", "post", 65, 61, "A stone post", { size: [1, 1, 3] }), T("two", "box", "chain2", 64.5, 60.6, "The Keeper's chain", { size: [.3, 1.6, .2], turn: -40, colour: "#4a4d52" }), T("two", "cyl", "wheel", 65, 62.3, "The bronze wheel", { size: [1.5, 1.5, 1], colour: "#b08d45" }), T("two", "box", "drawing", 68, 63.7, "A drawing on the wall", { size: [2.5, .4, 2], colour: "#b4553a" }),
+  ...many([[56.3, 50], [56.3, 40], [67, 35.3]], ([x, y], i) => T("two", "box", "weedtwo" + i, x, y, "Glowing weed", { size: i < 2 ? [.5, 2.4, 1] : [2.4, .5, 1], colour: GLOW })), T("two", "door", "digdoor", 55.6, 45, "The diggers' doorway", { turn: 90, size: [2.4, .5, 2.4], open: 1 }), T("two", "lamp", "lamp1", 54, 46, "A lamp with a lid", { size: [.6, .6, .6] }), T("two", "lamp", "lamp2", 52, 42, "A lamp with a lid", { size: [.6, .6, .6] }), T("two", "chest", "strong", 46, 50, "A strongbox"), ...many([50.5, 52.5], (x, i) => T("two", "bed", "dig" + i, x, 50, "A bedroll")),
+  T("two", "door", "barred", 60.6, 58.5, "The Keeper's door", { turn: 90, size: [2, .5, 2.4] }), T("two", "bed", "keepbed", 68.5, 61, "The Keeper's bed"), T("two", "cyl", "wheel", 65, 62.3, "The bronze wheel", { size: [1.5, 1.5, 1], colour: "#b08d45" }), T("two", "box", "drawing", 68, 63.7, "A drawing on the wall", { size: [2.5, .4, 2], colour: "#b4553a" }),
   // the humming floor
   ...many(Array.from({ length: 12 }, (_, i) => 52 + 2.3 * i), (x, i) => T("three", "pillar", "pipe" + i, x, 41.4, "A stone pipe", { size: [1, 1, 8] })), ...many([[58, 30.5], [64.5, 31], [70, 29.5], [75.5, 31]], ([x, y], i) => T("three", "pillar", "stem" + i, x, y, "A pillar", { size: [1.5, 1.5, 9] })),
+  ...many([56, 61, 66, 71, 76], (x, i) => T("three", "box", "weed" + i, x, 26.3, "Glowing weed", { size: [2.4, .5, 1], colour: GLOW })), T("three", "box", "rope", 79.7, 30.5, "The scholar's rope", { size: [.4, .8, 5], colour: "#a58b5a" }),
   T("three", "body", "lit0", 57, 33, "A dead man with a lantern"), T("three", "body", "lit1", 66, 36, "A dead man with a lantern"), T("three", "bed", "bed3", 84, 28, "A bed"),
   T("three", "stone", "foot", 28, 36, "A stone shaped like a foot", { size: [1, .7, .4] }), T("three", "item", "shoes", 28, 36, "The silent shoes", { size: [.5, .4, .3], up: .4, colour: "#b9b6c8" }), T("three", "item", "sandals", 31, 33, "Old sandals", { size: [1.4, .4, .2], colour: "#80643e" }), T("three", "pillar", "pipe13", 28, 38, "A stone pipe", { size: [1, 1, 2.4] }), T("three", "box", "cage3", 72, 69, "The lift", { size: [3, 3, .2], colour: "#8a7a5a" }),
   // the flooded floor
   T("four", "gate", "bars", 42, 18.5, "Bars", { turn: 90, size: [2, .4, 3] }), T("four", "body", "drowned4", 43.3, 18.5, "A dead man"), T("four", "lamp", "candle", 46.9, 32, "A candle", { size: [.4, .4, .4] }),
   T("four", "gate", "gate", 41, 50, "The stone gate", { turn: 90, size: [3, .6, 3] }), T("four", "ball", "ball", 44.5, 46.5, "A hollow stone ball", { size: [1.8, 1.8, 1.8], colour: "#c9b98f" }), T("four", "box", "chain4", 42.8, 48.4, "The chain, over a wheel in the roof", { size: [.3, 3.2, .2], turn: -42, up: 4, colour: "#4a4d52" }), T("four", "cyl", "wheel4", 42.3, 49.2, "A wheel in the roof", { size: [.9, .9, .3], up: 4, colour: "#8a7a5a" }),
-  ...many([63, 64.3, 65.6], (x, i) => T("four", "box", "black" + i, x, 57, "Wet black rock", { size: [1.3, .9, 14], colour: WET })), ...many([66.9, 68.2, 69.4], (x, i) => T("four", "box", "white" + i, x, 57, "White crust", { size: [1.3, .9, 14], colour: CRUST })), T("four", "stone", "crusts", 67.6, 55.7, "A heap of broken white crust", { size: [1.6, .8, .5], colour: CRUST }),
+  ...many([63, 64.3, 65.6], (x, i) => T("four", "box", "black" + i, x, 57, "Wet black rock", { size: [1.3, .9, 14], colour: WET })), ...many([66.9, 68.2, 69.4], (x, i) => T("four", "box", "white" + i, x, 57, "White crust", { size: [1.3, .9, 14], colour: CRUST })), T("four", "stone", "crusts", 67.6, 55.7, "A heap of broken white crust", { size: [2, .9, .5], colour: CRUST }),
   // the shell road and the hall of shelves
   ...many(Array.from({ length: 30 }, (_, i) => [24 + (i * 37 % 26) / 10, 51 + i * .7]), ([x, y], i) => T("five", "item", "shell" + i, x, y, "Shells", { size: [.45, .45, .15], colour: "#f0e3c8" })),
   T("five", "box", "kerb1", 27, 55, "A stone kerb", { size: [.7, 7, .3], colour: STONE }), T("five", "box", "kerb2", 27, 66.5, "A stone kerb", { size: [.7, 10, .3], colour: STONE }), T("five", "cyl", "hole5", 23.7, 60, "A hole in the wall", { size: [1, 1, 1], colour: "#2b211a" }),
@@ -452,12 +453,12 @@ const THINGS = [
   // the ledge and the vault
   T("vault", "table", "seat", 35, 111.6, "A stone seat", { size: [2.6, .8, .5], colour: STONE }),
   ...many([[63, 109, 1], [44, 107.2, 0], [44, 85, 1], [63, 85, 1]], ([x, y, p], i) => [...(p ? [T("vault", "pillar", "pillar" + i, x, y, "A stone pillar", { size: [2, 2, 12] })] : []), T("vault", "box", "chain" + i, x, y + (y > 100 ? -1.4 : 1.4), "A pale chain", { size: [.5, .5, 4], colour: "#efe9d2" })]).flat(),
-  T("vault", "box", "bank", 76, 97.5, "A bank of clay", { size: [1.2, 4, 3], colour: CLAY }), T("vault", "chest", "iron", 79, 99, "The Conclave's iron chest"), T("vault", "crate", "pack", 78, 96.4, "The scholar's pack", { size: [.8, .6, .5] }), T("vault", "item", "tablets", 79.6, 97.2, "Old tablets", { size: [.9, .7, .2], colour: BONE }), T("vault", "stone", "spoil", 58, 82, "Stones from the roof", { size: [3, 2, 1] }),
+  T("vault", "box", "bank", 76, 97.5, "A bank of clay", { size: [1.2, 4, 3], colour: CLAY }), T("vault", "chest", "iron", 79, 99, "The Conclave's iron chest"), T("vault", "item", "tablets", 79.6, 97.2, "Old tablets", { size: [.9, .7, .2], colour: BONE }), T("vault", "stone", "spoil", 65.6, 84.4, "Stones, where its tunnel fell in", { size: [3.6, 2, 2] }), ...many([109.2, 111.8], (y, i) => T("vault", "block", "head" + i, 38.5, y, "A stone head without eyes", { size: [1, .7, 2.6], colour: STONE })),
   // the tunnel out
   ...many([[84, 98, 3], [93, 98, 2.7], [101, 92, 2.4], [101, 84, 2.1], [93, 82, 1.9], [83, 81.5, 1.6], [73, 81.5, 1.3], [65, 84, 1.1], [65, 92, .9], [70, 96, .7], [73, 90, .5]], ([x, y, n], i) => T("six", "box", "skin" + i, x, y, "A shed skin", { size: [n, n * .7, .3], colour: BONE })), T("six", "box", "crust", 75.6, 86, "The clay, from inside", { size: [.9, 2, 1.8], colour: CLAY })
 ];
 
-const spider = (id, x, y, face, more) => F("one", id, x, y, face, "A blind spider", { size: [1.6, 1.6, 1.2], state: "still", ...more }), dead = (id, x, y, face, more) => F("two", id, x, y, face, "A drowned scholar", { size: [.5, .5, 1.8], pace: 1.14, ...more }), centipede = (id, map, x, y, face, more) => F(map, id, x, y, face, "A centipede", { size: [1.6, 5, 1.6], life: 4, pace: 1, ...more });
+const spider = (id, x, y, face, more) => F("one", id, x, y, face, "A blind spider", { size: [1.6, 1.6, 1.2], state: "still", ...more }), dead = (id, x, y, face, more) => F("two", id, x, y, face, "A drowned scholar", { size: [.5, .5, 1.8], pace: 1.14, ...more }), centipede = (id, map, x, y, face, more) => F(map, id, x, y, face, "A centipede", { size: [1.4, 2.8, 5.2], life: 4, pace: 1, ...more });
 const walk = (map, pts, wait) => pts.map(([x, y, w]) => ({ at: P(map, x, y), wait: w === undefined ? wait : w }));
 const LINE = [[74, 53, 1], [74, 36, 0], [57, 36, 0], [57, 53, 1], [57, 36, 0], [74, 36, 0]];
 const FOES = [
@@ -465,9 +466,9 @@ const FOES = [
   dead("walker", 78, 25, "S", { patrol: walk("two", [[78, 24], [78, 37]], 1.5) }), ...many([0, 1, 2, 3, 4, 5], i => dead("rope" + i, 74, 44 + 1.4 * i, "N", { name: "One of the six", patrol: walk("two", LINE) })), dead("loose", 71, 53, "N", { name: "The one who walks alone", patrol: walk("two", [[70.5, 53], [70.5, 41], [61, 41], [61, 53], [61, 41], [70.5, 41]], .5) }),
   F("two", "tem", 54, 45, "E", "The digger on watch", { blind: false }), F("two", "dagh", 49, 45, "W", "A digger with a basket", { blind: false, patrol: walk("two", [[52, 44.5], [46, 44.5]], 4) }), F("two", "orle", 51, 41, "S", "The diggers' leader", { blind: false, life: 4 }), F("two", "keeper", 64, 60, "N", "The Keeper", { blind: false, life: 6 }),
   centipede("run0", "three", 69, 33, "W"), centipede("run1", "three", 60, 36, "E"), centipede("run2", "three", 54, 30, "S"), F("three", "vant", 81, 29, "W", "The scholar", { blind: false, friend: true }),
-  ...many([[61, 6], [48, 20], [49, 29], [55, 56]], ([x, y], i) => F("four", "fish" + i, x, y, "W", "A slaughterfish", { size: [.4, 1, .4], swims: true, water: true, life: 1 })), F("four", "croc", 55, 6, "E", "The crocodile", { size: [1.4, 6, 1], swims: true, water: true, life: 4 }), F("four", "ress", 48, 33, "E", "The fourth digger", { blind: false, friend: true }),
-  F("five", "root5", 24, 60, "E", "A root in the wall", { size: [.5, 1.2, .5] }), F("five", "rack", 15.6, 80, "E", "A root in the shelves", { size: [.5, 1.2, .5] }),
-  F("vault", "giant", 57, 90, "W", "The giant centipede", { size: [3, 12, 3], life: 12, pace: 1.6, speed: 6, patrol: walk("vault", [[62, 97], [57, 88], [45, 88], [36, 93], [36, 103], [46, 101], [57, 103]], 0) })
+  ...many([[61, 6], [48, 20], [49, 29], [55, 56]], ([x, y], i) => F("four", "fish" + i, x, y, "W", "A slaughterfish", { size: [.4, 1, .4], swims: true, water: true, life: 1 })), F("four", "croc", 55, 6, "E", "The crocodile", { size: [2, 9.4, 1.4], swims: true, water: true, life: 4 }), F("four", "ress", 48, 33, "E", "The fourth digger", { blind: false, friend: true }),
+  F("five", "root5", 24, 60, "E", "A root in the wall", { size: [.5, 1.2, .5] }), F("five", "rack", 15.6, 80, "E", "A root in the shelves", { size: [.5, 1.2, .5] }), F("five", "rack2", 21.6, 83, "E", "A root in the shelves", { size: [.5, 1.2, .5] }),
+  F("vault", "giant", 57, 90, "W", "The giant centipede", { size: [3.2, 6.3, 11.9], life: 12, pace: 1.6, speed: 6, patrol: walk("vault", [[62, 97], [57, 88], [45, 88], [36, 93], [36, 103], [46, 101], [57, 103]], 0) })
 ];
 
 const names = { one: "The river bank and the dripping floor", two: "The waterfall floor", three: "The humming floor", four: "The flooded floor", five: "The shell road and the shelves", vault: "The ledge and the vault", six: "The tunnel out" };
