@@ -218,6 +218,7 @@ Four small, six middling, two big. Each section has three or four. What each one
 - **The player has to realise** that a key they can't get to on the Last Day can be reached today, and fits a lock that's only there on the Last Day.
 - **The wrong ideas it invites:** the key on the axe woman's belt, which looks the same. It costs a fight, goes into the lock and doesn't turn. It's for the iron box by the road, with arrows in it. And reaching through the stakes.
 - **How they can know.** The nail's key hangs by the gate that it's for.
+- **Nobody gets it by magic.** Telekinesis would take a loose key through the stakes. So on the Last Day the key on the nail is a fixed thing that can't be moved. Today's is a real key.
 - **The order.** See the gate. Drink from the big cup. Take the key from among the stones. Drink. Open it.
 - **Why the key is still there.** The nail was in the wall, and when the wall went it fell with the stones, on this side of them.
 
@@ -240,8 +241,8 @@ Four small, six middling, two big. Each section has three or four. What each one
 
 - **The player has to realise** that the snake cup can go where they can't.
 - **The wrong ideas it invites:** the wide gutter in the east wall, and the barred doors on the road.
-- **How they can know.** On the zealot's stair they passed under the broken end of a gutter, high in the west wall, with an old cup caught in it. The wide gutter goes out that way and it's dark. The other one has a light at the bottom.
-- **Guessing.** One in two, and the wrong one kills. They wake beside the cup in the broken end, with 25 metres of stair under them.
+- **How they can know.** On the zealot's stair they passed under the broken end of a gutter, high in the west wall, with an old cup caught in it. The wide gutter goes out that way and it's dark. The narrow one has a light at the bottom.
+- **Guessing.** One in two, and the wrong one kills. They wake beside the cup in the broken end, with 25 metres of stair under them. Somebody can live through that fall with the shout Become Ethereal, so the cup moves to the foot of the stair as soon as they've left the broken end.
 
 ### 8. The basket
 
@@ -257,7 +258,7 @@ Four small, six middling, two big. Each section has three or four. What each one
 - **The player has to realise** that if she takes cups in, she'll take the one that they're going to wake beside.
 - **The wrong ideas it invites:** putting the otter cup on the tray, which is dry, and waiting beside the hatch for her to reach out.
 - **How they can know.** The otter is gone when they've been away, and they hear a cup set down.
-- **The order.** Lean over the tray and drink from the snake cup, so that it's left there. Drink from it again on its peg.
+- **The order.** Stand at the tray and drink from the snake cup, so that it's left there. Drink from it again on its peg.
 - **Only the snake cup's own drink puts it on the tray.** Somebody who drinks from the big cup in here leaves it at the foot of that wall, 4 metres from the tray, and she takes only what's on the tray. So it can't go through the door without them being able to follow it.
 
 ### 10. Letting the river in
@@ -265,7 +266,7 @@ Four small, six middling, two big. Each section has three or four. What each one
 - **The player has to realise** that the river will stand just as high as that room's floor, so the cup will stop there instead of running on down.
 - **The wrong ideas it invites:** letting the river in and then looking for a way to swim there. The door at the water's edge is barred. Or trying the gutter first, which takes the cup to the bottom again.
 - **How they can know.** The dark line round the well is level with that room's floor. Through the slot they see the gutter cross it. They heard their cup go down it.
-- **The order.** Unhook the chain. Walk to the rack. Drink from the snake cup in the corner gutter. Drink from it again on its peg.
+- **The order.** Unhook the chain. Walk to the rack. Drink from the snake cup in the narrow gutter. Drink from it again on its peg.
 - **Another order that's fair.** Drink in the gutter first, leave the cup at the bottom, come back by the big cup and the road and then let the river in. The cup floats up to the same place.
 - **Guessing.** In 3D a bot that pressed everything in the order it came to got there 0 times in 10. One that pressed anyhow got there 0 times in 20, with 25 presses each.
 - **Nothing tells them.** The line when the chain goes is "Across the well the timber falls and the river comes in." Where the water stops is seen, not said.
