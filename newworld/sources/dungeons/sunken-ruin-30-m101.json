@@ -1,0 +1,53 @@
+{
+ "kind": "small puzzle",
+ "state": "designed",
+ "length": "25 to 45 minutes, 11 areas on six floors",
+ "design": "newworld/proposals/issue-166/paper/spire/design.md",
+ "friend": "There's a stone as bright as the sun hanging inside a drowned pyramid, and you haul it down on a chain. Wherever it isn't, you can stand. It's the only light in the place and it's the thing trying to kill you.",
+ "does": "They move a killing light from floor to floor down a flooded pyramid, working out where it will and won't fall before they move.",
+ "idea": "One sun stone's light kills anybody caught in it for two seconds. Each room is a different way out of its path, until the last fight, where something else is trying to kill you at the same time.",
+ "tricks": [
+  "The first chain swings the stone's shadow across the room. Run to where the last pillar's shadow will land, a second after you pull it.",
+  "The warden's walk: step into the light, let the dead guard chase you to a side room, then follow close behind in its shield's shade as it walks back to its post, and slip out the side door it opens.",
+  "The two doors: a shield can stand anywhere on the floor. Stand it so its shade covers a high black eye but misses the doorway beside it, then step round the lit floor and through.",
+  "The garden: a lizard crossing a slab only stops and turns stiff once the light under it goes out. Shut its light, go to the second lever, and shut the other light as it reaches the slab; it opens once the lizard has stopped there.",
+  "The low gallery: a chain that lowers a light also puts you in its path for three seconds on the way. Pull it and get clear of the doorway before the stone passes."
+ ],
+ "traps": [
+  "The pale shape of somebody with one arm up, burnt into the wall behind a chain, marks exactly where the light will land when that chain is pulled."
+ ],
+ "ambushes": [
+  "None. Nobody in here ambushes you; the one surprise is a warden who turns on you as soon as you step into his light, seen plainly from the room you wait in."
+ ],
+ "enemies": [
+  "Giant lizards that sleep wherever the sun stone's light falls, stiffen and can be hurt only in the dark, and are the weight that has to be used to open a door.",
+  "One dead warden who still guards a walk with a shield. The fight isn't to beat the warden but to follow the shade it casts as it goes home.",
+  "Two divers at the top step who are only waiting for their friends and never fight."
+ ],
+ "boss": [
+  "The Sunfed, the largest lizard, sleeps between a row of standing stones and the light. A chain swings the light from half to half; hit it while it crosses in the dark. At half health the chain breaks and the light swings by itself."
+ ],
+ "found": "None used to get through the building. The staff at the end shoots fire afterwards.",
+ "people": [
+  "Two divers pray on the top step for two friends who died going in the day before. Drink their offering and they stop talking; otherwise nothing changes. You find the two friends, burnt, on the way down."
+ ],
+ "story": "A Hist built a pyramid to gather sunlight into one stone, moved by chain between floors. It began to kill people, so its guards swore to guard them, until the sea covered the roof. Carvings, a painting and the last guard's body tell it.",
+ "opens": "You stand waist-deep on the top step of a pyramid, with two divers praying beside a basin of sap. A door behind the altar, blocked with boulders for generations, has just been cleared.",
+ "turn": "Halfway down, a second chain's light doesn't just go out: it climbs a wall to a carving you couldn't see before. Later, the sand fight's own light breaks its chain and starts moving by itself.",
+ "best": "The high gallery, pulling the first chain: every shadow in the room swings round at once, the door opens on a black stair, and you have to walk down into the dark you've just made.",
+ "ends": "The Sunfed's collar pin opens the gate to the last warden's room. Past it a short stair climbs to a one-way door back out on the top step.",
+ "prize": "The last warden's staff, which shoots fire, and his tall bronze shield.",
+ "shape": "A narrow way down through six floors around one hollow shaft that runs the whole height of the building, with a side room at each floor for the one puzzle it holds.",
+ "light": "A single stone as bright as the sun, moved on chains from floor to floor; everywhere it isn't is pitch black.",
+ "sound": "The stone ticks and creaks with its own heat the whole way down. It stops at the last quiet room before the sand, where all you can hear is something large breathing.",
+ "moves": [
+  "The sun stone, hauled by chain between five heights, its light and shadow moving with it.",
+  "A dead warden who walks his post and back on a loop, whoever follows in his shade.",
+  "On the sand, the stone swinging from end to end by itself once its chain breaks, with the lit and dark halves of the floor swapping each way."
+ ],
+ "differs": {
+  "mine-m17-m112": "One deadly light fills the whole place and you move it yourself. Nobody living is in here to fight or talk to. Ninth Shaft is a working place full of people, and nothing in it works by a rule that you have to find out.",
+  "gemin": "Both have one thing that you move to change every floor. Here it's a light that kills and you hide in shade. In Gemin it's water whose noise hides you. The lizards here go to the light, while Gemin's creatures go to sound.",
+  "imperial-ruin-22-m105": "Here the light itself is what you hide from and no guard has a round. In Fort Blackdoor the danger is being seen by people, and the dark is where you're safe from them."
+ }
+}

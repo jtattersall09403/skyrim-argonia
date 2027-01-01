@@ -14,7 +14,7 @@
     {
      "name": "The walk, 22 m down, and the two doors, 18 m",
      "rooms": [
-      ["V", 42, 58, 5, 4],
+      ["V", 42, 50, 3, 12],
       ["walk", 38, 37, 3, 25],
       ["W", 34, 39, 4, 4],
       ["D0", 17, 36, 4, 6],
@@ -59,7 +59,7 @@
     ["CE", "L0", {}],
     ["L0", "L1", {"stone": ["B5", "end"]}],
     ["L1", "Q", {"stone": ["B5", "end"]}],
-    ["Q", "SA", {"pin": "no"}, "oneway", "the jaws of the arch shut behind whoever steps onto the sand, and open when the Sunfed is dead"],
+    ["Q", "SA", {"pin": "no"}, "oneway", "bronze bars drop in the arch behind whoever steps onto the sand, and lift when the Sunfed is dead"],
     ["Q", "SA", {"pin": "yes"}],
     ["SA", "PR", {"pin": "yes"}],
     ["PR", "T", {"pin": "yes"}]
@@ -96,7 +96,7 @@
     ["high gallery east", 52, 8, 4, 29, 44, 49],
     ["black eye room", 50, 39, 6, 4, 44, 48],
     ["walk", 38, 37, 3, 25, 30, 36],
-    ["walk entry", 42, 58, 5, 4, 30, 34],
+    ["walk entry", 42, 50, 3, 12, 30, 34],
     ["walk side room", 34, 39, 3.5, 4, 30, 33.5],
     ["rack room", 17, 36, 4.5, 6, 34, 38],
     ["lit room", 19, 26.5, 6, 8.5, 34, 38],
