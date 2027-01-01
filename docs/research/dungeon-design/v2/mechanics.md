@@ -1,5 +1,7 @@
 # Dungeon mechanics, pairings, found things and communion powers
 
+> The guide decides what a puzzle may ask of a creature ([dungeon-design](../../../design/dungeon-design.md), section 9, "Enemies that are part of the puzzle", and section 1, "Only what our game can do"): a machine does the puzzle, creatures are ones we have, and none has to come to a bait, hold a plate or stand where it's wanted once it has seen the player. Anything below that says otherwise is only what other games do.
+
 **Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, or cheap failure is what the sources say, and isn't ours. Three things are ours: how easily a place kills follows its danger band, a trap can always be spotted though it's very hard, and nearly every dungeon ends with a short one-way way out.
 
 Written on 2026-12-30 for the new dungeon guide, on the second and fourth bullets of [the owner's brief](owner-brief.md): puzzle-box dungeons and major dungeons. It is a store of ideas to design from. Nothing here is a promise about a particular place, and where a place is named it is as an example of where the idea would fit.

@@ -51,10 +51,12 @@ A dungeon isn't designed once. It's reviewed and reworked round and round until 
 - **Every single thing makes sense, followed through.** Most of what looked odd in the first five came from a sentence that sounded right but that nobody had followed to the end. For each thing the player can do, say what happens next and check that it's true. Two examples from Ninth Shaft: "step over the string or cut it", when cutting a string that holds up a row of tin cups drops the cups and wakes everybody. Another is a smuggler who sells the right to dig through a barred gate, out of reach, in a place where everybody attacks on sight. The next mistake will look different, so follow everything through instead of only looking for strings and gates.
 - **Every branch is followed to where it ends. The order has to work when somebody walks it.** "You fall off the stair" isn't the end of anything. "Branches, and the order of things", below, says what to write.
 - **Everybody is there for the player.** The player sees a figure in the dark and asks: will they attack me, can I talk to them, what have they got, and do I care why they're here? Answer that for each person, in that order. If they attack on sight, they're a fight, so say what sort of fight it is and what beating them gets you. Their name and their reasons go in only if the player can find them out and they change something. **Most enemies don't need a name.** When somebody does, say who they are the first time and remind the reader in a few words every time after that, because places get read out of order: "Safiya, who leads the smugglers" rather than just "Safiya".
+- **Say who everybody is: their race and whether they're a man or a woman.** Choose both on purpose, from who would be in this place. Read the place's record and the lore for who lives there, who passes through and who'd have a reason to come. Then use it the first time they're mentioned and wherever somebody could mix them up: "an Argonian woman with a lantern", "the old Dunmer man who feeds the goats", never just "a man". A gang, a garrison or a tribe is a mix that makes sense for it, with women as well as men in every sort of job. A beast or a body gets the same care: whose bones are they?
 - **People in a hostile place attack on sight.** They don't bargain, warn, sell or chat. A boss with a reason to may say something first ("Finding out the story", below). Otherwise somebody can be talked to only if they aren't hostile at all, such as a prisoner, a stranded traveller or a person that a quest puts there. In that case the design says so and says why nobody has harmed them.
 - **A puzzle is a simple idea that's hard to spot,** never a complicated one. The answer can be told in two sentences and one picture. Section 4 has the tests, which hold for every puzzle in every kind of dungeon.
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at and at least as hard: past a terrible fight, for example.
 - **Nobody is shut in for ever.** From every room and every setting of the machinery there is a way to the end or a way out, whatever order the player got there in, by a climb nobody expected too. This is the only kind of being stuck that isn't allowed. Being lost, beaten or baffled is fine.
+- **Nothing that this world doesn't have.** Every object, pastime, tool, trade, food, drink and custom is one that our lore files or the Elder Scrolls games have. "Know what's true before you use it", below, says how to check.
 - **No lists, tallies, rolls, ledgers or accounts.** They don't suit Black Marsh. Nobody in a dungeon keeps books, least of all a bandit. So they're never the prize, the clue, the trade or what somebody is busy with. A letter or a few lines on a wall, left by one person for another, is fine now and then.
 - **Nobody is a slave or is bought or sold.** Slavery is over by 4E 201. What's abused is [the Owing](the-owing.md): somebody is made to work off a wrong that they never did, or a debt that keeps growing. Read that page before you put a captive in a dungeon.
 - **People say what they mean.** If somebody would tell the player a thing, they tell it plainly. Don't break a warning off half way, or have somebody hold something back, only to make it mysterious.
@@ -64,6 +66,7 @@ A dungeon isn't designed once. It's reviewed and reworked round and round until 
 - **Different characters solve some things differently,** where that comes naturally. A fire spell and a torch both light the oil. If a room needs a spell, the scroll is in the dungeon, while the spell is on sale somewhere the player has been.
 - **Cover is decided, everywhere.** For each area, decide whether there's anything to get behind, under or on top of, what it stops, whether it lasts, and what it's for. No cover at all is a good answer when you chose it. The room of a major boss has cover made for that fight (sections 9 and 10).
 - **A room with a boss in it is built for that boss.** Its size, height, floor and cover are decided with the fight, before the rooms round it (section 9).
+- **The last room is no more complicated than any other.** It's easy to put everything into it. It still has one idea, as few people as it needs, and two or three plain sentences that tell it.
 - **Most dungeons end simply.** You beat the boss, or get to the last room, then you take the prize and leave. That's how Dark Souls levels and Zelda dungeons end. It's a good ending. Don't add a choice at the last moment, such as who gets the prize, what becomes of the creature or whom to side with. When a dungeon can end in more than one way, it's because of something the player did or decided earlier, usually in the quest that sent them. Most have only one end.
 - **How long** depends partly on the danger band. Lengths are mixed across the province ("How long, and how lengths are spread", below).
 
@@ -188,7 +191,33 @@ If you can't answer all three, change it to something plainer that the game does
 - **The player reads an attack from the whole body:** the arm goes back, the weapon goes up, the creature crouches. Don't write a sign so small that nobody would see it from three metres away.
 - **Being pushed over an edge** needs a script we haven't tried yet. Use it only where the place depends on it. Then put it in the table.
 
-**How people and creatures get about.** They walk, run, use stairs and doors, swim if they're that sort, and fly if they're that sort. They stand, sit, sleep, lean, work at something, or lie as if dead. For an ambush, they wait where they are, out of sight, until something wakes them. They don't climb through holes, swing on ropes, drop from beams or crawl through gaps, unless their own body has that movement and you've found it.
+**How people and creatures get about.** They walk, run, use stairs and doors, swim if they're that sort, and fly if they're that sort. For an ambush, they wait where they are, out of sight, until something wakes them. They don't climb through holes, swing on ropes, drop from beams or crawl through gaps, unless their own body has that movement and you've found it.
+
+**What people can be seen doing.** This is the whole list too. It comes from [every movement that Skyrim's people have](../research/dungeon-design/v2/people-and-creatures-can.md), with the name of each.
+
+| | What it covers |
+|---|---|
+| **Keeping still** | Stand, sit on a chair, a bench, a ledge or the ground, lie, sleep, lean on a wall, a rail or a table, kneel, pray |
+| **Working at something** | Sweep, cook, stir, hammer, sharpen, smith, tan, mix potions, mine, chop wood, hoe, search a chest or a table, pick a lock. There has to be a place made for it where they do it |
+| **Passing the time** | Eat, drink, read, write, warm their hands, look into the distance, play a flute, a lute or a drum, talk to somebody |
+| **Carrying as they walk** | A torch, a basket, a pot or a tray of drinks, as well as weapons, shields and clothes. A bucket, but only between a place to fill it and a place to pour it out |
+| **Getting about** | Walk, run, creep, swim, use stairs, open doors and lock them, walk a round with stops, facing a set way at each |
+| **Noticing** | See and hear the player, and hear a noise that our script makes. They don't notice a body, a lamp that's gone out, an open door or a missing thing unless a script of ours makes them |
+| **Speaking** | A line as you pass, a talk between two of them, a shout in a fight, walking up to you to say something |
+| **Handling things** | Pull a lever that's part of their job, pick a thing up and put it down |
+| **When beaten** | Cower, give up, lie wounded, stand with their hands tied |
+
+They have no movement for carrying a thing under an arm, on a shoulder or on their back, for a lantern in the hand, or for hauling, pushing, turning a winch, rowing, fishing, weaving, mending, washing, climbing a ladder or playing a game. **Say it with something that they do have.** Two women sit at a table, talking, with a game laid out on a mat between them. Somebody walks about with a torch rather than a lantern. A woman stands at the winch while our script turns it. If a place depends on a movement that isn't here, it has to be made, so it goes in the table of "Can we build it?" (section 14).
+
+**Creatures are ones that we already have, doing what they already do.** Each comes with a body, a way of moving and its attacks, from Skyrim or from a mod. We never design a new one, because a creature with a body of its own needs its own skeleton, movements and behaviour. Some that came ready made slid about like statues when we put them in, because one part of that was wrong. We're making fifty to a hundred dungeons, so that can't be risked in any of them. **A big model moved about by a script is a machine. Never pass one off as something alive.**
+
+| To an existing creature | What we can do |
+|---|---|
+| **Easy, needing no new art** | Change its name, health, level, how hard it hits, and whether its blows carry poison or disease. Say whose side it's on, how readily it attacks, where it waits and the round that it walks. Put it in a room that makes it different, which does more than all the rest |
+| **Possible but not tried by us** | Make it bigger or smaller, faster or slower. Give it a new skin. Have it lie asleep until something wakes it, if its body has that movement. Each goes in the table of "Can we build it?" with a plainer version |
+| **Leave it out** | A new attack, a new way of moving (crawling, burrowing, climbing, coiling round something, swallowing or carrying the player), or a new creature |
+
+For each creature in the design write one row: whose body it is, which mod it's from, every movement and attack that the design asks of it with its name in [what we've measured](../research/dungeon-design/v2/skyrim-measured.md), what's changed, and what the fight or the room is like if none of the untried changes works. *For instance:* the sun lizards of the Sunstone Spire are the Megalania, a lizard eight metres long from a mod that we have. It moves like a sabre cat and has that cat's ways of lying down and getting up. We haven't seen it do either, so no puzzle there may rest on it lying down.
 
 **What the player can do to the world.** This is the whole list. **Every answer, every way past a trap and every piece of advice is made of these actions and nothing else.**
 
@@ -218,7 +247,30 @@ Do the same for *early, late, safe, hurt, careful, soon, nearly, usually* and *m
 
 Anything beyond the table works only if you've made it work, so **write down each clever thing you want to allow, with what makes it work,** then leave out the ones that nothing does.
 
+**Something happens the moment the player does anything that works.** They pull a chain and it rattles, a stone starts to grind or a door begins to lift, straight away, where they can see it or hear it. That holds even when the whole thing takes a minute, when a second step is still missing or when it's gone wrong. A switch that does nothing for two seconds is taken for a broken game, which is what the owner thought of a puzzle that worked. If the player pressed it and it can't work yet, that has a sound of its own too: a clunk, a chain that goes tight and drops back.
+
 **What the world can do.** Things open, shut, turn, slide, rise, fall, light up, go out, appear and disappear, between places that you've fixed. Swinging blades, darts, spikes, fire, falling stones and rolling ones are all traps the game has. Water moves between fixed heights.
+
+### Know what's true before you use it
+
+**Before an idea rests on a creature, a people, a god, a thing or a custom, find out what our world says about it. Quote that in the design.** A whole major dungeon was designed round a rootworm that killed people. Rootworms are harmless and carry travellers about, as our own ecology page says. It was thrown away. Nobody had looked.
+
+1. **Look it up first,** before you have fallen in love with the idea, in the files listed below and then in the Elder Scrolls itself ([UESP](https://en.uesp.net/wiki/Lore:Main_Page)). Write the line down with where it's from.
+2. **If the idea goes against it, drop the idea.** Don't explain it away. "This one has gone wild" is an excuse, which could be made for anything.
+3. **If nothing is said about it, say so** and keep what you add small, likely and in keeping.
+4. **Go through the finished page noun by noun.** For each thing that somebody holds, eats, plays, wears, sells or works at, ask whether this world has it. Most things that don't belong get in because they're ordinary to us.
+
+| To find out | Read |
+|---|---|
+| What a creature is like, where it lives and whether it attacks anybody | [Our ecology](../../story/design/world/74-ecology.md), which has a row for each, then [what Tamriel says of it](../../story/lore/topics/fauna-hazards.md) |
+| Which bodies we have for it | [The bodies we use](ecology.md) and [the catalogue](../research/dungeon-design/v2/enemies.md) |
+| What Argonians build, make, eat, drink, wear and play | [Material culture](../../story/lore/topics/material-culture.md), then a search of [the loose facts](../../story/lore/topics/loading-facts.md) |
+| What people own, in a room | [What's in a room](room-goods.md) |
+| Which materials and trades there are | `material.jsonl` and `trade_kit.jsonl` in `newworld/story/data/db/` |
+| Who lives in a place or a region, by race | `place_race.jsonl`, `place_demographics.jsonl` and `region_race.jsonl` in the same folder |
+| The tribes, and the peoples who've gone | [Tribes](../../story/lore/tribes.md) and [lost peoples](../../story/lore/topics/lost-peoples.md) |
+
+*For instance:* a bandit in Fort Blackdoor carried a board game. Argonians do have them, called Shells and Stones and Nine-Shells, so a game on a reed mat is right while a chessboard isn't. Dice aren't in our lore at all. Nobody had checked either.
 
 ### The player can come at any time, with anything
 
@@ -228,6 +280,7 @@ So go through the design, the opening above all, to find every sentence that tak
 
 - **"You need six pieces of iron."** They may have twenty. Then the quest takes those, so the mine has to be worth going into for something else.
 - **"You have no pickaxe."** They may have one. A tool that the place needs is lying somewhere in it, for whoever hasn't, while somebody who brought their own just gets there sooner. If a lock or a rock is meant to hold them until later, check that nothing sold in the province opens it.
+- **"You have no weapon in this room."** They have every weapon, spell, scroll and friend that they walked in with, and nobody can take those away from them. So say what happens when they shoot the thing, burn it, freeze it, send a follower at it or call up something of their own. If one of those gets round the puzzle, change the puzzle. The rooms that the owner tries out in 3D are held to this as well.
 - **"The captain up the coast told you."** Only if this quest, or an earlier one in the same line, makes them talk to the captain. Otherwise nobody has told them anything, so what they need to know has to be in the place itself or be something they can do without.
 - **"You've heard the noise all week."** Nobody has. The dungeon can say only what somebody would know who has just walked up to it.
 - **Powers, spells, animals that fly, companions, a stolen key, a thief who can open any lock.** For each thing that stops people, say what they'd need to get past it early and whether that's fine.
@@ -388,9 +441,9 @@ Some dungeons are only places in the world. Others are where the main quest, a f
 | | Made of | Length | What kills a first-time player (and very roughly how often) || Worked example |
 |---|---|---|---|---|
 | **Plain places** | People and beasts, traps, levers, a good shape and a story | 10 to 40 minutes, 5 to 30 rooms | People round corners and traps they didn't see. A few times | [The Pitch Cut](dungeon-examples.md#1-a-plain-dungeon-the-pitch-cut) |
-| **Small puzzle dungeons** | One or two mechanics that grow harder in every room | 20 to 45 minutes, 5 to 9 rooms | The puzzle itself and whoever is in it. 5 to 10 times | [The House of Sliding Stones](dungeon-examples.md#2-a-small-puzzle-dungeon-the-house-of-sliding-stones), [The Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) |
+| **Small puzzle dungeons** | One or two mechanics that grow harder in every room | 30 to 60 minutes, 7 to 11 rooms, six to eight puzzles | The puzzle itself and whoever is in it. 5 to 10 times | [The House of Sliding Stones](dungeon-examples.md#2-a-small-puzzle-dungeon-the-house-of-sliding-stones), [The Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) |
 | **Dark Souls levels** | A long route, written step by step, learnt by dying | 1 to 2 hours, 12 to 25 areas | Everything. About 15 times | [The Tolling Tower](dungeon-examples.md#4-a-dark-souls-level-the-tolling-tower) |
-| **Major dungeons** | A building that is itself a puzzle, with keys, a found item and bosses | 2 to 4 hours, 17 to 30 rooms | Fights, traps and wrong ideas. About 20 times | [The Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) |
+| **Major dungeons** | A building that is itself a puzzle, with keys, a found item and bosses | 2 to 4 hours, 20 to 40 rooms, 12 to 16 puzzles | Fights, traps and wrong ideas. About 20 times | [The Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) |
 | **Stealth dungeons** | Guards, light and noise, arranged so that a sequence of moves gets you to the end | An hour or more, 15 to 30 rooms in several levels or parts | Being seen, followed by what happens next. 5 to 10 times | [The Cliff of Doors](dungeon-examples.md#6-a-stealth-dungeon-the-cliff-of-doors) |
 
 Most of the province's dungeons are plain places, which should be as good as the rest. The others are rarer, so each can be a thing people talk about.
@@ -487,19 +540,31 @@ None is assigned to a place. There are thirty more in [the catalogue](../researc
 
 ## 4. Small puzzle dungeons
 
-A place that looks like a ruin and works like a box. It has one mechanic (or two that change each other) and five to nine rooms that each make it harder. Breath of the Wild's shrines are built like this. Ours are harder. There's no practice room, nor does it ever turn out that the rule was something else.
+A place that looks like a ruin and works like a box. It has one mechanic (or two that change each other) and six to eight puzzles that each make it harder. Breath of the Wild's shrines are built like this. Ours are harder. There's no practice room, nor does it ever turn out that the rule was something else.
 
 Tears of the Kingdom has 152 shrines. Seventy-nine are puzzles, 51 give a reward for having found the way there, 15 take away your gear and make you fight with what's in the room, and 7 teach a move. We make the first sort, with now and then the third: a fight where the room itself is the weapon, though you keep your own things.
+
+### How many puzzles
+
+**A puzzle is a place where the player has to work something out before they can go on.** A fight, a trap, a walk and a room with the same answer as an earlier one aren't puzzles, however good they are. Count by that rule. The first designs made with this guide had four each and the owner found them thin.
+
+| | Puzzles | Small ones (seen in half a minute) | Middling ones (a few minutes) | Big ones (what people talk about) |
+|---|---|---|---|---|
+| **Small puzzle dungeon** | 6 to 8 | 1 or 2 | 4 or 5 | 1, at the end |
+| **One section of a major dungeon** | 3 to 5 | 1 or 2 | 2 or 3 | None or 1 |
+| **A whole major dungeon** | 12 to 16 | 4 to 6 | 6 to 8 | 2 or 3 |
+
+These come from [counting them in walkthroughs](../research/dungeon-design/v2/puzzle-count.md): eight Zelda temples have 8 to 14 each and two chapters of Portal 2 have 10 and 13. Nobody has timed one of ours yet, so the lengths are only an estimate. With fewer, the mechanic is shown, used twice and dropped. With more, it runs out of new things to realise and the rooms fill up with parts instead. **If you can't find enough different ideas, the mechanic is too small.** Choose another, or join a second one to it. Never make up the number with a room that's only longer. The design lists its puzzles in a table with the size of each and the one thing that the player has to realise.
 
 ### How to make one
 
 1. **Choose the mechanic,** from section 10 or one of your own. Say in one line what everything here does. "Darts fly down the lane while anything stands on the plate. Stones stop darts."
-2. **Find the idea for the last room before you begin.** It's one thing that the player has to realise, which passes all the tests in "A simple idea that's hard to spot", just below. Then write down the plan that a sensible person would try first. If it simply works, the room isn't hard. If it fails, they should be able to see why. Seeing why should then bring them nearer to the idea. Let a program play the room at random as well: if it gets out one time in three, the puzzle solves itself. **Then play it like somebody who isn't thinking:** press whatever can be pressed and walk to whatever opens. If that gets them out, it isn't a puzzle yet, however surprising the answer is. Somebody who isn't thinking runs away from whatever has just killed them, so walking into a monster's open mouth doesn't count as walking to what opens. The usual cause is that the room has one thing to press and one place to go. Three puzzles in one dungeon have failed this, though all three had passed every other test. **Check that nobody can have the answer before they've met the question.** If the key to the fourth puzzle can be picked up during the first, the fourth never happens. **The rooms in the middle have to pass all of this too,** or most of the dungeon is easy and only its end is hard. Only the first room, which teaches, is let off, as is an easy one that you put in on purpose for a rest.
+2. **Find the idea for the last room before you begin.** It's one thing that the player has to realise, which passes all the tests in "A simple idea that's hard to spot", just below. Then write down the plan that a sensible person would try first. If it simply works, the room isn't hard. If it fails, they should be able to see why. Seeing why should then bring them nearer to the idea. Let a program play the room at random as well: if it gets out one time in three, the puzzle solves itself. **Then play it like somebody who isn't thinking:** press whatever can be pressed and walk to whatever opens. If that gets them out, it isn't a puzzle yet, however surprising the answer is. The usual cause is that the room has one thing to press and one place to go. Three puzzles in one dungeon have failed this, though all three had passed every other test. **Check that nobody can have the answer before they've met the question.** If the key to the fourth puzzle can be picked up during the first, the fourth never happens. **The rooms in the middle have to pass all of this too,** or most of the dungeon is easy and only its end is hard. Only the first room, which teaches, is let off, as is an easy one that you put in on purpose for a rest.
 3. **Then make the others.** Each has an idea of its own about the same mechanic, with one thing changing at a time. A later room is harder because its idea is harder to see, rather than because there's more in it. What can change: further, moving, two of them, one too few, someone fighting you, the piece has a second job, the order matters.
 4. **Let the first room show the rule without explaining it.** In a dangerous band that will often kill them.
 5. **Never let two rooms have the same answer.** Three plates with three weights is one room. To check, write for each room the one thing the player has to realise. If two of those sentences say the same, it's one room, even if the layout, the route and the settings are all different. Do the same with the sentence underneath them: "the thing that hunts you is the thing that you need" is a fine idea once, but not three times in one dungeon. It's easiest to fall into this when everything turns on one creature or one rule, because every room ends up sending the same thing somewhere. A major dungeon built on one big thing (section 6) has to come back to it. That's fine as long as each room makes the player realise something new about it, something that the rooms before didn't teach them. Make sure too that nothing before the puzzle, such as an enemy who uses the same trick in front of the player, has given its idea away.
 6. **Put enemies in it who belong to the puzzle,** and choose each one and its spot for what it does to that room. Section 9, "Enemies that are part of the puzzle", is how.
-7. **A wrong try costs time or a life, never the puzzle.** Everything can be put back. That includes a creature the puzzle needs. If the player kills it, its body does the job where it lies, or another comes, or the thing can be done a second way. Say which, because our puzzle dungeons never reset and the dead stay dead.
+7. **A wrong try costs time or a life, never the puzzle.** Everything can be put back. That holds when everybody in the room is dead too, because our puzzle dungeons never reset and the dead stay dead. So the machine still works, by the player's own hand.
 8. **Decide what pulls the player on.** Seeing the prize from the door is one way. A sound, a question or a shut door is another. Decide too where the short way out comes up.
 9. **It needn't be a row of rooms.** It can be one great space crossed three times, or seen from every side with the prize in view from the start, as long as each crossing asks something new and is crossed in a new way (section 1, "Areas that differ from each other", is for small dungeons too). A plain row, each room a little harder than the last, soon gets dull.
 10. **Keep the handling simple.** Pull, stand, push along a track, light, shoot, carry to a place. Loose objects that must be balanced or turned by hand are for another engine.
@@ -726,7 +791,7 @@ speed, for doing two things at once; a second handle that lets every lever be pu
 
 | | What it is | How much of it |
 |---|---|---|
-| **Inside a section** | One shared thing that runs through its rooms: a machine, a danger, a kind of ground, or the people who hold it. It's used a new way in each room until the section ends with a test of it | Six to ten rooms. A good deal bigger than the fourth 3D puzzle, which the owner finished quickly and with only one death. About 20 to 40 minutes for somebody who doesn't know it |
+| **Inside a section** | One shared thing that runs through its rooms: a machine, a danger, a kind of ground, or the people who hold it. It's used a new way in each room until the section ends with a test of it | Six to ten rooms, with three to five puzzles in them (section 4, "How many puzzles"). A good deal bigger than the fourth 3D puzzle, which the owner finished quickly and with only one death. About 20 to 40 minutes for somebody who doesn't know it |
 | **Between sections** | A few plain links. What you do in one changes another, or what you learn or carry out of one is needed in another | Two or three for the whole building |
 | **Over the whole place** | One big thing that every section belongs to: what the building was for, as well as one change that the player makes to all of it | One |
 
@@ -1013,7 +1078,7 @@ afraid of fire. A bell that wakes the room you just crept through.
 | What it does | For instance, in our game |
 |---|---|
 | **Stands where you need to be** | The only side hollow that's deep enough to hide in has somebody in it already |
-| **Is a piece of the answer** | The dead guard carries the only shade in a room where the light kills. The lizard is the weight |
+| **Is part of the machine** | They're chained to a wall that runs on rails, which goes where they go. When they're dead you push it yourself |
 | **Works the machine, or changes it** | Somebody sends the boulders. When they're dead it runs by itself, or stops |
 | **Hurries you** at a step where you'd like to stand and think | Hounds come in by the way you came |
 | **Punishes the obvious answer, or a habit you've got into** | The chest's floor is a voriplasm. You always look left, so they're on the right |
@@ -1034,7 +1099,18 @@ afraid of fire. A bell that wakes the room you just crept through.
 
 Make it deadly by how hard one blow lands and what a wrong step costs. Longer health bars and more people only make it slower. What players hate is somebody who keeps coming back while they're aiming or pushing something. They also hate being knocked off a climb that they then have to do again with the same archer there.
 
-**Only what we have and only what it can do.** Choose from the catalogue, by what the creature's body really does. Its part on puzzles ([part E](../research/dungeon-design/v2/enemies-in-puzzles.md)) says which of ours suits each of these jobs. Nothing of ours is immune to weapons as it stands. Four things need trying in the game before a puzzle rests on them: a creature that holds a plate down by standing on it, one that comes to a bait, another that arrives when the first is dead, and a trap that kills somebody in front of the player.
+**The machine does the puzzle and the enemy does the fighting.** Somebody who is free to move and fight never does the same thing twice. They chase, step back, get stuck behind a pillar or wander off looking for you. Nobody has shown us how far they follow, or when they go back to their place. So **a puzzle never needs an enemy to stand on a spot, come to a bait, follow you, hold something in the right place or come home again.** It can rest on two things about them only:
+
+- **where they are before they've noticed you:** standing, sitting, or walking a round that you can watch first;
+- **that they're dead.** That always works, whoever killed them and how.
+
+Give the part that has to be right to a machine with a few fixed places: a wall on rails, a gate, a lamp on a chain. Then tie the enemy to it, so that they can't be far from it. Shut them in with it, chain them to it, or have the thing itself keep them from you. Our script moves the machine one step at a time and the person walks to the next step, so that both are right again at every stop.
+
+**The puzzle has to work when they're dead, and when they never do what you hoped.** Write both down.
+
+*For instance*, from the owner: the player needs something to walk behind, out of the light. The first design gave a dead guard a shield as wide as the corridor and had them walk about with it. Nobody can carry such a thing, and nobody can rely on where a guard in a fight will go. So the shield becomes a piece of wall on rails which can only go up and down the corridor, with the guard chained to the far side. They pull it down and push it back. You can creep along behind it, or kill them and then push it yourself. It's still one idea, every part of it can be built, and there are two honest ways to do it.
+
+**Only what we have and only what it can do.** Choose from the catalogue, by what the creature's body really does. Its part on puzzles ([part E](../research/dungeon-design/v2/enemies-in-puzzles.md)) says which of ours suits each of these jobs. Nothing of ours is immune to weapons as it stands. Two things need trying in the game before a room has them: another that arrives when the first is dead, and a trap that kills somebody in front of the player.
 
 **Write it down.** In the design each enemy has a row: where it is, what it does for the room, what's lost if it's taken out, what in the room answers it, and what happens if it's killed early, led away or never woken. An enemy whose row can't be filled in goes.
 
@@ -1351,7 +1427,7 @@ The plan checker does the first two and the last by itself. Write each of those 
 | Sound | Tunes for a door, noise that wakes and calls, something that keeps time |
 | Air, gas, heat and cold | Marsh gas, vents, bad air that lies low, hot stone, freezing a pool |
 | Machinery | Rooms and bridges that turn, a lever that does two things, gates tied to each other, hoists |
-| Creatures | A beast that does the heavy work, bait and scent, a slime that eats what's in its way |
+| Creatures | One chained to the machine that it works, one you follow as it walks its round, a slime that eats what's in its way |
 | The dead | Blood for a door, the dead who rise and what lays them down, seeing a place as it was |
 | People | Being taken for somebody else |
 
@@ -1371,10 +1447,8 @@ They show that these things can be done in our game. Whether one of them suits a
 | Water height and living roots | A wet root swells and a dry one shrinks. The water that lifts one door shuts another |
 | Running water and lightning | The stream that turns the wheel also carries the charge, so each door you open makes somewhere else deadly |
 | Noise and a thin floor | Something heavy comes to a noise. The floor holds you and not it |
-| A beast and a ring of gates | You're the bait and the gatekeeper. It breaks what you can't |
 | Stone tracks and darts | Your shelter stands on the plate that fires the darts |
 | Air doors and burning seams | Air decides where fire can burn; gas decides what it does there |
-| The dead and weights | A body can stand on a plate, if you let it get up |
 | Turning rooms and running oil | Each turn of the room sends the fire somewhere else |
 
 Pairs to avoid: anything matched by colour, darkness with exact jumps, long swims with fights, loose blocks on scales, and anything where the player leaves the room while it fills.
@@ -1516,7 +1590,7 @@ Start from "Only what our game can do" in section 1, which says what a fight, a 
 |---|---|---|
 | **We've done it** | We have seen it work in our own game | Anything |
 | **Skyrim does it** | Skyrim or a mod we have does this very thing. We've read how | Anything, once we've tried it ourselves |
-| **Made of known parts** | Every part is known, but nobody has put them together like this, or it needs a small script or a new model that moves | In most plain dungeons, none. In the others, the one or two that the dungeon is about, each with its plainer version. Something that does several jobs, such as one worm or one light, counts once. In a large major dungeon each section may add one. Everything else uses its plainer version from the start |
+| **Made of known parts** | Every part is known, but nobody has put them together like this, or it needs a small script or a new model that moves | In most plain dungeons, none. In the others, the one or two that the dungeon is about, each with its plainer version. Something that does several jobs, such as one light, counts once. In a large major dungeon each section may add one. Everything else uses its plainer version from the start |
 | **Needs our own plugin** | The engine has to be taught something new | Only if several dungeons would use it and the owner agrees, as they have for moving floors and lifts. Otherwise use the plainer version |
 | **Nobody knows how** | We looked but found no way | Nothing. Change the design |
 
@@ -1532,6 +1606,9 @@ Look it up before you say how sure you are. The places to look are [how things m
 - **Light that has to come from one place.** If one lamp, sun or window is meant to light several rooms or floors, draw it in the section and draw the lines from it past every edge. Two designs have had one light that couldn't have reached the rooms it was needed in.
 - **Shadows that the player has to read.** At most four lamps that throw shadows can be in view at once. We found nothing that shows whether a lamp's shadows follow when a script moves it, or whether a player sees their own shadow in first person. Until it's been tried, design it with lit and dark pieces of floor that are switched or slid by our own script. Let the same pieces decide who's in the light.
 - **Beams of light** are switched on and off. They don't really bounce, nor can the game tell reliably how bright a spot is.
+- **A new creature.** Don't design one. "Only what our game can do" in section 1 says what can be changed about those we have. **Any new kind of enemy has to work in every dungeon that uses it, without faults,** which is why all of them come from Skyrim and our mods.
+- **A big thing moved by a script,** such as a wall on rails. The game moves big pieces between fixed places. Nobody has shown us what happens to somebody in its way, whether it stays solid as it moves, or whether it blocks sight and light while it does. So it moves slower than the player creeps, waits if anybody's in front of it, and is tried in a room of its own first.
+- **Somebody on a chain.** We found no way to join a chain to a person who walks. Model it on the machine. Let walls and bars keep them where they belong.
 - **A creature or boss doing something it has no animation for.** Choose from [the ones we've measured](../research/dungeon-design/v2/skyrim-measured.md), giving it only what its body can do. A change of stage is easiest when the next stage is a different body.
 - **Water that has nowhere to go.** The whole province has one water level. Look up how high the place stands above it (the world's data has the height). Nothing lower than that can drain to a river or the sea, so say where it really goes. In the plan, give the water boxes of its own and check that no floor is in its way.
 - **A creature that's meant to ignore the player.** Nobody has tried whether it goes back to fighting once it's hit. If a fight needs it to keep doing something else, that gets tried first.
@@ -1563,7 +1640,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 6. **The numbers are kept in one place for each dungeon:** damage, health, how many, how long the pause is. Changing one is changing a number.
 7. **The owner plays the first of each kind,** and the first of each kind of boss. How a fight feels is theirs to judge. What they say changes the numbers and this guide.
 
-**To be tried in the game first,** because many designs rest on them: a lever tied to the gate it moves by our own place builder; a stone that moves on a track with somebody walking behind it; water that rises in a room with people in it; a floor that gives way; a pillar that breaks in the middle of a fight, with people and beasts still finding their way round what's left; whether people and beasts can be led onto a trap; someone rising out of water; a boss who changes at half health; and Shed Skin, if the powers are wanted. For stealth dungeons: how far off guards notice you, how long they search, whether they keep to their timetable after a save, and a floor that makes a noise.
+**To be tried in the game first,** because many designs rest on them: a lever tied to the gate it moves by our own place builder; a stone or a wall that moves on a track, a step at a time, with the player creeping behind it, somebody walking in front of it, a lamp shining on it and a save made halfway; water that rises in a room with people in it; a floor that gives way; a pillar that breaks in the middle of a fight, with people and beasts still finding their way round what's left; a big lizard lying down, getting up and walking to a place; someone rising out of water; a boss who changes at half health; and Shed Skin, if the powers are wanted. For stealth dungeons: how far off guards notice you, how long they search, whether they keep to their timetable after a save, and a floor that makes a noise.
 
 ## 15. The loop: review it, and go round again
 
@@ -1572,11 +1649,12 @@ Look it up before you say how sure you are. The places to look are [how things m
 ### How it goes
 
 1. **Research and design.** The designer reads the place's record, reads the cards of all the other dungeons (section 13), does the research (section 1, "Research what you're using") and writes everything in section 14, with a card of its own. The plan checker and the times must be clean before anybody else is asked to read it.
-2. **A fresh agent reviews it.** It hasn't seen the dungeon before and isn't told what the designer was thinking. It gets the design, this guide, [the owner's words](../research/dungeon-design/v2/owner-brief.md), the place's record and the other dungeons' cards. It answers three things:
+2. **A fresh agent reviews it.** It hasn't seen the dungeon before and isn't told what the designer was thinking. It gets the design, this guide, [the owner's words](../research/dungeon-design/v2/owner-brief.md), the place's record and the other dungeons' cards. It answers four things:
+   - **Is it true to our world?** It opens our own pages on every creature, people, god and custom that the design rests on (section 1, "Know what's true before you use it"), rather than trusting what the design quotes. Then it goes through the page noun by noun.
    - **Is any rule broken?** It goes through the guide's rules and the owner's words one at a time, for this kind of dungeon, quoting the line of the design that breaks each.
    - **Does it do what this kind of dungeon is for?** A stealth dungeon that's really a row of switches fails, however clever the switches are.
    - **Is it good?** It gives a mark out of 10 for each thing in the table below, as far as a design on the page can show it, with the reason and what would make it a 10. **A mark comes off only for something that this guide or the owner asks for and the design doesn't do.** The reviewer quotes that line. What they'd have liked better, or would have done themselves, never costs a mark and isn't a fault.
-3. **A second fresh agent reads it only for whether we can build it.** It takes the table from section 14, "Can we build it?", then tries to prove each row wrong. It opens the files that the row names and looks in the room script for things the designer left out of the table. It also reads every event, attack, trick and answer in the design and the room script against the three questions in "Only what our game can do" (section 1), above all each line that says what the player can do. Anything that nothing makes happen is a fault, however small it is. For each row it says yes, yes after a trial, only in the plainer version, or no.
+3. **A second fresh agent reads it only for whether we can build it.** It takes the table from section 14, "Can we build it?", then tries to prove each row wrong. It opens the files that the row names and looks in the room script for things the designer left out of the table. It also reads every event, attack, trick and answer in the design and the room script against the three questions in "Only what our game can do" (section 1), above all each line that says what the player, a person or a creature does. It takes every verb to the tables there. It checks that every creature is one we have, with its row, and that no puzzle needs an enemy to do more than section 9 allows. Anything that nothing makes happen is a fault, however small it is. For each row it says yes, yes after a trial, only in the plainer version, or no.
 4. **A third fresh agent walks through it, one place at a time, as the owner does.** It opens the one page and its map and goes from the first numbered place to the last. It reads the words and looks at the pictures of the map, but it isn't given the full design until it has finished. It looks for things that don't make sense and for broken rules, never judging taste. The owner found faults this way within minutes that every earlier review had missed, because those had read the design as a document. The skill [dungeon-walkthrough](../../.claude/skills/dungeon-walkthrough/SKILL.md) says how it's done.
 5. **The designer reworks it.** Every fault is either put right or answered with a reason. The reviewer may be wrong, so a reason that points to the guide or the owner's words is a good answer. New research is often the right cure, above all when the fault is "dull", "seen before" or "all the same".
 6. **Other fresh agents review it.** The first reads the design cold and marks it first. Only then is it shown the last round's faults, to check that they've gone. If anything that has to be built has changed, that's read again too. The walk through the map is done again after every round of changes, because a mended fault often breaks something next to it.
@@ -1587,24 +1665,24 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 | | What a 10 means |
 |---|---|
-| **The idea** | It can be said in one sentence, it makes sense, and it belongs to Argonia and to this place |
+| **The idea** | It can be said in one sentence, it makes sense, and it belongs to Argonia and to this place. What our lore says about the creature, people or thing that it rests on is quoted, and agrees with it |
 | **Pull** | You always want to see what's next, so you go looking without being told to |
 | **The areas** | They differ in shape, height, light and how you move. You could draw the place from memory |
 | **The challenge** | The thing this kind of dungeon is about, below, is hard and it keeps changing |
-| **Enemies and bosses** | The fights are good and they differ. You can work out what each asks of you, while the rooms suit them. In a puzzle or major dungeon, every one of them is part of its room, which would be another room without it |
+| **Enemies and bosses** | Every creature is one that we have, with its row filled in (section 1). No puzzle needs an enemy to do more than stand, walk a round or be dead (section 9). The fights are good and they differ. You can work out what each asks of you, while the rooms suit them. In a puzzle or major dungeon, every one of them is part of its room, which would be another room without it |
 | **Traps and surprises** | They catch you, they differ, and afterwards you can see what you missed |
 | **Making sense** | When you die, get stuck or get past something, you can say why. Nothing contradicts itself |
 | **Pace and length** | No stretch drags, it changes when it should, and it's as long as its danger band asks |
-| **The story and the people** | There's as much story as this place wants. It works. If you wanted to know what happened here, you could find out |
+| **The story and the people** | Everybody has a race and is a man or a woman, chosen from who would be here and said on the page. Everything they have, eat, play and do is something this world has. There's as much story as this place wants. It works. If you wanted to know what happened here, you could find out |
 | **The reward and the end** | The last part was worth getting to, as was the prize. It ends cleanly. The way out is short unless there's a good reason |
 | **Being remembered** | You'd tell a friend about it. It isn't like any other dungeon we have, by their cards and by what section 13 counts as the same |
 
 What "the challenge" is, for each kind:
 
 - **Plain:** the fights, the traps and finding your way about.
-- **Small puzzle:** the puzzle. The idea is simple and hard to spot, your first good plan failed, and the answer was better than you expected. A complicated puzzle gets no more than a 5, however clever it is.
+- **Small puzzle:** the puzzles, enough of them (section 4, "How many puzzles"). The idea is simple and hard to spot, your first good plan failed, and the answer was better than you expected. A complicated puzzle gets no more than a 5, however clever it is.
 - **Dark Souls:** learning the level by dying in it, then getting through a stretch that used to kill you.
-- **Major:** the whole building as a puzzle, the found item, and a boss in stages.
+- **Major:** the whole building as a puzzle, enough puzzles in every section, the found item, and a boss in stages.
 - **Stealth:** reading where everybody is and when to move, over many rooms, with new things that change it.
 
 ### What a review can't tell you

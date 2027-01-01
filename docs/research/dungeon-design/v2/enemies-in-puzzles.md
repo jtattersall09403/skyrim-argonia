@@ -1,5 +1,7 @@
 # Enemies in puzzle dungeons: the jobs they do (read 2027-01-01)
 
+> The guide decides what a puzzle may ask of a creature ([dungeon-design](../../../design/dungeon-design.md), section 9, "Enemies that are part of the puzzle", and section 1, "Only what our game can do"): a machine does the puzzle, creatures are ones we have, and none has to come to a bait, hold a plate or stand where it's wanted once it has seen the player. Anything below that says otherwise is only what other games do.
+
 ## Findings first
 
 1. In the temples walked, an enemy that feels placed stands on something the solution uses: the landing spot, the climb, the switch, the ledge with the sightline, or it is the only source of a thing the room needs.
