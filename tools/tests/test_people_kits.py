@@ -47,10 +47,10 @@ def test_a_walk_with_a_sheet_that_is_not_ours_is_refused(tmp_path):
     assert P.ours(tmp_path) == ["bucket01.nif"]
 
 
-def test_every_people_has_one_kit():
+def test_every_people_has_a_kit():
     who = {p["id"] for p in json.loads((P.ROOT / "newworld/sources/styles/identities.json").read_text())["peoples"]}
     named = [p for v in P.KITS.values() for p in v[2].split()]
-    assert len(named) == len(set(named)) and set(named) == who
+    assert set(named) == who
 
 
 def test_the_sheets_of_a_scene_take_a_pictures_name(tmp_path):
@@ -104,7 +104,7 @@ def test_the_page_has_every_score_one_viewer_and_a_kit_without_scores(tmp_path, 
     a, b = (k["scenes"][0] for k in got["kits"])
     assert [(p["title"], p.get("score"), p["pass"]) for p in a["places"]] == [("A pit", 97, True), ("The cave", None, False)]
     assert [p["of"] for p in a["pictures"]] == ["pit", "Cave"] and not any(p["pass"] for p in b["places"])
-    assert "2 of the twelve kits" in got["lead"] and "None of them is finished" in got["lead"] and "1 of them pass" in got["lead"]
+    assert f"2 of the {P.NUMBER} kits" in got["lead"] and "None of them is finished" in got["lead"] and "1 of them pass" in got["lead"]
 
 
 @pytest.mark.parametrize("worth", [0, 1 << 30])

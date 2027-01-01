@@ -29,7 +29,7 @@ The page is `tools/newworld/design_pages/people_kits.py`. A kit goes on it
 as it stands, whatever its scores, each scene and room with its own.
 
 A version of an artifact holds 256 MiB, so each kit stands on a page of its own, all of one look, never at a lower quality. Which kit
-is on which page is the `kits` of the `people-kits` rows in `tools/newworld/note_pages.json`; every page lists all twelve kits
+is on which page is the `kits` of the `people-kits` rows in `tools/newworld/note_pages.json`; every page lists every kit
 with how many of each pass, and a kit on another page is a link to it. A new page is a new row, made private with `db` and
 `user` declared, its slug and link written in the row before the pages are made. Textures alike in several scenes of a page
 are stored once for the page.
@@ -61,7 +61,7 @@ are stored once for the page.
    A headless browser draws in software and takes every core: one at a time, under `nice -n 19`, a minute at most.
 4. **Publish** the calls of `out/newworld/<page>-publish.json` in their order, each one `publish_files` call in patch mode
    with its `files` and `remove`, the page itself in the last with its `title`. Then `people_kits published --page <page>`, so
-   that the next list has only what changed. The scores of all twelve stand on every page: when they change, every page is
+   that the next list has only what changed. The scores of every kit stand on every page: when they change, every page is
    published. `people_kits drop <kit>` takes a kit off again.
 5. **Draw what is owed**, when every kit that waits has been added and published: `people_kits draw <kit>` (with the same `--checkout`).
    It draws the views and rooms whose packed bytes changed and no others, in their designed light and with the game's own furniture

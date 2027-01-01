@@ -20,7 +20,7 @@ its squares; both are to reach 95. A place read by more than one study has its l
 others under it. The 3D walk's own code is one copy for every kit, the kit repository's main (ARGONIA_VIEWER: a folder instead).
 
 What was added waits in ~/.argonia/state/people-kits/<kit>. One artifact holds 256 MiB, so each kit stands on a private page of its own, the rows of
-tools/newworld/note_pages.json with `kits` (slug, link and the kits on each); every page lists all twelve and links to the others.
+tools/newworld/note_pages.json with `kits` (slug, link and the kits on each); every page lists every kit and links to the others.
 Each is out/newworld/<its page name>, and beside it <its page name>-publish.json: `slug` and `calls`, each the `files` and `remove` of one
 publish_files call, the page itself in the last. A sheet that several scenes wear, byte for byte the same, is on the page once.
 
@@ -42,6 +42,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -74,9 +75,11 @@ KITS = {            # lane: (heading, one line, peoples)
     "velothi": ("Velothi black stone", "Tall black houses with the family's dead under each.", "velothi thorn-dunmer"),
     "ayleid": ("Ayleid white stone", "White arches half buried, with the halls below, and what others cut and built against them.", "barsaebic orma gideon-frontier"),
     "wild-deep": ("Caves, sinkholes and cliffs", "The wild places under and between the others, and the peoples who live in them.", "mine-burners spray-folk sarpa"),
+    "imperial-above": ("Imperial towers, forts and streets", "What the Empire built above the marsh, and who has moved in since.", "empire"),
     "imperial-workings": ("Imperial forts, mines and prisons", "What the Empire built in the marsh, failing.", "empire"),
     "wreck-timber": ("Wrecks", "Ships as houses: beached, hung, upturned and cut open.", "smugglers"),
 }
+NUMBER = {12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen"}[len(KITS)]
 
 
 
@@ -89,10 +92,22 @@ def git(at: Path, *words) -> str:
     return subprocess.run(["git", "-C", str(at), *words], check=True, capture_output=True, text=True).stdout.strip()
 
 
+def fetched() -> None:
+    """The kit repository as it is now. Another lane's fetch at the same moment holds the lock on a branch: then once more."""
+    for last in (False, False, True):
+        try:
+            git(REPO, "fetch", "-q", "origin")
+            return
+        except subprocess.CalledProcessError as e:
+            if last:
+                raise SystemExit(f"the kit repository could not be fetched: {e.stderr.strip()}") from None
+            time.sleep(5)
+
+
 def checkout(lane: str, latest: bool = False) -> Path:
     """The kit as it was when its export was made, with the explorer and the shared code of the kit repository's main, and the export in it."""
     city, at = f"show-{lane}", CHECKOUTS / lane
-    git(REPO, "fetch", "-q", "origin")
+    fetched()
     try:
         made = json.loads(git(REPO, "show", f"origin/export/{city}:manifest.json"))["made_at"]
     except subprocess.CalledProcessError:
@@ -222,7 +237,7 @@ def places_of(src: Path) -> list:
 
 
 def scores(lanes: list) -> None:
-    git(REPO, "fetch", "-q", "origin")
+    fetched()
     for lane in lanes:
         if (STORE / lane / "kit.json").exists():
             keep(STORE / lane, readings(lane, places_of(STORE / lane)))
@@ -568,7 +583,7 @@ def share(x: Path) -> dict:
 def data(store: Path, out: Path, here: dict | None = None) -> dict:
     """What a page shows: the kits of its row whole, every other kit by its name, how many of it pass, and where it is."""
     who = {p["id"]: p for p in json.loads((ROOT / "newworld/sources/styles/identities.json").read_text())["peoples"]}
-    kits, every, lane_of = [], [], {p: k for k, v in KITS.items() for p in v[2].split()}
+    kits, every, lane_of = [], [], {p: k for k, v in reversed(KITS.items()) for p in v[2].split()}        # of two kits for one people, the first
     on, link = (here["kits"] if here else list(KITS)), {k: q.get("link") for q in (pages() if here else []) for k in q["kits"]}
     for lane, (name, line, peoples) in KITS.items():
         src = store / lane
@@ -601,7 +616,7 @@ def standing(every: list) -> str:
     """How things stand, in one paragraph, over all the pages."""
     up = [k for k in every if k.get("of")]
     whole, n = sum(k["pass"] == k["of"] for k in up), sum(k["pass"] for k in up)
-    here = "All twelve kits are here" if len(up) == len(KITS) else f"{len(up)} of the twelve kits {'is' if len(up) == 1 else 'are'} here"
+    here = f"All {NUMBER} kits are here" if len(up) == len(KITS) else f"{len(up)} of the {NUMBER} kits {'is' if len(up) == 1 else 'are'} here"
     return (f"{here}, as {'it stands' if len(up) == 1 else 'they stand'} now. {'None' if not whole else whole} of them {'is' if whole < 2 else 'are'} finished. "
             f"There are {sum(k['of'] for k in up)} scenes and rooms, and {n or 'none'} of them pass so far.")
 
@@ -647,7 +662,7 @@ def one(out: Path, here: dict) -> int:
     out.mkdir(parents=True)
     got = data(STORE, out, here)
     title = "The kits of Black Marsh: " + "; ".join(k["name"] for k in got["kits"])
-    html = Path(__file__).with_suffix(".html").read_text().replace("<title>The kits of Black Marsh</title>", f"<title>{title}</title>")
+    html = Path(__file__).with_suffix(".html").read_text().replace("<title>The kits of Black Marsh</title>", f"<title>{title}</title>").replace("The twelve kits", f"The {NUMBER} kits")
     (out / "index.html").write_text(html.replace("/*DATA*/null", json.dumps(got, ensure_ascii=False).replace("<", "\\u003c")))
     f = noted(here)
     todo = calls(out, json.loads(f.read_text()) if f.exists() else {})
