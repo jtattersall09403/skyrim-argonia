@@ -12,7 +12,6 @@ HERE = Path(__file__).parent
 NAMES = ["one", "two", "three", "four", "five", "vault", "six"]
 STEPS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKMNOPQRSTUVWXYZ0123456789!$%&*+,-/:;<=>?@^_|"
 G = json.loads((HERE / "grid.json").read_text())["levels"]
-ROOF = -45.5                                     # of the flooded tubes
 
 
 def rect(x, y, w, h):
@@ -48,7 +47,7 @@ def level(i, name):
         put(rect(102, 30, 2, 1), h=-6.5)
         put(rect(71, 68, 3, 3), h=-6, say="the hoist's cage")
         put(rect(102, 39, 2, 1), h=-6, say="a floor stone from wall to wall")
-        put(rect(88, 41, 4, 4), h=-6, say="old black boards")
+        put(rect(88, 41, 4, 4), h=-26, pool="sump", ceil=25, noclimb=1, say="an open hole: 15 metres down to water")
     if name == "two":
         put(squares(1), h=-18)
         put(squares(1, "9"), h=-22, pool="sump", say="ankle-deep water")
@@ -77,30 +76,31 @@ def level(i, name):
     if name == "four":
         put(squares(3), h=-44)
         put(rect(44, 46, 2, 2), h=-50, pool="deep", noclimb=1, say="the ball's well")
-        tube = {"h": -48, "pool": "deep", "ceil": 2.5, "say": "a flooded tube, its roof at -45.5"}
+        tube = {"h": -48, "pool": "deep", "ceil": 4.5, "say": "a flooded tunnel, its roof a metre and a half above the water"}
         put(rect(57, 5, 10, 3) + rect(47, 14, 4, 28) + rect(52, 55, 10, 3) + rect(42, 18, 5, 2), **tube)
-        put(rect(49, 24, 2, 2) + rect(47, 31, 4, 5), h=-48, pool="deep", ceil=5.5, say="air above the water")
-        put(rect(49, 23, 2, 1) + rect(49, 26, 2, 1), h=-47.2, pool="deep", ceil=2.5, say="steps")
-        put(rect(49, 24, 2, 2), h=-46.5, pool="deep", ceil=4, say="a mound: you can stand here with your head in the air")
-        put([(49, 31), (49, 35)], h=-46.8, pool="deep", ceil=5.5, say="steps")
-        put(rect(49, 32, 1, 3), h=-45.7, pool="deep", ceil=5.5, say="steps")
-        put(rect(47, 32, 2, 3), h=-44.6, ceil=2.1, say="a dry shelf of rock")
+        put(rect(51, 31, 1, 5), h=-45.5, pool="deep", ceil=2.5, say="steps")
+        put(rect(52, 31, 2, 5), h=-44.6, ceil=2.1, say="a dry shelf of rock")
         put(rect(48, 42, 8, 12), h=-48, pool="deep", ceil=9, say="deep water, beside the quay")
         for y, h in ((43, -48.6), (44, -49.2), (45, -49.8), (46, -50), (47, -50)):
             put(rect(48, y, 8, 1), h=h, pool="deep", ceil=9, say="a hole in the bed, at the foot of the steps")
         flight(54, 48, 1, 3, -49.4, .6, "y", ceil=9, pool="deep")
         put(rect(48, 54, 4, 4), h=-48, pool="deep", ceil=9, say="deep moving water")
         put(rect(47, 5, 10, 4), h=-48, pool="deep", ceil=8, say="deep water")
-        put(rect(47, 5, 1, 4) + rect(56, 8, 1, 1) + rect(66, 5, 1, 3) + rect(47, 14, 2, 1) + rect(61, 55, 1, 2), h=-47.6, pool="deep", ceil=2.5, say="the lowest step")
+        put(rect(47, 5, 1, 4) + rect(66, 5, 1, 3) + rect(49, 14, 1, 1) + rect(61, 55, 1, 2), h=-47.6, pool="deep", ceil=4.5, say="the lowest step")
+        put(rect(47, 9, 2, 5), h=-48, pool="deep", ceil=8, say="a channel, from the pool to the tunnel")
         put(rect(57, 36, 15, 18), h=-52, pool="deep", ceil=48, say="the pool")
         put(rect(62, 55, 8, 2), h=-52, pool="deep", ceil=48, say="white water, at the foot of the climb")
         wet = {"pool": "deep"}
         flight(67, 5, 5, 3, -47, .6, "x", ceil=7, noclimb=1, **wet)
         flight(42, 5, 5, 4, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
         flight(56, 9, 1, 5, -47, .6, "y", ceil=7, noclimb=1, **wet)
-        flight(47, 9, 2, 5, -44.6, -.6, "y", ceil=7, noclimb=1, **wet)
+        flight(49, 9, 2, 5, -44.6, -.6, "y", ceil=7, noclimb=1, **wet)
         flight(48, 48, 6, 3, -44.6, -.6, "x", ceil=7, noclimb=1, **wet)
         flight(62, 55, 5, 1, -47, .6, "x", ceil=40, noclimb=1, **wet)
+        for c in map(tuple, G[3]["ledge"]):       # a ledge under the water, where somebody too heavy to swim can walk with their head out
+            g[c] = {"h": -46.2, "pool": "deep", "ceil": 2.7 if c[1] < 42 or c[1] == 55 and c[0] > 51 else 7, "say": "a ledge under the water, below the weed"}
+        for c in ((67, 7), (56, 9), (56, 10), (50, 13), (50, 12), (62, 55)):
+            g[c]["h"] = max(g[c]["h"], -46.2)
         put(rect(67, 55, 3, 1) + rect(62, 56, 8, 1), h=-44.2, ceil=40, say="a wet ledge at the foot of the wall")
         flight(59, 36, 3, 13, -44.6, -.6, "y", ceil=40, noclimb=1, **wet)
         flight(59, 19, 3, 17, -34.4, -.6, "y")

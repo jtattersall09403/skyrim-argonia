@@ -10,7 +10,7 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | Who guards the thing that makes the change | The Ringer, a huge man with the clapper for a hammer | The Keeper, an old Argonian with a spear and a bow | **Yes.** It stays, because somebody has to care about the wheel |
 | A person who means you no harm | A relic-hunter at the camp who won't go in | A scholar on a ledge who throws rattles at any light, and a digger hiding from the fish | No |
 | Living people among the monsters | Four ringers off duty, two asleep | Three diggers, who turn their lamp down for the dead. Later they put it out and wait for you | Half |
-| The fall that costs less than you'd think | Through the top step, onto the ringers' beds | Through rotten boards into a flooded room, or off the edge into the pool | Nearly |
+| The fall that costs less than you'd think | Through the top step, onto the ringers' beds | Into an open hole with a flooded room below it, or off the edge into the pool | Nearly |
 | The short way back | A lever lifts the bar on the front door | A lift, and the bar of a door you saw at the start | Nearly. The guide asks for one everywhere |
 | The hidden bed | Below the last beam | On the scholar's ledge, seven metres up | No |
 | The crossing you have to time | Three weights on a rope | Roots that draw back when air blows | Half |
