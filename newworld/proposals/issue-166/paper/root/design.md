@@ -196,7 +196,7 @@ Sizes are in metres, floor first, then from the floor to the roof. "Down" is bel
 | 22 Round road again | The centipede, in the open | Shoots it from a hollow, then takes what's in its nest |
 | 23 Amber floor | Steps off the line, or jumps the groove | Throws, waits fifteen seconds and walks the line |
 | 24 Heavy door | Pushes at the door while the voriplasm comes | Fills the pot first, throws halfway back, then pushes |
-| 25 The gap | Stands at the edge to aim and takes two arrows. Or steps on to the worm as it passes | Waits for an arrow, steps out, throws, steps back |
+| 25 The gap | Stands at the edge to aim and takes two arrows. Or steps on to the worm as it passes | Draws an arrow, hides from it, steps out, throws, steps back |
 | 26 Cave full of mud | Wades to the chest and the leeches wake on both sides | Walks along the fallen ledge |
 | 27 Green door | Stands by the door after throwing sap at it. Or stays behind the ring when it closes | Goes straight to the back, takes the key and is out with two seconds left |
 | 28 Writing on the wall | A rest: the door shuts out even the sound | Drinks, fills the quiver and goes down |
@@ -227,7 +227,7 @@ The cut looks north, with each level in its own colour. The river is 1.5 metres 
 | The hollows | Hiding places | The voriplasm and the centipede are out on the road, if they're alive. The burrow behind the centipede's wall is empty |
 | Hearth room | Whole and quiet | A hole right through it, to the benches |
 | The room with the benches | The worm stops there | The bowl is smashed. The side door is a hole |
-| Flooded cave | Deep water, a ledge with a rotten part, a chest under the water | Mud. The ledge lies across it |
+| Flooded cave | Deep water, a ledge with a rotten part, a chest under the water | Mud. The rotten part has come away from the left-hand wall at one end and lies from there to the chest |
 | Old road | Stopped up, nothing runs on it | The worm goes round on it and has taken the zealot from the green door |
 | Bench on the bank | A bench facing mud | The worm comes out there, at the very end |
 
@@ -267,7 +267,7 @@ There's one pot. It's filled at any drip and holds one throw. The sap is thrown 
 
 **In the gap's room, whoever looks straight at the hollow hits it,** from anywhere on the ledge that's near enough. The room's ring on the floor shows where any other throw comes down.
 
-**The gap's bowman** is part of the puzzle. Two arrows kill. The stump of the old bridge hides the player, but no throw from behind it reaches the post. So they step out, throw in the two seconds that it takes to draw and get back.
+**The gap's bowman** is part of the puzzle. Two arrows kill. The stump of the old bridge hides the player, but no throw from behind it reaches the post. The bowman never shoots at somebody they can't see. So the player shows themselves, gets back behind the stump as the arrow comes, steps out again once it has gone by, throws in the two seconds that the next one takes to draw and gets back.
 
 **Nobody jumps the gap.** It's nine metres from edge to edge. Nobody has measured how far a jump goes in our game, so these figures are worked out and not tried. Somebody who sprints off the edge at 7.1 metres a second falls 4.2 metres in 0.9 seconds and goes 6.5 metres in that time, before any jump is added. So we assume that a good jumper can reach the posts.
 
@@ -462,7 +462,8 @@ The band asks for a fight of five and a half to seven and a half minutes.
 | Throw the sap early at 21, with the worm below | No | The room with the benches | It comes when it has been up to the old gatherer's bowl | Nothing |
 | Step on the patch before it has set (23) | No | Stuck for a few seconds | It sets | Nothing |
 | Don't hold the voriplasm (24) | Yes, if it catches them | The gallery | Again | Nothing |
-| Cross the gap and want to go back (25) | No | The far ledge | Fill the pot by the green door and throw sap down into the post from there | Nothing |
+| Cross the gap and want to go back (25), before the end or after it | No | The far ledge | Fill the pot by the green door and throw sap down into the post from there. It's two and a half metres out from that edge and four down. The worm still goes round the old road after the end, so it still stops there | Nothing |
+| Go back through the heavy door (24) | No | The gap's first ledge | The slab opens from both sides in the same five seconds. There's a drip beside it on the gap's side. The voriplasm is in the gallery or its side room. They throw a potful in front of it and run past. It's slower than they are and it stops at the amber hall, because the glass wouldn't carry it | Nothing |
 | Leave the last fight (29) | No | The last wall | Down again. The fight starts from the beginning | Nothing |
 
 Nobody who has taken the pot can lose it. It can't be dropped. There's a drip in every room that needs it.
@@ -586,9 +587,19 @@ The worm and the patch of sap are tried first. The plainer versions carry the du
 
 ## Review, 1 January 2027
 
-**This is the seventh version. Nobody but its designer has read it.**
+**This is the eighth version. Nobody but its designer has read it.** One person walked through the sixth and another marked it. What the marker found was mended in the seventh.
 
-**What was wrong with the sixth, and what was changed.**
+**What the walk found, and what was changed.**
+
+- *The map forgot.* Tapping a floor put the black sap, the bowl and the water back. Now the changes of the last place looked at stay until another place is chosen. The picture at 21 shows the room after the worm has come through. The rubble in the sleeping room lies there from 16 on.
+- *The worm's way at the top of the old road (23)* looked like a way round the amber hall. It goes over a hump. The words say so and the map names that hump and the one between the gap and the green door.
+- *The bowman at the gap (25)* shoots only at somebody they can see. The answer in the 3D room now says to draw an arrow first.
+- *The fallen ledge (26)* lay in the wrong place on the map. It comes away from the left-hand wall, where the ledge is.
+- *The way back on foot (31).* The gap can be crossed from the far side by the same answer. The table of branches says how, with the heavy door.
+- *The side room (19)* has its narrow door and its shelf of bowls on the map. *The way down to the old road* is named at 23.
+- *Each of the five puzzles* has a picture of what its answer does. Its button waits inside "Show the answer".
+
+**What was wrong with the sixth, and what the seventh changed.**
 
 - *The gap (25).* The answer needs a hollow post and only the 3D room showed one. The page and the map now show it. They don't say what it's for.
 - *The amber floor (23).* A sentence there said that every room on the old road wants sap. It wasn't true and it gave the gap away. It's gone.
