@@ -24,7 +24,7 @@ that goes into one. An order that hands a dungeon to another agent names this sk
 | # | Step | Where it's described |
 |---|---|---|
 | 1 | Research, the kind of dungeon and the idea | the guide, sections 1 and 2, then the section for the kind and its worked example |
-| 1b | The idea judged by a fresh agent, from its few sentences alone: is it stupid, and can our game do it? Nothing else is designed until it passes. An agent that can't start others returns the idea to whoever launched it | the guide, section 1, "The main idea mustn't be stupid", and section 15, step 1 |
+| 1b | The idea judged by a fresh agent, from its few sentences alone: could it plausibly be in a game by Bethesda or FromSoftware set here, and can our game do it? Nothing else is designed until it passes. An agent that can't start others returns the idea to whoever launched it | the guide, section 1, "The main idea mustn't be stupid", and section 15, step 1 |
 | 2 | The card, started when the idea is settled: `dungeon_cards.py start <place id> <kind>` | the guide, section 13 |
 | 3 | The full design, with the plan and the room script | the guide, section 14 |
 | 4 | The plan file, checked: `~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check <plan file>` | the guide, section 14, and the top of that file |

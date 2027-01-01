@@ -170,7 +170,15 @@ Look out for these as well:
 
 There's no better word for it. An idea can keep every rule in this guide and still be silly. The one that led to this rule was a temple where splashing water on a grey wall turned it into a coloured picture. It had a reason, a history and nine puzzles, and the owner saw at once that it was stupid. Nobody who'd worked on it had said so.
 
-**So say the idea aloud in one sentence,** as you'd tell it to a friend who plays Skyrim. It's the sentence that the whole dungeon rests on. "You raise the water, the barge floats up, and now you can reach the door" is a good one: they can see it, and they're already wondering what else floats. If they'd say "what?" or "why would it do that?", throw it away. Don't explain it better. Signs of a bad one:
+**So say the idea in one sentence and ask the owner's question of it.** Could this plausibly be in an Elder Scrolls game made by Bethesda, or a Dark Souls or Elden Ring game made by FromSoftware, set in Black Marsh in 4E 201? Ask it three times:
+
+1. **Style.** Does it look and feel like something from those games, in this province at this time?
+2. **Structure.** Is it the sort of thing that they build a whole dungeon on?
+3. **Quality.** Is it as good as what they'd have put in?
+
+Answer by naming the dungeon or the level of theirs that it could stand beside, and why. If you can't name one, or you'd be surprised to meet it in any of those games, throw it away.
+
+It's the sentence that the whole dungeon rests on. "You raise the water, the barge floats up, and now you can reach the door" is a good one: a player can see it, and they're already wondering what else floats. If a player would say "what?" or "why would it do that?", don't explain it better. Find another. Signs of a bad one:
 
 - It needs a second sentence to say why such a thing would be there at all.
 - It's magic that does one odd thing, found nowhere else in the Elder Scrolls, and it's there only so that there can be a puzzle.
@@ -179,7 +187,7 @@ There's no better word for it. An idea can keep every rule in this guide and sti
 
 **When a dungeon is asked for with a theme, begin with the plain meaning of it.** "Water levels" means water going up and down, with everything that follows: things that float rise and sink, somewhere you could walk is now a swim, a ledge comes within reach and a door goes under. Get everything you can out of that before you look for anything stranger.
 
-**It's judged before anything else is designed.** Once the idea is a few sentences long, a fresh agent reads only those and says whether it's stupid and whether our game can do it (section 15, step 1). A whole dungeon should never be built on an idea that nobody has looked at.
+**It's judged before anything else is designed.** Once the idea is a few sentences long, a fresh agent reads only those, answers the owner's question and says whether our game can do it (section 15, step 1). A whole dungeon should never be built on an idea that nobody has looked at.
 
 ### Only what our game can do
 
@@ -1668,7 +1676,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 ### How it goes
 
-1. **Research, the idea, then the design.** The designer reads the place's record, reads the cards of all the other dungeons (section 13) and does the research (section 1, "Research what you're using"). They write the main idea in no more than ten sentences, with the place in Skyrim or our mods that already does it. **A fresh agent reads only that** and answers two questions. Is it stupid (section 1, "The main idea mustn't be stupid")? Can our game do it? This is the one place where a reviewer is asked for a plain opinion, and a yes to the first sends the idea back. Only then does the designer write everything in section 14, with a card of its own. The plan checker and the times must be clean before anybody else is asked to read it.
+1. **Research, the idea, then the design.** The designer reads the place's record, reads the cards of all the other dungeons (section 13) and does the research (section 1, "Research what you're using"). They write the main idea in no more than ten sentences, with the place in Skyrim or our mods that already does it. **A fresh agent reads only that** and answers two questions. Could it plausibly be in a game by Bethesda or FromSoftware set here, in style, structure and quality (section 1, "The main idea mustn't be stupid")? Can our game do it? This is the one place where a reviewer is asked for a plain opinion, and a no to either sends the idea back. Only then does the designer write everything in section 14, with a card of its own. The plan checker and the times must be clean before anybody else is asked to read it.
 2. **A fresh agent reviews it.** It hasn't seen the dungeon before and isn't told what the designer was thinking. It gets the design, this guide, [the owner's words](../research/dungeon-design/v2/owner-brief.md), the place's record and the other dungeons' cards. It answers four things:
    - **Is it true to our world?** It opens our own pages on every creature, people, god and custom that the design rests on (section 1, "Know what's true before you use it"), rather than trusting what the design quotes. Then it goes through the page noun by noun.
    - **Is any rule broken?** It goes through the guide's rules and the owner's words one at a time, for this kind of dungeon, quoting the line of the design that breaks each.
@@ -1703,7 +1711,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 | | What a 10 means |
 |---|---|
-| **The idea** | It can be said in one sentence, it makes sense, it isn't stupid (section 1), and it belongs to Argonia and to this place. What our lore says about the creature, people or thing that it rests on is quoted, and agrees with it |
+| **The idea** | It can be said in one sentence, it makes sense, it could be in a game by Bethesda or FromSoftware set here (section 1), and it belongs to Argonia and to this place. What our lore says about the creature, people or thing that it rests on is quoted, and agrees with it |
 | **Pull** | You always want to see what's next, so you go looking without being told to |
 | **The areas** | They differ in shape, height, light and how you move. You could draw the place from memory |
 | **The challenge** | The thing this kind of dungeon is about, below, is hard and it keeps changing |

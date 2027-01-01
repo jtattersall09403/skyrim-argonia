@@ -25,7 +25,7 @@ one line of a list for this walk, with its section number, and keep the list wit
 yet.
 
 Before the walk, say the dungeon's main idea in one sentence from the top of its page, and answer the guide's question about it (section 1, "The main
-idea mustn't be stupid"). It's the only opinion you're asked for. If it's stupid, say so first in what you return.
+idea mustn't be stupid"). It's the only opinion you're asked for. If the answer is no, say so first in what you return.
 
 ## 2. Open the page and take the pictures
 
