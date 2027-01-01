@@ -59,9 +59,6 @@ def level(i, name):
         put(rect(62, 54, 8, 1), h=-18, wall=1, say="stone bars, a hand apart, from the rock to the roof")
         put(squares(1, "21"), h=-14)
         flight(58, 54, 3, 6, -17.4, .6, "y")
-        put(rect(60, 34, 6, 1), h=-18, say="a patch of pale clay in the wall")
-        for c in rect(60, 27, 6, 7):             # what is behind the clay isn't drawn: nobody in the hall can see it
-            g.pop(c)
     if name == "three":
         put(squares(2), h=-32)
         put(squares(2, "13"), h=-25, say="a ledge")
@@ -128,7 +125,7 @@ def level(i, name):
         put(squares(4, "26c"), h=-50, say="the bench, behind a corner of rock")
         flight(38, 109, 20, 3, -50.6, -.6, "x", pool="below")
         put(rect(29, 91, 1, 1), h=-50)
-    if name == "six":                            # one tunnel, from the den to the crust over the pond, climbing evenly all the way
+    if name == "six":                            # one tunnel, from the den to the hole in the roof of the round room, climbing evenly all the way
         put(squares(i))
         ends = [(81, y) for y in range(96, 100)]
         q, best = [(0, *c) for c in ends], {c: 0 for c in ends}
@@ -141,7 +138,7 @@ def level(i, name):
                     heapq.heappush(q, (w, *n))
         top = max(best.values())
         for c, d in best.items():
-            g[c] = {"h": round(-62 + round(d / top * 70) / 70 * 65, 2), "say": "shed skins"}
+            g[c] = {"h": round(-62 + round(d / top * 70) / 70 * 61, 2), "say": "shed skins"}
     walls = {(x + a, y + b) for x, y in g for a in (-1, 0, 1) for b in (-1, 0, 1)} - set(g)
     ox, oy = min(c[0] for c in walls), min(c[1] for c in walls)
     for v in g.values():                    # a hair less than the design, so that a step of 0.6 is never counted as more

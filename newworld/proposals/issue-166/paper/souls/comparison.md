@@ -17,6 +17,6 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | How you pass the dead | By counting how long they lie still | By walking behind the last of a line | No |
 | The boss | A knight with a long spear | A blind centipede 12 metres high | No |
 | What's in the boss's room | A bell that lasts, and chairs that break | Three pillars that last, and four showers that need time to fill | No |
-| The way out | A short stair and a grave slab beside the camp | A tunnel of a hundred metres, and a fall into the pond beside the entrance | Nearly |
+| The way out | A short stair and a grave slab beside the camp | A tunnel of a hundred metres, and a drop through the roof of the first room, where the spiders you crept past still hang | Nearly |
 
 One is the same, four are nearly the same and two are by half.

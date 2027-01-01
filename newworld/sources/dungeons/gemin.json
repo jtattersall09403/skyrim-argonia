@@ -4,8 +4,8 @@
  "length": "About 90 minutes, 31 numbered places",
  "design": "newworld/proposals/issue-166/paper/souls/design.md",
  "friend": "A waterfall was the only thing hiding me from the blind things down there. I had to switch it off to get to the bottom, then walk back past everything I'd left alive.",
- "does": "They choose how much noise to make by what the room already covers: creep on the silent floor, run beside the waterfall, walk in the hum, then creep back through the same rooms in silence.",
- "idea": "Blind spiders and centipedes hunt by hearing. A river's fall and its hum hide your steps on two floors. Stopping the river is the only way down, so you take away your own cover.",
+ "does": "They choose how much noise to make by what the room already covers: creep on the silent floor, run beside the waterfall, walk in the hum, swim under the drips, then creep back through the same rooms in silence.",
+ "idea": "Blind spiders and centipedes hunt by hearing. A river's fall and its hum hide your steps on two floors and drips hide you on a third. Stopping the river is the only way down, so you take away your own cover.",
  "tricks": [
   "Six of the dead walk in a line round a great hall and wake if you pass within a metre and a half. Walk a few steps behind the last one.",
   "A digger on watch turns her lamp down when the line of the dead goes by, because she thinks they come to a light. Follow the line to her doorway with your light out and run through.",
@@ -15,29 +15,29 @@
   "Fish in a flooded tunnel wake at the splash of a swimmer. Along one wall the roof drips as loud as rain and hides it. Glowing weed grows where it drips, so swim close to the weed.",
   "Two flights of steps leave a flooded landing. A crocodile sleeps by the wide pale ones. The glowing weed leads to the narrow dark ones in the corner.",
   "A stone gate hangs on a chain from a hollow ball that floats in a well. When the river stops the water sinks, the ball sinks with it and the gate opens.",
-  "One half of a 30-metre climb is dry, white and only a crust, which breaks 12 metres up. The other is black, wet and solid. A few white flakes lie below.",
-  "Roots strike from hollow shelves. Every 12 seconds a jar of drips empties with a gulp, air blows through and the roots draw back for four seconds. Run at the gulp.",
+  "Roots strike from hollow shelves. Every 12 seconds a jar of drips empties with a gulp, air blows through and the roots draw back for four seconds. Run at the gulp. Rags on the shelves deaden your steps, so nothing hears it.",
   "A passage is covered in snail shells that crunch. Creep along the stone kerb. Where the kerb has fallen flat, let a root strike, then cross in the ten seconds it needs to draw back.",
   "Oil from a chest on the first floor silences a lift whose screech brings creatures to both ends. The lift opens a door that you saw at the start.",
   "Jump into the pool to miss the dead and the diggers, and the splash brings three centipedes to the door that you come up at. They won't leave it, so you have to fight them.",
   "Somebody in full heavy armour can't swim, so they walk along a narrow ledge under the water, below the weed, with their head out. The drips hide them too.",
   "A chest stands behind a blind spider that notices anybody within two metres, even creeping. Creep round by the walls and open the chest from the far side.",
-  "A noise on the shells or the shelves brings the boss to the door above its room, where it waits with its head across the way. Draw it off with a rattle, or run past for one bite.",
-  "The boss bites at the spot that each blow came from. Strike from the falling water, then step aside."
+  "A noise on the shells brings the boss to the door above its room, where it waits with its head across the way. Draw it off with a rattle, or run past for one bite.",
+  "The boss bites at the spot that each blow came from. Strike from the falling water, then step aside.",
+  "The way out ends at a hole in the roof of the first room. Any of its three spiders that you crept past hear you land. Throw a rattle to the far end first and jump while they go to it."
  ],
  "traps": [
-  "A dull stone in a passage swings a huge block down it. The stones on each side are worn shiny by people who knew. Spots of fresh oil lie beyond it. Jump it.",
+  "A stone in a passage swings a huge block down it. Drips tap on the other stones and ring on that one, because it's hollow underneath. Spots of fresh oil lie beyond it. Jump it.",
   "Two thin black cords across a dark stair each drop a stone ball on a chain. Drops of water hang on the cords and a dead man lies below. Jump each.",
-  "Thin stone spikes hang over a bag beside an open hole. Any noise brings them down, and so does opening the bag, because its bottles clink. Broken points lie below. Make the noise from the doorway first.",
-  "The white half of a climbing wall breaks away. White flakes on the ledge below give it away."
+  "Thin stone spikes hang over a bag beside an open hole. Walking or running under them brings them down, and so does opening the bag, because its bottles clink. Broken points lie below. Shoot one from the doorway, or run in and back.",
+  "Pale roots whip out of holes in a wall and in hollow shelves when you come near. You can see the holes.",
+  "Snail shells on a floor crunch and tell the boss where you are. You can see them, and a kerb beside them."
  ],
  "ambushes": [
   "Three blind spiders drop from the dark roof of the first room if you walk or run in it.",
   "One of the dead stands in a niche in a passage, hidden until you're beside it, while another walks past it up and down.",
   "A centipede lies under shed skins in the passage to the silent shoes and comes in behind you twelve seconds after you lift them.",
   "A crocodile sleeps under the water across the foot of the wide steps.",
-  "After the river stops, a digger waits with a pick in the first side opening of their own passage, with the lamps out.",
-  "The crocodile turns up again later, in a hole in the river bed below the only steps out."
+  "After the river stops, a digger waits with a pick in the first side opening of their own passage, with the lamps out."
  ],
  "enemies": [
   "Blind spiders teach you that a walk is heard, and that two metres is too close even when you creep. They come to the loud traps on the first floor.",
@@ -62,23 +62,25 @@
  "story": "A people born without eyes used a river's noise to keep a giant centipede asleep while they dug clay. Scholars later cast a spell to quiet the water and drowned. Carvings, a strip of lead, words by the wheel and Vant tell it.",
  "opens": "Two slabs lean together over a stair beside a river that runs into a hill. The first room looks empty, until you walk in it.",
  "turn": "You turn the wheel. The roar and the hum stop, rock buries the climb behind you, part of the hall's floor fills the pool below and the gate opens. You go back down through the same rooms in silence.",
- "best": "The wheel's old chain snaps and the river's shutter falls with a crash. The roar stops. Forty seconds later the giant breaks through a clay wall into the hall beside you, eats the walking dead and goes back down.",
- "ends": "The dying centipede brings down a clay wall in front of the scholars' treasure. A tunnel full of its shed skins leads up to a clay plug over the first pond, which you saw at the start but couldn't break from outside.",
+ "best": "The wheel's old chain snaps and the river's shutter falls with a crash. The roar stops. Forty seconds later the giant climbs out of the hole that the water fell down, right in front of you, and eats the walking dead.",
+ "ends": "The dying centipede brings down a clay wall in front of the scholars' treasure. A tunnel of its shed skins leads up to a hole in the first room's roof. You drop in as the first spiders did, past any you left there.",
  "prize": "The silent shoes, then glass armour, four scrolls, gold, plates of the boss's shell and a tablet that teaches you to move more quietly.",
- "shape": "Five floors one under another round a waterfall. You go down three, swim the fourth, climb a shaft back up to the second, then go down through the lower four.",
+ "shape": "Five floors one under another round a waterfall. You go down three, swim the fourth, climb a long wet shaft back up to the second, then go down through the lower four.",
  "light": "No lamps anywhere, because the builders had no eyes. Your torch, pale glowing weed where water drips, and the diggers' lamps.",
  "sound": "Drips, then a waterfall's roar, then a hum from stone pipes. The roar and the hum stop at the wheel. At the bottom you hear only a great many feet.",
  "moves": [
   "The river, shut off for good by a falling shutter.",
   "The water on the fourth floor, which sinks two metres with a stone ball and lifts a gate.",
-  "A giant centipede that comes up through its own tunnel once and goes back down.",
+  "A giant centipede that climbs out of the waterfall's hole once and goes back down.",
   "A lift in a closed cage.",
   "Four showers in the last room, each worked by a chain that you pull or shoot.",
-  "Rock that falls down the climb for good, and part of a floor that fills the pool under it."
+  "Rock that falls down the climb for good, and part of a floor that fills the pool under it.",
+  "A huge block that swings down a passage, two stone balls on chains, and thin stone spikes that fall once.",
+  "The last piece of a ledge, which falls into the water while you're away."
  ],
  "differs": {
   "mine-m17-m112": "Here the enemies are blind and hunt by sound, in the flooded tunnels too, so noise is what you think about. One wheel sends you back through the same rooms in silence. Ninth Shaft goes one way through three places and its smugglers see you.",
-  "imperial-ruin-22-m105": "Fort Blackdoor is about where guards look and when they turn. Here hardly anything can see. Its one noise comes and goes on a beat and hides you upstairs. Gemin's is always there until you stop it yourself.",
+  "imperial-ruin-22-m105": "Fort Blackdoor is about where guards look and when they turn. Here hardly anything can see. Its hammer hides you for ten seconds at a time on two floors. Gemin's river hides you all the time, until you stop it yourself.",
   "sunken-ruin-30-m101": "Both have one thing that changes every floor. Sunstone Spire's is a light that kills, moved many times to solve rooms. Gemin's is a noise that protects you, stopped once, and it has no puzzles.",
   "outpost-1-m75": "In Bled Root you lead one huge beast to where you want it with sap and ride it. Here you keep away from what hunts you by being quiet or standing in a noise. Its worm is never killed, while the centipede is the last fight."
  }
