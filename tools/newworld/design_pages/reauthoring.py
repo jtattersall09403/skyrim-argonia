@@ -1,6 +1,6 @@
 """The review page of a reauthoring proposal (issue 166): what the owner has still to answer comes first, and what he has answered is one folded list.
 
-    ~/.argonia/venv/bin/python -m tools.newworld.design_pages.reauthoring [OUT.html]     default out/newworld/reauthoring/index.html
+    ~/.argonia/venv/bin/python -m tools.newworld.design_pages.reauthoring [OUT.html] [--passed]     default out/newworld/reauthoring/index.html; --passed for the owner's copy: a dungeon still in review is left out
 
 It reads newworld/proposals/issue-166/: `guide` (what is asked of him about the guide; the guide's own view at #guide is
 docs/design/dungeon-design.md and dungeon-examples.md themselves, with the plans), `hunt` (the dungeons of the main quest), `quests` (a main quest redesigned whole), `moving` (things that move:
@@ -137,16 +137,18 @@ def data():
     return {"guide": guide(), "places": places, "quests": read("quests")["quests"], "hunt": read("hunt"), "moving": moving, "puzzles": puzzles, "settled": SETTLED}
 
 
-def play(out: Path):
-    """The dungeon designs: their files beside the page, and the stamp that makes a browser fetch the new ones."""
-    return {"v": dungeon_pages.put(out.parent / "play", {i: c for i, c in dungeon_pages.cards().items() if c.get("page")})}
+def play(out: Path, passed=False):
+    """The dungeon designs, or only those that have passed their reviews: their files beside the page, and the stamp that makes a browser fetch the new ones."""
+    return {"v": dungeon_pages.put(out.parent / "play", dungeon_pages.passed(dungeon_pages.cards()) if passed else {i: c for i, c in dungeon_pages.cards().items() if c.get("page")})}
 
 
 def main(argv):
+    passed = "--passed" in argv
+    argv = [a for a in argv if a != "--passed"]
     out = Path(argv[0]) if argv else ROOT / "out/newworld/reauthoring/index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     page = Path(__file__).with_suffix(".html").read_text().replace("/*BASE*/", (ROOT / dungeon_pages.PLAY / "base.css").read_text()).replace("FONTS", dungeon_pages.FONTS, 1)
-    out.write_text(page.replace("/*DATA*/null", json.dumps(data() | {"play": play(out)}, ensure_ascii=False).replace("<", "\\u003c")))
+    out.write_text(page.replace("/*DATA*/null", json.dumps(data() | {"play": play(out, passed)}, ensure_ascii=False).replace("<", "\\u003c")))
     print(out, out.stat().st_size)
 
 
