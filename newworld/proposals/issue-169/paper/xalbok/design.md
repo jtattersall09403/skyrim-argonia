@@ -294,9 +294,9 @@ Each can be seen by somebody who looks hard. Nobody says a word about any of the
 | A carver cut a red jewel from the sap of a weeping tree | 2 |
 | It can fill every tree and it can cut every tree off. Nothing says what makes the difference | 7 |
 | She had an enemy, a priest who wanted things to end | 10: the practice pieces |
-| She cut a piece out of her own warning, because the priest was learning from it. What was it? | 10: the hole, and what she scratched on the table. **Nothing in the house answers that.** The piece isn't here, and the chips are too small to tell |
+| She cut a piece out of her own warning, because the priest was learning from it. What was it? | 7: the gap in the great tablet, in plain sight beside the knot. 10: the hole in the small copy. What she scratched on the table says why, for whoever reads it. **Nothing in the house answers that.** The piece isn't here, and the chips are too small to tell |
 | False doors were made to catch thieves | 9 |
-| The last keeper sat down on the drain so that nobody could go further | 13, and his scroll at 14 |
+| The last keeper sat down on the drain so that nobody could go further | 13: his bones on the drain. His scroll at 14 says the rest |
 | Three of the Unbound swam in by a crack and were caught | 20, 21, and the letter |
 | The old people drank and most of them died anyway | 21, and the letter |
 | She shut the priest under a lid, painted how to open it and then sat in front of it until she died | 23 |
@@ -311,6 +311,8 @@ The owner, on #169: "I'm imagining reading stone tablets and slabs, maybe some b
 
 **Who can read it.** The old words are in Jel, which is still written with the same signs, so anybody of any race who's been in Argonia long enough to reach this island has learnt to read them off boats and boundary stones. This is ours. The lore that we hold says nothing either way.
 
+**The five tablets tell the player all that they need,** for the quest and for every puzzle, along with what there is to see. The five smaller things are flavour for somebody who likes to read. Nothing opens on one, no stage waits on one and no marker or journal line points at one.
+
 **How a tablet is read.** Her painted hand is on each of the five, with the words under it. The player lays a hand on hers and the words come up as a page. Dry, there's no hand and there are no words.
 
 **How the place asks for each one:**
@@ -324,13 +326,13 @@ The owner, on #169: "I'm imagining reading stone tablets and slabs, maybe some b
 | The Tablet of the Warriors | 21 | It's on the leaf that shuts the hall, which swings in under their hand | The same press that opens it | Nobody can |
 | The keepers' slab | 2 | It's beside the way in | Using it | Nothing waits on it |
 | The Breton woman's notebook | 6 | It lies on a stool in a room that they cross | Using it | As above |
-| The carver's table | 10 | It's the table in the middle of her workroom | Using it | The journal sends them back. The Tanks never flood |
+| The carver's table | 10 | It's the table in the middle of her workroom | Using it | Nothing waits on it |
 | The last keeper's scroll | 14 | It's on the bed beside the chest | Using it | Nothing waits on it |
 | The letter to Cuts-the-Old-Knot | 21 | It sticks out of the coat of the man beside the door | Using it | The quest goes on. The record owns its words |
 
-The quest isn't finished until the first three and the carver's table have been read as well. Somebody who swam out with the lake and had walked past one comes back in through the eye for it. The fourth and fifth are behind the lake by then, but nobody gets that far without them. The letter goes under as well. The slab, the notebook, the table and the scroll stay dry for good.
+The quest isn't finished until the first three have been read as well. Somebody who swam out with the lake and had walked past one comes back in through the eye for it. The fourth and fifth are behind the lake by then, but nobody gets that far without them. The letter goes under as well. The slab, the notebook, the table and the scroll stay dry for good.
 
-**Help for the rooms in the words:** 2 (it was the tree that let them in), 6 and 7 (a door too many, and a picture that isn't done twice), 19 (they walked on the thing), 21 (the way of somebody who came back). 11's tablet is read after its puzzle, so there's none in it.
+**Help for the rooms in the words:** 2 (it was the tree that let them in), 7 (a picture that isn't done twice), 19 (they walked on the thing), 21 (the way of somebody who came back). 11's tablet is read after its puzzle, so there's none in it. The notebook at 6 mentions a door too many, which anybody can count for themselves at 7.
 
 ### The Tablet of the Jewel (2)
 
@@ -542,3 +544,4 @@ Six tablets with two looks each, the front with the eye, the trough, the slab, f
 | My own walk through the page and the 3D rooms | Ceilings near the edge stood higher than the pyramid. The door in the hall of nine was behind the picture. Map labels gave away the still pool | Lower ceilings. The picture is over the door. The labels say what's seen |
 | Two fresh readers and the quest's own reviewer | Seven puzzles could be passed by pressing everything or swimming at it. One lane in four was safe. The chest could be taken before the fight. The gourd did little. Nothing to fight from 6 to 11 | Nine doorways under the pool and one of them real. One lane. Leeches and sheer sides at the lake. Wrong presses kill at 2, 9, 13 and 23. 13 has a false ring and 23 has four false tablets. A fight on the long stair. The gourd puts out a flame and stops a swing. Chisel and chest wait for him |
 | The owner | The player should read as well as look: tablets, slabs, books, scrolls and notes | Words on all five tablets and five smaller things to read. The fourth and fifth tablets are doors that open under the reader's hand |
+| The owner | Ten things to read was a lot. Five tablets for what matters, the rest as flavour | Nothing waits on the smaller things. The gap in the warning can be seen on the great tablet itself |
