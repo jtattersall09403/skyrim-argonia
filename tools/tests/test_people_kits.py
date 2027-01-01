@@ -192,3 +192,70 @@ def test_a_scene_is_the_same_whenever_it_was_packed_and_its_pictures_come_back(t
     (tmp_path / "rooms-a.jpg").write_bytes(b"three")
     got = P.unpacked(tmp_path, {"id": "a", "pictures": [{"name": "x", "real": False, "room": None, "at": [3, 3]}, {"name": "y", "real": True, "room": "R", "at": [0, 5]}]}, tmp_path / "out")
     assert [(n, f.read_bytes(), r, q) for n, f, r, q in got] == [("x", b"two", False, None), ("y", b"three", True, "R")]
+
+
+def _packed(at, world=b"head0000world", cave=b"head0000cave.", den=b"head0000den..", rock=b"RIFFrock", eye=0):
+    """A packed scene of an outside and two rooms; the den alone wears the second sheet."""
+    at.mkdir(parents=True)
+    (at / "world.bin").write_bytes(world)
+    (at / "rooms.bin").write_bytes(cave + den)
+    (at / "sheets.webp").write_bytes(b"RIFFreed" + rock)
+    part = lambda m, f, o, n: {"meshes": [{"m": m}], "file": f, "at": o, "bytes": n}
+    (at / "scene.json").write_text(json.dumps({
+        "hour": "day", "materials": [{"sheet": "reed"}, {"sheet": "rock"}], "sheets": {"reed": {"c": ["sheets.webp", 0, 8, "image/webp"]}, "rock": {"c": ["sheets.webp", 8, 8, "image/webp"]}},
+        "world": part(0, "world.bin", 0, 13), "rooms": {"Cave": part(0, "rooms.bin", 0, 13), "Den": part(1, "rooms.bin", 13, 13)},
+        "views": [{"name": "from afar", "room": None, "eye": [0]}, {"name": "in the cave", "room": "Cave", "eye": [eye]}, {"name": "in the den", "room": "Den", "eye": [0]}]}))
+    return at
+
+
+def test_only_the_views_and_rooms_whose_bytes_changed_are_drawn_again(tmp_path):
+    old = _packed(tmp_path / "old")
+    of = lambda name, **k: P.changed(_packed(tmp_path / name, **k), old)
+    assert of("same", world=b"head1111world") == {"views": [], "rooms": []}          # packed at another hour
+    assert of("outside", world=b"head0000WORLD") == {"views": [1], "rooms": []}
+    assert of("cave", cave=b"head0000CAVE.") == {"views": [2], "rooms": ["Cave"]}
+    assert of("sheet", rock=b"RIFFROCK") == {"views": [3], "rooms": ["Den"]}
+    assert of("eye", eye=1) == {"views": [2], "rooms": ["Cave"]}
+    assert P.changed(old, None) == {"views": [1, 2, 3], "rooms": ["Cave", "Den"]}
+
+
+def test_a_room_that_breaks_is_told_ends_the_drawing_with_1_and_keeps_its_picture(tmp_path, monkeypatch, capsys):
+    from PIL import Image
+    monkeypatch.setattr(P, "STORE", tmp_path / "store")
+    monkeypatch.setattr(P, "STILLS", tmp_path / "stills")
+    monkeypatch.setattr(P, "compared", lambda *a: [])
+    monkeypatch.setattr(P, "page", lambda *a: 0)
+    shown, kit = tmp_path / "store/xanmeer", tmp_path / "kit"
+    _packed(shown / "pit")
+    colours = {}
+    for n in ("afar", "cave", "den", "Cave", "Den", "new"):
+        Image.new("RGB", (32, 18), (len(colours) * 40, 90, 20)).save(tmp_path / f"{n}.jpg")
+        colours[n] = (tmp_path / f"{n}.jpg").read_bytes()
+    views = json.loads((shown / "pit/scene.json").read_text())["views"]
+    scene = {"id": "pit", "title": "A pit", "line": "", "peoples": [], "rooms": ["Cave", "Den"], "views": views}
+    pics = [("from afar", tmp_path / "afar.jpg", False, None), ("in the cave", tmp_path / "cave.jpg", False, "Cave"), ("in the den", tmp_path / "den.jpg", False, "Den"),
+            ("in the cave", tmp_path / "Cave.jpg", True, "Cave"), ("in the den", tmp_path / "Den.jpg", True, "Den")]
+    row = {k: scene[k] for k in ("id", "title", "line", "peoples")} | {"pictures": P.written("xanmeer", scene, pics, shown), "owed": {"views": [{"name": "from afar"}], "rooms": ["Cave", "Den"]}}
+    (shown / "kit.json").write_text(json.dumps({"scenes": [row], "pin": "1"}))
+    (kit / "cities/show-xanmeer").mkdir(parents=True)
+    (kit / "cities/show-xanmeer/scenes.json").write_text(json.dumps({"scenes": [scene]}))
+    asked = []
+
+    def run(*words, **_):
+        asked.append([str(w) for w in words])
+        if "stills" in words:                      # the cave is drawn, the den breaks
+            (at := tmp_path / "stills/show-xanmeer/pictures").mkdir(parents=True)
+            (at / "Cave-1.jpg").write_bytes(colours["new"])
+            (at / "pictures.json").write_text(json.dumps({"Cave": [{"file": "Cave-1.jpg", "name": "in the cave"}], "Den": []}))
+            return 1
+        (at := kit / "work/drawn/pictures").mkdir(parents=True)
+        (at / "pit-1.jpg").write_bytes(colours["new"])
+        return 0
+    monkeypatch.setattr(P, "run", run)
+    assert P.draw("xanmeer", kit) == 1
+    assert "NOT DRAWN" in (said := capsys.readouterr().out) and said.strip().endswith("owes these: Den")
+    assert any(w[-2:] == ["--views", "pit:1"] for w in asked) and any("Cave,Den" in w for w in asked)
+    got = json.loads((shown / "kit.json").read_text())["scenes"][0]
+    assert got["owed"] == {"views": [], "rooms": ["Den"]}
+    assert [(n, f.read_bytes()) for n, f, _, _ in P.unpacked(shown, got, tmp_path / "again")] == [
+        ("from afar", colours["new"]), ("in the cave", colours["cave"]), ("in the den", colours["den"]), ("in the cave", colours["new"]), ("in the den", colours["Den"])]
