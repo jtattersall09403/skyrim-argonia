@@ -1,6 +1,6 @@
 # For the next big session: the game work he has ordered
 
-The handover for the next session that works on the game itself. Three pieces of work, each with what he asked for, what is there today and how it is tried.
+The handover for the next session that works on the game itself. Five pieces of work, each with what he asked for, what is there today and how it is tried.
 
 ## 1. Climbing: running out of stamina means falling
 
@@ -122,3 +122,44 @@ The hydra of main quest 18 is designed as four actors, each switched on as the l
 6. The player stands on, behind and under each piece of cover for a minute, in each stage: the boss still has something to do about it.
 7. The boss's health bar shows each stage's own health.
 8. How long each stage takes, beside the figures in [danger](../design/danger.md), "How long a fight lasts". First measure what one blow of a sword, an arrow and a spell takes off with our combat mods on, because those figures are Skyrim's own. What's found is corrected in `newworld/sources/danger/bands.json`.
+
+## 4. Main quest 5 becomes The House of the Eye: a new quest, a new dungeon and a new island
+
+Ordered by the owner on 2027-01-01 (issue #169, his words whole there and in [owner-rulings](../owner-rulings.md)): "Don't implement any of this in the game yet, but do everything else for it." Everything is written, designed and played on paper. Nothing of it is in the game.
+
+### What he wants
+
+He plays the whole of it from his own save: Nesh-Deeka sends him by boat to Truowa. He asks round the town and is told that he's crazy, and to look for Nedhiel in the Half-Stair in the evening. Three drinks and a hard word later she walks down to her boat and takes him to the island. He goes down through Xal-Bok, finds out what the Eye is and what guards it, and tells Nesh-Deeka. That leads into main quest 6.
+
+### What to work from
+
+| What | Where |
+|---|---|
+| The places: the island, the dungeon's shell, the monsters in the lake, Truowa, the boat home | [owed-place](../../newworld/proposals/issue-169/owed-place.md) |
+| The quest: taking the old one out, the new blocks, building it, **mending his save** with its trials | [owed-quest](../../newworld/proposals/issue-169/owed-quest.md) |
+| The dungeon: every room, puzzle, enemy and prize, what has to be made and what has to be tried | [its design](../../newworld/proposals/issue-169/paper/xalbok/design.md), with its page in the Atlas |
+| The quest's record | `newworld/story/quests/main/mn05.yaml` |
+| The new blocks | [blocks](../design/blocks.md), "Designed, not built" |
+
+Each of the first two is read whole before the work starts. They give the steps, the files and the checks.
+
+### The order
+
+1. **Read his save** and write down where he is in the story (owed-quest, 1). Nothing is changed first.
+2. **Try the risky things, on test pieces.** For the dungeon, in this order: a thrown splash that changes a tablet from grey to colour; water that changes height with the player in it; three creatures, one after another, as one boss; climbing refused on polished stone. For the lake, how far off a crocodile and a leviathan notice a swimmer. For the save, trials 1 and 2 of [save-carry](../design/save-carry.md). If the splash can't be made to work, stop and tell him, because the dungeon rests on it.
+3. **Truowa.** It isn't built, and the quest can't be played without its quay, the Half-Stair, Nedhiel's loft and boat, and the people who can be asked. The whole town is the better piece of work. The part that the quest needs is listed in owed-place, 4.
+4. **Xal-Bok** on its island, outside and in, and the travel menu's new name with it. Its kit's new pieces are in the design, "What has to be made".
+5. **The monsters in the lake.**
+6. **The six new blocks,** then the new quest, with the old one taken out in the same build. The game file is never made without a main quest 5 in it.
+7. **The repair of his save,** tried on copies for every row of its table, then the update of the play machine.
+8. **The walk,** in a session that he has asked for: the main way from end to end, then only what the blocks' trials ask for.
+
+### Done when
+
+1. He loads his own save and The House of the Eye starts at its beginning. Nothing of the old quest is active, in his pack or standing about in Helstrom, and he's been paid for nothing twice.
+2. He can play from Nesh-Deeka's order to main quest 6 without the console.
+3. Nobody can find the name Basket Willow, Keel-Raa or Among Secret Warriors anywhere in the game.
+
+## 5. Lines that no longer say how long ago something was
+
+Ordered by the owner on 2027-01-01 (issue #169): the player can arrive at any time, so nobody says "a month ago" or "last week". The words are changed in the sources. The ones that are already in the game are in [times-owed](../../newworld/proposals/issue-169/times-owed.md), old words beside new. They go in with the same build as section 4: the quest lines with the quests, and the talk of the towns by an edit of each line named there. A line with a recorded voice needs its voice made again. `tools/argonia_world/times_ago.py` finds any new one.
