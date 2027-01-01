@@ -154,6 +154,10 @@ Each of the first two is read whole before the work starts. They give the steps,
 7. **The repair of his save,** tried on copies for every row of its table, then the update of the play machine.
 8. **The walk,** in a session that he has asked for: the main way from end to end, then only what the blocks' trials ask for.
 
+### The kits
+
+Ordered by the owner on 2027-01-01: "Next session should pick up the kit work from wherever codex gets to." Codex has two lanes: xanmeer, for Xal-Bok, then stilt-reed and floating, for Truowa. Before anything is built, read where each got to: its row in the register (`python3 -m tools.newworld.place_designs register`), the last commits of its branch and its latest score. Carry on from there, never from the beginning. Give each the pieces that the designs ask for: Xal-Bok's are in its design, "What has to be made"; Truowa's are its record in `newworld/sources/research/places/heartland.json` and owed-place, 4.
+
 ### Done when
 
 1. He loads his own save, Nesh-Deeka is at her table in the Runners' Room, and The House of the Eye starts at its beginning. (She had disappeared from his game, so he never finished the old quest or was paid for it: owed-quest, 5.) Nothing of the old quest is active, in his pack or standing about in Helstrom, and he's been paid for nothing twice.

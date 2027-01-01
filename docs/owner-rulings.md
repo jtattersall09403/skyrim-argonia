@@ -2957,3 +2957,5 @@ Of "The long floor": "That pillars 3D puzzle is excellent! That's a great exampl
 - You have my go ahead to get everything on main any time. And don't need to ask again going forward. And yeah all of the work I've given you needs to end up on main and available for the next "main game" session agent to work with. (chat, 2027-01-01)
 - "The story side is sound: everything you wanted the player to learn can be learnt just by looking" and reading right? I'm imagining reading stone tablets and slabs, maybe some books and/or old parchment scrolls or notes or whatever. All needs to be embedded in the quest stages/milestones so the player has to find them. (chat, 2027-01-01)
 - And agreed I will want to build Truowa in the next session too, there's a codex agent working on a kit for it now (chat, 2027-01-01)
+- Next session should pick up the kit work from wherever codex gets to. (chat, 2027-01-01)
+- Of the Bled Root, where the player walks about in the place as it was on the day it died: "I'm fine with it having a past." (chat, 2027-01-01)
