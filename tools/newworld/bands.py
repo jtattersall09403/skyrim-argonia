@@ -219,7 +219,7 @@ def guide_table() -> str:
     out += ["", "The highest climb, from one ledge to the next, that everybody may have to make:", "",
             "| Danger band | Metres | What a mage has to add, by potion or spell |", "|---|---|---|"]
     out += [f"| {band(b)['label']} ({b}) | {must_climb_m(b)} | {help_needed(b)} stamina |" for b in IDS[1:]]
-    out += ["", "How high a wall, a pit or a shaft has to be to work one way, in one climb with nowhere to stand on it, and how much stamina each player would have to add to get up it anyway:", "",
+    out += ["", "How high a wall, a pit or a shaft has to be to work one way, in one climb with nowhere to stand on it. Beside it is how much stamina each player would have to add to get up it anyway:", "",
             "| Danger band | Metres | " + " | ".join(w["label"] for w in builds().values()) + " |", "|---" * (2 + len(builds())) + "|"]
     out += [f"| {band(b)['label']} ({b}) | {one_way_m(b)} | " + " | ".join(f"{climb_needs(b, w, one_way_m(b))} stamina" for w in builds()) + " |" for b in IDS[1:]]
     out += ["", "How many hits kill each of them (health first / stamina first / mage):", "",
