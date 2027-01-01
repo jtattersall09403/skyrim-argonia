@@ -272,7 +272,7 @@ There's one pot. It's filled at any drip and holds one throw. The sap is thrown 
 **Nobody jumps the gap.** It's nine metres from edge to edge. Nobody has measured how far a jump goes in our game, so these figures are worked out and not tried. Somebody who sprints off the edge at 7.1 metres a second falls 4.2 metres in 0.9 seconds and goes 6.5 metres in that time, before any jump is added. So we assume that a good jumper can reach the posts.
 
 - The nearest post is broken to a point and the second on a slant, 2.6 and 4.4 metres below the edge, so there's nothing to stand on. Both are glazed below the break.
-- The hollow post is five metres out and four metres down. It can be landed on. It's in the worm's road, so the next pass kills whoever is on it. The far face above it is glazed and can't be climbed.
+- The hollow post is six and a half metres out and four metres down. It can be landed on. It's in the worm's road, so the next pass kills whoever is on it. The far face above it is glazed and can't be climbed.
 - From there, or straight from the edge, somebody might get into the worm's hole under the far ledge. A hump closes that road a few metres in, so it doesn't lead to the green door. The worm comes through it on every round.
 
 The 3D room has no jump. Its card says so in one sentence, because whoever tries it should know that they're missing nothing.
@@ -463,7 +463,7 @@ The band asks for a fight of five and a half to seven and a half minutes.
 | Step on the patch before it has set (23) | No | Stuck for a few seconds | It sets | Nothing |
 | Don't hold the voriplasm (24) | Yes, if it catches them | The gallery | Again | Nothing |
 | Cross the gap and want to go back (25), before the end or after it | No | The far ledge | Fill the pot by the green door and throw sap down into the post from there. It's two and a half metres out from that edge and four down. The worm still goes round the old road after the end, so it still stops there | Nothing |
-| Go back through the heavy door (24) | No | The gap's first ledge | The slab opens from both sides in the same five seconds. There's a drip beside it on the gap's side. The voriplasm is in the gallery or its side room. They throw a potful in front of it and run past. It's slower than they are and it stops at the amber hall, because the glass wouldn't carry it | Nothing |
+| Go back through the heavy door (24) | No | The gap's first ledge | The slab opens from both sides in the same five seconds. They fill the pot first, at the drip by the gap's way in. The voriplasm is in the gallery or its side room. They throw a potful in front of it and run past. It's slower than they are and it stops at the amber hall, because the glass wouldn't carry it | Nothing |
 | Leave the last fight (29) | No | The last wall | Down again. The fight starts from the beginning | Nothing |
 
 Nobody who has taken the pot can lose it. It can't be dropped. There's a drip in every room that needs it.
@@ -587,7 +587,9 @@ The worm and the patch of sap are tried first. The plainer versions carry the du
 
 ## Review, 1 January 2027
 
-**This is the eighth version. Nobody but its designer has read it.** One person walked through the sixth and another marked it. What the marker found was mended in the seventh.
+**This is the eighth version, and it passes.** One person walked through the sixth and another marked it. The marker gave seven rows a 10. The challenge, the enemies and the story got a 9 and making sense got an 8. The walker gave every row a 10 except making sense, which got an 8. What the marker found was mended in the seventh.
+
+**The last check** read only what had changed since the sixth. It gave every row a 10 except making sense, which got a 9 for four small faults. The lead mended all four and nobody has read them again: how far out the hollow post is, where to fill the pot before you go back through the heavy door, which way the worm faces in the picture at 25, and the broken wall in the picture at 29.
 
 **What the walk found, and what was changed.**
 
