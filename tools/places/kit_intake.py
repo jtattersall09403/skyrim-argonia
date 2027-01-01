@@ -788,7 +788,7 @@ def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, name
     from tools.places.draft.io import mint
     files_in = data(export, namespace, take=tuple(take), whole=whole)
     title = namespace.title()
-    meshes = export / "Data" / "meshes" / "Argonia" / title
+    meshes = models_folder(export, namespace)
     root = KIT_REPO / "work" / title / "atlas" / "rooms"
     pdir = ROOT / "newworld" / "places" / place_id
     if not (pdir / "place.json").exists():
@@ -865,18 +865,29 @@ def street_leaves(listed: list[dict], by_kit: dict, ours: list[dict] = (), own: 
 def room_files(folder: Path) -> list:
     """A room's record and what stands in it: `survey/placements.json`, or the `refs` a small place writes in the record."""
     rec, f = json.loads((folder / "room.json").read_text()), folder / "survey" / "placements.json"
-    placed = json.loads(f.read_text()) if f.exists() else rec["refs"]
+    return [rec, in_game(rec, json.loads(f.read_text()) if f.exists() else rec["refs"], folder.name)]
+
+
+def in_game(rec: dict, placed: list | None = None, name: str = "the room") -> list:
+    """A room's pieces in the game's units and turns, by what its record says they are written in."""
+    placed = rec["refs"] if placed is None else placed
     if placed and "key" in placed[0]:          # in the outside's own words: the piece's key, metres, one turn
         for d in rec["doors"]:                 # and a door goes by its own id, which its partner outside gives
             d["slot"] = d["id"]
         placed = [{"mesh": p["key"], "type": kind, "slot": p.get("id") if kind == "DOOR" else None, "yaw": p["turn"],
                    "position": [v * UNITS for v in p.get("pos") or p["position"]], "scale": p.get("scale", 1)}
                   for kind, rows in (("STAT", placed), ("DOOR", rec["doors"])) for p in rows]
+    elif rec.get("ref_frame"):                 # said outright: metres, turns counter-clockwise (the kits' rule); the game's own turn the other way
+        if rec["ref_frame"] != "metres-ccw":
+            raise SystemExit(f"{name}: its ref_frame is {rec['ref_frame']!r}; metres-ccw is the one this reads")
+        street = {d["slot"] for d in rec["doors"]}
+        placed = [{"type": "STAT", "scale": 1, **p, "position": [v * UNITS for v in p["position"]], "yaw": -float(p["yaw"])} for p in placed
+                  if not p.get("thing") and (p.get("type") != "DOOR" or p.get("slot") in street or ".gate-" in (p.get("slot") or ""))]
     elif "metres" in rec.get("turns", ""):     # in metres, with the furniture beside the shell and the leaves of its cells:
         street = {d["slot"] for d in rec["doors"]}          # the furnishing is placed from furnish.json, an inner opening stays open, a cell's gate is hung
         placed = [{**p, "position": [v * UNITS for v in p["position"]]} for p in placed
                   if not p.get("thing") and (p["type"] != "DOOR" or p.get("slot") in street or ".gate-" in (p.get("slot") or ""))]
-    return [rec, placed]
+    return placed
 
 
 GATE_LOCK = {"level": "Adept", "key": None, "flags": "0"}   # a cell or a store's cage stands shut, picked or opened by its keeper

@@ -1,0 +1,378 @@
+{"what": "height_over_water", "piece": "water1024", "n": 858, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "height_over_water", "piece": "fxdripssplash01", "n": 425, "p10": -10.0, "p25": -0.73, "p50": 3.0, "p75": 18.98, "p90": 65.58}
+{"what": "height_over_water", "piece": "fxmistlow01adjust", "n": 407, "p10": -671.78, "p25": -242.56, "p50": 91.17, "p75": 244.0, "p90": 588.83}
+{"what": "height_over_water", "piece": "fxsplashsmallparticleslong", "n": 381, "p10": -8.7, "p25": -1.27, "p50": 6.54, "p75": 253.0, "p90": 690.04}
+{"what": "height_over_water", "piece": "fxdrips01", "n": 308, "p10": -205.75, "p25": 301.71, "p50": 495.34, "p75": 609.41, "p90": 758.64}
+{"what": "height_over_water", "piece": "fxsplashsmallparticles", "n": 307, "p10": -7.81, "p25": 3.2, "p50": 52.11, "p75": 427.09, "p90": 774.94}
+{"what": "height_over_water", "piece": "fxmistlow01halfvis", "n": 295, "p10": -599.97, "p25": 34.72, "p50": 103.05, "p75": 253.87, "p90": 444.52}
+{"what": "height_over_water", "piece": "fxrapidsfallsline01", "n": 264, "p10": 5.0, "p25": 6.07, "p50": 7.73, "p75": 12.16, "p90": 17.48}
+{"what": "height_over_water", "piece": "fxrapidsringheavy", "n": 256, "p10": -2.33, "p25": -0.17, "p50": 0.0, "p75": 1.24, "p90": 6.31}
+{"what": "height_over_water", "piece": "fxmistlow01", "n": 248, "p10": -863.65, "p25": -250.97, "p50": 102.64, "p75": 257.22, "p90": 653.86}
+{"what": "height_over_water", "piece": "fxsplashlargechurn", "n": 210, "p10": -1.55, "p25": 0.0, "p50": 0.0, "p75": 3.38, "p90": 10.77}
+{"what": "height_over_water", "piece": "fxwaterfallmistblastlite", "n": 202, "p10": -78.48, "p25": 38.52, "p50": 308.35, "p75": 603.1, "p90": 975.9}
+{"what": "height_over_water", "piece": "fxrapidsbig01", "n": 160, "p10": 12.44, "p25": 15.95, "p50": 19.67, "p75": 24.12, "p90": 29.62}
+{"what": "height_over_water", "piece": "fxwaterfallthin512x128", "n": 154, "p10": -471.57, "p25": -304.91, "p50": -146.95, "p75": 14.29, "p90": 391.72}
+{"what": "height_over_water", "piece": "fxrapids", "n": 131, "p10": 0.0, "p25": 0.08, "p50": 1.7, "p75": 3.57, "p90": 9.83}
+{"what": "height_over_water", "piece": "fxslowdustmist", "n": 128, "p10": 77.58, "p25": 157.01, "p50": 283.5, "p75": 683.55, "p90": 815.9}
+{"what": "height_over_water", "piece": "fxrapidsrocks01", "n": 128, "p10": -144.65, "p25": -142.58, "p50": -137.52, "p75": -117.35, "p90": -105.32}
+{"what": "height_over_water", "piece": "fxdrips01tall", "n": 118, "p10": 279.52, "p25": 608.34, "p50": 711.21, "p75": 1019.04, "p90": 1024.58}
+{"what": "height_over_water", "piece": "fxmistlow01long", "n": 114, "p10": 58.84, "p25": 88.7, "p50": 115.55, "p75": 150.66, "p90": 242.76}
+{"what": "height_over_water", "piece": "waterpuddle01", "n": 106, "p10": -0.17, "p25": -0.11, "p50": -0.1, "p75": -0.1, "p90": -0.08}
+{"what": "height_over_water", "piece": "fxwaterfallbodytall", "n": 101, "p10": -767.53, "p25": -552.53, "p50": -342.37, "p75": -155.2, "p90": 401.57}
+{"what": "height_over_water", "piece": "fxwaterfallskirtslope", "n": 100, "p10": -22.47, "p25": -11.46, "p50": -4.4, "p75": 9.05, "p90": 584.78}
+{"what": "height_over_water", "piece": "fxwaterfallskirttallfront", "n": 100, "p10": -72.32, "p25": -39.39, "p50": -8.68, "p75": 0.0, "p90": 17.35}
+{"what": "height_over_water", "piece": "fxcreekflatlong01", "n": 98, "p10": -479.41, "p25": -13.89, "p50": 193.3, "p75": 664.17, "p90": 1000.34}
+{"what": "height_over_water", "piece": "fxmistlow01longhalfvis", "n": 94, "p10": 86.52, "p25": 97.96, "p50": 128.25, "p75": 185.05, "p90": 370.59}
+{"what": "height_over_water", "piece": "fxwaterfallbodyslope", "n": 82, "p10": -644.02, "p25": -506.38, "p50": -355.08, "p75": -217.7, "p90": -75.51}
+{"what": "height_over_water", "piece": "fxrapids02", "n": 82, "p10": -0.31, "p25": 0.0, "p50": 0.36, "p75": 2.42, "p90": 6.66}
+{"what": "height_over_water", "piece": "fxmistlow01longadjust", "n": 81, "p10": -108.13, "p25": 75.61, "p50": 118.01, "p75": 196.77, "p90": 666.54}
+{"what": "height_over_water", "piece": "fxdrips01_more_wider", "n": 79, "p10": -56.78, "p25": 282.93, "p50": 929.64, "p75": 1024.08, "p90": 1108.59}
+{"what": "height_over_water", "piece": "fxmistlow01halfvisadjust", "n": 76, "p10": -658.54, "p25": -31.69, "p50": 92.3, "p75": 216.65, "p90": 739.87}
+{"what": "height_over_water", "piece": "tundrastreamtransition01", "n": 74, "p10": -44.41, "p25": -12.68, "p50": 12.56, "p75": 157.21, "p90": 546.71}
+{"what": "height_over_water", "piece": "fxwaterfallthin2048x128", "n": 70, "p10": -953.6, "p25": -625.82, "p50": -339.49, "p75": -32.67, "p90": 367.17}
+{"what": "height_over_water", "piece": "fxwaterfallthinspray2048", "n": 56, "p10": -721.33, "p25": -531.38, "p50": -285.35, "p75": -91.54, "p90": 706.82}
+{"what": "height_over_water", "piece": "fxmistlow02adjust", "n": 54, "p10": -428.55, "p25": -287.53, "p50": 140.2, "p75": 478.54, "p90": 714.07}
+{"what": "height_over_water", "piece": "fxdrips01_most_wider", "n": 49, "p10": -28.18, "p25": 240.51, "p50": 610.12, "p75": 745.55, "p90": 1063.81}
+{"what": "height_over_water", "piece": "fxwaterfallmistblast", "n": 48, "p10": -132.45, "p25": -28.18, "p50": 98.98, "p75": 404.32, "p90": 778.73}
+{"what": "height_over_water", "piece": "tundrastreambend01", "n": 39, "p10": -38.78, "p25": -19.27, "p50": -4.5, "p75": 0.27, "p90": 0.6}
+{"what": "height_over_water", "piece": "water2048", "n": 38, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "height_over_water", "piece": "falmerdripanim01", "n": 38, "p10": 369.89, "p25": 451.42, "p50": 587.68, "p75": 642.46, "p90": 659.36}
+{"what": "height_over_water", "piece": "apodarkwatereye01", "n": 38, "p10": -9.04, "p25": -4.92, "p50": -4.92, "p75": 0.0, "p90": 0.0}
+{"what": "height_over_water", "piece": "fxwaterfallthin4096x256", "n": 37, "p10": -970.75, "p25": -820.6, "p50": -617.81, "p75": -235.1, "p90": 365.07}
+{"what": "height_over_water", "piece": "fxwaterfallthin2048x512", "n": 33, "p10": -827.8, "p25": -693.63, "p50": -439.15, "p75": 50.65, "p90": 192.06}
+{"what": "height_over_water", "piece": "fxwaterfallthinleak", "n": 30, "p10": 18.97, "p25": 45.2, "p50": 115.52, "p75": 222.78, "p90": 409.03}
+{"what": "height_over_water", "piece": "fxdrips01_more", "n": 29, "p10": 131.43, "p25": 185.61, "p50": 335.48, "p75": 490.04, "p90": 583.62}
+{"what": "height_over_water", "piece": "falmerdripanim06", "n": 29, "p10": 299.0, "p25": 395.81, "p50": 505.1, "p75": 623.33, "p90": 739.81}
+{"what": "height_over_water", "piece": "fxapomistlowswirls01halfvis", "n": 28, "p10": -12.77, "p25": 47.89, "p50": 85.75, "p75": 170.83, "p90": 430.19}
+{"what": "height_over_water", "piece": "tundrastreamend01", "n": 27, "p10": 18.37, "p25": 39.15, "p50": 47.02, "p75": 53.23, "p90": 162.23}
+{"what": "height_over_water", "piece": "fxmiststreet01", "n": 27, "p10": 79.96, "p25": 132.09, "p50": 465.11, "p75": 1037.08, "p90": 1066.55}
+{"what": "height_over_water", "piece": "falmerdripanim02", "n": 27, "p10": 369.52, "p25": 479.13, "p50": 565.3, "p75": 637.48, "p90": 643.31}
+{"what": "height_over_water", "piece": "mineralpoolsmwater01", "n": 26, "p10": 1.03, "p25": 49.65, "p50": 273.38, "p75": 878.24, "p90": 1076.24}
+{"what": "height_over_water", "piece": "fxwaterfallthin3096x256", "n": 26, "p10": -952.11, "p25": -781.38, "p50": -632.94, "p75": -622.19, "p90": -308.93}
+{"what": "height_over_water", "piece": "falmerdripanim03", "n": 25, "p10": 378.22, "p25": 456.73, "p50": 499.48, "p75": 550.23, "p90": 625.81}
+{"what": "height_over_water", "piece": "fx_rainandmistbeam", "n": 24, "p10": 342.52, "p25": 383.41, "p50": 420.81, "p75": 478.31, "p90": 711.98}
+{"what": "height_over_water", "piece": "fxirkngthand_underwatersplash01", "n": 22, "p10": -23.37, "p25": -17.48, "p50": -6.51, "p75": 180.45, "p90": 665.72}
+{"what": "height_over_water", "piece": "tundrastreamstraight01", "n": 21, "p10": -34.35, "p25": -28.62, "p50": -10.52, "p75": 0.0, "p90": 0.39}
+{"what": "height_over_water", "piece": "fxsplashheavy", "n": 20, "p10": -0.21, "p25": 0.0, "p50": 1.19, "p75": 5.9, "p90": 10.53}
+{"what": "height_over_water", "piece": "fxdripssplash02", "n": 19, "p10": -8.6, "p25": 0.0, "p50": 0.42, "p75": 5.71, "p90": 6.51}
+{"what": "height_over_water", "piece": "fxambbeamwetmist04", "n": 18, "p10": 289.9, "p25": 368.82, "p50": 425.8, "p75": 524.95, "p90": 524.95}
+{"what": "height_over_water", "piece": "falmerdripanim04", "n": 18, "p10": 409.69, "p25": 473.92, "p50": 527.78, "p75": 624.84, "p90": 766.75}
+{"what": "height_over_water", "piece": "fxwaterfallthin128x128", "n": 17, "p10": -198.21, "p25": -88.48, "p50": -29.17, "p75": -8.75, "p90": 519.74}
+{"what": "height_over_water", "piece": "fxwaterfallthin256x128", "n": 15, "p10": -161.88, "p25": -97.36, "p50": -35.77, "p75": -18.89, "p90": 271.74}
+{"what": "height_over_water", "piece": "fxdrips01_most", "n": 15, "p10": 241.37, "p25": 314.89, "p50": 495.62, "p75": 620.71, "p90": 844.79}
+{"what": "height_over_water", "piece": "fxwaterfallbodytall02", "n": 13, "p10": -971.17, "p25": -880.38, "p50": -724.46, "p75": -181.23, "p90": 467.51}
+{"what": "height_over_water", "piece": "mineralpoolbigwater02", "n": 13, "p10": 2.1, "p25": 49.67, "p50": 239.77, "p75": 450.12, "p90": 940.11}
+{"what": "height_over_water", "piece": "fxmistlow01longhalfvisadjust", "n": 13, "p10": -700.55, "p25": -147.33, "p50": 38.48, "p75": 382.75, "p90": 925.14}
+{"what": "height_over_water", "piece": "tundrastreambend01waterb", "n": 12, "p10": -0.22, "p25": 0.6, "p50": 0.6, "p75": 0.6, "p90": 0.6}
+{"what": "height_over_water", "piece": "fxmistlowswirls01halfvis", "n": 12, "p10": -176.22, "p25": 10.28, "p50": 75.89, "p75": 104.84, "p90": 774.47}
+{"what": "height_over_water", "piece": "falmerdripanim05", "n": 12, "p10": 302.29, "p25": 460.38, "p50": 552.14, "p75": 641.16, "p90": 730.66}
+{"what": "height_over_water", "piece": "fxmistlow02halfvisadjust", "n": 10, "p10": -224.28, "p25": -123.63, "p50": 191.55, "p75": 421.83, "p90": 731.36}
+{"what": "height_over_water", "piece": "fxmistlow02halfvis", "n": 10, "p10": -45.68, "p25": 108.34, "p50": 138.95, "p75": 220.42, "p90": 269.73}
+{"what": "height_over_water", "piece": "water2048x1024", "n": 9, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "height_over_water", "piece": "falmerdrip01", "n": 9, "p10": 25.72, "p25": 57.25, "p50": 478.04, "p75": 730.16, "p90": 935.46}
+{"what": "height_over_water", "piece": "fx_rainandmistbeamnoglow", "n": 9, "p10": 503.41, "p25": 564.86, "p50": 662.7, "p75": 956.09, "p90": 1186.3}
+{"what": "height_over_water", "piece": "fxsplashheavyfountain", "n": 9, "p10": -107.32, "p25": -0.06, "p50": 0.8, "p75": 1.47, "p90": 47.31}
+{"what": "height_over_water", "piece": "mineralpoolbigwater01", "n": 9, "p10": -91.52, "p25": -84.24, "p50": 63.57, "p75": 117.01, "p90": 503.28}
+{"what": "height_over_water", "piece": "fxmistlow02", "n": 9, "p10": 66.13, "p25": 88.18, "p50": 121.61, "p75": 196.21, "p90": 288.83}
+{"what": "height_over_water", "piece": "fxrapidsfallstop", "n": 9, "p10": 10.38, "p25": 11.05, "p50": 14.9, "p75": 15.02, "p90": 15.57}
+{"what": "height_over_water", "piece": "waterpuddlelong", "n": 8, "p10": -1.0, "p25": -1.0, "p50": -1.0, "p75": -0.81, "p90": -0.46}
+{"what": "height_over_water", "piece": "tundrastreambend01watera", "n": 8, "p10": -10.83, "p25": 0.6, "p50": 0.6, "p75": 0.6, "p90": 0.6}
+{"what": "height_over_water", "piece": "falmerdrip04", "n": 8, "p10": 297.95, "p25": 318.53, "p50": 404.03, "p75": 541.29, "p90": 944.51}
+{"what": "height_over_water", "piece": "fxsplashlargechurnirkgnthand", "n": 8, "p10": 53.63, "p25": 180.45, "p50": 502.17, "p75": 706.51, "p90": 837.32}
+{"what": "height_over_water", "piece": "fxslowdrip01", "n": 8, "p10": 354.42, "p25": 412.45, "p50": 485.0, "p75": 558.09, "p90": 722.66}
+{"what": "height_over_water", "piece": "fxmistlow01long_inverted", "n": 8, "p10": 86.44, "p25": 98.79, "p50": 107.87, "p75": 154.33, "p90": 266.65}
+{"what": "height_over_water", "piece": "fxambbeamwetmist03", "n": 8, "p10": -82.88, "p25": 103.33, "p50": 304.36, "p75": 451.78, "p90": 479.67}
+{"what": "height_over_water", "piece": "tundrastreamstraight01watera", "n": 7, "p10": -13.74, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "height_over_water", "piece": "falmerdrip05", "n": 7, "p10": 151.23, "p25": 230.54, "p50": 298.5, "p75": 332.73, "p90": 349.56}
+{"what": "height_over_water", "piece": "falmerdrip02", "n": 7, "p10": 68.47, "p25": 130.49, "p50": 667.61, "p75": 752.54, "p90": 833.19}
+{"what": "height_over_water", "piece": "falmerdrip06", "n": 7, "p10": 133.41, "p25": 233.7, "p50": 368.37, "p75": 638.73, "p90": 836.66}
+{"what": "height_over_water", "piece": "fxmistlowswirls02", "n": 7, "p10": -543.96, "p25": -515.86, "p50": -474.65, "p75": -186.18, "p90": 163.22}
+{"what": "height_over_water", "piece": "dlcfxfasterrapids01", "n": 7, "p10": 12.79, "p25": 13.55, "p50": 14.0, "p75": 22.67, "p90": 28.36}
+{"what": "height_over_water", "piece": "watercreekdeep01", "n": 6, "p10": -108.59, "p25": -87.53, "p50": -81.96, "p75": 2.14, "p90": 49.65}
+{"what": "height_over_water", "piece": "fxwaterfallthin512x64", "n": 6, "p10": -223.29, "p25": -145.07, "p50": 142.91, "p75": 368.85, "p90": 441.39}
+{"what": "height_over_water", "piece": "blackreachlargedripanim03", "n": 6, "p10": -872.44, "p25": -615.33, "p50": -381.72, "p75": 572.58, "p90": 1008.36}
+{"what": "height_over_water", "piece": "blackreachlargedripanim02", "n": 6, "p10": -872.44, "p25": -615.33, "p50": -373.08, "p75": 545.26, "p90": 895.58}
+{"what": "height_over_water", "piece": "fxfloorsplash_large", "n": 6, "p10": 6.53, "p25": 8.25, "p50": 15.95, "p75": 22.3, "p90": 54.29}
+{"what": "height_over_water", "piece": "fxfloorsplash_small", "n": 6, "p10": -7.43, "p25": -4.15, "p50": 3.4, "p75": 9.02, "p90": 10.89}
+{"what": "height_over_water", "piece": "fxslowdrip01_blood", "n": 6, "p10": -74.05, "p25": -17.02, "p50": 338.16, "p75": 522.25, "p90": 522.25}
+{"what": "height_over_water", "piece": "fxwaterfallthinsheet", "n": 6, "p10": -197.33, "p25": -162.94, "p50": -79.21, "p75": -0.53, "p90": 15.1}
+{"what": "height_over_water", "piece": "fxwaterfallskirttallfrontslope", "n": 6, "p10": -40.05, "p25": 1.62, "p50": 14.68, "p75": 150.94, "p90": 232.32}
+{"what": "height_over_water", "piece": "dlc2dwemerwatergate", "n": 6, "p10": -307.47, "p25": -205.73, "p50": 84.4, "p75": 260.0, "p90": 445.95}
+{"what": "height_over_water", "piece": "riggedrockfall01", "n": 5, "p10": -226.9, "p25": 441.76, "p50": 736.0, "p75": 823.13, "p90": 832.51}
+{"what": "height_over_water", "piece": "blackreachlargedripanim01", "n": 5, "p10": -916.26, "p25": -653.32, "p50": -501.35, "p75": -212.5, "p90": 469.8}
+{"what": "height_over_water", "piece": "fxsteamjet", "n": 5, "p10": 7.18, "p25": 8.15, "p50": 18.98, "p75": 234.24, "p90": 320.17}
+{"what": "height_over_water", "piece": "fxambgentlyfallingsnow00", "n": 5, "p10": -587.99, "p25": -29.99, "p50": 332.51, "p75": 670.66, "p90": 836.44}
+{"what": "height_over_water", "piece": "apocontrolring01water", "n": 5, "p10": 15.0, "p25": 15.0, "p50": 15.0, "p75": 15.0, "p90": 15.0}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallthin512x128", "n": 52, "p10": 41.45, "p25": 83.39, "p50": 234.99, "p75": 418.65, "p90": 580.02}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallthin2048x128", "n": 40, "p10": 667.51, "p25": 1087.67, "p50": 1565.51, "p75": 2225.27, "p90": 3142.49}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallthinspray2048", "n": 38, "p10": 569.58, "p25": 1084.52, "p50": 1374.2, "p75": 1873.96, "p90": 2003.5}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallbodytall", "n": 36, "p10": 287.03, "p25": 437.19, "p50": 814.53, "p75": 1441.15, "p90": 2628.22}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallbodyslope", "n": 32, "p10": 320.49, "p25": 365.86, "p50": 509.27, "p75": 778.12, "p90": 1015.19}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallthin2048x512", "n": 21, "p10": 441.57, "p25": 1145.28, "p50": 1581.21, "p75": 2084.87, "p90": 2455.2}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallthin4096x256", "n": 19, "p10": 1834.05, "p25": 2057.61, "p50": 2371.12, "p75": 3019.04, "p90": 5128.88}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallbodytall02", "n": 12, "p10": 788.11, "p25": 934.52, "p50": 2431.73, "p75": 3313.43, "p90": 4759.47}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallthin128x128", "n": 12, "p10": 5.87, "p25": 33.88, "p50": 66.45, "p75": 108.03, "p90": 142.49}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallthin512x64", "n": 6, "p10": 164.36, "p25": 209.02, "p50": 257.86, "p75": 376.7, "p90": 436.75}
+{"what": "next_piece_over_this_foot", "piece": "fxwaterfallthin3096x256", "n": 4, "p10": 716.83, "p25": 807.97, "p50": 1568.96, "p75": 2343.77, "p90": 2459.79}
+{"what": "scale", "piece": "fxmistlow01adjust", "n": 1616, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 4.57, "min": 0.43}
+{"what": "scale", "piece": "water1024", "n": 858, "p10": 0.56, "p25": 1.0, "p50": 1.0, "p75": 2.0, "p90": 8.14, "max": 10.0, "min": 0.09}
+{"what": "scale", "piece": "fxmistlow01", "n": 808, "p10": 0.79, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.37, "max": 4.57, "min": 0.2}
+{"what": "scale", "piece": "fxmistlow01halfvis", "n": 782, "p10": 0.73, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.42, "max": 5.34, "min": 0.1}
+{"what": "scale", "piece": "fxdrips01", "n": 654, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.4, "max": 2.58, "min": 0.42}
+{"what": "scale", "piece": "fxsplashsmallparticleslong", "n": 610, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.23, "p90": 1.58, "max": 2.61, "min": 0.64}
+{"what": "scale", "piece": "fxdripssplash01", "n": 574, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.39, "p90": 1.99, "max": 5.8, "min": 0.01}
+{"what": "scale", "piece": "fxsplashsmallparticles", "n": 503, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.24, "p90": 1.53, "max": 3.11, "min": 0.36}
+{"what": "scale", "piece": "fxcreekflatlong01", "n": 382, "p10": 0.96, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.12, "max": 2.33, "min": 0.49}
+{"what": "scale", "piece": "fxwaterfallmistblastlite", "n": 368, "p10": 0.2, "p25": 0.26, "p50": 0.4, "p75": 1.0, "p90": 1.0, "max": 2.02, "min": 0.08}
+{"what": "scale", "piece": "fxmistlow01long", "n": 294, "p10": 0.77, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.33, "max": 2.1, "min": 0.29}
+{"what": "scale", "piece": "fxrapidsfallsline01", "n": 264, "p10": 0.97, "p25": 1.0, "p50": 1.17, "p75": 1.39, "p90": 1.6, "max": 2.28, "min": 0.35}
+{"what": "scale", "piece": "fxrapidsringheavy", "n": 258, "p10": 0.41, "p25": 0.5, "p50": 1.0, "p75": 1.32, "p90": 1.62, "max": 2.85, "min": 0.1}
+{"what": "scale", "piece": "fxdrips01_more_wider", "n": 234, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 2.78, "min": 0.43}
+{"what": "scale", "piece": "fxdrips01tall", "n": 228, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.26, "p90": 1.5, "max": 2.35, "min": 0.4}
+{"what": "scale", "piece": "fxwaterfallthin512x128", "n": 228, "p10": 0.93, "p25": 1.0, "p50": 1.0, "p75": 1.43, "p90": 1.97, "max": 4.81, "min": 0.42}
+{"what": "scale", "piece": "fxsplashlargechurn", "n": 217, "p10": 0.43, "p25": 0.54, "p50": 0.7, "p75": 1.0, "p90": 1.43, "max": 2.25, "min": 0.24}
+{"what": "scale", "piece": "fxmistlow01halfvisadjust", "n": 198, "p10": 0.9, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.1, "max": 2.01, "min": 0.5}
+{"what": "scale", "piece": "fxmistlow01longadjust", "n": 194, "p10": 0.6, "p25": 0.7, "p50": 1.0, "p75": 1.0, "p90": 1.2, "max": 2.17, "min": 0.48}
+{"what": "scale", "piece": "fxmistlow01longhalfvis", "n": 190, "p10": 0.69, "p25": 0.83, "p50": 1.0, "p75": 1.34, "p90": 1.74, "max": 2.25, "min": 0.4}
+{"what": "scale", "piece": "fxrapidsbig01", "n": 161, "p10": 0.66, "p25": 0.84, "p50": 1.0, "p75": 1.0, "p90": 1.19, "max": 1.41, "min": 0.19}
+{"what": "scale", "piece": "fxmistlow02adjust", "n": 158, "p10": 0.91, "p25": 1.0, "p50": 1.0, "p75": 1.18, "p90": 1.43, "max": 3.0, "min": 0.51}
+{"what": "scale", "piece": "fxslowdustmist", "n": 150, "p10": 1.07, "p25": 1.53, "p50": 1.53, "p75": 1.53, "p90": 1.53, "max": 3.65, "min": 0.78}
+{"what": "scale", "piece": "fxscmistlow01small03", "n": 147, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.38, "max": 1.8, "min": 0.79}
+{"what": "scale", "piece": "falmerdripanim02", "n": 139, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 2.06, "min": 0.69}
+{"what": "scale", "piece": "tundrastreamtransition01", "n": 137, "p10": 0.91, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.44, "max": 2.83, "min": 0.59}
+{"what": "scale", "piece": "fxwaterfallskirtslope", "n": 135, "p10": 0.33, "p25": 0.51, "p50": 0.87, "p75": 1.0, "p90": 1.18, "max": 1.94, "min": 0.14}
+{"what": "scale", "piece": "fxrapids", "n": 131, "p10": 0.59, "p25": 1.0, "p50": 1.0, "p75": 1.25, "p90": 1.48, "max": 2.22, "min": 0.2}
+{"what": "scale", "piece": "fxrapidsrocks01", "n": 128, "p10": 0.76, "p25": 0.85, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.21, "min": 0.33}
+{"what": "scale", "piece": "falmerdripanim03", "n": 126, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.42, "max": 8.28, "min": 0.83}
+{"what": "scale", "piece": "fxwaterfallmistblast", "n": 124, "p10": 0.33, "p25": 0.49, "p50": 0.57, "p75": 1.0, "p90": 1.0, "max": 2.61, "min": 0.25}
+{"what": "scale", "piece": "falmerdripanim01", "n": 124, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.09, "p90": 1.53, "max": 3.08, "min": 0.62}
+{"what": "scale", "piece": "fxwaterfallskirttallfront", "n": 121, "p10": 0.35, "p25": 0.69, "p50": 1.0, "p75": 1.17, "p90": 1.46, "max": 2.64, "min": 0.21}
+{"what": "scale", "piece": "fxwaterfallbodytall", "n": 118, "p10": 0.79, "p25": 1.0, "p50": 1.0, "p75": 1.5, "p90": 2.06, "max": 3.65, "min": 0.33}
+{"what": "scale", "piece": "fxwaterfallthin2048x128", "n": 118, "p10": 0.7, "p25": 0.83, "p50": 1.0, "p75": 1.07, "p90": 1.37, "max": 3.32, "min": 0.31}
+{"what": "scale", "piece": "falmerdripanim04", "n": 112, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 4.94, "min": 0.71}
+{"what": "scale", "piece": "waterpuddle01", "n": 106, "p10": 0.79, "p25": 1.0, "p50": 1.0, "p75": 1.05, "p90": 1.52, "max": 3.89, "min": 0.5}
+{"what": "scale", "piece": "falmerdripanim06", "n": 101, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.18, "max": 7.68, "min": 0.75}
+{"what": "scale", "piece": "fxwaterfallbodyslope", "n": 98, "p10": 0.84, "p25": 1.0, "p50": 1.02, "p75": 1.24, "p90": 1.5, "max": 2.56, "min": 0.33}
+{"what": "scale", "piece": "falmerdripanim05", "n": 92, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 2.7, "min": 0.62}
+{"what": "scale", "piece": "fxrapids02", "n": 82, "p10": 0.65, "p25": 0.89, "p50": 1.0, "p75": 1.22, "p90": 1.57, "max": 2.0, "min": 0.42}
+{"what": "scale", "piece": "fxwaterfallthinspray2048", "n": 68, "p10": 0.33, "p25": 0.65, "p50": 0.94, "p75": 1.0, "p90": 1.13, "max": 1.81, "min": 0.22}
+{"what": "scale", "piece": "fxmiststreet01", "n": 67, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.37, "min": 1.0}
+{"what": "scale", "piece": "fxdrips01_most_wider", "n": 59, "p10": 0.88, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.3, "max": 3.56, "min": 0.32}
+{"what": "scale", "piece": "fxdrips01_more", "n": 57, "p10": 0.7, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.25, "max": 2.13, "min": 0.3}
+{"what": "scale", "piece": "fxwaterfallthin4096x256", "n": 54, "p10": 0.4, "p25": 0.64, "p50": 1.0, "p75": 1.01, "p90": 1.27, "max": 1.85, "min": 0.26}
+{"what": "scale", "piece": "fxwaterfallthin2048x512", "n": 53, "p10": 0.68, "p25": 0.88, "p50": 1.0, "p75": 1.21, "p90": 1.55, "max": 1.67, "min": 0.47}
+{"what": "scale", "piece": "blackreachlargedripanim02", "n": 48, "p10": 0.5, "p25": 0.79, "p50": 1.33, "p75": 2.61, "p90": 3.0, "max": 3.53, "min": 0.09}
+{"what": "scale", "piece": "tundrastreambend01", "n": 46, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.19, "min": 0.27}
+{"what": "scale", "piece": "blackreachlargedripanim01", "n": 44, "p10": 0.18, "p25": 0.68, "p50": 1.37, "p75": 2.12, "p90": 3.03, "max": 4.78, "min": 0.11}
+{"what": "scale", "piece": "mineralpoolsmwater01", "n": 41, "p10": 0.9, "p25": 1.0, "p50": 1.05, "p75": 1.13, "p90": 1.52, "max": 1.83, "min": 0.78}
+{"what": "scale", "piece": "fxmistlow01longhalfvisadjust", "n": 40, "p10": 0.79, "p25": 0.9, "p50": 1.0, "p75": 1.0, "p90": 1.2, "max": 1.56, "min": 0.4}
+{"what": "scale", "piece": "fxmistlow02halfvisadjust", "n": 39, "p10": 0.8, "p25": 1.0, "p50": 1.0, "p75": 1.1, "p90": 1.3, "max": 2.72, "min": 0.7}
+{"what": "scale", "piece": "fxmistlow02halfvis", "n": 39, "p10": 0.73, "p25": 0.81, "p50": 1.0, "p75": 1.0, "p90": 1.57, "max": 2.71, "min": 0.3}
+{"what": "scale", "piece": "fxdlc1scwallmist", "n": 39, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.25, "max": 1.25, "min": 1.0}
+{"what": "scale", "piece": "water2048", "n": 38, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 10.0, "min": 1.0}
+{"what": "scale", "piece": "fxwaterfallthin128x128", "n": 38, "p10": 0.72, "p25": 1.0, "p50": 1.0, "p75": 1.2, "p90": 2.0, "max": 2.36, "min": 0.67}
+{"what": "scale", "piece": "apodarkwatereye01", "n": 38, "p10": 0.52, "p25": 0.52, "p50": 1.0, "p75": 1.0, "p90": 2.1, "max": 5.25, "min": 0.52}
+{"what": "scale", "piece": "tundrastreamend01", "n": 37, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.07, "min": 1.0}
+{"what": "scale", "piece": "fxdlc1scwallmistsmall01", "n": 36, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.01, "max": 1.2, "min": 0.91}
+{"what": "scale", "piece": "blackreachlargedripanim03", "n": 35, "p10": 0.16, "p25": 0.66, "p50": 1.0, "p75": 1.61, "p90": 2.4, "max": 3.31, "min": 0.09}
+{"what": "scale", "piece": "fx_rainandmistbeam", "n": 34, "p10": 0.7, "p25": 0.7, "p50": 0.7, "p75": 0.7, "p90": 0.7, "max": 2.36, "min": 0.7}
+{"what": "scale", "piece": "fxwaterfallthinleak", "n": 32, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.37, "p90": 1.37, "max": 2.08, "min": 0.85}
+{"what": "scale", "piece": "fxambgentlyfallingsnow00", "n": 32, "p10": 0.73, "p25": 1.0, "p50": 1.0, "p75": 1.5, "p90": 1.89, "max": 2.04, "min": 0.46}
+{"what": "scale", "piece": "fxdlc1sclightwallmist", "n": 32, "p10": 0.55, "p25": 0.72, "p50": 0.75, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 0.38}
+{"what": "scale", "piece": "fxslowdrip01", "n": 30, "p10": 0.68, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.04, "max": 1.51, "min": 0.55}
+{"what": "scale", "piece": "fxcreekflatlarge", "n": 29, "p10": 0.74, "p25": 0.78, "p50": 0.93, "p75": 1.0, "p90": 1.0, "max": 1.21, "min": 0.3}
+{"what": "scale", "piece": "fxmistlowswirls01dark", "n": 29, "p10": 0.73, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.45, "min": 0.65}
+{"what": "scale", "piece": "fxwaterfallthin3096x256", "n": 29, "p10": 0.46, "p25": 0.46, "p50": 0.59, "p75": 1.0, "p90": 1.0, "max": 1.27, "min": 0.46}
+{"what": "scale", "piece": "fxapomistlowswirls01halfvis", "n": 29, "p10": 0.68, "p25": 0.91, "p50": 1.0, "p75": 1.0, "p90": 1.24, "max": 1.53, "min": 0.59}
+{"what": "scale", "piece": "fxambbeamwetmist04", "n": 28, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.49, "min": 0.76}
+{"what": "scale", "piece": "falmerdrip04", "n": 27, "p10": 0.98, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.02, "max": 1.17, "min": 0.83}
+{"what": "scale", "piece": "falmerdrip01", "n": 26, "p10": 0.72, "p25": 0.98, "p50": 1.0, "p75": 1.0, "p90": 1.03, "max": 1.14, "min": 0.49}
+{"what": "scale", "piece": "fxmistlowswirls01halfvis", "n": 26, "p10": 0.9, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 0.58}
+{"what": "scale", "piece": "fxambbeamwetmistbig02", "n": 26, "p10": 0.79, "p25": 0.8, "p50": 1.0, "p75": 1.25, "p90": 1.99, "max": 2.25, "min": 0.55}
+{"what": "scale", "piece": "fxwaterfallbodytall02", "n": 25, "p10": 1.0, "p25": 1.03, "p50": 1.15, "p75": 1.52, "p90": 1.71, "max": 2.35, "min": 0.84}
+{"what": "scale", "piece": "tundrastreamstraight01", "n": 25, "p10": 0.92, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 0.77}
+{"what": "scale", "piece": "riggedrockfall01", "n": 24, "p10": 0.97, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.12, "min": 0.9}
+{"what": "scale", "piece": "fxdripssplash02", "n": 24, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.6, "p90": 1.6, "max": 1.6, "min": 0.26}
+{"what": "scale", "piece": "fxdrips01_most", "n": 24, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.26, "max": 3.43, "min": 0.6}
+{"what": "scale", "piece": "falmerdrip02", "n": 23, "p10": 0.98, "p25": 1.0, "p50": 1.0, "p75": 1.02, "p90": 1.16, "max": 1.49, "min": 0.66}
+{"what": "scale", "piece": "falmerdrip06", "n": 23, "p10": 0.87, "p25": 1.0, "p50": 1.0, "p75": 1.79, "p90": 2.92, "max": 3.38, "min": 0.8}
+{"what": "scale", "piece": "fxambbeamwetmist03", "n": 23, "p10": 0.52, "p25": 0.88, "p50": 0.94, "p75": 1.0, "p90": 1.16, "max": 5.18, "min": 0.33}
+{"what": "scale", "piece": "falmerdrip05", "n": 22, "p10": 0.84, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 3.11, "max": 3.98, "min": 0.47}
+{"what": "scale", "piece": "falmerdrip03", "n": 22, "p10": 0.99, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.2, "min": 0.82}
+{"what": "scale", "piece": "mineralpoolbigwater02", "n": 22, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 0.85}
+{"what": "scale", "piece": "fxirkngthand_underwatersplash01", "n": 22, "p10": 0.5, "p25": 1.0, "p50": 1.1, "p75": 1.5, "p90": 1.6, "max": 1.6, "min": 0.5}
+{"what": "scale", "piece": "fxmistlow02", "n": 22, "p10": 0.81, "p25": 1.0, "p50": 1.0, "p75": 1.55, "p90": 1.73, "max": 2.22, "min": 0.62}
+{"what": "scale", "piece": "fxambbeamwetmist02", "n": 21, "p10": 0.88, "p25": 0.98, "p50": 1.0, "p75": 1.18, "p90": 1.59, "max": 2.17, "min": 0.65}
+{"what": "scale", "piece": "fxsplashheavy", "n": 20, "p10": 0.44, "p25": 0.76, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.39, "min": 0.31}
+{"what": "scale", "piece": "fxfloorsplash_small", "n": 18, "p10": 1.0, "p25": 1.0, "p50": 1.23, "p75": 1.23, "p90": 1.23, "max": 1.23, "min": 1.0}
+{"what": "scale", "piece": "fxslowdrip01_blood", "n": 18, "p10": 0.96, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 3.2, "max": 3.74, "min": 0.77}
+{"what": "scale", "piece": "fxmistlow01long_inverted", "n": 18, "p10": 0.8, "p25": 0.8, "p50": 0.9, "p75": 1.0, "p90": 1.12, "max": 1.2, "min": 0.8}
+{"what": "scale", "piece": "fx_rainandmistbeamnoglow", "n": 17, "p10": 0.53, "p25": 0.53, "p50": 1.1, "p75": 1.24, "p90": 1.68, "max": 1.8, "min": 0.33}
+{"what": "scale", "piece": "fxwaterfallthin256x128", "n": 17, "p10": 0.71, "p25": 0.71, "p50": 0.95, "p75": 1.04, "p90": 1.19, "max": 1.57, "min": 0.71}
+{"what": "scale", "piece": "fxscmistlow01", "n": 17, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.2, "p90": 1.5, "max": 1.5, "min": 1.0}
+{"what": "scale", "piece": "fxmistlowswirls02", "n": 15, "p10": 0.29, "p25": 0.31, "p50": 0.38, "p75": 0.8, "p90": 1.0, "max": 1.04, "min": 0.29}
+{"what": "scale", "piece": "fxmistlowswirls01longhalfvis", "n": 14, "p10": 0.86, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.04, "max": 1.04, "min": 0.52}
+{"what": "scale", "piece": "fxambbeamwetmistbig03", "n": 14, "p10": 1.0, "p25": 1.06, "p50": 1.55, "p75": 1.62, "p90": 1.62, "max": 2.25, "min": 0.6}
+{"what": "scale", "piece": "fxambbeamwetmistbig01", "n": 13, "p10": 1.04, "p25": 1.3, "p50": 1.48, "p75": 1.65, "p90": 2.29, "max": 2.51, "min": 1.0}
+{"what": "scale", "piece": "fxambbeamwetmistbig04", "n": 13, "p10": 0.87, "p25": 0.92, "p50": 0.92, "p75": 1.0, "p90": 1.7, "max": 3.31, "min": 0.64}
+{"what": "scale", "piece": "tundrastreambend01waterb", "n": 12, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.09, "min": 0.61}
+{"what": "scale", "piece": "mineralpoolbigwater01", "n": 12, "p10": 0.79, "p25": 0.84, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 0.78}
+{"what": "scale", "piece": "cartfurndriver01", "n": 12, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 1.0}
+{"what": "scale", "piece": "fxambbeamwetmist01", "n": 11, "p10": 1.0, "p25": 1.0, "p50": 1.9, "p75": 3.18, "p90": 3.18, "max": 3.18, "min": 0.62}
+{"what": "scale", "piece": "fxwaterfallthin512x64", "n": 10, "p10": 1.0, "p25": 1.0, "p50": 1.05, "p75": 1.18, "p90": 1.23, "max": 1.33, "min": 1.0}
+{"what": "scale", "piece": "fxfloorsplash_large", "n": 10, "p10": 1.27, "p25": 1.3, "p50": 1.4, "p75": 1.9, "p90": 1.9, "max": 1.9, "min": 1.0}
+{"what": "scale", "piece": "fxrapidsfallstop", "n": 10, "p10": 0.52, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.01, "max": 1.1, "min": 0.48}
+{"what": "scale", "piece": "water2048x1024", "n": 9, "p10": 0.9, "p25": 1.0, "p50": 1.37, "p75": 1.5, "p90": 2.51, "max": 3.59, "min": 0.5}
+{"what": "scale", "piece": "fxsplashheavyfountain", "n": 9, "p10": 0.56, "p25": 0.67, "p50": 0.73, "p75": 1.0, "p90": 1.15, "max": 1.73, "min": 0.34}
+{"what": "scale", "piece": "fxsteamjet", "n": 9, "p10": 0.8, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.21, "max": 1.58, "min": 0.7}
+{"what": "scale", "piece": "dlc2dwemerwatergate", "n": 9, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 1.0}
+{"what": "scale", "piece": "waterpuddlelong", "n": 8, "p10": 0.46, "p25": 0.81, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 0.29}
+{"what": "scale", "piece": "tundrastreambend01watera", "n": 8, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 1.0}
+{"what": "scale", "piece": "fxsplashlargechurnirkgnthand", "n": 8, "p10": 0.5, "p25": 0.5, "p50": 0.75, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 0.5}
+{"what": "scale", "piece": "fxmistlowswirls02halfvis", "n": 8, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.12, "max": 1.41, "min": 1.0}
+{"what": "scale", "piece": "fxslowdrip02", "n": 8, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 2.42, "p90": 3.09, "max": 3.09, "min": 1.0}
+{"what": "scale", "piece": "fxwaterfallskirttallfrontslope", "n": 8, "p10": 0.25, "p25": 0.53, "p50": 0.72, "p75": 0.91, "p90": 1.2, "max": 1.71, "min": 0.25}
+{"what": "scale", "piece": "fxvolumemist01", "n": 8, "p10": 1.0, "p25": 1.04, "p50": 1.2, "p75": 1.37, "p90": 1.94, "max": 3.0, "min": 1.0}
+{"what": "scale", "piece": "tundrastreamstraight01watera", "n": 7, "p10": 0.91, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 0.77}
+{"what": "scale", "piece": "fxmistlowsmokey01", "n": 7, "p10": 0.81, "p25": 0.81, "p50": 0.81, "p75": 1.0, "p90": 1.06, "max": 1.14, "min": 0.81}
+{"what": "scale", "piece": "fxmistlowswirls01", "n": 7, "p10": 0.6, "p25": 0.77, "p50": 1.0, "p75": 1.28, "p90": 1.5, "max": 1.63, "min": 0.6}
+{"what": "scale", "piece": "fxwaterfallthinsheet", "n": 7, "p10": 0.39, "p25": 0.44, "p50": 0.58, "p75": 1.0, "p90": 1.08, "max": 1.2, "min": 0.32}
+{"what": "scale", "piece": "dlcfxfasterrapids01", "n": 7, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 1.0}
+{"what": "scale", "piece": "watercreekdeep01", "n": 6, "p10": 0.76, "p25": 0.89, "p50": 1.29, "p75": 1.29, "p90": 1.29, "max": 1.29, "min": 0.76}
+{"what": "scale", "piece": "fxmistlowwet02", "n": 6, "p10": 0.58, "p25": 0.62, "p50": 0.72, "p75": 0.79, "p90": 1.45, "max": 2.1, "min": 0.56}
+{"what": "scale", "piece": "fxslowdrip02_blood", "n": 6, "p10": 0.56, "p25": 0.9, "p50": 1.0, "p75": 1.15, "p90": 1.59, "max": 1.98, "min": 0.26}
+{"what": "scale", "piece": "fxsmokewetmistlg2x1", "n": 5, "p10": 0.8, "p25": 0.8, "p50": 0.83, "p75": 0.83, "p90": 0.93, "max": 1.0, "min": 0.8}
+{"what": "scale", "piece": "fxslowdrip01_largearea", "n": 5, "p10": 0.71, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 0.51}
+{"what": "scale", "piece": "signriverwoodriverwoodblacksmith01", "n": 5, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 1.0}
+{"what": "scale", "piece": "apocontrolring01water", "n": 5, "p10": 1.0, "p25": 1.0, "p50": 1.0, "p75": 1.0, "p90": 1.0, "max": 1.0, "min": 1.0}
+{"what": "tilt", "piece": "fxmistlow01adjust", "n": 1616, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "water1024", "n": 858, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlow01", "n": 808, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.79}
+{"what": "tilt", "piece": "fxmistlow01halfvis", "n": 782, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxdrips01", "n": 654, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxsplashsmallparticleslong", "n": 610, "p10": 0.0, "p25": 0.0, "p50": 4.61, "p75": 18.46, "p90": 32.33}
+{"what": "tilt", "piece": "fxdripssplash01", "n": 574, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxsplashsmallparticles", "n": 503, "p10": 0.0, "p25": 0.0, "p50": 12.68, "p75": 22.86, "p90": 33.6}
+{"what": "tilt", "piece": "fxcreekflatlong01", "n": 382, "p10": 0.0, "p25": 0.0, "p50": 3.58, "p75": 10.42, "p90": 19.32}
+{"what": "tilt", "piece": "fxwaterfallmistblastlite", "n": 368, "p10": 0.0, "p25": 0.0, "p50": 0.5, "p75": 34.32, "p90": 90.0}
+{"what": "tilt", "piece": "fxmistlow01long", "n": 294, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 4.3}
+{"what": "tilt", "piece": "fxrapidsfallsline01", "n": 264, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxrapidsringheavy", "n": 258, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxdrips01_more_wider", "n": 234, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxdrips01tall", "n": 228, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallthin512x128", "n": 228, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 6.66, "p90": 15.13}
+{"what": "tilt", "piece": "fxsplashlargechurn", "n": 217, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlow01halfvisadjust", "n": 198, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 76.06}
+{"what": "tilt", "piece": "fxmistlow01longadjust", "n": 194, "p10": 0.0, "p25": 0.0, "p50": 1.47, "p75": 180.0, "p90": 180.0}
+{"what": "tilt", "piece": "fxmistlow01longhalfvis", "n": 190, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 177.85}
+{"what": "tilt", "piece": "fxrapidsbig01", "n": 161, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlow02adjust", "n": 158, "p10": 0.0, "p25": 0.0, "p50": 28.5, "p75": 180.0, "p90": 180.0}
+{"what": "tilt", "piece": "fxslowdustmist", "n": 150, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxscmistlow01small03", "n": 147, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 5.73, "p90": 11.46}
+{"what": "tilt", "piece": "falmerdripanim02", "n": 139, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 9.59}
+{"what": "tilt", "piece": "tundrastreamtransition01", "n": 137, "p10": 2.64, "p25": 4.73, "p50": 11.57, "p75": 19.61, "p90": 29.15}
+{"what": "tilt", "piece": "fxwaterfallskirtslope", "n": 135, "p10": 0.0, "p25": 0.0, "p50": 1.13, "p75": 7.85, "p90": 21.54}
+{"what": "tilt", "piece": "fxrapids", "n": 131, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxrapidsrocks01", "n": 128, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "falmerdripanim03", "n": 126, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallmistblast", "n": 124, "p10": 0.0, "p25": 0.0, "p50": 7.44, "p75": 50.77, "p90": 93.33}
+{"what": "tilt", "piece": "falmerdripanim01", "n": 124, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallskirttallfront", "n": 121, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 4.57}
+{"what": "tilt", "piece": "fxwaterfallbodytall", "n": 118, "p10": 0.0, "p25": 0.0, "p50": 0.95, "p75": 9.79, "p90": 15.65}
+{"what": "tilt", "piece": "fxwaterfallthin2048x128", "n": 118, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 5.16, "p90": 11.02}
+{"what": "tilt", "piece": "falmerdripanim04", "n": 112, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "waterpuddle01", "n": 106, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "falmerdripanim06", "n": 101, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallbodyslope", "n": 98, "p10": 0.0, "p25": 2.88, "p50": 7.53, "p75": 12.38, "p90": 21.07}
+{"what": "tilt", "piece": "falmerdripanim05", "n": 92, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxrapids02", "n": 82, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallthinspray2048", "n": 68, "p10": 0.0, "p25": 0.0, "p50": 5.03, "p75": 10.2, "p90": 16.27}
+{"what": "tilt", "piece": "fxmiststreet01", "n": 67, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxdrips01_most_wider", "n": 59, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxdrips01_more", "n": 57, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallthin4096x256", "n": 54, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 2.82, "p90": 5.4}
+{"what": "tilt", "piece": "fxwaterfallthin2048x512", "n": 53, "p10": 0.0, "p25": 0.0, "p50": 1.13, "p75": 11.43, "p90": 20.96}
+{"what": "tilt", "piece": "blackreachlargedripanim02", "n": 48, "p10": 0.0, "p25": 0.92, "p50": 1.35, "p75": 1.78, "p90": 1.95}
+{"what": "tilt", "piece": "tundrastreambend01", "n": 46, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 1.49}
+{"what": "tilt", "piece": "blackreachlargedripanim01", "n": 44, "p10": 0.17, "p25": 0.94, "p50": 1.62, "p75": 1.82, "p90": 1.97}
+{"what": "tilt", "piece": "mineralpoolsmwater01", "n": 41, "p10": 0.0, "p25": 0.0, "p50": 0.53, "p75": 1.4, "p90": 1.64}
+{"what": "tilt", "piece": "fxmistlow01longhalfvisadjust", "n": 40, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 180.0, "p90": 180.0}
+{"what": "tilt", "piece": "fxmistlow02halfvisadjust", "n": 39, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 180.0, "p90": 180.0}
+{"what": "tilt", "piece": "fxmistlow02halfvis", "n": 39, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 1.07}
+{"what": "tilt", "piece": "fxdlc1scwallmist", "n": 39, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "water2048", "n": 38, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallthin128x128", "n": 38, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 28.72}
+{"what": "tilt", "piece": "apodarkwatereye01", "n": 38, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "tundrastreamend01", "n": 37, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 2.53, "p90": 9.61}
+{"what": "tilt", "piece": "fxdlc1scwallmistsmall01", "n": 36, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "blackreachlargedripanim03", "n": 35, "p10": 0.0, "p25": 0.4, "p50": 1.17, "p75": 1.81, "p90": 108.44}
+{"what": "tilt", "piece": "fx_rainandmistbeam", "n": 34, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallthinleak", "n": 32, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxambgentlyfallingsnow00", "n": 32, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxdlc1sclightwallmist", "n": 32, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxslowdrip01", "n": 30, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxcreekflatlarge", "n": 29, "p10": 3.18, "p25": 4.17, "p50": 6.73, "p75": 9.49, "p90": 10.94}
+{"what": "tilt", "piece": "fxmistlowswirls01dark", "n": 29, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 4.7}
+{"what": "tilt", "piece": "fxwaterfallthin3096x256", "n": 29, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 1.53}
+{"what": "tilt", "piece": "fxapomistlowswirls01halfvis", "n": 29, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxambbeamwetmist04", "n": 28, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 3.66}
+{"what": "tilt", "piece": "falmerdrip04", "n": 27, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "falmerdrip01", "n": 26, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlowswirls01halfvis", "n": 26, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 7.0}
+{"what": "tilt", "piece": "fxambbeamwetmistbig02", "n": 26, "p10": 0.0, "p25": 0.0, "p50": 13.46, "p75": 18.28, "p90": 41.06}
+{"what": "tilt", "piece": "fxwaterfallbodytall02", "n": 25, "p10": 0.0, "p25": 2.6, "p50": 5.55, "p75": 9.64, "p90": 14.8}
+{"what": "tilt", "piece": "tundrastreamstraight01", "n": 25, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 9.13}
+{"what": "tilt", "piece": "riggedrockfall01", "n": 24, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 9.02}
+{"what": "tilt", "piece": "fxdripssplash02", "n": 24, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxdrips01_most", "n": 24, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "falmerdrip02", "n": 23, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "falmerdrip06", "n": 23, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxambbeamwetmist03", "n": 23, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 12.56, "p90": 30.79}
+{"what": "tilt", "piece": "falmerdrip05", "n": 22, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "falmerdrip03", "n": 22, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "mineralpoolbigwater02", "n": 22, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxirkngthand_underwatersplash01", "n": 22, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlow02", "n": 22, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 8.23}
+{"what": "tilt", "piece": "fxambbeamwetmist02", "n": 21, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 30.37, "p90": 43.58}
+{"what": "tilt", "piece": "fxsplashheavy", "n": 20, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxfloorsplash_small", "n": 18, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxslowdrip01_blood", "n": 18, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlow01long_inverted", "n": 18, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fx_rainandmistbeamnoglow", "n": 17, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallthin256x128", "n": 17, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 6.0, "p90": 11.05}
+{"what": "tilt", "piece": "fxscmistlow01", "n": 17, "p10": 0.0, "p25": 0.0, "p50": 2.82, "p75": 6.59, "p90": 9.08}
+{"what": "tilt", "piece": "fxmistlowswirls02", "n": 15, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlowswirls01longhalfvis", "n": 14, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 1.07, "p90": 61.77}
+{"what": "tilt", "piece": "fxambbeamwetmistbig03", "n": 14, "p10": 0.0, "p25": 0.0, "p50": 20.63, "p75": 20.63, "p90": 21.03}
+{"what": "tilt", "piece": "fxambbeamwetmistbig01", "n": 13, "p10": 0.0, "p25": 0.0, "p50": 15.59, "p75": 24.88, "p90": 24.88}
+{"what": "tilt", "piece": "fxambbeamwetmistbig04", "n": 13, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 16.04}
+{"what": "tilt", "piece": "tundrastreambend01waterb", "n": 12, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "mineralpoolbigwater01", "n": 12, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "cartfurndriver01", "n": 12, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxambbeamwetmist01", "n": 11, "p10": 0.0, "p25": 1.59, "p50": 8.59, "p75": 30.01, "p90": 40.54}
+{"what": "tilt", "piece": "fxwaterfallthin512x64", "n": 10, "p10": 0.0, "p25": 0.0, "p50": 13.17, "p75": 24.42, "p90": 30.06}
+{"what": "tilt", "piece": "fxfloorsplash_large", "n": 10, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 4.31, "p90": 6.27}
+{"what": "tilt", "piece": "fxrapidsfallstop", "n": 10, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 1.72}
+{"what": "tilt", "piece": "water2048x1024", "n": 9, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxsplashheavyfountain", "n": 9, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxsteamjet", "n": 9, "p10": 0.0, "p25": 24.29, "p50": 45.84, "p75": 51.57, "p90": 104.5}
+{"what": "tilt", "piece": "dlc2dwemerwatergate", "n": 9, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 4.33}
+{"what": "tilt", "piece": "waterpuddlelong", "n": 8, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "tundrastreambend01watera", "n": 8, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.67}
+{"what": "tilt", "piece": "fxsplashlargechurnirkgnthand", "n": 8, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlowswirls02halfvis", "n": 8, "p10": 0.0, "p25": 0.0, "p50": 3.0, "p75": 180.0, "p90": 180.0}
+{"what": "tilt", "piece": "fxslowdrip02", "n": 8, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallskirttallfrontslope", "n": 8, "p10": 0.0, "p25": 1.23, "p50": 5.03, "p75": 7.86, "p90": 12.21}
+{"what": "tilt", "piece": "fxvolumemist01", "n": 8, "p10": 0.0, "p25": 0.0, "p50": 2.79, "p75": 8.77, "p90": 9.36}
+{"what": "tilt", "piece": "tundrastreamstraight01watera", "n": 7, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.7}
+{"what": "tilt", "piece": "fxmistlowsmokey01", "n": 7, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlowswirls01", "n": 7, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxwaterfallthinsheet", "n": 7, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 15.37}
+{"what": "tilt", "piece": "dlcfxfasterrapids01", "n": 7, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "watercreekdeep01", "n": 6, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxmistlowwet02", "n": 6, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 1.55, "p90": 2.49}
+{"what": "tilt", "piece": "fxslowdrip02_blood", "n": 6, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "fxsmokewetmistlg2x1", "n": 5, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 15.02, "p90": 15.98}
+{"what": "tilt", "piece": "fxslowdrip01_largearea", "n": 5, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "signriverwoodriverwoodblacksmith01", "n": 5, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}
+{"what": "tilt", "piece": "apocontrolring01water", "n": 5, "p10": 0.0, "p25": 0.0, "p50": 0.0, "p75": 0.0, "p90": 0.0}

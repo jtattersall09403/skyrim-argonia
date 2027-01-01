@@ -88,7 +88,7 @@ def _from_room(room: str, programme: dict) -> dict:
     built for ("The Sap-Seller: Apothecary, home and alchemy lab"), who holds it and what is done where."""
     built = programme.get("built") or {}
     trade = str(built.get("for") or "").split(":", 1)[-1].strip()
-    said = " ".join([str(programme.get("about") or ""), *(f"{q.get('who')} {q.get('use')}" for q in programme.get("lives") or [])])
+    said = " ".join([str(programme.get("about") or ""), *(q if isinstance(q, str) else f"{q.get('who')} {q.get('use')}" for q in programme.get("lives") or [])])
     race = {"saxhleel": "Argonian", "dunmer": "DarkElf", "khajiit": "Khajiit"}.get(str(built.get("by") or "").lower(), "")
     return dict(name=str(built.get("holder") or room), race=race, trade=trade, wealth=built.get("wealth") or "W2",
                 household={"role": "head"}, notes=[{"text": said}])

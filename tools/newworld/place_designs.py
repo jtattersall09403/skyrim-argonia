@@ -18,6 +18,7 @@ places (`kits`, below).
     python3 -m tools.newworld.place_designs register [kit|rocks|city|...]   every kit we have (or one, or a kind): what it
                                                                is for, where it is, cost, picture, how to take it, the
                                                                places that stand on it today and, for one kit, its pieces
+    python3 -m tools.newworld.which_kit <place>                 (beside this) the kits a place is built from: use, extend or make
     python3 -m tools.newworld.place_designs sheets --out DIR    the outlines drawn, a sheet for each family, at one scale
 """
 from __future__ import annotations
@@ -26,7 +27,6 @@ import argparse
 import json
 import math
 import re
-import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -110,7 +110,8 @@ def kit_places(designs: list[dict], kits: list[dict]) -> dict[str, list[str]]:
     """Each kit's places: every kit-built place whose design uses it, and the others (drafted, the owner's, a source
     place) that the kit's row lists already."""
     built = {d["place_id"] for d in designs if d["method"] == "kit"}
-    uses = {k["id"]: {p for p in k["places"] if p not in built or k.get("kind", "family") != "family"} for k in kits}
+    asked = {i for d in designs for i in _kits(d)}                # a kit no design asks for yet (one split from another) says its own
+    uses = {k["id"]: {p for p in k["places"] if p not in built or k.get("kind", "family") != "family" or k["id"] not in asked} for k in kits}
     for d in designs:
         for k in set(_kits(d)) & set(uses):
             uses[k].add(d["place_id"])
@@ -118,10 +119,12 @@ def kit_places(designs: list[dict], kits: list[dict]) -> dict[str, list[str]]:
 
 
 def register(file: Path | None = None) -> list[dict]:
-    """The rows of the register of kits: a file of it, or the kit repository's main as last fetched."""
-    text = file.read_text(encoding="utf-8") if file else subprocess.run(
-        ["git", "-C", str(KIT_REPO), "show", "origin/main:kits/register.json"], capture_output=True, text=True, check=True).stdout
-    return json.loads(text)["kits"]
+    """The rows of the register of kits: a file of it, or each kit's row as it stands in the kit repository as last fetched
+    (which_kit.live: its own branch's while it is being made, else main's)."""
+    if file:
+        return json.loads(file.read_text(encoding="utf-8"))["kits"]
+    from tools.newworld import which_kit
+    return [{f: v for f, v in k.items() if f != "ref"} for k in which_kit.live(KIT_REPO).values()]
 
 
 def sync_kits(designs: list[dict], kits: list[dict], path: Path = KITS) -> int:

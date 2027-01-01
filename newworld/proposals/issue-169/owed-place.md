@@ -1,6 +1,6 @@
 # Main quest 5: what the next game session owes for Xal-Bok, Lake Ulaish and Truowa
 
-Nothing here is built. The steps are in order. Everything is for issue 169 (ask i169-2 is the site, i169-3 is Basket Willow).
+Nothing here is built. The steps are in order. Everything is for issue 169 (ask i169-3 is the site and Basket Willow).
 The lake monsters are measured against the lake bed's rule, not against the built ground, so step 3 begins with a measurement.
 
 ## 1. The world's names follow the record

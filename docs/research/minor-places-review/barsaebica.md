@@ -146,7 +146,7 @@ use them is in [the brief](../../briefs/minor-places-rewrite.md). A line "Review
 - One sentence: The lore has a book-attracting library over a Fenlord's tomb; here, because the call was never ended, it has burst the building.
 - Lore: story/lore/regions/shadowfen.md:73: "a book-attracting magical library (anachronistic volumes); tomb of a Fenlord"
 - Fails 6 marvel: design.surprise: a new book "about a stranger who woke in the hold of a barge ... later pages are blank" is a second magic of ours (prophecy).
-- Stays: Split half dome, hillside of books, tunnels and the white tomb halls.
+- Stays: Split half dome, the slope of its fallen half, the book stacks and the white tomb halls (the owner, 30 December 2026: a whole hill made of books "is a bit insane").
 - Must change: Cut the book about the player.
 
 ### Gemin (`gemin`)

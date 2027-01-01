@@ -285,7 +285,8 @@ def best_of(shots: list, n: int) -> list:
 def picture_of(place: str, room: str, folder: Path, out: Path, draft, views: int, held: bool = False) -> dict:
     got = json.loads((out / "taken.json").read_text())
     record = json.loads((folder / "room.json").read_text())
-    shots = best_of(got["shots"], views)
+    asked_for = folder / "eyes.json"        # the kit's own views of the room, in its order (kit_stills.py)
+    shots = json.loads(asked_for.read_text()) if held and asked_for.exists() else best_of(got["shots"], views)
     if not shots:                   # a picture with nothing of the room in it says nothing of it
         return dict(stills=[], undrawn=["no view of it shows anything that was placed"])
     shot = [shoot(place, None if draft else room, s, out / f"view{k + 1}.jpg") for k, s in enumerate(shots)]
@@ -350,7 +351,7 @@ def main(argv: list) -> int:
         if not theirs:
             made_for(src, todo)
     for n in todo:
-        for old in ("taken.json", "ops.json", "broke.txt"):         # a run that breaks leaves nothing of the last one to be taken for its own
+        for old in ("taken.json", "ops.json", "short.json", "broke.txt"):         # a run that breaks leaves nothing of the last one to be taken for its own
             (base / n / old).unlink(missing_ok=True)
 
     from tools.places.look.daemon import load_session
@@ -422,14 +423,16 @@ def main(argv: list) -> int:
         for n in (q for q in owed if not last[q].get("thinned")) if not got.get("left_for_owner") else ():       # the figures its run measured stand for exactly these rows: `count` reads no room again
             keep(dict(last[n], rows=roomkey.rows(place, n)))
         print(f"written: {len(owed)} rooms, {got.get('ops', 0)} strokes, {got.get('save')}" + (f"; left for the owner {got['left_for_owner']}" if got.get("left_for_owner") else ""), flush=True)
-    drawn = [n for n in clear if n in seen]
+    short = [n for n in names if n not in clear and "--held" in argv and (base / n / "short.json").exists()]      # drawn as far as it stands, and written nowhere
+    drawn = [n for n in names if n in seen and (n in clear or n in short)]
     if drawn:
         opened = not look._alive()
         _look(place, "reset")            # a session with an old run's strokes in it would strip the new one
         for n in drawn:
             t0 = time.time()
-            if not why and not last[n].get("written", True) and (base / n / "ops.json").exists():
-                _look(place, *(() if draft else ("in", n)), "op", str(base / n / "ops.json"))
+            ops = base / n / ("short.json" if n in short else "ops.json")
+            if not why and not last[n].get("written", True) and ops.exists():
+                _look(place, *(() if draft else ("in", n)), "op", str(ops))
             got = picture_of(place, n, src / n, base / n, draft, int(_of(argv, "--views", 2)), "--held" in argv)
             print(f"{n}: {len(got['stills'])} stills, {time.time() - t0:.1f} s" + "".join(f"\n  no picture: {w}" for w in got["undrawn"]), flush=True)
         if opened:                       # the look this run opened goes with it, its browser too

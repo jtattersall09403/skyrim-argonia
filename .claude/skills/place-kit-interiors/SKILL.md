@@ -112,7 +112,8 @@ or drops a player, which the place's agent marks (`place-kit-intake`, A fault th
 
 A room is ready to furnish when it offers what [rooms made to be furnished](../../../docs/design/rooms-for-furnishing.md) lists: its
 free walls and clear floor by use, every fixed fitting built in, nothing loose standing in it, and in `room.json` its arrival, checks,
-routes, views, reserves, `uses`, `built`, `fires` and `plants`. A room that lacks one goes back to the kit agents before it is furnished.
+routes, views, reserves, `uses`, `built`, `fires` and `plants`. Its `refs` are in metres with every `yaw` counter-clockwise, and it says `"ref_frame": "metres-ccw"`; the
+outside's rows are in game units and turn clockwise. A room that mixes the two goes back. A room that lacks one goes back to the kit agents before it is furnished.
 
 **Backs.** `~/.argonia/bin/heavy python -m tools.places.kit_backs <place> --rooms [Room1,Room2]` looks at each room from every half
 metre of its floor a person can reach, and lists each model of a kit that shows its back there: the shell, and every made piece of
@@ -150,7 +151,8 @@ the furnishing already set where the kit's would stand counts as the kit's.
 
 **Reserved spots.** The kit's `reserves` (a bed, a chest, a seat, a sentry's or a follower's spot, a cell's gate) are its spots for
 things of ours; they make nothing by themselves. `python -m tools.places.kit_intake spots <room dir>` lists a room's spots, read
-only: each role, where the thing's underside stands (the kit's reserve height is an underside, never an origin), its turn and its
+only: each role, where the thing's underside stands (never its origin): `position` for a thing on the floor, and `position` plus `extent[2]` for
+goods on a built top, with `head` metres free over them; its turn and its
 extent. Each is filled from what is authored for its room, placed by code: by `place-interiors` (beds, chests, seats), `place-stock` (what
 is in them), `place-light` and `place-story`.
 A spot of kind `thing` in the city's `spots.json` (a smith's workbench and smelter, a strongbox, an offering) is ground left free,

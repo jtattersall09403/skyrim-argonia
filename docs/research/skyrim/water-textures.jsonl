@@ -1,0 +1,266 @@
+{"texture": "effects\\gradients\\gradambfog01", "models": 50, "placed_on": 2756, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxwhitewater01", "models": 33, "placed_on": 2739, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\cloudtile", "models": 19, "placed_on": 2684, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\gradients\\gradwhitewater", "models": 27, "placed_on": 2451, "width": 512, "height": 128, "mips": 7, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\cloudtilelight", "models": 20, "placed_on": 2411, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fxsplash01sub", "models": 9, "placed_on": 2251, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\gradients\\gradsplash", "models": 9, "placed_on": 2251, "width": 256, "height": 128, "mips": 7, "format": "DXT5", "bytes": 43824}
+{"texture": "effects\\fxsteamthinanim", "models": 29, "placed_on": 1748, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544}
+{"texture": "effects\\gradients\\gradsteamthin", "models": 21, "placed_on": 1593, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\fxfluidtile01", "models": 22, "placed_on": 1531, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fluiddrops", "models": 23, "placed_on": 1386, "width": 128, "height": 64, "mips": 6, "format": "DXT5", "bytes": 11056}
+{"texture": "effects\\gradients\\gradwaterspec", "models": 14, "placed_on": 912, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxwatertile01", "models": 20, "placed_on": 904, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\gradients\\gradwhitewatersoft", "models": 22, "placed_on": 809, "width": 64, "height": 64, "mips": 6, "format": "DXT5", "bytes": 5600}
+{"texture": "effects\\fxfluidsub01", "models": 15, "placed_on": 666, "width": 512, "height": 256, "mips": 8, "format": "DXT5", "bytes": 174896}
+{"texture": "effects\\gradients\\gradripplestripe", "models": 6, "placed_on": 650, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxwaterdropripplestile", "models": 5, "placed_on": 626, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\fxcloudroundtilestrip", "models": 5, "placed_on": 621, "width": 128, "height": 2048, "mips": 7, "format": "DXT5", "bytes": 349696}
+{"texture": "effects\\fxfireanim04loop", "models": 9, "placed_on": 559, "width": 2048, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 2796336}
+{"texture": "effects\\gradients\\gradwhitewatermedsoftinv", "models": 8, "placed_on": 559, "width": 512, "height": 128, "mips": 7, "format": "DXT5", "bytes": 87520}
+{"texture": "landscape\\riverbededge", "models": 3, "placed_on": 548, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 512, "height": 512, "format": "DXT5"}}
+{"texture": "landscape\\riverbededge_n", "models": 3, "placed_on": 548, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "landscape\\mountains\\mountainslab01", "models": 4, "placed_on": 545, "width": 4096, "height": 4096, "mips": 12, "format": "DXT1", "bytes": 11184944, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 2048, "height": 2048, "format": "DXT5"}}
+{"texture": "landscape\\mountains\\mountainslab01_n", "models": 4, "placed_on": 545, "width": 4096, "height": 4096, "mips": 12, "format": "DXT5", "bytes": 22369760, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 4096, "height": 4096, "format": "DXT5"}}
+{"texture": "effects\\fxwatertile01_n", "models": 7, "placed_on": 539, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fxcloudroundtile", "models": 8, "placed_on": 535, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\fxwhitewater", "models": 6, "placed_on": 513, "width": 512, "height": 256, "mips": 8, "format": "DXT5", "bytes": 174896}
+{"texture": "effects\\fxwhitewater02", "models": 7, "placed_on": 500, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\vaportile01", "models": 15, "placed_on": 401, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "cubemaps\\quicksky_e", "models": 3, "placed_on": 383, "width": 32, "height": 32, "mips": 6, "format": "DXT1", "bytes": 4304}
+{"texture": "effects\\fluidsubsplatfilm", "models": 9, "placed_on": 371, "width": 512, "height": 1024, "mips": 9, "format": "DXT5", "bytes": 699184}
+{"texture": "effects\\fluiddrops02", "models": 10, "placed_on": 370, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\gradients\\gradsmokediss", "models": 9, "placed_on": 356, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\fxsteamthickanim", "models": 7, "placed_on": 344, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544}
+{"texture": "effects\\gradients\\gradsteamthick", "models": 6, "placed_on": 343, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxwatertile02_n", "models": 9, "placed_on": 289, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\gradients\\gradcobweb", "models": 4, "placed_on": 265, "width": 64, "height": 64, "mips": 6, "format": "DXT5", "bytes": 5600}
+{"texture": "effects\\fxfogheavy", "models": 6, "placed_on": 265, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "cubemaps\\testsky_e", "models": 9, "placed_on": 261, "width": 128, "height": 128, "mips": 8, "format": "DXT1", "bytes": 65744}
+{"texture": "effects\\fxwatertileflat_emask", "models": 7, "placed_on": 259, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\darkswirls", "models": 20, "placed_on": 221, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\rainsheettiny", "models": 20, "placed_on": 201, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\gradients\\gradambfogmisty01", "models": 29, "placed_on": 192, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\gradients\\gradwhitewatermedsoft", "models": 7, "placed_on": 181, "width": 512, "height": 128, "mips": 7, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\fxcloudroundtilenew", "models": 3, "placed_on": 177, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "landscape\\mountains\\mountainslab02_n", "models": 2, "placed_on": 166, "width": 4096, "height": 4096, "mips": 12, "format": "DXT5", "bytes": 22369760, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 4096, "height": 4096, "format": "DXT5"}}
+{"texture": "landscape\\mountains\\mountainslab02", "models": 2, "placed_on": 166, "width": 4096, "height": 4096, "mips": 12, "format": "DXT1", "bytes": 11184944, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 2048, "height": 2048, "format": "DXT5"}}
+{"texture": "dlc01\\effects\\sccloudtilelight", "models": 2, "placed_on": 164, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\dusttiny", "models": 10, "placed_on": 156, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxslowdusttiny", "models": 1, "placed_on": 150, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxfog01tile", "models": 6, "placed_on": 128, "width": 1024, "height": 512, "mips": 9, "format": "DXT5", "bytes": 699184}
+{"texture": "effects\\cloudtileflat_n", "models": 9, "placed_on": 122, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\gradients\\gradblueflame01", "models": 5, "placed_on": 112, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\darkswirls_n", "models": 6, "placed_on": 112, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\glowsoft01", "models": 5, "placed_on": 111, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "cubemaps\\shinybright_e", "models": 5, "placed_on": 102, "width": 32, "height": 32, "mips": 6, "format": "DXT1", "bytes": 4304}
+{"texture": "effects\\fxfluidstream01", "models": 5, "placed_on": 102, "width": 256, "height": 512, "mips": 8, "format": "DXT5", "bytes": 174896}
+{"texture": "effects\\fxfluidtile_sub", "models": 2, "placed_on": 99, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "white", "models": 1, "placed_on": 92, "width": 32, "height": 32, "mips": 5, "format": "DXT1", "bytes": 816}
+{"texture": "effects\\fxfluidstream01_n", "models": 2, "placed_on": 92, "width": 256, "height": 512, "mips": 8, "format": "DXT5", "bytes": 174896}
+{"texture": "dlc01\\clutter\\chauruscocoon\\cocoon", "models": 1, "placed_on": 92, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "dlc01\\clutter\\chauruscocoon\\cocoon_n", "models": 1, "placed_on": 92, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "architecture\\farmhouse\\woodpost02_n", "models": 3, "placed_on": 90, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544}
+{"texture": "architecture\\farmhouse\\woodpost02", "models": 3, "placed_on": 90, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT1"}}
+{"texture": "architecture\\farmhouse\\woodwall01_n", "models": 2, "placed_on": 89, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT5"}}
+{"texture": "architecture\\farmhouse\\woodwall01", "models": 2, "placed_on": 89, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT1"}}
+{"texture": "effects\\vaportilenormal_n", "models": 5, "placed_on": 87, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\water_v2_n", "models": 4, "placed_on": 86, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\poisonswirls3_white", "models": 4, "placed_on": 86, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fxvolwatertile01_n", "models": 5, "placed_on": 77, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fxembers", "models": 7, "placed_on": 76, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\cloudtest", "models": 6, "placed_on": 60, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "cubemaps\\bloodshinybright_e", "models": 6, "placed_on": 56, "width": 32, "height": 32, "mips": 6, "format": "DXT1", "bytes": 4304}
+{"texture": "effects\\gradients\\gradhotcoals", "models": 6, "placed_on": 54, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\fx_ichorbarrel", "models": 2, "placed_on": 54, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fxwatertileflat_n", "models": 13, "placed_on": 50, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "architecture\\farmhouse\\rope01", "models": 4, "placed_on": 44, "width": 2048, "height": 128, "mips": 7, "format": "DXT1", "bytes": 174912}
+{"texture": "clutter\\blacksmith\\blacksmithanvil01_n", "models": 4, "placed_on": 44, "width": 2048, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 2796336}
+{"texture": "effects\\fxwatertileflat_d", "models": 4, "placed_on": 44, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\iceshards01", "models": 4, "placed_on": 44, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\gradients\\gradflame01", "models": 4, "placed_on": 44, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\gradients\\gradgreybeardteach", "models": 4, "placed_on": 44, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "clutter\\blacksmith\\blacksmithforge01_n", "models": 4, "placed_on": 44, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "cubemaps\\shinycontrastflames_e", "models": 4, "placed_on": 44, "width": 32, "height": 32, "mips": 6, "format": "DXT1", "bytes": 4304}
+{"texture": "clutter\\blacksmith\\blacksmithanvil01", "models": 4, "placed_on": 44, "width": 2048, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 2796336}
+{"texture": "effects\\glowslightflash", "models": 4, "placed_on": 44, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "clutter\\blacksmith\\blacksmithbellows01_n", "models": 4, "placed_on": 44, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "architecture\\farmhouse\\rope01_n", "models": 4, "placed_on": 44, "width": 2048, "height": 128, "mips": 7, "format": "DXT5", "bytes": 349696}
+{"texture": "clutter\\blacksmith\\blacksmithforge01", "models": 4, "placed_on": 44, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "clutter\\blacksmith\\blacksmithbellows01", "models": 4, "placed_on": 44, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "clutter\\common\\hotiron01_n", "models": 3, "placed_on": 43, "width": 128, "height": 32, "mips": 5, "format": "DXT5", "bytes": 5600}
+{"texture": "clutter\\common\\hotiron01_g", "models": 3, "placed_on": 43, "width": 256, "height": 64, "mips": 6, "format": "DXT1", "bytes": 11056}
+{"texture": "clutter\\common\\hotiron01", "models": 3, "placed_on": 43, "width": 512, "height": 128, "mips": 7, "format": "DXT1", "bytes": 43824}
+{"texture": "architecture\\farmhouse\\stonewall01", "models": 1, "placed_on": 41, "width": 4096, "height": 4096, "mips": 12, "format": "DXT1", "bytes": 11184944, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT1"}}
+{"texture": "architecture\\farmhouse\\stonewall01_n", "models": 1, "placed_on": 41, "width": 4096, "height": 4096, "mips": 12, "format": "DXT5", "bytes": 22369760, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "32-bit"}}
+{"texture": "effects\\gradients\\gradbloodblack", "models": 4, "placed_on": 38, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\rain4", "models": 1, "placed_on": 34, "width": 256, "height": 256, "mips": 8, "format": "DXT1", "bytes": 43824}
+{"texture": "clutter\\dwemer\\ichorbarrel01_n", "models": 2, "placed_on": 32, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "clutter\\dwemer\\ichorbarrel01", "models": 2, "placed_on": 32, "width": 512, "height": 512, "mips": 9, "format": "DXT1", "bytes": 174896}
+{"texture": "gray", "models": 2, "placed_on": 32, "width": 32, "height": 32, "mips": 5, "format": "DXT1", "bytes": 816}
+{"texture": "effects\\gradients\\gradfogdisssoft", "models": 3, "placed_on": 30, "width": 256, "height": 128, "mips": 7, "format": "DXT5", "bytes": 43824}
+{"texture": "blood\\decalsbloodsplatter01_n", "models": 4, "placed_on": 28, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc01\\effects\\decalsfxbloodsplatter", "models": 4, "placed_on": 28, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\ectopile01", "models": 1, "placed_on": 27, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxwatertile01_subtlen", "models": 1, "placed_on": 27, "in_the_game": false, "our_game_draws": "nobody ships it"}
+{"texture": "effects\\fxwaterdropripplestile_less", "models": 1, "placed_on": 24, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\darkswirlsinvert_n", "models": 3, "placed_on": 24, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\poisonswirls", "models": 2, "placed_on": 23, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fxsplash02sub_whiteralpha", "models": 1, "placed_on": 22, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "dlc01\\clutter\\meadery\\meadbarrel01_bloody", "models": 2, "placed_on": 22, "width": 512, "height": 512, "mips": 9, "format": "DXT1", "bytes": 174896}
+{"texture": "clutter\\meadery\\meadbarrel01_n", "models": 2, "placed_on": 22, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "effects\\fluidsplatsub01", "models": 2, "placed_on": 16, "width": 1024, "height": 512, "mips": 9, "format": "DXT5", "bytes": 699184}
+{"texture": "effects\\fxglowspotlinearalpha", "models": 2, "placed_on": 14, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "clutter\\quest\\da13pustule01", "models": 1, "placed_on": 14, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "clutter\\quest\\da13pustule01_g", "models": 1, "placed_on": 14, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "clutter\\quest\\da13pustule01_n", "models": 1, "placed_on": 14, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "effects\\dusttiny_dimmer", "models": 11, "placed_on": 14, "width": 128, "height": 128, "mips": 7, "format": "DXT1", "bytes": 11056}
+{"texture": "effects\\rainsheettiny_dim", "models": 11, "placed_on": 14, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\cloudtilelight_dim", "models": 10, "placed_on": 13, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664, "our_game_draws": {"from": "mod:journey-to-baan-malur", "width": 512, "height": 512, "format": "DXT5"}}
+{"texture": "dlc01\\clutter\\wavyturbulence01", "models": 3, "placed_on": 12, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "black", "models": 6, "placed_on": 12, "width": 32, "height": 32, "mips": 5, "format": "DXT1", "bytes": 816}
+{"texture": "effects\\smokeparticles01", "models": 1, "placed_on": 10, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "dlc01\\effects\\gradients\\gradlavabubble", "models": 2, "placed_on": 10, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\fxfluidtile01blur", "models": 3, "placed_on": 10, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "dlc01\\architecture\\snowelfruins\\sewayshrinefont01", "models": 2, "placed_on": 9, "width": 256, "height": 512, "mips": 8, "format": "DXT5", "bytes": 174896}
+{"texture": "dlc01\\architecture\\snowelfruins\\sewayshrinefont01_em", "models": 2, "placed_on": 9, "width": 128, "height": 256, "mips": 7, "format": "DXT5", "bytes": 43824}
+{"texture": "dlc01\\architecture\\snowelfruins\\sewayshrinefont01_n", "models": 2, "placed_on": 9, "width": 512, "height": 1024, "mips": 9, "format": "DXT5", "bytes": 699184}
+{"texture": "dlc01\\effects\\ripple01_n", "models": 2, "placed_on": 9, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\smokespiralstatic01", "models": 1, "placed_on": 8, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "dlc01\\cubemaps\\sewayshrine01_e", "models": 1, "placed_on": 7, "width": 128, "height": 128, "mips": 8, "format": "DXT1", "bytes": 65744}
+{"texture": "dungeons\\caves\\cavebasewall05", "models": 1, "placed_on": 6, "width": 2048, "height": 2048, "mips": 11, "format": "DXT1", "bytes": 2796336}
+{"texture": "dungeons\\caves\\cavebaseground01", "models": 1, "placed_on": 6, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "dungeons\\caves\\cavebasewall05_n", "models": 1, "placed_on": 6, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544}
+{"texture": "dungeons\\caves\\cavebaseground01_n", "models": 1, "placed_on": 6, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "clutter\\woodmetalstrip02_n", "models": 2, "placed_on": 6, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "clutter\\woodmetalstrip02", "models": 2, "placed_on": 6, "width": 512, "height": 512, "mips": 9, "format": "DXT1", "bytes": 174896}
+{"texture": "effects\\magiccaustictile", "models": 8, "placed_on": 5, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "dungeons\\ridgedstone07_n", "models": 4, "placed_on": 4, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 512, "height": 512, "format": "DXT5"}}
+{"texture": "dungeons\\ridgedstone07", "models": 4, "placed_on": 4, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT1"}}
+{"texture": "cubemaps\\ore_ebony_e", "models": 2, "placed_on": 3, "width": 32, "height": 32, "mips": 6, "format": "DXT1", "bytes": 4304}
+{"texture": "dlc01\\cubemaps\\sefont01_e", "models": 2, "placed_on": 3, "width": 1024, "height": 1024, "mips": 11, "format": "32-bit", "bytes": 33554552}
+{"texture": "effects\\fxfluidstream01_lessspots", "models": 3, "placed_on": 3, "width": 256, "height": 512, "mips": 8, "format": "DXT5", "bytes": 174896}
+{"texture": "dungeons\\ridgedstonewall02_n", "models": 3, "placed_on": 3, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dungeons\\scrollworktrim01", "models": 3, "placed_on": 3, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "clutter\\scrollworktrim02_g", "models": 3, "placed_on": 3, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "clutter\\katariahclutter01", "models": 1, "placed_on": 2, "width": 512, "height": 512, "mips": 9, "format": "DXT1", "bytes": 174896}
+{"texture": "clutter\\ingredients\\bonemeal_n", "models": 1, "placed_on": 2, "width": 64, "height": 64, "mips": 6, "format": "DXT5", "bytes": 5600}
+{"texture": "cubemaps\\chitin_e", "models": 1, "placed_on": 2, "width": 32, "height": 32, "mips": 6, "format": "DXT1", "bytes": 4304}
+{"texture": "cubemaps\\ore_silver_e", "models": 1, "placed_on": 2, "width": 32, "height": 32, "mips": 6, "format": "DXT1", "bytes": 4304}
+{"texture": "clutter\\soulgem\\soulgemblack", "models": 1, "placed_on": 2, "width": 512, "height": 1024, "mips": 9, "format": "DXT1", "bytes": 349656}
+{"texture": "clutter\\sovngardeclutter01_n", "models": 1, "placed_on": 2, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "clutter\\soulgem\\soulgemcommon_n", "models": 1, "placed_on": 2, "width": 512, "height": 1024, "mips": 9, "format": "DXT5", "bytes": 699184}
+{"texture": "clutter\\ingredients\\bonemeal", "models": 1, "placed_on": 2, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\gradients\\gradpurple05", "models": 2, "placed_on": 2, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxfluidstream01_lessspots_blur", "models": 3, "placed_on": 2, "width": 256, "height": 512, "mips": 8, "format": "DXT5", "bytes": 174896}
+{"texture": "effects\\gradients\\gradflamethin01", "models": 2, "placed_on": 2, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "dungeons\\ridgedstone04_n", "models": 2, "placed_on": 2, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT5"}}
+{"texture": "dungeons\\ridgedstone02a", "models": 2, "placed_on": 2, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT5"}}
+{"texture": "dungeons\\ridgedstone05", "models": 2, "placed_on": 2, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT1"}}
+{"texture": "dungeons\\ridgedstone01", "models": 2, "placed_on": 2, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT1"}}
+{"texture": "dungeons\\scrollworktrim01_n", "models": 2, "placed_on": 2, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dungeons\\ridgedstone01_n", "models": 2, "placed_on": 2, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 512, "height": 512, "format": "DXT5"}}
+{"texture": "dungeons\\ridgedstonewall02", "models": 2, "placed_on": 2, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "clutter\\scrollworktrim02_n", "models": 2, "placed_on": 2, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "effects\\gradients\\gradturnmagic", "models": 2, "placed_on": 2, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxglowysparksmoving", "models": 2, "placed_on": 2, "width": 64, "height": 64, "mips": 6, "format": "DXT5", "bytes": 5600}
+{"texture": "effects\\gradients\\gradsteamthin_black", "models": 2, "placed_on": 2, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "default_n", "models": 3, "placed_on": 2, "width": 4, "height": 4, "mips": 2, "format": "DXT5", "bytes": 160}
+{"texture": "architecture\\whiterun\\wrwoodbeam01_n", "models": 2, "placed_on": 2, "width": 512, "height": 1024, "mips": 9, "format": "DXT5", "bytes": 699184, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 512, "height": 1024, "format": "DXT5"}}
+{"texture": "architecture\\whiterun\\wrwoodbeam01", "models": 2, "placed_on": 2, "width": 1024, "height": 2048, "mips": 10, "format": "DXT1", "bytes": 1398232, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 512, "height": 1024, "format": "DXT1"}}
+{"texture": "effects\\foamtile01", "models": 1, "placed_on": 1, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "clutter\\ruins\\ruinschair01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "clutter\\skeletonkey\\skeletonkey_g", "models": 1, "placed_on": 1, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "clutter\\ruins\\ruinschair01", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "effects\\gradients\\gradpurple01", "models": 1, "placed_on": 1, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "clutter\\blackpool\\blackpool_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dungeons\\dwemerruins\\dwemetaltiles03", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "clutter\\skeletonkey\\skeletonkey", "models": 1, "placed_on": 1, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "dungeons\\dwemerruins\\dwemetaltiles03_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "clutter\\skeletonkey\\skeletonkey_n", "models": 1, "placed_on": 1, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "clutter\\blackpool\\blackpool_g", "models": 1, "placed_on": 1, "width": 256, "height": 256, "mips": 8, "format": "DXT1", "bytes": 43824}
+{"texture": "clutter\\blackpool\\blackpool", "models": 1, "placed_on": 1, "width": 2048, "height": 2048, "mips": 11, "format": "DXT1", "bytes": 2796336}
+{"texture": "dungeons\\dwemerruins\\dwestonestairs01", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184, "our_game_draws": {"from": "mod:bmv", "width": 1024, "height": 1024, "format": "DXT1"}}
+{"texture": "effects\\fxdustpile_n", "models": 1, "placed_on": 1, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\gradients\\gradsummonvalordepth", "models": 1, "placed_on": 1, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\whitecircle", "models": 1, "placed_on": 1, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\stripparticledark", "models": 1, "placed_on": 1, "width": 256, "height": 128, "mips": 7, "format": "DXT5", "bytes": 43824}
+{"texture": "clutter\\shrineofboethiah_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "clutter\\shrineofboethiah", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "dungeons\\dwemerruins\\dwestonestairs01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dungeons\\ridgedstone06_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT5"}}
+{"texture": "effects\\gradients\\gradbloodblackdragonrend", "models": 1, "placed_on": 1, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\darkswirlstripparts2", "models": 1, "placed_on": 1, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "dungeons\\ridgedstone06", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT5"}}
+{"texture": "effects\\gradients\\gradsummonvalorbright", "models": 1, "placed_on": 1, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "dlc01\\architecture\\snowelfruins\\seruinswall01", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc01\\architecture\\snowelfruins\\seruinswall01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc01\\clutter\\aurielstatue\\pedestal", "models": 1, "placed_on": 1, "width": 512, "height": 512, "mips": 9, "format": "DXT1", "bytes": 174896}
+{"texture": "dlc01\\architecture\\snowelfruins\\seruinsmarble01", "models": 2, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc01\\architecture\\snowelfruins\\seruinsfloor01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc01\\clutter\\aurielstatue\\seruinspuzzlestar_n", "models": 1, "placed_on": 1, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "clutter\\dawnbreakerpedestal\\crystal", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "dlc01\\architecture\\snowelfruins\\seruinsmarble01_n", "models": 2, "placed_on": 1, "width": 1024, "height": 1024, "mips": 11, "format": "DXT5", "bytes": 1398256, "our_game_draws": {"from": "bsa:unofficial skyrim special edition patch - textures.bsa", "width": 1024, "height": 1024, "format": "DXT5"}}
+{"texture": "clutter\\dawnbreakerpedestal\\crystal_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc01\\effects\\seruinwater01", "models": 1, "placed_on": 1, "width": 128, "height": 512, "mips": 7, "format": "DXT5", "bytes": 87520}
+{"texture": "dlc01\\cubemaps\\sedoorsun01_e", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 11, "format": "32-bit", "bytes": 33554552}
+{"texture": "dlc01\\architecture\\snowelfruins\\seruinswall01_em", "models": 1, "placed_on": 1, "width": 512, "height": 512, "mips": 9, "format": "DXT1", "bytes": 174896}
+{"texture": "dlc01\\architecture\\snowelfruins\\seruinsfloor01", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "effects\\gradients\\gradblood02", "models": 1, "placed_on": 1, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "dlc01\\effects\\dlc1batsatlas", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "effects\\fxthinspinbitanim01", "models": 1, "placed_on": 1, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "dlc02\\architecture\\ravenrock\\dlc2rrbuildings02", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc02\\architecture\\ravenrock\\dlc2rrbuildings01", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc02\\architecture\\ravenrock\\dlc2rrbuildings02_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc02\\architecture\\ravenrock\\dlc2rrbuildings01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc02\\dungeons\\apocrypha\\fishmanstatue01", "models": 4, "placed_on": 1, "width": 512, "height": 1024, "mips": 9, "format": "DXT5", "bytes": 699184}
+{"texture": "dlc02\\dungeons\\apocrypha\\fishmanstatue01_n", "models": 4, "placed_on": 1, "width": 512, "height": 1024, "mips": 9, "format": "DXT5", "bytes": 699184}
+{"texture": "dungeons\\ridgedstonefloor01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dungeons\\ridgedstonewall01", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dungeons\\ridgedstonewall01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dungeons\\ridgedstonefloor01", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "effects\\darkswirlstripparts", "models": 1, "placed_on": 1, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "dungeons\\ridgedstonestairs01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dungeons\\ridgedstonestairs01", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "clutter\\scrollworktrim02", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "dlc02\\effects\\gradients\\gradkolbjornritual01", "models": 1, "placed_on": 1, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "actors\\alduin\\alduin_m", "models": 1, "placed_on": 1, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544}
+{"texture": "actors\\alduin\\alduin", "models": 1, "placed_on": 1, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544}
+{"texture": "effects\\fxsparkfieldgray", "models": 1, "placed_on": 1, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "actors\\alduin\\alduin_n", "models": 1, "placed_on": 1, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544}
+{"texture": "effects\\fxbubbles_n", "models": 1, "placed_on": 1, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fxbubbles", "models": 1, "placed_on": 1, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\gradients\\gradsteamthick_blacklit", "models": 1, "placed_on": 1, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\gradients\\gradsteamthin_blacklit", "models": 1, "placed_on": 1, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "architecture\\whiterun\\wrcitywall01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT5"}}
+{"texture": "architecture\\whiterun\\wrcitywall01", "models": 1, "placed_on": 1, "width": 2048, "height": 2048, "mips": 11, "format": "DXT1", "bytes": 2796336, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT1"}}
+{"texture": "architecture\\whiterun\\wrskyforge01_n", "models": 1, "placed_on": 1, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 2048, "height": 2048, "format": "DXT5"}}
+{"texture": "architecture\\whiterun\\wrbrazier01_n", "models": 1, "placed_on": 1, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 512, "height": 512, "format": "DXT5"}}
+{"texture": "architecture\\whiterun\\wrstoneblocks01", "models": 1, "placed_on": 1, "width": 2048, "height": 2048, "mips": 11, "format": "DXT1", "bytes": 2796336, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT1"}}
+{"texture": "architecture\\whiterun\\wrskyforge01", "models": 1, "placed_on": 1, "width": 2048, "height": 2048, "mips": 11, "format": "DXT1", "bytes": 2796336, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 2048, "height": 2048, "format": "DXT1"}}
+{"texture": "architecture\\whiterun\\wrbrazier01", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 512, "height": 512, "format": "DXT1"}}
+{"texture": "architecture\\whiterun\\wrstoneblocks01_n", "models": 1, "placed_on": 1, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 1024, "height": 1024, "format": "DXT5"}}
+{"texture": "effects\\lightglarerainbow", "models": 1, "placed_on": 0, "width": 256, "height": 512, "mips": 8, "format": "DXT5", "bytes": 174896}
+{"texture": "effects\\gradients\\gradwhitchlight", "models": 1, "placed_on": 0, "width": 64, "height": 64, "mips": 6, "format": "DXT5", "bytes": 5600}
+{"texture": "dlc01\\architecture\\snowelfruins\\seruinsmarble01_g", "models": 1, "placed_on": 0, "width": 1024, "height": 1024, "mips": 10, "format": "DXT1", "bytes": 699184}
+{"texture": "effects\\glacierslabsmall_n", "models": 1, "placed_on": 0, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\gradients\\graddragondissolvemagic", "models": 1, "placed_on": 0, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fxdirtblastatlas", "models": 1, "placed_on": 0, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664}
+{"texture": "effects\\fxsmokesoftsub01", "models": 1, "placed_on": 0, "width": 2048, "height": 2048, "mips": 11, "format": "DXT5", "bytes": 5592544}
+{"texture": "effects\\gradients\\graddirt", "models": 1, "placed_on": 0, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\gradients\\gradsteamthick_brown", "models": 1, "placed_on": 0, "width": 128, "height": 128, "mips": 7, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxdirtrockanim", "models": 1, "placed_on": 0, "width": 512, "height": 256, "mips": 8, "format": "DXT5", "bytes": 174896}
+{"texture": "effects\\magicsquiggles01", "models": 1, "placed_on": 0, "width": 1024, "height": 1024, "mips": 10, "format": "DXT5", "bytes": 1398240}
+{"texture": "effects\\gradients\\gradsmokedisssoft", "models": 1, "placed_on": 0, "width": 256, "height": 256, "mips": 8, "format": "DXT5", "bytes": 87520}
+{"texture": "actors\\icewraith\\icewraith_b", "models": 1, "placed_on": 0, "width": 256, "height": 256, "mips": 8, "format": "DXT1", "bytes": 43824, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 256, "height": 256, "format": "DXT1"}}
+{"texture": "actors\\icewraith\\icewraith_n", "models": 1, "placed_on": 0, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 512, "height": 512, "format": "DXT5"}}
+{"texture": "cubemaps\\chrome_e", "models": 1, "placed_on": 0, "width": 32, "height": 32, "mips": 6, "format": "DXT1", "bytes": 4304}
+{"texture": "actors\\icewraith\\icewraith", "models": 1, "placed_on": 0, "width": 512, "height": 512, "mips": 9, "format": "DXT5", "bytes": 349664, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 512, "height": 512, "format": "DXT5"}}
+{"texture": "actors\\icewraith\\icewraith_m", "models": 1, "placed_on": 0, "width": 256, "height": 256, "mips": 8, "format": "DXT1", "bytes": 43824, "our_game_draws": {"from": "mod:tropical-skyrim-sse", "width": 256, "height": 256, "format": "DXT1"}}
+{"texture": "effects\\gradients\\gradsmokelinesdissipate", "models": 1, "placed_on": 0, "width": 512, "height": 128, "mips": 7, "format": "DXT5", "bytes": 87520}
+{"texture": "effects\\gradients\\gradicestorm", "models": 1, "placed_on": 0, "width": 256, "height": 64, "mips": 6, "format": "DXT5", "bytes": 21984}
+{"texture": "effects\\fxfluidstream01_g", "models": 1, "placed_on": 0, "width": 256, "height": 512, "mips": 8, "format": "DXT1", "bytes": 87512}
+{"texture": "cubemaps\\bronze_e", "models": 1, "placed_on": 0, "width": 32, "height": 32, "mips": 6, "format": "DXT1", "bytes": 4304}
+{"texture": "effects\\fxwaterfallwhitestriplite", "models": 1, "placed_on": 0, "width": 64, "height": 2048, "mips": 6, "format": "DXT5", "bytes": 174976}
+{"texture": "effects\\fxfluidstreamdripatlus", "models": 1, "placed_on": 0, "width": 64, "height": 512, "mips": 6, "format": "DXT5", "bytes": 43840}
+{"texture": "effects\\fxfluidstreamatlus", "models": 1, "placed_on": 0, "width": 256, "height": 512, "mips": 8, "format": "DXT5", "bytes": 174896}

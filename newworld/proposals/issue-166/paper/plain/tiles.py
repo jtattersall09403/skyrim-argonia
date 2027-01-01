@@ -301,7 +301,7 @@ def torch():
     drawn = [tuple(map(float, q)) for q in re.findall(r"\[([\d.]+), ([\d.]+), ([\d.]+)\]", re.search(r'"pole".*?patrol: \[(.*?)\]\.map', f)[1] + "]")]
     there = [(x - .5, y - .5) for x, y in ROUND]
     assert [q[:2] for q in drawn] == [(round(x, 2), round(y, 2)) for x, y in there + there[-2:0:-1]] and (drawn[0][2], drawn[3][2]) == STANDS and f"pace: {PACE}" in f
-    lip, top, (mx, my) = 63, -12, ROUND[-1]
+    lip, top, (mx, _my) = 63, -12, ROUND[-1]
     for name, (x0, floor) in STEPS.items():
         for x in (x0 + .3, x0 + .7):
             for y in (24.3, 24.7):                                                         # the eye, 1.6 m over the step. The lip hides what's behind the plane x = 63 below the top

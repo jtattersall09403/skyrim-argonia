@@ -7,7 +7,8 @@ description: A kit-built place's outside finished to run as Skyrim's towns run -
 
 The last part of step 2a of the place path ([place-system](../place-system/SKILL.md)), over the pieces `place-kit-intake` placed. How a
 kit is built cheap in the first place is [skyrim-asset-methods](../../../docs/design/skyrim-asset-methods.md); how a refused model goes
-back is `place-kit-session`, A fault goes back to the kit.
+back is `place-kit-session`, A fault goes back to the kit; the cure is made in the kit's own part, for every place that uses it, since no kit is
+made for one place alone (the same skill, "Use, extend or make new").
 
 | # | Step | When |
 |---|---|---|

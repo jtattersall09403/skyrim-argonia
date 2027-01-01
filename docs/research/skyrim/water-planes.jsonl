@@ -1,0 +1,11 @@
+{"model": "aaaship\\interiors\\bucketwater.nif", "planes": {"aaaShipBucketWater": "PuddleWater"}}
+{"model": "aaaship\\water.nif", "planes": {"aaaShipWater": "DefaultWater", "aashipWater": "DefaultWater"}}
+{"model": "architecture\\markarth\\water\\markarthwatersystemstream.nif", "planes": {"MarkarthWaterSystemStream": "MarkarthWaterFlow"}}
+{"model": "architecture\\whiterun\\wreffects\\wrgreathouseplatform01river01.nif", "planes": {"WRGreatHousePlatform01River01ACT": "WRWaterFlow"}}
+{"model": "architecture\\whiterun\\wreffects\\wrmainroadplainsriver01.nif", "planes": {"WRMainRoadPlainsRiver01ACT": "WRWaterFlow"}}
+{"model": "architecture\\whiterun\\wreffects\\wrstairswater01river01.nif", "planes": {"WRStairsWater01River01ACT": "WRWaterFlow"}}
+{"model": "architecture\\whiterun\\wrterrain\\wrwaterpool01.nif", "planes": {"WRWaterPool01USSEPRevertedIntentionallyBug34771": "WRWaterType"}}
+{"model": "dlc02\\furniture\\tentacledeath\\apofakewater.nif", "planes": {"XanmeerBasinWater": "DefaultIntWaterWaistHeightStill"}}
+{"model": "water\\water1024.nif", "planes": {"WB_IllusionNightmare_DeliverUntoVaermina_Water": "WB_TwilightZone_Water", "Water1024WRUSSEPRevertedIntentionallyBug34771": "WRWaterType", "Water1024HistSap": "DefaultHistSapWater", "ccBGSSSE025_Water1024MurkyFlow2": "ccBGSSSE025_MurkyWaterFlow2", "ccBGSSSE025_Water1024MurkyFlow": "ccBGSSSE025_MurkyWaterFlow"}}
+{"model": "water\\water1024animreflect.nif", "planes": {"EVGSirenWater061024": "EVGIntWaterWaistHeightVision", "EVGSirenWater031024": "EVGIntWaterWaistHeightVision", "EVGSirenWater1024": "EVGIntWaterWaistHeightStill"}}
+{"model": "water\\waterpuddle01.nif", "planes": {"WaterPuddleHist": "DefaultHistSapWater", "WaterPuddleIchor": "DefaultIchorWater", "ccBGSSSE025_WaterPuddle": "MurkyWater"}}
