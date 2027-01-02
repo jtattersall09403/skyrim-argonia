@@ -2237,7 +2237,7 @@ Gideon is a walled city. Gideon, Castle Giovesse with its hamlet, and Gideon Sou
 
 "On the menu pointer: do the talon, make it the same colour as the font (and the elder scrolls Argonia heading). Font use IM Fell Double Pica"
 
-The main menu's selector is the talon (`newworld/sources/art/menus.json` `selector.mark`), drawn in the heading's cream, (233,227,208), and the list's lettering is set in the same cream, so the font, the heading and the pointer are one colour; the unchosen entries keep Skyrim's own dimming. The menu's list, and every menu text we restyle that uses the start menu's face, is set in IM Fell Double Pica. The loading screens' fact keeps Alegreya Italic, as he ruled on #128.
+The main menu's selector is the talon (`newworld/sources/art/menus.json` `selector.mark`), drawn in the heading's cream, (233,227,208), and the list's lettering is set in the same cream, so the font, the heading and the pointer are one colour; the unchosen entries keep Skyrim's own dimming. The menu's list, and every menu text we restyle that uses the start menu's face, is set in IM Fell Double Pica. Every other text in the game is in the same face (2027-01-02).
 
 ## 2026-12-18: the menu lettering is cream, and the entries are in Proper case (chat, ask:menu-talon-and-font)
 
@@ -2988,3 +2988,12 @@ Of "The long floor": "That pillars 3D puzzle is excellent! That's a great exampl
 ## 2027-01-01: Bell Station is renamed, and its diving bells go (issue 166's review page)
 
 "This whole place is kind of dumb and very non Argonian. I overrule my earlier thing accepting a company casting bells for divers. Change the name of this place to something else and change it's visual identity and get rid of all the diving bell stuff." It overrules his earlier yes to a company that casts bells for divers. Recorded on 2027-01-02, when his answers on that page were found unread. The work is in the next game session's brief, section 7.
+
+## 2027-01-02: the next game session's orders (#131)
+
+- "Implement the "starts" of each of the major factions that are based in places we have already completely built or will have built by the end of this session (I.e. only do this for ones based in somewhere already built). ... Implement up to and including each of  them being joinable, but don't implement their quests yet beyond that." The rule: Each major faction whose home is built is made joinable in the way its approved story line says, up to and including the joining; none of its later quests is built with it.
+- "The riddle side quests off the main quest that reward you with items that help with the final fight - when do they start? Their starts need to be built as part of building each main quest going forward - should happen without me needing to remember or tell agents to do it." The rule: The start of each riddle side quest (main-plot, section 6) is built with the main quest it follows; the quest skills and a check ask for it, so that nobody has to remember.
+- "Priority order: prioritise getting things working in the game in the order in which you meet them in the main quest." The rule: Work for the game is ordered by when the player meets it in the main quest.
+- "You will be testing as a developer not as a player - e.g. when you step on something you're supposed to fall through, do you fall through it; do the swinging blades swing and do damage; when the chain is pulled, does the water level rise - etc. use console commands." The rule: Dungeon puzzles and traps are proven off the game as far as can be, then walked by an agent as a developer: teleport, console, simple interaction and logs, never precise timing. The owner tests the gameplay.
+- "Change all font everywhere to the one I chose." The rule: Every text in the game is set in IM Fell Double Pica (his choice of 2026-12-18), the loading screens' facts too, which were in Alegreya Italic.
+- "Make an icon in the style of our other icons to replace the cursor on the world map." The rule: The world map's cursor is an icon of ours in the style of our map markers.
