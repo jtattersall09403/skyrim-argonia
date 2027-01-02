@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -55,9 +56,16 @@ def faults(place: str, card: dict, root: Path = ROOT) -> list[str]:
     return out
 
 
+def name(card: dict, root: Path = ROOT) -> str:
+    """The dungeon's name as its own page gives it."""
+    f = root / card["page"]["words"]
+    found = re.search(r'\bname: *"([^"]+)"', f.read_text()) if f.is_file() else None
+    return found.group(1) if found else ""
+
+
 def entry(place: str, card: dict) -> dict:
     """What a page knows of a dungeon before it's opened."""
-    return {"place": place, "id": Path(card["page"]["map"]).stem, "kind": card["kind"][0].upper() + card["kind"][1:], "length": card.get("length", ""),
+    return {"place": place, "name": name(card), "id": Path(card["page"]["map"]).stem, "kind": card["kind"][0].upper() + card["kind"][1:], "length": card.get("length", ""),
             "status": STATUS.get(card.get("state"), ""), "rooms": [Path(r).name for r in card["page"].get("rooms") or []]}
 
 
