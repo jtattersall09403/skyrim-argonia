@@ -33,5 +33,13 @@
   {"branch": "build/coldbrine-marshgate", "log": "cities/coldbrine/progress/WORKLOG.md", "item": "outside", "not": "The mine|pans|yard"}]},
  {"id": "imperial-ruin-m7-m61", "name": "Calvian Waystation", "owner": ["people", "furnishing"], "kit": []},
  {"id": "helstrom", "name": "Helstrom", "owner": ["people", "furnishing"], "kit": [],
-  "as_is": "I know it probably isn't as good as our other new places but I don't mind it. Leave it as it is, other than the things I specifically asked to be updated for it on the issue. (owner, chat, 2026-12-25)"}
+  "as_is": "I know it probably isn't as good as our other new places but I don't mind it. Leave it as it is, other than the things I specifically asked to be updated for it on the issue. (owner, chat, 2026-12-25)"},
+ {"id": "truowa", "name": "Truowa", "owner": ["truowa", "furnishing"], "kit": []},
+ {"id": "outpost-9-m85", "name": "Xal-Bok", "owner": ["xalbok"], "kit": []},
+ {"id": "farm-m1-m64", "name": "Crooked Causeway", "owner": ["kit-built-a"], "kit": []},
+ {"id": "velothi-ruin-23-m97", "name": "Dralas Tomb", "owner": ["kit-built-a"], "kit": []},
+ {"id": "quarry-m14-m107", "name": "Leaning Idols", "owner": ["kit-built-a"], "kit": []},
+ {"id": "ayleid-ruin-m8-m65", "name": "Vanua Nen", "owner": ["kit-built-b"], "kit": []},
+ {"id": "ayleid-ruin-m15-m69", "name": "Aransel", "owner": ["kit-built-b"], "kit": []},
+ {"id": "gandranen", "name": "Gandranen", "owner": ["kit-built-b"], "kit": []}
 ]
