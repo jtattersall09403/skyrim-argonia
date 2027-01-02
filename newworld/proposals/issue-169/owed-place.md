@@ -18,7 +18,7 @@ The lake monsters are measured against the lake bed's rule, not against the buil
 3. Make the landing for Nedhiel's boat on that side, with a dry walk from it to the door. Source: the record's `quest_needs`, asked by mn05.
 4. Take the wild plants and creatures off the ground that the pyramid covers (skills `world-plants`, `world-creatures`).
 5. Build the inside from `drowned-xanmeer` to the dungeon lane's design (`newworld/sources/dungeons/outpost-9-m85.json`). The mn05 needs are the five carvings, the jar, the dead Unbound man and his letter.
-6. When the dungeon is settled, give the record's `gives` its boss and its other prizes. Today it names only the Carver's Gourd and the drowned trader's bundle, and the gourd came from the dungeon plan.
+6. Make the pieces that the design lists under "What has to be made", the floating god first. Try the four things under "Can we build it?" before any of them.
 7. Put it on the far landscape and the world map (`lod.sh catch-up`).
 
 ## 3. The monsters in the lake

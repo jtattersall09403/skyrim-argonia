@@ -70,8 +70,8 @@ her boat once they've been away from the island for the hours that the record gi
    They weren't written with the design, because a person's lines are written once from the Morrowind corpus, which is only on the build machine, and `brief.py` makes no brief until the new blocks are built. What each line has to say is in its topic's intent, which has passed the review and the paper run. The words on the tablets and the smaller things are written in full on the dungeon's page and go in as they stand.
 5. `python3 -m tools.questform compile quest.main.mn05`, `check`, `reach`, then `plugin.sh quests`, with the read-back at zero. The whole `python -m tools.places promises --check helstrom` needs the build machine.
 6. **The walk**, in a walk session he has asked for. By the main way: report, the boat to Truowa, ask for the island, Nedhiel by day, the Half-Stair in the evening, three drinks, the word that stings, the walk down, the crossing, the door, the
-   five tablets, out by the great door, the crossing back, Nesh-Deeka. Then only what the blocks' trials ask for: wander off and ask again; swim; go before being sent; Nedhiel dead before the crossing, on the island and after; and the letter left behind under
-   the water, which must change nothing.
+   five tablets, out by the great door, the crossing back, Nesh-Deeka. Then only what the blocks' trials ask for: wander off and ask again; swim; go before being sent; Nedhiel dead before the crossing, on the island and after; and the dead man's letter
+   left unread, which must change nothing.
 
 ### 5. Mend his save
 
