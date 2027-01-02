@@ -219,11 +219,22 @@ Read 2026-12-30, from mod pages through the Nexus API and from search summaries.
 | Ultimate Boss Fight Mod, N:50593 | some bosses have a second form | not said | levels its bosses to the player, against our rule |
 | Keeper of the Dragonstone, N:131819 | an earthquake shout below half health | an ability that waits for a health level | the smallest kind of change |
 | Vyrthur Boss Fight Overhaul, N:167866 | none new: a bigger arena and better fighting | arena and combat edit | how a wider room helps |
-| Vigilant N:11849, Unslaad N:11789 | their pages say nothing of stages | not known | open and study them before saying anything of them |
+| Vigilant 1.8.2, N:11849, and Unslaad 3.0.6, N:11789 | opened and read on 2027-01-02, below | scripts of their own on each boss | study only |
 
 Left out because their titles or pages name another company's work: Malenia (N:87167), Nameless King (N:112190), Wolf Knight Artorias (N:168567).
 
-**Ways to build one.** None has been tried by us.
+**How Vigilant and Unslaad make their bosses** (their scripts and plugins, read 2027-01-02; study only, nothing of theirs is used):
+
+- **Most of Vigilant's bosses are one actor with a script that runs while it fights.** Every two seconds the script adds to a chance for each special attack, more for the ones that suit how far off the player is, and plays an attack when one comes up. It does nothing while the boss staggers, falls or is in a kill move.
+- **Health sets how strong the special attack is.** 19 or more of the scripts read the boss's health as a share of the whole, and several have a bigger version of the same spell at 90, 75, 50 and 25 per cent. So the fight climbs in steps with no change that the player has to be shown.
+- **A change that's seen is made once, behind a flag.** Molag Bal below half: a shader plays for 1.6 seconds, his armour is changed in the middle of it, and his attacks stop until it's over. The question is asked on every hit, as "below half and not done yet".
+- **A new power at a share of health** is a spell given to the boss, asked for first ("does it have it already?"). Unslaad's dragon can't fly any more once it's below its mark, in this way.
+- **A second body in place of the first:** Unslaad's Ysgramor. The first is never killed. It goes down and can't get up again, and that's what begins the change. For eight seconds the storm is drawn into it, with a light shake of the camera and the first music ending. Then, in one moment, the screen flashes, an explosion goes off where it kneels, the second is moved to that spot and switched on, and the first is switched off. The second starts the fight itself.
+- **When one of two helpers falls first,** each asks about the other, and the stage goes on when both are down. Neither waits in a loop.
+- **The fight is a quest of its own,** which switches the boss on before the player can see it, starts and stops the music, closes the room, and switches everything off again at the end.
+- **Left open in theirs:** the health is asked about only on a hit, so a boss that's poisoned or burnt past a mark doesn't change until somebody strikes it. Nothing stops one enormous blow from killing a one-bodied boss before its change.
+
+**Ways to build one.**
 
 | Way | Good for | What goes wrong |
 |---|---|---|
