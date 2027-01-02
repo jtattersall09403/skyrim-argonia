@@ -1708,3 +1708,4 @@
 {"item": "ask:i131-84", "state": "start", "by": "dungeon-blocks", "evidence": "dungeon-blocks", "at": "2027-01-02T19:23:55Z"}
 {"item": "ask:i131-85", "state": "start", "by": "faction-starts", "evidence": "faction-starts", "at": "2027-01-02T19:24:19Z"}
 {"item": "ask:i131-86", "state": "start", "by": "faction-starts", "evidence": "faction-starts", "at": "2027-01-02T19:24:36Z"}
+{"item": "ask:i131-87", "state": "start", "by": "lead", "evidence": "lead", "at": "2027-01-02T19:24:54Z"}
