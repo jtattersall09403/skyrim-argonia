@@ -1773,3 +1773,4 @@
 {"item": "ask:i166-23", "state": "start", "by": "waiting for your answer on the review page of issue 166", "evidence": "waiting for your answer on the review page of issue 166", "at": "2027-01-02T21:06:14Z"}
 {"item": "ask:i166-21", "state": "start", "by": "the cloud session moving-and-bell-station (PR 170)", "evidence": "the cloud session moving-and-bell-station (PR 170)", "at": "2027-01-02T21:06:55Z"}
 {"item": "ask:chat-1224-frame-rates", "state": "start", "by": "held until your walk: the triangle cuts are unlanded on the outdoor-cost branch; the lead", "evidence": "held until your walk: the triangle cuts are unlanded on the outdoor-cost branch; the lead", "at": "2027-01-02T21:07:42Z"}
+{"item": "ask:i166-21:landed", "state": "done", "evidence": "cd399197f1 and d8c2363d15 (PR 170): the nine he accepted are written into their places' records, the nine he refused are in none", "at": "2027-01-02T21:14:53Z"}
