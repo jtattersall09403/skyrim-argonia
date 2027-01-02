@@ -210,8 +210,8 @@ def test_a_branch_that_changed_a_place_in_the_hour_and_stated_nothing_is_said_wi
         subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True,
                        env={"PATH": "/usr/bin:/bin", "GIT_COMMITTER_DATE": f"@{int(at)} +0000", "GIT_AUTHOR_DATE": f"@{int(at)} +0000"})
 
-    def change(place, at):
-        f = tmp_path / "newworld" / "places" / place / "place.json"
+    def change(place, at, name="place.json"):
+        f = tmp_path / "newworld" / "places" / place / name
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(str(at))
         git("add", "-A")
@@ -223,6 +223,7 @@ def test_a_branch_that_changed_a_place_in_the_hour_and_stated_nothing_is_said_wi
     git("checkout", "-qb", "thorn-next")
     change("a", now - 600)
     change("b", now - 300)
+    change("c", now - 200, "rulings.jsonl")     # a ruling written down moves no figure
     got = P.moving(now, tmp_path)
     assert list(got) == ["thorn-next"] and sorted(got["thorn-next"][1]) == ["a", "b"]
     known = [{"id": i, "name": i.upper(), "owner": ["lead"]} for i in "ab"]

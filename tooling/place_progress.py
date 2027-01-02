@@ -309,6 +309,9 @@ def branch_copies(ids: list[str], repo: Path = ROOT, days: float = 14, now: floa
     return out
 
 
+PAPER = ("rulings.jsonl", "promises.jsonl", "STATE.md", "design.md")   # what is said of a place: nothing of it is built, so no figure moves
+
+
 def moving(now: float, repo: Path = ROOT) -> dict[str, tuple[float, list[str]]]:
     """{branch: (its last commit to a place's files in the last hour, those places)}: work not on main yet by the branch that
     has it, and what reached main in the hour as main's."""
@@ -320,7 +323,7 @@ def moving(now: float, repo: Path = ROOT) -> dict[str, tuple[float, list[str]]]:
             if ln.startswith("@"):
                 s, _, ref = ln[1:].partition(" ")
                 t, ref = float(s), re.sub(r"^refs/(heads|remotes/origin)/", "", ref).removeprefix("origin/")
-            elif ln.count("/") > 2:
+            elif ln.count("/") > 2 and ln.rsplit("/", 1)[1] not in PAPER:
                 was, ids = out.get(ref, (0.0, []))
                 out[ref] = (max(was, t), ids if ln.split("/")[2] in ids else [*ids, ln.split("/")[2]])
     return out
