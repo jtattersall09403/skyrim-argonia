@@ -259,14 +259,14 @@ Four small, six middling, two big. Each section has three or four. What each one
 - **The wrong ideas it invites:** holding the tray so that the hatch stays open, which is far too small for them, and shouting or knocking to make the woman open the door. She doesn't.
 - **How they can know.** The otter cup stands on the floor under the tray, and the press on it is "Put it on the tray". The tray slides in under its weight, they hear the cup tipped out inside, and the tray slides back empty. So they've seen the whole machine work before they need it.
 - **The order.** Stand at the tray and drink from the snake cup, so that it's left there. Drink from it again on its peg.
-- **Only the snake cup's own drink puts it on the tray.** Somebody who drinks from the big cup in here leaves it at the foot of that wall, 4 metres from the tray. So it can't go through the door without them being able to follow it.
+- **Only the snake cup's own drink puts it on the tray.** It can't be put there by hand, because it would go in and they'd have no way after it. If they try, the line is "Then I'd be stuck here." Somebody who drinks from the big cup in here leaves it at the foot of that wall, 4 metres from the tray. So it can't go through the door without them being able to follow it.
 - **With the building empty** it's the same puzzle. The tray works by weight, and the woman inside has nothing to do with it. She's there so that somebody who has just worked it out wakes with a fight on their hands.
 
 ### 10. Letting the river in
 
 - **The player has to realise** that the river will stand just as high as that room's floor, so the cup will stop there instead of running on down.
 - **The wrong ideas it invites:** letting the river in and then looking for a way to swim there. The door at the water's edge is barred. Or trying the gutter first, which takes the cup to the bottom again.
-- **How they can know.** The dark line round the well is level with that room's floor. Through the slot they see the gutter cross it. They heard their cup go down it.
+- **How they can know.** The dark line round the well is level with that room's floor. Through the slot they see the narrow gutter cross it, the one that they left their cup in.
 - **The order.** Unhook the chain. Walk to the rack. Drink from the snake cup in the narrow gutter. Drink from it again on its peg.
 - **Another order that's fair.** Drink in the gutter first, leave the cup at the bottom, come back by the big cup and the road and then let the river in. The cup floats up to the same place.
 - **Guessing.** In 3D a bot that pressed everything in the order it came to got there 0 times in 10. One that pressed anyhow got there 0 times in 20, with 25 presses each.

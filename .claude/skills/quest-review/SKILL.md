@@ -117,6 +117,8 @@ Play
    arrival, every captive `held` with her cage's key on a named person, every freed one leaving behind a fade as her
    last line ends, and every container whose contents are given carrying `giveOwnership`? Can every thing and person a stage needs be
    found and reached on foot by a player who follows only the journal, the marker and the lines?
+   Is every detail that a line, a stage or the story rests on big enough to see from three metres, or else given by a name on the screen
+   or by the journal as the player comes up beside it ([the dungeon guide](../../../docs/design/dungeon-design.md), "Only count on what the player can really see")?
 9. Is every hand-in gated on the thing held, however it was got, and does a thing held early still move the quest?
 10. Does each check have its own fallback line (quest-write rule 9) that says what would change it, with no threshold
     written in a prompt?

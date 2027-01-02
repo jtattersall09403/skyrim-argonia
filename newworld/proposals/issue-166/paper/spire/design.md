@@ -195,7 +195,7 @@ The chain hangs at the end of a passage 14 metres long. Before the pull the pass
 
 **The warden's walk.** *The player has to realise that* the thing that blocks the walk is the way along it. *Answer:* when the wall has gone past your doorway on its way up, step in behind it and keep close. Slip out by the side door while the wall stands over its eye at the far end.
 
-The wall fills the walk from side to side. On its bright side is a clear eye as big as a cartwheel. **While there's sunlight on that eye the wall runs by itself,** up the walk and back, and never stops. It has eleven steps of about two metres between its near stop and its far one. It rests for a moment at each and longer at each end. When the light goes, a weight draws it back to its near stop and it stands there.
+The wall fills the walk from side to side. On its bright side is a clear eye as big as a cartwheel. **While there's sunlight on that eye the wall runs by itself,** up the walk and back, over and over. It has eleven steps of about two metres between its near stop and its far one. It rests for a moment at each and longer at each end. When the light goes, a weight draws it back to its near stop and it stands there.
 
 | Wrong idea | What happens |
 |---|---|
@@ -205,13 +205,13 @@ The wall fills the walk from side to side. On its bright side is a clear eye as 
 | Cover its eye, with your body or something from your pack | Bodies and dropped things make no shade. The eye is on the bright side, where you burn |
 
 - *Why it was built:* so that people could still cross the walk in its shade when the stone hung at this height.
-- *If somebody stands in its way,* or something that was called up does, it waits. It never crushes anybody.
+- *If somebody stands in its way,* or something that was called up does, it waits. It never crushes anybody. A dead body doesn't stop it. At the far end that means you can hold it there by standing behind it, and the side door stays up while you do. That's allowed: you still have to go through the door.
 - *What makes it hard:* you go at the wall's pace, and the shade gets shorter the nearer you are to the stone.
 - *What draws the eye:* from the dark room you see the wall go by through the long opening with its shade sliding along the floor behind it, empty. When it stops at the end, the shade covers the eye and the side door grinds open where you can hear it.
 - *With the building empty* nothing changes. Nobody works the wall.
 - *How far climbing gets them:* the walls of the walk are lit from end to end. A climber has two seconds, which is three metres of wall. The top of the moving wall is in the light. The rails are too close together to squeeze through.
 
-**Who's behind the side door.** The room there is three metres by four. The bound warden stands in it, out of sight of the walk, with a mace and 460 health. You slip in through a door that's about to drop, with a strip of shade behind you that's about to leave. So he meets you in the one spot where you can't step back. You can run the three metres past him to the steps, and then he comes after you. *The signs,* which are easy to miss: whenever the side door is open you can hear a chain drag on stone, and scratches curve out over its sill. Dying to him costs a walk behind the wall.
+**Who's behind the side door.** The room there is three metres by four. The bound warden stands in it, out of sight of the walk, with a mace and 460 health. You slip in through a door that's about to drop, with a strip of shade behind you that's about to leave. So he meets you where the only way back is a strip of shade one step deep, and he'll follow you out into it. You can run the three metres past him to the steps, and then he comes after you. *The signs,* which are easy to miss: whenever the side door is open you can hear a chain drag on stone, and scratches curve out over its sill. Dying to him costs a walk behind the wall.
 
 **The two doors.** *The player has to realise that* the light they're hiding from has to come in with them. *Answer:* stand the shield off to one side, so that its shade covers the black eye and misses the doorway. Light goes in through the first door and opens the second.
 
@@ -309,7 +309,7 @@ One in three is the most that the guide allows by chance. That would be 100 of t
 
 The page's room has a short stair with what the real climb has on the way: bars across the shaft, a chain of its own, a shutter and a shut bronze door. The chain there moves the stone to a stop that leaves the cage between two floors.
 
-**A harsher program** knows every thing that can be used and every spot that can be reached, and takes the way out as soon as there is one. Each game is five minutes. It gets out of the line of wardens in 22 of 90 games. It got out of the garden in 23 of 90 before the lizard was taken out. The cart keeps the same stops and times, and a second program that played both versions got out of the new one a little less often. Of the cage it got out in 4 of 90. Thirty is the most the guide allows.
+**A harsher program** knows every thing that can be used and every spot that can be reached, and takes the way out as soon as there is one. Each game is five minutes. It gets out of the line of wardens in 22 of 90 games. It gets out of the garden in about 40 of 90 games. Of the cage it got out in 4 of 90. Thirty is the most the guide allows.
 
 ## Who's here
 
@@ -343,7 +343,7 @@ The page's room has a short stair with what the real climb has on the way: bars 
 | Who and where | What the room asks of you | Its job in it | If it were taken out | What answers it | Killed early, led away or never woken |
 |---|---|---|---|---|---|
 | The first lizard, round the corner of the high gallery | Fight it from inside a shadow | It shows that the light doesn't hurt lizards and that it's you who has to stay in the shade. That's the last fight in small | The gallery would be running only, and the Sunfed would be a surprise of the wrong sort | A blade, arrows or spells, from a shadow | Killed: it stays dead. Alive: it's a danger as you run. The chain and door don't care |
-| The bound warden, behind the walk's side door | Slip through a door that's about to drop, with the light coming back behind you | He stands where you can't step back | The end of the walk would be a rest. You'd have time to look about you | A hard fight in three metres by four, or a run past him to the steps | Killed: the walk is the same without him. Run past: he follows you up to the two doors and you fight him there. The light doesn't hurt him. If he steps out on the walk, the wall waits for him as it does for anybody |
+| The bound warden, behind the walk's side door | Slip through a door that's about to drop, with the light coming back behind you | He stands where there's a step of shade behind you and nothing more | The end of the walk would be a rest. You'd have time to look about you | A hard fight in three metres by four, or a run past him to the steps | Killed: the walk is the same without him. Run past: he follows you up to the two doors and you fight him there. The light doesn't hurt him. If he steps out on the walk, the wall waits for him as it does for anybody |
 | The Sunfed | Stay in the moving dark | The last test. The key is on its collar | There'd be no end | The standing stones and your weapon | It can't be skipped, because the gate needs the key |
 
 **Nobody on purpose:** the first stair, the thick chain's room, the two doors, the room beyond them, the garden, the line of wardens, the cell, the low gallery, the room before the sand, the temple's room and the way out. In most of them the room is the machine. In the low gallery the trap is the opponent. The others are for breathing.
@@ -515,7 +515,7 @@ The last two readers found the puzzles sound. What they asked for, and what was 
 - In the line of wardens, climbing into each shadow in turn cost nothing. Now the statue drops and its shadow goes with it.
 - In the garden, somebody trying things at random got out a little over one time in three. The second lever in the page's room is further from the first, and the door is slower.
 
-**Nothing alive works a puzzle.** The owner ruled on 2027-01-02 that no puzzle may depend on anything living. Until then a dead man hauled the wall and a lizard drew the cart. Now the light drives both. The dead man stands where he makes the walk's last step harder, and the garden has nobody in it.
+**Nothing alive works a puzzle.** The owner ruled on 2027-01-02 that no puzzle may depend on anything living. The light drives both the wall and the cart. The dead man stands where he makes the walk's last step harder, and the garden has nobody in it.
 
 **What's left, and why.**
 

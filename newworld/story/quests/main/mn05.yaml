@@ -200,17 +200,16 @@ sources:
 essentialTopics:
 - topic.mn05-afraid
 - topic.mn05-back
+- topic.mn05-drink-1-early
 - topic.mn05-drink-1
 - topic.mn05-drink-2
 - topic.mn05-drink-3
-- topic.mn05-early
 - topic.mn05-errand
 - topic.mn05-go-again
 - topic.mn05-island
 - topic.mn05-ned-island
 - topic.mn05-ready
 - topic.mn05-report
-- topic.mn05-report-early
 - topic.mn05-seen
 - topic.mn05-together
 - topic.mn05-told-guard
@@ -227,9 +226,9 @@ foundation: 'Built from main-plot.md §5 quest 5 and the rank table. Nesh-Deeka 
   again on any later evening; if she is dead the boat itself takes them; a strong swimmer needs neither. Xal-Bok is a dungeon whose five great
   tablets say what the Eye is, what it can do, where it lies, what guards it and what the draught is for. Nothing turns on the letter there: the
   tablet of the warriors says enough. The player comes out by the front door and tells Nesh-Deeka, who puts it together with them, makes them
-  a Voh-Vastei and sends them on to Gideon, which starts MN06. Somebody who saw it all before they were sent tells her at once, at a stage of
-  its own. The quest runs from a new game at a hidden first stage, so that Nedhiel can be met, bought her drinks and rowed with before anybody
-  sends the player.'
+  a Voh-Vastei and sends them on to Gideon, which starts MN06. The house is sealed until she sends the player (owner,
+  2027-01-02): stage 20 opens it, forced by the three Unbound who got there first. The quest runs from a new game at a hidden first stage, so that
+  Nedhiel can be met, bought her drinks and rowed with before that. Whoever goes over early finds one shut slab.'
 recordSources:
   place: newworld/sources/research/places/heartland.json (truowa and outpost-9-m85, the needs asked by mn05); helstrom as MN04 and MN06 use it
   lore:
@@ -272,7 +271,7 @@ truth:
   what: Nedhiel came to the lake to fish, married Nebutil, an Argonian fisherman of Truowa, and stayed when he died. She drinks at the Half-Stair
     every evening and tells his family's stories. She is afraid of the island and would never say so.
 - id: t3
-  when: not long before the player comes to Truowa
+  when: not long before the player comes to Truowa, and after Nesh-Deeka has sent them (stage 20 puts it into the world)
   who:
   - Walks-at-Low-Water
   where: Xal-Bok
@@ -1152,14 +1151,15 @@ things:
 - id: thing.mn05.dead-washing
   kind: container
   name: Dead Argonian
-  source: a dead Argonian man of the Unbound, with their cut rope painted on the jar at his belt
+  source: a dead Argonian man of the Unbound, white as paper
   where: inside Xal-Bok, on the steps of the outer washing room, half in the water
   states:
     all: lies there. Leeches bled him
 - id: thing.mn05.dead-stair
   kind: container
   name: Dead Argonian
-  source: a dead Argonian woman of the Unbound, with their cut rope painted on the back of her hand
+  source: a dead Argonian woman of the Unbound. Their cut rope is painted on the back of her hand, which nobody could see, so the journal says it
+    (stage 45)
   where: inside Xal-Bok, on the landing at the head of the first stair, against the wall beside the Tablet of the Jewel, with the darts that she
     pulled out of herself in her lap
   states:
@@ -1184,10 +1184,10 @@ things:
 
     Walks-at-Low-Water'
 # The dungeon the quest goes into (docs/design/paper-playtest.md, "A dungeon in the quest"). The stages inside it, in the order of its
-# carvings: 40 the player lands on the island; 50 what the Eye is; 55 what it can do; 60 the sort of place it's in; 65 what guards it;
+# carvings: 40 the player lands on the island; 45 they come up beside the dead woman and the journal says whose sign she wears; 50 what the Eye is; 55 what it can do; 60 the sort of place it's in; 65 what guards it;
 # 70 the warriors who drink, past the boss; 75 out by the front door. Then back to Nesh-Deeka.
 # Each of 50 to 70 begins when the player reads that tablet, which also opens it: each is the only door to what's beyond it. They're always read in this order. Everything else
-# there is to read, and the dead man's letter, is optional. 72 is for somebody who read all five before they were sent.
+# there is to read, and the dead man's letter, is optional. The house is sealed before stage 20.
 dungeons:
 - place: outpost-9-m85
   needs:
@@ -1293,8 +1293,7 @@ dungeons:
     - nine heads
   differs:
   - Nedhiel waits on the broken jetty with her boat when she brought the player. Somebody who swam finds nobody there.
-  - Somebody who came before they were sent, or who swam, finds all of it the same. Each tablet counts when the player has read its words, whether
-    or not they've been sent.
+  - Somebody who swam finds all of it the same. Nobody gets inside before they've been sent. Each tablet counts when the player has read its words.
   - Each tablet is the only door to what's beyond it and opens when it's read, so nobody gets past one unread. They're always read in the same order.
     The Coils is behind the great door, which is sealed with clay, and the maul that breaks clay is past the Knot. The first is at the head of the only stair up from the front door, so it's read before anybody reaches the well and its water. The Tablet of the Trees and the Tablet of the Knot are under water again whenever the well is
     filled past them. Letting the water down again brings them back.
@@ -1497,6 +1496,31 @@ placements:
     need: two steps from her spot on the broken jetty, where the player stands after the crossing, facing the door under the eye; a dry walk leads
       from it to that door; nothing hostile within 30 metres of this shore
   enabled: true
+- ref: thing.mn05.front-slab
+  kind: thing
+  name: The Great Slab
+  base:
+    kind: existing_base
+    id: one great stone slab that fills the front doorway, made with Xal-Bok. It's a solid thing and not a door
+  anchor:
+    place: outpost-9-m85
+    room: The Shore of Xal-Bok
+    rule: surface
+    need: in the front doorway, flush with the wall, over the house's own door and shutting it off. It has no keyhole and nothing to take hold of.
+      Nothing else opens into the house, at the back, on the roof or under the water. Stage 20 takes it away
+  enabled: true
+- ref: thing.mn05.forced-door
+  kind: thing
+  name: Iron Bars
+  base:
+    kind: existing_base
+    id: the slab standing forced, with the Unbound's iron bars lying by it, made with Xal-Bok and shown in place of the whole slab
+  anchor:
+    place: outpost-9-m85
+    room: The Shore of Xal-Bok
+    rule: surface
+    need: at the front door, over the whole slab's spot, with the bars on the ground beside it
+  enabled: false
 - ref: mark.mn05.front-door
   kind: marker
   name: The Front Door
@@ -1507,7 +1531,7 @@ placements:
     place: outpost-9-m85
     room: The Shore of Xal-Bok
     rule: navmesh
-    need: just outside the tall front door under the carved eye, which the Unbound forced and which stands open from the start; whoever comes
+    need: just outside the tall front door under the carved eye, which stands forced open from stage 20; whoever comes
       out of it stands here
   enabled: true
 - ref: thing.mn05.boat-truowa
@@ -1851,7 +1875,7 @@ placements:
     place: outpost-9-m85
     rule: surface
     need: 'on the floor of the room of warriors, beside the dead man, in plain sight of anybody who comes in.
-      It smells of sap and has the Unbound''s cut rope on it. Optional: nothing waits on it'
+      The Unbound''s cut rope is painted right across the front of it. Optional: nothing waits on it'
   enabled: true
 - ref: thing.mn05.dead-unbound
   kind: thing
@@ -1870,7 +1894,7 @@ placements:
   name: Dead Argonian
   base:
     kind: existing_base
-    id: a dead Argonian man of the Unbound, with their cut rope painted on the jar at his belt
+    id: a dead Argonian man of the Unbound
   anchor:
     place: outpost-9-m85
     rule: surface
@@ -1881,12 +1905,24 @@ placements:
   name: Dead Argonian
   base:
     kind: existing_base
-    id: a dead Argonian woman of the Unbound, with their cut rope painted on the back of her hand
+    id: a dead Argonian woman of the Unbound
   anchor:
     place: outpost-9-m85
     rule: surface
     need: 'on the landing at the head of the first stair, against the wall beside the Tablet of the Jewel. Four darts lie in her lap, where
       they can''t be seen from the stair below her. Optional: nothing waits on her'
+  enabled: true
+- ref: mark.mn05.dead-stair
+  kind: marker
+  name: The Head of the First Stair
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: outpost-9-m85
+    rule: navmesh
+    need: 'on the landing at the head of the first stair, right beside the dead woman. The zone covers the landing and not the stair, so that the
+      journal never speaks of her darts before the player has been past the plates that threw them'
   enabled: true
 - ref: item.mn05.letter-old-knot
   kind: thing
@@ -2281,7 +2317,7 @@ shapeData:
   afterwards: out by the front door, over the lake and back to Nesh-Deeka
   rumour: the people of Truowa, who all say that nobody lands on the island, and Nedhiel, who has her husband's stories about it
   route: from Truowa's front landing north-west over the lake to the broken jetty, and up to the door under the eye
-  gate: the lake and what lives in it. The front door stands open. Inside, each tablet is a door that opens when it's read
+  gate: the lake and what lives in it. The front door is a shut slab until stage 20, and then it stands forced open. Inside, each tablet is a door that opens when it's read
   return: Nedhiel's boat from the broken jetty, or the water, then the raft from Truowa to Helstrom
   prepHints:
   - the people of Truowa, who say that crocodiles and worse kill whoever swims to the island
@@ -2344,11 +2380,6 @@ stages:
       topicHeardFrom:
       - topic.mn05-errand
       - npc.mn.nesh-deeka
-  - to: 72
-    when:
-      topicHeardFrom:
-      - topic.mn05-early
-      - npc.mn.nesh-deeka
   failForward:
   - to: 95
     when:
@@ -2400,11 +2431,6 @@ stages:
       topicHeardFrom:
       - topic.mn05-errand
       - npc.mn.nesh-deeka
-  - to: 72
-    when:
-      topicHeardFrom:
-      - topic.mn05-early
-      - npc.mn.nesh-deeka
   failForward:
   - to: 95
     when:
@@ -2431,6 +2457,8 @@ stages:
 - id: 20
   place: truowa
   onEnter:
+  - disableRef: thing.mn05.front-slab
+  - enableRef: thing.mn05.forced-door
   - setFactionRank:
     - faction.toh-reel-ka-contact
     - 0
@@ -2706,6 +2734,7 @@ stages:
       - quest.main.mn05
       - ≥
       - 40
+      - 45
   successors:
   - to: 40
     when:
@@ -2758,6 +2787,7 @@ stages:
       - quest.main.mn05
       - ≥
       - 40
+      - 45
   successors:
   - to: 40
     when:
@@ -2789,7 +2819,7 @@ stages:
   place: outpost-9-m85
   journal: text.journal.mn05.40
   journalText: I'm on the island. The House of the Eye is a stone pyramid, and the eye over its door is as wide as a rowing boat is long. The
-    door stands open. I'll go in, find what the old people left there, and read it.
+    door has been forced, and the iron bars are still lying there. I'll go in, find what the old people left there, and read it.
   sends:
     from: truowa
     to: outpost-9-m85
@@ -2809,6 +2839,9 @@ stages:
       - ≥
       - 50
   successors:
+  - to: 45
+    when:
+      placeEntered: mark.mn05.dead-stair
   - to: 50
     when:
       flag:
@@ -2822,6 +2855,44 @@ stages:
   information:
     going: I'm at the House of the Eye.
     next: Go inside and look for what the carvers left.
+    ways: The dungeon's own ways.
+    carriers:
+    - know: what I am looking for
+      by:
+      - journal
+      - objective
+    - know: where to start
+      by:
+      - marker:thing.mn05.carving-eye
+- id: 45
+  place: outpost-9-m85
+  journal: text.journal.mn05.45
+  journalText: The Unbound got here before me. A dead Argonian woman is sitting at the head of the first stair, and their sign, a cut rope, is
+    painted on the back of her hand. There are four darts in her lap. I still have to find the great tablets and read them.
+  objectives:
+  - id: inside-45
+    text: text.objective.mn05.inside-45
+    objectiveText: Find the great tablets in the House of the Eye and read them.
+    target: thing.mn05.carving-eye
+    completeWhen:
+      questStage:
+      - quest.main.mn05
+      - ≥
+      - 50
+  successors:
+  - to: 50
+    when:
+      flag:
+      - flag.mn05.read-jewel
+      - true
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.nesh-deeka
+  information:
+    going: The Unbound got into the House of the Eye before me.
+    next: Find the great tablets and read them.
     ways: The dungeon's own ways.
     carriers:
     - know: what I am looking for
@@ -3040,58 +3111,6 @@ stages:
       - journal
       - objective
       - marker:mark.mn05.front-door
-- id: 72
-  place: helstrom
-  onEnter:
-  - setFactionRank:
-    - faction.toh-reel-ka-contact
-    - 0
-  journal: text.journal.mn05.72
-  journalText: 'I had been through the House of the Eye before Nesh-Deeka could send me there. I told her so, and she wants to hear all of it,
-    from the start: all five of the great tablets.'
-  objectives:
-  - id: tell-now
-    text: text.objective.mn05.tell-now
-    objectiveText: Tell Nesh-Deeka what's in the House of the Eye.
-    target: npc.mn.nesh-deeka
-    completeWhen:
-      questStage:
-      - quest.main.mn05
-      - ≥
-      - 90
-  successors:
-  - to: 90
-    when:
-      topicHeardFrom:
-      - topic.mn05-together
-      - npc.mn.nesh-deeka
-  failForward:
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.nesh-deeka
-  information:
-    going: I know what the Eye is and why the Unbound brew their draught.
-    next: Tell Nesh-Deeka, who is listening now.
-    ways: One way.
-    carriers:
-    - know: what I have to tell her
-      by:
-      - journal
-      - line:topic.mn05-early
-    - know: whom to tell
-      by:
-      - journal
-      - objective
-      - marker:npc.mn.nesh-deeka
-  learns:
-  - fact.mn05.eye-house
-  - fact.mn05.eye
-  - fact.mn05.power
-  - fact.mn05.root
-  - fact.mn05.guardian
-  - fact.mn05.warriors
-  - fact.mn05.draught
 - id: 75
   place: helstrom
   journal: text.journal.mn05.75
@@ -3319,11 +3338,6 @@ topics:
   - 10
   - 12
   essential: true
-  when:
-    not:
-      counterAtLeast:
-      - counter.mn05.tablets
-      - 5
   intent: 'Nesh-Deeka. Tells: she hears the player out: the sealed scar, the hide, the camp, and the names that Sesk gave. She had heard of sap-takers,
     and she hadn''t heard of a draught or of anybody looking for an eye. She asks the player to say that part again. Does: nothing.'
   replies:
@@ -3346,36 +3360,6 @@ topics:
   uses:
   - fact.mn05.eye-house
   new: true
-- id: topic.mn05-report-early
-  label: Vosh-Leera sent me. The Unbound are draining the trees.
-  person: npc.mn.nesh-deeka
-  core: true
-  stages:
-  - 10
-  - 12
-  essential: true
-  when:
-    counterAtLeast:
-    - counter.mn05.tablets
-    - 5
-  intent: 'Nesh-Deeka. Tells: she hears the player out, as at topic.mn05-report. Sesk said that the draught had something to do with "the Eye".
-    She asks what the player knows about the Eye. Does: nothing.'
-  replies:
-  - topic.mn05-early
-  new: true
-- id: topic.mn05-early
-  label: I've been inside the House of the Eye, and I've read what's there.
-  person: npc.mn.nesh-deeka
-  core: true
-  stages:
-  - 10
-  - 12
-  essential: true
-  intent: 'Nesh-Deeka. Tells: she puts down what she''s doing. She was about to send somebody there, because nobody living knows what''s inside.
-    She wants to hear all of it, from the start. Does: sets stage 72.'
-  replies:
-  - topic.mn05-told-jewel
-  new: true
 - id: topic.mn05-boat
   label: How do I get to Truowa?
   person: npc.mn.nesh-deeka
@@ -3393,7 +3377,6 @@ topics:
   core: true
   stages:
   - 70
-  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: she has been waiting for this. She asks what the player read first. Does: nothing.'
@@ -3406,7 +3389,6 @@ topics:
   core: true
   stages:
   - 70
-  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: then the Eye is a jewel, and it was made. Treasure hunters have talked about an Eye of Argonia all her life, and
@@ -3422,7 +3404,6 @@ topics:
   core: true
   stages:
   - 70
-  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: she asks which, and what decides it. The player can only say that the tablet doesn''t tell, and that the carver
@@ -3438,7 +3419,6 @@ topics:
   core: true
   stages:
   - 70
-  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: then it''s another house, and a far greater one than the House of the Eye. She has heard of that place. It''s in
@@ -3456,7 +3436,6 @@ topics:
   core: true
   stages:
   - 70
-  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: the songs have a beast at the Root as well. They say that it''s older than the kings, and that it lives behind the
@@ -3473,7 +3452,6 @@ topics:
   core: true
   stages:
   - 70
-  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: two out of nine. And the Unbound''s draught is made of sap. She stops there and looks at the player. Does: nothing.'
@@ -3490,7 +3468,6 @@ topics:
   core: true
   stages:
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -3512,7 +3489,6 @@ topics:
   core: true
   stages:
   - 70
-  - 72
   - 75
   essential: true
   intent: 'Nesh-Deeka. Tells: yes, and then she''ll have it. Nesh-Deeka believes that she wants the great destruction that the tablets warn of,
@@ -3536,6 +3512,7 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
@@ -3554,6 +3531,7 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
@@ -3574,6 +3552,7 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
@@ -3593,6 +3572,7 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
@@ -3611,6 +3591,7 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
@@ -3757,12 +3738,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -3864,12 +3845,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -3970,12 +3951,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4076,12 +4057,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4183,12 +4164,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4212,8 +4193,8 @@ topics:
     npcAlive: npc.mn05.nedhiel
   intent: 'Stands-in-Rain, Argonian female, captain of the harbour watch. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone
     house on it, the House of the Eye, with an eye over its door as wide as a rowing boat is long; nobody goes there, and whoever swims it is
-    killed by what lives in the water, crocodiles and worse. In their own words: a boat was stolen from under the town by strangers, and it drifted
-    home with nobody in it. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat
+    killed by what lives in the water, crocodiles and worse. In their own words: her watch has pulled
+    people out of that water, and none of them had got as far as the door. If anybody would row there it''s Nedhiel, a Bosmer woman with a fishing boat of her own. By day she''s at her boat
     in the first fishers'' berth, at the foot of the quay stair. Every evening she''s at the Half-Stair, the tavern half way up that stair, and
     she tells stories about the island to anybody who buys her a drink. Does: nothing for the quest. Anybody can ask, and nobody has to have sent
     them.'
@@ -4237,7 +4218,8 @@ topics:
       npcAlive: npc.mn05.nedhiel
   intent: 'Stands-in-Rain, Argonian female, captain of the harbour watch. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone
     house on it, the House of the Eye, with an eye over its door; nobody goes there, and whoever swims it is killed by what lives in the water,
-    crocodiles and worse. In their own words: a boat was stolen from under the town by strangers, and it drifted home with nobody in it. Nedhiel
+    crocodiles and worse. In their own words: her watch has pulled
+    people out of that water, and none of them had got as far as the door. Nedhiel
     might have rowed there, and Nedhiel''s dead. Her boat is still in the first fishers'' berth, at the foot of the quay stair, and nobody has
     the heart to move it. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
   new: true
@@ -4290,12 +4272,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4398,12 +4380,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4428,12 +4410,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: true
   when:
@@ -4471,12 +4453,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4507,12 +4489,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4546,12 +4528,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4570,24 +4552,56 @@ topics:
   intent: 'Nedhiel, at her seat, after one drink or two. Tells: she does, and her cup''s empty. She''s thirsty again. Anything with alcohol in
     it will do, and Hums-at-Dusk has a shelf full of it. Does: from stage 20, sets stage 25.'
   new: true
-- id: topic.mn05-drink-1
+- id: topic.mn05-drink-1-early
   label: Here's a drink. Tell me about the island.
   person: npc.mn05.nedhiel
   stages:
   - 0
   - 10
   - 12
+  essential: true
+  when:
+    all:
+    - speakerAt: mark.mn05.nedhiel-seat
+    - flag:
+      - flag.mn05.persuaded
+      - false
+    - not:
+        counterAtLeast:
+        - counter.mn05.drinks
+        - 1
+    - hasKind:
+      - alcohol
+      - 1
+  intent: 'Nedhiel, at her seat. Tells: she drinks to the player''s health. Xal-Bok is north-west of the town, and nobody lands there, because
+    what lives in the water kills anybody who swims it. Her husband''s grandfather got over there with four men and a beam, and the door never moved. She''s asked whether she''d go, and she laughs: no. She has
+    her own boat, down in the first fishers'' berth, and she has never rowed anybody there. Does: takes one drink with alcohol in it.'
+  grants:
+  - takeKind:
+    - alcohol
+    - 1
+  - addCounter:
+    - counter.mn05.drinks
+    - 1
+  - setFlag:
+    - flag.mn05.heard-nedhiel
+    - true
+  new: true
+- id: topic.mn05-drink-1
+  label: Here's a drink. Tell me about the island.
+  person: npc.mn05.nedhiel
+  stages:
   - 20
   - 25
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: true
   when:
@@ -4633,12 +4647,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: true
   when:
@@ -4683,12 +4697,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: true
   when:
@@ -4730,12 +4744,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: true
   when:
@@ -4770,12 +4784,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: true
   when:
@@ -4809,12 +4823,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4838,12 +4852,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: true
   when:
@@ -4883,12 +4897,12 @@ topics:
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: true
   when:
@@ -4917,20 +4931,17 @@ topics:
   label: Aren't you coming in?
   person: npc.mn05.nedhiel
   stages:
-  - 0
-  - 10
-  - 12
   - 20
   - 25
   - 30
   - 32
   - 40
+  - 45
   - 50
   - 55
   - 60
   - 65
   - 70
-  - 72
   - 75
   essential: false
   when:
@@ -4941,6 +4952,23 @@ topics:
       - true
   intent: 'Nedhiel, on the broken jetty at Xal-Bok. Tells: somebody has to look after the boat. The last people who came here didn''t leave anybody
     with theirs, and it went home without them. She''ll be here when the player comes out. Does: nothing.'
+  new: true
+- id: topic.mn05-shut
+  label: The door's shut.
+  person: npc.mn05.nedhiel
+  stages:
+  - 0
+  - 10
+  - 12
+  essential: false
+  when:
+    all:
+    - speakerAt: mark.mn05.isle-nedhiel
+    - flag:
+      - flag.mn05.over
+      - true
+  intent: 'Nedhiel, on the broken jetty at Xal-Bok. Tells: of course it is. Nebutil''s grandfather rowed over with four men and a beam, and they
+    didn''t scratch it. She never said that the player could get in. Does: nothing.'
   new: true
 - id: topic.mn05-after-island
   label: Can you take me to the island?

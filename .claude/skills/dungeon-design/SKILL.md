@@ -29,7 +29,7 @@ that goes into one. An order that hands a dungeon to another agent names this sk
 | | Nothing else is designed until an idea has passed. An agent that can't start others returns the ideas to whoever launched it | |
 | 2 | The card, started when the idea is settled: `dungeon_cards.py start <place id> <kind>` | the guide, section 13 |
 | 3 | The full design, with the plan and the room script. The puzzles come first and work with the building empty. Then the traps and the enemies, chosen for each room | the guide, section 14; section 9, "Enemies in a puzzle dungeon" |
-| 3b | The designer's own try at breaking the order, with every way that works in the plan as a `break` | the guide, section 1, "Trying to break the order" |
+| 3b | The designer's own try at breaking the order, with every way that works in the plan as a `break`. For a main quest dungeon, how it's sealed until the quest sends the player, with a try at getting in before that | the guide, section 1, "Trying to break the order" and "The player can come at any time, with anything" |
 | 4 | The plan file, checked: `~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check <plan file>` | the guide, section 14, and the top of that file |
 | 4b | "Can we build it?" answered by a fresh agent from the paper design, and mended there. No page, map or 3D room is made until it passes | the guide, section 15, step 2 |
 | 5 | The page with its maps, and a 3D room for each puzzle that the guide asks one for | the guide, section 14; [FORMAT](../../../tools/newworld/design_pages/play/FORMAT.md) for the files |

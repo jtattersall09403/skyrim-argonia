@@ -25,7 +25,7 @@ Sources: "esm" = own reader over the owned skyrimse/Data and the MO2 mods; "exe"
 **1c. Creatures walking the bed of a flooded room: ONLY SO, unproven.** CK wiki Race: an actor without Swims "can't swim, but may still be able to pass over areas of deep water without swimming" (ck.uesp.net/wiki/Race); creature races with swim=0 (skeletons, KotM wamasu, voriplasm) are that case. Vanilla lays walking mesh on flooded beds (NchuandZel02 055215; BrokenOarGrotto01 0BA599). How one paths and attacks under water in our game: UNMEASURED.
 - So write: "the dead lie on the floor below" or a swimmer guards it; do not promise a walker fighting you on the bed.
 
-Also: Sink Or Swim slows you by depth and a full set of heavy armour sinks you to walk the bottom (dependencies.json sinkorswim-1.7.104).
+Also: Sink Or Swim, which Underwater Combat needs and brings, slows you by depth, and a full set of heavy armour sinks you to walk the bottom (dependencies.json sinkorswim-1.7.104). Read in its source, github.com/LXIV-CXXVIII/Sink-Or-Swim `src/main.cpp`, commit be15cdb: once 0.69 of the body is under water it gives the actor its sink spell (`SinkOrSwim.esp` 000D69). While that spell's effect is active it clears the actor's swimming state and sets gravity to 0.2, so they go down slowly and walk. When it isn't active they swim as usual. It runs for every actor, not just the player. Which pieces make the effect active is a condition in the plugin, and `mods/README.md` says four pieces of heavy armour. UNMEASURED: the 1.7.104 rebuild's own code, that condition in Underwater Combat's edited plugin, and the whole thing in our game.
 
 ## 2. Breath and diving
 

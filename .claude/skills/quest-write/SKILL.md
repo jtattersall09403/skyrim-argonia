@@ -347,9 +347,13 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
      reach. A spell or item a step asks for is the one the player is given, by its key in the base index.
    - The journal gives the name of the person each objective marks, and before any choice says what each answer gives and
      costs.
+   - A small thing that the story needs seen (a sign painted on a hand) is never left for the player to spot. It's a shown stage of its own, set by
+     `placeEntered` on a marker right beside it, whose journal says what they see (MN05 stage 45; [the guide](../../../docs/design/dungeon-design.md),
+     "Only count on what the player can really see").
 9. **Out of sequence and too soon.** The opening sends the player to one place at a time. For every person the player can reach early and every step that can be done out of order, the record says
    which applies: allowed to skip ahead (the quest jumps forward cleanly, the journal coherent) or refused in the world
-   (the person says why and sends the player to the right step).
+   (the person says why and sends the player to the right step). A dungeon that the main quest goes into can't be skipped to: it's sealed until the
+   stage that sends the player there, whose `onEnter` opens it ([the guide](../../../docs/design/dungeon-design.md), "The player can come at any time, with anything").
 
 ## 4. Write the record in order
 

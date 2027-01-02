@@ -184,7 +184,7 @@ Each way that works goes in the plan as a link of the kind `"break"`. The plan c
 |---|---|---|
 | **Somebody who isn't an enemy** | Nearly anything, since the player can ask. A prisoner, somebody hurt or lost, a ghost, one of the gang who wants to leave | They need a good reason to be there and still alive. The player may never meet them, or may kill them |
 | **Something to read** | Names, dates, reasons, and what people thought. A letter, an order nailed to a door, a diary, words cut in a wall | Somebody had a reason both to write it and to leave it there. Keep it short and let it sound like whoever wrote it. One or two good ones are better than ten |
-| **What's lying there** | What happened and where: how the bodies lie, what's burnt, what's been taken, a picture on a wall | It can't tell the whole story by itself. A room can show that these people were killed. It can't show who they were or why |
+| **What's lying there** | What happened and where: how the bodies lie, what's burnt, what's been taken, a picture on a wall | It has to be big enough to see. The journal can write down one or two small things ("Only count on what the player can really see"). It can't tell the whole story by itself. A room can show that these people were killed. It can't show who they were or why |
 | **What enemies say to each other** | What they want and what they're afraid of | They have to be close enough to hear, while the player has to have kept hidden |
 | **A boss who talks before the fight** | Who they are and why they won't let you leave | See below |
 | **Somebody outside** | What people nearby believe about the place, which may be wrong | The player may come without having met them |
@@ -352,6 +352,24 @@ Anything beyond the table works only if you've made it work, so **write down eac
 
 **Something happens the moment the player does anything that works.** They pull a chain and it rattles, a stone starts to grind or a door begins to lift, straight away, where they can see it or hear it. That holds even when the whole thing takes a minute, when a second step is still missing or when it's gone wrong. A switch that does nothing for two seconds is taken for a broken game, which is what the owner thought of a puzzle that worked. If the player pressed it and it can't work yet, that has a sound of its own too: a clunk, a chain that goes tight and drops back.
 
+**Only count on what the player can really see.** They look from a few steps away, in poor light, at bodies and things made from ready-made models. Nobody will see a sign painted on the back of a dead woman's hand, a bite in a leg, a torn nail, a ring on a finger or how a face looks. Smells, cold, damp and taste don't exist at all. So for everything that the design wants somebody to notice, stand three metres off in the light of that room and ask whether it's there on the screen. If it isn't, choose one of these:
+
+| What it's for | How they get it |
+|---|---|
+| **The answer to a puzzle, or the sign of a trap** | **Make it big enough to see, or change it.** A trap's sign is faint because of its colour, the light on it or where it is, and never because it's tiny. The journal doesn't give these away, or there's nothing left to work out |
+| **Which key fits which door,** or what a thing is | **Its name on the screen.** When the player points at it, the name says it: "Key with a Knife on It", "Door with a Carved Knife" |
+| **A small thing that tells part of the story** | **The journal writes it down as they come up beside it,** as if they'd looked closely: "Their sign, a cut rope, is painted on the back of her hand." |
+| **Anything else small** | Leave it out, or show it with something big: a trail of blood across a floor in place of a bite, a broken door in place of a broken lock |
+
+Rules for the journal:
+
+- **An unseen box on the floor sets it off,** close round the body or the thing. Nobody presses anything. Our box is 17 metres wide today, so a small one has to be made first.
+- **It says what they see and never what it means.** It's one to three sentences, in the player's own words, about things that could be seen from there. It doesn't mention what they haven't reached yet.
+- **It needs a quest to belong to.** That's the quest that sends them. A dungeon with no quest gets a small one of its own, and only if its story is worth it.
+- **The entries come in the order that the player meets the things,** so put them on the way that everybody takes. Whoever misses one hasn't lost anything that they need.
+- **Use it for one or two things in a dungeon.** If there are more, the place is telling its story in things that nobody can see.
+- **The page says which it is.** It gives the journal's words as the journal's, and never as something that the player sees for themselves.
+
 **What the world can do.** Things open, shut, turn, slide, rise, fall, light up, go out, appear and disappear, between places that you've fixed. Swinging blades, darts, spikes, fire, falling stones and rolling ones are all traps the game has. Water moves between fixed heights.
 
 ### Know what's true before you use it
@@ -397,7 +415,18 @@ So go through the design, the opening above all, to find every sentence that tak
 | It's open, but the quest's own person or thing arrives only with the quest | The place is good without it |
 | It's a different place before the quest: other people in it, or nobody, or an ordinary use | What it was before is worth seeing |
 | Part of it is shut, for a reason they can see, until the quest opens it | One room matters to the story, while the rest doesn't |
-| All of it is sealed until the quest opens it | A few great moments of the main quest. It would be wrong for most places, because a locked door with no reason is the dullest thing in an open world |
+| All of it is sealed until the quest opens it | **Every main quest dungeon, always.** It would be wrong for most other places, because a locked door with no reason is the dullest thing in an open world |
+
+**Every main quest dungeon is sealed until the main quest sends the player there.** A main quest dungeon is any dungeon that the main quest goes into. The design says how it's sealed, under these rules:
+
+- **Nobody gets in early, by any way at all.** The lock can't be picked and no key for it exists in the world. Every other way in is shut as well: a back door, a hole in the roof, a drain, a window that somebody could climb or levitate to. Try to break in when you try to break the order.
+- **They can see why it's shut.** It's a slab with nothing to take hold of, a fallen roof, a flooded stair, a gate that needs a thing nobody has found yet. It's never a plain door that says it's locked.
+- **It opens at the moment that somebody sends them,** rather than when they arrive. Something has changed there when they come, and they can see what: somebody else has forced the door, the water has gone down, the person who sent them gave them the key. From then on it stays open for good.
+- **Only the dungeon is sealed.** The outside is there to be looked at from the start, along with the country round it. If people live or work in the same place, their part is open as usual and the seal is on the door between.
+- **Nothing outside the main quest needs it open.** No small quest, trader or promised prize depends on getting inside before then.
+- **Nobody talks as if it were open.** What people say about it before the quest is true of a place that nobody can get into.
+
+*For instance:* the front door of Xal-Bok is one great slab with nothing to take hold of. Once the player has been sent there, three strangers have got to it first and forced it with iron bars.
 
 ### How long, and how lengths are spread
 
@@ -560,7 +589,7 @@ Some dungeons are only places in the world. Others are where the main quest, a f
 1. **Agree a short list of needs before the design begins.** Whoever writes the quest writes down who or what has to be here, what the player must know when they arrive, what they must have or know when they leave, what may differ because of something they did earlier, and what mustn't happen or be given away yet. Half a page is enough. It doesn't say what the rooms are. The list is kept in the quest's record and nowhere else.
 2. **The designer decides the rest** but may ask for the list to change. While the main quest is being rewritten, this goes both ways: a very good dungeon is a reason to change what the quest does there. Settle it before the rooms are drawn. Then put it right in the quest, the place's record and the design together.
 3. **Make the quest's moment the dungeon's moment.** The thing you came for is what the boss holds, or what the machine was built to guard, or who the boss is. If the quest's part could be taken out and put in another dungeon with nothing else changed, it hasn't been fitted in yet. For a small errand that's all right.
-4. **Somebody may go in before they've been sent, or never be sent at all.** Decide what they find, from the table in "The player can come at any time, with anything" above, along with what's there if they come back after they've beaten it. **Say which quest it is and where it comes in its line.** What happened earlier in the same line is all that you may take as known. Anything the player has to know that comes from outside the line is said in the quest, or found in the place.
+4. **Somebody may go in before they've been sent, or never be sent at all.** If the main quest sends them, they find it sealed until then. For any other quest, decide what they find from the table in "The player can come at any time, with anything" above, along with what's there if they come back after they've beaten it. **Say which quest it is and where it comes in its line.** What happened earlier in the same line is all that you may take as known. Anything the player has to know that comes from outside the line is said in the quest, or found in the place.
 5. **It's still a good dungeon for somebody who doesn't care about the quest.** They'll skip the talk. The place, the fights and the puzzles have to be worth it by themselves.
 6. **Don't stop the player to tell the story.** Say it at the door, in the quiet places and at the end. Somebody who comes along with the player, or a voice, is one way, though in most dungeons nobody does. A boss may say a few words first ("Finding out the story", above), but never a long speech.
 7. **Choices belong to the quest.** If the story branches, it branches because of what the player did before, or in talk afterwards with the people it matters to. What they chose earlier may show here: who's waiting, which side is in the hall, who helps in the last fight. The dungeon doesn't add a choice of its own (section 1).
@@ -1139,10 +1168,10 @@ The route has to work for somebody with little skill, light clothes and no spell
 
 **It must be possible to spot a trap before it goes off, but very hard to.** That goes for nearly all of them. Decide for each trap what there is to notice, then write it down. Then make it as faint as you can while it's still really there. Some of the ways:
 
-- A mark so slight that you'd only see it if you were looking: a hair-thin wire in poor light, a plate that sits a finger's width wrong, one clean flagstone.
+- A mark so slight that you'd only see it if you were looking: a dark wire in poor light, a plate that sits a little too high, one clean flagstone. It still has to be there on the screen from three metres (section 1, "Only count on what the player can really see").
 - A clue somewhere else: a stain on the far wall, a drawing two rooms back, a dead man in the wrong place, something overheard.
 - Something that shows itself only to people who wait. Blades that swing once in a while across an empty passage can be seen by anyone who stands still for a few seconds before crossing.
-- A sound, a draught or a smell of oil that stops making sense when you think about it.
+- A sound, a hanging cloth that stirs or a patch of oil that stops making sense when you think about it.
 
 If most players would notice it at a walk, it's too easy to see. If nobody could, however carefully they looked, give it something. This is about traps. People waiting in ambush need nothing.
 

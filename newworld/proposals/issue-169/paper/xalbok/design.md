@@ -642,7 +642,7 @@ Each pedestal, plate, dart port, blade and spiked wall is one that we have (King
 
 ### The three Unbound
 
-All Argonian, and all dead before the player comes. Each has the band's cut rope about them, so a player who has met that sign knows whose they were: on a jar at the first one's belt, on the back of the woman's hand, and on the third one's jar.
+All Argonian, and all dead before the player comes. Whose they were is learnt from the woman. When the player comes up beside her on the landing, the journal writes that the band's sign, a cut rope, is painted on the back of her hand (main quest 5, stage 45). Nobody could see it there for themselves. The third one's sign is as big as his jar, and his letter says the rest.
 
 - **The man in the outer washing room.** He lies on the steps, half in the water, white as paper. The leeches bled him. He could breathe down there as well as he could up here.
 - **The woman at the head of the first stair.** She got up it with four darts in her and pulled them out. She's sitting against the wall of the landing beside the tablet, which she never touched. The darts are in her lap, so from the stair there's only somebody sitting there, and nothing shows which tread it was.
@@ -774,7 +774,7 @@ What a builder needs that isn't in the tables above, and what's likely to kill s
 
 | Room | To build it | First death, or why it rests |
 |---|---|---|
-| **Front, outer washing room** | The Unbound forced the door and it stands open. The whole floor is pool, except for a strip 2 metres wide along the south wall | The leeches, on the steps, with the wall behind |
+| **Front, outer washing room** | A door with two states: the whole slab, and once the quest has sent the player the same slab forced, with the iron bars by it. The whole floor is pool, except for a strip 2 metres wide along the south wall | The leeches, on the steps, with the wall behind |
 | **Inner washing room, with the first stair** | The pool, a lamp, a stair. It goes straight up to a landing 2 metres deep. The slab fills the top from wall to wall. The dead woman sits on the landing beside it, out of the way of the slab. It swings towards the ledge and there he is | The darts, to a mage who's been bitten |
 | **Ledge** | He's in plain view 18 metres below, with daylight on his head, the row of feathers with its gap, the pale line that goes through it and its fainter branch. The same line is worn across the ledge and off its edge. The great door is opposite, 4 metres wide, with red clay in every edge and the end of a wooden arm sticking out beside it, just under its sill. The woodcarver's doorway is in the east wall, open. The ledge's lever room is open too, with a stone post in it and a square hole in its top | The edge. 18 metres |
 | **Near stair** | Its walls are wet and green below -9. The raft hall's door is on the landing at -8, across from the upper gallery | A rest |
@@ -838,7 +838,8 @@ From the yard to the open air is about two minutes, and the last sight of the ho
 
 | Who | What's different |
 |---|---|
-| Never heard of the quest | Nothing. The tablets count for later once they've been read |
+| Hasn't been sent by Nesh-Deeka yet | **The house is sealed.** The front door is one great slab, flush with the wall, with nothing to take hold of and no keyhole. Pressing it says "The slab doesn't move." The crack at the back is a hand wide and choked with fallen stone. Somebody who gets up to the bowl with Levitate finds bronze bars over the hole into the well, too close for a hand, and looks down through them. They can look at the outside, walk round the island and fight what's in the lake |
+| Has been sent | The Unbound have got there first. The slab stands forced, with their iron bars lying by it. It stays open for good |
 | In the middle of it | The journal moves on as each is read |
 | Left halfway, for a day or a year | Everything's as it was. The place never resets |
 | An Argonian, or anybody who breathes water | The swims are easy. Nothing is skipped |
@@ -893,6 +894,8 @@ What becomes of a save, a death and a companion while he's moving is in "What co
 | It strikes somebody who floats | A roof 5 metres over the floor | To be tried | | 4.5 metres |
 | The curtains | Torn cloth that hangs still and can be walked through. The egg's breaking, or a space in front of each curtain, sets the bones behind it on the player | Ordinary | | They stand in the open, at the two walls |
 | The ladder down his throat, the ladder up, the ring | Doors. The ring is one more, at the ladder's foot, which also tells script A to fill the well. He's switched on at the brim before they land on him, which goes with the water trial | Skyrim's own lifts and hatches are doors: `moving-things.md`, section 3, and `FarmBTrapdoor01`, `0E9E07` | | The same |
+| The front door, shut and then forced | Two models in one doorway: the whole slab, which is solid and not a door, and the forced one with the house's own door behind it. The quest's stage switches one off and the other on, before the player has come | Skyrim does it: things switched on and off by a quest's stage | Nothing beyond the door's own pieces, from the kit | One slab, moved aside by the same switch |
+| Somebody in full heavy armour walks on the bottom | Sink Or Swim, which comes with our underwater combat mod | Read in its source: `docs/research/skyrim/minor-place-promises.md`, section 1. To be tried | | They swim like everybody else. No room needs them to sink |
 | Worn lines and stains | Paint laid on the floor | Ordinary | | The same |
 | The priest by the dry store | A stone figure of an Argonian that we hold. He and his sill are marked as the lining is | As the lining | | A pillar, marked the same |
 
@@ -921,6 +924,7 @@ What becomes of a save, a death and a companion while he's moving is in "What co
 9. The leeches following somebody out of the water and back in. The slaughterfish keeping out of his side. The snake on top of its root.
 10. Argonian bones with a bow.
 11. Levitate under the yard's roof, with the wamasu below.
+12. Full heavy armour in the water: that somebody sinks and walks, that they climb the steps and the stair out of it, and that they swim again with the breastplate off. Our mod's own code says that it makes them sink and stops them swimming (`docs/research/skyrim/minor-place-promises.md`, section 1).
 
 ## Against the guide's marks
 
@@ -929,7 +933,7 @@ Marked by its designer, so these aren't a reviewer's. Fresh readers still have t
 | | Mark | On what |
 |---|---|---|
 | The idea | 10 | One sentence. Chosen from several researched ideas. He's a likeness of something in our lore, and the lore is quoted |
-| Pull | 10 | He's in sight from the ledge, and so is the great door. Every locked door carries the sign of its key |
+| Pull | 10 | He's in sight from the ledge, and so is the great door. Every locked door carries the sign of its key. Both are small, so the name on the screen says it too when the player points at either: "Key with a Knife on It", "Door with a Carved Knife" |
 | The areas | 10 | Five parts that differ in shape, light and how you move |
 | The challenge | 10 | Eight puzzles with eight things to realise, and the whole house moves for the two big ones |
 | Enemies and bosses | 10 | The table, with five kinds. All eight puzzles work with the building empty |

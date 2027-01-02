@@ -215,6 +215,11 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   reachable early and every step doable out of order, the record says whether the quest skips ahead cleanly or the
   person refuses and sends the player back. The opening sends the player to one place at a time ("we should just
   cleanly send them to the tree minder first") (OR 2026-11-18, story explorer notes).
+- Small things that the player is meant to notice (chat, 2027-01-02): "I am not sure we actually can deliver that in game. I think instead it would be
+  like, when you walk over/close to her body, your journal updates and it records that detail as if you've seen it, or something." How is in the
+  dungeon guide, "Only count on what the player can really see".
+- Main quest dungeons are sealed (chat, 2027-01-02): "Xal-Bok should also be sealed if you try to go there outside the main quest. Same
+  for all main quest dungeons." How a dungeon is sealed is in the dungeon guide, "The player can come at any time, with anything".
 - Every sneak way says what happens if the player is caught and whether its doors and hatches are locked (level,
   key); every quest has a way for a player with no stealth (OR 2026-11-18, story explorer notes).
 - "The marker should always be for the more 'obvious' main route"; a sneakier way in is mentioned by a person, "and let

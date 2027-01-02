@@ -35,6 +35,13 @@ The lake monsters are measured against the lake bed's rule, not against the buil
 | 9 | **Step Through Shadows, telekinesis and arrows** at a grille that's one solid sheet, and **Levitate** under the yard's roof, 5 metres up, with the wamasu below | That nothing goes through the bars, and that its jaws reach somebody who floats | Nothing rests on the first. For the second, the roof comes down to 4.5 metres |
 | 10 | **A fall of 25 metres** into 3 metres of water | The jump from the ledge at low | The shelf round him goes deeper |
 | 11 | **Argonian bones with a bow** | The four archers | They throw a spell that we hold, from the same places |
+| 12 | **Full heavy armour in the water:** sinking, walking, climbing out by the steps and the stair, and swimming again with the breastplate off | The swims | They swim like everybody else, and no room changes |
+
+**A small arrival box.** The journal writes down the sign on the dead woman's hand as the player comes up beside her (main quest 5, stage 45). Our arrival box is 1,200 units wide (`docs/design/blocks.md`, "An arrival"), about 17 metres, which would go off in the pool. The block needs a size that can be set, here the landing alone: about 2 metres each way.
+
+**Names.** Every key and locked door is named for its sign, as in "Key with a Knife on It".
+
+**The front door has two states.** Until main quest 5's stage 20 one whole slab fills the doorway. It's a solid thing and not a door, so nothing can open it. Then it's gone and the same slab stands forced in front of the house's own door, with iron bars lying by it (`thing.mn05.front-slab` and `thing.mn05.forced-door` in the quest's record). Nothing else in the house opens to the outside.
 
 **What has to be made, fifteen things:** eleven models (the serpent with his crest, the lining, the raft with the bronze post that it lifts, the bowl, the far door with its slab, arm and bar, the nest, the picture floor, the clay whole and broken, the slab that's all five tablets, the nine warriors standing and lying down, the maul's head), three scripts (A the water and what goes with it, B the clay that breaks, C the wamasu's stages) and the lever block. The lining and the lever block are for every dungeon.
 

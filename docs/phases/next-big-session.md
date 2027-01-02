@@ -167,3 +167,11 @@ Ordered by the owner on 2027-01-01: "Next session should pick up the kit work fr
 ## 5. Lines that no longer say how long ago something was
 
 Ordered by the owner on 2027-01-01 (issue #169): the player can arrive at any time, so nobody says "a month ago" or "last week". The words are changed in the sources. The ones that are already in the game are in [times-owed](../../newworld/proposals/issue-169/times-owed.md), old words beside new. They go in with the same build as section 4: the quest lines with the quests, and the talk of the towns by an edit of each line named there. A line with a recorded voice needs its voice made again. `tools/argonia_world/times_ago.py` finds any new one.
+
+## 6. Main quest dungeons are sealed until the main quest sends the player
+
+Ordered by the owner on 2027-01-02: "Xal-Bok should also be sealed if you try to go there outside the main quest. Same for all main quest dungeons." How it's done is in [the dungeon guide](../design/dungeon-design.md), "The player can come at any time, with anything".
+
+- **Xal-Bok** is written that way in its design and in main quest 5, and is built that way with section 4.
+- **Already built and open today:** the cellar of Gideon South Watch (main quest 6, `door.mn06.hatch`) and the Wreck of the Pale Harvest (main quest 7). Each needs a seal with a reason that can be seen, opened by the stage that sends the player. Both are edits of the door and the quest, and nothing else in the place changes. Look at his save first: a player who is already past that stage finds it open.
+- **Not built yet,** sealed when each is designed: Vicrium's lower galleries (10), Eurydike's tomb and barracks (9), the hold of the Stormwidow (11), Teku-Sul Spire (13, 17 to 19), the vaults of Blackrose Prison (14), Orestheia and the crypt at Kyrenos (15), and the deep halls of Vorannuhl (16). In main quest 10's record the seal still has to be made for the adit and the key. The quests' own words about going in early are put right at the same time.

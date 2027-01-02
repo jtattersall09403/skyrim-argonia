@@ -145,7 +145,8 @@ Where the player may fight or sneak, the journal says so, and it says what happe
 whether the doors on the quiet way are locked. The journal only records what the player was told or saw, with a call
 to action for the next step; nothing is learnt from it first. Where a person can be reached too soon or a step done
 out of order, the quest either skips ahead cleanly or the person says why not and sends the player back; the notable
-cases are named in each quest below.
+cases are named in each quest below. Every dungeon that this line goes into is sealed until the quest that sends the
+player there ([the dungeon guide](../../../../docs/design/dungeon-design.md), "The player can come at any time, with anything").
 
 The Toh-Reel-Ka's ranks come with the plot, each with a fixed reward. Gold comes with them, so that the player can
 pay for boats and the rootworm from the start (fares are 15 to 45 gold):
@@ -356,9 +357,9 @@ tablets warned of. So the player must find the Root first, use the Eye to heal t
 them a Voh-Vastei, the order's first rank. *Leads on:* she has one lead. An "Eye of Argonia" is for sale in Gideon. She tells the
 player that the rootworm runs from Helstrom's city tree to Gideon.
 
-*Out of order.* Somebody may find the island before anyone sends them. Xal-Bok is open and whole without the quest, and what they read
-there counts: Nesh-Deeka asks what they know of the Eye, and they can tell her at once. Somebody who meets Nedhiel first can buy
-her the same three drinks.
+*Out of order.* Somebody may find the island before anyone sends them. Xal-Bok is sealed then: its door is one shut slab, with nothing to
+take hold of. The Unbound have forced it by the time that Nesh-Deeka's errand brings the player there. Somebody who meets Nedhiel first can
+still buy her the same three drinks and be rowed over to look at the outside.
 
 ### Act II: the treasure hunt
 
@@ -446,10 +447,9 @@ towers standing in the sea and a crag shaped like a tooth on an island. *Leads o
 Toh-Wo, the order's second rank, and passes them to her officer, Never-Writes-Twice, who stands at the back of the
 same house. Never-Writes-Twice tells her lie about Cuts-the-Old-Knot before the player asks, and warns them not to
 listen to her. She knows the crag on the map, the Grey Tooth, the seamark of Skeith Isle, and she marks it.
-*Out of order:* Nesh-Deeka, met before the player has been to Vicrium, sends them to the mine first. A player who
-goes into the mine before the quest is given can take the map then: the door, the smugglers and the strongbox are
-there from the start, and when the quest begins with the map already held, the journal sends the player straight to
-Nesh-Deeka with it.
+*Out of order:* Nesh-Deeka, met before the player has been to Vicrium, sends them to the mine first. The miners'
+upper galleries are open from the start, but the lower galleries are sealed until Nesh-Deeka sends the player: Ah-Zish won't
+part with his key or carry it, and the old adit is choked with clay.
 
 **11. A Map to the Grey Tooth** (the Grey Tooth, a crag on Skeith Isle; the Wreck of the Stormwidow, a beached galleon). The
 Collector's hired men have camped at the foot of the Grey Tooth's goat-path. They, and the Unbound at the wreck, are

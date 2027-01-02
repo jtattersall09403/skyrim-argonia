@@ -49,6 +49,9 @@ At each numbered place, read the words, look at its pictures and answer all twel
 3. **Does the picture show what the words say?** Count and measure. If the words say three pillars, a door in the north
    wall or a ledge above the lake, find them there and that big. Do the same with every piece of advice: if a doorway or a
    pillar stops a leap, that room has one, where the fight happens.
+   **Then ask of every detail: would I see that in the game?** Stand three metres off in that room's light. If it's too small, or it's a smell
+   or a feeling, the words have to say how the player gets it, by the table in section 1 of the guide, "Only count on what the player can really see".
+   It's a fault if they don't, if a puzzle or a trap rests on it, or if the journal gives an answer away.
 4. **What happens next?** Follow each thing the player can do to its end. Wherever they can be seen or heard, write down
    what those people do from that second until it's over. Work out every safe time from the length of the way and the
    guide's speeds. Then do the whole place again as somebody who can't be bothered with the way it's meant to be done, and
