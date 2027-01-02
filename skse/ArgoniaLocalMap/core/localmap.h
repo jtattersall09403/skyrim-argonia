@@ -32,4 +32,8 @@ inline std::vector<std::size_t> indices_to_hide(const std::vector<std::uint32_t>
 // Such a marker is hidden again (ArgoniaLocalMap.HideIfUnfound); the map has no fast travel here, so the flag marks "found".
 constexpr bool should_hide_unfound(bool visible, bool can_travel_to) { return visible && !can_travel_to; }
 
+// the frame of interface/cursormenu.swf's mc_Cursor to show (tools/newart/mapcursor.py): 1, our pointer, while the world map
+// is open; 2, Skyrim's arrow, over every other menu
+constexpr int cursor_frame(bool map_open) { return map_open ? 1 : 2; }
+
 }  // namespace argonia::localmap

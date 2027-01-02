@@ -25,6 +25,8 @@ int main() {
   CHECK(!should_hide_unfound(true, true));    // found: stays
   CHECK(!should_hide_unfound(false, false));  // already hidden
   CHECK(!should_hide_unfound(false, true));
+  CHECK(cursor_frame(true) == 1);             // the world map: our pointer
+  CHECK(cursor_frame(false) == 2);            // every other menu: the arrow
   std::puts("localmap: ok");
   return 0;
 }

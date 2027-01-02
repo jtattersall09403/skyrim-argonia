@@ -72,6 +72,26 @@ struct AdvanceMovie {
   static inline REL::Relocation<decltype(thunk)> func;
 };
 
+// The game has one mouse cursor, CursorMenu's movie, for every menu. Ours holds our pointer and Skyrim's arrow as two frames
+// of its clip mc_Cursor; each frame of the game the clip is read and, where it shows the other one, turned (core/localmap.h
+// says which). A cursor file without that clip or with one frame is left alone.
+struct CursorAdvance {
+  static void thunk(RE::IMenu* self, float dt, std::uint32_t time) {
+    func(self, dt, time);
+    auto* ui = RE::UI::GetSingleton();
+    auto* movie = self->uiMovie.get();
+    RE::GFxValue now, all;
+    if (!ui || !movie || !movie->GetVariable(&all, "_root.mc_Cursor._totalframes") || !all.IsNumber() || all.GetNumber() != 2.0) return;
+    const double want = argonia::localmap::cursor_frame(ui->IsMenuOpen(RE::MapMenu::MENU_NAME));
+    if (!movie->GetVariable(&now, "_root.mc_Cursor._currentframe") || !now.IsNumber() || now.GetNumber() == want) return;
+    const RE::GFxValue frame(want);
+    movie->Invoke("_root.mc_Cursor.gotoAndStop", nullptr, &frame, 1);
+    static bool logged = false;
+    if (!logged && want == 1.0) { SKSE::log::info("world map: our cursor shown"); logged = true; }
+  }
+  static inline REL::Relocation<decltype(thunk)> func;
+};
+
 // ArgoniaLocalMap.HideIfUnfound(marker): a save keeps a marker's visible flag (change flags kGameOnlyExtra), so a marker an
 // older list showed stays on the map; one still visible and not yet travel-to (never found) is hidden again.
 bool HideIfUnfound(RE::StaticFunctionTag*, RE::TESObjectREFR* ref) {
@@ -99,5 +119,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* skse) {
   SKSE::GetPapyrusInterface()->Register(RegisterPapyrus);
   REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_MapMenu[0] };
   AdvanceMovie::func = vtbl.write_vfunc(0x05, AdvanceMovie::thunk);
+  REL::Relocation<std::uintptr_t> cursor{ RE::VTABLE_CursorMenu[0] };
+  CursorAdvance::func = cursor.write_vfunc(0x05, CursorAdvance::thunk);
   return true;
 }
