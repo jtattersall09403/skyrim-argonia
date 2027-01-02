@@ -1,0 +1,130 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "Glass and Silver",
+  "journal": "Nesh-Deeka told me how to reach Gideon. Cheeval-Xu, the root-tender at the landing under Helstrom's city tree, takes riders on the rootworm for twenty-five gold, and the worm comes up in the Hist garden outside Gideon's south wall. From the garden I should go north through the Causeway Gate in that wall and find the dealer at the stall in the south yard of Gideon's arena, the one who is selling an 'Eye of Argonia'. Nesh-Deeka said that most such eyes are glass, and she wants to know where this one came from.",
+  "objectives": [
+   "Find the dealer selling the Eye of Argonia at the stall in the south yard of Gideon's arena. (marker: Ovinius Calo, Cheeval-Xu, Note from the South Watch)"
+  ],
+  "plan": {
+   "going": "I serve the Toh-Reel-Ka, the Xeech-Leel's secret warriors, as a Voh-Vastei. The Unbound want the Eye of Argonia, which lies at the Root; an \"Eye of Argonia\" is for sale in Gideon, and Nesh-Deeka wants to know if it is real. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Ride the rootworm from Helstrom's city tree to Gideon's Hist garden and find the dealer at the stall in the south yard of Gideon's arena.",
+   "ways": "Ask the dealer about the Eye. He will tell the truth about it to a little persuasion (Speech) or for 20 gold; or his note can be lifted from his pocket (Pickpocket) and read.",
+   "terms": [
+    "Gideon: journal 10: a city reached by the rootworm"
+   ]
+  },
+  "missed": [],
+  "answers": [
+   "I work for the Toh-Reel-Ka as a Voh-Vastei (apprentice), handler Nesh-Deeka. From my earlier notes, the Eye is a jewel of hardened red Hist sap that can join or cut off every tree, and Cuts-the-Old-Knot likely means to take it. Now an Eye of Argonia is on sale in Gideon; it is probably glass, but Nesh-Deeka wants to know where it came from.",
+   "Find the dealer selling the Eye at the stall in the south yard of Gideon arena. To get there, pay Cheeval-Xu 25 gold at the root landing under Helstrom city tree for the rootworm, which surfaces in the Hist garden outside Gideon south wall, then go north through the Causeway Gate.",
+   "Rootworm (the recommended way) or the overland road, which Nesh-Deeka would not send an apprentice on yet. There is also a marker for a Note from the South Watch I could look at first. How to deal with the dealer is not yet stated.",
+   "I do not know what the Note from the South Watch is (I can follow its marker), nor who Ovinius Calo is beyond apparently being the dealer (meet them to find out). Twyllbek is a white Ayleid ruin near the arena; I know no more. Also the reply from Nesh-Deeka still reads as writer notes."
+  ],
+  "raw": "1. I work for the Toh-Reel-Ka as a Voh-Vastei (apprentice), handler Nesh-Deeka. From my earlier notes, the Eye is a jewel of hardened red Hist sap that can join or cut off every tree, and Cuts-the-Old-Knot likely means to take it. Now an Eye of Argonia is on sale in Gideon; it is probably glass, but Nesh-Deeka wants to know where it came from. 2. Find the dealer selling the Eye at the stall in the south yard of Gideon arena. To get there, pay Cheeval-Xu 25 gold at the root landing under Helstrom city tree for the rootworm, which surfaces in the Hist garden outside Gideon south wall, then go north through the Causeway Gate. 3. Rootworm (the recommended way) or the overland road, which Nesh-Deeka would not send an apprentice on yet. There is also a marker for a Note from the South Watch I could look at first. How to deal with the dealer is not yet stated. 4. I do not know what the Note from the South Watch is (I can follow its marker), nor who Ovinius Calo is beyond apparently being the dealer (meet them to find out). Twyllbek is a white Ayleid ruin near the arena; I know no more. Also the reply from Nesh-Deeka still reads as writer notes."
+ },
+ {
+  "stage": 20,
+  "kind": "stage",
+  "ending": null,
+  "title": "Glass and Silver",
+  "journal": "Ovinius Calo, or the note I took from his pocket, told me the Eye on his stall is glass. He bought it from the smugglers of Gideon South Watch, a leaning Imperial tower on the mud bank south-east of the town, and they still have its silver setting. Their goods are in a cellar under the tower, but the stair inside the tower's door only goes up. He heard that the Collector, who also asked after the Eye, hired Neetra-Lai of Giovesse, who carries the castle keys, to guide him there. I should leave Gideon by the Castle Gate in the north wall, follow Castle Road to the hamlet under the ruined castle, and ask her the way into the cellar.",
+  "objectives": [
+   "Ask the old keykeeper of Giovesse the way into the smugglers' cellar. (marker: Neetra-Lai, Old Silver Setting)"
+  ],
+  "plan": {
+   "going": "The Eye in Gideon is glass. Its old silver setting, the only true part, is with the smugglers of the South Watch, in a cellar under their tower. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Go up Castle Road to Giovesse and ask the old keykeeper, Neetra-Lai, the way into the smugglers' cellar.",
+   "ways": "She tells it for her guide's fee of 10 gold or to a little persuasion (Speech). A player who goes straight to the tower can find the hatch by the smugglers' crates.",
+   "terms": [
+    "Gideon South Watch: topic.mn06-persuade: a leaning Imperial watch-tower on the mud bank south-east of the town",
+    "Giovesse and its keykeeper: topic.mn06-persuade: the hamlet under the ruined castle up Castle Road; the old woman who keeps its keys",
+    "the Collector (Ennodius Vanin): Ovinius: an Imperial relic-hunter twenty years after the Eye; his note"
+   ]
+  },
+  "missed": [],
+  "answers": [
+   "I work for the Toh-Reel-Ka as a Voh-Vastei under Nesh-Deeka, who wants to know where the Eye of Argonia on sale in Gideon came from. The dealer Ovinius Calo admitted it is cheap red glass, bought from smugglers of Gideon South Watch, who still keep its old silver setting to melt down. Two Unbound asked after it and left on seeing it was glass; a man called the Collector also asked. This matters as the real Eye is a Hist-sap jewel Cuts-the-Old-Knot is after (from my earlier notes).",
+   "Leave Gideon by the Castle Gate in the north wall, follow Castle Road to Giovesse and ask Neetra-Lai the way into the smugglers cellar under the tower.",
+   "Ask Neetra-Lai. Or I may not need to: a Door to South Watch Cellar shows here, and I already walked into a South Watch Cellar from Helstrom, whose tally says a silver setting is in the box and that a drain is dry to the strongroom. So I could go there directly and look at the box or drain, stealing or talking as needed.",
+   "I do not know who the Collector is or why he wants the Eye (Neetra-Lai may know), nor why a South Watch Cellar door is reachable from Helstrom when it should be under a Gideon tower (I can try the door). I also do not know what the setting would prove."
+  ],
+  "raw": "1. I work for the Toh-Reel-Ka as a Voh-Vastei under Nesh-Deeka, who wants to know where the Eye of Argonia on sale in Gideon came from. The dealer Ovinius Calo admitted it is cheap red glass, bought from smugglers of Gideon South Watch, who still keep its old silver setting to melt down. Two Unbound asked after it and left on seeing it was glass; a man called the Collector also asked. This matters as the real Eye is a Hist-sap jewel Cuts-the-Old-Knot is after (from my earlier notes). 2. Leave Gideon by the Castle Gate in the north wall, follow Castle Road to Giovesse and ask Neetra-Lai the way into the smugglers cellar under the tower. 3. Ask Neetra-Lai. Or I may not need to: a Door to South Watch Cellar shows here, and I already walked into a South Watch Cellar from Helstrom, whose tally says a silver setting is in the box and that a drain is dry to the strongroom. So I could go there directly and look at the box or drain, stealing or talking as needed. 4. I do not know who the Collector is or why he wants the Eye (Neetra-Lai may know), nor why a South Watch Cellar door is reachable from Helstrom when it should be under a Gideon tower (I can try the door). I also do not know what the setting would prove."
+ },
+ {
+  "stage": 25,
+  "kind": "stage",
+  "ending": null,
+  "title": "Glass and Silver",
+  "journal": "Neetra-Lai of Giovesse, who carries the castle keys, told me how to get into the smugglers' cellar. There is a hatch in the ground east of the tower, beside the smugglers' stacked crates, and a ladder goes down from it to a long cellar with a strongroom at the far end. I need the old silver setting from the chest in the strongroom. The chest is locked, and the smugglers' boss carries its key on the lantern floor at the top of the tower. Two smugglers with crossbows watch the channel from the landing and the pier, and a third stands guard at the watch post halfway along the cellar, facing the strongroom. Behind the cellar's wall runs a drain that comes out in the strongroom, through the arch on the left at the foot of the stair below the ladder. She led the Collector that way. To reach the tower, I should leave Gideon by the Coach Gate, take the Watch Track that forks south off the East Road, and cross the little two-arch bridge.",
+  "objectives": [
+   "Take the old silver setting from the smugglers' chest in the cellar under Gideon South Watch. (marker: Smugglers' Chest, Door to South Watch Cellar, Smuggler Boss, Old Silver Setting)"
+  ],
+  "plan": {
+   "going": "The setting is in the smugglers' chest in the strongroom of their cellar under the South Watch, reached by a hatch east of the tower. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Go to Gideon South Watch, down the hatch east of the tower, and take the setting from the chest in the strongroom.",
+   "ways": "Fight the smugglers (their boss on the tower carries the chest's key), or get past them unseen and pick the chest's lock. In the cellar, walk the lit aisle behind the guard at the post, or take the old drain through the arch on the left at the foot of the stair.",
+   "terms": [
+    "the hatch: topic.mn06-neetra-persuade: in the ground east of the tower by the smugglers' crates"
+   ]
+  },
+  "missed": [],
+  "answers": [
+   "I am a Voh-Vastei under Nesh-Deeka, tracing the glass Eye of Argonia sold by Ovinius Calo. He got it from the South Watch smugglers, who keep its old silver setting. Neetra-Lai showed the Collector the way into their cellar, and now has shown me.",
+   "Take the old silver setting from the locked chest in the strongroom of the cellar under Gideon South Watch. The tower is reached by the Coach Gate, the Watch Track forking south off the East Road and the two-arch bridge; entry is a hatch east of the tower by the stacked crates.",
+   "The chest key is on the smuggler boss at the top of the tower, so I can pickpocket him, fight him, or try picking the lock. Past the guard in the cellar I can take the dry drain through the arch left of the ladder foot, or go down the lit aisle behind him, or fight. Two crossbow smugglers watch the landing and pier, so I stay on the bank east.",
+   "I still do not know who the Collector is or why he wants the setting, or why the setting matters (I may learn by taking and looking at it). I do not know how the Helstrom door leads to this Gideon cellar."
+  ],
+  "raw": "1. I am a Voh-Vastei under Nesh-Deeka, tracing the glass Eye of Argonia sold by Ovinius Calo. He got it from the South Watch smugglers, who keep its old silver setting. Neetra-Lai showed the Collector the way into their cellar, and now has shown me. 2. Take the old silver setting from the locked chest in the strongroom of the cellar under Gideon South Watch. The tower is reached by the Coach Gate, the Watch Track forking south off the East Road and the two-arch bridge; entry is a hatch east of the tower by the stacked crates. 3. The chest key is on the smuggler boss at the top of the tower, so I can pickpocket him, fight him, or try picking the lock. Past the guard in the cellar I can take the dry drain through the arch left of the ladder foot, or go down the lit aisle behind him, or fight. Two crossbow smugglers watch the landing and pier, so I stay on the bank east. 4. I still do not know who the Collector is or why he wants the setting, or why the setting matters (I may learn by taking and looking at it). I do not know how the Helstrom door leads to this Gideon cellar."
+ },
+ {
+  "stage": 30,
+  "kind": "stage",
+  "ending": null,
+  "title": "Glass and Silver",
+  "journal": "I took the old silver setting from the smugglers' chest. In the chest I found a note from E. Vanin, the Collector, who had opened it before me. He wrote that the silver was no use to him because the stone was gone, and that someone had scratched a ship's name inside the band long ago. Nesh-Deeka should see the setting, so I need to take the rootworm from Gideon's Hist garden back to the landing under Helstrom's city tree, for twenty-five gold.",
+  "objectives": [
+   "Bring the old silver setting to Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer. (marker: Nesh-Deeka)"
+  ],
+  "plan": {
+   "going": "I have the setting. The Collector, a rival relic-hunter, got there first but left it; a ship's name is scratched inside it. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Take the setting to Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer.",
+   "ways": "The rootworm from Gideon's Hist garden back to Helstrom."
+  },
+  "missed": [],
+  "answers": [
+   "I am a Voh-Vastei under Nesh-Deeka. I recovered the old silver setting of the glass Eye from the smugglers. A note in the chest from E. Vanin, the Collector, says he opened it first, that the silver was no use to him because the stone was gone, and that someone scratched a ship name inside the band long ago.",
+   "Bring the setting to Nesh-Deeka in the Runners Room of the Xanmeer in Helstrom, returning by rootworm from Gideon Hist garden (25 gold).",
+   "Take the rootworm, or travel overland. Before that I can take and read the Collector note, and look at the setting.",
+   "I do not know which ship is named, which stone was in the setting (whether it was the real Eye), or what the Collector wants with it. Reading the note and asking Nesh-Deeka are how to find out."
+  ],
+  "raw": "1. I am a Voh-Vastei under Nesh-Deeka. I recovered the old silver setting of the glass Eye from the smugglers. A note in the chest from E. Vanin, the Collector, says he opened it first, that the silver was no use to him because the stone was gone, and that someone scratched a ship name inside the band long ago. 2. Bring the setting to Nesh-Deeka in the Runners Room of the Xanmeer in Helstrom, returning by rootworm from Gideon Hist garden (25 gold). 3. Take the rootworm, or travel overland. Before that I can take and read the Collector note, and look at the setting. 4. I do not know which ship is named, which stone was in the setting (whether it was the real Eye), or what the Collector wants with it. Reading the note and asking Nesh-Deeka are how to find out."
+ },
+ {
+  "stage": 90,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "Glass and Silver",
+  "journal": "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. She told me that two of the Unbound asked after the glass Eye in Gideon's market. She paid me a hundred gold for the work.",
+  "objectives": [],
+  "plan": {
+   "going": "The setting points to the wreck of the Pale Harvest. Nesh-Deeka knows more than I told her of where the Unbound have been, and will not say how. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "MN07 starts; its first entry marks the wreck.",
+   "ways": "none here",
+   "terms": [
+    "the Pale Harvest: Nesh-Deeka: a ship that sank in Hatandros Bight with a Gideon dealer's stock",
+    "\"we listen\": Nesh-Deeka turns aside the question of how she knows"
+   ]
+  },
+  "missed": [],
+  "answers": [
+   "I work for the Toh-Reel-Ka under Nesh-Deeka. The Gideon Eye was glass, but its old silver setting has scratched inside it the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer stock aboard. The Collector hunts the missing stone, and two Unbound asked about the glass one. It matters because the real Eye, at the Root under the sea, can heal the sick trees, and the Unbound mean to reach it first.",
+   "The Glass and Silver quest is complete and I was paid 100 gold; no new objective is given. The natural next step would be the wreck in Hatandros Bight, on the east coast south of Thorn, but I have not been told to go.",
+   "I could try to travel to the wreck or ask Nesh-Deeka more, or wait for a new task.",
+   "I do not know what the Pale Harvest stock has to do with the Eye, how Nesh-Deeka knows about the Unbound, who the Collector really is beyond E. Vanin, or how to get past the beast. Asking her, or visiting the wreck, might tell me."
+  ],
+  "raw": "1. I work for the Toh-Reel-Ka under Nesh-Deeka. The Gideon Eye was glass, but its old silver setting has scratched inside it the Pale Harvest, an East Empire Company freighter that sank in Hatandros Bight with a Gideon dealer stock aboard. The Collector hunts the missing stone, and two Unbound asked about the glass one. It matters because the real Eye, at the Root under the sea, can heal the sick trees, and the Unbound mean to reach it first. 2. The Glass and Silver quest is complete and I was paid 100 gold; no new objective is given. The natural next step would be the wreck in Hatandros Bight, on the east coast south of Thorn, but I have not been told to go. 3. I could try to travel to the wreck or ask Nesh-Deeka more, or wait for a new task. 4. I do not know what the Pale Harvest stock has to do with the Eye, how Nesh-Deeka knows about the Unbound, who the Collector really is beyond E. Vanin, or how to get past the beast. Asking her, or visiting the wreck, might tell me."
+ }
+]
