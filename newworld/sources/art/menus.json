@@ -85,7 +85,7 @@
    "trainingmenu.swf": [[38, 39, 40, 41, 42, 43, 44, 45]]},
   "longest": {
    "startmenu.swf": {"293": "Swims-In-Still-Water, Argonian, Level 24"},
-   "quest_journal.swf": {"600": "GENERAL STATS", "601": "GENERAL STATS", "604": "GENERAL STATS", "619": "LEVEL", "572": "1.6.1170.0.8 (SKSE64 2.2.6 rel 0)", "478": "OBJECTIVES", "573": "Load this game?  All unsaved progress will be lost.", "568": "Mod configuration", "445": "The Pale Harvest", "554": "Save on Character Menu"},
+   "quest_journal.swf": {"600": "GENERAL STATS", "601": "GENERAL STATS", "604": "GENERAL STATS", "619": "LEVEL", "572": "1.6.1170.0.8 (SKSE64 2.2.6 rel 0)", "478": "OBJECTIVES", "573": "Load this game?  All unsaved progress will be lost.", "568": "Mod configuration", "445": "The Pale Harvest", "554": "Save on Character Menu", "575": "Character Selection", "577": "Character Selection", "578": "Character Selection", "579": "Character Selection"},
    "skyui/configpanel.swf": {"73": "STEALTH FIELD DURATION", "95": "STEALTH FIELD DURATION"},
    "creationclubmenu.swf": {"39": "FEATURED", "42": "FEATURED"}}
  },

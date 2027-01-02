@@ -554,6 +554,14 @@ def _message(a: Asm) -> None:
     a.call("_root.MessageMenu", "setupButtons", True, "Yes", "No")
 
 
+def _map(a: Asm) -> None:
+    # the map movie draws only its bar and the marker's card: the world behind it is the game's own 3D scene
+    a.call("_root", "InitExtensions")
+    a.call("_root", "SetPlatform", 0, False)
+    a.call("_root.WorldMap", "onResize")   # its frame ran before the screen's shape was set: the bar is put again
+    a.call("_root.WorldMap", "SetDateString", "Sundas, 12:44 AM, 27th of Last Seed, 4E 201")
+
+
 SCREENS = (("start", "startmenu.swf", _start_open), ("load-characters", "startmenu.swf", _characters),
            ("load-saves", "startmenu.swf", _saves),
            *((f"state-{st}", "startmenu.swf", _late((8, "StartState", st)))
@@ -568,6 +576,7 @@ SCREENS = (("start", "startmenu.swf", _start_open), ("load-characters", "startme
            ("message-box", "messagebox.swf", _message), ("system", "quest_journal.swf", "system-main"),
            ("system-settings", "quest_journal.swf", "system-settings"),
            ("system-load", "quest_journal.swf", "system-load"),
+           ("map", "map.swf", _map),
            ("credits", "creditsmenu.swf", lambda a: None), ("login", "bethesdanetlogin.swf", lambda a: None))
 
 
@@ -582,7 +591,7 @@ def render_screens(menus_dir, out, shapes=SHAPES, only=()) -> list[str]:
     table, made = translation_table(), []
     (movies / "skyui").mkdir(exist_ok=True)
     (movies / "translate_english.txt").write_text("".join(f"{k}\t{v}\n" for k, v in table.items()), encoding="utf-16")
-    for part in ("configpanel.swf", "buttonart.swf"):
+    for part in ("configpanel.swf", "buttonart.swf", "mapmarkerart.swf"):   # a movie whose import is missing never runs
         f = d / "skyui" / part
         m = swf.read(f.read_bytes() if f.exists() else default().read("interface/skyui/" + part))
         as_fontconfig(m, maps); merge_imports(m); (movies / "skyui" / part).write_bytes(m.to_bytes())

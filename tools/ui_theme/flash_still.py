@@ -52,6 +52,10 @@ SAVES = [(272, "ArgoniaWalk"), (271, "argoniabase"), (250, "Argonia Claywater"),
 
 def _journal_open(a: Asm) -> None:
     """What the engine does when the Journal opens on its System tab (Quest_Journal.as, SkyUI source)."""
+    # Scaleform's getLineMetrics, by which the journal's bar places each button after the last one's text; Ruffle has
+    # none, and the buttons were drawn over each other
+    a.function("__lineMetrics", [], Asm().value({"width": Ref("this.textWidth")}).op(0x3E))
+    a.set("TextField.prototype", "getLineMetrics", Ref("__lineMetrics"))
     a.call("_root.QuestJournalFader", "gotoAndPlay", "fadeIn")
     a.call(JOURNAL, "InitExtensions")
     a.call(JOURNAL, "SetPlatform", 0, False)
