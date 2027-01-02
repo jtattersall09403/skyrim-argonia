@@ -3496,25 +3496,19 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Carver's Gourd, which throws a splash of water that staggers whatever it hits and puts out fire, and fills again at any water, deep inside",
+     "detail": "the bronze maul, one-handed, which breaks clay and knocks people off their feet, inside the slime halfway through",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "unique-item",
-     "detail": "the priest's great stone-headed mace, two-handed, which hits the walking dead harder, on the last boss",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the carver's chisel, a dagger, in her hand in the last hall until the priest is beaten",
+     "detail": "the sword of one of the nine warriors, one-handed, with lightning in its blade from the wamasu that slept on it, in the wamasu's nest",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "treasure",
-     "detail": "a drowned trader's bundle in a sunken boat, with gold, garnets and glass arrows",
+     "detail": "a ring that helps its wearer hold their breath, with potions, in the dry store",
      "count": 1
     }
    ],
@@ -3539,11 +3533,11 @@
     "pieces": [
      "stepped foot in four courses, at most 46 metres square",
      "bowl of stone courses that lean outward, in four corners and a straight",
-     "still sheet of rain water for the bowl",
-     "flat stone face with a carved eye as wide as a rowing boat is long, over a tall pair of doors that are barred from inside. The pupil is an open round hole 2 metres wide and 7 metres up, and it is the way in",
+     "still sheet of rain water for the bowl, with a square stone kerb 16 metres wide standing out of the middle of it, and bronze bars across the hole inside",
+     "flat stone face with a carved eye as wide as a rowing boat is long, over one tall door, a slab of stone as high as two people, which has been forced with iron bars and stands open",
      "low stone landing for one boat"
     ],
-    "brief": "Ground: The island stays as it is, 82 by 94 metres, and its ground does not move. The stepped foot is at most 46 metres square. The door, the eye and the landing face south-east, towards Truowa. The flat face under the eye is rough enough to climb. Small birds fly in and out of the pupil. The rim leans out over the eye and keeps it dry, except for one drip that runs down the white as a thin blue line. The bowl stands still and nothing in it moves. The beasts of the lake round it are laid by newworld/proposals/issue-169/lake-monsters.json."
+    "brief": "Ground: The island stays as it is, 82 by 94 metres, and its ground does not move. The stepped foot is at most 46 metres square. The door, the eye and the landing face south-east, towards Truowa. The front door is the only way in. The rim leans out over the eye and keeps it dry, except for one drip that runs down the white as a thin blue line. The bowl stands still and nothing in it moves. Daylight falls through the barred hole in its middle into the well below. The beasts of the lake round it are laid by newworld/proposals/issue-169/lake-monsters.json."
    },
    "terrain_needs": [
     {

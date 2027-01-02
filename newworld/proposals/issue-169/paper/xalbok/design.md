@@ -36,7 +36,7 @@ Count from the water, whatever height it's at.
 | The gap between his coils, on his east side | 3 below | -21, inside the stone collar | -12, in open water | -3 |
 | The underside of his coils | 10 below | -28, sitting on the lip of the drain | -19, just over the collar | -10 |
 
-**The well** is 16 metres square, open to the sky at +13 through bronze bars as thick as an arm. Below -19 it narrows to a stone collar, 12 metres wide, that he fits like a stopper in a jar. The bottom is at -30, with a round bronze grating 3 metres across.
+**The well** is 16 metres square, open to the sky at +13. The great bowl of rain that the house is named after is on top of the pyramid, and in the middle of its floor a square stone kerb stands up out of the rain water, round a hole with bronze bars as thick as an arm. Daylight comes down through that. Below -19 it narrows to a stone collar, 12 metres wide, that he fits like a stopper in a jar. The bottom is at -30, with a round bronze grating 3 metres across.
 
 **The section** is [section.svg](section.svg). It has the whole building and, beside it, the god alone at each height.
 
@@ -61,7 +61,7 @@ Count from the water, whatever height it's at.
 
 | Where | The water goes | What happens |
 |---|---|---|
-| The wheel room, lower gallery, stair landing | Up | It rises slower than they can walk up the stair. If they wait, it lifts them to the upper gallery. In full heavy armour they walk up the stair under it, 20 metres, or go before it reaches them |
+| The wheel room, lower gallery, stair landing | Up | It rises slower than they can walk up the stair. If they wait, they swim out to the well, 5 metres, and it lifts them to the upper gallery. In full heavy armour they walk up the stair under it, 20 metres, or go before it reaches them |
 | The upper gallery, by the drain wheel | Up, to the brim | Can't happen with them there. Only the top wheel does it, and that's on the ledge |
 | In the water beside the god | Down | Can't happen with them there. Something else that's swimming is set down on the shelf at -19, beside the collar |
 | The halls beyond the lower door | Up | Can't happen with them there. There's no way of turning a wheel from that side |
@@ -209,7 +209,7 @@ Each is two sentences, then what draws the eye and what a wrong try shows.
 
 ## Heavy armour
 
-Full heavy armour sinks under our mod, and whoever wears it walks along the bottom with the same ten seconds of breath. Wherever somebody else would swim up, there's a **ball-chain**: a wooden ball on a bronze chain with rungs, fixed to the floor. Dry, it's a heap on the floor and no use to anybody. In deep water the ball floats and the chain stands up straight. Use it and they're at the top. There's one at 2, 11, 14, 17, 21, 25 and 28. It gives nothing away, because it's no use until the water is where it should be. Or they can take the breastplate off.
+Full heavy armour sinks under our mod, and whoever wears it walks along the bottom with the same ten seconds of breath. Wherever somebody else would swim up, there's a **ball-chain**: a wooden ball on a bronze chain with rungs, fixed to the floor. Dry, it's a heap on the floor and no use to anybody. In deep water the ball floats and the chain stands up straight. Use it and they're at the top. Bronze rungs also go from the shelf at -19 up to the two galleries, on the near side, for anybody in armour who falls in beside the god. There's one chain at 2, 11, 14, 17, 21, 25 and 28. It gives nothing away, because it's no use until the water is where it should be. Or they can take the breastplate off.
 
 ## Nobody is trapped
 
@@ -313,7 +313,7 @@ D2's figure is about 47 after armour.
 | Something came in with the lake, and the last keeper fed it | His scroll, 16 |
 | The Unbound wanted to know how the warriors got ready | The letter, 33 |
 
-**Three Unbound got here first and are dead.** One drowned in the washing place with a rope round his shoulder: they'd filled it and the leeches got him. One is on the first stair with darts in her. The third, Walks-at-Low-Water, had gone another way. He swam in by a drain under the lake that fell in behind him, and came out in the deep cave. He got between the bars by leaving everything but his jar behind, when he was thinner than he'd ever been. He read the last tablet by the wamasu's light and died in front of it. The bars there are too close for anybody in clothes and armour, and the drain is shut.
+**Three Unbound got here first and are dead.** One drowned in the washing place with a rope round his shoulder: they'd filled it and the leeches got him. One is on the first stair with darts in her. The third, Walks-at-Low-Water, had gone another way. He swam in by a drain that comes out in the cavern's south wall, and it fell in behind him. There's a heap of broken stone there now with a trickle of water running out of it. While the wamasu slept, he crept past it into the room of warriors, and it lay down across the doorway. He read the last tablet by its light and died in front of it.
 
 **Never said anywhere:** how many heads the real thing has, where the Root is, what the seal is for, or that lifting the Eye does the harm.
 
@@ -422,7 +422,7 @@ The page has the scene at each number. This is what the room's builder needs tha
 
 | Where | They | Dead? | Where now | How they go on |
 |---|---|---|---|---|
-| 1 | Climb the pyramid and look in at the top | No | On the roof, over thick bars | Back down |
+| 1 | Climb the pyramid | No | Under the rim of the bowl, which leans out over them | Back down |
 | 2 | Fall in the empty pit | No: 4.5 m | The pit | The steps |
 | 4 | Jump for the god at low | Yes, 18 m | | The last save |
 | 4 | Jump onto his head at high | No: 9 m, a small hurt | His crown | Down to the upper gallery |
@@ -485,6 +485,8 @@ The float takes them from -42 to the level of the washing place in one ride. Our
 **To be tried before anything is built, in this order:** the god and the water sliding together with the joined halls; a wheel turned under water; a boss in stages; lightning through water.
 
 **What has to be made: 11 things.** The god. The square well with its ledges and collar. The floor of logs with its trapdoor. The hung bowl with its lip. The drum and its lid. The round bronze door. The clay shields and the clay round the great door. Five tablet doors, one model with five faces. The bronze wheels and the ball-chain. The maul. The lift. Everything else is from the Xanmeer stone that we have.
+
+**The sword of one of the nine.** It lies in the wamasu's nest: a bronze sword that we hold, with shock in it. It's the boss's prize.
 
 **Creatures.** All held: the Argonian skeletons, swamp leeches, slaughterfish, death hoppers, mudcrabs, the voriplasm and the wamasu of King of the Murkmire. The miniboss and the boss have their health and harm set to this band.
 

@@ -1,72 +1,75 @@
 {
  "kind": "major",
  "state": "designed",
- "length": "27 rooms, 26 numbered places",
+ "length": "33 rooms, 35 numbered places",
  "design": "newworld/proposals/issue-169/paper/xalbok/design.md",
- "friend": "There was one more doorway in the reflection than there was on the wall. It took me ages to see that it wasn't a reflection.",
- "does": "They put water on blank stone, or take it away, and use the picture that comes up to get through the next door.",
- "idea": "Tablets of plain grey stone show their colours only when they're wet. It's true of walls, floors and footprints, so colour always means wet.",
+ "friend": "You walk in through a wooden god's mouth and out through his back. The last door was over the top of his head.",
+ "does": "They set the water in a great well, walk through the god who floats in it, and use water in the halls beyond him.",
+ "idea": "A floating god is the only bridge in the house. Turn a wheel and water moves, wood floats, and clay keeps water in or out until it's broken.",
  "tricks": [
-  "The great doors under a carved eye don't stir. Small birds with grass in their beaks fly straight at it. Climb up and walk in through it.",
-  "Tip a trough of rain over a grey wall and a picture comes up. The painted tree's trunk stays grey, because it's a door.",
-  "Half the slabs of a floor drop you into water. Come back up with wet feet and painted footprints show under your own, with the toes pointing to the next sound slab.",
-  "A pool seems to reflect the picture over it. It's another picture, cut upside down under the water. It has nine doorways where the wall has eight. The ninth is real and the rest have spikes in them.",
-  "Five painted doors, each with a painted hand beside it. Choose the hand that you've seen beside every picture so far. The other four kill.",
-  "A stone as big as a house fills a pit and lifts the water in it. Set it going down again and run underneath to the far side.",
-  "A door at the bottom of a full tank won't open, because the water leans on it. A dead man is sitting on the drain. The stone with the ring in it isn't one.",
-  "Nine painted keepers haul on a chain. There's a gap in the row. Stand in it and pull.",
-  "Painted roots fork with the passages. Roots join as they near the middle, so follow the few thick ones and never the many thin ones.",
-  "Humps of carved stone stand in a black lake, too far apart to jump. They're one long body, so walk on its back under the water. The leeches can't come up there.",
-  "Nine warriors drink on one wall. On the other, seven lie dead and two stand. Two of the nine lanes belong to those two. One is buried under the roof, so walk in the other.",
-  "Every seat faces the pool but one. The dead woman in it faces a blank tablet. There are five like it. Splash the one she's looking at."
+  "An empty pit is too deep to climb out of on the far side. Turn the wheel, fill it and swim over.",
+  "A doorway across the well has no bridge. The bridge is the god, and he's on the floor below. Raise the water to bring him up.",
+  "Water just misses a hanging stone bowl. Stand in the bowl. Your weight brings its rim under the water, it fills, and the gate that it's chained to stays up.",
+  "A room never fills because the water runs out of the door. Shut yourself in with it and float up to a hatch.",
+  "A round door has no lock. Water behind it holds it shut. Fill your side as well and it swings.",
+  "A hall's floor of logs is a raft with a bolted trapdoor. Draw the bolt while it's down. Flood the hall, swim under and come up beside a high doorway.",
+  "A key lies out of reach at the foot of a chimney, tied to a block of wood. Raise the water and it floats up to you.",
+  "A wooden drum is chained under a stone lid. Fill the room first, then let the drum go. It shoots up and smashes the lid.",
+  "A balcony leads nowhere. Jump down onto the flat top of the god's head.",
+  "A handle lies behind bars under the god's tongue. The water below it is the water he floats in, so swim in between his coils.",
+  "Full to the brim, his mouth meets a blank wall. The top of his head is level with the first ledge, so walk over it to the great door.",
+  "Five clay shields hang on a wall with the full well behind it. One sweats. Break that one, and the bath fills so that you can swim to the key.",
+  "The god settles on the drain and the last water stays. While he's floating, slide four stone arms out under him. Then let the water go, and he hangs."
  ],
  "traps": [
-  "Blocks fall from the lintel on anybody who pulls the great door's rings. One row of paving under it is cracked.",
-  "A block falls by the painted jewel and kills. The flagstones there are chipped.",
-  "Spikes swing out over a step that's still flat where every other step is worn hollow.",
-  "Spears come through four false doors. Their pictures have small dark holes in them.", "Spikes shut in eight doorways under the pool. Their sills are scratched.", "Gas burns across a passage with a low blue flame. A splash puts it out for a few seconds.",
-  "Darts fly from seven painted mouths, which are open and black."
+  "Darts fly from a stair's wall. The tread that sets them off has no moss on it.",
+  "A block drops from a passage roof. There's a square dent in the floor under it.",
+  "Needles come out of a chest lid. It has three tiny holes, and the floor in front is stained.",
+  "A blade swings between two pillars. A thin groove crosses the floor.",
+  "Spears come out beside two treads that look newer than the rest."
  ],
  "ambushes": [
-  "Six sets of bones sit on benches. Two stand up, and those two have no birds' nests on them.",
-  "Two leeches lie among fallen stones in knee-deep water.",
-  "An archer's bones wait inside a dead end, out of sight until you're in it."
+  "Two leeches come in with the water the first time you fill something.",
+  "Two sets of bones by the god's mouth get up once you've gone past them.",
+  "Two slaughterfish come through the round door when it swings.",
+  "Two big guards step out from behind a rotten curtain while you're reading."
  ],
  "enemies": [
-  "The bones of Argonian pupils who failed here, with swords, maces, axes and bows, each in the room that beat them.",
-  "Swamp leeches, quick in water and slow out of it. Eight of them are why nobody swims the black lake.", "A dead man with a great shield and a dead woman with a bow, on a long stair with a trap in the middle of it.",
-  "Two mudcrabs in a cistern.",
-  "A cart-leech, which is as long as a cart, in a full tank. Let the water out and it's slow."
+  "The bones of the Argonians who served in the house, each at the post they were given, with sword, axe, mace or bow.",
+  "Swamp leeches, slaughterfish and mudcrabs, which come in with the lake or are left behind when it goes.",
+  "Four death hoppers that burst, one behind the other in a passage.",
+  "The last keeper's bones with a great sword, in a chair by the wheel that you need."
  ],
  "boss": [
-  "A priest shut under a stone lid, first as bones, then as a faint ghost. Get a high stone bench between you and his mace. As a ghost he leaves coloured wet footprints on dry stone. His last swing breaks the wall."
+  "Miniboss: a voriplasm, a cart-long slime with a maul and old bones inside it. Step aside when it falls on you and hit it while it's flat. Hide from its spit behind four pillars.",
+  "A wamasu in the cavern under the drain. Turn a wheel and the lake falls on it. Then the floor stays wet under its lightning, so climb on stones. Last, the god drops onto the drain and the water's gone."
  ],
- "found": "The carver's gourd, taken from a dead keeper's lap halfway through. It throws a splash of water that wets whatever's in front of you, puts out fire and stops a swing.",
+ "found": "A bronze maul, won from the slime. It breaks clay, which opens the last third of the house, and it knocks people off their feet.",
  "people": [
-  "Nobody alive. Nedhiel waits on the broken jetty with her boat, if she rowed you over."
+  "Nobody alive inside. Nedhiel waits on the broken jetty with her boat, if she rowed you over."
  ],
- "story": "A carver cut a red jewel, then made five tablets with pictures and words to warn people. A priest wanted it used. She shut him under a lid and guarded it till death. The tablets tell all that's needed. Smaller writings are flavour.",
- "opens": "A dark stone pyramid topped with a wide dripping bowl of rain, on a small island. A great eye is carved over two tall doors. Birds fly out of its pupil.",
- "turn": "The priest's last swing breaks the wall and the lake comes in. It climbs the shaft that you've been walking round all along. All the blank walls turn into one painted tree.",
- "best": "At the still pool, when you see that the trees on the wall have leaves and the trees in the water have none.",
- "ends": "You swim up through a painted tree from its roots to its crown, unbar the great door from inside and walk out under the eye.",
- "prize": "The priest's great mace, the carver's chisel (a dagger), her chest behind the wall that he breaks, two small stores and the gourd.",
- "shape": "Three layers round one square shaft. You see down it near the start, stand in it halfway, walk out at its foot, then go back up it at the end.",
- "light": "Daylight through slits and the eye at the top. Lamps and glowing mushrooms in the tanks. Below, mushrooms and wet colour on black rock.",
- "sound": "Birds and rain at the top, dripping everywhere below. It stops in the last quiet room, where something knocks under stone.",
+ "story": "Priest-kings had a wooden serpent made so that people would stop fearing the real thing that guards the Eye. Nine warriors walked through it every morning, then went down to the real one. Seven died. Five tablets and a few smaller writings tell it.",
+ "opens": "A dark pyramid with a dripping stone bowl on top and a great eye over its door. The door's been forced. Inside there's an empty pit, a stair, and then a ledge over a well with a house-sized serpent lying in it.",
+ "turn": "The maul opens the kings' rooms. Then the god is hung up by his coils, and the well under him is empty for the first time.",
+ "best": "You've filled the well to the brim and his mouth faces bare wall. Then you see the top of his head, lying level with your feet like a floor.",
+ "ends": "The wamasu dies and its nest blows apart, with the last tablet behind it. The lake lifts you up a shaft on a wooden float, and you walk out under the eye.",
+ "prize": "The bronze maul, and a dead warrior's sword with lightning in it from the wamasu's nest. There's a ring for holding your breath in an optional store.",
+ "shape": "One square well down the middle, with halls off it at four heights. You cross it low, then high, then at the very top, and finally stand at its foot.",
+ "light": "Daylight down the well on black water and dark wood. Lamps in the halls. Blue flashes from under the drain.",
+ "sound": "A roar whenever water moves, dripping when it doesn't, and something that bellows below. The roar stops dead each time the god touches the bottom.",
  "moves": [
-  "A house-sized stone on four chains, up and down in its pit, with the water going the other way.",
-  "The water in a round tank, which runs out once.",
-  "Two stone leaves that open in the shaft once.",
-  "The lake, which fills the shaft once at the end.",
-  "A trough that tips."
+  "A wooden god as big as a house, up and down with the water.",
+  "The water in the well, at three heights and then none.",
+  "A whole floor of logs.",
+  "A wooden drum that shoots up and a stone bowl that sinks.",
+  "A float that lifts you out."
  ],
  "differs": {
-  "gemin": "In Gemin the sound of water hides you from things that hunt by hearing. Here nothing listens. Water brings out pictures, and the pictures tell you what to do.",
-  "imperial-ruin-22-m105": "Fort Blackdoor is about guards, where they look and when they turn. There are no guards here. You read walls and work out what the water is doing.",
-  "mine-m17-m112": "The Ninth Shaft is smugglers in a mine, then a valley in daylight. Here everybody's dead, and the whole place hangs round one shaft that you come back to three times.",
-  "outpost-1-m75": "The Bled Root has the same rooms in two years, joined by cups. Here there's one time. A river comes in there and floats a cup. Here the lake carries nothing and lights the walls.",
-  "sunken-ruin-30-m101": "In Sunstone Spire you move a light that kills and keep out of it. Here you bring water to a wall and nothing about it hurts. Both are Xanmeers with a hollow down the middle."
+  "gemin": "In Gemin the sound of water hides you from things that hunt by hearing. Here nothing listens. Water carries a god from floor to floor, and he's your bridge.",
+  "imperial-ruin-22-m105": "Fort Blackdoor is about guards, where they look and when they turn. Here you work out what will float and what the water is leaning on.",
+  "mine-m17-m112": "The Ninth Shaft is smugglers in a mine, then a valley in daylight. Here everybody's dead, and everything hangs round one well that you cross at three heights.",
+  "outpost-1-m75": "The Bled Root has the same rooms in two years, joined by cups. Here there's one time and one great thing that moves. Later tower designs with water going up and down a shaft have to differ from this.",
+  "sunken-ruin-30-m101": "In Sunstone Spire you move a light that kills and keep out of it. Here you move water, and get inside the thing it carries. A later wamasu in wet halls has to differ from this one."
  },
  "page": {
   "map": "newworld/sources/dungeons/outpost-9-m85/map/xalbok.js",
