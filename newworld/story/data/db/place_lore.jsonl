@@ -1036,6 +1036,7 @@
 {"place_id":"truowa","seq":3,"source_id":"map-cell-13-89"}
 {"place_id":"truowa","seq":4,"source_id":"extrapolation-newworld-sources-research-cultures-json","locator":"rose"}
 {"place_id":"truowa","seq":5,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","locator":"Routes"}
+{"place_id":"truowa","seq":6,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"Large ships can't dock at Lilmoth, so small boats carry cargo ashore there. Harbour winches, one with a treadwheel, are used elsewhere in Tamriel. Hoists here are ours."}
 {"place_id":"tselan","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md-130","rests":"every great city of the marsh stands on an older people's bones"}
 {"place_id":"tselan","seq":1,"source_id":"dossier-story-lore-duskfall-md-35","rests":"the Stone-Nest of Solstice still live in stone xanmeers and look after them. Our own record of the culture makes the Stone-Sleepers such a tribe"}
 {"place_id":"tselan","seq":2,"rests":"One whole street of the older people is left under a living street."}

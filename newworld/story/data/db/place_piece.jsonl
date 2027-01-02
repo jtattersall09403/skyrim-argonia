@@ -794,6 +794,7 @@
 {"place_id":"truowa","seq":2,"kind":"piece","piece":"narrow plastered house, five fronts"}
 {"place_id":"truowa","seq":3,"kind":"piece","piece":"crane-house over a trapdoor"}
 {"place_id":"truowa","seq":4,"kind":"piece","piece":"tavern half way up a stair, open to it along one side"}
+{"place_id":"truowa","seq":5,"kind":"block","piece":"goods hoist with a winch: its load goes up through a hole in the floor and comes down again, and carries nobody","example":"Skyrim's levers that move a gate or a bridge between two places (docs/research/skyrim/moving-things.md, kind 2)"}
 {"place_id":"tselan","seq":0,"kind":"piece","piece":"terrace house whose roof is a street, on a xanmeer's step"}
 {"place_id":"tselan","seq":1,"kind":"piece","piece":"roofed Velothi street with shopfronts and smoke-holes"}
 {"place_id":"tselan","seq":2,"kind":"piece","piece":"stone quay crane"}

@@ -761,7 +761,7 @@
     },
     {
      "aspect": "under",
-     "text": "The harbour goes back a long way and grows darker and lower. The ferry and the merchants have the front landings. Behind them are fishers' berths and net-lofts, and the smugglers are behind those. Old trunks have fallen there, with slaughterfish living among them. Sunken boats lie on the bottom under the hoists.",
+     "text": "The harbour goes back a long way and grows darker and lower. The ferry and the merchants have the front landings. Behind them are fishers' berths and net-lofts, and the smugglers are behind those. Old trunks have fallen there, with slaughterfish living among them. Sunken boats lie on the bottom under the hoists. The shops are high above the boats, so working hoists lift the goods up through the holes in the street. The largest goes through the trapdoor of the crane-house. A visitor may turn a winch to send a load up or bring one down.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -827,6 +827,14 @@
       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
      },
      "section": "Routes"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/moving-things.md",
+      "locator": "story/lore/topics/moving-things.md"
+     },
+     "rests": "Large ships can't dock at Lilmoth, so small boats carry cargo ashore there. Harbour winches, one with a treadwheel, are used elsewhere in Tamriel. Hoists here are ours."
     }
    ],
    "gives": [
@@ -968,6 +976,12 @@
      "narrow plastered house, five fronts",
      "crane-house over a trapdoor",
      "tavern half way up a stair, open to it along one side"
+    ],
+    "blocks": [
+     {
+      "what": "goods hoist with a winch: its load goes up through a hole in the floor and comes down again, and carries nobody",
+      "example": "Skyrim's levers that move a gate or a bridge between two places (docs/research/skyrim/moving-things.md, kind 2)"
+     }
     ]
    },
    "terrain_needs": [
