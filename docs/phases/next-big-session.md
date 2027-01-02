@@ -156,7 +156,7 @@ Each of the first two is read whole before the work starts. They give the steps,
 
 ### The kits
 
-Ordered by the owner on 2027-01-01: "Next session should pick up the kit work from wherever codex gets to." **Codex has finished all three** (read on 2027-01-02). Every scene and room passed its bar of 95. None of it is on the kit repository's main, and each lane left the merge to us.
+Ordered by the owner on 2027-01-01: "Next session should pick up the kit work from wherever codex gets to." **All three are finished and merged**: they have been on the kit repository's main since 2027-01-02 (`c6e2e3d8d`), and every scene and room passed its bar of 95.
 
 | Kit | For | Score | Pull request in `codex-city-kit-builder` | Export |
 |---|---|---|---|---|
@@ -164,10 +164,11 @@ Ordered by the owner on 2027-01-01: "Next session should pick up the kit work fr
 | argonian-stilt-reed | Truowa | 96.2, 25 of 25 | 25, `kits/id-stilt-reed` | `export/show-stilt-reed`, `2e28da60` |
 | floating, woven-reed | Truowa's landings and boats | 95.9, 17 of 17 | 22, `kits/id-woven-floating` | `export/show-woven-floating`, `2ee8da4c` |
 
-1. Read "For the lead" in each lane's `docs/identities/<lane>/handover.md` on its branch, then merge the three, one at a time. All three change the shared code and the register. Stilt-reed and floating have the same `clone_lane.sh` and `README.md` on purpose.
-2. Until then `python3 -m tools.newworld.which_kit` reads the old main and prints the old scores (92.4, 93.4 and 91.6). Don't work from those.
+1. `python3 -m tools.newworld.which_kit truowa` and `outpost-9-m85` print these scores from main.
+2. Work from the kit repository's main, and take the finished models from each export at the commit in the table.
 3. **imperial-frontier**, for Truowa's merchants' houses, stood at 90 on that day. It's brought to 95 as the town is built.
-4. The xanmeer parts for a deep flooded ruin were made before Xal-Bok's design took its present form later on 2027-01-02. Hold them against the design's "What has to be made" and use what fits. Until somebody has looked, take all eleven models there as still to make.
+4. Xal-Bok's eleven models were held against the kits: eight are kit parts to extend and three are to be made ([kit-parts](../../newworld/proposals/issue-169/kit-parts.md)).
+5. The real places that a kit at 95 has built whole are listed in [kit-built-places](../../newworld/proposals/kit-built-places.json). Six are ready for a place-drafter to take in: Crooked Causeway, Dralas Tomb, Leaning Idols, Vanua Nen, Aransel and Gandranen. By the owner's order of 2027-01-02 they get everything physical, and no people or dialogue.
 
 ### Done when
 

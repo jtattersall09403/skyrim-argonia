@@ -1,0 +1,1122 @@
+{
+ "asked": "for the kits that are now 95+, check if any have effectively \"built\" any of our real places whole. If so, get them in the game as well - all the physical stuff (built place, furnishing, loose items, dressing, ground patching etc) but not the people and dialogue and so on.",
+ "source": "the owner, #131, 2027-01-02",
+ "measured": "2027-01-02, from each export’s own models laid out by its scene, its rooms’ bounds and the place records",
+ "how": [
+  "whole: every interior and every named part of the record is built; sizes may differ, since the sizes in a record are rough",
+  "part: a piece of the place",
+  "no: the kit names the place among those that it serves, and the scene shows only its style or one thing like one of its things",
+  "take_in: true where a place-drafter can start now",
+  "an export is used at its own sha, never at the branch’s head: velothi and ayleid have moved on since"
+ ],
+ "places": [
+  {
+   "place": "farm-m1-m64",
+   "name": "Crooked Causeway",
+   "verdict": "whole",
+   "take_in": true,
+   "kit": "velothi-stone",
+   "score": 95.4,
+   "branch": "kits/id-velothi",
+   "pr": 28,
+   "on_kit_main": false,
+   "export": "export/show-velothi",
+   "sha": "eb79c419d",
+   "made_from": "65f024ff",
+   "scene": "velothi/netch-farm",
+   "rooms": [
+    "FarmHouse",
+    "CuringHouse",
+    "CalfShed",
+    "StoneBarn"
+   ],
+   "covered": [
+    "the hooked causeway",
+    "three domes of netch hide, lit through",
+    "the square stone barn with its lock",
+    "the flooded rice",
+    "farmhouse with its hearth",
+    "curing house with vats, jelly and drying frames",
+    "calf shed with the bed in its loft",
+    "the barn bare, as the record has it"
+   ],
+   "missing": [
+    "the outer ditch with its crocodiles and what the farmer’s mother dropped there",
+    "the netch over the fields",
+    "the people and their trade, which he left out of this round"
+   ],
+   "evidence": "All four of the record’s interiors are rooms of the export, and the scene was written for this farm by name. The outside is 41 by 61 metres against the record’s radius of 25. Its outline is 0.70 like the record’s own, seventh of 259 places."
+  },
+  {
+   "place": "velothi-ruin-23-m97",
+   "name": "Dralas Tomb",
+   "verdict": "whole",
+   "take_in": true,
+   "kit": "velothi-stone",
+   "score": 95.4,
+   "branch": "kits/id-velothi",
+   "pr": 28,
+   "on_kit_main": false,
+   "export": "export/show-velothi",
+   "sha": "eb79c419d",
+   "made_from": "65f024ff",
+   "scene": "velothi/ash-street",
+   "rooms": [
+    "AshWalk",
+    "Founders"
+   ],
+   "covered": [
+    "the split black dome with roots in the crack",
+    "the ship over the door",
+    "the offering niche",
+    "one vaulted hall 24 metres long and 9 wide, ash at the top, mud half way, brown water at the foot",
+    "the wall broken by roots",
+    "upright and leaning tombs",
+    "the brass star lamps",
+    "the founders’ vault, dry, with the black ring’s place, the beakers and the bonemold"
+   ],
+   "missing": [
+    "the green mound is smaller than the record’s thirty metres, so the ground at the spot has to be read first",
+    "nightshade on the mound",
+    "the robbers, their chief and the leeches"
+   ],
+   "evidence": "Both of the record’s interiors are rooms of the export, and the scene was written for this tomb by name. The outside is 27 by 16 metres and 11 high, dome 15 across against the record’s 11."
+  },
+  {
+   "place": "quarry-m14-m107",
+   "name": "Leaning Idols",
+   "verdict": "whole",
+   "take_in": true,
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "score": 95.7,
+   "branch": "kits/id-xanmeer",
+   "pr": 31,
+   "on_kit_main": true,
+   "export": "export/show-xanmeer",
+   "sha": "133bc402e",
+   "made_from": "f7e8b6ef",
+   "scene": "IdolPit",
+   "rooms": [
+    "QuarryCave",
+    "IdolHall"
+   ],
+   "covered": [
+    "five seated figures on the lip, all tilted to the drop",
+    "the stepped pit with its stair and a floor the size of a room",
+    "the ramp with sledge ruts, the crane, cut blocks",
+    "the family’s cave, with its table, cot and the shelf that they sell from",
+    "the cooking hearth outside it",
+    "the hall under the floor, 14 by 16 metres, crossed over the backs of thrown-down statues, with the offering chest",
+    "the thieves’ tripod and saw"
+   ],
+   "missing": [
+    "the pit has three terraces of 3 metres and the record has nine, with the cave on the third and iron in the fourth: change the record’s count to what is built, or cut more steps by hand",
+    "the figures are 4.9 metres high and the record’s outline has them at about 10",
+    "an iron vein",
+    "the Idol’s Face on the heap",
+    "the people, the thieves and the bandits at the bend"
+   ],
+   "evidence": "Both of the record’s interiors are rooms of the export and every named part is there. It is smaller than the record: 41 by 34 metres against a radius of 40. His ruling G-size-figures-rough: a record’s sizes are never targets."
+  },
+  {
+   "place": "ayleid-ruin-m8-m65",
+   "name": "Vanua Nen",
+   "verdict": "whole",
+   "take_in": true,
+   "kit": "ayleid-white",
+   "score": 95.4,
+   "branch": "kits/id-ayleid",
+   "pr": 26,
+   "on_kit_main": false,
+   "export": "export/show-ayleid",
+   "sha": "2bb711f60",
+   "made_from": "f6b47220",
+   "scene": "bath",
+   "rooms": [
+    "BathHalls"
+   ],
+   "covered": [
+    "the white basin, 24.6 metres across, brim-full",
+    "eleven columns that lean out of it",
+    "the steps and the broad rim with the altar at its west end",
+    "the ward-stakes",
+    "robing hall, warm hall, cold hall and sluice chamber, each with a dry ledge, under 5.7 metres of water at most",
+    "the silted gate",
+    "the Bather’s Ring’s hook and the bath-mistress’s chest"
+   ],
+   "missing": [
+    "nirnroot on the north side",
+    "the Welkynd stone’s power on the altar",
+    "crocodiles and slaughterfish"
+   ],
+   "evidence": "All four halls of the record are in the one room of the export. The scene passed at 96.3 and the room at 95.6.",
+   "leave_out": "the three arches with a wood on top: they are another place’s (Anutasil, ayleid-ruin-m18-m71)"
+  },
+  {
+   "place": "ayleid-ruin-m15-m69",
+   "name": "Aransel",
+   "verdict": "whole",
+   "take_in": true,
+   "kit": "ayleid-white",
+   "score": 95.4,
+   "branch": "kits/id-ayleid",
+   "pr": 26,
+   "on_kit_main": false,
+   "export": "export/show-ayleid",
+   "sha": "2bb711f60",
+   "made_from": "f6b47220",
+   "scene": "sculptor",
+   "rooms": [
+    "SculptorsCourt"
+   ],
+   "covered": [
+    "the white arch on its mound, 14 metres high",
+    "the ring of ward-stakes that face inward",
+    "the stair round a shaft open to the sky, with the drip",
+    "the court, a gallery on each side with the posed dead on silver rods",
+    "the lord’s workroom with the Sculptor’s Knife’s bench and the cupboards",
+    "the tomb with his chest"
+   ],
+   "missing": [
+    "the arch is 14 metres where the record’s outline has 25",
+    "the relic-hunters, their leader and the snakes"
+   ],
+   "evidence": "Every interior of the record (court, two galleries, workroom, tomb) is in the one room of the export, 39 by 45 metres. The scene passed at 96.8 and the room at 96.9.",
+   "leave_out": "the heads on posts: they are the White-Tooth Mound’s (tribal-camp-m7-m80)"
+  },
+  {
+   "place": "gandranen",
+   "name": "Gandranen",
+   "verdict": "whole",
+   "take_in": true,
+   "kit": "ayleid-white",
+   "score": 95.4,
+   "branch": "kits/id-ayleid",
+   "pr": 26,
+   "on_kit_main": false,
+   "export": "export/show-ayleid",
+   "sha": "2bb711f60",
+   "made_from": "f6b47220",
+   "scene": "library",
+   "rooms": [
+    "BookTunnels"
+   ],
+   "covered": [
+    "the half dome, 15.7 metres high",
+    "the fallen half before it as a slope with ferns and a path",
+    "two galleries of shelves under it with books in drifts",
+    "vaulted book stacks on three levels (floors at 4.1, 1.4 and 0 metres), for books, scrolls and clay tablets, with the trodden path between the heaps",
+    "the side aisle with the three brothers’ packs",
+    "the reading stand with its tome",
+    "the tomb’s door, a finished hall, a half-cut hall, and the last hall with the throne and the chest"
+   ],
+   "missing": [
+    "the record’s dome is 28 metres high and the whole ruin over a hundred metres long: this one is 30 by 26 outside",
+    "centipedes, the raised slaves and the Fenlord"
+   ],
+   "evidence": "Written for Gandranen by name. The room is 30 by 62 metres. The outline is 0.74 like the record’s own, third of 259. The scene passed at 96.4 and the room at 95.7."
+  },
+  {
+   "place": "gemin",
+   "name": "Gemin",
+   "verdict": "whole",
+   "take_in": false,
+   "kit": "ayleid-white",
+   "score": 95.4,
+   "branch": "kits/id-ayleid",
+   "pr": 26,
+   "on_kit_main": false,
+   "export": "export/show-ayleid",
+   "sha": "2bb711f60",
+   "made_from": "f6b47220",
+   "scene": "gemin",
+   "rooms": [
+    "VaultsOfGemin"
+   ],
+   "covered": [
+    "the two leaning slabs over the slit, the path of round stones",
+    "five levels with the hand ridge and no lamp bracket",
+    "the drip, the falling water and the hum as places for sound",
+    "the flooded level with its landings",
+    "the lowest vault with the Conclave’s chest, the tablets and the shoes’ niche"
+   ],
+   "missing": [
+    "the outside scored 91.8 and has not passed: roots are cut by the slope and pegs show by the right shelf",
+    "centipedes and slaughterfish"
+   ],
+   "evidence": "The room passed at 95.8 and covers all five levels. The outside is under 95, so it does not meet his “95+” until the kit’s own list for it is done (docs/identities/ayleid/handover.md, Remaining work, 1)."
+  },
+  {
+   "place": "xi-inou",
+   "name": "Xi-Inou",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "floating, woven-reed",
+   "score": 95.9,
+   "branch": "kits/id-woven-floating",
+   "pr": 22,
+   "on_kit_main": true,
+   "export": "export/show-woven-floating",
+   "sha": "2ee8da4c3",
+   "made_from": "d788d172",
+   "scene": "lantern-inn",
+   "rooms": [
+    "LanternRoom",
+    "HullStore"
+   ],
+   "covered": [
+    "the lantern on its raft with the brass cap and painted figures, the landing, logs on the bank, a trader’s stall",
+    "both interiors of the record"
+   ],
+   "missing": [
+    "the quay",
+    "the trader’s shed and the raft-master’s stilt house, each with its room",
+    "the bones and satchel under the landing, which two Shadowscales quests need"
+   ],
+   "evidence": "The nearest to whole. Two small houses and a quay from argonian-stilt-reed would finish it."
+  },
+  {
+   "place": "sunken-ruin-31-m110",
+   "name": "Crocodile Light",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "score": 95.7,
+   "branch": "kits/id-xanmeer",
+   "pr": 31,
+   "on_kit_main": true,
+   "export": "export/show-xanmeer",
+   "sha": "133bc402e",
+   "made_from": "f7e8b6ef",
+   "scene": "CrocodileLight",
+   "rooms": [
+    "LampRooms"
+   ],
+   "covered": [
+    "the crocodile’s head with its lamp, the tongue as landing, drowned towers"
+   ],
+   "missing": [
+    "the column, 60 metres of it, with its spiral ledge",
+    "three of the six rooms",
+    "the way down to the Undermarsh, which the main plot needs"
+   ],
+   "evidence": "Outline 0.35 like the record’s own, 195th of 259."
+  },
+  {
+   "place": "loriasel",
+   "name": "Loriasel",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "ayleid-white",
+   "score": 95.4,
+   "branch": "kits/id-ayleid",
+   "pr": 26,
+   "on_kit_main": false,
+   "export": "export/show-ayleid",
+   "sha": "2bb711f60",
+   "made_from": "f6b47220",
+   "scene": "theatre",
+   "rooms": [
+    "KeystoneHall"
+   ],
+   "covered": [
+    "the seats, the stage with its stone and ten niches",
+    "the citadel half with the keystones"
+   ],
+   "missing": [
+    "the living caverns with the river, which are half of the place",
+    "the hill"
+   ],
+   "evidence": "The record’s interiors are two sprawling halves, and one is there."
+  },
+  {
+   "place": "truowa",
+   "name": "Truowa",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "argonian-stilt-reed",
+   "score": 96.2,
+   "branch": "kits/id-stilt-reed",
+   "pr": 25,
+   "on_kit_main": true,
+   "export": "export/show-stilt-reed",
+   "sha": "2e28da603",
+   "made_from": "4e998ce7",
+   "scene": "lake-table",
+   "rooms": [
+    "SaltHouse",
+    "InkHouse",
+    "SailHouse",
+    "ReedHouse",
+    "PearlHouse",
+    "CraneHouse",
+    "AleHouse"
+   ],
+   "covered": [
+    "seven houses and their rooms on the lake"
+   ],
+   "missing": [
+    "the rest of the town"
+   ],
+   "evidence": "Its own lane builds it from this kit now."
+  },
+  {
+   "place": "tselan",
+   "name": "Tselan",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "score": 95.7,
+   "branch": "kits/id-xanmeer",
+   "pr": 31,
+   "on_kit_main": true,
+   "export": "export/show-xanmeer",
+   "sha": "133bc402e",
+   "made_from": "f7e8b6ef",
+   "scene": "StairStreet",
+   "rooms": [
+    "CarverShop",
+    "SleepersHouse",
+    "ElderHouse"
+   ],
+   "covered": [
+    "one street of stairs with three houses"
+   ],
+   "missing": [
+    "the buried Velothi street and its tomb"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "bala-karag",
+   "name": "Bala Karag",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "velothi-stone",
+   "score": 95.4,
+   "branch": "kits/id-velothi",
+   "pr": 28,
+   "on_kit_main": false,
+   "export": "export/show-velothi",
+   "sha": "eb79c419d",
+   "made_from": "65f024ff",
+   "scene": "velothi/sea-tombs",
+   "rooms": [
+    "FirstTomb",
+    "SecondTomb",
+    "BarredHall"
+   ],
+   "covered": [
+    "three halls"
+   ],
+   "missing": [
+    "four of the seven towers’ halls"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "balormaak",
+   "name": "Balormaak",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "velothi-stone",
+   "score": 95.4,
+   "branch": "kits/id-velothi",
+   "pr": 28,
+   "on_kit_main": false,
+   "export": "export/show-velothi",
+   "sha": "eb79c419d",
+   "made_from": "65f024ff",
+   "scene": "velothi/high-doors",
+   "rooms": [
+    "HighHome",
+    "HarnessHall"
+   ],
+   "covered": [
+    "one or two of the six homes"
+   ],
+   "missing": [
+    "the other homes, the hall and the crypt"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "virtluush",
+   "name": "Virtluush",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "velothi-stone",
+   "score": 95.4,
+   "branch": "kits/id-velothi",
+   "pr": 28,
+   "on_kit_main": false,
+   "export": "export/show-velothi",
+   "sha": "eb79c419d",
+   "made_from": "65f024ff",
+   "scene": "velothi/silk-courts",
+   "rooms": [
+    "FeedingPit"
+   ],
+   "covered": [
+    "the feeding pit"
+   ],
+   "missing": [
+    "the rest of the place"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "outpost-m13-m79",
+   "name": "Black-Bone Ferry",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "argonian-stilt-reed",
+   "score": 96.2,
+   "branch": "kits/id-stilt-reed",
+   "pr": 25,
+   "on_kit_main": true,
+   "export": "export/show-stilt-reed",
+   "sha": "2e28da603",
+   "made_from": "4e998ce7",
+   "scene": "bone-post",
+   "rooms": [
+    "HutLow",
+    "HutHigh",
+    "ClayCellar"
+   ],
+   "covered": [
+    "two huts of five and the cellar"
+   ],
+   "missing": [
+    "three huts"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "tribal-camp-9-m83",
+   "name": "The Ribcage",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "argonian-stilt-reed",
+   "score": 96.2,
+   "branch": "kits/id-stilt-reed",
+   "pr": 25,
+   "on_kit_main": true,
+   "export": "export/show-stilt-reed",
+   "sha": "2e28da603",
+   "made_from": "4e998ce7",
+   "scene": "bone-post",
+   "rooms": [
+    "SkullRoom"
+   ],
+   "covered": [
+    "the skull and ribs"
+   ],
+   "missing": [
+    "the rest of the camp"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "tribal-camp-m16-m82",
+   "name": "Long Blind",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "floating, woven-reed",
+   "score": 95.9,
+   "branch": "kits/id-woven-floating",
+   "pr": 22,
+   "on_kit_main": true,
+   "export": "export/show-woven-floating",
+   "sha": "2ee8da4c3",
+   "made_from": "d788d172",
+   "scene": "leviathan-camp",
+   "rooms": [
+    "RibHall",
+    "HuntersHutRoom"
+   ],
+   "covered": [
+    "the rib hall and one hut"
+   ],
+   "missing": [
+    "the rest of the camp"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "icalca",
+   "name": "Icalca",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "floating, woven-reed",
+   "score": 95.9,
+   "branch": "kits/id-woven-floating",
+   "pr": 22,
+   "on_kit_main": true,
+   "export": "export/show-woven-floating",
+   "sha": "2ee8da4c3",
+   "made_from": "d788d172",
+   "scene": "book-bells",
+   "rooms": [
+    "TowerRoom",
+    "BellRoom"
+   ],
+   "covered": [
+    "one tower of seven and one bell of seven"
+   ],
+   "missing": [
+    "the others"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "ayleid-ruin-m18-m71",
+   "name": "Anutasil",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "ayleid-white",
+   "score": 95.4,
+   "branch": "kits/id-ayleid",
+   "pr": 26,
+   "on_kit_main": false,
+   "export": "export/show-ayleid",
+   "sha": "2bb711f60",
+   "made_from": "f6b47220",
+   "scene": "bath",
+   "rooms": [],
+   "covered": [
+    "three arches of the causeway"
+   ],
+   "missing": [
+    "its inside"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "mine-25-m68",
+   "name": "Daystone Cut",
+   "verdict": "part",
+   "take_in": false,
+   "kit": "ayleid-white",
+   "score": 95.4,
+   "branch": "kits/id-ayleid",
+   "pr": 26,
+   "on_kit_main": false,
+   "export": "export/show-ayleid",
+   "sha": "2bb711f60",
+   "made_from": "f6b47220",
+   "scene": "theatre",
+   "rooms": [],
+   "covered": [
+    "worked white stone"
+   ],
+   "missing": [
+    "the pit, the pool, the crane and the hut"
+   ],
+   "evidence": "The scene shows a piece of the place beside pieces of others."
+  },
+  {
+   "place": "tsonac",
+   "name": "Tsonac",
+   "verdict": "whole",
+   "take_in": false,
+   "kit": "tsonac-exterior, tsonac-interior",
+   "score": 95,
+   "branch": "main",
+   "pr": null,
+   "on_kit_main": true,
+   "export": null,
+   "sha": null,
+   "made_from": null,
+   "scene": "tsonac",
+   "rooms": [],
+   "covered": [
+    "the whole town"
+   ],
+   "missing": [],
+   "evidence": "Already taken in and built: newworld/places/tsonac."
+  }
+ ],
+ "no": [
+  {
+   "place": "sunken-ruin-23-m112",
+   "name": "Teku-Sul Spire",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "sunken-ruin-24-m109",
+   "name": "Stone Claws",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "sunken-ruin-28-m103",
+   "name": "Drowned Tree",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "sunken-ruin-30-m101",
+   "name": "Sunstone Spire",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "sunken-ruin-30-m108",
+   "name": "Va-Seeth Spire",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "sunken-ruin-27-m111",
+   "name": "Zeshul-Tha Spire",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "ayiin",
+   "name": "Ayiin",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "farm-6-m97",
+   "name": "The Open Hands",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "oxayo",
+   "name": "Oxayo",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "soulrest",
+   "name": "Soulrest",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "mine-16-m69",
+   "name": "Undercut Hill",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "hixinoag",
+   "name": "Hixinoag",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "bucalos",
+   "name": "Bucalos",
+   "kit": "xanmeer-stone, xanmeer-ruin, drowned-xanmeer",
+   "verdict": "no"
+  },
+  {
+   "place": "uluo",
+   "name": "Uluo",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "luntoc",
+   "name": "Luntoc",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "siluo",
+   "name": "Siluo",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "tapauo",
+   "name": "Tapauo",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-7-m69",
+   "name": "Sunken Grove",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "xibcan",
+   "name": "Xibcan",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "yina",
+   "name": "Yina",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m23-m80",
+   "name": "Xal-Jum",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "tei-kur",
+   "name": "Tei-Kur",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "tribal-camp-4-m91",
+   "name": "Fly Racks",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "inoio",
+   "name": "Inoio",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "farm-28-m89",
+   "name": "Smoking Byre",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "nemeon",
+   "name": "Nemeon",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "lujei-ferry",
+   "name": "Lujei Ferry",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "surkina",
+   "name": "Surkina",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "sal-axan",
+   "name": "Sal-Axan",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m22-m98",
+   "name": "Creel Ford",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m3-m60",
+   "name": "Tall Sedge",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "shalaia",
+   "name": "Shalaia",
+   "kit": "floating, woven-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "kaochalit",
+   "name": "Kaochalit",
+   "kit": "velothi-stone",
+   "verdict": "no"
+  },
+  {
+   "place": "velothi-ruin-28-m82",
+   "name": "Ald Sethan",
+   "kit": "velothi-stone",
+   "verdict": "no"
+  },
+  {
+   "place": "velothi-ruin-28-m92",
+   "name": "Maren Tomb",
+   "kit": "velothi-stone",
+   "verdict": "no"
+  },
+  {
+   "place": "kornakim",
+   "name": "Kornakim",
+   "kit": "velothi-stone",
+   "verdict": "no"
+  },
+  {
+   "place": "kharraluhl",
+   "name": "Kharraluhl",
+   "kit": "velothi-stone",
+   "verdict": "no"
+  },
+  {
+   "place": "tribal-camp-m7-m80",
+   "name": "White-Tooth Mound",
+   "kit": "ayleid-white",
+   "verdict": "no"
+  },
+  {
+   "place": "joxhi",
+   "name": "Joxhi",
+   "kit": "ayleid-white",
+   "verdict": "no"
+  },
+  {
+   "place": "stormhold",
+   "name": "Stormhold",
+   "kit": "ayleid-white",
+   "verdict": "no"
+  },
+  {
+   "place": "orestheia",
+   "name": "Orestheia",
+   "kit": "ayleid-white",
+   "verdict": "no"
+  },
+  {
+   "place": "kothringi-ruin-m23-m76",
+   "name": "Shard Hills",
+   "kit": "ayleid-white",
+   "verdict": "no"
+  },
+  {
+   "place": "umpholo",
+   "name": "Umpholo",
+   "kit": "ayleid-white",
+   "verdict": "no"
+  },
+  {
+   "place": "gul-tej",
+   "name": "Gul-Tej",
+   "kit": "ayleid-white",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m14-m89",
+   "name": "Gar Pens",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m25-m90",
+   "name": "Ropewalk",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m18-m84",
+   "name": "Shellcutters' Landing",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m20-m77",
+   "name": "Hide Masts",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "delta-ferry",
+   "name": "Delta Ferry",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "lujei",
+   "name": "Lujei",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "oju",
+   "name": "Oju",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m15-m73",
+   "name": "Lightning Mast",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m21-m74",
+   "name": "Spear Willows",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m7-m77",
+   "name": "Wamasu-Uxith",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "tribal-camp-m12-m74",
+   "name": "The Spine",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "tribal-camp-m9-m70",
+   "name": "Broken Spear Camp",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "tribal-camp-m2-m71",
+   "name": "Tumbled Xanmeer",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "tribal-camp-19-m79",
+   "name": "Hackwing Nest",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m2-m79",
+   "name": "Ixu-Maan",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "lilmoth",
+   "name": "Lilmoth",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "blackrose",
+   "name": "Blackrose",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "yulca",
+   "name": "Alten Corimont",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "karketa",
+   "name": "Karketa",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "olvani",
+   "name": "Olvani",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "nundi",
+   "name": "Nundi",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "naxan",
+   "name": "Naxan",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "abandoned-village-m4-m109",
+   "name": "Zul-Etha",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "abandoned-village-2-m104",
+   "name": "Broken Shell",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "archon",
+   "name": "Archon",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "mir-xal",
+   "name": "Mir-Xal",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "salaxul",
+   "name": "Salaxul",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "estate-16-m108",
+   "name": "Silt-Orrel Estate",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "jarecai",
+   "name": "Jarecai",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "kharaxos",
+   "name": "Kharaxos",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m15-m112",
+   "name": "Kaal-Tzel",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m16-m87",
+   "name": "Standing Skins",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m19-m103",
+   "name": "Glasswood",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m11-m102",
+   "name": "Black Mouths",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "outpost-m13-m96",
+   "name": "Tusk Bend",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  },
+  {
+   "place": "abandoned-village-m10-m100",
+   "name": "Xul-Uxith",
+   "kit": "argonian-stilt-reed",
+   "verdict": "no"
+  }
+ ]
+}
