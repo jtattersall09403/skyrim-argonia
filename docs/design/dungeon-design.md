@@ -57,7 +57,7 @@ A dungeon isn't designed once. It's reviewed and reworked round and round until 
 - **A puzzle has to be solved.** There's no way round it. Very rarely there may be one, hidden, never hinted at and at least as hard: past a terrible fight, for example.
 - **The player can always get back out.** From every room, at every moment and with the machinery set any way at all, there's a way back to the open air. It doesn't need the boss beaten, the next puzzle solved or a fight won that they've just found they can't win. It holds after a drop, a door that shuts behind them and a flooded passage, and for a climber who got in by a way nobody expected. It may be long, wet, dark and dangerous. Being lost, beaten or baffled is fine. **The one exception is a room that's locked on purpose for a fight,** such as a boss's or a miniboss's, as in Zelda. The door shuts behind them and opens when the fight is won. Somebody too weak for it dies and goes back to their last save.
 - **Too weak means go away and get stronger.** The difficulty is fixed and the player trains up to meet it. They walk out, train somewhere else and come back. That's the only help they get. Nothing in a dungeon makes it easier for somebody who's struggling: a boss who stays hurt while they go and sleep, a safe room beside a fight so that they can wear it down in turns, an enemy who goes away after enough deaths, a gentler way round. Where a boss's room doesn't lock, whoever leaves the fight meets it again from the beginning, at full health.
-- **Nothing breaks the lore.** That goes for the main idea first, then for everything else: every god, people, creature, object, pastime, tool, trade, food, drink and custom is one that our lore files or the Elder Scrolls games have, and it's called what they call it. "Know what's true before you use it", below, says how to check.
+- **Nothing breaks the lore.** That goes for the main idea first, then for everything else: every god, people, creature, object, pastime, tool, trade, food, drink and custom is one that our lore files or the Elder Scrolls games have. Call it what they call it. "Know what's true before you use it", below, says how to check.
 - **Every living thing comes from Skyrim or from a mod,** bosses included, and so do the walking dead. We never make a new one ("Only what our game can do", below).
 - **No puzzle depends on anything alive.** Enemies make a puzzle dungeon harder but never make it work (section 9, "Enemies in a puzzle dungeon").
 - **No lists, tallies, rolls, ledgers or accounts.** They don't suit Black Marsh. Nobody in a dungeon keeps books, least of all a bandit. So they're never the prize, the clue, the trade or what somebody is busy with. A letter or a few lines on a wall, left by one person for another, is fine now and then.
@@ -146,7 +146,7 @@ Look out for these as well:
 | What they use | Where to try it |
 |---|---|
 | **Climbing,** up and sideways, with potions | Every wall, pillar, statue and root (section 10) |
-| **A jump spell.** There are three strengths, and the weakest is cheap and learnt early | Every gap, pit, ledge and low wall. Nobody has measured how high or how far they go, so take it that anything kept apart only by distance gets crossed |
+| **A jump spell.** There are three strengths. The weakest is cheap and learnt early | Every gap, pit, ledge and low wall. Nobody has measured how high or how far they go, so take it that anything kept apart only by distance gets crossed |
 | **Levitate** | Every shaft, balcony and door high up. Every floor that you aren't meant to touch |
 | **A spell that slows a fall** | Every drop that's meant to be too far |
 | **Walking on water** | Every pool, moat and flooded room, and whatever stands just above the water once it has risen |
@@ -230,7 +230,7 @@ It's the sentence that the whole dungeon rests on. "You raise the water, the bar
 
 ### The main idea of a puzzle dungeon
 
-**In a small puzzle dungeon or a major one, the main idea is made the way a good puzzle is.** The owner has played four puzzles in 3D and liked them very much: the long floor over a cellar of pillars, the slope with a stair hidden under it, the stone guard that moves when nobody's looking, and the four rooms on one chain. They're told in section 4 and can be played from the Atlas. Play them before you think of an idea. This is what they share:
+**In a small puzzle dungeon or a major one, the main idea is made the way a good puzzle is.** The owner has played four puzzles in 3D and liked them very much: the long floor over a cellar of pillars, the slope with a stair hidden under it, the stone guard that moves when nobody's looking, and the four rooms on one chain. All four can be played from the Atlas, and section 4 tells the first two. Play them before you think of an idea. This is what they share:
 
 - One plain thing does something that you can see. A slab holds or tips. A stone rises. A statue moves. A chain drags a stone along.
 - After a minute you're sure that you know what it's for. You're right, but only about half of it.
@@ -419,7 +419,7 @@ Short and long are for plain places, Dark Souls levels and stealth dungeons, whi
 
 | Danger band | Length |
 |---|---|
-| Lethal (D5) | Always long |
+| Lethal (D5) | Always long, apart from a small puzzle dungeon |
 | Deadly (D4) and Dangerous (D3) | Usually long. A minor place may be short |
 | Wild (D2) and Settled (D1) | A real mix of short and long |
 
@@ -463,7 +463,7 @@ Short and long are for plain places, Dark Souls levels and stealth dungeons, whi
 3. **Find out what players disliked** and why.
 4. **Look for how many different jobs it can do.** The best mechanics change job from room to room. In Sen's Fortress the boulder is a danger, then a clock, then the thing that fills a pit, then a tool you aim. Weak ones only get longer or come in greater numbers.
 5. **Write down more variants than you need,** twice as many at least. Keep the ones that make the player think or plan in a new way. Drop those that only look different.
-6. **Test each one that's left.** Does it make sense said aloud, Is every word of that true of the rooms as they're drawn? Would this place have it? Can our game do it? For the last, quote a source or try it.
+6. **Test each one that's left.** Does it make sense said aloud? Is every word of that true of the rooms as they're drawn? Would this place have it? Can our game do it? For the last, quote a source or try it.
 7. **Put the list in the design,** with where each came from and which you dropped. The next designer to use that mechanic starts from yours.
 
 ### Who you're designing for
@@ -570,13 +570,13 @@ Some dungeons are only places in the world. Others are where the main quest, a f
 
 ## 2. The five kinds
 
-| | Made of | Length | What kills a first-time player (and very roughly how often) || Worked example |
+| | Made of | Length | What kills a first-time player (and very roughly how often) | Worked example |
 |---|---|---|---|---|
 | **Plain places** | People and beasts, traps, levers, a good shape and a story | 10 to 40 minutes, 5 to 30 rooms | People round corners and traps they didn't see. A few times | [The Pitch Cut](dungeon-examples.md#1-a-plain-dungeon-the-pitch-cut) |
 | **Small puzzle dungeons** | One or two mechanics that grow harder in every room | 30 to 60 minutes, 7 to 11 rooms, six to eight puzzles | The puzzle itself and whoever is in it. 5 to 10 times | [The House of Sliding Stones](dungeon-examples.md#2-a-small-puzzle-dungeon-the-house-of-sliding-stones), [The Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) |
-| **Dark Souls levels** | A long route, written step by step, learnt by dying | 1 to 2 hours, 12 to 25 areas | Everything. About 15 times | [The Tolling Tower](dungeon-examples.md#4-a-dark-souls-level-the-tolling-tower) |
+| **Dark Souls levels** | A long route, written step by step, learnt by dying | 1 to 2 hours, as many areas as its band asks (section 1) | Everything. About 15 times | [The Tolling Tower](dungeon-examples.md#4-a-dark-souls-level-the-tolling-tower) |
 | **Major dungeons** | A building that is itself a puzzle, with keys, a found item and bosses | 2 to 4 hours, 18 to 38 rooms, 7 to 14 puzzles, by its band | Fights, traps and wrong ideas. About 20 times | [The Root Cistern](dungeon-examples.md#5-a-major-dungeon-the-root-cistern) |
-| **Stealth dungeons** | Guards, light and noise, arranged so that a sequence of moves gets you to the end | An hour or more, 15 to 30 rooms in several levels or parts | Being seen, followed by what happens next. 5 to 10 times | [The Cliff of Doors](dungeon-examples.md#6-a-stealth-dungeon-the-cliff-of-doors) |
+| **Stealth dungeons** | Guards, light and noise, arranged so that a sequence of moves gets you to the end | An hour or more, a long one for its band (section 1), in several levels or parts | Being seen, followed by what happens next. 5 to 10 times | [The Cliff of Doors](dungeon-examples.md#6-a-stealth-dungeon-the-cliff-of-doors) |
 
 Most of the province's dungeons are plain places, which should be as good as the rest. The others are rarer, so each can be a thing people talk about.
 
@@ -902,7 +902,7 @@ ghosts solid and clears fog. Then you're separated, after which you win a **mirr
 copy: the found item doubled something you already had, so nothing you'd learnt was wasted.*
 
 **So, for keys.** A key is a reward and a choice of door. It's always won by doing something, never lying about. No door is locked until the player has seen it. Any small key fits any small door, so the order is theirs. That means **the plan checker has to prove that no order leaves
-them stuck** (section 14). A key can be other things: a severed hand for a bowl, a name to say, a prisoner who knows the way.
+them stuck** (section 14). A key can be other things: a stone hand for a bowl, a name to say.
 
 ### The found item
 
@@ -984,7 +984,7 @@ best model for letting both kinds of player in.
 
 ### How big, and how it builds
 
-**It's a full dungeon.** Expect 15 to 30 rooms and outdoor spaces, in several levels or several distinct parts, with a real distance between where you get in and the prize. Five rooms in a row is one stretch of a stealth dungeon.
+**It's a full dungeon.** It's always a long one for its band (section 1), with rooms and outdoor spaces in several levels or several distinct parts, with a real distance between where you get in and the prize. Five rooms in a row is one stretch of a stealth dungeon.
 
 Three things are true of every one of them:
 
@@ -1204,7 +1204,7 @@ afraid of fire. A bell that wakes the room you just crept through.
 
 **This is for small puzzle dungeons and major ones.** It has two halves. The puzzles never need the enemies. The enemies are still chosen for the puzzles.
 
-**1. No puzzle depends on anything that lives or walks.** A puzzle is made of stone, water, light, weight, machinery and what the player does. No person, beast, slime, called-up creature or walking dead is ever part of how it works. So nobody has to come, follow, stand on a spot, be led somewhere, eat something, break a wall, be chained to a machine or be killed before it can be solved. The place where somebody stood isn't the clue, nor is a body a weight or a key. Somebody who's free to move never does the same thing twice, and puzzles that lean on them soon get too complicated.
+**1. No puzzle depends on anything that lives or walks.** A puzzle is made of stone, water, light, weight, machinery and what the player does. No person, beast, slime, called-up creature or walking dead is ever part of how it works. So nobody has to come, follow, stand on a spot, be led somewhere, eat something, break a wall, be chained to a machine or be killed before it can be solved. The place where somebody stood isn't the clue, nor is a body a weight or a key. Somebody who's free to move never does the same thing twice. Puzzles that lean on them soon get too complicated.
 
 **The test is to empty the building.** Take out everybody, alive or dead. Every puzzle should still work, still have the same answer and still be as hard to see.
 
@@ -1213,7 +1213,7 @@ These aren't puzzles, so they're all right: a door that opens when the boss is b
 **2. Every enemy is there to make that room harder in an interesting way.** A puzzle dungeon with enemies scattered through it feels like two games laid over each other. In a good one the layout, the puzzles, the traps and who's there were all thought of together. Sen's Fortress does it as well as anything:
 
 - You run up a slope, timing yourself between boulders. Somebody at the top throws lightning down it. The boulders would roll without them. They're there because you can't stop on that slope to deal with them.
-- You cross a narrow bridge between swinging blades, and a snake-man with a sword and shield comes to meet you on it. The blades swing the same with nobody there. But now you have to fight in the one place where you can't step back or to the side.
+- You cross a narrow bridge between swinging blades. A snake-man with a sword and shield comes to meet you on it. The blades swing the same with nobody there. But now you have to fight in the one place where you can't step back or to the side.
 
 In both, the trap asks you for one thing and the enemy makes that very thing hard to give. **So ask what this room makes the player do. Then ask who, standing where, would make that hardest.**
 
@@ -1300,8 +1300,8 @@ who they are, what they carry, who's with them, and the room. Of the 119 bosses 
 | Can't be hurt until you've broken something | Seath | A necromancer kept up by three bound servants, or by a fire you have to put out |
 | Which is the real one | Pinwheel | A priestess whose copies throw no shadow |
 | Get to them | Gwyndolin | A mage across the boiling pans, with three pieces of cover |
-| Get past it. This one is a danger on the way and never a boss | The Hellkite on the bridge (not one of the 26) | A serpent whose body is the walls of the room |
-| Too big to fight whole | Ceaseless Discharge and the Hydra in the Basin (not one of the 26) | A kraken in a sea cave. Cut the arms when they lie across the rock |
+| Get past it. This one is a danger on the way and never a boss | The Hellkite on the bridge (not one of the 26) | A serpent far too big for the room, which you have to get past |
+| Too big to fight whole | Ceaseless Discharge and the Hydra in the Basin (not one of the 26) | A kraken in a sea cave, where only the front of it can reach the rock that you stand on |
 | A crowd in a small space | Capra Demon | A kennel master in his own yard, with one flight of steps |
 | Somebody whose servants never stop coming | Nito | A grave-keeper. Stay close to them, away from the rest |
 | It's out of reach until it lands | Moonlight Butterfly | A great hackwing over a broken bridge |
@@ -1424,7 +1424,7 @@ We already have 81 creatures that are big or tough enough for a boss. [They're a
 | Country | Regions | Creatures that would fit there | Fights they'd suit |
 |---|---|---|---|
 | **Swamp, fen and lake** | Murkwood, Ultherus, Banujha, Tulmek, Lake Ulaish, Barsaebica | Swamp Leviathan (20 m long), Swamp Stalker (13 m), Wamasu (10 m), River Troll, Voriplasm, giant leeches and snails | Knock-downs and bleeding, lightning in shallow water, slime that clings |
-| **Rivers and mangrove** | Kotherra, Nushara, Nha Enasa, Okuwun Rahei | Cipactli the crocodile god (47 m long), crocodiles (up to 9 m), Swamp Jelly, Lamia Queen | Something under the surface, a flooded court, an ambush at a ford |
+| **Rivers and mangrove** | Kotherra, Nushara, Nha Enasa, Okuwun Rahei | Cipactli, a giant crocodile (47 m long), crocodiles (up to 9 m), Swamp Jelly, Lamia Queen | Something under the surface, a flooded court, an ambush at a ford |
 | **Open sea, reefs and coast** | Padomaic Ocean, Sea of Mists, Topal Bay, Benthic Yobesh, Althii | Kraken (26 m), Karkinos (20 m across), Megalodon (22 m), King Spider Crab (10 m tall), Dreugh Broodmother, Alpha Dreugh, Big Caesar the anglerfish (11 m), Sea Drake (12 m) | Fights on decks, under water, in tidal caves |
 | **Jungle and deep forest** | Arnesian Jungle, Murkwood, Blackwood | Pale Giant Centipede (12 m upright), the giant snake, Kukulkan (39 m), the great hackwing (25 m wings), Imga Brute, Deepclaw Denmaster (a great cat), Histgaunt | Venom, coils, leaps out of the trees |
 | **Mesa, ridge and cliff** | Chixathe Mesa, Aunike Ridge, the hills of Cape Percar | Griffin (14 m), Cliff Racers, Cabrakan (14 m tall), Megalania (8 m), Siligonder (8 m) | Height, wind and edges, falling stone |
@@ -1609,13 +1609,13 @@ You touch an old living root and learn something from it. The power is yours for
 |---|---|---|---|
 | **Shed Skin** | You step out of your own skin and leave it standing | It holds down a plate, draws the darts, gets bitten instead of you | Enemies go for it while you run, hide or get behind them |
 | **Marsh Voice** | You throw your voice so that a frog croaks where you're looking | Whoever's guarding the place goes to see, so you get a moment to work | Draw a guard off a door, or a crocodile off the bank |
-| **Wake the Root** | A root comes up where you're looking | It becomes a ladder, a bridge or a bar across a door, where an old root grows in the wall | It takes hold of somebody's legs for a few seconds |
+| **Wake the Root** | A root comes up where you're looking | It becomes a ladder, a bridge or a bar across a door, where an old root grows in the wall | It knocks somebody off balance |
 | **Sink and Rise** | You're as heavy as stone, or as light as a bladder | Walk along the bottom, stand against a current, press a plate, or float up a flooded shaft | Walk across under a river to what's lying there. Can't be knocked down |
 | **Carry the Lightning** | You draw off a charge and hold it for ten seconds | Take it from a pool and give it to a bronze door, with water in between | Take a wamasu's or a mage's lightning and give it back |
 | **Hold the Water** | Water near you stops moving and bears your weight | Climb a waterfall, or keep a filling room from filling | Cross a lake. Hold whatever's swimming at you |
 | **Sap Memory** | For half a minute you see what happened here | Where they stepped, which lever they pulled, what the bricked-up door led to | Where the dead fell and what they hid. Tracks |
 
-**For it.** They belong to Black Marsh and to nobody else, a fighter gets as much from them as a mage, and learning one feels like finding a new spell and a new key together. Every one of them makes a puzzle that a lever can't. The [Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) is built on the first.
+**For it.** They belong to Black Marsh and to nobody else, a fighter gets as much from them as a mage, and learning one feels like finding a new spell and a new key together. Most of them make puzzles that a lever can't. Marsh Voice is only for getting past people, because no puzzle rests on anything alive. The [Moulting House](dungeon-examples.md#3-a-small-puzzle-dungeon-on-a-communion-power-the-moulting-house) is built on the first.
 **Against it.** Each is a new piece of script with its own look and sound, which has to be seen working before a dungeon relies on it. Shed Skin and Marsh Voice would be tried first. And once you own one, it works in every dungeon after that, so each new dungeon is checked against all of them. Something
 that would let you walk past a puzzle has to be part of the puzzle.
 **Suggestion.** Both. Four or five powers over the whole province, each with a small dungeon of its own and then a part in a bigger one. Everywhere else has found items.
@@ -1708,7 +1708,7 @@ Then say the sentence of question 1 aloud, to somebody who hasn't read the desig
 
 Nothing is built until all of this is there, in the form the examples use.
 
-1. **The seven answers** from section 13, with the dungeon's kind, danger band and length. With them go the research (section 1: what you looked at, the variants, where each came from, and what you dropped) the table of rooms, the table that compares it with the worked example of its kind, job by job (section 13), and, where anything runs, a table of its height at every point and in every setting, beside the section through the building. Put what the player sees of each puzzle in one place and the answers in another, so that a reader can try them without being told. Go through what they see line by line: would somebody standing there have noticed this, or have you told them that it matters? **The labels on the map and the names of the places count as well.** A label names what somebody standing there can see, never what happens there later, such as "The worm breaks through here".
+1. **The seven answers** from section 13, with the dungeon's kind, danger band and length. With them go the research (section 1: what you looked at, the variants, where each came from, and what you dropped), the ideas that it was chosen from with what each reader said of them, the table of rooms, the table that compares it with the worked example of its kind, job by job (section 13), and, where anything runs, a table of its height at every point and in every setting, beside the section through the building. Put what the player sees of each puzzle in one place and the answers in another, so that a reader can try them without being told. Go through what they see line by line: would somebody standing there have noticed this, or have you told them that it matters? **The labels on the map and the names of the places count as well.** A label names what somebody standing there can see, never what happens there later, such as "The worm breaks through here".
 2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands and whether you can simply walk round it. If there's more than one level, draw a section through the whole building as well, with the height of each floor and how thick it is, and the line of the ground and the water outside. No daylight comes in below that line. Check that every room fits under the one above it and that each stair and shaft is as long as you say. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
 3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, what they're doing and, in a puzzle or major dungeon, each enemy's row (section 9); what happens and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
 4. **The short way out,** or the reason there isn't one.
@@ -1793,7 +1793,7 @@ Look it up before you say how sure you are. The places to look are [how things m
 
 ### How it goes
 
-1. **Research, the idea, then the design.** The designer reads the place's record, reads the cards of all the other dungeons (section 13) and does the research (section 1, "Research what you're using"). Then the idea is chosen. **For a small puzzle dungeon or a major one** that's the five steps in section 1, "The main idea of a puzzle dungeon": at least five ideas, research into how games like ours do each, a refined version of those that are left, and three fresh agents who choose between them by the owner's own tests. **For the other kinds,** the designer writes two or three ideas and one fresh agent reads only those. They put them in order and answer three questions about each. Could it plausibly be in a game by Bethesda or FromSoftware set here, in style, structure and quality? Can our game do it? Does it agree with the lore? This is the one place where a reviewer is asked for a plain opinion, and a no to any of the three throws the idea out. Only then does the designer write everything in section 14, with a card of its own. The plan checker and the times must be clean before anybody else is asked to read it. **The page, the map and the 3D rooms aren't started yet.**
+1. **Research, the idea, then the design.** The designer reads the place's record, reads the cards of all the other dungeons (section 13) and does the research (section 1, "Research what you're using"). Then the idea is chosen. **For a small puzzle dungeon or a major one** that's the five steps in section 1, "The main idea of a puzzle dungeon": at least five ideas, research into how games like ours do each, a refined version of those that are left, and three fresh agents who choose between them by the owner's own tests. **For the other kinds,** the designer writes two or three ideas and one fresh agent reads only those. They put them in order and answer three questions about each. Could it plausibly be in a game by Bethesda or FromSoftware set here, in style, structure and quality? Can our game do it? Does it agree with the lore? This is the one place where a reviewer is asked for a plain opinion. A no to any of the three throws the idea out. Only then does the designer write everything in section 14, with a card of its own. The plan checker and the times must be clean before anybody else is asked to read it. **The page, the map and the 3D rooms aren't started yet.**
 2. **A fresh agent asks whether we can build it, from the paper alone.** It reads the design and the plan file, before any page, map or 3D room is made, and takes "Can we build it?" row by row as step 4 does. Two lists come first, because they've sunk whole designs. What does each attack, trick and moving thing rest on, by the name of its record or script? Where could somebody be standing, swimming or hanging when each thing moves, and how do they get out? The designer mends it on paper until every row is a yes, a yes after a trial, or a plainer version that's still worth playing. Only then are the page, the map and the 3D rooms made.
 3. **A fresh agent reviews it.** It hasn't seen the dungeon before and isn't told what the designer was thinking. It gets the design, this guide, [the owner's words](../research/dungeon-design/v2/owner-brief.md), the place's record and the other dungeons' cards. It answers four things:
    - **Is it true to our world?** Anything that breaks the lore fails the design, the main idea and what things are called included. It opens our own pages on every creature, people, god and custom that the design rests on (section 1, "Know what's true before you use it"), rather than trusting what the design quotes. Then it goes through the page noun by noun.

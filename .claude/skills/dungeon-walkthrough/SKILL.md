@@ -20,7 +20,7 @@ them. If a rule seems to be missing, the fault is the guide's: report it, and ne
 
 ## 1. Make the checklist
 
-Read section 1 of the guide, the section for this kind of dungeon, and sections 8 to 10. Take every rule and aim in them as
+Read sections 1 and 4 of the guide, the section for this kind of dungeon, and sections 8 to 11. Take every rule and aim in them as
 one line of a list for this walk, with its section number, and keep the list with the faults. Don't open the full design
 yet.
 
@@ -78,7 +78,7 @@ At each numbered place, read the words, look at its pictures and answer all twel
 11. **Which lines of the checklist does it touch?** Mark each one kept or broken, with the sentence or picture. At a puzzle,
     that includes every test in section 4, one by one.
 
-12. **Is that what our world calls it?** Take every god, people, creature, title and custom in these words to our lore files
+12. **Is that what our world calls it?** Take every god, people, creature, object, tool, trade, food, drink, pastime, title and custom in these words to our lore files
     (section 1 of the guide, "Know what's true before you use it"). A thing that's called more than the lore allows is a fault.
 
 If the puzzle can be walked through in 3D, walk it before reading its answer. Stand wherever a player would land, come in or
