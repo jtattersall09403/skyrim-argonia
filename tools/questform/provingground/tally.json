@@ -1140,6 +1140,11 @@
     "newworld/story/scenes/*.yaml: a hearing heard the first time the player comes in (scenes.py, start: first_entry)"
    ]
   },
+  "trigger.arrive:marker@outside > trigger.arrive:marker@outside": {
+   "used_by": [
+    "MN05"
+   ]
+  },
   "trigger.arrive:marker@outside > trigger.line:topic:person@inside": {
    "used_by": [
     "MN05"
