@@ -50,12 +50,16 @@ public static class SpeaksFirstCheck
         static string Sig(IConditionGetter c) => c.Data.GetType().Name + c.Data.RunOnType + c.Data.Reference.FormKey + string.Join(",", c.Data.GetType().GetProperties()
             .Where(p => p.Name is "Item" or "Reference" or "Global" or "Faction" or "Quest" or "Target" or "ActorValue")
             .Select(p => p.GetValue(c.Data)?.ToString()));
+        // the gate that makes a step optional is one the player may or may not meet; who speaks and the quest's own stages
+        // are on every line, so a question that only leads back to the same answers ("who are they?") is offered beside them
+        static bool Gate(IConditionGetter c, FormKey quest) => c.Data is not IGetIsReferenceConditionDataGetter
+            && !(c.Data is IGetStageConditionDataGetter g && g.Quest.Link.FormKey == quest);
         foreach (var t in m.DialogTopics.Where(t => t.FormKey.ModKey == m.ModKey))
             foreach (var i in t.Responses)
             {
                 var links = i.LinkTo.Select(l => l.FormKey).ToHashSet();
                 foreach (var o in links.Where(topics.ContainsKey).Select(k => topics[k]))
-                    foreach (var oi in o.Responses.Where(oi => oi.Conditions.Count > 0))
+                    foreach (var oi in o.Responses.Where(oi => oi.Conditions.Any(c => Gate(c, t.Quest.FormKey))))
                         foreach (var later in oi.LinkTo.Select(l => l.FormKey).Where(links.Contains).Where(topics.ContainsKey).Select(k => topics[k]))
                             foreach (var li in later.Responses)
                             {

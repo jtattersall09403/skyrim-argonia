@@ -2101,6 +2101,7 @@
    "talk:branch:talk.runners-room-use": "0x800882",
    "talk:branch:talk.self": "0x8005F7",
    "talk:branch:talk.services": "0x800B43",
+   "talk:branch:talk.sisei-xul": "0x801BE6",
    "talk:branch:talk.work": "0x80067D",
    "talk:branch:talk.workshops": "0x801A28",
    "talk:heard:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2": "0x801A80",
@@ -6942,6 +6943,9 @@
    "talk:info:talk.services:tsonac.ZHTH9MTZNNPP9V1372VHBE413T": "0x801284",
    "talk:info:talk.services:ysan.34TR4J22TQA3PAD9WEX8TXG23D": "0x801B15",
    "talk:info:talk.services:ysan.GSZ2KPB534V0S8JTZADWDKCGBB": "0x801B16",
+   "talk:info:talk.sisei-xul:helstrom.C72K61PGJ6NNZ53Z8RWKR1SMY7": "0x801BE8",
+   "talk:info:talk.sisei-xul:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC": "0x801BE9",
+   "talk:info:talk.sisei-xul:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN": "0x801BEA",
    "talk:info:talk.work:_guard:gideon": "0x801A25",
    "talk:info:talk.work:_guard:helstrom": "0x800864",
    "talk:info:talk.work:_guard:outpost-29-m66": "0x801B27",
@@ -7676,6 +7680,7 @@
    "talk:topic:talk.runners-room-use": "0x800883",
    "talk:topic:talk.self": "0x8005F8",
    "talk:topic:talk.services": "0x800B44",
+   "talk:topic:talk.sisei-xul": "0x801BE7",
    "talk:topic:talk.work": "0x80067E",
    "talk:topic:talk.workshops": "0x801A29"
   }

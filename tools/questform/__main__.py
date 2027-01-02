@@ -103,6 +103,25 @@ def terms_of(w: db.World, qid: str) -> tuple[dict | None, list[str], list[str]]:
     return form, sorted(terms), lines
 
 
+def wait_on_quests(out: Path, had: str | None = None) -> list[str]:
+    """The new quests taken back out of the set because a quest they follow is not in it: a start written with its main
+    quest (quest-system, "A main quest brings its riddle with it") waits for that quest as it would for a place. A
+    quest with form ids was in the game files before, so it stays and the set check says what it lost."""
+    ids = db.REPO / "newworld/story/quests/formids.json"
+    had = (ids.read_text(encoding="utf-8") if ids.exists() else "") if had is None else had
+    gone = []
+    while True:
+        forms = {f["quest"]["id"]: (f, p) for p in sorted(out.glob("quest.*.json")) for f in load_forms([p])}
+        late = {q: w for q, (f, _) in forms.items() if f'"{q}' not in had and (w := rules.follows(f) - set(forms))}
+        if not late:
+            return gone
+        for q, w in sorted(late.items()):
+            forms[q][1].unlink()
+            gone.append(q)
+            print(f"{q}: does not fit (check:waits-on-quest)")
+            print(f"  check:waits-on-quest: it follows {', '.join(sorted(w))}, which is not in the game files yet")
+
+
 def load_owed() -> dict[str, list[str]]:
     return json.loads(OWED.read_text(encoding="utf-8"))["quests"] if OWED.exists() else {}
 
@@ -299,6 +318,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{qid}: does not fit ({', '.join(terms)})")
             for ln in lines:
                 print(f"  {ln}")
+        if a.world:
+            bad += len(wait_on_quests(Path(a.out)))
         say_left()
         return 1 if bad else 0
     if a.cmd == "gate":

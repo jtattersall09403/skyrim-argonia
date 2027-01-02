@@ -95,6 +95,8 @@ every landing.
   built with. At step 2, look for the main quest's code in that table. If a row has it, write the riddle's start as its own
   record (group `local`, `startsAfter` the main quest, quest-write rule 1c), take it through steps 3 to 7 beside the main quest, and put its code in the row.
   `python3 -m tools.questform.designed_built` fails a built main quest without it.
+  The start goes into the game files with its main quest: `questform compile --world` leaves it out, and says so, while that quest
+  isn't in them, and until then its code is in `story/data/designed_built_owed.json`.
 - **A faction's start** is its joining alone, taken from the "Joining" section of its line and built once its home and the places the
   joining uses are built: the table and what each start gives are in [faction-starts](../../../newworld/story/faction-starts.md).
 - **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 8 are the same.

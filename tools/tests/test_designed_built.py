@@ -45,8 +45,8 @@ def _riddle(tmp_path, after, built):
 
 def test_a_built_main_quest_needs_its_riddle_start(tmp_path):
     both = {"quest.main.mn09", "quest.local.rs09"}
-    assert _riddle(tmp_path, "quest.main.mn09", set()) == []           # its main quest is not built yet
-    assert _riddle(tmp_path, "quest.main.mn09", both) == []
+    assert _riddle(tmp_path, "quest.main.mn09", set()) == {}           # its main quest is not built yet
+    assert _riddle(tmp_path, "quest.main.mn09", both) == {}
     assert _riddle(tmp_path, "quest.main.mn09", {"quest.main.mn09"})   # the riddle is a record and not built
     assert _riddle(tmp_path, "quest.main.mn08", both)                  # it waits for another main quest
     owed = [{"giver": "an Unbound", "with": "MN09", "record": "owed"}]
@@ -67,3 +67,28 @@ def test_a_start_alone_rests_until_its_place_is_built():
     assert not rules._graph(rules.Form(f))
     f["quest"]["waits_for_place"] = "jal-veesa"
     assert any("is built now" in m for _, m in rules._graph(rules.Form(f)))
+
+
+def test_a_start_waits_for_the_quest_it_follows(tmp_path):
+    """RS01 reads main quest 5's end: without that quest in the set it is left out and named; once it has been in the
+    game files it stays, so that losing the quest it follows is red."""
+    import json
+
+    from tools.questform import __main__ as qm
+
+    def form(q, *reads):
+        return {"quest": {"id": q, "start": {"by": "game", "stage": 0}}, "stages": [], "triggers": [],
+                "lines": [{"id": "l", "results": [], "conditions": [{"is": "stage_done", "quest": r, "stage": 90} for r in reads]}]}
+
+    def put(*forms):
+        for p in tmp_path.glob("*.json"):
+            p.unlink()
+        for f in forms:
+            (tmp_path / f"{f['quest']['id']}.json").write_text(json.dumps(f))
+    start, chained, main = form("quest.a", "quest.main"), form("quest.b", "quest.a"), form("quest.main")
+    put(start, chained)
+    assert qm.wait_on_quests(tmp_path, had="") == ["quest.a", "quest.b"] and not list(tmp_path.glob("*.json"))
+    put(start, chained, main)
+    assert qm.wait_on_quests(tmp_path, had="") == []
+    put(start)
+    assert qm.wait_on_quests(tmp_path, had='{"quest.a|x": 1}') == []

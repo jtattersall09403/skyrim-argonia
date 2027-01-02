@@ -9,5 +9,6 @@
  "MN15": "record designed (recordStatus design) and cited by a drafted place's promises; not yet built: its build waits on the quests lane (quest-build), the list only shrinks",
  "MN16": "record designed (recordStatus design) and cited by a drafted place's promises; not yet built: its build waits on the quests lane (quest-build), the list only shrinks",
  "MN17": "record designed (recordStatus design) and cited by a drafted place's promises; not yet built: its build waits on the quests lane (quest-build), the list only shrinks",
- "MN19": "record designed (recordStatus design) and cited by a drafted place's promises; not yet built: its build waits on the quests lane (quest-build), the list only shrinks"
+ "MN19": "record designed (recordStatus design) and cited by a drafted place's promises; not yet built: its build waits on the quests lane (quest-build), the list only shrinks",
+ "RS01": "recorded, written and played on paper; it follows main quest 5, whose new record is not in the game files until its places stand, and goes in with it (questform compile --world takes it in); the list only shrinks"
 }

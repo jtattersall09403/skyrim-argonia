@@ -22,7 +22,8 @@ using Mutagen.Bethesda.Skyrim;
 //   target-on    for each stage that shows an objective (op 2), each target alias's forced reference is on there: enabled
 //                from the start, or left on by every stage of another quest that starts this one (its StartOnStage or
 //                StartQuest row), or switched on (op 29) at or below the stage with no later switch off (op 30) at or below
-//                it; a create-in-container target counts as on (the form's rule objective-target-on, tools/questform/rules.py)
+//                it, or the speaker of every line that sets the stage, when nothing else sets it (spoken to, so there);
+//                a create-in-container target counts as on (the form's rule objective-target-on, tools/questform/rules.py)
 //   spell-gated  a spell the quest teaches (op 37) has no effect gated on a quest's state (GetStage, GetStageDone,
 //                GetQuestRunning, GetQuestCompleted, GetVMQuestVariable, GetGlobalValue) in the spell's effect conditions
 //                or its magic effect's own: a reused vanilla spell built for its quest does nothing for the player
@@ -40,6 +41,7 @@ sealed class FQ
     public Dictionary<int, List<int>> Targets = []; // objective index -> target alias ids
     public List<(string topic, List<string> scripts)> Responses = []; public int Scenes; public List<(string id, bool own)> Zones = [];
     public HashSet<string> StartOn = []; // references left on by every stage of another quest that starts this one
+    public Dictionary<int, HashSet<string>> SetBy = []; // stage -> what sets it: a line's speaker (its reference), or "" for anything else
     public Dictionary<string, List<string>> SpellGates = []; // a taught spell -> its quest-state condition functions (effect or magic effect)
 }
 static partial class QuestCheck
@@ -128,7 +130,8 @@ static partial class QuestCheck
                 if (q.Rows[i].op != QuestForm.Op.ShowObjective) continue;
                 var obj = (int)q.Rows[i].num;
                 foreach (var id in q.Targets.GetValueOrDefault(obj) ?? [])
-                    if (q.Aliases.FirstOrDefault(a => a.Id == id) is { } a && !OnAt(q, a, s))
+                    if (q.Aliases.FirstOrDefault(a => a.Id == id) is { } a && !OnAt(q, a, s)
+                        && !(a.Forced != null && q.SetBy.TryGetValue(s, out var by) && by.SetEquals([a.Forced])))
                         yield return FFail(q, "target-on", $"stage {s} shows objective {obj} but its target alias {a.Name} ({a.Forced}) is not on");
             }
     }
@@ -177,6 +180,42 @@ static partial class QuestCheck
         q.FormKey.ModKey == ours
         && (q.EditorID == QuestForm.WatchId || q.VirtualMachineAdapter?.FileName == QuestForm.StagesScript
             || q.VirtualMachineAdapter?.Scripts.Any(s => s.Name == QuestForm.StagesScript) == true);
+
+    /// What sets each stage of the quest: each row that sets one (op 1) in a script of our plugin, a line's by its speaker.
+    static Dictionary<int, HashSet<string>> SetBy(ISkyrimModGetter mine, IQuestGetter q)
+    {
+        var by = new Dictionary<int, HashSet<string>>();
+        void Read(IEnumerable<IScriptPropertyGetter> props, FormKey owner, string who)
+        {
+            var ps = props.ToList();
+            var op = ps.OfType<IScriptIntListPropertyGetter>().FirstOrDefault(p => p.Name == "Op")?.Data.ToList() ?? [];
+            var num = ps.OfType<IScriptFloatListPropertyGetter>().FirstOrDefault(p => p.Name == "Num")?.Data.ToList() ?? [];
+            var what = ps.OfType<IScriptObjectListPropertyGetter>().FirstOrDefault(p => p.Name == "What")?.Objects.Select(o => o.Object.FormKey).ToList() ?? [];
+            for (var i = 0; i < op.Count && i < num.Count; i++)
+                if (op[i] is QuestForm.Op.SetStage or QuestForm.Op.StartOnStage && (i < what.Count && !what[i].IsNull ? what[i] : owner) == q.FormKey)
+                    (by.TryGetValue((int)num[i], out var l) ? l : by[(int)num[i]] = []).Add(who);
+        }
+        foreach (var o in mine.Quests)
+        {
+            foreach (var s in o.VirtualMachineAdapter?.Scripts ?? []) Read(s.Properties, o.FormKey, "");
+            foreach (var s in o.VirtualMachineAdapter?.Aliases.SelectMany(a => a.Scripts) ?? [])
+            {
+                Read(s.Properties, o.FormKey, "");
+                // the game's own alias scripts set the one stage their property says
+                if (o.FormKey == q.FormKey && !s.Name.StartsWith("ARG_", StringComparison.OrdinalIgnoreCase))
+                    foreach (var n in s.Properties.OfType<IScriptIntPropertyGetter>().Where(p => p.Name.Contains("stage", StringComparison.OrdinalIgnoreCase)))
+                        (by.TryGetValue(n.Data, out var l) ? l : by[n.Data] = []).Add("");
+            }
+        }
+        foreach (var t in mine.DialogTopics)
+            foreach (var i in t.Responses)
+            {
+                var who = i.Conditions.Where(c => !c.Flags.HasFlag(Condition.Flag.OR)).Select(c => c.Data).OfType<IGetIsReferenceConditionDataGetter>()
+                    .Where(d => d.RunOnType == Condition.RunOnType.Subject).Select(d => d.Target.Link.FormKey.ToString()).FirstOrDefault() ?? "";
+                foreach (var s in i.VirtualMachineAdapter?.Scripts ?? []) Read(s.Properties, t.Quest.FormKey, who);
+            }
+        return by;
+    }
 
     static List<string> FormLoadAndRun(List<ISkyrimModGetter> mods, out int quests)
     {
@@ -231,6 +270,7 @@ static partial class QuestCheck
                 foreach (var r in t.Responses)
                     fq.Responses.Add((t.EditorID ?? t.FormKey.ToString(), (r.VirtualMachineAdapter?.Scripts.Select(s => s.Name) ?? []).Concat(
                         r.VirtualMachineAdapter?.ScriptFragments is { } sf ? new[] { sf.OnBegin?.ScriptName, sf.OnEnd?.ScriptName }.Where(n => !string.IsNullOrEmpty(n)).Select(n => n!) : []).Distinct().ToList()));
+            fq.SetBy = SetBy(mine, q);
             // a scene of the quest's own ending with speakers (QuestForm.Scene) is the form's; any other is not
             var ids = q.Aliases.Select(a => (int)a.ID).ToHashSet();
             var townFlags = Scene.Flag.BeginOnQuestStart | Scene.Flag.StopQuestOnEnd;
@@ -240,7 +280,11 @@ static partial class QuestCheck
             foreach (var r in mine.EnumerateMajorRecords<IPlacedObjectGetter>())
                 if (r.VirtualMachineAdapter?.Scripts.Any(s => s.Name.Equals(QuestForm.ZoneScript, StringComparison.OrdinalIgnoreCase)
                     && s.Properties.OfType<IScriptObjectPropertyGetter>().Any(p => p.Object.FormKey == q.FormKey)) == true)
+                {
                     fq.Zones.Add((r.EditorID ?? r.FormKey.ToString(), OwnZone(r, q.FormKey, forced)));
+                    foreach (var n in r.VirtualMachineAdapter.Scripts.SelectMany(x => x.Properties).OfType<IScriptIntPropertyGetter>().Where(p => p.Name == "stage"))
+                        (fq.SetBy.TryGetValue(n.Data, out var l) ? l : fq.SetBy[n.Data] = []).Add("");
+                }
             foreach (var w in fq.Rows.Where(r => r.op == QuestForm.Op.TeachSpell).Select(r => r.what).Distinct())
                 if (spells.TryGetValue(FormKey.Factory(w), out var sp))
                     fq.SpellGates[w] = sp.rec.Effects.SelectMany(e => e.Conditions.Concat(mgefs.TryGetValue(e.BaseEffect.FormKey, out var mg) ? mg.rec.Conditions : []))
@@ -303,6 +347,9 @@ static partial class QuestCheck
             SetStartOn([Starter((QuestForm.Op.SwitchOn, "r1", 0), (QuestForm.Op.SwitchOff, "r1", 0), (QuestForm.Op.StartQuest, "Q", 10)), q]); });
         T("target-on fail: a stage that starts another quest", true, FTargetOn, q => { q.Key = "Q"; q.Rows[0] = (0, "", 0);
             SetStartOn([Starter((QuestForm.Op.SwitchOn, "r1", 0), (QuestForm.Op.StartOnStage, "X", 10)), q]); });
+        T("target-on pass: the target is who says every line that sets the stage", false, FTargetOn, q => { q.Rows[0] = (0, "", 0); q.SetBy[10] = ["r1"]; });
+        T("target-on fail: a line of somebody else sets the stage too", true, FTargetOn, q => { q.Rows[0] = (0, "", 0); q.SetBy[10] = ["r1", "r2"]; });
+        T("target-on fail: something else sets the stage too", true, FTargetOn, q => { q.Rows[0] = (0, "", 0); q.SetBy[10] = ["r1", ""]; });
         T("scripts pass", false, FScripts, q => { q.Aliases[0].Scripts.Add("defaultSetStageOnPlayerAcquire"); q.Responses.Add(("T", [QuestForm.LineScript])); });
         T("scripts fail: a second quest script", true, FScripts, q => q.Scripts.Add("QF_Old"));
         T("scripts fail: alias script not allowed", true, FScripts, q => q.Aliases[0].Scripts.Add("SomethingElse"));

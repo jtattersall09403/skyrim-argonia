@@ -1441,6 +1441,15 @@ def _held_take(fm: Form):
     return out
 
 
+def follows(form: dict) -> set[str]:
+    """The other quests whose stages a form reads: its start, its triggers and its lines' conditions."""
+    q, st = form["quest"]["id"], form["quest"]["start"]
+    got = {st["quest"]} if st["by"] == "quest_stage" else set()
+    got |= {t["quest"] for t in form["triggers"] if t["kind"] == "quest_stage"}
+    got |= {c["quest"] for ln in form["lines"] for c in ln["conditions"] if c["is"].startswith("stage_")}
+    return got - {q}
+
+
 def check_set(forms: list[dict]) -> list[tuple[str, str]]:
     """The rules over forms played together. `set-start`: a quest not running from a new game is started one way
     only: by its `quest_stage` start (no form's result starts it as well), or by `start_quest` results that all set

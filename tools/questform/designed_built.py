@@ -105,23 +105,24 @@ def riddle_rows(plot: Path = PLOT) -> list[dict]:
     return [{"giver": r[0], "with": r[at["Built with"]], "record": r[at["Record"]]} for r in rows[2:]]
 
 
-def riddle_faults(rows: list[dict], recs: list[dict], built: set[str], root: Path = ROOT) -> list[str]:
-    by_code, out = {r["code"]: r for r in recs}, []
+def riddle_faults(rows: list[dict], recs: list[dict], built: set[str], root: Path = ROOT) -> dict[str, str]:
+    """{the riddle start's code, or the main quest's where it has none: what is wrong}."""
+    by_code, out = {r["code"]: r for r in recs}, {}
     for row in rows:
         main = by_code.get(row["with"])
         if main is None:
-            out.append(f"riddle of {row['giver']}: main-plot section 6 says it is built with {row['with']}, which is no quest record")
+            out[row["with"]] = (f"riddle of {row['giver']}: main-plot section 6 says it is built with {row['with']}, which is no quest record")
             continue
         if main["id"] not in built:
             continue
         r = by_code.get(row["record"])
         if r is None:
-            out.append(f"{row['with']} is built and the start of the riddle that comes with it ({row['giver']}) has no record: write it "
+            out[row["with"]] = (f"{row['with']} is built and the start of the riddle that comes with it ({row['giver']}) has no record: write it "
                        "with the main quest (quest-system, \"A main quest brings its riddle with it\") and put its code in main-plot section 6")
         elif r["id"] not in built:
-            out.append(f"{row['with']} is built and {row['record']}, the start of the riddle that comes with it, is not")
+            out[row["record"]] = (f"{row['with']} is built and {row['record']}, the start of the riddle that comes with it, is not")
         elif f"startsAfter: {main['id']}" not in (root / r["path"]).read_text(encoding="utf-8"):
-            out.append(f"{row['record']} does not say `startsAfter: {main['id']}`, the main quest main-plot section 6 builds it with")
+            out[row["record"]] = (f"{row['record']} does not say `startsAfter: {main['id']}`, the main quest main-plot section 6 builds it with")
     return out
 
 
@@ -151,11 +152,13 @@ def faults(owed: dict | None = None) -> list[str]:
             problem[code] = f"{code}: cited by a promise of {place} and has no record under newworld/story/quests"
         elif r["id"] not in built:
             problem[code] = f"{code}: cited by a promise of {place}, its record {r['path']} is not built (no quest:{r['id']} in newworld/story/quests/formids.json)"
+    for key, msg in riddle_faults(riddle_rows(), recs, built).items():
+        problem.setdefault(key, msg)
     out = [msg for key, msg in sorted(problem.items()) if key not in owed]
     for key in sorted(owed):
         if key not in problem:
             out.append(f"{key}: listed in story/data/designed_built_owed.json and now built or no longer named: take it off the list")
-    return out + riddle_faults(riddle_rows(), recs, built)
+    return out
 
 
 def main() -> int:
