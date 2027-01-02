@@ -158,10 +158,10 @@
 {"place_id":"balormaak","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: skeevers nesting in the hanging shells of the harness hall)"}
 {"place_id":"balormaak","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the leader of the hired men, in the crypt at the far end of the harness hall)"}
 {"place_id":"balormaak","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: House Cardruhn's coin, black soul gems and a letter, beside the leader's bed in the crypt)"}
-{"place_id":"bell-station","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the station's boat to Lilmoth)"}
+{"place_id":"bell-station","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the divers' boat to Lilmoth, from the landing)"}
 {"place_id":"bell-station","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: the steward: bronze blades and armour of the old kings, pearls and vakka stones, and potions of waterbreathing)"}
-{"place_id":"bell-station","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: crew mess: fish, rice, grog)"}
-{"place_id":"bell-station","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: bunks in the crew hut)"}
+{"place_id":"bell-station","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the cook: fish, rice and grog)"}
+{"place_id":"bell-station","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a hammock in the divers' room)"}
 {"place_id":"bell-station","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: pearl oysters on the spires, taken by diving)"}
 {"place_id":"bell-station","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: dreugh among the drowned spires)"}
 {"place_id":"bell-station","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a great dreugh nesting in the tallest spire)"}

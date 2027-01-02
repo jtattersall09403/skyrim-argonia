@@ -8,7 +8,7 @@
     "lines": [
      "I've looked at all three. Take them back. You are the one who will use them. I have buried people sent for just one. From today you are a Ka-Deelith, a War-Teacher. These gauntlets and leggings finish your armour. Now your orders.",
      "Open the Kings' Gate with the stones, go through to the Root and use the Eye where it sits, so that every sick tree in the marsh heals. Don't lift it, or you will cut every tree off from the rest for good. Then bring me the stones, so the gate stays shut.",
-     "Return by Tsonac, Thorn, Archon and Lilmoth to Bell Station, then down the rope and south-west over the trench and past the wreck to the broken tower. The gate is at the bottom, past the east halls. The Unbound have never been near Teku-Sul, so you will be first.",
+     "Return by Tsonac, Thorn, Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west over the trench and past the wreck to the broken tower. The gate is at the bottom, past the east halls. The Unbound have never been near Teku-Sul, so you will be first.",
      "If Cuts-the-Old-Knot does turn up, don't listen to her. Kill her. A Ka-Deelith carries a pike that heals whoever strikes with it, or claws that strike with lightning. Which will it be?"
     ],
     "facts": [
@@ -114,8 +114,8 @@
     "lines": [
      "Open the Kings' Gate with the three stones. Go through to the Root and use the Eye, but leave it in its place. Never lift it. When that is done, take the stones out of the gate and bring them back to me.",
      "If Cuts-the-Old-Knot is there, kill her. Don't listen to anything she says.",
-     "Get to Bell Station first. Ride the rootworm to Tsonac and take the raft to Thorn. From there you go by boat, first to Archon, then to Lilmoth and out to the station.",
-     "Go down the weighted rope under the bell. Then swim south-west, over the trench and past the wreck with the crane, until you come to the tower with its top broken off."
+     "Get to Ror-Tzel first. Ride the rootworm to Tsonac and take the raft to Thorn. From there you go by boat, first to Archon, then to Lilmoth and out to the station.",
+     "Go down the stone stair under the divers' house until it ends at a ledge. Then swim south-west, over the trench and past the wreck with the crane, until you come to the tower with its top broken off."
     ],
     "facts": [
      "fact.mn17.order",
@@ -426,7 +426,7 @@
     "variant": "main",
     "prompt": "How did you get down here?",
     "lines": [
-     "We came at night, in a boat of our own. We went round the far side of the spires from the bell, so the divers don't know about us either."
+     "We came at night, in a boat of our own. We went round the far side of the spires from their house, so the divers don't know about us either."
     ],
     "facts": []
    }

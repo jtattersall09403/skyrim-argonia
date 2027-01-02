@@ -58,8 +58,8 @@ var Paper = (typeof globalThis !== "undefined" ? globalThis : window).Paper;
       sand: { name: "The sand", light: "day", ceil: 30, tiles: sand.text(), legend: { ...hall, "_": { h: 0 } }, rooms: [room("sand", "The sand", 0, 10, 40, 40), room("prize", "The temple's room", 0, 0, 40, 10)] }
     },
     foes: [
-      { id: "diver1", map: "top", at: [18, 20.5], face: "N", name: "The head diver of Bell Station", state: "stand", friend: true, life: 100, speed: 4 },
-      { id: "diver2", map: "top", at: [22, 20.5], face: "N", name: "The second diver of Bell Station", state: "stand", friend: true, life: 100, speed: 4 },
+      { id: "diver1", map: "top", at: [18, 20.5], face: "N", name: "The head diver of Ror-Tzel", state: "stand", friend: true, life: 100, speed: 4 },
+      { id: "diver2", map: "top", at: [22, 20.5], face: "N", name: "The second diver of Ror-Tzel", state: "stand", friend: true, life: 100, speed: 4 },
       lizard("first", "high", 32.3, 12.6, { face: "N" }),
       { id: "warden", map: "mid", at: [49.3, 32.3], face: "N", name: "The bound warden", look: "A dead man, with a broken chain on his ankle.", state: "stand", life: 460, speed: 3 },
       { id: "sunfed", map: "sand", at: [22.2, 24.2], face: "N", name: "The Sunfed", look: "The largest lizard.", state: "stand", life: 1380, speed: 5, size: [2.5, 9, 2.3] }

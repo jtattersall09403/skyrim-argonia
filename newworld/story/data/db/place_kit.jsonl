@@ -34,7 +34,9 @@
 {"place_id":"badal","seq":1,"kit_id":"wild-deep","part":"three caverns and their galleries"}
 {"place_id":"bala-karag","seq":0,"kit_id":"velothi-stone","part":"the towers, the arches and the flooded hall"}
 {"place_id":"balormaak","seq":0,"kit_id":"velothi-stone","part":"towers, hall and crypt"}
-{"place_id":"bell-station","seq":0,"kit_id":"wreck-timber"}
+{"place_id":"bell-station","seq":0,"kit_id":"woven-reed","part":"the three rooms and the pointed roof"}
+{"place_id":"bell-station","seq":1,"kit_id":"argonian-stilt-reed","part":"the stilts, the ladders, the landing and the racks"}
+{"place_id":"bell-station","seq":2,"kit_id":"drowned-xanmeer","part":"the stair and the ledge"}
 {"place_id":"blackrose","seq":0,"kit_id":"imperial-frontier"}
 {"place_id":"blackrose","seq":1,"kit_id":"lilmothiit-den","part":"Stone set"}
 {"place_id":"blackrose","seq":2,"kit_id":"argonian-stilt-reed"}

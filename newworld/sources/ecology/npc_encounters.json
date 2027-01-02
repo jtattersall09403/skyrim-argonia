@@ -86,8 +86,8 @@
    "rule": "territorial and attributable, never anonymous bandits (story/lore/topics/ecology-encounters-loot.md#3. Fixed populations, not spawns)",
    "groups": [
     {
-     "group": "Bell Station divers' rivals (salvagers)",
-     "support": "newworld/story/data/db/region.jsonl#benthic-yobesh (summary: only Bell Station's divers work it)"
+     "group": "Ror-Tzel divers' rivals (salvagers)",
+     "support": "newworld/story/data/db/region.jsonl#benthic-yobesh (summary: only Ror-Tzel's divers work it)"
     }
    ],
    "unsupported_groups": []

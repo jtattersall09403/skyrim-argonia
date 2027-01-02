@@ -67,14 +67,14 @@
 {"region_id":"benthic-yobesh","aspect_id":"climate","text":"Warm shallows over cold deep water; the surface under a fixed grey overcast and a steady swell.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"benthic-yobesh","aspect_id":"dangers","text":"Dangerous across the floor and deadly at Echo Deep and the outer spires: dreugh, slaughterfish and deep water where a diver's breath runs out.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"benthic-yobesh","aspect_id":"ecology","text":"Kelp, coral, slaughterfish, dreugh, glowgill guar at the western edge.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","aspect_id":"economy","text":"The spires yield salvage: drowned metal, carved stone and coral-crusted glass. The steward at Bell Station decides who dives.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","aspect_id":"economy","text":"The spires yield salvage: drowned metal, carved stone and coral-crusted glass. The steward at Ror-Tzel decides who dives.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"benthic-yobesh","aspect_id":"faith","text":"Argonians believe the deep is the abode of the drowned. They pray before diving.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"benthic-yobesh","aspect_id":"history","text":"According to myth, Murkmire sank beneath the Southern Sea in the Dawn Era, when all of the Hist's land went under except for one corner. In that myth, the spires are the part that remained.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"benthic-yobesh","aspect_id":"landscape","text":"A shelf of silt lies about 40 m down. Three of the spires stand out of the sea. A fourth comes within a man's height of the surface and the others stop short of it. Beyond them is a trench.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"benthic-yobesh","aspect_id":"look","text":"Blue-green water over silt, coral and kelp, spires standing from the floor, a black trench.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"benthic-yobesh","aspect_id":"overview","text":"The sea east of Lilmoth covers drowned ground with spires and a trench.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"benthic-yobesh","aspect_id":"people","text":"The sea floor has no residents. Divers and dreugh come here.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","aspect_id":"present","text":"Bell Station's licensed divers salvage the spires; elsewhere the sea floor is unclaimed.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","aspect_id":"present","text":"The divers of Ror-Tzel salvage the spires; elsewhere the sea floor is unclaimed.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","aspect_id":"climate","text":"The air is humid. Long rains and fog lie over the bogs; the frontier roads are mud where they are not causeway.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","aspect_id":"dangers","text":"Sul-Xan raiders, giant spiders and hackwings make the frontier dangerous away from the roads.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","aspect_id":"ecology","text":"Giant spiders, hackwings and crocodiles live in the hills and bogs.","statement_tier_id":"EXTRAPOLATED"}

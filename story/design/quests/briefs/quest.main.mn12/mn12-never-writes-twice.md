@@ -39,9 +39,9 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ## Surroundings (measured from the place's files; the built world is not read back yet)
 - Name only these things and the place facts above; say nothing else physical; the truth pass checks the lines once the quest is built.
 - near their spot: the Xanmeer (helstrom.TP78Z1NVDQ8JRJP893FR8G52S8): just to the east
-- near their spot: the other hut (helstrom.LOOK162FHPLACE): just to the south
-- near their spot: the other house (helstrom.LOOK041QGPLACE): just to the south-south-east
-- near their spot: the signpost (helstrom.LOOK042QGPLACE): just to the south-south-east
+- near their spot: Weighs-Every-Coin's House (helstrom.3XV2F6MD1B7PKBSFVGK00RNE9Y): a short way to the west-south-west
+- near their spot: Taleeka-Ma's House (helstrom.72YEQTBMVHZ08SMRWYTEEE6VWW): a short way to the south-south-east
+- near their spot: Poles-Upriver's House (helstrom.82D8KB7P3HT6XHBGSQN3CC1HGK): a short way to the south-south-west
 
 ## Already said near you
 

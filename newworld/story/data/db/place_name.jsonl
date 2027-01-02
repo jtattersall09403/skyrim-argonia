@@ -13,6 +13,7 @@
 {"place_id":"badal","origin":"map"}
 {"place_id":"bala-karag","origin":"map"}
 {"place_id":"balormaak","origin":"map"}
+{"place_id":"bell-station","origin":"built","given_by":"the divers from Lilmoth's delta, when they settled on the rock after 4E 48","language":"jel","means":"the place that peeks above the water","pattern":"Norg-Tzel (Online:Norg-Tzel)"}
 {"place_id":"bucalos","origin":"map"}
 {"place_id":"cave-11-m71","origin":"built","given_by":"the quarrymen of Oxayo and Undercut Hill, in their own time","language":"english","means":"the cliff of the hackwings","pattern":"Broken Tusk (Online:Broken Tusk)"}
 {"place_id":"chasepoint","origin":"map"}
@@ -151,9 +152,9 @@
 {"place_id":"siluo","origin":"map"}
 {"place_id":"slough-point","origin":"map"}
 {"place_id":"southwatch-keep","origin":"map"}
-{"place_id":"sunken-ruin-24-m109","origin":"built","given_by":"the divers of Bell Station, who steer their boats by it","language":"english","means":"the claws of stone in the sea","pattern":"Broken Tusk (Online:Broken Tusk)"}
-{"place_id":"sunken-ruin-28-m103","origin":"built","given_by":"the divers of Bell Station","language":"english","means":"the tree under the sea","pattern":"Dreaming Tree (story/lore/regions/murkmire.md)"}
-{"place_id":"sunken-ruin-30-m101","origin":"built","given_by":"the divers of Bell Station, for the light in its windows","language":"english","means":"the tower with the sun stone","pattern":"Ixtaxh Xanmeer (Online:Ixtaxh Xanmeer)"}
+{"place_id":"sunken-ruin-24-m109","origin":"built","given_by":"the divers of Ror-Tzel, who steer their boats by it","language":"english","means":"the claws of stone in the sea","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"sunken-ruin-28-m103","origin":"built","given_by":"the divers of Ror-Tzel","language":"english","means":"the tree under the sea","pattern":"Dreaming Tree (story/lore/regions/murkmire.md)"}
+{"place_id":"sunken-ruin-30-m101","origin":"built","given_by":"the divers of Ror-Tzel, for the light in its windows","language":"english","means":"the tower with the sun stone","pattern":"Ixtaxh Xanmeer (Online:Ixtaxh Xanmeer)"}
 {"place_id":"sunken-ruin-31-m110","origin":"built","given_by":"the boatmen of the delta, for what they see there","language":"english","means":"the light in the crocodile's head","pattern":"Broken Tusk (docs/research/place-names.md), a place called after what is to be seen there"}
 {"place_id":"surkina","origin":"map"}
 {"place_id":"tapauo","origin":"map"}

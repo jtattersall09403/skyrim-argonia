@@ -72,7 +72,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -117,7 +117,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -135,7 +135,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Archery: kill-from-range (npc.mn16.hesh-var)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
 - The way, as a walker meets it (the journal of stage 20 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
-  - The usual way: follow the road north-west from Noota Nara: Jawbone Kiln (quarry) about 162 m off, on the north side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Oxayo, Cypress Edge, Noota Nara); then the ground rises about 16 m, to Fort Chalkmoth (fort) (228 m); then follow the road south-east from Fort Chalkmoth: the ground falls about 15 m; then a fork with a signpost (arms: Oxayo, Cypress Edge, Noota Nara); then Noota Nara (village) about 91 m off, on the south side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Cypress Edge, Noota Nara); then Jawbone Kiln (quarry) about 60 m off, on the north side of the way; not drafted yet: if named, promise it; then the ground rises about 16 m; then a fork with a signpost (arms: Joxhi, Noota Nara, Cypress Edge); then Cypress Edge (outpost) about 249 m off, on the south-east side of the way; not drafted yet: if named, promise it; then Vorannuhl (velothi-ruin) about 37 m off, on the west side of the way; not drafted yet: if named, promise it; then the ground falls about 15 m; then a fork with a signpost (arms: Cypress Edge, Joxhi); then Uxith-Tzel (outpost) about 264 m off, on the south-east side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Cypress Edge, Uxith-Tzel, Joxhi), to Joxhi (village, on the water) (1237 m).
+  - The usual way: follow the road north-west from Noota Nara: Jawbone Kiln (quarry) about 162 m off, on the north side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Oxayo, Cypress Edge, Noota Nara), to Fort Chalkmoth (fort) (228 m); then follow the road south-east from Fort Chalkmoth: a fork with a signpost (arms: Oxayo, Cypress Edge, Noota Nara); then Noota Nara (village) about 91 m off, on the south side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Cypress Edge, Noota Nara); then Jawbone Kiln (quarry) about 60 m off, on the north side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Joxhi, Noota Nara, Cypress Edge); then Cypress Edge (outpost) about 249 m off, on the south-east side of the way; not drafted yet: if named, promise it; then Vorannuhl (velothi-ruin) about 37 m off, on the west side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Cypress Edge, Joxhi); then Uxith-Tzel (outpost) about 264 m off, on the south-east side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Cypress Edge, Uxith-Tzel, Joxhi), to Joxhi (village, on the water) (1237 m).
   - From Joxhi, what its people tell: go across country north-west from Joxhi, to Vorannuhl (velothi-ruin) (263 m).
 - Leaves-Two-Tracks's knowledge at stage 20:
   - `fact.mn16.key-on-raider`: knows
@@ -162,7 +162,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -205,7 +205,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -245,7 +245,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -287,7 +287,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -332,7 +332,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -374,7 +374,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -416,7 +416,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -466,7 +466,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -503,7 +503,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -553,7 +553,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -599,7 +599,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate

@@ -209,8 +209,8 @@
  ],
  "hostile_npcs": [
   {
-   "group": "Bell Station divers' rivals (salvagers)",
-   "support": "newworld/story/data/db/region.jsonl#benthic-yobesh (summary: only Bell Station's divers work it)"
+   "group": "Ror-Tzel divers' rivals (salvagers)",
+   "support": "newworld/story/data/db/region.jsonl#benthic-yobesh (summary: only Ror-Tzel's divers work it)"
   }
  ]
 }

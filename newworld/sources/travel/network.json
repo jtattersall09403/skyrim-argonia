@@ -435,7 +435,7 @@
    "mode": "boat",
    "operator": "raft-master",
    "rank": "spoke",
-   "why": "The salvage crew sell their finds to Lilmoth's merchants, and there is no other way off the island (Bell Station record, economy)."
+   "why": "The divers sell their finds to Lilmoth's merchants, and there is no other way off the island (Ror-Tzel record, economy)."
   },
   {
    "place": "estate-16-m108",
@@ -642,7 +642,7 @@
    "a": "lilmoth",
    "b": "bell-station",
    "mode": "boat",
-   "why": "Out to the salvage station on its island."
+   "why": "Out to the divers' house on its rock."
   },
   {
    "a": "lilmoth",

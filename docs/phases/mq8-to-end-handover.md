@@ -20,7 +20,7 @@ words are the `anchor.need` of its row in the quest's record.
 | Noota Nara | `noota-nara` | 12, 16 | 4 |
 | Fort Chalkmoth | `fort-chalkmoth` | 12, 19 | 21 |
 | Lilmoth, the quay | `lilmoth` | 13 | 1 |
-| Bell Station | `bell-station` | 13, 17 | 8 |
+| Ror-Tzel | `bell-station` | 13, 17 | 8 |
 | Teku-Sul Spire, the gate, the guardian's hall and the Root | `sunken-ruin-23-m112` | 13, 17, 18, 19 | 70 |
 | Blackrose, the quay | `blackrose` | 14 | 1 |
 | Blackrose Prison | `blackrose-prison` | 14 (13 sends the player there) | 31 |

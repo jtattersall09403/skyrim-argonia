@@ -24,13 +24,13 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - No stance row for this person: 2.4 composes one before lines are written.
 
 ## Others in the quest (the player may be sent to them)
-- Meer-Tasi: steward of Bell Station; she weighs the finds and sells potions of waterbreathing
-- Sees-Below: head diver of Bell Station
+- Meer-Tasi: steward of Ror-Tzel; she weighs the finds and sells potions of waterbreathing
+- Sees-Below: head diver of Ror-Tzel
 - Never-Writes-Twice: the order's officer
 
 ## Things lines may name (and only these)
 - `door.mn.kings-gate`: door; at the end of the gallery in the Halls of Teku-Sul Spire; {'all': 'shut; nothing opens it but the three seal-stones (MN18)'}
-- `thing.mn13.dive-chart`: item; on the steward's counter at Bell Station; {'all': 'lies there; anyone may read it'}
+- `thing.mn13.dive-chart`: item; on the steward's counter at Ror-Tzel; {'all': 'lies there; anyone may read it'}
 - `thing.mn13.reelka-cuirass`: item; given at stage 90; {}
 - `thing.mn13.divers-necklace`: item; on the steward's counter beside the dive chart; {'all': "lies there; it is Meer-Tasi's until she gives it to the player"}
 
@@ -42,7 +42,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Alchemy: brew-or-buy-a-potion (the dive)
   - One-Handed: fight (npc.mn.teku-dreugh-1)
   - Sneak: sneak-past (npc.mn.teku-dreugh-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round its feet and a lantern mast on the landing.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a reed house as tall as a tower stands on stilts on a bare rock out at sea, with a lantern in its point and a lantern mast on the landing.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Sul-Xeeth's knowledge at stage 0:
   - `fact.mn13.seal-stones`: knows
@@ -66,7 +66,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
 
 ### What are the three sockets for? (`topic.mn-seal-stones`; stages [0, 10, 11, 15, 20]; essential: no refusal band)
@@ -78,7 +78,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Alchemy: brew-or-buy-a-potion (the dive)
   - One-Handed: fight (npc.mn.teku-dreugh-1)
   - Sneak: sneak-past (npc.mn.teku-dreugh-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round its feet and a lantern mast on the landing.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a reed house as tall as a tower stands on stilts on a bare rock out at sea, with a lantern in its point and a lantern mast on the landing.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Sul-Xeeth's knowledge at stage 0:
   - `fact.mn13.seal-stones`: knows
@@ -102,7 +102,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
 
 ### (greeting) (`topic.mn13-ghost-after`; stages [30]; not essential)
@@ -130,10 +130,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
 
 ### Where are the three stones? (`topic.mn13-stone-places`; stages [30]; not essential)
@@ -162,10 +162,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
 
 ### Where are the three stones? (`topic.mn13-stone-places-late`; stages [90, 95]; not essential)
@@ -194,10 +194,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
@@ -227,10 +227,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
 
 ### What is the Eye? (`topic.mn13-ghost-eye-late`; stages [90, 95]; not essential)
@@ -258,10 +258,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
@@ -291,10 +291,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
 
 ### Who were you? (`topic.mn13-ghost-who-late`; stages [90, 95]; not essential)
@@ -322,10 +322,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
@@ -355,10 +355,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
 
 ### What is behind the gate? (`topic.mn13-ghost-guard-late`; stages [90, 95]; not essential)
@@ -386,10 +386,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
@@ -419,10 +419,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
-  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Ror-Tzel on the Lilmoth side. Its great gate has never been forced.
+  - `fact.mn13.dive`: The divers go down an old stone stair into the sea, with a rope beside it, to a ledge where it ends. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.dreugh`: Dreugh have come up out of the water into the tower's east halls, and they hunt whoever comes in.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.

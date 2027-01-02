@@ -82,12 +82,13 @@
 {"place_id":"balormaak","seq":0,"source_id":"uesp-lore-silt-strider","rests":"A strider stands twenty feet tall and more. Riders sit in a compartment carved out of its shell, and the driver steers with hooks."}
 {"place_id":"balormaak","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Cantemiric Velothi","rests":"The Cantemiric Velothi settled the east and died of the Knahaten Flu."}
 {"place_id":"balormaak","seq":2,"rests":"A whole town is built to the height of a strider's rider."}
-{"place_id":"bell-station","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","rests":"An Imperial salvage company cast diving bells here before the Knahaten Flu. Its divers couldn't breathe water."}
-{"place_id":"bell-station","seq":1,"rests":"Argonians have the station now and can breathe it, so they turned the greatest of the bells into a house."}
-{"place_id":"bell-station","seq":2,"source_id":"extrapolation-argonia-4e201-state-md"}
-{"place_id":"bell-station","seq":3,"source_id":"dossier-topics-ecology-encounters-loot-md","locator":"5. Underwater ecology"}
-{"place_id":"bell-station","seq":4,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png","rests":"PT3 map key: Station (Bell Station: a diving-bell station)"}
-{"place_id":"bell-station","seq":5,"source_id":"reasoning-argonia-4e201-state-md-10"}
+{"place_id":"bell-station","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"Building","rests":"Old stone-flagged causeways run between the Argonians' settlements."}
+{"place_id":"bell-station","seq":1,"source_id":"dossier-story-lore-lilmoth-md","locator":"Site and fabric","rests":"Lilmoth's people build on wooden stilts, on platforms that sometimes extend high into the air."}
+{"place_id":"bell-station","seq":2,"rests":"Here the old road went under the sea with the country round it. Its stair still comes up on the last hilltop, and the divers have stood a house of Lilmoth's kind over it."}
+{"place_id":"bell-station","seq":3,"source_id":"extrapolation-argonia-4e201-state-md"}
+{"place_id":"bell-station","seq":4,"source_id":"dossier-topics-ecology-encounters-loot-md","locator":"5. Underwater ecology"}
+{"place_id":"bell-station","seq":5,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png","rests":"The map has a station on a rock in the open sea."}
+{"place_id":"bell-station","seq":6,"source_id":"reasoning-argonia-4e201-state-md-10"}
 {"place_id":"blackrose","seq":0,"source_id":"dossier-story-lore-blackrose-md","rests":"Three rivers meet at Blackrose, which stands on an island where the fox-folk built first."}
 {"place_id":"blackrose","seq":1,"rests":"Everyone who travels the south by water comes through it, so each of its eight quarters became a market for a different country."}
 {"place_id":"blackrose","seq":2,"source_id":"uesp-lore-blackrose"}
@@ -833,7 +834,7 @@
 {"place_id":"shipwreck-0-m111","seq":8,"source_id":"reasoning-argonians-give-the-drowned-to-sithis-divers-working-a-foreign-wreck-ap"}
 {"place_id":"shipwreck-25-m111","seq":0,"rests":"material-culture.md notes the Argonian small-draft doctrine and that big ships are other races'; an East Empire Company salvage barge lost lifting a xanmeer block extends the record's Company stripping the spires."}
 {"place_id":"shipwreck-25-m111","seq":1,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
-{"place_id":"shipwreck-25-m111","seq":2,"source_id":"reasoning-the-map-labels-it-downed-bathysphere-the-diving-bell-trade-at-bell-sta"}
+{"place_id":"shipwreck-25-m111","seq":2,"source_id":"reasoning-the-map-labels-it-downed-bathysphere-the-divers-of-ror-tzel-make-a-sal"}
 {"place_id":"shipwreck-25-m111","seq":3,"source_id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-downed-"}
 {"place_id":"shipwreck-25-m111","seq":4,"source_id":"reasoning-argonia-4e201-state-md-10-3"}
 {"place_id":"shipwreck-25-m95","seq":0,"rests":"material-culture.md: Argonians \"crew and sail other races' ships, commonly Dunmer or Imperial\"; a Khajiit cog standing in the sand is Extrapolation."}
@@ -921,7 +922,7 @@
 {"place_id":"sunken-ruin-23-m112","seq":2,"source_id":"dossier-topics-ecology-encounters-loot-md","locator":"5. Underwater ecology; S3 - The ruin layers"}
 {"place_id":"sunken-ruin-23-m112","seq":3,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"sunken-ruin-23-m112","seq":4,"source_id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-teku-su"}
-{"place_id":"sunken-ruin-23-m112","seq":5,"source_id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-bell-station-and"}
+{"place_id":"sunken-ruin-23-m112","seq":5,"source_id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-ror-tzel-and-ech"}
 {"place_id":"sunken-ruin-23-m112","seq":6,"source_id":"reasoning-argonia-4e201-state-md-10-1-10-2"}
 {"place_id":"sunken-ruin-23-m112","seq":7,"source_id":"dossier-regions-waters-md"}
 {"place_id":"sunken-ruin-23-m112","seq":8,"source_id":"uesp-lore-black-marsh"}
@@ -932,7 +933,7 @@
 {"place_id":"sunken-ruin-27-m111","seq":1,"source_id":"dossier-topics-ecology-encounters-loot-md","locator":"5. Underwater ecology; S3 - The ruin layers"}
 {"place_id":"sunken-ruin-27-m111","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"sunken-ruin-27-m111","seq":3,"source_id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-zeshul-"}
-{"place_id":"sunken-ruin-27-m111","seq":4,"source_id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-bell-station-and"}
+{"place_id":"sunken-ruin-27-m111","seq":4,"source_id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-ror-tzel-and-ech"}
 {"place_id":"sunken-ruin-27-m111","seq":5,"source_id":"reasoning-argonia-4e201-state-md-10-1-10-2"}
 {"place_id":"sunken-ruin-27-m111","seq":6,"source_id":"dossier-regions-waters-md"}
 {"place_id":"sunken-ruin-27-m111","seq":7,"source_id":"uesp-lore-black-marsh"}
@@ -946,7 +947,7 @@
 {"place_id":"sunken-ruin-30-m108","seq":1,"source_id":"dossier-topics-ecology-encounters-loot-md","locator":"5. Underwater ecology; S3 - The ruin layers"}
 {"place_id":"sunken-ruin-30-m108","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"sunken-ruin-30-m108","seq":3,"source_id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-va-seet"}
-{"place_id":"sunken-ruin-30-m108","seq":4,"source_id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-bell-station-and"}
+{"place_id":"sunken-ruin-30-m108","seq":4,"source_id":"reasoning-seven-spires-stand-in-the-open-sea-off-the-south-east-ror-tzel-and-ech"}
 {"place_id":"sunken-ruin-30-m108","seq":5,"source_id":"reasoning-argonia-4e201-state-md-10-1-10-2"}
 {"place_id":"sunken-ruin-30-m108","seq":6,"source_id":"dossier-regions-waters-md"}
 {"place_id":"sunken-ruin-30-m108","seq":7,"source_id":"uesp-lore-black-marsh"}

@@ -524,7 +524,7 @@
   },
   {
    "id": "benthic-yobesh",
-   "summary": "Benthic Yobesh is the open sea floor east of the Althii islands where seven drowned spires, Echo Deep and the downed Kelp Lantern lie. Only Bell Station's divers work it.",
+   "summary": "Benthic Yobesh is the open sea floor east of the Althii islands where seven drowned spires, Echo Deep and the downed Kelp Lantern lie. Only Ror-Tzel's divers work it.",
    "landform": "A sea floor of silt and coral flats with drowned spires and a deep trench",
    "elevation_floor_m": -45.0,
    "elevation_summit_m": -8.0,
@@ -592,7 +592,7 @@
     },
     {
      "aspect": "present",
-     "text": "Bell Station's licensed divers salvage the spires; elsewhere the sea floor is unclaimed.",
+     "text": "The divers of Ror-Tzel salvage the spires; elsewhere the sea floor is unclaimed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -636,7 +636,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The spires yield salvage: drowned metal, carved stone and coral-crusted glass. The steward at Bell Station decides who dives.",
+     "text": "The spires yield salvage: drowned metal, carved stone and coral-crusted glass. The steward at Ror-Tzel decides who dives.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

@@ -469,7 +469,7 @@ serves as the sand-filled hold and the other as the forward cabin at the top. Th
 the player to make the paralysis poison, and three bottles lie with it. A wounded scout lies on the beach below the
 bow. She tells the player to ask what moans in the cellar of Fort Chalkmoth. If she is dead, a scrap of bark beside
 her says the same. *Leads on:* Never-Writes-Twice reads the marker stone. The marked tower is one of the drowned
-spires off Lilmoth. She says the divers of Bell Station will know which. Asked about Fort Chalkmoth, she says it is
+spires off Lilmoth. She says the divers of Ror-Tzel will know which. Asked about Fort Chalkmoth, she says it is
 a fort like any other. The journal sets a second objective, to see the cellar for themselves. Quests 12 and 13 can be
 done in either order.
 
@@ -503,9 +503,9 @@ yard.
 The trapdoor comes up into the guardroom, so a quiet player meets the gaoler and the door in the same way. A player
 who is seen in the keep without the captain's leave, or who attacks the gaoler, is a criminal there. The garrison
 attacks them, and the door stays shut, because its key is not in the fort. *Leads on:* the journal turns the player
-back to the hunt: to Bell Station, or to the three stones if quest 13 is done.
+back to the hunt: to Ror-Tzel, or to the three stones if quest 13 is done.
 
-**13. Three Empty Sockets** (Bell Station, a diving station in Benthic Yobesh; Teku-Sul Spire, a drowned tower). The
+**13. Three Empty Sockets** (Ror-Tzel, a diving station in Benthic Yobesh; Teku-Sul Spire, a drowned tower). The
 station's steward, Meer-Tasi, tells the player which tower the stone marks, Teku-Sul, whose sealed gate her divers
 have never forced. She marks it. If she is dead, the head diver, Sees-Below, tells the player instead; if both are
 dead, the divers' own chart on the steward's counter shows it. Neither leads the player down. The dive is the longest
@@ -636,7 +636,7 @@ rewards serve every build: some protect, some heal and some attack.
 | Sesk, if freed in quest 4, who then waits for a raft at Helstrom's city landing and owes the player | Eight Vents, a Lilmothiit ruin of the Althii Archipelago | scrolls of a paralysing spell, enough to stop the guardian three times |
 | the Toklea elder, after quest 8 | The Chained Spire, a drowned tower | a spell tome: a spell of ours that burns the guardian far worse than it burns anything else |
 | a spared Unbound, after quest 9 | Anutasil, an Ayleid ruin of Blackwood | a quiver of arrows that slow what they strike |
-| Bell Station's steward, after quest 13 | The Leaning Nest, a drowned tower | scrolls of a storm that strikes every head in reach at once, the roaming heads among them, and potions that cure its venom quickly |
+| Ror-Tzel's steward, after quest 13 | The Leaning Nest, a drowned tower | scrolls of a storm that strikes every head in reach at once, the roaming heads among them, and potions that cure its venom quickly |
 | the Collector, if alive after quest 14 | the Kelp Lantern, a wreck in Benthic Yobesh | a blade that bites deeper into the guardian than into anything else |
 
 ## 7. The twist at the gate
@@ -787,11 +787,11 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 10 | boats to Archon and Seafalls; Vicrium is about 520 m by road from Seafalls |
 | 11 | boats to Archon and Arorha, then the boat to Skeith Isle's south-west beach; the Grey Tooth is about 300 m and the Stormwidow about 180 m on foot from the landing |
 | 12 | boats to Archon, Inoja and Noota Nara; Fort Chalkmoth is about 170 m on foot from Noota Nara |
-| 13 | boats to Lilmoth and Bell Station; the long dive to Teku-Sul, about 890 m from the station (the database's approach is the shorter 770 m dive from Lilmoth's quay), is the plot's own hard journey; boats back to Helstrom for the rank |
+| 13 | boats to Lilmoth and Ror-Tzel; the long dive to Teku-Sul, about 890 m from the station (the database's approach is the shorter 770 m dive from Lilmoth's quay), is the plot's own hard journey; boats back to Helstrom for the rank |
 | 14 | boats to Blackrose; the prison is about 280 m on foot |
 | 15 | boats to Kharaxos; Kyrenos is about 950 m on foot by way of Oeneas (510 m over the water to Oeneas, then the track 440 m west); then back to Helstrom and out of its gate on foot into the heart of Murkwood to Orestheia, about 1.2 km south-east of Helstrom in a straight line, past Ixu-Maan to the river junction at Thtithil-Gah and along its broken causeway: the one long walk through lethal country that the plot means |
 | 16 | boats to Noota Nara; Vorannuhl is about 450 m on foot |
-| 17 to 19 | to Helstrom with the three stones, then boats to Bell Station and the long dive again |
+| 17 to 19 | to Helstrom with the three stones, then boats to Ror-Tzel and the long dive again |
 
 No stop is added. Every quest's place lies within a short walk or swim of a stop, and every stop needed is joined
 to Helstrom by a chain of routes. A stop at Ysan was measured and left out. Its boat route to Thorn would be 153 m
@@ -842,7 +842,7 @@ place its rows, and the place is built to them.
 | Wreck of the Stormwidow | Unbound scouts camped in the sand-filled hold, away from its mudcrabs, a ballast crate with the kings' marker stone, the seal's recipe with three bottles, and a wounded scout on the beach below the bow | 11. A Map to the Grey Tooth | The player takes the stone and the recipe and hears of the cellar. | markers; the stone and the recipe are named things |
 | Fort Chalkmoth | the wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker | 12. Something in the Cellar | The player kills the raiders or sneaks in, opens the store by lock, key, words or gold, faces the gaoler and hears the moaning. | the gaoler speaks first; the captain answers when asked; markers |
 | Fort Chalkmoth | the keep with its trainer, smith, bed and benches (in the place's record) | the Use ending | The keep becomes the player's house. | Never-Writes-Twice gives it to them |
-| Bell Station | the station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter | 13. Three Empty Sockets | The steward says that the tower is Teku-Sul, and marks it. | she speaks of the towers; a marker |
+| Ror-Tzel | the station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter | 13. Three Empty Sockets | The steward says that the tower is Teku-Sul, and marks it. | she speaks of the towers; a marker |
 | Teku-Sul Spire | east halls with air in them, where four Unbound keep watch beside their packs in quest 17, a great gate with three sockets, the ghost of a priest beside it (in quest 17 Cuts-the-Old-Knot stands there instead), a great hall beyond the gate with a wide black pool and a ledge above it that the hydra can't climb, a locked door at the ledge's far end, and a last chamber with a plinth among the roots that stays when the Eye is lifted out of it | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
 | Blackrose Prison | a gate-captain on the way in from Blackrose, out of sight and bowshot of the walls; ten of the garrison, whom the quest places, at posts that leave an unseen way from the gate to the hall; the chief's hall, its door called Raj-Kaal's Hall; the warden's vault, its door called Warden's Vault, behind an Expert lock round a corner from the chief's chair; and the Collector on a guest's bench in the hall | 14. Breaking Into Blackrose | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
 | Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; four giant snakes in the crypt; her chime-hammer at the crypt's far end  | 15. Hymn for Dead Knights | The player kills the snakes or brings the hammer, and she teaches the door's order. | she speaks first; the hammer is a named thing; markers |

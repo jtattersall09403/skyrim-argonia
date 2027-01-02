@@ -5773,9 +5773,11 @@
   },
   {
    "id": "bell-station",
-   "name": "Bell Station",
-   "status": "garrisoned",
-   "held_by": "A salvage-and-watch crew whom Lilmoth's merchant council sent out to dive the drowned spires; they pay the council a share of each haul in kind",
+   "name": "Ror-Tzel",
+   "what": "reed tower over a drowned stair",
+   "culture_id": "rose",
+   "status": "inhabited",
+   "held_by": "divers from Lilmoth's delta, under a steward whom the city's merchants chose",
    "population": 4,
    "footprint_radius_m": 40,
    "siting": "island",
@@ -5784,31 +5786,31 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A bronze bell as large as a house hangs in a timber frame on a rock in the sea. It was cast for divers who needed air. The Argonian divers who live here sleep in it. A rope goes down through a hole in the rock beneath to the drowned spires.",
+   "summary": "A stone stair comes up out of the sea onto a bare rock. The rock was a hilltop until the country round it sank. Divers from Lilmoth have built a tall house of reed over the head of the stair, and they go down the drowned steps to work.",
    "notes": [
     {
      "aspect": "look",
-     "text": "The bell hangs with its rim a step above the rock, green outside and polished inside. Bunks are slung round the wall. A few huts of ship's plank crowd under its frame. A mast on the landing has a lantern that is lit when a diver is down. The bell hums in a heavy sea. The tops of other spires break the water in the distance.",
+     "text": "The house is three round rooms of woven reed, one on top of another, each narrower than the one below. It stands on long stilts over the stair. Its point has a lantern in it, as high as a ship's mast. Wet bronze hangs to dry between the stilts. A mast on the landing has a second lantern, lit when a diver is down.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Under the mouth of the bell the sea comes up in a round hole. The rope goes down it to a ledge half way to the drowned spires. On a bright day their tops can be seen from the rim.",
+     "text": "The stair goes down the side of the drowned hill, with a rope beside it. It ends on a broad stone ledge half way to the spires. Weed grows on the steps, and fish swim through old lamp niches. The nearest spires can be seen from the ledge.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A steward of an old Archein family, a head diver, a second diver and a cook. They came from Lilmoth's delta. The Hist can't be heard so far out, so they don't wear Hist amulets here.",
+     "text": "A steward, a head diver, a second diver and a cook. Before a dive they pray to Sithis and the water-spirits on the lowest dry step. A stranger who speaks to them there gets no answer.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "War gear of the old kings. The divers bring up bronze blades and armour from the spires, older than the Empire, and the steward sells them with pearls and vakka stones. She also sells potions of waterbreathing to those who want to look for their own.",
+     "text": "War gear of the old kings. The divers bring up bronze blades and armour from the spires, older than the Empire. The steward sells them with pearls and vakka stones. She also sells potions of waterbreathing to those who want to look for their own.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The company cast the bell and worked here in the Second Era, before the Flu. After 4E 48 divers from Lilmoth found the spires of the land that sank in the Dawn Era. They moved into the old station to be near them.",
+     "text": "A stone road of the old Argonians went over this hill. Most of their country sank in the Dawn Era. Divers from Lilmoth found the spires after 4E 48. They built here because the stair goes down towards them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5824,10 +5826,20 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md"
      },
-     "rests": "An Imperial salvage company cast diving bells here before the Knahaten Flu. Its divers couldn't breathe water."
+     "section": "Building",
+     "rests": "Old stone-flagged causeways run between the Argonians' settlements."
     },
     {
-     "rests": "Argonians have the station now and can breathe it, so they turned the greatest of the bells into a house."
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/lilmoth.md",
+      "locator": "story/lore/lilmoth.md"
+     },
+     "section": "Site and fabric",
+     "rests": "Lilmoth's people build on wooden stilts, on platforms that sometimes extend high into the air."
+    },
+    {
+     "rests": "Here the old road went under the sea with the country round it. Its stair still comes up on the last hilltop, and the divers have stood a house of Lilmoth's kind over it."
     },
     {
      "source": {
@@ -5850,12 +5862,12 @@
       "title": "PT3 map, cell (29,-108)",
       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
      },
-     "rests": "PT3 map key: Station (Bell Station: a diving-bell station)"
+     "rests": "The map has a station on a rock in the open sea."
     },
     {
      "source": {
       "kind": "reasoning",
-      "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: The Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), the Archwardens' revenue as tolls and customs at ports (§10.2), and Lilmoth's merchant council as the buyer; Khajiit crews as Southern Sea seafarers and Imperial people remaining (§10.2, §10.3)",
+      "title": "Identity reasoned from: the Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), and Lilmoth's merchant council as the buyer (§10.2)",
       "locator": "argonia-4e201-state.md §10"
      }
     }
@@ -5863,7 +5875,7 @@
    "gives": [
     {
      "kind": "boat-stop",
-     "detail": "the station's boat to Lilmoth",
+     "detail": "the divers' boat to Lilmoth, from the landing",
      "count": 1
     },
     {
@@ -5874,12 +5886,12 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "crew mess: fish, rice, grog",
+     "detail": "the cook: fish, rice and grog",
      "count": 1
     },
     {
      "kind": "free-bed",
-     "detail": "bunks in the crew hut",
+     "detail": "a hammock in the divers' room",
      "count": 1
     },
     {
@@ -5912,31 +5924,42 @@
    ],
    "made": {
     "method": "kit",
-    "family": "wreck timber",
-    "shape": "bell",
-    "crown": "the bronze bell, as tall as a house",
-    "outline": "m0,44,3;F0,18,20,2;B0,9,11,6;c-15,7,4,3;c15,7,4,3;c21,6,4,2;p-21,10",
-    "materials": "Bronze, ship's timber, rope.",
+    "family": "stilt and reed",
+    "shape": "tower",
+    "crown": "a lantern in the point of three stacked reed rooms",
+    "outline": "m0,40,3;k0,13,12,2;q0,13,7,14;q0,8.5,7,21;q0,5.5,7,28;c0,3.5,7,35;p19,10,2",
+    "materials": "Woven reed, mangrove poles, rope, worn grey stone.",
     "kits": [
      {
-      "kit": "wreck-timber"
+      "kit": "woven-reed",
+      "part": "the three rooms and the pointed roof"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the stilts, the ladders, the landing and the racks"
+     },
+     {
+      "kit": "drowned-xanmeer",
+      "part": "the stair and the ledge"
      }
     ],
-    "interiors": "Five: the bell, three huts and the steward's store.",
+    "interiors": "Three round rooms joined by ladders. The divers' room with its hearth and hammocks is the lowest, then the steward's store, then the lamp room in the point.",
     "pieces": [
-     "diving bell in a frame, open below"
+     "round reed room in three widths, made to stand one on another",
+     "old stone stair going down into the sea, with lamp niches and a rope beside it",
+     "broad stone ledge at a broken stair's end"
     ]
    },
    "terrain_needs": [
     {
      "id": "island",
      "radius_m": 40,
-     "why": "a platform on pilings in open sea"
+     "why": "a bare rock in the open sea, the top of a drowned hill, with its side going down under the water for the stair"
     },
     {
      "id": "shore-access",
      "radius_m": 40,
-     "why": "boat landing at the platform"
+     "why": "boat landing at the rock"
     }
    ],
    "quest_needs": [
@@ -5944,10 +5967,29 @@
      "asked_by": [
       "mn13"
      ],
-     "needs": "A landing with a lantern mast for the Lilmoth boat; the station's steward by the landing, day and night, who sells potions of waterbreathing; a head diver who knows the towers, by the racks under the bell; the divers' chart on the steward's counter; the rope down."
+     "needs": "A landing with a lantern mast for the Lilmoth boat. The steward at her counter by the landing, day and night, who sells potions of waterbreathing. A head diver who knows the towers, by the diving racks under the house. The divers' chart on the steward's counter. The stair down into the sea, with a rope beside it, to a ledge half way to the towers."
     }
    ],
-   "what": "divers living in a bronze bell"
+   "name_from": {
+    "from": "built",
+    "by": "the divers from Lilmoth's delta, when they settled on the rock after 4E 48",
+    "language": "jel",
+    "words": [
+     {
+      "word": "Ror",
+      "means": "to peek above the water",
+      "source": "Kynes Challenge: A Hunters Companion"
+     },
+     {
+      "word": "Tzel",
+      "means": "place",
+      "source": "Norg-Tzel, \"forbidden place\""
+     }
+    ],
+    "means": "the place that peeks above the water",
+    "like": "Norg-Tzel (Online:Norg-Tzel)"
+   },
+   "under": "small"
   },
   {
    "id": "echo-deep",
@@ -5982,7 +6024,7 @@
     },
     {
      "aspect": "people",
-     "text": "The trench has no people. Bell Station's crew send no diver past the rim. The divers pray there, and neither of them calls out over the drop.",
+     "text": "The trench has no people. Ror-Tzel's crew send no diver past the rim. The divers pray there, and neither of them calls out over the drop.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6135,7 +6177,7 @@
     },
     {
      "aspect": "people",
-     "text": "There is no living crew aboard the wreck. As they pass, Argonian divers tap its stern lantern three times for luck, just as they touch the landing mast at Bell Station for luck.",
+     "text": "There is no living crew aboard the wreck. As they pass, Argonian divers tap its stern lantern three times for luck, just as they touch the landing mast at Ror-Tzel for luck.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6168,7 +6210,7 @@
     {
      "source": {
       "kind": "reasoning",
-      "title": "The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"
+      "title": "The map labels it [Downed Bathysphere]; the divers of Ror-Tzel make a salvage wreck a natural neighbour"
      }
     },
     {
@@ -6180,7 +6222,7 @@
     {
      "source": {
       "kind": "reasoning",
-      "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
+      "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Ror-Tzel and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
       "locator": "argonia-4e201-state.md §10.3"
      }
     }
@@ -6259,7 +6301,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Vakka stones and weapons of black glass, in the rooms that Bell Station's divers haven't reached. They have already emptied the upper floors.",
+     "text": "Vakka stones and weapons of black glass, in the rooms that Ror-Tzel's divers haven't reached. They have already emptied the upper floors.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6309,13 +6351,13 @@
     {
      "source": {
       "kind": "reasoning",
-      "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      "title": "Seven spires stand in the open sea off the south-east; Ror-Tzel and Echo Deep lie among them (key.json icon.sunken-ruin)"
      }
     },
     {
      "source": {
       "kind": "reasoning",
-      "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+      "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Ror-Tzel hold this sea (10.2)",
       "locator": "argonia-4e201-state.md §10.1, §10.2"
      }
     },
@@ -6430,7 +6472,7 @@
    "what": "drowned temple with its floors fallen in",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "Bell Station's divers in the upper rooms, dreugh below",
+   "held_by": "Ror-Tzel's divers in the upper rooms, dreugh below",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "seabed",
@@ -6442,7 +6484,7 @@
    "summary": "Out in the sea, four curved claws of stone stand round a low cap with a timber hatch in it. The floor of the room under the hatch has dropped away. So have the three floors below that one. Black water fills the hall at the bottom.",
    "name_from": {
     "from": "built",
-    "by": "the divers of Bell Station, who steer their boats by it",
+    "by": "the divers of Ror-Tzel, who steer their boats by it",
     "language": "english",
     "words": [
      {
@@ -6473,7 +6515,7 @@
     },
     {
      "aspect": "people",
-     "text": "The two divers of Bell Station work here by day and go home before dark. They jump down the shaft to save themselves the stair. They touch no lever, because a lever dropped each of the floors.",
+     "text": "The two divers of Ror-Tzel work here by day and go home before dark. They jump down the shaft to save themselves the stair. They touch no lever, because a lever dropped each of the floors.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6646,13 +6688,13 @@
     {
      "source": {
       "kind": "reasoning",
-      "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      "title": "Seven spires stand in the open sea off the south-east; Ror-Tzel and Echo Deep lie among them (key.json icon.sunken-ruin)"
      }
     },
     {
      "source": {
       "kind": "reasoning",
-      "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+      "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Ror-Tzel hold this sea (10.2)",
       "locator": "argonia-4e201-state.md §10.1, §10.2"
      }
     },
@@ -6741,7 +6783,7 @@
    "summary": "A red crown as wide as a village green spreads under clear water. The tree was a Hist and died standing when the country round it sank. Coral now covers every twig. Among the top boughs is a square of old stone with a door in it.",
    "name_from": {
     "from": "built",
-    "by": "the divers of Bell Station",
+    "by": "the divers of Ror-Tzel",
     "language": "english",
     "words": [
      {
@@ -6772,7 +6814,7 @@
     },
     {
      "aspect": "people",
-     "text": "Dreugh nest in the flooded rooms. Bell Station's divers come here only together. They break coral from the lowest boughs but never from the top, out of respect for the Hist.",
+     "text": "Dreugh nest in the flooded rooms. Ror-Tzel's divers come here only together. They break coral from the lowest boughs but never from the top, out of respect for the Hist.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6905,7 +6947,7 @@
    "summary": "There are lights in the windows of a stepped pyramid at the bottom of the sea. The ancients built it to gather sunlight and stored the light in one great stone. The stone still burns. Behind the windows the pyramid is dry, bright and hot.",
    "name_from": {
     "from": "built",
-    "by": "the divers of Bell Station, for the light in its windows",
+    "by": "the divers of Ror-Tzel, for the light in its windows",
     "language": "english",
     "words": [
      {
@@ -6941,7 +6983,7 @@
     },
     {
      "aspect": "people",
-     "text": "None live here. The wardens lie where they dried, on the terraces. Bell Station's divers refill the basin with sap from Uluo and pray at it before they dive. A visitor should not drink from it.",
+     "text": "None live here. The wardens lie where they dried, on the terraces. Ror-Tzel's divers refill the basin with sap from Uluo and pray at it before they dive. A visitor should not drink from it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7058,11 +7100,11 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Va-Seeth Spire is a drowned xanmeer tower beside Bell Station, wrapped in the Company's anchor chains, where a failed salvage crew lies in the lower gallery.",
+   "summary": "Va-Seeth Spire is a drowned xanmeer tower beside Ror-Tzel, wrapped in the Company's anchor chains, where a failed salvage crew lies in the lower gallery.",
    "notes": [
     {
      "aspect": "look",
-     "text": "Va-Seeth is a stone tower in harness: chains thicker than a man's leg are wrapped round its waist and go up through the water to the light. The Company chained the spire to use it as an anchor. Its upper floors have been emptied, and a platform of old salvage is heaped at its foot. A failed salvage crew lies in the lower gallery on the wrong side of their own cable. Its top is a few metres under the surface beside Bell Station. The spire that a player can climb down hand over hand.",
+     "text": "Va-Seeth is a stone tower in harness: chains thicker than a man's leg are wrapped round its waist and go up through the water to the light. The Company chained the spire to use it as an anchor. Its upper floors have been emptied, and a platform of old salvage is heaped at its foot. A failed salvage crew lies in the lower gallery on the wrong side of their own cable. Its top is a few metres under the surface beside Ror-Tzel. The spire that a player can climb down hand over hand.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7072,7 +7114,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Bell Station's divers take bronze from the upper floors. The crew's cache below has been left shut out of respect.",
+     "text": "Ror-Tzel's divers take bronze from the upper floors. The crew's cache below has been left shut out of respect.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7114,13 +7156,13 @@
     {
      "source": {
       "kind": "reasoning",
-      "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      "title": "Seven spires stand in the open sea off the south-east; Ror-Tzel and Echo Deep lie among them (key.json icon.sunken-ruin)"
      }
     },
     {
      "source": {
       "kind": "reasoning",
-      "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+      "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Ror-Tzel hold this sea (10.2)",
       "locator": "argonia-4e201-state.md §10.1, §10.2"
      }
     },

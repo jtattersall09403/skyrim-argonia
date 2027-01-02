@@ -15,7 +15,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ## Who you are to talk to (dialogue-write, "Who a person is")
 - situation now: three raiders are making him look a fool on his own road
 - attitude to a stranger: curt
-- knows and cares about: his walls; his archers; the chalk carts
+- knows and cares about: his walls; his archers; the chalk toll
 - register: brisk; replies sit at the short end of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
 - why: he offers a stranger the job because he cannot spare a man for it and is too proud to ask one
 
@@ -67,7 +67,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
 
 ### I serve the Toh-Reel-Ka. I want to see the keep. (`topic.mn12-captain-price`; stages [10]; essential: no refusal band)
@@ -103,7 +103,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
 
 ### (greeting) (`topic.mn12-captain-waiting`; stages [15]; not essential)
@@ -132,7 +132,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 
@@ -163,7 +163,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 
@@ -194,7 +194,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 
@@ -233,7 +233,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
@@ -264,7 +264,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
@@ -272,7 +272,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn12.jal-veesa-sap`: Jars of Hist sap tagged as Jal-Veesa's are stacked by the cellar stair, though the fort has no Hist and its people go to Noota Nara's tree.
 
 ### What is Fort Chalkmoth? (`topic.mn-fort-chalkmoth`; stages [15, 20, 25, 30]; not essential)
-- Intent: Sakeeus-Wan answering the shared topic in his own words. Tells: the Legion built it and left it, and the Archwardens have manned it since. They guard the chalk carts and watch the Sarpa. The prison under the keep belongs to the order, and he does not go down there. Does: nothing.
+- Intent: Sakeeus-Wan answering the shared topic in his own words. Tells: the Legion built it and left it, and the Archwardens have manned it since. They take a toll on the chalk carts and watch the Sarpa. The prison under the keep belongs to the order, and he does not go down there. Does: nothing.
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - Speech: persuade (npc.mn.chalkmoth-quartermaster)
@@ -306,7 +306,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 
@@ -345,7 +345,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
 

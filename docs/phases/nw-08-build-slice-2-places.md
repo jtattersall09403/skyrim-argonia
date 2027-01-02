@@ -83,7 +83,7 @@ travel stops, the places reached on foot, the places in sight of the way, the qu
 49. Fort Chalkmoth (fort-chalkmoth), not drafted: MN12: passed on the way from Tsonac
 50. Inoja (inoja), not drafted: MN13: a travel stop
 51. Lilmoth (lilmoth), not drafted: MN13: a travel stop
-52. Bell Station (bell-station), not drafted: MN13: a travel stop
+52. Ror-Tzel (bell-station), not drafted: MN13: a travel stop
 53. Dunhallow (estate-15-m110), not drafted: MN13: passed near the end
 54. Gourdhouse (farm-14-m112), not drafted: MN13: passed near the end
 55. Guar Ring (farm-15-m111), not drafted: MN13: passed near the end

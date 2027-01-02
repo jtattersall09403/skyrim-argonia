@@ -81,7 +81,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -91,7 +91,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
 
 ### How does she know? (`topic.mn17-cuts-truth`; stages [20, 25]; essential: no refusal band)
 - Intent: Cuts-the-Old-Knot. Tells: there are people locked in the cellar of Fort Chalkmoth. The order feeds them Hist sap, and they dream, and somebody sits beside them and writes it all down. A dreamer sees whatever any Hist in the marsh has seen. That is how the order always knows where to send people. She was one of them for nine years, and Never-Writes-Twice had the key. The player has probably heard that she went mad on sap and killed her keepers; she did hit one of them quite hard. She takes sap for a draught, to kill the beast behind this gate, and then she seals the tree, because the order can't draw sap from a sealed one for the cellar, or see her through it. She only wanted them blind. Some of those trees have died, and that is her doing. And no Hist grows at the bottom of the sea, so for once nobody dreamed of her. Does: sets stage 30.
@@ -133,7 +133,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -143,7 +143,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
 
 ### What do you want with the Eye? (`topic.mn17-lift`; stages [30]; essential: no refusal band)
 - Intent: Cuts-the-Old-Knot, asked what she wants with the Eye. Tells: she wants it lifted out of the Root. The player will have been told to use it where it sits, and that does heal every tree; it will also give the order all its eyes back, because a dreamer sees nothing through a sick tree and everything through a well one. And once the stones are in Never-Writes-Twice's drawer nobody will ever get in here to undo it. Lifted, the Eye parts every tree from every other. The dreams stop. Everyone in that cellar wakes up. It isn't free. The weak trees won't live alone, perhaps three in ten of them, and no egg hatches under a dead tree. She doesn't know which ones, and she has thought about that a good deal. There are nine years of sap in her, so if the player uses the Eye while she is alive, it will go through her too, and she doesn't expect to be standing afterwards. She can't open the gate and the player can. She'd like to come through it with them and help to kill the beast, and she isn't asking for any promise about the Eye. Or the player can do as they were told, and take what she is carrying (the answers are topic.mn17-believe and topic.mn17-fight-late). Does: sets stage 35.
@@ -179,7 +179,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -189,7 +189,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
 
 ### I'm not going to kill you. Come through the gate with me. (`topic.mn17-believe`; stages [35]; essential: no refusal band)
 - Intent: Cuts-the-Old-Knot. Tells: she had been ready for the other answer. Any of her people who are still on their feet in the halls will go up to the boat. Once the player has set the stones she is going straight in, and they should come in after her. Does: sets stage 90.
@@ -222,7 +222,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -232,7 +232,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
   - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
   - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
   - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
@@ -275,7 +275,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -285,7 +285,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
 
 ### My orders are to kill you. (`topic.mn17-fight-late`; stages [30, 35]; essential: no refusal band)
 - Intent: Cuts-the-Old-Knot, told that the player is here to kill her. Tells: she says that she won't go back to that cellar, alive or dead, drinks from a flask and lifts her staff. Does: sets stage 40; she attacks.
@@ -319,7 +319,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -329,7 +329,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
 
 ### (greeting) (`topic.mn17-cuts-waits`; stages [30, 35]; not essential)
 - Intent: Cuts-the-Old-Knot, to a player who has walked away and come back. Tells: she says that she is still here, and so is the gate. Does: nothing.
@@ -362,7 +362,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -372,7 +372,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
 
 ### What is it like in the cellar? (`topic.mn17-cellar`; stages [30]; essential: no refusal band)
 - Intent: Cuts-the-Old-Knot. Tells: it's dry and it's warm, and they are never beaten. They get a cup of sap at night, and in the morning a woman with a pen asks what they saw. After a year or two most of them stop asking to leave. She got out, and she won't say how, because somebody else may need the same way. Does: nothing.
@@ -406,7 +406,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -416,7 +416,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
 
 ### I saw jars of sap from Jal-Veesa in the fort. (`topic.mn17-jars`; stages [30]; essential: no refusal band)
 - Intent: Cuts-the-Old-Knot, told of the jars. Tells: that is a month's supply. Jal-Veesa's tree was one that she had sealed, and it seems the order had filled its jars before she got there. Checks: the player has seen the jars at the head of the cellar stair (MN12). Does: nothing.
@@ -450,7 +450,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -460,7 +460,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
 
 ### I heard them, behind the cellar door. (`topic.mn17-moaning`; stages [30]; essential: no refusal band)
 - Intent: Cuts-the-Old-Knot, told of the moaning. Tells: they do that when the sap wears off. It's worse from the inside. Never-Writes-Twice used to tell the garrison that it was the wind. Checks: the player has listened at the cellar door (MN12 is done). Does: nothing.
@@ -494,7 +494,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -504,7 +504,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
 
 ### What happens if I use it where it sits? (`topic.mn17-use`; stages [35]; essential: no refusal band)
 - Intent: Cuts-the-Old-Knot. Tells: every tree gets well, and everyone goes home happy, apart from the people in the cellar. They will be given their cup every night as before, and there will be more for them to see. Does: nothing.
@@ -538,7 +538,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -548,7 +548,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
   - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
   - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
   - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
@@ -586,7 +586,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -596,7 +596,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
   - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
   - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
   - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
@@ -633,7 +633,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -643,7 +643,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
   - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
   - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
   - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
@@ -680,7 +680,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -690,7 +690,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
   - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
   - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
   - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
@@ -727,7 +727,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -737,7 +737,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
   - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
   - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
   - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
@@ -778,7 +778,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -788,7 +788,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
   - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
   - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
   - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
@@ -798,7 +798,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn17.sap-in-her`: Cuts-the-Old-Knot has nine years of sap in her. If the Eye is used while she lives, its power will go through her too and kill her.
 
 ### How did you get down here? (`topic.mn17-how-here`; stages [90]; not essential)
-- Intent: Cuts-the-Old-Knot. Tells: in a boat of their own, at night, round the far side of the spires from the bell, so the divers don't know either. Does: nothing.
+- Intent: Cuts-the-Old-Knot. Tells: in a boat of their own, at night, round the far side of the spires from the divers' house, so the divers don't know either. Does: nothing.
 - May state:
   - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
 - Cuts-the-Old-Knot's knowledge at stage 90:
@@ -829,7 +829,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
   - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
   - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
-  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel`: the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
   - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
@@ -839,7 +839,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
   - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
   - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
-  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
   - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
   - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
   - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.

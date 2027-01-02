@@ -119,7 +119,7 @@ SPEC = {
     "padomaic-ocean|Skeith Isle pirates": ("pirate", {"redguard": 4, "breton": 3, "khajiit": 3, "dunmer": 2, "imperial": 2}),
     "skeith-isle|Skeith Isle pirates and smugglers": ("pirate", {"redguard": 3, "breton": 3, "khajiit": 3, "bosmer": 3, "dunmer": 2}),
     "sea-of-mists|wreckers and pirates working the sandbars": ("pirate", {"redguard": 3, "breton": 3, "imperial": 3, "argonian": 2, "khajiit": 2}),
-    "benthic-yobesh|Bell Station divers' rivals (salvagers)": ("pirate", {"breton": 3, "imperial": 3, "redguard": 3, "khajiit": 2, "argonian": 2}),
+    "benthic-yobesh|Ror-Tzel divers' rivals (salvagers)": ("pirate", {"breton": 3, "imperial": 3, "redguard": 3, "khajiit": 2, "argonian": 2}),
     "valley-of-storms|Stormhold crystal-seekers": ("outlaw", {"dunmer": 4, "imperial": 3, "breton": 3, "argonian": 2}),
     "arnesian-jungle|Dunmer slavers working the Morrowind border": ("slaver", {"dunmer": 12}),
     "padomaic-ocean|Dunmer slavers (the wreck of a slaver lies on the shelf)": ("slaver", {"dunmer": 12}),

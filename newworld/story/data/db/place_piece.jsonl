@@ -68,7 +68,9 @@
 {"place_id":"balormaak","seq":1,"kind":"piece","piece":"stepped mounting block"}
 {"place_id":"balormaak","seq":2,"kind":"piece","piece":"hanging shell hollow with benches"}
 {"place_id":"balormaak","seq":3,"kind":"piece","piece":"still plank bridge"}
-{"place_id":"bell-station","seq":0,"kind":"piece","piece":"diving bell in a frame, open below"}
+{"place_id":"bell-station","seq":0,"kind":"piece","piece":"round reed room in three widths, made to stand one on another"}
+{"place_id":"bell-station","seq":1,"kind":"piece","piece":"old stone stair going down into the sea, with lamp niches and a rope beside it"}
+{"place_id":"bell-station","seq":2,"kind":"piece","piece":"broad stone ledge at a broken stair's end"}
 {"place_id":"blackrose","seq":0,"kind":"piece","piece":"round stone room, whole and cut in half"}
 {"place_id":"blackrose","seq":1,"kind":"piece","piece":"plank and reed front for a half room, four makes"}
 {"place_id":"blackrose-prison","seq":0,"kind":"piece","piece":"round room bedded sideways in a wall"}

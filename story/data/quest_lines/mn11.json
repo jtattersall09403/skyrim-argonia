@@ -67,7 +67,7 @@
     "prompt": "I found this stone aboard the Stormwidow.",
     "lines": [
      "I know these seven towers. They are the drowned spires off Lilmoth. In the old kings' day they stood on dry land. One of them is cut deeper than the rest, with its top cut off short.",
-     "Go to Bell Station, the divers' station east of Lilmoth. The divers there will know which spire is marked. Here is a hundred gold for the stone.",
+     "Go to Ror-Tzel, the divers' station east of Lilmoth. The divers there will know which spire is marked. Here is a hundred gold for the stone.",
      "I suppose the scouts talked about Fort Chalkmoth. That's up on the mesa above Noota Nara, two boats beyond Archon. The Unbound like to say that something moans in the cellar. It is the wind. Fort Chalkmoth is an Archwarden fort like any other."
     ],
     "facts": [
@@ -100,9 +100,9 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "What is Bell Station?",
+    "prompt": "What is Ror-Tzel?",
     "lines": [
-     "A few huts on a bare islet, east of Lilmoth. You can get a boat there from the city's quay.",
+     "It's a tall reed house on a bare rock, east of Lilmoth. You can get a boat there from the city's quay.",
      "The merchants of Lilmoth pay a crew of divers to live out there and bring up bronze and carved stone from the drowned spires. Those divers will know which spire is marked on the stone."
     ],
     "facts": [
@@ -118,7 +118,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Get to Bell Station before the Unbound think of it."
+     "Get to Ror-Tzel before the Unbound think of it."
     ],
     "facts": []
    }

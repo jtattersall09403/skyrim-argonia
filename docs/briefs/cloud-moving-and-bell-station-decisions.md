@@ -27,3 +27,33 @@
 6. **The nine no.** I read the nine records for what was refused. None of them has it: the refused parts only ever stood in the proposal. What stands still in
    them stays (Capstan House's capstan, Mir-Xal's winding-wheels, Fort Shellmoth's gate, Ayiin's failed gates, Ninth Shaft's wheel), because he refused what would move and not the thing itself.
 7. **`newworld/proposals/issue-166/moving.json` has his answer on each place**, and FORMAT.md no longer says that no machine works.
+
+## Bell Station is Ror-Tzel
+
+8. **Three identities went to a fresh reader** who knew his words and the owner's bar and nothing else.
+
+   | | What it was | The reader |
+   |---|---|---|
+   | High Leap | a tower of poles leaning out over the sea, from which divers jump with a stone | second. Argonians breathe water, so a stone alone takes them down. It's another diving gimmick |
+   | Bronze Faces | a ring of poles hung with bronze masks from the drowned towers | third. It's loot on show, with no root in the lore |
+   | Ror-Tzel | old stone just above the sea, with a house of reed woven over it and a way down through it | **first.** Old Argonian stone, reed that's replaced, and the water as a road |
+
+9. **What I changed in it.** The reader asked for a taller house, a place for the ledge and an answer to why there'd be an eighth tower when the quest's
+   stone shows seven. So the old stone isn't a tower. The rock is a hilltop of the country that sank, and a stair of the old
+   stone road comes up it. The house is three rooms of reed on stilts, 42 metres high with its lantern. The stair ends at the ledge that main quests 13 and 17 use.
+   The reader also wanted flooded rooms with dreugh below the ledge. I left them out, because the drowned towers are the dungeons here, and this is a safe place with a shop.
+10. **The name.** The reader offered "Eighth Tower", which fell with the tower. Ror-Tzel is built like Norg-Tzel from two words in the Jel tables: "to peek
+    above the water" and "place". He had called the place "very non Argonian", so a Jel name says at once whose it is. The steward tells the player what it means (`topic.mn13-bell`).
+11. **Its lore.** Old stone-flagged causeways between settlements, and Lilmoth's stilts and high platforms (`story/lore`). What's ours is that this road went under the sea and the
+    divers stood a house over its stair. It belongs to Lilmoth and the Murkmire coast now and not to the old forts, so its `culture_id` is `rose`.
+12. **Held kits that would build it:** woven-reed (the rooms and the roof), argonian-stilt-reed (stilts, ladders, landing, racks) and drowned-xanmeer (the stair
+    and the ledge). No kit is started. The three pieces they lack are in `made.pieces`.
+13. **What main quests 11 to 19 need stays:** the boat and its fare, the lantern mast, Meer-Tasi at her counter with potions, necklace and chart, Sees-Below by the racks, the ledge, and the
+    swim south-west. The hole under the bell is now the stair under the house. In the spoken lines and journals I changed only what was no longer true.
+    "What is the bell for?" became "What does Ror-Tzel mean?".
+14. **The head diver is a man everywhere.** Sunstone Spire's page had a woman, but main quest 13 has Sees-Below. The quest stands, so the page's two divers swap.
+15. **Ids stay:** `bell-station`, `npc.mn.bell-diver`, `topic.mn13-bell`, `topic.mn11-bell-station`. So do `ANWBellStation`, which is the built world's cell until its next edit, and the map's own label, which is what Project Tamriel's picture says.
+16. **Four signed places changed by the name alone** (the Kelp Lantern, Teku-Sul, Zeshul-Tha and Va-Seeth), so their seals are stored again under his order. The Kelp Lantern's lore also lost its diving-bell trade.
+17. **A guard.** `story/design/retired-names.json` has the old name, and the consistency check fails a live file that says it or "diving bell".
+18. **The quest's promises at Thorn, Tsonac and Helstrom** quote the changed sentences. Only those quotes changed. Thorn has older quotes that are out of step, and I left them as they were.
+19. **Not touched, because they're history:** the paper playtests, the quest review of November, the research notes and the proposals he judged on issue 166.

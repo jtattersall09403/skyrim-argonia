@@ -1111,7 +1111,7 @@ stages:
   journal: text.journal.mn19.32
   journalText: I used the Eye of Argonia where it sits, and every tree in the marsh is healed. The order's dreamers can see
     through all of them again. The Kings' Gate has given back the three seal-stones, and Never-Writes-Twice wants them in
-    her hands. She's in the Runners' Room of the Xanmeer in Helstrom. I go back up to Bell Station, then by boat to Lilmoth,
+    her hands. She's in the Runners' Room of the Xanmeer in Helstrom. I go back up to Ror-Tzel, then by boat to Lilmoth,
     on to Archon and on again to Thorn, by the raft to Tsonac, and by the rootworm from there.
   sends:
     from: sunken-ruin-23-m112
@@ -1123,8 +1123,7 @@ stages:
         to: bell-station
         way: swim
         heading: north-east
-        note: out by the east halls, up past the wreck with the crane and over the black trench to the ledge, and along the
-          weighted rope to the hole under the bell
+        note: out by the east halls, up past the wreck with the crane and over the black trench to the ledge, and up the sunken stair to the divers' house
       - by: boat
         to: lilmoth
         fare: 20
@@ -2108,7 +2107,7 @@ playerStart:
 - Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
 - the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
 - Ennodius Vanin, the Collector
-- the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+- the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
 - Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
 - the grey paste in the scars, a poison the Unbound use to seal a tree they have drained
 - the three seal-stones and the three places they came from

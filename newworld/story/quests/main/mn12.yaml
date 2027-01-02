@@ -132,7 +132,7 @@ playerStart:
 - Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
 - the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
 - Ennodius Vanin, the Collector
-- the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+- the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
 - Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
 facts:
 - id: fact.mn12.price
@@ -640,7 +640,7 @@ stages:
   journal: text.journal.mn12.10
   journalText: I want to know what is in the cellar of Fort Chalkmoth. The Unbound say that something moans down there, and
     Never-Writes-Twice says that it's the wind. The fort belongs to the Archwardens. It stands on the mesa above Noota Nara,
-    two boats beyond Archon by way of Inoja. This is my own errand. The order wants me at Bell Station. Either can come first.
+    two boats beyond Archon by way of Inoja. This is my own errand. The order wants me at Ror-Tzel. Either can come first.
   onEnter:
   - grantMapMarker: marker.mn12.fort
   objectives:
@@ -705,7 +705,7 @@ stages:
         to its key, its Adept lock, or Theyne''s own word.'
   information:
     going: 'Something is said to moan in the cellar of Fort Chalkmoth, and the order''s officer says that it is the wind.
-      The order''s hunt, at Bell Station, is open beside this and either may come first. The hunt''s aim: find the Eye of
+      The order''s hunt, at Ror-Tzel, is open beside this and either may come first. The hunt''s aim: find the Eye of
       Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea,
       before the Unbound do.'
     next: Go to Fort Chalkmoth, on the mesa above Noota Nara, and get into its keep.

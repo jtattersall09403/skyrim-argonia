@@ -1,6 +1,6 @@
 # Benthic Yobesh
 
-**Benthic Yobesh** lies in the south-east of the province: sea. Benthic Yobesh is the open sea floor east of the Althii islands where seven drowned spires, Echo Deep and the downed Kelp Lantern lie. Only Bell Station's divers work it. It borders Althii Archipelago to the west, Nushara Bayou to the north-west, Sea of Mists to the west and Padomaic Ocean to the north. It holds 10 places. <!-- region:benthic-yobesh; cell:region=benthic-yobesh -->
+**Benthic Yobesh** lies in the south-east of the province: sea. Benthic Yobesh is the open sea floor east of the Althii islands where seven drowned spires, Echo Deep and the downed Kelp Lantern lie. Only Ror-Tzel's divers work it. It borders Althii Archipelago to the west, Nushara Bayou to the north-west, Sea of Mists to the west and Padomaic Ocean to the north. It holds 10 places. <!-- region:benthic-yobesh; cell:region=benthic-yobesh -->
 
 ## Its nature
 
@@ -16,7 +16,7 @@ What grows commonest, by share of its plants: seabed rock (36%), seaweed (27%), 
 
 The sea floor has no residents. Divers and dreugh come here. <!-- region_note:benthic-yobesh/people -->
 
-The places here belong to The Warden Marches (1 place, about 4 people); 9 places carry no culture in the data. <!-- place:region=benthic-yobesh -->
+The places here belong to Lilmoth and the Murkmire Coast (1 place, about 4 people); 9 places carry no culture in the data. <!-- place:region=benthic-yobesh -->
 
 ## Its history, faith, trade and the present
 
@@ -24,9 +24,9 @@ According to myth, Murkmire sank beneath the Southern Sea in the Dawn Era, when 
 
 Argonians believe the deep is the abode of the drowned. They pray before diving. <!-- region_note:benthic-yobesh/faith -->
 
-The spires yield salvage: drowned metal, carved stone and coral-crusted glass. The steward at Bell Station decides who dives. <!-- region_note:benthic-yobesh/economy -->
+The spires yield salvage: drowned metal, carved stone and coral-crusted glass. The steward at Ror-Tzel decides who dives. <!-- region_note:benthic-yobesh/economy -->
 
-Bell Station's licensed divers salvage the spires; elsewhere the sea floor is unclaimed. <!-- region_note:benthic-yobesh/present -->
+The divers of Ror-Tzel salvage the spires; elsewhere the sea floor is unclaimed. <!-- region_note:benthic-yobesh/present -->
 
 Law here, place by place: 9 under no law and 1 under native law. <!-- place_law:region=benthic-yobesh -->
 
@@ -34,17 +34,17 @@ Law here, place by place: 9 under no law and 1 under native law. <!-- place_law:
 
 Each place below says what its record promises the player, how it is reached, and what it is to be built from: its allocated source place, quoted as the source mining describes it, and the next most similar sources. The mining counts a source's buildings, interiors and people and names its piece families; how many of each kind of building it holds the data does not say.
 
-### Bell Station
+### Ror-Tzel
 
-A station, about 80 m across, sited on island, of The Warden Marches. In 4E 201 it is garrisoned, held by a salvage-and-watch crew whom Lilmoth's merchant council sent out to dive the drowned spires; they pay the council a share of each haul in kind; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:bell-station -->
+A station, about 80 m across, sited on island, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by divers from Lilmoth's delta, under a steward whom the city's merchants chose; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:bell-station -->
 
-A steward of an old Archein family, a head diver, a second diver and a cook. They came from Lilmoth's delta. The Hist can't be heard so far out, so they don't wear Hist amulets here. <!-- place_note:bell-station/people --> The company cast the bell and worked here in the Second Era, before the Flu. After 4E 48 divers from Lilmoth found the spires of the land that sank in the Dawn Era. They moved into the old station to be near them. <!-- place_note:bell-station/history -->
+A steward, a head diver, a second diver and a cook. Before a dive they pray to Sithis and the water-spirits on the lowest dry step. A stranger who speaks to them there gets no answer. <!-- place_note:bell-station/people --> A stone road of the old Argonians went over this hill. Most of their country sank in the Dawn Era. Divers from Lilmoth found the spires after 4E 48. They built here because the stair goes down towards them. <!-- place_note:bell-station/history -->
 
-The bell hangs with its rim a step above the rock, green outside and polished inside. Bunks are slung round the wall. A few huts of ship's plank crowd under its frame. A mast on the landing has a lantern that is lit when a diver is down. The bell hums in a heavy sea. The tops of other spires break the water in the distance. <!-- place_note:bell-station/look --> Under the mouth of the bell the sea comes up in a round hole. The rope goes down it to a ledge half way to the drowned spires. On a bright day their tops can be seen from the rim. <!-- place_note:bell-station/under --> War gear of the old kings. The divers bring up bronze blades and armour from the spires, older than the Empire, and the steward sells them with pearls and vakka stones. She also sells potions of waterbreathing to those who want to look for their own. <!-- place_note:bell-station/economy -->
+The house is three round rooms of woven reed, one on top of another, each narrower than the one below. It stands on long stilts over the stair. Its point has a lantern in it, as high as a ship's mast. Wet bronze hangs to dry between the stilts. A mast on the landing has a second lantern, lit when a diver is down. <!-- place_note:bell-station/look --> The stair goes down the side of the drowned hill, with a rope beside it. It ends on a broad stone ledge half way to the spires. Weed grows on the steps, and fish swim through old lamp niches. The nearest spires can be seen from the ledge. <!-- place_note:bell-station/under --> War gear of the old kings. The divers bring up bronze blades and armour from the spires, older than the Empire. The steward sells them with pearls and vakka stones. She also sells potions of waterbreathing to those who want to look for their own. <!-- place_note:bell-station/economy -->
 
-Built custom from the kit Wreck timber. <!-- place_design:bell-station -->
+Built custom from the kits Woven reed with its the three rooms and the pointed roof, Argonian stilt and reed with its the stilts, the ladders, the landing and the racks and Drowned Xanmeer with its the stair and the ledge. <!-- place_design:bell-station -->
 
-It promises the player: Boat stop: the station's boat to Lilmoth; Jeweller: the steward: bronze blades and armour of the old kings, pearls and vakka stones, and potions of waterbreathing; Innkeeper or food seller: crew mess: fish, rice, grog; Free bed: bunks in the crew hut; Rare harvestable: pearl oysters on the spires, taken by diving (x2); Dangerous wildlife: dreugh among the drowned spires (x3); Boss fight: a great dreugh nesting in the tallest spire; Boss chest: sunken salvage chest; Lesser treasure: salvage crates in the spires. <!-- place_give:bell-station/0; place_give:bell-station/1; place_give:bell-station/2; place_give:bell-station/3; place_give:bell-station/4; place_give:bell-station/5; place_give:bell-station/6; place_give:bell-station/7; place_give:bell-station/8 -->
+It promises the player: Boat stop: the divers' boat to Lilmoth, from the landing; Jeweller: the steward: bronze blades and armour of the old kings, pearls and vakka stones, and potions of waterbreathing; Innkeeper or food seller: the cook: fish, rice and grog; Free bed: a hammock in the divers' room; Rare harvestable: pearl oysters on the spires, taken by diving (x2); Dangerous wildlife: dreugh among the drowned spires (x3); Boss fight: a great dreugh nesting in the tallest spire; Boss chest: sunken salvage chest; Lesser treasure: salvage crates in the spires. <!-- place_give:bell-station/0; place_give:bell-station/1; place_give:bell-station/2; place_give:bell-station/3; place_give:bell-station/4; place_give:bell-station/5; place_give:bell-station/6; place_give:bell-station/7; place_give:bell-station/8 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the dangerous band. The rock is safe. Dreugh live among the spires, and the water is deep. <!-- place_note:bell-station/dangers --> <!-- place_law:bell-station; place_danger:bell-station -->
 
@@ -65,14 +65,14 @@ It promises the player: Unique item: the gloves of black crocodile skin on the c
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. The crew fight on the tongue, on the stair and in every room. <!-- place_note:sunken-ruin-31-m110/dangers --> <!-- place_law:sunken-ruin-31-m110; place_danger:sunken-ruin-31-m110 -->
 
-The nearest stop is the boat stop at Bell Station, 320 m away by diving. <!-- travel_approach:sunken-ruin-31-m110 -->
+The nearest stop is the boat stop at Ror-Tzel, 320 m away by diving. <!-- travel_approach:sunken-ruin-31-m110 -->
 
 
 ### Drowned Tree
 
 A sunken ruin, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by dreugh; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-28-m103 -->
 
-Dreugh nest in the flooded rooms. Bell Station's divers come here only together. They break coral from the lowest boughs but never from the top, out of respect for the Hist. <!-- place_note:sunken-ruin-28-m103/people --> The people of this country built the temple round a young Hist. The tree outgrew the walls. They added the tower later, to tend its crown. <!-- place_note:sunken-ruin-28-m103/history -->
+Dreugh nest in the flooded rooms. Ror-Tzel's divers come here only together. They break coral from the lowest boughs but never from the top, out of respect for the Hist. <!-- place_note:sunken-ruin-28-m103/people --> The people of this country built the temple round a young Hist. The tree outgrew the walls. They added the tower later, to tend its crown. <!-- place_note:sunken-ruin-28-m103/history -->
 
 Fish move between the boughs. The square of stone is the head of a tower, waist-deep in the sea. Far below it a paved road crosses white sand to a small stepped temple among the roots. A cut anchor chain hangs from one of the upper branches, down past the coral of the lower ones. <!-- place_note:sunken-ruin-28-m103/look --> The door opens on a dry stair, which goes down beside the trunk to the temple. Two outer rooms are flooded, with a short dive between ledges. The inner rooms are dry. The old dead lie there on benches, under sap that set hard as it ran. <!-- place_note:sunken-ruin-28-m103/under --> Red coral grows on the dead Hist. A necklace of it guards against poison, and jewellers in Lilmoth buy the raw branches. <!-- place_note:sunken-ruin-28-m103/economy -->
 
@@ -82,14 +82,14 @@ It promises the player: Unique item: a bronze circlet set with a drop of Hist am
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Dreugh swim among the roots and in the flooded rooms. <!-- place_note:sunken-ruin-28-m103/dangers --> <!-- place_law:sunken-ruin-28-m103; place_danger:sunken-ruin-28-m103 -->
 
-The nearest stop is the boat stop at Bell Station, 550 m away by diving. <!-- travel_approach:sunken-ruin-28-m103 -->
+The nearest stop is the boat stop at Ror-Tzel, 550 m away by diving. <!-- travel_approach:sunken-ruin-28-m103 -->
 
 
 ### Echo Deep
 
 A landmark, about 400 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by a butcher eel and the dreugh of the outer shelves; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:echo-deep -->
 
-The trench has no people. Bell Station's crew send no diver past the rim. The divers pray there, and neither of them calls out over the drop. <!-- place_note:echo-deep/people --> This was a river gorge before the old country sank. The eels stayed when the sea came in. Black root torn off at one wall goes on in the other. <!-- place_note:echo-deep/history -->
+The trench has no people. Ror-Tzel's crew send no diver past the rim. The divers pray there, and neither of them calls out over the drop. <!-- place_note:echo-deep/people --> This was a river gorge before the old country sank. The eels stayed when the sea came in. Black root torn off at one wall goes on in the other. <!-- place_note:echo-deep/history -->
 
 Coral as tall as trees stands along both sides of the split. The sea bed beyond is flat grey silt. Below the lips the walls drop in shelves. Torn ends of dead Hist root, hard as stone, stick out of the rock. Four wrecks lie on the shelves, the lowest where the light ends. <!-- place_note:echo-deep/look --> The split runs on inside the rock as a cave, tower-high and a few strides wide. Dry ledges climb its sides above black water, joined by ramps of fallen rock. The stair in Stone Claws comes down to them. The ledges end at a stone slab under Teku-Sul. <!-- place_note:echo-deep/under --> Blue jaspers can be prised from the bank by a diver with a knife. Jewellers in Lilmoth set them in rings. <!-- place_note:echo-deep/economy -->
 
@@ -99,14 +99,14 @@ It promises the player: Gold hoard: a bank of rough bog-blue jaspers among old e
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Dreugh and sharks hunt on the outer shelves. A butcher eel strikes from the water under the ledges. <!-- place_note:echo-deep/dangers --> <!-- place_law:echo-deep; place_danger:echo-deep -->
 
-The nearest stop is the boat stop at Bell Station, 440 m away by diving. <!-- travel_approach:echo-deep -->
+The nearest stop is the boat stop at Ror-Tzel, 440 m away by diving. <!-- travel_approach:echo-deep -->
 
 
 ### Stone Claws
 
-A sunken ruin, about 100 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Bell Station's divers in the upper rooms, dreugh below; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-24-m109 -->
+A sunken ruin, about 100 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Ror-Tzel's divers in the upper rooms, dreugh below; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-24-m109 -->
 
-The two divers of Bell Station work here by day and go home before dark. They jump down the shaft to save themselves the stair. They touch no lever, because a lever dropped each of the floors. <!-- place_note:sunken-ruin-24-m109/people --> Priests of the old country laid floors that dropped when a thief pulled a lever. All had fallen before the land sank and the sea filled the lowest hall. <!-- place_note:sunken-ruin-24-m109/history -->
+The two divers of Ror-Tzel work here by day and go home before dark. They jump down the shaft to save themselves the stair. They touch no lever, because a lever dropped each of the floors. <!-- place_note:sunken-ruin-24-m109/people --> Priests of the old country laid floors that dropped when a thief pulled a lever. All had fallen before the land sank and the sea filled the lowest hall. <!-- place_note:sunken-ruin-24-m109/history -->
 
 The claws are twice as tall as a man and lean in over the cap. Gulls nest between them. Under the surface the temple goes down in weedy steps. The room below the hatch is dry, with ropes, lamps and a cooking fire. Gaping stone jaws are carved round a lever in the wall. Voices echo in the shaft. <!-- place_note:sunken-ruin-24-m109/look --> Four rooms stand one over another, with one shaft through all their floors. Pillars stand in deep water in the lowest hall. Steps lead up out of it to a gallery. The priests' stair goes down beside the shaft. A second stair leads from the gallery to Echo Deep. <!-- place_note:sunken-ruin-24-m109/under --> Bronze blades and vakka stones lie among the fallen floors. <!-- place_note:sunken-ruin-24-m109/economy -->
 
@@ -116,14 +116,14 @@ It promises the player: Unique item: a tusik, the old wooden club edged with vol
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. Dreugh lie on the gallery and swim among the pillars. A jump that misses the water can kill. <!-- place_note:sunken-ruin-24-m109/dangers --> <!-- place_law:sunken-ruin-24-m109; place_danger:sunken-ruin-24-m109 -->
 
-The nearest stop is the boat stop at Bell Station, 620 m away by diving. <!-- travel_approach:sunken-ruin-24-m109 -->
+The nearest stop is the boat stop at Ror-Tzel, 620 m away by diving. <!-- travel_approach:sunken-ruin-24-m109 -->
 
 
 ### Sunstone Spire
 
 A sunken ruin, about 110 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by giant lizards; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:sunken-ruin-30-m101 -->
 
-None live here. The wardens lie where they dried, on the terraces. Bell Station's divers refill the basin with sap from Uluo and pray at it before they dive. A visitor should not drink from it. <!-- place_note:sunken-ruin-30-m101/people --> Before the Duskfall a Hist willed its tribe to build the pyramid. Reliefs along the stair are of the tribe raising the stone on its chains. <!-- place_note:sunken-ruin-30-m101/history -->
+None live here. The wardens lie where they dried, on the terraces. Ror-Tzel's divers refill the basin with sap from Uluo and pray at it before they dive. A visitor should not drink from it. <!-- place_note:sunken-ruin-30-m101/people --> Before the Duskfall a Hist willed its tribe to build the pyramid. Reliefs along the stair are of the tribe raising the stone on its chains. <!-- place_note:sunken-ruin-30-m101/history -->
 
 Every step of the pyramid is whole, with square panes of yellow glass in it. No weed grows on the sand near it, because of the heat. The top step is waist-deep. Four posts stand on it round an altar, with a basin of Hist sap on top, clear of the water. After dark the sea glows yellow. <!-- place_note:sunken-ruin-30-m101/look --> A door behind the altar opens on a dry stair. It leads down into one great hollow with terraces round its sides and dead thorn along them. The sun stone hangs on four bronze chains over a floor of sand. The walls tick with heat. <!-- place_note:sunken-ruin-30-m101/under --> Pearls grow round the edge of the bare sand. The sun stone itself lights the whole pyramid. <!-- place_note:sunken-ruin-30-m101/economy -->
 
@@ -142,7 +142,7 @@ A sunken ruin, about 120 m across, sited on seabed, whose culture the data does 
 
 Dreugh hunt in the east halls. The ghost of a priest, Sul-Xeeth, stands by the gate and speaks to those who reach it. Divers pray to Sithis before they go in. <!-- place_note:sunken-ruin-23-m112/people --> Argonians built it on dry land, with tables of stars cut in the floors, before that land sank. When the last of the old kings fell, his priests shut the lowest halls behind a gate that needs three stones. <!-- place_note:sunken-ruin-23-m112/history -->
 
-The tower is stepped and has snapped off at the shoulder. Its broken top lies beside it. Roots of grey stone as thick as houses come up out of the sea floor and wrap round the steps, with weed and coral on them. A green light shows in the highest window left. <!-- place_note:sunken-ruin-23-m112/look --> A stair winds down inside to halls that still have air. A giant mudcrab has one gallery. At the end of the halls is a great carved gate with three empty sockets. Beyond it are a great hall with a black pool and the last chamber, where the roots come through the walls. A roofed way runs under the sea floor to Haxtil-Meht and Thul-Kesh. <!-- place_note:sunken-ruin-23-m112/under --> Vakka stones and weapons of black glass, in the rooms that Bell Station's divers haven't reached. They have already emptied the upper floors. <!-- place_note:sunken-ruin-23-m112/economy -->
+The tower is stepped and has snapped off at the shoulder. Its broken top lies beside it. Roots of grey stone as thick as houses come up out of the sea floor and wrap round the steps, with weed and coral on them. A green light shows in the highest window left. <!-- place_note:sunken-ruin-23-m112/look --> A stair winds down inside to halls that still have air. A giant mudcrab has one gallery. At the end of the halls is a great carved gate with three empty sockets. Beyond it are a great hall with a black pool and the last chamber, where the roots come through the walls. A roofed way runs under the sea floor to Haxtil-Meht and Thul-Kesh. <!-- place_note:sunken-ruin-23-m112/under --> Vakka stones and weapons of black glass, in the rooms that Ror-Tzel's divers haven't reached. They have already emptied the upper floors. <!-- place_note:sunken-ruin-23-m112/economy -->
 
 Built custom from the kits Drowned Xanmeer, Xanmeer stone: towns that are lived in with its Silted set and Root and Sap (the Root-Roads) with its the root, inside and out. <!-- place_design:sunken-ruin-23-m112 -->
 
@@ -159,7 +159,7 @@ A sunken ruin, about 120 m across, sited on seabed, whose culture the data does 
 
 Only fish live in it. A failed salvage crew lies in the lower gallery. Their names are carved on a grave-stake at the station, but the station's crews never say them aloud. Before going down, divers touch the mooring post of the old platform and pray to Sithis and the water-spirits. The station's custom forbids its divers to strip the crew's grave. <!-- place_note:sunken-ruin-30-m108/people --> Because Argonians raised it in the Stone-Nest age, the station's founders built over it. Their first diving platform stood at its foot. It was the nearest strong thing. <!-- place_note:sunken-ruin-30-m108/history -->
 
-Va-Seeth is a stone tower in harness: chains thicker than a man's leg are wrapped round its waist and go up through the water to the light. The Company chained the spire to use it as an anchor. Its upper floors have been emptied, and a platform of old salvage is heaped at its foot. A failed salvage crew lies in the lower gallery on the wrong side of their own cable. Its top is a few metres under the surface beside Bell Station. The spire that a player can climb down hand over hand. <!-- place_note:sunken-ruin-30-m108/look --> Bell Station's divers take bronze from the upper floors. The crew's cache below has been left shut out of respect. <!-- place_note:sunken-ruin-30-m108/economy -->
+Va-Seeth is a stone tower in harness: chains thicker than a man's leg are wrapped round its waist and go up through the water to the light. The Company chained the spire to use it as an anchor. Its upper floors have been emptied, and a platform of old salvage is heaped at its foot. A failed salvage crew lies in the lower gallery on the wrong side of their own cable. Its top is a few metres under the surface beside Ror-Tzel. The spire that a player can climb down hand over hand. <!-- place_note:sunken-ruin-30-m108/look --> Ror-Tzel's divers take bronze from the upper floors. The crew's cache below has been left shut out of respect. <!-- place_note:sunken-ruin-30-m108/economy -->
 
 Built custom from the kits Drowned Xanmeer and Xanmeer stone: towns that are lived in with its Silted set. <!-- place_design:sunken-ruin-30-m108 -->
 
@@ -167,7 +167,7 @@ It promises the player: Dangerous wildlife: Slaughterfish in the lower gallery (
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Divers drown in the lower gallery where the crew died. Slaughterfish shelter in the grave-rooms. The lock on the cache is trapped with a poison needle. <!-- place_note:sunken-ruin-30-m108/dangers --> <!-- place_law:sunken-ruin-30-m108; place_danger:sunken-ruin-30-m108 -->
 
-The nearest stop is the boat stop at Bell Station, 120 m away by diving. <!-- travel_approach:sunken-ruin-30-m108 -->
+The nearest stop is the boat stop at Ror-Tzel, 120 m away by diving. <!-- travel_approach:sunken-ruin-30-m108 -->
 
 
 ### Zeshul-Tha Spire
@@ -184,14 +184,14 @@ It promises the player: Hostile occupants: Young dreugh in the upper rooms (x3);
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. The dreugh attacks at once on sight. A diver deep in the galleries has no air but the breath in his lungs. Young dreugh swim in its upper rooms. <!-- place_note:sunken-ruin-27-m111/dangers --> <!-- place_law:sunken-ruin-27-m111; place_danger:sunken-ruin-27-m111 -->
 
-The nearest stop is the boat stop at Bell Station, 450 m away by diving. <!-- travel_approach:sunken-ruin-27-m111 -->
+The nearest stop is the boat stop at Ror-Tzel, 450 m away by diving. <!-- travel_approach:sunken-ruin-27-m111 -->
 
 
 ### The Kelp Lantern (also called Downed Bathysphere)
 
 A shipwreck, about 50 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Left to kelp and a slaughterfish shoal; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-25-m111 -->
 
-There is no living crew aboard the wreck. As they pass, Argonian divers tap its stern lantern three times for luck, just as they touch the landing mast at Bell Station for luck. <!-- place_note:shipwreck-25-m111/people --> The East Empire Company sent it out to strip the drowned xanmeer spires of bronze in the years before the secession. It capsized lifting a block of carved xanmeer stone from a spire, and the crane's hook is still fast to the block. Its Company crew left when the Company did. The Company tried to take a spire apart from above. <!-- place_note:shipwreck-25-m111/history -->
+There is no living crew aboard the wreck. As they pass, Argonian divers tap its stern lantern three times for luck, just as they touch the landing mast at Ror-Tzel for luck. <!-- place_note:shipwreck-25-m111/people --> The East Empire Company sent it out to strip the drowned xanmeer spires of bronze in the years before the secession. It capsized lifting a block of carved xanmeer stone from a spire, and the crane's hook is still fast to the block. Its Company crew left when the Company did. The Company tried to take a spire apart from above. <!-- place_note:shipwreck-25-m111/history -->
 
 The Kelp Lantern lies in two halves on her side, and between them her salvage crane leans up toward the light with a brass lantern as big as a man hanging in the green water below the rail. She was a broad salvage barge, more crane than ship. The crane's arm sticks up from the wreck and the kelp has climbed it. The hook of the crane is still fast to the thing that she was lifting, a block of carved xanmeer stone that pulled her over. On the sand near Echo Deep in a kelp stand, with pearl clams in the silt round her. The wreck that shows how it was wrecked. <!-- place_note:shipwreck-25-m111/look --> The Company's salvage tools are in the hold, with a sealed case of potions for divers. <!-- place_note:shipwreck-25-m111/economy -->
 
@@ -201,7 +201,7 @@ It promises the player: Dangerous wildlife: Slaughterfish shoal over the wreck (
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. A slaughterfish shoal circles the wreck, and its hold has no air, so a diver's breath runs out fast inside. <!-- place_note:shipwreck-25-m111/dangers --> <!-- place_law:shipwreck-25-m111; place_danger:shipwreck-25-m111 -->
 
-The nearest stop is the boat stop at Bell Station, 570 m away by diving. <!-- travel_approach:shipwreck-25-m111 -->
+The nearest stop is the boat stop at Ror-Tzel, 570 m away by diving. <!-- travel_approach:shipwreck-25-m111 -->
 
 
 ## What ranges it

@@ -64,7 +64,7 @@ foundation: 'Built from the main plot (main-plot.md §5 quest 11). The quest sta
   rubbing moves the player on to the wreck; taking the marker stone moves them to the wounded scout; his words, or his death,
   move them to the report. Never-Writes-Twice herself brings up Fort Chalkmoth in the report, so the rumour of its cellar
   reaches the player whether or not the scout lived. The report completes the quest, which starts MN12 (the player''s own
-  errand to the cellar) and MN13 (the hunt: Bell Station) together. The seal''s recipe is optional: imp stool and canis root
+  errand to the cellar) and MN13 (the hunt: Ror-Tzel) together. The seal''s recipe is optional: imp stool and canis root
   do make a paralysis poison in Skyrim. Who the quest cannot go on without: Never-Writes-Twice.'
 recordSources:
   places:
@@ -141,7 +141,7 @@ truth:
   - npc.mn.never-writes-twice
   where: the Runners' Room of the Xanmeer, Helstrom
   what: Never-Writes-Twice reads the marker stone's seven towers as the drowned spires off Lilmoth and sends the player to
-    the divers of Bell Station. She brings up Fort Chalkmoth herself, to learn whether the scouts talked, and says that it
+    the divers of Ror-Tzel. She brings up Fort Chalkmoth herself, to learn whether the scouts talked, and says that it
     is a fort like any other. She lies (plot §3).
 playerStart:
 - the Hist
@@ -187,7 +187,7 @@ facts:
   claim: Cuts-the-Old-Knot says that whoever serves the Toh-Reel-Ka should ask what moans in the cellar of Fort Chalkmoth.
   from: t4
 - id: fact.mn11.lilmoth-spires
-  claim: The marked tower is one of the drowned spires off Lilmoth, and the divers of Bell Station will know which.
+  claim: The marked tower is one of the drowned spires off Lilmoth, and the divers of Ror-Tzel will know which.
   from: t5
 - id: fact.mn11.fort-like-any
   claim: Never-Writes-Twice says that Fort Chalkmoth is a fort like any other, and that what moans in its cellar is the wind.
@@ -1085,10 +1085,10 @@ stages:
   place: helstrom
   journal: text.journal.mn11.90
   journalText: The seven towers on the stone are the drowned spires off Lilmoth. One of them is cut deeper than the rest,
-    with its top cut off short. The divers of Bell Station, east of Lilmoth, will know which spire that is, and Never-Writes-Twice
+    with its top cut off short. The divers of Ror-Tzel, east of Lilmoth, will know which spire that is, and Never-Writes-Twice
     wants me to find it. She paid me 100 gold. Then she brought up Fort Chalkmoth herself, a fort on the mesa above Noota
     Nara, two boats beyond Archon. The Unbound say that something moans in the cellar there, but she says that it is the wind.
-    I can go to Bell Station for the order, or look into that cellar for myself. Neither has to come first.
+    I can go to Ror-Tzel for the order, or look into that cellar for myself. Neither has to come first.
   onEnter:
   - takeItem:
     - thing.mn.marker-stone
@@ -1100,15 +1100,15 @@ stages:
   ending: complete
   endingId: e-reported
   information:
-    going: 'The marked tower is one of the drowned spires off Lilmoth, and Bell Station''s divers will know which. The Unbound
+    going: 'The marked tower is one of the drowned spires off Lilmoth, and Ror-Tzel''s divers will know which. The Unbound
       say that something moans in the cellar of Fort Chalkmoth, and Never-Writes-Twice says that it is the wind. The hunt''s
       aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
       meet under the sea, before the Unbound do.'
-    next: 'Two things are open, in either order: Bell Station for the order (MN13), and the cellar of Fort Chalkmoth for myself
+    next: 'Two things are open, in either order: Ror-Tzel for the order (MN13), and the cellar of Fort Chalkmoth for myself
       (MN12).'
     ways: either first
     carriers:
-    - know: the spires and Bell Station
+    - know: the spires and Ror-Tzel
       by:
       - journal
       - line:topic.mn11-give-stone
@@ -1165,7 +1165,7 @@ terms:
   meets: 30 line
   told: 'topic.mn11-scout-words and topic.mn11-give-stone: an Archwarden fort with something moaning in its cellar'
   ask: topic.mn-fort-chalkmoth
-- term: Bell Station and the drowned spires
+- term: Ror-Tzel and the drowned spires
   meets: 40 line
   told: 'topic.mn11-give-stone: a divers'' station east of Lilmoth; the spires stood on dry land in the old kings'' day'
   ask: topic.mn11-bell-station
@@ -1319,7 +1319,7 @@ topics:
   essential: true
   intent: 'Never-Writes-Twice, given the marker stone. Tells: she knows these towers. They are the drowned spires off Lilmoth,
     which stood on dry land in the old kings'' day. One of them is cut deeper than the rest, with its top cut off short. The
-    player should go to Bell Station, the divers'' station east of Lilmoth, because the divers there will know which spire
+    player should go to Ror-Tzel, the divers'' station east of Lilmoth, because the divers there will know which spire
     is marked. She pays a hundred gold. Then, as if it hardly matters, she says that she supposes the scouts talked about
     Fort Chalkmoth, up on the mesa above Noota Nara, two boats beyond Archon. The Unbound like to say that something moans
     in the cellar. It''s the wind. Fort Chalkmoth is an Archwarden fort like any other. Checks: the player has the stone.
@@ -1348,12 +1348,12 @@ topics:
   - fact.mn11.fort-like-any
   new: true
 - id: topic.mn11-bell-station
-  label: What is Bell Station?
+  label: What is Ror-Tzel?
   person: npc.mn.never-writes-twice
   stages:
   - 90
   essential: false
-  intent: 'Never-Writes-Twice. Tells: a few huts on a bare islet east of Lilmoth, with a boat from the city''s quay. The merchants
+  intent: 'Never-Writes-Twice. Tells: a tall reed house on a bare rock east of Lilmoth, with a boat from the city''s quay. The merchants
     of Lilmoth pay a crew of divers there to bring up bronze and carved stone from the spires. Does: nothing.'
   uses:
   - fact.mn11.lilmoth-spires
@@ -1365,7 +1365,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Never-Writes-Twice, after the report. Tells: Bell Station, before the Unbound think of it. Does: nothing.'
+  intent: 'Never-Writes-Twice, after the report. Tells: Ror-Tzel, before the Unbound think of it. Does: nothing.'
   new: true
   when:
     flag:
@@ -1413,7 +1413,7 @@ review:
     severity: lore
     ids:
     - topics.topic.mn11-bell-station
-    finding: Bell Station and its steward.
+    finding: Ror-Tzel and its steward.
     answer: 'sourced: place record bell-station'
   - id: L7
     severity: lore

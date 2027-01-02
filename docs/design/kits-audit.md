@@ -341,7 +341,7 @@ So, by name and why:
   pieces cover them. Hixinoag's house-rafts and Gul-Tej's plank market use the boats and rope walks.
 - **The Legion forts and keeps** (Forts Chalkmoth, Reedmoth, Rustmoth, Shellmoth, Silvermoth, Swiftmoth, Thornmoth,
   Willowmoth and Gysilla, Southwatch Keep, Rainbreaker Keep, Marshgate Watch, Thornway Watch, Field of Many Swords,
-  Bell Station, Mistfall Light, Coldbrine Mine, Echo Deep, Cutbank Camp): square stone forts with towers and curtain
+  Mistfall Light, Coldbrine Mine, Echo Deep, Cutbank Camp): square stone forts with towers and curtain
   walls are what the wall, tower, gate, keep and jail pieces make.
 - **The Imperial ruins** (Calvian Waystation, Forty Doors, Agia Nero, Toppled Tower, Nine Reeds
   Waystation, Aphon Signal Tower, Mistwatch, Mudmoth, Wrackmoth, Fort Blackdoor and Fort Halfwall): the ruined castle,

@@ -158,10 +158,10 @@
 {"place_id":"balormaak","seq":3,"give_kind_id":"combat-creature","detail":"skeevers nesting in the hanging shells of the harness hall","count":6,"reward_kind_id":"treasure"}
 {"place_id":"balormaak","seq":4,"give_kind_id":"combat-boss","detail":"the leader of the hired men, in the crypt at the far end of the harness hall","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"balormaak","seq":5,"give_kind_id":"boss-chest","detail":"House Cardruhn's coin, black soul gems and a letter, beside the leader's bed in the crypt","count":1}
-{"place_id":"bell-station","seq":0,"give_kind_id":"boat-stop","detail":"the station's boat to Lilmoth","count":1}
+{"place_id":"bell-station","seq":0,"give_kind_id":"boat-stop","detail":"the divers' boat to Lilmoth, from the landing","count":1}
 {"place_id":"bell-station","seq":1,"give_kind_id":"trader-jeweller","detail":"the steward: bronze blades and armour of the old kings, pearls and vakka stones, and potions of waterbreathing","count":1}
-{"place_id":"bell-station","seq":2,"give_kind_id":"trader-innkeeper","detail":"crew mess: fish, rice, grog","count":1}
-{"place_id":"bell-station","seq":3,"give_kind_id":"free-bed","detail":"bunks in the crew hut","count":1}
+{"place_id":"bell-station","seq":2,"give_kind_id":"trader-innkeeper","detail":"the cook: fish, rice and grog","count":1}
+{"place_id":"bell-station","seq":3,"give_kind_id":"free-bed","detail":"a hammock in the divers' room","count":1}
 {"place_id":"bell-station","seq":4,"give_kind_id":"harvest-rare","detail":"pearl oysters on the spires, taken by diving","count":2}
 {"place_id":"bell-station","seq":5,"give_kind_id":"combat-creature","detail":"dreugh among the drowned spires","count":3,"reward_kind_id":"treasure"}
 {"place_id":"bell-station","seq":6,"give_kind_id":"combat-boss","detail":"a great dreugh nesting in the tallest spire","count":1,"reward_kind_id":"boss-chest"}

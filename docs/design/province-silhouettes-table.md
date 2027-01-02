@@ -199,6 +199,7 @@ designs; never edited by hand. The measure and the pass marks are in [province-s
 | Ka-Asei | stilt and reed | cluster | the mast of the highest boat | Three Caps, 0.25 |
 | Lujei Ferry | stilt and reed | palisade | the blade of the first oar | Ashfall Cut, 0.41 |
 | Naxan | stilt and reed | long-roof | a raised smoke-ridge halfway along the thatch | Hirecan, 0.78 |
+| Ror-Tzel | stilt and reed | tower | a lantern in the point of three stacked reed rooms | Forty Doors, 0.71 |
 | Nundi | stilt and stake | line | the bare stakes over the oldest roof | Coiled Mound, 0.50 |
 | Ashgate Landing | stone and mud | hull | a moored barge as large as the houses | Marque Landing, 0.59 |
 | Julo | stone and mud | line | an oven-shaped ferry hut at the water end | Kitsa Burrow, 0.63 |
@@ -253,7 +254,6 @@ designs; never edited by hand. The measure and the pass marks are in [province-s
 | Wreck of the Tidewarden | wreck | hull | gulls along a rail as white as the sand | Fort Thornmoth, 0.58 |
 | Acra-Tiin | wreck timber | hull | a rudder standing up at each roof end | Toklea, 0.68 |
 | Alten Corimont | wreck timber | hull | the beached ship's three masts with lamps in the tops | Acra-Tiin, 0.65 |
-| Bell Station | wreck timber | bell | the bronze bell, as tall as a house | Surkina, 0.56 |
 | Capstan House | wreck timber | gabled | the steep roof of the cabin on its runners | Ayiin, 0.70 |
 | Chasepoint | wreck timber | hull | a gilded stern gallery with three rows of lit windows | Marshgate Watch, 0.66 |
 | Hollow Tide Camp | wreck timber | saddle | a longboat hung as a roof between two rocks | Gul-Tej, 0.49 |

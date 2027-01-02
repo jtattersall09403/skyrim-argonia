@@ -18,7 +18,7 @@
 {"place_id":"cave-11-m71","stop_place_id":"aroxhu","travel_mode_id":"rootworm","foot_m":912,"way":"marsh","remote":0,"why":"912 m across the marsh on foot from the rootworm stop at Aroxhu"}
 {"place_id":"cave-m32-m92","stop_place_id":"aphon-belvedere","travel_mode_id":"boat","foot_m":373,"way":"marsh","remote":0,"why":"373 m across the marsh on foot from the boat stop at Bramman's Watch"}
 {"place_id":"chasepoint","stop_place_id":"soulrest","travel_mode_id":"boat","foot_m":638,"way":"marsh","remote":0,"why":"638 m across the marsh on foot from the boat stop at Soulrest"}
-{"place_id":"echo-deep","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":439,"way":"dive","remote":0,"why":"439 m down through the water from the boat stop at Bell Station"}
+{"place_id":"echo-deep","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":439,"way":"dive","remote":0,"why":"439 m down through the water from the boat stop at Ror-Tzel"}
 {"place_id":"estate-15-m110","stop_place_id":"lilmoth","travel_mode_id":"boat","foot_m":326,"way":"road","remote":0,"why":"326 m by road from the boat stop at Lilmoth"}
 {"place_id":"estate-23-m106","stop_place_id":"nundi","travel_mode_id":"boat","foot_m":504,"way":"marsh","remote":0,"why":"504 m across the marsh on foot from the boat stop at Nundi"}
 {"place_id":"farm-14-m112","stop_place_id":"lilmoth","travel_mode_id":"boat","foot_m":371,"way":"road","remote":0,"why":"371 m by road from the boat stop at Lilmoth"}
@@ -32,7 +32,7 @@
 {"place_id":"farm-m6-m64","stop_place_id":"jal-veesa","travel_mode_id":"rootworm","foot_m":294,"way":"marsh","remote":0,"why":"294 m across the marsh on foot from the rootworm stop at Jal-Veesa"}
 {"place_id":"fort-chalkmoth","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":170,"way":"marsh","remote":0,"why":"170 m across the marsh on foot from the boat stop at Noota Nara"}
 {"place_id":"fort-gysilla","stop_place_id":"truowa","travel_mode_id":"boat","foot_m":358,"way":"water","remote":0,"why":"358 m over the water from the boat stop at Truowa"}
-{"place_id":"fort-reedmoth","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":800,"way":"marsh","remote":0,"why":"800 m across the marsh on foot from the boat stop at Bell Station"}
+{"place_id":"fort-reedmoth","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":800,"way":"marsh","remote":0,"why":"800 m across the marsh on foot from the boat stop at Ror-Tzel"}
 {"place_id":"fort-rustmoth","stop_place_id":"slough-point","travel_mode_id":"coach","foot_m":135,"way":"marsh","remote":0,"why":"135 m across the marsh on foot from the coach stop at Slough Point"}
 {"place_id":"fort-shellmoth","stop_place_id":"soulrest","travel_mode_id":"boat","foot_m":210,"way":"road","remote":0,"why":"210 m by road from the boat stop at Soulrest"}
 {"place_id":"fort-silvermoth","stop_place_id":"olvani","travel_mode_id":"boat","foot_m":455,"way":"marsh","remote":0,"why":"455 m across the marsh on foot from the boat stop at Olvani"}
@@ -167,7 +167,7 @@
 {"place_id":"sal-axan","stop_place_id":"uluo","travel_mode_id":"boat","foot_m":564,"way":"marsh","remote":0,"why":"564 m across the marsh on foot from the boat stop at Uluo"}
 {"place_id":"seafalls-lighthouse","stop_place_id":"seafalls","travel_mode_id":"boat","foot_m":139,"way":"marsh","remote":0,"why":"139 m across the marsh on foot from the boat stop at Seafalls"}
 {"place_id":"shipwreck-0-m111","stop_place_id":"mir-xal","travel_mode_id":"boat","foot_m":798,"way":"dive","remote":0,"why":"798 m down through the water from the boat stop at Mir-Xal"}
-{"place_id":"shipwreck-25-m111","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":573,"way":"dive","remote":0,"why":"573 m down through the water from the boat stop at Bell Station"}
+{"place_id":"shipwreck-25-m111","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":573,"way":"dive","remote":0,"why":"573 m down through the water from the boat stop at Ror-Tzel"}
 {"place_id":"shipwreck-25-m95","stop_place_id":"archon","travel_mode_id":"boat","foot_m":438,"way":"marsh","remote":0,"why":"438 m across the marsh on foot from the boat stop at Archon"}
 {"place_id":"shipwreck-32-m62","stop_place_id":"thorn","travel_mode_id":"boat","foot_m":300,"way":"dive","remote":0,"why":"300 m down through the water from the boat stop at Thorn"}
 {"place_id":"shipwreck-33-m67","stop_place_id":"thorn","travel_mode_id":"boat","foot_m":652,"way":"dive","remote":0,"why":"652 m down through the water from the boat stop at Thorn"}
@@ -180,12 +180,12 @@
 {"place_id":"siluo","stop_place_id":"truowa","travel_mode_id":"boat","foot_m":786,"way":"marsh","remote":0,"why":"786 m across the marsh on foot from the boat stop at Truowa"}
 {"place_id":"southwatch-keep","stop_place_id":"lilmoth","travel_mode_id":"boat","foot_m":583,"way":"road","remote":0,"why":"583 m by road from the boat stop at Lilmoth"}
 {"place_id":"sunken-ruin-23-m112","stop_place_id":"lilmoth","travel_mode_id":"boat","foot_m":767,"way":"dive","remote":0,"why":"767 m down through the water from the boat stop at Lilmoth"}
-{"place_id":"sunken-ruin-24-m109","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":625,"way":"dive","remote":0,"why":"625 m down through the water from the boat stop at Bell Station"}
-{"place_id":"sunken-ruin-27-m111","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":450,"way":"dive","remote":0,"why":"450 m down through the water from the boat stop at Bell Station"}
-{"place_id":"sunken-ruin-28-m103","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":548,"way":"dive","remote":0,"why":"548 m down through the water from the boat stop at Bell Station"}
+{"place_id":"sunken-ruin-24-m109","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":625,"way":"dive","remote":0,"why":"625 m down through the water from the boat stop at Ror-Tzel"}
+{"place_id":"sunken-ruin-27-m111","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":450,"way":"dive","remote":0,"why":"450 m down through the water from the boat stop at Ror-Tzel"}
+{"place_id":"sunken-ruin-28-m103","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":548,"way":"dive","remote":0,"why":"548 m down through the water from the boat stop at Ror-Tzel"}
 {"place_id":"sunken-ruin-30-m101","stop_place_id":"archon","travel_mode_id":"boat","foot_m":468,"way":"dive","remote":0,"why":"468 m down through the water from the boat stop at Archon"}
-{"place_id":"sunken-ruin-30-m108","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":118,"way":"dive","remote":0,"why":"118 m down through the water from the boat stop at Bell Station"}
-{"place_id":"sunken-ruin-31-m110","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":324,"way":"dive","remote":0,"why":"324 m down through the water from the boat stop at Bell Station"}
+{"place_id":"sunken-ruin-30-m108","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":118,"way":"dive","remote":0,"why":"118 m down through the water from the boat stop at Ror-Tzel"}
+{"place_id":"sunken-ruin-31-m110","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":324,"way":"dive","remote":0,"why":"324 m down through the water from the boat stop at Ror-Tzel"}
 {"place_id":"surkina","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":678,"way":"road","remote":0,"why":"678 m by road from the boat stop at Stormhold"}
 {"place_id":"tapauo","stop_place_id":"uluo","travel_mode_id":"boat","foot_m":365,"way":"marsh","remote":0,"why":"365 m across the marsh on foot from the boat stop at Uluo"}
 {"place_id":"tarak-shan","stop_place_id":"estate-16-m108","travel_mode_id":"boat","foot_m":957,"way":"marsh","remote":0,"why":"957 m across the marsh on foot from the boat stop at Silt-Orrel Estate"}

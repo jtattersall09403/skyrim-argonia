@@ -58,16 +58,16 @@
 {"region_id":"barsaebica","race_id":"OrcRace","share":0.0,"why":"Nothing on this frontier brings them to live here.","cites":"region_note:barsaebica/people","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"barsaebica","race_id":"RedguardRace","share":0.0,"why":"Nothing on this frontier brings them to live here.","cites":"region_note:barsaebica/people","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"barsaebica","race_id":"WoodElfRace","share":0.0,"why":"Nothing on this frontier brings them to live here.","cites":"region_note:barsaebica/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"ArgonianRace","share":0.8,"why":"The bell-divers and their Archein-line steward.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"BretonRace","share":0.0,"why":"No diver or specialist of Bell Station is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"DarkElfRace","share":0.0,"why":"No diver or specialist of Bell Station is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"HighElfRace","share":0.0,"why":"No diver or specialist of Bell Station is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"ImperialRace","share":0.0,"why":"No diver or specialist of Bell Station is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"KhajiitRace","share":0.2,"why":"The Khajiit cook of Bell Station.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"NordRace","share":0.0,"why":"No diver or specialist of Bell Station is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"OrcRace","share":0.0,"why":"No diver or specialist of Bell Station is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"RedguardRace","share":0.0,"why":"No diver or specialist of Bell Station is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"benthic-yobesh","race_id":"WoodElfRace","share":0.0,"why":"No diver or specialist of Bell Station is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"ArgonianRace","share":0.8,"why":"The divers and their steward.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"BretonRace","share":0.0,"why":"No diver or specialist of Ror-Tzel is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"DarkElfRace","share":0.0,"why":"No diver or specialist of Ror-Tzel is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"HighElfRace","share":0.0,"why":"No diver or specialist of Ror-Tzel is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"ImperialRace","share":0.0,"why":"No diver or specialist of Ror-Tzel is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"KhajiitRace","share":0.2,"why":"The Khajiit cook of Ror-Tzel.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"NordRace","share":0.0,"why":"No diver or specialist of Ror-Tzel is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"OrcRace","share":0.0,"why":"No diver or specialist of Ror-Tzel is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"RedguardRace","share":0.0,"why":"No diver or specialist of Ror-Tzel is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"benthic-yobesh","race_id":"WoodElfRace","share":0.0,"why":"No diver or specialist of Ror-Tzel is of this people.","cites":"place_note:bell-station/people","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","race_id":"ArgonianRace","share":0.85,"why":"Lukiul, Naka-Desh and Hutan-Tzel.","cites":"region_note:blackwood/people","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","race_id":"BretonRace","share":0.0,"why":"No road or history of the Blackwood brings them to live here.","cites":"region_note:blackwood/people","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"blackwood","race_id":"DarkElfRace","share":0.0,"why":"No road or history of the Blackwood brings them to live here.","cites":"region_note:blackwood/people","statement_tier_id":"EXTRAPOLATED"}

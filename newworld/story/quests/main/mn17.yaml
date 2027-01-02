@@ -101,7 +101,7 @@ actionPlan:
   reason: past the rearguard and into the gallery
 - skill: Alchemy
   use: brew-or-buy-a-potion
-  reason: 'waterbreathing for the dive: the Diver''s Necklace from MN13, a potion brewed or bought from Bell Station''s steward;
+  reason: 'waterbreathing for the dive: the Diver''s Necklace from MN13, a potion brewed or bought from Ror-Tzel''s steward;
     a spell, an enchantment or an Argonian body serves as well'
 truth:
 - id: t1
@@ -154,7 +154,7 @@ facts:
   from: t5
 - id: fact.mn17.way-back
   claim: 'The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon
-    and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower
+    and Lilmoth to Ror-Tzel, then down the sunken stair and south-west, over the trench and past the wreck with the crane, to the tower
     with its top broken off.'
   from: t5
 - id: fact.mn17.dreamers
@@ -376,7 +376,7 @@ placements:
 - ref: marker.mn13.bell-station
   kind: marker
   enabled: true
-  name: Bell Station
+  name: Ror-Tzel
   base:
     kind: existing_base
     id: Skyrim.esm:000034
@@ -1036,7 +1036,7 @@ stages:
         to: sunken-ruin-23-m112
         way: swim
         heading: south-west
-        note: down through the hole in the rock under the bell and along the weighted rope to a ledge, then high over a black
+        note: down the stone stair under the divers' house to the ledge where it ends, then high over a black
           trench and past the wreck with the crane to the farthest tower, the one with its top broken off
   objectives:
   - id: gate20
@@ -1070,7 +1070,7 @@ stages:
   - skill: Alchemy
     use: brew-or-buy-a-potion
     target: the dive
-    note: the Diver's Necklace from MN13, or waterbreathing brewed or bought from the steward of Bell Station; a spell, an
+    note: the Diver's Necklace from MN13, or waterbreathing brewed or bought from the steward of Ror-Tzel; a spell, an
       enchantment or an Argonian body serves as well
   approaches:
   - id: fight
@@ -1089,14 +1089,13 @@ stages:
   journalText: 'I have the weapon that goes with my rank. Never-Writes-Twice wants me to open the Kings'' Gate, use the Eye
     where it sits and never lift it, and then bring the stones back to her. She says that the Unbound have never been near
     Teku-Sul. If Cuts-the-Old-Knot does get in my way, I''m supposed to kill her and not listen to her at all. I go back the
-    way I went before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down
-    the weighted rope under the bell. From the ledge I swim south-west, high over the black trench and past the wreck with the crane, to the tower with its top broken off. The gate is at the bottom, beyond the east halls. I''ll need the necklace
+    way I went before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Ror-Tzel, then down the stone stair into the sea under the divers'' house. From the ledge I swim south-west, high over the black trench and past the wreck with the crane, to the tower with its top broken off. The gate is at the bottom, beyond the east halls. I''ll need the necklace
     or some other way to breathe down there.'
   information:
     going: The Eye of Argonia, the old kings' jewel, is at the Root under the sea, where the roots of every Hist meet, and
       it can heal every sick tree. The Kings' Gate in Teku-Sul Spire shuts it in, and the three seal-stones open that. The
       order has sent me to open the gate and heal the trees with the Eye.
-    next: Go by Bell Station down to Teku-Sul Spire and on to the Kings' Gate.
+    next: Go by Ror-Tzel down to Teku-Sul Spire and on to the Kings' Gate.
     ways: The dive needs waterbreathing for anyone but an Argonian. Whoever is in the halls can be fought or passed unseen.
     carriers:
     - know: the order
@@ -1437,7 +1436,7 @@ topics:
     and every sick tree in the marsh will heal. Do not lift it; lifted, it cuts every tree off from the rest for good. Then
     take the stones out of the gate and bring them to her, so that it stays shut. The Unbound have never been near Teku-Sul,
     so the player will be there first. If Cuts-the-Old-Knot does turn up, don''t listen to her. Kill her. The player knows
-    the way: Tsonac, Thorn, then the boats by Archon and Lilmoth to Bell Station, down the weighted rope and south-west over
+    the way: Tsonac, Thorn, then the boats by Archon and Lilmoth to Ror-Tzel, down the sunken stair and south-west over
     the trench and past the wreck with the crane to the tower with its top broken off, and the gate is at the bottom past the east halls.
     A Ka-Deelith carries a pike that heals the one who strikes with it, or a pair of claws that strike with lightning; which
     will it be? Checks: the player has all three stones. Does: sets stage 10.'
@@ -1550,8 +1549,8 @@ topics:
   - 25
   essential: false
   intent: 'Never-Writes-Twice, asked again for the order. Tells: open the gate with the stones, use the Eye where it sits,
-    never lift it, bring the stones back. If Cuts-the-Old-Knot is there, kill her and don''t listen. Bell Station first, by
-    Thorn, Archon and Lilmoth, then the rope, then south-west over the trench and past the wreck with the crane to the broken tower. Does:
+    never lift it, bring the stones back. If Cuts-the-Old-Knot is there, kill her and don''t listen. Ror-Tzel first, by
+    Thorn, Archon and Lilmoth, then the sunken stair, then south-west over the trench and past the wreck with the crane to the broken tower. Does:
     nothing.'
   uses:
   - fact.mn17.order
@@ -1844,7 +1843,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Cuts-the-Old-Knot. Tells: in a boat of their own, at night, round the far side of the spires from the bell, so
+  intent: 'Cuts-the-Old-Knot. Tells: in a boat of their own, at night, round the far side of the spires from the divers'' house, so
     the divers don''t know either. Does: nothing.'
   uses:
   - fact.mn17.unseen-here
@@ -1989,7 +1988,7 @@ playerStart:
 - Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
 - the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
 - Ennodius Vanin, the Collector
-- the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+- the marker stone's drowned spires off Lilmoth and the divers of Ror-Tzel
 - Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
 - 'the three seal-stones that open the Kings'' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the
   deepest hall of Vorannuhl'
