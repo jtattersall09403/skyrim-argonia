@@ -4142,10 +4142,6 @@
      "kind": "combat-creature",
      "detail": "two young crocodiles in the end of the pool below the ninth leaf and two mudcrabs on its bank, far from the flower",
      "count": 4,
-     "setting": "nearby",
-     "spot": "the end of the pool under the ninth leaf",
-     "bearing_deg": 95,
-     "distance_m": 177,
      "reward": "treasure"
     },
     {
@@ -4757,7 +4753,8 @@
     {
      "kind": "treasure",
      "detail": "the sap-takers' knapsack and their jars of sap inside the crocodile",
-     "count": 1
+     "count": 1,
+     "setting": "nearby"
     },
     {
      "kind": "treasure",

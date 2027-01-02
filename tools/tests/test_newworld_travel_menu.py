@@ -22,7 +22,8 @@ def test_every_walk_spot_is_a_menu_button_and_the_start_ids_agree():
     from tools.newworld import teleports as tp
     doc = json.loads(T.MENU.read_text())
     cells = {b["cell"] for p in doc["pages"].values() for b in p["buttons"] if "cell" in b}
-    assert {s["name"] for s in tp.SPOTS} <= cells
+    assert {s["name"] for s in tp.SPOTS if not s.get("now")} <= cells
+    assert {tp.coc_name(s["now"]) for s in tp.SPOTS if s.get("now")} <= cells      # a place built in the spot's cell has its button
     from tools.newworld import idspace
     cs = (T.REPO / "tools/ArgoniaPlugin/NewWorldTravel.cs").read_text()
     psc = (T.REPO / "papyrus/ARG_QF_MQ101.psc").read_text()

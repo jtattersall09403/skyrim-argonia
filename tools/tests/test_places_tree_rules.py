@@ -23,4 +23,4 @@ def test_tree_notes_set_the_types_sink_window(tmp_path):
     rows = [json.loads(ln) for ln in db.read_text().splitlines()]
     assert rows[0]["sink_lo_m"] == 0.32 and rows[1] == {"id": "other", "form_key": "000001:x.esp", "sink_m": 0.2}
     replies = [n["reply"] for n in N.read("x", tmp_path)]
-    assert all("was 0.1 m and is now 0.32 to 0.4 m" in r and "all 2 of them" in r for r in replies)
+    assert all("was 0.1 m and is now 0.32 to 0.4 m" in r and "2 of them stand in the world" in r for r in replies)

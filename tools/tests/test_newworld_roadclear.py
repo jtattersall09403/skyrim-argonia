@@ -229,9 +229,9 @@ def test_edits_drop_the_plants_the_road_pieces_clear(tmp_path):
     from tools.newworld.place import edits as E
     placed = tmp_path / "patch/flora"
     placed.mkdir(parents=True)
-    rows = [{"base": "B:a", "x": 10.0, "y": 10.0, "z": 0.0, "cell": [0, 0], "cls": "fern", "id": "flora/0,0/aaaaaaaaaa",
+    rows = [{"base": "B:a", "x": 10.0, "y": 10.0, "z": 0.0, "cell": [0, 0], "cls": "fern", "db": "a", "id": "flora/0,0/aaaaaaaaaa",
              "pos": [10.0, 10.0, 0.0], "rot": [0, 0, 0], "scale": 1.0, "fid": "000001"},
-            {"base": "B:a", "x": 20.0, "y": 20.0, "z": 0.0, "cell": [0, 0], "cls": "fern", "id": "flora/0,0/bbbbbbbbbb",
+            {"base": "B:a", "x": 20.0, "y": 20.0, "z": 0.0, "cell": [0, 0], "cls": "fern", "db": "a", "id": "flora/0,0/bbbbbbbbbb",
              "pos": [20.0, 20.0, 0.0], "rot": [0, 0, 0], "scale": 1.0, "fid": "000002"}]
     (placed / "cy+000.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     (placed / "manifest.json").write_text(json.dumps({"key": "k", "refs": 2}))

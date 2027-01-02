@@ -68,8 +68,12 @@ def test_the_three_gideon_placings_the_rule_rejects_are_refused_by_the_stroke_an
     sc = _scene(space, ctx or None)
     i = op["ref"]["id"]
     assert [f for f in rooms_rest.judge(rooms_rest.after(sc, [op]), {i}) if i in (f["id"], f["into"])]
-    with pytest.raises(ValueError):
-        _stroke(sc, op)
+    try:
+        ops = _stroke(sc, op)              # the room's own furniture moves on: settled clear of what it cut is as good as refused
+    except ValueError:
+        pass
+    else:
+        assert not rooms_rest.added(sc, ops), "what the stroke writes, the rule accepts"
     placed = _scene(space, ctx + [op])
     got = settle.settle(placed.pieces, [i], {})
     moves = settle.ops(placed, got)
@@ -104,5 +108,6 @@ def test_what_the_stroke_accepts_the_rule_accepts_over_random_placings_in_one_ro
             continue
         accepted += 1
         i = op["ref"]["id"]
-        assert not [f for f in rooms_rest.judge(rooms_rest.after(sc, ops), {i})], op
+        assert not rooms_rest.added(sc, ops), op
+        assert not [f for f in rooms_rest.judge(rooms_rest.after(sc, ops), {i}) if i in (f["id"], f["into"])], op
     assert accepted

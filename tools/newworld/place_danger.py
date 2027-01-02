@@ -262,8 +262,8 @@ def problems(w) -> list[str]:
                        f"{c.natural_band_id}")
         enc = {e.give_seq: e for e in w.rows("place_encounter", place_id=p.id)}
         near = [g for g in fights if g.setting == "nearby"]
-        if near and fam[p.place_kind_id] != "settlement":
-            bad.append(f"{p.id}: a nearby fight at a {p.place_kind_id}: an encounter stands near a settlement")
+        if near and r.disposition_id in ("hostile", "abandoned"):
+            bad.append(f"{p.id}: a nearby fight at a {r.disposition_id} {p.place_kind_id}: an encounter stands near a place that people live in")
         loot = {g.give_kind_id: g for g in gs if g.give_kind_id not in COMBAT and g.setting == "nearby"}
         for g in near:
             e = enc.get(g.seq)

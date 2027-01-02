@@ -4042,11 +4042,7 @@
      "kind": "combat-creature",
      "detail": "crocodiles in the shallows before the hole",
      "count": 3,
-     "reward": "unique-item",
-     "setting": "nearby",
-     "spot": "the shallows at the foot of the bank, before the round hole",
-     "bearing_deg": 60,
-     "distance_m": 40
+     "reward": "unique-item"
     },
     {
      "kind": "combat-creature",

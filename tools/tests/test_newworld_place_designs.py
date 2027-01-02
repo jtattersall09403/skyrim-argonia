@@ -39,13 +39,14 @@ def test_a_place_without_a_design_is_caught():
 
 
 def test_our_copy_of_the_register_takes_its_rows_and_our_places(tmp_path):
-    kits = [{"id": "x", "name": "Ex", "kind": "family", "places": ["gone", "drawn"], "owed": [1], "state": "planned"},
-            {"id": "town", "name": "Town", "kind": "city", "places": ["new"]}]
+    kits = [{"id": "x", "name": "Ex", "kind": "family", "places": ["gone", "drawn"], "owed": [1], "state": "planned", "models": 1240},
+            {"id": "town", "name": "Town", "kind": "city", "places": ["new"], "models": ["town:"]}]
     d = [design("new", "d0,20,9", method="kit", kits=[{"kit": "x", "part": "the z set"}]), design("gone", "d0,20,9", method="kit", kits=[{"kit": "y"}])]
     out = tmp_path / "kits.jsonl"
     assert pd.sync_kits(d, kits, out) == 2 and pd.sync_kits(d, kits, out) == 0
     x, town = pd.lines(out)
     assert x == {"id": "x", "name": "Ex", "kind": "family", "places": ["drawn", "new"], "state": "planned"}
+    assert pd.owner({"namespace": "town", "kit": "Wall"}, [x, town]) == "town"      # a count of models is no name to own by
     assert town["places"] == ["new"]                             # a city's row says its own places
 
 

@@ -131,7 +131,8 @@ def sync_kits(designs: list[dict], kits: list[dict], path: Path = KITS) -> int:
     """Write our copy of the register. The count of rows that changed."""
     was = {k["id"]: k for k in lines(path)}
     want = kit_places(designs, kits)
-    new = [{f: v for f, v in k.items() if f not in ("owed", "borrows")} | {"places": want[k["id"]]} for k in kits]
+    new = [{f: v for f, v in k.items() if f not in ("owed", "borrows") and (f != "models" or isinstance(v, list))}
+           | {"places": want[k["id"]]} for k in kits]       # `models`: the names its statics start with; a bare count is no name
     path.write_text("".join(json.dumps(k, ensure_ascii=False) + "\n" for k in new), encoding="utf-8")
     return sum(was.get(k["id"]) != k for k in new) + len(was.keys() - {k["id"] for k in new})
 

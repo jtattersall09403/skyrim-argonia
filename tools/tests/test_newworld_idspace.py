@@ -66,7 +66,8 @@ def test_every_allocators_own_constants_are_its_row_of_the_table():
     assert {k: span(v) for k, v in doc["blocks"].items()} == {k: I.SPAN[k] for k in I.REGISTRY}
     assert span(doc["seeded"]) == I.SPAN["seeded"]
     text = (CS / "FormIds.cs").read_text(encoding="utf-8")
-    blocks = {k: (int(a, 16), int(b, 16)) for k, a, b in re.findall(r'\("(\w+)", (0x[0-9A-F]+), (0x[0-9A-F]+)\)', text)}
+    world = text[text.index(" WorldBlocks ="):text.index(" PlacesBlocks =")]      # the places' own file has blocks of its own
+    blocks = {k: (int(a, 16), int(b, 16)) for k, a, b in re.findall(r'\("(\w+)", (0x[0-9A-F]+), (0x[0-9A-F]+)\)', world)}
     assert blocks == {k: I.SPAN[k] for k in I.REGISTRY}
     assert tuple(int(x, 16) for x in re.search(r"WorldSeeded = \((0x[0-9A-F]+), (0x[0-9A-F]+)\)", text).groups()) == I.SPAN["seeded"]
 
@@ -137,10 +138,10 @@ def test_a_reference_on_a_navmesh_id_is_named_twice_over(tmp_path):
 
 def test_one_id_in_two_producers_shards_and_an_id_in_no_range_are_named(tmp_path):
     p = plugin(tmp_path, [0x200010, 0x200011])
-    shard(p / "refs/reeds", 3, [0x200011, 0x740000, 0x000810])
+    shard(p / "refs/reeds", 3, [0x200011, 0x740000, 0x000830])
     bad, _ = I.faults(p)
     assert any("refs/reeds" in b and "used twice" in b and "200011 (held by references of refs/flora)" in b for b in bad)
-    assert any("refs/reeds" in b and "outside its range" in b and "740000 (counted's)" in b and "000810 (no allocator's)" in b for b in bad)
+    assert any("refs/reeds" in b and "outside its range" in b and "740000 (counted's)" in b and "000830 (no allocator's)" in b for b in bad)
     assert any("counted in shard order" in b and "used twice" in b for b in bad)      # 740000 is the first counted id
 
 

@@ -87,7 +87,8 @@ SPOTS = [
     {"name": "ANWSpotHostileNpcs", "what": "a hostile people band: Chixathe Mesa", "near": [17, -133]},
     {"name": "ANWSpotSwampHarvest", "what": "harvestable plants: Ultherus Swamp", "near": [13, -183]},
     {"name": "ANWSpotDry", "what": "a dry region: Aunike Ridge scrub", "near": [-20, -163]},
-    {"name": "ANWSpotSeaShore", "what": "a sea shore: Hatandros Bight beach", "near": [61, -133]},
+    {"name": "ANWSpotSeaShore", "what": "a sea shore: Hatandros Bight beach", "near": [61, -133],
+     "now": "ysan"},   # built since in that very cell: its own button lands there, and the row keeps the markers' count
     {"name": "ANWSpotLakeUlaish", "what": "a lake shore: Lake Ulaish", "near": [18, -169]},
     {"name": "ANWSpotBarsaebica", "what": "a cool fen: Barsaebica", "near": [-26, -117]},
     {"name": "ANWSpotKotherra", "what": "red mud mangroves: Kotherra Mangroves", "near": [-50, -160]},
