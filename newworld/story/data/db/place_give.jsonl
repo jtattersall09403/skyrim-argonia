@@ -1238,7 +1238,7 @@
 {"place_id":"outpost-m11-m63","seq":0,"give_kind_id":"player-home","detail":"the boat on the third leaf, where the wardens slept before they had the flower, with a dry bunk, a chest and a lantern, for any player who wants it","count":1}
 {"place_id":"outpost-m11-m63","seq":1,"give_kind_id":"fishing","detail":"long lines and spears at the edge of the first leaf, over the deep part of the pool","count":1}
 {"place_id":"outpost-m11-m63","seq":2,"give_kind_id":"cooking-pot","detail":"the eel pot by the smoke rack on the first leaf","count":1}
-{"place_id":"outpost-m11-m63","seq":3,"give_kind_id":"combat-creature","detail":"two young crocodiles in the end of the pool below the ninth leaf and two mudcrabs on its bank, far from the flower","count":4,"reward_kind_id":"treasure","setting":"nearby","spot":"the end of the pool under the ninth leaf","bearing_deg":95.0,"distance_m":177.0}
+{"place_id":"outpost-m11-m63","seq":3,"give_kind_id":"combat-creature","detail":"two young crocodiles in the end of the pool below the ninth leaf and two mudcrabs on its bank, far from the flower","count":4,"reward_kind_id":"treasure"}
 {"place_id":"outpost-m11-m63","seq":4,"give_kind_id":"combat-creature","detail":"two small blind slaughterfish by the sunken strongbox in the lake in the cave","count":2,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"outpost-m11-m63","seq":5,"give_kind_id":"treasure","detail":"a strongbox on the bottom of the lake in the cave, which fell in with the roof, with a silver ring, coin, two healing potions and a good steel dagger","count":1}
 {"place_id":"outpost-m13-m65","seq":0,"give_kind_id":"trader-general","detail":"the cook's stall in the barge's hold: cooked fish and stew that restore health, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and cooking herbs that are alchemy ingredients","count":1}
@@ -1319,7 +1319,7 @@
 {"place_id":"outpost-m20-m77","seq":1,"give_kind_id":"trader-hunter","detail":"the uncle sells scaled crocodile armour in every size, hide, bows, arrows and smoked meat, and buys relics from diggers, in the shop on the deck","count":1}
 {"place_id":"outpost-m20-m77","seq":2,"give_kind_id":"tanning-rack","detail":"a tanning rack beside the bark vats at the end of the deck","count":1}
 {"place_id":"outpost-m20-m77","seq":3,"give_kind_id":"fishing","detail":"lines and a bait barrel on the river side of the deck","count":1}
-{"place_id":"outpost-m20-m77","seq":4,"give_kind_id":"combat-creature","detail":"crocodiles in the shallows before the hole","count":3,"reward_kind_id":"unique-item","setting":"nearby","spot":"the shallows at the foot of the bank, before the round hole","bearing_deg":60.0,"distance_m":40.0}
+{"place_id":"outpost-m20-m77","seq":4,"give_kind_id":"combat-creature","detail":"crocodiles in the shallows before the hole","count":3,"reward_kind_id":"unique-item"}
 {"place_id":"outpost-m20-m77","seq":5,"give_kind_id":"combat-creature","detail":"a crocodile on the gravel bar","count":1,"reward_kind_id":"treasure","setting":"nearby","spot":"the gravel bar, downstream of the deck","bearing_deg":90.0,"distance_m":120.0}
 {"place_id":"outpost-m20-m77","seq":6,"give_kind_id":"treasure","detail":"a boatman's oilskin bag under the ribs of a wreck on the gravel bar","count":1,"setting":"nearby"}
 {"place_id":"outpost-m21-m74","seq":0,"give_kind_id":"trainer","detail":"Journeyman Sneak, taught between the willows by the border scout","count":1}
@@ -1369,7 +1369,7 @@
 {"place_id":"outpost-m6-m66","seq":4,"give_kind_id":"cooking-pot","detail":"Paa-shei's pot beside the door of the house","count":1}
 {"place_id":"outpost-m6-m66","seq":5,"give_kind_id":"tanning-rack","detail":"a tanning rack behind the house","count":1}
 {"place_id":"outpost-m6-m66","seq":6,"give_kind_id":"combat-foes","detail":"three Unbound sap-takers in the hollow of the great wooden crocodile, over the rise to the west","count":3,"reward_kind_id":"treasure","setting":"nearby","spot":"the hollow of the great wooden crocodile, over the rise by the western water","bearing_deg":265.0,"distance_m":186.0}
-{"place_id":"outpost-m6-m66","seq":7,"give_kind_id":"treasure","detail":"the sap-takers' knapsack and their jars of sap inside the crocodile","count":1}
+{"place_id":"outpost-m6-m66","seq":7,"give_kind_id":"treasure","detail":"the sap-takers' knapsack and their jars of sap inside the crocodile","count":1,"setting":"nearby"}
 {"place_id":"outpost-m6-m66","seq":8,"give_kind_id":"treasure","detail":"rings, coin, lockpicks, a flute and a spoon, left as offerings in the closed hands of the root room under the twentieth figure","count":1}
 {"place_id":"outpost-m7-m77","seq":0,"give_kind_id":"unique-item","detail":"the Shed-Scale Coat, a robe sewn with wamasu scale whose wearer casts Destruction spells for less magicka, on the high shelf of the last cavern","count":1}
 {"place_id":"outpost-m7-m77","seq":1,"give_kind_id":"combat-boss","detail":"the mother of the oldest nest, on the shelf of the last cavern","count":1,"reward_kind_id":"unique-item"}
@@ -1995,7 +1995,7 @@
 {"place_id":"ysan","seq":1,"give_kind_id":"cooking-pot","detail":"landing cook-fire","count":1}
 {"place_id":"ysan","seq":2,"give_kind_id":"free-bed","detail":"a spare bed in the lime-burner's tent that any traveller may use","count":1}
 {"place_id":"ysan","seq":3,"give_kind_id":"unique-item","detail":"the giant's other eye, a disc of green stone worn at the neck, on a block in the dry room under the jetty","count":1}
-{"place_id":"ysan","seq":4,"give_kind_id":"combat-boss","detail":"a dreugh in the flooded hall under the jetty","count":1,"reward_kind_id":"unique-item"}
+{"place_id":"ysan","seq":4,"give_kind_id":"combat-boss","detail":"a dreugh in the flooded hall under the jetty","count":1,"reward_kind_id":"unique-item","setting":"interior"}
 {"place_id":"ysan","seq":5,"give_kind_id":"treasure","detail":"smugglers' stashed goods in a hollow under the jetty, on the side away from the tents","count":1}
 {"place_id":"yulca","seq":0,"give_kind_id":"boat-stop","detail":"raft-masters at the town docks","count":1}
 {"place_id":"yulca","seq":1,"give_kind_id":"trader-general","detail":"a Dunmer chandler selling wreck-salvage (weapons, armour and tools off the wrecks), Dunmer chitin and Morrowind potions, rope and lake fish","count":1}
