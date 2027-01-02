@@ -38,13 +38,13 @@ The lake monsters are measured against the lake bed's rule, not against the buil
 | What | For |
 |---|---|
 | How long the bowl's gate takes to close | Puzzle 2. The gate is 8 metres from the bowl, just over a second at a sprint. If it takes more than a second to close, the bowl goes further back |
-| On the model: how much of the archer shows over her nest's rim from the gate and from the floor, and that her line through the gate covers the east half of the bowl and not the west | Puzzles 2 and 3 |
+| On the model: how much of the archer shows over her nest's rim from the gate and from the floor, that her line through the gate covers the east half of the bowl and not the west, and that somebody in the west half can't see her nest or the west end of the stage | Puzzles 2 and 3 |
 | On the model: what can be seen of the gallery's floor through his eyes. Widen the eyes if the whole picture doesn't show | Puzzle 6 |
 | On the model: that a straight line from the raft room's top step to the priest's ledge ends at the rock or at him (Whirlwind Sprint) | Puzzle 5 |
 | How deep the water has to be to break a fall of 25 metres | The jump from the ledge at low |
 | What the slime's and the wamasu's blows look like, by watching each one | The "looks like" columns in the design, which the page's advice rests on |
 
-**Who works what.** The lever block runs the bowl (a space over its west half, five seconds, then the swap to the full bowl with the gate left up), the worn step beyond that gate, and the archer's move to the bend. Script A runs the raft and its rope, which is part of the raft's model in two states, taut and slack. The knot can be pressed only once the player has stood at the flooded room's gate with the water high, which is another space for the lever block.
+**Who works what.** The lever block runs the bowl (a space over its west half, five seconds, then the swap to the full bowl with the gate left up), the worn step beyond that gate, and the archer's move from her nest to the west end of the stage. The swap to the full bowl sets that off, or the foot of either steps if the player got through on a shout. Script A runs the raft and its rope, which is part of the raft's model in two states, taut and slack. Several loose ropes lie on the raft. The knot is offered only once the player has stood at the flooded room's gate with the water high, which is another space for the lever block.
 
 **What's held already:** the necklace for breathing water in the dry store is Skyrim's `EnchNecklaceWaterbreathing` (`0FC067`) under our name. The one under the picture's stone is `EnchNecklaceResistShock`: read each strength's figure in the records and take the one nearest to a third. Two sets of abilities on the mod's creatures haven't been read (the voriplasm's "Flame Atronach abilities" and the wamasu's "Frost Atronach abilities"), and they come off our copies.
 
