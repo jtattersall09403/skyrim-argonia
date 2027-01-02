@@ -166,6 +166,35 @@ def read(cache):
         pickle.dump(dict(out=rows(S), xs=xs.tolist(), ys=ys.tolist(), H=H, W=W, rooms=rooms), f)
 
 
+def outlines(cache):
+    """The outline of each floor of each room, in the room's own metres: the floor's real triangles joined level by level."""
+    sys.path.insert(0, str(ROOT))
+    import numpy as np
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from tools.places.look.scene import Scene
+    with open(cache, "rb") as f:
+        C = pickle.load(f)
+    for key, *_ in B.values():
+        R = Scene("helstrom", space=key)
+        V, T = np.asarray(R.ground.V, float), np.asarray(R.ground.T, int)
+        lo, tri = np.array(C["rooms"][key]["floor"]["lo"]), V[T]
+        tri, out = (tri - lo) / U, []
+        mid = tri[:, :, 2].mean(1)
+        for z0 in np.arange(0, mid.max() + .01, .7):
+            part = [Polygon(t[:, :2]).buffer(.02) for t in tri[(mid >= z0) & (mid < z0 + .7)]]
+            g = unary_union([p for p in part if p.area > 0]) if part else None
+            for p in (getattr(g, "geoms", [g]) if g is not None and not g.is_empty else []):
+                if p.area > .8:
+                    p = p.simplify(.12)
+                    out.append(dict(z=[round(float(z0), 1), round(float(z0) + .7, 1)], area=round(p.area, 1),
+                                    outline=[[round(x, 1), round(y, 1)] for x, y in p.exterior.coords[:-1]]))
+        C["rooms"][key]["outlines"] = out
+        print(key, len(out))
+    with open(cache, "wb") as f:
+        pickle.dump(C, f)
+
+
 def jl(name):
     return [json.loads(line) for line in open(PLACE / name) if line.strip()]
 
@@ -197,6 +226,44 @@ def users():
         for k in key.findall(f.read_text()):
             use[k].add("a quest" if "quests" in f.parts else "a street scene")
     return {k: sorted(v) for k, v in use.items()}
+
+
+def locks():
+    """How hard each locked door and chest is, by our key."""
+    out = {}
+
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("lock"), dict) and o["lock"].get("level"):
+                for k in ("id", "key", "ref"):
+                    if isinstance(o.get(k), str):
+                        out[o[k]] = o["lock"]["level"]
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    for f in PLACE.glob("spaces/*/refs.jsonl"):
+        walk([json.loads(line) for line in open(f) if line.strip()])
+    walk(json.loads((PLACE / "place.json").read_text()))
+    return out
+
+
+def floors(C, rms):
+    """Each room's floors as outlines, and which of them somebody uses; a spot off every outline says so."""
+    from shapely.geometry import Point, Polygon
+    out = []
+    for r in rms:
+        rows = [dict(o, used=False) for o in C["rooms"][r["room"]]["outlines"]]
+        for s in r["spots"]:
+            p, on = Point(s["at"][:2]), False
+            for o in rows:
+                if o["z"][0] - 1 <= s["at"][2] <= o["z"][1] + 1 and Polygon(o["outline"]).buffer(0).distance(p) < 1.5:
+                    o["used"] = on = True
+            if not on:
+                s["off_the_floor"] = True
+        out.append(dict(number=r["number"], name=r["name"], floors=rows))
+    return out
 
 
 def box_of(p):
@@ -309,8 +376,8 @@ def rooms(C, use):
     return out
 
 
-def growth(b, blds, ways):
-    """Metres a rebuilt body can grow behind its door and to either side before it meets a street or another house."""
+def growth(b, blds, ways, wet):
+    """Metres a rebuilt body can grow behind its door and to either side, seen from the street, before it meets a street, a house or water."""
     from shapely import affinity
     from shapely.geometry import LineString, box
     from shapely.ops import unary_union
@@ -320,10 +387,11 @@ def growth(b, blds, ways):
         return affinity.translate(affinity.rotate(g, -c["turn"], origin=(0, 0)), *c["at"][:2])
     me = oblong(b["body"])
     other = unary_union([oblong(o["body"], 1.5) for o in blds if o is not b]
-                        + [LineString([p[:2] for p in w["line"]]).buffer(w["wide"] / 2 + .5) for w in ways])
+                        + [LineString([p[:2] for p in w["line"]]).buffer(w["wide"] / 2 + .5) for w in ways]
+                        + ([] if b["number"] == 31 else wet))
     other = other.difference(me.buffer(.3))
     out = {}
-    for side, a in (("behind", 180), ("left", -90), ("right", 90)):
+    for side, a in (("behind", 180), ("left", 90), ("right", -90)):
         t = math.radians(b["doors"][0]["faces"] + a)
         n = 0
         while n < 12 and not affinity.translate(me, (n + 1) * math.sin(t), (n + 1) * math.cos(t)).intersects(other):
@@ -377,7 +445,7 @@ def outdoors(C, use):
              "WaterPuddle": "heart-mud pool", "ArgoniaHistSapPool": "the tree's pool of sap",
              "HistTree03": "the city tree (the held Hist: never made again, never moved)",
              "HistRoot05": "a root of the city tree (held)", "HistRoot10": "a root of the city tree (held)",
-             "CypressStockadePalisadeStraight": "stockade at the South Gate", "XanmeerRuinArch02": "the South Gate's arch"}
+             "CypressStockadePalisadeStraight": "stockade at the South Gate", "XanmeerRuinArch02": "a small stone arch on the north road (stays)"}
     out = []
     for p in C["out"]:
         e = p["edid"] or ""
@@ -422,19 +490,34 @@ def write(cache):
         dict(name="The Xanmeer Way", by="road from the north", at=at([-82983, 88768])),
         dict(name="The Landing", by="raft and boat", at=at([-63268, 47657])),
         dict(name="The root landing", by="rootworm", at=at([-68918, 52936]))]
+    from shapely.geometry import box
+    wet = [[None if w is None or w <= h else round((w - OZ) / U, 1) for h, w in zip(a, b)] for a, b in zip(C["H"], C["W"])]
+    half = (C["xs"][1] - C["xs"][0]) / 2
+    pools = [box(*at([x - half, y - half]), *at([x + half, y + half])) for y, r in zip(C["ys"], wet) for x, w in zip(C["xs"], r) if w is not None]
+    locked, rms = locks(), rooms(C, use)
     for b in blds:
-        b["room_to_grow"] = growth(b, blds, ways)
+        b["room_to_grow"] = growth(b, blds, ways, pools)
+        for d in b["doors"]:
+            if d["id"] in locked:
+                d["lock"] = locked[d["id"]]
+    for r in rms:
+        for s in r["spots"]:
+            if s["id"] in locked:
+                s["lock"] = locked[s["id"]]
+    flr = floors(C, rms)
     dump("plan.json", dict(unit="metres from the city tree's trunk; x east, y north, z up; turns in degrees clockwise from north",
                            to_game_units=dict(scale=U, add=[OX, OY, OZ]), districts=[
                                dict(name=v[0], buildings=[n for n, b in B.items() if b[2] == k]) for k, v in DISTRICTS.items()],
                            ways_in=ins, squares=squares, streets=ways))
     dump("buildings.json", dict(buildings=blds))
-    dump("rooms.json", dict(unit="metres from the low south-west corner of each room's own floor", rooms=rooms(C, use)))
+    dump("rooms.json", dict(unit="metres from the low south-west corner of each room's own floor", rooms=rms))
+    dump("floors.json", dict(unit="metres from the same corner as rooms.json; z is the band of heights the outline lies in", rooms=flr))
     dump("outdoors.json", dict(things=things, marks=marks))
-    wet = [[None if w is None or w <= h else round((w - OZ) / U, 1) for h, w in zip(a, b)] for a, b in zip(C["H"], C["W"])]
     dump("ground.json", dict(step=round((C["xs"][1] - C["xs"][0]) / U, 2), first=at([C["xs"][0], C["ys"][0]]),
                              order="one row for each step north, from west to east",
-                             height=[[round((h - OZ) / U, 1) for h in r] for r in C["H"]], water=wet))
+                             height=[[round((h - OZ) / U, 1) for h in r] for r in C["H"]], water=wet,
+                             trees=[dict(at=at(p["org"]), high=round(p["size"][2] / U, 1)) for p in C["out"] if p["kind"] == "tree"],
+                             rocks=[box_of(p) for p in C["out"] if p["kind"] == "rock"]))
     draw(blds, ways, squares, ins, C)
     draw(blds, ways, squares, ins, C, json.loads((HERE / "data/design.json").read_text()))
     print(len(blds), "buildings", len(ways), "streets and walks", len(things), "things outdoors", len(marks), "marks")
@@ -472,7 +555,7 @@ def draw(blds, ways, squares, ins, C, design=None):
             x, y = gx + side / 2, gy + side / 2
             if reach.contains(Point(x, y)):
                 by[B[nearest(blds, x, y)["number"]][2]].append(box(gx, gy, gx + side, gy + side))
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {(x1 - x0) * k:.0f} {(y1 - y0) * k + top + 340:.0f}" '
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {(x1 - x0) * k:.0f} {(y1 - y0) * k + top + 364:.0f}" '
          'font-family="Georgia, serif">',
          '<title>Helstrom as it stands: streets, doors and buildings, with the nine districts of the design</title>',
          '<rect width="100%" height="100%" fill="#f4efe2"/>',
@@ -537,6 +620,11 @@ def draw(blds, ways, squares, ins, C, design=None):
         star = " ".join(f"{X + r * math.sin(i * math.pi / 5):.1f},{Y - r * math.cos(i * math.pi / 5):.1f}" for i in range(10) for r in [15 if i % 2 == 0 else 6.5])
         o.append(f'<polygon points="{star}" fill="#ffe14d" stroke="#2b261f" stroke-width="1.5"/>'
                  f'<text x="{X + 17 if g["building"] != 42 else X - 52:.1f}" y="{Y + 2:.1f}" font-size="15" font-weight="bold" fill="#2b261f" {halo}>{g["high"]} m</text>')
+    for g in design["finds"] if design else []:
+        X, Y = (float(v) for v in q(g["at"]).split(","))
+        X, Y = X + {"l": -26, "d": -26}.get(g["id"], 20), Y + {"l": -16, "d": 14}.get(g["id"], 24)
+        o.append(f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="10" fill="#1d4f8f" stroke="#fff" stroke-width="1.5"/>'
+                 f'<text x="{X:.1f}" y="{Y + 5:.1f}" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#fff">{g["id"]}</text>')
     for w in ins:
         X, Y = (float(v) for v in q(w["at"]).split(","))
         o.append(f'<path d="M{X:.1f},{Y - 9:.1f} l9,9 l-9,9 l-9,-9z" fill="#a11d10" stroke="#fff"/>')
@@ -559,6 +647,9 @@ def draw(blds, ways, squares, ins, C, design=None):
                  f'<path d="M360,{yy - 5} h30" stroke="#1d4f8f" stroke-width="3.5" stroke-dasharray="8 5"/><text x="398" y="{yy}" font-size="14.5" fill="#2b261f">climbed way over or under the streets</text>'
                  f'<circle cx="672" cy="{yy - 5}" r="5" fill="#4f7a6b" stroke="#2b261f"/><text x="684" y="{yy}" font-size="14.5" fill="#2b261f">bare trunk with a deck</text>'
                  f'<text x="860" y="{yy}" font-size="14.5" fill="#2b261f">star: landmark and its height</text>')
+        yy += 24
+        o.append(f'<circle cx="35" cy="{yy - 5}" r="10" fill="#1d4f8f"/><text x="35" y="{yy}" font-size="14.5" font-weight="bold" text-anchor="middle" fill="#fff">a</text>'
+                 f'<text x="54" y="{yy}" font-size="14.5" fill="#2b261f">a hidden or climbed spot, told by its letter in the design</text>')
     o.append("</svg>")
     (HERE / ("plan-rebuilt.svg" if design else "plan.svg")).write_text("\n".join(o) + "\n")
 
@@ -581,10 +672,10 @@ LABELS_DISTRICT = [
     ("Root Lane", -41, 132),
     ("The Hist Square", -72, -40),
     ("The Landing", -5, -108),
-    ("Market Street", -160, 210),
+    ("Market Street", -345, 232),
     ("The Causeway", -48, 330),
     ("The Heights", -348, 266),
     ("The Seat", -231, 518)]
 
 if __name__ == "__main__":
-    {"read": read, "write": write}[sys.argv[1]](sys.argv[2])
+    {"read": read, "outlines": outlines, "write": write}[sys.argv[1]](sys.argv[2])

@@ -2,6 +2,7 @@
 "things": [
   {"id": "helstrom.SOUTHGATEROOT", "what": "a root of the city tree (held)", "at": [-117.74, 14.5, 1.22], "turn": 97.5, "wide": 8.79, "deep": 16.4, "high": 12.75},
   {"id": "helstrom.SOUTHGATEROOTEAST", "what": "a root of the city tree (held)", "at": [-105.17, 12.06, 0.96], "turn": 187.5, "wide": 12.08, "deep": 10.29, "high": 14.17},
+  {"id": "helstrom.XANMEERRUINARCH", "what": "a small stone arch on the north road (stays)", "at": [-170.84, 501.36, 1.27], "turn": 207.1, "wide": 0.96, "deep": 4.76, "high": 6.73},
   {"id": "helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS", "what": "alchemy bench", "at": [-28.46, -26.91, 1.64], "turn": 105.0, "wide": 1.71, "deep": 1.5, "high": 1.61, "used_by": ["a person's day", "a street scene"]},
   {"id": "helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z", "what": "armour bench", "at": [50.77, 39.04, 0.39], "turn": 342.0, "wide": 0.97, "deep": 2.08, "high": 0.99, "used_by": ["a person's day", "a street scene"]},
   {"id": "helstrom.0XEXV35KBCYT1BMKAC7TV1GA4D", "what": "barrel", "at": [19.47, -56.1, 1.1], "turn": 300.0, "wide": 0.8, "deep": 0.8, "high": 1.14},
@@ -405,7 +406,6 @@
   {"id": "helstrom.LOOK777PLACE", "what": "tanning rack", "at": [-107.6, 35.91, 1.5], "turn": 180.0, "wide": 1.48, "deep": 1.5, "high": 2.21},
   {"id": "helstrom.LOOK798PLACE", "what": "tanning rack", "at": [4.54, 294.63, 1.19], "turn": 90.0, "wide": 1.62, "deep": 0.91, "high": 1.72},
   {"id": "helstrom.WY5Z0Z38ZC52P6PFFY7EBQ29JJ", "what": "tanning rack", "at": [48.63, 41.81, 0.09], "turn": 71.0, "wide": 1.62, "deep": 0.91, "high": 1.72, "used_by": ["a person's day", "a street scene"]},
-  {"id": "helstrom.XANMEERRUINARCH", "what": "the South Gate's arch", "at": [-170.84, 501.36, 1.27], "turn": 207.1, "wide": 0.96, "deep": 4.76, "high": 6.73},
   {"id": "helstrom.LOOK001PLACE", "what": "the city tree (the held Hist: never made again, never moved)", "at": [0.0, 0.0, -0.01], "turn": 0.0, "wide": 79.57, "deep": 82.61, "high": 88.23, "used_by": ["a person's day", "a promise of the place", "a quest", "a street scene"]},
   {"id": "helstrom.sap.LOOK001PLACE", "what": "the tree's pool of sap", "at": [2.93, 0.01, 0.9], "turn": 277.4, "wide": 37.43, "deep": 43.56, "high": 0.31},
   {"id": "helstrom.2VKQBH026KFJQAYMM8MSN7GQKT", "what": "thing a person, quest or promise uses", "at": [-9.29, -16.43, 1.3], "turn": 0.0, "wide": 1.55, "deep": 1.55, "high": 0.19, "used_by": ["a person's day", "a promise of the place", "a quest", "a street scene"]},
