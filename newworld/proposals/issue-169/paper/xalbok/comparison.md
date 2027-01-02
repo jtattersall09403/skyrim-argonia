@@ -14,7 +14,7 @@ This is the designer's own table. If you're reviewing the design, make yours fir
 | The hardest puzzle | A timed run through water that's going down | Seeing that he's a stopper, and hollow | No |
 | The boss | A crocodile in a flooded court that you drain | A wamasu in a hole that you fill, so that it has to come out | **Half.** In both, the water in the boss's room is yours to work |
 | The stages | The wave, the drained floor, the broken wall | The dry floor, the wet floor, the hole that chokes so that the water climbs | No. There the water comes and goes. Here it only ever takes floor away |
-| How it ends | A hoist to a false wall | You climb up inside the god's head, pull a ring and he carries you to the ledge | No |
+| How it ends | A hoist to a false wall | You climb up inside the serpent's head, pull a ring and he carries you to the ledge | No |
 
 One is the same and two are the same by half. The guide's line is three the same.
 

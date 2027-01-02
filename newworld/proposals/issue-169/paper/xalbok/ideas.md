@@ -34,20 +34,20 @@
 
 **What it could stand beside:** Nchardak, for a great drowned works that you run yourself, with the Water Temple's way of making one hall into several.
 
-## C. The god in the well
+## C. The serpent in the well
 
-1. In the flooded heart of the pyramid floats a wooden serpent god as big as a house, and you raise and lower the water to bring its open jaws to each floor, because the only way across is in through its mouth and out through its back.
+1. In the flooded heart of the pyramid floats a wooden serpent as big as a house, and you raise and lower the water to bring its open jaws to each floor, because the only way across is in through its mouth and out through its back.
 2. The well is fed by the lake through a gate near the top and empties through a gate at the foot into a far bigger cavern under the house, and bronze wheels set it at low, high or brimful.
 3. Each floor has a gallery on the near side and a doorway on the far side with a sheer drop between, and the walls lean in over you like the underside of a stepped pyramid, so nobody climbs round.
-4. The god floats with its jaws just above the water, so the floor at its mouth can be crossed, its coils seal the doorway below, a doorway above is left over the empty drop, and every gallery under the water drowns.
-5. **Puzzle, the handle under the tongue:** Through a close bronze grille in the floor of the jaws you see the handle of the last wheel on a ledge above black water, and everybody looks for a way to open the grille, but that water is the well's own, so you swim under the god and come up inside it.
+4. The serpent floats with its jaws just above the water, so the floor at its mouth can be crossed, its coils seal the doorway below, a doorway above is left over the empty drop, and every gallery under the water drowns.
+5. **Puzzle, the handle under the tongue:** Through a close bronze grille in the floor of the jaws you see the handle of the last wheel on a ledge above black water, and everybody looks for a way to open the grille, but that water is the well's own, so you swim under the serpent and come up inside it.
 6. The hint is that at high water green daylight and small fish move about under the grille, while at low water it is black and still, because the coils are then sitting in a stone collar that shuts the way in.
-7. **Puzzle, the brimful well:** With the handle you fill the well to the brim and the jaws come up against bare stone, which looks like a mistake, until you go back up to the ledge where you first came in and find that the top of the god's head now fills the gap to the great door you saw at the start.
+7. **Puzzle, the brimful well:** With the handle you fill the well to the brim and the jaws come up against bare stone, which looks like a mistake, until you go back up to the ledge where you first came in and find that the top of the serpent's head now fills the gap to the great door you saw at the start.
 8. The hint is that the crown is flat and worn by feet, which you can see from that ledge in the first minute, and that the daylight from the summit goes dim as the head rises into it.
 9. **Boss:** Behind that door the priests' stair goes down to the cavern where all the water you let out has gone, and a wamasu that came in from the lake nests there; its lightning runs through the shallow water, so you fight from the dry stones until you reach the wheel that drains the floor, and then it charges you on dry ground.
-10. Near death it smashes the foot gate, the whole well comes down over the floor for good, and you finish the fight on the stones while the god sinks past the galleries above.
+10. Near death it smashes the foot gate, the whole well comes down over the floor for good, and you finish the fight on the stones while the serpent sinks past the galleries above.
 
-**Where it's done already:** Nchardak in Dragonborn slides a hall's water between set heights and tells other objects how high it is, and Sirenroot moves both water and great stone blocks by script; the god is one such piece, and you cross it only once it has stopped. Lightning that runs through water still needs a trial, and the plainer version is a wet floor that hurts while the wamasu's own shock attack is going on.
+**Where it's done already:** Nchardak in Dragonborn slides a hall's water between set heights and tells other objects how high it is, and Sirenroot moves both water and great stone blocks by script; the serpent is one such piece, and you cross it only once it has stopped. Lightning that runs through water still needs a trial, and the plainer version is a wet floor that hurts while the wamasu's own shock attack is going on.
 
 **What it could stand beside:** Nchardak for the drowned machine, and Sen's Fortress in Dark Souls for one building that is all one device.
 
@@ -124,7 +124,7 @@ Two fresh readers compared these on 2 January 2027 without seeing each other's a
 
 | | First reader's order | Second reader's order |
 |---|---|---|
-| C. The god in the well | 1 | 1 |
+| C. The serpent in the well | 1 | 1 |
 | B. The house that lifted stone | 3 | 3 |
 | E. The water stone and the turtle | 2 | 4 |
 | G. The drowned dead | 4 | 2 |

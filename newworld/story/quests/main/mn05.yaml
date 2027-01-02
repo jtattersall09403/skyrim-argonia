@@ -261,7 +261,7 @@ truth:
   what: Carvers worked for the old kings in a Xanmeer on an island in Lake Ulaish. One of them, an Argonian woman, cut the Eye, and she carved
     all five of the great tablets. They say what the Eye of Argonia is, what it can do, what sort of place it lies in, what guards it, and how
     warriors drank sap before they faced it. She wouldn't give the thing that guards it a face, because she hadn't seen one. So the kings sent
-    for an Argonian man who worked in wood, who had never seen it either, and he carved a great serpent god that floats in the well in the middle
+    for an Argonian man who worked in wood, who had never seen it either, and he carved a great wooden serpent that floats in the well in the middle
     of the house. The priests raised and lowered the water, and people walked in at his mouth and out at his back until they weren't afraid of
     him. Most of the house is below the lake, since water lets an Argonian through and keeps other people out.
 - id: t2
@@ -282,7 +282,7 @@ truth:
     behind him. It brought him out in the yard at the bottom, where a wamasu lives, the last of the line of two that
     came in with the lake and that the last keeper put down the drain. He crept past
     it while it slept, into a room with one door, and it lay down across the door. He saw nine warriors carved on the wall with bowls in their
-    hands. He tried a clay door with his knife and couldn't get through it. He never found the last tablet, which is under the floor of that room.
+    hands. He tried a clay door with his knife and couldn't get through it. He never found the last tablet, which is behind that door.
     He wrote to Cuts-the-Old-Knot by the beast's light and died there. She never got the letter. She had already
     worked out that the old warriors drank sap, and she is brewing her draught.
 facts:
@@ -1062,7 +1062,7 @@ things:
     went singing down to the thing in the coils.
 
 
-    I carved them again when it was over, under the first. Seven of them didn''t get up. They''d walked in at the wooden one''s mouth every morning
+    I carved them again when it was over, beside the first. Seven of them didn''t get up. They''d walked in at the wooden one''s mouth every morning
     for a year, and they had all been so sure of the way.
 
 
@@ -1071,7 +1071,7 @@ things:
   kind: thing
   name: The Rule on the Wall
   source: new, cut into the dungeon's own stone
-  where: cut in the wall beside the edge of the lower gallery, where the god's mouth comes level
+  where: cut in the wall beside the edge of the lower gallery, where the serpent's mouth comes level
   states:
     all: its words can always be read
   text: Leave your sandals and your bronze. Walk in at his mouth and don't touch the teeth. You'll come out at his back and you'll be no worse for it. Send the
@@ -1080,7 +1080,7 @@ things:
   kind: thing
   name: The Woodcarver's Words
   source: new, cut into the dungeon's own wood
-  where: cut in the wood under the god's tongue, over the shelf where the lever's handle bolts the bars
+  where: cut in the wood under the serpent's tongue, over the shelf where the lever's handle bolts the bars
   states:
     all: its words can always be read
   text: She wouldn't give it a face, so they sent for me. I've never seen the thing. I told the kings so. They said that nobody who'd seen it
@@ -1301,7 +1301,7 @@ dungeons:
   - The fifth tablet is past the wamasu, so nobody finishes without beating it. The gates of its yard are shut from the moment the player walks in
     until it's dead, and so are the bars of the slime's room before it. From anywhere else the player can walk back out by the front door, leave it for as long as they like, and come back to find
     everything as they left it.
-  - After the fifth tablet a ladder goes up inside the wooden god's head. The player pulls a ring there, the god floats up to the brim and they're
+  - After the fifth tablet a ladder goes up inside the wooden serpent's head. The player pulls a ring there, he floats up to the brim and they're
     on the top of his head, a few steps from the front stair. They can walk back the way they came instead.
 placements:
 - ref: npc.mn.nesh-deeka
@@ -1705,7 +1705,7 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, on the far side of the god, past the hatching hall, at low water. In the upper half of its picture every tree is in leaf. In the
+    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, on the far side of the well, past the hatching hall, at low water. In the upper half of its picture every tree is in leaf. In the
       lower half, which is the larger, the same trees are bare and each one stands alone. Laying a hand on it reads it and opens it, so nobody gets past it unread
   enabled: true
   readSets: flag.mn05.read-trees
@@ -1735,7 +1735,7 @@ placements:
     place: outpost-9-m85
     rule: surface
     need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, past the great door that's
-      reached over the top of the god's head. Its picture is something enormous in coils. It has no face, and no number of heads can be made out.
+      reached over the top of the serpent's head. Its picture is something enormous in coils. It has no face, and no number of heads can be made out.
       Laying a hand on it reads it and opens it, so nobody gets past it unread
   enabled: true
   readSets: flag.mn05.read-coils
@@ -1749,9 +1749,9 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, under the clay floor of the room of warriors, off the wamasu's yard, so nobody
-      reads it without beating the wamasu and breaking the floor. The picture starts on the wall of the room above, with nine warriors who drink
-      before they go down. Under the floor are the same nine again, with seven of them lying down. Laying a hand on it reads it and opens it, so nobody gets
+    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, behind the clay in the side wall of the room of warriors, off the wamasu's yard, so nobody
+      reads it without beating the wamasu and breaking the clay. The picture starts on the wall of the room in front, with nine warriors who drink
+      before they go down. Behind the clay are the same nine again, with seven of them lying down. Laying a hand on it reads it and opens it, so nobody gets
       past it unread
   enabled: true
   readSets: flag.mn05.read-warriors
@@ -1765,7 +1765,7 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: 'cut in the wall beside the edge of the lower gallery, where the god''s mouth comes level. Optional: nothing waits on it'
+    need: 'cut in the wall beside the edge of the lower gallery, where the serpent''s mouth comes level. Optional: nothing waits on it'
   enabled: true
 - ref: thing.mn05.woodcarver
   kind: thing
@@ -1776,7 +1776,7 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: 'cut in the wood under the god''s tongue, over the shelf where the lever''s handle bolts the bars. Optional: nothing waits on it'
+    need: 'cut in the wood under the serpent''s tongue, over the shelf where the lever''s handle bolts the bars. Optional: nothing waits on it'
   enabled: true
 - ref: thing.mn05.kings-bench
   kind: thing
@@ -1850,7 +1850,7 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: 'on the floor of the room of warriors, beside the dead man and off the clay part of the floor, in plain sight of anybody who comes in.
+    need: 'on the floor of the room of warriors, beside the dead man, in plain sight of anybody who comes in.
       It smells of sap and has the Unbound''s cut rope on it. Optional: nothing waits on it'
   enabled: true
 - ref: thing.mn05.dead-unbound
@@ -1862,7 +1862,7 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: 'sitting against the wall of the room of warriors, across from the clay door and off the clay part of the floor. He has left everything behind but his
+    need: 'sitting against the wall of the room of warriors, across from the clay door. He has left everything behind but his
       coat and his jar. Optional: nothing waits on him'
   enabled: true
 - ref: thing.mn05.dead-washing

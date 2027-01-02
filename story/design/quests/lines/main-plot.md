@@ -338,7 +338,7 @@ great tablet has words as well as its picture, each in its own place, and the qu
 The pictures and the words are cut in great slabs of plain stone. Each slab is the only door to what's beyond it, and opens when it's read, so nobody
 gets past one unread. The first stands at the only way to the well, so nobody can jump past it into the water either.
 
-A wooden serpent god floats in a square well in the middle of the house. The player raises and lowers the water to bring his mouth to a floor,
+A hollow wooden serpent floats in a square well in the middle of the house. The player raises and lowers the water to bring his mouth to a floor,
 walks in there and out at his back, and later goes over the top of his head and down his throat. The old priests had people walk through him so that
 they'd stop being afraid of what guards the Eye. Nobody remarks on his head.
 

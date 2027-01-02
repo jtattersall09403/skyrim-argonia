@@ -62,7 +62,7 @@ her boat once they've been away from the island for the hours that the record gi
 
 1. **Places.** Truowa and Xal-Bok stand first. Then: cast Nedhiel, Hums-at-Dusk, Sounds-the-Lake and the five others in Truowa's people (`place-npcs`) and give the record their form
    keys; bind the five tablets, the four smaller things to read, the jar, the three dead Unbound and the letter to Xal-Bok's own; give every `need` in the record its measured spot. The table spot in the Half-Stair, the berth, the island's landing, the foot
-   of the stone face and the great door are markers of the quest.
+   of the stone face and the front door are markers of the quest.
 2. **Nedhiel's day** in Truowa's routine is the record's: her boat from six to eighteen, her seat in the Half-Stair from eighteen to midnight, her loft until six.
 3. **The review and the paper run** (skills `quest-review`, `quest-playtest`), then quest 6 played again after it, because quest 6 was played with what the old quest 5 taught.
 4. **The words** (skill `dialogue-write`): every topic without lines in `story/data/quest_lines/mn05.json`. Sixty-nine rows are kept from before: who Nesh-Deeka is, the order, its ranks, the Xeech-Leel, Umbriel, Gideon, Cheeval-Xu and
@@ -70,7 +70,7 @@ her boat once they've been away from the island for the hours that the record gi
    They weren't written with the design, because a person's lines are written once from the Morrowind corpus, which is only on the build machine, and `brief.py` makes no brief until the new blocks are built. What each line has to say is in its topic's intent, which has passed the review and the paper run. The words on the tablets and the smaller things are written in full on the dungeon's page and go in as they stand.
 5. `python3 -m tools.questform compile quest.main.mn05`, `check`, `reach`, then `plugin.sh quests`, with the read-back at zero. The whole `python -m tools.places promises --check helstrom` needs the build machine.
 6. **The walk**, in a walk session he has asked for. By the main way: report, the boat to Truowa, ask for the island, Nedhiel by day, the Half-Stair in the evening, three drinks, the word that stings, the walk down, the crossing, the door, the
-   five tablets, out by the great door, the crossing back, Nesh-Deeka. Then only what the blocks' trials ask for: wander off and ask again; swim; go before being sent; Nedhiel dead before the crossing, on the island and after; and the dead man's letter
+   five tablets, out by the front door, the crossing back, Nesh-Deeka. Then only what the blocks' trials ask for: wander off and ask again; swim; go before being sent; Nedhiel dead before the crossing, on the island and after; and the dead man's letter
    left unread, which must change nothing.
 
 ### 5. Mend his save
