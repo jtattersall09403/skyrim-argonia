@@ -195,7 +195,9 @@ Ordered by the owner on 2027-01-02: "Xal-Bok should also be sealed if you try to
 
 ## 7. What the last game session left
 
-Gathered on 2027-01-02 from the closing notes of the sessions of 26 and 28 December, the cards, the fault lists, the review page and the branches. Those sessions closed issues 131 and 167 with everything confirmed but the lines below. Their own notes are on the build machine (`~/.argonia/state/handover.md`) and couldn't be read from the cloud, so read the newest ones first. Anything there that isn't here is added here.
+Gathered on 2027-01-02 from the closing notes of the sessions of 26 and 28 December, the cards, the fault lists, the review page and the branches. Those sessions closed issues 131 and 167 with everything confirmed but the lines below.
+
+The document that opened with a section on the redesign is the build machine's handover note of 26 December (`~/.argonia/state/handover.md`, which opened with `redesign-built-stays-built.md`). The redesign was delivered that night (main 953f96054b). The note was compared with this section line by line on 2027-01-02. What was missing here is under "Added from the notes of 26 December"; what those notes asked for that has been done since is listed there too, with its evidence.
 
 ### To do in this session
 
@@ -214,6 +216,31 @@ His yes and no for each thing that moves, by the place's id on the page:
 - **Yes:** icalca, jarecai, kharaxos, korydon, outpost-23-m64, peak-m4-m90, quarry-m18-m109, slough-point, truowa, uluo.
 - **No:** ayiin ("we will reauthor this in line with the new dungeons and puzzles guide"), bell-station, fort-shellmoth ("Will be redesigned by the dungeons agent"), homestead-29-m88, kothringi-ruin-m17-m86, lujei-ferry, mine-m17-m112 (Ninth Shaft, which has been redesigned), mir-xal, outpost-m25-m90.
 
+### Added from the notes of 26 December
+
+Still to do, in this session:
+
+| What | Where it stands |
+|---|---|
+| **The skills' reviews of 26 December.** 164 findings read again against today's skills: 101 cured, 24 about text that's gone, 23 still there | ten are a wrong or missing instruction and are cured; eight say one thing twice and get one home; five only ask for a skill to be split |
+| **A place listed twice** in `tools/places/sources_match.py` (the wreck), which the style check fails on | cure it |
+| **Shops that show too few of their own seller's goods,** 13 of them; a start is on the branch `placing-wares-owed` | finish it or say why not |
+| **Two walking meshes** that the places' game file changes and the world's file doesn't hold (cells 31,60 and 32,60) | still so in the file of 27 December (606850 and 60677A). Cure it at the place whose mesh it is |
+| **`check_my_place.sh --whole`** once chose a set of places without Coldbrine and the writing of the game file failed | look whether it still can |
+| **"Furnish and dress [place]" as one command:** three proofs by a fresh agent missed the bar of 1.3 placings a room (2.4, 2.2, 2.5), and six small cures to the tool are listed in `~/.argonia/state/furnish-recipe-STATE.md` | Truowa's furnishing is the fourth proof: the agent that furnishes it counts its placings a room and hands each fault to the placing-tool agent |
+
+Small faults from the same notes, left as the section below says:
+
+- **Thorn:** the kit's last outside export (14dd3559) isn't taken in, and six spaces are under the dressing figure (`newworld/places/thorn/STATE.md`, "Next").
+- **Ysan:** streaked scales left of the eye's ring, seen from the height of the giant's knee, which is in the kit's own model (`newworld/places/ysan/STATE.md`).
+- **Gideon's streets:** trees growing out of paving, goods on stairs, plants in fire bowls and bare roads, from a cold read of 24 stills (`~/.argonia/scratch/outdoor-cost/stills/read.md` is gone; the faults are in the note of 26 December, 16:36).
+- **Marshgate:** six points of its ground cross the waterline, and one group of slopes is steep.
+- **The country:** two short banks beside road 59 stand 0.5 and 0.7 m over the land; a hill is eased nowhere on road 32 by Leaning Idols; two ways near places have one encounter fewer than planned; 25 calm animals stand on places' ground; 147 shore points lie level with the water.
+- **Helstrom's overheard town scene** that wouldn't play (F086) and the 57 other rows of `docs/later.jsonl`.
+- **Two crashes** seen once each on a jump by console (a bristleback, a sabre cat), in the engine's own physics. Nothing is done unless one comes again.
+
+Done since those notes, with the evidence: the far landscape made and every built place on the map (38674c072); 343 faces made and a new game started on that set (27 December, 18:45); the builders choose small life place by place, and the country's own birds and insects stay by his word (`W-no-day-insect-requirement`); Thorn's people and doors checked on the update's build (5a4ea4f87c); the world's file written with the marker cure (70211f9740, 27 December); the explorer's and the Atlas's pages sent; Tsonac's, Thorn's and Gideon's shared clothes parted (bbbd10e940, d43428c7a4, f59380c8f3); the kits' 3D explorer's branch, whose last commit d55d401105 is on main.
+
 ### Small faults seen and left
 
 None stops a player. They're cured when somebody works in that place for another reason, or when he asks. Helstrom's wait for his word, by his ruling of 2026-12-25.
@@ -226,6 +253,7 @@ None stops a player. They're cured when somebody works in that place for another
 - **His walk** of the game as it has stood since 28 December. His replies come before new work.
 - **Frame rates** at Gideon, Thorn and Tsonac, which he reads on that walk. The cuts that were made and held are on the branch `outdoor-cost-rows`. They're taken up or dropped by what he finds (2026-12-26).
 - **The build machine's type,** which he changes himself (the steps are at the end of the closing comment on issue 131). When he has, `infra/README.md`, `OWNER-SETUP.md` and decision 0008 say m7i.xlarge.
+- **What costs frame rate:** a trial of one view of Gideon with half the triangles, then with half the draws, in the first walk session he asks for (note of 26 December, 16:22). It settles which of our limits matter.
 - **The film of a walk through Gideon,** and the in-game look at the ghosts in Castle Giovesse's Gaol (`gg01`, a new block): both in a walk session, when he asks for one.
 - **The rest of the review page** of issue 166: the main quest's dungeons, quests 8 and 9 with Toklea and Eurydike, the puzzle lines of 92 places, and Zul-Etha. The dungeon guide has been written again since, so the dungeons and puzzles there are read against it before he's asked about them.
 
