@@ -15,8 +15,10 @@ every mod:
     and THE ELDER SCROLLS over it;
   - meshes/argonia/menus/loadplate.nif (the loading screens' model, Loading.cs) and the three logo paths: one plane
     each, laid out as Skyrim's logo is (BSFadeNode, BSTriShape, BSLightingShaderProperty with diffuse and normal);
-  - interface/fonts_argonia.swf and interface/fontconfig.txt: the player's fontconfig with our library added and
-    $StartMenuFont and $ArgoniaLoadingFont mapped to our faces (OFL fonts, our build);
+  - interface/fonts_argonia.swf and interface/fontconfig.txt: the player's fontconfig with our library added and every
+    name that shows ordinary letters mapped to the one face he chose (an OFL font, our build);
+  - the movies that carry a face of their own or whose fields his wider letters ran out of (tools/newart/fonts.py), and
+    the .ttf files and ini of the menus plugins draw;
   - interface/loadingmenu.swf: the player's SkyUI copy with the text field centred under the plate in the loading face.
 
   python -m tools.newart.menus build [--force]   make what is missing or stale (a stamp keys sources, spec and code)
@@ -41,7 +43,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from tools.newart import menu_cover  # noqa: E402
+from tools.newart import fonts as face_of, menu_cover  # noqa: E402
 SPEC = ROOT / "newworld" / "sources" / "art" / "menus.json"
 FOLDER = "argonia-menus"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
@@ -247,8 +249,7 @@ def write_plane(out: Path, width, height, centre, tex) -> None:
 
 def vanilla_interface(name: str) -> bytes:
     """A file of the player's Skyrim - Interface.bsa."""
-    from tools.places.assets.resolve import default
-    raw = default().read("interface/" + name)
+    raw = face_of.load_order().read("interface/" + name)
     if raw is None:
         raise SystemExit(f"menus: no interface/{name} in the load order")
     return raw
@@ -271,11 +272,12 @@ def fontconfig(vanilla: str, library: str, maps: dict[str, str]) -> str:
     return "\r\n".join(lines) + "\r\n"
 
 
-def font_library(faces: dict[str, str]) -> tuple[bytes, dict[str, int]]:
+def font_library(faces: dict[str, str], same_as: dict[str, str] | None = None) -> tuple[bytes, dict[str, int]]:
+    """Our library, and each face's count of letters. `same_as`: a character a face lacks -> the one drawn for it."""
     from tools.ui_theme import fontlib, swf
     fonts, counts = [], {}
     for name, ttf in faces.items():
-        define, copyright_, glyphs = fontlib.build_font(source("fonts/" + ttf), name)
+        define, copyright_, glyphs = fontlib.build_font(source("fonts/" + ttf), name, same_as)
         fonts.append((name, define, copyright_)); counts[name] = len(glyphs)
     return swf.font_library(fonts).to_bytes(), counts
 
@@ -283,9 +285,8 @@ def font_library(faces: dict[str, str]) -> tuple[bytes, dict[str, int]]:
 # --- the loading menu's recipe ---------------------------------------------------------------------------------------
 
 def skyui_interface(name: str) -> bytes:
-    """The winning copy of an interface file in the staged load order (SkyUI's, measured)."""
-    from tools.places.assets.resolve import default
-    raw = default().read("interface/" + name)
+    """The winning copy of an interface file in the staged load order, ours apart (SkyUI's, measured)."""
+    raw = face_of.load_order().read("interface/" + name)
     if raw is None:
         raise SystemExit(f"menus: no interface/{name} in the load order")
     return raw
@@ -649,7 +650,7 @@ def loading_menu(lm: dict, scene=None) -> bytes:
 
 def stamp() -> str:
     h = hashlib.sha256(SPEC.read_bytes())
-    for f in (Path(__file__), Path(menu_cover.__file__), *(ROOT / "tools" / "ui_theme" / n for n in ("avm1.py", "fontlib.py", "swf.py"))):
+    for f in (Path(__file__), Path(menu_cover.__file__), Path(face_of.__file__), *(ROOT / "tools" / "ui_theme" / n for n in ("avm1.py", "fontlib.py", "swf.py"))):
         h.update(f.read_bytes())
     s = spec()
     for n in (s["mock_loading"], s["mock_menu"], *("fonts/" + v for v in s["fonts"]["faces"].values()),
@@ -679,7 +680,7 @@ def build(root: Path | None = None, force: bool = False) -> str:
     write_plane(tmpd / LOADPLATE_NIF, pl["width"], pl["height"], pl["centre"], TEX_LOAD)
     for p in LOGOS:
         write_plane(tmpd / p, pm["width"], pm["height"], pm["centre"], TEX_MENU)
-    lib, counts = font_library(s["fonts"]["faces"])
+    lib, counts = font_library(s["fonts"]["faces"], s["fonts"]["same_as"])
     _write(tmpd / "interface" / s["fonts"]["library"], lib)
     fc = fontconfig(vanilla_interface("fontconfig.txt").decode("utf-8-sig"), s["fonts"]["library"], s["fonts"]["maps"])
     _write(tmpd / "interface" / "fontconfig.txt", fc.encode("utf-8"))
@@ -692,7 +693,13 @@ def build(root: Path | None = None, force: bool = False) -> str:
     for name in mf["movies"]:
         f = tmpd / "interface" / name
         blob = f.read_bytes() if f.exists() else skyui_interface(name)      # the start menu is built above
+        blob = face_of.exchange(blob, font, s["fonts"]["face"], s["fonts"]["kept_faces"])
         _write(f, set_face(blob, mf["names"], fit_sizes(blob, mf["longest"].get(name, {}), font)))
+    for path, raw in face_of.made(s, font, menu_cover.translation_table(), mf["movies"] + ["loadingmenu.swf"]).items():
+        _write(tmpd / "interface" / path, raw)
+    _write(tmpd / "interface" / "skyui" / "config.txt", list_headings(skyui_interface("skyui/config.txt"), s["play"]["header"]))
+    for path, raw in menus_without_a_movie(s).items():
+        _write(tmpd / path, raw)
     meas = {"stamp": st, "glyphs": counts, "r_gaps": r_gaps(mp, s["lettering"]["r_gap"])}
     _write(tmpd / ".stamp", json.dumps(meas, indent=1).encode())
     shutil.rmtree(base, ignore_errors=True); tmpd.rename(base)
@@ -727,22 +734,43 @@ def swf_body(f: Path) -> bytes:
     return swf.read(f.read_bytes()).body()
 
 
-def fact_face_faults(base: Path, s: dict) -> list[str]:
-    """The fact is set in the approved italic (owner, #128, 2026-12-18: "I wanted it to remain that same italic
-    font"): the built loading menu's fact field asks for the face the spec names, the built fontconfig maps that
-    face to Alegreya Italic, and our library holds a font of that name."""
-    from tools.newart import menu_cover
-    lm = s["loading_menu"]; want = s["fonts"]["maps"].get(lm["face"])
-    faults = []
-    if want != "Alegreya Italic":
-        return [f"menus.json: the fact's face {lm['face']} maps to {want}, not Alegreya Italic"]
-    if f'face="{lm["face"]}"'.encode() not in swf_body(base / "interface" / "loadingmenu.swf"):
-        faults.append(f"loadingmenu.swf: the fact field does not ask for {lm['face']}")
-    maps = menu_cover.fontconfig_maps(base / "interface" / "fontconfig.txt",
-                                      *menu_cover.library_faces(base / "interface" / s["fonts"]["library"]))
-    if maps.get(lm["face"]) != want:
-        faults.append(f"fontconfig/library: {lm['face']} does not reach {want} ({maps.get(lm['face'])})")
-    return faults
+def list_headings(config: bytes, want: dict) -> bytes:
+    """SkyUI's config.txt with its lists' headings (`defaults.label.textFormat`) at `want`: the headings are the game's
+    capitals in columns a share of the list wide, which his wider face ran out of."""
+    text = config.decode("utf-8-sig")
+    for k, v in want.items():
+        text, n = re.subn(rf"(?m)^(defaults\.label\.textFormat\.{k}\s*=\s*)[\d.]+", rf"\g<1>{v}", text)
+        if n != 1:
+            raise SystemExit(f"menus: SkyUI's config.txt does not set defaults.label.textFormat.{k} once, not the file measured")
+    return config[:3] * config.startswith(b"\xef\xbb\xbf") + text.encode("utf-8")
+
+
+def menus_without_a_movie(s: dict) -> dict[str, bytes]:
+    """The .ttf files and the ini the menus drawn by plugins read (menus.json `fonts.files`), each only where the load
+    order holds the one it takes the place of."""
+    r, w = face_of.load_order(), s["fonts"]["files"]
+    ttf = source("fonts/" + s["fonts"]["faces"][s["fonts"]["face"]]).read_bytes()
+    out = {p: ttf for p in w["in_place_of"] if r.read(p.replace("/", "\\").lower())}
+    if ini := r.read(w["framework_ini"].replace("/", "\\").lower()):
+        text, n = re.subn(rb"(?m)^(PrimaryFont\s*=\s*)[^\r\n]*", lambda m: m.group(1) + Path(w["framework_font"]).name.encode(), ini)
+        if n != 1:
+            raise SystemExit("menus: SKSE Menu Framework's ini does not set PrimaryFont once, not the file measured")
+        out |= {w["framework_ini"]: text, w["framework_font"]: ttf}
+    return out
+
+
+def one_face_faults(base: Path, s: dict) -> list[str]:
+    """Every text of the game in his face (fonts.faults), the facts of the loading screens too, and the menus no movie draws."""
+    lib = (base / "interface" / s["fonts"]["library"]).read_bytes()
+    built = {str(f.relative_to(base / "interface")): f.read_bytes() for f in (base / "interface").rglob("*.swf") if f.name != s["fonts"]["library"]}
+    built |= {str(f.relative_to(base / "interface")): f.read_bytes() for f in (base / "interface").rglob("*.gfx")}
+    out = face_of.faults(s, built, (base / "interface" / "fontconfig.txt").read_text(encoding="utf-8"),
+                         menu_cover.library_faces(base / "interface" / s["fonts"]["library"])[0],
+                         menu_font(lib, s["fonts"]["face"]), menu_cover.translation_table())
+    if f'face="{s["loading_menu"]["face"]}"'.encode() not in swf_body(base / "interface" / "loadingmenu.swf"):
+        out.append(f"loadingmenu.swf: the fact field does not ask for {s['loading_menu']['face']}")
+    out += [f"{p}: not his letters" for p, raw in menus_without_a_movie(s).items() if not (base / p).exists() or (base / p).read_bytes() != raw]
+    return out
 
 
 def face_faults(base: Path, s: dict) -> list[str]:
@@ -830,7 +858,7 @@ def check(root: Path | None = None) -> list[str]:
     if menu_cover.locked_text((base / "interface/loadingmenu.swf").read_bytes()):
         faults.append("loadingmenu.swf: the fact's fader is still pinned to the bottom right (Lock BR): the fact is "
                       "drawn below the screen")
-    faults += fact_face_faults(base, s)
+    faults += one_face_faults(base, s)
     for face, lic in s["fonts"].get("licences", {}).items():
         if not (base / LICENCES / lic).exists():
             faults.append(f"{face}: its licence text {lic} is not sent with the font")
@@ -881,7 +909,7 @@ def render(out: Path) -> dict:
         y += 40
     mp.save(out / "main-menu.png")
     lp = loadplate(); d = ImageDraw.Draw(lp); lm = s["loading_menu"]
-    lf = ImageFont.truetype(str(source("fonts/" + s["fonts"]["faces"]["Alegreya Italic"])), round(lm["size"] * k * 1.05))
+    lf = ImageFont.truetype(str(source("fonts/" + s["fonts"]["faces"][s["fonts"]["face"]])), round(lm["size"] * k * 1.05))
     facts = json.loads((ROOT / "story" / "lore" / "loading-facts.json").read_text())["facts"]
     text = next(f["text"] for f in facts if f["id"] == "fact.hist-one-mind")
     words, lines, cur = text.split(), [], ""

@@ -326,7 +326,7 @@ def library_faces(lib: Path) -> tuple[set, set]:
 
 
 def fontconfig_maps(fontconfig: Path, *held: set) -> dict[str, str]:
-    """The built fontconfig's maps whose face a library holds ({"$ArgoniaLoadingFont": "Alegreya Italic", ...})."""
+    """The built fontconfig's maps whose face a library holds ({"$StartMenuFont": "IM Fell Double Pica", ...})."""
     import re
     held = set().union(*held)
     out = {}

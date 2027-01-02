@@ -12,10 +12,10 @@
   "title_line": [880, 150, 1340, 200]
  },
  "lettering": {
-  "_about": "The ARGONIA lettering is the approved mock-up's own; the line over it says the game's name (owner, #128: 'Should be The Elder Scrolls Argonia'), set in Alegreya at the old line's size and spacing; the gap between the R's bowl and its leg is filled (owner, #128: 'there's a small sliver of black like the tail is disconnected from the rest of the letter, fill it in').",
+  "_about": "The ARGONIA lettering is the approved mock-up's own; the line over it says the game's name (owner, #128: 'Should be The Elder Scrolls Argonia'), set in IM Fell Double Pica at the old line's size and spacing; the gap between the R's bowl and its leg is filled (owner, #128: 'there's a small sliver of black like the tail is disconnected from the rest of the letter, fill it in').",
   "box": [760, 150, 1460, 310],
   "title_text": "THE ELDER SCROLLS",
-  "title_font": "Alegreya.ttf",
+  "title_font": "IMFELLDoublePica-Regular.ttf",
   "title_px": 40,
   "title_tracking": 0.32,
   "title_centre_x": 1110,
@@ -23,14 +23,38 @@
   "r_gap": [900, 250, 920, 260]
  },
  "fonts": {
-  "_about": "Faces compiled into interface/fonts_argonia.swf and mapped by our fontconfig.txt (made from the player's own, every other map kept). The menu list's face is his choice (owner, chat, 2026-12-18: 'Font use IM Fell Double Pica'); the loading text keeps the mock-up's face (owner, #128: 'I like the font on the mocked up loading screen for that screen though so keep that'). Licences: mods/sourcing-register.json; each face's OFL text is sent with the game files (fonts/licences/).",
+  "_about": "The one face of every text in the game (owner, chat, 2026-12-18: 'Font use IM Fell Double Pica'; #131, 2027-01-02: 'Change all font everywhere to the one I chose.'), compiled into interface/fonts_argonia.swf and mapped by our fontconfig.txt (made from the player's own). maps: every name of the load order's fontconfig that shows ordinary letters. kept: each name that stays as it is, with why; kept_faces: those faces' own names. files: the menus drawn with no movie, whose .ttf becomes his. same_as: a character his face lacks and the one drawn for it. tools/newart/fonts.py; the check fails on a name in neither list. Licence: mods/sourcing-register.json; its OFL text is sent with the game files.",
+  "face": "IM Fell Double Pica",
   "library": "fonts_argonia.swf",
-  "faces": {"IM Fell Double Pica": "IMFELLDoublePica-Regular.ttf", "Alegreya Italic": "Alegreya-Italic.ttf"},
-  "licences": {"IM Fell Double Pica": "OFL-imfelldoublepica.txt", "Alegreya Italic": "OFL-alegreya.txt"},
-  "maps": {"$StartMenuFont": "IM Fell Double Pica", "$ArgoniaLoadingFont": "Alegreya Italic"}
+  "faces": {"IM Fell Double Pica": "IMFELLDoublePica-Regular.ttf"},
+  "licences": {"IM Fell Double Pica": "OFL-imfelldoublepica.txt"},
+  "same_as": {"\u2011": "-"},
+  "maps": {"$StartMenuFont": "IM Fell Double Pica", "$ArgoniaLoadingFont": "IM Fell Double Pica", "$DialogueFont": "IM Fell Double Pica",
+   "$EverywhereFont": "IM Fell Double Pica", "$EverywhereBoldFont": "IM Fell Double Pica", "$EverywhereMediumFont": "IM Fell Double Pica",
+   "$SkyrimBooks": "IM Fell Double Pica", "$ConsoleFont": "IM Fell Double Pica", "$CClub_Font": "IM Fell Double Pica",
+   "$CClub_Font_Bold": "IM Fell Double Pica", "$HandwrittenBoldFont": "SkyrimBooks_Handwritten_Bold"},
+  "kept": {
+   "$HandwrittenFont": "a letter or note written by somebody's hand: the reader must see that it is",
+   "$HandwrittenBold": "the same hand, heavier",
+   "$HandwrittenBoldFont": "the same, as one of Skyrim's notes spells it, which its own fontconfig leaves out",
+   "$DragonFont": "the dragons' script: shouts and word walls",
+   "$FalmerFont": "the Falmer's script",
+   "$DwemerFont": "the Dwemer's script",
+   "$DaedricFont": "the Daedric script",
+   "$MageScriptFont": "the mages' script",
+   "$SkyrimSymbolsFont": "signs, no letters",
+   "$SkyrimBooks_UnreadableFont": "writing nobody is meant to read",
+   "ControllerButtons": "pictures of a controller's buttons",
+   "ControllerButtonsInverted": "pictures of a controller's buttons"},
+  "kept_faces": ["SkyrimBooks_Handwritten_Bold", "Dragon_script", "Falmer", "Dwemer", "Daedric", "Mage Script", "SkyrimSymbols", "SkyrimBooks_Unreadable", "Controller  Buttons", "Controller  Buttons inverted"],
+  "files": {
+   "_about": "SKSE Menu Framework (the climbing and dodge settings) loads each .ttf of SKSE/Plugins/fonts and shows the one its ini names as PrimaryFont (its FontManager.cpp); Community Shaders' menu and ImGui Icons read Jost by its path, so his letters stand at those paths.",
+   "framework_ini": "SKSE/Plugins/SKSEMenuFramework.ini",
+   "framework_font": "SKSE/Plugins/fonts/IM Fell Double Pica.ttf",
+   "in_place_of": ["interface/CommunityShaders/Fonts/Jost/Jost-Light.ttf", "interface/CommunityShaders/Fonts/Jost/Jost-Regular.ttf", "interface/CommunityShaders/Fonts/Jost/Jost-SemiBold.ttf", "interface/ImGuiIcons/Fonts/Jost-Regular.ttf", "interface/ImGuiIcons/Fonts/Jost-Medium.ttf"]}
  },
  "loading_menu": {
-  "_about": "The recipe on the loading menu (SkyUI's copy wins in our load order, measured 2026-12-15): the fact's text field centred under the plate as on the mock-up, in the mock-up's face and colour. Stage pixels of 1280 x 720.",
+  "_about": "The recipe on the loading menu (SkyUI's copy wins in our load order, measured 2026-12-15): the fact's text field centred under the plate as on the mock-up, in the game's one face and the mock-up's colour. Stage pixels of 1280 x 720.",
   "width": 860,
   "centre_x": 640,
   "top": 548,
@@ -47,11 +71,55 @@
   "_about": "Every menu of the home screen and what opens from it (Load, New, Settings, Creations, Credits, the message boxes) and the in-game system menu, set in $StartMenuFont's face (owner, #131, 2026-12-27: 'Wrong old Skyrim font on menus on home screen - only correct for very first screen but then wrong if e.g. you click through Load'). names: the font names those movies import that become $StartMenuFont. movies: each interface file. IM Fell runs 1.4 times as wide as the Futura it replaces (measured on the interface's own strings), so longest gives, for each one-line field that was tight, the longest text the game puts in it: the field's letters are set at the size that text fits its box at, and the check fails a field it does not.",
   "names": ["$EverywhereFont", "$EverywhereMediumFont", "$EverywhereBoldFont", "$CClub_Font", "$CClub_Font_Bold"],
   "movies": ["startmenu.swf", "messagebox.swf", "quest_journal.swf", "skyui/configpanel.swf", "creationclubmenu.swf", "creditsmenu.swf", "modmanager.swf", "bethesdanetlogin.swf", "logindialog.swf"],
+  "widen": {
+   "skyui/itemcard.swf": {"99": -9, "108": -9, "116": -9, "123": -9, "230": -9, "237": -9, "226": -6},
+   "skyui/bottombar.swf": {"7": 16, "10": 8, "60": 8},
+   "statsmenu.swf": {"54": -8, "82": -9},
+   "tweenmenu.swf": {"42": -34, "44": 36}},
+  "same": {
+   "skyui/itemcard.swf": [[97, 98, 99, 107, 108, 113, 114, 115, 116, 121, 122, 123, 129, 130, 131, 136, 138, 139, 140, 146, 148, 149, 154, 155, 162, 163, 166, 167, 170, 171, 176, 181, 184, 190, 220, 221, 226, 229, 230, 234, 235, 236, 237, 244, 245]],
+   "skyui/bottombar.swf": [[7, 10, 12, 14, 45, 49, 52, 54, 56, 58, 60, 62, 65]],
+   "statsmenu.swf": [[51, 54, 56], [81, 82, 83]],
+   "levelupmenu.swf": [[2, 5, 7, 8, 10, 11]],
+   "trainingmenu.swf": [[38, 39, 40, 41, 42, 43, 44, 45]]},
   "longest": {
    "startmenu.swf": {"293": "Swims-In-Still-Water, Argonian, Level 24"},
    "quest_journal.swf": {"600": "GENERAL STATS", "601": "GENERAL STATS", "604": "GENERAL STATS", "619": "LEVEL", "572": "1.6.1170.0.8 (SKSE64 2.2.6 rel 0)", "478": "OBJECTIVES", "573": "Load this game?  All unsaved progress will be lost.", "568": "Mod configuration", "445": "The Pale Harvest", "554": "Save on Character Menu"},
    "skyui/configpanel.swf": {"73": "STEALTH FIELD DURATION", "95": "STEALTH FIELD DURATION"},
    "creationclubmenu.swf": {"39": "FEATURED", "42": "FEATURED"}}
+ },
+ "play": {
+  "_about": "The movies of play take his face from the fontconfig. longest: for each field that neither grows nor shrinks with its text and shows something other than a $KEY, a text of ours or the game's as long as the field is given; its letters are set at the size that text fits at (tools/newart/fonts.py). widen: a field whose box grows by so many px, to the right or (below 0) to the left, into room its row leaves empty, so that its letters stay readable. same: fields of one row, all set at the smallest size any of them needs. header: SkyUI's list headings, whose column widths and sizes are in its config.txt.",
+  "header": {"size": 11, "letterSpacing": 0.3},
+  "widen": {
+   "skyui/itemcard.swf": {"99": -9, "108": -9, "116": -9, "123": -9, "230": -9, "237": -9, "226": -6},
+   "skyui/bottombar.swf": {"7": 16, "10": 8, "60": 8},
+   "statsmenu.swf": {"54": -8, "82": -9},
+   "tweenmenu.swf": {"42": -34, "44": 36}},
+  "same": {
+   "skyui/itemcard.swf": [[97, 98, 99, 107, 108, 113, 114, 115, 116, 121, 122, 123, 129, 130, 131, 136, 138, 139, 140, 146, 148, 149, 154, 155, 162, 163, 166, 167, 170, 171, 176, 181, 184, 190, 220, 221, 226, 229, 230, 234, 235, 236, 237, 244, 245]],
+   "skyui/bottombar.swf": [[7, 10, 12, 14, 45, 49, 52, 54, 56, 58, 60, 62, 65]],
+   "statsmenu.swf": [[51, 54, 56], [81, 82, 83]],
+   "levelupmenu.swf": [[2, 5, 7, 8, 10, 11]],
+   "trainingmenu.swf": [[38, 39, 40, 41, 42, 43, 44, 45]]},
+  "longest": {
+   "craftingmenu.swf": {"129": "Select items to craft", "132": "Requires: Saxhleel Smithing, Steel Smithing", "135": "Enchanting"},
+   "dialoguemenu.swf": {"246": "Aurelia Hul-Keeth"},
+   "favoritesmenu.swf": {"8": "Spell Tome: Command"},
+   "hudmenu.swf": {"420": "Bring the old silver setting to Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer.", "436": "100", "439": "LEVEL UP", "463": "The Council House of the Xeech-Leel", "721": "Saxhleel Leather Armor - Right Pauldron", "722": "WEIGHT 12   VALUE 1250   ARMOR 45", "725": "E) ", "793": "Saxhleel Forked Arrow (100)"},
+   "skyui/itemcard.swf": {"152": "Restore 25 points of Health.\nFortify Stamina by 25 points for 300 seconds.", "112": "Absorb 15 points of Health and 15 points of Stamina. If the target dies within 5 seconds, fills a soul gem.", "127": "Absorb 15 points of Health and 15 points of Stamina. If the target dies within 5 seconds, fills a soul gem.", "144": "Absorb 15 points of Health and 15 points of Stamina. If the target dies within 5 seconds, fills a soul gem.", "225": "Absorb 15 points of Health and 15 points of Stamina. If the target dies within 5 seconds, fills a soul gem.", "228": "Absorb 15 points of Health and 15 points of Stamina. If the target dies within 5 seconds, fills a soul gem.", "242": "Absorb 15 points of Health and 15 points of Stamina. If the target dies within 5 seconds, fills a soul gem.", "243": "Absorb 15 points of Health and 15 points of Stamina. If the target dies within 5 seconds, fills a soul gem.", "175": "For 10 seconds, opponents in melee range take 10 points earth damage per second, have Health regeneration stopped for 4 seconds, and have a chance to be staggered.", "180": "For 10 seconds, opponents in melee range take 10 points earth damage per second, have Health regeneration stopped for 4 seconds, and have a chance to be staggered.", "183": "For 10 seconds, opponents in melee range take 10 points earth damage per second, have Health regeneration stopped for 4 seconds, and have a chance to be staggered.", "189": "For 10 seconds, opponents in melee range take 10 points earth damage per second, have Health regeneration stopped for 4 seconds, and have a chance to be staggered.", "193": "For 10 seconds, opponents in melee range take 10 points earth damage per second, have Health regeneration stopped for 4 seconds, and have a chance to be staggered.", "211": "For 10 seconds, opponents in melee range take 10 points earth damage per second, have Health regeneration stopped for 4 seconds, and have a chance to be staggered.", "174": "An amulet bearing the seal of House Redeyn.", "196": "Once a day, take on the mighty aspect of a dragon, delivering colossal blows, with an armored hide, and more powerful shouts.", "208": "Are you sure you want to sell this item for 1250 gold?", "224": "Grand Soul Gem, Grand", "248": "Grand Soul Gem, Grand", "120": "Two-Handed 100", "128": "Two-Handed 100", "135": "Two-Handed 100", "145": "Two-Handed 100", "153": "Two-Handed 100", "241": "Two-Handed 100"},
+   "skyui/bottombar.swf": {"49": "Light Armor", "65": "Light Armor", "51": "Dragon souls to spend: 12"},
+   "lockpickingmenu.swf": {"35": "Lock Level: Apprentice", "36": "Lockpicks Left: 100"},
+   "map.swf": {"13": "Wreck of the Resolute Crest", "56": "(Cleared)", "57": "The Council House of the Xeech-Leel", "62": "Sundas, 12:44 AM, 27th of Last Seed, 4E 201"},
+   "skyui/mapfinderpanel.swf": {"13": "Wreck of the Resolute Crest", "56": "(Cleared)", "57": "The Council House of the Xeech-Leel", "62": "Sundas, 12:44 AM, 27th of Last Seed, 4E 201"},
+   "racesex_menu.swf": {"105": "This reptilian race, well-suited for the treacherous swamps of their homeland, has developed a natural resistance to diseases and the ability to breathe underwater. They can call upon the Histskin to regenerate health very quickly.", "124": "Argonian"},
+   "sharedcomponents.swf": {"210": "How many?"},
+   "sleepwaitmenu.swf": {"40": "Sundas, 12:44 AM, 27th of Last Seed", "39": "24"},
+   "statsmenu.swf": {"2": "DESTRUCTION", "20": "Saxhleel Smithing", "53": "1000/1000", "55": "1000/1000", "57": "1000/1000", "86": "Khajiit", "98": "The School of Alteration involves the manipulation of the physical world and its natural properties. This skill makes it easier to cast spells like Waterbreathing, magical protection, and Paralysis.", "107": "Can create bog iron, bone, bonemold, caravan steel, chitin, corsairs', Imperial and Saxhleel armor and weapons, crossbows and bolts at forges, and improve them twice as much.", "108": "Saxhleel Smithing", "104": "Pick 1 perk to increase", "111": "Requires Saxhleel Smithing", "112": "Smithing", "113": "100", "114": "100"},
+   "trainingmenu.swf": {"25": "Light Armor", "39": "5/5", "42": "99999", "43": "99999", "45": "Journeyman"},
+   "tutorialmenu.swf": {"388": "Enchanting and Recharging"},
+   "tweenmenu.swf": {"19": "Sundas, 12:44 AM, 27th of Last Seed, 4E 201", "32": "100"},
+   "truehud_widgets.swf": {"104": "100", "160": "100"}}
  },
  "cover": {
   "_about": "The picture drawn by the menu movies themselves, scaled evenly to cover the screen's visible part at any shape, cropped, never stretched (owner, #128, 2026-12-18: 'Do want our main menu screen to always cover full screen whatever the viewport shape'; tools/newart/menu_cover.py). Focus: the point of the picture (fractions across and down) kept at the same place on the screen, on the Hist tree's side. Title: the lettering's own layer pinned to the visible right at the 16:9 mock-up's size (0.8 stage px per picture px), inset right in stage px and top in 720ths of the screen's height, shrunk only where the screen is narrower; list_up raises the list by that share of the height a screen has over 16:9, so title and list stand at the mock-up's heights at any shape.",

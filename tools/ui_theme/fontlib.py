@@ -87,11 +87,13 @@ def bounds(contours) -> tuple[int, int, int, int]:
     return min(xs), max(xs), min(ys), max(ys)
 
 
-def build_font(ttf: Path, name: str = NAME) -> tuple[bytes, str, dict[int, swf.Glyph]]:
-    """The DefineFont3 for the font's whole BMP cmap, with its kern table's pairs."""
+def build_font(ttf: Path, name: str = NAME, same_as: dict[str, str] | None = None) -> tuple[bytes, str, dict[int, swf.Glyph]]:
+    """The DefineFont3 for the font's whole BMP cmap, with its kern table's pairs. `same_as` gives a character the font
+    lacks the letter of another it has (a non-breaking hyphen drawn as the hyphen)."""
     font = TTFont(ttf)
     k = swf.FONT_EM / font["head"].unitsPerEm
     glyphset, cmap, hmtx = font.getGlyphSet(), font.getBestCmap(), font["hmtx"]
+    cmap |= {ord(a): cmap[ord(b)] for a, b in (same_as or {}).items() if ord(a) not in cmap}
     glyphs = {}
     for code, gname in sorted(cmap.items()):
         # beyond the BMP, the private use area (a font's own ligatures and ornaments, no text reaches them) and an
