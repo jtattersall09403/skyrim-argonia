@@ -30,7 +30,7 @@ KINDS = ("plain", "small puzzle", "Dark Souls", "major", "stealth")
 STATUS = {"built": "This dungeon is built in the game.", "reviewed": "This is a finished design. Nothing of it is built in the game yet."}
 ENDS, GETS = ("How it ends",), ("What you get", "What you win")                  # what every page says of its dungeon before the walk through it begins
 READ = """const [core, map, words, id] = process.argv.slice(1); globalThis.Paper = require(core); require(map); require(words); const d = DESIGNS[id];
-console.log(JSON.stringify({ parts: d.parts, stops: d.stops.map(s => ({ name: s.name, stages: s.stages || [], said: [s.text, s.answer, s.then].filter(Boolean).join(" ") })) }));"""
+console.log(JSON.stringify({ parts: d.parts, stops: d.stops.map(s => ({ name: s.name, next: s.next || "", stages: s.stages || [], said: [s.text, s.answer, s.then].filter(Boolean).join(" ") })) }));"""
 FONTS = "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap"
 
 
@@ -73,6 +73,8 @@ def untold(place: str, card: dict, root: Path = ROOT) -> list[str]:
     out = [f"{place}: page: no part is headed '{heads[0]}'" for heads in (ENDS, GETS) if not told & set(heads)]
     if card["kind"] == "major" and not any(len(s["stages"]) > 1 for s in page["stops"]):
         out.append(f"{place}: page: no place has the boss's `stages`, and a major dungeon's boss has at least two")
+    if any(s["next"] for s in page["stops"]):
+        out += [f"{place}: page: '{s['name']}' doesn't say how to get to the next number (`next`)" for s in page["stops"][:-1] if not s["next"].strip()]
     for s in page["stops"]:
         at = 0
         for stage in s["stages"]:

@@ -85,7 +85,7 @@ His mouth is 5 metres wide and 2.6 high. It lies right over the shaft. Behind hi
 
 ### The well
 
-16 metres by 16.8 with upright walls. At +13 it's closed by the floor of the great stone bowl that the pyramid carries, where a barred hole 5 metres across lets daylight and rain fall in on him. It's lined with the smooth, shiny, dark stone that can't be climbed, which looks the same everywhere in the province. He has 2 metres of water on each side and 0.4 in front and behind and he runs on four bronze rails that hold him straight. At -21 there's a shelf all round him, so even at low the water beside him is 3 metres deep. Below that the collar is his own shape, down to the lip at -28. Under the lip is the foot of the well, with its floor at -33.
+16 metres by 16.8 with upright walls. At +13 it's closed by the floor of the great stone bowl that the pyramid carries, where a barred hole 5 metres across lets daylight and a little rain fall in on him. **The bowl is full of rain water and none of it runs down the hole.** A square stone kerb stands up out of the middle of the water, higher than the bowl's outer rim, as the wall of a well stands up round its mouth. The hole is inside that kerb. When the bowl's full it spills over the outside rim, down the pyramid. It's lined with the smooth, shiny, dark stone that can't be climbed, which looks the same everywhere in the province. He has 2 metres of water on each side and 0.4 in front and behind and he runs on four bronze rails that hold him straight. At -21 there's a shelf all round him, so even at low the water beside him is 3 metres deep. Below that the collar is his own shape, down to the lip at -28. Under the lip is the foot of the well, with its floor at -33.
 
 **The stair.** One stone stair goes down beside the well on the west, from the ledge to the shelf at -21, with an arch at every floor. However high the water is, the stair comes up out of it. So it's the way out of the well at all three heights. Somebody in heavy armour sinks to the shelf, walks to the lowest arch and up.
 
@@ -318,7 +318,7 @@ The passages between them (the way under the water, the way off the stage, the c
 |---|---|
 | The serpent and the water | The priests. They walked people through him until nobody was afraid. Low at night for the nurses and the eggs. High by day for the people who came to the hall of roots. The brim on a few days in the year, when the kings crossed to their own rooms |
 | The far doors | So that nobody came to the rooms behind him except through him. That was the point of the house |
-| The great bowl on the roof, with its barred hole | It gathers rain and lets it fall on him, so that he's always wet, as a serpent should be |
+| The great bowl on the roof, with a kerb round the barred hole in its middle | It's the sacred bowl that the house is called after, and it stands full of rain. The hole lets daylight into the well. Rain that falls straight down it lands on him, so that he's always wet, as a serpent should be |
 | The way under the water | Water lets an Argonian through and keeps everybody else out. It's the front door's real lock |
 | The bowl | The nurses' gate. A nurse poured a jug of water into the bowl each evening, then stood in it. That tipped it under the spout, which did the rest. The jug lies broken by the door |
 | The stage and its nests | The nurses. Argonian eggs have to stay damp: a dry shell is a sign of a bad egg. So each nest is a stone basin that the water fills by day and that stays full when the hall drains. The stage is there so that nobody trod on them |
@@ -327,7 +327,7 @@ The passages between them (the way under the water, the way off the stage, the c
 | The key with waves on it, in the chest | It's the key to the keeper's store. He didn't want visitors to find it, so he put it in the one chest in the house that shoots at whoever opens it from in front |
 | The chamber behind his eyes | The carver sat in it to work, and hung his tools there. The priests let children look out through his eyes at the picture of him on the gallery floor |
 | The bars, and the handle that bolts them | The keepers hid the handle of the kings' lever where no visitor would look: pushed through two rings under the bars, as their bolt |
-| The red clay | The last priests sealed what the kings wanted forgotten: the slime's room, the kings' door, and what the carver had written about the warriors. The stone mouth in the yard had always been stopped with it |
+| The red clay | The last priests sealed what the kings wanted forgotten: the slime's room, the kings' door, and the carving that tells what became of the warriors. The stone mouth in the yard had always been stopped with it |
 | The egg over the hole | The kings let offerings fall through the hole. When the water had gone down again the priests burnt them below. When the warriors didn't come back they shut the yard, put its key in a clay egg and hung it there to be the last offering. It was never let fall |
 | The yard | The nine practised there, on a dry floor and then in the wet, because the real one lives in the wet. A stone mouth in the north wall let the lake in, and was stopped with fresh clay afterwards |
 | The keepers' chain | Whoever had been down to feed the yard had to get the well down again to come home |
@@ -624,10 +624,10 @@ Each pedestal, plate, dart port, blade and spiked wall is one that we have (King
 
 | What | Where |
 |---|---|
-| A carver, an Argonian woman, cut a red jewel from the sap of a weeping tree | Tablet of the Jewel |
-| It joined the trees together, which the carver saw. Her own tree showed her that it could also part them | Tablet of the Trees |
+| A red jewel was cut for the old kings from the sap of a weeping tree | Tablet of the Jewel |
+| It joined the trees together. The Hist have shown people who drank their sap that it could also part them | Tablet of the Trees |
 | It lies in another and far greater house, over deep water, where the roots meet | Tablet of the Knot |
-| Something enormous in coils guards it. She never saw a face | Tablet of the Coils |
+| Something enormous in coils guards it. Nobody has seen its face | Tablet of the Coils |
 | Nine warriors drank sap and went down. Seven died | Tablet of the Warriors |
 | The kings covered that over | The clay in front of it, and the bench |
 | A man who worked in wood made the serpent and he'd never seen the real one | The Woodcarver's Words, under his tongue |
@@ -638,7 +638,7 @@ Each pedestal, plate, dart port, blade and spiked wall is one that we have (King
 | Things come in with the lake and he put two of them down the drain | The same |
 | The Unbound wanted to know how the warriors got ready | The letter |
 
-**Never said anywhere:** how many heads the real thing has, where the Root is, what the seal is for, that lifting the Eye does the harm, or that it has ever been moved. The second half of the Tablet of the Trees is a thing that her tree showed her.
+**Never said anywhere:** how many heads the real thing has, where the Root is, what the seal is for, that lifting the Eye does the harm, or that it has ever been moved. The second half of the Tablet of the Trees hasn't happened. The Hist showed it to people who drank their sap.
 
 ### The three Unbound
 
@@ -672,7 +672,7 @@ The two in front have no names, because nobody who meets them on the page or in 
 | "Slaughterfish gather in packs" in Lake Ulaish. This is our own record | `newworld/sources/research/regions/heartland.json:395` |
 | Bok is a bowl, as at Vakka-Bok | `docs/research/place-names.md:39` |
 
-**Ours:** the wooden serpent, the well, its levers, the tablets and both carvers. "No text found shows a water wheel, mill, crane, canal lock or sluice in Black Marsh, by any people. That is silence and bars nothing" (`moving-things.md:18`). The place's record says that it's ours.
+**Ours:** the wooden serpent, the well, its levers, the tablets and the man who carved the serpent. "No text found shows a water wheel, mill, crane, canal lock or sluice in Black Marsh, by any people. That is silence and bars nothing" (`moving-things.md:18`). The place's record says that it's ours.
 
 **Also ours, with the nearest thing that the lore has:**
 
@@ -683,65 +683,71 @@ The two in front have no names, because nobody who meets them on the page or in 
 | The tablets are cut in signs that the marsh still uses, so that anybody can read them | Nothing found says it either way |
 | Priests fed a voriplasm | A voriplasm "will strip you to the bone by the second syllable" (`fauna-hazards.md:18`). Nothing says that anybody ever had one in their house |
 
-**What he isn't.** He isn't Kota, Atakota, Sithis or anybody the lore names. Nobody here prays to him. What lies round the Eye in the other house is never called a feathered serpent or anything else: the carver saw coils and no face.
+**What he isn't.** He isn't Kota, Atakota, Sithis or anybody the lore names. Nobody here prays to him. What lies round the Eye in the other house is never called a feathered serpent or anything else: the kings' people saw coils and no face.
 
 ## What there is to read
 
+**The tablets are the old kings' record of the Eye and the roots,** cut in stone for whoever comes after. They're written as a solemn record of what happened. Nobody says "I" in them and nobody signs them. The rule on the wall, the words over the shelf and the bench are public carvings too, so they're written the same way. Only the keeper's scroll and the dead man's letter are somebody's own words.
+
 ### The Tablet of the Jewel
 
-> A great Hist tree wept, though nobody had hurt it. Its red sap ran down into a lump as hard as stone. The kings gave me the lump and I cut it into a jewel. I call it the Eye because it seemed to look at me while I worked. The tree has made no more since.
+> In the time of the first kings a great Hist wept, though no one had harmed it. The sap ran red. Where it gathered on the ground it grew as hard as stone.
+>
+> The stone was brought to the kings and cut into a single jewel. They called it the Eye. No Hist has wept red sap since that time.
 
 ### The Tablet of the Trees
 
-> The Eye joined the trees together. I saw it. Every tree in the marsh was in leaf and none was alone. Our young hatched already knowing their tree. The kings asked me to carve that.
+> By the power of the Eye the Hist were joined together. What one tree knew, every tree knew. All of them stood in full leaf. The young came out of the egg already knowing their tree.
 >
-> Then I put my hand on my own tree and it showed me what else the Eye could do. Every tree stood alone. The sap had gone cold in the bowls. The young lay in their eggs and wouldn't wake. Nobody asked me to carve that. I've carved it larger.
+> The Eye has a second power. It can part each tree from all the others. This has not come to pass, but the Hist have shown it to those who drink of them. The trees stand bare. The sap is cold in the bowls. The young lie in their eggs and do not wake.
 
 ### The Tablet of the Knot
 
-> The kings have another house, far greater than this one. They built it over deep water and were proud of it. The roots were there first. Every tree in the marsh sends one down there, however far it has to go. They meet in the dark and close round the Eye like fingers.
+> The kings have a greater house than this one, built over deep water. Below the water is the place where the roots of the Hist meet. Every tree in the marsh sends down one root to it, however far away the tree may stand. They meet in the dark and close round the Eye like fingers.
 >
-> They let me down on a rope to draw it. I could hear the house above me creak. I could hear my own blood. I've never been so far from a fire.
+> The roots were there before the kings. The house was raised above them in a later age.
 
 ### The Tablet of the Coils
 
-> We went down to the roots in a boat. It was lying there before we came. We took the first loop for a ledge and tied the boat to it. Four of us got out and stood on it with the lamp. Then it breathed in.
+> The roots are guarded. A great thing in coils lies in the water before them. It was lying there before the first of the kings' servants went down.
 >
-> It lies between us and the roots. I've carved as much of it as I saw. The kings want me to give it a face. I didn't see one and I won't invent it.
+> They went down in a boat, carrying a lamp. They came to what they took for a ledge, tied the boat to it and climbed out. It was one of the coils. When it drew breath they knew that they were standing on a living thing.
+>
+> No one has seen its face. For that reason none is carved here.
 
 ### The Tablet of the Warriors
 
-> I carved the nine warriors while they drank their sap. They stood still for that. Hist sap makes you strong and slow to be afraid. They went singing down to the thing in the coils.
+> Nine warriors were chosen to go down to the thing in the coils. For a year they were made ready in this house. Every morning they walked in at the mouth of the wooden serpent and out at his back, until they could do it without fear.
 >
-> I carved them again when it was over, beside the first. Seven of them didn't get up. They'd walked in at the wooden one's mouth every morning for a year, and they had all been so sure of the way.
+> On the appointed day they drank Hist sap from nine bowls. It gave them strength and dulled their fear. They went down singing.
 >
-> If you have to go down there, drink first. Then forget the wooden one.
+> Seven of the nine were killed. The other two came back to this house and returned their bowls to the shelf. They told the kings that the thing in the coils still lay before the roots.
 
 ### Smaller things, all optional
 
-**The Rule on the Wall,** at the lower gallery. Cut by the priests for the people who came. New: "and your bronze".
+**The Rule on the Wall,** at the lower gallery. Cut by the priests for the people who came.
 
-> Leave your sandals and your bronze. Walk in at his mouth and don't touch the teeth. You'll come out at his back and you'll be no worse for it. Send the children first. They laugh, and then nobody else can be afraid.
+> Leave your sandals and your bronze here. Walk in at his mouth and do not touch the teeth. Go out at his back. No one has been hurt in him. Send the children first, so that the others can see that there is nothing to fear.
 
-**The Last Keeper's Scroll,** on the shelf under his slot. The first and last paragraphs are new.
+**The Last Keeper's Scroll,** on the shelf under his slot.
 
-> Nobody breathes in this house now except me. The kings saw to it that whoever serves here and dies gets up again to guard the doors. The others don't answer when I talk to them. I asked the kings to leave me out of it, before they went away. I don't think they were listening.
+> Everybody else in this house is dead now. The kings saw to it that whoever serves here and dies gets up again to guard the doors. I asked them not to do it to me. They went away before they gave me an answer.
 >
-> I still raise him in the morning and let him down at night, because he looks sad when he's left. The gate still drops behind me when I do it. There hasn't been a child here to run out on him for eleven years.
+> I still raise the serpent in the morning and let him down at night, as I was taught. The gate drops behind me each time that I do it. Nobody has come here to walk through him for eleven years.
 >
 > Two things came in with the lake today. They have four feet and they both fit in my hands. I picked one up and my arm was asleep until supper. I've put them down the drain, where there's always fish. I can hear them barking at each other when I let the water go.
 
 **The Woodcarver's Words,** cut in the wood over the shelf.
 
-> She wouldn't give it a face, so they sent for me. I've never seen the thing. I told the kings so. They said that nobody who'd seen it would complain. I gave it my uncle's eyes.
+> This serpent was made for the kings from swamp cypress and pitch. No one has seen the face of the thing in the deep water. His face was carved after the feathered serpents in the old stories.
 
-**The Kings' Bench,** cut along the back of it in the robing room. The second part is new.
+**The Kings' Bench,** cut along the back of it in the robing room.
 
-> We've all been through him and none of us was hurt. Let the nine do it every morning until they're bored. Bored men don't run.
+> Each of the kings has walked through him and none was hurt. The nine are to walk through him every morning for a year, until they can do it without fear.
 
 Under it, in another hand:
 
-> Shut the yard. Put its key in with the last offering and cover what she wrote. Give the slime what's left and leave the maul in with it. When we've gone, put the handle under his tongue.
+> The house is to be shut. Lock the yard, put its key in with the last offering and cover the carving of the warriors. Give the slime what food is left and leave the maul in with it. When everyone has gone, put the handle under his tongue.
 
 ### The letter to Cuts-the-Old-Knot
 

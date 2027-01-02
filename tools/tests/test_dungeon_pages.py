@@ -70,6 +70,9 @@ def test_a_page_tells_how_it_ends_what_you_get_and_every_stage_of_the_boss(tmp_p
     assert "has the boss's `stages`" in said(parts, {"then": "Then it swims."})[0]
     assert "doesn't tell its stage 'Then it swims'" in said(parts, {"stages": stages})[0]
     assert "out of order" in said(parts, {"then": "Then it swims.", "stages": stages[::-1]})[0]
+    (tmp_path / "page/a.js").write_text(f"globalThis.DESIGNS = {{ a: {{ parts: {json.dumps(parts)}, stops: [{{ name: 'One', text: 'a', next: 'Walk on.' }}, {{ name: 'Two', text: 'b' }}, {{ name: 'Three', text: 'c' }}] }} }};")
+    got = D.faults("a", {"kind": "plain", "state": "designed", "page": {"map": "map/a.js", "words": "page/a.js"}}, tmp_path)
+    assert len(got) == 1 and "'Two' doesn't say how to get to the next number" in got[0]      # the last number has nowhere to go on to
     (tmp_path / "page/a.js").write_text("nonsense(")
     assert "can't be read" in D.faults("a", {"kind": "plain", "state": "designed", "page": {"map": "map/a.js", "words": "page/a.js"}}, tmp_path)[0]
 
@@ -79,6 +82,24 @@ def test_the_viewer_hides_nothing_that_has_no_answer_to_wait_for():
     line = next(x for x in (D.ROOT / D.PLAY / "view.js").read_text().splitlines() if x.startswith("const atOnce"))
     r = subprocess.run(["node", "-e", line + "\nconsole.log(JSON.stringify([atOnce({ text: 'a', then: 'b' }), atOnce({ text: 'a', answer: 'c', then: 'b' }), atOnce({ text: 'a' })]))"], capture_output=True, text=True, timeout=60)
     assert json.loads(r.stdout) == [["a", "b"], ["a"], ["a"]], r.stderr
+
+
+STATES = """
+const [core, map, words, id] = process.argv.slice(1); globalThis.Paper = require(core); require(map); require(words); const d = DESIGNS[id], all = Object.keys(d.states), now = s => [].concat(s.him)[0], last = s => [].concat(s.him).pop();
+const at = (f, s) => typeof f.h === "object" ? f.h[s] : f.h, maps = Object.keys(Paper.dungeons[id].maps);
+console.log(JSON.stringify({ all, unknown: d.stops.filter(s => ![].concat(s.him).every(h => all.includes(h))).map(s => s.name), jumps: d.stops.filter((s, i) => i && now(s) !== last(d.stops[i - 1])).map(s => s.name),
+  next: d.stops.slice(0, -1).filter(s => !s.next).map(s => s.name), flat: d.floors.filter(f => all.some(s => typeof at(f, s) !== "number")).map(f => f.code), drawn: ["kings", "high", "low"].flatMap(m => all.map(s => `${m}@${s}`)).filter(m => !maps.includes(m)), says: all.filter(s => !d.side.where[s] || !d.side.says[s] || !d.side.draw(s, "K")) }));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node is not here")
+def test_xal_boks_serpent_is_somewhere_at_every_number_and_goes_nowhere_by_itself():
+    p = ALL["outpost-9-m85"]["page"]
+    r = subprocess.run(["node", "-e", STATES, *(str(D.ROOT / f) for f in (D.PLAY / "core.js", p["map"], p["words"])), "xalbok"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    got = json.loads(r.stdout)
+    assert got.pop("all") == ["low", "high", "brim"]
+    assert {k: v for k, v in got.items() if v} == {"jumps": ["The black bay"]}, got      # 29 tells them to pull the lever on the way, so 30 opens with him down again
 
 
 def test_a_change_to_anything_a_passed_design_shows_makes_the_atlas_owed(tmp_path):

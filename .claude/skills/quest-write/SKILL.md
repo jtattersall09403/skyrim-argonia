@@ -278,8 +278,9 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
      who sent them and why, what the thing is, what the person wants;
    - *names the game shows*: a door's destination ("Vosh-Leera's House"), a container's owner ("Dralin's
      Strongbox"), a person's name and a named thing ("Jar of Hist Sap") so the player can tell them on sight;
-   - *a message box* for what happens off screen or in a vision, and *a note or book to read* where the fact is
-     written in the world.
+   - *a message box* for what happens off screen or in a vision, and *a note, book or carving to read* where the fact is
+     written in the world, in the voice of the kind of thing it is: a letter or diary is one person's, a people's carved history is a
+     solemn record in the third person, and both stop at the last fact (owner-bar, "People and talk", the two rules on endings and carvings).
    An optional topic is never the only channel for something the next step needs.
 2b. **Writing the journal entry and its objective**, in order:
    1. Every fact in the entry has another carrier at or before that stage (rule 10), so nothing is learnt first

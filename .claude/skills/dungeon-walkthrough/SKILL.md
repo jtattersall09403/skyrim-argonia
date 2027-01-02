@@ -42,10 +42,12 @@ At each numbered place, read the words, look at its pictures and answer all twel
 
 1. **How did I get here from the last number?** Trace the way with a finger on the map: the door, the stair, the floor it
    comes out on. Is the mark on the very spot and the right floor? Did I pass a later number on the way? If I can't trace
-   it, look closely at both marks before anything else. Then put the guide's four questions about a join to it (section 1,
+   it, look closely at both marks before anything else. Could I have done it from the last number's words alone, or did they only say what was there?
+   Is the thing that moves drawn where it would be by now, and are the floors listed by height (section 14)? Then put the guide's four questions about a join to it (section 1,
    "From one area to the next"), with your body in mind: standing, swimming, climbing or falling at each end.
 2. **Do I understand this?** A thing or word that hasn't been explained yet is a fault. Then read this place's words again as
-   if they were the only ones on the page, and list every person's name in them. Do these words say who that is?
+   if they were the only ones on the page, and list every person's name in them. Do these words say who that is? Could this really be so, with water,
+   light, weight and heat behaving as they do? If it looks impossible and no reason is given, it's a fault. Hold anything there is to read against the guide's row "Something to read".
 3. **Does the picture show what the words say?** Count and measure. If the words say three pillars, a door in the north
    wall or a ledge above the lake, find them there and that big. Do the same with every piece of advice: if a doorway or a
    pillar stops a leap, that room has one, where the fight happens.
