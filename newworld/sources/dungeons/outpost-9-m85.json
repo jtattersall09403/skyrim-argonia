@@ -1,68 +1,67 @@
 {
  "kind": "major",
  "state": "designed",
- "length": "33 rooms, 35 numbered places",
+ "length": "33 rooms, 37 numbered places",
  "design": "newworld/proposals/issue-169/paper/xalbok/design.md",
- "friend": "You walk in through a wooden god's mouth and out through his back. The last door was over the top of his head.",
- "does": "They set the water in a great well, walk through the god who floats in it, and use water in the halls beyond him.",
- "idea": "A floating god is the only bridge in the house. Turn a wheel and water moves, wood floats, and clay keeps water in or out until it's broken.",
+ "friend": "You walk in through a wooden god's mouth and out at his back. The last door is over the top of his head.",
+ "does": "They set the height of the water in a great well. The god who floats in it is the only bridge, so they walk through him, over him and down inside him.",
+ "idea": "A floating god is the only bridge in the house. Pull a lever and he comes to your floor, pull it again and he goes down one. Wood floats, and clay keeps things shut until it's broken.",
  "tricks": [
-  "An empty pit is too deep to climb out of on the far side. Turn the wheel, fill it and swim over.",
-  "A doorway across the well has no bridge. The bridge is the god, and he's on the floor below. Raise the water to bring him up.",
-  "Water just misses a hanging stone bowl. Stand in the bowl. Your weight brings its rim under the water, it fills, and the gate that it's chained to stays up.",
-  "A room never fills because the water runs out of the door. Shut yourself in with it and float up to a hatch.",
-  "A round door has no lock. Water behind it holds it shut. Fill your side as well and it swings.",
-  "A hall's floor of logs is a raft with a bolted trapdoor. Draw the bolt while it's down. Flood the hall, swim under and come up beside a high doorway.",
-  "A key lies out of reach at the foot of a chimney, tied to a block of wood. Raise the water and it floats up to you.",
-  "A wooden drum is chained under a stone lid. Fill the room first, then let the drum go. It shoots up and smashes the lid.",
-  "A balcony leads nowhere. Jump down onto the flat top of the god's head.",
-  "A handle lies behind bars under the god's tongue. The water below it is the water he floats in, so swim in between his coils.",
-  "Full to the brim, his mouth meets a blank wall. The top of his head is level with the first ledge, so walk over it to the great door.",
-  "Five clay shields hang on a wall with the full well behind it. One sweats. Break that one, and the bath fills so that you can swim to the key.",
-  "The god settles on the drain and the last water stays. While he's floating, slide four stone arms out under him. Then let the water go, and he hangs."
+  "A flooded room with no other door. The way in is under the water.",
+  "A bowl holds a gate open only while somebody stands in it. Water just misses its rim. Stand on that side, and the bowl tips under the water and fills.",
+  "An archer vanishes from one of nine stone nests and never came past you. She was standing on a stair.",
+  "Everything that had to stay dry hangs above a green line on the wall. Climb to it for the key.",
+  "A flooded room's floor is a raft, tied down by a knot that's pulled too tight. Untie it with the water out, then bring the water back.",
+  "A floor of two hundred stones is a picture, which you can only see by looking out through the god's eyes. One stone of it is wrong.",
+  "Weight on a worn floor keeps a gate shut, first a dead man's weight and then yours. Go round the wall on the roots.",
+  "A bolt is out of reach below bars in the god's mouth. The water under it is the water he floats in, so swim in between his coils.",
+  "At the brim his mouth meets a blank wall. The top of his head is level with the ledge, and there's a gap in his crest.",
+  "A fainter path leaves the worn line on his head and goes to a side doorway with the key.",
+  "Break a clay egg over a barred hole and a key falls down a shaft. You've already been in the room that it lands in.",
+  "He's hollow. When he sits on the drain the water inside him runs away, so let him down and climb down his throat.",
+  "Nine carved warriors have no feet, because the clay floor covers them. Break the floor."
  ],
  "traps": [
-  "Darts fly from a stair's wall. The tread that sets them off has no moss on it.",
-  "A block drops from a passage roof. There's a square dent in the floor under it.",
-  "Needles come out of a chest lid. It has three tiny holes, and the floor in front is stained.",
-  "A blade swings between two pillars. A thin groove crosses the floor.",
-  "Spears come out beside two treads that look newer than the rest."
+  "Darts fly from a stair's wall. One tread has no dip worn in it.",
+  "Spikes swing across a bend. A curved scrape crosses the floor.",
+  "Poisoned darts come out of a carved face when a chest is opened.",
+  "Two blades swing across a passage, and the clean square between them sets off darts.",
+  "A gold cup on a pedestal sets off darts from both walls.",
+  "Eight of nine nests have a plate under the moss and a hole as big as a thumb under the rim."
  ],
  "ambushes": [
-  "Two leeches come in with the water the first time you fill something.",
-  "Two sets of bones by the god's mouth get up once you've gone past them.",
-  "Two slaughterfish come through the round door when it swings.",
-  "Two big guards step out from behind a rotten curtain while you're reading."
+  "Two leeches come up out of a pool that looks empty.",
+  "A mace and a sword come out of two niches once you've gone past them.",
+  "Two strong guards step out from behind rotten curtains when the clay egg breaks."
  ],
  "enemies": [
   "The bones of the Argonians who served in the house, each at the post they were given, with sword, axe, mace or bow.",
-  "Swamp leeches, slaughterfish and mudcrabs, which come in with the lake or are left behind when it goes.",
-  "Four death hoppers that burst, one behind the other in a passage.",
-  "The last keeper's bones with a great sword, in a chair by the wheel that you need."
+  "Leeches as long as an arm, and two as long as a man.",
+  "The last keeper's bones with a great sword, beside the lever that you need."
  ],
  "boss": [
-  "Miniboss: a voriplasm, a cart-long slime with a maul and old bones inside it. Step aside when it falls on you and hit it while it's flat. Hide from its spit behind four pillars.",
-  "A wamasu in the cavern under the drain. Turn a wheel and the lake falls on it. Then the floor stays wet under its lightning, so climb on stones. Last, the god drops onto the drain and the water's gone."
+  "Miniboss: a voriplasm, a slime as long as a cart, with two pillars that you fit between and it doesn't. Step aside when it falls forward and hit its flank.",
+  "A wamasu in the yard at the bottom. It comes out at a run, then hides in its hole. Break the clay and the lake drives it out, but its shock hurts twice as much in the wet. Then the water climbs until only the shelf and the stones are dry."
  ],
- "found": "A bronze maul, won from the slime. It breaks clay, which opens the last third of the house, and it knocks people off their feet.",
+ "found": "A bronze maul, won from the slime. It breaks red clay, which opens the last third of the house.",
  "people": [
   "Nobody alive inside. Nedhiel waits on the broken jetty with her boat, if she rowed you over."
  ],
  "story": "Priest-kings had a wooden serpent made so that people would stop fearing the real thing that guards the Eye. Nine warriors walked through it every morning, then went down to the real one. Seven died. Five tablets and a few smaller writings tell it.",
- "opens": "A dark pyramid with a dripping stone bowl on top and a great eye over its door. The door's been forced. Inside there's an empty pit, a stair, and then a ledge over a well with a house-sized serpent lying in it.",
- "turn": "The maul opens the kings' rooms. Then the god is hung up by his coils, and the well under him is empty for the first time.",
+ "opens": "A dark pyramid with a stone bowl on its roof and a great eye over its door. The door's been forced. Inside there's black water from wall to wall and a dead man on the steps. Then there's a ledge over a well with a wooden serpent as big as a house floating far below.",
+ "turn": "With the lever's own handle back on its post, the water comes up to the brim and the way goes over his head to the kings' rooms.",
  "best": "You've filled the well to the brim and his mouth faces bare wall. Then you see the top of his head, lying level with your feet like a floor.",
- "ends": "The wamasu dies and its nest blows apart, with the last tablet behind it. The lake lifts you up a shaft on a wooden float, and you walk out under the eye.",
- "prize": "The bronze maul, and a dead warrior's sword with lightning in it from the wamasu's nest. There's a ring for holding your breath in an optional store.",
- "shape": "One square well down the middle, with halls off it at four heights. You cross it low, then high, then at the very top, and finally stand at its foot.",
- "light": "Daylight down the well on black water and dark wood. Lamps in the halls. Blue flashes from under the drain.",
- "sound": "A roar whenever water moves, dripping when it doesn't, and something that bellows below. The roar stops dead each time the god touches the bottom.",
+ "ends": "Behind the last tablet is the nine warriors' own way up, to a ring behind his eyes. You pull it and come out on the top of his head with the well full round you, a few steps from the front stair.",
+ "prize": "The bronze maul, and a dead warrior's sword with lightning in it from the wamasu's heap. In the keeper's store there's a ring for holding your breath.",
+ "shape": "One square well down the middle with halls off it. You cross it low, then high, then at the very top, and last you climb down inside the thing that floats in it.",
+ "light": "Daylight down the well on black water and dark wood. Glowing fungus and roots in the halls. Blue light coming and going round a bend at the bottom.",
+ "sound": "Water roars and timber groans for five seconds whenever he moves. The rest of the time it drips. Something barks a long way down.",
  "moves": [
-  "A wooden god as big as a house, up and down with the water.",
-  "The water in the well, at three heights and then none.",
-  "A whole floor of logs.",
-  "A wooden drum that shoots up and a stone bowl that sinks.",
-  "A float that lifts you out."
+  "A wooden god as big as a house, from floor to floor while a shutter is down.",
+  "The water in the well, at three heights.",
+  "A whole floor of planks.",
+  "A stone bowl that tips and fills.",
+  "The lake, let into a cavern."
  ],
  "differs": {
   "gemin": "In Gemin the sound of water hides you from things that hunt by hearing. Here nothing listens. Water carries a god from floor to floor, and he's your bridge.",

@@ -8,7 +8,7 @@
     },
     { "name": "The kings' floor, at the brim", "rooms": [ [ "great doorway", 6, -3, 4, 3 ], [ "robing room", 1, -15, 14, 12 ], [ "offering room", 15.5, -17, 13, 13 ], [ "offering hole", 18, -12, 1.5, 1.5 ], [ "woodcarver's doorway", 16, 6, 1.6, 2 ], [ "woodcarver's room", 17.6, 3, 8, 9 ] ], "ways": [], "marks": []
     },
-    { "name": "The high floor", "rooms": [ [ "upper gallery", 1, 16.8, 14, 6.2 ], [ "upper watching room", 15, 17.5, 5.5, 5.5 ], [ "raft hall", -13.5, 17.3, 7.5, 9 ], [ "behind the priest", -16.5, 17.8, 3, 2.6 ], [ "dry store", -25, 17, 8.5, 8 ], [ "upper doorway", 6, -3, 4, 3 ], [ "upper hall", 1, -17, 14, 14 ], [ "burning place", 15, -15, 7, 7 ], [ "way of the blades", 6, -22, 4, 5 ], [ "hall of roots", -4, -40, 24, 18 ], [ "slime room", -18, -38, 13.4, 13 ], [ "clayed way", -12, -25, 3, 16 ], [ "clayed way, east end", -9, -12, 10, 3 ] ], "ways": [], "marks": []
+    { "name": "The high floor", "rooms": [ [ "upper gallery", 1, 16.8, 14, 6.2 ], [ "upper watching room", 15, 17.5, 5.5, 5.5 ], [ "raft hall", -13.5, 17.3, 7.5, 9 ], [ "behind the priest", -16.5, 17.8, 3, 2.6 ], [ "dry store", -25, 17, 8.5, 8 ], [ "upper doorway", 6, -3, 4, 3 ], [ "upper hall", 1, -17, 14, 14 ], [ "burning place", 15, -15, 7, 7 ], [ "way of the blades", 11, -22, 4, 5 ], [ "hall of roots", -4, -40, 24, 18 ], [ "slime room", -18, -38, 13.4, 13 ], [ "clayed way", -12, -25, 3, 16 ], [ "clayed way, east end", -9, -12, 10, 3 ] ], "ways": [], "marks": []
     },
     { "name": "The low floor", "rooms": [ [ "stair's lowest arch", -3, 14, 3, 3.3 ], [ "lower gallery", 1, 16.8, 14, 6.2 ], [ "lower doorway", 6, -3, 4, 3 ], [ "hall of the bowl", 1, -15, 14, 12 ], [ "bowl gate", 6, -17, 4, 2 ], [ "hatching hall", -6, -35, 28, 18 ], [ "nurses' way", -10, -32, 19.5, 2 ], [ "nurses' way, west end", -13, -32, 3, 13 ], [ "low clayed door", -7, -18.8, 1, 1.6 ], [ "hall of trees", -22, -19, 15, 13 ], [ "drying loft", -32, -17, 9.4, 9 ] ], "ways": [], "marks": []
     },
@@ -78,7 +78,7 @@
     ],
     [ "burning place", 15, -15, 7, 7, -8, -2.5
     ],
-    [ "way of the blades", 6, -22, 4, 5, -8, -4.5
+    [ "way of the blades", 11, -22, 4, 5, -8, -4.5
     ],
     [ "hall of roots", -4, -40, 24, 18, -8, -0.6
     ],
