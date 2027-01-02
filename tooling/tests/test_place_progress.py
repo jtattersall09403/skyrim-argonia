@@ -110,6 +110,9 @@ def test_rows_are_only_added_and_two_readings_close_together_are_one(tmp_path, m
     assert P.collect(NOW + 1200, f, fetch=False)[1] == 1
     assert f.read_text().startswith(before) and P.load(f)[-1]["items"] == {"outside": 50, "talk": "none"}
     assert P.load(f)[-1]["built"] == 50 and P.load(f)[-1]["rest"] is None
+    assert [P.collect(NOW + 1200 * k, f, fetch=False)[1] for k in (2, 3, 4)] == [1, 0, 0]     # said three times is enough
+    monkeypatch.setattr(P, "read_all", lambda: [{"id": "a", "items": {"outside": {"pct": 60}, "talk": {"none": True}}}])
+    assert P.collect(NOW + 6000, f, fetch=False)[1] == 1                                       # a change is always written
 
 
 def test_set_keeps_the_other_items_and_refuses_an_item_without_a_reason(tmp_path):

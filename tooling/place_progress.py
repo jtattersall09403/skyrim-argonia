@@ -682,10 +682,27 @@ def row_of(r: dict, at: str) -> dict:
             **({"n": r["n"]} if r.get("n") else {}), **({"said": r["stated_at"]} if r.get("stated_at") else {})}
 
 
+def news(old: list[dict], new: list[dict]) -> list[dict]:
+    """The rows worth writing: a place's reading the same as its last FLAT_ROWS rows says nothing they don't (the file came to
+    1 MB in ten days, over the no-assets guard's limit, 2027-01-02). The chart draws the present reading by itself."""
+    def what(r):
+        return {k: v for k, v in r.items() if k != "at"}
+    runs, out = {}, []
+    for r in old:
+        runs.setdefault(r["place"], []).append(what(r))
+    for r in new:
+        mine = runs.setdefault(r["place"], [])
+        if len(mine) < FLAT_ROWS or any(x != what(r) for x in mine[-FLAT_ROWS:]):
+            out.append(r)
+            mine.append(what(r))
+    return out
+
+
 def collect(now: float, f: Path | None = None, fetch: bool = True) -> tuple[list[dict], int]:
-    """Read every place and append one row each; none when the last collect was under MIN_GAP_S ago."""
+    """Read every place and append a row for each that `news` has one for; none when the last row is under MIN_GAP_S old."""
     f = f or history_file()
-    last = max((ts(r["at"]) for r in load(f) if not r.get("stated")), default=0.0)
+    old = load(f)
+    last = max((ts(r["at"]) for r in old if not r.get("stated")), default=0.0)
     if fetch:
         git(KIT, "fetch", "-q", "origin")
         git(ROOT, "fetch", "-q", "origin")
@@ -693,9 +710,10 @@ def collect(now: float, f: Path | None = None, fetch: bool = True) -> tuple[list
     if now - last < MIN_GAP_S:
         return got, 0
     f.parent.mkdir(parents=True, exist_ok=True)
+    add = news(old, [row_of(r, iso(now)) for r in got])
     with f.open("a") as fh:
-        fh.write("".join(json.dumps(row_of(r, iso(now))) + "\n" for r in got))
-    return got, len(got)
+        fh.write("".join(json.dumps(r) + "\n" for r in add))
+    return got, len(add)
 
 
 def ago(at: str | None, now: float) -> str:
@@ -740,7 +758,7 @@ def flat(rows: list[dict], known: list[dict], details: dict | None = None, now: 
             if g == "built" and n < FLAT_ROWS:
                 continue
             short, unknown = under(its, g)
-            hours = (ts(mine[-1]["at"]) - ts(mine[-n]["at"])) / 3600
+            hours = (now - ts(mine[-n]["at"])) / 3600          # a reading that repeats is not written again
             out.append(f"place {p['name']}, {name.lower()}: {'not known' if fig[g] is None else fig[g]} of {bar}"
                        + (f", flat for {n} rows ({hours:.1f} h): find out why this tick" if n >= FLAT_ROWS else "")
                        + f"; items under {bar}: {', '.join(short) or 'none'}; not known: {', '.join(unknown) or 'none'}"
