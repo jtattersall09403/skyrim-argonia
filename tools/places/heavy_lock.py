@@ -442,9 +442,20 @@ def world_mode(e: dict) -> str:
     """What a waiting or running job does to the world: as it declared, else by its kind (an entry written before the
     world was granted here: a rebuild writes, a look daemon touches none, every other heavy job reads)."""
     m = e.get("world")
+    if m == "read" and program_reads_no_world(e.get("kind")):      # a compile booked before its command was read
+        return "none"
     if m in WORLD_MODES:
         return m
     return "write" if e.get("kind") == "world file" else "none" if long_lived(e.get("kind")) else "read"
+
+
+# programs that open no file of ours but those they are given: a compile or a film's encoding reads no world, and one of
+# forty minutes held every writer of the world behind it (2027-01-02: a mod stage behind a C++ build)
+WORLDLESS = {"ninja", "cmake", "gcc", "g++", "cc", "c++", "clang", "clang++", "clang-cl", "cargo", "ffmpeg"}
+
+
+def program_reads_no_world(kind: str | None) -> bool:
+    return (kind or "").split(" ")[0] in WORLDLESS
 
 
 def _fits_entry(d: Path, e: dict) -> tuple[bool, str]:

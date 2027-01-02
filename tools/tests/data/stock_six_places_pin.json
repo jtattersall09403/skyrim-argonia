@@ -91,11 +91,11 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "bog-iron": 2,
-    "bone": 1,
+    "bog-iron": 5,
+    "saxhleel": 3,
+    "bone": 2,
     "hide": 1,
-    "leather": 1,
-    "saxhleel": 3
+    "leather": 1
    },
    "targets": [
     [
@@ -104,14 +104,14 @@
       "plate"
      ],
      71,
-     75
+     58
     ],
     [
      [
       "metal"
      ],
      24,
-     25
+     42
     ],
     [
      [

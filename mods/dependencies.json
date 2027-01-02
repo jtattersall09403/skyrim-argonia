@@ -1617,9 +1617,153 @@
     "meshes/effects/watersplash.nif": [
      "Skyrim - Meshes0.bsa",
      "meshes/effects/watersplash.nif"
+    ],
+    "meshes/architecture/markarth/water/markarthwaterfallcliff02.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/architecture/markarth/water/markarthwaterfallcliff02.nif"
+    ],
+    "meshes/architecture/markarth/water/markarthwaterfallcliff03.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/architecture/markarth/water/markarthwaterfallcliff03.nif"
+    ],
+    "meshes/architecture/markarth/water/markarthwaterfallcliff04.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/architecture/markarth/water/markarthwaterfallcliff04.nif"
+    ],
+    "meshes/architecture/markarth/water/markarthwatersystemstream.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/architecture/markarth/water/markarthwatersystemstream.nif"
+    ],
+    "meshes/architecture/whiterun/wreffects/wrgreathouseplatform01river01.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/architecture/whiterun/wreffects/wrgreathouseplatform01river01.nif"
+    ],
+    "meshes/architecture/whiterun/wreffects/wrmainroadplainsriver01.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/architecture/whiterun/wreffects/wrmainroadplainsriver01.nif"
+    ],
+    "meshes/architecture/whiterun/wreffects/wrterwind01waterfall01.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/architecture/whiterun/wreffects/wrterwind01waterfall01.nif"
+    ],
+    "meshes/clutter/dwemer/dwarvenscraplarge1.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/clutter/dwemer/dwarvenscraplarge1.nif"
+    ],
+    "meshes/clutter/dwemer/dwarvenscraplarge2.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/clutter/dwemer/dwarvenscraplarge2.nif"
+    ],
+    "meshes/dungeons/nordic/temple/bghalls/nortmphallbg1waywall02.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/dungeons/nordic/temple/bghalls/nortmphallbg1waywall02.nif"
+    ],
+    "meshes/effects/ambient/fxdripssplash02.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/ambient/fxdripssplash02.nif"
+    ],
+    "meshes/effects/fxcreekflatlarge.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxcreekflatlarge.nif"
+    ],
+    "meshes/effects/fxcreekflatlong01.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxcreekflatlong01.nif"
+    ],
+    "meshes/effects/fxdripssplash01.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxdripssplash01.nif"
+    ],
+    "meshes/effects/fxfloorsplash01.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxfloorsplash01.nif"
+    ],
+    "meshes/effects/fxfloorsplash_large.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxfloorsplash_large.nif"
+    ],
+    "meshes/effects/fxfloorsplash_small.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxfloorsplash_small.nif"
+    ],
+    "meshes/effects/fxrapids.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxrapids.nif"
+    ],
+    "meshes/effects/fxrapids02.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxrapids02.nif"
+    ],
+    "meshes/effects/fxrapidsbig01.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxrapidsbig01.nif"
+    ],
+    "meshes/effects/fxrapidsfallsline01.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxrapidsfallsline01.nif"
+    ],
+    "meshes/effects/fxrapidsrocks01.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxrapidsrocks01.nif"
+    ],
+    "meshes/effects/fxsplashheavy.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxsplashheavy.nif"
+    ],
+    "meshes/effects/fxsplashheavyfountain.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxsplashheavyfountain.nif"
+    ],
+    "meshes/effects/fxsplashlargechurn.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxsplashlargechurn.nif"
+    ],
+    "meshes/effects/fxsplashlargechurnirkgnthand.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxsplashlargechurnirkgnthand.nif"
+    ],
+    "meshes/effects/fxsplashlargechurnnorapids.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxsplashlargechurnnorapids.nif"
+    ],
+    "meshes/effects/fxsplashsmallparticles.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxsplashsmallparticles.nif"
+    ],
+    "meshes/effects/fxsplashsmallparticleslong.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxsplashsmallparticleslong.nif"
+    ],
+    "meshes/effects/fxwaterfallbodyslope.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxwaterfallbodyslope.nif"
+    ],
+    "meshes/effects/fxwaterfallbodytall.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxwaterfallbodytall.nif"
+    ],
+    "meshes/effects/fxwaterfallbodytall02.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxwaterfallbodytall02.nif"
+    ],
+    "meshes/effects/fxwaterfallskirtslope.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxwaterfallskirtslope.nif"
+    ],
+    "meshes/effects/fxwaterfallskirtslopenomist.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxwaterfallskirtslopenomist.nif"
+    ],
+    "meshes/effects/fxwaterfallskirttallfront.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxwaterfallskirttallfront.nif"
+    ],
+    "meshes/effects/fxwaterfallskirttallfrontslope.nif": [
+     "Skyrim - Meshes0.bsa",
+     "meshes/effects/fxwaterfallskirttallfrontslope.nif"
     ]
    },
-   "vanilla_note": "Skyrim's own water splash (the model of Skyrim.esm's IPCT PHYWaterSplashImpact, drawn in every water of every world), laid from the player's Skyrim - Meshes0.bsa by this row because it loads after bmv on both cards: BM&V ships a watersplash.nif naming textures\\effects\\water_ring.dds, which nothing ships, so its ring drew black in every water (owner walk 2 L10, 2026-11-13; docs/phases/new-worldspace-plan/walk2/air.md). Laid over BM&V rather than dropped from it, so BM&V's stage key, and its 26 GB copy on the build VM, stay as installed.",
+   "vanilla_note": "Skyrim's own water splash (the model of Skyrim.esm's IPCT PHYWaterSplashImpact, drawn in every water of every world), laid from the player's Skyrim - Meshes0.bsa by this row because it loads after bmv on both cards: BM&V ships a watersplash.nif naming textures\\effects\\water_ring.dds, which nothing ships, so its ring drew black in every water (owner walk 2 L10, 2026-11-13; docs/phases/new-worldspace-plan/walk2/air.md). Laid over BM&V rather than dropped from it, so BM&V's stage key, and its 26 GB copy on the build VM, stay as installed. The other 33 water models that BM&V lays over Skyrim's own (falls, rapids, splashes, churns, creeks, Markarth's and Whiterun's water) are laid the same way: six of them name textures\\effects\\water_mistloop.dds, which nothing ships. So are its two Dwarven scrap heaps and a hall wall, which name SMIM's textures. The assets audit fails on a model of the game's that a mod lays and that names a missing texture, and on any of the game's water models that another mod's copy covers.",
    "ai_clause_evidence": {
     "read": "2026-11-29",
     "method": "our own work",

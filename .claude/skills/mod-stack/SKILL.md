@@ -16,6 +16,15 @@ how the mods reach the play machine is [play-machine-update](../play-machine-upd
 lays every row on the build machine; `stage --again <mods>` lays a mod with a file missing whole again. It waits its turn by itself
 ([machine-moves](../../../docs/machine-moves.md), How a lane runs a heavy job). The laid mods are never thinned.
 
+## A mod that covers the game's own models
+
+A world mod often lays its own copy of a model that Skyrim's records name, and that copy may name a texture nobody ships.
+`python3 -m tools.newworld.assets_audit` reads every kind of record of the game's five files and fails on two things: such a copy with
+a texture missing, and any mod's copy of one of the game's water models (`docs/research/skyrim/water-models.jsonl`), which our places
+stand in. The cure is the game's own file above the mod: a `vanilla_files` line on a row that loads later (`argonia-skse`), never a
+change to the big mod's row, which would unpack it whole again. A texture that the mod does ship at another path is an alias in
+`mods/texture-aliases.json`. Run the audit after every mod that joins, before its row lands.
+
 ## A magic mod
 
 It is a change like any other: its row, its shutdown quests in `mods/allowed-quests.json`, the stack's checks. Its spells reach the game by the

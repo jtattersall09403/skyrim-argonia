@@ -1399,6 +1399,13 @@ def test_a_room_check_asks_for_no_world_so_a_world_rebuild_never_holds_it(monkey
     assert seen["world"] == "none"
     assert 'heavy_main("interiors", world="none")' in inspect.getsource(interiors)
 
+def test_a_compile_reads_no_world_so_a_mod_stage_never_waits_for_it():
+    from tools.places import heavy_lock as HL
+    assert HL.world_mode({"kind": "ninja script climbing b-base 0", "world": "read"}) == "none"
+    assert HL.world_mode({"kind": "python script lane ninja.py", "world": "read"}) == "read"
+    assert HL.world_mode({"kind": "world file", "world": "write"}) == "write"
+
+
 def test_tree_counts_a_forked_childs_shared_pages_once():
     """A forked child shares its parent's pages: the tree's measure (Pss) grows by far less than the parent's size."""
     import os

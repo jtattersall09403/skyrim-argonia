@@ -30,8 +30,8 @@ covers water that rises.
    Eleven placed models, among them the horse trough and all of Whiterun's channels, have no wet volume at all.
 4. **The speed we see is the model's stretch times the texture's speed.** Falls move at about 200 to 500 units a second. If a
    builder stretches a mesh without changing its texture layout, the water speeds up with it.
-5. **Our game does not draw Skyrim's own falls.** The Black Marsh and Valenwood mod replaces 33 of the 240 models with
-   its own copies. Six of those copies ask for a texture that nobody ships (section C).
+5. **Our game draws Skyrim's own falls.** The Black Marsh and Valenwood mod lays its own copies over 33 of the 240 models;
+   our stack lays the game's own again above them (section C).
 
 ---
 
@@ -357,9 +357,9 @@ Community Shaders has one 2-triangle water sheet. No mod we have brings a fall t
 **What our own game draws.** Black Marsh and Valenwood lays its own copies over 33 of the game's 240 water models, among them bodytall, bodytall02, bodyslope, the rapids, the
 churn and the skirts. Some differ: its bodytall has 4,169 triangles where the game's has 1,476, and its foam runs at 572 units a second where the game's runs at 350. Six
 of its copies name a texture, `effects\water_mistloop`, that neither the game nor any mod of ours ships: fxsplashlargechurn, fxsplashlargechurnnorapids,
-fxsplashlargechurnirkgnthand, fxwaterfallskirtslope, fxwaterfallskirtslopenomist and fxwaterfallbodyslope. The black water splash of November had the same cause. The
-cure is the same too: put the game's own copies above that mod. The check that looks for this fault reads only two kinds of engine record, so it passes these.
-Until it is cured, do not use those six.
+fxsplashlargechurnirkgnthand, fxwaterfallskirtslope, fxwaterfallskirtslopenomist and fxwaterfallbodyslope. The black water splash of November had the same cause. Since
+2027-01-02 the game's own copies of all 33 are laid above that mod (`mods/dependencies.json`, `argonia-skse`, `vanilla_files`), so every water model of the
+game can be used as measured here. `tools/newworld/assets_audit.py` fails when a mod's copy covers one.
 
 ---
 

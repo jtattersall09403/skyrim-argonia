@@ -110,8 +110,6 @@ JUDGED = {
                        "a fourteen-tent camp by water with no room, the size of a reed-cutters' camp"),
     "seafalls": ("kingofthemurkmire.seekhatyollocation",
                  "an Argonian village by water with docks and seven huts for the pilots' houses and the inn"),
-    "shipwreck-33-m67": ("skyrim.katariahlocation",
-                         "an Imperial ship whose hold interior is the freighter's hold with the strongbox (MN7)"),
     "sunken-ruin-23-m112": ("kingofthemurkmire.teethofsithislocation",
                             "Xanmeer towers whose three interiors are the east halls, the great gate and the last chamber"),
     "toklea": ("heretherebemonsterscurseofcipactli.cluster.toil-s-end.-15.0",

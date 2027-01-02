@@ -100,10 +100,37 @@ def test_engine_effect_mesh_judged_by_the_load_orders_winner(tmp_path):
             def loose_file(self, k):
                 return nifs[winner] if k in self.loose else None
         return R(have)
-    got = A.engine_overrides(resolver("bmv"), sky)
+    got = A.engine_overrides(resolver("bmv"), [sky])
     assert [(e["path"], e["mod"], e["missing"]) for e in got] == [
         ("meshes\\effects\\watersplash.nif", "bmv", ["textures\\effects\\water_ring.dds"])]
-    assert A.engine_overrides(resolver("argonia-skse"), sky) == []
+    assert A.engine_overrides(resolver("argonia-skse"), [sky]) == []
+    assert A.engine_overrides(resolver("bmv"), [sky], allowed={"textures\\effects\\water_ring.dds"}) == []
+
+
+def test_every_kind_of_record_is_read_and_the_games_water_is_the_games_own(tmp_path):
+    """A fall placed as a movable static was under BM&V's copy, which the audit of two kinds of record never read."""
+    sky = Plugin("Skyrim.esm", [], [])
+    r = Record("MSTT", 0, 0x1, [("EDID", b"FXFall\0"), ("MODL", b"Effects\\FXFall.nif\0")])
+    r.plugin = sky
+    sky._records.append(r)
+    nif = tmp_path / "fall.nif"
+    nif.write_bytes(s(b"textures\\effects\\held.dds"))
+
+    class R(FakeR):
+        loose = {"meshes\\effects\\fxfall.nif": "bmv"}
+
+        def loose_file(self, k):
+            return nif
+    key, res = "meshes\\effects\\fxfall.nif", R({"textures\\effects\\held.dds": b""})
+    assert A.engine_overrides(res, [sky]) == []
+    assert [(e["path"], e["water"]) for e in A.engine_overrides(res, [sky], {key})] == [(key, True)]
+    assert A.engine_overrides(res, [sky], {key}, {("bmv", key)}) == []
+
+
+def test_each_water_model_laid_again_is_the_games():
+    """The manifest's rows that lay the game's own water name the same file inside the game's archive."""
+    own = {p for m, p in A.own_files() if m == "argonia-skse"}
+    assert len(own & A.water_models()) >= 33
 
 
 # ---- worn-mesh audit -------------------------------------------------------------------------------------------

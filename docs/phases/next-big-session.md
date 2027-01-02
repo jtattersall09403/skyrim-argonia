@@ -203,12 +203,12 @@ The document that opened with a section on the redesign is the build machine's h
 
 | What | Where it stands | Source |
 |---|---|---|
-| **Water models.** 33 of Skyrim's 240 water models are replaced by copies from the Black Marsh and Valenwood mod, and six of those name a texture that nobody ships. Put the game's own above that mod, and have the assets audit read every kind of record | not started. Do it before Xal-Bok's water is judged | card `fault:water-models-of-bmv`; [water-measured](../research/skyrim/water-measured.md), section C |
+| **Water models.** 33 of Skyrim's 240 water models were replaced by copies from the Black Marsh and Valenwood mod, and six of those named a texture that nobody ships | done: the game's own are laid above that mod, and the assets audit reads every kind of record and fails when a mod's copy covers the game's water. They reach the play machine with the next update | card `fault:water-models-of-bmv`; [water-measured](../research/skyrim/water-measured.md), section C |
 | **Things that move: he has answered.** On the review page of issue 166, 2027-01-01. Ten yes and nine no, listed under this table | nobody has acted on it. **Truowa's is a yes and the town is built in this session:** working hoists lift goods from the boats through the holes in the street, the largest through the crane-house's trapdoor. The others are written into their records | `newworld/proposals/issue-166/moving.json`; the page's choices, document `moving` |
 | **Bell Station gets a new name and a new look.** "This whole place is kind of dumb and very non Argonian. I overrule my earlier thing accepting a company casting bells for divers. Change the name of this place to something else and change it's visual identity and get rid of all the diving bell stuff." | nobody has acted on it. Records only, as it isn't built. Main quests 13 and 17 go there, so their words change with it | the same document, his note |
-| **Water that draws flat white from a height** (Lake Ulaish and the channels) | a card was started on 19 December and never closed. Look whether it's still so: Truowa and Xal-Bok stand in that lake | card `fault:world:water-white-from-height` |
-| **Tests that were red on main** on 26 December: idspace, travel_menu, roadclear, roadnet, places_one_judge, places_tree_rules, places_draft_rules | on 2027-01-02, in the cloud, `places_tree_rules` still failed one (`test_tree_notes_set_the_types_sink_window`) and `places_one_judge` passed what it could run there. The others weren't run | the notes of 26 December |
-| **Fifteen rulings about places with no row of their own** | `python -m tools.places rulings --audit` names each | that command, 2027-01-02 |
+| **Water that draws flat white from a height** (Lake Ulaish and the channels) | done: measured on 19 December. It was seen from a camera 6,000 to 12,000 units above the ground looking steeply down; on foot and from a hill the water reads as water, so nothing was changed | `docs/work-dropped.jsonl`, 2026-12-19 |
+| **Tests that were red on main** on 26 December: idspace, travel_menu, roadclear, roadnet, places_one_judge, places_tree_rules, places_draft_rules, and with them danger and stock_ladder | done: eighteen failures cured on 2027-01-02 and each test file run green. Nearly all were tests that had fallen behind the code; the faults of ours were a count where the kits' register has a list of names, a road row no longer needed and the settings of five places' fights | this commit |
+| **Fifteen rulings about places with no row of their own** | done: `python -m tools.places rulings --audit` passes | the same day |
 | **Old cards and pull requests.** Many cards still say "start" for work that's done and confirmed. Pull requests 147 to 151 and 163 are open though their work is on main | close each after a look. All that isn't on main is a few lines of five places' `STATE.md` and of Tsonac's stock | compared line by line, 2027-01-02 |
 
 His yes and no for each thing that moves, by the place's id on the page:
@@ -223,7 +223,7 @@ Still to do, in this session:
 | What | Where it stands |
 |---|---|
 | **The skills' reviews of 26 December.** 164 findings read again against today's skills: 101 cured, 24 about text that's gone, 23 still there | ten are a wrong or missing instruction and are cured; eight say one thing twice and get one home; five only ask for a skill to be split |
-| **A place listed twice** in `tools/places/sources_match.py` (the wreck), which the style check fails on | cure it |
+| **A place listed twice** in `tools/places/sources_match.py` (the wreck), which the style check fails on | done |
 | **Shops that show too few of their own seller's goods,** 13 of them; a start is on the branch `placing-wares-owed` | finish it or say why not |
 | **Two walking meshes** that the places' game file changes and the world's file doesn't hold (cells 31,60 and 32,60) | still so in the file of 27 December (606850 and 60677A). Cure it at the place whose mesh it is |
 | **`check_my_place.sh --whole`** once chose a set of places without Coldbrine and the writing of the game file failed | look whether it still can |

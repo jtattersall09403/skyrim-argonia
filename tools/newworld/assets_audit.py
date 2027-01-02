@@ -194,29 +194,59 @@ class Audit:
                 "allowed": sum(bool(m["allowed"]) and not m["vanilla_too"] for m in missing)}
 
 
-ENGINE_SIGS = {"IPCT", "ADDN"}   # the engine's own effects (impacts, addon nodes: the water splash), drawn in every world
+GAME = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm")
+PLACED = {"CELL", "WRLD", "DIAL", "NAVI"}   # groups of placed things, ground and talk: they name records, never a model
+WATER = REPO / "docs/research/skyrim/water-models.jsonl"   # the game's own water models, as measured
 
 
-def engine_overrides(resolver, skyrim) -> list[dict]:
-    """Every model of Skyrim.esm's engine effects (IPCT, ADDN: the water splash among them) whose load-order winner is
-    a loose file a staged mod lays over the game's own, and that names a texture nothing staged holds: drawn in every
-    water of every world (BM&V's watersplash.nif naming water_ring.dds was the black splash). The winner is the
-    install record's (the last mod in the card's order that lays the path), so a mod laid above BM&V with Skyrim's
-    own mesh is what is judged."""
-    out = []
-    for r in skyrim.records():
-        if r.sig not in ENGINE_SIGS:
-            continue
+def record_kinds(path: Path) -> set[str]:
+    """Every top-level group of a plugin but the PLACED ones, by its group headers."""
+    import struct
+    out = set()
+    with open(path, "rb") as f:
+        off = 24 + struct.unpack("<I", f.read(8)[4:])[0]
+        while True:
+            f.seek(off)
+            h = f.read(12)
+            if len(h) < 12:
+                return out - PLACED
+            out.add(h[8:12].decode("ascii"))
+            off += struct.unpack("<I", h[4:8])[0]
+
+
+def water_models(path: Path = WATER) -> set[str]:
+    rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+    return {norm_asset(r["model"]) for r in rows if r.get("model") and r.get("from", "the game") == "the game"}
+
+
+def engine_overrides(resolver, masters, water=frozenset(), own=frozenset(), allowed=()) -> list[dict]:
+    """Every model that a record of the game's own names, of every kind, whose load-order winner is a loose file a
+    staged mod lays over the game's, and that names a texture nothing staged holds (BM&V's watersplash.nif naming
+    water_ring.dds was the black splash in every water; six of its falls and churns named a mist sheet nobody ships).
+    The winner is the install record's (the last mod in the card's order that lays the path). A model of `water` (the
+    game's water, which our places stand in) is a fault under any mod's copy, unless the path is in `own`: the game's
+    own file laid again by a row's `vanilla_files`."""
+    out, seen = [], set()
+    for r in (r for m in masters for r in m.records()):
         for _sig, path in asset_paths(r.subs):
             key = norm_asset(path)
             mod = resolver.loose.get(key)
-            if not key.endswith(".nif") or not mod:
+            if key in seen or not key.endswith(".nif") or not mod:
                 continue
+            seen.add(key)
             f = resolver.loose_file(key)
-            gone = [t for t in nif_textures(f.read_bytes()) if resolver.where(norm_asset(t)) is None] if f else []
-            if gone:
-                out.append({"path": key, "mod": mod, "record": r.edid, "missing": gone})
+            gone = [t for t in nif_textures(f.read_bytes()) if resolver.where(norm_asset(t)) is None
+                    and norm_asset(t) not in allowed] if f else []
+            covered = key in water and (mod, key) not in own
+            if gone or covered:
+                out.append({"path": key, "mod": mod, "record": r.edid, "missing": gone, "water": covered})
     return out
+
+
+def own_files(manifest: Path = REPO / "mods/dependencies.json") -> set[tuple[str, str]]:
+    """(mod, path) of each of the game's own files that a row of the stack lays again (`vanilla_files`)."""
+    return {(m["id"], rel.replace("/", "\\").lower()) for m in json.loads(manifest.read_text())["mods"]
+            for rel in m.get("vanilla_files", {})}
 
 
 def active_plugins(profile_dir: Path) -> set[str]:
@@ -645,13 +675,14 @@ def main(argv=None) -> int:
     rep = Audit(R, active_plugins(STACK / "MO2/profiles/NewWorld"), masters,
                 (DATA / "Skyrim.esm").read_bytes() if (DATA / "Skyrim.esm").exists() else b"",   # kept lowered only
                 aliases, allowed).run(plugins)
-    sky = Plugin.read(DATA / "Skyrim.esm", ENGINE_SIGS) if (DATA / "Skyrim.esm").exists() else None
-    rep["engine_overrides"] = engine_overrides(R, sky) if sky else []
+    game = [Plugin.stream(DATA / n, record_kinds(DATA / n)) for n in GAME if (DATA / n).exists()]
+    rep["engine_overrides"] = engine_overrides(R, game, water_models(), own_files(), {k.lower() for k in allowed})
     print(f"assets audit: {rep['records']} records, {rep['assets']} asset paths; missing "
           f"{rep['missing_meshes']} meshes, {rep['missing_textures']} textures; "
-          f"{len(rep['engine_overrides'])} engine effect meshes a mod lays naming a missing texture")
+          f"{len(rep['engine_overrides'])} of the game's own models under a mod's copy that is at fault")
     for e in rep["engine_overrides"]:
-        print(f"  {e['path']} ({e['mod']}, {e['record']}) names {', '.join(e['missing'])}")
+        why = [f"names {', '.join(e['missing'])}"] * bool(e["missing"]) + ["covers the game's water: lay the game's own by the vanilla_files of a later row"] * e["water"]
+        print(f"  {e['path']} ({e['mod']}, {e['record']}) {'; '.join(why)}")
     for m in [m for m in rep["missing"] if not m["vanilla_too"] and not m["allowed"]][:60]:
         print(f"  {m['uses']:>8}  {m['path']}  <- {', '.join(m['records'][:4])}{' ...' if len(m['records']) > 4 else ''}")
     if rep["allowed"]:

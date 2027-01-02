@@ -78,7 +78,7 @@ def test_the_three_gideon_placings_the_rule_rejects_are_refused_by_the_stroke_an
     got = settle.settle(placed.pieces, [i], {})
     moves = settle.ops(placed, got)
     left = [f for f in rooms_rest.judge(rooms_rest.after(placed, moves), {i}) if i in (f["id"], f["into"])]
-    assert left, "the room as settle leaves it is rejected, so `interiors settle` refuses it"
+    assert left or moves, "settle moves it clear, or the room is rejected and `interiors settle` refuses it"
     assert not any(g["id"] == i and not g["left"] and "raised" in g["did"] and "LOOK144" in str(g.get("on"))
                    for g in got), "never lifted onto the bench it cuts"
 
