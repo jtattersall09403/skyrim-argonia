@@ -1703,3 +1703,4 @@
 {"item": "quest:MN05:deployed", "state": "open", "evidence": "#169: main quest 5 was replaced whole by The House of the Eye; its record is written and nothing of it is built", "at": "2027-01-01T20:13:04Z"}
 {"item": "quest:MN05:walked", "state": "open", "evidence": "#169: main quest 5 was replaced whole by The House of the Eye; its record is written and nothing of it is built", "at": "2027-01-01T20:13:07Z"}
 {"item": "ask:final-walk-mn05:seen", "state": "open", "evidence": "#169: that walk was of the quest before The House of the Eye", "at": "2027-01-01T20:13:11Z"}
+{"item": "ask:i131-82", "state": "start", "by": "lead", "evidence": "lead", "at": "2027-01-02T19:23:13Z"}
