@@ -52,8 +52,8 @@ dispute, an induction) is what the drama turns on, which the shape routing in se
   quest adds are checked against
   `story/design/quests/86-never-reuse-names.md`. Where a place's design shows hooks of the bodies that run it, some of
   its minor quests start from them (`place-rule`, Hooks of who runs it), given by their people, as a jarl's steward and
-  court give Skyrim's hold errands. A premise that turns on the dead (a ghost, a haunting, risen dead) is rare: place-research,
-  step 9, says where it may stand.
+  court give Skyrim's hold errands. The dead (a ghost, a haunting, risen dead) are a key theme of the province:
+  a premise may turn on them, each with its cause in the lore and a character of its own (place-research, step 9).
 - **Shapes**: the primary shape is what the player's central act is (a cure to find is CONTAMINATION, a quarrel to
   settle is DISPUTE); up to two more are secondary, from the sixteen in `story/design/quests/index/README.md`.
 - **`foundation`** says in the present tense what the quest is built on (the outline, the old design, or the premise
@@ -435,9 +435,8 @@ as `id: L<n>`, `severity: lore`, with `answer` `sourced: <file §>`, `gap: <QA i
    "Quest assumptions", status `ASSUMED`; take the next free id and re-read before commit), or changed.
 2. **Society.** Each role exists in this settlement and culture in 4E 201 (province-vibe §3 and §4); information,
    authority, trade and debt move as §5 says for the place.
-3. **Motifs only where §9 puts them.** Couriers, letters, ledgers, tallies, clerks, officials, permits, papers, fines
-   and prisons appear only where province-vibe §9 places them, and the `L<n>` entry says where; no stage is won by
-   delivering, filing, counting or reading a record.
+3. **Nothing rests on paperwork** (general.md, principle 5), and every other motif that jars stands only where province-vibe §9 puts
+   it (a courier, a letter, an official, a fine, a prison), the `L<n>` entry saying where.
 
 ## 6. The writer's own loop
 

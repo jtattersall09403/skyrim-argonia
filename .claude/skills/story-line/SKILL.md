@@ -15,7 +15,7 @@ outlines; the plot page's shape is [main-plot](../../../story/design/quests/line
 ## 1. Read first
 
 - [owner-bar](../../../story/design/owner-bar.md), whole; [province-vibe](../../../story/design/province-vibe.md),
-  whole (§9 says where ledgers, papers and officials belong, §10 what sings).
+  whole (§9 what jars and where it belongs, §10 what sings).
 - [principles/questlines.md](../quest-write/principles/questlines.md) (how a line coheres, what carries
   between quests, the line record's fields) and [principles/general.md](../quest-write/principles/general.md)
   (what a quest may use, the owner's bar as craft, the trail, choices and rewards), and
@@ -181,8 +181,8 @@ be built. Places are those the game loads, with their form keys.
 - **Drama and tension of the line's own kind**: what it fights, who it fights, what it costs. Each quest is something
   daring the player does, and lists the skills it uses.
 - **Moral ambiguity**: each side of a conflict arguable, a patron with something to hide, nobody who gets out free.
-- **Paperwork is rare and never the play**: where a document truly belongs (an outsider's papers, an ex-Imperial
-  household's count) it is a thing to steal, swap or burn; no step is won by reading, counting or filing.
+- **Nothing rests on paperwork** ([principles/general.md](../quest-write/principles/general.md), principle 5): no plot, prize,
+  proof or trade is a list, a roll, a tally or a ledger.
 - **Any build can finish the main quest**: its puzzles are essential by default, because every build can solve them, and a
   step that needs a skill has a second way on a different one. A
   faction's quests lean on the faction's skills.

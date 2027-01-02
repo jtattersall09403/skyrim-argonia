@@ -203,46 +203,47 @@ As the quest writer's record will, `sketch` adds three things for you: a take's 
 is already held; a take, use or death that could fire after the step it stands for closes there; a job offered at a
 hidden stage 0 is offered only while who must live are alive. It names everything else.
 
-**The worked example**: a break-in for a thing, with a talked way, a bought way, the stolen way, a fight (kill the
-keeper, loot his key) and a hand-in; the job offered to a player who already holds the thing; a patron who must
-live.
+**The worked example** is main quest 14, "Breaking Into Blackrose", cut down to its vault
+(`newworld/story/quests/main/mn14.yaml`): a thing in an owned chest behind a locked door, a talked way to walk in as a guest, a
+bought way, the stolen way, a fight (kill the raj-kaal, loot his key), a player who already holds the thing when the job is offered,
+and a patron who must live.
 
 ```sketch
-quest EX01 faction "The Eel-Wife's Ledger"
-start game 0
+quest EX01 main "Breaking Into Blackrose"
+start game 0                  # the record itself starts as the quest before it ends
 
-place lamphouse indoors "the Lamp House"
-place landing outdoors far "Teeth Landing"
-place netstore indoors "the net store"
+place room indoors "the Runners' Room"
+place marsh outdoors far "the way from Blackrose"
+place yard outdoors far "the prison yard"
+place hall indoors "the raj-kaal's hall"
 
-person patron at lamphouse "Asks-Twice"
-person keeper at landing "Ojel"
-thing storekey on keeper "net-store key"
-door storedoor at landing locked adept key storekey "Door to the net store"
-thing chest at netstore container locked expert key storekey owner keeper holds gold 40 "net chest"
-thing ledger in chest readable "the eel-wife's ledger"
+person never at room "Never-Writes-Twice"
+person captain at marsh level 30 "Corvus Ulvius"
+person wall at yard hostile level 26 "Blackguard Heir"
+person rajkaal at hall level 36 "Okaz-Teel"
+thing vaultkey on rajkaal "Warden's Vault Key"
+door vault at hall locked expert key vaultkey "Door to the warden's vault"
+thing chest at hall container owner rajkaal "Warden's Chest"
+thing stone in chest "Seal-Stone of Blackrose"
 
 stage 0 hidden
-stage 10 "Asks-Twice wants the eel-wife's ledger, which Ojel keeps in a chest in his net store at Teeth Landing." do give lockpick 5
-stage 20 "Ojel let me into his net store and told me to take the ledger." do unlock storedoor, own chest
-stage 25 "Ojel sold me the right to take the ledger from his chest." do take-gold 300, unlock storedoor, own chest
-stage 30 "I have the eel-wife's ledger."
-stage 90 completed "I gave Asks-Twice the ledger." do take ledger, give-gold 150, rank lamp 1
-stage 95 failed "Asks-Twice is dead. Nobody wants the ledger now."
+stage 10 "The thief's seal-stone is in the warden's vault at Blackrose Prison. The people who live there attack strangers, but their gate-captain stands outside."
+stage 20 "I'm a guest in Blackrose Prison now. Corvus Ulvius told his people to leave me alone." do off wall
+stage 22 "I paid Okaz-Teel 1,000 gold for the key to the warden's vault, and he says that the stone in there is mine." do take-gold 1000, unlock vault, own chest
+stage 90 completed "I have the Seal-Stone of Blackrose, out of the warden's vault."
+stage 95 failed "Never-Writes-Twice is dead. She was the only one who could read the old kings' signs."
 
-objective 10 at 10 "Get the eel-wife's ledger from Ojel's net store" -> ledger, keeper
-objective 20 at 20, 25 "Take the ledger from the net chest" -> ledger
-objective 30 at 30 "Bring the ledger to Asks-Twice" -> patron
+objective 10 at 10 "Get into Blackrose Prison" -> captain, rajkaal, stone
+objective 20 at 20, 22 "Take the seal-stone from the warden's vault" -> rajkaal, stone
 
-line job patron at 0 ask "Is there work?" -> 10 says "the ledger, whose it is and why she wants it"
-line early patron at 0 ask "I have the eel-wife's ledger." if holds ledger -> 90 says "she takes it without asking how"
-line why patron at 10-30 ask "Why the ledger?" says "who it names"
-line talk keeper at 10 ask "Let me see the ledger." if skill Speech 40 -> 20 else "It stays in my chest." says "he unlocks the store"
-line buy keeper at 10 ask "Sell it to me." if gold 300 -> 25 else "Three hundred, and not a coin less." says "he takes the coin"
-line hand patron at 30 ask "Here is the ledger." if holds ledger -> 90 says "she takes it"
+line job never at 0 ask "Where is the first stone?" -> 10 says "in the warden's vault, and who lives there now"
+line early never at 0 ask "I already have the stone from Blackrose." if holds stone -> 90 says "she turns it over, and laughs"
+line what never at 10-22 ask "What is a seal-stone?" says "the gate it opens"
+line talk captain at 10 ask "Let me in." if skill Speech 75 -> 20 else "Nobody walks in on a few nice words." says "he shouts up to the walls"
+line buy rajkaal at 10-20 ask "Sell me what is in the vault." if gold 1000 -> 22 else "A thousand, or nothing." says "he takes the gold"
 
-take ledger from 10 -> 30
-must-live patron fails 95
+take stone from 10 -> 90
+must-live never fails 95
 ```
 
 ## 5. The patterns
@@ -250,8 +251,8 @@ must-live patron fails 95
 Each is a whole quest that passes `sketch`; copy its shape.
 
 **A break-in for a thing** is the worked example: the thing placed in an owned, locked container; the key carried by
-its owner; the talked way and the bought way are stages below the take's stage that unlock the door and give
-ownership of the container, so the thing is still taken (no theft); stolen, looted or bought, it is one take.
+its owner; the talked way and the bought way are stages below the take's stage, and the bought one unlocks the door and gives
+ownership of the container, so that the thing is still taken and is no theft; stolen, looted or bought, it is one take.
 
 **A hunt**: learn, find, kill, report. The death moves the quest from the stage that gives the job; a kill made before
 the job is answered at the offer, by a line gated on the beast dead.
@@ -425,36 +426,39 @@ line met guideahead at 10 ask "Here I am." -> 90 says "the way in"
 must-live guideahead fails 95
 ```
 
-**Evidence read and a name given**: reading the thing moves a stage; the name is a question whose answers are lines,
-each moving to its own ending.
+**Evidence found and an answer given**: what the player finds is a thing taken from where somebody hid it, and its take moves the
+stage; what they say of it is a question whose answers are lines, each moving to its own ending. This is the second half of main
+quest 3, "A Cup of Sap" (`newworld/story/quests/main/mn03.yaml`).
 
 ```sketch
-quest P07 minor "The Name in the Ledger"
+quest P07 main "A Cup of Sap"
 start game 0
 
-place office indoors "the toll office"
+place fen outdoors "Hist-Deek Fen"
+place hide indoors "the hollow crocodile"
 
-person clerk at office "Tollkeeper Vel"
-person accuser at office "Hesh-Ra"
-thing ledger at office readable "the toll ledger"
+person minder at fen "Heem-Jasa"
+person taker at hide hostile level 4 "Unbound Sap-Taker"
+thing note at hide readable "the sap-takers' note"
+item cure "Potion of Cure Poison"
 
 stage 0 hidden
-stage 10 "Hesh-Ra says someone has been robbing the toll box, and the toll ledger will show who."
-stage 20 "I read the toll ledger. Two hands wrote in it."
-stage 91 completed "I named Tollkeeper Vel." do set p07.named 1, skill-up Speech 1
-stage 92 completed "I named nobody." do set p07.named 2, give lockpick 3
-stage 95 failed "Hesh-Ra is dead."
+stage 50 "Heem-Jasa showed me the scar on her young tree. Strangers drained it and sealed the scar with a grey paste. They sleep inside the hollow wooden crocodile."
+stage 60 "I took a note from the wooden crocodile. Its crew seals every scar behind them."
+stage 90 completed "I told Heem-Jasa the truth, that her tree may die. She thanked me for not lying, and will teach me alchemy." do regard minder 1, skill-up Alchemy 1
+stage 91 completed "I told Heem-Jasa her tree will live. She gave me three potions, and will not teach me." do give cure 3
+stage 95 failed "Heem-Jasa is dead. Nobody minds her young tree now."
 
-objective 10 at 10 "Read the toll ledger" -> ledger
-objective 20 at 20 "Tell Hesh-Ra who robbed the toll box" -> accuser
+objective 50 at 50 "Search the hollow crocodile" -> note
+objective 60 at 60 "Tell Heem-Jasa what you found" -> minder
 
-line job accuser at 0 ask "What is wrong?" -> 10 says "the toll box"
-line who accuser at 20 ask "I read the ledger." asks vel, nobody says "who was it?"
-line vel accuser answer at 20 ask "Tollkeeper Vel." -> 91 says "she believes it"
-line nobody accuser answer at 20 ask "I cannot say." -> 92 says "she is not pleased"
+line job minder at 0 ask "What happened to your tree?" -> 50 says "the scar, the paste and the strangers"
+line found minder at 60 ask "I have been inside the crocodile." asks truth, comfort says "will my tree live?"
+line truth minder answer at 60 ask "It may die. I won't lie to you." -> 90 says "she thanks you for it"
+line comfort minder answer at 60 ask "It will live." -> 91 says "she wants to believe it"
 
-use ledger from 10 -> 20
-must-live accuser fails 95
+take note from 50 -> 60
+must-live minder fails 95
 ```
 
 **A fight that can be avoided**: the person speaks and is not hostile; a check or a price lets the player past; the
@@ -462,32 +466,32 @@ player may attack instead, and the death, marked the player's choice, moves the 
 answered at the offer.
 
 ```sketch
-quest P08 minor "The Toll at the Bridge"
+quest P08 minor "The Man on the Reed Bridge"
 start game 0
 
 place bridge outdoors "the reed bridge"
 place town outdoors far "Lilyhall"
 
 person giver at town "Sarel"
-person tollman at bridge level 8 "the bridge's tollman"
+person bully at bridge level 8 "Cut-Tail"
 
 stage 0 hidden
-stage 10 "Sarel wants word taken across the reed bridge, and its tollman lets nobody over."
-stage 30 "The tollman let me over the bridge."
-stage 40 "I killed the bridge's tollman."
+stage 10 "Sarel wants word taken across the reed bridge, and the man on it lets nobody over."
+stage 30 "Cut-Tail let me over the bridge."
+stage 40 "I killed Cut-Tail on the reed bridge."
 stage 90 completed "I took Sarel's word across the bridge." do give-gold 50
 stage 95 failed "Sarel is dead."
 
-objective 10 at 10 "Get over the reed bridge" -> tollman
+objective 10 at 10 "Get over the reed bridge" -> bully
 objective 30 at 30, 40 "Tell Sarel the way is open" -> giver
 
-line pass tollman at 10 ask "Let me over." if skill Speech 30 -> 30 else "Pay or swim." says "he steps aside"
-line pay tollman at 10 ask "Let me over." if gold 50 -> 30 says "he takes the coin"
+line pass bully at 10 ask "Let me over." if skill Speech 30 -> 30 else "Pay or swim." says "he steps aside"
+line pay bully at 10 ask "Let me over." if gold 50 -> 30 says "he takes the coin"
 line done giver at 30-40 ask "The way is open." -> 90 says "she pays"
-line job2 giver at 0 ask "Any work?" if alive tollman -> 10 says "the bridge"
-line already giver at 0 ask "The tollman at the reed bridge is dead." if dead tollman -> 90 says "then the bridge is free, and she pays"
+line job2 giver at 0 ask "Any work?" if alive bully -> 10 says "the bridge"
+line already giver at 0 ask "The man on the reed bridge is dead." if dead bully -> 90 says "then the bridge is free, and she pays"
 
-death tollman from 10 -> 40 choice
+death bully from 10 -> 40 choice
 must-live giver fails 95
 ```
 

@@ -211,8 +211,8 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
 
 ## The 90 per cent bar
 
-The bar is for the built place: its buildings outside and inside, their furnishing and their dressing, and the kits they are
-made of. Each piece of that work is taken to 90 per cent and handed over. This is the one bar for every sitting and loop
+The bar is for the built place: its buildings outside and inside, their furnishing and their dressing. The kits they are
+made of have a bar of their own, 95 ([place-kit-session](../place-kit-session/SKILL.md), Use, extend or make new, step 3). Each piece of that work is taken to 90 per cent and handed over. This is the one bar for every sitting and loop
 of the skills that build.
 
 Everything else is outside it and is finished only when it has no known gap: quests, people, dialogue, routines, services,

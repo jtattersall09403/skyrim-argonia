@@ -144,9 +144,9 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    `interior`, or `provoked` for its own people who fight only when provoked); wildlife in its waters is a
    creature fight and needs none. An outpost or camp
    whose people attack on sight is a hostile place, not a settlement with foes.
-   What fights the player anywhere is first living people or a beast, a rarer one where the place earns it. The dead of those who used to
-   live there (undead, ghosts, a haunted household, a crew, bodies on show) are for few places in the province: one where the lore gives the cause,
-   or that a main quest is about. Read the dangers and gives of the places round it, whole, before giving it any.
+   What fights the player anywhere is first living people or a beast, a rarer one where the place earns it. The dead (undead, ghosts, a
+   haunted household, a drowned crew) are a key theme of the province and stand wherever they suit the place, each with its cause in the lore, a character of
+   its own and its own people's body, never a draugr ([ecology](../../../docs/design/ecology.md), The walking dead). Read the dangers of the places round it first, so that no two next to each other are the same.
 10. Set the danger as fixed geography (`docs/design/danger.md`). A place has four danger facts: its ground, its
    disposition, the strength inside and its reward band. You write one field, `danger_band_id`, the strength of
    what lives inside: for a lived place, the band of the country round it (people of lethal land are formidable),

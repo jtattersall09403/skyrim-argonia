@@ -114,13 +114,13 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
   overview`).
 - The way in from the world is a doorless mouth where the source has one (the kit's black-door load piece), with
   a passage on to the next cave cell the same way.
-- Its size is its sheet's. Each chamber run is one cell; only a huge cave, or a part that needs water when the rest does not, takes a second
+- Each chamber run is one cell; only a huge cave, or a part that needs water when the rest does not, takes a second
   cell. A mine's dig is a large chamber where it fits.
 
 ## Ruins and tombs
 
-- A tomb or barrow descends from its way in (a stair down at the entrance) and keeps working downwards; a medium or
-  large one ends in its great chamber.
+- Which way it goes (down, up, round, back over itself), where its greatest chamber lies and how it ends are its drawn plan's (Lay the
+  pieces by hand, step 1), and no two are alike.
 - What a tomb holds and how it sounds is [ruins and delves](../place-interiors/references/ruins-and-delves.md).
 
 ## Wrecks and flooded rooms

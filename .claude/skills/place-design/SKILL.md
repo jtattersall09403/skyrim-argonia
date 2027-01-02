@@ -205,7 +205,7 @@ list. The row says two things: the room's `use`, and its `gives`.
    give it is (`seq`), the person who gives it or the quest it belongs to.
 2. **Start from few homes.** Of the rooms, a fifth in a city or a third in a town are homes and nothing more. A home
    too many takes another use, of a person or household the place already has and fitting the spots built in it: a
-   maker's shop, a workshop, a merchant's locked store, an office with its ledger, beds let to strangers, a watch post,
+   maker's shop, a workshop, a merchant's locked store, a healer's back room, beds let to strangers, a watch post,
    a reading room, a hideout. The use goes to someone already in the cast, and no two rooms in one street give the same thing.
 3. **A home that stays a home** gets the thing its household would have: the chest its wealth locks, a book of its trade
    on the shelf where someone there has the skill, a teacher at home in the evening, a spare key, a thing somebody

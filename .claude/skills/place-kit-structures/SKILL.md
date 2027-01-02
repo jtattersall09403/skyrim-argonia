@@ -1,6 +1,6 @@
 ---
 name: place-kit-structures
-description: Build an outdoor structure by hand from a modular stone kit we own - a raised plaza, a terrace wall with its stairs, a shrine platform, a quay edge, a Mesoamerican stone house - measured from the pieces' real triangles, laid piece by piece in the studio scene so every finished face looks out and every open back is hidden, dressed with the kit's mossy variants and the maker's own plants, and looked at from far, near and eye height. Use when a place's design or adaptation adds a stone structure that no source holds whole.
+description: Build an outdoor structure by hand from a modular stone kit we own - a raised plaza, a terrace wall with its stairs, a shrine platform, a quay edge, a stone house - measured from the pieces' real triangles, laid piece by piece in the studio scene so every finished face looks out and every open back is hidden, dressed with the kit's mossy variants and the maker's own plants, and looked at from far, near and eye height. Use when a place's design or adaptation adds a stone structure that no source holds whole.
 ---
 
 # Structures built from a kit
@@ -49,28 +49,16 @@ Before placing anything write the plan on the kit's module (256 units, 3.66 m): 
 level's height in courses, which face of each wall looks out, where the flights climb, where a person walks, and for
 a house the door's wall. Size against a person (128 units).
 
-A house here is Mesoamerican stone throughout, in the kit's own language: no thatch, no timber roof, no piece of
-another culture. It is the Maya range house: a long, low block on a stepped base with a flat top, and a way in
-that a player can see is one. Its parts, from the ground up (offsets and scales in reference.md, "House pieces"):
-- the base: courses of `XanmeerPedestal01` at 0.75 (194 square on a 194 pitch, 24 a course), four tiers, each tier a
-  whole grid one pedestal wider and deeper than the one on it, so every side is a flight of broad treads and no
-  separate stair is needed; the lowest tier sunk 8 under the lowest ground of its footprint; the top tier's measured
-  tops are the deck. No apron of `Mantle01` (its rough runs ride over one another) and no paper-thin tile cap (two
-  paving patterns overlap, and a tile edge seen from the side is a wire);
-- the door: the maker's panel `XanmeerLDoor01` (4.2 m), whose arch is set in its own wall face, with its two pillars
-  (`place-doors`); `XanmeerLDoor03` leaves its arch arms ending in raw cuts above it and is not used on a house;
-- the block: one `XanmeerExtWallPiece02`, its scale measured from the door: (door panel's top + 60 - (deck - 6)) / 235,
-  so a band of wall stands over the door's head; no medial moulding (`Mantle01` runs read as planks piled at different
-  heights, and over the door they cut the arch);
-- the upper zone: three by three `XanmeerExtWallPiece02` at 0.45 x (block scale / 1.35), sunk 14 into the block's top
-  (its crenellated rim lets light through under a course set on it); its own top is the roof.
-Several houses stand round a paved court on one shared platform at different heights: one on a terrace a metre up
-(its own capped platform on the court, with two courses of steps), one on a one-course plinth of pedestals, one on
-the court. King of the Murkmire's copy of Cipactli's small building `XanmeerExtStructure07` (a columned pavilion
-with a 3.2 m ceiling, too low for the door group) becomes a house when closed by a back wall, end walls and an inner
-front wall of `XanmeerExtWallPiece01` at 0.93 with two open doorways under `Mantle02` lintels into its hall
-(reference.md, "Ready buildings"). A carved frieze panel, a thin roof slab and a house-sized door are not in the
-kit (reference.md, "Missing shapes"): a house is designed without them, never shown with a stand-in.
+What the structure is, its outline, its roof and what it is made of come from the place's design and the style of its people (`python -m
+tools.places style <place>`), and no two places get the same house. Before the pieces are chosen, settle:
+- what its largest mass is, and what its outline says from the way in;
+- what it stands on, and how somebody gets up to its door: a stair, a ramp, broad treads on every side, or nothing;
+- how its walls end at the top, and what is roof and what is a place to stand;
+- one house or several round a court, at what heights;
+- what sets it apart from the nearest thing of this kit that already stands.
+
+One house that has been built and looked at is measured whole in [reference.md](reference.md), "A stepped stone house, worked": an example of how the
+parts meet, not a form to repeat. Whatever the form, a shape the kit lacks (reference.md, "Missing shapes") is designed without, never shown with a stand-in.
 
 ## 3. Choose the site and its stage
 
@@ -108,12 +96,12 @@ is useless. Leave one or two farther off to frame it.
 3. Ends and corners: a wall end never shows. A house of solid blocks has none; a platform's or terrace's corners
    are `XanmeerExtWallCor`. After the walls, take a near still of each corner: a black hole at a join means a piece
    is off its point.
-4. Steps and platforms, solid to the ground. A house stands on the stepped base of section 2. Any other stair is the kit's own flight (`XanmeerExtStairs01`, scaled to
+4. Steps and platforms, solid to the ground. A house's steps are its design's (the worked house's stepped base is one way). Any other stair is the kit's own flight (`XanmeerExtStairs01`, scaled to
    meet the course it climbs) or courses of `XanmeerPedestal01` at 0.95 (30.6 thick), one pedestal wide (side by side, their bevelled sides read as
    separate flights): n courses with one uniform rise no more than a course's thickness, the lowest sunk 8 under the
    lowest ground of its footprint, the top course's top the walking surface, its front 30 before the edge it climbs,
    each next course 42 further back and running back under the platform. A floor or paving slab is never a step. A platform is solid slabs on
-   every side that can be seen, its walking surface the tile cap of section 2. Check each stair by
+   every side that can be seen, its walking surface a cap of `XanmeerExteriorFloor`. Check each stair by
    `look <place> section` along it (each course's bottom on the top of the one below, the lowest under the ground)
    and by stills at standing eye height at its foot and from its side without grass (`--no-grass`).
 5. A house's door is an owned door group set exactly as its maker set it (`place-doors`): King of the Murkmire's
@@ -168,7 +156,7 @@ The stills of one pass are taken in one call, on one sheet (`place-look`, Many s
 3. Every floor and deck: a low raking still along its surface, a top-down at 3 to 5 m, a section through two joins,
    and each slab's measured top (`look <place> probe <id>`, box top): all slabs of one floor share one top to the
    unit unless a step is meant, no two slabs share space (two faces in one plane flicker), no gap shows ground,
-   edges sit on the grid of section 2.
+   edges sit on the structure's grid.
 4. Read each still cold (`place-look`, The cold look): a seam, two faces fighting, an open back, a black hole at a
    join, a piece floating or buried, a piece hanging past the edge it should sit within, scale against a person,
    growth hiding the face, dirt between a flight and the face it climbs. Anything floating in the sky is picked

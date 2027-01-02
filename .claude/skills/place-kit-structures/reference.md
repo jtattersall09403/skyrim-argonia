@@ -240,6 +240,30 @@ t - 2, front and back runs at local x -412.7, 0, 412.7 and y -158, 158, ends at 
 the upper zone at z t - 4 + 7.2, local x -384, 0, 384 by y -105, 0, 105; its roof tiles at 1112/1024 across local x
 -556..556, z its top + 1.
 
+## A stepped stone house, worked
+
+One house that has been built with these pieces: a range house, a long, low block on a stepped base with a flat top, for a place ruled Mesoamerican
+stone with no thatch. Its parts, from the ground up:
+- the base: courses of `XanmeerPedestal01` at 0.75 (194 square on a 194 pitch, 24 a course), four tiers, each tier a
+  whole grid one pedestal wider and deeper than the one on it, so every side is a flight of broad treads and no
+  separate stair is needed; the lowest tier sunk 8 under the lowest ground of its footprint; the top tier's measured
+  tops are the deck. No apron of `Mantle01` (its rough runs ride over one another) and no paper-thin tile cap (two
+  paving patterns overlap, and a tile edge seen from the side is a wire);
+- the door: the maker's panel `XanmeerLDoor01` (4.2 m), whose arch is set in its own wall face, with its two pillars
+  (`place-doors`); `XanmeerLDoor03` leaves its arch arms ending in raw cuts above it and is not used on a house;
+- the block: one `XanmeerExtWallPiece02`, its scale measured from the door: (door panel's top + 60 - (deck - 6)) / 235,
+  so a band of wall stands over the door's head; no medial moulding (`Mantle01` runs read as planks piled at different
+  heights, and over the door they cut the arch);
+- the upper zone: three by three `XanmeerExtWallPiece02` at 0.45 x (block scale / 1.35), sunk 14 into the block's top
+  (its crenellated rim lets light through under a course set on it); its own top is the roof.
+Several houses stand round a paved court on one shared platform at different heights: one on a terrace a metre up
+(its own capped platform on the court, with two courses of steps), one on a one-course plinth of pedestals, one on
+the court. King of the Murkmire's copy of Cipactli's small building `XanmeerExtStructure07` (a columned pavilion
+with a 3.2 m ceiling, too low for the door group) becomes a house when closed by a back wall, end walls and an inner
+front wall of `XanmeerExtWallPiece01` at 0.93 with two open doorways under `Mantle02` lintels into its hall
+("Ready buildings", below). A carved frieze panel, a thin roof slab and a house-sized door are not in the
+kit ("Missing shapes", below).
+
 ## Ready buildings
 
 Cipactli's small buildings, King of the Murkmire's copies with collision, measured and seen:

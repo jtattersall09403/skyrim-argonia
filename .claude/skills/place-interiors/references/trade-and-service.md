@@ -30,9 +30,9 @@ customer; the work part from where the worker stands; the stores.
 **Full enough.** Fuller than a home of the same band in its stores and goods (the census's middle inn holds 235
 things, shop 139, home 109); the work part shows the work under way.
 
-**Light.** Where the work and the counter are, as the trade needs it: a forge's own glow, a lamp over a ledger.
+**Light.** Where the work and the counter are, as the trade needs it: a forge's own glow, a lamp over the counter.
 
-**What tells its story.** The work half done at the worker's spot, the tally of what is owed, the best piece kept
+**What tells its story.** The work half done at the worker's spot, the piece nobody came back for, the best one kept
 back.
 
 **Study prompt lines.** "A working <trade> of <culture> make; <who works it>; the counter seen from the customer's

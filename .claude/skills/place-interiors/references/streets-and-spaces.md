@@ -56,7 +56,7 @@ row is owed.
      never from blank wall. `python -m tools.places.placing rooted <place>` reads what grows already for all of it, and `--cure <ops.json>` writes the strokes;
    - a burial ground is planted at its graves, as four in five of Skyrim's are, with the `votive corner` set beside them.
 5. **`sets` say who lives there**, by word (`sets_outdoors.json`). A set is one trade's or one person's working spot or heap: bathers' shoes and linen on
-   a bench, the watch's fire buckets, a clerk's rolls beside his bread. Prefer what a trade leaves standing (a stall frame, a cart, goods stacked under an arcade)
+   a bench, the watch's fire buckets, a net half mended beside its maker's bread. Prefer what a trade leaves standing (a stall frame, a cart, goods stacked under an arcade)
    to pots, which are too small to fill a street. Where a space's people have no set of their own, write one there: the thing they work at, then two or three small
    things only they would have. A set in over a fifth of the spaces is told, and is replaced by particular ones. `"cargo@crate stack"` stands on the kit's
    pitch of that role. A stall says its `holder`, and its goods are what the traders' list says that person sells. A counter the kit built itself is

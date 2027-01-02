@@ -10,9 +10,11 @@ You decide what each thing is and why, from the tools' measurements. Everything 
 (`newworld/sources/people/<place_id>.json`); you read it and never rewrite it here.
 The contract (file shapes, tables, what the build and its check do) is `docs/design/place-studio.md`, section Stock.
 Nothing is random and nothing is levelled (decision 0035). Set dressing (food, crockery, cheap clutter, furniture) is authored
-for each household and placed by code (`place-interiors`, Furnish a place); everything significant is authored here. Every item is a held one, Skyrim's or a mod's, the mods' Argonian
-weapons, armour and goods first where the people are Argonian; none is remodelled (`docs/design/skyrim-asset-methods.md`, when a
-piece is worth making). Never write mod record content into a source: ids, counts and reasons only. Where this step sits in the work on a place is in the skill `place-system`.
+for each household and placed by code (`place-interiors`, Furnish a place); everything significant is authored here. Nearly every item is a held one, Skyrim's or a mod's, the mods' Argonian
+weapons, armour and goods first where the people are Argonian. Now and then a loose thing that nobody holds is made, by whoever builds the place, through its
+kit: the model, its weight and value within those of its kin, and its row in the kit's `items.json` (`docs/identities/README.md` in the kit repository, "What a
+player can take"; `docs/design/skyrim-asset-methods.md`, when a piece is worth making). A new weapon is made only on purpose and works as one held weapon; no armour or clothes
+are made. At the intake its record and its row of the item database are made from that (`recipe_rules.json`, `new_items`), before a row of yours names it. Never write mod record content into a source: ids, counts and reasons only. Where this step sits in the work on a place is in the skill `place-system`.
 
 ## Inputs
 
@@ -109,10 +111,10 @@ Worked examples:
 - **A Dunmer holdout's household** (a gang-master at Ashgate Landing, a stone-grey place that bonemold reaches).
   Kit `overseer` with the `dunmer-household` overlay. He carries a bonemold sword (Bonemold Weapon Pack) and wears
   chitin. The store holds saltrice and the work's stores. He keeps no Imperial issue without a reason.
-- **An Imperial clerk at a levy post** (a toll-keeper at a Warden Marches fort, where Imperial gear reaches through
-  the culture crimson-red). Kit `clerk` with the `imperial-household` overlay. He carries a Legion Pugio (HTBM, T1
-  Imperial), wears plain clothes and no armour, and keeps the post's ledgers and Cyrodiilic goods. He owns no
-  bonemold and no relic.
+- **An Imperial weaver in a city** (Gemma Ruso of Gideon, W2). Kit `weaver` with the `imperial-household` overlay. She carries
+  a flint dagger (her reed knife), nine gold and plain clothes that nobody else of the city wears in that set. One chest
+  holds the baths' sheets with lavender between the folds; the other, locked Novice, her wedding dress. She owns no war
+  weapon, no armour and nothing rare.
 
 The derive puts the smithing ingredients on the traders' lists. A smith sells every recipe ingredient whose good
 the place makes (five of each) or its region lists (three of each). A general trader sells the leather and wood
@@ -201,12 +203,12 @@ a trader sells first what the place itself makes, and each household keeps the t
 - A spare of a key, for the player to find and use, is a container ref's `spare_key` on its row in the place's
   `refs.jsonl`: {"space", "ref"} of the locked container or hand-keyed door it opens, or {"room"} whose way-in doors it opens. The build
   puts a second copy of that key in the container; the keeper's own copy stays with the keeper.
-- **Papers.** A written paper that lies in a container (a looter's note, a list) is the container ref's `note` {name, text} on its
+- **Papers.** A written paper, rare and never a list or an account, that lies in a container (a looter's note to a friend) is the container ref's `note` {name, text} on its
   row in the place's `refs.jsonl`, added with the ref; the build makes the paper and puts it in. One that lies in sight is a
   plain sheet (`python -m tools.places thing <place> add --base Skyrim.esm:10F786 --to x,y,<the top it lies on>`) with the
   same `note` on its own row; the build gives it our words. In a kit-built place
   whose heaviest view is already over Skyrim's (`python -m tools.kits.view_cost <place>`), it lies in a container that stands there, which has a `name` telling whose it is.
-  Any sum on it adds up, and it agrees with what its people say.
+  It agrees with what its people say.
 - The owner is a person, a household or a faction, so that taking it is stealing. Only bodies, the wild and the
   ruined are nobody's.
 - On wild ground the tier follows the place's reward band: the way in is stocked one tier below it, and the
@@ -290,7 +292,7 @@ Skyrim quest stage when read, a letter, a treasure map, a Hearthfire building pi
 value, so it leaves every room, container and body unless a row authors it back; only the scripts listed in
 `scale.json` `split.harmless_scripts` (a sound, a living ingredient's look) stay as dressing. Read the split's list for
 `carries its maker's story script` and record each such loose thing under `taken_out` with its reason. A thing of our
-own made for the room (a named ledger, a household key) is a new row with its reason, named for the place. A jewel of the
+own made for the room (a named net-float, a household key) is a new row with its reason, named for the place. A jewel of the
 place's own (a record's `unique-item`) is a held amulet or ring laid as a ref that carries `name`, with a `loose` row of
 the ref's id: the build makes the copy under that name.
 
@@ -399,11 +401,10 @@ the row says.
 treasure and gold-hoard promises are yours: deliver each with a container or loose thing at the right tier, and a
 `deliveries` row naming it. A promise whose spot is not in the place files needs the spot built: never improvise
 the spot or its foes. Look for it in the drafted extent and in the database (a place of its own nearby); if it is in
-neither, write the delivery `open` with a `why` that says what is missing and what would deliver it (the
-drafting pass (`place-story`), the placed people at a fixed level, the container at its tier), and give the lead the choice, build the spot or edit
-the record. The lead puts it to the owner or, while he is away, decides it (`tooling/lead-guidance.md`, While the owner is away), never the agent
-that stocks the place. When it is ruled, change the record or build the spot; where the record changed, mark the delivery row `dropped`
-and say the edit in its `why` (the record's own narrow change is in the skill `place-research`).
+neither, settle it from the files, as the place's agent: build the spot (`place-story`, with its people at a fixed level and its container at its tier) where the
+place, its stories or a quest want it, else change the record narrowly (`place-research`, Change a record narrowly), whichever the
+[consistency](../../../docs/design/consistency.md) page puts first. The delivery row says what was decided and why in its `why`: `dropped` where the record changed. Only a
+main quest's need, or a place the owner has signed off, goes to the lead as a question for him, and the rest of the stocking carries on.
 
 A service promise (a trade, a trainer, a travel stop) is delivered by the person whose `people.jsonl` service names
 its seq; the place files give it (the skill `place-npcs`). When the place's people hold the right person but the

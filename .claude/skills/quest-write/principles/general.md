@@ -51,12 +51,11 @@ else is rewritten, never scripted [MW §1; MW §6.10; OB shape]. Each dramatic j
 4. **Action, danger and discovery come before law, custom, procedure and records.** Law and custom are background;
    a climax or a resolution is never a hearing, a ruling, a trial or a negotiation at a table. Why: Black Marsh is
    not a bureaucratic place [OB skills; OB vibe].
-5. **Paperwork is rare, kept to the few people and places it truly belongs to** (an outsider's papers, an
-   ex-Imperial household's count), **and then it is a thing to steal, burn, swap or alter, never the play.** No
-   stage is won by reading, counting, filing or comparing. Why: ledgers and tallies drag every quest towards a desk
-   [OB vibe]. The Chainbreakers' work roll in
-   [chainbreakers-newworld](../../../../story/design/quests/lines/chainbreakers-newworld.md) §1 is the pattern: a
-   written sheet that binds a person, taken from its holder and burned.
+5. **Nothing rests on a list, a roll, a tally, a ledger, an account or any other paperwork**: not the premise, the prize,
+   the evidence, a trade or what a person is busy with, and a bandit keeps none. What happened is told by somebody, or
+   shown: a wound, a smell, a thing in the wrong hands. A single paper stands where it is truly natural (an outsider's
+   letter) and is then a small thing beside the play. No stage is won by reading, counting, filing or comparing. Why:
+   Black Marsh is not a bureaucratic place, and paper drags a quest towards a desk [OB vibe].
 6. **Morrowind's virtues**: moral ambiguity, each side arguable with a reason of its own, and the world built
    through what people say and want. Why: that is what made Morrowind's stories worth playing [OB bar; ES WS;
    SO P1].

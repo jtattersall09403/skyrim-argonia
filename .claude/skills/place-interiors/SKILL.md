@@ -96,10 +96,11 @@ Whoever is told to furnish a place writes the lists that are not there, all of t
 8. **Check and commit** (`check`): `check_my_place` on what changed, and each builder's list pushed, as it was placed, to its city's branch of the kit's
    repository, where a later edit starts from it. Give the `built edit` the run printed, then commit by path the place's files, its record in `newworld/built`, its stock,
    `newworld/sources/furnish/<place>` and its figures, together; land.
-9. **The sample, once, at the end** (`sample`, `read`): one room in eight and one street or space in eight, at least three of each, drawn by the place's name, a room
+9. **The pictures, once, at the end** (`sample`, `read`): one room in eight and one street or space in eight, at least three of each, drawn by the place's name, a room
    from three views. One `inspector`, told only what kind of place it is, reads them tile by tile and writes each fault as a row. A fault seen there
    stands in rooms nobody looked at too: it becomes a check in code that runs over every room of every place, with its test, and is cured where it was
    made. Matters of taste are `left`, with the reason. There is no second sample and no round for taste.
+   In the same sitting each view that has a study is drawn once as it stands and held against it ([studies](references/studies.md), last step).
 
 No still is taken before step 9, and none decides whether a room is done. While a run goes, no list, word table, goods table or code it reads is edited and the
 worktree is not rebased: the step then says `changed while it ran`, and the command is given once more.
@@ -133,7 +134,7 @@ whoever came after, as Skyrim's abandoned prison is with chairs, crates, straw a
 room round it is filled till the whole reaches the figure. Where Skyrim's own rooms of the kind are as bare, `without` says so (`"floor"` or `"walls"`, with the reason and both figures).
 
 The author writes what the room is known by; the run and `--fill` add what a household or a trade has more of (`fuller.json`: `trades`, `stand`, `hang`), never more than two of a word,
-three of a barrel, crate or sack, and more of each in a great room. A store or a hold gets its goods before its clerk's shelves. What stands on a way, in a doorway or at a
+three of a barrel, crate or sack, and more of each in a great room. A store or a hold gets its goods before its keeper's shelves. What stands on a way, in a doorway or at a
 stair's foot counts for nothing: the proof leaves it out. Several rooms of one kind short together are the run's fault, cured there and never room by room.
 
 A kind the table lacks is measured before its room is written: every cell of that kind the game has goes into `SKYRIM` in `density.py`, then
