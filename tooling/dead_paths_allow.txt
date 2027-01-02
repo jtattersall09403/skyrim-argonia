@@ -90,3 +90,5 @@ docs/design/process-history.md::tools/tests/test_set_aside.py
 docs/design/process-history.md::tools/tests/test_stock_plan_key.py
 # the last exports taken of each kit, written by tools/places/kit_last.py at an intake
 newworld/built/exports/
+# the owner's own words name this file; the page itself says that it isn't in main
+docs/rulings-for-current-work.md::docs/phases/climbing-stamina.md
