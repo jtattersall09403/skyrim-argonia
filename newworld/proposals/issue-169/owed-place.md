@@ -18,7 +18,7 @@ The lake monsters are measured against the lake bed's rule, not against the buil
 3. Make the landing for Nedhiel's boat on that side, with a dry walk from it to the door. Source: the record's `quest_needs`, asked by mn05.
 4. Take the wild plants and creatures off the ground that the pyramid covers (skills `world-plants`, `world-creatures`).
 5. Build the inside from `drowned-xanmeer` to the dungeon lane's design (`newworld/sources/dungeons/outpost-9-m85.json`). The mn05 needs are the five tablets, each of them a door that opens when it's read, the four smaller things to read, the jar, the three dead Unbound and the letter.
-6. Try the eleven things below, in order, on test pieces. Then make the fifteen that follow. The design has every one of them under "Can we build it?", with a plainer version of each. The lining has two others, and one of the three has to work.
+6. Try the twelve things below, in order, on test pieces. Then make the fifteen that follow. The design has every one of them under "Can we build it?", with a plainer version of each. The lining has two others, and one of the three has to work.
 
 **The trials, in this order:**
 

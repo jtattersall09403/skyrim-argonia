@@ -449,6 +449,23 @@ The two lunges have no blow in the file, so they're extras. The plainer version 
 | The first divers blocked the door, because people who went in didn't come out | The head diver. Bell Station was founded after 4E 48, so that's within three lifetimes |
 | Two pearl hunters went in one night | The top step, and the two bodies |
 
+## What shakes the camera
+
+By the guide's section 1, "When the camera shakes", with the starting figures in [the blocks](../../../../../docs/design/blocks.md#camera-shake). This is where to begin. Whoever builds it decides each case in the room.
+
+| Where | What's felt | Why |
+|---|---|---|
+| The sun stone moving between floors | A low tremble while it travels, and a knock as its chain goes tight at each stop | It weighs as much as a house and hangs from the building itself. It tells somebody who can't see the hollow that it has moved |
+| The wall on rails (5) | A very faint tremble while it slides, a knock when it stops | Stone on rail. It's kept faint because the player is walking in its shade, and the knock tells them that it has stopped |
+| The garden's slab (8) | One small knock as it sinks | The door answers in the same moment, so the two are felt as one thing |
+| A statue that sinks into the floor (9) | A small tremble for as long as it drops | They feel it go before the light reaches them |
+| The eye doors | A jolt as each drops. A faint drag as it rises | They're slabs of stone |
+| The cage | A jolt as it lets go, a faint tremble all the way down and a knock at the bottom | Nobody really moves, so this is a good part of what makes it feel like a lift |
+| The Sunfed | A jolt when a lunge ends in a standing stone, or when it falls dead. Nothing for its steps, which are quick and low | The stone stopping it is how the fight is won |
+| The sun stone swinging over the sand | A faint tremble for the five seconds that it creaks | It goes with the sway and the creak, which are the warning |
+
+Nothing shakes while somebody climbs into a shadow or runs the low gallery, apart from what's above.
+
 ## How it's built in our game, and how sure
 
 **Three new things.** The first is the light: one script knows where the stone hangs and works the burning, the shade and the eyes. The second is a thing that moves along a track from stop to stop, which serves the warden's wall and the garden's cart. The third is the two halves of the sand changing places, which is two states and a timer. Everything else uses its plainer version from the start.

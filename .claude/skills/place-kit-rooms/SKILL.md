@@ -62,7 +62,9 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
 1. Sketch the room's plan in rooms a player reads: a way in, a crossing, chambers off it, each with its purpose from
    the record (a burial room, a shrine, a store). How many rooms, levels and ways round a ruin,
    cave or dungeon has, and its puzzles, come from its drawn plan and room script ([dungeon-design](../../../docs/design/dungeon-design.md), section 14), which is
-   written before a piece is laid. Make the rooms differ in
+   written before a piece is laid. Its list of what shakes the camera comes
+   from there too. The list is a start: decide case by case in the room what should shake and how much, from the shared table
+   ([blocks](../../../docs/design/blocks.md), "Camera shake"). Make the rooms differ in
    shape and in height, never a row of like boxes: a burial room down a stair (`...LrgHallStairs01` drops 320), a
    shrine up one, a narrow passage opening into a wide crossing.
 2. Start at the way in. For each piece choose a heading of 0, 90, 180 or 270 (clockwise from above,

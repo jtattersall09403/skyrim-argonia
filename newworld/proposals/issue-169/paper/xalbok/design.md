@@ -854,6 +854,24 @@ From the yard to the open air is about two minutes, and the last sight of the ho
 
 What becomes of a save, a death and a companion while he's moving is in "What could go wrong".
 
+## What shakes the camera
+
+By the guide's section 1, "When the camera shakes", with the starting figures in [the blocks](../../../../../docs/design/blocks.md#camera-shake). This is where to begin. Whoever builds it decides each case in the room.
+
+| Where | What's felt | Why |
+|---|---|---|
+| Every pull of the big levers, from 0.5 to 5 seconds | A jolt as the gate and the shutter hit the floor, then a low tremble that builds with the roar, and a knock as he comes to rest. The strongest is the first time he goes to the brim | A whole lake is moving and something as big as a house is rising in it. They're shut in and can't see it, so it's told by sound and by this |
+| The bowl's slab (10) | A knock as it stops at the knee, a faint drag as it rises and a jolt if it drops | It tells them how close they were |
+| The raft (17) | A small knock as its steps push up the post, then the drag of the slab behind the priest | They're standing on it and can't see behind him |
+| The tablets that are doors | A faint drag as each one swings | They're stone, and it's the same each time |
+| The blades and the spiked wall | A small knock as the spikes hit the far side. Nothing for the blades | The spikes end against stone. The blades only pass, and a shake would spoil the timing of the run |
+| The slime (23) | A soft, short jolt when it falls forward | It's four metres long and heavy, and it's the moment to hit its flank |
+| The wamasu comes out (33) | Three or four steps through the floor before it's seen, then one for each bound as it comes | It's three metres at the shoulder |
+| The wamasu in the fight | A jolt when both forefeet come down with the shock. Steps only when it runs. A heavy one when it falls | The jolt goes with the blow that they have to learn |
+| The lake pouring into the yard | A hard jolt as the clay goes, then a tremble while the hole fills. In the third stage a faint one comes back whenever the water climbs a step | The room is filling, and they ought to feel it behind the fight |
+
+Nothing shakes while somebody climbs the drying loft or looks for the odd stone. The gate, the shutter and the serpent share one shake, run by the script that moves them.
+
 ## Can we build it?
 
 "Read" means that we've read how Skyrim or a mod does it, in the file named. Nothing in this table has been tried in our own game.

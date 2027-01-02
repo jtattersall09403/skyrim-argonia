@@ -56,7 +56,9 @@ At each numbered place, read the words, look at its pictures and answer all twel
    It's a fault if they don't, if a puzzle or a trap rests on it, or if the journal gives an answer away.
 4. **What happens next?** Follow each thing the player can do to its end. Wherever they can be seen or heard, write down
    what those people do from that second until it's over. Work out every safe time from the length of the way and the
-   guide's speeds. Then do the whole place again as somebody who can't be bothered with the way it's meant to be done, and
+   guide's speeds. If something enormous
+   lands, drags, pours or walks here, does the design say whether it's felt, and would that spoil a jump or an aim, or give the place away
+   (section 1, "When the camera shakes")? That section is a guide, so a different choice with a reason isn't a fault. Then do the whole place again as somebody who can't be bothered with the way it's meant to be done, and
    hold what it costs them against section 1 of the guide, "Doing it the way you meant has to matter". Who hears it, and who sees it? Does the answer
    set off the thing it's meant to avoid? What if it's done from the other side, done twice, not done, or done when
    everybody is dead?

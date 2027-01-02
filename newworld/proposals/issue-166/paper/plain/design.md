@@ -395,6 +395,19 @@ Nothing follows the player's level.
 | Drop back down the well (23) | No | The water | Up again, with the hall warned | The first blow |
 | Go out by the gate in the fight (23) | No | The landing, with the two men behind them | Fight them on the stair, or back in by the gate with the hall warned | The strongbox, unless they come back |
 
+## What shakes the camera
+
+By the guide's section 1, "When the camera shakes", with the starting figures in [the blocks](../../../../../docs/design/blocks.md#camera-shake). This is where to begin. Whoever builds it decides each case in the room.
+
+| Where | What's felt | Why |
+|---|---|---|
+| The slab (7) | One sharp jolt as it lands, for anybody in that part of the mine | It weighs tonnes, and somebody who digs without looking should feel what nearly hit them, or did |
+| The cart (10 to 13) | A faint tremble while it runs, stronger as it comes at whoever stands in the tunnel, then a jolt at the crash | It's the one heavy thing that moves in this mine. The crash also wakes the alit, so it has to be noticed from the top |
+| The stones in the well (22) | A small jolt as each one comes past and hits the water | Somebody in the niche feels how near it was. It comes after the harm is done or missed, so it costs nobody their hold |
+| The old mother (17) | A faint step when she's up and close. None while she sleeps | She's twice as big as the rest, and no bigger than that |
+
+Nothing shakes for the boards, the plank wall, the iron gate or Safiya. They're wood, iron and people.
+
 ## Can we build it?
 
 **What's new here.** One thing is made of known parts that haven't been put together before: the cart. The guide asks for none of these "in most plain dungeons". This is the one that the mine is about, because it opens the way on. It has a plainer version in the table. Two more are made of known parts: the last fight's hall, where one script says who looks down the well, where Safiya goes and who follows you out, and the alits that run off when they can't reach you. The rest is done as Skyrim does it or by a mod that we have. Each row that hasn't been seen working says so and has a plainer version. One small script of ours does a fixed harm wherever the page gives a figure for a trap or a fall, because Skyrim's own traps follow the player's level.

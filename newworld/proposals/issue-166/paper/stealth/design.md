@@ -708,6 +708,19 @@ The front door is barred. You use it, which is banging on it, and that takes you
 - **Halfway, and back a month later.** What was done stays done. The dead stay dead and the fort isn't filled again.
 - **After it.** There's no hammer.
 
+## What shakes the camera
+
+By the guide's section 1, "When the camera shakes", with the starting figures in [the blocks](../../../../../docs/design/blocks.md#camera-shake). This is where to begin. Whoever builds it decides each case in the room.
+
+| Where | What's felt | Why |
+|---|---|---|
+| Deetum's last blow on the iron door (21 to 24) | One knock, only for somebody close: in the passage behind the door, in the hole beside it or in the hall | It's the sign that the hammering is over. They hear it everywhere, and feel it where it matters most |
+| His hammer in the fight (26) | A jolt when the overhead blow or the third of the three hits the floor | It shows that the blow is over and the opening has begun |
+| The spiked ball behind the door (14) | A small jolt as it swings home | It's heavy, and it's over at once |
+| The lamp falling on the oil (26) | Nothing. The fire does it | It's a lamp |
+
+**Very little shakes in here, on purpose.** Somebody hiding needs a still picture, so that they can watch a guard's head turn. His other blows on the door, the slops in the wall and the guards' steps are only heard. And a shake tells nobody in the keep anything: only noise does.
+
 ## Can we build it?
 
 No new creatures, no new movements, and nothing that needs our own plugin. Five small models are new. Four never move: the tail bands, the reed mat with the game laid out on it, the shutter over the slop hole, and the nails with their rings of rust. The fifth is the iron door, a copy of Skyrim's own barred door with a slot cut in it, which opens with the movement that door already has. The field, the yards, the ledge and the wall walk are out in the world. The rest is three indoor places: the cellars with the drain under the cells; the ground and first floors together; and the second floor and the top with the tower, its well and the water. "Trial" means it's tried in the game before anything rests on it.

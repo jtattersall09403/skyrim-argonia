@@ -504,6 +504,20 @@ Every one of them can be missed without being stuck.
 - **Somebody in full heavy armour** sinks. Two seconds after they go under, the line is "This armour is too heavy to swim in." They take it off and swim up.
   They need never go into the water at all: the pool and the vats are both crossed on the dry floor then, and only the wrong vat or a fall puts them in the water.
 
+## What shakes the camera
+
+By the guide's section 1, "When the camera shakes", with the starting figures in [the blocks](../../../../../docs/design/blocks.md#camera-shake). This is where to begin. Whoever builds it decides each case in the room.
+
+| Where | What's felt | Why |
+|---|---|---|
+| Letting the river in (10) | A jolt as the timber falls, then a low tremble for the eight seconds that the water rises | It's the biggest thing that happens in the building, and it's seen from across the well |
+| The gate across the water (11) | A small knock when it drops | It tells somebody who has just missed it, wherever they are in the hall |
+| The Kept One's charge | A jolt when she runs into a root, a little one for each step of the run | It shows that she's hurt herself and that there are three seconds to use |
+| Her bowl going into the stakes | One short knock | It's small, but it decides the fight |
+| The huge thing behind the wall on the way out | Three faint trembles, one with each sound, moving along the wall | Nobody sees it. This is most of what there is of it |
+
+Drinking never shakes the picture. It's gold and quiet, and it has to feel different from everything else.
+
 ## Can we build it?
 
 | What the player sees | How it's done | How sure, and where it says so | New things | The plainer version |

@@ -526,6 +526,20 @@ If somebody gets up a wall that's meant to be too much for them, they come out i
 
 **Dropped along the way:** roots that feel moving air, splashes as a lure, a blind crocodile, a Keeper with a chain, a web that burns, a quiet mace, a centipede that heals, and a whistle that stops.
 
+## What shakes the camera
+
+By the guide's section 1, "When the camera shakes", with the starting figures in [the blocks](../../../../../docs/design/blocks.md#camera-shake). This is where to begin. Whoever builds it decides each case in the room.
+
+| Where | What's felt | Why |
+|---|---|---|
+| The stone and the swinging block (5), and the stone spikes (4) | A jolt as the block strikes the wall, and a small one as the spikes land | The crash is what wakes the spiders, so the player should feel how loud it was |
+| Turning the wheel (21) | The shutter's fall is a hard jolt. Then a tremble that dies away as the roar and the hum stop | The whole place changes here. It ought to be felt on any floor |
+| The giant centipede before the fight (21) | Trembles from below that grow for the last ten of the 40 seconds. A strong jolt as it breaks through, another as the floor falls with it | It's under them before they see it. The place is shaking apart round the hole, so the jolts are uneven |
+| The giant centipede in the vault (27, 29) | A light patter when it runs at them, a jolt when it chops or runs into a pillar, a long heavy one as it dies and the clay breaks | Twelve metres of it. It has a great many feet, so the run is a patter and not a stamp |
+| The gate at the quay (18) | Nothing is felt. It opens while they're on another floor | They find it open |
+
+**A shake isn't a noise.** What the creatures hear is set by the noise script alone. And the player's own steps never shake the picture, because in this place they'd take it as a sign that they'd been heard.
+
 ## Can we build it
 
 **How sure** uses the guide's words. "All" means that other dungeons need the same thing, so it's built once.

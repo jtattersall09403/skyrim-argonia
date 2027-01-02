@@ -1,6 +1,6 @@
 # For the next big session: the game work he has ordered
 
-The handover for the next session that works on the game itself. Five pieces of work, each with what he asked for, what is there today and how it is tried.
+The handover for the next session that works on the game itself. Seven pieces of work, each with what he asked for, what is there today and how it is tried.
 
 ## 1. Climbing: running out of stamina means falling
 
@@ -156,13 +156,18 @@ Each of the first two is read whole before the work starts. They give the steps,
 
 ### The kits
 
-Ordered by the owner on 2027-01-01: "Next session should pick up the kit work from wherever codex gets to." Codex has two lanes: xanmeer, for Xal-Bok, then stilt-reed and floating, for Truowa. Before anything is built, read where each got to: its row in the register (`python3 -m tools.newworld.place_designs register`), the last commits of its branch and its latest score. Carry on from there, never from the beginning. Give each the pieces that the designs ask for: Xal-Bok's are in its design, "What has to be made"; Truowa's are its record in `newworld/sources/research/places/heartland.json` and owed-place, 4.
+Ordered by the owner on 2027-01-01: "Next session should pick up the kit work from wherever codex gets to." Codex has two lanes: xanmeer, for Xal-Bok, then stilt-reed and floating, for Truowa. Before anything is built, read where each got to: its row in the register (`python3 -m tools.newworld.place_designs register`), the last commits of its branch and its latest score. Carry on from there, never from the beginning. On 2027-01-02 the newest commit on any branch there was from 19:16 UTC the day before, though each lane is told to push every 20 minutes. So ask the owner whether Codex still holds work that it hasn't pushed, before changing either kit. Give each the pieces that the designs ask for: Xal-Bok's are in its design, "What has to be made"; Truowa's are its record in `newworld/sources/research/places/heartland.json` and owed-place, 4.
 
 ### Done when
 
 1. He loads his own save, Nesh-Deeka is at her table in the Runners' Room, and The House of the Eye starts at its beginning. (She had disappeared from his game, so he never finished the old quest or was paid for it: owed-quest, 5.) Nothing of the old quest is active, in his pack or standing about in Helstrom, and he's been paid for nothing twice.
 2. He can play from Nesh-Deeka's order to main quest 6 without the console.
 3. Nobody can find the name Basket Willow, Keel-Raa or Among Secret Warriors anywhere in the game.
+
+## 4b. Camera shake
+
+Ordered by the owner on 2027-01-02. What it's for is in [the dungeon guide](../design/dungeon-design.md), "When the camera shakes". The starting figures and what has to be tried first are in [the blocks](../design/blocks.md#camera-shake).
+Make the one small script with its setting, try each kind once, put the table right, and then use it in Xal-Bok (section 4) and on the big creatures of section 2. The owner judges how strong each should feel.
 
 ## 5. Lines that no longer say how long ago something was
 

@@ -372,6 +372,30 @@ Rules for the journal:
 
 **What the world can do.** Things open, shut, turn, slide, rise, fall, light up, go out, appear and disappear, between places that you've fixed. Swinging blades, darts, spikes, fire, falling stones and rolling ones are all traps the game has. Water moves between fixed heights.
 
+### When the camera shakes
+
+**Some things should be felt as well as seen and heard.** A slab drops, a lake pours into a hall or something enormous takes a step, and the picture shakes. The owner wants it used with sense: **look at each case, ask what would be right for this thing in this place, do that, and keep it reasonably consistent with the rest of the game.**
+
+**This section is only a guide, unlike the rest of section 1.** Whoever designs a dungeon or builds it decides case by case what shakes, how and how much. They can add a shake that nobody asked for, change one or leave one out, without asking. The lists below are to help them think.
+
+Where it usually fits:
+
+- **Something heavy lands or slams shut:** a slab, a great gate, a falling roof. One jolt that dies away.
+- **Something big clunks into place:** a bolt as thick as a leg, a stone seating itself. One small, short knock.
+- **Something heavy drags,** above all stone on stone. A low tremble while it moves, with a knock when it stops.
+- **A lot of water comes in, rises or runs out.** A faint tremble that builds and dies away. A basin filling doesn't shake anything.
+- **A really big monster.** Its footsteps, its landing after a leap, a slam on the ground, a charge that ends in a wall, a roar, its fall when it dies. Steps are faint, so that the slam stands out, and they get stronger as it comes nearer. Before the fight they can tell the player that something large is on its way.
+- **The building seems to be coming down.** Jolts that come unevenly, with quiet between them, along with dust, falling grit, groaning stone and swinging lamps. Each can be a little stronger than the last. If the player has to run or fight through it, the strong ones come where a shaken view won't cost them a jump.
+
+What to weigh up:
+
+- **How heavy is it, how near is the player and how long does it last?** A long shake is a weak one. Strong ones are short and rare, or they stop meaning anything.
+- **What does it tell the player?** A tremble under their feet can say that the lever did something two rooms away. It goes with a sound or something they can see, because some people play with the shake turned off. So it's never the only clue or the only warning.
+- **Does it get in the way?** Think about somebody who's aiming, jumping, climbing or picking out a faint sign. Everyday doors, chests, levers and ordinary enemies don't shake the picture.
+- **Would it give something away?** If it would show that a wall is hollow or that a trap is about to go off, decide whether you want that.
+
+**The designer writes down the moments that matter,** in a short list in the full design: what shakes, roughly how, and why. **The builder settles the rest in the room,** starting from [the shared table](blocks.md#camera-shake), so that two slabs of the same weight feel alike in two dungeons.
+
 ### Know what's true before you use it
 
 **Nothing in a dungeon may break the lore, least of all its main idea.** So before an idea rests on a creature, a people, a god, a thing or a custom, find out what our world says about it. Quote that in the design. A whole major dungeon was designed round a rootworm that killed people. Rootworms are harmless and carry travellers about, as our own ecology page says. It was thrown away. Nobody had looked.
@@ -1418,7 +1442,7 @@ What can change between one stage and the next. Choose what fits who they are:
 What makes the stages good:
 
 - **Each one is a fight in itself,** with its own attacks, its own openings and its own health (section 1 has a figure for each band). The stages needn't be equal. A boss who only gets faster hasn't changed.
-- **The change is a moment.** It's seen and heard, taking a few seconds in which nobody can hurt anybody.
+- **The change is a moment.** It's seen and heard, taking a few seconds in which nobody can hurt anybody. With something huge it's often felt too (section 1, "When the camera shakes").
 - **The last isn't always the hardest.** It can be short and savage, or sad.
 - **The player isn't told how many there are.**
 - **Nobody can be left stuck.** Whatever moves in the room works again after a save is loaded in any stage. Nor can one enormous blow leave the boss alive with nothing to do.
@@ -1740,7 +1764,7 @@ Nothing is built until all of this is there, in the form the examples use.
 
 1. **The seven answers** from section 13, with the dungeon's kind, danger band and length. With them go the research (section 1: what you looked at, the variants, where each came from, and what you dropped), the ideas that it was chosen from with what each reader said of them, the table of rooms, the table that compares it with the worked example of its kind, job by job (section 13), and, where anything runs, a table of its height at every point and in every setting, beside the section through the building. Put what the player sees of each puzzle in one place and the answers in another, so that a reader can try them without being told. Go through what they see line by line: would somebody standing there have noticed this, or have you told them that it matters? **The labels on the map and the names of the places count as well.** A label names what somebody standing there can see, never what happens there later, such as "The worm breaks through here".
 2. **The plan,** drawn to scale, every level, with doors, heights, enemies, traps, levers, prizes, and everything somebody could get behind, under or on top of. In a room where cover matters, check on the plan what it really hides from where the boss stands and whether you can simply walk round it. If there's more than one level, draw a section through the whole building as well, with the height of each floor and how thick it is, and the line of the ground and the water outside. No daylight comes in below that line. Check that every room fits under the one above it and that each stair and shaft is as long as you say. It says which walls are meant to work one way, how high each is or how it leans, and where somebody comes out who climbs it anyway.
-3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, what they're doing and, in a puzzle or major dungeon, each enemy's row (section 9); what happens and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves.
+3. **The room script,** in the order a player meets it. For each room: its size and height; what you see from the door; who and what is there, what they're doing and, in a puzzle or major dungeon, each enemy's row (section 9); what happens and what sets it off; what there is to notice about each trap; what cover there is and what it's for, or why there's none; how a first-time player could die there, or why this room is a rest; what somebody who knows does; what you find. With distances and seconds wherever something moves. Then a short list of what shakes the camera, if anything does (section 1, "When the camera shakes").
 4. **The short way out,** or the reason there isn't one.
 5. **Every puzzle's idea,** as "The player has to realise that…", then its answer in no more than two sentences and one picture, followed by the two most likely wrong tries and what they show the player. Add what quietly draws their eye towards the clue and from where they see it, as well as how far climbing gets them.
 6. **If a quest sends the player here,** the numbered place where each of its needs is met, marked on the page's own places (section 1, "When a quest sends the player there"). **Each boss and miniboss** as in section 9, with the table of attacks, their health, and how many openings that makes. For the boss of a major dungeon, also what in the room answers each attack, together with what's left of it in each stage.

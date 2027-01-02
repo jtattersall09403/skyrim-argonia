@@ -187,6 +187,36 @@ pops to FadeHold, shows Journey, fast-travels, then shakes again, pops FadeHold 
 Precedent: vanilla's CarriageSystemScript (the fade, hold, move, fade back, with no text) and
 DLC1VQ04BloodbowlFurnitureScript (the shake). Used by the rootworm ride; proven by the walk of a rootworm ride.
 
+### Camera shake
+
+The shared starting table for every place, dungeon and fight in the game. **It's a starting point and not a rule.** Whoever builds the thing looks at the case in front of them, changes the figures
+or does it another way where that suits it better, and keeps it in proportion to the others. When to use a shake at all is in [the dungeon guide](dungeon-design.md), "When the camera shakes".
+
+`Game.ShakeCamera` takes what the shake comes from, a strength from 0 to 1 and a length in seconds. The rootworm ride above already calls it. The figures are our own first guesses. **None has been
+felt in the game,** and they're put right in this table once somebody has.
+
+| What happens | Strength | Seconds | How it goes | With it |
+|---|---|---|---|---|
+| A big bolt or stone clunks into place | 0.1 | 0.2 | One knock | The clunk |
+| A great gate or slab drops shut | 0.3 | 0.4 | One jolt as it lands | A thud, dust along its foot |
+| Something enormous lands, or a roof falls | 0.6 | 0.8 | One jolt that dies away | A crash, dust, grit |
+| Stone drags on stone | 0.08 | While it moves | A low tremble, then the knock | Grinding, a line of dust |
+| A lot of water comes in or runs out | 0.05 to 0.15 | While it moves | Builds, holds and dies away | The roar, spray |
+| A big monster's step | 0.05 far off, 0.15 near | 0.2 | One for each footfall | The footfall |
+| A big monster slams the ground, lands or runs into a wall | 0.4 | 0.4 | One jolt at the blow, wherever it strikes | Dust or spray |
+| A big monster falls dead | 0.3 | 0.6 | One jolt as the body lands | The fall |
+| The building shakes | 0.1 to 0.5 | 0.5 to 2 each | Uneven jolts, 3 to 12 seconds apart | Groaning stone, falling grit, swinging lamps |
+| The whole building moves, or comes down | 0.7 | Up to 2 | The strongest in the game. Once or twice in a dungeon | Everything |
+
+- **One setting for all of it.** Every shake of ours goes through one small script that multiplies its strength by a number the player can set, down to nothing. Nothing of ours calls the shake directly, and the rootworm ride moves over to it when the script is made.
+- **One at a time.** If two fall together, the stronger one plays.
+- **Ordinary blows don't shake the picture from here.** Precision's own shake on a hit is off in our settings ([controls](../controls.md)), and Stop On Slash, which we have, is described by its makers as adding one. Look at what it does before adding anything to a boss's blows, so that one blow doesn't shake twice.
+- **A monster first.** Read its records and watch it before adding steps or slams, because its own mod may shake the picture already. If it doesn't, the shake goes on the moment that the foot or the blow lands.
+
+**To be tried in the game, and nothing rests on it until then:** whether the shake gets weaker with distance by itself when it's given something to come from, or the script has to work that out;
+whether short ones played one after another feel like one long tremble; whether a footfall and a slam can be caught at the right instant; how each feels in third person, while aiming and while climbing. The plainer version of
+each is one jolt at the start and one at the end, with the sound in between.
+
 ## Designed, not built
 
 The owner asked for these in main quest 5, The House of the Eye (#169, 2027-01-01), and the form, the rules and both paper games have them. The builder
