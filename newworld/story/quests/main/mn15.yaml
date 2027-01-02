@@ -54,7 +54,9 @@ foundation: 'Built from main-plot.md §5 quest 15 (option B of the owner''s #128
   words on why the Root was sealed. The door answers only to somebody the chime-master has taught, so nobody opens it by trying
   every order: the Unbound have tried. The tune cut into the beam of her chime-frame opens nothing by itself, so the errand
   in the crypt is never for nothing. The chime-master is a ghost as Skyrim''s are, whom no blow can hurt, so the quest never
-  has to answer for her death. The tablet in the vault is cut in the old kings'' writing, which the player cannot read. The
+  has to answer for her death. The tablet in the vault is cut in a writing that the last king''s priests kept to themselves, which the player cannot read.
+  The old kings'' carvings at Xal-Bok (MN05) were cut for everybody to read, in the signs that the marsh still uses, and the player
+  reads those. The
   knights'' own copy of it, in plain words, lies beside it. Who the quest cannot go on without: Never-Writes-Twice.'
 recordSources:
   places:
@@ -85,8 +87,7 @@ truth:
   - the knights of Orestheia
   where: Orestheia
   what: The last king's priests gave the second seal-stone to the Kothringi knights, with a tablet that said why the Root
-    had been shut. The knights took both home and laid them in the vault under their royal hall. They could not read the tablet,
-    so the priests told them what it said and they wrote it down.
+    had been shut. The knights took both home and laid them in the vault under their royal hall. The tablet is in the priests' own secret writing, which they could not read, so the priests told them what it said and they wrote it down.
 - id: t2
   when: 2E 560
   who:

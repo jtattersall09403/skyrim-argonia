@@ -8,7 +8,7 @@
  "idea": "A floating god is the only bridge in the house. Pull a lever and he comes to your floor, pull it again and he goes down one. Wood floats, and clay keeps things shut until it's broken.",
  "tricks": [
   "A flooded room with no other door. The way in is under the water.",
-  "A bowl holds a gate open only while somebody stands in it. Water just misses its rim. Stand on that side, and the bowl tips under the water and fills.",
+  "A bowl holds a gate open only while somebody stands in it. Water just misses its rim. Stand on that side and the bowl tips under the water and fills.",
   "An archer vanishes from one of nine stone nests and never came past you. She was standing on a stair.",
   "Everything that had to stay dry hangs above a green line on the wall. Climb to it for the key.",
   "A flooded room's floor is a raft, tied down by a knot that's pulled too tight. Untie it with the water out, then bring the water back.",
@@ -25,7 +25,7 @@
   "Darts fly from a stair's wall. One tread has no dip worn in it.",
   "Spikes swing across a bend. A curved scrape crosses the floor.",
   "Poisoned darts come out of a carved face when a chest is opened.",
-  "Two blades swing across a passage, and the clean square between them sets off darts.",
+  "Two blades swing across a passage and the clean square between them sets off darts.",
   "A gold cup on a pedestal sets off darts from both walls.",
   "Eight of nine nests have a plate under the moss and a hole as big as a thumb under the rim."
  ],
@@ -41,18 +41,18 @@
  ],
  "boss": [
   "Miniboss: a voriplasm, a slime as long as a cart, with two pillars that you fit between and it doesn't. Step aside when it falls forward and hit its flank.",
-  "A wamasu in the yard at the bottom. It comes out at a run, then hides in its hole. Break the clay and the lake drives it out, but its shock hurts twice as much in the wet. Then the water climbs until only the shelf and the stones are dry."
+  "A wamasu in the yard at the bottom. It hides in its hole when it's hurt. Break the clay and the lake drives it out, but its shock doubles in the wet. Then the water climbs over all but the shelf and the stones."
  ],
  "found": "A bronze maul, won from the slime. It breaks red clay, which opens the last third of the house.",
  "people": [
   "Nobody alive inside. Nedhiel waits on the broken jetty with her boat, if she rowed you over."
  ],
  "story": "Priest-kings had a wooden serpent made so that people would stop fearing the real thing that guards the Eye. Nine warriors walked through it every morning, then went down to the real one. Seven died. Five tablets and a few smaller writings tell it.",
- "opens": "A dark pyramid with a stone bowl on its roof and a great eye over its door. The door's been forced. Inside there's black water from wall to wall and a dead man on the steps. Then there's a ledge over a well with a wooden serpent as big as a house floating far below.",
+ "opens": "A dark pyramid with a stone bowl on its roof and a forced door. Inside there's black water from wall to wall and a dead man. Then a ledge over a well, with a wooden serpent as big as a house floating far below.",
  "turn": "With the lever's own handle back on its post, the water comes up to the brim and the way goes over his head to the kings' rooms.",
  "best": "You've filled the well to the brim and his mouth faces bare wall. Then you see the top of his head, lying level with your feet like a floor.",
  "ends": "Behind the last tablet is the nine warriors' own way up, to a ring behind his eyes. You pull it and come out on the top of his head with the well full round you, a few steps from the front stair.",
- "prize": "The bronze maul, and a dead warrior's sword with lightning in it from the wamasu's heap. In the keeper's store there's a ring for holding your breath.",
+ "prize": "The bronze maul, and a dead warrior's sword with lightning in it from the wamasu's heap. In the keeper's store there's a necklace for breathing water.",
  "shape": "One square well down the middle with halls off it. You cross it low, then high, then at the very top, and last you climb down inside the thing that floats in it.",
  "light": "Daylight down the well on black water and dark wood. Glowing fungus and roots in the halls. Blue light coming and going round a bend at the bottom.",
  "sound": "Water roars and timber groans for five seconds whenever he moves. The rest of the time it drips. Something barks a long way down.",

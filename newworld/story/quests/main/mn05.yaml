@@ -24,6 +24,8 @@ touches:
   access: write
 - id: npc.mn.cheeval-xu
   access: read
+- id: npc.mn.jal-veesa-minder
+  access: read
 - id: npc.mn05.nedhiel
   access: write
 - id: door.mn.tally-room
@@ -275,10 +277,12 @@ truth:
   - Walks-at-Low-Water
   where: Xal-Bok
   what: Three of the Unbound stole a boat from under Truowa and rowed to the island to find out how the old people faced what guards the Eye.
-    Nobody stayed with the boat, and it drifted home. Two of them, a man and a woman, forced the front door. He drowned in the first pool, where
-    the leeches got him, and she died on the first stair with darts in her. Walks-at-Low-Water swam in alone by a drain under the lake, and it
-    fell shut behind him. He came out in the cavern under the well, where a wamasu lives that came in from the lake when it was small. He read
-    the last tablet by its light, wrote to Cuts-the-Old-Knot and died there, in front of the tablet. She never got the letter. She had already
+    Nobody stayed with the boat, and it drifted home. Two of them, a man and a woman, forced the front door. Leeches bled him to death on the steps of the first pool. She got up the stair with darts in
+    her and died on the ledge at the top. Walks-at-Low-Water came in alone by a dry crack in the rock at the back of the island, and it fell shut
+    behind him. It brought him out in the yard at the bottom, where a wamasu lives that came in from the lake when it was small. He crept past
+    it while it slept, into a room with one door, and it lay down across the door. He saw nine warriors carved on the wall with bowls in their
+    hands. He tried a clay door with his knife and couldn't get through it. He never found the last tablet, which is under the floor of that room.
+    He wrote to Cuts-the-Old-Knot by the beast's light and died there. She never got the letter. She had already
     worked out that the old warriors drank sap, and she is brewing her draught.
 facts:
 - id: fact.mn05.eye-house
@@ -301,7 +305,7 @@ facts:
     of it.
   from: t1
 - id: fact.mn05.power
-  claim: With the Eye every tree stands full, and with the same Eye every tree is cut off from every other and the pools are cold. The tablets
+  claim: With the Eye every tree stands full, and with the same Eye every tree is cut off from every other and the sap goes cold in the bowls. The tablets
     do not say what makes the difference.
   from: t1
 - id: fact.mn05.root
@@ -485,6 +489,13 @@ cast:
       why: he grew up among the fishing families and knows what they tell their children
   knowledge:
     fact.mn05.nedhiel: knows
+- id: npc.mn.jal-veesa-minder
+  persona:
+    status: of main quest 2
+    race: Argonian
+    sex: female
+    role: Jal-Veesa's tree-minder, who sends riders down to the rootworm
+  name: Weeltul
 - id: npc.mn.cheeval-xu
   persona:
     status: existing in the Helstrom draft (newworld/places/helstrom/people.jsonl)
@@ -988,7 +999,7 @@ things:
 - id: thing.mn05.carving-eye
   kind: thing
   name: Tablet of the Jewel
-  source: the dungeon's own great tablet
+  source: the dungeon's own great tablet, cut in the signs that the marsh still uses, so that everybody who was sent here could read it
   where: inside Xal-Bok
   states:
     all: plain cut stone, always dry. It swings open when its words have been read, and stays open
@@ -997,10 +1008,11 @@ things:
 - id: thing.mn05.carving-power
   kind: thing
   name: Tablet of the Trees
-  source: the dungeon's own great tablet
+  source: the dungeon's own great tablet, cut in the signs that the marsh still uses, so that everybody who was sent here could read it
   where: inside Xal-Bok
   states:
-    all: plain cut stone, always dry. It swings open when its words have been read, and stays open
+    all: plain cut stone. It swings open when its words have been read, and stays open. It's under water whenever the well is above the low
+      floor, and it can only be read at low
   text: 'The Eye joined the trees together. I saw it. Every tree in the marsh was in leaf and none was alone. Our young hatched already knowing
     their tree. The kings asked me to carve that.
 
@@ -1010,10 +1022,11 @@ things:
 - id: thing.mn05.carving-root
   kind: thing
   name: Tablet of the Knot
-  source: the dungeon's own great tablet
+  source: the dungeon's own great tablet, cut in the signs that the marsh still uses, so that everybody who was sent here could read it
   where: inside Xal-Bok
   states:
-    all: plain cut stone, always dry. It swings open when its words have been read, and stays open
+    all: plain cut stone. It swings open when its words have been read, and stays open. It's under water when the well is full to the brim, which
+      only happens after it has been read
   text: 'The kings have another house, far greater than this one. They built it over deep water and were proud of it. The roots were there first.
     Every tree in the marsh sends one down there, however far it has to go. They meet in the dark and close round the Eye like fingers.
 
@@ -1022,7 +1035,7 @@ things:
 - id: thing.mn05.carving-guardian
   kind: thing
   name: Tablet of the Coils
-  source: the dungeon's own great tablet
+  source: the dungeon's own great tablet, cut in the signs that the marsh still uses, so that everybody who was sent here could read it
   where: inside Xal-Bok
   states:
     all: plain cut stone, always dry. It swings open when its words have been read, and stays open
@@ -1035,7 +1048,7 @@ things:
 - id: thing.mn05.carving-warriors
   kind: thing
   name: Tablet of the Warriors
-  source: the dungeon's own great tablet
+  source: the dungeon's own great tablet, cut in the signs that the marsh still uses, so that everybody who was sent here could read it
   where: inside Xal-Bok
   states:
     all: plain cut stone, always dry. It swings open when its words have been read, and stays open
@@ -1055,13 +1068,13 @@ things:
   where: cut in the wall beside the edge of the lower gallery, where the god's mouth comes level
   states:
     all: its words can always be read
-  text: Leave your sandals. Walk in at his mouth and don't touch the teeth. You'll come out at his back and you'll be no worse for it. Send the
+  text: Leave your sandals and your bronze. Walk in at his mouth and don't touch the teeth. You'll come out at his back and you'll be no worse for it. Send the
     children first. They laugh, and then nobody else can be afraid.
 - id: thing.mn05.woodcarver
   kind: thing
   name: The Woodcarver's Words
   source: new, cut into the dungeon's own wood
-  where: cut in the wood under the god's tongue, beside the handle that lies there
+  where: cut in the wood under the god's tongue, over the shelf where the lever's handle bolts the bars
   states:
     all: its words can always be read
   text: She wouldn't give it a face, so they sent for me. I've never seen the thing. I told the kings so. They said that nobody who'd seen it
@@ -1070,22 +1083,30 @@ things:
   kind: thing
   name: The Kings' Bench
   source: new, cut into the dungeon's own stone
-  where: cut along the back of the stone bench in the robing room
+  where: cut along the back of the stone bench in the robing room, the last lines in another hand
   states:
     all: its words can always be read
-  text: We've all been through him and none of us was hurt. Let the nine do it every morning until they're bored. Bored men don't run.
+  text: 'We''ve all been through him and none of us was hurt. Let the nine do it every morning until they''re bored. Bored men don''t run.
+
+
+    Shut the yard. Put its key in with the last offering and cover what she wrote.'
 - id: item.mn05.keepers-scroll
   kind: item
   name: The Last Keeper's Scroll
   source: new (a rolled scroll under our name)
-  where: in the last keeper's lap, in the room with a slot that looks into the well
+  where: on the shelf behind the last keeper, in the room beside the upper gallery with a slot that looks into the well
   states:
-    all: dry
-  text: 'Nobody comes now. I still raise him in the morning and let him down at night, because he looks sad when he''s left.
+    all: dry. The room is above the water while anybody can be in it
+  text: 'Nobody breathes in this house now except me. The kings had the others called up when they died, to go on keeping the doors. They don''t
+    answer when I talk to them. I asked the kings not to do it to me, before they went away. I don''t think they were listening.
 
 
-    Something came in with the lake today. It has four feet and it fits in my two hands. I picked it up and my arm was asleep until supper. I''ve
-    put it down the drain, where there''s always fish. I can hear it bark when I let the water go.'
+    I still raise him in the morning and let him down at night, because he looks sad when he''s left. The gate still drops behind me when I do it. There
+    hasn''t been a child here to run out on him for eleven years.
+
+
+    Two things came in with the lake today. They have four feet and they both fit in my hands. I picked one up and my arm was asleep until supper.
+    I''ve put them down the drain, where there''s always fish. I can hear them barking at each other when I let the water go.'
 - id: thing.mn05.shelf-drink-1
   kind: item
   name: Ale
@@ -1111,16 +1132,31 @@ things:
   kind: thing
   name: Empty Sap Jar
   source: Skyrim's clay jar, as at the wooden crocodile (MN03)
-  where: inside Xal-Bok, in front of the Tablet of the Warriors, behind the wamasu's nest, beside the dead man
+  where: inside Xal-Bok, in the room of warriors off the wamasu's yard, against the wall across from the clay door,
+    beside the dead man
   states:
     all: stands there. The water never comes this far
 - id: thing.mn05.dead-unbound
   kind: container
   name: Dead Argonian
   source: a dead Argonian man of the Unbound
-  where: inside Xal-Bok, in front of the Tablet of the Warriors, behind the wamasu's nest
+  where: inside Xal-Bok, in the room of warriors off the wamasu's yard, against the wall across from the clay door
   states:
-    all: lies there. The water never comes this far
+    all: sits there. The water never comes this far
+- id: thing.mn05.dead-washing
+  kind: container
+  name: Dead Argonian
+  source: a dead Argonian man of the Unbound
+  where: inside Xal-Bok, on the steps of the outer washing room, half in the water
+  states:
+    all: lies there. Leeches bled him
+- id: thing.mn05.dead-ledge
+  kind: container
+  name: Dead Argonian
+  source: a dead Argonian woman of the Unbound
+  where: inside Xal-Bok, against the wall at the west end of the ledge, beside the darts that she pulled out of herself
+  states:
+    all: sits there
 - id: item.mn05.letter-old-knot
   kind: item
   name: Letter to Cuts-the-Old-Knot
@@ -1128,12 +1164,15 @@ things:
   where: tucked into the front of the dead Argonian's coat, with its edge showing
   states:
     all: on him until taken; a quest thing while the quest runs; the player's to do what they like with afterwards
-  text: 'You were right. They drank sap before they went down to it. There''s a wall of them here with their bowls, nine in a row. Most of them
-    died anyway. They drank what we drink, and it wasn''t enough. We''ll need far more than we have.
+  text: 'You were right. They drank sap before they went down to it. There''s a wall of them here with their bowls, nine in a row. There are nine
+    places on the shelf to put a bowl back and two bowls. They drank what we drink and it wasn''t enough. We''ll need far more than we have.
 
 
-    I can''t bring you this myself. The drain that I came in by has fallen shut. Something with lightning in it lies between me and every other
-    way out. I''ve read this by its light.
+    There''s a door in the side wall, stopped up with clay. I can''t get through it with a knife and it''s wet behind.
+
+
+    I can''t bring you this myself. The way that I came in by has fallen shut and the thing with lightning in it has lain down across the only
+    door. I''ve seen all this by its light.
 
 
     Walks-at-Low-Water'
@@ -1152,8 +1191,8 @@ dungeons:
     must: true
   - id: eye-power
     kind: fact
-    what: With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other and the pools are cold. The warning
-      is the larger half of the tablet. It doesn't say what makes the difference.
+    what: With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other and the sap goes cold in the bowls. The
+      warning is the larger half of the tablet. It doesn't say what makes the difference.
     before: 55
     must: true
   - id: root-sort
@@ -1174,20 +1213,19 @@ dungeons:
     must: true
   - id: unbound-came
     kind: event
-    what: The Unbound have been here. One of their sap jars, the kind that they fill at the wooden crocodile, stands by the last tablet, and one
-      of them lies dead beside it. Nothing waits on it.
+    what: The Unbound have been here. One of their sap jars, the kind that they fill at the wooden crocodile, stands in the room of warriors, above the last tablet, and one
+      of them sits dead beside it. Nothing waits on it.
     before: 90
     must: false
   - id: letter
     kind: thing
     ref: item.mn05.letter-old-knot
-    what: The letter to Cuts-the-Old-Knot in the dead man's coat. She was right, he writes. The old people drank sap before they faced it, and
-      most of them died anyway. They'll need far more than they have. Nothing in the quest waits on it. Somebody who has it can say more to Nesh-Deeka,
+    what: The letter to Cuts-the-Old-Knot in the dead man's coat. She was right, he writes. Nine of them drank sap before they faced it, and only two
+      of the nine bowls were put back. They'll need far more than they have. Nothing in the quest waits on it. Somebody who has it can say more to Nesh-Deeka,
       and she says more back.
     before: 90
     must: false
-    safe: It's a quest thing, so it can't be sold or dropped while the quest runs. Nothing in the quest waits on it or points to it. It lies dry
-      for good. Somebody who doesn't look at the dead man misses only one thing to say to Nesh-Deeka, and can go back for it.
+    safe: It's a quest thing, so it can't be sold or dropped while the quest runs. Nothing in the quest waits on it or points to it. The room stays dry for good. Somebody who doesn't look at the dead man misses only one thing to say to Nesh-Deeka, and can go back for it.
   notYet:
   - what: What the grey paste that the Unbound call the seal is for
     words:
@@ -1251,11 +1289,13 @@ dungeons:
   - Somebody who came before they were sent, or who swam, finds all of it the same. Each tablet counts when the player has read its words, whether
     or not they've been sent.
   - Each tablet is the only door to what's beyond it and opens when it's read, so they're always read in the same order and nobody gets past one
-    unread. None of them is ever lost to the water.
-  - The fifth tablet is behind the wamasu, so nobody finishes without beating it. Its room is shut until it's dead, and so is the room of the
-    slime before it. From anywhere else the player can walk back out by the front door, leave it for as long as they like, and come back to find
+    unread. The Tablet of the Trees and the Tablet of the Knot are under water again whenever the well is
+    filled past them. That only happens once they've been read.
+  - The fifth tablet is past the wamasu, so nobody finishes without beating it. The gates of its yard are shut from the moment the player walks in
+    until it's dead, and so are the bars of the slime's room before it. From anywhere else the player can walk back out by the front door, leave it for as long as they like, and come back to find
     everything as they left it.
-  - After the wamasu, a float in a shaft takes the player up near the front door.
+  - After the fifth tablet a ladder goes up inside the wooden god's head. The player pulls a ring there, the god floats up to the brim and they're
+    on the top of his head, a few steps from the front stair. They can walk back the way they came instead.
 placements:
 - ref: npc.mn.nesh-deeka
   kind: person
@@ -1658,9 +1698,8 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, on the far side of the god,
-      at low water. In the upper half of its picture every tree is full. Below are the same trees and the same jewel, with every tree cut off
-      from the rest and the pools cold. The lower half is the larger. Laying a hand on it reads it and opens it, so nobody gets past it unread
+    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, on the far side of the god, past the hatching hall, at low water. In the upper half of its picture every tree is full. Below are the same trees and the same jewel, with every tree cut off
+      from the rest and the sap cold in the bowls. The lower half is the larger. Laying a hand on it reads it and opens it, so nobody gets past it unread
   enabled: true
   readSets: flag.mn05.read-trees
   readCounts: counter.mn05.tablets
@@ -1703,9 +1742,9 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, at the back of the cavern
-      under the well, behind the wamasu's nest, so nobody reads it without beating the wamasu. Its picture is a row of nine warriors who drink
-      before they go down, and under it the nine again, with seven of them lying down. Laying a hand on it reads it and opens it, so nobody gets
+    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, under the clay floor of the room of warriors, off the wamasu's yard, so nobody
+      reads it without beating the wamasu and breaking the floor. The picture starts on the wall of the room above, with nine warriors who drink
+      before they go down. Under the floor are the same nine again, with seven of them lying down. Laying a hand on it reads it and opens it, so nobody gets
       past it unread
   enabled: true
   readSets: flag.mn05.read-warriors
@@ -1730,7 +1769,7 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: 'cut in the wood under the god''s tongue, beside the handle that lies there. Optional: nothing waits on it'
+    need: 'cut in the wood under the god''s tongue, over the shelf where the lever''s handle bolts the bars. Optional: nothing waits on it'
   enabled: true
 - ref: thing.mn05.kings-bench
   kind: thing
@@ -1752,7 +1791,8 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: 'in the last keeper''s lap, where he sits dead in the room with a slot that looks into the well. Optional: nothing waits on it'
+    need: 'on the shelf behind the last keeper, in the room beside the upper gallery with a slot that looks into the well. He stands there dead and
+      on guard, so nobody reads it without beating him or stealing past. Optional: nothing waits on it'
   enabled: true
 - ref: thing.mn05.shelf-drink-1
   kind: thing
@@ -1803,7 +1843,7 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: 'on the ground in front of the Tablet of the Warriors, beside the dead man, in plain sight of anybody who comes to read the tablet.
+    need: 'on the floor of the room of warriors, beside the dead man and off the clay part of the floor, in plain sight of anybody who comes in.
       It smells of sap and has the Unbound''s cut rope on it. Optional: nothing waits on it'
   enabled: true
 - ref: thing.mn05.dead-unbound
@@ -1815,8 +1855,31 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: 'on the ground in front of the Tablet of the Warriors, off to the side of the way through it. He has left everything behind but his
+    need: 'sitting against the wall of the room of warriors, across from the clay door and off the clay part of the floor. He has left everything behind but his
       coat and his jar. Optional: nothing waits on him'
+  enabled: true
+- ref: thing.mn05.dead-washing
+  kind: thing
+  name: Dead Argonian
+  base:
+    kind: existing_base
+    id: a dead Argonian man of the Unbound
+  anchor:
+    place: outpost-9-m85
+    rule: surface
+    need: 'on the steps of the outer washing room, half in the water and off to one side of the way down. Optional: nothing waits on him'
+  enabled: true
+- ref: thing.mn05.dead-ledge
+  kind: thing
+  name: Dead Argonian
+  base:
+    kind: existing_base
+    id: a dead Argonian woman of the Unbound
+  anchor:
+    place: outpost-9-m85
+    rule: surface
+    need: 'against the wall at the west end of the ledge, two steps from the Tablet of the Jewel, with four darts on the floor beside her. Optional:
+      nothing waits on her'
   enabled: true
 - ref: item.mn05.letter-old-knot
   kind: thing
@@ -3169,7 +3232,7 @@ terms:
   ask: topic.mn05-cheeval
 - term: Cheeval-Xu
   meets: 10, journal
-  told: 'journal 10: "who works the rootworm at Helstrom''s city tree"'
+  told: 'journal 10: "the root-tender there"'
   ask: topic.mn05-cheeval
 - term: Voh-Vastei
   meets: 90, topic.mn05-together
@@ -3200,8 +3263,8 @@ terms:
   told: '"the tavern half way up the quay stair"'
   ask: topic.mn05-where-nedhiel
 - term: the Eye of Argonia
-  meets: 75, topic.mn05-told-jewel
-  told: '"a jewel, and it was made"'
+  meets: 20, topic.mn05-errand
+  told: '"treasure hunters have talked about an Eye of Argonia all my life, and I never believed in it"'
   ask: topic.mn-eye-of-argonia
 - term: the Root
   meets: 75, topic.mn05-told-place

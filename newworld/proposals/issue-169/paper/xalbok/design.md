@@ -421,7 +421,7 @@ Each pedestal, plate, dart port, blade and spiked wall is one that we have (King
 | Where | What |
 |---|---|
 | Drying loft, on the next peg | Two potions of stamina |
-| Dry store | **A ring for holding your breath,** with potions, as the place's record promises. Four jars. It makes 8 kinder and it's the swimmer's for good |
+| Dry store | **A diver's necklace,** which lets its wearer breathe water, with potions. Four jars. It makes 8 kinder and it's the player's for good |
 | Under the stone that's his eye | With the key, a necklace that turns a third of any shock. It's for the boss and nobody says so |
 | Upper hall's chest | Gold, a soul gem, arrows |
 | Robing room | The gold cup |
@@ -429,7 +429,7 @@ Each pedestal, plate, dart port, blade and spiked wall is one that we have (King
 | Quiet room's sealed chest | The best healing potions in the house |
 | The beast's heap | The sword of one of the nine |
 
-**The place's record.** The ring, its potions, the dry store, the sword in the nest, the maul inside the slime and the barred hole under the great bowl are all as it says. Two of its words change in step 2. The maul "knocks people off their feet" there: a new thing to make, over what the guide allows and the fights don't need it. And the front stays the only way in, because the dead man's has fallen shut.
+**The place's record.** The necklace, its potions, the dry store, the sword in the nest, the maul inside the slime and the barred hole under the great bowl are all as it says. Two of its words have changed. The maul only breaks clay now. The thing for breath is a necklace and not a ring, because that's the one that Skyrim has. The front stays the only way in, because the dead man's has fallen shut.
 
 ## What happened here, and where it's learnt
 
@@ -538,7 +538,7 @@ Under it, in another hand:
 
 ### The letter to Cuts-the-Old-Knot
 
-In the dead man's coat, beside an empty sap jar with a cut rope painted on it. Changed, because he never saw the tablet.
+In the dead man's coat, beside an empty sap jar with a cut rope painted on it. He never saw the tablet.
 
 > You were right. They drank sap before they went down to it. There's a wall of them here with their bowls, nine in a row. There are nine places on the shelf to put a bowl back and two bowls. They drank what we drink and it wasn't enough. We'll need far more than we have.
 >
@@ -559,7 +559,7 @@ In the dead man's coat, beside an empty sap jar with a cut rope painted on it. C
 | 70 | The Tablet of the Warriors | Under the room of warriors, after the wamasu is dead and the floor's broken |
 | 75 | They walk out of the front door with all five read | |
 
-Nobody finishes without beating the wamasu. The letter and the jar are in the room of warriors, which is always dry and nothing waits on them. **The record has to change with this** in step 2: two of the tablets are under water at the brim or at high, long after they've been read; the dead man's story, the letter, the scroll, the bench and the Rule are as they are here.
+Nobody finishes without beating the wamasu. The letter and the jar are in the room of warriors, which is always dry and nothing waits on them. The quest's record says the same: two of the tablets are under water at the brim or at high, long after they've been read; the dead man's story, the letter, the scroll, the bench and the Rule are as they are here.
 
 ## Each room, in the order it's walked
 
@@ -582,7 +582,7 @@ What a builder needs that isn't in the tables above, and what's likely to kill s
 | **Drying loft** | Rough stone that can be climbed | The fall |
 | **Upper watching room** | A stool, the slot and its shutter, and a shelf with the scroll and a key with waves on it. He watches through it and doesn't turn until they come in or touch the gate | The keeper |
 | **Raft hall** | The raft is 5.3 by 8.6. Stone steps 2 metres wide go down the east wall from the gate. The priest is at the north end of the west wall and the wooden steps are under him. The knot's in the south-west corner | Breath and the leech |
-| **Dry store** | Jars, a peg with the ring, a peg with the key | A rest |
+| **Dry store** | Jars, a peg with the necklace, a peg with the key | A rest |
 | **Behind his eyes** | Two holes as big as a face. A bronze ring hangs from the roof on a slack chain that goes down through the floor. Pull it and the chain runs through their hand and nothing happens | A rest |
 | **Upper hall** | The burning place is a bay with a black floor, a heap and daylight on it | The archers |
 | **Hall of roots** | Roots run the whole way along the south wall, 3 to 5 metres up | The swordsman, with them on the floor |
@@ -665,7 +665,7 @@ From the yard to the open air is about two minutes, and the last sight of the ho
 | The six traps | Dart ports `056D58`, plates `056D5B`, the pedestal `056D57`, the blade `401A17`, the spiked wall `406B80`, all King of the Murkmire's. Each gets its own figure for harm | Skyrim does it. Read: `skyrim-measured.md`, lines 1038 to 1053. The pedestal is set off when what lies on it is lifted | | The same |
 | The slime | King of the Murkmire's voriplasm, `VoriplasmRace01 000C79`, with its health, speed and level changed on our copy | Read: the record, `skyrim-measured-beasts.jsonl`. It keeps out from between the pillars because the walking mesh does. It carries a spell called "Flame Atronach abilities", which we haven't read, so that comes off our copy | | Its own speed, as it is. An archer has an easier time |
 | The maul | A mace that we hold, with a new head | Ordinary | **The maul** | A held mace with our name on it |
-| The ring | A ring that we hold, whose own spell is to do with breath. Which one is looked up in step 2 | `minor-place-promises.md`: a worn thing keeps the spell of the thing that it's copied from | | Potions that do the same, from Skyrim's own |
+| The necklace | Skyrim's own, `EnchNecklaceWaterbreathing` (`0FC067`), under our name. It's the one worn thing for breath in any list that we hold (`newworld/sources/stock/places/jal-veesa.json`, `newworld/sources/caches.jsonl`) | `minor-place-promises.md`: a worn thing keeps the spell of the thing that it's copied from | | Potions that do the same, from Skyrim's own |
 | The wamasu and its five attacks | King of the Murkmire's, `WamasuRace 000800`, at a fixed level, with the chance of three of its attacks raised from nothing. It carries "Frost Atronach abilities", unread, which come off our copy | Read: the record. Whether it picks the two that turn, when somebody's at its side, is to be tried | | Without those three: the two strikes with shock, which are the ones that the fight rests on |
 | It goes down its hole and comes out again | At 660 its health is held there. It's told to take no notice of the player and walk to a spot past the bend, 12 metres in. When the clay breaks it's told to fight again. If it's stuck for ten seconds it's put there | Made of known parts. **To be tried:** whether it breaks off a fight and walks there | Script C | It doesn't go down in the fight. It waits in the hole from the start and only the clay brings it out with 495 health for each of two stages, the wet third and the choked hole |
 | In the wet its shock is doubled | While the player's feet are under the yard's water they're twice as weak to shock. Its own spell, `Storm Atronach Attack`, does the rest, in a copy of ours with the figure above | Made of known parts. To be tried. Kagrumez has water that carries a shock | | The wet floor costs a little health each second |
@@ -768,7 +768,7 @@ Where round 2 changed something in that table, round 2 is what holds.
 | A lock that can be picked | All of them need their key and the checker plays any that doesn't |
 | Ten seconds a floor, and two and a half minutes to fetch the key | Five, and 45 seconds. The hole comes out in the upper hall |
 | Clay and water never meet, and the maul only opens things | In the yard the clay holds the lake, and they break it to bring the boss out. In 13 the leak shows them where the floor is hollow |
-| The ring and the barred hole in the place's record | Both are here |
+| The thing for breath and the barred hole in the place's record | Both are here |
 | "Give the key to the wooden one" | The bench says what was done with it |
 | The beast would be older than the Duskfall | It's of the line of two that the keeper found. The grating lets young ones through and not this one |
 | The steps behind his eyes are a climb | Steps and a locked door |

@@ -3496,7 +3496,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the bronze maul, one-handed, which breaks clay and knocks people off their feet, inside the slime halfway through",
+     "detail": "the bronze maul, one-handed, which breaks red clay, inside the slime two thirds of the way through",
      "count": 1,
      "sharp": true
     },
@@ -3508,7 +3508,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "a ring that helps its wearer hold their breath, with potions, in the dry store",
+     "detail": "a necklace that lets its wearer breathe water, with potions, in the dry store",
      "count": 1
     }
    ],

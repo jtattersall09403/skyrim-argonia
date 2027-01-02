@@ -323,21 +323,26 @@ the lake. Water is part of how it works. What the player learns there they learn
 great tablet has words as well as its picture, each in its own place, and the quest moves on as each one is read:
 
 1. *What the Eye is.* A carver cuts one red jewel from the hard sap of a weeping Hist.
-2. *What it can do.* With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other, and the pools are cold.
+2. *What it can do.* With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other and the sap goes cold in the bowls.
    The carvings don't say what makes the difference. They're a promise and a warning, and the warning is the larger.
 3. *What sort of place it's in.* Deep under water, below another house of the old kings', far greater than Xal-Bok, where
    the roots of all the trees meet in one knot. Nothing says where.
 4. *What guards it.* Something enormous, in coils, that was there before the first carver came. They gave it no face.
 5. *What the draught is for.* A row of warriors drink sap before they go down to it. That's enough to work out what the
-   Unbound want. It's behind the boss, a wamasu. In front of it an Unbound man lies dead beside
-   a sap jar like the ones at the wooden crocodile. A letter to Cuts-the-Old-Knot sticks out of his coat. She was right, he writes. The old people drank sap before they faced it, and most of them died
-   anyway. They'll need far more than they have. The jar and the letter are there for whoever looks. Nothing in the quest waits on them or points to them.
+   Unbound want. It's past the boss, a wamasu, under the clay floor of a room with nine warriors carved on its wall. In that room an Unbound man sits
+   dead beside a sap jar like the ones at the wooden crocodile. He never found the tablet under him. A letter to Cuts-the-Old-Knot sticks
+   out of his coat. She was right, he writes. Nine of the old people drank sap before they faced it, and only two of their nine bowls were
+   put back. They'll need far more than they have. The jar and the letter are there for whoever looks. Nothing in the quest waits on them or points to them.
 
 The pictures and the words are cut in great slabs of plain stone. Each slab is the only door to what's beyond it, and opens when it's read, so nobody
 gets past one unread.
 
-A wooden serpent god floats in a square well in the middle of the house. The player raises and lowers the water to bring his mouth to each floor, and
-walks in there and out at his back. The old priests had people do it so that they'd stop being afraid of what guards the Eye. Nobody remarks on his head.
+A wooden serpent god floats in a square well in the middle of the house. The player raises and lowers the water to bring his mouth to a floor,
+walks in there and out at his back, and later goes over the top of his head and down his throat. The old priests had people walk through him so that
+they'd stop being afraid of what guards the Eye. Nobody remarks on his head.
+
+Two more of the Unbound lie dead near the front door. The carvings are in signs that the marsh still uses, so that everybody who was sent there could read
+them. The tablet at Orestheia (quest 15) is in a secret writing of the last king's priests, which the player can't read.
 
 The player isn't told the seal's purpose, and nobody guesses at it. Nothing there shows a stone, a socket, a route, a tower's
 name, the thing's heads, or that lifting the Eye from its place is what does the harm. Those belong to quests 9 to 18.
@@ -772,7 +777,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 2 | on foot up the road: about 380 m to Risen Lotus, then about 520 m on to Jal-Veesa |
 | 3 | on foot about 610 m south by road from Jal-Veesa to Hist-Deek Fen |
 | 4 | on foot about 520 m east from Hist-Deek Fen to Karsh-Naal Camp, then about 920 m back to Jal-Veesa by another way |
-| 5 | the rootworm from Jal-Veesa's Hist pool to Helstrom (25 gold) |
+| 5 | the rootworm from Jal-Veesa's Hist pool to Helstrom (25 gold), then the raft from Helstrom's landing to Truowa (30 gold), then Nedhiel's boat to Xal-Bok, about 580 m over the lake; back the same way |
 | 6 | the rootworm from Helstrom to Gideon (25 gold); the South Watch is about 250 m from Gideon's quay on foot |
 | 7 | the rootworm from Helstrom to Tsonac (25 gold), then the raft from Tsonac down to Thorn's island quay (15 gold); over the bridge, out of the southern gate and about 840 m on foot by the road to Ysan's jetty, then a swim of about 130 m to the low island east of it, across the island and a dive off its far shore. On foot from Tsonac: the road east by Thornway Watch and Cutbank Camp to Fort Thornmoth and Thorn |
 | 8 | boats to Blackrose and Lujei Ferry; Toklea is about 480 m over the water from Lujei Ferry, and Zul-Etha about 340 m on foot from Mir-Xal's landing (boat from Blackrose) |
@@ -816,6 +821,8 @@ place its rows, and the place is built to them.
 | Karsh-Naal Camp | friendly talk from its people, and Hesseth selling sap and poison, once the trees are parted | the Take and Give endings | The player is one of the camp's own and trades there. | Cuts-the-Old-Knot or her boatman tells them that they are a Knot-Breaker |
 | Helstrom | the city tree with a root pool at its foot, the rootworm's stop, and Cheeval-Xu, its root-tender, beside it (the tree and Cheeval-Xu are in the draft; the pool is owed) | 5. The House of the Eye; 6. Glass and Silver; every ride | The player arrives by the rootworm and leaves by it for Gideon. | its look; Cheeval-Xu speaks of it; a marker |
 | Helstrom | the Runners' Room of the Xanmeer, the east door behind the throne, its door showing "Runners' Room" (Adept lock, key on Raxeela-Hut, unlocked by quest 5), with a table, shelves and chests, where the handler, Nesh-Deeka, stands at the table by day and Never-Writes-Twice at the back; her house by the city landing stays her plain home | 5. The House of the Eye; the reports of quests 6 to 13; the report with three stones that opens quest 17; the Use ending | Nesh-Deeka makes the player a Voh-Vastei and takes their reports; Never-Writes-Twice takes them from quest 10. | its door shows its name; a marker |
+| Truowa | its front landing, where the raft from Helstrom comes in; the first fishers' berth with Nedhiel's boat in it; the Half-Stair, the tavern half way up the quay stair, with her seat at the table nearest the stair and three bottles on Hums-at-Dusk's shelf | 5. The House of the Eye | The player asks about the island, buys Nedhiel three drinks and follows her down to her boat. | Nesh-Deeka sends them; anybody in the town names Nedhiel and the tavern; a marker |
+| Xal-Bok | a stone pyramid on an island in Lake Ulaish, with a broken jetty on the Truowa side and an eye carved over its front door; inside, five great tablets that are doors, each with its words; a dead Unbound man with a sap jar and a letter in the room before the last | 5. The House of the Eye | The player reads the five tablets and walks back out of the front door. | Nedhiel rows them over; its look; a marker on each tablet in turn |
 | Gideon | a relic dealer's stall in the market with a glass Eye for sale (the source city's market stalls) | 6. Glass and Silver | The player learns the Eye is glass and where its setting went. | the dealer shows it; a marker |
 | Gideon South Watch | the smugglers' locked chest in the inner room, with the Eye's old setting and the Collector's note (the cellar's strongroom, under a hidden hatch) | 6. Glass and Silver | The player takes the setting by force or by stealth. | a marker; the setting and the note are named things |
 | Tsonac | the stone ring on the raft quay where the rootworm comes up, and the raft-master, Meesh-Ralai, beside her raft at the same quay (the city kit's Raft Quay) | 7. Last Voyage of the Pale Harvest | The player gets off the worm and takes the raft to Thorn. | Nesh-Deeka and Cheeval-Xu tell them; its look; a marker on Meesh-Ralai |

@@ -17,8 +17,24 @@ The lake monsters are measured against the lake bed's rule, not against the buil
 2. Build the outside from the kit `xanmeer-stone`: a stepped foot at most 46 metres square, the waist, and the stone bowl leaning outward on top. The great door, the eye over it and the landing face Truowa (bearing 136 from the island). Source: the record's `made`.
 3. Make the landing for Nedhiel's boat on that side, with a dry walk from it to the door. Source: the record's `quest_needs`, asked by mn05.
 4. Take the wild plants and creatures off the ground that the pyramid covers (skills `world-plants`, `world-creatures`).
-5. Build the inside from `drowned-xanmeer` to the dungeon lane's design (`newworld/sources/dungeons/outpost-9-m85.json`). The mn05 needs are the five carvings, the jar, the dead Unbound man and his letter.
-6. Make the pieces that the design lists under "What has to be made", the floating god first. Try the four things under "Can we build it?" before any of them.
+5. Build the inside from `drowned-xanmeer` to the dungeon lane's design (`newworld/sources/dungeons/outpost-9-m85.json`). The mn05 needs are the five tablets, each of them a door that opens when it's read, the four smaller things to read, the jar, the three dead Unbound and the letter.
+6. Try the five things below, in order, on test pieces. Then make the fourteen that follow. The design has every one of them under "Can we build it?", with a plainer version of each but the lining.
+
+**The trials, in this order:**
+
+| | What is tried | What it settles | If it fails |
+|---|---|---|---|
+| 1 | **The smooth lining:** a wall marked as moving scenery, with somebody climbing at it with our climbing mod, dry and swimming | Nobody gets round the god, the raft, the nests' stage, the slime or the yard | The house isn't begun. Tell the lead |
+| 2 | **The lever block:** a lever, and a floor that's stood on, each working a gate through our own builder | Both levers, puzzles 2 and 7 and the yard's gates. Every dungeon needs it | It's made before anything else |
+| 3 | **Water switched on beside the player** behind a shutter, with the god and the raft, and a save and a load half way. Does swimming follow the sheet? | The three heights, in the well and the halls that it fills | Slide the one sheet behind the same shutter, as Nchardak does |
+| 4 | **The wamasu leaves the fight** at 660 health, walks to its hole and comes out again | The second stage | It waits in the hole from the start, and the clay brings it out with 495 health for each of two stages |
+| 5 | **The wamasu's turning blows:** does it choose them when somebody's at its side, and is its shock doubled in the wet? | How hard the fight is | The two strikes with shock, and a wet floor that costs a little health each second |
+
+**What has to be made, fourteen things:** ten models (the god with his crest, the lining, the raft, the bowl, the nest, the picture floor, the clay whole and broken, the slab that's all five tablets, the nine warriors standing and lying down, the maul's head), three scripts (A the water and what goes with it, B the clay that breaks, C the wamasu's stages) and the lever block. The lining and the lever block are for every dungeon.
+
+**What's held already:** the necklace for breathing water in the dry store is Skyrim's `EnchNecklaceWaterbreathing` (`0FC067`) under our name. The one under the picture's stone is `EnchNecklaceResistShock`: read each strength's figure in the records and take the one nearest to a third. Two sets of abilities on the mod's creatures haven't been read (the voriplasm's "Flame Atronach abilities" and the wamasu's "Frost Atronach abilities"), and they come off our copies.
+
+**The walking check** comes from `plan.json` beside the design (`python3 -m tools.newworld.dungeon_plan check <it>`). Lay the rooms to its boxes and heights, because every jump, swim and climb was judged on them.
 7. Put it on the far landscape and the world map (`lod.sh catch-up`).
 
 ## 3. The monsters in the lake

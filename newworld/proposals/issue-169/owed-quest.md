@@ -61,7 +61,7 @@ her boat once they've been away from the island for the hours that the record gi
 ### 4. Finish and build the new quest
 
 1. **Places.** Truowa and Xal-Bok stand first. Then: cast Nedhiel, Hums-at-Dusk, Sounds-the-Lake and the five others in Truowa's people (`place-npcs`) and give the record their form
-   keys; bind the five tablets, the jar, the dead man and his letter to Xal-Bok's own; give every `need` in the record its measured spot. The table spot in the Half-Stair, the berth, the island's landing, the foot
+   keys; bind the five tablets, the four smaller things to read, the jar, the three dead Unbound and the letter to Xal-Bok's own; give every `need` in the record its measured spot. The table spot in the Half-Stair, the berth, the island's landing, the foot
    of the stone face and the great door are markers of the quest.
 2. **Nedhiel's day** in Truowa's routine is the record's: her boat from six to eighteen, her seat in the Half-Stair from eighteen to midnight, her loft until six.
 3. **The review and the paper run** (skills `quest-review`, `quest-playtest`), then quest 6 played again after it, because quest 6 was played with what the old quest 5 taught.
