@@ -1722,3 +1722,4 @@
 {"item": "quest:MN05", "state": "start", "by": "mn05-quest a5c1c063abf71547c", "evidence": "mn05-quest a5c1c063abf71547c", "at": "2027-01-02T19:32:54Z"}
 {"item": "ask:i169-6", "state": "start", "by": "leftovers a084d4859e0fe8be6", "evidence": "leftovers a084d4859e0fe8be6", "at": "2027-01-02T19:33:25Z"}
 {"item": "ask:i169-7", "state": "start", "by": "leftovers a084d4859e0fe8be6", "evidence": "leftovers a084d4859e0fe8be6", "at": "2027-01-02T19:33:28Z"}
+{"item": "ask:i131-88", "state": "start", "by": "kit-built-a a0a9af83826ec48fd and kit-built-b a908c73667dd3e177", "evidence": "kit-built-a a0a9af83826ec48fd and kit-built-b a908c73667dd3e177", "at": "2027-01-02T19:40:54Z"}
