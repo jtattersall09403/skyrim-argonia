@@ -99,6 +99,7 @@ def test_an_attack_that_isnt_on_the_creatures_record_is_a_fault():
     assert "never chooses AttackLeft1" in beast("AttackLeft1")[0]
     assert not beast("AttackLeft1", changed=["AttackLeft1"])
     assert "no attack named" in beast()[0]
+    assert not D.faults(GATE | {"creatures": [{"race": "SlaughterfishRace", "attacks": ["AttackStart_LSlash"]}]})   # Skyrim's own, known by a mod's creature with the same attacks
     assert "isn't a creature" in D.faults(GATE | {"creatures": [{"race": "WormOfMine", "attacks": ["Bite"]}]})[0]
 
 

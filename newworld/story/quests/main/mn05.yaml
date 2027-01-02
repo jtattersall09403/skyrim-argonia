@@ -2945,7 +2945,7 @@ stages:
   information:
     going: The Eye lies deep under water where all the roots meet.
     next: Find the next tablet.
-    ways: Through the door that it opened, past the slime to the bronze maul. Then the water to the brim and over the serpent's head.
+    ways: Through the door that it opened to the slime, which has a bronze maul inside it. Kill it for the maul. Then the water to the brim and over the serpent's head.
     carriers:
     - know: what sort of place it lies in
       by:

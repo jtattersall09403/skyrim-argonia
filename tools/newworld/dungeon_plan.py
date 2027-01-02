@@ -197,12 +197,14 @@ def untrue(d):
         if "race" in r:
             sizes[r["race"]] = r.get("mesh_m")
             known[r["race"]] = {a["event"].removeprefix("attackStart_"): a for a in r.get("attacks", [])}
+            if r.get("same_as"):   # one of Skyrim's own, which has no row: this one's attacks are the same as its
+                known.setdefault(r["same_as"], known[r["race"]])
     for c in d.get("creatures", []):
         if c["race"] not in known:
             out.append(f"{c['race']} isn't a creature that we've measured")
             continue
         for name in c.get("hides", []):
-            if name not in rooms or not sizes[c["race"]]:
+            if name not in rooms or not sizes.get(c["race"]):
                 out.append(f"{c['race']} hides in {name}, and " + ("its body isn't measured" if name in rooms else "there's no such box"))
                 continue
             _, _, _, w, h, floor, top = rooms[name]

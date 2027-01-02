@@ -2,9 +2,9 @@
 
 Place `outpost-9-m85`, an island in Lake Ulaish. A major dungeon in Wild country (D2), for a character of about level 15. It's the fifth of the nineteen main quests. 26 rooms, eight puzzles that everybody has to solve, a miniboss and a boss in three stages. About two hours for somebody who doesn't know it, which hasn't been timed.
 
-On the page some puzzles and rooms have other names, because these ones give the answer away: 4 is "The flooded room", 6 "The bolt under the bars" and 9 "The key with a drop on it". On its maps the raft hall is the flooded room, the burning place is the black bay and the slime room is the pillared room.
+On the page some puzzles and rooms have other names, because these ones give the answer away: 4 is "The flooded room", 6 "The bolt under the bars" and 8 "The key with a drop on it". On its maps the raft hall is the flooded room, the burning place is the black bay and the slime room is the pillared room.
 
-Heights are in metres from the face of the lake (0). The maps are drawn with the front at the bottom, so "south" is the side you stand on. In the game the building is turned so that its front faces south-east, towards Truowa. Every size comes from `make_plan.js`, which also writes `plan.json` (52 spaces, 71 ways, 13 of them by a spell or a trick) and [the section](section.svg). The checker played 5,151 states and found no fault.
+Heights are in metres from the face of the lake (0). The maps are drawn with the front at the bottom, so "south" is the side you stand on. In the game the building is turned so that its front faces south-east, towards Truowa. Every size comes from `make_plan.js`, which also writes `plan.json` (52 spaces, 73 ways, 14 of them by a spell or a trick) and [the section](section.svg). The checker played 8,759 states and found no fault.
 
 ## The seven answers
 
@@ -15,7 +15,7 @@ Heights are in metres from the face of the lake (0). The maps are drawn with the
 | **What does the player do?** | They bring the serpent to the floor they need, go through him and work out what each floor's rooms want |
 | **What's the best moment?** | They fill the well to the top and his mouth meets a blank wall. The path that's been running off the edge of the ledge since they came in now runs on over the top of his head |
 | **What changes halfway?** | They get a maul that breaks clay. Red clay has shut the great door since they first saw it. Later it's over a key, over a mouth with the lake behind it, and over the last tablet |
-| **What's the danger?** | Falls, darts, blades, the bones of the people who served here, leeches in the water, a snake, flying insects, a wamasu |
+| **What's the danger?** | Falls, darts, blades, the bones of the people who served here, leeches and slaughterfish in the water, a snake, a wamasu |
 | **How does it end?** | They let the lake into the wamasu's hole and it has to come out to breathe. Then the hole chokes and the water won't stop |
 
 [The ideas that it was chosen from](ideas.md), with what each reader said of them, and [the research into water](water-research.md) are beside this. The water that stands at set heights is in Skyrim already, in Nchardak. Two fresh readers put this idea first, each alone. That was before the guide asked for three, and no third has been asked since.
@@ -105,6 +105,20 @@ He never stands against two at once. At low the ridge reaches from -17 to -11, a
 
 The dry store has the same kind of slab and bar. What opens that one is the raft (4).
 
+### The bars at the bottom of the well
+
+A floor of bronze bars lies across the hole under him, at -28, right over the foot of the well. **It opens when he comes down and rests on the lip, and it's shut when he floats.** It's the same idea as the far doors. Two bronze rods stand up out of the lip. His weight pushes them in, and the floor drops open in six leaves, each 2 metres wide, which hang on edge like the slats of a blind. When he lifts, the rods come up again and the leaves are drawn level.
+
+| | |
+|---|---|
+| **From above, with water in the well** | Somebody who can swim that deep finds bars across the bottom, too close for a hand. Five metres below them there's a door with a drop of water on it, with a lamp of glowing fungus over it. They can look at it and can't get to it. He floats 9 metres above the bars or more, so the way up the middle of him is open |
+| **At low** | The leaves hang with 3 metres under them. The last of the ladder stands on the foot's floor and comes up between two of them |
+| **From below, with water in the well** | One corner is a flap that only opens upwards, and a wooden bar hangs under it. Whoever swims up against the bar lifts the flap, as at the far doors. Nobody can be down there then except by a Recall |
+| **The drain** | The water runs down through the bars, shut or open |
+| **The nine's ladder** | It comes up through the rock of the lip, beside the bars, and straight into him |
+| **The keepers' chain** | It lets him down, and that opens the bars |
+| **Full heavy armour** | They sink to the bars and can't walk out. The stair begins at the shelf, 7 metres higher, so they have to take the breastplate off |
+
 ## How he works in practice, pull by pull
 
 **There are three of him, one at each height, and only one is ever there.** Each of them is fixed, so people and bones can walk into him wherever he is. Each lever stands in a **lever room**: a stone room with a bronze gate that falls and a barred slot that looks into the well. The lever is at the back wall, 4 metres from the gate. Nothing in the well ever moves while the player can see it or be in it.
@@ -125,11 +139,12 @@ Every pull goes like this:
 | Him | The one in the collar. The hatch in his mouth leads down once it's unbolted | The one at high | The one at the brim, which has no way in at the mouth |
 | Water in the well | Four strips round him with nothing in the middle | One sheet at -9 | One sheet at 0 |
 | Water in the halls | None | The low floor's, the raft hall's | Those at 0, and the high floor's |
+| The bars at the bottom | Hanging open | Shut | Shut |
 | The door at the foot | Shut, and it can be opened with its key | Shut and held | Shut and held |
 | Far doors | Low up, the others down | High up, the others down | The great door can go up once it's unlocked and clear of clay, the others down |
 | The raft, tied | At the bottom | At the bottom, its rope tight | At the bottom |
 | The raft, untied | At the bottom, and the dry store's slab is down | At -8.8, with the slab up | The same. The bronze post is at the top of its groove and holds it there |
-| Enemies | The low floor's are at their posts. Both big leeches are in the water round him | One big leech is in the well and one in the raft hall. The low floor's are switched off with it, and back at their posts when it's dry | The high floor's are switched off in the same way |
+| Enemies | The low floor's are at their posts. The big leech is in the water round him | The big leech is in the raft hall and the two slaughterfish are in the well. The low floor's are switched off with it, and back at their posts when it's dry | The fish are in the well. The high floor's are switched off in the same way, the slime too |
 | Anybody who has followed the player into him | | Put back at their own post while the shutter's down | The same |
 
 **Enemies and him.** They follow the player into his mouth and out at his back, at low and at high. So nobody can stand in there and shoot at people who can't come in. Nobody's ever in him when he goes, because whoever followed the player that far is put back at their own post behind the shutter. Somebody who's shut in the lever room with the player stays there and fights on.
@@ -180,7 +195,7 @@ A player may have any spell, power or potion in the game or planned for it. This
 | **Levitate** | The well at all heights, the raft hall, both boss rooms | The same. At the slots of the lever rooms the bars are too close for a hand. Over the wamasu's head the roof stops them where it can reach |
 | **Slowfall** | From the ledge at low, from the great door, from the woodcarver's doorway | They land on his head or in the water, and the stair takes them up. Nothing is open down there that they haven't come by |
 | **Water Walking and Water Strider** | The washing rooms, the well at all heights, the raft hall, the yard | In 1 it only keeps them from the way on, until it wears off. In the well each far door's sill is a metre above the water and its slab is down. In the raft hall they can step up to the priest and the slab behind him is down. In the yard they stand on the wet and count as wet |
-| **Swift Swim, Waterbreathing, being an Argonian** | Every water | The swims are easy, as they were meant to be for those people. Going down past him to the foot finds the door shut by the water. Going on up the middle of him is another way to the bolt (below) |
+| **Swift Swim, Waterbreathing, being an Argonian** | Every water | The swims are easy, as they were meant to be for those people. Going down past him to the bottom finds the bars there shut. Going on up the middle of him is another way to the bolt (below) |
 | **Mark and Recall** | A Mark at every place, the water changed, then Recall | Most of what works is here, and it's all below |
 | **Step Through Shadows, and any dash to somebody in sight** | From every place, for every enemy who could be seen past something shut | There's nobody to aim at. The last keeper stands to one side of his slot, behind a solid door. The bowl's gate is a slab with a step behind it, so nobody in the next hall is ever seen past it. Nobody is at the foot of the well. From the ledge they can aim at the two in the lower gallery, which is down the stair anyway |
 | **Whirlwind Sprint** | The bowl's gate, the lever room's gate, the slime's bars | The bowl lifts its gate only to the top of a step. The lever goes back. The slime's bars are down 3 metres behind them already |
@@ -190,7 +205,7 @@ A player may have any spell, power or potion in the game or planned for it. This
 | **A bow or a spell from far off** | The clay, the egg, the arms, the rope | Clay breaks for the maul's bronze head and nothing else. The rope is as thick as an arm and wet. The arms don't give |
 | **Nothing at all** | Falling on purpose, riding him, slipping through, the top lever first, saving and loading | Falls are in "Branches". He never moves with them on him. The top lever has no handle until 6 |
 
-Every grille in the house (the slots, the bars in his mouth, the bars over the offering hole, the bars in the roof) has gaps too narrow for a hand. In the game each is one solid sheet, so nothing shot or cast goes through. Whether Step Through Shadows needs a clear line has to be tried. Nothing rests on it, because there's nobody to aim at either way.
+Every grille in the house (the slots, the bars in his mouth, the bars at the bottom of the well, the bars over the offering hole, the bars in the roof) has gaps too narrow for a hand. In the game each is one solid sheet, so nothing shot or cast goes through. Whether Step Through Shadows needs a clear line has to be tried. Nothing rests on it, because there's nobody to aim at either way.
 
 ### By where they stand
 
@@ -208,7 +223,7 @@ The furthest thing that can be seen, fallen to, swum to or reached with everythi
 | **The raft hall** | The priest's sill, 3.6 metres up. The slab behind it is down | The sill, 1.4 metres over the water. The slab is down until the raft's there | Drowned. The slab is down until the raft's there |
 | **The upper hall** | The bar lets them out over the well | The black bay, with a shaft that turns and is barred. The door to the roots, locked | Drowned. The door to the roots is a slab, and the water holds it down from this side. The bar lets them out |
 | **The kings' floor** | The hole, barred. The bar lets them out over the well | The same | The same |
-| **The foot of the well** | The door, locked. The shelf and the bolt, from below | Drowned. The door is held by the water | The same |
+| **The foot of the well** | The door, locked. The shelf and the bolt, from below | Under water, with the bars over it shut. From above they can see the door and can't get to it | The same |
 
 ### What works, and why it's all right
 
@@ -218,12 +233,13 @@ Each of these is a `"break"` in the plan. The checker played the house with each
 |---|---|---|
 | **Across to the woodcarver's room before its time,** by Levitate or the strongest jump | The great door's key, a bow, and a look at the little serpent | The great door stays down until he's against its arm, so they still need the bolt and the brim. They drop into deep water to get out |
 | **Down onto his head at low,** by a slowed fall | Nothing | It leads to the stair |
-| **A Mark on the bars in his mouth at low, and Recall at high** | They're in the water inside him, under the bars, without having looked for the gap | They've seen that the water under the bars is the water he floats in, which is what 6 asks. They still have to find the bolt and pull it |
+| **A Mark on the bars in his mouth at low, and Recall at high** | They're in the water inside him, under the bars, without having looked for the gap | It needs the very thing that 6 asks: to see that the place under those bars is water once he floats |
 | **Up inside him from below at high,** for somebody who breathes water | They go down beside him, under his coils at -19 and up the middle of him to the shelf and the bolt | It's meant. 6 has one thing to realise and two ways in, the gap and this. It's in this table because the plan marks it as something that not everybody can do |
-| **A Mark at the drowned door under him, and Recall at low** | They're at the dry door without going down his throat | They've seen that the foot is dry when he sits down, which is what 8 asks them to realise. The door still wants the kings' key and everything before it. Without the key they climb up inside him to the shelf and can pull the bolt from there. So they've left out the swim in 6. They've paid for it with two spells, nobody's stuck and the house can still be finished. The owner allows that |
-| **Recall into the low floor after it's been filled** | A swim out. From the loft it's 60 metres, and a person who doesn't breathe water has about twenty seconds | They've been there and done what it's for. There's air in the loft above the line, to think in |
+| **A Mark in the water right under him at high, and Recall at low** | They fall between the open leaves to the foot, 5 to 14 metres, and can climb up inside him to the bolt | Nobody can mark the door itself, because of the bars. Whoever makes this Mark is on the second way in already, with the open shaft over their head and the bolt at the top of it. The door at the foot still wants the kings' key and everything before it |
+| **Recall to the foot of the well with water in it** | They're under the shut bars | They've been there. The flap lets them up, and it's 24 metres to the air at high |
+| **Recall into the low floor after it's been filled** | A swim out. From the loft it's 60 metres, and a person who doesn't breathe water has about twenty seconds | They've been there and done what it's for. At high there's air in the loft above the line, to think in. At the brim there's none, and it kills somebody who hasn't the necklace on |
 | **Recall into the upper hall when he's gone** | Nothing | The bar lets them out |
-| **Recall into the hall of roots at the brim** | They're behind a door with water over it | That door is a slab like the far doors, with the same bar inside. They push it, and the slab is down again behind them. So while the slime's alive its room stays dry. Then it's about 25 metres to the air beside him. They've walked past the diver's necklace to get this far, because it hangs beside the key that opened the way. Once the slime is dead and its clay broken, the hall fills with the rest of the floor and the same bar lets them out |
+| **Recall into the hall of roots at the brim** | They're under water, as the whole high floor is then | That door is a slab like the far doors, with the same bar inside. They push it, and it's about 25 metres to the air beside him. From the slime's room it's about 45. They've walked past the diver's necklace to get this far, because it hangs beside the key that opened the way |
 | **Recall into the dry store when the raft's gone** | Nothing | The bar lets them out |
 | **Recall onto the kings' floor when he's gone** | Nothing | The bar lifts the great door and they jump to the right, into the water beside him |
 | **Recall into the quiet room with water in the well** | They're below a door that the water holds shut | The keepers' chain lets the well down |
@@ -237,11 +253,11 @@ Each of these is a `"break"` in the plan. The checker played the house with each
 | Part | What it looks like | How you move | What's in it |
 |---|---|---|---|
 | **The front** | Low, square and dark, with black water up to the steps | Through the water and up a stair | 2 rooms. Puzzle 1 |
-| **The ledge and the stair** | Bare wet stone, daylight from above, one long drop | Along the well and down beside it | 3 rooms. 7 begins here |
+| **The ledge and the stair** | Bare wet stone, daylight from above, one long drop | Along the well and down beside it | 3 rooms. The way over his head begins here |
 | **The low floor** | Warm and green. Every wall is stained to the ceiling and there are round nests | In at his mouth. Halls that open out of each other, and a climb | 6 rooms. 2, 3 |
 | **The high floor** | White roots as thick as a body down every wall | In at his mouth again, through water and between roots | 7 rooms. 4, 5, 6 |
-| **The kings' floor** | Above the lake, dry, full of daylight, red plaster | Over his head | 4 rooms. 7, 8 |
-| **The bottom** | Bare rock, blue flashes, one carved wall | Down inside him | 4 rooms. 9 |
+| **The kings' floor** | Above the lake, dry, full of daylight, red plaster | Over his head | 4 rooms. 7 |
+| **The bottom** | Bare rock, blue flashes, one carved wall | Down inside him | 4 rooms. 8 |
 
 ## Rooms
 
@@ -269,7 +285,7 @@ Each of these is a `"break"` in the plan. The checker played the house with each
 | 20 | Woodcarver's room | 8 by 9, 4 high | 7 | The well | The great door's key, a bow, the little serpent |
 | 21 | Robing room | 14 by 12, 5 high | 7 | A slit to the sky | A gold cup. **Tablet of the Coils** |
 | 22 | Offering room | 13 by 13, 6 high | 7 | A slit to the sky | **7** |
-| 23 | Foot of the well | 8 by 12, 5 high | -33 | A little, from above | **8** ends here. He's their ceiling |
+| 23 | Foot of the well | 8 by 12, 5 high | -33 | A lamp of glowing fungus over the door | **8** ends here. He's their ceiling |
 | 24 | Quiet room | 8 by 8, at the bottom of a long stair | -42.5 | Fungus | A bed. A look at the yard through its gate |
 | 25 | **The yard** | 44 by 32, 5 high | -42.5, falling to -43.5 | Fungus on the walls and the beast | The boss |
 | 26 | Room of warriors | 10 by 10, 4.5 high, with a place cut in its west wall, 4 by 4 | -42.5 | A lamp of glowing fungus | Nine carved warriors, a dead man, the clay and **Tablet of the Warriors** |
@@ -285,10 +301,11 @@ The passages between them (the way under the water, the way off the stage, the c
 | Inside him | **Dry, down to the foot** | Full to 1 under the bars | Full | The shelf under his tongue, with a step. It's a metre under the water, so they stand up on it with 2 metres over them |
 | Lower gallery and the low halls | Dry | Full | Full | The stair |
 | Raft hall | Dry | 2.2 | 7, to the roof | Its own stone steps, then the stair |
-| Upper gallery and the high halls | Dry | Dry | 8 | The stair |
+| Upper gallery and the high halls, the hall of roots and the slime's room among them | Dry | Dry | 8 | The stair. The slabs in the doorways don't hold water back |
 | Dry store | Dry | Dry | 7.6 | The stair |
 | Kings' floor | Dry | Dry | Dry | |
-| Foot of the well | **Dry** | 24 | 33 | The stair, which begins at the shelf 12 metres higher. There are no steps below that, so somebody in heavy armour who has gone right down has to take it off to swim up |
+| The bars at the bottom of the well | He's sitting over them | 19 | 28 | The stair, which begins at the shelf 7 metres higher. There are no steps below that, so somebody in heavy armour who has gone right down has to take the breastplate off to swim up |
+| Foot of the well, under the bars | **Dry** | 24 | 33 | The flap, then the same. Only a Recall puts anybody there |
 | The quiet room and everything past it | Dry | Dry | Dry | The water shuts the door above them |
 | The yard | Its own water. See the boss | | | The floor's slope |
 | The deep cave | Deep | deeper | deeper | Nobody gets there: a grating shuts the end of the hole |
@@ -327,14 +344,13 @@ What the player has to realise is different in every one and nobody gets to the 
 | 3 | The drying loft | Small | **only what hung above the water line stayed dry** | Searching the jars and the low pegs. The jars have mud in them | An 11 metre fall |
 | 4 | The floor that floats | Middling | **the floor is a raft that's tied down** | Diving, because that's what worked before. At the bottom there's a knot pulled so tight that it won't come undone, and a leech | A big leech in the dark at the bottom |
 | 5 | His eyes | Middling | **the gallery floor is a picture that he can see** | Pressing the gallery's walls and its one carved face, and its stones one after another. Each says the same | Nobody. It's where they breathe |
-| 6 | Under his tongue | **Big** | **the water under the bars is the water that he floats in** | Breaking the bars, or reaching through them | Their breath, ten metres in the dark, and a big leech for whoever searches all round him |
-| 7 | To the brim | Small | **the path that runs off the ledge goes on over his head** | Looking for the doorway that his mouth must have come up to. There isn't one. So they've raised him too far, and they pull the lever again or go down to look | Nobody |
+| 6 | Under his tongue | **Big** | **the water under the bars is the water that he floats in** | Breaking the bars, or reaching through them | Their breath, ten metres in the dark, and two slaughterfish |
 | 7 | The clay egg | Middling | **they've already been in the room that hole comes out in** | Breaking it, then reaching between the bars after the key | Two strong ones, who come out when the egg breaks |
-| 8 | Down his throat | **Big** | **when he sits on the drain there's no water in him** | Diving for the door with a drop on it. It won't open against the weight of the water | Their breath |
+| 8 | Down his throat | **Big** | **when he sits on the drain there's no water in him** | Diving for the door with a drop on it. There are bars across the bottom of the well and they're shut | Their breath |
 
 Two small, four middling, two big. What's done at the bottom of each, which the checker counts: diving in 1 and 6. Every other answer is used once.
 
-**All eight work with the building empty.** Take out every leech, every set of bones, the slime and the wamasu. 1 still has green light under its wall, 2 a bowl and a spout, 3 a green line, 4 a rope, 5 a picture, 6 leaves in the water, 7 a hole, 8 a little wooden model in a basin. Nothing else is part of any of them.
+**All eight work with the building empty.** Take out every leech and fish, every set of bones, the slime and the wamasu. 1 still has green light under its wall, 2 a bowl and a spout, 3 a green line, 4 a rope, 5 a picture, 6 leaves in the water, 7 a hole, 8 a little wooden model in a basin. The maul, which 7 and the later clay need, comes out of the slime. If the slime's gone it lies on the floor of that room. Nothing else is part of any of them.
 
 ### How each works
 
@@ -354,10 +370,10 @@ Two small, four middling, two big. What's done at the bottom of each, which the 
 *Eye:* the wooden steps, right under him, and the rope, which is as straight as a bar when the water's up. The sill at his feet is worn hollow. *Walking on the water, or Levitate:* they can get to the priest and go round behind him. They find a slab that's down and the post standing in its groove beside it, which is as good a clue as they'll get.
 
 **5. His eyes.** At the back of his mouth there's a low door with an eye on it. Ten steps behind it go up to the chamber behind his eyes, where a flat bronze hook as long as a hand hangs on a nail. At high they look down from there onto the upper gallery. Its floor, which is only pale and dark stones when you walk on it, is a picture of him from the front. He has one eye. Where the other should be, there's a stone of the wrong colour. Take the hook, go and lift that stone. Under it is the key with a root on it.
-*Eye:* thin lines of daylight come down between the boards over his mouth, so there's a space up there with light in it. On the gallery the lines of pale stones curve and lead nowhere. Every stone in that floor has a slit in it, because they were all laid with the hook. *Without the hook* every one of them answers in the same words: "There's a slit in it, and nothing to lift it with." *With it* they may try any. All but one have rock under them. *Levitate by the far wall at low* and the whole floor can be seen from the air. They know which stone it is, and have nothing to lift it with. *At low* the same eyes look at the lower gallery, which has plain flags. The stone is in the far half of the gallery, where they look down at it at about 45 degrees, and the eyes are cut wider below than above. Both are checked on the model.
+*Eye:* thin lines of daylight come down between the boards over his mouth, so there's a space up there with light in it. On the gallery the lines of pale stones curve and lead nowhere. Every stone in that floor has a slit in it, because they were all laid with the hook. *Without the hook* every one of them answers in the same words: "There's a slit in it, and nothing to lift it with." *With it* they may try any. All but one have rock under them. The hook lifts the right one whether or not they've looked through his eyes, so somebody with the patience for two hundred stones can find it that way. Looking finds it at once. *Levitate by the far wall at low* and the whole floor can be seen from the air. They know which stone it is, and have nothing to lift it with. *At low* the same eyes look at the lower gallery, which has plain flags. The stone is in the far half of the gallery, where they look down at it at about 45 degrees, and the eyes are cut wider below than above. Both are checked on the model.
 
 **6. Under his tongue.** Under the bars in the floor of his mouth a square bronze bar is pushed through two rings. It's the bolt and it's the same square as the hole in the ledge's stone post. At high, swim up into him and come up under his tongue. **There are two ways in and both are meant:** in between his coils from beside him, or right down under him and up the middle, for somebody who breathes water. They stand on a wooden shelf a metre under the water, with the bars 2 metres over it. Pull out the bolt. The bars swing up and they have the handle.
-*Eye:* leaves that fell in through the roof lie on the well's water all round him. He's roofed over, and there are the same leaves in the water under the bars. On his east side a line of them is stuck to the wood. It goes down under the water and in between two coils. At low he's empty, and when he rises the water pours into him there and takes the leaves with it. Some of them stick on the way in and the rest come up under the bars. Green daylight comes in the same way. At low, under the bars, it's dark and they can hear wind. *From above* the bars are too close for an arm and it says so, at every height. *Swim:* about 10 metres: 5 down and along, 2.5 in, 2.5 up. The gap is at his side, 4 metres from the gallery's edge. *From underneath* it's about 25 metres: down beside him to -19, under his coils and up. *A Mark on the bars* and *a Mark at the drowned door* are above.
+*Eye:* leaves that fell in through the roof lie on the well's water all round him. He's roofed over, and there are the same leaves in the water under the bars. On his east side a line of them is stuck to the wood. It goes down under the water and in between two coils. At low he's empty, and when he rises the water pours into him there and takes the leaves with it. Some of them stick on the way in and the rest come up under the bars. Green daylight comes in the same way. At low, under the bars, it's dark and they can hear wind. *From above* the bars are too close for an arm and it says so, at every height. *Swim:* about 10 metres: 5 down and along, 2.5 in, 2.5 up. The gap is at his side, 4 metres from the gallery's edge. *From underneath* it's about 25 metres: down beside him to -19, under his coils and up. *A Mark on the bars* and *a Mark right under him* are above.
 
 **The brim isn't a puzzle.** It's what the bolt wins them: the best sight in the house and a clear way on. A path worn in the stone crosses the ledge, runs off the edge and stops. It looks as if a bridge has gone. Put the handle on the top lever. Both galleries drown and his mouth is hard against bare stone. What stands at the ledge is his crest, one row of carved feathers 2 metres high. It has a gap in it as wide as a door, where the path goes through. Walk over his head to the great door.
 Under its clay there's a keyhole with a carver's knife on it, and the key for that isn't hidden. Halfway across his head the worn line forks. One branch goes east to the edge and across 2 metres of water there's a doorway with a workbench in it. Jump. The key's on the woodcarver's wall.
@@ -367,7 +383,7 @@ Under its clay there's a keyhole with a carver's knife on it, and the key for th
 *Eye:* the burning place has a shaft in its ceiling, with a little daylight coming round a bend in it. Here the egg is painted with flames. *When it breaks* two strong ones step out past rotten curtains on either side. *Then:* his head, the ledge, the lever, the stair and his mouth: about 45 seconds.
 
 **8. Down his throat.** They've a key with a drop of water on it and nowhere to use it. Let him down to low, walk into his mouth and lift the bars. Inside him it's dry, and a ladder goes down to the foot of the well.
-*Eye:* in the woodcarver's room a little wooden serpent sits in a stone basin with a hole in it. A drip from the roof keeps the water round him a finger deep and there's none inside him. The first time they stood on those bars, at low, they could hear wind under them in the dark. Nothing else has told them. *Why it isn't luck:* between pulling the bolt and getting this key they've no reason to walk into him at low. They come down from the brim to high to fetch it, so the bars are at their feet with water under them and that's what they try. Somebody with the diver's necklace can go right down to the door, by the bars or beside him, and finds that it won't open. *Before they have the key* somebody may lift the bars at low and go down. That's allowed: whoever thinks of it has solved it, and the door's still locked. *A Mark at that door* is above.
+*Eye:* in the woodcarver's room a little wooden serpent sits in a stone basin with a hole in it. A drip from the roof keeps the water round him a finger deep and there's none inside him. The first time they stood on those bars, at low, they could hear wind under them in the dark. Nothing else has told them. *Why it isn't luck:* between pulling the bolt and getting this key they've no reason to walk into him at low. They come down from the brim to high to fetch it, so the bars are at their feet with water under them and that's what they try. Somebody with the diver's necklace can go right down to the bottom, by the bars in his mouth or beside him. There they look through more bars at the door with the drop on it and can't get to it. *Before they have the key* somebody may lift the bars at low and go down. That's allowed: whoever thinks of it has solved it, and the door's still locked. *A Mark right under him* is above.
 
 ### Two wrong tries, and how far climbing gets
 
@@ -388,6 +404,7 @@ Under its clay there's a keyhole with a carver's knife on it, and the key for th
 | 7 | Leaving the egg alone | The bench tells of a key. It rattles | The shaft is lined and barred |
 | | Looking for it in the well | The hole isn't over the well | |
 | 8 | Looking beside him at low | Three metres of water, a stone shelf, and him in the hole like a stopper | The collar is lined too |
+| | Breaking the bars at the bottom with the maul | They ring | |
 | | The high lever with the bars open | It's the answer | |
 
 ### Played by people who aren't the one we had in mind
@@ -402,7 +419,7 @@ Under its clay there's a keyhole with a carver's knife on it, and the key for th
 | 6 | They can't get at it | No hurry. They may come up from underneath | **Sinks to the well's shelf and can't get up to the gap. They have to take the breastplate off.** The Rule on the Wall says "Leave your sandals and your bronze" |
 | The brim | They walk over him | The same | If they miss the jump to the woodcarver's doorway they sink and walk to the lowest arch. It's a long way for one breath and it can kill them |
 | 7 | They break it at once, get the fight, and the puzzle is where the key went | The same | The same |
-| 8 | The bars open at high and there's water | They find the door early and can't open it | The same |
+| 8 | The bars in his mouth open at high and there's water | They see the door early, through shut bars | Sinks to those bars and has to take the breastplate off |
 
 **None gives a later one away.** The little serpent is the one clue to 8 that says it outright, and it says it with a basin.
 
@@ -430,7 +447,7 @@ Under its clay there's a keyhole with a carver's knife on it, and the key for th
 
 ## Ordinary enemies
 
-75 health, or 5, 3 and 3 good blows for a fighter, a thief and a mage. "Strong" is 230. A good hit costs the player about 26, a heavy one 52. Eighteen in the whole house, in eight of its rooms. They're of four kinds: the bones, small leeches, big leeches and a snake. The guide asks for about five at least. A fifth was tried, two kotu gava, and went: our ecology has them as a swarm and what we hold is one big insect.
+75 health, or 5, 3 and 3 good blows for a fighter, a thief and a mage. "Strong" is 230. A good hit costs the player about 26, a heavy one 52. The slaughterfish are weaker: 35 health and 13 a bite, because there are two and they bite often. Nineteen in the whole house, in eight of its rooms and the well. They're of five kinds: the bones, small leeches, big leeches, slaughterfish and a snake.
 
 **The bones** are Argonians who served here. The kings saw to it that whoever served here and died got up again to guard the doors, and that still holds. So the last keeper got up too, years after they'd gone. To an Argonian that's a wrong done to them, close to making slaves of the dead. The last keeper's scroll says that he dreaded it. Nobody wrote down what they were called, so none has a name. They stand where they were put. None of them gets up off a floor.
 
@@ -446,14 +463,14 @@ They were put where they'd do most good to the house, so each stands where the r
 | **Upper hall.** Two women's with bows on stone blocks in opposite corners, a man's with a sword between them | Coming out of his back into a wide room that they have to cross | Two lines of arrows over one floor, and somebody who keeps them standing on it | A walk from one door to the next | His back door is out of sight of one of them. The blocks are cover from the other | The next time through it's a quiet room with a heap in it |
 | **Hall of roots.** A man's with a bow on a shelf of root, 4 metres up in the north-west corner. A woman's with a great sword. **Strong** | Choosing a lane. Roots cut the floor into four from east to west, and the tablet's at the west end of all of them | He can see down the two on the north side. The two on the south are behind the highest root. They're out of his sight and she walks in those, where a great sword reaches from side to side. He can also see down the open floor at the west end, 4 metres wide, so whoever comes out of her lanes and stands at the tablet is in front of him | Four empty lanes | Over the top: the roots can be climbed from one lane to the next, behind her. Or up to him, with empty hands | With him dead the two open lanes and the tablet are free, and with her dead the two dark ones |
 | **Hall of roots.** A long snake, along the top of the highest root | Climbing over, with empty hands, because that's the clever way past her | It strikes at whoever pulls themselves up onto that root, and its poison goes on hurting when they drop | The clever way is also the free one | The other two roots, which are lower and have nothing on them. From on top of one of those it can be seen, and shot | The way over the top is clear |
-| **The well, beside him.** A big leech in the water under the west end of the gallery. Only at high. At low both of the big ones are in the 3 metres of water round him | Swimming round him in the dark to find the gap, on one breath | It comes as soon as somebody's in the water, from the side away from the gap. Whoever has worked out where to go is on the shelf before it arrives. Whoever hasn't meets it | Searching him all over costs nothing but air | The shelf under his tongue, which is out of its reach, and the gallery by the stair | The leaves show the same gap |
+| **The well, beside him.** Two slaughterfish, one off his west side and one off his back. They come in from the lake by the gate that fills the well and go out with the water when it's let down. The raft hall's leech is in the 3 metres of water round him at low | Swimming down the side of him to the gap, or under him, on one breath | They come as soon as somebody's in the water, from two sides, and each bites and turns away. It isn't much harm. But a fighter who stops to hit back is using up the breath that he needs for the way in | The right answer costs only air, and searching him all over costs no more | Swim on. The gap is out of their reach and so is the shelf behind it. Or the stair, where the water's shallow and whoever stands on the steps can hit them | The leaves show the same gap. The fish never go near it, so nobody learns anything from where they are |
 | **Offering room.** A man's with a great axe and a woman's with a great sword, behind two rotten curtains. **Strong, both. Ambush** | Looking down a hole after the key that they've just dropped | They step out on both sides of somebody who has their back to them | The egg is a thing to hit | The hole is between the two of them, and it has bars on it that they don't walk over. Or look first: the curtains are full of holes, and there's a foot behind each. Whoever walks up to one curtain brings out that one alone | The egg still has to be broken |
 
 **Rooms with nobody, and why:**
 
 | Room | Why |
 |---|---|
-| The ledge and its lever room | It's the first sight of him, and the drop is enough. At the brim they have to stand and think |
+| The ledge and its lever room | It's the first sight of him, and the drop is enough. At the brim it's the best sight in the house |
 | In his mouth | Nobody's post is in him, because he comes and goes. Whoever's after the player comes in all the same |
 | Hall of the bowl | The first puzzle where they have to stand and watch something move. The gate shuts out what's beyond it |
 | Hall of trees, drying loft | They've just won the hardest fight on this floor. The loft has its own danger, and being shot off a climb is no fun twice |
@@ -463,20 +480,21 @@ They were put where they'd do most good to the house, so each stands where the r
 | Foot of the well | They've just worked out the last puzzle. They still have the stair to go |
 | Quiet room, room of warriors | Before and after the boss |
 
-**How it builds.** Bones come first two together at a place to fight from, then on two heights, then one strong one in a small space, then two lines of arrows over a floor, then a bow and a strong sword that share out a room between them, with a snake on the way round, and last two strong ones in a room with a hole in it. Leeches come first to the steps, then in the dark where they've gone for the wrong reason, then in the dark when they're short of breath.
+**How it builds.** Bones come first two together at a place to fight from, then on two heights, then one strong one in a small space, then two lines of arrows over a floor, then a bow and a strong sword that share out a room between them, with a snake on the way round, and last two strong ones in a room with a hole in it. Leeches come first to the steps, then in the dark where they've gone for the wrong reason. The fish come when they've gone into the water for the right one and have no breath to spare.
 
-What each does is on its own record: the bones swing and chop (`attackStart1HMSwipe`, `attackStart1HMForwardPower`, `attackStart2HMSlash`, `attackStart2HMForwardPowerChop`) and shoot. The leeches bite (`AttackLeft1`, `AttackRight1`) and throw themselves forward with a stagger (`ForwardPowerShort`). In the water they use `HorkerSwim`. On their record those bites also give diseases and drain blood. We haven't read how much, so both come off our copy and the bite is only a bite. The snake strikes to either side (`AttackLtoR`, `AttackRtoL`) with poison. All of them are in the plan's `creatures`.
+What each does is on its own record: the bones swing and chop (`attackStart1HMSwipe`, `attackStart1HMForwardPower`, `attackStart2HMSlash`, `attackStart2HMForwardPowerChop`) and shoot. The leeches bite (`AttackLeft1`, `AttackRight1`) and throw themselves forward with a stagger (`ForwardPowerShort`). In the water they use `HorkerSwim`. On their record those bites also give diseases and drain blood. We haven't read how much, so both come off our copy and the bite is only a bite. The snake strikes to either side (`AttackLtoR`, `AttackRtoL`) with poison. The slaughterfish have four bites (`LCross`, `LSlash`, `RCorss`, `RUppercut`), all forward and all alike. All of them are in the plan's `creatures`.
 
 | What they meet | Its record |
 |---|---|
 | The bones | `ArgonianSkeletonRace 0611CC`, King of the Murkmire |
 | Small leeches, 1.8 metres long | `BW21_SmallLeechRace 000800`, Giant Leeches |
 | Big leeches, 2.7 metres long | `BW21_MediumLeechRace 000856`, Giant Leeches |
+| The slaughterfish | `SlaughterfishRace 013203`, by way of `EncSlaughterfish 020A02`, Skyrim |
 | The snake, 4.7 metres long | `mihailsnakerace 92C9A0`, Here There Be Monsters |
 | The slime | `VoriplasmRace01 000C79`, King of the Murkmire |
 | The wamasu | `WamasuRace 000800`, King of the Murkmire |
 
-A leech has a horker's body and a horker's movements, so it's always in the water or on a floor and never on a wall. The leeches came in with the lake and live on the small fish that come the same way. Our fish are only for show.
+A leech has a horker's body and a horker's movements, so it's always in the water or on a floor and never on a wall. The leeches came in with the lake and live on the small fish that come the same way. Those are only for show. Slaughterfish swim and never leave the water (`docs/research/skyrim/minor-place-promises.md:18`). Our record of the lake says that they gather there in packs (`newworld/sources/research/regions/heartland.json:395`).
 
 ### Surprises
 
@@ -484,7 +502,8 @@ A leech has a horker's body and a horker's movements, so it's always in the wate
 |---|---|---|---|
 | The leeches in 1 | Standing on the second step | Two seconds later, up the steps | They can be back at the door. They follow |
 | The lower gallery's two | Passing the second niche | At once, both, from behind | Running on takes them into his mouth, which is the answer |
-| The raft's leech, and the well's | Going under the water there | It's already there, 6 metres off in the one and 12 in the other | It follows them onto the steps |
+| The raft's leech | Going under the water there | It's already there, 6 metres off | It follows them onto the steps |
+| The well's two fish | Going into the water there at high or at the brim | They're already there, about 15 metres off on two sides | They turn back where the water's shallow |
 | The offering room's two | The egg breaking, or the player within a metre and a half of a curtain | They step out past it, 5 metres off on each side. The curtains hang where they were | The doorway's 9 metres off. They follow |
 | The slime's bars | 3 metres past the door | At once | Nobody gets back through in time |
 | The wamasu | The quiet room's gate dropping behind them | It comes out of its hole three seconds later | See the boss |
@@ -511,7 +530,7 @@ What they look like is the horker's own movements and the second column is put r
 
 The bars lift when one of the two is dead, or when the room is empty because somebody used Recall. Then the slime has all its health again.
 
-**The maul is inside it.** They see it in there, turning over slowly as the slime moves. Nobody can reach it while the slime lives. When it dies the maul is left on the floor. So nobody takes it and leaves with the slime alive.
+**The maul is inside it.** They see it in there, turning over slowly as the slime moves. Nobody can reach it while the slime lives. When it dies the maul is left on the floor. So nobody takes it and leaves with the slime alive. In a house with no slime in it the maul lies on the floor there.
 
 **The maul.** A bronze head like a fist on a short handle, one-handed. It hits as a heavy weapon and it breaks clay. Its uses grow: a door that lets them out, a door that lets them in, a thing over a hole that they break from the side, a sealed chest, a wall with the lake behind it in the middle of a fight, and last the clay over the thing that they came for. It can't be sold or dropped until that's broken.
 
@@ -650,6 +669,7 @@ The two in front have no names, because nobody who meets them on the page or in 
 | "Signs of an unhealthy egg: dry shell, no lustre". Eggs are "tended by egg-tenders / egg-nurses" | `story/lore/topics/hist-and-sap.md:74` to 77 |
 | "Only the Tide-Born tribe reveres the tide, which carries memories to eggs in tidal pools" | `story/lore/topics/birthsigns.md:41` |
 | Giant leeches and rats are in the marsh's list of dangers | `story/lore/topics/fauna-hazards.md:45` |
+| "Slaughterfish gather in packs" in Lake Ulaish. This is our own record | `newworld/sources/research/regions/heartland.json:395` |
 | Bok is a bowl, as at Vakka-Bok | `docs/research/place-names.md:39` |
 
 **Ours:** the wooden serpent, the well, its levers, the tablets and both carvers. "No text found shows a water wheel, mill, crane, canal lock or sluice in Black Marsh, by any people. That is silence and bars nothing" (`moving-things.md:18`). The place's record says that it's ours.
@@ -777,7 +797,7 @@ What a builder needs that isn't in the tables above, and what's likely to kill s
 | **Woodcarver's room** | A bench, tools, his key on a nail, his bow, the basin with the little serpent | A rest |
 | **Robing room** | The bench is along the west wall. The cup's on a pedestal at the north end. The shelves and pegs are bare. The tablet is the east door | The cup: 94 |
 | **Offering room** | The hole's in the middle, a metre and a half across. Curtains on the north and the south, still and full of holes, with a foot to be seen behind each. They can be walked through | The two behind them |
-| **Foot of the well** | They come down a ladder in the middle of a wet floor, with his coils for a ceiling and a drain beside them. The door is in the east wall. It opens towards the well and has the sign of a drop of water, as the key does. Over by the wall there's a bronze lid in the rock with no handle on it, which is the top of the nine's ladder | A rest |
+| **Foot of the well** | They come down a ladder between leaves of bronze bars that hang open, onto a wet floor, with his coils for a ceiling and a drain beside them. The door is in the east wall. It opens towards the well and has the sign of a drop of water, as the key does, and a lamp of glowing fungus over it | A rest |
 | **Quiet room** | A bed, a basin, the chest, the keepers' chain, the gate | A rest |
 | **The yard** | As above | The wamasu |
 | **Room of warriors** | The dead man and the shelf against the east wall, the nine with their bowls along the south wall. In the west wall a doorway 2.4 metres wide is stopped with red clay, damp at the foot. Behind it is the other half of the carving, where seven lie down, with the tablet at the end of it | A rest |
@@ -792,7 +812,7 @@ From the yard to the open air is about two minutes, and the last sight of the ho
 | Front | Climb the pyramid | No | The roof, at the bars over the well | Back down | Nothing |
 | Washing rooms | Turn back half way | No: 3 metres | Either end | The steps | Nothing |
 | Ledge | Fall at low, onto him | Yes: 18 metres onto wood | | The last save | |
-| Ledge | Jump at low, into the water beside him | No: 25 metres, into 3 metres of it. UESP says that water this deep breaks any fall. We try it on our own build | The well, with two big leeches in it | The stair's lowest arch | A look at the upper gallery, which is on the stair |
+| Ledge | Jump at low, into the water beside him | No: 25 metres, into 3 metres of it. UESP says that water this deep breaks any fall. We try it on our own build | The well, with the big leech in it | The stair's lowest arch | A look at the upper gallery, which is on the stair |
 | Ledge | Jump onto his head at high | No: 9 metres, about 10 health | His head | Down 6 to the upper gallery | Nothing |
 | Upper gallery | Fall at low | No: 3 metres onto his head, or 10 into the water | | The lower gallery, or the lowest arch | Nothing |
 | Bowl | Get out early | No | The gate's down and the water has spilt | Again | Nothing |
@@ -810,7 +830,7 @@ From the yard to the open air is about two minutes, and the last sight of the ho
 | The foot of the well | Leave the door open behind them | No | | The water shuts it. They open it again at low | Nothing |
 | The yard | Leave by Recall | No | Their Mark | They come back to a whole beast and a dry floor | Nothing |
 
-**Nobody is trapped.** From every state they can walk out of the front door without winning a fight, apart from the two rooms that lock. The checker played it. Every room that the brim leaves behind water has a bar inside its door, the hall of roots too, and the quiet room has the keepers' chain.
+**Nobody is trapped.** From every state they can walk out of the front door without winning a fight, apart from the two rooms that lock. The checker played it. Every slab that the water covers has a bar inside it, and so have the bars at the bottom of the well. The quiet room has the keepers' chain.
 
 **Joins.** The slime room's broken doorway comes out in the upper hall, next to his back. The ring brings them out at the ledge.
 
@@ -838,6 +858,7 @@ What becomes of a save, a death and a companion while he's moving is in "What co
 | At low it's dry inside him | At low the sheet in the well is four strips round him with nothing in the middle | The same switch | | The same |
 | They walk through him and over him, and so does whoever's after them | He's fixed stone as far as the game's concerned. The walking mesh is laid through his mouth at low and at high and over his head at the brim. A box that cuts the mesh stands in each, and script A takes it away for the height that he's at | Skyrim does it. Its bridges that draw back are linked to `CollisionMarker` boxes that `default2StateActivator` switches: `docs/research/skyrim/moving-things.md`, section 4. An enemy walking into him just after the switch is to be tried | | There's no mesh in him. Whoever can't get at the player for ten seconds goes back to their post and has all their health again |
 | **A companion comes along** | Script A puts them beside the player when the gate drops. The rest of the time they walk | Made of known parts. To be tried with the walking mesh in him | | They wait on the gallery until the player comes back |
+| The bars at the bottom are open at low and shut when he floats | Two of them: level, and hanging open. Script A switches them with his three places. They're the grilles that we hold, side by side, each with one solid sheet. The flap is the same as the bar inside a far door | The same switch | | The same |
 | The door at the foot is shut by the water | Script A shuts it whenever he isn't at low. While it's held, pressing it says that the water's leaning on it | The same switch | | The same |
 | Whoever followed the player into him is put back | Script A looks for anybody in him and sets them down at their own post, behind the shutter | Made of known parts | | They go when the floor does, and are back at their post the next time that the player comes in |
 | **The far doors** | Two of each: up, and down. Script A switches them with him, so none is ever seen to move as he comes. The arm is part of the slab's model: in, or out. The bar inside is a space that's walked or swum into, which opens the slab as a door and shuts it again after them | The switch is script A's. The space is the lever block | **The far door:** slab, arm and bar | The bar is pressed by hand, standing on the sill |
@@ -847,7 +868,7 @@ What becomes of a save, a death and a companion while he's moving is in "What co
 | The lever room's gate and shutter | The same gate twice, one small | As the lever | | The gate alone, with the slot bricked up |
 | Smooth stone that can't be climbed: the well, the raft hall, the front of the stage, the slime room, the yard | The lining is marked as moving scenery, which our climbing mod refuses | Read in its source: `docs/research/dungeon-design/puzzle-mechanics.md`, section 4. To be tried | The lining, shared by every dungeon | The mod refuses a wall that's a thing to be pressed, as well as one that's moving scenery (the same file). If both fail, we add a rule to our own copy of the mod, where it decides what will bear a climber. **One of the three has to work before this house is begun** |
 | Bars that nothing gets through | Grilles that we hold, each with one solid sheet to bump into | Ordinary. Whether Step Through Shadows goes by sight or by what's solid is to be tried | | The same. Nothing rests on it |
-| Swimming under a wall | A swim | Skyrim does it. Ten metres is the most we ask: `docs/research/skyrim/minor-place-promises.md` | | The same |
+| Swimming under a wall | A swim | Skyrim does it. Twelve metres is the most we ask, in 1: `docs/research/skyrim/minor-place-promises.md` | | The same |
 | The bowl | Two whole bowls, one level and one tipped and full. A space over the level one lifts the slab to the knee and drops it again. A fixed stone step behind it fills the gap until the slab is right up. A space a metre across at the rim beside the spout starts ten seconds and the sound of a bowl filling. Stepping out of it stops them, with the sound of a spill. At the end the two are swapped and the slab goes to the top and stays. The lean is a few centimetres, by swapping in a third bowl that leans west. All are the lever block: a space that's stood in, with a wait, that works a gate and a swap | Made of known parts. The lean is to be tried | **The bowl** | It doesn't lean. They hear and see the water reach it |
 | The picture on the gallery floor, and its stone | Stones of two colours in one floor piece. The floor is one thing that they press and the loose stone is another. Without the hook both say the same: "There's a slit in it, and nothing to lift it with." With it the floor says that there's rock under that one | Ordinary | **The picture floor** | The same |
 | Nests, roots and walls to climb | Ordinary fixed pieces | Our climbing mod | **The nest** | The same |
@@ -868,6 +889,7 @@ What becomes of a save, a death and a companion while he's moving is in "What co
 | The bones | `ArgonianSkeletonRace 0611CC`, standing | Skyrim does it. King of the Murkmire's fight this way in its own Xanmeers. We haven't read one of theirs with a bow, so that's to be tried | | The four archers throw spells that we hold, from the same places |
 | The leeches | Giant Leeches, `BW21_SmallLeechRace 000800` and `BW21_MediumLeechRace 000856`, with health set to 75 and the disease and the draining taken off our copy | Read: the records. They're made to fight in and out of water. To be tried | | They start on the steps |
 | The snake | `mihailsnakerace 92C9A0`, with health set to 75 and its poison set to a third of its bite over five seconds | Read: the record. Whether the snake stays on top of its root is to be tried | | The snake lies at the end of the lane below |
+| The slaughterfish | Skyrim's own, `EncSlaughterfish 020A02`, with its health set to 35 and its bite to 13 | Skyrim does it: they swim and fight in water. Whether they stay out of the gap in his side, where no walking mesh leads, is to be tried | | They follow. Then it's the same fight on the shelf, with air to fight in |
 | It strikes somebody who floats | A roof 5 metres over the floor | To be tried | | 4.5 metres |
 | The curtains | Torn cloth that hangs still and can be walked through. The egg's breaking, or a space in front of each curtain, sets the bones behind it on the player | Ordinary | | They stand in the open, at the two walls |
 | The ladder down his throat, the ladder up, the ring | Doors. The ring is one more, at the ladder's foot, which also tells script A to fill the well. He's switched on at the brim before they land on him, which goes with the water trial | Skyrim's own lifts and hatches are doors: `moving-things.md`, section 3, and `FarmBTrapdoor01`, `0E9E07` | | The same |
@@ -896,7 +918,7 @@ What becomes of a save, a death and a companion while he's moving is in "What co
 6. Step Through Shadows and telekinesis at a grille that's one solid sheet.
 7. A fall of 25 metres into 3 metres of water.
 8. The wamasu breaking off, walking to its hole and coming back. Its turning blows.
-9. The leeches following somebody out of the water and back in. The snake on top of its root.
+9. The leeches following somebody out of the water and back in. The slaughterfish keeping out of his side. The snake on top of its root.
 10. Argonian bones with a bow.
 11. Levitate under the yard's roof, with the wamasu below.
 
@@ -910,9 +932,9 @@ Marked by its designer, so these aren't a reviewer's. Fresh readers still have t
 | Pull | 10 | He's in sight from the ledge, and so is the great door. Every locked door carries the sign of its key |
 | The areas | 10 | Five parts that differ in shape, light and how you move |
 | The challenge | 10 | Eight puzzles with eight things to realise, and the whole house moves for the two big ones |
-| Enemies and bosses | 10 | The table. All eight puzzles work with the building empty |
+| Enemies and bosses | 10 | The table, with five kinds. All eight puzzles work with the building empty |
 | Traps and surprises | 10 | Five places with five answers, each with something to notice |
-| Making sense | 10 | Thirteen ways by a spell or a trick were found. One leaves out a swim, for two spells, and the owner allows it. The rest leave out nothing |
+| Making sense | 10 | Fourteen ways by a spell or a trick were found, and the second way to the bolt is one of them. None leaves out anything that has to be done |
 | Pace and length | 10 | 26 rooms and eight puzzles, in a band and at a stage that ask for 20 to 26 and 8 to 10 |
 | The story and the people | 10 | Everybody's race and sex is given. The bones have no names because nobody wrote them down |
 | The reward and the end | 10 | The sword, the last tablet and the ride. Two minutes to the open air |
@@ -928,4 +950,6 @@ Five rounds were read before this. Each design before it was mended or thrown ou
 - *Taken away:* the second row of feathers, the spare ropes and the hidden check on the knot, the ring in his head, the barking under the bars, the stool.
 - *Changed:* enemies follow into him, the boss begins again for whoever leaves, the yard's roof came down to 5 metres, the door at the foot opens towards the well, and the nests, the pegs and the store follow from how the water was used. A snake is new.
 
-**Round 8** is a second fresh walk, 26 faults. The brim stopped being a puzzle and is the bolt's reward, so there are eight. The bowl wants ten seconds of standing in one place. The maul is inside the slime. The bolt has two ways in, both meant. The hall of roots can be left at the brim. The kotu gava went. Nobody fresh has read it since.
+**Round 8** is a second fresh walk, 26 faults. The brim stopped being a puzzle and is the bolt's reward, so there are eight. The bowl wants ten seconds of standing in one place. The maul is inside the slime. The bolt has two ways in, both meant. The hall of roots can be left at the brim. The kotu gava went.
+
+**Round 9** is the last mends. Bronze bars lie across the bottom of the well while he floats, so nobody gets to the door there early. Two slaughterfish have the well, in place of a second big leech. The whole high floor is under water at the brim. The hook lifts the stone whether or not somebody has looked. Nobody fresh has read it since.
