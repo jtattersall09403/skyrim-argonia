@@ -318,7 +318,7 @@ facts:
     the sea. Nobody living knows where it is.
   from: t1
 - id: fact.mn05.guardian
-  claim: Something enormous, in coils, guards the Eye. It was there before the first carver came and she never saw a face.
+  claim: Something enormous, in coils, guards the Eye. It was there before the first carver came and the carver never saw a face.
   from: t1
 - id: fact.mn05.guardian-songs
   claim: The old songs have a beast at the Root that is older than the kings and lives behind the gate.

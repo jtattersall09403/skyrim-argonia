@@ -24,8 +24,8 @@ const maps = {
   kings: sheet(-7, -18, 40, 45, "The Kings' Floor", { light: .7, pools: [{ id: "well", level: -18 }] })
     .box(0, 0, 16, 17, -20, { pool: "well" }).box(2, 0, 12, 17, -11, { say: "the flat top of his head, 18 metres down" }).box(6, -3, 4, 3, 7)
     .box(2, 17, 12, 5, 7).box(6, 22, 4, 2, 7).box(15, 18, 4, 4, 7).box(14, 19, 1, 2, 7).box(-6, 17, 5, 9, (x, y) => y < 22 ? 7 : 7 - (y - 21) * .8).box(-1, 18, 3, 2, 7).box(1, -15, 14, 12, 7).box(15, -10, 1, 2, 7).box(16, -17, 12, 13, 7).box(21, -12, 2, 2, 7, bars(7, "a barred hole in the floor")).box(16, 6, 2, 2, 7).box(18, 3, 8, 9, 7).map(),
-  crown: sheet(-2, -4, 21, 27, "The Well, Full", { light: .8, pools: [{ id: "brim", level: 6 }] })
-    .box(0, 0, 16, 17, 0, { pool: "brim" }).box(2, 0, 12, 17, 7, { say: "the flat top of his head" }).box(7, 16, 7, 1, 7, bars(9, "his crest, carved feathers as high as a door")).box(2, 14, 6, 1, 7, bars(9, "a second row of feathers behind the first")).box(6, -3, 4, 3, 7).box(2, 17, 12, 5, 7).box(16, 6, 2, 2, 7).map(),
+  crown: sheet(-2, -4, 21, 27, "The Well, Full", { light: .8, pools: [{ id: "brim", level: 0 }] })
+    .box(0, 0, 16, 17, -7, { pool: "brim" }).box(2, 0, 12, 17, 7, { say: "the flat top of his head" }).box(7, 16, 7, 1, 7, bars(9, "his crest, carved feathers as high as a door")).box(2, 14, 6, 1, 7, bars(9, "a second row of feathers behind the first")).box(6, -3, 4, 3, 7).box(2, 17, 12, 5, 7).box(16, 6, 2, 2, 7).map(),
   eyes: sheet(3, 8, 11, 12, "Behind His Eyes", { light: .6, ceil: 3 }).box(5, 11, 7, 5, -5).box(5, 9, 1, 2, -6).map(),
   high: sheet(-34, -41, 57, 68, "The High Floor", { light: .3, pools: [{ id: "well", level: -9 }, { id: "raft", level: -9 }] }),
   low: sheet(-34, -36, 60, 63, "The Low Floor", { light: .3, pools: [{ id: "well", level: -18 }] }),
