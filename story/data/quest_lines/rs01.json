@@ -1,0 +1,50 @@
+{
+ "topic.rs01-riddle": {
+  "speaker": "npc.mn.vosh-leera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is it?",
+    "lines": [
+     "It is a riddle that boat crews tell about a real place. I heard it when I was a girl.",
+     "Two lamps burn on one broken tower, where the land ends in the south. Ships that follow the first lamp come home. Those that steer by the second are still there.",
+     "I've never worked out where the tower is. You travel further than I do. If you ever work it out, I would like to hear.",
+     "This is a side errand of my own and no business of the order's, so there is no hurry about it."
+    ],
+    "facts": [
+     "fact.rs01.riddle"
+    ]
+   }
+  ]
+ },
+ "topic.rs01-asks": {
+  "speaker": "npc.mn.vosh-leera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I am glad that you have come. I have something small to tell you, if you have the time."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.rs01-again": {
+  "speaker": "npc.mn.vosh-leera",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me the riddle again.",
+    "lines": [
+     "These are the words, as the boat crews say them.",
+     "Two lamps burn on one broken tower, where the land ends in the south. Ships that follow the first lamp come home. Those that steer by the second are still there.",
+     "You do not need to hurry over it."
+    ],
+    "facts": [
+     "fact.rs01.riddle"
+    ]
+   }
+  ]
+ }
+}

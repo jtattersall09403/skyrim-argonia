@@ -1,0 +1,219 @@
+{
+ "topic.hc00-relics": {
+  "speaker": "npc.hc00.varis",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who else in Thorn buys old things?",
+    "lines": [
+     "House Cardruhn does. They are a Dunmer trading family. They deal in rice, but they also buy Velothi pieces, the things that the first Dunmer here had buried with them in their tombs.",
+     "They pay more than the pots are worth. I know what the pots are worth, because I'm usually the one who has just been outbid. The man to see is Ervyn Cardruhn. He's the family's factor, so he does the buying and selling for it.",
+     "He also has a liking for anybody who can conjure. He asks them to show him a spell. I find that odd in a rice merchant.",
+     "By day he's at his stall in the market square, at the foot of the wide stair."
+    ],
+    "facts": [
+     "fact.hc00.pays",
+     "fact.hc00.conjurer"
+    ]
+   }
+  ]
+ },
+ "topic.hc00-mage-work": {
+  "speaker": "npc.hc00.felisa",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Is there any work for a mage in Thorn?",
+    "lines": [
+     "Not much, I'm afraid. But Ervyn Cardruhn likes a conjurer. He's the factor of House Cardruhn, a Dunmer trading family. A factor is the person who buys and sells for it.",
+     "The family buys old pieces out of tombs for more than they're worth. If you tell him that you can conjure, he'll ask you to show him.",
+     "Look for his stall in the market square, where the wide stair comes down.",
+     "I don't sell any conjuring spells myself. The mage at the Topal Bay Company's house in Gideon does."
+    ],
+    "facts": [
+     "fact.hc00.conjurer",
+     "fact.hc00.pays"
+    ]
+   }
+  ]
+ },
+ "topic.hc00-thorn-talk": {
+  "speaker": "npc.hc00.meesh-ralai",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do people talk about in Thorn?",
+    "lines": [
+     "When I tie up at the quay there, I mostly hear about House Cardruhn. They're a Dunmer trading family in the city. They have a factor, a man called Ervyn Cardruhn. That's the one who buys and sells for the family.",
+     "He buys old Velothi pieces, which are things out of Dunmer tombs. People there tell me that he gives more gold for a pot than it's worth.",
+     "He likes to meet a conjurer too. He'll ask to see a spell.",
+     "His stall is in Thorn's market square, at the bottom of a wide stair. If you want to go and see him, my raft will get you to Thorn for fifteen gold."
+    ],
+    "facts": [
+     "fact.hc00.pays",
+     "fact.hc00.conjurer"
+    ]
+   }
+  ]
+ },
+ "topic.hc00-talent": {
+  "speaker": "npc.hc.ervyn-cardruhn",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I have some talent for conjuring.",
+    "lines": [
+     "I am glad to hear it. I should like to see it for myself.",
+     "Please cast a conjuration here, in front of me. Choose any one that you like. Once I have seen it, we can talk."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "I have some talent for conjuring.",
+    "lines": [
+     "I can hear that you have only begun to learn. There's no shame in that, but I would sooner wait than see a conjuration go wrong beside my rice.",
+     "Practise your conjuring for a while and then come back to me. I shall be glad to see it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.hc00-shown": {
+  "speaker": "npc.hc.ervyn-cardruhn",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What did you think?",
+    "lines": [
+     "That was very good. I may have work for a person like you, because I need people who can conjure. The pay is good and you would have it in gold.",
+     "I buy and sell for House Cardruhn. We are a Dunmer trading family and a private one. Whatever you see in our house, and whatever you do for us, you must not talk about it in the city.",
+     "We also have no dealings with anyone who works for the Sisei-Xul, the Argonian healers who bury the dead.",
+     "You will have noticed that I haven't said what the work is. I am not going to. Will you work for the house?"
+    ],
+    "facts": [
+     "fact.hc00.rivals"
+    ],
+    "replies": [
+     "topic.hc00-sisei-xul",
+     "topic.hc00-accept",
+     "topic.hc00-not-yet"
+    ]
+   },
+   {
+    "variant": "fail",
+    "prompt": "What did you think?",
+    "lines": [
+     "I have not seen you conjure anything yet. I want to see you cast the spell yourself, close to where I am standing. A scroll will not do.",
+     "There is no hurry."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.hc00-accept": {
+  "speaker": "npc.hc.ervyn-cardruhn",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I'll work for you.",
+    "lines": [
+     "Then you are welcome in House Cardruhn.",
+     "I have nothing for you today. I will send for you when I have."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.hc00-not-yet": {
+  "speaker": "npc.hc.ervyn-cardruhn",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Not without knowing what the work is.",
+    "lines": [
+     "I understand. A careful person is worth more to me than a hasty one.",
+     "But I can't say any more to somebody from outside the house. If you change your mind, my offer still stands."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.hc00-sisei-xul": {
+  "speaker": "npc.hc.ervyn-cardruhn",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are the Sisei-Xul?",
+    "lines": [
+     "They are an order of Argonian healers. They also bury the dead and sing over them.",
+     "They think badly of anybody who deals in things from tombs. We do, so they think badly of us. They are entitled to their opinion.",
+     "Now, will you work for me?"
+    ],
+    "facts": [],
+    "replies": [
+     "topic.hc00-accept",
+     "topic.hc00-not-yet"
+    ]
+   }
+  ]
+ },
+ "topic.hc00-sisei-xul-member": {
+  "speaker": "npc.hc.ervyn-cardruhn",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are the Sisei-Xul?",
+    "lines": [
+     "It is the name of an order among the Argonians. Its healers bury their own dead and sing at the graveside.",
+     "They would like to see our house gone from this coast. If one of them asks you about us, say nothing."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.hc00-house": {
+  "speaker": "npc.hc.ervyn-cardruhn",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me about House Cardruhn.",
+    "lines": [
+     "My family used to look after the tombs of the Dres on this coast. The Dres are one of the great houses of Morrowind.",
+     "When the Dres went home to Morrowind, we stayed here with the tombs. Old things came out of them and were sold. We took over that trade.",
+     "We took our name from the tombs as well. A cardruhn is an ancestral tomb."
+    ],
+    "facts": [
+     "fact.hc00.history"
+    ]
+   }
+  ]
+ },
+ "topic.hc00-next": {
+  "speaker": "npc.hc.ervyn-cardruhn",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Is there any work for me?",
+    "lines": [
+     "Not today. We are a patient family and we don't hurry these things.",
+     "I will send for you when you are needed."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.hc00-member": {
+  "speaker": "npc.hc.ervyn-cardruhn",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "(greeting)",
+    "lines": [
+     "Good day to you. It is a pleasure to see one of our own."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

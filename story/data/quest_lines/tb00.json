@@ -1,0 +1,160 @@
+{
+ "topic.tb00-work-junia": {
+  "speaker": "npc.tb00.junia",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Is there any work to be had in Gideon?",
+    "lines": [
+     "There is, if you can fight. The Topal Bay Company is hiring swords. They're a merchant house on the harbour.",
+     "They pay in silver. They don't ask whose egg you came from. Anybody may go down to their house and ask."
+    ],
+    "facts": [
+     "fact.tb00.hiring"
+    ]
+   }
+  ]
+ },
+ "topic.tb00-work-titus": {
+  "speaker": "npc.tb00.titus",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Is there any work to be had in Gideon?",
+    "lines": [
+     "There is for anyone who's handy with a weapon. My family works for the Topal Bay Company, a merchant house on the harbour, and it's hiring swords.",
+     "I've sold bows and blades to some of the people who signed on. They get their pay in silver. The Company isn't particular about where anybody was hatched or born.",
+     "If you want to join them, ask at the Company's house. Go by daylight."
+    ],
+    "facts": [
+     "fact.tb00.hiring"
+    ]
+   }
+  ]
+ },
+ "topic.tb00-hiring": {
+  "speaker": "npc.tb.nuxal-tei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Is the Company hiring?",
+    "lines": [
+     "Yes. The Topal Bay Company is a merchant house. I am its factor, which means that I buy and sell for it. Anybody new comes to me first.",
+     "We want swords to guard our cargoes. Bramman's Brethren, the pirates of Topal Bay, have robbed too many of them.",
+     "The pay is silver. You get it after each job, when the work is done. I don't ask whose egg you came from, or what you did before.",
+     "We have one rule. There is no place in the Company for anyone who drinks with the Brethren. Do you want to be signed on?"
+    ],
+    "facts": [
+     "fact.tb00.hiring",
+     "fact.tb00.pirates"
+    ],
+    "replies": [
+     "topic.tb00-brethren",
+     "topic.tb00-sign",
+     "topic.tb00-not-yet"
+    ]
+   }
+  ]
+ },
+ "topic.tb00-sign": {
+  "speaker": "npc.tb.nuxal-tei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Yes. Sign me on.",
+    "lines": [
+     "Then you are a hireling of the Topal Bay Company. Everybody begins as one. You will be paid in silver for each job.",
+     "I have nothing for you yet. When I have, I'll send word to you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.tb00-not-yet": {
+  "speaker": "npc.tb.nuxal-tei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need to think about it.",
+    "lines": [
+     "That is sensible. The offer stands, so take the time that you need. I'm at my desk in the Company house for most of the day."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.tb00-brethren": {
+  "speaker": "npc.tb.nuxal-tei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are Bramman's Brethren?",
+    "lines": [
+     "They are pirates. They live on Aphon Isle, which is out in the bay. The Company has always had trouble with them.",
+     "Now you know who they are. Shall I sign you on?"
+    ],
+    "facts": [],
+    "replies": [
+     "topic.tb00-sign",
+     "topic.tb00-not-yet"
+    ]
+   }
+  ]
+ },
+ "topic.tb00-brethren-member": {
+  "speaker": "npc.tb.nuxal-tei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are Bramman's Brethren?",
+    "lines": [
+     "The pirates of Topal Bay. Their home is an island out there, called Aphon Isle. We have had trouble with them for as long as there has been a Company."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.tb00-company": {
+  "speaker": "npc.tb.nuxal-tei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me about the Topal Bay Company.",
+    "lines": [
+     "Gaius Cassena founded it in 4E 173. Before that, the elves of the Aldmeri Dominion had taken Leyawiin, the Imperial city at the far end of the Blackwood Road. In 4E 173 the road opened again.",
+     "He gave the Company the bay's name, because he meant to have the bay's trade. At that time the merchants in the city of Soulrest had it.",
+     "His daughter Opilia is our master now."
+    ],
+    "facts": [
+     "fact.tb00.history"
+    ]
+   }
+  ]
+ },
+ "topic.tb00-next": {
+  "speaker": "npc.tb.nuxal-tei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Is there any work for me?",
+    "lines": [
+     "Not yet, but I haven't forgotten you. You will hear from me when there is something for you to do."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.tb00-member": {
+  "speaker": "npc.tb.nuxal-tei",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Welcome, hireling. I have time for one of the Company's own."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "topic.rs02-riddle": {
+  "speaker": "npc.mn04.sesk-landing",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Where will you go now?",
+    "lines": [
+     "I will go down the river, as far as the rafts go. My debt to you is paid, but I would like to give you one more thing, a riddle.",
+     "I once travelled with a boat crew. They told it to me about a real place.",
+     "Eight chimneys stand in a row on an island, but there is no house under them. Foxes built it. One chimney smokes, and one is wide enough to be a door.",
+     "I have never seen the place. I don't know which island it is. It is a side errand, so it can wait until you have finished what you are doing."
+    ],
+    "facts": [
+     "fact.rs02.riddle"
+    ]
+   }
+  ]
+ },
+ "topic.rs02-again": {
+  "speaker": "npc.mn04.sesk-landing",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me the riddle again.",
+    "lines": [
+     "Listen, then. I will say it as the crew said it to me.",
+     "Eight chimneys stand in a row on an island, but there is no house under them. Foxes built it. One chimney smokes, and one is wide enough to be a door.",
+     "Finish your other work first. The riddle can wait."
+    ],
+    "facts": [
+     "fact.rs02.riddle"
+    ]
+   }
+  ]
+ }
+}

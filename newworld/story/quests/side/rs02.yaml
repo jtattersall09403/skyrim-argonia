@@ -50,7 +50,7 @@ truth:
   what: Sesk knows the riddle from a boat crew she once travelled with. She has never seen the place.
 facts:
 - id: fact.rs02.riddle
-  claim: "Eight chimneys stand in a row on an island, and there is no house under them. Foxes built it. One chimney smokes, and one is wide enough to be a door."
+  claim: "Eight chimneys stand in a row on an island, but there is no house under them. Foxes built it. One chimney smokes, and one is wide enough to be a door."
   from: t2
 cast:
 - id: npc.mn04.sesk-landing
