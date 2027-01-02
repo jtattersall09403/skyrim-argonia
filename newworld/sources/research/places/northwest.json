@@ -2785,7 +2785,7 @@
     },
     {
      "aspect": "under",
-     "text": "The drowned road goes on along the river bed, a short dive down, past carts, bones in Legion armour and a black coach. The gatehouse at its end stands up out of the river. Its upper room is dry.",
+     "text": "The drowned road goes on along the river bed, a short dive down, past carts, bones in Legion armour and a black coach. The gatehouse at its end stands out of the river, with a dry upper room. A winch there lowers the bridge's lifting span for carts to cross.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2821,6 +2821,14 @@
     },
     {
      "rests": "A wet season undercut the eastern piers, so that half of the bridge has stayed under water."
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/moving-things.md",
+      "locator": "story/lore/topics/moving-things.md"
+     },
+     "rests": "Imperial forts have drawbridges and gates that levers work. A lifting span in this bridge is ours."
     }
    ],
    "gives": [
@@ -2911,6 +2919,12 @@
      "house hung under an arch, in four kinds",
      "drowned road with carts and coach",
      "gatehouse, half drowned"
+    ],
+    "blocks": [
+     {
+      "what": "a lifting span that the player lowers from the gatehouse once, and that stays down",
+      "example": "Skyrim's drawbridge at Whiterun (docs/research/skyrim/moving-things.md, kind 2)"
+     }
     ]
    },
    "demographics": {

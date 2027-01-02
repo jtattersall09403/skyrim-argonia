@@ -5544,7 +5544,7 @@
     },
     {
      "aspect": "under",
-     "text": "The lowest gallery goes on into the ground. It leads by an old mine-mouth to the place where the rising began. Young warriors have their trial there. Imperial numbers are still cut on the props, with the marks of the families who burned them beside each one.",
+     "text": "The lowest gallery goes on into the ground. It leads by an old mine-mouth to the place where the rising began. Young warriors have their trial there. From a beam beside the fire, eggs are lowered down the shaft to the Hist in a basket on a rope of living vine. It is the work that an ore hoist did for the Empire. A visitor who works the rope sends the basket down or brings it up. Imperial numbers are still cut on the props, with the marks of the families who burned them beside each one.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5630,6 +5630,14 @@
       "locator": "Lore:Hist",
       "url": "https://en.uesp.net/wiki/Lore:Hist"
      }
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/moving-things.md",
+      "locator": "story/lore/topics/moving-things.md"
+     },
+     "rests": "Flint vine is strong enough to haul heavy loads. Lowering eggs on it down a mine shaft is ours."
     }
    ],
    "gives": [
@@ -5722,6 +5730,12 @@
      "reed panel between props",
      "open shaft with galleries on it",
      "headframe with a fire basket"
+    ],
+    "blocks": [
+     {
+      "what": "a basket on a vine rope that goes down the shaft and comes up again, with nobody in it",
+      "example": "the lever that moves a piece between two places (docs/research/skyrim/moving-things.md, kind 2)"
+     }
     ]
    },
    "terrain_needs": [
@@ -5751,16 +5765,16 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Five black wheels stand along the river at Kharaxos, each as high as a watchtower. They drained the Empire's mines until the tribes burned them. The Mine-Burners brought the wheels here and built their halls between the spokes. The largest stands over a much older mine.",
+   "summary": "Five black wheels stand along the river at Kharaxos, each as high as a watchtower. They drained the Empire's mines until the tribes burned them. The Mine-Burners brought the wheels here and built their halls between the spokes of four. The largest stands over a much older mine.",
    "notes": [
     {
      "aspect": "look",
-     "text": "The wheels stand upright in a row with their feet in the river. They are charred black and bound in rust. Plank floors run from spoke to spoke with reed walls between them, so each wheel is a round house of four floors. Fires burn at the hubs. Walkways lead from one rim to the next. Herbs grow in the old buckets. A market deck lies along the water below, and a fence of burnt stakes guards the land side.",
+     "text": "The wheels stand upright in a row with their feet in the river. They are charred black and bound in rust. In four of them plank floors run from spoke to spoke with reed walls between, so that each is a round house of four storeys. The smallest stands bare at the end of the row and can still turn. Fires burn at the hubs. Walkways lead from one rim to the next. Herbs grow in the old buckets. A market deck lies along the water below, and a fence of burnt stakes guards the land side.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The largest wheel stands over a square pit. A ramp goes down it to an older mine, whose round galleries are flooded at the far end. Iron can still be dug from the nearer ones. The Mine-Burners leave a burnt stake at the pit's mouth each year.",
+     "text": "The largest wheel stands over a square pit. A ramp goes down it to an older mine, whose round galleries are flooded at the far end. Iron can still be dug from the nearer ones. Whoever sets the smallest wheel going in the river makes it pump the far galleries dry. There is better iron in them, with what the first miners left behind. The Mine-Burners leave a burnt stake at the pit's mouth each year.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5846,6 +5860,14 @@
       "title": "story/lore/extrapolation/argonia-4e201-state.md",
       "locator": "§10 the spine"
      }
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/moving-things.md",
+      "locator": "story/lore/topics/moving-things.md"
+     },
+     "rests": "No text says that wheels drained the Empire's mines, or that any pump stands in Black Marsh. Both are ours."
     }
    ],
    "gives": [
@@ -5866,7 +5888,7 @@
     },
     {
      "kind": "ore-vein",
-     "detail": "iron ore in the pit under the largest wheel",
+     "detail": "iron ore in the pit under the largest wheel, and more of it in the far galleries once they are dry",
      "count": 3
     },
     {
@@ -5893,6 +5915,11 @@
      "count": 1,
      "kind": "armour-workbench",
      "detail": "at the hub of the first wheel"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the first miners' tools and silver, left in the far galleries that the smallest wheel pumps dry",
+     "count": 1
     }
    ],
    "made": {
@@ -5924,6 +5951,16 @@
      "hub hearth",
      "walk from rim to rim",
      "rim bucket planted with herbs"
+    ],
+    "blocks": [
+     {
+      "what": "a wheel that starts to turn and stays turning",
+      "example": "Skyrim's water wheels (docs/research/skyrim/moving-things.md, kind 1)"
+     },
+     {
+      "what": "water in a closed gallery that goes down once, from full to dry",
+      "example": "the rooms of Nchardak (docs/research/skyrim/moving-things.md, kind 5)"
+     }
     ]
    },
    "terrain_needs": [

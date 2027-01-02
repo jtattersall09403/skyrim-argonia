@@ -194,8 +194,9 @@ and weather, light and sound records. The engine does not have these, so no note
 - People: no routine beyond AI packages (rest, eat, work, sandbox, patrol at set hours). No crowds that trade with
   each other and no prices that move with supply.
 - Creatures: no herds that migrate and no breeding. Foes respawn only when a cell resets.
-- Building: nothing is built or destroyed during play except by enabling and disabling placed references. No
-  machine works: no winch, crane, diving bell, lift or moving ship.
+- Building: nothing is built or destroyed during play except by enabling and disabling placed references. A
+  winch, hoist, lift, gate or wheel works only where the record's `made.blocks` has the part it waits for, as
+  places-of-wonder rule 10 says; no ship sails.
 - Structure: every building, interior, cellar, tunnel or flooded hall a note names is in the place's design
   (its `made`) and can be made from its kits, or is in its source place; nothing contradicts the record's `siting`.
 

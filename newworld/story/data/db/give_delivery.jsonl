@@ -543,7 +543,7 @@
 {"place_id":"homestead-29-m88","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing off the rocks)"}
 {"place_id":"homestead-29-m88","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs among the nets in the cave)"}
 {"place_id":"homestead-29-m88","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a sea-chest from the first house, burst open on the cave floor)"}
-{"place_id":"icalca","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: a tome of Invisibility, in the lowest bell)"}
+{"place_id":"icalca","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: a tome of Invisibility, in a sealed case in the lowest bell, which the scholars open once the winch has lifted it)"}
 {"place_id":"icalca","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-bookseller: mission books and tracts that the scholars have finished with, some of which teach a skill)"}
 {"place_id":"icalca","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: Illusion tomes to Apprentice, with scrolls of calm and of fear that the scholars write out while the buyer waits)"}
 {"place_id":"icalca","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a great crocodile shut in the lowest bell, and two more about the sleeves)"}
@@ -689,12 +689,13 @@
 {"place_id":"kharaxos","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: a boatman at the market deck)"}
 {"place_id":"kharaxos","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the metal-trader and the smiths at the first wheel, who sell heavy iron and steel armour, war hammers, picks and ingots and temper a customer's weapon)"}
 {"place_id":"kharaxos","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (smelter: at the hub of the first wheel)"}
-{"place_id":"kharaxos","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron ore in the pit under the largest wheel)"}
+{"place_id":"kharaxos","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron ore in the pit under the largest wheel, and more of it in the far galleries once they are dry)"}
 {"place_id":"kharaxos","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: a stall on the market deck: fish, iron tools and torches, healing herbs and tin from Oeneas)"}
 {"place_id":"kharaxos","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: basin fish at the market jetty)"}
 {"place_id":"kharaxos","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Smithing trainer, the metal-trader)"}
 {"place_id":"kharaxos","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: at the hub of the first wheel)"}
 {"place_id":"kharaxos","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: at the hub of the first wheel)"}
+{"place_id":"kharaxos","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the first miners' tools and silver, left in the far galleries that the smallest wheel pumps dry)"}
 {"place_id":"khariton","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Kedge, a boat's anchor hafted as a warhammer, which can paralyse what it hits, on two pegs at the end of the quay)"}
 {"place_id":"khariton","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a voriplasm in the flooded quay under the hulls)"}
 {"place_id":"khariton","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Blackguards walking the decks in pairs)"}
@@ -1181,7 +1182,7 @@
 {"place_id":"outpost-23-m64","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the guards sell soup, water, dried fish and bread, and take bets on the beasts in the pit)"}
 {"place_id":"outpost-23-m64","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: a pair of giant snakes beside the well after dark)"}
 {"place_id":"outpost-23-m64","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a locked chest on the stone-carver's abandoned cart beyond the well, with carved amber and a moonstone)"}
-{"place_id":"outpost-23-m64","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the purse for whoever goes down into the pit and wins)"}
+{"place_id":"outpost-23-m64","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the purse for whoever goes down into the pit and wins, larger for each beast beaten)"}
 {"place_id":"outpost-25-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: a lord of Thorn's hunting bow, whose arrows drain magicka, in the hoard on the root floor)"}
 {"place_id":"outpost-25-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: robbers of the Thorn road on the root floor)"}
 {"place_id":"outpost-25-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the chest of silver addressed to a house in Thorn)"}

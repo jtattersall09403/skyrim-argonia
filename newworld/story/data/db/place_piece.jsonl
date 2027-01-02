@@ -194,6 +194,7 @@
 {"place_id":"icalca","seq":1,"kind":"piece","piece":"round raft base"}
 {"place_id":"icalca","seq":2,"kind":"piece","piece":"hung bell, outside and inside, and one with an open foot"}
 {"place_id":"icalca","seq":3,"kind":"piece","piece":"woven sleeve stair, whole and torn"}
+{"place_id":"icalca","seq":4,"kind":"block","piece":"a winch that lifts a hung bell out of the lake to the level of the rafts, where it stays; the player stands on the planks","example":"the lever that raises a gate, and a piece moved between two places (docs/research/skyrim/moving-things.md, kind 2)"}
 {"place_id":"imperial-ruin-14-m109","seq":0,"kind":"piece","piece":"stack of furniture as a wall, in four storeys"}
 {"place_id":"imperial-ruin-14-m109","seq":1,"kind":"piece","piece":"wardrobe with a way through its back"}
 {"place_id":"imperial-ruin-14-m109","seq":2,"kind":"piece","piece":"rotting lowest storey on wedges"}
@@ -229,6 +230,7 @@
 {"place_id":"jarecai","seq":1,"kind":"piece","piece":"reed panel between props"}
 {"place_id":"jarecai","seq":2,"kind":"piece","piece":"open shaft with galleries on it"}
 {"place_id":"jarecai","seq":3,"kind":"piece","piece":"headframe with a fire basket"}
+{"place_id":"jarecai","seq":4,"kind":"block","piece":"a basket on a vine rope that goes down the shaft and comes up again, with nobody in it","example":"the lever that moves a piece between two places (docs/research/skyrim/moving-things.md, kind 2)"}
 {"place_id":"joxhi","seq":0,"kind":"piece","piece":"pit wall section with a house front"}
 {"place_id":"joxhi","seq":1,"kind":"piece","piece":"clay pillar with a broken side"}
 {"place_id":"joxhi","seq":2,"kind":"piece","piece":"neck of clay"}
@@ -248,6 +250,8 @@
 {"place_id":"kharaxos","seq":2,"kind":"piece","piece":"hub hearth"}
 {"place_id":"kharaxos","seq":3,"kind":"piece","piece":"walk from rim to rim"}
 {"place_id":"kharaxos","seq":4,"kind":"piece","piece":"rim bucket planted with herbs"}
+{"place_id":"kharaxos","seq":5,"kind":"block","piece":"a wheel that starts to turn and stays turning","example":"Skyrim's water wheels (docs/research/skyrim/moving-things.md, kind 1)"}
+{"place_id":"kharaxos","seq":6,"kind":"block","piece":"water in a closed gallery that goes down once, from full to dry","example":"the rooms of Nchardak (docs/research/skyrim/moving-things.md, kind 5)"}
 {"place_id":"khariton","seq":0,"kind":"piece","piece":"hull sunk to the rail in turf, with a trunk through it"}
 {"place_id":"khariton","seq":1,"kind":"piece","piece":"cypress with metal wire in its crown"}
 {"place_id":"khariton","seq":2,"kind":"piece","piece":"fieldstone quay arch, silted, with a root ceiling"}
@@ -264,6 +268,7 @@
 {"place_id":"korydon","seq":2,"kind":"piece","piece":"hung deck, level and sloping"}
 {"place_id":"korydon","seq":3,"kind":"piece","piece":"hung round house"}
 {"place_id":"korydon","seq":4,"kind":"piece","piece":"casting pit with a bell mould, dry and drowned"}
+{"place_id":"korydon","seq":5,"kind":"block","piece":"a basket lift with the player in it, which stops at the pool and at three levels; it waits for our own plugin, and until then the screen goes dark and the player arrives at the next level","example":"Skyrim's Dwemer lifts, which are doors (docs/research/skyrim/moving-things.md, kind 3)"}
 {"place_id":"kothringi-ruin-m12-m93","seq":0,"kind":"piece","piece":"column in eight heights with an eye for a rope"}
 {"place_id":"kothringi-ruin-m12-m93","seq":1,"kind":"piece","piece":"metal rope, taut, slack and snapped"}
 {"place_id":"kothringi-ruin-m12-m93","seq":2,"kind":"piece","piece":"stage"}
@@ -492,6 +497,7 @@
 {"place_id":"outpost-23-m64","seq":0,"kind":"piece","piece":"great iron cage in ribs, dome and floor grate"}
 {"place_id":"outpost-23-m64","seq":1,"kind":"piece","piece":"beast pen with an iron gate, in two heights"}
 {"place_id":"outpost-23-m64","seq":2,"kind":"piece","piece":"ring of pit benches"}
+{"place_id":"outpost-23-m64","seq":3,"kind":"block","piece":"a pen gate that the player opens with a lever or a chain, one to each beast","example":"Skyrim's portcullis and lever (docs/research/skyrim/moving-things.md, kind 2)"}
 {"place_id":"outpost-25-m71","seq":0,"kind":"piece","piece":"wind-flattened cypress crown"}
 {"place_id":"outpost-25-m71","seq":1,"kind":"piece","piece":"trunk with a grown stair"}
 {"place_id":"outpost-25-m71","seq":2,"kind":"piece","piece":"grown deck in three lengths"}
@@ -642,6 +648,7 @@
 {"place_id":"peak-m4-m90","seq":1,"kind":"piece","piece":"tall cairn set with glass beads, four shapes"}
 {"place_id":"peak-m4-m90","seq":2,"kind":"piece","piece":"cavern wall set with beads"}
 {"place_id":"peak-m4-m90","seq":3,"kind":"piece","piece":"bronze vault gate"}
+{"place_id":"peak-m4-m90","seq":4,"kind":"block","piece":"a hoist basket that goes from the summit to the floor of the cavern; whether the player rides in it, which waits for our own plugin, is settled when the place is built","example":"Skyrim's Dwemer lifts for the plain form, a fade to black (docs/research/skyrim/moving-things.md, kind 3)"}
 {"place_id":"percar-scar","seq":0,"kind":"piece","piece":"lifted slab of crust, as long as a ship, with four ledges cut in its face for fires"}
 {"place_id":"percar-scar","seq":1,"kind":"piece","piece":"cracked black plates of ground"}
 {"place_id":"percar-scar","seq":2,"kind":"piece","piece":"baked peat wall and roof for the hollow"}
@@ -649,6 +656,7 @@
 {"place_id":"quarry-m14-m107","seq":1,"kind":"piece","piece":"heap of thrown-down statues that can be walked over"}
 {"place_id":"quarry-m18-m109","seq":0,"kind":"piece","piece":"plank floor wedged between two walls, in eleven dressings"}
 {"place_id":"quarry-m18-m109","seq":1,"kind":"piece","piece":"red rock walls of a crack"}
+{"place_id":"quarry-m18-m109","seq":2,"kind":"block","piece":"a hoist with the player on it, past eleven floors and through a hole; it waits for our own plugin, and until then the screen goes dark and the player arrives","example":"Skyrim's Dwemer lifts, which are doors (docs/research/skyrim/moving-things.md, kind 3)"}
 {"place_id":"renhu","seq":0,"kind":"piece","piece":"round clay mound in three sizes"}
 {"place_id":"renhu","seq":1,"kind":"piece","piece":"causeway, level, sloping and sunken"}
 {"place_id":"renhu","seq":2,"kind":"piece","piece":"feeding stone"}
@@ -686,6 +694,7 @@
 {"place_id":"slough-point","seq":2,"kind":"piece","piece":"house hung under an arch, in four kinds"}
 {"place_id":"slough-point","seq":3,"kind":"piece","piece":"drowned road with carts and coach"}
 {"place_id":"slough-point","seq":4,"kind":"piece","piece":"gatehouse, half drowned"}
+{"place_id":"slough-point","seq":5,"kind":"block","piece":"a lifting span that the player lowers from the gatehouse once, and that stays down","example":"Skyrim's drawbridge at Whiterun (docs/research/skyrim/moving-things.md, kind 2)"}
 {"place_id":"soulrest","seq":0,"kind":"piece","piece":"Palace dome and front"}
 {"place_id":"soulrest","seq":1,"kind":"piece","piece":"avenue stair with statue plinths"}
 {"place_id":"soulrest","seq":2,"kind":"piece","piece":"ministry front with columns, sound and ruined"}
@@ -808,6 +817,8 @@
 {"place_id":"uluo","seq":2,"kind":"piece","piece":"well through the ground, seen from above and below"}
 {"place_id":"uluo","seq":3,"kind":"piece","piece":"bundled reed house, five sizes"}
 {"place_id":"uluo","seq":4,"kind":"piece","piece":"underside of the town with ropes and nets"}
+{"place_id":"uluo","seq":5,"kind":"block","piece":"a bed of reed that rises and falls where it is moored, with nobody living on it","example":"Skyrim's moored boats (docs/research/skyrim/moving-things.md, kind 4)"}
+{"place_id":"uluo","seq":6,"kind":"block","piece":"a leaf-shaped vane that turns on its pole","example":"Skyrim's windmill sails (docs/research/skyrim/moving-things.md, kind 1)"}
 {"place_id":"umpholo","seq":0,"kind":"piece","piece":"chapel wall stained with flood lines, three heights"}
 {"place_id":"umpholo","seq":1,"kind":"piece","piece":"gable with an empty round window"}
 {"place_id":"umpholo","seq":2,"kind":"piece","piece":"crypt shelf with folded robes and books"}

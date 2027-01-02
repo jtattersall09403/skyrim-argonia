@@ -494,12 +494,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The pillars are as tall as big trees and stand in a ring. Over the cattails they look like the points of a crown. The ropes run from pillar to pillar at three heights and dip toward the middle. Decks lie on them. Houses like upturned baskets hang under the decks with lamps in their windows. Copper chimes hang at every crossing. Broad stairs wind up the four thickest pillars. Through the gaps between the planks a walker sees the crown of the Hist, and below it black water. On the north side the decks slope and the lamps are out.",
+     "text": "The pillars are as tall as big trees and stand in a ring. Over the cattails they look like the points of a crown. The ropes run from pillar to pillar at three heights and dip toward the middle. Decks lie on them. Houses like upturned baskets hang under the decks with lamps in their windows. Copper chimes hang at every crossing. Broad stairs wind up the four thickest pillars. Through the gaps between the planks a walker sees the crown of the Hist, and below it black water. On the north side the decks slope, the lamps are out and the basket is broken. People left the houses there in a hurry. A climber can get to what they left.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The Kothringi cut their casting pits round the edge of the pool. Water has filled them since, and old moulds lie on the bottom. The rootworm comes up in a root pool beside the Hist's islet. A low door in the oldest pillar leads down to a round chamber where the Kothringi dead lie. Its walls are set with glass beads.",
+     "text": "The Kothringi cut their casting pits round the edge of the pool. Water has filled them since, and old moulds lie on the bottom. The rootworm comes up in a root pool beside the Hist's islet. A basket with a counterweight goes up from the pool to all three levels of the town. A visitor may ride it, which saves the long climb, as only four of the pillars have stairs. A low door in the oldest pillar leads down to a round chamber where the Kothringi dead lie. Its walls are set with glass beads.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -572,6 +572,14 @@
       "title": "Settlement people and hooks reasoned from the place's kind, culture and neighbours on the PT map (cultures.json; state §10.2, §10.3)",
       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
      }
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/moving-things.md",
+      "locator": "story/lore/topics/moving-things.md"
+     },
+     "rests": "Old Argonian temples have weights on pulleys. A basket that carries people by one is ours."
     }
    ],
    "gives": [
@@ -724,6 +732,12 @@
      "hung deck, level and sloping",
      "hung round house",
      "casting pit with a bell mould, dry and drowned"
+    ],
+    "blocks": [
+     {
+      "what": "a basket lift with the player in it, which stops at the pool and at three levels; it waits for our own plugin, and until then the screen goes dark and the player arrives at the next level",
+      "example": "Skyrim's Dwemer lifts, which are doors (docs/research/skyrim/moving-things.md, kind 3)"
+     }
     ]
    },
    "terrain_needs": [
@@ -5423,12 +5437,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The summit is bald and dry. The hoist has an iron hook. The lip of the crack is grooved where ropes ran over it. Straight wires of twisted metal go down from the hoist to a ring of stone posts. Their beads click in the wind and flash in the sun. Mourners' steps go down one side of the crack.",
+     "text": "The summit is bald and dry. The hoist has an iron hook and a basket. The lip of the crack is grooved where ropes ran over it. Straight wires of twisted metal go down from the hoist to a ring of stone posts. Their beads click in the wind and flash in the sun. Mourners' steps go down one side of the crack.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Cairns taller than a man crowd a cavern as wide as the hill. Beads are set in them and in the walls. They shine only where a torch is carried close. The headmen lie at the far end, in a vault with a bronze gate.",
+     "text": "The basket still goes down, among cairns taller than a man. Beads are set in them and in the walls. They shine only where a torch is carried close. The headmen lie at the far end, in a vault with a bronze gate.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5473,6 +5487,14 @@
     },
     {
      "rests": "the cairns stand in a cavern that was the ridge's special burial place"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/moving-things.md",
+      "locator": "story/lore/topics/moving-things.md"
+     },
+     "rests": "No text has a Kothringi hoist. This one is ours."
     }
    ],
    "gives": [
@@ -5528,7 +5550,13 @@
      "cavern wall set with beads",
      "bronze vault gate"
     ],
-    "brief": "Moving: the hoist's basket still goes down into the cavern. Whether a person can ride in it is settled when the place is built."
+    "brief": "Moving: the hoist's basket still goes down into the cavern. Whether a person can ride in it is settled when the place is built.",
+    "blocks": [
+     {
+      "what": "a hoist basket that goes from the summit to the floor of the cavern; whether the player rides in it, which waits for our own plugin, is settled when the place is built",
+      "example": "Skyrim's Dwemer lifts for the plain form, a fade to black (docs/research/skyrim/moving-things.md, kind 3)"
+     }
+    ]
    },
    "terrain_needs": [
     {

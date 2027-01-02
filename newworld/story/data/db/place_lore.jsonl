@@ -270,6 +270,7 @@
 {"place_id":"icalca","seq":1,"source_id":"dossier-story-lore-topics-loading-facts-md-300","rests":"the temple of Mara at Umpholo and its excellent books"}
 {"place_id":"icalca","seq":2,"source_id":"dossier-story-lore-topics-loading-facts-md-43","rests":"rubber made from Hist sap"}
 {"place_id":"icalca","seq":3,"rests":"The books are stored in sealed bells of air under the lake, because damp rots paper."}
+{"place_id":"icalca","seq":4,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"Old Argonian temples have weights on pulleys. A winch that lifts a bell of air is ours."}
 {"place_id":"imperial-ruin-14-m109","seq":0,"source_id":"dossier-story-lore-lilmoth-md","locator":"The rogue Hist and the 4E catastrophe","rests":"The An-Xileel looted Lilmoth's Old Imperial Quarter."}
 {"place_id":"imperial-ruin-14-m109","seq":1,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Apex and set-piece creatures","rests":"Voriplasm is a moving pool of green slime that leaves small bones behind it."}
 {"place_id":"imperial-ruin-14-m109","seq":2,"rests":"The loot has become three walls of a broken fort."}
@@ -349,6 +350,7 @@
 {"place_id":"jarecai","seq":6,"source_id":"dossier-10-the-spine"}
 {"place_id":"jarecai","seq":7,"source_id":"uesp-lore-soulrest"}
 {"place_id":"jarecai","seq":8,"source_id":"uesp-lore-hist"}
+{"place_id":"jarecai","seq":9,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"Flint vine is strong enough to haul heavy loads. Lowering eggs on it down a mine shaft is ours."}
 {"place_id":"joxhi","seq":0,"source_id":"dossier-story-lore-topics-loading-facts-md-55","rests":"a living town on the flooded ruin of an Ayleid one"}
 {"place_id":"joxhi","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md-95","rests":"the Barsaebic Ayleids, exiles who built in this country"}
 {"place_id":"joxhi","seq":2,"source_id":"dossier-story-lore-topics-material-culture-md-72","rests":"red clay and common pottery"}
@@ -378,6 +380,7 @@
 {"place_id":"kharaxos","seq":6,"source_id":"uesp-lore-kothringi"}
 {"place_id":"kharaxos","seq":7,"source_id":"uesp-lore-knahaten-flu"}
 {"place_id":"kharaxos","seq":8,"source_id":"dossier-10-the-spine"}
+{"place_id":"kharaxos","seq":9,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"No text says that wheels drained the Empire's mines, or that any pump stands in Black Marsh. Both are ours."}
 {"place_id":"khariton","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md-30","rests":"The ships. Kothringi builders gave theirs a shallow draught and a sail, for swamp and coast alike."}
 {"place_id":"khariton","seq":1,"source_id":"dossier-story-lore-topics-lost-peoples-md-29","rests":"The wire in the trees. The Kothringi wove metal strands into their rope."}
 {"place_id":"khariton","seq":2,"rests":"Kothringi ships were made for swamps and coasts. Here the river moved in the plague year with no crews left to follow it, so a whole fleet stands in turf."}
@@ -400,6 +403,7 @@
 {"place_id":"korydon","seq":4,"source_id":"extrapolation-newworld-sources-research-cultures-json","locator":"oxblood"}
 {"place_id":"korydon","seq":5,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Kothringi"}
 {"place_id":"korydon","seq":6,"source_id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md"}
+{"place_id":"korydon","seq":7,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"Old Argonian temples have weights on pulleys. A basket that carries people by one is ours."}
 {"place_id":"kothringi-ruin-m12-m93","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","rests":"The Kothringi made metal rope and played bow-harps. They hung hundreds of tin and copper chimes."}
 {"place_id":"kothringi-ruin-m12-m93","seq":1,"rests":"At Kyrenos they built a music-hall in the shape of a bow-harp and let the wind play it."}
 {"place_id":"kothringi-ruin-m12-m93","seq":2,"source_id":"map-cell-16-10"}
@@ -634,6 +638,7 @@
 {"place_id":"outpost-23-m64","seq":0,"source_id":"dossier-story-lore-gideon-md-45","rests":"an arena was dug beneath Gideon for fights"}
 {"place_id":"outpost-23-m64","seq":1,"source_id":"dossier-story-lore-topics-fauna-hazards-md-19","rests":"giant snakes"}
 {"place_id":"outpost-23-m64","seq":2,"rests":"The beast cage over such a pit has become a bedroom, because giant snakes hunt the road at night."}
+{"place_id":"outpost-23-m64","seq":3,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"Imperial forts over the border in Cyrodiil have gates that levers and chains work."}
 {"place_id":"outpost-25-m71","seq":0,"source_id":"dossier-story-lore-topics-material-culture-md","locator":"The grown-root kit","rests":"The people of the interior do not build a house but train one, grafting living limbs into walls, floors and stairs."}
 {"place_id":"outpost-25-m71","seq":1,"source_id":"uesp-lore-black-marsh","rests":"Cypress grows in the marsh."}
 {"place_id":"outpost-25-m71","seq":2,"rests":"The trained house stands at a cliff's edge, because hides dry in the wind there."}
@@ -782,6 +787,7 @@
 {"place_id":"peak-m4-m90","seq":0,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Kothringi","rests":"the Kothringi buried their dead in cairns adorned with glass beads"}
 {"place_id":"peak-m4-m90","seq":1,"source_id":"dossier-story-lore-topics-kothringi-md","locator":"1. How they built","rests":"their rope of woven metal strands"}
 {"place_id":"peak-m4-m90","seq":2,"rests":"the cairns stand in a cavern that was the ridge's special burial place"}
+{"place_id":"peak-m4-m90","seq":3,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"No text has a Kothringi hoist. This one is ours."}
 {"place_id":"percar-scar","seq":0,"source_id":"dossier-story-lore-topics-fauna-hazards-md","locator":"Everyday hazards","rests":"the burning ground: \"vents of burning swamp gas began erupting from the earth below. As the gas below the surface burned, it would eventually explode\""}
 {"place_id":"percar-scar","seq":1,"source_id":"dossier-story-lore-soulrest-md","locator":"Sweep addendum","rests":"the reach of the Great Burn, whose underground fires came as far as Soulrest"}
 {"place_id":"percar-scar","seq":2,"rests":"What is left of the blast is ours. The fire had baked the crust hard, so it was thrown up in one slab, and the gas still burns along the break."}
@@ -790,6 +796,7 @@
 {"place_id":"quarry-m14-m107","seq":2,"rests":"The way that it goes is ours. Its builders wanted a grave for the statues of their old worship, so this xanmeer was dug down and not raised."}
 {"place_id":"quarry-m18-m109","seq":0,"source_id":"uesp-lore-argonian","locator":"quoted in docs/research/places-of-wonder.md","rests":"the way of life: \"Some strange and reclusive Argonians take on troglophile lifestyles, living in underground caves\""}
 {"place_id":"quarry-m18-m109","seq":1,"rests":"The maker of the cave is ours. One family of stonecutters has followed a thin upright seam down for eleven generations and lives in the space that they leave. They cut into the rock and raise nothing in stone. That their stone faced the palace in Soulrest is ours too."}
+{"place_id":"quarry-m18-m109","seq":2,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"The Empire cut mines round Soulrest, and hoists are used elsewhere in Tamriel. This one is ours."}
 {"place_id":"rainbreaker-keep","seq":0,"rests":"argonia-4e201-state.md section 10.4 has \"Imperial forts, posts and lighthouses\" lost at the secession and \"re-held\" by others; a sea-worn keep held by pirates extends that."}
 {"place_id":"rainbreaker-keep","seq":1,"source_id":"uesp-no-page"}
 {"place_id":"rainbreaker-keep","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
@@ -887,6 +894,7 @@
 {"place_id":"siluo","seq":2,"rests":"Each spring's houses are woven as one centipede closed in a ring, with sharpened stakes for legs, because a reed house lasts one year and real centipedes come out of the beds at night."}
 {"place_id":"slough-point","seq":0,"source_id":"dossier-story-lore-regions-secondary-settlements-md","locator":"Book-only","rests":"The white bridge at Slough Point is swamped by the river for days at a time."}
 {"place_id":"slough-point","seq":1,"rests":"A wet season undercut the eastern piers, so that half of the bridge has stayed under water."}
+{"place_id":"slough-point","seq":2,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"Imperial forts have drawbridges and gates that levers work. A lifting span in this bridge is ours."}
 {"place_id":"soulrest","seq":0,"source_id":"dossier-story-lore-soulrest-md","rests":"Soulrest was the capital of Black Marsh in the Third Era. The lore says that the xanmeers of this coast have wraxu, giant birds now extinct, cut into them."}
 {"place_id":"soulrest","seq":1,"rests":"The Empire made the greatest of those xanmeers the foundation of its capital, with the Palace at the top."}
 {"place_id":"soulrest","seq":2,"source_id":"uesp-lore-soulrest"}
@@ -1059,6 +1067,7 @@
 {"place_id":"uluo","seq":5,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"uluo","seq":6,"source_id":"reasoning-uesp-search-of-the-lore-namespace-2026-11-08-finds-no-page-for-uluo-a-"}
 {"place_id":"uluo","seq":7,"source_id":"reasoning-argonia-4e201-state-md-10-2"}
+{"place_id":"uluo","seq":8,"source_id":"dossier-story-lore-topics-moving-things-md","rests":"Argonians made weather vanes in the shape of hackwings. Vanes in the shape of leaves are ours."}
 {"place_id":"umpholo","seq":0,"source_id":"dossier-story-lore-regions-middle-argonia-md","rests":"a Temple of Mara was built at Umpholo about 3E 378 and all its missionaries died of swamp rot in the first month"}
 {"place_id":"umpholo","seq":1,"source_id":"dossier-story-lore-tribes-md","rests":"the Agaceph looted the dead monastery for its books"}
 {"place_id":"umpholo","seq":2,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.pf-border-ruin-housing","rests":"some border tribes of Blackwood live in old ruins"}

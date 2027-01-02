@@ -543,7 +543,7 @@
 {"place_id":"homestead-29-m88","seq":4,"give_kind_id":"fishing","detail":"fishing off the rocks","count":1}
 {"place_id":"homestead-29-m88","seq":5,"give_kind_id":"combat-creature","detail":"mudcrabs among the nets in the cave","count":4,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"homestead-29-m88","seq":6,"give_kind_id":"treasure","detail":"a sea-chest from the first house, burst open on the cave floor","count":1}
-{"place_id":"icalca","seq":0,"give_kind_id":"spell-tome","detail":"a tome of Invisibility, in the lowest bell","count":1}
+{"place_id":"icalca","seq":0,"give_kind_id":"spell-tome","detail":"a tome of Invisibility, in a sealed case in the lowest bell, which the scholars open once the winch has lifted it","count":1}
 {"place_id":"icalca","seq":1,"give_kind_id":"trader-bookseller","detail":"mission books and tracts that the scholars have finished with, some of which teach a skill","count":1}
 {"place_id":"icalca","seq":2,"give_kind_id":"trader-spells","detail":"Illusion tomes to Apprentice, with scrolls of calm and of fear that the scholars write out while the buyer waits","count":1}
 {"place_id":"icalca","seq":3,"give_kind_id":"combat-creature","detail":"a great crocodile shut in the lowest bell, and two more about the sleeves","count":3,"reward_kind_id":"treasure","setting":"interior"}
@@ -689,12 +689,13 @@
 {"place_id":"kharaxos","seq":0,"give_kind_id":"boat-stop","detail":"a boatman at the market deck","count":1}
 {"place_id":"kharaxos","seq":1,"give_kind_id":"trader-blacksmith","detail":"the metal-trader and the smiths at the first wheel, who sell heavy iron and steel armour, war hammers, picks and ingots and temper a customer's weapon","count":1}
 {"place_id":"kharaxos","seq":2,"give_kind_id":"smelter","detail":"at the hub of the first wheel","count":1}
-{"place_id":"kharaxos","seq":3,"give_kind_id":"ore-vein","detail":"iron ore in the pit under the largest wheel","count":3}
+{"place_id":"kharaxos","seq":3,"give_kind_id":"ore-vein","detail":"iron ore in the pit under the largest wheel, and more of it in the far galleries once they are dry","count":3}
 {"place_id":"kharaxos","seq":4,"give_kind_id":"trader-general","detail":"a stall on the market deck: fish, iron tools and torches, healing herbs and tin from Oeneas","count":1}
 {"place_id":"kharaxos","seq":5,"give_kind_id":"fishing","detail":"basin fish at the market jetty","count":1}
 {"place_id":"kharaxos","seq":6,"give_kind_id":"trainer","detail":"Journeyman Smithing trainer, the metal-trader","count":1}
 {"place_id":"kharaxos","seq":7,"give_kind_id":"grindstone","detail":"at the hub of the first wheel","count":1}
 {"place_id":"kharaxos","seq":8,"give_kind_id":"armour-workbench","detail":"at the hub of the first wheel","count":1}
+{"place_id":"kharaxos","seq":9,"give_kind_id":"treasure","detail":"the first miners' tools and silver, left in the far galleries that the smallest wheel pumps dry","count":1}
 {"place_id":"khariton","seq":0,"give_kind_id":"unique-item","detail":"the Kedge, a boat's anchor hafted as a warhammer, which can paralyse what it hits, on two pegs at the end of the quay","count":1}
 {"place_id":"khariton","seq":1,"give_kind_id":"combat-creature","detail":"a voriplasm in the flooded quay under the hulls","count":1,"reward_kind_id":"unique-item"}
 {"place_id":"khariton","seq":2,"give_kind_id":"combat-foes","detail":"Blackguards walking the decks in pairs","count":6,"reward_kind_id":"treasure"}
@@ -1181,7 +1182,7 @@
 {"place_id":"outpost-23-m64","seq":4,"give_kind_id":"trader-innkeeper","detail":"the guards sell soup, water, dried fish and bread, and take bets on the beasts in the pit","count":1}
 {"place_id":"outpost-23-m64","seq":5,"give_kind_id":"combat-creature","detail":"a pair of giant snakes beside the well after dark","count":2,"reward_kind_id":"treasure","setting":"nearby","spot":"the well across the track","bearing_deg":20.0,"distance_m":40.0}
 {"place_id":"outpost-23-m64","seq":6,"give_kind_id":"treasure","detail":"a locked chest on the stone-carver's abandoned cart beyond the well, with carved amber and a moonstone","count":1,"setting":"nearby"}
-{"place_id":"outpost-23-m64","seq":7,"give_kind_id":"treasure","detail":"the purse for whoever goes down into the pit and wins","count":1}
+{"place_id":"outpost-23-m64","seq":7,"give_kind_id":"treasure","detail":"the purse for whoever goes down into the pit and wins, larger for each beast beaten","count":1}
 {"place_id":"outpost-25-m71","seq":0,"give_kind_id":"unique-item","detail":"a lord of Thorn's hunting bow, whose arrows drain magicka, in the hoard on the root floor","count":1}
 {"place_id":"outpost-25-m71","seq":1,"give_kind_id":"combat-foes","detail":"robbers of the Thorn road on the root floor","count":3,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"outpost-25-m71","seq":2,"give_kind_id":"treasure","detail":"the chest of silver addressed to a house in Thorn","count":1}

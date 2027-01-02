@@ -5825,12 +5825,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A timber house stands astride a deep red cleft, a cart's width across, between two green hills. A crane arm sticks out over the drop. Below it plank floors go down out of sight, with a stair along one wall. The upper rooms have the oldest furniture. Red dust lies on every ledge.",
+     "text": "A timber house stands astride a deep red cleft, a cart's width across, between two green hills. A crane arm with a hoist sticks out over the drop. Below it plank floors go down out of sight, with a stair along one wall. The upper rooms have the oldest furniture. Red dust lies on every ledge.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Eleven floors are wedged between the walls, one home to each. In the rock under the lowest is a hole. A passage goes from it through the limestone and comes out in the fern wood at the bottom of Ninth Shaft.",
+     "text": "Eleven floors are wedged between the walls, one home to each. The stair ends at the lowest. A visitor can ride the hoist past them all and on down through a hole in the floor, to a passage that comes out in the fern wood under Ninth Shaft.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5867,6 +5867,14 @@
     },
     {
      "rests": "The maker of the cave is ours. One family of stonecutters has followed a thin upright seam down for eleven generations and lives in the space that they leave. They cut into the rock and raise nothing in stone. That their stone faced the palace in Soulrest is ours too."
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/moving-things.md",
+      "locator": "story/lore/topics/moving-things.md"
+     },
+     "rests": "The Empire cut mines round Soulrest, and hoists are used elsewhere in Tamriel. This one is ours."
     }
    ],
    "gives": [
@@ -5923,6 +5931,12 @@
     "pieces": [
      "plank floor wedged between two walls, in eleven dressings",
      "red rock walls of a crack"
+    ],
+    "blocks": [
+     {
+      "what": "a hoist with the player on it, past eleven floors and through a hole; it waits for our own plugin, and until then the screen goes dark and the player arrives",
+      "example": "Skyrim's Dwemer lifts, which are doors (docs/research/skyrim/moving-things.md, kind 3)"
+     }
     ]
    },
    "demographics": {

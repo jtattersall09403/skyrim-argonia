@@ -573,7 +573,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the strait it is a yellow island with high curled ends, like many boats in one. The streets, squares and houses are all bundled reed, gold where it is new and grey where it is old. Five leaf-shaped vanes stand over the halls. Arched reed bridges cross the channels between its five islands. Rice and herbs grow in beds of mud along the edges. In the middle is a round pool with an islet of real earth, and the young Hist stands on it. Beside each door is a round well with dark green water in it.",
+     "text": "From the strait it is a yellow island with high curled ends, like many boats in one. The streets, squares and houses are all bundled reed, gold where it is new and grey where it is old. The beds at the edge rise and fall with the water, but the streets lie still. Five leaf-shaped vanes over the halls tell raft-masters and travellers how the wind blows on the strait. Arched reed bridges cross the channels between its five islands. Rice and herbs grow in beds of mud along the edges. In the middle is a round pool with an islet of real earth, and the young Hist stands on it. Beside each door is a round well with dark green water in it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -657,6 +657,14 @@
       "title": "Uluo is the tribe's seat among the tribes that rule everything outside the cities (10.2); the Flu spared Argonians (10.1); river and coast trade with Archon and Lilmoth and Aroxhu (10.2, 10.3)",
       "locator": "argonia-4e201-state.md §10.2"
      }
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/moving-things.md",
+      "locator": "story/lore/topics/moving-things.md"
+     },
+     "rests": "Argonians made weather vanes in the shape of hackwings. Vanes in the shape of leaves are ours."
     }
    ],
    "gives": [
@@ -770,6 +778,16 @@
      "well through the ground, seen from above and below",
      "bundled reed house, five sizes",
      "underside of the town with ropes and nets"
+    ],
+    "blocks": [
+     {
+      "what": "a bed of reed that rises and falls where it is moored, with nobody living on it",
+      "example": "Skyrim's moored boats (docs/research/skyrim/moving-things.md, kind 4)"
+     },
+     {
+      "what": "a leaf-shaped vane that turns on its pole",
+      "example": "Skyrim's windmill sails (docs/research/skyrim/moving-things.md, kind 1)"
+     }
     ]
    },
    "terrain_needs": [
