@@ -27,7 +27,7 @@ essentialTopics:
 - topic.tb00-hiring
 - topic.tb00-sign
 start: 0
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from merchants.md §4. The rumour is heard in Gideon and starts the quest; the Company house is where it is
   built, on the harbour; Nuxal-Tei signs the player on as a hireling and nothing is tested. The line''s quest 1 is not
   built, so she gives no first job: she says that there is none yet and that the player will be sent for. The first rank''s
@@ -242,7 +242,6 @@ terms:
 - term: the Topal Bay Company
   meets: 0, the first rumour
   told: 'topic.tb00-work-junia, topic.tb00-work-titus: "a merchant house on the harbour"'
-  ask: topic.tb00-company
 - term: factor
   meets: 0, topic.tb00-hiring
   told: 'topic.tb00-hiring: "I buy and sell for the Company, and I see to everybody new"'
@@ -258,9 +257,7 @@ topics:
   - 0
   essential: false
   intent: "Junia Seeleesh, at the Blackwood Baths. Tells: the Topal Bay Company, a merchant house, is hiring swords at its house
-    on the harbour. They pay in silver and do not ask whose egg you came from. Its factor comes to the baths to drink and says that
-    they want more people than they have. The way from her door: south past the Rope Splicer's House and Chandler's House, and the Company
-    house is close by on the east. Does: sets stage 10. Checks: nothing."
+    on the harbour. They pay in silver and do not ask whose egg you came from. Anybody may go and ask. Does: sets stage 10. Checks: nothing."
   uses:
   - fact.tb00.hiring
   new: true
@@ -270,8 +267,7 @@ topics:
   stages:
   - 0
   essential: false
-  intent: "Titus Faenius, at the counter of Blackwood Way Provisions. Tells: the Topal Bay Company, the merchants he buys for, is
-    hiring swords. He has sold blades and boots to some of the people they took on. They pay in silver and are not particular about where anybody was
+  intent: "Titus Faenius, at the counter of Blackwood Way Provisions. Tells: the Topal Bay Company, the merchants his family works for, is hiring swords. He has sold bows and blades to some of those who signed on. They pay in silver and are not particular about where anybody was
     hatched or born. Ask at their house on the harbour, by daylight. Does: sets stage 10. Checks: nothing."
   uses:
   - fact.tb00.hiring
@@ -283,7 +279,7 @@ topics:
   - 0
   - 10
   essential: true
-  intent: "Nuxal-Tei, at her desk in the Company house (on the quay for two hours after noon). Tells: yes. She is the Company's factor: she buys and sells for it, and anybody new comes to her first. It wants swords to guard its cargoes,
+  intent: "Nuxal-Tei, at her desk in the Company house (at her desk from eight to two and from four to six; on the quay from two to four). Tells: yes. She is the Company's factor: she buys and sells for it, and anybody new comes to her first. It wants swords to guard its cargoes,
     because Bramman's Brethren, the pirates of Topal Bay, have robbed too many of them. The pay is silver, paid for each job when it is
     done. She does not ask whose egg anybody came from, or what they did before. There is one rule: the Company has no place for anyone who drinks with the Brethren.
     She asks whether the player wants to be signed on. Does: nothing. Checks: nothing."
@@ -291,6 +287,7 @@ topics:
   - fact.tb00.hiring
   - fact.tb00.pirates
   replies:
+  - topic.tb00-brethren
   - topic.tb00-sign
   - topic.tb00-not-yet
   new: true
@@ -301,8 +298,7 @@ topics:
   - 0
   - 10
   essential: true
-  intent: "Nuxal-Tei. Tells: then the player is a hireling of the Topal Bay Company, which is where everybody begins. She has no work for
-    them at present. When a cargo needs a guard she will send word to them. Does: sets stage 90, whose start makes the player a hireling.
+  intent: "Nuxal-Tei. Tells: then the player is a hireling of the Topal Bay Company, which is where everybody begins. She has nothing for them yet. When she has, she will send word. Does: sets stage 90, whose start makes the player a hireling.
     Checks: nothing."
   new: true
 - id: topic.tb00-not-yet
@@ -322,8 +318,12 @@ topics:
   - 10
   essential: false
   intent: "Nuxal-Tei. Tells only that they are pirates who live on Aphon Isle, out in the bay, and that the Company has always had trouble with them.
-    She does not say how it began. Does: nothing. Checks: nothing."
-  hides: how the trouble began
+    She does not say how it began, and asks again whether the player wants to be signed on. Does: nothing. Checks: nothing."
+  hides:
+  - how the trouble began
+  replies:
+  - topic.tb00-sign
+  - topic.tb00-not-yet
   new: true
 - id: topic.tb00-brethren-member
   label: Who are Bramman's Brethren?
@@ -333,7 +333,8 @@ topics:
   essential: false
   intent: "Nuxal-Tei, to a hireling. Tells only that they are pirates who live on Aphon Isle, out in the bay, and that the Company has always had trouble with them.
     She does not say how it began. Does: nothing. Checks: nothing."
-  hides: how the trouble began
+  hides:
+  - how the trouble began
   new: true
 - id: topic.tb00-company
   label: Tell me about the Topal Bay Company.
@@ -353,8 +354,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: "Nuxal-Tei, to a hireling. Tells: not at present. No cargo of the Company's is short of a guard. She has not forgotten them and will
-    send word. Says nothing of what the work will be. Does: nothing. Checks: nothing."
+  intent: "Nuxal-Tei, to a hireling. Tells: nothing for them yet. She has not forgotten them and will send word. Says nothing of what the work will be. Does: nothing. Checks: nothing."
   new: true
 - id: topic.tb00-member
   label: (greeting)
@@ -379,3 +379,23 @@ review:
     - topics.topic.tb00-hiring
     finding: The Company signs people on without a paper.
     answer: 'sourced: owner-bar, "The vibe of Argonia": she takes the player''s word; no roll or contract is shown or spoken of.'
+  - id: R1
+    severity: answered
+    finding: 'B1, N1: the way from the Baths was wrong and the factor does not go there'
+    answer: 'fixed: cut: the harbour and the marker are enough'
+  - id: R2
+    severity: answered
+    finding: 'B2, N3, N5: Titus''s wares and his tie to the Company'
+    answer: 'fixed: bows and blades; the merchants his family works for'
+  - id: R3
+    severity: answered
+    finding: 'B3: one teller said that hands were short while the factor had no work'
+    answer: 'fixed: cut on both sides: there is nothing for the player yet'
+  - id: R4
+    severity: answered
+    finding: 'B4: the Brethren could be asked about before they were spoken of'
+    answer: 'fixed: now a reply to the hiring topic'
+  - id: R5
+    severity: answered
+    finding: 'N2, N4: her hours, and a term asked about only later'
+    answer: 'fixed: hours as people.jsonl has them; the ask taken out'

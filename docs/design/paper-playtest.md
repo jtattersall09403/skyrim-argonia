@@ -262,7 +262,9 @@ from a names file (`<quest>.names.json`), then from the world database; each id 
 
 `python3 -m tools.playtest reach <forms>` (and `make reach` on every compiled quest, part of `make check`) proves,
 for each quest and each way through the quests it waits on, that every stage and every ending is reached by one of
-two characters with 1,000 gold, one able in every skill and a new one. A quest parked with its reason in
+two characters with 1,000 gold, one able in every skill and a new one. A faction's joining (its completed ending sets the
+lowest rank) may ask a skill, so there one of the two is enough. A quest before it with no completed ending is played to its
+last stage. A quest parked with its reason in
 `tools/playtest/reach_owed.json` is skipped with a printed line; `reach --compiled --ratchet` takes off each parked
 quest now wholly in reach. The walker (`walk.py`) acts on the walked quest's own references first, takes and uses
 everything, and can fight anyone; a later quest starts once per distinct state the earlier ones can leave, as far as

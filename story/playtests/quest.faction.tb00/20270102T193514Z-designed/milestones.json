@@ -1,0 +1,46 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "The Topal Bay Company",
+  "journal": "I heard in Gideon that the Topal Bay Company is hiring swords. It is a merchant house, it pays in silver, and it does not ask whose egg anybody came from. Its house is on the harbour. If I want the work, I should ask for it there.",
+  "objectives": [
+   "Ask for work at the Topal Bay Company's house on the harbour in Gideon. (marker: Door to Topal Bay Company House, Nuxal-Tei)"
+  ],
+  "plan": {
+   "going": "A merchant house of Gideon, the Topal Bay Company, is hiring swords and pays in silver.",
+   "next": "Ask for work at its house on the harbour, if I want it.",
+   "ways": "I can take the work or leave it."
+  },
+  "missed": [],
+  "answers": [
+   "I do not work for anyone yet. I am in Gideon and heard from Junia Seeleesh that the Topal Bay Company, a merchant house, is hiring swords. Nuxal-Tei, its factor, told me it wants guards for its cargoes because pirates called Bramman's Brethren, on Aphon Isle in the bay, have robbed too many. It matters to me as a source of silver.",
+   "Ask for work at the Topal Bay Company house on the Gideon harbour. The marker points at its door and at Nuxal-Tei.",
+   "I can sign on with Nuxal-Tei, or put it off. I have not been shown another way to do it. The choice in front of me is whether to join at all; joining means not drinking with the Brethren. I have not yet seen any offer from the other side.",
+   "I do not know what the \"egg\" remark means beyond that they do not ask about a person's origins; I could ask a local. I do not know who Bramman is or how the trouble with the Company began; I could ask others or find it out later."
+  ],
+  "raw": "1. I do not work for anyone yet. I am in Gideon and heard from Junia Seeleesh that the Topal Bay Company, a merchant house, is hiring swords. Nuxal-Tei, its factor, told me it wants guards for its cargoes because pirates called Bramman's Brethren, on Aphon Isle in the bay, have robbed too many. It matters to me as a source of silver. 2. Ask for work at the Topal Bay Company house on the Gideon harbour. The marker points at its door and at Nuxal-Tei. 3. I can sign on with Nuxal-Tei, or put it off. I have not been shown another way to do it. The choice in front of me is whether to join at all; joining means not drinking with the Brethren. I have not yet seen any offer from the other side. 4. I do not know what the \"egg\" remark means beyond that they do not ask about a person's origins; I could ask a local. I do not know who Bramman is or how the trouble with the Company began; I could ask others or find it out later."
+ },
+ {
+  "stage": 90,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "The Topal Bay Company",
+  "journal": "Nuxal-Tei, the factor of the Topal Bay Company, signed me on as a hireling. I will be paid in silver for each job. She warned me that the Company has no place for anyone who drinks with Bramman's Brethren, the pirates of Topal Bay. There is no work for me yet. She will send word when there is.",
+  "objectives": [],
+  "plan": {
+   "going": "I am a hireling of the Topal Bay Company. It will not have anyone who drinks with the pirates, Bramman's Brethren.",
+   "next": "Nothing more until the Company sends for me.",
+   "ways": "none"
+  },
+  "missed": [],
+  "answers": [
+   "I now work for the Topal Bay Company as a hireling, signed on by its factor Nuxal-Tei. It pays silver per job and wants swords because Bramman's Brethren, pirates on Aphon Isle, keep robbing its cargoes. I must not drink with the Brethren. The quest is complete.",
+   "Nothing right now. There is no work yet; Nuxal-Tei will send word when a cargo needs a guard. No place or time has been given.",
+   "No task to choose between. I can wait for word, or look around Gideon and talk to people. The standing choice is whether to keep clear of the Brethren.",
+   "I do not know who Bramman is or how the quarrel with the Company began, or how word will reach me. I could ask people around Gideon or wait for the next job."
+  ],
+  "raw": "1. I now work for the Topal Bay Company as a hireling, signed on by its factor Nuxal-Tei. It pays silver per job and wants swords because Bramman's Brethren, pirates on Aphon Isle, keep robbing its cargoes. I must not drink with the Brethren. The quest is complete. 2. Nothing right now. There is no work yet; Nuxal-Tei will send word when a cargo needs a guard. No place or time has been given. 3. No task to choose between. I can wait for word, or look around Gideon and talk to people. The standing choice is whether to keep clear of the Brethren. 4. I do not know who Bramman is or how the quarrel with the Company began, or how word will reach me. I could ask people around Gideon or wait for the next job."
+ }
+]

@@ -1,0 +1,51 @@
+{
+ "quest": "quest.local.rs01",
+ "moment": "designed",
+ "record": "newworld/story/quests/side/rs01.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn05/20270102T133245Z-designed/notes.md",
+ "created": "20270102T193516Z",
+ "stages": [
+  0,
+  10
+ ],
+ "ended": "stopped",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn05.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 1,
+ "notes": true,
+ "commands_used": [
+  "look",
+  "journal",
+  "talk Vosh-Leera",
+  "say 1",
+  "answer 1. I am Tarin, an apprentice of the Toh-Reel-Ka. My bigger work is about the Eye and the Root, but this is a side errand: Vosh-Leera, at home in Jal-Veesa, told me a boat crews riddle she heard as a girl about a real place. It is no business of the order, there is no hurry, and she promises nothing. Her reply also showed as writer notes (Tells, Does: sets stage 10, Checks) instead of plain speech. 2. Remember the riddle: two lamps on one broken tower where the land ends in the south; ships following the first lamp come home, ships following the second are still there. If I work out where it is, tell her. The marker is on Vosh-Leera, not on the tower, and I do not know where the tower is. 3. I can ask her to tell it again, look for the place as I travel south, perhaps ask boatmen, or leave it and get on with the Eye. I see no forced choice. 4. I do not know where the tower is, what the two lamps are, or how to tell the first from the second. Asking her again or asking boat crews or people in the far south might help. I also do not know why my journal shows nothing about the Eye quest.",
+  "look",
+  "go Helstrom",
+  "go Nesh-Deeka",
+  "talk Vosh-Leera",
+  "say 1",
+  "journal",
+  "go Gideon",
+  "go Xanmeer"
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.07401860000000002,
+ "minutes": 0.7,
+ "turns": 15,
+ "tokens": {
+  "input_tokens": 28,
+  "output_tokens": 3147,
+  "cache_read_input_tokens": 80286,
+  "cache_creation_input_tokens": 8616
+ }
+}

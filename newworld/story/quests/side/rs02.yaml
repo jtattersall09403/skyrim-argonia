@@ -29,7 +29,7 @@ essentialTopics:
 start: 0
 startsAfter: quest.main.mn04
 waitsForPlace: lilmothiit-ruin-14-m113
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from main-plot.md §6: Sesk, freed in main quest 4 and waiting for a raft at Helstrom''s city landing, gives a side errand as a riddle and says plainly that it can wait. She stands there only when she was freed (npc.mn04.sesk-landing, switched on by that quest''s ending), and she tells it once she has paid her debt (MS02). The riddle is of Kitsa Burrow, the buried fox-folk village with eight chimney pots at the southern tip of an Althii island (lilmothiit-ruin-14-m113). Kitsa Burrow is not built, so this record is the start alone: the riddle, its entry and an objective to remember it. It stays at stage 10, and when the place is built the quest goes on from that stage. Nobody says that the player has found anything or will be rewarded. At Helstrom only Sesk''s talk is added.'
 recordSources:
   place: helstrom (Sesk's spot at the city landing, as MS02)
@@ -109,7 +109,7 @@ stages:
   objectives:
   - id: remember
     text: text.objective.rs02.remember
-    objectiveText: Remember Sesk's riddle about the eight chimneys. She will tell it again if I ask.
+    objectiveText: Remember Sesk's riddle about the eight chimneys.
     target: npc.mn04.sesk-landing
   information:
     going: Sesk told me a riddle about a real place on an island.
@@ -133,7 +133,7 @@ topics:
     flag:
     - flag.mn04.sesk-paid
     - true
-  intent: "Sesk, at Helstrom's city landing, after she has paid her debt. Tells: down the river, as far as the rafts go. She still feels that she owes the player something, and all she has left is a riddle. It is a side errand, and it can wait until the player has found what they are looking for. A boat crew she travelled with told it to her about a real place. She tells it in these words: eight chimneys stand in a row on an island, but there is no house under them; foxes built it; one chimney smokes, and one is wide enough to be a door. She has never seen the place and does not know which island it is. She promises nothing. Does: sets stage 10. Checks: she has paid the player."
+  intent: "Sesk, at Helstrom's city landing, after she has paid her debt. Tells: down the river, as far as the rafts go. The debt is paid, but she would like to give the player one more thing, and it is a riddle. It is a side errand, and it can wait until the player has finished what they are doing. She once travelled with a boat crew, and they told it to her about a real place. She tells it in these words: eight chimneys stand in a row on an island, but there is no house under them; foxes built it; one chimney smokes, and one is wide enough to be a door. She has never seen the place and does not know which island it is. She promises nothing. Does: sets stage 10. Checks: she has paid the player."
   uses:
   - fact.rs02.riddle
   new: true
@@ -148,4 +148,8 @@ topics:
   - fact.rs02.riddle
   new: true
 review:
-  findings: []
+  findings:
+  - id: R1
+    severity: answered
+    finding: 'N1 to N4: her debt is paid by then, and two phrases'
+    answer: 'fixed: one more thing to give; wording as the journal has it; one objective sentence'

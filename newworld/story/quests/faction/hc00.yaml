@@ -29,7 +29,7 @@ essentialTopics:
 - topic.hc00-shown
 - topic.hc00-accept
 start: 0
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from house-cardruhn.md §4. The two approved rumours are told in Thorn and Tsonac, and the first one heard starts the quest. Ervyn
   asks a player with Conjuration 20 to show him, and any conjuration cast in front of him passes. The line''s quest 1 is not
   built, so he sends the player nowhere: he says that he will send for them. The approved teller of the house''s history, Neeja, is
@@ -260,7 +260,7 @@ stages:
 - id: 90
   place: thorn
   journal: text.journal.hc00.90
-  journalText: "I conjured in front of Ervyn Cardruhn and he took me on for House Cardruhn. The house pays well, but I am not to talk in the city about what I do for it. It has no dealings with anyone who works for the Sisei-Xul, the Argonian healers who bury the dead. There is no work for me yet. He will send for me when there is."
+  journalText: "I conjured in front of Ervyn Cardruhn and he took me on for House Cardruhn. I will be paid well, but I must not talk in the city about what I do for the house. The family has no dealings with anyone who works for the Sisei-Xul, the Argonian healers who bury the dead. There is no work for me yet. He will send for me when there is."
   onEnter:
   - setFactionRank:
     - faction.house-cardruhn
@@ -285,7 +285,7 @@ stages:
 - id: 95
   place: thorn
   journal: text.journal.hc00.95
-  journalText: "Ervyn Cardruhn is dead. He was the one who took people on for House Cardruhn. Nobody else there will talk to me about work."
+  journalText: "Ervyn Cardruhn is dead. He was the one who took people on for House Cardruhn. I cannot join the house now."
   ending: failed
   endingId: e-dead
   information:
@@ -325,7 +325,7 @@ topics:
   stages:
   - 0
   essential: false
-  intent: "Varis Dreloth, at his shop under the west gallery. Tells: House Cardruhn, a Dunmer trading family. They buy Velothi pieces and pay
+  intent: "Varis Dreloth, at his shop under the west gallery. Tells: House Cardruhn, a Dunmer trading family. They buy Velothi pieces (things out of old Dunmer tombs) and pay
     more than the pots are worth. Ervyn Cardruhn is its factor, the man who buys and sells for it. He also has a liking for anybody who can conjure, which Varis
     finds odd in a rice merchant. His stall is in the market square, at the foot of the wide stair; he is there by day. Does: sets stage 10.
     Checks: nothing."
@@ -354,8 +354,7 @@ topics:
   - 0
   essential: false
   intent: "Meesh-Ralai, on the quay at Tsonac. Tells: the talk on Thorn's quay is about House Cardruhn, a Dunmer trading family there. Its factor, Ervyn, the man who buys and sells for it, buys old
-    Velothi pieces (things out of Dunmer tombs) and pays more than the pots are worth. He also likes to meet a conjurer. His stall is in Thorn's market square, at the foot of a wide stair; the raft goes to Thorn.
-    Does: sets stage 10. Checks: nothing."
+    Velothi pieces (things out of Dunmer tombs) and pays more than the pots are worth. He also likes to meet a conjurer. His stall is in Thorn's market square, at the foot of a wide stair; her raft goes to Thorn for fifteen gold. Does: sets stage 10. Checks: nothing."
   uses:
   - fact.hc00.pays
   - fact.hc00.conjurer
@@ -386,14 +385,15 @@ topics:
     spellCastBeside:
     - Conjuration
     - npc.hc.ervyn-cardruhn
-  intent: "Ervyn Cardruhn, pleased. Tells: very good, he may have work for someone like the player. The house needs people who can conjure. It pays well, in gold, and it is a private family:
-    what they see and do for it is not to be talked about in the city. It also has no dealings with anyone who works for the Sisei-Xul, the Argonian healers who bury the dead. He
+  intent: "Ervyn Cardruhn, pleased. Tells: very good, he may have work for someone like the player. He needs people who can conjure. The pay is good, in gold. The family is private: what the player sees and does for it is not to be talked about in the city. The family also has no dealings with anyone who works for the Sisei-Xul, the Argonian healers who bury the dead. He
     does not say what the work is, and says plainly that he is not saying. He asks whether they will work for the house. Does: nothing. Checks: a conjuration has been cast near him."
-  fallback: "To a player who has cast no conjuration near him yet. Tells: he has not seen anything yet. He is watching, and there is no hurry. Does: nothing."
+  fallback: "To a player who has cast no conjuration near him yet. Tells: he wants to see them cast the spell themselves, close to where he stands. A scroll will not do. There is no hurry. Does: nothing."
   uses:
   - fact.hc00.rivals
-  hides: what the work is
+  hides:
+  - what the work is
   replies:
+  - topic.hc00-sisei-xul
   - topic.hc00-accept
   - topic.hc00-not-yet
   new: true
@@ -403,7 +403,7 @@ topics:
   stages:
   - 20
   essential: true
-  intent: "Ervyn Cardruhn. Tells: then they are welcome in House Cardruhn. He has nothing for them today. He will send for them when the house needs them. Does: sets stage 90,
+  intent: "Ervyn Cardruhn. Tells: then they are welcome in House Cardruhn. He has nothing for them today. He will send for them when he has. Does: sets stage 90,
     whose start makes the player a member. Checks: nothing."
   new: true
 - id: topic.hc00-not-yet
@@ -422,7 +422,10 @@ topics:
   - 20
   essential: false
   intent: "Ervyn Cardruhn. Tells: an order of Argonian healers, who also bury the dead and sing over them. They think badly of anybody who deals in things from tombs, the house
-    among them. He says it mildly. Does: nothing. Checks: nothing."
+    among them. He says it mildly, and asks again whether the player will work for him. Does: nothing. Checks: nothing."
+  replies:
+  - topic.hc00-accept
+  - topic.hc00-not-yet
   new: true
 - id: topic.hc00-sisei-xul-member
   label: Who are the Sisei-Xul?
@@ -444,7 +447,8 @@ topics:
     Does: nothing. Checks: nothing."
   uses:
   - fact.hc00.history
-  hides: that the house raises the dead
+  hides:
+  - that the house raises the dead
   new: true
 - id: topic.hc00-next
   label: Is there any work for me?
@@ -471,3 +475,15 @@ review:
     - truth.t1
     finding: The family's history and the meaning of its name.
     answer: 'sourced: story/design/quests/lines/house-cardruhn.md §4 (the approved plot), from UESP Lore:Dark Elvish and lore §10.1'
+  - id: R1
+    severity: answered
+    finding: 'B1: the Sisei-Xul could be asked about before Ervyn spoke of them'
+    answer: 'fixed: now a reply to what he says after the conjuration'
+  - id: R2
+    severity: answered
+    finding: 'N1: a scroll does not count, and the refusal did not say so'
+    answer: 'fixed: he says that he wants to see the player cast it and that a scroll will not do'
+  - id: R3
+    severity: answered
+    finding: 'N2 to N5: figures of speech, and the raft''s fare'
+    answer: 'fixed: reworded; the fare is fifteen gold'

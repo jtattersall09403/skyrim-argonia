@@ -1,0 +1,44 @@
+{
+ "quest": "quest.local.rs02",
+ "moment": "designed",
+ "record": "/home/ubuntu/.argonia/scratch/faction-starts/play/rs02.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": "story/playtests/quest.main.mn04/20261129T170645Z-designed/notes.md",
+ "created": "20270102T193514Z",
+ "stages": [
+  0,
+  10
+ ],
+ "ended": "stopped",
+ "after": [],
+ "milestones": 1,
+ "notes": true,
+ "commands_used": [
+  "look",
+  "journal",
+  "talk Sesk",
+  "say 1",
+  "answer 1. I am Tarin, working for Vosh-Leera of the Toh-Reel-Ka against the Unbound Sap-Takers, whose sap-draining may kill trees such as the one at Teel-Fen Weir. Sesk, the Naga who drew sap for them, is here at Helstrom. She says she still owes me something and has given me a riddle as a side errand, Eight Chimneys. 2. The new quest only asks me to remember the riddle, and it can wait. My own next step from before is to find Nesh-Deeka house near the raft landing here in Helstrom, as root-tender Cheeval-Xu could tell me. 3. I can ask Sesk to repeat the riddle, go after the chimneys later (down the river as far as the rafts go is where she is heading, but she does not say the island is there), or leave it and carry on with the main business. I see no route to the island yet. 4. I do not know which island has the eight chimneys or what the foxes that built it are; she does not know either, so a boat crew or raftsman might. Her speech also came through as writer-style notes (Tells, Does: sets stage 10, Checks: she has paid the player), which read like script text and not talk. I have seen no message that she paid me.",
+  "journal",
+  "go Nesh-Deeka",
+  "talk Sesk",
+  "say 1",
+  "go raft landing",
+  "go Cheeval-Xu"
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.06842110000000001,
+ "minutes": 0.6,
+ "turns": 13,
+ "tokens": {
+  "input_tokens": 24,
+  "output_tokens": 2845,
+  "cache_read_input_tokens": 66071,
+  "cache_creation_input_tokens": 8329
+ }
+}

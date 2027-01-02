@@ -1,0 +1,52 @@
+{
+ "quest": "quest.faction.tb00",
+ "moment": "designed",
+ "record": "newworld/story/quests/faction/tb00.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": null,
+ "choose": null,
+ "know": null,
+ "created": "20270102T193514Z",
+ "stages": [
+  0,
+  10,
+  90
+ ],
+ "ended": "complete",
+ "after": [],
+ "milestones": 2,
+ "notes": true,
+ "commands_used": [
+  "look",
+  "journal",
+  "talk Nuxal-Tei",
+  "say 2",
+  "say 1",
+  "say 3",
+  "talk Junia Seeleesh",
+  "say 1",
+  "talk Titus Faenius",
+  "answer 1. I do not work for anyone yet. I am in Gideon and heard from Junia Seeleesh that the Topal Bay Company, a merchant house, is hiring swords. Nuxal-Tei, its factor, told me it wants guards for its cargoes because pirates called Bramman's Brethren, on Aphon Isle in the bay, have robbed too many. It matters to me as a source of silver. 2. Ask for work at the Topal Bay Company house on the Gideon harbour. The marker points at its door and at Nuxal-Tei. 3. I can sign on with Nuxal-Tei, or put it off. I have not been shown another way to do it. The choice in front of me is whether to join at all; joining means not drinking with the Brethren. I have not yet seen any offer from the other side. 4. I do not know what the \"egg\" remark means beyond that they do not ask about a person's origins; I could ask a local. I do not know who Bramman is or how the trouble with the Company began; I could ask others or find it out later.",
+  "talk Titus Faenius",
+  "go Door to Topal Bay Company House",
+  "go marker 1",
+  "use Door to Topal Bay Company House",
+  "talk Nuxal-Tei",
+  "say 2",
+  "answer 1. I now work for the Topal Bay Company as a hireling, signed on by its factor Nuxal-Tei. It pays silver per job and wants swords because Bramman's Brethren, pirates on Aphon Isle, keep robbing its cargoes. I must not drink with the Brethren. The quest is complete. 2. Nothing right now. There is no work yet; Nuxal-Tei will send word when a cargo needs a guard. No place or time has been given. 3. No task to choose between. I can wait for word, or look around Gideon and talk to people. The standing choice is whether to keep clear of the Brethren. 4. I do not know who Bramman is or how the quarrel with the Company began, or how word will reach me. I could ask people around Gideon or wait for the next job.",
+  "answer Notes for picking up my save: I am in Gideon, last at the Topal Bay Company house. The quest \"The Topal Bay Company\" is complete: Junia Seeleesh (at the Blackwood Baths, by her own introduction) told me the merchant house was hiring, and its factor Nuxal-Tei signed me on as a hireling. Pay is silver, per job, on completion. The job is guarding cargo, because Bramman's Brethren, pirates living on Aphon Isle in Topal Bay, keep robbing it. One rule: no place in the Company for anyone who drinks with the Brethren. Nuxal-Tei has no work yet and will send word. Titus Faenius had nothing to say to me. I have no open objective. I do not know who Bramman is or how the trouble with the Company started."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.0796634,
+ "minutes": 0.8,
+ "turns": 19,
+ "tokens": {
+  "input_tokens": 36,
+  "output_tokens": 3185,
+  "cache_read_input_tokens": 105974,
+  "cache_creation_input_tokens": 9286
+ }
+}
