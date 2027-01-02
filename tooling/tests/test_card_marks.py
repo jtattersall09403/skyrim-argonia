@@ -375,3 +375,34 @@ def test_a_card_judged_by_a_check_waits_for_every_place_the_check_can_judge(tmp_
     assert "b whose: 1, room 3" in P.cards(tmp_path)["whose"][1][0]
     found["b"] = []
     assert CM.at_the_bar(tmp_path, "now") == ["ask:whose"]
+
+
+def test_a_cure_matches_its_card_under_both_spellings(tmp_path, monkeypatch):
+    """An ask whose slug begins `fault:` is named `Cures: fault:<slug>` too: the landing marks it and writes its cure."""
+    assert CM.cards_in("fault:water-models-of-bmv, ask:fault:water-models-of-bmv, fault:helstrom:F039") == [
+        "ask:fault:water-models-of-bmv", "ask:fault:water-models-of-bmv", "fault:helstrom:F039"]
+    r = repo(tmp_path)
+    monkeypatch.setattr(CM, "_fix_steps", lambda card, cwd: [f"{card}:landed"])
+    sh(r, f"{G} commit -q --allow-empty -m 'water' -m 'Cures: fault:water-models-of-bmv' -m 'Guard: none - g' -m 'Skill: none - s'")
+    assert CM.mark("origin/main", r) == ["ask:fault:water-models-of-bmv"]
+    st = [json.loads(x) for x in (r / "docs/work-status.jsonl").read_text().splitlines()]
+    assert [x["item"] for x in st] == ["ask:fault:water-models-of-bmv:landed"]
+    assert json.loads((r / "docs/red-lessons.jsonl").read_text())["card"] == "ask:fault:water-models-of-bmv"
+
+
+def test_an_owner_item_recorded_done_closes_its_ask_card_with_the_same_evidence(tmp_path):
+    import projection as P
+    r = repo(tmp_path)
+    (r / "docs/asks.jsonl").write_text(json.dumps({"slug": "i118-31", "title": "t", "steps": ["landed", "seen"]}) + "\n")
+    assert P.item_marks(r) == [] and not CM.settled("ask:i118-31", r)
+    (r / "docs/owner-items.jsonl").write_text(json.dumps(
+        {"kind": "item", "issue": 118, "k": 31, "state": "done", "commit": "abc123def", "confirm": "url",
+         "confirmed_at": "2026-12-30T10:00:00Z"}) + "\n")
+    pile = {"items": [{"id": f"ask:i118-31:{s}", "done_by": {}} for s in ("landed", "seen")]}
+    assert set(P.pile_done(r, pile)) == {"ask:i118-31:landed", "ask:i118-31:seen"}
+    assert all(m["evidence"] == "owner item 118.31 recorded done: abc123def url" for m in P.load_marks(r))
+    assert CM.settled("ask:i118-31", r)
+    # a reopening after it is done opens the step again
+    (r / "docs/work-status.jsonl").write_text(json.dumps(
+        {"item": "ask:i118-31:seen", "state": "open", "evidence": "reopened: x", "at": "2027-01-01T00:00:00Z"}) + "\n")
+    assert set(P.pile_done(r, pile)) == {"ask:i118-31:landed"}

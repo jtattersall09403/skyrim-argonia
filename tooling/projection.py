@@ -324,6 +324,33 @@ def status_rows(f: Path) -> list[dict]:
     return sorted(rows, key=lambda r: ts(r["at"]) if r.get("at") else 0.0)
 
 
+def item_marks(repo: Path) -> list[dict]:
+    """The done marks the owner items ledger makes: an item of an issue recorded done (docs/owner-items.jsonl) closes
+    each step of its ask card (ask:iN-K) with the same evidence. Read from that ledger, never written again into
+    docs/work-status.jsonl, so the two cannot differ; a later `open` mark (a reopening) still overrides it."""
+    items, asks = repo / "docs" / "owner-items.jsonl", repo / "docs" / "asks.jsonl"
+    if not items.exists() or not asks.exists():
+        return []
+    steps = {a.get("slug"): a.get("steps", []) for a in (json.loads(x) for x in asks.read_text().splitlines() if x.strip())}
+    out = []
+    for r in (json.loads(x) for x in items.read_text().splitlines() if x.strip()):
+        slug = f"i{r.get('issue')}-{r.get('k')}"
+        if r.get("kind", "item") != "item" or r.get("state") != "done" or slug not in steps:
+            continue
+        at = r.get("confirmed_at") or dt.datetime.fromtimestamp(START, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        why = f"owner item {r['issue']}.{r['k']} recorded done: {(r.get('commit') or '')[:9]} {r.get('confirm') or ''}"
+        out += [{"item": f"ask:{slug}:{s}", "state": "done", "evidence": " ".join(why.split()), "at": at}
+                for s in steps[slug]]
+    return out
+
+
+def marks_of(repo: Path) -> list[dict]:
+    """Every mark on the pile in time order: the work-status rows and the items ledger's (item_marks)."""
+    f = repo / "docs" / "work-status.jsonl"
+    rows = (status_rows(f) if f.exists() else []) + item_marks(repo)
+    return sorted(rows, key=lambda r: ts(r["at"]) if r.get("at") else 0.0)
+
+
 def load_pile(repo: Path = ROOT) -> dict:
     """tooling/work_pile.json with its groups expanded to items: {categories, faults, tail, owner_items, items}."""
     f = repo / "tooling" / "work_pile.json"
@@ -434,13 +461,11 @@ def pile_done(repo: Path, pile: dict) -> dict[str, float]:
     finishes), from the stations recorded proven in tools/questform/provingground/proven.json, and from the first
     commit of a named path."""
     done: dict[str, float] = {}
-    st = repo / "docs" / "work-status.jsonl"
-    if st.exists():
-        for r in status_rows(st):
-            if r.get("state") == "done":
-                done[r["item"]] = min(done.get(r["item"], math.inf), ts(r["at"]))
-            elif r.get("state") == "open":
-                done.pop(r.get("item"), None)
+    for r in marks_of(repo):
+        if r.get("state") == "done":
+            done[r["item"]] = min(done.get(r["item"], math.inf), ts(r["at"]))
+        elif r.get("state") == "open":
+            done.pop(r.get("item"), None)
     pv = repo / "tools" / "questform" / "provingground" / "proven.json"
     stations = set()
     if pv.exists():
@@ -693,8 +718,7 @@ def card_counts(steps: list[dict], t: float, done_at: dict, faults, latest: dict
 
 
 def load_marks(repo: Path) -> list[dict]:
-    f = repo / STATUS.relative_to(ROOT)
-    return status_rows(f) if f.exists() else []
+    return marks_of(repo)
 
 
 def taken(keys: set[str], marks: list[dict], since: float) -> dict | None:

@@ -35,14 +35,24 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CARD = re.compile(r"(?:fault:[a-z0-9-]+:F\d+|ask:[a-z0-9-]+(?::[a-z0-9-]+)?|item:\d+\.\d+|quest:[A-Za-z0-9-]+|station:[a-z0-9-]+|talk:[a-z0-9-]+|red-[0-9a-f]{6})")
+CARD = re.compile(r"(?:fault:[a-z0-9-]+:F\d+|ask:[a-z0-9-]+(?::[a-z0-9-]+)?|item:\d+\.\d+|quest:[A-Za-z0-9-]+|station:[a-z0-9-]+|talk:[a-z0-9-]+|red-[0-9a-f]{6}|fault:[a-z0-9-]+)")
+def canon(card: str) -> str:
+    """A card's one spelling. An ask whose slug begins `fault:` is also written without its `ask:` (a place's walk
+    fault always carries its F number, so the two are never confused)."""
+    return f"ask:{card}" if re.fullmatch(r"fault:[a-z0-9-]+", card) else card
+
+
+def cards_in(text: str) -> list[str]:
+    return [canon(c) for c in CARD.findall(text)]
+
+
 LEDGER = "docs/red-lessons.jsonl"   # the one ledger of cures and their guards and lessons (tooling/red_lesson.py's)
 
 
 def parse_body(body: str) -> dict:
     """The commit-line fields of one message: its cards, Guard, Skill, Came-from, Trials and Caused-by."""
     get = lambda k: next((m.group(1).strip() for m in re.finditer(rf"^\s*{k}:\s*(.+)$", body, re.M)), None)   # noqa: E731
-    cards = [c for m in re.finditer(r"^\s*Cures:\s*(.+)$", body, re.M) for c in CARD.findall(m.group(1))]
+    cards = [c for m in re.finditer(r"^\s*Cures:\s*(.+)$", body, re.M) for c in cards_in(m.group(1))]
     return {"cards": cards, "guard": get("Guard"), "skill": get("Skill"), "came_from": get("Came-from"),
             "trials": get("Trials"), "caused_by": get("Caused-by")}
 
@@ -253,11 +263,11 @@ def trailers(base: str, cwd: Path = ROOT) -> tuple[dict[str, str], dict[str, str
             if not m:
                 continue
             if m.group(1) == "Cures":
-                for c in CARD.findall(m.group(2)):
+                for c in cards_in(m.group(2)):
                     cures[c] = sha
                     opens.pop(c, None)
             else:
-                ids = CARD.findall(m.group(2))
+                ids = cards_in(m.group(2))
                 why = re.split(r"\s[-–—]\s", m.group(2), maxsplit=1)
                 for c in ids:
                     if c not in cures:
@@ -267,7 +277,7 @@ def trailers(base: str, cwd: Path = ROOT) -> tuple[dict[str, str], dict[str, str
 
 # files that only say what is asked, ruled or marked: a commit of these alone records a card, it does not fix it
 RECORDS = re.compile(r"docs/(?:work-status|asks|owner-items|work-dropped|projection-history|place-progress-history|rulings-index)\.jsonl$|docs/owner-rulings\.md$")
-NAMED = re.compile(r"\bask:([a-z0-9-]+)|\b(i\d+-[a-z0-9-]+)\b")
+NAMED = re.compile(r"\bask:((?:fault:)?[a-z0-9-]+)|\b(i\d+-[a-z0-9-]+)\b")
 ITEMS = re.compile(r"#(\d+)[,:]? items? (\d+(?:(?:, | and |, and )\d+)*)(?![\d-]| to )", re.I)
 
 
@@ -275,7 +285,7 @@ def cards_line(base: str, cwd: Path = ROOT) -> list[str]:
     """Cards a `Cards:` line names with neither `Cures:` nor `Open:`: named, and not said cured or part done."""
     cures, opens = trailers(base, cwd)
     body = _git("log", "--format=%B", f"{base}..HEAD", cwd=cwd)
-    named = [c for m in re.finditer(r"^\s*Cards:\s*(.+)$", body, re.M) for c in CARD.findall(m.group(1))]
+    named = [c for m in re.finditer(r"^\s*Cards:\s*(.+)$", body, re.M) for c in cards_in(m.group(1))]
     return sorted({c for c in named if c not in cures and c not in opens and not settled(c, cwd)})
 
 
@@ -351,8 +361,10 @@ def settled(card: str, cwd: Path = ROOT) -> bool:
             if r.get("kind", "item") == "item" and str(r.get("issue")) == issue and str(r.get("k")) == k:
                 return bool(r.get("commit")) or r.get("state") in ("done", "merged", "dropped")
         return True
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import projection as P
     return any(str(r.get("item", "")).startswith(card + ":") and r.get("state") == "done" and _ts(r["at"]) >= since
-               for r in rows)
+               for r in rows + P.item_marks(cwd))
 
 
 def check(base: str, cwd: Path = ROOT) -> list[str]:

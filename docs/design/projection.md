@@ -22,7 +22,10 @@ Each thing is one card, counted once: an owner item, a fault row, an ask, a ques
 last step; a card's steps (an ask's landed, deployed and seen; a quest's record, dialogue, game files, update and
 walk) are its progress. The board under the chart puts every card in one column, from the ledgers alone:
 - Done: seen right in the game (a fault row seen, a card whose every step is done; its line gives the stills or the
-  film), or ruled not a fault, or set aside by a void walk.
+  film), or ruled not a fault, or set aside by a void walk. An issue item recorded done in docs/owner-items.jsonl
+  closes every step of its ask card (`ask:iN-K`), read from that ledger and never copied into docs/work-status.jsonl
+  (`projection.item_marks`); a later reopening of a step still opens it. A card written `fault:<slug>` with no F number
+  is the ask `ask:fault:<slug>`.
 - Queued for its check in the game: its fix is made and in the shared copy, and only the look is left: a fault row
   cured; a card whose open steps are all marked `check` in tooling/work_pile.json (a quest's walk, a place's
   dialogue seen, an ask's steps after `landed`) with no fault row it names in `faults` open or reopened; an owner
@@ -47,11 +50,9 @@ start, mark and stop; every fault ledger write; every work-status mark; the
 play machine's update starting and ending) calls `tooling/board_refresh.py poke`, which returns at once; one detached
 runner, once the marks have stopped for ten seconds, makes the board's data again by origin/main's own code from
 origin/main's ledgers (`projection.py --board-only`: board.json and its one-file publish list pp-board.json, no
-history row) in `~/.argonia/scratch/board` and, when the
-board changed, wakes the lead ("job board: board changed: republish board.json ... made from origin/main at <commit>",
-with "stale by N commit(s)" when the main tree holds marks not yet on origin); a burst makes one wake a minute. On that wake the lead publishes the one file
-(`mcp__claude-artifacts__publish_files` with the slug, base_version from get_artifact, mode patch, the files in
-pp-board.json); the page reads board.json at load and every minute while open, so only the data moves. The board
+history row) in `~/.argonia/scratch/board`. It wakes nobody: the tick clerk publishes the board at each run, from a
+folder of its own session (tooling/tick-clerk.md), and the page reads board.json at load and every minute while open,
+so only the data moves. The board
 says when it was made and what the play machine is doing ("as of 20:51 UTC: MN05 is being walked since 20:55";
 "nobody is on the play machine. Next: ..."), and between walks the next walk's cards show as about to be checked.
 

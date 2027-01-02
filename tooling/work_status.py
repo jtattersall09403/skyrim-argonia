@@ -76,6 +76,8 @@ def card_ids(repo: Path) -> set[str]:
 
 def card_id(item: str) -> str:
     """118.31, item:118.31 and #118.31 name the same owner item."""
+    import card_marks
+    item = card_marks.canon(item)
     x = item.removeprefix("item:").lstrip("#")
     return f"item:{x}" if x.replace(".", "", 1).isdigit() and "." in x else item
 

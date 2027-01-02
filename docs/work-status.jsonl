@@ -1726,3 +1726,4 @@
 {"item": "ask:i131-92:landed", "state": "done", "evidence": "1584022de5: every font name of the game his or kept with its reason; menus check green", "at": "2027-01-02T20:14:45Z"}
 {"item": "ask:i131-93:landed", "state": "done", "evidence": "a158ed901d: the cursor ours in the built file; mapmarkers built green", "at": "2027-01-02T20:15:07Z"}
 {"item": "ask:i169-4", "state": "start", "by": "creatures ad4e3cf41e19cdd6b", "evidence": "creatures ad4e3cf41e19cdd6b", "at": "2027-01-02T20:29:02Z"}
+{"item": "ask:fault:water-models-of-bmv:landed", "state": "done", "evidence": "1dd47a37db: the game's water above the mod's copies, assets_audit.py fails on a copy (test_newworld_assets_audit.py)", "at": "2027-01-02T20:51:17Z"}
