@@ -5,7 +5,7 @@
     python3 tools/newworld/dungeon_cards.py check [PLACE]  each card is whole, and says how it differs from the dungeons nearest to it; exits 1 if not
 
 A card is newworld/sources/dungeons/<place id>.json, one for each dungeon, and the fields are FIELDS below. The designer owns their dungeon's card and changes it in the
-same commit as the design. `page` names the files of its page, as
+same commit as the design. `rooms` and `puzzles` are how many it has, and `size` says why if that's outside the guide's table for its band (section 1, "How long"). `page` names the files of its page, as
 tools/newworld/design_pages/dungeon_pages.py says. How a card is used is in docs/design/dungeon-design.md, section 13, and when its state changes in section 15."""
 import json
 import re
@@ -18,6 +18,7 @@ import dungeon_pages  # noqa: E402 - by its own folder: this tool runs on a plai
 ROOT = Path(__file__).resolve().parents[2]
 CARDS = ROOT / "newworld/sources/dungeons"
 PLACES = ROOT / "newworld/story/data/db/place.jsonl"
+GUIDE = ROOT / "docs/design/dungeon-design.md"
 HUNT = ROOT / "newworld/proposals/issue-166/hunt.json"
 KINDS = ["plain", "small puzzle", "Dark Souls", "major", "stealth"]
 STATES = ["being designed", "designed", "reviewed", "built"]                       # reviewed: it has passed every review (the guide, section 15), so its page opens from the Atlas
@@ -57,6 +58,31 @@ def cards(folder=None):
     return {p.stem: json.loads(p.read_text()) for p in sorted((folder or CARDS).glob("*.json"))}
 
 
+def sizes():
+    """The guide's own table of sizes: {band: {"short": (least, most) rooms, "long": ..., "major": ..., "puzzles": ...}}, with None where a band has no short ones."""
+    span = lambda cell, what: next(((int(a), int(b)) for a, b in re.findall(r"(\d+) to (\d+) " + what, cell)), None)
+    rows = [[c.strip() for c in line.strip("| ").split(" | ")] for line in GUIDE.read_text().splitlines() if re.match(r"\| \*\*\w+ \(D\d\)\*\* \|", line)]
+    return {re.search(r"D\d", row[0])[0]: {"short": span(row[3], "rooms"), "long": span(row[4], "rooms"), "major": span(row[5], "rooms"), "puzzles": span(row[5], "puzzles")} for row in rows}
+
+
+def misfit(c, band):
+    """What's the wrong size for a dungeon of this kind in this band, by the guide's table."""
+    if band not in (table := sizes()):
+        return []
+    t, out = table[band], []
+    small = c["kind"] == "small puzzle"
+    want = [("rooms", [(7, 11)] if small else [t["major"]] if c["kind"] == "major" else [x for x in (t["short"], t["long"]) if x])]
+    if small or c["kind"] == "major":
+        want.append(("puzzles", [(6, 8)] if small else [t["puzzles"]]))
+    for what, spans in want:
+        n = c.get(what)
+        if not isinstance(n, int):
+            out.append(f"{what} isn't given, so its size can't be checked")
+        elif not any(a <= n <= b for a, b in spans):
+            out.append(f"{n} {what}, and the guide has {' or '.join(f'{a} to {b}' for a, b in spans)} for a {c['kind']} dungeon in {band}")
+    return out
+
+
 def near(place, all_cards, where, kind=None):
     """The other dungeons, the likeliest to be confused with this one first: the same kind, then the same region, then the nearest on the ground."""
     me = where[place]
@@ -77,12 +103,14 @@ def faults(place, all_cards, where):
     if c.get("state") not in STATES:
         out.append(f"{place}: state is one of {', '.join(STATES)}")
     for k in c:
-        if k not in FIELDS and k not in ("kind", "state", "length", "design", "page", "differs"):
+        if k not in FIELDS and k not in ("kind", "state", "length", "rooms", "puzzles", "size", "design", "page", "differs"):
             out.append(f"{place}: {k} isn't a field")
     if c.get("state") == "being designed":
         need = ["friend", "does", "idea"]                                         # all that's known on the first day
     else:
         need = list(FIELDS) + ["length", "design"]
+        if c.get("kind") in KINDS and not c.get("size"):
+            out += [f"{place}: {x}. Change it, or say why in `size`" for x in misfit(c, where[place]["danger_band_id"])]
     for k in need:
         if not c.get(k):
             out.append(f"{place}: {k} is empty" + (f" ({FIELDS[k][2]})" if k in FIELDS else ""))
@@ -137,7 +165,7 @@ def main(args):
         f = CARDS / f"{place}.json"
         if f.exists():
             sys.exit(f"{f.relative_to(ROOT)} is there already")
-        f.write_text(json.dumps({"kind": args[2], "state": "being designed", "length": "", "design": "", **{k: [] if v[1] else "" for k, v in FIELDS.items()}, "differs": {}}, indent=1, ensure_ascii=False) + "\n")
+        f.write_text(json.dumps({"kind": args[2], "state": "being designed", "length": "", "rooms": 0, "puzzles": 0, "size": "", "design": "", **{k: [] if v[1] else "" for k, v in FIELDS.items()}, "differs": {}}, indent=1, ensure_ascii=False) + "\n")
         print(f.relative_to(ROOT))
     elif what == "check":
         bad = [x for c in ([place] if place else all_cards) for x in (faults(c, all_cards, where) if c in all_cards else [f"{c}: no card"])]

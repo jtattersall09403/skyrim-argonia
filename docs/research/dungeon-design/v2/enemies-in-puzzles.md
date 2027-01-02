@@ -1,6 +1,6 @@
 # Enemies in puzzle dungeons: the jobs they do (read 2027-01-01)
 
-> The guide decides what a puzzle may ask of a creature ([dungeon-design](../../../design/dungeon-design.md), section 9, "Enemies that are part of the puzzle", and section 1, "Only what our game can do"): a machine does the puzzle, creatures are ones we have, and none has to come to a bait, hold a plate or stand where it's wanted once it has seen the player. Anything below that says otherwise is only what other games do.
+> The guide decides what a puzzle may use ([dungeon-design](../../../design/dungeon-design.md), section 9, "Enemies in a puzzle dungeon", and section 1, "Only what our game can do"): every living thing comes from Skyrim or a mod, and no puzzle depends on anything that lives or walks. Enemies are placed to make a puzzle or a trap harder. Anything below that has a creature work, answer or give away a puzzle is only what other games do, or an idea for a fight.
 
 ## Findings first
 

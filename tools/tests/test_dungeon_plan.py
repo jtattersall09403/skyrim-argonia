@@ -35,6 +35,14 @@ def test_a_determined_climber_may_break_the_order_but_is_never_left_stuck():
     assert not D.faults(pit | {"links": pit["links"] + [[9, 2, {}, "oneway"]]})
 
 
+def test_a_spell_that_was_never_meant_mustnt_leave_a_needed_thing_out():
+    leap = lambda *how: D.faults(GATE | {"links": GATE["links"] + [[1, 3, {}, "break", *how]]})
+    assert "a jump spell gets somebody from 1 to 3, which leaves out 'pull'" in leap("a jump spell")[0]
+    assert not leap("Levitate", "it costs more than the lever, and nothing later waits for it")
+    assert "doesn't say with what" in leap()[0]
+    assert "breaks the order" in D.faults(GATE | {"links": GATE["links"] + [[1, 9, {}, "break", "a jump spell"]]})[0]
+
+
 def test_a_climber_who_leaves_a_needed_thing_behind_is_found():
     late = {"id": "l", "name": "L", "start": 1, "goal": 4, "state": {"key": 0}, "levels": [],
             "links": [[1, 2, {}], [2, 3, {"key": 1}, "oneway"], [3, 4, {"key": 1}]],
@@ -111,7 +119,7 @@ def test_a_beast_has_to_fit_where_it_hides():
 
 
 def test_a_puzzle_has_to_be_solved_and_its_clue_seen():
-    one = {"no": 1, "do": "pull", "clue": "hall", "light": "a lamp", "wrong": "pushing", "under": "pull", "stops": "the gate falls again", "asks": 2}
+    one = {"no": 1, "do": "pull", "clue": "hall", "light": "a lamp", "wrong": "pushing", "under": "pull", "stops": "the gate falls again", "asks": 2, "alive": [], "broken": "Levitate: the gate is shut to the roof"}
     ask = lambda *ps, **more: D.faults(GATE | more | {"puzzles": list(ps)})
     assert not ask(one, one | {"no": 2, "do": 2})
     assert "where there's no light" in ask(one | {"light": "None"})[0]
@@ -119,6 +127,9 @@ def test_a_puzzle_has_to_be_solved_and_its_clue_seen():
     assert "walks at everything" in ask(one | {"stops": ""})[0]
     assert "neither an act nor a room" in ask(one | {"do": "dance"})[0]
     assert "where its question is first met" in ask(one | {"asks": None})[0]
+    assert "needs something that lives or walks: a dead guard" in ask(one | {"alive": "a dead guard"})[0]
+    assert "doesn't say whether it needs anything" in ask({k: v for k, v in one.items() if k != "alive"})[0]
+    assert "tried to get round it with" in ask(one | {"broken": ""})[0]
     assert "'sing' is neither" in ask(one | {"asks": "sing"})[0]
     look = {"at": 2, "do": "look", "set": {}, "once": True}
     first = [{**GATE["acts"][0], "if": {"seen": 1}}, {**look, "set": {"seen": 1}}]

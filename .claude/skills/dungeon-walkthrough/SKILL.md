@@ -38,7 +38,7 @@ and low, a door open and shut, guards at different points of their rounds. Open 
 
 ## 3. Go from the first place to the last
 
-At each numbered place, read the words, look at its pictures and answer all eleven. Know only what the page has said so far.
+At each numbered place, read the words, look at its pictures and answer all twelve. Know only what the page has said so far.
 
 1. **How did I get here from the last number?** Trace the way with a finger on the map: the door, the stair, the floor it
    comes out on. Is the mark on the very spot and the right floor? Did I pass a later number on the way? If I can't trace
@@ -68,14 +68,18 @@ At each numbered place, read the words, look at its pictures and answer all elev
 8. **Who is this to me, and would they really do that?** Meet each person and creature as the player does, and put the
    questions of the rule "Everybody is there for the player" to them (section 1). Then turn round: how did they get in, what
    do they eat, can they get past their own traps and locks, can they reach and see what the words say, and why hasn't the
-   thing next door eaten them? In a puzzle or major dungeon, take each one out in your head and then move it two metres, and hold
-   what changes against section 9 of the guide, "Enemies that are part of the puzzle".
+   thing next door eaten them? In a small puzzle dungeon or a major one,
+   do two things more. Empty the building of everything that lives or walks and do this room's puzzle again: does it still work, with the same
+   answer and the same clue? Then put each enemy back and move it two metres, and hold what changes against section 9 of the guide, "Enemies in a puzzle dungeon".
 9. **Does it agree with every place before it?** The same person, key, door, noise, height, number and reason. Has
    everything it needs been met by now? Read it straight after the last place, as one piece of writing, against section 1
    of the guide, "Carrying on from the place before". Was anything here already in sight earlier, with nobody saying so?
 10. **Could it be simpler?** Take one part away in your head at a time, and see what's lost.
 11. **Which lines of the checklist does it touch?** Mark each one kept or broken, with the sentence or picture. At a puzzle,
     that includes every test in section 4, one by one.
+
+12. **Is that what our world calls it?** Take every god, people, creature, title and custom in these words to our lore files
+    (section 1 of the guide, "Know what's true before you use it"). A thing that's called more than the lore allows is a fault.
 
 If the puzzle can be walked through in 3D, walk it before reading its answer. Stand wherever a player would land, come in or
 stop, and take a picture of what's in front of them.
@@ -85,13 +89,30 @@ way. Write each fact with the number where you learnt it. Then compare it with w
 put each fact that you couldn't have learnt against section 1 of the guide, "Finding out the story". Do it once more as somebody
 who killed everybody they met and attacked first.
 
+## 4. Go round again, trying to break it
+
+Start at the front door once more. This time you want to get to the end in any order but the one that was meant. Take the table in
+section 1 of the guide, "Trying to break the order", and carry everything in it. Nobody has told you which of the designer's ideas to leave alone.
+
+1. **At each numbered place, and in every setting of the machine,** write down the furthest places that you can see, hear, fall to or swim to from here,
+   on this floor and every other. Try to get to each of them with each thing in the table. Measure the gap, the height and the depth on the map.
+2. **At each puzzle,** find the best way round it. Then try the last step first, the same step twice, two people's jobs in the wrong order, and walking away halfway.
+3. **For each way that works,** go on from where it lands and play to the end from there. Answer the guide's four questions about it.
+4. **Hold each against the guide.** It's a fault if the dungeon can't be finished any more, if a puzzle has been skipped, or if something that comes later no longer
+   makes sense. It isn't a fault to get somewhere early and gain nothing, or to win a little by a clever trick that the design says it knows of.
+
+Give the tries that failed as well, in a line each, with what stopped you. A list with nothing but failures is fine, as long as it shows that each thing in the table was tried.
+
+## 5. The quest, and the full design
+
 If a quest goes in, open its needs now (`python3 -m tools.playtest needs <record.yaml>`). For each one, go back to its number and say whether the words and the
 picture there really give it, and whether somebody could go past without it in a way that `miss` doesn't say.
 
-Then open the full design and look for anything in it that disagrees with the page. At the end every line of the checklist
+Then open the full design and look for anything in it that disagrees with the page. Count its rooms and puzzles against the guide's table for its band and
+its place in the quest's line (section 1, "How long"). At the end every line of the checklist
 is marked against the whole dungeon.
 
-## 4. Write the faults
+## 6. Write the faults
 
 One row a fault: the number of the place, the sentence or picture that shows it, what's wrong in one or two plain
 sentences, and the question or rule it breaks. Put the ones that break a rule or stop the player first. Don't suggest a

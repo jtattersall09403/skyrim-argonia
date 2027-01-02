@@ -2,6 +2,8 @@
  "kind": "plain",
  "state": "reviewed",
  "length": "About 40 minutes, 25 numbered places",
+ "rooms": 23,
+ "puzzles": 0,
  "design": "newworld/proposals/issue-166/paper/plain/design.md",
  "page": {"map": "newworld/proposals/issue-166/paper/plain/plain.js", "words": "newworld/proposals/issue-166/pages/plain.js"},
  "friend": "There's a valley at the bottom of the mine with skeletons in it as big as houses. Then I climbed a well in the dark, each time the man with the torch walked away from the top. When I came out there was another one.",

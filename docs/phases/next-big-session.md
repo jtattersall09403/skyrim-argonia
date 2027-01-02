@@ -98,7 +98,7 @@ Ordered by the owner on 2026-12-30, in chat: "For the most major dungeons (inclu
 
 ### What he wants
 
-The boss of each major dungeon, and the big fights of the main quest, go through several stages, each fought in a different way ([dungeon-design](../design/dungeon-design.md), section 9, "Bosses in stages", with eight to choose from).
+The boss of each major dungeon, and the big fights of the main quest, go through several stages, each fought in a different way ([dungeon-design](../design/dungeon-design.md), section 9, "Bosses in stages").
 
 ### What is there today
 

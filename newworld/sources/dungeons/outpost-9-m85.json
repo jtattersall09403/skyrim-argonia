@@ -2,6 +2,8 @@
  "kind": "major",
  "state": "reviewed",
  "length": "33 rooms, 37 numbered places",
+ "rooms": 33,
+ "puzzles": 13,
  "design": "newworld/proposals/issue-169/paper/xalbok/design.md",
  "friend": "You walk in through a wooden god's mouth and out at his back. The last door is over the top of his head.",
  "does": "They set the height of the water in a great well. The god who floats in it is the only bridge, so they walk through him, over him and down inside him.",

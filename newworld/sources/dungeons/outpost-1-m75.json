@@ -2,6 +2,8 @@
  "kind": "major",
  "state": "reviewed",
  "length": "About three hours, 22 numbered places",
+ "rooms": 37,
+ "puzzles": 12,
  "design": "newworld/proposals/issue-166/paper/root/design.md",
  "page": {
   "map": "newworld/proposals/issue-166/paper/root/root.js",

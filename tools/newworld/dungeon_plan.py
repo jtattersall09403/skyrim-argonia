@@ -8,7 +8,8 @@ A file is {"dungeons": [...]}. Each dungeon has `levels` (what is drawn, in metr
 
     "levels": [{"name": "...", "rooms": [[no, x, y, w, h] or [no, cx, cy, r]], "ways": [[[x, y], [x, y]]], "marks": [[kind, x, y]]}]
     "state":  {"water": "high", "keys": 0}
-    "links":  [[a, b, {condition}], [a, b, {condition}, "oneway", "why it can only go one way"], [a, b, {condition}, "climb"]]
+    "links":  [[a, b, {condition}], [a, b, {condition}, "oneway", "why it can only go one way"], [a, b, {condition}, "climb"],
+                [a, b, {condition}, "break", "with what", "why that's all right"]]
     "acts":   [{"at": room, "do": name, "if": {condition}, "set": {name: value}, "add": {"keys": 1}, "once": true}]
     a condition is {name: value, name: [values], name: {"min": n}}
 
@@ -17,7 +18,11 @@ state that play can get into (so nobody is ever trapped, and no order of keys or
 cannot be left out (so nothing goes round it). A "climb" is a way from a to b that is built to be too high, and that somebody with potions and patience gets up anyway. When there is one the dungeon is played
 a second time with every climb open, in every order. From each state a climber can get into, the goal has to be reachable **without another climb**, because the potion is
 drunk; and `needed` is asked only of a player who doesn't climb, because breaking the order that way is allowed. It is only as true as its links: write each from what the machinery does, never from the answer that
-was meant, and give an act to each creature the puzzle needs being killed.
+was meant. No puzzle may need a creature (`alive`, below), so nothing that one does opens a link, unless it's a boss or miniboss whose death opens their own room.
+
+A "break" is a way from a to b that was never meant: with a jump spell, Levitate, a dash, walking on the water, a fall slowed down, whatever section 10 of the guide names. It's played like
+a climb, and the end has to be within reach afterwards without a second one. Unlike a climb it mustn't leave out anything in `needed` either, unless it says why that's all right. A puzzle dungeon or a major one
+also says for each puzzle what the best way round it is and what comes of it (`broken`, below).
 
 `fights` names the acts that somebody may be too weak for: the boss, each miniboss and anybody else who has to be beaten ([] if there are none).
 With it a fourth thing is proved: from every state the player can walk back out to the open air without one of those, so that they can go and get
@@ -40,8 +45,9 @@ chooses, unless `changed` names it, which says that we give it a chance on the r
 fit out of sight, and it's refused if its measured body is longer, wider or higher than the room.
 
 `puzzles` proves that each puzzle is one: [{"no": 1, "do": an act or a room, "clue": "the room the clue is in", "light": "what lights it", "wrong": "what fails first", "under": "dive", "stops": "what stops somebody who walks at everything and presses it",
+"broken": "the best try at getting round it with any spell, potion or trick, and what comes of it", "alive": [] or what living or walking thing it needs,
 "asks": the act or room where the question is first met, "answer": the act or room that answers it (`do`, if it isn't given)}, ...].
-It's refused if what it asks can be left out, if the clue is in the dark, if nothing fails first, if the answer can be had before the question has been met, or if more than two have the same thing underneath them.
+It's refused if what it asks can be left out, if the clue is in the dark, if nothing fails first, if the answer can be had before the question has been met, if it needs anything that lives or walks, if it doesn't say how somebody tried to break it, or if more than two have the same thing underneath them.
 
 `locks` proves that nobody picks their way past one: [[a, b, "key only" or "plain", what the key sets in the state], ...]. A plain one is played again standing open, and is refused if
 something that's needed can then be left out. The check says so when a dungeon that is played leaves out one of these lists."""
@@ -65,17 +71,17 @@ def meets(cond, s):
 
 
 def climbs(d, at, s, done):
-    """Where a determined climber gets to from here, by the walls that are built to stop them."""
+    """Where somebody gets to from here by a wall that's built to stop them, or by a spell or a trick that was never meant."""
     for a, b, cond, *how in d["links"]:
-        if a == at and "climb" in how and meets(cond, s):
+        if a == at and how and how[0] in ("climb", "break") and meets(cond, s):
             yield b, s, done
 
 
 def moves(d, at, s, done, leaving=None):
     for a, b, cond, *how in d["links"]:
-        if how and how[0] not in ("oneway", "climb"):
-            raise ValueError(f"link {a} to {b}: '{how[0]}' isn't oneway or climb")
-        if "climb" not in how and meets(cond, s):
+        if how and how[0] not in ("oneway", "climb", "break"):
+            raise ValueError(f"link {a} to {b}: '{how[0]}' isn't oneway, climb or break")
+        if not (how and how[0] in ("climb", "break")) and meets(cond, s):
             if a == at:
                 yield b, s, done
             elif b == at and not how:
@@ -107,6 +113,21 @@ def explore(d, leaving=None, climbing=False):
                 seen[ident(m)] = m
                 todo.append(m)
     return nexts
+
+
+def broken(d):
+    """What somebody can leave out by a `break` that gives no reason for letting them. Each is open from the start, one at a time."""
+    out = []
+    for n, (a, b, cond, *how) in enumerate(d["links"]):
+        if how[:1] != ["break"]:
+            continue
+        if len(how) < 2:
+            out.append(f"the break from {a} to {b} doesn't say with what")
+        elif len(how) < 3:
+            opened = d | {"links": [[a, b, cond, "oneway"] if n == m else link for m, link in enumerate(d["links"])]}
+            if miss := [x for x in d.get("needed", []) if without(opened, x)]:
+                out.append(f"{how[1]} gets somebody from {a} to {b}, which leaves out '{miss[0]}'" + (f" and {len(miss) - 1} more" if miss[1:] else ""))
+    return out
 
 
 def finishing(d, nexts, ends=None):
@@ -243,6 +264,12 @@ def unpuzzling(d):
             out.append(f"{name}: '{p['asks']}' is neither an act nor a room")
         elif soon and p["asks"] != p.get("answer", p["do"]):
             out.append(f"{name} can be answered before its question has been met: '{p.get('answer', p['do'])}' without '{p['asks']}'")
+        if p.get("alive"):
+            out.append(f"{name} needs something that lives or walks: {p['alive']}")
+        elif "alive" not in p:
+            out.append(f"{name} doesn't say whether it needs anything that lives or walks (`alive`)")
+        if not p.get("broken"):
+            out.append(f"{name} doesn't say what somebody tried to get round it with, and what came of it (`broken`)")
         under.setdefault(p.get("under"), []).append(str(p["no"]))
     return out + [f"puzzles {', '.join(nos)} all come down to the same thing: {what}" for what, nos in under.items() if what and len(nos) > 2]
 
@@ -309,12 +336,12 @@ def faults(d):
     lost = sorted((n for n in nexts if n not in ok), key=str)
     if lost:
         out.append(f"{len(lost)} of {len(nexts)} states can never finish, the first at {lost[0][0]} with {dict(lost[0][1])}")
-    elif any("climb" in link[3:] for link in d["links"]):
+    elif any(link[3:4] in (["climb"], ["break"]) for link in d["links"]):
         nexts = explore(d, climbing=True)
         ok = finishing(d, nexts)
         lost = sorted((n for n in nexts if n not in ok), key=str)
         if lost:
-            out.append(f"somebody who climbs can be left with no way to finish, in {len(lost)} of {len(nexts)} states, the first at {lost[0][0]} with {dict(lost[0][1])}")
+            out.append(f"somebody who climbs or breaks the order can be left with no way to finish, in {len(lost)} of {len(nexts)} states, the first at {lost[0][0]} with {dict(lost[0][1])}")
     for name in d.get("fights", []):
         if not any(a["do"] == name for a in d["acts"]):
             out.append(f"'fights' names '{name}', and it isn't an act")
@@ -325,7 +352,7 @@ def faults(d):
             out.append(f"needed act '{name}' isn't an act")
         elif without(d, name):
             out.append(f"'{name}' can be left out")
-    return out + unpuzzling(d) + picked(d)
+    return out + broken(d) + unpuzzling(d) + picked(d)
 
 
 def svg(d):

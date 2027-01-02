@@ -2,6 +2,9 @@
  "kind": "small puzzle",
  "state": "reviewed",
  "length": "30 to 60 minutes, 13 areas on seven floors, seven puzzles",
+ "rooms": 13,
+ "puzzles": 7,
+ "size": "Thirteen areas. The top step is outside and the last is mostly the stair out, so eleven are rooms.",
  "design": "newworld/proposals/issue-166/paper/spire/design.md",
  "page": {
   "map": "newworld/proposals/issue-166/paper/spire/spire.js",

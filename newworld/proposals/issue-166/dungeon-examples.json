@@ -833,9 +833,8 @@
    "state": {
     "power": "no",
     "skin": "none",
-    "floor": "whole",
-    "beast": "above",
-    "nap": "no"
+    "stone": "hanging",
+    "track": "where it fell"
    },
    "levels": [
     {
@@ -1051,14 +1050,14 @@
      4,
      5,
      {
-      "floor": "broken"
+      "stone": "fallen"
      }
     ],
     [
      5,
      6,
      {
-      "nap": "on the plate"
+      "track": "on the plate"
      }
     ],
     [
@@ -1110,78 +1109,24 @@
     },
     {
      "at": 4,
-     "do": "leave the skin on the cracked floor",
+     "do": "leave the skin on the plate that holds the stone",
      "if": {
       "power": "yes",
-      "beast": "above"
+      "stone": "hanging"
      },
      "set": {
       "skin": "none",
-      "beast": "below",
-      "floor": "broken"
-     }
-    },
-    {
-     "at": 4,
-     "do": "kill the beast above",
-     "if": {
-      "beast": "above"
-     },
-     "set": {
-      "beast": "dead above"
-     }
-    },
-    {
-     "at": 4,
-     "do": "the pen lets out another",
-     "if": {
-      "beast": "dead above"
-     },
-     "set": {
-      "beast": "above"
+      "stone": "fallen"
      }
     },
     {
      "at": 5,
-     "do": "kill the beast below",
+     "do": "push the stone onto the last plate",
      "if": {
-      "beast": "below"
+      "power": "yes"
      },
      "set": {
-      "beast": "dead below",
-      "nap": "no"
-     }
-    },
-    {
-     "at": 5,
-     "do": "another drops through the hole",
-     "if": {
-      "beast": "dead below"
-     },
-     "set": {
-      "beast": "below"
-     }
-    },
-    {
-     "at": 5,
-     "do": "leave the skin on the last plate for the beast",
-     "if": {
-      "power": "yes",
-      "beast": "below"
-     },
-     "set": {
-      "skin": "none",
-      "nap": "on the plate"
-     }
-    },
-    {
-     "at": 5,
-     "do": "wait too long",
-     "if": {
-      "nap": "on the plate"
-     },
-     "set": {
-      "nap": "no"
+      "track": "on the plate"
      }
     }
    ],
@@ -1189,8 +1134,8 @@
     "take the power",
     "leave the skin on the first plate",
     "leave the skin on the far pan",
-    "leave the skin on the cracked floor",
-    "leave the skin on the last plate for the beast"
+    "leave the skin on the plate that holds the stone",
+    "push the stone onto the last plate"
    ]
   },
   {

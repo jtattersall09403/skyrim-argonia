@@ -23,10 +23,13 @@ that goes into one. An order that hands a dungeon to another agent names this sk
 
 | # | Step | Where it's described |
 |---|---|---|
-| 1 | Research, the kind of dungeon and the idea | the guide, sections 1 and 2, then the section for the kind and its worked example |
-| 1b | The idea judged by a fresh agent, from its few sentences alone: could it plausibly be in a game by Bethesda or FromSoftware set here, and can our game do it? Nothing else is designed until it passes. An agent that can't start others returns the idea to whoever launched it | the guide, section 1, "The main idea mustn't be stupid", and section 15, step 1 |
+| 1 | The kind of dungeon, its size from its danger band and its place in a quest's line, and the lore it will stand on | the guide, section 1 ("How long", "Know what's true before you use it") and section 2, then the section for the kind and its worked example |
+| 1b | **A small puzzle dungeon or a major one:** five ideas or more, research into how games like ours do each, the ideas refined, and three fresh agents who each choose alone. The ideas, the research and what each of the three said are kept beside the design | the guide, section 1, "The main idea of a puzzle dungeon" |
+| | **Any other kind:** two or three ideas, judged by one fresh agent | the guide, section 15, step 1 |
+| | Nothing else is designed until an idea has passed. An agent that can't start others returns the ideas to whoever launched it | |
 | 2 | The card, started when the idea is settled: `dungeon_cards.py start <place id> <kind>` | the guide, section 13 |
-| 3 | The full design, with the plan and the room script | the guide, section 14 |
+| 3 | The full design, with the plan and the room script. The puzzles come first and work with the building empty. Then the traps and the enemies, chosen for each room | the guide, section 14; section 9, "Enemies in a puzzle dungeon" |
+| 3b | The designer's own try at breaking the order, with every way that works in the plan as a `break` | the guide, section 1, "Trying to break the order" |
 | 4 | The plan file, checked: `~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check <plan file>` | the guide, section 14, and the top of that file |
 | 4b | "Can we build it?" answered by a fresh agent from the paper design, and mended there. No page, map or 3D room is made until it passes | the guide, section 15, step 2 |
 | 5 | The page with its maps, and a 3D room for each puzzle that the guide asks one for | the guide, section 14; [FORMAT](../../../tools/newworld/design_pages/play/FORMAT.md) for the files |

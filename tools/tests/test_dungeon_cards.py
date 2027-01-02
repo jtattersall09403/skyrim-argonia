@@ -6,7 +6,7 @@ WHERE = {i: {"id": i, "name": i.title(), "region_id": r, "world_x": x, "world_y"
 
 
 def whole(kind="plain", **more):
-    return {"kind": kind, "state": "designed", "length": "9 rooms", "design": "CLAUDE.md", **{k: ["one"] if v[1] else "one" for k, v in D.FIELDS.items()}, "differs": {}, **more}
+    return {"kind": kind, "state": "designed", "length": "9 rooms", "rooms": 20, "puzzles": 10, "design": "CLAUDE.md", **{k: ["one"] if v[1] else "one" for k, v in D.FIELDS.items()}, "differs": {}, **more}
 
 
 def test_the_likeliest_to_be_confused_come_first():
@@ -35,3 +35,13 @@ def test_a_designer_reads_every_other_trick_and_none_of_their_own():
 def test_every_card_is_whole():
     where, cards = D.places(), D.cards()
     assert [f for c in cards for f in D.faults(c, cards, where)] == []
+
+
+def test_the_guide_has_a_size_for_every_band_and_a_card_keeps_to_it():
+    t = D.sizes()
+    assert list(t) == ["D1", "D2", "D3", "D4", "D5"] and all(t[b][k] for b in t for k in ("long", "major", "puzzles")) and t["D5"]["short"] is None
+    size = lambda *a, **more: " ".join(f for f in D.faults("a", {"a": whole(*a, **more)}, WHERE) if "guide has" in f or "checked" in f)
+    assert not size() and not size("small puzzle", rooms=9, puzzles=7)
+    assert "40 rooms" in size(rooms=40) and "16 puzzles" in size("major", rooms=26, puzzles=16)
+    assert not size(rooms=40, size="a whole drowned town")
+    assert "rooms isn't given" in size(rooms=None)

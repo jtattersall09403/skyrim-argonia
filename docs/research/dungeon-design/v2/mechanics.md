@@ -1,6 +1,6 @@
 # Dungeon mechanics, pairings, found things and communion powers
 
-> The guide decides what a puzzle may ask of a creature ([dungeon-design](../../../design/dungeon-design.md), section 9, "Enemies that are part of the puzzle", and section 1, "Only what our game can do"): a machine does the puzzle, creatures are ones we have, and none has to come to a bait, hold a plate or stand where it's wanted once it has seen the player. Anything below that says otherwise is only what other games do.
+> The guide decides what a puzzle may use ([dungeon-design](../../../design/dungeon-design.md), section 9, "Enemies in a puzzle dungeon", and section 1, "Only what our game can do"): every living thing comes from Skyrim or a mod, and no puzzle depends on anything that lives or walks. Enemies are placed to make a puzzle or a trap harder. Anything below that has a creature work, answer or give away a puzzle is only what other games do, or an idea for a fight.
 
 **Overruled (owner, chat, 2026-12-30):** we design on the assumption that the player dies often, with or without a sign beforehand, and plays stretches again from a save. Any rule below that asks for warnings, safe first meetings, or cheap failure is what the sources say, and isn't ours. Three things are ours: how easily a place kills follows its danger band, a trap can always be spotted though it's very hard, and nearly every dungeon ends with a short one-way way out.
 
@@ -436,6 +436,8 @@ This was smoke and air sent through flues. The owner has banned smoke from every
 
 ## Creatures as part of the machine
 
+**Not for puzzles.** These three rest on something alive (the owner, 2027-01-02). They may still give an idea for a fight, an ambush or a stealth dungeon.
+
 ### 48. A beast that does the heavy work (Small script)
 
 - **What the player does.** They get a creature to go where its weight, teeth or charge will do what a person can't.
@@ -579,12 +581,16 @@ A good pairing has one mechanic that changes the other. If the two only stand si
 
 ### 8. A beast and gates in a ring (45, 48)
 
+**Not for puzzles:** it rests on something alive.
+
 - **Where.** Fort Swiftmoth's crocodile gates, a Sul-Xan arena, a beast house under a xanmeer.
 - **Why together.** Gates steer the beast, and the beast breaks what gates can't open.
 - **What it makes.** A chase in which the player is the bait and also the gatekeeper.
 - **Rooms.** (1) It's loose and the gates are open. (2) Shut it in for one lap to reach a lever. (3) Lead it at a cracked wall and be in the side cell when it arrives. (4) Let it into the guards' yard. (5) Bring it to the wall that matters with one gate already broken, because it learnt that one last time. (6) It's the fight at the end, in the ring, with the gates still working.
 
 ### 9. Noise and thin floors (31, 37)
+
+**Not for puzzles:** it rests on something alive.
 
 - **Where.** A Lilmothiit burrow, or an Orma hall in the dark.
 - **Why together.** Something heavy comes to a noise. The floor holds the player and not the thing.

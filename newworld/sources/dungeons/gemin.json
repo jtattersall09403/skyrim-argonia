@@ -2,6 +2,8 @@
  "kind": "Dark Souls",
  "state": "reviewed",
  "length": "About 90 minutes, 31 numbered places",
+ "rooms": 27,
+ "puzzles": 0,
  "design": "newworld/proposals/issue-166/paper/souls/design.md",
  "page": {"map": "newworld/proposals/issue-166/paper/souls/souls.js", "words": "newworld/proposals/issue-166/pages/souls.js"},
  "friend": "A waterfall was hiding me from the blind things down there. I had to switch it off to get to the bottom, then walk back past everything I'd left alive.",

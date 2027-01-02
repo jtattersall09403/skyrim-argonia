@@ -484,13 +484,14 @@ itself (another world file's key, a record that is not a marker, a marker in bot
 
 - A dungeon's card: `python3 tools/newworld/dungeon_cards.py check <place id>`. Once the design has passed its reviews (`state` is
   `reviewed` or `built`), it fails if no page opens for the dungeon from the Atlas. It fails too
+  when its rooms or puzzles are outside the guide's table for its band (`rooms`, `puzzles`, or `size` for the reason), and
   for a page that doesn't say how the dungeon ends, what the player gets and, in a major dungeon, each stage of its boss (`stages`).
 - Its page, its maps, its 3D rooms or the code that draws them: `pytest tools/tests/test_paper_play.py
   tools/tests/test_dungeon_pages.py`. They fail when a numbered place, stair or label stands on no floor, a 3D room that the page
   names isn't in its files, or a page's files can't be read.
 - Its plan: `~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check <plan file>` (in code: `tools/tests/test_dungeon_plan.py`). It
   fails for a water with no way out or no room to stand there (`waters`), an attack that the creature's record hasn't got or a hole too
-  small for it (`creatures`), a puzzle that can be left out, can be answered before its question has been met, has its clue in the dark or doesn't say what stops somebody who walks at everything (`puzzles`), and a lock that can be picked round one (`locks`).
+  small for it (`creatures`), a puzzle that can be left out, can be answered before its question has been met, has its clue in the dark or doesn't say what stops somebody who walks at everything (`puzzles`), one that needs anything alive (`alive`) or doesn't say how somebody tried to get round it (`broken`), a spell or trick that leaves a puzzle out or somebody stuck (a link of the kind `break`), and a lock that can be picked round one (`locks`).
 - A change to the page of a design that has passed leaves the Atlas owed (`python3 tooling/pages.py status`), which the lead
   publishes.
 

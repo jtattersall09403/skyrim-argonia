@@ -77,18 +77,16 @@ a man who uses one against you. It's one idea all through, and every room change
 old tribe that tested its young here before they went out alone. **Where.** A Dangerous band. **Length.** Twenty-five minutes. **Deaths, very roughly.** Five to ten.
 
 1. **The pool, 12 by 10.** An old root lies in the water. Touch it, and you lie down and get up out of your own skin. Nobody explains any more than that. The gate is up only while something stands on the plate, which is at the other end of the room.
-   Leave the skin there. As it settles, a crocodile comes out of the pool, takes the skin for you and breaks it in three seconds. The gate is ten metres away, and running takes two.
+   Leave the skin there. Two darts break it three seconds later. The gate is ten metres away, and running takes two. A crocodile in the pool comes up behind whoever stops to look.
 2. **The hall of heads, 30 by 6.** Two stone heads at the far end spit darts every two seconds. They shoot at whatever is standing still, and at something moving only when nothing is. The skin takes three volleys, which is six seconds, and running the hall takes just under six.
    In a niche halfway along there's a person with a spear. Stop to fight and the heads have two of you to choose from. Leave one skin while you deal with the spear, and another for the run.
 3. **The two pans, 8 by 10.** Two stone pans hang from one chain, nine metres apart, and a hatch in the floor hangs from it too. The hatch is
    open only while both pans are pressed, and it shuts in one second. It's beside the second pan. Put your skin there and stand on the first, and you have nine metres to run in a second, which can't be done. *The hatch kills anyone caught in it.*
    Put the skin on the far pan and stand on the near one, and you can step off into the hole.
-4. **The hungry one, 20 by 14.** A haj mota that has been fed on skins all its life. It goes to a skin before it goes to you. It eats it,
-   then lies down where it is and sleeps for twenty seconds. The floor in the middle is cracked, and won't bear its weight. Leave the skin there, and stand somewhere else.
-   A second person with a spear comes out of the corner while you watch. If you kill the beast, the pen lets out another, so the floor can always be broken.
-5. **The long hall, 42 by 14.** You're down where it fell, and it's angry. The plate for the last gate is thirty-six metres from the gate.
-   Two heads watch the plate, and here they spit every second. A skin on it lasts four seconds, and even a sprint takes five. **The answer:** let the beast come to the skin. It eats, lies down on the plate and
-   sleeps, and it weighs more than you do. You have twenty seconds, less however long it puts up with the darts.
+4. **The cracked floor, 20 by 14.** A great stone hangs on a chain over the middle of the floor, which is cracked. A plate by the door holds the chain up. While you're on it, or your skin is, the stone stays where it is. One dart flies at the plate every ten seconds.
+   Everybody tries to keep the skin whole. You have to want it broken. Leave it on the plate, stand well back and let the dart do its work. The stone comes down and goes through the floor, which leaves you a way down. A person with a spear comes out of the corner while you wait, and there isn't much floor to fight on. If you step off the plate yourself, the stone falls just the same, and you're under it. A winch on the wall pulls it up again.
+5. **The long hall, 42 by 14.** You're down where the stone fell, and it's lying on a stone track. The plate for the last gate is at one end of that track, thirty-six metres from the gate.
+   Two heads watch the plate, and here they spit every second. A skin on it lasts four seconds, and even a sprint takes five. **The answer:** the stone weighs more than you do. Push it along onto the plate, with your skin left standing beside you so that the heads spit at that. A person with a long spear comes down the hall while you push.
 6. **The prize, 14 by 10.** This is where the grown ones came out. The skins of everyone who passed are hanging here, and one is much too big. The power stays yours.
 
 **Cover.** There isn't any to stand behind, in any room. The skin is your cover, because it's what gets hit in your place, and you have to decide where to leave it before you need it.
