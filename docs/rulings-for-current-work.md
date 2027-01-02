@@ -1,122 +1,124 @@
-# Owner rulings that bear on the current work (read whole on 25 December 2026, 18:00Z)
+# Owner rulings that bear on the current work (read whole on 2 January 2027)
 
-Quoted text is the exact recorded text. Rows marked "recorded as:" are records not in his own first person (sorted by a word test, so check the source before quoting one to him). The index "words" field sometimes mixes his words with the recorder's. Where a later ruling replaced an earlier one, only the current rule is listed. Words ending in [...] go on at the file and line under them.
+Quoted text is the exact recorded text. Rows marked "recorded as:" are records not in his own first person (check the source before quoting one to him). The index "words" field sometimes mixes his words with the recorder's. Where a later ruling replaced an earlier one, only the current rule is listed. Words ending in [...] go on at the file and line under them.
 
-## 1. Every agent (87)
+The work: main quest 5 The House of the Eye (quest, save repair, dialogue), Truowa, Xal-Bok, the lake monsters, dungeon mechanisms and their off-game tests, climbing stamina, bosses, camera shake, one font and a map cursor, faction and riddle starts, the finished kits and the places they built whole, Bell Station, moving things, agent walks as a developer. Sections by agent: place-drafter 1-5, 7, 8, 12, 13; kit 1-3; deliver 1, 6, 10, 13, 14; dialogue-writer 1, 6; walker 1, 10; cloud sessions 1, 15 and their kind's; the lead all.
+
+## 1. Every agent (116)
 
 - **P-speed-up-patterns-not-stuck-jobs** "Why do you keep thinking you need to judge stuck jobs?? Where does that come from? I REPEATEDLY tell agents it's not just about stuck jobs, it's about proactively speeding up patterns, optimising tools etc that are causing work to go *slower than it could be*"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
+  - 2026-12-25; docs/rulings-index.jsonl:505; owner, chat, 2026-12-25; docs/owner-rulings.md; tooling/tick.md
   - holds the agent to: one line in its state file for each step it repeats, `Round: <step>: <minutes> min, <n> times: <what is the same>`, the minutes from its logs; a repeated step a tool could do is made a tool.
-- **L-lanes-iterate-to-their-bar** "I don't think you should have to keep sending things back to these lanes btw, just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it. Then you can just focus on your own bigger picture responsibilities"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
+- **L-lanes-iterate-to-their-bar** "I don't think you should have to keep sending things back to these lanes btw, just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it. Then you can just focus on your own bigger picture responsibilities / (chat, 2026-12-25) "The bar for the "everything else" stuff - it depends on exactly how agents are scoring these places. I have said 100, what I mean is 100% of what I asked for is delivered. It doesn't have to mean necessarily like [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:504; owner, chat, 2026-12-25; docs/owner-rulings.md; tooling/lead-guidance.md; owner, chat, 2026-12-25 (late)
   - holds the agent to: works to the bar its brief sets (90 for a place's buildings, rooms, furnishing and dressing; 100 with no known gap for the rest), judging its own evidence with its own inspector, and returns only when it is met or it is truly blocked.
 - **S-terse-messages-override** "2026-12-09: "Now go back to the ultra terse message style for every single message apart from direct responses to a question I've asked. For you and all subagents." / Literally just put one or two tokens as a placeholder. I'm not reading these. Apply this rule to all subagents as well. It should override all other rules about message styles. / 2026-11-22: Unattended means terse: no status prose, a few-letter code per turn; keep tool output small."
-  - 2026-12-09; docs/rulings-index.jsonl:316; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-09; docs/rulings-index.jsonl:312; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: verdict, item, sha in a few words; detail in ledgers; full prose only to answer a direct question.
 - **P-measure-every-skyrim-claim** "standing rule, never make a claim about Skyrim without measuring, always measure / belief is not good enough. Measure. / so your answer is useless then / I said it MUST be measured, I didn't say just palm me off with an excuse"
-  - 2026-12-12; docs/rulings-index.jsonl:389; owner, chat, 2026-12-12; docs/owner-rulings.md; decision 0034
+  - 2026-12-12; docs/rulings-index.jsonl:385; owner, chat, 2026-12-12; docs/owner-rulings.md; decision 0034
   - holds the agent to: no sentence about Skyrim, the engine, a mod or the play machine without its measurement; no "likely".
 - **F-not-checked-not-news** recorded as: "Never tell the owner that something was not checked in game: that is by design, not news. / 2026-11-22: No owner capture sets for places: the owner looks in the studio. Reports do not repeat that nothing has been seen in game or that feel is untested"
   - 2026-11-29; docs/rulings-index.jsonl:6; CLAUDE.md (Never); owner #108 2026-11-29
   - holds the agent to: never tell him something was not checked in game.
 - **B-owner-facing-prose-no-context** recorded as: "owner-facing writing assumes no context: every name explained, full sentences, no shorthand."
-  - 2026-11-06; docs/rulings-index.jsonl:88; docs/owner-rulings.md:544
+  - 2026-11-06; docs/rulings-index.jsonl:87; docs/owner-rulings.md:544
   - holds the agent to: text he reads explains every name, in full sentences.
 - **S-writing-plain-english-process-words** "I never know what build, land, lay, stage, deploy etc any of that I don't know what it means, use plain English for everything. (earlier the same day: 'A seal that lays whole' sounds like a seal laying an egg! Use plainer English.) / 2026-12-06: I don't know what 'the build' is either."
-  - 2026-12-06; docs/rulings-index.jsonl:291; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:287; owner, chat, 2026-12-06
   - holds the agent to: no land, lay, stage, gate, lane or seal to him.
-- **S-writing-no-names-verb** "2026-12-10, on "Sesk named Cuts-the-Old-Knot": "it's the use of name as a verb that I don't like and I want to ban. Don't just do a like-for-like swap. That whole thing should be structured and expressed differently in situations like that. It could be Sesk told you about cuts the old knot and her role or something, or just like spelled out better, basically. Just don't use named like that. This doesn't need to be something that gets rewalked, just change the text everywhere this is used poorly like this and I will trust that it's fine." / ai agents overuse 'names', as in 'names the fault' or 'names the antagonist' or 'the villain is named' or using name in various other ways like this. Should use a variety of different constructions to express these sentiments instead."
-  - 2026-12-10; docs/rulings-index.jsonl:290; owner, chat, 2026-12-06
+- **S-writing-no-names-verb** "2026-12-10, on "Sesk named Cuts-the-Old-Knot": "it's the use of name as a verb that I don't like and I want to ban. Don't just do a like-for-like swap. That whole thing should be structured and expressed differently in situations like that. It could be Sesk told you about cuts the old knot and her role or something, or just like spelled out better, basically. Just don't use named like that. This doesn't need to be something that gets rewalked, just change the text everywhere this is used poorly [...]"
+  - 2026-12-10; docs/rulings-index.jsonl:286; owner, chat, 2026-12-06
   - holds the agent to: no "name" as a verb of saying.
-- **E-keep-only-literal** "That 'keeps' rule is too narrow then. It should ban any figurative use of 'keeps' like that. For me, I'd only really ever use it for things like 'he keeps his wine in the cellar', like that quite literal use of it. Or 'she keeps her dagger close by'. That meaning. No others. / 2026-12-06: Same for the 'holds'/'hold' rule, as a verb only use 'hold' in literal contexts. Perhaps very occasionally things like 'hold the line' are ok, or established idioms like 'hold your tongue' or 'hold yourself back' or whatever, but never as a general purpose figurative use like 'a crocodile holds the eastern shore' or any of that nonsense. / 2026-11-18: Agents overuse 'keep' in this context, just like they by default overuse 'hold' / 2026-12-06: 'Nesh-Deeka keeps the city's runners' - breaks the 'overuse of keeps' rule, check the rules. / 2026-12-06: 'Keeps' overuse should have already been in the rules, check it. / 2026-12-11: Let's have a rule that everybody should use literal meanings for everything (could make an exception for a very small number of special characters ... deliberately authored to talk in odd figures of speech). So he doesn't 'take' names, he writes them on something."
-  - 2026-12-11; docs/rulings-index.jsonl:312; owner, chat, 2026-12-06
+- **E-keep-only-literal** "That 'keeps' rule is too narrow then. It should ban any figurative use of 'keeps' like that. For me, I'd only really ever use it for things like 'he keeps his wine in the cellar', like that quite literal use of it. Or 'she keeps her dagger close by'. That meaning. No others. / 2026-12-06: Same for the 'holds'/'hold' rule, as a verb only use 'hold' in literal contexts. Perhaps very occasionally things like 'hold the line' are ok, or established idioms like 'hold your tongue' or 'hold yourself [...]"
+  - 2026-12-11; docs/rulings-index.jsonl:308; owner, chat, 2026-12-06
   - holds the agent to: "keep" and "hold" only literally.
 - **S-writing-plain-not-squeezed** "There is quite a lot of the classic rule of agents trying to be too concise and squeeze too much in ... cover too much meaning in too few words, which just makes it hard to understand and leaves the player confused. ... 'I carry for them'. That makes no sense. ... We really need good rules on this that are consistently followed. / as you're just replacing text, and we already know the text will come up in game, it doesn't need to be rewalked"
-  - 2026-12-11; docs/rulings-index.jsonl:376; owner, chat, 2026-12-11; story/design/owner-bar.md
+  - 2026-12-11; docs/rulings-index.jsonl:372; owner, chat, 2026-12-11; story/design/owner-bar.md
   - holds the agent to: plain full sentences, nothing packed.
-- **S-writing-distinctive-phrases-not-overused** "Sort of distinctive phrases that are used more frequently than a player would expect are the things that I am concerned about. Obviously there are some words that are just common in the English language, or even short phrases, and that's probably fine. But things like that, I carry for them type of phrase, or any others of that level of distinctiveness or unusualness, shouldn't be overused. ... don't have like an automated script do it, have an agent do the review. ... Don't just do a like-for-like swap for things, because then we'll just overuse that instead"
-  - 2026-12-11; docs/rulings-index.jsonl:377; owner, chat, 2026-12-11; story/design/owner-bar.md; with S-directions-varied-shapes and S-writing-no-names-verb
+- **S-writing-distinctive-phrases-not-overused** "Sort of distinctive phrases that are used more frequently than a player would expect are the things that I am concerned about. Obviously there are some words that are just common in the English language, or even short phrases, and that's probably fine. But things like that, I carry for them type of phrase, or any others of that level of distinctiveness or unusualness, shouldn't be overused. ... don't have like an automated script do it, have an agent do the review. ... Don't just do a [...]"
+  - 2026-12-11; docs/rulings-index.jsonl:373; owner, chat, 2026-12-11; story/design/owner-bar.md; with S-directions-varied-shapes and S-writing-no-names-verb
   - holds the agent to: no tic phrases.
 - **B-no-personification-and-bans** "personification is banned in all dialogue (an inanimate thing doing a person's act: "the roll adds months", "the hold heard you")"
-  - 2026-11-08; docs/rulings-index.jsonl:87; docs/owner-rulings.md:535
+  - 2026-11-08; docs/rulings-index.jsonl:86; docs/owner-rulings.md:535
   - holds the agent to: no personification; banned patterns out of all prose.
 - **A-hand-over-nothing-partial** "Hand over nothing partially finished; "known issues" only for what truly cannot be fixed, each with why"
   - 2026-10-30; docs/rulings-index.jsonl:20; docs/owner-rulings.md:100
   - holds the agent to: nothing returned part done.
-- **A-finished-means-asked-done** recorded as: "An agent's return that lists things falling short of the ask is not finished and is not reported as finished: the agent is continued until each is done"
-  - 2026-11-24; docs/rulings-index.jsonl:21; docs/owner-rulings.md:102
-  - holds the agent to: "finished" only when what he asked is done; shortfalls go back.
+- **A-finished-means-asked-done** recorded as: "An agent's return that lists things falling short of the ask is not finished and is not reported as finished: the agent is continued until each is done / (chat, 2026-12-25) just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it"
+  - 2026-12-25; docs/rulings-index.jsonl:21; docs/owner-rulings.md:102
+  - holds the agent to: Work is finished when what was asked is done. Every brief sets the bar and the order to iterate until it is met; a return short of it is never relayed as finished: the agent (its successor once cold) goes on, with the bar and nothing else.
 - **P-no-red-boxes-on-stills** recorded as: "These red squares also no longer look helpful to me, get rid"
-  - 2026-12-23; docs/rulings-index.jsonl:481; owner, chat, 2026-12-23
+  - 2026-12-23; docs/rulings-index.jsonl:474; owner, chat, 2026-12-23
   - holds the agent to: no tool draws a red box on any still.
-- **D-cold-look-and-tile-read** "I cannot be constantly directing you and doing all these detailed checks on every room, I don't have the time, I need you to be better."
-  - 2026-12-03; docs/rulings-index.jsonl:177; docs/owner-rulings.md:1921
-  - holds the agent to: no stills during furnishing and dressing; at a place's end a seeded sample (one room in eight, one street in eight, at least three each) read cold; a fault there becomes a check in code run over everything. (latest words 2026-12-25, docs/rulings-index.jsonl)
+- **D-cold-look-and-tile-read** "I cannot be constantly directing you and doing all these detailed checks on every room, I don't have the time, I need you to be better. / (chat, 2026-12-25) "consider how much actually needs to be read - do you need to go through every room for example, or just read a random sample each time (to catch things that are likely to be repeated faults, like if a shape of thing is wrong in a sampled place it's probably wrong elsewhere too)?" / (chat, 2026-12-25) "Can we get away with just skipping [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:174; docs/owner-rulings.md:1921; owner, chat, 2026-12-25 (late)
+  - holds the agent to: No stills are taken during furnishing and dressing: a room or a street is finished by its counts and the checks in code. At a place's end a seeded random sample (one room in eight and one street in eight, at least three of each) is read cold, and a fault seen there becomes a check in code run over everything. A still that is read (the sample, a walk, a kit's hand-over) is described cold before judged against a brief, read tile by tile with a written list of each thing and what it rests on, a [...]
 - **D-design-rounds-iterated-to-bars** "You said I chose a thin edge at round 2, I never did. And your job is to iterate these rounds until whatever necessary bars are hit."
-  - 2026-12-11; docs/rulings-index.jsonl:373; owner, chat, 2026-12-11; docs/owner-rulings.md
+  - 2026-12-11; docs/rulings-index.jsonl:369; owner, chat, 2026-12-11; docs/owner-rulings.md
   - holds the agent to: nothing shown to him with a known fault listed; iterate to the bar first.
 - **A-real-meshes-not-boxes** "2026-12-11, on a dagger and sword hovering over their display: "the dagger and sword on display are just hovering in the air! This meets the 'plainly broken' bar. ... Always, for absolutely everything, agents must be considering the actual 3D mesh shape, not bounding boxes." / 2026-11-21: We build with real shaped meshes, not boxes: every tool that measures, checks, places, seats or avoids a piece reasons about its mesh in its real pose"
-  - 2026-12-11; docs/rulings-index.jsonl:59; docs/owner-rulings.md:332
+  - 2026-12-11; docs/rulings-index.jsonl:58; docs/owner-rulings.md:332
   - holds the agent to: all placing and seating from real triangles.
-- **P-placed-as-the-kit-places** "What I really don't understand is that the agents building these kits have had absolutely no trouble with placing things correctly or clipping or sunk or bad alignment or things being put in bad orientations or odd places. They have been pretty much perfect. So how do then other agents trying to do basic stuff like placing chests keep messing it up? Figure it out and sort it out. / (2026-12-20) Don't place something clipping through a wall or a bench or whatever. Just...don't do it! And I don't mean write a test that fails these things. I mean don't do it in the first place! ... I TOLD you to place things like the kit's agent does! ... I'm not just talking about chests here, I'm talking about everything. ... Basically the kit agent method seems to be way better than all our previous placing methods. Going forward I will want to use the source-place approach sometimes still, I want to decide place by place (or have agents decide for me), but I want to adapt that method to use this kit agent's approach to placing things for the 'adapting' stage and for all the dressing and other 'placing stuff' bits. | HOW is this still happening after I've told you three times to do it the kit agent way. I want you to sort this personally. Don't delegate it. Can we directly reuse it's code? It's skills? Or start from either of those things and adapt? Do not be superficial. Go deep. | This isn't using the right shapes. | it places *other things* perfectly, so why can't you use it to place furniture and items and other things perfectly too? | It is NOT just about checks, it is about the *actual placing* | Input from the kit agent attached. It looks pretty sound to me. Take it on board."
-  - 2026-12-20; docs/rulings-index.jsonl:450; owner, chat, 2026-12-19 and 2026-12-20
+- **P-placed-as-the-kit-places** "What I really don't understand is that the agents building these kits have had absolutely no trouble with placing things correctly or clipping or sunk or bad alignment or things being put in bad orientations or odd places. They have been pretty much perfect. So how do then other agents trying to do basic stuff like placing chests keep messing it up? Figure it out and sort it out. / (2026-12-20) Don't place something clipping through a wall or a bench or whatever. Just...don't do it! And I don't [...]"
+  - 2026-12-20; docs/rulings-index.jsonl:444; owner, chat, 2026-12-19 and 2026-12-20
   - holds the agent to: free space found first, by the kit method; never pose then test.
 - **F-no-whole-redraft** recorded as: "A place is changed narrowly: apply the step that needs changing to the committed place files and keep every other row as it is; never redraft a whole place to change one part. / 2026-11-10: A whole place is never redrafted to change one part of it. What needs changing is changed and the rest is kept"
   - 2026-11-10; docs/rulings-index.jsonl:2; CLAUDE.md (How we build); owner 2026-11-10
   - holds the agent to: narrow change to committed place files; untouched rows byte-identical.
-- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated."
-  - 2026-12-26; docs/rulings-index.jsonl; owner, chat
+- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated. (Same day: "do we need any rerun or rebuild stages at all ever??? In my mind, we are just building a world and building places in it, and when we need to make edits to that world we make them? ... I get it for some things like tests, checking that edits we make don't break anything, but we don't need to do rebuilding or remaking things surely?"; "LOD - presumably [...]"
+  - 2026-12-26; docs/rulings-index.jsonl:518; owner, chat; docs/owner-rulings.md (2026-12-26: what is built stays built)
   - holds the agent to: nothing built is made again from its inputs; a change is an edit that names its part and leaves the rest byte for byte; checks run only over what changed and never remake; any claim that something must be made again is refused, and one that it must be checked whole is met with the measurement.
 - **F-two-gates-only** recorded as: "Two gates, nothing else: make land is the landing gate, under two minutes; make check-all WHY=deploy|phase-close is the deploy check, run once before a deploy and at a phase's close, never for a landing."
   - 2026-12-04; docs/rulings-index.jsonl:1; CLAUDE.md (Agents: two gates); docs/design/gate.md
   - holds the agent to: lane check then land; no third gate.
 - **F-lanes-land-themselves** "'Landing' has been the bottleneck before as well … It's always just to do with bad process. You really need to sort this out. You have my clearance to do absolutely whatever is necessary, including overturning earlier rules or rulings related to process, to clear this bottleneck."
-  - 2026-12-05; docs/rulings-index.jsonl:270; owner, #117, 2026-12-05
+  - 2026-12-05; docs/rulings-index.jsonl:266; owner, #117, 2026-12-05
   - holds the agent to: each lane lands itself, first try.
-- **F-blackout-trial** ""Why don't we try literally just skipping all of it, apart from maybe one or two very fast, very important things. See what happens... a blackout type approach to determining which tests you actually need or what actually matters." "What I was referring to really was like the CI/CD suite for getting everything landed and built and deployed and updated on the play machine... I still want you to run the checks as in like your kind of QA loop of looking to see if the work done in this session has actually been done. And for the new shape stuff, that's doing the agent walk. And for the old shape stuff, that's whatever you can do off game. What I'm talking about is skipping all of the automated, regular test runs and things.""
-  - 2026-12-15; docs/rulings-index.jsonl:419; owner, chat, 2026-12-15
+- **F-blackout-trial** "Why don't we try literally just skipping all of it, apart from maybe one or two very fast, very important things. See what happens... a blackout type approach to determining which tests you actually need or what actually matters." "What I was referring to really was like the CI/CD suite for getting everything landed and built and deployed and updated on the play machine... I still want you to run the checks as in like your kind of QA loop of looking to see if the work done in this session has [...]"
+  - 2026-12-15; docs/rulings-index.jsonl:415; owner, chat, 2026-12-15
   - holds the agent to: the blackout trial is on while ~/.argonia/state/blackout exists; assets guard and build kept, own proof by one look or check still owed.
-- **F-never-cured-once-without-a-guard** "2026-12-11, of the lead's "the agent must find the exact step in the skill that produced a camp fire in a hold and rewrite that part, not only add new recipes beside it. It will say which step it was.": "We must do this every time we find one of our skills causing a fault" / 2026-12-10, on the empty stalls and the pot and forge with no fire: "As always, get the skills updated so things like this are right first time in future." / 2026-12-09: "Add to the 20-minute tick definition for yourself, and so that it will get picked up by all future agents too, to do the thing that essentially I just did, where I asked you to check which things were being updated in the skills and which were not, because you found that it was only partial and some things were being missed. So I need you to, as part of your every 20-minute tick, do that check for me. Have a look at everything from, I don't know, some sensible period of time looking backwards, and per my various rulings, figure out what I would want updated in the skills. Again, obeying our usual rule about updating skills and leaving them as a clean recipe, and not losing important stuff from earlier in it, but also making it internally consistent. And then figure out if any of that is not being done or been done properly, or has only been done or is being done partially, and sort it out, basically." / are there any other fixes from things found today that you only partly addressed first time for future? Like you had only partly addressed that room swapping issue affecting doors until I prompted. Have you updated the skills about all these door rule/method changes too? / Put something in place that somehow enforces you not to do the 'Cured once, with nothing stopping a repeat' thing again / slightly wary that 'the line added to it' will lead to a patchwork and break my claude.md rule about updating skills. Think this should instead be a line about how the skill has been reviewed whole and updated cleanly to prevent the issue in future, or similar? / 2026-11-20: Whenever a fault in a draft is fixed, the tools and skills are changed so that kind of fault cannot be handed over again / 2026-11-12: the feedback from these agent players should be used to improve the skills as we go along (obeying the other rules about always having them simply as clean recipes / 2026-12-03: all of the feedback and improvements and fixes you figure out from doing all these walks should be used to improve the network/system of places building skills"
-  - 2026-12-11; docs/rulings-index.jsonl:354; owner, chat, 2026-12-08 (relayed by the lead)
+- **F-never-cured-once-without-a-guard** "2026-12-11, of the lead's "the agent must find the exact step in the skill that produced a camp fire in a hold and rewrite that part, not only add new recipes beside it. It will say which step it was.": "We must do this every time we find one of our skills causing a fault" / 2026-12-10, on the empty stalls and the pot and forge with no fire: "As always, get the skills updated so things like this are right first time in future." / 2026-12-09: "Add to the 20-minute tick definition for yourself, [...]"
+  - 2026-12-11; docs/rulings-index.jsonl:350; owner, chat, 2026-12-08 (relayed by the lead)
   - holds the agent to: every cure carries a guard and a skill rewrite.
 - **P-kit-fault-generalised** "Whenever you find and fix a kit fault: consider if there is a general case to fix across other kits or reusable codebases, and/or a general principle to add to/update in the relevant skills."
-  - 2026-12-23; docs/rulings-index.jsonl:482; owner, chat, 2026-12-23
+  - 2026-12-23; docs/rulings-index.jsonl:475; owner, chat, 2026-12-23
   - holds the agent to: each kit fault is cured across other kits and shared code the same day, and the skill updated.
-- **A-skills-modular-routed** "2026-12-09: "Wait do we need skills to have inputs and outputs? Is that the right way of thinking about 'treating them as code'?" (answered: no, a skill is a recipe a person follows, not a function called with arguments) and "On the skills thing and rewording, yes please do it" / 2026-12-09: "On skills, get mentions in specifically about treating the skills analogously to code - modular, functional/functionised etc. and as part of the tick you should be reviewing whether the system is creeping away from this, and you have the freedom to restructure if necessary as well as tweak." / 'but scattered across four skills' - 'scattered' is perjorative, if they're intentionally modularised into multiple skills that are correctly connected and routed to each other that's ok. If they are genuinely scattered unintentionally or in a way that is poorly designed or connected that's bad. This is a general principle for us in fact, get it in a ruling and I guess in the overall skills readme. Our skills system should be modular and functional, like code would be really, cleanly documented and routed/connected in a well designed network. Get this in claude.md too, and in the tick definition as part of the bit about reviewing and updating the skills system."
-  - 2026-12-09; docs/rulings-index.jsonl:357; owner, chat, 2026-12-09; .claude/skills/README.md; CLAUDE.md (Agents: Skills); tooling/tick.md
-  - holds the agent to: one owning skill per part, clean recipe.
+- **A-skills-modular-routed** "2026-12-09: "Wait do we need skills to have inputs and outputs? Is that the right way of thinking about 'treating them as code'?" (answered: no, a skill is a recipe a person follows, not a function called with arguments) and "On the skills thing and rewording, yes please do it" / 2026-12-09: "On skills, get mentions in specifically about treating the skills analogously to code - modular, functional/functionised etc. and as part of the tick you should be reviewing whether the system is creeping [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:353; owner, chat, 2026-12-09; .claude/skills/README.md; CLAUDE.md (Agents: Skills); tooling/projection-tick.md
+  - holds the agent to: The skills are one modular system, built with what carries over from good code; a skill is a recipe a person follows, not a function called with arguments. Each skill has one job and is the only place that thing is said: it says what it owns, when it is used, and which skills it relies on and passes work to. Nothing is duplicated. A job is reached through its map (place-system, quest-system, place-npcs for a person), which says when to open each skill, and every part of a job is owned by [...]
 - **D-thorough-search-before-ruling-out** "always do the thorough search version, especially important if you are looking to rule something out/decide if something is there. This could have cost us a lot of duplication."
-  - 2026-12-07; docs/rulings-index.jsonl:319; owner, chat, 2026-12-07
+  - 2026-12-07; docs/rulings-index.jsonl:315; owner, chat, 2026-12-07
   - holds the agent to: "not there" only after a thorough search.
 - **A-no-arbitrary-caps** recorded as: "arbitrary cap. Never do this. Measure and manage properly"
-  - 2026-12-05; docs/rulings-index.jsonl:268; owner, in session, 2026-12-05 (of a limit of two heavy jobs at a time); docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:264; owner, in session, 2026-12-05 (of a limit of two heavy jobs at a time); docs/owner-rulings.md
   - holds the agent to: parallelism by measured load and memory.
 - **F-memory-charges-measured** recorded as: "'the wall measurement was again queued for more memory than the machine can ever give it' this seems to happen a lot based on guesses."
-  - 2026-12-08; docs/rulings-index.jsonl:353; owner, chat, 2026-12-08; tools/places/heavy_lock.py; process-history
+  - 2026-12-08; docs/rulings-index.jsonl:349; owner, chat, 2026-12-08; tools/places/heavy_lock.py; process-history
   - holds the agent to: charges are measured; never-measured waits for memory alone and is charged as it runs; light passes at once; cores as measured.
-- **A-build-machine-is-never-called-too-small** "I have told you over and over. The build machine is not too small. STOP asking me to increase the size of it. Set yourself a rule in claude.md and/or wherever else so you never ask me for this. Your job is to orchestrate and sequence and manage concurrency and lanes etc such that the work progresses as efficiently as possible and the machine does not get overloaded, but never using arbitrary numerical caps. Previous sessions set up tooling for this on memory management for example (which you should not assume was working perfectly, and you should actively keep improving). You should also be memory optimising tools to enable more parallel work / "not just the heaviest. Add memory optimisation to your list of things to check at the tick""
-  - 2026-12-15; docs/rulings-index.jsonl:416; owner, #128 (issuecomment-7734607688)
+- **A-build-machine-is-never-called-too-small** "I have told you over and over. The build machine is not too small. STOP asking me to increase the size of it. Set yourself a rule in claude.md and/or wherever else so you never ask me for this. Your job is to orchestrate and sequence and manage concurrency and lanes etc such that the work progresses as efficiently as possible and the machine does not get overloaded, but never using arbitrary numerical caps. Previous sessions set up tooling for this on memory management for example (which you [...]"
+  - 2026-12-15; docs/rulings-index.jsonl:412; owner, #128 (issuecomment-7734607688)
   - holds the agent to: never ask to resize.
 - **D-no-guessed-times** "2026-12-08: "never guess stuff like this, you are awful at estimating times" / Do not guess any times. You have detailed time logs from all past work. Don't guess, measure and extrapolate logically."
-  - 2026-12-08; docs/rulings-index.jsonl:183; docs/owner-rulings.md:2041
+  - 2026-12-08; docs/rulings-index.jsonl:180; docs/owner-rulings.md:2041
   - holds the agent to: durations only from logs.
-- **L-owner-sees-work-unfolding** "I would like to see lots of images from the place/kit agents as they go along so tell them as they create them to pass them back here (doesn't have to be every one, but I do want to see plenty). Or if better/cheaper in terms of Claude turns you could have them put them in an artifact or something, basically I just want to see the work unfolding"
-  - 2026-12-23; docs/rulings-index.jsonl:470; owner, chat, 2026-12-23; tooling/lead-guidance.md
-  - holds the agent to: no picture made for him or the gallery; only pictures the work made anyway go to the gallery. (latest words 2026-12-25, docs/rulings-index.jsonl)
+- **L-owner-sees-work-unfolding** "I would like to see lots of images from the place/kit agents as they go along so tell them as they create them to pass them back here (doesn't have to be every one, but I do want to see plenty). Or if better/cheaper in terms of Claude turns you could have them put them in an artifact or something, basically I just want to see the work unfolding / (chat, 2026-12-25) "Nothing has been updating the 'work in progress' gallery" / (chat, 2026-12-25) "Creating pictures is not important for me, only [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:463; owner, chat, 2026-12-23; tooling/lead-guidance.md; owner, chat, 2026-12-25; owner, chat, 2026-12-25 (late)
+  - holds the agent to: No picture is made for him or for the gallery. The gallery shows only pictures the work made anyway: agents put them in ~/.argonia/state/gallery/<lane>/ with captions.jsonl, and the tick clerk builds the page (tooling/gallery.py build) and keeps the published page up to date every 20 minutes (tooling/tick-clerk.md).
 - **F-ask-only-hard-calls** recorded as: "Ask the owner only on hard-to-reverse calls; never ask when unattended: decide, record, carry on."
   - 2026-11-21; docs/rulings-index.jsonl:4; CLAUDE.md (The owner); memory never-ask-when-unattended
   - holds the agent to: ask only hard-to-reverse calls; decide and record the rest.
-- **F-never-hold-on-owner** "Finished work never waits silently on the owner: no agent holds a change for an action of his (a Save, a finalise, a reply, a reload) unless a tool truly cannot proceed without it. / 2026-11-23: notes sent with the studio's "submit for agent" button are actioned at once, on top of the owner's open autosaved session ... agents never wait for a Save and never finalise for him / 2026-11-13: I don't want them acted on immediately, I'd like to be able to write a bunch ... and then for me to decide when I want to send them for actioning as a batch."
+- **F-never-hold-on-owner** "Finished work never waits silently on the owner: no agent holds a change for an action of his (a Save, a finalise, a reply, a reload) unless a tool truly cannot proceed without it. / 2026-11-23: notes sent with the studio's "submit for agent" button are actioned at once, on top of the owner's open autosaved session ... agents never wait for a Save and never finalise for him / 2026-11-13: I don't want them acted on immediately, I'd like to be able to write a bunch ... and then for me to decide [...]"
   - 2026-11-23; docs/rulings-index.jsonl:7; CLAUDE.md (The owner); owner 2026-11-23
   - holds the agent to: no work waits on an action of his.
 - **C-rulings-applied-for-him-his-placements-too** "Mudcrabs - move them wherever they should be moved, don't make me do it. Same for anything resulting from stuff I've ruled on."
-  - 2026-11-30; docs/rulings-index.jsonl:164; docs/owner-rulings.md:1531
+  - 2026-11-30; docs/rulings-index.jsonl:161; docs/owner-rulings.md:1531
   - holds the agent to: a ruling governs his own earlier placements too; make the least change and report.
 - **A-change-cheapest-thing** "When things must change to fit, change the cheapest thing with the fewest knock-on effects"
-  - 2026-11-19; docs/rulings-index.jsonl:47; docs/owner-rulings.md:268
+  - 2026-11-19; docs/rulings-index.jsonl:46; docs/owner-rulings.md:268
   - holds the agent to: where two disagree the cheapest gives way.
 - **L-agents-decide-from-the-files** "Don't be a bottleneck with those agents, e.g. one said it was waiting for you to tell it what rooms need to change use, but can't it just have access itself to all the information needed to make that decision and do it itself rather than waiting for you? Same for all agents for things like that"
-  - 2026-12-24; docs/rulings-index.jsonl:488; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:482; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: decide from the files, write the decision and its reason down, carry on; never wait for the lead.
 - **A-delete-as-possible** "2026-12-09: "they may not be in use yet but could still want to use them later of course!" / Tidy up: delete temporary files, captures and anything we will never need, on the VM and in the bucket; never archive rubbish "to be safe" / 2026-12-04: The main thing is we should cut out sources of *unnecessary* bloat rather than just throw more money at storage. If we genuinely do need more storage though then fine. / 2026-11-11: tidying is automatic ... no worktree is left abandoned or orphaned when [...]"
   - 2026-12-09; docs/rulings-index.jsonl:14; docs/owner-rulings.md:72
@@ -125,118 +127,118 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-10-28; docs/rulings-index.jsonl:24; docs/owner-rulings.md:113
   - holds the agent to: apply method changes without asking; goal changes are an owner call.
 - **A-stop-only-when-complete** recorded as: "Agents stop only when the work is complete, a blocker needs the owner, or at a handover the owner asked for."
-  - undated; docs/rulings-index.jsonl:28; docs/owner-rulings.md:115
+  - ; docs/rulings-index.jsonl:28; docs/owner-rulings.md:115
   - holds the agent to: agents stop only when complete, blocked on owner, or handover he asked for.
-- **A-tool-gap-closed-by-us** recorded as: "A tool gap met in the work is closed by us: make whatever tool change is needed, then finish the work with it; never hand the owner an item that "needs a tool change""
+- **A-tool-gap-closed-by-us** recorded as: "A tool gap met in the work is closed by us: make whatever tool change is needed, then finish the work with it; never hand the owner an item that "needs a tool change"
   - 2026-11-22; docs/rulings-index.jsonl:29; docs/owner-rulings.md:116
   - holds the agent to: close tool gaps ourselves; never hand him a needs-tool-change item.
 - **A-repo-clean-current-truth** recorded as: "The repository is the clean current truth: no history is kept for its own sake"
-  - 2026-11-22; docs/rulings-index.jsonl:38; docs/owner-rulings.md:161
+  - 2026-11-22; docs/rulings-index.jsonl:37; docs/owner-rulings.md:161
   - holds the agent to: repo is clean current truth; delete superseded records.
 - **A-no-ai-forbidden-mods** recorded as: "a mod whose author forbids its use in mods made with AI is never used / 2026-11-29: Every dependency's page was read for an AI term the same day (tooling/ai_clause.py) and the gate now fails on a row without that dated reading"
-  - 2026-11-29; docs/rulings-index.jsonl:41; docs/owner-rulings.md:481
+  - 2026-11-29; docs/rulings-index.jsonl:40; docs/owner-rulings.md:481
   - holds the agent to: never use a mod whose author forbids AI-made mods; dated reading of its page.
 - **A-one-agent-owns-place** "2026-12-11: "do you have a way to tell if an agent has been idle long enough for its cache to have expired? if you can, then in a situation like that, you should kill that agent session and start a new one for new work. ... we absolutely cannot have huge amounts of context being re-read as raw input tokens by expensive models" / "at the next clean point shut down the current agents and start new ones to resume their work? all work should always be easily resumable anyway so shouldn't lose [...]"
-  - 2026-12-11; docs/rulings-index.jsonl:60; docs/owner-rulings.md (One agent at a time owns a place); owner, chat, 2026-12-11
+  - 2026-12-11; docs/rulings-index.jsonl:59; docs/owner-rulings.md (One agent at a time owns a place); owner, chat, 2026-12-11
   - holds the agent to: one agent per place, state in files, successor when cold; 400k autocompact, no context caps.
 - **A-one-home-per-fact** recorded as: "Every fact has one home and everything else refers to it or is derived from it"
-  - 2026-11-21; docs/rulings-index.jsonl:67; docs/owner-rulings.md:382
+  - 2026-11-21; docs/rulings-index.jsonl:66; docs/owner-rulings.md:382
   - holds the agent to: each fact stored once, rest derived.
 - **A-faults-say-where** recorded as: "A fault passed to the owner is explained in plain English ... and says precisely where to look"
-  - 2026-11-21; docs/rulings-index.jsonl:68; docs/owner-rulings.md:385
+  - 2026-11-21; docs/rulings-index.jsonl:67; docs/owner-rulings.md:385
   - holds the agent to: faults for him in plain English with the exact place to look.
 - **A-art-reuse-and-measure** recorded as: "never rebuild what exists: before anything is called missing, be properly sure what we already hold, have composed from held pieces, or can get"
-  - 2026-11-24; docs/rulings-index.jsonl:76; docs/owner-rulings.md:440
+  - 2026-11-24; docs/rulings-index.jsonl:75; docs/owner-rulings.md:440
   - holds the agent to: search what we hold and can get before calling anything missing; inspect every model.
 - **B-own-skse-plugin** recorded as: "Reuse first: a mod or a record before a script; ... our own SKSE plugin where no mod, record or script does the job (owner, #51, 2026-11-06)."
   - 2026-11-06; docs/rulings-index.jsonl:27; CLAUDE.md (How we build: reuse first); docs/owner-rulings.md
   - holds the agent to: reuse first; our own SKSE plugin allowed where nothing else does the job.
 - **B-world-assets-are-dependencies** recorded as: "asset dependencies of the new world's plugin, not active plugins: their meshes and textures are laid, their plugins stay off"
-  - 2026-11-08; docs/rulings-index.jsonl:95; docs/owner-rulings.md:619
+  - 2026-11-08; docs/rulings-index.jsonl:94; docs/owner-rulings.md:619
   - holds the agent to: world-asset mods are asset dependencies only, plugins off.
 - **B-owner-text-ranks-top** recorded as: "the owner's own text ranks above agent text ... an agent's later pass never overwrites it."
-  - 2026-11-10; docs/rulings-index.jsonl:100; docs/owner-rulings.md:708
+  - 2026-11-10; docs/rulings-index.jsonl:99; docs/owner-rulings.md:708
   - holds the agent to: his text and notes rank above agent text; never overwritten.
 - **B-no-worth-a-look-no-timing** recorded as: "No "worth a look" list: the fault is fixed instead. No timing or frame-rate measurements on the build machine."
-  - 2026-11-10; docs/rulings-index.jsonl:101; docs/owner-rulings.md:685
+  - 2026-11-10; docs/rulings-index.jsonl:100; docs/owner-rulings.md:685
   - holds the agent to: no worth-a-look list to him (below the 90 per cent bar: work log only); no timing tests; no retest of proven.
 - **A-every-record-consistent** recorded as: "Every data record ends 100% consistent with every other: the Atlas, each place record in all its parts, the sources and their notes, the story overviews, the quests and the drafts"
-  - 2026-11-19; docs/rulings-index.jsonl:49; docs/owner-rulings.md:273
+  - 2026-11-19; docs/rulings-index.jsonl:48; docs/owner-rulings.md:273
   - holds the agent to: all data records end consistent with each other, settled as work goes.
 - **B-long-jobs-run-once** recorded as: "Long jobs run once: every check that can be made before a long job is made before it"
-  - 2026-11-11; docs/rulings-index.jsonl:110; docs/owner-rulings.md:757
+  - 2026-11-11; docs/rulings-index.jsonl:108; docs/owner-rulings.md:757
   - holds the agent to: check everything checkable before a long job; build a fast fault path.
 - **B-reviews-weighed-by-player-impact** recorded as: "a tiny fault, or one that would not really be noticed in game, is not worth hours of fixing and rebuilding"
-  - 2026-11-11; docs/rulings-index.jsonl:111; docs/owner-rulings.md:768
+  - 2026-11-11; docs/rulings-index.jsonl:109; docs/owner-rulings.md:768
   - holds the agent to: rank findings by in-game effect; no long rebuild for tiny faults.
-- **B-find-sources-yourself** ""I do not want to be just presented with a list of mods to download at the end"; a gap is reported only after a proper search"
-  - 2026-11-12; docs/rulings-index.jsonl:112; docs/owner-rulings.md:795
+- **B-find-sources-yourself** "I do not want to be just presented with a list of mods to download at the end"; a gap is reported only after a proper search"
+  - 2026-11-12; docs/rulings-index.jsonl:110; docs/owner-rulings.md:795
   - holds the agent to: sourcing is the lane's own job; report a gap only after proper search.
 - **B-bm-v-retired** recorded as: "It is time to retire the BM&V experiment/version of the project, and promote the 'new world' version to be 'the' project we are delivering."
-  - 2026-11-26; docs/rulings-index.jsonl:133; docs/owner-rulings.md:1201
+  - 2026-11-26; docs/rulings-index.jsonl:131; docs/owner-rulings.md:1201
   - holds the agent to: BM&V retired: never work on it.
 - **B-commit-guard-override** recorded as: "the agent uses `LANE_ALLOW_REVERT=1` or commits the deletion itself; the owner is not asked to run it."
-  - 2026-11-10; docs/rulings-index.jsonl:138; docs/owner-rulings.md:682
+  - 2026-11-10; docs/rulings-index.jsonl:136; docs/owner-rulings.md:682
   - holds the agent to: handle commit-guard refusal of deliberate reverts ourselves; never ask him.
 - **C-gpl-code-stays-in-build-tools** recorded as: "Code taken from other projects under the GPL licence stays in our build tools and never goes into the game plugin or our SKSE plugin."
-  - 2026-11-29; docs/rulings-index.jsonl:142; docs/owner-rulings.md:1268
+  - 2026-11-29; docs/rulings-index.jsonl:140; docs/owner-rulings.md:1268
   - holds the agent to: GPL code only in build tools.
 - **C-no-next-steps-left-written-up** "just get it all done (unless something is really massively out of scope)"
-  - 2026-11-29; docs/rulings-index.jsonl:147; docs/owner-rulings.md:1333
+  - 2026-11-29; docs/rulings-index.jsonl:145; docs/owner-rulings.md:1333
   - holds the agent to: do it all, no next steps left written up.
 - **C-mod-permissions-parked** "We aren't building an add-on anyway, we're using these mods as dependencies for ours, which is standard modding practice."
-  - 2026-11-30; docs/rulings-index.jsonl:152; docs/owner-rulings.md:1401
+  - 2026-11-30; docs/rulings-index.jsonl:150; docs/owner-rulings.md:1401
   - holds the agent to: mod permissions parked until release; no agent reads or raises them.
 - **C-sample-before-generalising** "Think you've probably read too much into just one Skyrim place or something."
-  - 2026-11-30; docs/rulings-index.jsonl:164; docs/owner-rulings.md:1517
+  - 2026-11-30; docs/rulings-index.jsonl:162; docs/owner-rulings.md:1517
   - holds the agent to: measure across all comparable Skyrim settlements before a rule.
 - **C-writing-but-nobody-open-items** "a contrast takes 'but'; 'nobody' and 'anybody' are not used of development work; work not done or left open is explained, and in general nothing is left open: it is done. / 2026-12-01: You have clearly been trained never to say 'but'. Override this / 2026-12-01: there is only one human working on this project (me) / 2026-12-01: I do not want you to leave anything 'open' because it just means I have to come back and tell you to do it anyway!"
-  - 2026-12-01; docs/rulings-index.jsonl:172; docs/owner-rulings.md:1682
+  - 2026-12-01; docs/rulings-index.jsonl:170; docs/owner-rulings.md:1682
   - holds the agent to: contrast takes "but"; no "nobody/anybody" of dev work; leave nothing open.
 - **D-check-right-build-landings-right-first-time** "this is unacceptable waste. Make this never happen again. Can't you make them be right first time somehow … sort this bottleneck out properly."
-  - 2026-12-04; docs/rulings-index.jsonl:179; docs/owner-rulings.md:2065
+  - 2026-12-04; docs/rulings-index.jsonl:177; docs/owner-rulings.md:2065
   - holds the agent to: checks judge the right build; landings right first time.
-- **D-no-guessed-overheard** "A change is done with everything it drags in: "do the cut, action anything that needs actioning as a result.""
-  - 2026-12-02; docs/rulings-index.jsonl:197; docs/owner-rulings.md:1770
+- **D-no-guessed-overheard** "A change is done with everything it drags in: "do the cut, action anything that needs actioning as a result."
+  - 2026-12-02; docs/rulings-index.jsonl:195; docs/owner-rulings.md:1770
   - holds the agent to: do a change whole with everything it drags in.
 - **E-no-personification** "'Jars by a hide mean' is a sort of pseudo-personification / 2026-11-30: 'Jars by a hide mean' is a sort of pseudo-personification. AI seems to be obsessed with nouns performing verbs."
-  - 2026-11-30; docs/rulings-index.jsonl:251; story/design/owner-bar.md:336
+  - 2026-11-30; docs/rulings-index.jsonl:248; story/design/owner-bar.md:336
   - holds the agent to: A thing never means/shows/proves; say who saw what and what they made of it.
 - **E-no-noun-noun-clause** "the cow buffalo avoid / 2026-11-30: The fault is two nouns butting up against each other with the joining word left out, with any verb: 'the cow buffalo avoid'."
-  - 2026-11-30; docs/rulings-index.jsonl:252; story/design/owner-bar.md:342
+  - 2026-11-30; docs/rulings-index.jsonl:249; story/design/owner-bar.md:342
   - holds the agent to: No two nouns butted together with the joining word omitted.
 - **E-halls-and-places-do-not-act** "'Stormhold's trading halls pay them in kind' fails the personification rule in our text rules. 'The tribe holds those ruins to be sick ground' fails the writing rule about figurative use of the word 'holds', this should be 'believes' here. / 2026-12-06: 'the signpost's arm for Teel-Fen Weir shows the way' breaks the personification rule."
-  - 2026-12-07; docs/rulings-index.jsonl:337; owner, chat, 2026-12-07
+  - 2026-12-07; docs/rulings-index.jsonl:334; owner, chat, 2026-12-07
   - holds the agent to: No thing or place acts; no personification; use believe not hold.
 - **E-text-reviewed-by-cheap-readers** "i have ruled before I am pretty sure about how we do text review, we do it using cheap reader agents, no? code checker is fine for very basic things but most stuff needs an agent. skills and agent definitions should reflect this / 2026-11-30: artifacts, plans, research documents and issue posts as well as in-game text / 2026-11-30: The text-writing rules apply to every text a person reads, not only in-game text: artefacts, plans, research documents, issue posts. / 2026-12-11: Repeats: optimise [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:338; owner, chat, 2026-12-07
+  - 2026-12-07; docs/rulings-index.jsonl:335; owner, chat, 2026-12-07
   - holds the agent to: Writing rules apply while writing; records reviewed by cheap readers; dialogue not reviewed.
-- **F-know-the-tests-up-front** "2026-12-08: "every time we have a test red and fix it, a skill should be updated to tell future agents how to prevent that red from happening in the first place so we avoid them in future." 2026-12-06: "How do we give agents what they need to know up front so they can design their work to work first time rather than failing tests later and then finding out?""
-  - 2026-12-08; docs/rulings-index.jsonl:292; owner, chat, 2026-12-06 and 2026-12-08; CLAUDE.md (Agents)
+- **F-know-the-tests-up-front** "2026-12-08: "every time we have a test red and fix it, a skill should be updated to tell future agents how to prevent that red from happening in the first place so we avoid them in future." 2026-12-06: "How do we give agents what they need to know up front so they can design their work to work first time rather than failing tests later and then finding out?"
+  - 2026-12-08; docs/rulings-index.jsonl:289; owner, chat, 2026-12-06 and 2026-12-08; CLAUDE.md (Agents)
   - holds the agent to: Agents told up front what is tested; every red fixed writes a skill line.
 - **F-burn-down-known-work** "2026-12-10: "the general town scenes that we're talking about, if they're like overheard or overseen scenes, a bit like the hearings, if we can't get them to work right now, that's not the end of the world. I wouldn't necessarily, that's a like plainly really broken thing. I think that could be a thing that we come back to in the next session after I've had an opportunity to play the game and see how it feels." / "I agree, I think, on not doing the hours on trials on them, and on not making the [...]"
-  - 2026-12-08; docs/rulings-index.jsonl:312; owner, chat, 2026-12-06 and 2026-12-07
+  - 2026-12-08; docs/rulings-index.jsonl:309; owner, chat, 2026-12-06 and 2026-12-07
   - holds the agent to: Walk faults reopen their card; new cards only for plainly broken things.
 - **F-cards-marked-automatically** "Why do the cards keep not getting marked? Can we make it automatic? / there's a big list of things that say they're being checked right now, but they're not. The play machine is off. They are queued to be checked. This stuff needs to be correct more automatically, clearly."
-  - 2026-12-08; docs/rulings-index.jsonl:351; owner, chat, 2026-12-08; docs/design/process-history.md
+  - 2026-12-08; docs/rulings-index.jsonl:348; owner, chat, 2026-12-08; docs/design/process-history.md
   - holds the agent to: Card steps marked by tools automatically.
 - **F-failing-check-says-what** "This check should be made to record what is there"
-  - 2026-12-10; docs/rulings-index.jsonl:365; owner, chat, 2026-12-10; the landing check (5b61df965)
+  - 2026-12-10; docs/rulings-index.jsonl:362; owner, chat, 2026-12-10; the landing check (5b61df965)
   - holds the agent to: A failing check records what it found.
-- **F-distances-carry-their-unit** "Wildlife finding - skills updated? Including walker skill. Nothing anywhere should be making that unit mistake. Let's call the insect row closed. How is it on the other benign wildlife?"
-  - 2026-12-10; docs/rulings-index.jsonl:368; owner, chat, 2026-12-10 (F127)
+- **F-distances-carry-their-unit** "Wildlife finding - skills updated? Including walker skill. Nothing anywhere should be making that unit mistake. /  / Let's call the insect row closed. How is it on the other benign wildlife?"
+  - 2026-12-10; docs/rulings-index.jsonl:365; owner, chat, 2026-12-10 (F127)
   - holds the agent to: Distances carry units; game units never read as metres.
 - **G-the-game-is-the-elder-scrolls-argonia** "No longer Elder Souls: The Elder Scrolls Argonia; remove every Elder Souls mention anywhere"
-  - 2026-12-15; docs/rulings-index.jsonl:414; owner, #128
+  - 2026-12-15; docs/rulings-index.jsonl:411; owner, #128
   - holds the agent to: The game is The Elder Scrolls Argonia.
 - **A-agents-compact-at-400k** "Excuse me I never sanctioned this way of working: "Walker told to hand over at its context limit". Do not do this. Just have every agent type autocompact at 400k but keep the same agent. No "context limit" caps."
-  - 2026-12-16; docs/rulings-index.jsonl:420; docs/owner-rulings.md (A-agents-compact-at-400k); owner, chat, 2026-12-16
+  - 2026-12-16; docs/rulings-index.jsonl:417; docs/owner-rulings.md (A-agents-compact-at-400k); owner, chat, 2026-12-16
   - holds the agent to: Every agent autocompacts at 400k and stays the same agent.
 - **A-carried-whole-method-tidy** recorded as: "The carried-whole method is the way places are built from here; stale skills, tools, instructions and CLAUDE.md lines are tidied to it and what is not used is deleted"
-  - 2026-12-23; docs/rulings-index.jsonl:61; docs/owner-rulings.md:343
+  - 2026-12-23; docs/rulings-index.jsonl:60; docs/owner-rulings.md:343
   - holds the agent to: tidy stale skills and tools to the current way places are made.
 - **interrupt-proof-long-jobs** "Can't you make it so that the dyndolod job is incremental and resumes from where it got to after a spot interrupt restart? I have also just requested that quota increase in Paris and London regions though as well."
-  - 2026-11-02; issue comments:104; owner, #37
+  - 2026-11-02; https://github.com/jtattersall09403/skyrim-argonia/issues/37#issuecomment-6582458823; owner, #37
   - holds the agent to: every long job resumes from where it got to after an interruption and never repeats a finished step.
 - **rejected-call-is-skipped** "i didnt as you to wait!"
   - 2026-10-28; memory/rejected-step-means-skip-not-stop.md:13
@@ -248,16 +250,16 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - undated; memory/follow-on-work-is-no-excuse.md:13
   - holds the agent to: a deliberate choice of his is narrowed only to the piece proven faulty, never withdrawn whole.
 - **nothing-changed-unasked** "Why are truehud's player bars turned off?? I never asked for that. Turn them on."
-  - 2026-11-06; issue comments:347; owner, #51
+  - 2026-11-06; https://github.com/jtattersall09403/skyrim-argonia/issues/51#issuecomment-6691209785; owner, #51
   - holds the agent to: no setting or set-up changed that he did not ask for; his question gets an answer, not a change.
 - **pages-overwritten-not-patched** "Overwrite the relevant sections of what is in the homepage/UI artifact, don't patch onto it."
-  - 2026-12-15; issue comments:1226; owner, #128
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
   - holds the agent to: a page he reads has its sections rewritten, never new text patched on.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect. / (2026-12-24) Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game. / (2026-12-25) the 90% quality bar always applied only to the building (interiors and exteriors) and dressing and furnishing. Quests and people and dialogue and services and stocking and navmesh etc etc as usual just need to be delivered to my specifications with no known gaps or issues. / The 8 places that are over 90: they need no further work in terms of the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc. / (chat, 2026-12-25) I said the ones whose exteriors, interiors, furnishing and dressing are at 90 need no more work on those things. I didn't say those under 90 need no more work / (chat, 2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24; #131, 2026-12-25
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:477; owner, chat, 2026-12-23 and 2026-12-24 (22:10Z); #131, 2026-12-25, items 59 and 61; chat, 2026-12-25; owner, chat, 2026-12-25 (late)
   - holds the agent to: 90 is the bar for buildings, furnishing, dressing and kits; the outside figure is buildings alone; a place under 90 in furnishing or street dressing still goes in with the next full update; 100 means all he asked delivered to his standing requirements with no known gap, no rounds for taste. (latest words 2026-12-25, docs/rulings-index.jsonl)
 - **G-slice-2-places** "Next set of slice places - this is my choice for issue 125 ... Let's make that selection be our next slice of places."
-  - 2026-12-14; docs/rulings-index.jsonl:395; owner, chat, 2026-12-14 (#125); #131, 2026-12-23
+  - 2026-12-14; docs/rulings-index.jsonl:392; owner, chat, 2026-12-14 (#125); #131, 2026-12-23
   - holds the agent to: the slice's twelve places, custom from kits; with the minor places on the route, to the end of main quest 7 (E-main-quest-to-the-end-of-quest-7).
 - **never-commit-game-files** recorded as: "Never commit a game or mod file, converted or not, decompiles, or secrets; never bypass the no-assets guard."
   - undated; CLAUDE.md:24; CLAUDE.md (Never); decision 0003
@@ -265,1178 +267,1365 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **failed-check-gets-a-change** "are there any other things you decided to just ignore my feedback on"
   - 2026-11-08; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/failed-check-needs-a-change.md:17; memory/failed-check-needs-a-change.md
   - holds the agent to: a failure he reports gets a change, or he is told no change was made and why; never 'it should work' from reading files.
+- **E-no-slavery-in-4e201** "does the lore support selling slaves? I thought we had ruled on no slavery in the province (we have abuse of the owing instead, and house Ulvarys as former slave owners profiting from the owing)."
+  - 2026-12-31; docs/rulings-index.jsonl:607; owner, chat, 2026-12-31
+  - holds the agent to: There is no slavery in the province in 4E 201: nobody is a slave, or is bought or sold. The Owing is what is abused, and House Ulvarys, who once owned slaves, profits from it (docs/design/the-owing.md).
+- **no-set-time-ago** "In general avoid referring to specific time periods ago as player could always have gone off and done something else for a while."
+  - 2027-01-01; docs/rulings-index.jsonl:623; owner, #169 and chat, 2027-01-01
+  - holds the agent to: No line, journal entry or note fixes a recent event at a set time ago (a month ago, last night, three days since): it says recently, or how it came about. Old history keeps its dates.
+- **F-unattended-decide-for-him-least-hassle** "Argh stop putting questions to me, you are running unattended, decide for me. Whatever will result in least hassle/work to leave us in a state that all important checks pass and the game does what I want"
+  - 2026-12-26; docs/rulings-index.jsonl:517; owner, chat
+  - holds the agent to: While he is away no question is put to him: the lead decides, choosing what takes the least work to leave every important check passing and the game doing what he wants, and records the decision with its reason.
+- **A-cure-as-our-other-places-do-it** "don't do this, find how we have done it elsewhere, e.g Helstrom."
+  - 2026-12-26; docs/rulings-index.jsonl:516; owner, chat
+  - holds the agent to: A fault in one place is cured by finding how our other places (Helstrom first) already do that thing and doing the same; Skyrim is measured only where no place of ours has it working.
+- **K-passed-is-not-redone** "One of the lanes told me "The January 1 order in docs/identities/velothi/orders.md adds a check for every review view, including spaces that already passed" change that - they don't need to redo ones that have already passed"
+  - 2027-01-01; docs/rulings-index.jsonl:642; owner, chat, 2027-01-01
+  - holds the agent to: A scene, room or place that has passed its bar is not gone over again when a new check comes in. It is looked at again only where something in it has changed.
+- **G-copy-skyrim-where-good-extend-engine** "One of our standing rules says to find out how Bethesda did a thing and do the same" yeah change that rule to make it more nuanced, and cite dungeons as exceptions. And yeah, it's good to be aware of what the Skyrim engine can do, but also to think about what we can do to extend it or edit it or add on to it. Like, I'm sure lots of mods have added things into Skyrim that the original engine didn't do, so we should think about that in terms of our restrictions too."
+  - 2026-12-29; docs/rulings-index.jsonl:550; owner, chat, 2026-12-29
+  - holds the agent to: Skyrim's way is measured and copied where Skyrim did the thing well. Dungeon and puzzle design is the named exception: the design comes from Zelda, Dark Souls 1 and puzzle designers. What the engine cannot do is called impossible only after looking at what a mod, our records and scripts, or our own plugin could add, and nothing rests on such an addition until it has been tried.
+- **G-taste-never-one-shape** "past the hiding place, they come out behind you" doesn't always have to be this. For taste/preference things in general I want you to avoid forcing agents to always use exactly the same specific implementation every time for any one specific thing. Where an enemy comes out at you from (behind you, from the side, up from the floor, down from the ceiling, firing a ranged weapon or spell from somewhere, etc) is a case by case design choice not something that should be forced to the same shape [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:551; owner, chat, 2026-12-30
+  - holds the agent to: In every guide, skill and brief, a matter of taste is left to the designer case by case: it gives the questions to decide and a wide range of examples said to be examples, never one implementation, a sequence or a set to complete, and variety is got by comparing with what is already made, never by prescribing an order. What is fixed is only the owner's own rules, measured facts and the checks. Where an enemy in ambush comes from (behind, the side, the floor, the ceiling, a ranged weapon or [...]
+- **P-order-by-the-main-quest** "Priority order: prioritise getting things working in the game in the order in which you meet them in the main quest."
+  - 2027-01-02; docs/rulings-index.jsonl:663; owner, #131, 2027-01-02
+  - holds the agent to: Work for the game is ordered by when the player meets it in the main quest.
+- **cloud-work-goes-to-main** "You have my go ahead to get everything on main any time"
+  - 2027-01-01; docs/rulings-index.jsonl:645; owner, chat, 2027-01-01
+  - holds the agent to: A cloud session that works for him puts its finished work on main itself, without asking, and settles the merge conflicts: all of it has to be there for the next main game session to work from.
+- **W-no-only-or-last-claims** "on the only firm ground for miles" is an annoying AI writing pattern. Ban this sort of thing. "The only x for y" basically, or "the last x before y", or things like that. It's overused and almost always wrong anyway as you always seem to write it without actually checking if it's true."
+  - 2026-12-27; docs/rulings-index.jsonl:530; owner, #166 review page, 2026-12-27
+  - holds the agent to: No text says 'the only X for Y', 'the last X before Y', 'no other X' or the like. Say where the thing is and what is round it (lint B79).
+- **W-no-gone-in-a-day** "stopped in a day" is one of our banned constructions. I don't think the writing and text rules have been applied properly at all throughout this artifact."
+  - 2026-12-27; docs/rulings-index.jsonl:531; owner, #166 review page, 2026-12-27
+  - holds the agent to: 'Stopped in a day' and its like are banned (lint B80), and a proposal shown to him has had every writing rule applied to all of its text before he sees it.
+- **G-no-pithy-last-line** "And I've already banned these sorts of stupid AI phrases where the agent is trying to put a pithy little dramatic addendum on the end: 'Nobody asked me to carve that. I've carved it larger.'"
+  - 2027-01-02; docs/rulings-index.jsonl:657; owner, chat, 2027-01-02
+  - holds the agent to: No pithy or dramatic closing line on anything written, in the game or out of it: stop at the last fact (owner-bar).
+- **W-ground-under-a-place-never-moves** "The ground should not have moved under Helstrom. Fix that. It should be as it was. If that ends up not being possible then you will have to deal with the result (I.e. do the required moves and leave Helstrom in a playable state). But really the Helstrom ground should just be put back to what it was as it should never have changed. And it sounds like it's a general pattern to resolve anyway. I can't imagine which of the tasks I set you would result in the ground changing under all these places, [...]"
+  - 2026-12-26; docs/rulings-index.jsonl:513; owner, chat
+  - holds the agent to: The ground under Helstrom and under every place stays as it was: the province's ground is frozen, and an authored ground change is an edit of its own cells. An edit that would move a place's ground is narrowed or not made, never answered by moving the place's things; every edit of ground, hills or a road is compared with the ground before it, place by place, before anything is laid on it.
+- **U-one-font-everywhere** "Change all font everywhere to the one I chose."
+  - 2027-01-02; docs/rulings-index.jsonl:665; owner, #131, 2027-01-02
+  - holds the agent to: Every text in the game is set in IM Fell Double Pica (his choice of 2026-12-18), the loading screens' facts too, which were in Alegreya Italic.
+- **P-helstrom-left-as-it-is** "(chat, 2026-12-25) "Helstrom: I know it probably isn't as good as our other new places but I don't mind it. Leave it as it is, other than the things I specifically asked to be updated for it on the issue."
+  - 2026-12-25; docs/rulings-index.jsonl:506; owner, chat, 2026-12-25 (late)
+  - holds the agent to: Helstrom stays as it is. It is changed only for the items he asked for on the issue: the torchbug jars lying on their sides, an arm to the Xanmeer on its signs and more signposts, main quest 6, and the local map trial.
+- **agents-end-turn-only-to-hand-back** recorded as: "On 2026-12-03 the owner saw a run of these and called it a fault."
+  - 2026-12-03; memory/agents-wait-in-the-foreground.md:8; record
+  - holds the agent to: never end a turn on own running job; wait in the foreground or do other work
+- **checks-narrowly-scoped** "automated builds, tests and checks and CI/CD must always be as narrowly scoped as possible"
+  - 2026-12-19; docs/owner-rulings.md:2253; his words
+  - holds the agent to: every test, check, build and write covers only what the change touches
+- **no-in-a-line-filler** "Stop saying 'in a line'"
+  - 2026-12-05; memory/MEMORY.md:73; his words
+  - holds the agent to: no clause that only promises the shape of a later reply
+- **say-you-to-the-owner** "you keep messaging me saying "he" when you should be saying "you" as you are referring to me!"
+  - 2026-12-27; memory/MEMORY.md:123; his words
+  - holds the agent to: text he reads says "you", never "he" or "the owner"
+- **preserve-owner-wording-in-phase-plans** recorded as: "never rewrite the owner's text in nw phase files; append agreed detail below it"
+  - 2026-11-09; memory/MEMORY.md:32; record
+  - holds the agent to: his wording in phase plans is never rewritten; additions appended
+- **challenge-full-rebuild-claims** "Whenever an agent claims it will need a full recheck or full rebuild of anything, challenge them on it."
+  - 2026-12-19; CLAUDE.md:65; his words
+  - holds the agent to: any claim that something needs a full rebuild or recheck is challenged and measured
+- **complicated-lane-design-note** recorded as: "a wrong early choice is cheap to catch in a 40-line note and costly later (owner, 2026-11-29, #108)"
+  - 2026-11-29; memory/lead-guides-lanes-throughout.md:10; record
+  - holds the agent to: short design note before long work, answered once the same hour
+- **do-next-big-session-and-handover** "Read docs/phases/next-big-session.md and do the work in it. will include using and extending one or more of the kits, for the new Mn05. Codex has finished a couple of relevant ones. And also find the last handover document that was left by the last big main game session and do all of that too - it originally was headed by a section on "the redesign", for changing how we work on the world (to the "built stays built, edits are made as edits" approach), which has since been done. Apparently an [...]"
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: open order: everything in docs/phases/next-big-session.md and the last main game session handover
+- **join-main-first-lane-check** "Agents should not be having to 'attempt' to 'land' things multiple times. This is basic. Sort out this workflow."
+  - 2026-12-19; docs/owner-rulings.md:1792; his words
+  - holds the agent to: a change joins main on its first lane check, never by repeated attempts
+- **mods-recorded-and-credited** recorded as: "Every mod is a row in `mods/dependencies.json` and a credit in `mods/sourcing-register.json` at first use."
+  - -; CLAUDE.md:47; record
+  - holds the agent to: every mod gets a dependencies row and a credit at first use
+- **runtime-pinned-no-drm-bypass** recorded as: "Never update the pinned runtime outside a decision ([0002](docs/decisions/0002-one-pinned-skyrim-runtime.md)); never bypass DRM or ownership checks."
+  - -; CLAUDE.md:31; record
+  - holds the agent to: pinned runtime unchanged outside a decision; no DRM bypass
+- **records-updated-in-real-time** recorded as: "status moves with the work in the same commit; ledgers for in-game checks; nothing only on a machine" (his words: "make it so that they are always updated in real time")"
+  - 2026-10-31; memory/MEMORY.md:11; record
+  - holds the agent to: records change in the commit that changes the status; nothing lives only on a game machine
+- **scores-every-30-minutes** "Lanes should be producing scores regularly, like every 30 minutes, on their work in progress, and those scores should be reaching those charts."
+  - 2026-12-25; memory/lanes-state-scores-every-30-minutes.md:11; his words
+  - holds the agent to: scores stated at least every 30 minutes from the worktree as it stands
+- **place-agents-never-in-main-tree** recorded as: "In the main tree commit with `tooling/lane_commit.sh -m msg -- paths` (never stash, checkout or pull on a dirty tree; the main tree, which the studio serves, is levelled only by `tooling/level_main.sh`, which runs by itself); status moves in the same commit. A lane in a worktree commits on its own branch by path and leaves the worktree clean, and lands itself when its lane check is green: `make land GATE_BASE=origin/main` in the worktree (the lane check), then `tooling/land.sh <worktree>` [...]"
+  - 2026-12-05; CLAUDE.md:59; record
+  - holds the agent to: lanes land themselves; place agents never work in the main tree
 
-## 2. Kit exteriors (94)
+## 2. Kit exteriors (115)
 
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:477; owner, chat, 2026-12-23 and 2026-12-24 (22:10Z); #131, 2026-12-25, items 59 and 61; chat, 2026-12-25; owner, chat, 2026-12-25 (late)
+  - holds the agent to: 90 is the bar for buildings, furnishing, dressing and kits; the outside figure is buildings alone; a place under 90 in furnishing or street dressing still goes in with the next full update; 100 means all he asked delivered to his standing requirements with no known gap, no rounds for taste. (latest words 2026-12-25, docs/rulings-index.jsonl)
 - **P-outdoor-cost-built-light-first-time** "Can any of the owed triangle/performance/textures/draw calls work happen in parallel? Just thinking there's no point getting everything in the game if it's just going to have terrible framerates. And I thought we'd solved this already anyway by figuring out how to do it on one city such that we can then rapidly replicate for others? And create the high performance version first time going forward so you don't have to build them cut"
-  - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26; docs/owner-rulings.md
+  - 2026-12-26; docs/rulings-index.jsonl:512; owner, chat
   - holds the agent to: one method in the shared code for the cost of a kit-built place's outdoor view, applied to every such place and built in the first time; the lane check fails one over Skyrim's heaviest view; carried places stay as they are.
-- **I-rooms-as-full-as-skyrims-walls-designed** "Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures." / (2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it / (2026-12-25) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached" / (2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault / (2026-12-25) "Your measures taken from Skyrim are super basic, just percentages. Sure that gives us amounts for streets and open spaces but tells us very little qualitative or interesting"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md
+- **I-rooms-as-full-as-skyrims-walls-designed** "The wall dressing in those images looks kind of just like bad interior design? Could do with some research on interior design for wall dressing and factor in! For interiors that you would expect should have interior design that is, obviously not like wild caves and dungeons and whatever. Use your common sense. And yeah overall a bit sparse. / Bookshop looks sparse too. Lots of these furnished interiors do tbh. / Furnishing only working on Gideon's rooms?? Every room everywhere was looking too [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:500; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md; chat, 2026-12-25
   - holds the agent to: a street, quay, square or yard is dressed to the measured figure of Skyrim's own of its kind; a place with bare streets is not at 90 outside. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
-- **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is absolutely critical we have good framerates everywhere so we need to be confident that our approaches will work across all places we're building. / (of taking those two places' cost as the budget) weeeeelll no not quite, I think frame rate is capped at 60fps in Skyrim? Those places might actually be light enough that in theory it could go beyond 60 and is capped, if you see what I mean? They might actually be lighter than they could be. So our new places probably could be heavier and still get to 60fps or whatever our target is"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+- **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:496; owner, chat, 2026-12-24; docs/owner-rulings.md; place-kit-finish; docs/design/skyrim-asset-methods.md
   - holds the agent to: the frame rate of Helstrom and Jal-Veesa is the target; stay inside the measured budget as you model, with the shared cost check; never build first and cut later.
 - **P-every-part-of-a-kit-seen** "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:493; owner, chat, 2026-12-24; docs/owner-rulings.md; place-kit-session
   - holds the agent to: one clean picture of every district, outwork, outlying building and room, read by a reader with no brief; what looks basic is cured before the hand-over.
 - **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:492; owner, chat, 2026-12-24; docs/owner-rulings.md; place-source
   - holds the agent to: look in the register's rocks first, reuse what looks right, else make one by Skyrim's methods and give it its row the same push.
 - **P-every-place-unique-by-silhouette** "Every place (city, town, fort, ruin etc) must look and feel unique inside and out so we can reuse code across kits but do things flexibly enough to achieve this uniqueness. And everywhere should be designed such that it will be distinguishable from other places by silhouette alone"
-  - 2026-12-23; docs/rulings-index.jsonl:473; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:466; owner, #131, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: each city told apart by silhouette alone, inside and out.
 - **P-place-built-from-the-whole-world** "We need to be holistically considering everything, so that the places can be fully integrated into the game with all the right people, routines, quests etc etc."
-  - 2026-12-23; docs/rulings-index.jsonl:478; owner, chat, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:471; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: build from story, quests, people, services, demographics and law.
-- **A-source-or-kit-per-place** "I am planning to largely abandon the "source place" type approach and go for custom built kits going forward. / You can use/adapt the source place method for the ayleid ruin and the farm in this slice though btw. / Nenria and Urvyn Farm - I said I wanted these done by the source-place approach but tbh I'm open to them being custom built too if that approach works well. When we get to them, make an informed decision for me."
-  - 2026-12-23; docs/rulings-index.jsonl:452; owner, #131 and chat, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: kits by default; source only where he allows: the Pale Harvest wreck (source shipwreck); Nenria, Urvyn either way with reason in design.
-  - replaces: G-south-watch-observatory, G-giovesse-two-sources (old source choices)
+- **A-source-or-kit-per-place** "I am planning to largely abandon the "source place" type approach and go for custom built kits going forward. / You can use/adapt the source place method for the ayleid ruin and the farm in this slice though btw. / Nenria and Urvyn Farm - I said I wanted these done by the source-place approach but tbh I'm open to them being custom built too if that approach works well. When we get to them, make an informed decision for me. / (2026-12-24) pale harvest (use the source shipwreck; ...)"
+  - 2026-12-24; docs/rulings-index.jsonl:446; owner, #131 and chat, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: Places are built custom from kits; the source place method is used only where the owner allows it. The Wreck of the Pale Harvest uses a source shipwreck (G-pale-harvest-source-shipwreck). For Nenria (the Ayleid ruin) and Urvyn Farm he allows either (2026-12-23): when each is reached the lead decides, custom or source, from what the kits have by then proven they build well and what the best source candidate grades. The choice and its reason are written in the place's design (place-source, [...]
 - **P-any-kit-may-be-changed** "You absolutely can change things in any kit. Opus 5.6 must always lead. Those kits are agent created. I have set the quality bar in terms of how it will end up looking, opus needs to do all the Skyrim tricks to get it to the same computational cost whatever that means in practice, it's not just triangles. And avoid having to do any long "bake" runs or whatever, the codex agent didn't have to do that, it was able to work and iterate very fast"
-  - 2026-12-23; docs/rulings-index.jsonl:477; owner, chat, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:470; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: any kit may be changed, Opus leading; look is the bar, cost brought to Skyrim's own by all its methods; no long bakes.
 - **P-kit-building-may-be-overhauled** "Tell the opus kit agents that it can overhaul our previous approach in general to kit building as well if it thinks it can improve it or make it faster (I want to keep the concept of the "three levels" but the ordering can be different and it can re-engineer the loops)."
-  - 2026-12-23; docs/rulings-index.jsonl:472; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:465; owner, #131, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: the kit loop may be re-engineered; three levels stay.
 - **G-kits-far-more-ambitious** "Your descriptions for the kits on issue 130 all sound frankly quite boring and unambitious. Look at the Gideon kit ... so varied and detailed. Lift our ambition for these other new kits up to and beyond that level. (Kothringi much more than round stone buildings, underground delve dungeons, the otherworldly equivalent of Morrowind's Telvanni mushrooms and Vivec cantons.)"
-  - 2026-12-19; docs/rulings-index.jsonl:444; owner, #131, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:439; owner, #131, 2026-12-19
   - holds the agent to: ambition at or above the Gideon kit.
 - **F-no-art-made** "Delete our old "no new art" rule, give opus complete freedom to develop and iterate new kits as needed. Any new kits must use the Skyrim approaches to developing high quality high performance assets (find in both repos *all* of the ways this is done and where we've ruled on it/written docs on it). / You have $15 of Fal credit."
   - 2026-12-23; docs/rulings-index.jsonl:9; owner, #131, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: new art free, only by Skyrim's asset methods.
-- **F-held-or-made-pieces** "I also don't want to abandon using our Skyrim and mod assets entirely! E.g. surely we don't need to remake new garlic bulb assets, what's the value add of that? The tables and stuff yes I get, the ones we have don't look right, but the garlic? We need a smart nuanced line for agents on this stuff. And loose collectible things generally should be the already owned ones I think? And all our lovely mod assets for Argonian things, weapons and armour... There's loads of other stuff. I'm not saying build everything ourselves, or always use owned assets if they exist, I'm saying something smarter in between"
+- **F-held-or-made-pieces** "I also don't want to abandon using our Skyrim and mod assets entirely! E.g. surely we don't need to remake new garlic bulb assets, what's the value add of that? The tables and stuff yes I get, the ones we have don't look right, but the garlic? We need a smart nuanced line for agents on this stuff. And loose collectible things generally should be the already owned ones I think? And all our lovely mod assets for Argonian things, weapons and armour... There's loads of other stuff. I'm not saying [...]"
   - 2026-12-23; docs/rulings-index.jsonl:10; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: held where it looks right; made where it sets the character, one line saying what was tried.
-- **A-nordic** "2026-12-09: "Why aren't they just using the door the building was designed to have like all the others? ... why don't we just do them exactly the same as one of the other now-known-good ones of the same building model?" / 2026-12-08: "It can be Nordic (doors and hatches I am always fine with being Nordic if it's easiest, or when it's what the building was designed to go with)." / 2026-12-08: "Market cave - if the source has the door on the front of the porch just put it there." / 2026-12-08: "now that we are finally getting these doors sorted out, have you or are you updating the skills about door placement as well, relating to using the original maker's door in the original spot? I'm pretty sure this will apply to all buildings pretty much, not just these mud houses, going forward." / 2026-12-08: "use the doors that ship with the building (or that the building is designed for), in the place where its maker put it! The 'no Nordic rule' I ALREADY relaxed ages ago to allow for things like this." 2026-11-20: "Nordic pieces are fine to keep in general". 2026-11-10: "don't worry so much about the nordic elements, e.g. the sconces. as long as our source places are the mods + tropical skyrim we should be OK." 2026-11-06: "I want the full mod stack from that collection in, even if there are some nordic themed elements". 2026-10-27: "It will be very immersion breaking for there to be Nordic design elements sneaking into our Black Marsh game.""
+- **A-nordic** "2026-12-09: "Why aren't they just using the door the building was designed to have like all the others? ... why don't we just do them exactly the same as one of the other now-known-good ones of the same building model?" / 2026-12-08: "It can be Nordic (doors and hatches I am always fine with being Nordic if it's easiest, or when it's what the building was designed to go with)." / 2026-12-08: "Market cave - if the source has the door on the front of the porch just put it there." / 2026-12-08: [...]"
   - 2026-12-08; docs/rulings-index.jsonl:25; docs/owner-rulings.md (The game: Nordic, one rule); decision 0006; CLAUDE.md (Never)
   - holds the agent to: nothing Nordic in what we add; doors and hatches excepted.
-- **A-doors-as-designed** "2026-12-10, of a player arriving through a door turned to face it: "This has happened a lot. Sort it out in the skill, please." / 2026-12-09: "every building we place should either be something that was never designed to have a door in the first place, like an open tent or a platform tower or whatever; or something that *was* designed to have a door. (We don't want "closed" buildings that are un-enterable). If they had a loaddoor in their original game/mod, then we should keep it with exactly that door in exactly the sitting that it was used there. It should essentially be treated as part of the wider building mesh: always kept exactly as it is *relative* to the building/wall/broader thing it is part of. (So if the building is moved, or swapped, or it's in an interior that is swapped, the door goes with it and the new one comes in from what was swapped in). Never swap them out, for Nordic reasons or otherwise. Rules about building seating and sinking should be applied to the building, with the door moved with it. If this results in part of the door sunk underground, and if that was what happened in its source game/mod, so be it. People have designed these buildings with their doors so let's just use them as designed everywhere." / 2026-12-07: I'm also seeing a lot of doors that have a shape that doesn't match their arches/frames in the building. Why so much door trouble??? Surely buildings should be using whatever doors ship with them? This really shouldn't be this hard. Do we have a door specific skill? sort of feels like we should have one, and something should review all the door work we've done and bring it up to scratch (obeying the skill editing rules) / 2026-12-07: For doors, I do want agents to keep hand building places, but they can decide as they go to use measurement tools, which feels like they will be important for doors (for seating - gaps around edges, whether they're sunk or too high or too far forward or back or the wrong size or shape for the frame/arch, etc). / 2026-12-08: please do not create more work for anything unless it does hit that level [obviously visually broken] / the walk will judge any doorway that looks blocked - and this must be *badly* blocked for it to need us to work on it / Door depth issues - do fix those - and the 'opening wider than the door' issues and the overlap. Xanmeer and headroom, leave those. The Xanmeer doors being larger than others doesn't sound like a problem at all to me. But doors not being wide enough or sunk too deep in the wall or standing proud of it are a problem."
+- **A-doors-as-designed** "2026-12-10, of a player arriving through a door turned to face it: "This has happened a lot. Sort it out in the skill, please." / 2026-12-09: "every building we place should either be something that was never designed to have a door in the first place, like an open tent or a platform tower or whatever; or something that *was* designed to have a door. (We don't want "closed" buildings that are un-enterable). If they had a loaddoor in their original game/mod, then we should keep it with exactly [...]"
   - 2026-12-09; docs/rulings-index.jsonl:26; owner, chat, 2026-12-09; docs/owner-rulings.md (Doors as their buildings were designed); place-doors; tools/places/draft/doors.py
   - holds the agent to: the kit's own doors, never refitted; no closed un-enterable building.
 - **D-every-building-has-a-room** recorded as: "Wait for one deploy"
-  - 2026-12-03; docs/rulings-index.jsonl:194; docs/owner-rulings.md:1839
+  - 2026-12-03; docs/rulings-index.jsonl:191; docs/owner-rulings.md:1839
   - holds the agent to: every building has a door into its own room.
 - **A-hist-trees-held** "Hist trees should always be our owned Hist models btw"
   - 2026-12-23; docs/rulings-index.jsonl:11; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: Hist trees are the held models.
 - **A-sap-pool-real-water** "A sap pool must read as a pool of liquid, never a flat coloured plane: it is real water"
-  - 2026-11-21; docs/rulings-index.jsonl:58; docs/owner-rulings.md:329
+  - 2026-11-21; docs/rulings-index.jsonl:57; docs/owner-rulings.md:329
   - holds the agent to: Hist pool reads as liquid, never a flat colour.
 - **B-water-continuous-smooth** recorded as: "in the game all water is one continuous connected surface at one level, and the seams between water areas, kinds and colours are smooth and gradual"
-  - 2026-11-09; docs/rulings-index.jsonl:97; docs/owner-rulings.md:648
+  - 2026-11-09; docs/rulings-index.jsonl:96; docs/owner-rulings.md:648
   - holds the agent to: water continuous and smooth.
 - **D-windows-inside-and-out** "with interiors and exteriors don't forget about windows!"
-  - 2026-12-03; docs/rulings-index.jsonl:196; docs/owner-rulings.md:2009
+  - 2026-12-03; docs/rulings-index.jsonl:193; docs/owner-rulings.md:2009
   - holds the agent to: windows both sides.
 - **D-no-plain-single-colour-surfaces** "2026-12-08: "I banned all interiors from having these plain flat orange walls. Same for any plain flat colour." / I strongly do not like the plain orange, and would not like a plain single colour of any colour."
-  - 2026-12-08; docs/rulings-index.jsonl:195; docs/owner-rulings.md:1909
+  - 2026-12-08; docs/rulings-index.jsonl:192; docs/owner-rulings.md:1909
   - holds the agent to: no plain flat colour anywhere.
 - **I-built-in-lights-lit-first** "yeees but also if there is some lighting already built into it then make sure those get lit too (e.g. in Gideon I think we have at least some lamps and things already placed), in terms of emitting light and looking like they are lit"
-  - 2026-12-20; docs/rulings-index.jsonl:463; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - 2026-12-20; docs/rulings-index.jsonl:456; owner, chat, 2026-12-20; docs/owner-rulings.md
   - holds the agent to: built fittings lit first, emitting and looking lit.
 - **A-no-lighting-judgement-viewer** "2026-12-08: "The Xanmeer is way lighter in the game than in the studio so don't put much stock in the lighting from there" / Lighting is not judged or changed from the studio viewer: the game's lighting is different"
-  - 2026-12-08; docs/rulings-index.jsonl:56; docs/owner-rulings.md:312
+  - 2026-12-08; docs/rulings-index.jsonl:55; docs/owner-rulings.md:312
   - holds the agent to: no light verdict from the studio viewer.
 - **S-fog-mist-haze-stay** "The fog here is fine, it looks nicely like steamy jungle mist/humidity to me. I like the fog/mist/haze everywhere as it currently is"
-  - 2026-12-05; docs/rulings-index.jsonl:259; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:255; owner, in session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: fog stays.
 - **R-roads-by-the-kits-road-method** "Roads: can you apply the kit agent approach to roads as well? The kit has a road kit in it. What does it do, how can we do the same thing for our other road types too? Like how you've been doing with the furnishings"
-  - 2026-12-20; docs/rulings-index.jsonl:464; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - 2026-12-20; docs/rulings-index.jsonl:457; owner, chat, 2026-12-20; docs/owner-rulings.md
   - holds the agent to: roads by the kit's road method.
 - **P-streets-and-pavements-kept-free** "Placing tool: don't block the pavement/sidewalk ... just don't completely block the walkway is what I meant"
-  - 2026-12-20; docs/rulings-index.jsonl:467; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - 2026-12-20; docs/rulings-index.jsonl:460; owner, chat, 2026-12-20; docs/owner-rulings.md
   - holds the agent to: a walkway is never completely blocked.
 - **A-walkway-end-short-plank-steps** recorded as: "on jal veesa and the sand heap issue - it is actually fine as it is basically. And the bench next to it. Just add a short plank steps piece leading up onto the walkway (sunk in the ground so it's top edge snaps cleanly onto the deck). Do the same for this sort of thing in future too"
-  - 2026-12-05; docs/rulings-index.jsonl:261; owner, in session, 2026-12-05 (Jal-Veesa F022, seen in the deploy walk film); docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:257; owner, in session, 2026-12-05 (Jal-Veesa F022, seen in the deploy walk film); docs/owner-rulings.md
   - holds the agent to: plank step onto a walkway end.
 - **D-gate-stands-in-a-wall** recorded as: "gates are in walls! The reason they exist is to be a way through a wall."
-  - 2026-12-03; docs/rulings-index.jsonl:192; docs/owner-rulings.md:1821
+  - 2026-12-03; docs/rulings-index.jsonl:189; docs/owner-rulings.md:1821
   - holds the agent to: a gate only in a real barrier.
 - **G-gideon-walled-city-kit** "I want Gideon to be walled btw; change Gideon's place record and data and any other necessary places to update it to match what we are building in that repo - the repo contains 'the place as data'"
-  - 2026-12-18; docs/rulings-index.jsonl:431; owner, #128 comment 7840969346, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:427; owner, #128 comment 7840969346, 2026-12-18
   - holds the agent to: Gideon walled, five gates, from the city kit.
-- **K-kit-services-and-signs** "should make sure to check what services the kit already built places for (e.g. there's a smithy, various market stalls, a bunch of service type buildings with signs outside). Keep the signs that are already there btw don't replace or add new ones, I authored those deliberately. This will probably require a change to some skill and/or check or something / there is a place for the fast travel boat person, make sure it knows that, there explicitly were various boats built and moored at the docks / The Topal Bay Company faction is headquartered there too and I'm pretty sure there is a place built for them. Getting factored into the cast? And any other factions that are supposed to be there, and the stuff about the Xeech-Leel (all that stuff about what sort of presence they should have their etc)? Built banners can be swapped for our banners if necessary, and our banners can be added to things too"
-  - 2026-12-19; docs/rulings-index.jsonl:447; owner, chat, 2026-12-19
-  - holds the agent to: keep the authored signs; services from what the kit built (read beside the 24 Dec every-interior ruling).
+- **K-kit-services-and-signs** "should make sure to check what services the kit already built places for (e.g. there's a smithy, various market stalls, a bunch of service type buildings with signs outside). Keep the signs that are already there btw don't replace or add new ones, I authored those deliberately. This will probably require a change to some skill and/or check or something / there is a place for the fast travel boat person, make sure it knows that, there explicitly were various boats built and moored at the docks / [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:442; owner, chat, 2026-12-19; owner, chat, 2026-12-24
+  - holds the agent to: A kit-built place's services are what its kit built: at intake `kit_services table` lists every kit building, stall, pitch, moored boat and travel stop with its door slots, reserved roles and signs (kit_services.json); the cast staffs each, a travel server at the boat or stop the kit built, then every other building a player can enter gets a use of its own, by his words of 2026-12-24 ("every interior serving a purpose for the player ... A city full of people's homes that affect nothing about [...]
 - **D-signposts-at-junctions** "we need signposts between places at road junctions. Don't think that's in the plan anywhere. Add to your goal, record as a comment on the issue."
-  - 2026-12-04; docs/rulings-index.jsonl:189; docs/owner-rulings.md:2059
+  - 2026-12-04; docs/rulings-index.jsonl:186; docs/owner-rulings.md:2059
   - holds the agent to: signposts at road junctions.
 - **D-signs-say-what-they-are** "Signs and banners say what they are under the crosshair, as road signs do: "sap-seller", "Banner of The Chainbreakers"."
-  - 2026-12-02; docs/rulings-index.jsonl:190; docs/owner-rulings.md:1712
+  - 2026-12-02; docs/rulings-index.jsonl:187; docs/owner-rulings.md:1712
   - holds the agent to: signs say what they are under the crosshair.
-- **A-banners-only-for-their-owners** "2026-12-08: "What rule told you to move the tree minder's hall banner? I have ruled that I do want faction banners on faction buildings, so the tree minder's hall should have the Sisei-Xul banners. Find the rogue rule and fix it" and "When I say I want banners 'on' faction buildings it could also be at/by/flanking them etc, basically just there somewhere signifying that the building belongs to that faction" / Helstrom also has loads of these banners everywhere. Weren't these for a specific faction (maybe our argonian magic faction)? Does Helstrom (or the locations within it where these banners hang) 'belong' to this faction? Place building and editing agents must not quietly repurpose faction-specific banners! Banners must only be used for what they were authored for, same for signs. If we need new banners for our places - e.g. if we need one for the Xeech-Leel who, I think (?) rule from Helstrom in our lore-extrapolation, then fine, make them, in the same way we made these ones (have an agent find the transcript for it, it wasn't long ago, we did it with Fal, and turn the final approach into a Skill recipe to follow). / On the verdicts (chat, 2026-12-07): "I think they should [carry the state's banner at the city's ways in]. I quite like the look of having banners around, they should just be the right ones. Agree with sense checking against skyrim for where within a place the banners should be hung too (there may be too many within helstrom's boundaries, I guess I'd expect to see state banners on the ways in/flanking the gates, and at the major seat of power (the Xanmeer I think?, the councile house) and other important civic buildings)." And: "I'm not saying that a place's owners have to be the *only* banners there - sometimes others will be appropriate to be there too, e.g. for another faction/guild's building/location (like the Sise-Xul place in Helstrom) and also sometimes for trades - we have some banners that are used like trade signs in some types of places." On the Chainbreakers banner inside the safe house: "yes that is good"."
-  - 2026-12-08; docs/rulings-index.jsonl:330; owner, chat, 2026-12-07; docs/owner-rulings.md
+- **A-banners-only-for-their-owners** "2026-12-08: "What rule told you to move the tree minder's hall banner? I have ruled that I do want faction banners on faction buildings, so the tree minder's hall should have the Sisei-Xul banners. Find the rogue rule and fix it" and "When I say I want banners 'on' faction buildings it could also be at/by/flanking them etc, basically just there somewhere signifying that the building belongs to that faction" / Helstrom also has loads of these banners everywhere. Weren't these for a specific [...]"
+  - 2026-12-08; docs/rulings-index.jsonl:326; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: faction banners only for their faction.
 - **G-tsonac-xanmeer-hist-square-mesoamerican** "Tsonac - kind of think it should be built around a Xanmeer-and-hist central square? And use kotm and xanmeer tileset pieces as at least *part* of its design? whiterun plus raven rock sounds like will read very nordic (and maybe a bit imperial) which is completely wrong for it. I'm imagining more like Mayan/Aztec style architecture for that region."
-  - 2026-12-14; docs/rulings-index.jsonl:402; owner, chat, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:398; owner, chat, 2026-12-14
   - holds the agent to: Tsonac: Xanmeer and Hist square, Mayan/Aztec stone, never thatch.
 - **A-building-style-per-region-and-culture** "Do we already have architectural styles for each region (and/or culture) recorded against place records? With Mesoamerican part of the Arnesian jungle stone singers record? Feel like we should. And the artifact for this art and kit stuff should give me a section for seeing what they are per region (no images or concept art or kits for the other regions yet)"
-  - 2026-12-15; docs/rulings-index.jsonl:417; owner, chat, 2026-12-15
+  - 2026-12-15; docs/rulings-index.jsonl:413; owner, chat, 2026-12-15
   - holds the agent to: style from the region and culture table.
 - **G-tropical-for-vanilla-and-mossy** "remember I think we discovered we could easily change the "snowy" look for "mossy"? ... And remember we can and should use tropical Skyrim pieces for things taken from vanilla"
-  - 2026-12-14; docs/rulings-index.jsonl:393; owner, #125 comment 7702509208, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:389; owner, #125 comment 7702509208, 2026-12-14
   - holds the agent to: Tropical Skyrim versions of vanilla pieces.
 - **G-size-figures-rough** recorded as: "300m across was only ever a very rough estimate"
-  - 2026-12-14; docs/rulings-index.jsonl:392; owner, #125 comment 7702509208, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:388; owner, #125 comment 7702509208, 2026-12-14
   - holds the agent to: record size figures are never targets.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect. / (2026-12-24) Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game. / (2026-12-25) the 90% quality bar always applied only to the building (interiors and exteriors) and dressing and furnishing. Quests and people and dialogue and services and stocking and navmesh etc etc as usual just need to be delivered to my specifications with no known gaps or issues. / The 8 places that are over 90: they need no further work in terms of the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc. / (chat, 2026-12-25) I said the ones whose exteriors, interiors, furnishing and dressing are at 90 need no more work on those things. I didn't say those under 90 need no more work / (chat, 2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24; #131, 2026-12-25
-  - holds the agent to: 90 is the bar for buildings, furnishing, dressing and kits; the outside figure is buildings alone; a place under 90 in furnishing or street dressing still goes in with the next full update; 100 means all he asked delivered to his standing requirements with no known gap, no rounds for taste. (latest words 2026-12-25, docs/rulings-index.jsonl)
-- **P-builders-dress-own-spaces-no-outdoor-agent** "do we _need_ an outdoor agent here too? I've told the exterior and interior lanes to own their dressing and furnishing" / (2026-12-25) "Why do you have a local outdoor agent? Surely it could be a cloud session? "For Thorn, Tsonac, Ysan, Highwater and Teel-Fen it only measures, and writes orders for me to send to their own sessions." This sounds crazy, just set those lanes their bars and leave them to iterate?"
-  - 2026-12-25; docs/rulings-index.jsonl:486; owner, chat, 2026-12-23
+- **P-builders-dress-own-spaces-no-outdoor-agent** "do we _need_ an outdoor agent here too? I've told the exterior and interior lanes to own their dressing and furnishing / (chat, 2026-12-25) "Why do you have a local outdoor agent? Surely it could be a cloud session? "For Thorn, Tsonac, Ysan, Highwater and Teel-Fen it only measures, and writes orders for me to send to their own sessions." This sounds crazy, just set those lanes their bars and leave them to iterate?"
+  - 2026-12-25; docs/rulings-index.jsonl:479; owner, chat, 2026-12-23; chat, 2026-12-25
   - holds the agent to: exterior builder dresses its own spaces. A place with a builder session of its own is given the bar and its measure directly and iterates to it; no local agent measures for it or writes its orders.
-- **A-hanging-sign-from-its-crossbar** "2026-12-10: "'A Xanmeer banner	The cloth lies against its stone pedestal.' Pretty sure that's fine. And the Ashgate one if it's placed the same way as the banner that it replaced in the source" / Sign hung wrong, very obvious. It's attached by the disc not the crossbar. We have had this before. Agents placing them must do so using their proper full mesh and must attach the end of the crossbar to something. / 2026-12-01: "The hung sign's cross beam must meet the stilt it hangs from.""
-  - 2026-12-10; docs/rulings-index.jsonl:370; owner, chat, 2026-12-10 (Chuxee's stall sign, Helstrom); 2026-12-01 in session; the signs check (Helstrom's agent)
+- **A-hanging-sign-from-its-crossbar** "2026-12-10: "'A Xanmeer banner	The cloth lies against its stone pedestal.' Pretty sure that's fine. And the Ashgate one if it's placed the same way as the banner that it replaced in the source" / Sign hung wrong, very obvious. It's attached by the disc not the crossbar. We have had this before. Agents placing them must do so using their proper full mesh and must attach the end of the crossbar to something. / 2026-12-01: "The hung sign's cross beam must meet the stilt it hangs from."
+  - 2026-12-10; docs/rulings-index.jsonl:366; owner, chat, 2026-12-10 (Chuxee's stall sign, Helstrom); 2026-12-01 in session; the signs check (Helstrom's agent)
   - holds the agent to: hung by the crossbar, attached to something.
 - **D-sign-posts-his-way** "Do the signs my way everywhere."
-  - 2026-12-04; docs/rulings-index.jsonl:191; docs/owner-rulings.md:2045
+  - 2026-12-04; docs/rulings-index.jsonl:188; docs/owner-rulings.md:2045
   - holds the agent to: sign posts his way everywhere.
 - **C-drafters-know-signs-and-banners** "place drafters have these things available and should use their judgment place by place and case by case about exactly where and when and how to use them"
-  - 2026-12-01; docs/rulings-index.jsonl:170; docs/owner-rulings.md:1648
+  - 2026-12-01; docs/rulings-index.jsonl:167; docs/owner-rulings.md:1648
   - holds the agent to: use the sign and banner palette.
 - **A-layout-planned-whole** recorded as: "there is no blanket rule of sinking houses until their decks are low, nor of keeping the source's heights"
-  - 2026-11-20; docs/rulings-index.jsonl:74; docs/owner-rulings.md:414
+  - 2026-11-20; docs/rulings-index.jsonl:73; docs/owner-rulings.md:414
   - holds the agent to: plan sinking and seating for the whole layout, no blanket rule.
 - **A-climb-and-souls** recorded as: "Climb anything big enough, Breath of the Wild style, through FreeClimb"
-  - 2026-11-01; docs/rulings-index.jsonl:75; docs/owner-rulings.md:419
+  - 2026-11-01; docs/rulings-index.jsonl:74; docs/owner-rulings.md:419
   - holds the agent to: anything big enough is climbable through FreeClimb.
 - **A-new-art-3d-by-hand** recorded as: "plan 3D work for agents working BY HAND with eyes ... never shrunk to what a blind script can do"
-  - 2026-11-24; docs/rulings-index.jsonl:77; docs/owner-rulings.md:430
+  - 2026-11-24; docs/rulings-index.jsonl:76; docs/owner-rulings.md:430
   - holds the agent to: 3D work planned for hand work with eyes; gear fits all ten races; culture varies by place.
 - **A-no-moving-parts-references** recorded as: "The rule for references is "no moving parts": nothing the player would expect to move on its own"
-  - 2026-11-24; docs/rulings-index.jsonl:78; docs/owner-rulings.md:464
+  - 2026-11-24; docs/rulings-index.jsonl:77; docs/owner-rulings.md:464
   - holds the agent to: references have no moving parts; no BM&V bamboo.
 - **A-art-generated-quality** "this is not my ruling. Might be from an agent. My ruling was that everything needs to be built in such a way and using the Skyrim tricks (an agent researched a while ago) to ensure high visual quality and high performance"
-  - 2026-12-23; docs/rulings-index.jsonl:79; owner, chat, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:78; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: build with Skyrim methods for quality and performance; no fixed triangle number.
 - **C-places-by-hand-not-script** "place drafters/builders *must* be working mostly 'by hand' (and iteratively) not by blind script. That goes for the street network/town planning too. / 2026-11-20 (#80): Place-drafting agents get eyes and hands in the studio's own 3D scene ... a set of steps becomes an automated pipeline only once it is proven by hand"
-  - 2026-11-29; docs/rulings-index.jsonl:146; docs/owner-rulings.md:1327
+  - 2026-11-29; docs/rulings-index.jsonl:144; docs/owner-rulings.md:1327
   - holds the agent to: layouts and town plans worked by agent looking in 3D, never blind script; furnishing excluded.
 - **C-art-texture-job-covers-all-textures** "each model is very much not just one texture"
-  - 2026-11-30; docs/rulings-index.jsonl:157; docs/owner-rulings.md:1463
+  - 2026-11-30; docs/rulings-index.jsonl:155; docs/owner-rulings.md:1463
   - holds the agent to: texture job covers every texture of the model; use the Argonian room kit.
 - **C-art-judged-beside-skyrim** "an agent do edit work in a loop with its Skyrim equivalent side by side and with visual inspection in each iteration"
-  - 2026-12-01; docs/rulings-index.jsonl:166; docs/owner-rulings.md:1570
+  - 2026-12-01; docs/rulings-index.jsonl:164; docs/owner-rulings.md:1570
   - holds the agent to: paint textures beside the Skyrim comparator by eye each round; never one flat colour.
 - **C-trade-signs-by-fal-with-held-reference** "generate them with fal but use the held spiral design as the reference style image / 2026-12-01: These are rubbish"
-  - 2026-12-01; docs/rulings-index.jsonl:168; docs/owner-rulings.md:1619
+  - 2026-12-01; docs/rulings-index.jsonl:166; docs/owner-rulings.md:1619
   - holds the agent to: trade signs made by Fal edited from held reference, hand finished.
 - **G-banners-made-by-opus-or-fal** "If we need new banners btw generally I am happy for opus 5.6 to make them custom as required rather than always having to go through fal."
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:495; owner, chat, 2026-12-24; docs/owner-rulings.md; banner-make
   - holds the agent to: a new banner's mark may be drawn by the Opus agent itself or generated with Fal; the rest of banner-make stands.
 - **C-approved-banners-change-on-his-word** "I approve that final set of faction banners!"
-  - 2026-12-01; docs/rulings-index.jsonl:171; docs/owner-rulings.md:1677
+  - 2026-12-01; docs/rulings-index.jsonl:169; docs/owner-rulings.md:1677
   - holds the agent to: the nine faction banners are final.
 - **D-bethesda-approach-design-studies** "really didn't feel intentionally designed... nothing like the quality of Bethesda's"
-  - 2026-12-02; docs/rulings-index.jsonl:205; docs/owner-rulings.md:1777
+  - 2026-12-02; docs/rulings-index.jsonl:202; docs/owner-rulings.md:1777
   - holds the agent to: approaches, main streets, drop-offs designed from study of Bethesda.
 - **D-hanging-signs-both-options** "Yes please try that option too and compare"
-  - 2026-12-03; docs/rulings-index.jsonl:208; docs/owner-rulings.md:2020
+  - 2026-12-03; docs/rulings-index.jsonl:205; docs/owner-rulings.md:2020
   - holds the agent to: hanging signs built still and swaying for his comparison.
 - **S-xanmeer-city-seat** "It feels like it should be an important seat of power building, or something other major thing like one of Vivec's cantons, and/or play some general important role in the lore of the city and in the player's journey/experience of the game (like the Jarl's seats in Skyrim). We will add side quests later but I want it integrated in the city properly from now"
-  - 2026-12-05; docs/rulings-index.jsonl:256; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:253; docs/owner-rulings.md
   - holds the agent to: A city's great building is its seat with people, hours, services, designed into the whole city.
 - **S-discs-trades-banners-factions-no-town-mark** "I can confirm they *are* the spiral. We don't have specific markers or banners per town. Discs are for trade signs, banners are for factions (and some banners for trade signs too)."
-  - 2026-12-05; docs/rulings-index.jsonl:259; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:256; owner, in session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: Discs are trade signs by the trade's door; banners are factions'; no town marks; spiral disc never placed.
 - **S-small-flat-banner-is-fine** "Re this, this kind of thing is fine"
-  - 2026-12-05; docs/rulings-index.jsonl:261; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:258; owner, in session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: Small flat banner or cloth sign on a wall is fine.
 - **A-ruling-banner-gold-trim** "Happy with your choice on the xeech-leel mark. If easy to do and looks good, as they're the ruling party perhaps their banner could have some additional gold embroidery type decoration on it? Not on the mar[k] itself. Think the mod Xanmeer banners had a bit like that."
-  - 2026-12-07; docs/rulings-index.jsonl:332; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:329; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Xeech-Leel mark is planted nut and shoot; ruling banner may carry gold trim.
 - **A-mod-cloth-judged-full-size-beside-original** "2026-12-08: "Xanmeer banner is fine." / Xeech-Leel banner looks great. The Xanmeer banner less so. You'll need to render it full size not just the snippet of it, and do a loop with visual checks in each iteration, the original Xanmeer banner side by side as the quality bar and general stylistic bar."
-  - 2026-12-07; docs/rulings-index.jsonl:333; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:330; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Banner over mod cloth judged full size beside original in a loop.
 - **G-assets-beyond-mods-open-nothing-bought-until-approved** "I wouldn't mind paying a small amount if there's a good site for these ... An option to use tripo through fal to create some simple solid pieces as well if there were a smart design for that ... a kit with a relatively small number of pieces but that can be combined together to make many different composite things, and dressed cheaply with retextures/moss/plants"
-  - 2026-12-14; docs/rulings-index.jsonl:403; owner, chat, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:400; owner, chat, 2026-12-14
   - holds the agent to: Asset packs or Tripo pieces allowed; nothing bought until approved.
 - **G-tripo-kit-approved-look-slab-depth-and-joins-fine** "The tripo kit is fantastic, and I am fine with the slab depth and the joins. ... figure out what kit we could make with Tripo that would most efficiently/smartly fill gaps in what we already hold. Do a trial of that like you did with the ruin kit, as a new tab in same artifact. Find some Argonian concept art maybe from beyond Skyrim Argonia for inspiration, if not that then some Mesoamerican stuff mixed with Morrowind vibe fantasy (some guy called Moebius apparently big influence)"
-  - 2026-12-14; docs/rulings-index.jsonl:405; owner, chat, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:402; owner, chat, 2026-12-14
   - holds the agent to: Made kit pieces by the Tripo route; slab depth and joins accepted; Argonian or Mesoamerican-Morrowind style.
 - **G-our-own-concept-art-by-fal-is-the-style-source** "Use fal to generate our own concept art. And *you* should compare the images side by side with relevant Moebius and Morrowind and beyond Skyrim Argonia stills and concept art - for the visual quality and "otherworldliness" and uniqueness bar, not for like for like similarity. Then use our concept images going forward. Publish them on the artifact too, with the Moebius and Morrowind and beyond Skyrim images for my comparison"
-  - 2026-12-14; docs/rulings-index.jsonl:407; owner, chat, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:404; owner, chat, 2026-12-14
   - holds the agent to: Our own Fal concept art is the style source, compared against Moebius, Morrowind, BS:Argonia.
 - **G-a-culture-kit-is-one-repeatable-module** "With all of this fal stuff, if it's successful then eventually all of this will be like one cultural kit right, and we will then want to package up the whole of what we've done to get to that point and treat that as essentially one module, that we can then repeat for other cultural kits for other parts of the game. Plan for that from now. Different ones will need different concept art etc for example"
-  - 2026-12-14; docs/rulings-index.jsonl:408; owner, chat, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:405; owner, chat, 2026-12-14
   - holds the agent to: Each culture kit is one repeatable module.
 - **G-new-building-trials-are-judged-by-results-then-the-ruling-changes** "Delete our old "no new art" rule, give opus complete freedom to develop and iterate new kits as needed. Any new kits must use the Skyrim approaches to developing high quality high performance assets / I am planning to largely abandon the "source place" type approach and go for custom built kits going forward."
-  - 2026-12-23; docs/rulings-index.jsonl:409; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:406; owner, #131, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: New kit buildings go into real places; Skyrim asset approaches; custom kits over source places.
-- **A-bmv-last-source** "the Black Marsh and Varlenwood mod isn't actually very good, so if any of these pieces that we're talking about have been used elsewhere in a different mod, then use those as the primary source first, and only look at BM and V if the piece isn't used somewhere in a different mod. / 2026-12-14 (#125): "Ysan source - is it from the BM&V mod? Most source places from there aren't very good.""
-  - 2026-12-08; docs/rulings-index.jsonl:346; owner, chat, 2026-12-08; docs/owner-rulings.md; newworld/places/rulings.jsonl; place-plan, place-adapt, place-dressing, place-rooms, place-doors
+- **A-bmv-last-source** "the Black Marsh and Varlenwood mod isn't actually very good, so if any of these pieces that we're talking about have been used elsewhere in a different mod, then use those as the primary source first, and only look at BM and V if the piece isn't used somewhere in a different mod. / 2026-12-14 (#125): "Ysan source - is it from the BM&V mod? Most source places from there aren't very good."
+  - 2026-12-08; docs/rulings-index.jsonl:343; owner, chat, 2026-12-08; docs/owner-rulings.md; newworld/places/rulings.jsonl; place-plan, place-adapt, place-dressing, place-rooms, place-doors
   - holds the agent to: BM&V is the last source for how a piece is used and for places.
 - **A-no-missing-texture-hide** recorded as: "A piece is never hidden by pointing it at a missing texture: the game draws that as a lilac block"
-  - 2026-11-22; docs/rulings-index.jsonl:35; docs/owner-rulings.md:151
+  - 2026-11-22; docs/rulings-index.jsonl:34; docs/owner-rulings.md:151
   - holds the agent to: hide pieces properly, never with a missing texture.
 - **A-banner-crosshair-names** "always, when you point the crosshair at a banner, it should say what it is (e.g. 'The Xeech-Leel' for a Xeech-Leel banner, or 'General trader' for one of those trader banners), without the 'Activate' bit of the popup. Check we've got this in the skill(s)." Then: "'Banner of the Xeech-Leel' is better actually"
-  - 2026-12-07; docs/rulings-index.jsonl:330; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:327; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Banners and signs show their name under the crosshair, no Activate.
-- **A-mod-banners-replaced-levy-is-the-rulers** ""'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:331; owner, chat, 2026-12-07; docs/owner-rulings.md
+- **A-mod-banners-replaced-levy-is-the-rulers** "'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:328; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Mod banners replaced like for like with our own; levy flies the ruler's banner.
 - **B-city-no-hostiles-no-jail** recorded as: "A city has no hostile occupants unless it has dungeon-like interiors ... A native Argonian place has no jail"
-  - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:717
+  - 2026-11-10; docs/rulings-index.jsonl:105; docs/owner-rulings.md:717
   - holds the agent to: no hostiles inside a city unless dungeon-like interiors; native Argonian places have no jail.
 - **E-extrapolation-not-invention** "Nothing invented from nothing"
-  - 2026-11-09; docs/rulings-index.jsonl:245; story/design/owner-bar.md:280
+  - 2026-11-09; docs/rulings-index.jsonl:242; story/design/owner-bar.md:280
   - holds the agent to: Gaps in lore are filled by logical extrapolation, one consistent story, true of the world.
 - **A-seat-by-sinking** recorded as: "A piece is seated by sinking it into the ground; nothing is "extended" to reach it"
-  - 2026-11-20; docs/rulings-index.jsonl:52; docs/owner-rulings.md:282
+  - 2026-11-20; docs/rulings-index.jsonl:51; docs/owner-rulings.md:282
   - holds the agent to: seat by sinking, never extend anything.
 - **G-giovesse-two-sources** "Giovesse source needs to be updated to include a ruined imperial castle as well as the hamlet. Can give it two sources, both to be used, one for the hamlet one for the imperial castle (if we can't source a good ruined one then use a non-ruined castle/tower and have the agent dress it as abandoned) / later: I want Gideon to be walled btw; change Gideon's place record and data and any other necessary places to update it to match what we are building in that repo - the repo contains 'the place as [...]"
-  - 2026-12-18; docs/rulings-index.jsonl:389; owner, chat, 2026-12-14; owner, #128 comment 7840969346, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:386; owner, chat, 2026-12-14; owner, #128 comment 7840969346, 2026-12-18
   - holds the agent to: Giovesse (hamlet and ruined castle) built from the city kit, no source.
 - **P-tsonac-placed-by-hand-round-xanmeer-and-hist-square** "I approve Tsonac placed by hand round a Xanmeer-and-Hist square"
-  - 2026-12-14; docs/rulings-index.jsonl:406; owner, chat, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:403; owner, chat, 2026-12-14
   - holds the agent to: Tsonac placed by hand round Xanmeer-and-Hist square, stone never thatch.
 - **P-boat-boarded-by-activated-door** "MN05: automatically entered the boat when I walked to the end of the pier. Shouldn't happen, should require me to get on the boat and activate the door."
-  - 2026-12-18; docs/rulings-index.jsonl:422; owner, #128 item 74, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:419; owner, #128 item 74, 2026-12-18
   - holds the agent to: Boats boarded only by activating door on board.
 - **A-places-not-clones** recorded as: "Where two places share a source, part of each one's hand adaptation is making it its own"
-  - 2026-11-21; docs/rulings-index.jsonl:63; docs/owner-rulings.md:352
+  - 2026-11-21; docs/rulings-index.jsonl:62; docs/owner-rulings.md:352
   - holds the agent to: places sharing a source are made distinct.
 - **C-design-brief-thought-through-by-lead** "Please just... Really think through all of this design work much better yourself please"
-  - 2026-12-01; docs/rulings-index.jsonl:167; docs/owner-rulings.md:1594
+  - 2026-12-01; docs/rulings-index.jsonl:165; docs/owner-rulings.md:1594
   - holds the agent to: lead thinks design briefs through from the lore before design.
-- **made-not-ai-looking** "As part of your proposal, consider how to make things look less \"AI\" visually. Research online how to do this, and also what sort of visual look in AI 3D models people tend to find off putting, and factor into the proposal how to make ours look properly human crafted and TES consistent/appropriate."
-  - 2026-11-29; issue comments:785; owner, #108
+- **made-not-ai-looking** "As part of your proposal, consider how to make things look less "AI" visually. Research online how to do this, and also what sort of visual look in AI 3D models people tend to find off putting, and factor into the proposal how to make ours look properly human crafted and TES consistent/appropriate."
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
   - holds the agent to: made models and art look crafted by hand and at home in The Elder Scrolls, never AI-made.
 - **people-sized-buildings** "Buildings are oversized maybe?? e.g. first doors I found were like 2x or 3x player height, with buildings sized to match."
-  - 2026-12-02; issue comments:1042; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: buildings and doors stand at the size of people, never two or three times his height.
 - **streets-like-real-cities** "Helstrom (and cities generally) - layout and town planning needs to be structured around streets and paths and alleys and ways and open areas/squares/plazas/courtyards etc, like real cities. I saw quite a few houses in helstrom that seemed to be quite randomly placed, or with entrances just opening onto the back of another building, or in little clusters which might have been nice but with no clear path to them or connection to the main streets, etc."
-  - 2026-11-29; issue comments:680; owner, #108
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
   - holds the agent to: a city is planned round streets, lanes and squares; no entrance opens on another building's back.
 - **ways-in-lead-somewhere** "Banners and totems frame a path that looks initially like it should go into the city, but it stops after a few yards! goes straight into heavy grass/groundcover. In fact couldn't find any streets or lanes or paths at all anywhere in the city."
-  - 2026-12-02; issue comments:1040; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: a way in and every street is plain to see on the ground and leads somewhere.
-- **study-views-set-the-detail** recorded as: "Dressing exteriors: plan the fewest generated studies that cover all the key exterior views and areas; use them as the benchmark of detail and design quality for the minor parts of the city with no generated view."
-  - 2026-12-23; docs/owner-items.jsonl:419
-  - holds the agent to: the fewest generated studies that cover all key outside views; they set the detail for the parts with no view.
 - **wall-judged-from-the-street** "this looks fine to me? The capture is just close up (of the Causeway Watch's outside wall, F031): a wall's texture is not judged from a close-up at a door; step back to where a walker sees the wall whole before calling a surface flat."
   - 2026-12-04; newworld/places/helstrom/rulings.jsonl:12
   - holds the agent to: a wall's texture is judged from where a walker sees the wall whole, never from a close-up.
 - **cliff-inside-a-place** recorded as: "A cliff or steep bank inside a place, for instance down to one of our channels, is not in itself a fault: it is allowed where it is made to look good, faced with cliff and rock pieces (Tropical Skyrim's among them); it is a fault only where it looks obviously broken, such as a bare wall of stretched ground (2026-11-21, #80)."
-  - 2026-11-21; docs/owner-rulings.md:318
+  - 2026-11-21; docs/owner-rulings.md:317
   - holds the agent to: a cliff or steep bank inside a place is faced with rock; a bare wall of stretched ground is a fault.
-- **shared-kit-answers** recorded as: "Owner ask 16:05: find every problem the kit builders (four cloud sessions, Gideon, kits lane, furnishing ware) solve separately (wood, stone, weathering and the rest), one shared page docs/materials-and-methods.md on both repos, the best solutions into kits/core on the kit repo's main, a standing way lessons flow."
-  - 2026-12-23; handover.md:474
-  - holds the agent to: a problem several kit builders have (wood, stone, weathering) is solved once in the shared kit code and its one page.
 - **kit-notes-are-not-his-word** recorded as: "[Kit labels are not his words](kit-labels-are-not-his-words.md) — the kit's pitch names and briefs are its agents' notes; decide by his rules (built things first), never by 'you reserved it'"
-  - undated; memory/MEMORY.md:101
+  - undated; memory/MEMORY.md:99
   - holds the agent to: a kit's own pitch names and briefs are its agents' notes; decide by his rules, what is built first.
 - **no-flat-2d-plants** recorded as: "New agent a4ad58cbb5c041450: shared plants method (owner: bad 2D plants), state plants-dec23.md. Thorn interior: 91 rooms built, none at 90, 58 made furniture pieces from nine studies, WORKLOG pushed (3dac6726). main 80108b27e."
-  - 2026-12-23; handover.md:501
+  - 2026-12-23; handover.md:353
   - holds the agent to: no flat 2D plants; the one shared plant method.
 - **sign-board-fits-the-building** "And wouldn't we want different underlying sign board models for different architectures anyway? Presumably it wouldn't make sense to have the same sign board for a mud hut and a tent and an Imperial customs house and a Dunmer merchant? Do we really need to generste new signs for all of these anyway rather than use ones available from vanilla/tropical Skyrim/mods anyway? Create a table: the different architectural styles that will be used in our game (the actual ones, based on the pieces we [...]"
-  - 2026-12-01; issue comments:927; owner, #94
+  - 2026-12-01; https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7304212843; owner, #94
   - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
 - **G-thorn-tsonac-custom-kits** "Once Gideon is done (and everything else from the current work pile too) pick up the Tsonac and Thorn work that codex started in the codex-city-kit-builder repo as well, get them built and furnished and dressed and populated and dialogue done etc etc and in the game too and the next main quests up to the point of arrival in thorn."
-  - 2026-12-23; docs/rulings-index.jsonl:393; owner, #131 comment 7993293340, 2026-12-23
+  - 2026-12-23; docs/rulings-index.jsonl:390; owner, #131 comment 7993293340, 2026-12-23
   - holds the agent to: Thorn and Tsonac are built custom from kits, no source place; the main quest beside them ends at quest 7 (E-main-quest-to-the-end-of-quest-7).
-- **G-studies-by-fal-with-a-budget-each** ""Look of the kit-built places" I didn't see any generated studies for those two places you mentioned, these builders should still be doing generated studies - but for key overall ones, they should be thinking critically about them and redoing them if they don't look great for whatever reason. A lot cascades from those early generated studies so it's important for them to be good. Try to have them apply what my own taste would be. Sometimes I will make my own overall concept art to start from in [...]"
-  - 2026-12-24; docs/rulings-index.jsonl:507; owner, chat, 2026-12-24; docs/owner-rulings.md
+- **G-studies-by-fal-with-a-budget-each** "Look of the kit-built places" I didn't see any generated studies for those two places you mentioned, these builders should still be doing generated studies - but for key overall ones, they should be thinking critically about them and redoing them if they don't look great for whatever reason. A lot cascades from those early generated studies so it's important for them to be good. Try to have them apply what my own taste would be. Sometimes I will make my own overall concept art to start from in [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:501; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: studies through Fal, each key one judged by his taste within its budget, else skipped and designed directly.
-- **no-bare-or-rough-first** "why do I keep seeing bare interiors and exteriors first? / they place a rough material first and then hone it (e.g. the thatch in the mine and watch agent's lane) rather than placing it in a high quality way first - why?"
-  - 2026-12-24; docs/skill-fixes.md:20; docs/skill-fixes.md
-  - holds the agent to: a space is furnished and dressed with its shell, and materials are laid finished the first time.
 - **A-undead-never-draugr** "Sort out the question about undead and draugr and whether they're too Nordic or not."
-  - 2026-12-24; docs/rulings-index.jsonl:493; owner, chat, 2026-12-24; docs/owner-rulings.md; decision 0006 point 7
+  - 2026-12-24; docs/rulings-index.jsonl:487; owner, chat, 2026-12-24; docs/owner-rulings.md; decision 0006 point 7
   - holds the agent to: no draugr anywhere; the dead are Bog Blights, tailed and Argonian skeletons, the bare skeleton and ghosts.
 - **helstrom-no-stone** recorded as: "No stone in Helstrom but the Xanmeer: no building, wall, arch, bridge or other structure outdoors is of built stone; the Xanmeer and its pieces are the one exception."
   - 2026-12-02; newworld/places/helstrom/rulings.jsonl:1; the place row (docs/owner-items.jsonl:164)
   - holds the agent to: Helstrom only: nothing of built stone outdoors but the Xanmeer.
-- **gallery-kept-fed** "Nothing has been updating the work in progress gallery"
-  - 2026-12-25; ~/.argonia/state/handover.md:717; owner, chat; with L-owner-sees-work-unfolding
-  - holds the agent to: the gallery is built and published at every tick from pictures the work made anyway; no picture is made for it. (latest words 2026-12-25, docs/rulings-index.jsonl)
+- **P-architectural-identity-one-table** "Do we have the per culture identity properly recorded and pointed to in the repo? (With within-region variety still for different types of places obviously). ... I liked the sound of pretty much all the things in the architectural vocabulary section. ... And check all our places against it - are they the correct architectural identity for what the place is, its history (e.g. ayleid Vs kothringi vs xanmeer-era Argonian Vs whatever else), its people and culture (if it has them), and its region. / [...]"
+  - 2026-12-27; docs/rulings-index.jsonl:523; owner, #166
+  - holds the agent to: How each people builds, the living and the gone, is one table (newworld/sources/styles/identities.json), shown in the Atlas; a place fits its builder's row, then who lives there, its region and its kind, with variety inside each. Kothringi building is far more than round stone houses. Floating reed settlements are wanted.
+- **K-kits-for-every-people** "Using our established kit development approach and loops (see the codex city builder repo), fully develop a kit for building *and* furnishing & dressing (including loose items to pick up) every architectural identity that we don't yet have a kit for. / remember you are aiming to develop flexible, reusable, combinable kits so that we can have a manageable number of pieces that can be flexibly combined to create a very large number of outputs / None of this will reach the game now, it is a [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:542; owner, #168, 2026-12-30
+  - holds the agent to: Every architectural identity gets a kit for building, furnishing and dressing before its places are built. Its builder reads every place that needs it in full, writes the requirements, and builds the smallest number of complete buildings and scenes that cover the large majority of the pieces, never a whole place from the Atlas. Nothing of it goes into the game until its places are built.
+- **K-kit-review-page** "Create an artifact for me to view and explore the kits by identity and feed back on them (specifics and in general per kit). I don't want to go into the level of reviewing every individual piece, what I want is to see examples of complete buildings and scenes ... with matched linked interiors and exteriors that I can see images of from various angles (with correct lighting as designed) and walk around in a 3D explorer with WASD and feed back on."
+  - 2026-12-30; docs/rulings-index.jsonl:544; owner, #168, 2026-12-30
+  - holds the agent to: He reviews kits on one page, by identity: a chosen few complete buildings and scenes with their insides joined to their outsides, pictures from several angles in the light they are designed for, a 3D explorer walked with WASD, and notes on each scene and on each kit as a whole. Never a list of single pieces.
+- **K-fal-topped-up-for-studies** "Yeah I don't want to spend more on fal right now, you should still have the 30 or so studies they already created, get them to use those as much as possible for level of detail and quality bar (aiming for 95%) etc with the grid zooming and everything / Generated studies - we tore through $20 Fal credit pretty quickly. Are lanes generating too many studies, e.g. regenerating in each iteration of a loop or something? Fix this. / And I have topped up Fal so the agents can generate studies. / Fal - [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:547; owner, chat, 2027-01-01; owner, #168, 2027-01-01; chat, 2026-12-30
+  - holds the agent to: Studies are the bar of each kit builder's loop: one for each scene and room at most, beside the fewest key views, made once and never again because a round was read or the build changed. Nothing is generated, picture or sculpt, without an allowance written in the lane's orders and a line of cost for each (kit repository: docs/studies.md, Credit); a session gets the Fal tools only with an allowance. Carving in code comes before a bought sculpt. Codex makes its own with its own picture maker, by [...] The kits work is since paused on Claude (K-kits-work-paused).
+- **K-viewer-look-not-in-the-bar** "shared viewer's milky water, missing mist, flat light and empty horizon" this is fine, don't make that part of the bar, the lighting and mist and water will look different in-game anyway"
+  - 2026-12-30; docs/rulings-index.jsonl:631; owner, chat, 2026-12-30
+  - holds the agent to: How the kits' 3D viewer draws light, haze, sky and water is no part of a kit's bar and no reason to fail a picture against its study. Form, detail, material, wear, growth and fullness are.
+- **K-shared-the-hour-it-works** "Keep getting the skills and reusable codebase stuff updated throughout, remember everything about having agents proactively update the stuff that is shareable and reusable (at the various levels of 'shareable' that are defined somewhere) within and between lanes"
+  - 2026-12-30; docs/rulings-index.jsonl:635; owner, chat, 2026-12-30
+  - holds the agent to: Whatever a kit's builder finds that others can use goes to everyone the hour it works, never at the end: code, painters, methods, checks and better ways of working (levels a to c of docs/kits.md in the kit repository) to its main by tools/shared.py, family parts to the family's folder, and only what gives a place its character stays its own. A lesson keeper joins the branches about hourly, the page or skill that owns a step is rewritten, and no kit is handed over while it holds anything back.
+- **K-review-page-shows-all-with-scores** "Get every kit and one into the review page and explorer etc for me, whatever level they are currently at. All the things that were planned to ultimately go in the explorer/page for me (scenes, interiors, whatever) for all kits, get them in there regardless of what score they're currently at. Make it so I can easily see the current score for each individual scene when I explore. The 3D explorer bit must be made to work on mobile too. / It's for my honour magic V5, it has a lot of memory and is [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:636; owner, #168, 2026-12-30; chat, 2026-12-30
+  - holds the agent to: The kits' review page shows every kit with all its scenes and interiors as they stand, whatever they score, each with its current score plain to see in the list, on its pictures and while walking about; it no longer waits for a scene to pass. The 3D explorer works on a phone as on a computer. It is for his Honor Magic V5 (a folding Android phone) and his Mac M2, both at full quality: no smaller textures, shadows, reflections or resolution on either to save memory; the phone gets touch controls [...]
+- **K-cloud-has-measures-never-models** "you must give those cloud session agents access to the specific measurements for our owned skyrim assets and mod assets - do not give them access to the models themselves, but they must have access to the measurements so they can factor them into furnishing, dressing and loose item placement"
+  - 2026-12-30; docs/rulings-index.jsonl:543; owner, #168, 2026-12-30
+  - holds the agent to: Every cloud session that builds, furnishes or dresses has the measurements of the Skyrim and mod pieces we hold (kits/core/furnish/measures.jsonl and held.json in the kit repository), and never the models.
+- **K-xanmeer-towns-and-ruins** "Agreed on building out the Xanmeer kit. Decide on an appropriate split between kits for tsonac-style towns and cities vs wilder Xanmeer places and proceed as you see fit. / Why was tsonac's code not merged? If it exists, can we merge it?"
+  - 2026-12-30; docs/rulings-index.jsonl:548; owner, chat, 2026-12-30
+  - holds the agent to: The Xanmeer family is built out as a town kit (xanmeer-stone: Tsonac's kit and what other lived-in stone towns need), a ruin kit (xanmeer-ruin) and its swum part (drowned-xanmeer), on shared stone, tiers, stairs and bands. Tsonac's code is on the kit repository's main; finished kit work is merged there by the lead when its session ends.
+- **K-water-is-its-own-work** "I imagine waterfalls and anything else to do with water is going to need particular care in terms of how to implement and deliver in the Skyrim engine, and examination of like animation or movement beyond just stills. I imagine. I'm open to you advising agents yourself on how best to do this, or setting them broad goals or something to achieve it"
+  - 2026-12-30; docs/rulings-index.jsonl:630; owner, chat, 2026-12-30
+  - holds the agent to: Water in the kits is a piece of work of its own: how Skyrim does each kind is measured first, one session makes the recipe and the moving pieces, and it is judged by its movement over time, never by a still alone. A kit builds only what holds the water. How it is done is the lead's to settle.
+- **K-no-kit-for-one-place-alone** "On kits, add a rule to Claude.md that kits should never be developed exclusively for one place. They can sometimes be primarily for one place, like for one of the major cities, but they should also always be reusable and recombinable in ways that can then be used to make multiple different places as well. So for example, some of the stuff from the Gideon kit could be reused for other places that share some architectural identity with Gideon. Some of the things from the Thorn kit could be reused [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:627; owner, chat, 2027-01-01 and 2026-12-30
+  - holds the agent to: No kit is made for one place alone. It may be made for one place first, a great city above all, and every part of it is still made for its general case: whoever extends or starts a kit asks which other places share, or should share, the identity, material or way of building, and makes the part flexible enough to serve them in new combinations. Much of the variety of places comes from combining known parts. Gideon's parts serve Imperial building, Thorn's the places that share its style, and so [...]
+- **K-kits-walkable-and-aligned** "3D layouts - often need work in terms of spatial logic and walkability in some parts. Aften I couldn't go down stairs for example because there wasn't enough headroom; sometimes staircases did weird things knocking into one another / 3D alignment - sometimes things are weirdly or wrongly aligned, like on one of the clay mound people places there were like window frames floating off the surface of the wall."
+  - 2027-01-01; docs/rulings-index.jsonl:639; owner, #168, 2027-01-01
+  - holds the agent to: Every stair, door and passage of a kit's scenes is walked by a body of the player's size with headroom the whole way, staircases stand clear of each other, and what is fixed to a wall touches it. It is settled in the kit (the lead, answering his question), so that each place built from it inherits it.
+- **K-loose-items-can-be-taken** "all loose items must be able to be picked up by a player. Anything any agent places that looks like it should be possible for a player to pick up and get in inventory must be. So that should be done via a combination of using existing loose pieces and (sometimes) if desired or appropriate, authoring new loose items (with all the downstream impacts of that - balanced weights and values Vs other similar things in the game; recording in the database; if an agent wants to create a weapon then it [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:629; owner, chat, 2026-12-30
+  - holds the agent to: Whatever lies about and looks as if a player could take it is an item, never part of a model: a held one nearly always, and now and then a new one, its weight and value within those of like items, with its row in the item database. A new weapon is made only on purpose and works as one held weapon (class, grip, length, reach, speed, damage). No armour or clothes are made at this stage. Hung herbs, garlic, fish and game are harvested where they hang, as Skyrim's are; tools and rope that hang may [...]
+- **K-study-held-square-by-square** "With the judging against pictures, i have ruled several times that this should be done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two. is this happening? if not, make it so it will [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:632; owner, chat, 2026-12-30
+  - holds the agent to: Whatever is built or furnished after a study is held against it by a fresh reader in every round: the whole picture first, then the study cut in twelve squares, each square's thing named, found in our own picture wherever it stands there, and the two compared enlarged, the same thing beside the same thing. What is scored is quality and detail, never likeness: 95 per cent of the study's over all is the bar, and what is odd in the study or different on purpose is not counted. The verdict is [...]
+- **K-books-are-no-building-material** "That reference image for the hallway made of books and scrolls going all round the ceiling looks a bit odd. / And the whole hill made of books is a bit insane."
+  - 2026-12-30; docs/rulings-index.jsonl:633; owner, chat, 2026-12-30
+  - holds the agent to: Books are never a building material: no hill, wall or ceiling is made of them. Gandranen is half a white dome with the slope of its fallen half before it, shelves still standing under it, and vaulted book stacks below with books on shelves, in drifts and in heaps where shelves gave way. A study that shows nonsense is made again or that part of it is left out.
+- **K-explorer-shows-real-pieces** "In the explorer I don't think it has the real owned skyrim and mod assets (for furniture and loose items)? If it's easy to put the real ones in then do; I authorise this as within our rules as the artifact is completely private to me so it's just the same as having them on the build machine. If it's not easy to put the real ones in then at least put in obvious stand-ins with the correct measurements of the actual meshes. / The walk around in the explorer - feels like the viewpoint is too high / [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:637; owner, #168, 2027-01-01
+  - holds the agent to: The kits' 3D explorer, on pages private to him, shows the real Skyrim and mod furniture and loose items; where one cannot be put in, an obvious stand-in at the real mesh's size. They never go into either repository or to a cloud session, and the pages stay private. The walker has the eye and body of the game's player, swims freely under water and opens doors there.
+- **K-surfaces-from-what-is-solved** "Many surfaces and materials in the kits I explored so far in the 3D explorer looked too basic and blocky, including thatch, sacking, some wood and joinery (we definitely solved that in gideon with e.g. the balcony finials), overgrowing roots and plants, etc (stone generally looks pretty good). ... we need to be reusing approaches, code, high-quality materials (where appropriate, or editing it e.g. high uality wood can be made to be different colorus) so we aren't constantly reinventing the wheel"
+  - 2027-01-01; docs/rulings-index.jsonl:638; owner, #168, 2027-01-01
+  - holds the agent to: Every kit takes its surfaces, joinery, cloth, rope, roots and plants from the best that any of our kits has made, recoloured or altered to suit, through the shared library; the best of a finished kit is brought into the library, and no kit makes again what is solved.
+- **K-own-pictures-gone-over-by-squares** "Should also do grid zooming on their own stills to closely examine the look of everything they create, get that into the standard workflow going forward / And on the tiling of renders, make sure it's done across enough renders per kit to be sure everything meets the 95 bar. But also don't go completely crazy and make it such a huge job that it'll never finish / I can't set you an exact budget just be smart and use your common sense with that balancing. Don't set arbitrary number caps"
+  - 2027-01-01; docs/rulings-index.jsonl:640; owner, chat, 2027-01-01
+  - holds the agent to: Everything a builder makes (a kit, a place, a room, a shared piece, a surface) is gone over square by square in its own pictures by a fresh reader who is not told what it should be, in every round and before it is held against its study. The builder chooses enough pictures that everything built is seen large once, and no more, and says why they are enough; no number is set. Each picture is also scored against the study's level of detail, 95 the bar, so the sides no study shows are held to it. [...]
+- **K-which-kit-found-by-the-agent** "Also make so that in future I can ask an agent (including outside this session) to build a place and they'll know whether to use an existing kit, and if so which one, or whether they need to extend an existing kit or even build a new one, without me having to tell them. Part of our whole approach/system for keeping track of kits"
+  - 2027-01-01; docs/rulings-index.jsonl:641; owner, chat, 2027-01-01
+  - holds the agent to: An agent asked to build a place finds out for itself which kit to use, whether to extend it or whether to make a new one: `python3 -m tools.newworld.which_kit <place>` reads the place's design, every kit as it stands on its own branch, and what each gives; the rule for judging is place-kit-session, "Use, extend or make new".
+- **K-kit-score-in-the-register-and-brought-to-95** "Make it clear in the "system for keeping track of kits" what every kit's latest score is, make it so that whenever agents create a score for a kit then they update it in there, so that any agent coming to use a kit knows how it scores and therefore what work it needs in order to be used. If they're using a kit that scores less than 95, their job is to bring it up to 95 as well as use it (or extend it) to build whatever place they're building. Make it so this will happen without me having to ask [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:643; owner, chat, 2027-01-01
+  - holds the agent to: Every kit's latest score stands in the register of kits, written there by the tool that keeps a reading, never from memory. An agent building a place reads it first (`which_kit` prints it). A kit under 95, or never scored, is brought to 95 in the same work as the place, the parts the place uses first. Scenes that passed are not gone over again, and a place already built stays as it is. The bar of 90 is for a built place's own figures; its kits' bar is 95.
+- **K-kits-work-paused** "cleanly pause all the kits work for now (wrap up all current work on it and get it pushed cleanly then stop it). / You can run two kit lanes on codex (I am only pausing the others for Claude code usage reasons but codex usage is separate). Prioritise those that would be used for Truowa and for a new main quest Xanmeer dungeon (including underground areas) we are building to replace the basket willow place on the island near Truowa. Have them push frequently in case they get interrupted"
+  - 2027-01-01; docs/rulings-index.jsonl:644; owner, chat, 2027-01-01
+  - holds the agent to: The kits work of #168 is paused on Claude, for its usage: no Claude kit session starts until he says so. Two lanes run in Codex, whose usage is separate: xanmeer (for the new main quest dungeon, underground and flooded parts) and stilt-reed, then floating (for Truowa). They push at least every 20 minutes. A place he asks to have built may still work on the kits it needs. Codex has since finished all three lanes; the session merges and carries them on (kits-carry-on-from-codex).
+- **kits-carry-on-from-codex** "Next session should pick up the kit work from wherever codex gets to."
+  - 2027-01-01; docs/rulings-index.jsonl:647; owner, chat, 2027-01-01
+  - holds the agent to: The next main game session carries on the xanmeer, stilt-reed and floating kits from where the Codex lanes have got to, for Xal-Bok and Truowa.
+- **fal-topped-up-for-xalbok** "* Fal is topped up, for the work on the new Xanmeer dungeon. Use it sensibly."
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: Fal topped up for the new Xanmeer dungeon; use it sensibly (replaces the 15 dollar session cap for this work)
+- **take-whole-built-kit-places-into-game** "* Places: for the kits that are now 95+, check if any have effectively "built" any of our real places whole. If so, get them in the game as well - all the physical stuff (built place, furnishing, loose items, dressing, ground patching etc) but not the people and dialogue and so on. For me to check how the physical kit stuff has gone."
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: open order: real places a 95+ kit has built whole go into the game, physical only (no people or dialogue)
+- **root-overgrown-xanmeer-judged-when-built** "• Root-overgrown Xanmeer pieces (six, in the mossy and silted states we already make) - let's try this out when we need to, I.e. when we get to the point of actually building one of these. Make it so that I am reminded to make this judgment at the appropriate point when we are drafting/building those places without me having to remember."
+  - 2026-11-30; https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7278434694; his words
+  - holds the agent to: when a place that would use the six root-overgrown Xanmeer pieces is drafted (check Xal-Bok), put the judgement to him unprompted
 
-## 3. Kit interiors and rooms (37)
+## 3. Kit interiors and rooms (43)
 
-- **I-rooms-as-full-as-skyrims-walls-designed** "Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures." / (2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it / (2026-12-25) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached" / (2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault / (2026-12-25) "Your measures taken from Skyrim are super basic, just percentages. Sure that gives us amounts for streets and open spaces but tells us very little qualitative or interesting"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md
-  - holds the agent to: no room passed as bare or empty by its use; each read against Bethesda's own of its kind, measured, and dressed to it; a place with a room at fault is not at 90. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
-- **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is absolutely critical we have good framerates everywhere so we need to be confident that our approaches will work across all places we're building. / (of taking those two places' cost as the budget) weeeeelll no not quite, I think frame rate is capped at 60fps in Skyrim? Those places might actually be light enough that in theory it could go beyond 60 and is capped, if you see what I mean? They might actually be lighter than they could be. So our new places probably could be heavier and still get to 60fps or whatever our target is"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+- **I-rooms-as-full-as-skyrims-walls-designed** "The wall dressing in those images looks kind of just like bad interior design? Could do with some research on interior design for wall dressing and factor in! For interiors that you would expect should have interior design that is, obviously not like wild caves and dungeons and whatever. Use your common sense. And yeah overall a bit sparse. / Bookshop looks sparse too. Lots of these furnished interiors do tbh. / Furnishing only working on Gideon's rooms?? Every room everywhere was looking too [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:500; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md; chat, 2026-12-25
+  - holds the agent to: a street, quay, square or yard is dressed to the measured figure of Skyrim's own of its kind; a place with bare streets is not at 90 outside. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
+- **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:496; owner, chat, 2026-12-24; docs/owner-rulings.md; place-kit-finish; docs/design/skyrim-asset-methods.md
   - holds the agent to: the frame rate of Helstrom and Jal-Veesa is the target; stay inside the measured budget as you model, with the shared cost check; never build first and cut later.
 - **P-every-part-of-a-kit-seen** "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:493; owner, chat, 2026-12-24; docs/owner-rulings.md; place-kit-session
   - holds the agent to: one clean picture of every district, outwork, outlying building and room, read by a reader with no brief; what looks basic is cured before the hand-over.
-- **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
-  - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
-- **C-places-give-reasons-to-enter** "A place must give the player reasons to go into its buildings ('otherwise what's the point of having them?')"
-  - 2026-11-30; docs/rulings-index.jsonl:158; docs/owner-rulings.md:1480
-  - holds the agent to: each building and interior gives a reason to go in.
-- **B-places-promise-only-deliverable** "every place promises only what Skyrim's own systems can deliver (a "strong current" is not something the game does) / 2026-11-13: Everything described in all parts of the story need to be known to be deliverable"
-  - 2026-11-09; docs/rulings-index.jsonl:96; docs/owner-rulings.md:625
-  - holds the agent to: each place states hard gameplay it gives, deliverably.
 - **D-every-building-has-a-room** recorded as: "Wait for one deploy"
-  - 2026-12-03; docs/rulings-index.jsonl:194; docs/owner-rulings.md:1839
-  - holds the agent to: a room behind every door.
-- **C-place-swaps-and-interiors-by-hand** recorded as: "The first step after a source place is carried is a like-for-like swap pass done by the drafter by hand; no two rooms may be near copies."
-  - 2026-11-29; docs/rulings-index.jsonl:143; docs/owner-rulings.md:1303
-  - holds the agent to: no near-copy rooms.
-  - replaces: the "by hand" part, by F-furnishing-authored-then-placed-by-code
-- **S-notable-building-described-inside** recorded as: "It also says nothing about what's actually in the Xanmeer despite the fact that it will be the city's most notable building"
-  - 2026-12-04; docs/rulings-index.jsonl:255; story/design/owner-bar.md:42
-  - holds the agent to: the notable building's inside is described and built.
-- **I-whole-place-plan-first** recorded as: "The room plan: there needs to be a whole-building plan stage first. Rooms aren't isolated islands. Very often they are part of multi room and/or multi-floor buildings, sometimes with more than one interior like a cellar or dungeon."
-  - 2026-12-20; docs/rulings-index.jsonl:457; owner, chat, 2026-12-20; docs/owner-rulings.md
-  - holds the agent to: plan the whole place and building before any room.
-- **I-every-kind-of-place-furnished** "don't restrict to just these kinds of activities. Remember we are going to be furnishing mansions, courtrooms, bathhouses, ships, huts, hovels, smiths, guilds, faction houses, ruins, mines, Xanmeer, caves, pirates' nests, towers, castles, kothringi ruins, root caverns, dungeons, weird underground caverns, shipwrecks and more / not just the kinds I listed! Those are examples. Get the full list from our place records, and from the ambitions for future kits ... Decide how best to do it"
-  - 2026-12-20; docs/rulings-index.jsonl:458; owner, chat, 2026-12-20; docs/owner-rulings.md
-  - holds the agent to: no fixed list of room kinds.
-- **I-room-culture-from-building-and-lore** "This bakery is an imperial style building in Gideon. Who works there? Are they Argonian? Are marsh home pieces relevant? You have to be much smarter than this"
-  - 2026-12-20; docs/rulings-index.jsonl:459; owner, chat, 2026-12-20; docs/owner-rulings.md
-  - holds the agent to: culture from building style, then lore, then person.
-- **I-bare-shell-or-carried-room** "You'll also need the skills to differentiate between when you're furnishing an unfurnished kit-built room vs editing a pre-furnished source place room. The end result should be similar, but will be some different ways in how you get there."
-  - 2026-12-20; docs/rulings-index.jsonl:461; owner, chat, 2026-12-20; docs/owner-rulings.md
-  - holds the agent to: state whether the room is bare or carried.
-- **P-made-furniture-same-care-loose-held** "lots of the furnishings are just basic faceted shapes (or generally aren't detailed or high quality enough). They must be doing generated studies for the rooms (up to one per room; don't do them perfectly object) and doing the zoomed in grid inspection thing etc. We need the same attention to detail with furnishings as with the interiors and exteriors themselves. And are they placing actual Skyrim and mod things for the loose items? Worried they're creating new things that won't be pick-up-able"
-  - 2026-12-23; docs/rulings-index.jsonl:487; owner, chat, 2026-12-23
-  - holds the agent to: made furniture with a study a room at most; loose takeable things are held ones.
-- **D-door-names-argonia** "Inner doors should just say Argonia (for situations where skyrim's say Skyrim)."
-  - 2026-12-03; docs/rulings-index.jsonl:197; docs/owner-rulings.md:1943
-  - holds the agent to: door out reads the city or Argonia.
-- **A-beds-no-fur** "beds without fur are our own copies of the held beds with the fur covers repainted in cloth"
-  - 2026-11-29; docs/rulings-index.jsonl:81; docs/owner-rulings.md:51
-  - holds the agent to: no fur beds.
-- **A-walks-kept-clear** recorded as: "Walks through a place ... are kept clear of tents, fires, cooking gear, rigging, plants and clutter unless a walk is deliberately blocked for a written reason"
-  - 2026-11-22; docs/rulings-index.jsonl:39; docs/owner-rulings.md:163
-  - holds the agent to: ways stay clear.
+  - 2026-12-03; docs/rulings-index.jsonl:191; docs/owner-rulings.md:1839
+  - holds the agent to: every building has a door into its own room.
 - **A-new-art-3d-by-hand** recorded as: "plan 3D work for agents working BY HAND with eyes ... never shrunk to what a blind script can do"
-  - 2026-11-24; docs/rulings-index.jsonl:77; docs/owner-rulings.md:430
+  - 2026-11-24; docs/rulings-index.jsonl:76; docs/owner-rulings.md:430
   - holds the agent to: 3D work planned for hand work with eyes; gear fits all ten races; culture varies by place.
 - **A-no-moving-parts-references** recorded as: "The rule for references is "no moving parts": nothing the player would expect to move on its own"
-  - 2026-11-24; docs/rulings-index.jsonl:78; docs/owner-rulings.md:464
+  - 2026-11-24; docs/rulings-index.jsonl:77; docs/owner-rulings.md:464
   - holds the agent to: references have no moving parts; no BM&V bamboo.
 - **A-art-generated-quality** "this is not my ruling. Might be from an agent. My ruling was that everything needs to be built in such a way and using the Skyrim tricks (an agent researched a while ago) to ensure high visual quality and high performance"
-  - 2026-12-23; docs/rulings-index.jsonl:79; owner, chat, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:78; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: build with Skyrim methods for quality and performance; no fixed triangle number.
 - **C-art-texture-job-covers-all-textures** "each model is very much not just one texture"
-  - 2026-11-30; docs/rulings-index.jsonl:157; docs/owner-rulings.md:1463
+  - 2026-11-30; docs/rulings-index.jsonl:155; docs/owner-rulings.md:1463
   - holds the agent to: texture job covers every texture of the model; use the Argonian room kit.
 - **C-art-judged-beside-skyrim** "an agent do edit work in a loop with its Skyrim equivalent side by side and with visual inspection in each iteration"
-  - 2026-12-01; docs/rulings-index.jsonl:166; docs/owner-rulings.md:1570
+  - 2026-12-01; docs/rulings-index.jsonl:164; docs/owner-rulings.md:1570
   - holds the agent to: paint textures beside the Skyrim comparator by eye each round; never one flat colour.
 - **S-xanmeer-city-seat** "It feels like it should be an important seat of power building, or something other major thing like one of Vivec's cantons, and/or play some general important role in the lore of the city and in the player's journey/experience of the game (like the Jarl's seats in Skyrim). We will add side quests later but I want it integrated in the city properly from now"
-  - 2026-12-05; docs/rulings-index.jsonl:256; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:253; docs/owner-rulings.md
   - holds the agent to: A city's great building is its seat with people, hours, services, designed into the whole city.
-- **A-bmv-last-source** "the Black Marsh and Varlenwood mod isn't actually very good, so if any of these pieces that we're talking about have been used elsewhere in a different mod, then use those as the primary source first, and only look at BM and V if the piece isn't used somewhere in a different mod. / 2026-12-14 (#125): "Ysan source - is it from the BM&V mod? Most source places from there aren't very good.""
-  - 2026-12-08; docs/rulings-index.jsonl:346; owner, chat, 2026-12-08; docs/owner-rulings.md; newworld/places/rulings.jsonl; place-plan, place-adapt, place-dressing, place-rooms, place-doors
+- **A-bmv-last-source** "the Black Marsh and Varlenwood mod isn't actually very good, so if any of these pieces that we're talking about have been used elsewhere in a different mod, then use those as the primary source first, and only look at BM and V if the piece isn't used somewhere in a different mod. / 2026-12-14 (#125): "Ysan source - is it from the BM&V mod? Most source places from there aren't very good."
+  - 2026-12-08; docs/rulings-index.jsonl:343; owner, chat, 2026-12-08; docs/owner-rulings.md; newworld/places/rulings.jsonl; place-plan, place-adapt, place-dressing, place-rooms, place-doors
   - holds the agent to: BM&V is the last source for how a piece is used and for places.
-- **A-interiors-new-built-like-carried** recorded as: "a room made entirely new from a building kit ... takes the lighting, sound and flags of one cell of the same mod and none of that cell's contents"
-  - 2026-11-29; docs/rulings-index.jsonl:84; docs/owner-rulings.md:193
-  - holds the agent to: new rooms take one cell's lighting and sound, none of its contents; furnishing placed by code.
-- **D-lighting-no-revert** "never a revert to an earlier version he also disliked"
-  - 2026-12-02; docs/rulings-index.jsonl:203; docs/owner-rulings.md:1757
-  - holds the agent to: lighting never reverted to an earlier disliked look.
 - **A-no-missing-texture-hide** recorded as: "A piece is never hidden by pointing it at a missing texture: the game draws that as a lilac block"
-  - 2026-11-22; docs/rulings-index.jsonl:35; docs/owner-rulings.md:151
+  - 2026-11-22; docs/rulings-index.jsonl:34; docs/owner-rulings.md:151
   - holds the agent to: hide pieces properly, never with a missing texture.
 - **A-banner-crosshair-names** "always, when you point the crosshair at a banner, it should say what it is (e.g. 'The Xeech-Leel' for a Xeech-Leel banner, or 'General trader' for one of those trader banners), without the 'Activate' bit of the popup. Check we've got this in the skill(s)." Then: "'Banner of the Xeech-Leel' is better actually"
-  - 2026-12-07; docs/rulings-index.jsonl:330; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:327; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Banners and signs show their name under the crosshair, no Activate.
 - **E-extrapolation-not-invention** "Nothing invented from nothing"
-  - 2026-11-09; docs/rulings-index.jsonl:245; story/design/owner-bar.md:280
+  - 2026-11-09; docs/rulings-index.jsonl:242; story/design/owner-bar.md:280
   - holds the agent to: Gaps in lore are filled by logical extrapolation, one consistent story, true of the world.
 - **A-seat-by-sinking** recorded as: "A piece is seated by sinking it into the ground; nothing is "extended" to reach it"
-  - 2026-11-20; docs/rulings-index.jsonl:52; docs/owner-rulings.md:282
+  - 2026-11-20; docs/rulings-index.jsonl:51; docs/owner-rulings.md:282
   - holds the agent to: seat by sinking, never extend anything.
-- **made-not-ai-looking** "As part of your proposal, consider how to make things look less \"AI\" visually. Research online how to do this, and also what sort of visual look in AI 3D models people tend to find off putting, and factor into the proposal how to make ours look properly human crafted and TES consistent/appropriate."
-  - 2026-11-29; issue comments:785; owner, #108
+- **made-not-ai-looking** "As part of your proposal, consider how to make things look less "AI" visually. Research online how to do this, and also what sort of visual look in AI 3D models people tend to find off putting, and factor into the proposal how to make ours look properly human crafted and TES consistent/appropriate."
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
   - holds the agent to: made models and art look crafted by hand and at home in The Elder Scrolls, never AI-made.
 - **people-sized-buildings** "Buildings are oversized maybe?? e.g. first doors I found were like 2x or 3x player height, with buildings sized to match."
-  - 2026-12-02; issue comments:1042; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: buildings and doors stand at the size of people, never two or three times his height.
-- **shared-kit-answers** recorded as: "Owner ask 16:05: find every problem the kit builders (four cloud sessions, Gideon, kits lane, furnishing ware) solve separately (wood, stone, weathering and the rest), one shared page docs/materials-and-methods.md on both repos, the best solutions into kits/core on the kit repo's main, a standing way lessons flow."
-  - 2026-12-23; handover.md:474
-  - holds the agent to: a problem several kit builders have (wood, stone, weathering) is solved once in the shared kit code and its one page.
 - **kit-notes-are-not-his-word** recorded as: "[Kit labels are not his words](kit-labels-are-not-his-words.md) — the kit's pitch names and briefs are its agents' notes; decide by his rules (built things first), never by 'you reserved it'"
-  - undated; memory/MEMORY.md:101
+  - undated; memory/MEMORY.md:99
   - holds the agent to: a kit's own pitch names and briefs are its agents' notes; decide by his rules, what is built first.
+- **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
+  - 2026-12-24; docs/rulings-index.jsonl:488; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
+- **B-places-promise-only-deliverable** "every place promises only what Skyrim's own systems can deliver (a "strong current" is not something the game does) / 2026-11-13: Everything described in all parts of the story need to be known to be deliverable"
+  - 2026-11-09; docs/rulings-index.jsonl:95; docs/owner-rulings.md:625
+  - holds the agent to: each place states hard gameplay it gives, deliverably.
+- **C-place-swaps-and-interiors-by-hand** recorded as: "The first step after a source place is carried is a like-for-like swap pass done by the drafter by hand; no two rooms may be near copies."
+  - 2026-11-29; docs/rulings-index.jsonl:141; docs/owner-rulings.md:1303
+  - holds the agent to: no near-copy rooms.
+- **S-notable-building-described-inside** recorded as: "It also says nothing about what's actually in the Xanmeer despite the fact that it will be the city's most notable building"
+  - 2026-12-04; docs/rulings-index.jsonl:251; story/design/owner-bar.md:42
+  - holds the agent to: the notable building's inside is described and built.
+- **I-whole-place-plan-first** recorded as: "The room plan: there needs to be a whole-building plan stage first. Rooms aren't isolated islands. Very often they are part of multi room and/or multi-floor buildings, sometimes with more than one interior like a cellar or dungeon."
+  - 2026-12-20; docs/rulings-index.jsonl:451; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - holds the agent to: plan the whole place and building before any room.
+- **I-every-kind-of-place-furnished** "don't restrict to just these kinds of activities. Remember we are going to be furnishing mansions, courtrooms, bathhouses, ships, huts, hovels, smiths, guilds, faction houses, ruins, mines, Xanmeer, caves, pirates' nests, towers, castles, kothringi ruins, root caverns, dungeons, weird underground caverns, shipwrecks and more / not just the kinds I listed! Those are examples. Get the full list from our place records, and from the ambitions for future kits ... Decide how best to do it"
+  - 2026-12-20; docs/rulings-index.jsonl:452; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - holds the agent to: no fixed list of room kinds.
+- **I-room-culture-from-building-and-lore** "This bakery is an imperial style building in Gideon. Who works there? Are they Argonian? Are marsh home pieces relevant? You have to be much smarter than this"
+  - 2026-12-20; docs/rulings-index.jsonl:453; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - holds the agent to: culture from building style, then lore, then person.
+- **I-bare-shell-or-carried-room** "You'll also need the skills to differentiate between when you're furnishing an unfurnished kit-built room vs editing a pre-furnished source place room. The end result should be similar, but will be some different ways in how you get there."
+  - 2026-12-20; docs/rulings-index.jsonl:454; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - holds the agent to: state whether the room is bare or carried.
+- **P-made-furniture-same-care-loose-held** "lots of the furnishings are just basic faceted shapes (or generally aren't detailed or high quality enough). They must be doing generated studies for the rooms (up to one per room; don't do them perfectly object) and doing the zoomed in grid inspection thing etc. We need the same attention to detail with furnishings as with the interiors and exteriors themselves. And are they placing actual Skyrim and mod things for the loose items? Worried they're creating new things that won't be pick-up-able"
+  - 2026-12-23; docs/rulings-index.jsonl:480; owner, chat, 2026-12-23
+  - holds the agent to: made furniture with a study a room at most; loose takeable things are held ones.
+- **D-door-names-argonia** "Inner doors should just say Argonia (for situations where skyrim's say Skyrim)."
+  - 2026-12-03; docs/rulings-index.jsonl:194; docs/owner-rulings.md:1943
+  - holds the agent to: door out reads the city or Argonia.
+- **A-beds-no-fur** "beds without fur are our own copies of the held beds with the fur covers repainted in cloth"
+  - 2026-11-29; docs/rulings-index.jsonl:80; docs/owner-rulings.md:51
+  - holds the agent to: no fur beds.
+- **A-walks-kept-clear** recorded as: "Walks through a place ... are kept clear of tents, fires, cooking gear, rigging, plants and clutter unless a walk is deliberately blocked for a written reason"
+  - 2026-11-22; docs/rulings-index.jsonl:38; docs/owner-rulings.md:163
+  - holds the agent to: ways stay clear.
+- **A-interiors-new-built-like-carried** recorded as: "a room made entirely new from a building kit ... takes the lighting, sound and flags of one cell of the same mod and none of that cell's contents"
+  - 2026-11-29; docs/rulings-index.jsonl:83; docs/owner-rulings.md:193
+  - holds the agent to: new rooms take one cell's lighting and sound, none of its contents; furnishing placed by code.
+- **D-lighting-no-revert** "never a revert to an earlier version he also disliked"
+  - 2026-12-02; docs/rulings-index.jsonl:200; docs/owner-rulings.md:1757
+  - holds the agent to: lighting never reverted to an earlier disliked look.
 - **inside-matches-outside** "Singing house interior needs to be swapped to one that fits it's exterior, currently is linked to wrong thing I think, big cavern network with no people or dressing. Tree minder's hall interior also felt wrong - wrong size/shape and very bare. Do an audit of all Helstrom interiors - which ones are obviously wrong (size, shape, type, etc) for their exteriors, and which have not yet been hand designed/dressed by agents per our interior skills? Sort these out. And figure out where bed placement is [...]"
-  - 2026-12-15; issue comments:1205; owner, #128
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
   - holds the agent to: a building's inside matches its outside in size, shape and kind, and is furnished.
 - **chairs-face-their-table** recorded as: "cure chair facing at tables (owner saw backs to table, custody house), plan Gideon's 62 rooms by family. Gallery 1798052234-801c, board 1798051917-ae7a."
-  - 2026-12-23; handover.md:489
+  - 2026-12-23; handover.md:341
   - holds the agent to: a chair faces its table.
-- **gathering-place-fits-its-people** recorded as: "Helstrom at nine in the evening: a third of the town in the boatmen's lodge: do they fit, is the lodge a boat or a building, does Skyrim really do this; fix it"
-  - 2026-12-01; docs/owner-items.jsonl:98
-  - holds the agent to: a lodge or inn fits the number of people sent to it.
+- **K-no-kit-for-one-place-alone** "On kits, add a rule to Claude.md that kits should never be developed exclusively for one place. They can sometimes be primarily for one place, like for one of the major cities, but they should also always be reusable and recombinable in ways that can then be used to make multiple different places as well. So for example, some of the stuff from the Gideon kit could be reused for other places that share some architectural identity with Gideon. Some of the things from the Thorn kit could be reused [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:627; owner, chat, 2027-01-01 and 2026-12-30
+  - holds the agent to: No kit is made for one place alone. It may be made for one place first, a great city above all, and every part of it is still made for its general case: whoever extends or starts a kit asks which other places share, or should share, the identity, material or way of building, and makes the part flexible enough to serve them in new combinations. Much of the variety of places comes from combining known parts. Gideon's parts serve Imperial building, Thorn's the places that share its style, and so [...]
+- **K-kits-walkable-and-aligned** "3D layouts - often need work in terms of spatial logic and walkability in some parts. Aften I couldn't go down stairs for example because there wasn't enough headroom; sometimes staircases did weird things knocking into one another / 3D alignment - sometimes things are weirdly or wrongly aligned, like on one of the clay mound people places there were like window frames floating off the surface of the wall."
+  - 2027-01-01; docs/rulings-index.jsonl:639; owner, #168, 2027-01-01
+  - holds the agent to: Every stair, door and passage of a kit's scenes is walked by a body of the player's size with headroom the whole way, staircases stand clear of each other, and what is fixed to a wall touches it. It is settled in the kit (the lead, answering his question), so that each place built from it inherits it.
+- **K-study-held-square-by-square** "With the judging against pictures, i have ruled several times that this should be done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two. is this happening? if not, make it so it will [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:632; owner, chat, 2026-12-30
+  - holds the agent to: Whatever is built or furnished after a study is held against it by a fresh reader in every round: the whole picture first, then the study cut in twelve squares, each square's thing named, found in our own picture wherever it stands there, and the two compared enlarged, the same thing beside the same thing. What is scored is quality and detail, never likeness: 95 per cent of the study's over all is the bar, and what is odd in the study or different on purpose is not counted. The verdict is [...]
+- **K-books-are-no-building-material** "That reference image for the hallway made of books and scrolls going all round the ceiling looks a bit odd. / And the whole hill made of books is a bit insane."
+  - 2026-12-30; docs/rulings-index.jsonl:633; owner, chat, 2026-12-30
+  - holds the agent to: Books are never a building material: no hill, wall or ceiling is made of them. Gandranen is half a white dome with the slope of its fallen half before it, shelves still standing under it, and vaulted book stacks below with books on shelves, in drifts and in heaps where shelves gave way. A study that shows nonsense is made again or that part of it is left out.
+- **K-explorer-shows-real-pieces** "In the explorer I don't think it has the real owned skyrim and mod assets (for furniture and loose items)? If it's easy to put the real ones in then do; I authorise this as within our rules as the artifact is completely private to me so it's just the same as having them on the build machine. If it's not easy to put the real ones in then at least put in obvious stand-ins with the correct measurements of the actual meshes. / The walk around in the explorer - feels like the viewpoint is too high / [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:637; owner, #168, 2027-01-01
+  - holds the agent to: The kits' 3D explorer, on pages private to him, shows the real Skyrim and mod furniture and loose items; where one cannot be put in, an obvious stand-in at the real mesh's size. They never go into either repository or to a cloud session, and the pages stay private. The walker has the eye and body of the game's player, swims freely under water and opens doors there.
+- **K-some-books-are-real** "With books, it will be impractical for them *all* to be loose items, but we should definitely have some proper loose books (appropriate specific books intentionally chosen, a variety) scattered throughout."
+  - 2026-12-30; docs/rulings-index.jsonl:634; owner, chat, 2026-12-30
+  - holds the agent to: Most books on a full shelf or in a heap are part of the shelf. Among them, throughout every place that has books, stand and lie real ones a player can take and read, each chosen by its title for that room and its people, no title over and over.
+- **K-surfaces-from-what-is-solved** "Many surfaces and materials in the kits I explored so far in the 3D explorer looked too basic and blocky, including thatch, sacking, some wood and joinery (we definitely solved that in gideon with e.g. the balcony finials), overgrowing roots and plants, etc (stone generally looks pretty good). ... we need to be reusing approaches, code, high-quality materials (where appropriate, or editing it e.g. high uality wood can be made to be different colorus) so we aren't constantly reinventing the wheel"
+  - 2027-01-01; docs/rulings-index.jsonl:638; owner, #168, 2027-01-01
+  - holds the agent to: Every kit takes its surfaces, joinery, cloth, rope, roots and plants from the best that any of our kits has made, recoloured or altered to suit, through the shared library; the best of a finished kit is brought into the library, and no kit makes again what is solved.
+- **K-own-pictures-gone-over-by-squares** "Should also do grid zooming on their own stills to closely examine the look of everything they create, get that into the standard workflow going forward / And on the tiling of renders, make sure it's done across enough renders per kit to be sure everything meets the 95 bar. But also don't go completely crazy and make it such a huge job that it'll never finish / I can't set you an exact budget just be smart and use your common sense with that balancing. Don't set arbitrary number caps"
+  - 2027-01-01; docs/rulings-index.jsonl:640; owner, chat, 2027-01-01
+  - holds the agent to: Everything a builder makes (a kit, a place, a room, a shared piece, a surface) is gone over square by square in its own pictures by a fresh reader who is not told what it should be, in every round and before it is held against its study. The builder chooses enough pictures that everything built is seen large once, and no more, and says why they are enough; no number is set. Each picture is also scored against the study's level of detail, 95 the bar, so the sides no study shows are held to it. [...]
+- **arrival-faces-the-way-on** "This has happened a lot. Sort it out in the skill, please."
+  - 2026-12-10; newworld/places/rulings.jsonl:47; his words
+  - holds the agent to: an arrival we author faces into the room or the way on, never the door (note on the row)
 
-## 4. Furnishing and dressing (44)
+## 4. Furnishing and dressing (47)
 
+- **P-placed-as-the-kit-places** "What I really don't understand is that the agents building these kits have had absolutely no trouble with placing things correctly or clipping or sunk or bad alignment or things being put in bad orientations or odd places. They have been pretty much perfect. So how do then other agents trying to do basic stuff like placing chests keep messing it up? Figure it out and sort it out. / (2026-12-20) Don't place something clipping through a wall or a bench or whatever. Just...don't do it! And I don't [...]"
+  - 2026-12-20; docs/rulings-index.jsonl:444; owner, chat, 2026-12-19 and 2026-12-20
+  - holds the agent to: free space found first, by the kit method; never pose then test.
 - **P-outdoor-cost-built-light-first-time** "Can any of the owed triangle/performance/textures/draw calls work happen in parallel? Just thinking there's no point getting everything in the game if it's just going to have terrible framerates. And I thought we'd solved this already anyway by figuring out how to do it on one city such that we can then rapidly replicate for others? And create the high performance version first time going forward so you don't have to build them cut"
-  - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26; docs/owner-rulings.md
+  - 2026-12-26; docs/rulings-index.jsonl:512; owner, chat
   - holds the agent to: one method in the shared code for the cost of a kit-built place's outdoor view, applied to every such place and built in the first time; the lane check fails one over Skyrim's heaviest view; carried places stay as they are.
-- **I-rooms-as-full-as-skyrims-walls-designed** "Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures." / (2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it / (2026-12-25) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached" / (2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault / (2026-12-25) "Your measures taken from Skyrim are super basic, just percentages. Sure that gives us amounts for streets and open spaces but tells us very little qualitative or interesting"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md
-  - holds the agent to: no room or street passed as bare or empty by its use (a hold, a ring, a cellar, a cave, a quay); its kind measured from Skyrim's own and dressed to it; an exception only with that measurement beside it; the place under 90 while one is at fault. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
+- **I-rooms-as-full-as-skyrims-walls-designed** "The wall dressing in those images looks kind of just like bad interior design? Could do with some research on interior design for wall dressing and factor in! For interiors that you would expect should have interior design that is, obviously not like wild caves and dungeons and whatever. Use your common sense. And yeah overall a bit sparse. / Bookshop looks sparse too. Lots of these furnished interiors do tbh. / Furnishing only working on Gideon's rooms?? Every room everywhere was looking too [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:500; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md; chat, 2026-12-25
+  - holds the agent to: a street, quay, square or yard is dressed to the measured figure of Skyrim's own of its kind; a place with bare streets is not at 90 outside. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
+- **A-new-art-3d-by-hand** recorded as: "plan 3D work for agents working BY HAND with eyes ... never shrunk to what a blind script can do"
+  - 2026-11-24; docs/rulings-index.jsonl:76; docs/owner-rulings.md:430
+  - holds the agent to: 3D work planned for hand work with eyes; gear fits all ten races; culture varies by place.
+- **A-no-moving-parts-references** recorded as: "The rule for references is "no moving parts": nothing the player would expect to move on its own"
+  - 2026-11-24; docs/rulings-index.jsonl:77; docs/owner-rulings.md:464
+  - holds the agent to: references have no moving parts; no BM&V bamboo.
+- **A-art-generated-quality** "this is not my ruling. Might be from an agent. My ruling was that everything needs to be built in such a way and using the Skyrim tricks (an agent researched a while ago) to ensure high visual quality and high performance"
+  - 2026-12-23; docs/rulings-index.jsonl:78; owner, chat, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: build with Skyrim methods for quality and performance; no fixed triangle number.
+- **C-art-texture-job-covers-all-textures** "each model is very much not just one texture"
+  - 2026-11-30; docs/rulings-index.jsonl:155; docs/owner-rulings.md:1463
+  - holds the agent to: texture job covers every texture of the model; use the Argonian room kit.
+- **C-art-judged-beside-skyrim** "an agent do edit work in a loop with its Skyrim equivalent side by side and with visual inspection in each iteration"
+  - 2026-12-01; docs/rulings-index.jsonl:164; docs/owner-rulings.md:1570
+  - holds the agent to: paint textures beside the Skyrim comparator by eye each round; never one flat colour.
+- **C-trade-signs-by-fal-with-held-reference** "generate them with fal but use the held spiral design as the reference style image / 2026-12-01: These are rubbish"
+  - 2026-12-01; docs/rulings-index.jsonl:166; docs/owner-rulings.md:1619
+  - holds the agent to: trade signs made by Fal edited from held reference, hand finished.
+- **G-banners-made-by-opus-or-fal** "If we need new banners btw generally I am happy for opus 5.6 to make them custom as required rather than always having to go through fal."
+  - 2026-12-24; docs/rulings-index.jsonl:495; owner, chat, 2026-12-24; docs/owner-rulings.md; banner-make
+  - holds the agent to: a new banner's mark may be drawn by the Opus agent itself or generated with Fal; the rest of banner-make stands.
+- **C-approved-banners-change-on-his-word** "I approve that final set of faction banners!"
+  - 2026-12-01; docs/rulings-index.jsonl:169; docs/owner-rulings.md:1677
+  - holds the agent to: the nine faction banners are final.
+- **S-discs-trades-banners-factions-no-town-mark** "I can confirm they *are* the spiral. We don't have specific markers or banners per town. Discs are for trade signs, banners are for factions (and some banners for trade signs too)."
+  - 2026-12-05; docs/rulings-index.jsonl:256; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - holds the agent to: Discs are trade signs by the trade's door; banners are factions'; no town marks; spiral disc never placed.
+- **A-mod-cloth-judged-full-size-beside-original** "2026-12-08: "Xanmeer banner is fine." / Xeech-Leel banner looks great. The Xanmeer banner less so. You'll need to render it full size not just the snippet of it, and do a loop with visual checks in each iteration, the original Xanmeer banner side by side as the quality bar and general stylistic bar."
+  - 2026-12-07; docs/rulings-index.jsonl:330; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: Banner over mod cloth judged full size beside original in a loop.
+- **A-no-missing-texture-hide** recorded as: "A piece is never hidden by pointing it at a missing texture: the game draws that as a lilac block"
+  - 2026-11-22; docs/rulings-index.jsonl:34; docs/owner-rulings.md:151
+  - holds the agent to: hide pieces properly, never with a missing texture.
+- **A-banner-crosshair-names** "always, when you point the crosshair at a banner, it should say what it is (e.g. 'The Xeech-Leel' for a Xeech-Leel banner, or 'General trader' for one of those trader banners), without the 'Activate' bit of the popup. Check we've got this in the skill(s)." Then: "'Banner of the Xeech-Leel' is better actually"
+  - 2026-12-07; docs/rulings-index.jsonl:327; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: Banners and signs show their name under the crosshair, no Activate.
+- **A-mod-banners-replaced-levy-is-the-rulers** "'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:328; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: Mod banners replaced like for like with our own; levy flies the ruler's banner.
+- **A-seat-by-sinking** recorded as: "A piece is seated by sinking it into the ground; nothing is "extended" to reach it"
+  - 2026-11-20; docs/rulings-index.jsonl:51; docs/owner-rulings.md:282
+  - holds the agent to: seat by sinking, never extend anything.
+- **C-design-brief-thought-through-by-lead** "Please just... Really think through all of this design work much better yourself please"
+  - 2026-12-01; docs/rulings-index.jsonl:165; docs/owner-rulings.md:1594
+  - holds the agent to: lead thinks design briefs through from the lore before design.
+- **made-not-ai-looking** "As part of your proposal, consider how to make things look less "AI" visually. Research online how to do this, and also what sort of visual look in AI 3D models people tend to find off putting, and factor into the proposal how to make ours look properly human crafted and TES consistent/appropriate."
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
+  - holds the agent to: made models and art look crafted by hand and at home in The Elder Scrolls, never AI-made.
+- **no-flat-2d-plants** recorded as: "New agent a4ad58cbb5c041450: shared plants method (owner: bad 2D plants), state plants-dec23.md. Thorn interior: 91 rooms built, none at 90, 58 made furniture pieces from nine studies, WORKLOG pushed (3dac6726). main 80108b27e."
+  - 2026-12-23; handover.md:353
+  - holds the agent to: no flat 2D plants; the one shared plant method.
+- **helstrom-no-stone** recorded as: "No stone in Helstrom but the Xanmeer: no building, wall, arch, bridge or other structure outdoors is of built stone; the Xanmeer and its pieces are the one exception."
+  - 2026-12-02; newworld/places/helstrom/rulings.jsonl:1; the place row (docs/owner-items.jsonl:164)
+  - holds the agent to: Helstrom only: nothing of built stone outdoors but the Xanmeer.
 - **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
+  - 2026-12-24; docs/rulings-index.jsonl:488; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
-- **F-furnishing-authored-then-placed-by-code** "2026-12-23 (chat): "The furnishings approach btw - it is really really important that it is fast, as we will have thousands of interiors in our game. So I am imagining something like, when we come to a new place, an agent works out what pieces we need, builds kits for them, authors what needs to be in each building and each room of the building, then can just run code to populate all of them. Or something along those lines, the lane agent will probably design better. I just don't want to be going slowly through laboriously hand placing everything, we are getting rid of that earlier ruling (check our rulings records) and aiming for a much faster automated high quality approach" / 2026-12-15 (#128): "every interior needs every room to be [dressed] for what it is supposed to be in game. Doesn't mean get rid of everything and start again. Means inventory, analyse, think critically, plan, follow the interior guidance, design"" / (2026-12-25) "all of this furnishing work has been quite painful, I will expect us to be getting good reusable code and skills and lessons learned out of it so it will be much faster and better for the next place we build, without me having to remind anyone about any of it (like we should just be able to say "furnish and dress [place]" and it just do it much faster and better than today's work - like today involved a lot of fixing and correcting and gradually learning how to do it will, so next time we shouldnt have to repeat that process, it's learned already, so it should be good much faster without me having to remember how or why. Make it so"
-  - 2026-12-23; docs/rulings-index.jsonl:412; owner, chat, 2026-12-23; docs/owner-rulings.md
+- **D-lighting-no-revert** "never a revert to an earlier version he also disliked"
+  - 2026-12-02; docs/rulings-index.jsonl:200; docs/owner-rulings.md:1757
+  - holds the agent to: lighting never reverted to an earlier disliked look.
+- **chairs-face-their-table** recorded as: "cure chair facing at tables (owner saw backs to table, custody house), plan Gideon's 62 rooms by family. Gallery 1798052234-801c, board 1798051917-ae7a."
+  - 2026-12-23; handover.md:341
+  - holds the agent to: a chair faces its table.
+- **F-furnishing-authored-then-placed-by-code** "2026-12-23 (chat): "The furnishings approach btw - it is really really important that it is fast, as we will have thousands of interiors in our game. So I am imagining something like, when we come to a new place, an agent works out what pieces we need, builds kits for them, authors what needs to be in each building and each room of the building, then can just run code to populate all of them. Or something along those lines, the lane agent will probably design better. I just don't want to be [...]"
+  - 2026-12-23; docs/rulings-index.jsonl:408; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: authored per place and room, placed by code in one run, thousands fast; never hand placing. "furnish and dress <place>" is one command and one recipe a new agent follows with no other knowledge; each lesson goes into it the same day, as a refusal with a test or a step.
-  - replaces: eyes-and-hands for furnishing; G/P hand-placed rulings (P-tsonac-placed-by-hand)
 - **P-builders-furnish-as-they-build** "What's the call on furnishing/dressing? Bulk tool or interiors/exteriors agents doing as they go along? I lean the latter ... Approved"
-  - 2026-12-23; docs/rulings-index.jsonl:480; owner, chat, 2026-12-23
+  - 2026-12-23; docs/rulings-index.jsonl:473; owner, chat, 2026-12-23
   - holds the agent to: the builder authors defining furniture by relation; code poses, fills, proves once.
 - **P-opus-owns-furnishing-and-dressing** "Give it full license and ownership of our furnishing and dressing approach, we have not had good results anywhere yet. ... As before, furnish one Gideon room to high quality before rolling out more widely. ... The goal is for it to develop a reusable codebase that we can use for very rapidly furnishing and dressing large numbers of interiors and exteriors simultaneously to the high quality bar I have set"
-  - 2026-12-23; docs/rulings-index.jsonl:471; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:464; owner, #131, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: one reusable approach owned by the Opus furnishing agent.
-- **I-interiors-study-loop** "2026-12-23 (#131): "With generated studies in the loop, do not focus on just one piece at a time, that will take forever, generate whole scenes and use them as references." / "For exteriors, plan how to generate as few studies as possible that cover all the key exterior views and areas that need to be covered. Use them as the benchmark for level of attention to detail and design quality for any more minor bits of the city that don't have a generated view." / 2026-12-20: "[a study] shouldn't be taken as a hard requirement for exactly what must be there, it should be taken as inspiration.""
-  - 2026-12-23; docs/rulings-index.jsonl:456; owner, #131, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: studies as inspiration; no stills while furnishing; a room finished by counts and checks; the end sample read cold. (latest words 2026-12-25, docs/rulings-index.jsonl)
-- **P-placed-as-the-kit-places** "What I really don't understand is that the agents building these kits have had absolutely no trouble with placing things correctly or clipping or sunk or bad alignment or things being put in bad orientations or odd places. They have been pretty much perfect. So how do then other agents trying to do basic stuff like placing chests keep messing it up? Figure it out and sort it out. / (2026-12-20) Don't place something clipping through a wall or a bench or whatever. Just...don't do it! And I don't mean write a test that fails these things. I mean don't do it in the first place! ... I TOLD you to place things like the kit's agent does! ... I'm not just talking about chests here, I'm talking about everything. ... Basically the kit agent method seems to be way better than all our previous placing methods. Going forward I will want to use the source-place approach sometimes still, I want to decide place by place (or have agents decide for me), but I want to adapt that method to use this kit agent's approach to placing things for the 'adapting' stage and for all the dressing and other 'placing stuff' bits. | HOW is this still happening after I've told you three times to do it the kit agent way. I want you to sort this personally. Don't delegate it. Can we directly reuse it's code? It's skills? Or start from either of those things and adapt? Do not be superficial. Go deep. | This isn't using the right shapes. | it places *other things* perfectly, so why can't you use it to place furniture and items and other things perfectly too? | It is NOT just about checks, it is about the *actual placing* | Input from the kit agent attached. It looks pretty sound to me. Take it on board."
-  - 2026-12-20; docs/rulings-index.jsonl:450; owner, chat, 2026-12-19 and 2026-12-20
-  - holds the agent to: relation to what is there; no clipping made in the first place.
-- **P-placing-in-one-go** "if our tool was doing what it's supposed to it shouldn't even need any "rounds", the agent should just be able to look at the blueprints, generate studies, decide what it wants, and place everything all in one go. Like, really this should not be hard." / (2026-12-25) "dressing and furnishing seems to have taken up tonnes of time today and scores have needed to go up in slow steps everywhere for each place, I want to make faster progress, like everywhere should just the placing the right amount and type of furnishing and loose items much sooner and faster with then the iterations for tweaks (and for improving our custom models etc), I don't think this should be that hard"
-  - 2026-12-25; docs/rulings-index.jsonl:468; owner, chat, 2026-12-20; docs/owner-rulings.md
+- **I-interiors-study-loop** "2026-12-23 (#131): "With generated studies in the loop, do not focus on just one piece at a time, that will take forever, generate whole scenes and use them as references." / "For exteriors, plan how to generate as few studies as possible that cover all the key exterior views and areas that need to be covered. Use them as the benchmark for level of attention to detail and design quality for any more minor bits of the city that don't have a generated view." / 2026-12-20: "[a study] shouldn't be [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:450; owner, #131, 2026-12-23; docs/owner-rulings.md; owner, chat, 2026-12-25 (late)
+  - holds the agent to: Every interior and outdoor space is furnished and dressed by the loop of place-interiors: held or kit pieces, generated studies of whole scenes (never one piece at a time) as inspiration and the benchmark of detail, never a list of what must be there; placing by the kit's way; no stills while furnishing and dressing, a room finished by its counts and the checks in code, a seeded sample read cold at the place's end (D-cold-look-and-tile-read). Exteriors: the fewest studies that cover every key [...]
+- **P-placing-in-one-go** "if our tool was doing what it's supposed to it shouldn't even need any "rounds", the agent should just be able to look at the blueprints, generate studies, decide what it wants, and place everything all in one go. Like, really this should not be hard. / (chat, 2026-12-25) "dressing and furnishing seems to have taken up tonnes of time today and scores have needed to go up in slow steps everywhere for each place, I want to make faster progress, like everywhere should just the placing the right [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:461; owner, chat, 2026-12-20; docs/owner-rulings.md; chat, 2026-12-25
   - holds the agent to: placed right in one go. A room or space reaches Skyrim's amount and kinds of thing on its first placing: its author is given the target counts and kinds for its kind before authoring, and a thin list is refused before any placing. Rounds are only for tweaks and for improving made models.
 - **P-layout-rerun-changes-only-what-changed** "be cautious with this. I'm not saying don't do it, I'm saying see how it pans out. I don't want to get into more of those situations where we waste loads of time completely rebuilding something just to change one tiny bit."
-  - 2026-12-20; docs/rulings-index.jsonl:465; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - 2026-12-20; docs/rulings-index.jsonl:458; owner, chat, 2026-12-20; docs/owner-rulings.md
   - holds the agent to: a rerun changes only what changed.
 - **P-placing-approach-sorted-before-use** "If the code or approach is wrong, then it *does* need a big rewrite. ... don't try and stumble on with a bad approach, sort the approach out then use it."
-  - 2026-12-20; docs/rulings-index.jsonl:469; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - 2026-12-20; docs/rulings-index.jsonl:462; owner, chat, 2026-12-20; docs/owner-rulings.md
   - holds the agent to: approach proved before places are furnished with it.
 - **I-outdoors-dressed-the-same-way** "are we doing exterior dressing for Gideon and Giovesse and south watch? We should be, and placing things must also be done via the kit agent way for that too."
-  - 2026-12-20; docs/rulings-index.jsonl:462; owner, chat, 2026-12-20; docs/owner-rulings.md
+  - 2026-12-20; docs/rulings-index.jsonl:455; owner, chat, 2026-12-20; docs/owner-rulings.md
   - holds the agent to: outdoors dressed by the same loop.
 - **F-covered-open-sided-spaces** recorded as: "And on dressing, also need an approach for things that are kind of interior and exterior blended, like open sided rooms/areas/buildings/arcades and market stalls"
-  - 2026-12-23; docs/rulings-index.jsonl:413; owner, chat, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:409; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: arcades, open rooms and stalls are covered by the same approach.
 - **G-seams-dressed-full-length** "Dressing: agents on Giovesse and south watch should dress base of buildings and other built pieces meeting terrain at the seam along full length. Grass, plants, dirt, whatever, you decide. Same for Gideon curtain wall outside edge base and kit built road edges"
-  - 2026-12-19; docs/rulings-index.jsonl:449; owner, chat, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:443; owner, chat, 2026-12-19
   - holds the agent to: every building, wall and road seam dressed full length.
 - **things-lie-as-they-would** "all these things need to be laid correctly, earlier I noticed salmon (*for example*) balanced on their fins not lying on their sides, somewhere."
   - 2026-12-09; newworld/places/rulings.jsonl:44
   - holds the agent to: loose things lie as they would.
-- **P-cooking-pots-the-skyrim-way** "Ashgate barge hold now looks like the cook is stirring a fire??? ... The outdoor camp fire inside a wooden ship is clearly insane ... Generally though cooking pots should be done the Skyrim way everywhere else. We've got a load currently just placed next to clay ovens or fires or things and it looks silly. / the person using it (with the stirring animation etc) needs to be in the correct place for them too / (#128) Okeeh stiring the pot not over a fire does look stupid actually. Just have her standing behind her table/desk thing - there is already a cooking pot and ladle on it and food around. ... get rid of the cooking pot, and update the skill - we had an exception in somewhere about cooking pots with no fire being fine in ships - get rid of that, it's not fine. We can allow those braziers for warmth on deck though."
-  - 2026-12-15; docs/rulings-index.jsonl:379; owner, chat, 2026-12-11; owner, #128 item 11, 2026-12-15; newworld/places/rulings.jsonl cooking-pots-the-skyrim-way
+- **P-cooking-pots-the-skyrim-way** "Ashgate barge hold now looks like the cook is stirring a fire??? ... The outdoor camp fire inside a wooden ship is clearly insane ... Generally though cooking pots should be done the Skyrim way everywhere else. We've got a load currently just placed next to clay ovens or fires or things and it looks silly. / the person using it (with the stirring animation etc) needs to be in the correct place for them too / (#128) Okeeh stiring the pot not over a fire does look stupid actually. Just have her [...]"
+  - 2026-12-15; docs/rulings-index.jsonl:375; owner, chat, 2026-12-11; owner, #128 item 11, 2026-12-15; newworld/places/rulings.jsonl cooking-pots-the-skyrim-way
   - holds the agent to: pot hung over its own fire; cook stands right; nothing burning aboard ships.
 - **A-no-obviously-wrong-draft** recorded as: "A draft never holds an obviously wrong thing: a piece floating in mid-air, a bridge without two supports, a stand-in box"
-  - 2026-11-19; docs/rulings-index.jsonl:48; docs/owner-rulings.md:270
+  - 2026-11-19; docs/rulings-index.jsonl:47; docs/owner-rulings.md:270
   - holds the agent to: nothing floating, hollow or stand-in.
-- **every-room-hand-dressed-for-its-use** "every interior needs every room to be hand dressed for what it is supposed to be in game."
-  - 2026-12-15; newworld/places/rulings.jsonl:68
-  - holds the agent to: every room dressed for its own use.
-  - replaces: "hand" as a method, by the 23 Dec furnishing-by-code ruling
-- **A-new-art-3d-by-hand** recorded as: "plan 3D work for agents working BY HAND with eyes ... never shrunk to what a blind script can do"
-  - 2026-11-24; docs/rulings-index.jsonl:77; docs/owner-rulings.md:430
-  - holds the agent to: 3D work planned for hand work with eyes; gear fits all ten races; culture varies by place.
-- **A-no-moving-parts-references** recorded as: "The rule for references is "no moving parts": nothing the player would expect to move on its own"
-  - 2026-11-24; docs/rulings-index.jsonl:78; docs/owner-rulings.md:464
-  - holds the agent to: references have no moving parts; no BM&V bamboo.
-- **A-art-generated-quality** "this is not my ruling. Might be from an agent. My ruling was that everything needs to be built in such a way and using the Skyrim tricks (an agent researched a while ago) to ensure high visual quality and high performance"
-  - 2026-12-23; docs/rulings-index.jsonl:79; owner, chat, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: build with Skyrim methods for quality and performance; no fixed triangle number.
-- **C-art-texture-job-covers-all-textures** "each model is very much not just one texture"
-  - 2026-11-30; docs/rulings-index.jsonl:157; docs/owner-rulings.md:1463
-  - holds the agent to: texture job covers every texture of the model; use the Argonian room kit.
-- **C-art-judged-beside-skyrim** "an agent do edit work in a loop with its Skyrim equivalent side by side and with visual inspection in each iteration"
-  - 2026-12-01; docs/rulings-index.jsonl:166; docs/owner-rulings.md:1570
-  - holds the agent to: paint textures beside the Skyrim comparator by eye each round; never one flat colour.
-- **C-trade-signs-by-fal-with-held-reference** "generate them with fal but use the held spiral design as the reference style image / 2026-12-01: These are rubbish"
-  - 2026-12-01; docs/rulings-index.jsonl:168; docs/owner-rulings.md:1619
-  - holds the agent to: trade signs made by Fal edited from held reference, hand finished.
-- **G-banners-made-by-opus-or-fal** "If we need new banners btw generally I am happy for opus 5.6 to make them custom as required rather than always having to go through fal."
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: a new banner's mark may be drawn by the Opus agent itself or generated with Fal; the rest of banner-make stands.
-- **C-approved-banners-change-on-his-word** "I approve that final set of faction banners!"
-  - 2026-12-01; docs/rulings-index.jsonl:171; docs/owner-rulings.md:1677
-  - holds the agent to: the nine faction banners are final.
-- **S-discs-trades-banners-factions-no-town-mark** "I can confirm they *are* the spiral. We don't have specific markers or banners per town. Discs are for trade signs, banners are for factions (and some banners for trade signs too)."
-  - 2026-12-05; docs/rulings-index.jsonl:259; owner, in session, 2026-12-05; docs/owner-rulings.md
-  - holds the agent to: Discs are trade signs by the trade's door; banners are factions'; no town marks; spiral disc never placed.
-- **A-mod-cloth-judged-full-size-beside-original** "2026-12-08: "Xanmeer banner is fine." / Xeech-Leel banner looks great. The Xanmeer banner less so. You'll need to render it full size not just the snippet of it, and do a loop with visual checks in each iteration, the original Xanmeer banner side by side as the quality bar and general stylistic bar."
-  - 2026-12-07; docs/rulings-index.jsonl:333; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: Banner over mod cloth judged full size beside original in a loop.
-- **D-lighting-no-revert** "never a revert to an earlier version he also disliked"
-  - 2026-12-02; docs/rulings-index.jsonl:203; docs/owner-rulings.md:1757
-  - holds the agent to: lighting never reverted to an earlier disliked look.
-- **A-no-missing-texture-hide** recorded as: "A piece is never hidden by pointing it at a missing texture: the game draws that as a lilac block"
-  - 2026-11-22; docs/rulings-index.jsonl:35; docs/owner-rulings.md:151
-  - holds the agent to: hide pieces properly, never with a missing texture.
 - **C-signs-count-is-drafters-judgment** "the default should be think about the place at every scale and holistically and use your judgment to decide what it needs"
-  - 2026-12-01; docs/rulings-index.jsonl:170; docs/owner-rulings.md:1665
+  - 2026-12-01; docs/rulings-index.jsonl:168; docs/owner-rulings.md:1665
   - holds the agent to: no default or quota of signs and banners; judgement place by place.
-- **A-banner-crosshair-names** "always, when you point the crosshair at a banner, it should say what it is (e.g. 'The Xeech-Leel' for a Xeech-Leel banner, or 'General trader' for one of those trader banners), without the 'Activate' bit of the popup. Check we've got this in the skill(s)." Then: "'Banner of the Xeech-Leel' is better actually"
-  - 2026-12-07; docs/rulings-index.jsonl:330; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: Banners and signs show their name under the crosshair, no Activate.
-- **A-mod-banners-replaced-levy-is-the-rulers** ""'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:331; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: Mod banners replaced like for like with our own; levy flies the ruler's banner.
-- **A-seat-by-sinking** recorded as: "A piece is seated by sinking it into the ground; nothing is "extended" to reach it"
-  - 2026-11-20; docs/rulings-index.jsonl:52; docs/owner-rulings.md:282
-  - holds the agent to: seat by sinking, never extend anything.
-- **C-design-brief-thought-through-by-lead** "Please just... Really think through all of this design work much better yourself please"
-  - 2026-12-01; docs/rulings-index.jsonl:167; docs/owner-rulings.md:1594
-  - holds the agent to: lead thinks design briefs through from the lore before design.
-- **A-placing-tool-agent-fable-medium** "Don't have placing tool work done by fable any more. Must change to opus 5.6 medium / 2026-12-20: "It should always look at the Gideon kit build kit approach and be aiming to use it for placing our things too""
-  - 2026-12-23; docs/rulings-index.jsonl:465; owner, chat, 2026-12-23 and 2026-12-20; docs/owner-rulings.md
+- **A-placing-tool-agent-fable-medium** "Don't have placing tool work done by fable any more. Must change to opus 5.6 medium / 2026-12-20: "It should always look at the Gideon kit build kit approach and be aiming to use it for placing our things too"
+  - 2026-12-23; docs/rulings-index.jsonl:459; owner, chat, 2026-12-23 and 2026-12-20; docs/owner-rulings.md
   - holds the agent to: Placing-tool work goes to the placing-tool agent, Opus 5.6 medium, never Fable.
-- **made-not-ai-looking** "As part of your proposal, consider how to make things look less \"AI\" visually. Research online how to do this, and also what sort of visual look in AI 3D models people tend to find off putting, and factor into the proposal how to make ours look properly human crafted and TES consistent/appropriate."
-  - 2026-11-29; issue comments:785; owner, #108
-  - holds the agent to: made models and art look crafted by hand and at home in The Elder Scrolls, never AI-made.
-- **study-views-set-the-detail** recorded as: "Dressing exteriors: plan the fewest generated studies that cover all the key exterior views and areas; use them as the benchmark of detail and design quality for the minor parts of the city with no generated view."
-  - 2026-12-23; docs/owner-items.jsonl:419
-  - holds the agent to: the fewest generated studies that cover all key outside views; they set the detail for the parts with no view.
-- **no-flat-2d-plants** recorded as: "New agent a4ad58cbb5c041450: shared plants method (owner: bad 2D plants), state plants-dec23.md. Thorn interior: 91 rooms built, none at 90, 58 made furniture pieces from nine studies, WORKLOG pushed (3dac6726). main 80108b27e."
-  - 2026-12-23; handover.md:501
-  - holds the agent to: no flat 2D plants; the one shared plant method.
-- **chairs-face-their-table** recorded as: "cure chair facing at tables (owner saw backs to table, custody house), plan Gideon's 62 rooms by family. Gallery 1798052234-801c, board 1798051917-ae7a."
-  - 2026-12-23; handover.md:489
-  - holds the agent to: a chair faces its table.
 - **bedrolls-on-purpose** recorded as: "Bedrolls are placed intentionally, at a hut's side, never loose beside a Hist or clipping a tent."
   - 2026-12-02; newworld/places/rulings.jsonl:13
   - holds the agent to: a bedroll lies at a hut's side on purpose, never loose beside a Hist or through a tent.
-- **no-bare-or-rough-first** "why do I keep seeing bare interiors and exteriors first? / they place a rough material first and then hone it (e.g. the thatch in the mine and watch agent's lane) rather than placing it in a high quality way first - why?"
-  - 2026-12-24; docs/skill-fixes.md:20; docs/skill-fixes.md
-  - holds the agent to: a space is furnished and dressed with its shell, and materials are laid finished the first time.
-- **helstrom-no-stone** recorded as: "No stone in Helstrom but the Xanmeer: no building, wall, arch, bridge or other structure outdoors is of built stone; the Xanmeer and its pieces are the one exception."
-  - 2026-12-02; newworld/places/helstrom/rulings.jsonl:1; the place row (docs/owner-items.jsonl:164)
-  - holds the agent to: Helstrom only: nothing of built stone outdoors but the Xanmeer.
-- **gallery-kept-fed** "Nothing has been updating the work in progress gallery"
-  - 2026-12-25; ~/.argonia/state/handover.md:717; owner, chat; with L-owner-sees-work-unfolding
-  - holds the agent to: the gallery is built and published at every tick from pictures the work made anyway; no picture is made for it. (latest words 2026-12-25, docs/rulings-index.jsonl)
+- **K-loose-items-can-be-taken** "all loose items must be able to be picked up by a player. Anything any agent places that looks like it should be possible for a player to pick up and get in inventory must be. So that should be done via a combination of using existing loose pieces and (sometimes) if desired or appropriate, authoring new loose items (with all the downstream impacts of that - balanced weights and values Vs other similar things in the game; recording in the database; if an agent wants to create a weapon then it [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:629; owner, chat, 2026-12-30
+  - holds the agent to: Whatever lies about and looks as if a player could take it is an item, never part of a model: a held one nearly always, and now and then a new one, its weight and value within those of like items, with its row in the item database. A new weapon is made only on purpose and works as one held weapon (class, grip, length, reach, speed, damage). No armour or clothes are made at this stage. Hung herbs, garlic, fish and game are harvested where they hang, as Skyrim's are; tools and rope that hang may [...]
+- **K-study-held-square-by-square** "With the judging against pictures, i have ruled several times that this should be done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two. is this happening? if not, make it so it will [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:632; owner, chat, 2026-12-30
+  - holds the agent to: Whatever is built or furnished after a study is held against it by a fresh reader in every round: the whole picture first, then the study cut in twelve squares, each square's thing named, found in our own picture wherever it stands there, and the two compared enlarged, the same thing beside the same thing. What is scored is quality and detail, never likeness: 95 per cent of the study's over all is the bar, and what is odd in the study or different on purpose is not counted. The verdict is [...]
+- **K-books-are-no-building-material** "That reference image for the hallway made of books and scrolls going all round the ceiling looks a bit odd. / And the whole hill made of books is a bit insane."
+  - 2026-12-30; docs/rulings-index.jsonl:633; owner, chat, 2026-12-30
+  - holds the agent to: Books are never a building material: no hill, wall or ceiling is made of them. Gandranen is half a white dome with the slope of its fallen half before it, shelves still standing under it, and vaulted book stacks below with books on shelves, in drifts and in heaps where shelves gave way. A study that shows nonsense is made again or that part of it is left out.
+- **K-explorer-shows-real-pieces** "In the explorer I don't think it has the real owned skyrim and mod assets (for furniture and loose items)? If it's easy to put the real ones in then do; I authorise this as within our rules as the artifact is completely private to me so it's just the same as having them on the build machine. If it's not easy to put the real ones in then at least put in obvious stand-ins with the correct measurements of the actual meshes. / The walk around in the explorer - feels like the viewpoint is too high / [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:637; owner, #168, 2027-01-01
+  - holds the agent to: The kits' 3D explorer, on pages private to him, shows the real Skyrim and mod furniture and loose items; where one cannot be put in, an obvious stand-in at the real mesh's size. They never go into either repository or to a cloud session, and the pages stay private. The walker has the eye and body of the game's player, swims freely under water and opens doors there.
+- **K-some-books-are-real** "With books, it will be impractical for them *all* to be loose items, but we should definitely have some proper loose books (appropriate specific books intentionally chosen, a variety) scattered throughout."
+  - 2026-12-30; docs/rulings-index.jsonl:634; owner, chat, 2026-12-30
+  - holds the agent to: Most books on a full shelf or in a heap are part of the shelf. Among them, throughout every place that has books, stand and lie real ones a player can take and read, each chosen by its title for that room and its people, no title over and over.
+- **K-own-pictures-gone-over-by-squares** "Should also do grid zooming on their own stills to closely examine the look of everything they create, get that into the standard workflow going forward / And on the tiling of renders, make sure it's done across enough renders per kit to be sure everything meets the 95 bar. But also don't go completely crazy and make it such a huge job that it'll never finish / I can't set you an exact budget just be smart and use your common sense with that balancing. Don't set arbitrary number caps"
+  - 2027-01-01; docs/rulings-index.jsonl:640; owner, chat, 2027-01-01
+  - holds the agent to: Everything a builder makes (a kit, a place, a room, a shared piece, a surface) is gone over square by square in its own pictures by a fresh reader who is not told what it should be, in every round and before it is held against its study. The builder chooses enough pictures that everything built is seen large once, and no more, and says why they are enough; no number is set. Each picture is also scored against the study's level of detail, 95 the bar, so the sides no study shows are held to it. [...]
+- **W-small-life-is-a-design-choice-per-place** "Fort Thornmoth, Nenria, the wreck and Ysan have not been given insects at the eight spots" we shouldn't have insects literally everywhere. It should be a design choice made during the build. Obviously an underwater shipwreck shouldn't have bees for example."
+  - 2026-12-26; docs/rulings-index.jsonl:522; owner, chat
+  - holds the agent to: Insects and birds are laid where a place's builder chooses them for that place, as part of building it; never everywhere by rule, never to fill a listed spot; an underwater wreck gets no bees.
 
-## 5. People (66)
+## 5. People (70)
 
-- **I-rooms-as-full-as-skyrims-walls-designed** "Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures." / (2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it / (2026-12-25) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached" / (2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault / (2026-12-25) "Your measures taken from Skyrim are super basic, just percentages. Sure that gives us amounts for streets and open spaces but tells us very little qualitative or interesting"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md
-  - holds the agent to: the people of a hold, a ring or a cellar live and work in a furnished room: a bare one is a fault told to the furnishing agent, never planned round. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
-- **P-cast-designed-not-counted** "90 was only ever a rough early estimate. Design properly the cast of actual people to fit the built place and quests and story and culture and services etc etc. / That should be in the skills for creating places going forward as well (about the number of people) / The Gideon race split %s should be rough targets still but just approximate. The overall number of people from the early estimate is kind of irrelevant though / Faction and story checks when cast planning: this needs to be in the place building skills. So does the thing about the case by case reasoning about the ruling party (xeech leel) presence. Have you found all the stuff we decided before about how that analysis and reasoning should be done? I asked for it to be in the skills. / On the beds thing, get that in the skills too. Plain householders generally are the least interesting people in a place so they should be low priority (I'm not saying none, I'm saying low priority). For filling the built beds, priorities are quest story and faction people (including ruling parties and important civic characters and whatever), service providers, guards (do they need beds?) and any other necessary gameplay people. Then people who add particular local or cultural colour or identity. Plain householders fill in any remaining gaps. (Eventually we will add side quests and things involving these people so they don't end up completely plain, but not yet). / Gideon already has stalls. Are you saying you're adding a new one? We should prioritise using what has already been built / Just like how I'm saying we should prioritise allocating quest people to existing beds, we should allocate quest service-people to existing service spots too. And same for anything else of this shape / You should be able to build spice market stalls from pieces in the kit. / be careful with these, some things were only ever rough estimates to be overwritten - in particular, the number of people and the radius are completely arbitrary and shouldn't be taken as requirements / We must *not* be starting with the population estimate from the place record. I ruled some stuff about hierarchy. Figuring out who is *needed* for a place (services, quests, factions, story etc), allocating them to beds and buildings etc, then something else in the hierarchy, and finally filling in gaps with regular townsfolk ... I'm nervous you might be just creating a huge number of people kind of pointlessly and shoehorning them in and creating new beds for them! / If that beds and people stuff *was* being done wrong, find why - did it come from a ruling or a record or something - and fix it so this doesn't happen in future / (not just for thorn, for everywhere we are building now and going forward) / "one person for each bed and working spot the kit built" - This is not exactly what I ruled against ... I did say we should fill up the city, but I gave rulings about the order in which you place people. As in, we don't want to just create a whole cast of plain householders to meet the overall target number and then add in essential people. That's what was being done before at one point, and that's obviously insane. My point was, we do want to fill up the city, but we want to fill it in order of the importance of people and the necessity of people, and then only have plain householders to fill in the gaps at the end of that list. And later on we'll come back and make them less plain by giving them minor quests and stuff. / Review the number of guards per place as well. Measure against equivalent-sized Skyrim cities. E.g. 6 in Thorn feels a bit low. / And 2 in Gideon is obviously dumb"
-  - 2026-12-19; docs/rulings-index.jsonl:445; owner, chat, 2026-12-19, 2026-12-23, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: a city filled to its built beds and spots, in order (quest, story and faction, services, guards, needed, colour), plain householders in the gaps last, minor quests later; never from the record's estimate or before rooms are built; guards from Skyrim's measure for that size.
-- **D-populations-rebased-on-skyrim** "it feels like you are putting too many people in small places generally, rebase against Skyrim populations (measure from all Skyrim places by type). / 2026-11-12: Make the population match the source population though don't cut it down like we have done so far, that will just make them feel weirdly empty."
-  - 2026-12-04; docs/rulings-index.jsonl:181; docs/owner-rulings.md:2030
-  - holds the agent to: a place smaller than a city within Skyrim's measured kind; a city filled to its built beds; guards from Skyrim's measure.
-- **D-demographics-by-place** "In our place records, data, place drafting skills (and any other relevant skills), do we have anything about logically deriving/estimating local demographics (from lore, lore extrapolation, and any other sensible sources) and using that to plan who the NPCs should be and their races? ... I want this to be intentionally designed and delivered place by place when we get to each of them. Current places are fine so far. Across our province in total we should have all 10 races represented, in sensible proportions for each region and each place. / This is ok as a safety net but I'd prefer for us to focus more on getting the bottom-up approach right so that we get the diversity in naturally, then the tally is just a count afterwards for reporting. ... how are their source characters chosen, surely that's relevant?"
-  - 2026-12-07; docs/rulings-index.jsonl:320; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: race mix reasoned place by place.
-- **D-everyone-named-but-guards** "I thought I had ruled before to overrule an earlier ruling and say that guards can just be called generic things like "guard" or "City levy guard" or whatever, like how Skyrim does (doesn't it)? If they're not a guard then fine but check this generally. / 'only captains, services and people a quest names keep their names' - err no! Also lots of other types of people keep their names. There was a small list that shouldn't, guards among them, not a small list that should. This may be more named people than Skyrim, that's fine. Also find any earlier rulings about names, be thorough, and leave us in a place where rulings and skills are not contradictory with each other. / 2026-12-02: It's actually surprisingly confusing having them have names rather than being called just 'guard' / 2026-12-02: It's actually surprisingly confusing having them have names rather than being called just 'guard'. / 2026-12-07: I don't think camp sized places get place name guards, like 'Karsh-Naal Camp Guard'. Doesn't do it in Skyrim, shouldn't in ours. Think only for towns and above. Smaller places should have different names based on who they are, like Naga bandit or Naga guard (or Unbound Guard if they are Unbound)."
-  - 2026-12-07; docs/rulings-index.jsonl:342; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: everyone named except guards and like.
-- **S-guards-belong-to-the-ruler** "they should belong to whoever rules the city"
-  - 2026-12-07; docs/rulings-index.jsonl:329; owner, chat, 2026-12-07
-  - holds the agent to: guards belong to the ruler.
-- **S-guards-no-jarl** "I noticed guards saying 'by order of the Jarl, stop right there'"
-  - 2026-12-06; docs/rulings-index.jsonl:284; owner, chat, 2026-12-06
-  - holds the agent to: no "Jarl".
-- **S-place-feels-owned-by-its-runner** "All relevant skills need to be updated to make it so that each place will 'feel' like it belongs to the faction that runs/owns it (if there is a faction that runs/owns it, that is, there isn't always, and sometimes there are multiple, who each have more or less influence in different areas of a city) - in terms of banners, dialogue, what guards say, how faction members treat you (depending on your faction membership and facitonal rivalries and friendships), possibly *some* of (or a selection of) the local quest hooks (for when we come back later to build minor quests) and in any other major ways that skyrim does the same thing. I think we already have some stuff covered like regional and local gear tables and so on. | (a) 'talk about the ruler' should be logically derived from/linked to who the speaker is. In any given place, there will be a range of people with different feelings about the rulers, just like in Morrowind and Skyrim, which should fit with each individual person's faction (if they have one), backstory, trade, personality, and lot in life. Get this in the relevant skill(s) too. | (b) ways in which the place feels owned by the faction - this must include who the NPCs are too. Does Helstrom actually *have* members/officials of the Xeech-Leel there? It is their main seat after all, so do we have their leaders and senior to mid-ranking officials there? I'm pretty sure our story and possible place records already roughly records where each faction is represented and how strongly; place drafters and NPC implementation should use this (through relevant skills) to author, design and implement appropriate faction members in the place they are building. | (c) only rework Helstrom and Jal-Veesa, the other places are small enough for it to not really be required (I don't think skyrim has much in the way of place ownership and banners etc for small places does it?). Rework them in whatever the lightest touch way is that will achieve the outcome I want. | (d) those should be fairly minor faction-based perks, rather than a city-wide thing, otherwise that will be very frustrating (and several factions like the Xeech-Leel can't be joined anyway). Pretty sure we already discussed that somewhere when designing the factions."
-  - 2026-12-07; docs/rulings-index.jsonl:327; owner, chat, 2026-12-07
-  - holds the agent to: banners, lines, guards and people show who runs it.
-- **S-place-runner-case-by-case** "for the skills, many places are not actually owned by a faction so we shouldn't force ownership *everywhere*, it should be decided sensibly case by case. Naga camps are independent, as one small example (place drafters already dressed Karsh Naal nicely for a Naga feel, for example). Place drafters should check records case by case and decide for themselves if anyone owns it, who owns it, what level of ownership dressing is appropriate for the place, and what that means for all the other types of 'feels owned' implications we've discussed here."
-  - 2026-12-07; docs/rulings-index.jsonl:328; owner, chat, 2026-12-07
-  - holds the agent to: no forced owner.
-- **S-xeech-leel-and-toh-reel-ka-place-by-place** "as they're the ruling party for the whole province, please also put something into the place draft skills so that, place by place, for relevant non hostile places types, the place drafter thinks through that location's relation to the Xeech-Leel and what that means for the place in terms of local people's views towards them, local politics, what NPCs should be there (if any) representing or working for the Xeech-Leel, if so then what jobs should they be doing, how do local people and other factions in the place treat them, local quest hooks around them, etc. same for the secretive Toh-Reel-Ka, what representatives should they have locally, what are their cover stories, how do you interact with them if you are/aren't in the Toh-Reel-Ka faction through the main quest (and how far through you are/your rank). And when each agent does this, it should first read all the other place records to see how all of this has been done everywhere else so that it doesn't duplicate (that will inevitably happen otherwise), and when it's done it's design, it should record in its place record. Everything should be logically linked to and grounded in the place's identity and purpose and lore etc, and in the story and the identities we've written for each faction, not made up independently. Get this in the relevant skills now to be used going forward. Otherwise it will feel like a 'ruling party' who don't really rule and barely exist outside of Helstrom, and a secret blades-type faction with no reach."
-  - 2026-12-07; docs/rulings-index.jsonl:337; owner, chat, 2026-12-07
-  - holds the agent to: state and Toh-Reel-Ka presence reasoned per place and recorded.
-- **D-no-identical-clones** "I cannot have three identical clones in one place!"
-  - 2026-12-02; docs/rulings-index.jsonl:199; docs/owner-rulings.md:1790
-  - holds the agent to: no two alike.
-- **D-faces-and-bodies-generated** "Not just faces! Matching bodies too. You can vary parameters for bodies as well"
-  - 2026-12-02; docs/rulings-index.jsonl:200; docs/owner-rulings.md:1796
-  - holds the agent to: faces and bodies generated.
-- **D-argonian-voices-spread** recorded as: "Voices for race and sex - only one for each combination? ... That's still going to sound pretty bad."
-  - 2026-12-03; docs/rulings-index.jsonl:201; docs/owner-rulings.md:1802
-  - holds the agent to: voices spread.
-- **D-voice-fits-the-person** "Can't we just make it so they *don't* *need* a recorded audio voice? Otherwise you're going to end up giving them weird voices that don't match their race and gender and age?"
-  - 2026-12-10; docs/rulings-index.jsonl:361; owner, chat, 2026-12-10
-  - holds the agent to: voice fits the person.
-- **B-every-person-talkable** "Every BM&V person must be talkable: a light backstory ... their own set of topics (some shared) that are all true in the world"
-  - 2026-11-07; docs/rulings-index.jsonl:92; docs/owner-rulings.md:563
-  - holds the agent to: everyone talks.
-- **D-always-hostile-no-dialogue** "people designed to always be hostile (I.e. we have no plans for them ever to be friendly, some are hostile by default but friendly when you've joined a faction I think) don't need dialogue and don't need it checked. / 2026-12-07: people designed to always be hostile … don't need dialogue and don't need it checked."
-  - 2026-12-07; docs/rulings-index.jsonl:345; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: always-hostile have no talk.
-- **B-owing-counted-in-days** "'Months owed' should always be days owed; months sounds silly, it's not granular enough. / 2026-12-11: "set me days of work" still sounds weird! ... I'd expect that sentence to be more like "The steward sentenced me to twenty days of labour on the estate to pay off my debt. That is my Owing. But every day I worked my debt grew - to pay for my food, my lodging." ... we should have a rough table for approximate standard sentence lengths ... But we must not overuse either a single specific number or any particular misdeed description / 2026-12-11: exact same misdeed should never be used more than once. Similar misdeeds are fine, but exactly the same is not. Get rid of the rule about same number being reused, this will be handled by the severity table. / these both reference just generic days of 'labour'. This is OK sometimes but will feel off if it's what's used in *every* reference, or most of them. There should be variety, expressed in the speaker's own voice, can be more specific about the type of labour too (lore and location consistent). / 2026-12-11: "fix a number of days" is nonsensical, it doesn't actually explain it ... "Weighs-Every-Coin paid the household that I wronged for the days that I owe them" too condensed, once again. And the concept of "buying days" makes no sense - you can buy debt though. / 2026-12-11: I do quite like the 'days of labour' phrase, I do think we should use it, what I mean is just that it will feel weird if *everyone* uses it all the time. / "spending days on the roof" or "spending days on the nets" just doesn't sound like somebody working to pay a debt ... I don't like the construction of the days being figuratively "on" something / no - it's of the wronged party's choosing."
-  - 2026-12-05; docs/rulings-index.jsonl:267; owner, in session, 2026-12-05; docs/owner-rulings.md; story/design/owner-bar.md
-  - holds the agent to: Owing as recorded.
-- **E-argonian-no-jail** recorded as: "A native Argonian place has no jail"
-  - 2026-11-10; docs/rulings-index.jsonl:247; story/design/owner-bar.md:300
-  - holds the agent to: no jail in a native place; the Owing.
-- **Q-quest-person-found-at-any-hour** "The named quest person wasn't in the boatman's lodge when I went. His guards were, and sleeps-last. I wasn't told that I needed to go at a particular time."
-  - 2026-12-18; docs/rulings-index.jsonl:424; owner, #128 item 75, 2026-12-18
-  - holds the agent to: quest person findable at any hour.
-- **Q-theft-seen-is-answered** "I stole from the pack right in front of the guards and nothing happened."
-  - 2026-12-18; docs/rulings-index.jsonl:425; owner, #128 item 76, 2026-12-18
-  - holds the agent to: seen theft is answered.
-- **B-travel-routes-two-way** "all fast travel routes (including but not only rootworms) should be two-way, so there needs to be a person in Helstrom who can send you back again for the same fare. Like with morrowind's silt striders"
-  - 2026-12-07; docs/rulings-index.jsonl:323; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: every travel route has a return operator.
-- **P-facing-at-work-is-no-fault** "tbh don't think this necessarily sounds like a problem, people turn to face you when you speak to them, as long as she's not just face planted into a wall or something weird."
-  - 2026-12-11; docs/rulings-index.jsonl:372; owner, chat, 2026-12-11; newworld/places/rulings.jsonl facing-at-work-is-no-fault; docs/owner-rulings.md
-  - holds the agent to: facing is a fault only against a wall.
-- **C-late-evening-by-kind-of-place** "what, for everyone?? Always? Surely that can't be right. I mean, what if a place has no inn for example?? Think you've probably read too much into just one Skyrim place."
-  - 2026-11-30; docs/rulings-index.jsonl:163; docs/owner-rulings.md:1526
-  - holds the agent to: evenings by kind of place.
-- **P-cast-talk-quests-in-parallel** recorded as: "Can any of that also happen in parallel too? Creating the cast of people, dialogue, services, the main quest up to departure from thorn, etc etc. decide on the sensible sequencing for me, comparing against everything else also in the work pile"
-  - 2026-12-23; docs/rulings-index.jsonl:485; owner, chat, 2026-12-23
-  - holds the agent to: cast once a place's rooms are built; talk, services and the main quest (to the end of quest 7) beside the other building.
+- **failed-check-gets-a-change** "are there any other things you decided to just ignore my feedback on"
+  - 2026-11-08; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/failed-check-needs-a-change.md:17; memory/failed-check-needs-a-change.md
+  - holds the agent to: a failure he reports gets a change, or he is told no change was made and why; never 'it should work' from reading files.
+- **I-rooms-as-full-as-skyrims-walls-designed** "The wall dressing in those images looks kind of just like bad interior design? Could do with some research on interior design for wall dressing and factor in! For interiors that you would expect should have interior design that is, obviously not like wild caves and dungeons and whatever. Use your common sense. And yeah overall a bit sparse. / Bookshop looks sparse too. Lots of these furnished interiors do tbh. / Furnishing only working on Gideon's rooms?? Every room everywhere was looking too [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:500; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md; chat, 2026-12-25
+  - holds the agent to: a street, quay, square or yard is dressed to the measured figure of Skyrim's own of its kind; a place with bare streets is not at 90 outside. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
 - **S-xanmeer-city-seat** "It feels like it should be an important seat of power building, or something other major thing like one of Vivec's cantons, and/or play some general important role in the lore of the city and in the player's journey/experience of the game (like the Jarl's seats in Skyrim). We will add side quests later but I want it integrated in the city properly from now"
-  - 2026-12-05; docs/rulings-index.jsonl:256; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:253; docs/owner-rulings.md
   - holds the agent to: A city's great building is its seat with people, hours, services, designed into the whole city.
 - **B-city-no-hostiles-no-jail** recorded as: "A city has no hostile occupants unless it has dungeon-like interiors ... A native Argonian place has no jail"
-  - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:717
+  - 2026-11-10; docs/rulings-index.jsonl:105; docs/owner-rulings.md:717
   - holds the agent to: no hostiles inside a city unless dungeon-like interiors; native Argonian places have no jail.
+- **E-extrapolation-not-invention** "Nothing invented from nothing"
+  - 2026-11-09; docs/rulings-index.jsonl:242; story/design/owner-bar.md:280
+  - holds the agent to: Gaps in lore are filled by logical extrapolation, one consistent story, true of the world.
+- **kit-notes-are-not-his-word** recorded as: "[Kit labels are not his words](kit-labels-are-not-his-words.md) — the kit's pitch names and briefs are its agents' notes; decide by his rules (built things first), never by 'you reserved it'"
+  - undated; memory/MEMORY.md:99
+  - holds the agent to: a kit's own pitch names and briefs are its agents' notes; decide by his rules, what is built first.
+- **P-cast-designed-not-counted** "90 was only ever a rough early estimate. Design properly the cast of actual people to fit the built place and quests and story and culture and services etc etc. / That should be in the skills for creating places going forward as well (about the number of people) / The Gideon race split %s should be rough targets still but just approximate. The overall number of people from the early estimate is kind of irrelevant though / Faction and story checks when cast planning: this needs to be in the [...]"
+  - 2026-12-19; docs/rulings-index.jsonl:441; owner, chat, 2026-12-19, 2026-12-23, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a city filled to its built beds and spots, in order (quest, story and faction, services, guards, needed, colour), plain householders in the gaps last, minor quests later; never from the record's estimate or before rooms are built; guards from Skyrim's measure for that size.
+- **D-populations-rebased-on-skyrim** "it feels like you are putting too many people in small places generally, rebase against Skyrim populations (measure from all Skyrim places by type). / 2026-11-12: Make the population match the source population though don't cut it down like we have done so far, that will just make them feel weirdly empty."
+  - 2026-12-04; docs/rulings-index.jsonl:178; docs/owner-rulings.md:2030
+  - holds the agent to: a place smaller than a city within Skyrim's measured kind; a city filled to its built beds; guards from Skyrim's measure.
+- **D-demographics-by-place** "In our place records, data, place drafting skills (and any other relevant skills), do we have anything about logically deriving/estimating local demographics (from lore, lore extrapolation, and any other sensible sources) and using that to plan who the NPCs should be and their races? ... I want this to be intentionally designed and delivered place by place when we get to each of them. Current places are fine so far. Across our province in total we should have all 10 races represented, in [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:316; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: race mix reasoned place by place.
+- **D-everyone-named-but-guards** "I thought I had ruled before to overrule an earlier ruling and say that guards can just be called generic things like "guard" or "City levy guard" or whatever, like how Skyrim does (doesn't it)? If they're not a guard then fine but check this generally. / 'only captains, services and people a quest names keep their names' - err no! Also lots of other types of people keep their names. There was a small list that shouldn't, guards among them, not a small list that should. This may be more named [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:338; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: everyone named except guards and like.
+- **S-guards-belong-to-the-ruler** "they should belong to whoever rules the city"
+  - 2026-12-07; docs/rulings-index.jsonl:325; owner, chat, 2026-12-07
+  - holds the agent to: guards belong to the ruler.
+- **S-guards-no-jarl** "I noticed guards saying 'by order of the Jarl, stop right there'"
+  - 2026-12-06; docs/rulings-index.jsonl:280; owner, chat, 2026-12-06
+  - holds the agent to: no "Jarl".
+- **S-place-feels-owned-by-its-runner** "All relevant skills need to be updated to make it so that each place will 'feel' like it belongs to the faction that runs/owns it (if there is a faction that runs/owns it, that is, there isn't always, and sometimes there are multiple, who each have more or less influence in different areas of a city) - in terms of banners, dialogue, what guards say, how faction members treat you (depending on your faction membership and facitonal rivalries and friendships), possibly *some* of (or a selection [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:323; owner, chat, 2026-12-07
+  - holds the agent to: banners, lines, guards and people show who runs it.
+- **S-place-runner-case-by-case** "for the skills, many places are not actually owned by a faction so we shouldn't force ownership *everywhere*, it should be decided sensibly case by case. Naga camps are independent, as one small example (place drafters already dressed Karsh Naal nicely for a Naga feel, for example). Place drafters should check records case by case and decide for themselves if anyone owns it, who owns it, what level of ownership dressing is appropriate for the place, and what that means for all the other types [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:324; owner, chat, 2026-12-07
+  - holds the agent to: no forced owner.
+- **S-xeech-leel-and-toh-reel-ka-place-by-place** "as they're the ruling party for the whole province, please also put something into the place draft skills so that, place by place, for relevant non hostile places types, the place drafter thinks through that location's relation to the Xeech-Leel and what that means for the place in terms of local people's views towards them, local politics, what NPCs should be there (if any) representing or working for the Xeech-Leel, if so then what jobs should they be doing, how do local people and other [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:333; owner, chat, 2026-12-07
+  - holds the agent to: state and Toh-Reel-Ka presence reasoned per place and recorded.
+- **D-no-identical-clones** "I cannot have three identical clones in one place!"
+  - 2026-12-02; docs/rulings-index.jsonl:196; docs/owner-rulings.md:1790
+  - holds the agent to: no two alike.
+- **D-faces-and-bodies-generated** "Not just faces! Matching bodies too. You can vary parameters for bodies as well"
+  - 2026-12-02; docs/rulings-index.jsonl:197; docs/owner-rulings.md:1796
+  - holds the agent to: faces and bodies generated.
+- **D-argonian-voices-spread** recorded as: "Voices for race and sex - only one for each combination? ... That's still going to sound pretty bad."
+  - 2026-12-03; docs/rulings-index.jsonl:198; docs/owner-rulings.md:1802
+  - holds the agent to: voices spread.
+- **D-voice-fits-the-person** "Can't we just make it so they *don't* *need* a recorded audio voice? Otherwise you're going to end up giving them weird voices that don't match their race and gender and age?"
+  - 2026-12-10; docs/rulings-index.jsonl:357; owner, chat, 2026-12-10
+  - holds the agent to: voice fits the person.
+- **B-every-person-talkable** "Every BM&V person must be talkable: a light backstory ... their own set of topics (some shared) that are all true in the world"
+  - 2026-11-07; docs/rulings-index.jsonl:91; docs/owner-rulings.md:563
+  - holds the agent to: everyone talks.
+- **D-always-hostile-no-dialogue** "people designed to always be hostile (I.e. we have no plans for them ever to be friendly, some are hostile by default but friendly when you've joined a faction I think) don't need dialogue and don't need it checked. / 2026-12-07: people designed to always be hostile … don't need dialogue and don't need it checked."
+  - 2026-12-07; docs/rulings-index.jsonl:341; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: always-hostile have no talk.
+- **B-owing-counted-in-days** "'Months owed' should always be days owed; months sounds silly, it's not granular enough. / 2026-12-11: "set me days of work" still sounds weird! ... I'd expect that sentence to be more like "The steward sentenced me to twenty days of labour on the estate to pay off my debt. That is my Owing. But every day I worked my debt grew - to pay for my food, my lodging." ... we should have a rough table for approximate standard sentence lengths ... But we must not overuse either a single specific number [...]"
+  - 2026-12-05; docs/rulings-index.jsonl:263; owner, in session, 2026-12-05; docs/owner-rulings.md; story/design/owner-bar.md
+  - holds the agent to: Owing as recorded.
+- **E-argonian-no-jail** recorded as: "A native Argonian place has no jail"
+  - 2026-11-10; docs/rulings-index.jsonl:243; story/design/owner-bar.md:300
+  - holds the agent to: no jail in a native place; the Owing.
+- **Q-quest-person-found-at-any-hour** "The named quest person wasn't in the boatman's lodge when I went. His guards were, and sleeps-last. I wasn't told that I needed to go at a particular time."
+  - 2026-12-18; docs/rulings-index.jsonl:420; owner, #128 item 75, 2026-12-18
+  - holds the agent to: quest person findable at any hour.
+- **Q-theft-seen-is-answered** "I stole from the pack right in front of the guards and nothing happened."
+  - 2026-12-18; docs/rulings-index.jsonl:421; owner, #128 item 76, 2026-12-18
+  - holds the agent to: seen theft is answered.
+- **B-travel-routes-two-way** "all fast travel routes (including but not only rootworms) should be two-way, so there needs to be a person in Helstrom who can send you back again for the same fare. Like with morrowind's silt striders"
+  - 2026-12-07; docs/rulings-index.jsonl:319; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: every travel route has a return operator.
+- **P-facing-at-work-is-no-fault** "tbh don't think this necessarily sounds like a problem, people turn to face you when you speak to them, as long as she's not just face planted into a wall or something weird."
+  - 2026-12-11; docs/rulings-index.jsonl:368; owner, chat, 2026-12-11; newworld/places/rulings.jsonl facing-at-work-is-no-fault; docs/owner-rulings.md
+  - holds the agent to: facing is a fault only against a wall.
+- **C-late-evening-by-kind-of-place** "what, for everyone?? Always? Surely that can't be right. I mean, what if a place has no inn for example?? Think you've probably read too much into just one Skyrim place."
+  - 2026-11-30; docs/rulings-index.jsonl:160; docs/owner-rulings.md:1526
+  - holds the agent to: evenings by kind of place.
+- **P-cast-talk-quests-in-parallel** recorded as: "Can any of that also happen in parallel too? Creating the cast of people, dialogue, services, the main quest up to departure from thorn, etc etc. decide on the sensible sequencing for me, comparing against everything else also in the work pile"
+  - 2026-12-23; docs/rulings-index.jsonl:478; owner, chat, 2026-12-23
+  - holds the agent to: cast once a place's rooms are built; talk, services and the main quest (to the end of quest 7) beside the other building.
 - **C-looks-by-origin-hierarchy** recorded as: "People's looks are resolved from a hierarchy of profiles (province, race, culture or people, household, person) by where a person comes from, never where they live."
-  - 2026-11-29; docs/rulings-index.jsonl:141; docs/owner-rulings.md:1259
+  - 2026-11-29; docs/rulings-index.jsonl:139; docs/owner-rulings.md:1259
   - holds the agent to: looks from origin profile hierarchy; no shared face in a household; story people own faces.
 - **D-guards-kit-kept-fix-proven-piece** "Guards yes obviously don't revert back to the broken gear."
-  - 2026-12-04; docs/rulings-index.jsonl:204; docs/owner-rulings.md:2044
+  - 2026-12-04; docs/rulings-index.jsonl:201; docs/owner-rulings.md:2044
   - holds the agent to: keep guard kit; fix only a proven faulty piece; never revert to broken gear.
 - **P-first-met-out-of-the-hold-is-dralin** "Ashgate - looks like the first thing you see when you come out of the hold is hara jeel. That makes it seem like they should be part of the opening, but they're not, they're a random side character, so they should be somewhere else. The first person you should encounter after leaving the hold should be Dralin."
-  - 2026-12-06; docs/rulings-index.jsonl:276; docs/owner-rulings.md
+  - 2026-12-06; docs/rulings-index.jsonl:273; docs/owner-rulings.md
   - holds the agent to: Dralin is the first person met leaving the Ashgate hold.
 - **S-named-person-topic** "2026-12-08: "Throughout, in cities and towns, if you ever hear someone's name in dialogue with someone, most other 'normal' people in the same place should gain a dialogue topic where you can ask them about who they are and where to find them. If they are linked to a hearing that has happened, the person could also tell you what they've heard about the outcome for that person, as a rumour." / When you've been given a specific person's name in a quest and told they're in a place (e.g. Helstrom), [...]"
-  - 2026-12-08; docs/rulings-index.jsonl:295; owner, chat, 2026-12-06
+  - 2026-12-08; docs/rulings-index.jsonl:292; owner, chat, 2026-12-06
   - holds the agent to: A heard person's name becomes a topic for most people in the place with where to find them.
 - **A-names-keep-canon** recorded as: "Names in general: keep what is lore and canon, drop what we invented that the owner has asked to be dropped; this is not put to him as a question again"
-  - 2026-11-23; docs/rulings-index.jsonl:40; docs/owner-rulings.md:173
+  - 2026-11-23; docs/rulings-index.jsonl:39; docs/owner-rulings.md:173
   - holds the agent to: keep canon names, drop invented ones he asked dropped; do not ask again.
 - **A-gideon-illusion-test** recorded as: "the gaoler's Illusion test ... takes a spell cast on him, such as Courage or Calm ... No new person was added."
-  - 2026-11-29; docs/rulings-index.jsonl:85; docs/owner-rulings.md:175
+  - 2026-11-29; docs/rulings-index.jsonl:84; docs/owner-rulings.md:175
   - holds the agent to: skill tests taught in-world through an existing person; no new person added.
 - **B-no-fast-travel-promise** recorded as: "Fast travel from the map will be removed in time (not yet), so no place promises it."
-  - 2026-11-10; docs/rulings-index.jsonl:107; docs/owner-rulings.md:713
+  - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:713
   - holds the agent to: places promise travel network services, never map fast travel; main quest doable without it.
 - **B-who-dies-message** "only people who are essential for *major* quests get our version of the 'thread of prophecy' message if they die. / 2026-11-20: Killing a person the main quest cannot go on without shows our version of Morrowind's "thread of prophecy is severed" message; the journal never tells the player where to go instead"
-  - 2026-11-12; docs/rulings-index.jsonl:114; docs/owner-rulings.md:841
+  - 2026-11-12; docs/rulings-index.jsonl:112; docs/owner-rulings.md:841
   - holds the agent to: anyone can die; thread-of-prophecy message only for main or faction critical people.
 - **B-check-source-before-asking-place** recorded as: "every time you refer to something that requires something major of a source place, check that the source place has it, and say in brackets that you've checked it / 2026-11-17: start non-hostile"
-  - 2026-11-17; docs/rulings-index.jsonl:128; docs/owner-rulings.md:1104
+  - 2026-11-17; docs/rulings-index.jsonl:126; docs/owner-rulings.md:1104
   - holds the agent to: check each major demand against its source; talkers and sellers start non-hostile.
 - **B-magic-rulings** recorded as: "One proposal, not option levels. Make much better use of the mod scene and curate rather than author / 2026-10-30: Magic is mostly covered by Magic Expanded; reuse it rather than build magic"
-  - 2026-11-29; docs/rulings-index.jsonl:134; docs/owner-rulings.md:1218
+  - 2026-11-29; docs/rulings-index.jsonl:132; docs/owner-rulings.md:1218
   - holds the agent to: curate magic from mods; Skyrim's five schools; nothing levelled.
 - **E-explain-central-thing-early** "I'm an elder scrolls fan and I didn't know about them. I was a bit like... They're just trees?"
-  - 2026-11-13; docs/rulings-index.jsonl:214; story/design/owner-bar.md:26
+  - 2026-11-13; docs/rulings-index.jsonl:211; story/design/owner-bar.md:26
   - holds the agent to: show early why the Hist matters and how to know it.
 - **E-explain-once** recorded as: "A power or rule of the story is explained to the player once, at the point it matters"
-  - 2026-11-13; docs/rulings-index.jsonl:225; story/design/owner-bar.md:71
+  - 2026-11-13; docs/rulings-index.jsonl:222; story/design/owner-bar.md:71
   - holds the agent to: explain a story rule once.
 - **E-eight-factions** recorded as: "Every other line is cut, the League among them"
-  - 2026-11-16; docs/rulings-index.jsonl:229; story/design/owner-bar.md:96
+  - 2026-11-16; docs/rulings-index.jsonl:226; story/design/owner-bar.md:96
   - holds the agent to: only the eight named factions joinable; retired names stay retired.
 - **E-faction-names-grounded** recorded as: "Every Jel word in a name is attested and glossed / 2026-11-16: All factions should have well researched lore-grounded names appropriate for their region and culture and role in society and goals."
-  - 2026-11-16; docs/rulings-index.jsonl:231; story/design/owner-bar.md:107
+  - 2026-11-16; docs/rulings-index.jsonl:228; story/design/owner-bar.md:107
   - holds the agent to: faction names final; Jel words attested and glossed.
 - **E-argonian-no-necromancy** recorded as: "To Argonians, raising and binding the dead is their own enslavement over again"
-  - 2026-11-16; docs/rulings-index.jsonl:233; story/design/owner-bar.md:125
+  - 2026-11-16; docs/rulings-index.jsonl:230; story/design/owner-bar.md:125
   - holds the agent to: Argonians treat necromancy as enslavement.
-- **E-extrapolation-not-invention** "Nothing invented from nothing"
-  - 2026-11-09; docs/rulings-index.jsonl:245; story/design/owner-bar.md:280
-  - holds the agent to: Gaps in lore are filled by logical extrapolation, one consistent story, true of the world.
 - **E-xeech-leel-state** "I just don't think they'd survive Umbriel"
-  - 2026-11-17; docs/rulings-index.jsonl:247; story/design/owner-bar.md:302
+  - 2026-11-17; docs/rulings-index.jsonl:244; story/design/owner-bar.md:302
   - holds the agent to: 4E 201: Xeech-Leel rule, An-Xileel fell with Umbriel; sales of people are sales of an Owing.
 - **E-morrowind-dialogue** "lines read as if they were Morrowind's / undated: Lines read as if they were Morrowind's, adapted to Black Marsh; the old written lines are not models. / 2026-10-27: Dialogue is unvoiced text, Morrowind-like in structure and style; the writing rules live in the `dialogue-write` skill"
-  - undated; docs/rulings-index.jsonl:248; story/design/owner-bar.md:317
+  - ; docs/rulings-index.jsonl:245; story/design/owner-bar.md:317
   - holds the agent to: Unvoiced Morrowind-manner dialogue, own personality and topics for everyone, never modelled on old BM&V lines.
 - **E-no-repeat-people** "People in one place do not repeat each other"
-  - 2026-11-10; docs/rulings-index.jsonl:249; story/design/owner-bar.md:321
+  - 2026-11-10; docs/rulings-index.jsonl:246; story/design/owner-bar.md:321
   - holds the agent to: No two people in a place share a sentence word for word.
 - **E-no-identify-from-few-lines** "that might enforce exactly the sort of thing that I'm talking about with it becoming gimmicky. If you have to be able to tell what somebody's personality is ... concretely from one thing they say ... or even just three things they say ... that feels like it might push it in quite a gimmicky caricature direction"
-  - 2026-12-05; docs/rulings-index.jsonl:265; owner, session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:262; owner, session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: No check rewarding identification of a speaker from a few lines.
 - **S-guards-attack-on-sight** "They should attack on sight. If they 'see you at the pouch' it means you were sneaking and then have been seen. I.e. they attack on sight: they couldn't see you, then they do, then they attack you. (2026-12-08:) Please remember that this camp is hostile! So the guards attack you on sight and you can't speak to them."
-  - 2026-12-06; docs/rulings-index.jsonl:282; owner, session, 2026-12-06; owner, chat, 2026-12-08
+  - 2026-12-06; docs/rulings-index.jsonl:279; owner, session, 2026-12-06; owner, chat, 2026-12-08
   - holds the agent to: Hostile camp members attack on sight and cannot be spoken to.
 - **S-mixed-routes-ask-there** "'No road and no boat or rootworm link the whole way' - that rings alarm bells for me. It shouldn't only have options for 'fast travel whole way', 'road whole way', or off road walk. It should be able to piece together directions from a combination of things. E.g. road south to x, then from there a boat to y, then a boat to z, then ask around (or then walk east until you hit a river, then follow the river south, etc) that sort of thing, whatever combination makes most sense. When going to minor [...]"
-  - 2026-12-06; docs/rulings-index.jsonl:296; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:293; owner, chat, 2026-12-06
   - holds the agent to: Routes pieced from mixed legs; minor places via asking at the major one; vary Speech/bribe.
 - **B-responses-packed-to-measure** "count how Skyrim does it. Yours looks a little shorter than necessary. Presumably we will have some automated tool for this when doing it properly. / 2026-12-05: the Morrowind dialogue UI was very different, so it could fit a lot more text on screen at once … for ours, you would need to split a big chunk or wall of text out … 1 or 2 lines that come up at a time, like how Skyrim does it / 2026-12-06: Remember with all of these in the dialogue display they should be split so there's only ever a [...]"
-  - 2026-12-06; docs/rulings-index.jsonl:309; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:306; owner, chat, 2026-12-06
   - holds the agent to: Answers split into one or two subtitle lines each; never shorten a sentence for the screen.
 - **P-karsh-naal-arrival-scene** "And actually the arrival scene sounds quite fun. Can't you make it so that if you are at this point in the main quest, whatever time you arrive the people are teleported into place and the scene automatically runs? As long as you are *undetected* by them, so you can sneak up and listen to it if you want. Then when the scene finishes they return to their normal routines from that point."
-  - 2026-12-08; docs/rulings-index.jsonl:347; owner, chat, 2026-12-08; docs/owner-rulings.md
+  - 2026-12-08; docs/rulings-index.jsonl:344; owner, chat, 2026-12-08; docs/owner-rulings.md
   - holds the agent to: Karsh-Naal arrival scene auto-plays when arriving undetected at that quest point.
 - **S-hearings-real-outcomes** "2026-12-09: "there's no point hearings playing when the player isn't there. It should be: * First time you go into the Xanmeer during hearing hours, the first one plays (as we'd already planned) * Then every subsequent time the player is there during hearing hours, if it's been at least 2 game days since the last one, the next one in the queue plays. We can have the game teleport the relevant parties there for it when the player enters the Xanmeer door. * Once they've all been played once, [...]"
-  - 2026-12-08; docs/rulings-index.jsonl:348; owner, chat, 2026-12-08; story/design/owner-bar.md; docs/owner-rulings.md
+  - 2026-12-08; docs/rulings-index.jsonl:345; owner, chat, 2026-12-08; story/design/owner-bar.md; docs/owner-rulings.md
   - holds the agent to: Hearings never repeat, have real in-game outcomes, can be asked about, understandable to a listener.
 - **D-mixed-camps-as-skyrim** "Is that going to feel kind of weird? What does Skyrim do for camps like this?"
-  - 2026-12-04; docs/rulings-index.jsonl:181; docs/owner-rulings.md:2034
+  - 2026-12-04; docs/rulings-index.jsonl:179; docs/owner-rulings.md:2034
   - holds the agent to: guard-and-worker camps built as Skyrim's mixed camps.
-- **kit-notes-are-not-his-word** recorded as: "[Kit labels are not his words](kit-labels-are-not-his-words.md) — the kit's pitch names and briefs are its agents' notes; decide by his rules (built things first), never by 'you reserved it'"
-  - undated; memory/MEMORY.md:101
-  - holds the agent to: a kit's own pitch names and briefs are its agents' notes; decide by his rules, what is built first.
 - **people-active-in-every-place** "Have NPCs activities and active animations been planned? In Ashgate, they're all just standing around doing nothing apart from one person who sort of has their arms out horizontally or something weird. Study skyrim **in depth** for how all of this is done, design our equivalent, and implement it for all places (now and going forward). Study across the full breadth of skyrim places not just a couple."
-  - 2026-12-02; issue comments:1000; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: every person has things to do with active animations, as Skyrim's do; nobody stands about idle.
 - **routines-not-synchronised** "People's routines are sometimes perfectly synchronised (e.g. getting in and out of bed) which is creepy."
-  - 2026-12-02; issue comments:1008; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: people's hours are staggered; nobody gets in or out of bed in step.
 - **nobody-placed-in-water** "were randomly placed in the water"
-  - 2026-12-02; docs/skill-fixes.md:29
+  - 2026-12-02; docs/skill-fixes.md:32
   - holds the agent to: nobody stands or wanders in water unless their trade is there.
 - **nobody-bunched-or-alike** recorded as: "Ashgate: all Argonians identical, identically dressed, same voice; on arrival almost all stood in a group on one spot"
   - 2026-12-02; docs/owner-items.jsonl:132
   - holds the agent to: people of one place look, dress and sound different and do not stand on one spot.
-- **gathering-place-fits-its-people** recorded as: "Helstrom at nine in the evening: a third of the town in the boatmen's lodge: do they fit, is the lodge a boat or a building, does Skyrim really do this; fix it"
-  - 2026-12-01; docs/owner-items.jsonl:98
-  - holds the agent to: a lodge or inn fits the number of people sent to it.
 - **hostile-people-widely-varied** recorded as: "2026-11-12 (in session, nw-03b): hostile NPC bands are "widely varied (in a lore consistent way) in terms of appearance and gear", gear quality and value by danger band and by who they are (the owner's edit of the phase file)."
-  - 2026-11-12; docs/owner-rulings.md:641
+  - 2026-11-12; docs/owner-rulings.md:639
   - holds the agent to: a hostile band varies widely in looks and gear, inside the lore; gear by danger band and by who they are.
 - **no-sailed-boats** "Call the wind - we've dropped the idea of sailable boats haven't we? So this spell should come out."
-  - 2026-11-29; issue comments:653; owner, #108
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
   - holds the agent to: no boat the player sails, and no spell or line that supposes one.
 - **factions-seated-in-every-city** recorded as: "Each line has about as many quests as a guild of Morrowind's or Skyrim's. Between them the factions have a seat or a branch in every major city (OR 2026-11-16)."
-  - 2026-11-16; story/design/owner-bar.md:126
+  - 2026-11-16; story/design/owner-bar.md:131
   - holds the agent to: a line has about as many quests as a Morrowind or Skyrim guild; the factions have a seat or branch in every major city.
 - **speakers-of-any-race** recorded as: "Speakers and players may be any of the ten races; address and manner vary by player race, faction and rank."
-  - undated; docs/owner-rulings.md:446
+  - undated; docs/owner-rulings.md:445
   - holds the agent to: speakers and the player may be any of the ten races; address varies by race, faction and rank.
 - **arrival-moment-and-town-scenes** recorded as: "Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are taken, reopened by the owner's call for a study "covering absolutely all aspects" of a living place: each city's and town's arrival moment and two or three town scenes are a small quest of the one form (its `arrive` box, `scene` lines and `play_scene`, the place's own people as its cast), with no new block; unvoiced lines are timed by Fuz Ro D-oh and read as subtitles, which the play machine now [...]"
-  - 2026-12-02; docs/owner-rulings.md:1483
+  - 2026-12-02; docs/owner-rulings.md:1477
   - holds the agent to: each city and town has its arrival moment and two or three overheard scenes, each a small quest of the one form.
-- **failed-check-gets-a-change** "are there any other things you decided to just ignore my feedback on"
-  - 2026-11-08; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/failed-check-needs-a-change.md:17; memory/failed-check-needs-a-change.md
-  - holds the agent to: a failure he reports gets a change, or he is told no change was made and why; never 'it should work' from reading files.
 - **no-faction-unless-given** "villager with no guild - default to no faction. just like morrowind, not everyone has a faction"
   - 2026-10-17; docs/research/writing/owner-rulings-on-factions.md:47; owner-rulings-on-factions.md
   - holds the agent to: a person has no faction unless one is given.
 - **seized-goods-reachable** recorded as: "in a room of the place where the player can reach it if our design lets him recover the goods, hidden only if nothing in play ever opens it by hand"
-  - 2026-11-30; docs/owner-rulings.md:1263; docs/owner-rulings.md (the lead's call under his words)
+  - 2026-11-30; docs/owner-rulings.md:1259; docs/owner-rulings.md (the lead's call under his words)
   - holds the agent to: a chest of goods taken under native law is reachable where the goods can be recovered.
+- **P-crocodiles-only-in-water** "Our crocodiles are based on slaughter fish and cannot sit on land/roofs, only in water."
+  - 2026-12-27; docs/rulings-index.jsonl:533; owner, #166 review page, 2026-12-27
+  - holds the agent to: Crocodiles are only ever placed or described in water, never on land, roofs, banks or platforms.
+- **P-the-dead-are-a-key-theme** "The walking dead: they're rare" no I changed my mind they don't have to be, the dead are a key theme of Argonia identity and lore."
+  - 2026-12-30; docs/rulings-index.jsonl:536; owner, chat, 2026-12-30
+  - holds the agent to: The dead (undead, ghosts, the former people of a place) don't have to be rare: they are a key theme of Argonia's identity and lore, and are used wherever they suit a place, each with its cause and its own people's body, never a draugr. Places already changed on the issue 166 page keep their records until something about them is changed for its own sake.
+- **S-nesh-runners-room** "AI agents seem to be obsessed with bureaucracy and tallies and roles… It is not at all black marsh in vibe / Yes to the Runner Room thing. She'll need some dialogue topics you can ask about as well, for her to either uphold the cover story (if you haven't gotten to her in the main quest yet) or explain the 'Runner Room' name and cover story to you if you have joined the toh-reel-kah."
+  - 2026-12-05; docs/rulings-index.jsonl:268; owner, in session, 2026-12-05
+  - holds the agent to: Nesh-Deeka's cover is keeper of the city's runners in the Runners' Room of Helstrom's Xanmeer, never a tally-keeper; a cover or trade is never an office of counts, rolls or dues. Her topics (The Runners' Room, Your runners, Anything else) are gated on Toh-Reel-Ka membership: before, she upholds the cover with no wink; after, the same topics explain the name, the cover and the room's use.
+- **boatman-three-drinks** "That person's routine should be made such that they spend their evenings in a tavern/inn/place selling drink."
+  - 2027-01-01; docs/rulings-index.jsonl:624; owner, #169 and chat, 2027-01-01
+  - holds the agent to: One person in Truowa takes the player to the island: evenings only, in a drinking place, over three drinks of any alcohol, then they're followed to their boat on foot, confirmed, and player, person and boat go over behind a fade. Left too long, they go back to their ordinary day and needn't be persuaded again. This quest may lead the player on foot although the quest ceiling otherwise has nobody do so.
+- **owing-seen-in-the-world** "Where do we see the owing in action? And abuse of it. It's a pretty major institution and key theme of one of the big factions. We need to see it - people doing hard labour work (various types of jobs) who you can talk to about it and about their backstory (see the Chainbreakers storyline for how you join the faction related to this too). Extent to which the institution is being abused should be linked to the region and culture as well - check the lore. What have we already authored on this? [...]"
+  - 2026-12-27; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8121298013; his words
+  - holds the agent to: places (Truowa too) show people labouring under an Owing who can be talked to; extent of abuse follows region and culture
 
-## 6. Talk, dialogue, quests and story (155)
+## 6. Talk, dialogue, quests and story (191)
 
-- **G-pale-harvest-source-shipwreck** "Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). Sort out the question about undead and draugr and whether they're too Nordic or not. And deliver the whole of that main quest so it doesn't just end at the point of leaving thorn. With Ysan (and all other minor places that the main quest touches), factor quest requirements into the minor places reauthor that's happening, they can still be reauthored if we want but just need to also enable the main quest stuff as required."
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+- **E-extrapolation-not-invention** "Nothing invented from nothing"
+  - 2026-11-09; docs/rulings-index.jsonl:242; story/design/owner-bar.md:280
+  - holds the agent to: Gaps in lore are filled by logical extrapolation, one consistent story, true of the world.
+- **C-design-brief-thought-through-by-lead** "Please just... Really think through all of this design work much better yourself please"
+  - 2026-12-01; docs/rulings-index.jsonl:165; docs/owner-rulings.md:1594
+  - holds the agent to: lead thinks design briefs through from the lore before design.
+- **A-undead-never-draugr** "Sort out the question about undead and draugr and whether they're too Nordic or not."
+  - 2026-12-24; docs/rulings-index.jsonl:487; owner, chat, 2026-12-24; docs/owner-rulings.md; decision 0006 point 7
+  - holds the agent to: no draugr anywhere; the dead are Bog Blights, tailed and Argonian skeletons, the bare skeleton and ghosts.
+- **P-cast-talk-quests-in-parallel** recorded as: "Can any of that also happen in parallel too? Creating the cast of people, dialogue, services, the main quest up to departure from thorn, etc etc. decide on the sensible sequencing for me, comparing against everything else also in the work pile"
+  - 2026-12-23; docs/rulings-index.jsonl:478; owner, chat, 2026-12-23
+  - holds the agent to: cast once a place's rooms are built; talk, services and the main quest (to the end of quest 7) beside the other building.
+- **S-named-person-topic** "2026-12-08: "Throughout, in cities and towns, if you ever hear someone's name in dialogue with someone, most other 'normal' people in the same place should gain a dialogue topic where you can ask them about who they are and where to find them. If they are linked to a hearing that has happened, the person could also tell you what they've heard about the outcome for that person, as a rumour." / When you've been given a specific person's name in a quest and told they're in a place (e.g. Helstrom), [...]"
+  - 2026-12-08; docs/rulings-index.jsonl:292; owner, chat, 2026-12-06
+  - holds the agent to: A heard person's name becomes a topic for most people in the place with where to find them.
+- **A-names-keep-canon** recorded as: "Names in general: keep what is lore and canon, drop what we invented that the owner has asked to be dropped; this is not put to him as a question again"
+  - 2026-11-23; docs/rulings-index.jsonl:39; docs/owner-rulings.md:173
+  - holds the agent to: keep canon names, drop invented ones he asked dropped; do not ask again.
+- **A-gideon-illusion-test** recorded as: "the gaoler's Illusion test ... takes a spell cast on him, such as Courage or Calm ... No new person was added."
+  - 2026-11-29; docs/rulings-index.jsonl:84; docs/owner-rulings.md:175
+  - holds the agent to: skill tests taught in-world through an existing person; no new person added.
+- **B-no-fast-travel-promise** recorded as: "Fast travel from the map will be removed in time (not yet), so no place promises it."
+  - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:713
+  - holds the agent to: places promise travel network services, never map fast travel; main quest doable without it.
+- **B-who-dies-message** "only people who are essential for *major* quests get our version of the 'thread of prophecy' message if they die. / 2026-11-20: Killing a person the main quest cannot go on without shows our version of Morrowind's "thread of prophecy is severed" message; the journal never tells the player where to go instead"
+  - 2026-11-12; docs/rulings-index.jsonl:112; docs/owner-rulings.md:841
+  - holds the agent to: anyone can die; thread-of-prophecy message only for main or faction critical people.
+- **B-check-source-before-asking-place** recorded as: "every time you refer to something that requires something major of a source place, check that the source place has it, and say in brackets that you've checked it / 2026-11-17: start non-hostile"
+  - 2026-11-17; docs/rulings-index.jsonl:126; docs/owner-rulings.md:1104
+  - holds the agent to: check each major demand against its source; talkers and sellers start non-hostile.
+- **B-magic-rulings** recorded as: "One proposal, not option levels. Make much better use of the mod scene and curate rather than author / 2026-10-30: Magic is mostly covered by Magic Expanded; reuse it rather than build magic"
+  - 2026-11-29; docs/rulings-index.jsonl:132; docs/owner-rulings.md:1218
+  - holds the agent to: curate magic from mods; Skyrim's five schools; nothing levelled.
+- **E-explain-central-thing-early** "I'm an elder scrolls fan and I didn't know about them. I was a bit like... They're just trees?"
+  - 2026-11-13; docs/rulings-index.jsonl:211; story/design/owner-bar.md:26
+  - holds the agent to: show early why the Hist matters and how to know it.
+- **E-explain-once** recorded as: "A power or rule of the story is explained to the player once, at the point it matters"
+  - 2026-11-13; docs/rulings-index.jsonl:222; story/design/owner-bar.md:71
+  - holds the agent to: explain a story rule once.
+- **E-eight-factions** recorded as: "Every other line is cut, the League among them"
+  - 2026-11-16; docs/rulings-index.jsonl:226; story/design/owner-bar.md:96
+  - holds the agent to: only the eight named factions joinable; retired names stay retired.
+- **E-faction-names-grounded** recorded as: "Every Jel word in a name is attested and glossed / 2026-11-16: All factions should have well researched lore-grounded names appropriate for their region and culture and role in society and goals."
+  - 2026-11-16; docs/rulings-index.jsonl:228; story/design/owner-bar.md:107
+  - holds the agent to: faction names final; Jel words attested and glossed.
+- **E-argonian-no-necromancy** recorded as: "To Argonians, raising and binding the dead is their own enslavement over again"
+  - 2026-11-16; docs/rulings-index.jsonl:230; story/design/owner-bar.md:125
+  - holds the agent to: Argonians treat necromancy as enslavement.
+- **E-xeech-leel-state** "I just don't think they'd survive Umbriel"
+  - 2026-11-17; docs/rulings-index.jsonl:244; story/design/owner-bar.md:302
+  - holds the agent to: 4E 201: Xeech-Leel rule, An-Xileel fell with Umbriel; sales of people are sales of an Owing.
+- **E-morrowind-dialogue** "lines read as if they were Morrowind's / undated: Lines read as if they were Morrowind's, adapted to Black Marsh; the old written lines are not models. / 2026-10-27: Dialogue is unvoiced text, Morrowind-like in structure and style; the writing rules live in the `dialogue-write` skill"
+  - ; docs/rulings-index.jsonl:245; story/design/owner-bar.md:317
+  - holds the agent to: Unvoiced Morrowind-manner dialogue, own personality and topics for everyone, never modelled on old BM&V lines.
+- **E-no-repeat-people** "People in one place do not repeat each other"
+  - 2026-11-10; docs/rulings-index.jsonl:246; story/design/owner-bar.md:321
+  - holds the agent to: No two people in a place share a sentence word for word.
+- **E-no-identify-from-few-lines** "that might enforce exactly the sort of thing that I'm talking about with it becoming gimmicky. If you have to be able to tell what somebody's personality is ... concretely from one thing they say ... or even just three things they say ... that feels like it might push it in quite a gimmicky caricature direction"
+  - 2026-12-05; docs/rulings-index.jsonl:262; owner, session, 2026-12-05; docs/owner-rulings.md
+  - holds the agent to: No check rewarding identification of a speaker from a few lines.
+- **S-guards-attack-on-sight** "They should attack on sight. If they 'see you at the pouch' it means you were sneaking and then have been seen. I.e. they attack on sight: they couldn't see you, then they do, then they attack you. (2026-12-08:) Please remember that this camp is hostile! So the guards attack you on sight and you can't speak to them."
+  - 2026-12-06; docs/rulings-index.jsonl:279; owner, session, 2026-12-06; owner, chat, 2026-12-08
+  - holds the agent to: Hostile camp members attack on sight and cannot be spoken to.
+- **S-mixed-routes-ask-there** "'No road and no boat or rootworm link the whole way' - that rings alarm bells for me. It shouldn't only have options for 'fast travel whole way', 'road whole way', or off road walk. It should be able to piece together directions from a combination of things. E.g. road south to x, then from there a boat to y, then a boat to z, then ask around (or then walk east until you hit a river, then follow the river south, etc) that sort of thing, whatever combination makes most sense. When going to minor [...]"
+  - 2026-12-06; docs/rulings-index.jsonl:293; owner, chat, 2026-12-06
+  - holds the agent to: Routes pieced from mixed legs; minor places via asking at the major one; vary Speech/bribe.
+- **B-responses-packed-to-measure** "count how Skyrim does it. Yours looks a little shorter than necessary. Presumably we will have some automated tool for this when doing it properly. / 2026-12-05: the Morrowind dialogue UI was very different, so it could fit a lot more text on screen at once … for ours, you would need to split a big chunk or wall of text out … 1 or 2 lines that come up at a time, like how Skyrim does it / 2026-12-06: Remember with all of these in the dialogue display they should be split so there's only ever a [...]"
+  - 2026-12-06; docs/rulings-index.jsonl:306; owner, chat, 2026-12-06
+  - holds the agent to: Answers split into one or two subtitle lines each; never shorten a sentence for the screen.
+- **P-karsh-naal-arrival-scene** "And actually the arrival scene sounds quite fun. Can't you make it so that if you are at this point in the main quest, whatever time you arrive the people are teleported into place and the scene automatically runs? As long as you are *undetected* by them, so you can sneak up and listen to it if you want. Then when the scene finishes they return to their normal routines from that point."
+  - 2026-12-08; docs/rulings-index.jsonl:344; owner, chat, 2026-12-08; docs/owner-rulings.md
+  - holds the agent to: Karsh-Naal arrival scene auto-plays when arriving undetected at that quest point.
+- **S-hearings-real-outcomes** "2026-12-09: "there's no point hearings playing when the player isn't there. It should be: * First time you go into the Xanmeer during hearing hours, the first one plays (as we'd already planned) * Then every subsequent time the player is there during hearing hours, if it's been at least 2 game days since the last one, the next one in the queue plays. We can have the game teleport the relevant parties there for it when the player enters the Xanmeer door. * Once they've all been played once, [...]"
+  - 2026-12-08; docs/rulings-index.jsonl:345; owner, chat, 2026-12-08; story/design/owner-bar.md; docs/owner-rulings.md
+  - holds the agent to: Hearings never repeat, have real in-game outcomes, can be asked about, understandable to a listener.
+- **no-sailed-boats** "Call the wind - we've dropped the idea of sailable boats haven't we? So this spell should come out."
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
+  - holds the agent to: no boat the player sails, and no spell or line that supposes one.
+- **factions-seated-in-every-city** recorded as: "Each line has about as many quests as a guild of Morrowind's or Skyrim's. Between them the factions have a seat or a branch in every major city (OR 2026-11-16)."
+  - 2026-11-16; story/design/owner-bar.md:131
+  - holds the agent to: a line has about as many quests as a Morrowind or Skyrim guild; the factions have a seat or branch in every major city.
+- **speakers-of-any-race** recorded as: "Speakers and players may be any of the ten races; address and manner vary by player race, faction and rank."
+  - undated; docs/owner-rulings.md:445
+  - holds the agent to: speakers and the player may be any of the ten races; address varies by race, faction and rank.
+- **arrival-moment-and-town-scenes** recorded as: "Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are taken, reopened by the owner's call for a study "covering absolutely all aspects" of a living place: each city's and town's arrival moment and two or three town scenes are a small quest of the one form (its `arrive` box, `scene` lines and `play_scene`, the place's own people as its cast), with no new block; unvoiced lines are timed by Fuz Ro D-oh and read as subtitles, which the play machine now [...]"
+  - 2026-12-02; docs/owner-rulings.md:1477
+  - holds the agent to: each city and town has its arrival moment and two or three overheard scenes, each a small quest of the one form.
+- **G-pale-harvest-source-shipwreck** "Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). Sort out the question about undead and draugr [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:485; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: source shipwreck, mast slanted out of the water, seabed patched up if needed.
 - **E-main-quest-to-the-end-of-quest-7** "Your responsibility is to deliver up to the end of main quest 7 (the one that goes to the pale harvest), not the whole game!" / of kit briefs begun for the 19 places of main quests 8 to 19: "woah woah I didn't ask for that!"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25; docs/owner-rulings.md
+  - 2026-12-25; docs/rulings-index.jsonl:486; owner, chat, 2026-12-25; docs/owner-rulings.md
   - holds the agent to: the main quest up to the end of quest 7 and the places it needs; nothing begun for quests 8 to 19 or their places until he asks.
 - **W-dialogue-written-once** "Also our dialogue work needs to be cheaper. We used almost 30% of my weekly usage overnight, and I suspect dialogue for a lot of that. for the next lot of dialogue, get rid of the reviews, just do the agent writing from brief, just make sure all of my rules are in the skills and/or briefs as necessary."
-  - 2026-12-20; docs/rulings-index.jsonl:451; owner, chat, 2026-12-20; docs/owner-rulings.md; story/design/owner-bar.md
+  - 2026-12-20; docs/rulings-index.jsonl:445; owner, chat, 2026-12-20; docs/owner-rulings.md; story/design/owner-bar.md
   - holds the agent to: written once from the brief; lints only; no review rounds.
-  - replaces: E-text-reviewed-by-cheap-readers, D-dialogue-reviewed-off-game
 - **B-quests-morrowind-ceiling** "Let's have nothing more complicated than Morrowind-level scripting for all of our quests, and do much less world-editing for each quest. / 2026-11-12: Nothing more complicated than Morrowind-level scripting"
-  - 2026-11-12; docs/rulings-index.jsonl:113; docs/owner-rulings.md:832
+  - 2026-11-12; docs/rulings-index.jsonl:111; docs/owner-rulings.md:832
   - holds the agent to: Morrowind-level ceiling plus the opened additions (owner-bar.md:213-224).
 - **B-fable-writes-overall-story** "The overall story for the main quest and each major faction should be written by Fable ... aware of our various quest rules though and Morrowind level scripting"
-  - 2026-11-12; docs/rulings-index.jsonl:116; docs/owner-rulings.md:854
+  - 2026-11-12; docs/rulings-index.jsonl:114; docs/owner-rulings.md:854
   - holds the agent to: overall main and faction story is the lead's.
-- **A-main-quest-as-authored** recorded as: "The main quest is delivered as the owner authored it ... places, records and sources are fitted to it, with only minor tweaks"
-  - 2026-11-19; docs/rulings-index.jsonl:45; docs/owner-rulings.md:262
-  - holds the agent to: main quest as authored; 2026-12-24: moderate changes to the story and quest bits of Teel-Fen Weir and Reed-Sill Weir allowed (G-weirs-overhauled).
+- **A-main-quest-as-authored** recorded as: "The main quest is delivered as the owner authored it ... places, records and sources are fitted to it, with only minor tweaks / 2026-12-24, of Teel-Fen Weir and Reed-Sill Weir: "I authorise you to make moderate changes to the bits of story and quests affecting those places."
+  - 2026-12-24; docs/rulings-index.jsonl:44; docs/owner-rulings.md:262
+  - holds the agent to: Deliver the main quest as authored; fit places, records and sources to it, with only minor story tweaks; at Teel-Fen Weir and Reed-Sill Weir the lead may make moderate changes to the bits of story and quests affecting them (never the main plot's structure or the lore).
 - **A-main-quest-deep-marsh-option-b** "Deep marsh and D5 in the late main quest: four options - option B. And just change the bit in the story where you're told to find and kill cuts the old knot; if we don't have a quest for doing that then change that bit."
-  - 2026-12-18; docs/rulings-index.jsonl:428; owner, #128 comment, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:424; owner, #128 comment, 2026-12-18
   - holds the agent to: option B.
-- **P-cast-talk-quests-in-parallel** recorded as: "Can any of that also happen in parallel too? Creating the cast of people, dialogue, services, the main quest up to departure from thorn, etc etc. decide on the sensible sequencing for me, comparing against everything else also in the work pile"
-  - 2026-12-23; docs/rulings-index.jsonl:485; owner, chat, 2026-12-23
-  - holds the agent to: cast once a place's rooms are built; talk, services and the main quest (to the end of quest 7) beside the other building.
 - **E-quests-use-skills** "Quests have "action" (the player's skills used, varied); no talk-to-X-then-Y quests / 2026-10-28: Quests have "action" (the player's skills used, varied), no talk-to-X-then-Y quests; the old main quest, factions and quest designs are the foundation, improved not replaced"
-  - 2026-10-28; docs/rulings-index.jsonl:219; story/design/owner-bar.md:42
+  - 2026-10-28; docs/rulings-index.jsonl:215; story/design/owner-bar.md:42
   - holds the agent to: every quest uses named skills, several ways.
 - **E-real-choice-no-free-way** "if the Reed gives you the ring freely/automatically then this is a pointless 'choice'"
-  - 2026-11-16; docs/rulings-index.jsonl:227; story/design/owner-bar.md:73
+  - 2026-11-16; docs/rulings-index.jsonl:223; story/design/owner-bar.md:73
   - holds the agent to: no free way in a choice.
-- **B-no-bureaucratic-vibe** "Doesn't have to be absolutely *no* records or ledgers or whatever, should just be at most a very small amount across the board. / 2026-11-09: Black Marsh is not a bureaucratic place, and the player's play should not revolve round ledgers and documents / 2026-11-12: Lean towards activity and action (of various kinds, I don't just mean combat) over processes and procedures and records"
-  - 2026-11-13; docs/rulings-index.jsonl:98; docs/owner-rulings.md:901
-  - holds the agent to: no ledgers and tallies.
+- **B-no-bureaucratic-vibe** "What's the point of stealing the list anyway? Did you not see my standing crucial rule banning reliance on lists, tallies, rolls and bureaucracy generally? Is it not in Claude.md? It doesn't fit at all with the vibe of our province, and would make no sense for a bandit to keep paperwork anyway! / Doesn't have to be absolutely *no* records or ledgers or whatever, should just be at most a very small amount across the board. / 2026-11-09: Black Marsh is not a bureaucratic place, and the player's [...]"
+  - 2026-12-31; docs/rulings-index.jsonl:97; docs/owner-rulings.md:901
+  - holds the agent to: Nothing rests on lists, rolls, tallies, ledgers, accounts or paperwork: not a place's idea, a quest, a dungeon, a prize, a trade or what a person is busy with. A rare single record only where truly natural. Quests turn on a skilled action, never a document, count, hearing or procedure; a bandit never keeps books. In CLAUDE.md, owner-bar and the dungeon guide.
 - **B-true-of-built-world** "quests and dialogue must be consistent with the actual world and the context in which they are spoken ... This is super important / 2026-11-13: The actual game world and built places and dialogue and quests all need to be completely consistent with each other. This is super important"
-  - 2026-11-13; docs/rulings-index.jsonl:119; docs/owner-rulings.md:913
+  - 2026-11-13; docs/rulings-index.jsonl:117; docs/owner-rulings.md:913
   - holds the agent to: every line true of what is built.
 - **B-player-knowledge-test** recorded as: "the agent doesn't think about what the player will know or how they'll know. That creates major issues"
-  - 2026-11-13; docs/rulings-index.jsonl:120; docs/owner-rulings.md:934
+  - 2026-11-13; docs/rulings-index.jsonl:118; docs/owner-rulings.md:934
   - holds the agent to: the player learns it in the world before it is assumed.
-- **E-people-differ-like-morrowinds** "I definitely do want the stuff about different people having recognizable personalities. Not caricatures per se, but across our people and across our places we want a range of personalities. Some of them, a small number, can be extreme. ... I don't want everybody to always speak in short plain lines because then they'll always just sound the same ... one of the issues with AI writing is that it's often too short ... too concise, and then it ends up being really confusing and hard to read. / 2026-12-11: Fix the rules that push sentences short, whilst keeping the spirit of what those rules were getting at ... get rid of the 12 word median restriction"
-  - 2026-12-05; docs/rulings-index.jsonl:264; owner, session, 2026-12-05; docs/owner-rulings.md
+- **E-people-differ-like-morrowinds** "I definitely do want the stuff about different people having recognizable personalities. Not caricatures per se, but across our people and across our places we want a range of personalities. Some of them, a small number, can be extreme. ... I don't want everybody to always speak in short plain lines because then they'll always just sound the same ... one of the issues with AI writing is that it's often too short ... too concise, and then it ends up being really confusing and hard to read. / [...]"
+  - 2026-12-05; docs/rulings-index.jsonl:260; owner, session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: people differ.
 - **E-no-gimmicks-in-dialogue** "Be very careful with these, as they can quickly become kind of stupid and gimmicky ... made somebody say 'my friend' in every single sentence ... that kind of thing also is going to come across as gimmicky and annoying. I just don't think Morrowind ever did this sort of thing ... I want our overall dialogue to feel like Morrowind's, basically. Or maybe also like Skyrim's ... It's like corny AI rubbish."
-  - 2026-12-05; docs/rulings-index.jsonl:265; owner, session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:261; owner, session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: no gimmicks.
-- **E-speaker-voice-rules** "a robber does not say "robbery""
-  - 2026-10-19; docs/rulings-index.jsonl:251; story/design/owner-bar.md:326
+- **E-speaker-voice-rules** "a robber does not say "robbery"
+  - 2026-10-19; docs/rulings-index.jsonl:247; story/design/owner-bar.md:326
   - holds the agent to: speaker voice rules.
 - **W-contractions-used** "I want contractions! We shouldn't have a rule against that. Almost everyone should use contractions, except in very formal settings or for particularly highbrow characters like daedra or gods."
-  - 2026-12-11; docs/rulings-index.jsonl:383; owner, chat, 2026-12-11; docs/owner-rulings.md
+  - 2026-12-11; docs/rulings-index.jsonl:379; owner, chat, 2026-12-11; docs/owner-rulings.md
   - holds the agent to: contractions.
 - **W-address-only-in-greeting** "addresses like 'outlander' or any others should only be in the greeting, not in each topic, I'm sure we've covered this in a rule."
-  - 2026-12-11; docs/rulings-index.jsonl:384; owner, chat, 2026-12-11; docs/owner-rulings.md
+  - 2026-12-11; docs/rulings-index.jsonl:380; owner, chat, 2026-12-11; docs/owner-rulings.md
   - holds the agent to: address only in greeting.
 - **W-nobody-counted** recorded as: "Fails overuse of 'nobody' rule again."
-  - 2026-12-11; docs/rulings-index.jsonl:385; owner, chat, 2026-12-11; docs/owner-rulings.md
+  - 2026-12-11; docs/rulings-index.jsonl:381; owner, chat, 2026-12-11; docs/owner-rulings.md
   - holds the agent to: nobody counted.
 - **W-answer-answers-its-prompt** recorded as: "Your judgment of these doesn't seem to have taken into account what the declared on-screen topic is that the player will select before hearing these responses."
-  - 2026-12-11; docs/rulings-index.jsonl:386; owner, chat, 2026-12-11; docs/owner-rulings.md
+  - 2026-12-11; docs/rulings-index.jsonl:382; owner, chat, 2026-12-11; docs/owner-rulings.md
   - holds the agent to: answer meets its prompt.
-- **W-comma-and-overused** "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules). Fix it. Different rootworm operators should have slight variants on something like 'it's 25 gold for the ride. Come back when you've got it', or 'The fare is 25 drakes. Come back when you can afford it', or 'You have 25 gold for the fare? No? Then you'd better have a good pair of boots for the walk'. Don't reuse any specifically, and the more idiomatic ones must only be used once (e.g. the pair of boots one). The point is, have a variety, and avoid the comma + and construction. / 2026-12-11: it should definitely never be used more than once across a person's whole set of dialogue lines. And it shouldn't be used at all for most people. it can be used by some people sometimes."
-  - 2026-12-07; docs/rulings-index.jsonl:340; owner, chat, 2026-12-07; docs/owner-rulings.md
+- **W-comma-and-overused** "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules). Fix it. Different rootworm operators should have slight variants on something like 'it's 25 gold for the ride. Come back when you've got it', or 'The fare is 25 drakes. Come back when you can afford it', or 'You have 25 gold for the fare? No? Then you'd better have a good pair of boots for the walk'. Don't reuse any specifically, and the more idiomatic ones must only be used [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:336; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: no comma-and habit.
-- **W-numbers-in-words-when-spoken** "Always spell out numbers in words when an NPC is speaking aloud (e.g., 'I'll pay you twenty septims,' or 'It happened three days ago'). Numerals like `20` break immersion in prose dialogue. ... Only use digits if an NPC is quoting an exact, awkward figure like a ledger total or specific date (e.g., '3E 427'). ... Numerals are acceptable in player choice boxes when paying or handing over exact amounts ... Journal Entries. Use numerals for exact counts, gold amounts, or dates when summarizing quest mechanics (e.g., 'I need to collect 20 saltrice'), or spell out small numbers under ten for narrative flow."
-  - 2026-12-11; docs/rulings-index.jsonl:381; owner, style-guide notes, 2026-12-11; story/design/owner-bar.md
+- **W-numbers-in-words-when-spoken** "Always spell out numbers in words when an NPC is speaking aloud (e.g., 'I'll pay you twenty septims,' or 'It happened three days ago'). Numerals like `20` break immersion in prose dialogue. ... Only use digits if an NPC is quoting an exact, awkward figure like a ledger total or specific date (e.g., '3E 427'). ... Numerals are acceptable in player choice boxes when paying or handing over exact amounts ... Journal Entries. Use numerals for exact counts, gold amounts, or dates when summarizing [...]"
+  - 2026-12-11; docs/rulings-index.jsonl:377; owner, style-guide notes, 2026-12-11; story/design/owner-bar.md
   - holds the agent to: numbers in words.
 - **W-old-lines-never-rewritten** "On dialogue, yes, leave all the previous lines as they are, they're not too bad. I don't ever want to rewrite them. Rulings apply to new dialogue going forward. And I have way more than three rules about dialogue!! We have a whole style guide, stuff about text rules, a bunch of things in skills..."
-  - 2026-12-20; docs/rulings-index.jsonl:455; owner, chat, 2026-12-20; docs/owner-rulings.md; story/design/owner-bar.md
+  - 2026-12-20; docs/rulings-index.jsonl:449; owner, chat, 2026-12-20; docs/owner-rulings.md; story/design/owner-bar.md
   - holds the agent to: old lines not rewritten.
 - **S-directions-walked-landmarks** "Agreed that these clearly need more landmarks. I am pretty sure I would miss it if I were just told 'a good walk east'. We need to be referencing specific landmarks and thinking through the journey step by step as the player will make it."
-  - 2026-12-06; docs/rulings-index.jsonl:295; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:291; owner, chat, 2026-12-06
   - holds the agent to: directions by walked landmarks.
-- **S-directions-complete-without-markers** "Throughout, it must be theoretically possible to complete all quests by following people's directions (which should get recorded in the journal), plus standard wayfinding things like road signs and in-game fast travel network, rather than just blindly following the quest markers. [...] when you're sent somewhere the quest giver just needs to tell you how to get there (if it's far away this should include fast travel option - like boat from X to y then to z then follow the road north etc - and an on-foot option), and for that to be recorded in your journal, and to be correct against the actual game/world. [...] the location you're going to could be a dialogue topic with other relevant people who you might expect to know about the place, so you can get supplementary directions from them too. [...] some initial quest-giver directions could be like 'ask around in stormhold for rumours of a cave nearby. You may need to grease some palms' [...] Earlier rulings about Morrowind style directions still stand. / 2026-12-06: For the first Helstrom visit in the main quest, they shouldn't tell you the on foot directions, they should just tell you to take the rootworm because the overland route is too dangerous for you right now."
-  - 2026-12-06; docs/rulings-index.jsonl:285; owner, chat, 2026-12-06
+- **S-directions-complete-without-markers** "Throughout, it must be theoretically possible to complete all quests by following people's directions (which should get recorded in the journal), plus standard wayfinding things like road signs and in-game fast travel network, rather than just blindly following the quest markers. [...] when you're sent somewhere the quest giver just needs to tell you how to get there (if it's far away this should include fast travel option - like boat from X to y then to z then follow the road north etc - and [...]"
+  - 2026-12-06; docs/rulings-index.jsonl:281; owner, chat, 2026-12-06
   - holds the agent to: directions work with markers off.
-- **S-ask-around-for-places** "Throughout, it must be theoretically possible to complete all quests by following people's directions (which should get recorded in the journal), plus standard wayfinding things like road signs and in-game fast travel network, rather than just blindly following the quest markers. [...] when you're sent somewhere the quest giver just needs to tell you how to get there (if it's far away this should include fast travel option - like boat from X to y then to z then follow the road north etc - and an on-foot option), and for that to be recorded in your journal, and to be correct against the actual game/world. [...] the location you're going to could be a dialogue topic with other relevant people who you might expect to know about the place, so you can get supplementary directions from them too. [...] some initial quest-giver directions could be like 'ask around in stormhold for rumours of a cave nearby. You may need to grease some palms' [...] Earlier rulings about Morrowind style directions still stand."
-  - 2026-12-06; docs/rulings-index.jsonl:286; owner, chat, 2026-12-06
+- **S-ask-around-for-places** "Throughout, it must be theoretically possible to complete all quests by following people's directions (which should get recorded in the journal), plus standard wayfinding things like road signs and in-game fast travel network, rather than just blindly following the quest markers. [...] when you're sent somewhere the quest giver just needs to tell you how to get there (if it's far away this should include fast travel option - like boat from X to y then to z then follow the road north etc - and [...]"
+  - 2026-12-06; docs/rulings-index.jsonl:282; owner, chat, 2026-12-06
   - holds the agent to: places can be asked about.
 - **S-asked-about-what-is-mentioned** "she should then have a dialogue topic added for you to ask about what the rootworm is, and she should tell you (and she gives 25 gold for the fare at that point)"
-  - 2026-12-06; docs/rulings-index.jsonl:306; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:302; owner, chat, 2026-12-06
   - holds the agent to: a mentioned thing can be asked about.
 - **D-journal-keeps-directions** "Also keep directions to the xanmeer (and other key quest places) in your journal; when I asked the rootworm person ... he gave me directions to the xanmeer but i forgot them and now can't get them from him again."
-  - 2026-12-19; docs/rulings-index.jsonl:439; owner, #131, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:434; owner, #131, 2026-12-19
   - holds the agent to: journal keeps directions.
 - **D-marsh-trade-names-from-lore** "Marsh trades - I don't really like these: Shellback, Reed-Stalker, Quick-Claw, Spell-Fang, Sap-Mender, Dusk-Scale. ... If you can't find real Argonia professions that fit the classes then go back to using the classic TES ones."
-  - 2026-12-19; docs/rulings-index.jsonl:440; owner, #131, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:435; owner, #131, 2026-12-19
   - holds the agent to: trade names from lore or classic.
 - **S-services-topic** "Also, add a services topic to standing standard town topics, so people can give you directions to them."
-  - 2026-12-08; docs/rulings-index.jsonl:350; owner, chat, 2026-12-08; story/design/owner-bar.md; docs/owner-rulings.md
+  - 2026-12-08; docs/rulings-index.jsonl:346; owner, chat, 2026-12-08; story/design/owner-bar.md; docs/owner-rulings.md
   - holds the agent to: services topic.
 - **B-lore-checked-first** "No lore claim without checking `story/lore/` and UESP first / 2026-11-19: You clearly have not checked the lore"
-  - 2026-11-19; docs/rulings-index.jsonl:129; docs/owner-rulings.md:1180
+  - 2026-11-19; docs/rulings-index.jsonl:127; docs/owner-rulings.md:1180
   - holds the agent to: lore checked first.
-- **S-named-person-topic** "2026-12-08: "Throughout, in cities and towns, if you ever hear someone's name in dialogue with someone, most other 'normal' people in the same place should gain a dialogue topic where you can ask them about who they are and where to find them. If they are linked to a hearing that has happened, the person could also tell you what they've heard about the outcome for that person, as a rumour." / When you've been given a specific person's name in a quest and told they're in a place (e.g. Helstrom), [...]"
-  - 2026-12-08; docs/rulings-index.jsonl:295; owner, chat, 2026-12-06
-  - holds the agent to: A heard person's name becomes a topic for most people in the place with where to find them.
 - **A-blocks-prove-once** "aim for a small set of blocks that combine into many quest dynamics, so proving each once ... proves every quest built from them"
   - 2026-11-05; docs/rulings-index.jsonl:12; docs/owner-rulings.md:18
   - holds the agent to: small set of quest blocks, prove each once, write and review first act before building blocks.
 - **A-quest-review-loop** recorded as: "the planner judges which findings matter and when the loop ends, not a reviewer finding nothing"
   - 2026-11-06; docs/rulings-index.jsonl:13; docs/owner-rulings.md:29
   - holds the agent to: quest review loops end on planner judgement; quests simply branched, lean on action.
-- **A-names-keep-canon** recorded as: "Names in general: keep what is lore and canon, drop what we invented that the owner has asked to be dropped; this is not put to him as a question again"
-  - 2026-11-23; docs/rulings-index.jsonl:40; docs/owner-rulings.md:173
-  - holds the agent to: keep canon names, drop invented ones he asked dropped; do not ask again.
 - **A-loading-fact-matches-world** recorded as: "A loading-screen fact is changed to match our world where the two disagree"
-  - 2026-11-20; docs/rulings-index.jsonl:55; docs/owner-rulings.md:306
+  - 2026-11-20; docs/rulings-index.jsonl:54; docs/owner-rulings.md:306
   - holds the agent to: change loading-screen facts to match our world.
-- **A-gideon-illusion-test** recorded as: "the gaoler's Illusion test ... takes a spell cast on him, such as Courage or Calm ... No new person was added."
-  - 2026-11-29; docs/rulings-index.jsonl:85; docs/owner-rulings.md:175
-  - holds the agent to: skill tests taught in-world through an existing person; no new person added.
 - **A-pickers-owner-ask-lists** recorded as: "MN01: no starter kit in the barge. Dralin says the player will need to look after themselves ... offers a pick of one"
-  - 2026-11-22; docs/rulings-index.jsonl:86; docs/owner-rulings.md:131
+  - 2026-11-22; docs/rulings-index.jsonl:85; docs/owner-rulings.md:131
   - holds the agent to: MN01 gives no starter kit; Dralin offers one pick.
 - **B-reviewers-uncapped** recorded as: "reviewers return every finding they need, no cap in any round; the 3NF story database is the single source of truth."
-  - 2026-11-06; docs/rulings-index.jsonl:89; docs/owner-rulings.md:542
+  - 2026-11-06; docs/rulings-index.jsonl:88; docs/owner-rulings.md:542
   - holds the agent to: reviewers return every finding, no cap; story database is the one truth.
-- **B-quests-name-skills** recorded as: "every quest uses named Skyrim skills ... and names which. Every main quest offers at least two ways through, each with different named skills / 2026-11-12: Different builds being able to complete main / 2026-11-26: Mysticism is not a school or a skill of ours"
-  - 2026-11-06; docs/rulings-index.jsonl:90; docs/owner-rulings.md:553
+- **B-quests-name-skills** recorded as: "every quest uses named Skyrim skills ... and names which. Every main quest offers at least two ways through, each with different named skills / 2026-11-12: Different builds being able to complete main / 2026-11-26: Mysticism is not a school or a skill of ours / 2026-12-29: Ok and fix the old rule! I literally asked you to do this in the first prompt in this session. I said the default should usually be that the puzzle is essential."
+  - 2026-11-06; docs/rulings-index.jsonl:89; docs/owner-rulings.md:553
   - holds the agent to: every quest names Skyrim skills; main quests two ways through; no Mysticism.
-- **B-no-fast-travel-promise** recorded as: "Fast travel from the map will be removed in time (not yet), so no place promises it."
-  - 2026-11-10; docs/rulings-index.jsonl:107; docs/owner-rulings.md:713
-  - holds the agent to: places promise travel network services, never map fast travel; main quest doable without it.
-- **B-who-dies-message** "only people who are essential for *major* quests get our version of the 'thread of prophecy' message if they die. / 2026-11-20: Killing a person the main quest cannot go on without shows our version of Morrowind's "thread of prophecy is severed" message; the journal never tells the player where to go instead"
-  - 2026-11-12; docs/rulings-index.jsonl:114; docs/owner-rulings.md:841
-  - holds the agent to: anyone can die; thread-of-prophecy message only for main or faction critical people.
-- **B-story-integrated-not-shoehorned** "I don't want the quests and story to feel like they're patched or shoehorned into that world, I want them to feel really naturally and deeply integrated with it / 2026-11-12: not "patched or shoehorned" into its world but "really naturally and deeply integrated with it""
-  - 2026-11-12; docs/rulings-index.jsonl:115; docs/owner-rulings.md:846
+- **B-story-integrated-not-shoehorned** "I don't want the quests and story to feel like they're patched or shoehorned into that world, I want them to feel really naturally and deeply integrated with it / 2026-11-12: not "patched or shoehorned" into its world but "really naturally and deeply integrated with it"
+  - 2026-11-12; docs/rulings-index.jsonl:113; docs/owner-rulings.md:846
   - holds the agent to: story grows from the new world's places and people, never patched in.
 - **B-review-loops-converge** recorded as: "you must not create circular issues ... get the feedback from all of them and make coherent sets of changes that resolve everything together"
-  - 2026-11-12; docs/rulings-index.jsonl:117; docs/owner-rulings.md:883
+  - 2026-11-12; docs/rulings-index.jsonl:115; docs/owner-rulings.md:883
   - holds the agent to: gather all reader findings, one coherent change set, check whole.
 - **B-factions-exciting** "They should be fun and intriguing and exciting and have drama and tension, all of their own / 2026-11-13: do you have to pickpocket somebody to get a key to break into their house to change something on a record"
-  - 2026-11-13; docs/rulings-index.jsonl:118; docs/owner-rulings.md:905
+  - 2026-11-13; docs/rulings-index.jsonl:116; docs/owner-rulings.md:905
   - holds the agent to: faction lines have drama and tension; no chores or paperwork; hand-made rank rewards.
 - **B-buildable-by-design** "if it's easy for a reader to tell this, it should be easy for the writer to know it as well ... Agents follow instructions, its instructions should clearly say how to design something buildable."
-  - 2026-11-13; docs/rulings-index.jsonl:121; docs/owner-rulings.md:946
+  - 2026-11-13; docs/rulings-index.jsonl:119; docs/owner-rulings.md:946
   - holds the agent to: design buildably from the known deliverable set, buildability check first.
 - **B-story-hooks-raw-material** recorded as: "The hooks are raw material, not canon: a writer may take, change or drop one"
-  - 2026-11-13; docs/rulings-index.jsonl:122; docs/owner-rulings.md:941
+  - 2026-11-13; docs/rulings-index.jsonl:120; docs/owner-rulings.md:941
   - holds the agent to: story hooks are raw material; fit stories to drafted places.
 - **B-choices-have-play-impact** recorded as: "'standing' is only as useful as what it unlocks/enables / 2026-11-13: what are the actual gameplay impacts? In terms of powers, rewards, abilities, unlocking fun stuff"
-  - 2026-11-13; docs/rulings-index.jsonl:123; docs/owner-rulings.md:966
+  - 2026-11-13; docs/rulings-index.jsonl:121; docs/owner-rulings.md:966
   - holds the agent to: every choice and ending states in-play gives and costs; items and gold first.
-- **B-main-plot-is-by-explorer-notes** recorded as: ""Talker" is not a build; builds are melee, ranged, stealth and magic in their mixes, stealth always paired."
-  - 2026-11-13; docs/rulings-index.jsonl:124; docs/owner-rulings.md:1000
+- **B-main-plot-is-by-explorer-notes** recorded as: "Talker" is not a build; builds are melee, ranged, stealth and magic in their mixes, stealth always paired."
+  - 2026-11-13; docs/rulings-index.jsonl:122; docs/owner-rulings.md:1000
   - holds the agent to: builds are melee, ranged, stealth, magic mixes; no talker build; short paragraphs.
 - **B-main-quest-start-and-information** "any player playing through our main quest always understands what's going on and has the information they need to make their own decisions about what to do next, at every milestone"
-  - 2026-11-17; docs/rulings-index.jsonl:125; docs/owner-rulings.md:1143
+  - 2026-11-17; docs/rulings-index.jsonl:123; docs/owner-rulings.md:1143
   - holds the agent to: player always has the information to decide what to do next; paper player tests it.
 - **B-quest-text-rules-2026-11-17** "You also overuse the passive voice ... You cannot fight a yard or a hall, you fight people or creatures in them. / 2026-11-17: you cannot fight a yard or a hall, you fight people or creatures in them"
-  - 2026-11-17; docs/rulings-index.jsonl:126; docs/owner-rulings.md:1082
+  - 2026-11-17; docs/rulings-index.jsonl:124; docs/owner-rulings.md:1082
   - holds the agent to: actor as subject; fight people not places; say in full who gave what.
 - **B-journal-and-quest-flow-rules** "The journal only records what the player learnt in the world, with a call to action; nothing is learnt from it. / 2026-11-18: "I'm to" is "overused" / 2026-11-18: your quest writing process needs to work through these edge cases / 2026-11-18: The marker should always be for the more 'obvious' main route"
-  - 2026-11-18; docs/rulings-index.jsonl:127; docs/owner-rulings.md:1166
+  - 2026-11-18; docs/rulings-index.jsonl:125; docs/owner-rulings.md:1166
   - holds the agent to: journal records learnt facts with call to action; out-of-order handled; no-stealth way; marker on obvious route.
-- **B-check-source-before-asking-place** recorded as: "every time you refer to something that requires something major of a source place, check that the source place has it, and say in brackets that you've checked it / 2026-11-17: start non-hostile"
-  - 2026-11-17; docs/rulings-index.jsonl:128; docs/owner-rulings.md:1104
-  - holds the agent to: check each major demand against its source; talkers and sellers start non-hostile.
 - **B-faith-in-faction-joining** recorded as: "joining a faction the story needs is the player's own choice, offered and never assumed; a refusal leaves the offer open / 2026-11-19: Joining a faction the story needs is the player's choice"
-  - 2026-11-19; docs/rulings-index.jsonl:132; docs/owner-rulings.md:1177
+  - 2026-11-19; docs/rulings-index.jsonl:130; docs/owner-rulings.md:1177
   - holds the agent to: joining a faction is the player's choice; refusal leaves offer open; rootworm open to payers.
-- **B-magic-rulings** recorded as: "One proposal, not option levels. Make much better use of the mod scene and curate rather than author / 2026-10-30: Magic is mostly covered by Magic Expanded; reuse it rather than build magic"
-  - 2026-11-29; docs/rulings-index.jsonl:134; docs/owner-rulings.md:1218
-  - holds the agent to: curate magic from mods; Skyrim's five schools; nothing levelled.
 - **C-journals-no-hand-holding** "A journal entry does not list the ways to do a thing: it says what must be got, where from, and that it is guarded; 'players will know for their build what their preferred approach will be'. / 2026-11-29: This is too much hand holding."
-  - 2026-11-29; docs/rulings-index.jsonl:144; docs/owner-rulings.md:1312
+  - 2026-11-29; docs/rulings-index.jsonl:142; docs/owner-rulings.md:1312
   - holds the agent to: journal names what, where, obstacle; no list of approaches.
 - **C-fight-yield-essential-only-during-fight** recorded as: "The fight's own quest makes the opponent and the player Essential, but only while the fight runs, so the beaten opponent yields instead of dying."
-  - 2026-11-29; docs/rulings-index.jsonl:148; docs/owner-rulings.md:1362
+  - 2026-11-29; docs/rulings-index.jsonl:146; docs/owner-rulings.md:1362
   - holds the agent to: yield fights make both Essential only while fight runs.
 - **C-quest-and-world-hygiene-rules** recorded as: "Every person's slot in a quest accepts a dead person... Every load door of ours names the walking mesh beside it... Text the player reads is plain ASCII."
-  - 2026-11-29; docs/rulings-index.jsonl:149; docs/owner-rulings.md:1352
+  - 2026-11-29; docs/rulings-index.jsonl:147; docs/owner-rulings.md:1352
   - holds the agent to: quest slots accept dead; load doors name navmesh; player text plain ASCII.
 - **C-quest-marker-plain-name** recorded as: "A quest marker on a place map shows a plain name and what it is there for, never an id."
-  - 2026-11-30; docs/rulings-index.jsonl:158; docs/owner-rulings.md:1483
+  - 2026-11-30; docs/rulings-index.jsonl:156; docs/owner-rulings.md:1483
   - holds the agent to: map quest markers show plain name and purpose, never id.
 - **D-spell-crafting-dropped** "It was always a nice to have for me rather than essential"
-  - 2026-12-02; docs/rulings-index.jsonl:207; docs/owner-rulings.md:1739
+  - 2026-12-02; docs/rulings-index.jsonl:204; docs/owner-rulings.md:1739
   - holds the agent to: spell crafting dropped.
 - **E-morrowind-bar** "beautiful storytelling, deep world building, compelling narrative lines, moral ambiguity, genuinely interesting conflict"
-  - 2026-11-12; docs/rulings-index.jsonl:210; story/design/owner-bar.md:10
+  - 2026-11-12; docs/rulings-index.jsonl:207; story/design/owner-bar.md:10
   - holds the agent to: quests and story at Morrowind level with minimal scripting.
 - **E-foundation-improved** "more Black Marsh, more exciting, less bureaucratic"
-  - 2026-11-06; docs/rulings-index.jsonl:211; story/design/owner-bar.md:17
+  - 2026-11-06; docs/rulings-index.jsonl:208; story/design/owner-bar.md:17
   - holds the agent to: old quests and factions are the foundation: more Black Marsh, exciting, less bureaucratic.
 - **E-treasure-hunt-theme** "like the film National Treasure! But with a better reason for doing the hunt"
-  - 2026-11-13; docs/rulings-index.jsonl:212; story/design/owner-bar.md:20
+  - 2026-11-13; docs/rulings-index.jsonl:209; story/design/owner-bar.md:20
   - holds the agent to: treasure hunt is main plot theme.
 - **E-blank-slate-player** recorded as: "The player is a blank slate drawn into the world's intrigue, never a chosen one"
-  - 2026-11-13; docs/rulings-index.jsonl:213; story/design/owner-bar.md:24
+  - 2026-11-13; docs/rulings-index.jsonl:210; story/design/owner-bar.md:24
   - holds the agent to: player a blank slate, never chosen one.
-- **E-explain-central-thing-early** "I'm an elder scrolls fan and I didn't know about them. I was a bit like... They're just trees?"
-  - 2026-11-13; docs/rulings-index.jsonl:214; story/design/owner-bar.md:26
-  - holds the agent to: show early why the Hist matters and how to know it.
 - **E-newplayer-clarity** "incredibly confusing"
-  - 2026-11-12; docs/rulings-index.jsonl:215; story/design/owner-bar.md:32
+  - 2026-11-12; docs/rulings-index.jsonl:212; story/design/owner-bar.md:32
   - holds the agent to: new player always understands what is going on.
 - **E-mystery-open** "The player works it out, never their employer"
-  - 2026-11-16; docs/rulings-index.jsonl:216; story/design/owner-bar.md:34
+  - 2026-11-16; docs/rulings-index.jsonl:213; story/design/owner-bar.md:34
   - holds the agent to: mystery stays open; player works it out.
 - **E-morally-grey-sides** "something fundamentally bad but for a good reason"
-  - 2026-11-16; docs/rulings-index.jsonl:217; story/design/owner-bar.md:36
+  - 2026-11-16; docs/rulings-index.jsonl:214; story/design/owner-bar.md:36
   - holds the agent to: likes morally grey sides with good reasons.
 - **E-no-talker-build** "no one is playing Skyrim purely for speechcraft"
-  - 2026-11-13; docs/rulings-index.jsonl:219; story/design/owner-bar.md:48
+  - 2026-11-13; docs/rulings-index.jsonl:216; story/design/owner-bar.md:48
   - holds the agent to: no talker build; Speech never assumed.
 - **E-faction-skill-leanings** "factions have their own build leanings"
-  - 2026-11-12; docs/rulings-index.jsonl:220; story/design/owner-bar.md:51
+  - 2026-11-12; docs/rulings-index.jsonl:217; story/design/owner-bar.md:51
   - holds the agent to: faction quests use faction skills.
-- **E-explain-once** recorded as: "A power or rule of the story is explained to the player once, at the point it matters"
-  - 2026-11-13; docs/rulings-index.jsonl:225; story/design/owner-bar.md:71
-  - holds the agent to: explain a story rule once.
 - **E-quest-uses-what-it-teaches** recorded as: "A faction quest that teaches a spell, a recipe or a thing has the player use it in that quest"
-  - 2026-11-16; docs/rulings-index.jsonl:228; story/design/owner-bar.md:85
+  - 2026-11-16; docs/rulings-index.jsonl:225; story/design/owner-bar.md:85
   - holds the agent to: what a quest teaches the player uses in it.
-- **E-eight-factions** recorded as: "Every other line is cut, the League among them"
-  - 2026-11-16; docs/rulings-index.jsonl:229; story/design/owner-bar.md:96
-  - holds the agent to: only the eight named factions joinable; retired names stay retired.
 - **E-rivals-in-conflict** "It's fun if they're in conflict with each other in various combinations"
-  - 2026-11-16; docs/rulings-index.jsonl:230; story/design/owner-bar.md:104
+  - 2026-11-16; docs/rulings-index.jsonl:227; story/design/owner-bar.md:104
   - holds the agent to: factions are rivals in set combinations.
-- **E-faction-names-grounded** recorded as: "Every Jel word in a name is attested and glossed / 2026-11-16: All factions should have well researched lore-grounded names appropriate for their region and culture and role in society and goals."
-  - 2026-11-16; docs/rulings-index.jsonl:231; story/design/owner-bar.md:107
-  - holds the agent to: faction names final; Jel words attested and glossed.
 - **E-detective-case-form** "three wrong at one rank and the player is put out"
-  - 2026-11-16; docs/rulings-index.jsonl:232; story/design/owner-bar.md:116
+  - 2026-11-16; docs/rulings-index.jsonl:229; story/design/owner-bar.md:116
   - holds the agent to: detective case needs evidence; three wrong ends rank.
-- **E-argonian-no-necromancy** recorded as: "To Argonians, raising and binding the dead is their own enslavement over again"
-  - 2026-11-16; docs/rulings-index.jsonl:233; story/design/owner-bar.md:125
-  - holds the agent to: Argonians treat necromancy as enslavement.
 - **E-journal-records-learned** "should never actually learn something *from* the journal"
-  - 2026-11-18; docs/rulings-index.jsonl:234; story/design/owner-bar.md:149
+  - 2026-11-18; docs/rulings-index.jsonl:231; story/design/owner-bar.md:149
   - holds the agent to: journal only records what was learned elsewhere.
 - **E-paper-playtest-no-new-beats** "This feels pointless"
-  - 2026-11-18; docs/rulings-index.jsonl:235; story/design/owner-bar.md:177
+  - 2026-11-18; docs/rulings-index.jsonl:232; story/design/owner-bar.md:177
   - holds the agent to: fix playtest findings plainly; no invented beats.
 - **E-branching-budget** recorded as: "earlier choices and endings do not change later quests' stages"
-  - 2026-11-06; docs/rulings-index.jsonl:236; story/design/owner-bar.md:198
+  - 2026-11-06; docs/rulings-index.jsonl:233; story/design/owner-bar.md:198
   - holds the agent to: earlier choices do not change later stages.
 - **E-every-stage-plain** recorded as: "The opening needs a quest stage and a journal entry for each thing to do next"
-  - 2026-11-08; docs/rulings-index.jsonl:237; story/design/owner-bar.md:201
+  - 2026-11-08; docs/rulings-index.jsonl:234; story/design/owner-bar.md:201
   - holds the agent to: every stage has journal entry and marker.
 - **E-opening-fast** recorded as: "The opening must not be slow"
-  - 2026-11-10; docs/rulings-index.jsonl:238; story/design/owner-bar.md:204
+  - 2026-11-10; docs/rulings-index.jsonl:235; story/design/owner-bar.md:204
   - holds the agent to: opening quick and small.
 - **E-walk-ahead-no** "scripting the divers to dive down and you follow them will be a pain"
-  - 2026-11-16; docs/rulings-index.jsonl:239; story/design/owner-bar.md:231
+  - 2026-11-16; docs/rulings-index.jsonl:236; story/design/owner-bar.md:231
   - holds the agent to: nobody walks ahead for the player to follow.
 - **E-plot-page-first** recorded as: "A line's plot is read by the owner as a short page"
-  - 2026-11-16; docs/rulings-index.jsonl:240; story/design/owner-bar.md:233
+  - 2026-11-16; docs/rulings-index.jsonl:237; story/design/owner-bar.md:233
   - holds the agent to: faction plot page read by him before quest records.
 - **E-visions-limited** "Visions are hard for us to create"
-  - 2026-11-17; docs/rulings-index.jsonl:241; story/design/owner-bar.md:257
+  - 2026-11-17; docs/rulings-index.jsonl:238; story/design/owner-bar.md:257
   - holds the agent to: visions are black screen text; staged scene only at main quest end.
 - **E-optional-needs-point** "What would be the point of doing either of these?"
-  - 2026-11-17; docs/rulings-index.jsonl:242; story/design/owner-bar.md:255
+  - 2026-11-17; docs/rulings-index.jsonl:239; story/design/owner-bar.md:255
   - holds the agent to: optional acts have a point and difference in play.
 - **E-seen-is-learned** "the journal records it ("someone is in the cage")"
-  - 2026-11-19; docs/rulings-index.jsonl:243; story/design/owner-bar.md:261
+  - 2026-11-19; docs/rulings-index.jsonl:240; story/design/owner-bar.md:261
   - holds the agent to: what player sees is journalled; no call-outs breaking sneak.
 - **E-free-travel** "unless the story needs a gate"
-  - 2026-11-19; docs/rulings-index.jsonl:244; story/design/owner-bar.md:267
+  - 2026-11-19; docs/rulings-index.jsonl:241; story/design/owner-bar.md:267
   - holds the agent to: rootworm and travel open to payers unless story needs a gate.
-- **E-extrapolation-not-invention** "Nothing invented from nothing"
-  - 2026-11-09; docs/rulings-index.jsonl:245; story/design/owner-bar.md:280
-  - holds the agent to: Gaps in lore are filled by logical extrapolation, one consistent story, true of the world.
-- **E-xeech-leel-state** "I just don't think they'd survive Umbriel"
-  - 2026-11-17; docs/rulings-index.jsonl:247; story/design/owner-bar.md:302
-  - holds the agent to: 4E 201: Xeech-Leel rule, An-Xileel fell with Umbriel; sales of people are sales of an Owing.
-- **E-morrowind-dialogue** "lines read as if they were Morrowind's / undated: Lines read as if they were Morrowind's, adapted to Black Marsh; the old written lines are not models. / 2026-10-27: Dialogue is unvoiced text, Morrowind-like in structure and style; the writing rules live in the `dialogue-write` skill"
-  - undated; docs/rulings-index.jsonl:248; story/design/owner-bar.md:317
-  - holds the agent to: Unvoiced Morrowind-manner dialogue, own personality and topics for everyone, never modelled on old BM&V lines.
-- **E-no-repeat-people** "People in one place do not repeat each other"
-  - 2026-11-10; docs/rulings-index.jsonl:249; story/design/owner-bar.md:321
-  - holds the agent to: No two people in a place share a sentence word for word.
 - **S-place-story-not-boring-lore-deep** "in terms of the 'story' of Helstrom and its conflicts, it is boring and doesn't feel very lore consistent. Do a deeper dive into the lore and vibe of Helstrom as a place"
-  - 2026-12-04; docs/rulings-index.jsonl:253; story/design/owner-bar.md:38
+  - 2026-12-04; docs/rulings-index.jsonl:250; story/design/owner-bar.md:38
   - holds the agent to: A place's story grows from a whole reading of its lore, quest rules and main plot.
 - **S-helstrom-story-parked** "Helstrom: ditch the central tension and story for now. We will come back to it later, as well as side quests. Keep everything else that makes it feel alive but we will properly author its stories and quests further down the line"
-  - 2026-12-05; docs/rulings-index.jsonl:255; story/design/owner-bar.md:44
+  - 2026-12-05; docs/rulings-index.jsonl:252; story/design/owner-bar.md:44
   - holds the agent to: Helstrom has no central story or side quests until the owner authors them.
 - **S-sick-hist-in-game** "the actual trees in the actual villages they say they are from will need to fall sick in game as well as the main quest progresses to fit with this. Bake this into the plan somewhere so it will get picked up without me remembering."
-  - 2026-12-05; docs/rulings-index.jsonl:257; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:254; owner, in session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: A village spoken of with a sick Hist has that tree built sick at the right main-quest stage.
 - **E-no-playtest-after-dialogue** "It's not necessary. The playtest has already been done with the gist of the dialogue in, so as long as the written dialogue delivers what the gist intended, then this will be fine"
-  - 2026-12-05; docs/rulings-index.jsonl:262; owner, session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:259; owner, session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: No paper playtest of written dialogue; writer checks each topic delivers its intent.
-- **E-no-identify-from-few-lines** "that might enforce exactly the sort of thing that I'm talking about with it becoming gimmicky. If you have to be able to tell what somebody's personality is ... concretely from one thing they say ... or even just three things they say ... that feels like it might push it in quite a gimmicky caricature direction"
-  - 2026-12-05; docs/rulings-index.jsonl:265; owner, session, 2026-12-05; docs/owner-rulings.md
-  - holds the agent to: No check rewarding identification of a speaker from a few lines.
 - **S-opening-one-topic-at-a-time** "Okeeh initial new game topics first needs to just be the one about your name, then your trade, then unlock the others"
-  - 2026-12-05; docs/rulings-index.jsonl:272; owner, session, 2026-12-05
+  - 2026-12-05; docs/rulings-index.jsonl:269; owner, session, 2026-12-05
   - holds the agent to: Opening: name topic, then trade topic, then others unlock.
 - **L-proof-holds-across-exercised-uniform-change** "The lead, for the owner under his order of 2026-12-05 ('complete authority to totally overhaul or rewrite any test suites, gates... or any other process equivalents... the outcomes I want remain the same'), his to overrule: a uniform one-field change to every person must not send 118 shapes back to the game."
-  - 2026-12-06; docs/rulings-index.jsonl:273; docs/owner-rulings.md:2102
+  - 2026-12-06; docs/rulings-index.jsonl:270; docs/owner-rulings.md:2102
   - holds the agent to: Lead's call, owner may overrule: a station proof holds across a builder change whose fields were hand-walked.
 - **A-no-quest-creatures-by-ashgate-landing** "Yeah just edit this out and leave the mudcrabs and crocodile further away (which I think was already done) so you don't get attacked in the camp or by the landing"
-  - 2026-12-06; docs/rulings-index.jsonl:277; docs/owner-rulings.md:2117
+  - 2026-12-06; docs/rulings-index.jsonl:274; docs/owner-rulings.md:2117
   - holds the agent to: No quest or hostile creature where it reaches Ashgate camp or landing.
 - **S-opening-spells-from-the-magic-plan** "The spells you get for naming magic skills or choosing a profession for magic skills in the opening: these should ideally be low level spells from our magic plan - I.e. not just generic 'flames' and healing or whatever, but from the list of more Argonian relevant magics that we've authored. Part of immersing you in the world immediately"
-  - 2026-12-06; docs/rulings-index.jsonl:278; docs/owner-rulings.md:2117
+  - 2026-12-06; docs/rulings-index.jsonl:275; docs/owner-rulings.md:2117
   - holds the agent to: Opening spells are from the native magic plan.
 - **S-core-exchange-first** "Like with Okeeh, some of dralin's topics should be in sequence, with the general ones only unlocked when you've been through the core sequence first. What other dialogue should be like that during quests too? Key shape to get right across currently authored quests and going forward. Am sure Skyrim does it"
-  - 2026-12-06; docs/rulings-index.jsonl:279; owner, session, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:276; owner, session, 2026-12-06
   - holds the agent to: Core exchange first: general topics unlock after the core sequence.
 - **S-initiative-leads** "Dralin's 'talk first' greeting seems to just say 'yes, Sera' then give you a topic for 'I came off the barge'. This feels odd. If someone is talking first to you then they should be leading the conversation. He should recognise you and be talking to you, not waiting for you to prompt him and tell him you came from the barge. generally, people who you would expect to be taking the initiative in the conversation (through quests or sometimes for other reasons I guess) should do so"
-  - 2026-12-06; docs/rulings-index.jsonl:280; owner, session, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:277; owner, session, 2026-12-06
   - holds the agent to: Who is expected to take the initiative opens the talk themselves.
 - **S-quest-topics-first** "(walk of MN02, reported by the lead) quest topics listed after the four place topics, so the menu must be scrolled to find them"
-  - 2026-12-06; docs/rulings-index.jsonl:281; walk of MN02, the lead, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:278; walk of MN02, the lead, 2026-12-06
   - holds the agent to: Quest topics head the dialogue menu.
-- **S-guards-attack-on-sight** "They should attack on sight. If they 'see you at the pouch' it means you were sneaking and then have been seen. I.e. they attack on sight: they couldn't see you, then they do, then they attack you. (2026-12-08:) Please remember that this camp is hostile! So the guards attack you on sight and you can't speak to them."
-  - 2026-12-06; docs/rulings-index.jsonl:282; owner, session, 2026-12-06; owner, chat, 2026-12-08
-  - holds the agent to: Hostile camp members attack on sight and cannot be spoken to.
 - **S-directions-varied-shapes** "I can see a writing issue straight away - overuse of the 'a good walk'/'a fair walk' format. This is like the problem we had with 'I'm to' earlier. We need to have a wider variety of different ways of expressing this, not just one or two all of the same shape (and don't just swap for one other thing because then that will be overused instead). Check Morrowind and Skyrim for inspiration and phrases."
-  - 2026-12-06; docs/rulings-index.jsonl:293; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:290; owner, chat, 2026-12-06
   - holds the agent to: Directions in many shapes, mostly by landmark; no overused phrase.
-- **S-mixed-routes-ask-there** "'No road and no boat or rootworm link the whole way' - that rings alarm bells for me. It shouldn't only have options for 'fast travel whole way', 'road whole way', or off road walk. It should be able to piece together directions from a combination of things. E.g. road south to x, then from there a boat to y, then a boat to z, then ask around (or then walk east until you hit a river, then follow the river south, etc) that sort of thing, whatever combination makes most sense. When going to minor [...]"
-  - 2026-12-06; docs/rulings-index.jsonl:296; owner, chat, 2026-12-06
-  - holds the agent to: Routes pieced from mixed legs; minor places via asking at the major one; vary Speech/bribe.
 - **S-directions-no-paces-compass-broad** "I overruled that paces thing, we don't actually want paces anywhere I don't think, pretty sure Morrowind never did. Compass directions are ok as broad brushstroke but rarely the whole set of directions (can be if close, like the hide west of the Weir for that quest, and broadly if far, e.g. 'it lies far to the north west of here' as long as there are then proper directions too). / 2026-11-08: Directions are Morrowind's: a route by real landmarks taken from the world (follow the shore, swim to [...]"
-  - 2026-12-06; docs/rulings-index.jsonl:297; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:294; owner, chat, 2026-12-06
   - holds the agent to: Directions by real landmarks; never paces; compass point only broad.
 - **S-landmarks-may-be-undrafted** "Also they can reference places that haven't been built yet as well, if they will be genuinely good landmarks/way points, as we will come on to build them later."
-  - 2026-12-06; docs/rulings-index.jsonl:298; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:295; owner, chat, 2026-12-06
   - holds the agent to: An undrafted place may be a landmark; the use is listed for its draft.
 - **S-way-out-known-where-you-stand** "Should say which road the Ushaan Camp road is as well - is it north, east, south, west? How will I know which one it is? Is there a sign? Consider this for all such directions."
-  - 2026-12-06; docs/rulings-index.jsonl:300; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:297; owner, chat, 2026-12-06
   - holds the agent to: Every road or way out is told so the player can pick it out; missing sign owed.
 - **S-one-way-out-per-route** "That sentence doesn't make sense to me. Do we have others like it too? Need rules about this. (on "Leave by the walks off the north road and follow the road south")"
-  - 2026-12-06; docs/rulings-index.jsonl:301; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:298; owner, chat, 2026-12-06
   - holds the agent to: One way out per route; one road per leg.
 - **B-no-tag-by-negation** "'You will go by the rootworm and no other way' - 'and no other way' is sort of annoying here for some reason, and I think I would find that shape of followup annoying everywhere so figure out a rule against it in the writing rules."
-  - 2026-12-06; docs/rulings-index.jsonl:302; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:299; owner, chat, 2026-12-06
   - holds the agent to: No emphatic tag by negation.
 - **S-street-pointed-out-not-named** "Directions in Helstrom - how would the player know which one market street is, or which way is 'up'? Same for 'climb the main street to its very head'. Same for asking about keel-ra, player wouldn't know which one market street is or hist road."
-  - 2026-12-06; docs/rulings-index.jsonl:303; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:300; owner, chat, 2026-12-06
   - holds the agent to: Point a street out by what is seen, not by its name.
 - **S-turn-side-when-climbing** "'and follow it uphill' wouldn't hurt to say if you're turning right or left to do this."
-  - 2026-12-06; docs/rulings-index.jsonl:304; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:301; owner, chat, 2026-12-06
   - holds the agent to: Say left or right when turning onto an uphill or downhill way.
 - **B-outsider-term-explained** "Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns. (approved rewrite) / 2026-12-11: The reader also will never know what 'the roll' is by itself, it should be 'work roll' or explained more fully."
-  - 2026-12-11; docs/rulings-index.jsonl:308; owner, chat, 2026-12-06
+  - 2026-12-11; docs/rulings-index.jsonl:305; owner, chat, 2026-12-06
   - holds the agent to: First telling of an unknown term explains it.
-- **B-responses-packed-to-measure** "count how Skyrim does it. Yours looks a little shorter than necessary. Presumably we will have some automated tool for this when doing it properly. / 2026-12-05: the Morrowind dialogue UI was very different, so it could fit a lot more text on screen at once … for ours, you would need to split a big chunk or wall of text out … 1 or 2 lines that come up at a time, like how Skyrim does it / 2026-12-06: Remember with all of these in the dialogue display they should be split so there's only ever a [...]"
-  - 2026-12-06; docs/rulings-index.jsonl:309; owner, chat, 2026-12-06
-  - holds the agent to: Answers split into one or two subtitle lines each; never shorten a sentence for the screen.
 - **S-mn04-approved-rootworm-text** "With the above sorted, approve, and update all relevant skills accordingly"
-  - 2026-12-06; docs/rulings-index.jsonl:310; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:307; owner, chat, 2026-12-06
   - holds the agent to: MN04 rootworm texts are owner-approved, applied as written.
 - **S-directions-never-walked-in-game** "I'm not sure about getting an agent to walk the directions that people give you in-game. I just think that harness will be too buggy in itself. I'm happy with the on-paper checks we've already done ... checking the directions against the world data. That is the case for everything to do with directions going forward. Don't make an agent walk them. / 2026-12-06: We shouldn't have an automated tool checking against the world anyway, it won't be able to get the nuance, just have agents check [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:313; owner, chat, 2026-12-07; docs/owner-rulings.md; story/design/owner-bar.md
+  - 2026-12-07; docs/rulings-index.jsonl:310; owner, chat, 2026-12-07; docs/owner-rulings.md; story/design/owner-bar.md
   - holds the agent to: Directions checked on paper only, never walked in game.
 - **S-quest-walk-is-the-block-proof** "if we're walking quests in the game anyway, then do we really need the proving ground at all? Aren't we kind of duplicating if we're testing something in the proving ground and then testing it on the actual quest as well? Why not just test it on the quest? / 2026-11-29: the quest blocks once owed are built as Skyrim's own quests build them, each with a station at the proving ground / 2026-11-29: A quest is built only from shapes a walk has proven, and a change to the builder or a generic script [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:314; owner, chat, 2026-12-07 (question); the lead's decision on his lean; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:311; owner, chat, 2026-12-07 (question); the lead's decision on his lean; docs/owner-rulings.md
   - holds the agent to: Quest walk is the block proof; proving ground only to narrow a fault.
 - **W-number-said-as-people-say-it** "'No 25 gold, no raft' sounds kind of dumb, no one would say 'no 25 gold' like that. It would be more like 'no gold, no raft' then specify the 25 as part of the next sentence."
-  - 2026-12-07; docs/rulings-index.jsonl:342; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:339; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Figures go where a speaker would put them, in words.
 - **D-dialogue-reviewed-off-game** "Re: hearing dialogue in game… I am pretty sure you shouldn't need to do an in-game walk to test this, you can have something review lines against their speaker, location, context etc off-game. In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks."
-  - 2026-12-07; docs/rulings-index.jsonl:343; owner, chat, 2026-12-07 (via the lead); docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:340; owner, chat, 2026-12-07 (via the lead); docs/owner-rulings.md
   - holds the agent to: Dialogue proven once per shape, then checked off game by code.
-- **P-karsh-naal-arrival-scene** "And actually the arrival scene sounds quite fun. Can't you make it so that if you are at this point in the main quest, whatever time you arrive the people are teleported into place and the scene automatically runs? As long as you are *undetected* by them, so you can sneak up and listen to it if you want. Then when the scene finishes they return to their normal routines from that point."
-  - 2026-12-08; docs/rulings-index.jsonl:347; owner, chat, 2026-12-08; docs/owner-rulings.md
-  - holds the agent to: Karsh-Naal arrival scene auto-plays when arriving undetected at that quest point.
-- **S-hearings-real-outcomes** "2026-12-09: "there's no point hearings playing when the player isn't there. It should be: * First time you go into the Xanmeer during hearing hours, the first one plays (as we'd already planned) * Then every subsequent time the player is there during hearing hours, if it's been at least 2 game days since the last one, the next one in the queue plays. We can have the game teleport the relevant parties there for it when the player enters the Xanmeer door. * Once they've all been played once, [...]"
-  - 2026-12-08; docs/rulings-index.jsonl:348; owner, chat, 2026-12-08; story/design/owner-bar.md; docs/owner-rulings.md
-  - holds the agent to: Hearings never repeat, have real in-game outcomes, can be asked about, understandable to a listener.
 - **S-leave-behind-a-fade** "If Sesk leaving is proving difficult, you could have it be one of those where after you complete the relevant bit of the conversation and she says farewell it fades to black and back and then she's gone (teleported off)"
-  - 2026-12-09; docs/rulings-index.jsonl:355; owner, chat, 2026-12-09 (F020, MN04); story/design/owner-bar.md; docs/owner-rulings.md
+  - 2026-12-09; docs/rulings-index.jsonl:352; owner, chat, 2026-12-09 (F020, MN04); story/design/owner-bar.md; docs/owner-rulings.md
   - holds the agent to: Someone leaving after a talk goes behind a fade.
 - **F-eye-of-argonia-art-no-review** "At the appropriate point, use our fal/tripo based approach to create and implement the eye of Argonia modules as discussed in the new art plan ... as required. I don't need to review it."
-  - 2026-12-19; docs/rulings-index.jsonl:441; owner, #131, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:437; owner, #131, 2026-12-19
   - holds the agent to: Eye of Argonia art made with Fal and Tripo, goes in without his review.
 - **A-rootworm-no-sap-pool** recorded as: "A rootworm does not come up through a Hist's sap pool ... If a stop needs a hole in the ground it is made as a local patch"
-  - 2026-11-20; docs/rulings-index.jsonl:54; docs/owner-rulings.md:294
+  - 2026-11-20; docs/rulings-index.jsonl:53; docs/owner-rulings.md:294
   - holds the agent to: rootworm stop is a mud patch with bubbles, never the sap pool.
 - **C-hidden-things-unseen-where-logic-needs** "It's not a blanket out of sight rule on everything, it's out of sight if logical for that to be a requirement. The minimum distance thing is a blanket rule though."
-  - 2026-11-30; docs/rulings-index.jsonl:160; docs/owner-rulings.md:1543
+  - 2026-11-30; docs/rulings-index.jsonl:158; docs/owner-rulings.md:1543
   - holds the agent to: minimum distance always; out of sight only where logic needs.
 - **S-creature-names-match-their-look** "the "spike ox" is clearly a triceratops! I think it's fine but call it a "Spike lizard" or something other different lore friendly name that more closely matches what it looks like"
-  - 2026-12-11; docs/rulings-index.jsonl:377; owner, chat, 2026-12-11
+  - 2026-12-11; docs/rulings-index.jsonl:374; owner, chat, 2026-12-11
   - holds the agent to: Creature names match their look; spike ox renamed.
 - **D-new-game-starts-ashgate** recorded as: "A new game starts at Ashgate Landing."
-  - 2026-12-02; docs/rulings-index.jsonl:209; docs/owner-rulings.md:1708
+  - 2026-12-02; docs/rulings-index.jsonl:206; docs/owner-rulings.md:1708
   - holds the agent to: new game starts at Ashgate Landing; menu plays our overture; no Bosmer follower.
 - **A-cheats-allowed-in-test** recorded as: "Cheats and shortcuts (god mode, item grants, teleports, setstage) are allowed whenever they make something easier to test"
   - 2026-10-28; docs/rulings-index.jsonl:18; docs/owner-rulings.md:91
   - holds the agent to: cheats and shortcuts fine to ease testing.
 - **S-player-settings-page** "2026-12-12: "Make default settings be quest markers off for when I come to my play (on map and in-play). Keep normal map markers for places on just quest markers off" / 2026-12-06: Find out if there is some inbuilt setting for toggling quest markers on/off. Same for map-based fast travel. If not, implement one for each so I can try it out. ... The 8 major cities should be marked on the map from the start so you've got something to aim for, but also give me a setting to turn that off as well / [...]"
-  - 2026-12-12; docs/rulings-index.jsonl:286; owner, chat, 2026-12-06, #118; chat, 2026-12-12; #128, 2026-12-15
+  - 2026-12-12; docs/rulings-index.jsonl:283; owner, chat, 2026-12-06, #118; chat, 2026-12-12; #128, 2026-12-15
   - holds the agent to: MCM page: quest markers and compass off by default, map never offers fast travel.
 - **S-start-in-third-person** "we want the game to start in third person and mostly be played in third person, so you need to have picked your race immediately."
-  - 2026-12-07; docs/rulings-index.jsonl:324; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:321; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: New game opens race screen at once, third person.
-- **C-design-brief-thought-through-by-lead** "Please just... Really think through all of this design work much better yourself please"
-  - 2026-12-01; docs/rulings-index.jsonl:167; docs/owner-rulings.md:1594
-  - holds the agent to: lead thinks design briefs through from the lore before design.
 - **S-next-places-in-main-quest-order** "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through."
-  - 2026-12-06; docs/rulings-index.jsonl:299; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:296; owner, chat, 2026-12-06
   - holds the agent to: Next places drafted in the order the main quest reaches or passes them.
 - **A-dialogue-iterated-on-own-branch** "we are doing this outside of the game work by the way, separate this as a different branch of work, don't let it block the game work - you and I will iterate the dialogue separately then put it in later"
-  - 2026-12-11; docs/rulings-index.jsonl:381; owner, chat, 2026-12-11; docs/owner-rulings.md
+  - 2026-12-11; docs/rulings-index.jsonl:378; owner, chat, 2026-12-11; docs/owner-rulings.md
   - holds the agent to: Dialogue iteration on its own branch, never blocking game work.
 - **an-introduction-first** "Heem jasa dialogue just goes straight into where are these strangers, no intros or anything."
-  - 2026-12-15; issue comments:1166; owner, #128
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
   - holds the agent to: a person's talk opens with an introduction, never straight on the quest matter.
 - **marker-shows-the-obvious-way** "The marker should always be for the more 'obvious' main route"
-  - 2026-11-29; story/design/owner-bar.md:198
+  - 2026-11-29; story/design/owner-bar.md:225
   - holds the agent to: a marker shows the obvious main route; the player finds the others.
 - **no-pointless-step** recorded as: "No pointless or buggy activity as a step (MQ05's tree climb was cut: #50)."
-  - undated; story/design/owner-bar.md:237
+  - undated; story/design/owner-bar.md:264
   - holds the agent to: no pointless or buggy act as a quest step.
-- **no-sailed-boats** "Call the wind - we've dropped the idea of sailable boats haven't we? So this spell should come out."
-  - 2026-11-29; issue comments:653; owner, #108
-  - holds the agent to: no boat the player sails, and no spell or line that supposes one.
 - **factions-heard-of-by-rumour** recorded as: "The factions the owner wants, their skills, how each is joined, their rivalries and their endings are in [the factions overhaul](../../docs/phases/nw-05c-factions-overhaul.md), in his words (OR 2026-11-16, story explorer notes). Each faction is heard of through rumours, which start a small quest to find it; a late point in a rival's line shuts its door."
-  - 2026-11-16; story/design/owner-bar.md:264
+  - 2026-11-16; story/design/owner-bar.md:293
   - holds the agent to: a faction is heard of by rumour, which starts a small quest to find it.
-- **factions-seated-in-every-city** recorded as: "Each line has about as many quests as a guild of Morrowind's or Skyrim's. Between them the factions have a seat or a branch in every major city (OR 2026-11-16)."
-  - 2026-11-16; story/design/owner-bar.md:126
-  - holds the agent to: a line has about as many quests as a Morrowind or Skyrim guild; the factions have a seat or branch in every major city.
-- **speakers-of-any-race** recorded as: "Speakers and players may be any of the ten races; address and manner vary by player race, faction and rank."
-  - undated; docs/owner-rulings.md:446
-  - holds the agent to: speakers and the player may be any of the ten races; address varies by race, faction and rank.
-- **arrival-moment-and-town-scenes** recorded as: "Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are taken, reopened by the owner's call for a study "covering absolutely all aspects" of a living place: each city's and town's arrival moment and two or three town scenes are a small quest of the one form (its `arrive` box, `scene` lines and `play_scene`, the place's own people as its cast), with no new block; unvoiced lines are timed by Fuz Ro D-oh and read as subtitles, which the play machine now [...]"
-  - 2026-12-02; docs/owner-rulings.md:1483
-  - holds the agent to: each city and town has its arrival moment and two or three overheard scenes, each a small quest of the one form.
 - **tone-melancholy-and-dignified** "melancholy and dignified province-wide, horror kept local"
   - 2026-08-24; docs/research/writing/owner-rulings-on-factions.md:271
   - holds the agent to: melancholy and dignified across the province; horror stays local.
@@ -1446,858 +1635,1041 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **umbriel-years-in-backstories** recorded as: "generational trauma from 4E 48 plays out in backstories and politics at the emotional distance our world in 2026 has from the First World War"
   - 2026-08-24; docs/research/writing/owner-rulings-on-factions.md:163
   - holds the agent to: the trauma of 4E 48 is as distant to people as the First World War is to us.
-- **no-companions** recorded as: "Stack low, lock high": tiers 1-3 freely stackable, tiers 4-5 mutually exclusive and "telegraphed before commitment"; "no companions anywhere"; the Reed's headline reward is "an informant network that marks things on the map"; one stronghold, phased, re-skinned by allegiance."
-  - 2026-08-26; docs/research/writing/owner-rulings-on-factions.md:213
-  - holds the agent to: no companions; one player stronghold.
 - **never-and-count-overused** "fails the 'overuse of never' rule ... "count" overuse is also very AI."
   - 2026-10-18; docs/research/writing/owner-rulings-on-factions.md:340
   - holds the agent to: "never" and "count" are not overused.
 - **portentous-line-cut** recorded as: "When a line feels portentous, cut it in half"
-  - undated; docs/research/writing/owner-rulings-on-factions.md:363
+  - undated; docs/research/writing/owner-rulings-on-factions.md:364
   - holds the agent to: a line that sounds portentous is cut down.
 - **real-morrowind-lines-as-model** recorded as: "verbatim real Morrowind lines matched to the speaker's race and personality are "the single most useful thing" for the writer."
   - 2026-10-18; docs/research/writing/owner-rulings-on-factions.md:360
   - holds the agent to: the writer works from real Morrowind lines matched to the speaker's race and manner.
-- **G-weirs-overhauled** "As part of the minor places reauthoring, re-do Teel-Fen Weir and Reed-Sill Weir, both are super boring, overhaul them completely in line with all of the principles for that reauthoring work as discussed. Again, give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know to make them unique and deliver what is needed for the main quest. They do not have to be weirs. Frankly there are too many weirs and they're all quite boring. Sort out any knock on impacts for quests and story stuff and anything else, I authorise you to make moderate changes to the bits of story and quests affecting those places."
-  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; newworld/places/rulings.jsonl too-many-weirs
+- **G-weirs-overhauled** "As part of the minor places reauthoring, re-do Teel-Fen Weir and Reed-Sill Weir, both are super boring, overhaul them completely in line with all of the principles for that reauthoring work as discussed. Again, give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know to make them unique and deliver what is needed for the main quest. They do not have to be weirs. Frankly there are too many weirs and they're all quite boring. Sort out any knock on [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:489; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
-- **A-undead-never-draugr** "Sort out the question about undead and draugr and whether they're too Nordic or not."
-  - 2026-12-24; docs/rulings-index.jsonl:493; owner, chat, 2026-12-24; docs/owner-rulings.md; decision 0006 point 7
-  - holds the agent to: no draugr anywhere; the dead are Bog Blights, tailed and Argonian skeletons, the bare skeleton and ghosts.
 - **tree-minders-know-nothing-of-dreamers** recorded as: "No tree-minder knows of the dreamers; the face of the reveal at the gate is Cuts-the-Old-Knot"
   - 2026-11-17; story/design/owner-bar.md:353; story/design/owner-bar.md; owner, #75
   - holds the agent to: no tree-minder's talk shows knowledge of the dreamers.
 - **B-no-companions** "no companions anywhere"
-  - 2026-08-26; docs/rulings-index.jsonl:490; owner decisions, 2026-08-26, "all three as recommended" (ESA 0028); docs/research/writing/owner-rulings-on-factions.md:213
+  - 2026-08-26; docs/rulings-index.jsonl:484; owner decisions, 2026-08-26, "all three as recommended" (ESA 0028); docs/research/writing/owner-rulings-on-factions.md:213
   - holds the agent to: nobody joins the player as companion or follower.
-- **P-main-quest-destinations-stand** "Also forgot something really important: I already reviewed and signed off the main quest storyline. I am fine with the early couple of weirs being reauthored as discussed but I don't want the other later main quest locations reauthored or changed. The minor places you pass through or by can be (as long as they still deliver what's needed, like boat services and whatever) but the actual destinations should not be / Similar for the major faction places too but not quite the same, I haven't signed [...]"
-  - 2026-12-24; docs/rulings-index.jsonl:503; owner, chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: a main quest's destination is never reauthored or renamed; a place passed through keeps what the quest needs of it.
+- **P-main-quest-destinations-stand** "One to overrule: previously I said don't change places that the main quest touches. I've changed my mind. Reauthor them too, just make them still provide what the quests need and achieve our goals about good level/dungeon/quest design etc in providing it. Give me something to compare the main quest touching places authoring side by side before and after so I can decide what I like to keep. / Don't update the story explorer and quest records yet (if they are affected), I want to know what the [...]"
+  - 2026-12-27; docs/rulings-index.jsonl:497; owner, #166; chat, 2026-12-24
+  - holds the agent to: A place that the main quest goes to may be reauthored, and still gives the quests all they need of it. It is written first as a proposal beside the place as it stands; its record, the quests and the story explorer change only after he has approved that place. A place already built stands. The most major places of each major faction that the main quest does not use are not reauthored, chosen by common sense; its lesser places may be. Ysan stays the stone giant.
+- **E-no-slavery-in-4e201** "does the lore support selling slaves? I thought we had ruled on no slavery in the province (we have abuse of the owing instead, and house Ulvarys as former slave owners profiting from the owing)."
+  - 2026-12-31; docs/rulings-index.jsonl:607; owner, chat, 2026-12-31
+  - holds the agent to: There is no slavery in the province in 4E 201: nobody is a slave, or is bought or sold. The Owing is what is abused, and House Ulvarys, who once owned slaves, profits from it (docs/design/the-owing.md).
+- **no-set-time-ago** "In general avoid referring to specific time periods ago as player could always have gone off and done something else for a while."
+  - 2027-01-01; docs/rulings-index.jsonl:623; owner, #169 and chat, 2027-01-01
+  - holds the agent to: No line, journal entry or note fixes a recent event at a set time ago (a month ago, last night, three days since): it says recently, or how it came about. Old history keeps its dates.
+- **W-no-only-or-last-claims** "on the only firm ground for miles" is an annoying AI writing pattern. Ban this sort of thing. "The only x for y" basically, or "the last x before y", or things like that. It's overused and almost always wrong anyway as you always seem to write it without actually checking if it's true."
+  - 2026-12-27; docs/rulings-index.jsonl:530; owner, #166 review page, 2026-12-27
+  - holds the agent to: No text says 'the only X for Y', 'the last X before Y', 'no other X' or the like. Say where the thing is and what is round it (lint B79).
+- **W-no-gone-in-a-day** "stopped in a day" is one of our banned constructions. I don't think the writing and text rules have been applied properly at all throughout this artifact."
+  - 2026-12-27; docs/rulings-index.jsonl:531; owner, #166 review page, 2026-12-27
+  - holds the agent to: 'Stopped in a day' and its like are banned (lint B80), and a proposal shown to him has had every writing rule applied to all of its text before he sees it.
+- **G-no-pithy-last-line** "And I've already banned these sorts of stupid AI phrases where the agent is trying to put a pithy little dramatic addendum on the end: 'Nobody asked me to carve that. I've carved it larger.'"
+  - 2027-01-02; docs/rulings-index.jsonl:657; owner, chat, 2027-01-02
+  - holds the agent to: No pithy or dramatic closing line on anything written, in the game or out of it: stop at the last fact (owner-bar).
+- **P-claims-checked-before-shown** "I deleted this as I don't think it is true: "The mound people do not let strangers on their bank". Check all these other reauthored places in the review for factual correctness of claims and edit any that are not backed up."
+  - 2026-12-27; docs/rulings-index.jsonl:534; owner, #166 review page, 2026-12-27
+  - holds the agent to: Every claim in a place's text about a people, a custom, a creature or the wider world is backed by the lore or the records before he sees it, or it is taken out.
+- **S-nesh-runners-room** "AI agents seem to be obsessed with bureaucracy and tallies and roles… It is not at all black marsh in vibe / Yes to the Runner Room thing. She'll need some dialogue topics you can ask about as well, for her to either uphold the cover story (if you haven't gotten to her in the main quest yet) or explain the 'Runner Room' name and cover story to you if you have joined the toh-reel-kah."
+  - 2026-12-05; docs/rulings-index.jsonl:268; owner, in session, 2026-12-05
+  - holds the agent to: Nesh-Deeka's cover is keeper of the city's runners in the Runners' Room of Helstrom's Xanmeer, never a tally-keeper; a cover or trade is never an office of counts, rolls or dues. Her topics (The Runners' Room, Your runners, Anything else) are gated on Toh-Reel-Ka membership: before, she upholds the cover with no wink; after, the same topics explain the name, the cover and the room's use.
+- **boatman-three-drinks** "That person's routine should be made such that they spend their evenings in a tavern/inn/place selling drink."
+  - 2027-01-01; docs/rulings-index.jsonl:624; owner, #169 and chat, 2027-01-01
+  - holds the agent to: One person in Truowa takes the player to the island: evenings only, in a drinking place, over three drinks of any alcohol, then they're followed to their boat on foot, confirmed, and player, person and boat go over behind a fade. Left too long, they go back to their ordinary day and needn't be persuaded again. This quest may lead the player on foot although the quest ceiling otherwise has nobody do so.
+- **Q-faction-starts-with-built-homes** "Implement the "starts" of each of the major factions that are based in places we have already completely built or will have built by the end of this session (I.e. only do this for ones based in somewhere already built). ... Implement up to and including each of  them being joinable, but don't implement their quests yet beyond that."
+  - 2027-01-02; docs/rulings-index.jsonl:661; owner, #131, 2027-01-02
+  - holds the agent to: Each major faction whose home is built is made joinable in the way its approved story line says, up to and including the joining; none of its later quests is built with it.
+- **Q-riddle-starts-built-with-their-main-quest** "The riddle side quests off the main quest that reward you with items that help with the final fight - when do they start? Their starts need to be built as part of building each main quest going forward - should happen without me needing to remember or tell agents to do it."
+  - 2027-01-02; docs/rulings-index.jsonl:662; owner, #131, 2027-01-02
+  - holds the agent to: The start of each riddle side quest (main-plot, section 6) is built with the main quest it follows; the quest skills and a check ask for it, so that nobody has to remember.
+- **quest-knowledge-is-read** "I'm imagining reading stone tablets and slabs, maybe some books and/or old parchment scrolls or notes or whatever. All needs to be embedded in the quest stages/milestones so the player has to find them. / Ten things sounds like a lot to find and read? Five feels better. Just the five stone tablets for the essential info and then more optional flavour in the smaller things?"
+  - 2027-01-01; docs/rulings-index.jsonl:626; owner, chat, 2027-01-01
+  - holds the agent to: Where a quest sends the player into a dungeon to learn something, main quest 5 first of all, they learn it by reading as well as by looking. A few things, about five, hold everything essential, and each is a milestone of the quest, so it has to be found: in Xal-Bok the five stone tablets. Smaller things to read (notes, scrolls, scratches on a table) are optional flavour: no stage, objective or later talk waits on one. This stands beside the rule against papers and lists elsewhere: these are old [...]
+- **G-carvings-are-a-solemn-record** "Also it doesn't make sense for them to be like letters from the carver… this place is recording the history/mythology of the eye and the root right? It wouldn't be written like that, it would be written as a sombre record of the myth, not like it's a letter or using the first person."
+  - 2027-01-02; docs/rulings-index.jsonl:656; owner, chat, 2027-01-02
+  - holds the agent to: Words that a people carve to record their history or a myth are a solemn record in the third person; only letters, diaries and notes speak as one person (owner-bar; dungeon guide, section 1, "Something to read").
+- **G-dungeon-quests** "some dungeons will be places the main quest sends you to (I am going to reauthor the main quest to send you to more of these) or a faction quest does, or even just some minor questline. So how do we handle that?"
+  - 2026-12-30; docs/rulings-index.jsonl:579; owner, chat, 2026-12-30
+  - holds the agent to: The dungeon guide says how a dungeon and the quest that sends the player there fit together, by who sends them: nobody, a small quest, a faction or the main quest. The owner will rewrite the main quest to send the player to more dungeons.
+- **G-dungeon-people-race-and-gender** "In general a lot of these games describe people as "the man". These designs should always intentionally think through who are the people there and what races and genders they are and describe them as such (an Argonian woman, an imperial man, etc)."
+  - 2027-01-01; docs/rulings-index.jsonl:616; owner, chat, 2027-01-01
+  - holds the agent to: Every person in a design has a race and a gender chosen on purpose from who would be in that place, and is introduced by them ("an Argonian woman", "an Imperial man"), never as "the man" (dungeon guide, section 1; the reviewer checks each person).
+- **G-dungeon-people-for-the-player** "Named people need to be introduced (update guide, reviewer should check for this too). And think from player's perspective, is this person hostile, if so then they can't talk to me, what do I care about, does it matter why they're there, are they just another fight or something else?"
+  - 2026-12-31; docs/rulings-index.jsonl:592; owner, chat, 2026-12-31
+  - holds the agent to: Every person in a dungeon is written from the player's side: hostile or not, whether they can be talked to, what they're worth, and why they're there only if it matters; anybody named is introduced wherever they're mentioned, and most enemies have no name (dungeon guide, section 1).
+- **G-dungeon-no-false-mystery** "the diver's warning should break off mid-sentence" err why??"
+  - 2026-12-31; docs/rulings-index.jsonl:606; owner, chat, 2026-12-31
+  - holds the agent to: A person who would tell the player something says it plainly; nothing is cut off or held back only to seem mysterious.
+- **G-main-quest-dungeons-sealed** "Xal-Bok should also be sealed if you try to go there outside the main quest. Same for all main quest dungeons. Put that in the guide."
+  - 2027-01-02; docs/rulings-index.jsonl:654; owner, chat, 2027-01-02
+  - holds the agent to: Every dungeon that the main quest goes into, Xal-Bok among them, is sealed until the main quest sends the player there: no way in by any means, for a reason they can see, opened by the stage that sends them and open for good after that (dungeon guide, section 1, "The player can come at any time, with anything").
+- **G-small-details-by-the-journal** "Also with small things that you are supposed to notice (like "The same cut rope is painted on the back of her hand") I am not sure we actually can deliver that in game. I think instead it would be like, when you walk over/close to her body, your journal updates and it records that detail as if you've seen it, or something. Update the guide and reviewer skill if relevant as appropriate."
+  - 2027-01-02; docs/rulings-index.jsonl:655; owner, chat, 2027-01-02
+  - holds the agent to: Nothing rests on the player seeing a detail too small for the screen. A small thing that tells the story is written in the journal as they come up beside it. A puzzle's clue or a trap's sign is made big enough to see, and never given by the journal. A key or a lock says its sign in its name (dungeon guide, section 1, "Only count on what the player can really see"; asked by dungeon-walkthrough and quest-review).
+- **mn05-dungeon** "drop the current version of this entirely, strip it out and replace it."
+  - 2027-01-01; docs/rulings-index.jsonl:620; owner, #169 and chat, 2027-01-01
+  - holds the agent to: Main quest 5 is a medium sized major dungeon (D2) in a new Xanmeer on the former Basket Willow island in Lake Ulaish, where the player uncovers old knowledge of the Eye: what it is, that it can heal or destroy greatly, the kind of place it's in and that an ancient terrible power guards it. What the seal is stays unknown. Nesh-Deeka then gives the aim. All is written and designed now; nothing is built in the game yet.
+- **argonian-order-join** "a small quest to gather some specific ingredients and make a healing potion"
+  - 2026-11-16; docs/research/writing/owner-rulings-on-factions.md:159; his words
+  - holds the agent to: Argonian order join: a tree minder gives a gather-and-make-potion quest
+- **chainbreakers-join** "each has their own unique story" (some legitimate debt, many abused); a story leads to "a specific farm/plantation (with quest marker)"
+  - 2026-11-16; docs/research/writing/owner-rulings-on-factions.md:182; his words
+  - holds the agent to: Chainbreakers join through working people each with their own story, leading to a marked farm
+- **chainbreakers-succeed-twin-lamps** "I already ruled that the Chainbreakers are a more militant/interventionist successor/sister organisation to the Twin Lamps"
+  - 2026-11-23; https://github.com/jtattersall09403/skyrim-argonia/issues/91#issuecomment-7092904623,401; his words
+  - holds the agent to: Chainbreakers written as militant successor/sister to the Twin Lamps
+- **detectives-join** "Joining: simple, just go sign up at their headquarters, you're useful to them because you don't have a cultural 'side' or family/factional ties."
+  - 2026-11-16; docs/research/writing/owner-rulings-on-factions.md:111; his words
+  - holds the agent to: detectives are joined by signing up at headquarters
+- **imperial-merchants-join** "rivals of the pirates ... Joining: simple, sign up at headquarters. Jobs: you're buying & selling things (and perhaps using speech or bribery on customs officials), smithing goods to be traded ... protecting shipping and taking down smugglers. Speech, heavy armour, smithing, block, one and two handed. Climax is invading the pirate island in Topal Bay ... stronghold for the player and a Ravens Rock style settlement building post-game."
+  - 2026-11-16; docs/research/writing/owner-rulings-on-factions.md:143; his words
+  - holds the agent to: merchants are joined by signing up at headquarters
+- **necromancers-join** "fronted by a supposedly reputable dunmer in Thorn. If you talk to them when you have conjuration above a certain level (not high, maybe 20) then they ask you to demonstrate your skills ... send you somewhere to some secret-ish place"
+  - 2026-11-16; docs/research/writing/owner-rulings-on-factions.md:148; his words
+  - holds the agent to: Dunmer necromancers are joined by a conjuration demonstration
+- **pirates-join** "an unarmed fight ... at some point they yield and you accept"
+  - 2026-11-16; docs/research/writing/owner-rulings-on-factions.md:136; his words
+  - holds the agent to: pirates are joined through a coastal bar brawl until they yield
+- **thieves-join** "Join: first time you steal something, next time you rest somewhere, partway through your rest is interrupted and you wake up to find someone from the thieves guild in the room with you, who opens forced dialogue (non excitable), saying your actions have been noted and there is a place for you in a new family if you want it - give you a note with directions and a key or a password or something). Then fade to black and then back in and they've disappeared. New quest starts to follow the note, [...]"
+  - 2026-11-16; docs/research/writing/owner-rulings-on-factions.md:77; his words
+  - holds the agent to: how the thieves faction is joined
+- **shadowscales-join** "Shadowscales: sneak, lockpicking, archery, one handed, light armour, illusion (invisibility, muffle, chamaeleon, diversion, night eye and similar). Rivals of thieves and lamps. Join: how does this work in Skyrim/oblivion? I remember one of them you get visited after you murder someone, but that's too similar to our thieves one above. Some other fun way to join? Choice point: side with the thieves to take down the lamps and rule as a joint criminal underworld, or side with the lamps to end [...]"
+  - 2026-11-16; docs/research/writing/owner-rulings-on-factions.md:94; his words
+  - holds the agent to: Shadowscales join: some fun way unlike the thieves one, not murder then visit
+- **overheard-scenes-make-sense** "With the hearings you can overheard as a player, it is very important that they must actually make sense to a player listening to them with very little context! Or at least, with the amount of context that we know they have at that point in the game ... This should be built into the skill for overheard scenes. Also should be designed so that the flow of conversation makes sense logically"
+  - 2026-12-09; story/design/owner-bar.md:436; his words
+  - holds the agent to: an overheard scene makes sense to a listener with the context they have then, and flows logically
+- **vary-quest-titles** recorded as: "Vary the quest title structures and styles: almost all the main quest ones are 'the [something]'. Read a bunch of Skyrim ones for inspiration."
+  - 2026-12-27; docs/owner-items.jsonl:450; record
+  - holds the agent to: quest titles vary in structure and style, not mostly 'the [something]'
+- **read-owner-bar-before-quest-work** "I know I've ruled on the thing about player skill use and bureaucracy before for example so it's odd you'd missed that"
+  - 2026-11-13; memory/read-all-owner-rulings-on-quests.md:10; his words
+  - holds the agent to: read story/design/owner-bar.md whole before quest, story or dialogue work
+- **faction-words-read-whole** recorded as: "His words on each faction (skills, how it is joined, its rival, its choice and its ending) are in the factions overhaul and are read whole before a faction is written. Every earlier ruling of his on factions [...] is gathered with its source in owner-rulings-on-factions."
+  - 2026-11-16; story/design/owner-bar.md:111; record
+  - holds the agent to: read docs/phases/nw-05c-factions-overhaul.md and docs/research/writing/owner-rulings-on-factions.md whole before writing a faction (start included)
+- **quests-on-a-world-kept-current** recorded as: "A change to how quests are put onto the world updates [quests-on-a-world](docs/design/quests-on-a-world.md) and the quest skill it touches in the same commit, written as the clean recipe, never as history."
+  - -; CLAUDE.md:53; record
+  - holds the agent to: a change to how quests are put onto the world updates quests-on-a-world and the quest skill in the same commit
+- **mn05-implement-and-save-repair** "Record everything that's owed from this in terms of actual work required in-game to implement everything (completely and fully, so I can play it all through, including repairing my save) and to strip out the old Mn05"
+  - 2027-01-01; docs/owner-rulings.md:2903; his words
+  - holds the agent to: the new MN05 implemented in full so he can play it through, his save repaired, the old MN05 stripped out (the "don't implement yet" half was for that session)
+- **mn05-answers-and-aim** "what is "the eye"? What is it for? Why are the unbound cutting trees and putting the grey paste called "the seal" in? Why does cuts-the-old-knot want sap to make a draught, and what does it have to do with the eye? MN05 must answer all of these except the stuff about the seal." / "you can surmise that cuts the old knot is collecting sap to make a powerful draught so she can defeat the ancient power and take the eye. You report back to Nesh-Deeka [...] You must find the eye and the root [...]"
+  - 2027-01-01; docs/owner-rulings.md:2905-2907; his words
+  - holds the agent to: MN05 answers every opening question but the seal, ends on Nesh-Deeka's aim, and leaves the player knowing what MN06's start needs
+- **mn05-way-to-island** "If you talk to them anywhere else about getting to the island, they tell you you're crazy and to come and speak to them at the drinking place in the evening if you want to hear stories (they should also give you directions to where that is). If you speak to them in the evening and ask about the island, they say they'll tell you stories about it if you buy them a drink (you can give them any alcoholic drink you already own, or buy them from the drink seller). Then you progress through a topic [...]"
+  - 2027-01-01; docs/owner-rulings.md:2908; his words
+  - holds the agent to: boat Helstrom to Truowa, townsfolk answer about the island; boatman drinks (owned or bought from the seller): 1 rumours and refusal, 2 history, too dangerous, 3 afraid, takes offence and agrees; Basket Willow place removed
+- **owing-seen-in-the-world** "Where do we see the owing in action? And abuse of it. It's a pretty major institution and key theme of one of the big factions. We need to see it - people doing hard labour work (various types of jobs) who you can talk to about it and about their backstory (see the Chainbreakers storyline for how you join the faction related to this too). Extent to which the institution is being abused should be linked to the region and culture as well - check the lore. What have we already authored on this? [...]"
+  - 2026-12-27; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8121298013; his words
+  - holds the agent to: places (Truowa too) show people labouring under an Owing who can be talked to; extent of abuse follows region and culture
 
-## 7. Taking a kit city into the world (91)
+## 7. Taking a kit city into the world (113)
 
-- **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
-  - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26
-  - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
-- **I-rooms-as-full-as-skyrims-walls-designed** "Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures." / (2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it / (2026-12-25) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached" / (2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault / (2026-12-25) "Your measures taken from Skyrim are super basic, just percentages. Sure that gives us amounts for streets and open spaces but tells us very little qualitative or interesting"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md
-  - holds the agent to: every room and street taken in is measured, whatever its use; the place is not stated at 90 while one is at fault. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
-- **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is absolutely critical we have good framerates everywhere so we need to be confident that our approaches will work across all places we're building. / (of taking those two places' cost as the budget) weeeeelll no not quite, I think frame rate is capped at 60fps in Skyrim? Those places might actually be light enough that in theory it could go beyond 60 and is capped, if you see what I mean? They might actually be lighter than they could be. So our new places probably could be heavier and still get to 60fps or whatever our target is"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated. (Same day: "do we need any rerun or rebuild stages at all ever??? In my mind, we are just building a world and building places in it, and when we need to make edits to that world we make them? ... I get it for some things like tests, checking that edits we make don't break anything, but we don't need to do rebuilding or remaking things surely?"; "LOD - presumably [...]"
+  - 2026-12-26; docs/rulings-index.jsonl:518; owner, chat; docs/owner-rulings.md (2026-12-26: what is built stays built)
+  - holds the agent to: nothing built is made again from its inputs; a change is an edit that names its part and leaves the rest byte for byte; checks run only over what changed and never remake; any claim that something must be made again is refused, and one that it must be checked whole is met with the measurement.
+- **I-rooms-as-full-as-skyrims-walls-designed** "The wall dressing in those images looks kind of just like bad interior design? Could do with some research on interior design for wall dressing and factor in! For interiors that you would expect should have interior design that is, obviously not like wild caves and dungeons and whatever. Use your common sense. And yeah overall a bit sparse. / Bookshop looks sparse too. Lots of these furnished interiors do tbh. / Furnishing only working on Gideon's rooms?? Every room everywhere was looking too [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:500; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md; chat, 2026-12-25
+  - holds the agent to: a street, quay, square or yard is dressed to the measured figure of Skyrim's own of its kind; a place with bare streets is not at 90 outside. A bar taken from Skyrim says, beside any amount, what is there and how it is arranged (groupings, what each kind of building has outside, what tells a story, variety, focal points), as patterns to author from and questions an inspector asks.
+- **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:496; owner, chat, 2026-12-24; docs/owner-rulings.md; place-kit-finish; docs/design/skyrim-asset-methods.md
   - holds the agent to: the frame rate of Helstrom and Jal-Veesa is the target; stay inside the measured budget as you model, with the shared cost check; never build first and cut later.
 - **P-every-part-of-a-kit-seen** "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:493; owner, chat, 2026-12-24; docs/owner-rulings.md; place-kit-session
   - holds the agent to: one clean picture of every district, outwork, outlying building and room, read by a reader with no brief; what looks basic is cured before the hand-over.
 - **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:492; owner, chat, 2026-12-24; docs/owner-rulings.md; place-source
   - holds the agent to: look in the register's rocks first, reuse what looks right, else make one by Skyrim's methods and give it its row the same push.
-- **F-ground-fixed** recorded as: "The province's ground is a fixed base, never regenerated unless the owner asks, and every ground change is a local patch; a world rebuild runs only when the owner asks."
-  - 2026-11-22; docs/rulings-index.jsonl:3; CLAUDE.md (How we build: world-build); owner 2026-11-11, 2026-11-22
+- **A-doors-as-designed** "2026-12-10, of a player arriving through a door turned to face it: "This has happened a lot. Sort it out in the skill, please." / 2026-12-09: "every building we place should either be something that was never designed to have a door in the first place, like an open tent or a platform tower or whatever; or something that *was* designed to have a door. (We don't want "closed" buildings that are un-enterable). If they had a loaddoor in their original game/mod, then we should keep it with exactly [...]"
+  - 2026-12-09; docs/rulings-index.jsonl:26; owner, chat, 2026-12-09; docs/owner-rulings.md (Doors as their buildings were designed); place-doors; tools/places/draft/doors.py
+  - holds the agent to: the kit's own doors, never refitted; no closed un-enterable building.
+- **A-layout-planned-whole** recorded as: "there is no blanket rule of sinking houses until their decks are low, nor of keeping the source's heights"
+  - 2026-11-20; docs/rulings-index.jsonl:73; docs/owner-rulings.md:414
+  - holds the agent to: plan sinking and seating for the whole layout, no blanket rule.
+- **C-places-by-hand-not-script** "place drafters/builders *must* be working mostly 'by hand' (and iteratively) not by blind script. That goes for the street network/town planning too. / 2026-11-20 (#80): Place-drafting agents get eyes and hands in the studio's own 3D scene ... a set of steps becomes an automated pipeline only once it is proven by hand"
+  - 2026-11-29; docs/rulings-index.jsonl:144; docs/owner-rulings.md:1327
+  - holds the agent to: layouts and town plans worked by agent looking in 3D, never blind script; furnishing excluded.
+- **C-art-judged-beside-skyrim** "an agent do edit work in a loop with its Skyrim equivalent side by side and with visual inspection in each iteration"
+  - 2026-12-01; docs/rulings-index.jsonl:164; docs/owner-rulings.md:1570
+  - holds the agent to: paint textures beside the Skyrim comparator by eye each round; never one flat colour.
+- **C-trade-signs-by-fal-with-held-reference** "generate them with fal but use the held spiral design as the reference style image / 2026-12-01: These are rubbish"
+  - 2026-12-01; docs/rulings-index.jsonl:166; docs/owner-rulings.md:1619
+  - holds the agent to: trade signs made by Fal edited from held reference, hand finished.
+- **G-banners-made-by-opus-or-fal** "If we need new banners btw generally I am happy for opus 5.6 to make them custom as required rather than always having to go through fal."
+  - 2026-12-24; docs/rulings-index.jsonl:495; owner, chat, 2026-12-24; docs/owner-rulings.md; banner-make
+  - holds the agent to: a new banner's mark may be drawn by the Opus agent itself or generated with Fal; the rest of banner-make stands.
+- **C-approved-banners-change-on-his-word** "I approve that final set of faction banners!"
+  - 2026-12-01; docs/rulings-index.jsonl:169; docs/owner-rulings.md:1677
+  - holds the agent to: the nine faction banners are final.
+- **D-bethesda-approach-design-studies** "really didn't feel intentionally designed... nothing like the quality of Bethesda's"
+  - 2026-12-02; docs/rulings-index.jsonl:202; docs/owner-rulings.md:1777
+  - holds the agent to: approaches, main streets, drop-offs designed from study of Bethesda.
+- **D-hanging-signs-both-options** "Yes please try that option too and compare"
+  - 2026-12-03; docs/rulings-index.jsonl:205; docs/owner-rulings.md:2020
+  - holds the agent to: hanging signs built still and swaying for his comparison.
+- **S-xanmeer-city-seat** "It feels like it should be an important seat of power building, or something other major thing like one of Vivec's cantons, and/or play some general important role in the lore of the city and in the player's journey/experience of the game (like the Jarl's seats in Skyrim). We will add side quests later but I want it integrated in the city properly from now"
+  - 2026-12-05; docs/rulings-index.jsonl:253; docs/owner-rulings.md
+  - holds the agent to: A city's great building is its seat with people, hours, services, designed into the whole city.
+- **S-discs-trades-banners-factions-no-town-mark** "I can confirm they *are* the spiral. We don't have specific markers or banners per town. Discs are for trade signs, banners are for factions (and some banners for trade signs too)."
+  - 2026-12-05; docs/rulings-index.jsonl:256; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - holds the agent to: Discs are trade signs by the trade's door; banners are factions'; no town marks; spiral disc never placed.
+- **G-new-building-trials-are-judged-by-results-then-the-ruling-changes** "Delete our old "no new art" rule, give opus complete freedom to develop and iterate new kits as needed. Any new kits must use the Skyrim approaches to developing high quality high performance assets / I am planning to largely abandon the "source place" type approach and go for custom built kits going forward."
+  - 2026-12-23; docs/rulings-index.jsonl:406; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: New kit buildings go into real places; Skyrim asset approaches; custom kits over source places.
+- **A-bmv-last-source** "the Black Marsh and Varlenwood mod isn't actually very good, so if any of these pieces that we're talking about have been used elsewhere in a different mod, then use those as the primary source first, and only look at BM and V if the piece isn't used somewhere in a different mod. / 2026-12-14 (#125): "Ysan source - is it from the BM&V mod? Most source places from there aren't very good."
+  - 2026-12-08; docs/rulings-index.jsonl:343; owner, chat, 2026-12-08; docs/owner-rulings.md; newworld/places/rulings.jsonl; place-plan, place-adapt, place-dressing, place-rooms, place-doors
+  - holds the agent to: BM&V is the last source for how a piece is used and for places.
+- **A-no-missing-texture-hide** recorded as: "A piece is never hidden by pointing it at a missing texture: the game draws that as a lilac block"
+  - 2026-11-22; docs/rulings-index.jsonl:34; docs/owner-rulings.md:151
+  - holds the agent to: hide pieces properly, never with a missing texture.
+- **A-banner-crosshair-names** "always, when you point the crosshair at a banner, it should say what it is (e.g. 'The Xeech-Leel' for a Xeech-Leel banner, or 'General trader' for one of those trader banners), without the 'Activate' bit of the popup. Check we've got this in the skill(s)." Then: "'Banner of the Xeech-Leel' is better actually"
+  - 2026-12-07; docs/rulings-index.jsonl:327; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: Banners and signs show their name under the crosshair, no Activate.
+- **A-mod-banners-replaced-levy-is-the-rulers** "'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:328; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: Mod banners replaced like for like with our own; levy flies the ruler's banner.
+- **B-city-no-hostiles-no-jail** recorded as: "A city has no hostile occupants unless it has dungeon-like interiors ... A native Argonian place has no jail"
+  - 2026-11-10; docs/rulings-index.jsonl:105; docs/owner-rulings.md:717
+  - holds the agent to: no hostiles inside a city unless dungeon-like interiors; native Argonian places have no jail.
+- **A-seat-by-sinking** recorded as: "A piece is seated by sinking it into the ground; nothing is "extended" to reach it"
+  - 2026-11-20; docs/rulings-index.jsonl:51; docs/owner-rulings.md:282
+  - holds the agent to: seat by sinking, never extend anything.
+- **G-giovesse-two-sources** "Giovesse source needs to be updated to include a ruined imperial castle as well as the hamlet. Can give it two sources, both to be used, one for the hamlet one for the imperial castle (if we can't source a good ruined one then use a non-ruined castle/tower and have the agent dress it as abandoned) / later: I want Gideon to be walled btw; change Gideon's place record and data and any other necessary places to update it to match what we are building in that repo - the repo contains 'the place as [...]"
+  - 2026-12-18; docs/rulings-index.jsonl:386; owner, chat, 2026-12-14; owner, #128 comment 7840969346, 2026-12-18
+  - holds the agent to: Giovesse (hamlet and ruined castle) built from the city kit, no source.
+- **P-tsonac-placed-by-hand-round-xanmeer-and-hist-square** "I approve Tsonac placed by hand round a Xanmeer-and-Hist square"
+  - 2026-12-14; docs/rulings-index.jsonl:403; owner, chat, 2026-12-14
+  - holds the agent to: Tsonac placed by hand round Xanmeer-and-Hist square, stone never thatch.
+- **P-boat-boarded-by-activated-door** "MN05: automatically entered the boat when I walked to the end of the pier. Shouldn't happen, should require me to get on the boat and activate the door."
+  - 2026-12-18; docs/rulings-index.jsonl:419; owner, #128 item 74, 2026-12-18
+  - holds the agent to: Boats boarded only by activating door on board.
+- **A-places-not-clones** recorded as: "Where two places share a source, part of each one's hand adaptation is making it its own"
+  - 2026-11-21; docs/rulings-index.jsonl:62; docs/owner-rulings.md:352
+  - holds the agent to: places sharing a source are made distinct.
+- **streets-like-real-cities** "Helstrom (and cities generally) - layout and town planning needs to be structured around streets and paths and alleys and ways and open areas/squares/plazas/courtyards etc, like real cities. I saw quite a few houses in helstrom that seemed to be quite randomly placed, or with entrances just opening onto the back of another building, or in little clusters which might have been nice but with no clear path to them or connection to the main streets, etc."
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
+  - holds the agent to: a city is planned round streets, lanes and squares; no entrance opens on another building's back.
+- **ways-in-lead-somewhere** "Banners and totems frame a path that looks initially like it should go into the city, but it stops after a few yards! goes straight into heavy grass/groundcover. In fact couldn't find any streets or lanes or paths at all anywhere in the city."
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
+  - holds the agent to: a way in and every street is plain to see on the ground and leads somewhere.
+- **cliff-inside-a-place** recorded as: "A cliff or steep bank inside a place, for instance down to one of our channels, is not in itself a fault: it is allowed where it is made to look good, faced with cliff and rock pieces (Tropical Skyrim's among them); it is a fault only where it looks obviously broken, such as a bare wall of stretched ground (2026-11-21, #80)."
+  - 2026-11-21; docs/owner-rulings.md:317
+  - holds the agent to: a cliff or steep bank inside a place is faced with rock; a bare wall of stretched ground is a fault.
+- **kit-notes-are-not-his-word** recorded as: "[Kit labels are not his words](kit-labels-are-not-his-words.md) — the kit's pitch names and briefs are its agents' notes; decide by his rules (built things first), never by 'you reserved it'"
+  - undated; memory/MEMORY.md:99
+  - holds the agent to: a kit's own pitch names and briefs are its agents' notes; decide by his rules, what is built first.
+- **sign-board-fits-the-building** "And wouldn't we want different underlying sign board models for different architectures anyway? Presumably it wouldn't make sense to have the same sign board for a mud hut and a tent and an Imperial customs house and a Dunmer merchant? Do we really need to generste new signs for all of these anyway rather than use ones available from vanilla/tropical Skyrim/mods anyway? Create a table: the different architectural styles that will be used in our game (the actual ones, based on the pieces we [...]"
+  - 2026-12-01; https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7304212843; owner, #94
+  - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
+- **A-interiors-new-built-like-carried** recorded as: "a room made entirely new from a building kit ... takes the lighting, sound and flags of one cell of the same mod and none of that cell's contents"
+  - 2026-11-29; docs/rulings-index.jsonl:83; docs/owner-rulings.md:193
+  - holds the agent to: new rooms take one cell's lighting and sound, none of its contents; furnishing placed by code.
+- **inside-matches-outside** "Singing house interior needs to be swapped to one that fits it's exterior, currently is linked to wrong thing I think, big cavern network with no people or dressing. Tree minder's hall interior also felt wrong - wrong size/shape and very bare. Do an audit of all Helstrom interiors - which ones are obviously wrong (size, shape, type, etc) for their exteriors, and which have not yet been hand designed/dressed by agents per our interior skills? Sort these out. And figure out where bed placement is [...]"
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
+  - holds the agent to: a building's inside matches its outside in size, shape and kind, and is furnished.
+- **C-signs-count-is-drafters-judgment** "the default should be think about the place at every scale and holistically and use your judgment to decide what it needs"
+  - 2026-12-01; docs/rulings-index.jsonl:168; docs/owner-rulings.md:1665
+  - holds the agent to: no default or quota of signs and banners; judgement place by place.
+- **D-guards-kit-kept-fix-proven-piece** "Guards yes obviously don't revert back to the broken gear."
+  - 2026-12-04; docs/rulings-index.jsonl:201; docs/owner-rulings.md:2044
+  - holds the agent to: keep guard kit; fix only a proven faulty piece; never revert to broken gear.
+- **S-named-person-topic** "2026-12-08: "Throughout, in cities and towns, if you ever hear someone's name in dialogue with someone, most other 'normal' people in the same place should gain a dialogue topic where you can ask them about who they are and where to find them. If they are linked to a hearing that has happened, the person could also tell you what they've heard about the outcome for that person, as a rumour." / When you've been given a specific person's name in a quest and told they're in a place (e.g. Helstrom), [...]"
+  - 2026-12-08; docs/rulings-index.jsonl:292; owner, chat, 2026-12-06
+  - holds the agent to: A heard person's name becomes a topic for most people in the place with where to find them.
+- **B-no-fast-travel-promise** recorded as: "Fast travel from the map will be removed in time (not yet), so no place promises it."
+  - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:713
+  - holds the agent to: places promise travel network services, never map fast travel; main quest doable without it.
+- **people-active-in-every-place** "Have NPCs activities and active animations been planned? In Ashgate, they're all just standing around doing nothing apart from one person who sort of has their arms out horizontally or something weird. Study skyrim **in depth** for how all of this is done, design our equivalent, and implement it for all places (now and going forward). Study across the full breadth of skyrim places not just a couple."
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
+  - holds the agent to: every person has things to do with active animations, as Skyrim's do; nobody stands about idle.
+- **factions-seated-in-every-city** recorded as: "Each line has about as many quests as a guild of Morrowind's or Skyrim's. Between them the factions have a seat or a branch in every major city (OR 2026-11-16)."
+  - 2026-11-16; story/design/owner-bar.md:131
+  - holds the agent to: a line has about as many quests as a Morrowind or Skyrim guild; the factions have a seat or branch in every major city.
+- **arrival-moment-and-town-scenes** recorded as: "Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are taken, reopened by the owner's call for a study "covering absolutely all aspects" of a living place: each city's and town's arrival moment and two or three town scenes are a small quest of the one form (its `arrive` box, `scene` lines and `play_scene`, the place's own people as its cast), with no new block; unvoiced lines are timed by Fuz Ro D-oh and read as subtitles, which the play machine now [...]"
+  - 2026-12-02; docs/owner-rulings.md:1477
+  - holds the agent to: each city and town has its arrival moment and two or three overheard scenes, each a small quest of the one form.
+- **C-quest-and-world-hygiene-rules** recorded as: "Every person's slot in a quest accepts a dead person... Every load door of ours names the walking mesh beside it... Text the player reads is plain ASCII."
+  - 2026-11-29; docs/rulings-index.jsonl:147; docs/owner-rulings.md:1352
+  - holds the agent to: quest slots accept dead; load doors name navmesh; player text plain ASCII.
+- **C-quest-marker-plain-name** recorded as: "A quest marker on a place map shows a plain name and what it is there for, never an id."
+  - 2026-11-30; docs/rulings-index.jsonl:156; docs/owner-rulings.md:1483
+  - holds the agent to: map quest markers show plain name and purpose, never id.
+- **S-sick-hist-in-game** "the actual trees in the actual villages they say they are from will need to fall sick in game as well as the main quest progresses to fit with this. Bake this into the plan somewhere so it will get picked up without me remembering."
+  - 2026-12-05; docs/rulings-index.jsonl:254; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - holds the agent to: A village spoken of with a sick Hist has that tree built sick at the right main-quest stage.
+- **A-rootworm-no-sap-pool** recorded as: "A rootworm does not come up through a Hist's sap pool ... If a stop needs a hole in the ground it is made as a local patch"
+  - 2026-11-20; docs/rulings-index.jsonl:53; docs/owner-rulings.md:294
+  - holds the agent to: rootworm stop is a mud patch with bubbles, never the sap pool.
+- **C-hidden-things-unseen-where-logic-needs** "It's not a blanket out of sight rule on everything, it's out of sight if logical for that to be a requirement. The minimum distance thing is a blanket rule though."
+  - 2026-11-30; docs/rulings-index.jsonl:158; docs/owner-rulings.md:1543
+  - holds the agent to: minimum distance always; out of sight only where logic needs.
+- **W-no-day-insect-requirement** "8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
+  - 2026-12-26; docs/rulings-index.jsonl:520; owner, chat
+  - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
+- **F-ground-fixed** recorded as: "The province's ground is a fixed base, never regenerated unless the owner asks, and every ground change is a local patch."
+  - 2026-11-22; docs/rulings-index.jsonl:3; owner 2026-11-11, 2026-11-22; docs/owner-rulings.md
   - holds the agent to: province ground never regenerated; local patches.
 - **A-ground-minimal-change** recorded as: "A place's ground is changed as little as possible ... where the words are only cosmetic, the record, quest or story prose is changed to fit what is there"
   - 2026-11-22; docs/rulings-index.jsonl:32; docs/owner-rulings.md:136
   - holds the agent to: smallest ground change.
 - **L-world-plants-fixed-base** recorded as: "The lead, for the owner under his order of 2026-12-05 to make decisions for him, his to overrule, from his 'it would be madness to re-place everything else' and his ground rule 'a fixed base, never regenerated unless the owner asks, every change a local patch'."
-  - 2026-12-06; docs/rulings-index.jsonl:275; docs/owner-rulings.md
+  - 2026-12-06; docs/rulings-index.jsonl:271; docs/owner-rulings.md
   - holds the agent to: world plants are a fixed base.
-- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated."
-  - 2026-12-26; docs/rulings-index.jsonl; owner, chat
-  - holds the agent to: nothing built is made again from its inputs; a change is an edit that names its part and leaves the rest byte for byte; checks run only over what changed and never remake; any claim that something must be made again is refused, and one that it must be checked whole is met with the measurement.
 - **A-no-place-moved-root-cause** recorded as: "No place is moved: where a record clashes with the ground, the record changes. Fixes are made at the root cause"
-  - 2026-11-19; docs/rulings-index.jsonl:44; docs/owner-rulings.md:259
+  - 2026-11-19; docs/rulings-index.jsonl:43; docs/owner-rulings.md:259
   - holds the agent to: places not moved.
 - **S-record-gives-way-to-built** "can we safely just change the record whilst delivering the quest's core needs? If so we should always do that as it's much cheaper than changing what's built"
-  - 2026-12-05; docs/rulings-index.jsonl:269; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:265; owner, in session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: the record gives way to what is built.
 - **A-complete-consistency** recorded as: "Complete consistency is the standing goal and every agent works by it from the start, never finding out at the end"
-  - 2026-11-21; docs/rulings-index.jsonl:66; docs/owner-rulings.md:362
+  - 2026-11-21; docs/rulings-index.jsonl:65; docs/owner-rulings.md:362
   - holds the agent to: records, lore, quests, people agree.
 - **A-build-from-promises** recorded as: "A place is built starting from what its record, people and quests promise, not audited for promises only at the end"
-  - 2026-11-22; docs/rulings-index.jsonl:34; docs/owner-rulings.md:143
+  - 2026-11-22; docs/rulings-index.jsonl:33; docs/owner-rulings.md:143
   - holds the agent to: build from what record and quests promise.
 - **A-quest-things-first-positions** recorded as: "A quest's people and things at a place get first positions in every place draft without being asked"
-  - 2026-11-19; docs/rulings-index.jsonl:50; docs/owner-rulings.md:275
+  - 2026-11-19; docs/rulings-index.jsonl:49; docs/owner-rulings.md:275
   - holds the agent to: quest things built first and checkable.
 - **C-navmesh-judged-on-what-player-meets** recorded as: "a place's walking mesh is judged on what a player meets."
-  - 2026-11-29; docs/rulings-index.jsonl:150; docs/owner-rulings.md:1391
+  - 2026-11-29; docs/rulings-index.jsonl:148; docs/owner-rulings.md:1391
   - holds the agent to: walking mesh judged on what a player meets.
 - **S-no-reach-judged-in-game** "Beware of this shape of thing going forward (walk agents claiming something is unreachable on foot just because they can't find a way to it), they are not reliable sources of evidence for that kind of check and other tools should be used instead. That's why I want them to mostly move around by console. Make this hold going forward. Not just by messaging them now, by whatever will hold - agent definitions, skill recipes, whatever."
-  - 2026-12-07; docs/rulings-index.jsonl:317; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:313; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: reach by tool.
 - **P-every-place-has-a-map-marker** recorded as: "Yes of course fill! ... Do it sensibly based on what each place is. And fold into the work on designing new icons."
-  - 2026-12-11; docs/rulings-index.jsonl:374; owner, chat, 2026-12-11; newworld/places/rulings.jsonl every-place-has-a-map-marker; c9f95594f
+  - 2026-12-11; docs/rulings-index.jsonl:370; owner, chat, 2026-12-11; newworld/places/rulings.jsonl every-place-has-a-map-marker; c9f95594f
   - holds the agent to: map marker.
 - **A-place-work-reads-its-uesp-page-first** "Also for place skills, if the place has a UESP page (we have a UESP dump locally I think and lore dossiers and you can find online) then it should be read in addition to the place record (and any other relevant info) before work on it starts."
-  - 2026-12-15; docs/rulings-index.jsonl:414; owner, #128, 2026-12-15
+  - 2026-12-15; docs/rulings-index.jsonl:410; owner, #128, 2026-12-15
   - holds the agent to: UESP page and dossier read first.
-- **D-wildlife-insects-birds-at-places** "2026-12-10: "Let's call the insect row closed." / 2026-12-10: "but there aren't supposed to be wild animals inside towns and cities? (Can be some domesticated of course if appropriate)" / 2026-12-10: "'five planned kinds that have no animals.' Just drop them from the plan." / 2026-12-10: "Should behavior be what the mod creator authored for it? Which I imagine itself will usually have been based on a variant of Skyrim. Sometimes I suppose we might want to override the mod author, but you should check what the mod author's behavior was and then make that choice intentionally, not unintentionally." / 2026-12-10: "our density should be higher generally, as our province is more lush and tropical. Use a reasonable ratio for ours to Skyrim for each cell based on its local climate and ecology (e.g. dense jungle probably high ratio than open grassland area, that's just one example)" / 2026-12-10: "not just on the ways, I mean across the province in general - don't you get this? We have a whole ecology and wildlife plan and set of research that this is supposed to be based on. I am saying from my last walk it felt like it hadn't been implemented as I went to a load of spots and couldn't find the benign animals (otters and turtles and a whole tonne of other things are supposed to be there, locally and regionally tailored)." / Calm animals - I never said I need to see them at each place! Insects and birds yes fine. But the other calm animals I was asking about were always those that we have designed to be in the countryside between places. / 2026-10-30: A creature from a mod is used as its mod designed it"
-  - 2026-12-10; docs/rulings-index.jsonl:358; owner, chat, 2026-12-10; docs/owner-rulings.md; newworld/places/rulings.jsonl
+- **D-wildlife-insects-birds-at-places** "2026-12-10: "Let's call the insect row closed." / 2026-12-10: "but there aren't supposed to be wild animals inside towns and cities? (Can be some domesticated of course if appropriate)" / 2026-12-10: "'five planned kinds that have no animals.' Just drop them from the plan." / 2026-12-10: "Should behavior be what the mod creator authored for it? Which I imagine itself will usually have been based on a variant of Skyrim. Sometimes I suppose we might want to override the mod author, but you should [...]"
+  - 2026-12-10; docs/rulings-index.jsonl:354; owner, chat, 2026-12-10; docs/owner-rulings.md; newworld/places/rulings.jsonl
   - holds the agent to: no wild animals in towns.
 - **C-hostiles-not-in-friendly-places** recorded as: "Hostile people and creatures are never placed in or right beside a friendly place: it 'renders it not actually friendly'."
-  - 2026-11-30; docs/rulings-index.jsonl:160; docs/owner-rulings.md:1487
+  - 2026-11-30; docs/rulings-index.jsonl:157; docs/owner-rulings.md:1487
   - holds the agent to: no hostiles in or beside friendly places.
-- **B-atlas-republished-with-records** recorded as: "The Atlas is republished whenever the place records change"
-  - 2026-11-17; docs/rulings-index.jsonl:131; docs/owner-rulings.md:1129
-  - holds the agent to: Atlas republished with records.
-- **A-doors-as-designed** "2026-12-10, of a player arriving through a door turned to face it: "This has happened a lot. Sort it out in the skill, please." / 2026-12-09: "every building we place should either be something that was never designed to have a door in the first place, like an open tent or a platform tower or whatever; or something that *was* designed to have a door. (We don't want "closed" buildings that are un-enterable). If they had a loaddoor in their original game/mod, then we should keep it with exactly that door in exactly the sitting that it was used there. It should essentially be treated as part of the wider building mesh: always kept exactly as it is *relative* to the building/wall/broader thing it is part of. (So if the building is moved, or swapped, or it's in an interior that is swapped, the door goes with it and the new one comes in from what was swapped in). Never swap them out, for Nordic reasons or otherwise. Rules about building seating and sinking should be applied to the building, with the door moved with it. If this results in part of the door sunk underground, and if that was what happened in its source game/mod, so be it. People have designed these buildings with their doors so let's just use them as designed everywhere." / 2026-12-07: I'm also seeing a lot of doors that have a shape that doesn't match their arches/frames in the building. Why so much door trouble??? Surely buildings should be using whatever doors ship with them? This really shouldn't be this hard. Do we have a door specific skill? sort of feels like we should have one, and something should review all the door work we've done and bring it up to scratch (obeying the skill editing rules) / 2026-12-07: For doors, I do want agents to keep hand building places, but they can decide as they go to use measurement tools, which feels like they will be important for doors (for seating - gaps around edges, whether they're sunk or too high or too far forward or back or the wrong size or shape for the frame/arch, etc). / 2026-12-08: please do not create more work for anything unless it does hit that level [obviously visually broken] / the walk will judge any doorway that looks blocked - and this must be *badly* blocked for it to need us to work on it / Door depth issues - do fix those - and the 'opening wider than the door' issues and the overlap. Xanmeer and headroom, leave those. The Xanmeer doors being larger than others doesn't sound like a problem at all to me. But doors not being wide enough or sunk too deep in the wall or standing proud of it are a problem."
-  - 2026-12-09; docs/rulings-index.jsonl:26; owner, chat, 2026-12-09; docs/owner-rulings.md (Doors as their buildings were designed); place-doors; tools/places/draft/doors.py
-  - holds the agent to: doors paired, never refitted.
-- **A-layout-planned-whole** recorded as: "there is no blanket rule of sinking houses until their decks are low, nor of keeping the source's heights"
-  - 2026-11-20; docs/rulings-index.jsonl:74; docs/owner-rulings.md:414
-  - holds the agent to: plan sinking and seating for the whole layout, no blanket rule.
-- **C-places-by-hand-not-script** "place drafters/builders *must* be working mostly 'by hand' (and iteratively) not by blind script. That goes for the street network/town planning too. / 2026-11-20 (#80): Place-drafting agents get eyes and hands in the studio's own 3D scene ... a set of steps becomes an automated pipeline only once it is proven by hand"
-  - 2026-11-29; docs/rulings-index.jsonl:146; docs/owner-rulings.md:1327
-  - holds the agent to: layouts and town plans worked by agent looking in 3D, never blind script; furnishing excluded.
-- **C-art-judged-beside-skyrim** "an agent do edit work in a loop with its Skyrim equivalent side by side and with visual inspection in each iteration"
-  - 2026-12-01; docs/rulings-index.jsonl:166; docs/owner-rulings.md:1570
-  - holds the agent to: paint textures beside the Skyrim comparator by eye each round; never one flat colour.
-- **C-trade-signs-by-fal-with-held-reference** "generate them with fal but use the held spiral design as the reference style image / 2026-12-01: These are rubbish"
-  - 2026-12-01; docs/rulings-index.jsonl:168; docs/owner-rulings.md:1619
-  - holds the agent to: trade signs made by Fal edited from held reference, hand finished.
-- **G-banners-made-by-opus-or-fal** "If we need new banners btw generally I am happy for opus 5.6 to make them custom as required rather than always having to go through fal."
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: a new banner's mark may be drawn by the Opus agent itself or generated with Fal; the rest of banner-make stands.
-- **C-approved-banners-change-on-his-word** "I approve that final set of faction banners!"
-  - 2026-12-01; docs/rulings-index.jsonl:171; docs/owner-rulings.md:1677
-  - holds the agent to: the nine faction banners are final.
-- **D-bethesda-approach-design-studies** "really didn't feel intentionally designed... nothing like the quality of Bethesda's"
-  - 2026-12-02; docs/rulings-index.jsonl:205; docs/owner-rulings.md:1777
-  - holds the agent to: approaches, main streets, drop-offs designed from study of Bethesda.
-- **D-hanging-signs-both-options** "Yes please try that option too and compare"
-  - 2026-12-03; docs/rulings-index.jsonl:208; docs/owner-rulings.md:2020
-  - holds the agent to: hanging signs built still and swaying for his comparison.
-- **S-xanmeer-city-seat** "It feels like it should be an important seat of power building, or something other major thing like one of Vivec's cantons, and/or play some general important role in the lore of the city and in the player's journey/experience of the game (like the Jarl's seats in Skyrim). We will add side quests later but I want it integrated in the city properly from now"
-  - 2026-12-05; docs/rulings-index.jsonl:256; docs/owner-rulings.md
-  - holds the agent to: A city's great building is its seat with people, hours, services, designed into the whole city.
-- **S-discs-trades-banners-factions-no-town-mark** "I can confirm they *are* the spiral. We don't have specific markers or banners per town. Discs are for trade signs, banners are for factions (and some banners for trade signs too)."
-  - 2026-12-05; docs/rulings-index.jsonl:259; owner, in session, 2026-12-05; docs/owner-rulings.md
-  - holds the agent to: Discs are trade signs by the trade's door; banners are factions'; no town marks; spiral disc never placed.
-- **G-new-building-trials-are-judged-by-results-then-the-ruling-changes** "Delete our old "no new art" rule, give opus complete freedom to develop and iterate new kits as needed. Any new kits must use the Skyrim approaches to developing high quality high performance assets / I am planning to largely abandon the "source place" type approach and go for custom built kits going forward."
-  - 2026-12-23; docs/rulings-index.jsonl:409; owner, #131, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: New kit buildings go into real places; Skyrim asset approaches; custom kits over source places.
-- **A-bmv-last-source** "the Black Marsh and Varlenwood mod isn't actually very good, so if any of these pieces that we're talking about have been used elsewhere in a different mod, then use those as the primary source first, and only look at BM and V if the piece isn't used somewhere in a different mod. / 2026-12-14 (#125): "Ysan source - is it from the BM&V mod? Most source places from there aren't very good.""
-  - 2026-12-08; docs/rulings-index.jsonl:346; owner, chat, 2026-12-08; docs/owner-rulings.md; newworld/places/rulings.jsonl; place-plan, place-adapt, place-dressing, place-rooms, place-doors
-  - holds the agent to: BM&V is the last source for how a piece is used and for places.
-- **A-interiors-new-built-like-carried** recorded as: "a room made entirely new from a building kit ... takes the lighting, sound and flags of one cell of the same mod and none of that cell's contents"
-  - 2026-11-29; docs/rulings-index.jsonl:84; docs/owner-rulings.md:193
-  - holds the agent to: new rooms take one cell's lighting and sound, none of its contents; furnishing placed by code.
-- **A-no-missing-texture-hide** recorded as: "A piece is never hidden by pointing it at a missing texture: the game draws that as a lilac block"
-  - 2026-11-22; docs/rulings-index.jsonl:35; docs/owner-rulings.md:151
-  - holds the agent to: hide pieces properly, never with a missing texture.
-- **C-signs-count-is-drafters-judgment** "the default should be think about the place at every scale and holistically and use your judgment to decide what it needs"
-  - 2026-12-01; docs/rulings-index.jsonl:170; docs/owner-rulings.md:1665
-  - holds the agent to: no default or quota of signs and banners; judgement place by place.
-- **A-banner-crosshair-names** "always, when you point the crosshair at a banner, it should say what it is (e.g. 'The Xeech-Leel' for a Xeech-Leel banner, or 'General trader' for one of those trader banners), without the 'Activate' bit of the popup. Check we've got this in the skill(s)." Then: "'Banner of the Xeech-Leel' is better actually"
-  - 2026-12-07; docs/rulings-index.jsonl:330; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: Banners and signs show their name under the crosshair, no Activate.
-- **A-mod-banners-replaced-levy-is-the-rulers** ""'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:331; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: Mod banners replaced like for like with our own; levy flies the ruler's banner.
-- **B-city-no-hostiles-no-jail** recorded as: "A city has no hostile occupants unless it has dungeon-like interiors ... A native Argonian place has no jail"
-  - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:717
-  - holds the agent to: no hostiles inside a city unless dungeon-like interiors; native Argonian places have no jail.
-- **D-guards-kit-kept-fix-proven-piece** "Guards yes obviously don't revert back to the broken gear."
-  - 2026-12-04; docs/rulings-index.jsonl:204; docs/owner-rulings.md:2044
-  - holds the agent to: keep guard kit; fix only a proven faulty piece; never revert to broken gear.
-- **S-named-person-topic** "2026-12-08: "Throughout, in cities and towns, if you ever hear someone's name in dialogue with someone, most other 'normal' people in the same place should gain a dialogue topic where you can ask them about who they are and where to find them. If they are linked to a hearing that has happened, the person could also tell you what they've heard about the outcome for that person, as a rumour." / When you've been given a specific person's name in a quest and told they're in a place (e.g. Helstrom), [...]"
-  - 2026-12-08; docs/rulings-index.jsonl:295; owner, chat, 2026-12-06
-  - holds the agent to: A heard person's name becomes a topic for most people in the place with where to find them.
-- **B-no-fast-travel-promise** recorded as: "Fast travel from the map will be removed in time (not yet), so no place promises it."
-  - 2026-11-10; docs/rulings-index.jsonl:107; docs/owner-rulings.md:713
-  - holds the agent to: places promise travel network services, never map fast travel; main quest doable without it.
-- **C-quest-and-world-hygiene-rules** recorded as: "Every person's slot in a quest accepts a dead person... Every load door of ours names the walking mesh beside it... Text the player reads is plain ASCII."
-  - 2026-11-29; docs/rulings-index.jsonl:149; docs/owner-rulings.md:1352
-  - holds the agent to: quest slots accept dead; load doors name navmesh; player text plain ASCII.
-- **C-quest-marker-plain-name** recorded as: "A quest marker on a place map shows a plain name and what it is there for, never an id."
-  - 2026-11-30; docs/rulings-index.jsonl:158; docs/owner-rulings.md:1483
-  - holds the agent to: map quest markers show plain name and purpose, never id.
-- **S-sick-hist-in-game** "the actual trees in the actual villages they say they are from will need to fall sick in game as well as the main quest progresses to fit with this. Bake this into the plan somewhere so it will get picked up without me remembering."
-  - 2026-12-05; docs/rulings-index.jsonl:257; owner, in session, 2026-12-05; docs/owner-rulings.md
-  - holds the agent to: A village spoken of with a sick Hist has that tree built sick at the right main-quest stage.
+- **B-atlas-republished-with-records** recorded as: "The Atlas is republished whenever the place records change / (2026-12-27) If it didn't need to be updated then it shouldn't have been, and our process shouldn't make us update pages unless they actually need updating"
+  - 2026-12-27; docs/rulings-index.jsonl:129; owner, chat
+  - holds the agent to: A page of the owner's (the Atlas with its fast-travel layer, the story explorer) is republished when something he would read or see on it has changed, and only then; the deploy check fails while one is behind. A change to a note of ours naming a script, or a build equal to the published page, owes nothing.
 - **A-studio-autosave-latest** recorded as: "The studio always shows the latest version of each place, with the corrections and edits the owner asked for or made himself, ready for him to start or keep working on"
   - 2026-11-25; docs/rulings-index.jsonl:23; docs/owner-rulings.md:110
   - holds the agent to: studio shows each place's latest version with his edits.
 - **A-review-issue-only-needs-eye** recorded as: "A place's review issue carries only what needs the owner's eye. Working adaptations ... are always fine and are not flagged"
   - 2026-11-22; docs/rulings-index.jsonl:30; docs/owner-rulings.md:118
   - holds the agent to: place review issue carries only what needs his eye.
-- **A-seat-by-sinking** recorded as: "A piece is seated by sinking it into the ground; nothing is "extended" to reach it"
-  - 2026-11-20; docs/rulings-index.jsonl:52; docs/owner-rulings.md:282
-  - holds the agent to: seat by sinking, never extend anything.
 - **A-local-ground-patch-footprint** recorded as: "A place may carry its source's local ground shape with it ... as a local land patch blended into our ground at the footprint's edge. Nothing outside the footprint changes"
-  - 2026-11-21; docs/rulings-index.jsonl:57; docs/owner-rulings.md:321
+  - 2026-11-21; docs/rulings-index.jsonl:56; docs/owner-rulings.md:321
   - holds the agent to: ground reshaped only inside the footprint, blended; no water line moves.
 - **A-variant-drafts-and-navmesh** recorded as: "The owner can see both drafts of a place in the studio, edit either and choose either ... He can also see the walking mesh"
-  - 2026-11-21; docs/rulings-index.jsonl:62; docs/owner-rulings.md:346
+  - 2026-11-21; docs/rulings-index.jsonl:61; docs/owner-rulings.md:346
   - holds the agent to: studio shows named variant drafts and the walking mesh.
 - **A-drop-piece-for-water-rule** recorded as: "a source piece is dropped for water only if it would stand in our water with no ground of ours for it; a piece whose own carried ground lies under it is kept"
-  - 2026-11-21; docs/rulings-index.jsonl:72; docs/owner-rulings.md:399
+  - 2026-11-21; docs/rulings-index.jsonl:71; docs/owner-rulings.md:399
   - holds the agent to: drop a source piece for water only if no ground lies under it.
 - **B-owner-plant-edits-own-record** "it would be madness to re-place everything else"
-  - 2026-11-11; docs/rulings-index.jsonl:99; docs/owner-rulings.md:774
+  - 2026-11-11; docs/rulings-index.jsonl:98; docs/owner-rulings.md:774
   - holds the agent to: an owner plant edit is its own record; never re-place anything else.
 - **B-studio-draws-what-game-draws** recorded as: "the studio draws exactly what will be in the game"
-  - 2026-11-10; docs/rulings-index.jsonl:104; docs/owner-rulings.md:693
+  - 2026-11-10; docs/rulings-index.jsonl:103; docs/owner-rulings.md:693
   - holds the agent to: studio draws exactly what the game draws.
 - **B-place-draft-handover-bar** recorded as: "a place draft is handed over only when nothing that's plainly wrong is left in it"
-  - 2026-11-19; docs/rulings-index.jsonl:130; docs/owner-rulings.md:1176
+  - 2026-11-19; docs/rulings-index.jsonl:128; docs/owner-rulings.md:1176
   - holds the agent to: draft handed over only with nothing plainly wrong (ground, doors, paths, people).
 - **D-stills-on-dashboard-and-atlas** "for each place, a few of the latest best and worst looking stills, updated each time new ones land. To include an overall view of the place obliquely from the air"
-  - 2026-12-04; docs/rulings-index.jsonl:187; docs/owner-rulings.md:2063
+  - 2026-12-04; docs/rulings-index.jsonl:185; docs/owner-rulings.md:2063
   - holds the agent to: dashboard and Atlas show latest best and worst stills per place.
 - **D-studio-draws-game-grass** "The studio is still clearly not drawing grass or ground cover btw. You will need this for the agent's stills judging appearance on walks / 2026-11-20: The studio viewer draws no grass or ground cover, by design; the game does."
-  - 2026-12-03; docs/rulings-index.jsonl:178; docs/owner-rulings.md:1830
+  - 2026-12-03; docs/rulings-index.jsonl:176; docs/owner-rulings.md:1830
   - holds the agent to: studio stills draw grass and ground cover as the game does.
 - **D-autosave-not-in-game-automatically** "No I don't want auto save edits put in the game automatically."
-  - 2026-12-02; docs/rulings-index.jsonl:201; docs/owner-rulings.md:1794
+  - 2026-12-02; docs/rulings-index.jsonl:199; docs/owner-rulings.md:1794
   - holds the agent to: autosaved studio edits not put in game; no place waits on his review or finalise.
-- **G-giovesse-two-sources** "Giovesse source needs to be updated to include a ruined imperial castle as well as the hamlet. Can give it two sources, both to be used, one for the hamlet one for the imperial castle (if we can't source a good ruined one then use a non-ruined castle/tower and have the agent dress it as abandoned) / later: I want Gideon to be walled btw; change Gideon's place record and data and any other necessary places to update it to match what we are building in that repo - the repo contains 'the place as [...]"
-  - 2026-12-18; docs/rulings-index.jsonl:389; owner, chat, 2026-12-14; owner, #128 comment 7840969346, 2026-12-18
-  - holds the agent to: Giovesse (hamlet and ruined castle) built from the city kit, no source.
 - **G-major-cities-own-source** "We can't have any major city repeat a source" (#125), then, later the same day (chat): "You can use some donors from other cities. Basically I just don't want two cities to be clones of each other. You can mix and match some stuff"
-  - 2026-12-14; docs/rulings-index.jsonl:390; owner, #125 comment 7702509208 and chat, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:387; owner, #125 comment 7702509208 and chat, 2026-12-14
   - holds the agent to: No two major cities are clones; donors may be mixed.
 - **G-south-watch-observatory** "Gideon South Watch - keep the Observatory source / later: I want Gideon to be walled btw; change Gideon's place record and data and any other necessary places to update it to match what we are building in that repo - the repo contains 'the place as data'"
-  - 2026-12-18; docs/rulings-index.jsonl:394; owner, #125 comment 7702509208, 2026-12-14; owner, #128 comment 7840969346, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:391; owner, #125 comment 7702509208, 2026-12-14; owner, #128 comment 7840969346, 2026-12-18
   - holds the agent to: Gideon South Watch built from city kit, no source.
-- **P-tsonac-placed-by-hand-round-xanmeer-and-hist-square** "I approve Tsonac placed by hand round a Xanmeer-and-Hist square"
-  - 2026-12-14; docs/rulings-index.jsonl:406; owner, chat, 2026-12-14
-  - holds the agent to: Tsonac placed by hand round Xanmeer-and-Hist square, stone never thatch.
-- **P-boat-boarded-by-activated-door** "MN05: automatically entered the boat when I walked to the end of the pier. Shouldn't happen, should require me to get on the boat and activate the door."
-  - 2026-12-18; docs/rulings-index.jsonl:422; owner, #128 item 74, 2026-12-18
-  - holds the agent to: Boats boarded only by activating door on board.
 - **D-boat-entered-by-its-door** "MN05: automatically entered the boat when I walked to the end of the pier. Shouldn't happen, should require me to get on the boat and activate the door."
-  - 2026-12-18; docs/rulings-index.jsonl:429; owner, #128 comment, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:426; owner, #128 comment, 2026-12-18
   - holds the agent to: Boat entered only by its door.
 - **G-kit-built-places-copy-old-skills** "You are not adapting a source place. You are patching our terrain and using what the below agent has built to put Gideon in our world ... keep a copy of the old skill(s) somewhere sensible in case this doesn't work and we need to go back to the source-place-adapt method."
-  - 2026-12-19; docs/rulings-index.jsonl:440; owner, #131, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:436; owner, #131, 2026-12-19
   - holds the agent to: Kit-built cities are patched into the world from the kit draft, not source-adapted.
 - **A-place-drafted-to-record** recorded as: "A place is drafted to its record ... the source place is an asset pool and layout to draw from, and any source structure the record does not support is dropped"
-  - 2026-11-19; docs/rulings-index.jsonl:42; docs/owner-rulings.md:249
+  - 2026-11-19; docs/rulings-index.jsonl:41; docs/owner-rulings.md:249
   - holds the agent to: draft a place to its record; drop unsupported source structures.
 - **A-source-easier-not-binding** recorded as: "A source place is there to make a place easier to build ... a place with no close match is built from the whole asset pool"
-  - 2026-11-19; docs/rulings-index.jsonl:43; docs/owner-rulings.md:253
+  - 2026-11-19; docs/rulings-index.jsonl:42; docs/owner-rulings.md:253
   - holds the agent to: source note is a first idea; custom kits first.
 - **A-shared-source-different** recorded as: "A source place may serve several places, each adapted differently so no two feel alike"
-  - 2026-11-19; docs/rulings-index.jsonl:46; docs/owner-rulings.md:265
+  - 2026-11-19; docs/rulings-index.jsonl:45; docs/owner-rulings.md:265
   - holds the agent to: shared source adapted differently; two major cities never share a base source.
-- **A-rootworm-no-sap-pool** recorded as: "A rootworm does not come up through a Hist's sap pool ... If a stop needs a hole in the ground it is made as a local patch"
-  - 2026-11-20; docs/rulings-index.jsonl:54; docs/owner-rulings.md:294
-  - holds the agent to: rootworm stop is a mud patch with bubbles, never the sap pool.
-- **A-places-not-clones** recorded as: "Where two places share a source, part of each one's hand adaptation is making it its own"
-  - 2026-11-21; docs/rulings-index.jsonl:63; docs/owner-rulings.md:352
-  - holds the agent to: places sharing a source are made distinct.
-- **C-hidden-things-unseen-where-logic-needs** "It's not a blanket out of sight rule on everything, it's out of sight if logical for that to be a requirement. The minimum distance thing is a blanket rule though."
-  - 2026-11-30; docs/rulings-index.jsonl:160; docs/owner-rulings.md:1543
-  - holds the agent to: minimum distance always; out of sight only where logic needs.
 - **D-agents-do-owner-walk-checks** "This agent hand driven walk thing seems to work quite well. Plan to use it to do as many of my walk checks as possible as well please. But reflect as it goes along, is it working, is it getting bogged down, is it too buggy? If so you can stop it at some point and give me the remaining walk checks to do instead. / Agents walks - have you done these for the other drafted places? Not just doing them for Helstrom right? / 2026-11-05: Process as light as possible. Agents avoid in-game testing if at [...]"
   - 2026-12-03; docs/rulings-index.jsonl:5; docs/owner-rulings.md (2026-12-03: agents do the owner's walk checks); CLAUDE.md (Never)
   - holds the agent to: agents walk the owner checks; only feel/sound/taste goes to him.
 - **B-walk-checks-minimal** recorded as: "ticked checks stay where they are as the record; add the fewest checks that prove the change; the owner reports problems in the session."
-  - 2026-11-08; docs/rulings-index.jsonl:94; docs/owner-rulings.md:596
+  - 2026-11-08; docs/rulings-index.jsonl:93; docs/owner-rulings.md:596
   - holds the agent to: fewest walk checks that prove the change.
 - **D-walk-delivered-by-eye** recorded as: "An item counts as delivered when an agent has walked to it in the deployed game and judged it by eye, with a capture, on a walk sheet; feel is judged too."
-  - 2026-12-03; docs/rulings-index.jsonl:175; docs/owner-rulings.md:1883
+  - 2026-12-03; docs/rulings-index.jsonl:173; docs/owner-rulings.md:1883
   - holds the agent to: new shapes proven by hand walk with capture; proven shapes done once on play machine, unwalked.
 - **A-place-work-medium-effort** recorded as: "Place work runs at medium effort (the `place-drafter` agent)."
-  - 2026-11-21; docs/rulings-index.jsonl:65; docs/owner-rulings.md:359
+  - 2026-11-21; docs/rulings-index.jsonl:64; docs/owner-rulings.md:359
   - holds the agent to: place work runs at medium effort.
 - **A-dark-mode-studio** recorded as: "the studio opens in dark mode ... Every batch of notes he sends also teaches the place skills from his edits so far"
-  - 2026-11-29; docs/rulings-index.jsonl:83; docs/owner-rulings.md:176
+  - 2026-11-29; docs/rulings-index.jsonl:82; docs/owner-rulings.md:176
   - holds the agent to: studio dark mode; every note batch teaches the skills.
-- **streets-like-real-cities** "Helstrom (and cities generally) - layout and town planning needs to be structured around streets and paths and alleys and ways and open areas/squares/plazas/courtyards etc, like real cities. I saw quite a few houses in helstrom that seemed to be quite randomly placed, or with entrances just opening onto the back of another building, or in little clusters which might have been nice but with no clear path to them or connection to the main streets, etc."
-  - 2026-11-29; issue comments:680; owner, #108
-  - holds the agent to: a city is planned round streets, lanes and squares; no entrance opens on another building's back.
-- **ways-in-lead-somewhere** "Banners and totems frame a path that looks initially like it should go into the city, but it stops after a few yards! goes straight into heavy grass/groundcover. In fact couldn't find any streets or lanes or paths at all anywhere in the city."
-  - 2026-12-02; issue comments:1040; owner, #118
-  - holds the agent to: a way in and every street is plain to see on the ground and leads somewhere.
-- **cliff-inside-a-place** recorded as: "A cliff or steep bank inside a place, for instance down to one of our channels, is not in itself a fault: it is allowed where it is made to look good, faced with cliff and rock pieces (Tropical Skyrim's among them); it is a fault only where it looks obviously broken, such as a bare wall of stretched ground (2026-11-21, #80)."
-  - 2026-11-21; docs/owner-rulings.md:318
-  - holds the agent to: a cliff or steep bank inside a place is faced with rock; a bare wall of stretched ground is a fault.
-- **kit-notes-are-not-his-word** recorded as: "[Kit labels are not his words](kit-labels-are-not-his-words.md) — the kit's pitch names and briefs are its agents' notes; decide by his rules (built things first), never by 'you reserved it'"
-  - undated; memory/MEMORY.md:101
-  - holds the agent to: a kit's own pitch names and briefs are its agents' notes; decide by his rules, what is built first.
-- **inside-matches-outside** "Singing house interior needs to be swapped to one that fits it's exterior, currently is linked to wrong thing I think, big cavern network with no people or dressing. Tree minder's hall interior also felt wrong - wrong size/shape and very bare. Do an audit of all Helstrom interiors - which ones are obviously wrong (size, shape, type, etc) for their exteriors, and which have not yet been hand designed/dressed by agents per our interior skills? Sort these out. And figure out where bed placement is [...]"
-  - 2026-12-15; issue comments:1205; owner, #128
-  - holds the agent to: a building's inside matches its outside in size, shape and kind, and is furnished.
-- **people-active-in-every-place** "Have NPCs activities and active animations been planned? In Ashgate, they're all just standing around doing nothing apart from one person who sort of has their arms out horizontally or something weird. Study skyrim **in depth** for how all of this is done, design our equivalent, and implement it for all places (now and going forward). Study across the full breadth of skyrim places not just a couple."
-  - 2026-12-02; issue comments:1000; owner, #118
-  - holds the agent to: every person has things to do with active animations, as Skyrim's do; nobody stands about idle.
-- **factions-seated-in-every-city** recorded as: "Each line has about as many quests as a guild of Morrowind's or Skyrim's. Between them the factions have a seat or a branch in every major city (OR 2026-11-16)."
-  - 2026-11-16; story/design/owner-bar.md:126
-  - holds the agent to: a line has about as many quests as a Morrowind or Skyrim guild; the factions have a seat or branch in every major city.
-- **arrival-moment-and-town-scenes** recorded as: "Overheard town scenes (two people speaking written lines to each other, as in Skyrim's cities) are taken, reopened by the owner's call for a study "covering absolutely all aspects" of a living place: each city's and town's arrival moment and two or three town scenes are a small quest of the one form (its `arrive` box, `scene` lines and `play_scene`, the place's own people as its cast), with no new block; unvoiced lines are timed by Fuz Ro D-oh and read as subtitles, which the play machine now [...]"
-  - 2026-12-02; docs/owner-rulings.md:1483
-  - holds the agent to: each city and town has its arrival moment and two or three overheard scenes, each a small quest of the one form.
-- **sign-board-fits-the-building** "And wouldn't we want different underlying sign board models for different architectures anyway? Presumably it wouldn't make sense to have the same sign board for a mud hut and a tent and an Imperial customs house and a Dunmer merchant? Do we really need to generste new signs for all of these anyway rather than use ones available from vanilla/tropical Skyrim/mods anyway? Create a table: the different architectural styles that will be used in our game (the actual ones, based on the pieces we [...]"
-  - 2026-12-01; issue comments:927; owner, #94
-  - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
-- **our-own-cooking-recipes** recorded as: "Cooking recipes using our world's ingredients (crocodile meat, spike lizard fat and so on)"
-  - undated; docs/owner-items.jsonl:302
-  - holds the agent to: cooking uses our world's ingredients.
 - **no-creepy-music-in-houses** "Really reepy music playing inside the houses that I could go into!"
-  - 2026-12-02; issue comments:1021; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: no creepy music inside a house.
 - **ground-blended-no-hard-edges** "still some hard edges between ground textures"
-  - 2026-11-08; docs/skill-fixes.md:21
+  - 2026-11-08; docs/skill-fixes.md:24
   - holds the agent to: ground textures blend with no hard edge.
 - **no-flat-bare-ground** "Flat mossy pebble texture - I am guessing it might be a fallback - something from BM&v. It's used very extensively, often there are huge fields of it, and it's like shiny and totally flat and looks bad."
-  - 2026-11-02; issue comments:122; owner, #37
+  - 2026-11-02; https://github.com/jtattersall09403/skyrim-argonia/issues/37#issuecomment-6589051042; owner, #37
   - holds the agent to: no wide field of one flat shiny ground texture, in the wild or in a place.
 - **roads-not-over-cleared** recorded as: "Width of ground cover, plant and grass clearance along roads reconsidered: it looks too cleared in the walk film (session, 5 Dec)"
   - undated; docs/owner-items.jsonl:207
   - holds the agent to: plants and grass are cleared along a road no wider than Skyrim does.
-- **roads-by-their-builders** ""* For roads and bridges that were built by imperials, use the road and bridge kit from the codex-city-buukder Gideon kit. Make them aged/mossy/slightly ruined/muddier wherever sensible to do so (do it smoothly though so there are no jarring changes between pieces). * For roads built historically by the dunmer, use the dunmer road and bridge kits you described from the mods. * For everything else, do your suggestion: Lay Skyrim's own road meshes with the marsh-mud skin on main roads, and use [...]"
-  - 2026-12-19; issue comments:1384; owner, #131
+- **roads-by-their-builders** "* For roads and bridges that were built by imperials, use the road and bridge kit from the codex-city-buukder Gideon kit. Make them aged/mossy/slightly ruined/muddier wherever sensible to do so (do it smoothly though so there are no jarring changes between pieces). * For roads built historically by the dunmer, use the dunmer road and bridge kits you described from the mods. * For everything else, do your suggestion: Lay Skyrim's own road meshes with the marsh-mud skin on main roads, and use [...]"
+  - 2026-12-19; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-7870190861; owner, #131
   - holds the agent to: Imperial roads and bridges from the Gideon road kit, aged and mossy; Dunmer ones from the Dunmer kits; no jarring change between pieces.
+- **W-ground-under-a-place-never-moves** "The ground should not have moved under Helstrom. Fix that. It should be as it was. If that ends up not being possible then you will have to deal with the result (I.e. do the required moves and leave Helstrom in a playable state). But really the Helstrom ground should just be put back to what it was as it should never have changed. And it sounds like it's a general pattern to resolve anyway. I can't imagine which of the tasks I set you would result in the ground changing under all these places, [...]"
+  - 2026-12-26; docs/rulings-index.jsonl:513; owner, chat
+  - holds the agent to: The ground under Helstrom and under every place stays as it was: the province's ground is frozen, and an authored ground change is an edit of its own cells. An edit that would move a place's ground is narrowed or not made, never answered by moving the place's things; every edit of ground, hills or a road is compared with the ground before it, place by place, before anything is laid on it.
+- **P-architectural-identity-one-table** "Do we have the per culture identity properly recorded and pointed to in the repo? (With within-region variety still for different types of places obviously). ... I liked the sound of pretty much all the things in the architectural vocabulary section. ... And check all our places against it - are they the correct architectural identity for what the place is, its history (e.g. ayleid Vs kothringi vs xanmeer-era Argonian Vs whatever else), its people and culture (if it has them), and its region. / [...]"
+  - 2026-12-27; docs/rulings-index.jsonl:523; owner, #166
+  - holds the agent to: How each people builds, the living and the gone, is one table (newworld/sources/styles/identities.json), shown in the Atlas; a place fits its builder's row, then who lives there, its region and its kind, with variety inside each. Kothringi building is far more than round stone houses. Floating reed settlements are wanted.
+- **K-no-kit-for-one-place-alone** "On kits, add a rule to Claude.md that kits should never be developed exclusively for one place. They can sometimes be primarily for one place, like for one of the major cities, but they should also always be reusable and recombinable in ways that can then be used to make multiple different places as well. So for example, some of the stuff from the Gideon kit could be reused for other places that share some architectural identity with Gideon. Some of the things from the Thorn kit could be reused [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:627; owner, chat, 2027-01-01 and 2026-12-30
+  - holds the agent to: No kit is made for one place alone. It may be made for one place first, a great city above all, and every part of it is still made for its general case: whoever extends or starts a kit asks which other places share, or should share, the identity, material or way of building, and makes the part flexible enough to serve them in new combinations. Much of the variety of places comes from combining known parts. Gideon's parts serve Imperial building, Thorn's the places that share its style, and so [...]
+- **K-kits-walkable-and-aligned** "3D layouts - often need work in terms of spatial logic and walkability in some parts. Aften I couldn't go down stairs for example because there wasn't enough headroom; sometimes staircases did weird things knocking into one another / 3D alignment - sometimes things are weirdly or wrongly aligned, like on one of the clay mound people places there were like window frames floating off the surface of the wall."
+  - 2027-01-01; docs/rulings-index.jsonl:639; owner, #168, 2027-01-01
+  - holds the agent to: Every stair, door and passage of a kit's scenes is walked by a body of the player's size with headroom the whole way, staircases stand clear of each other, and what is fixed to a wall touches it. It is settled in the kit (the lead, answering his question), so that each place built from it inherits it.
+- **K-own-pictures-gone-over-by-squares** "Should also do grid zooming on their own stills to closely examine the look of everything they create, get that into the standard workflow going forward / And on the tiling of renders, make sure it's done across enough renders per kit to be sure everything meets the 95 bar. But also don't go completely crazy and make it such a huge job that it'll never finish / I can't set you an exact budget just be smart and use your common sense with that balancing. Don't set arbitrary number caps"
+  - 2027-01-01; docs/rulings-index.jsonl:640; owner, chat, 2027-01-01
+  - holds the agent to: Everything a builder makes (a kit, a place, a room, a shared piece, a surface) is gone over square by square in its own pictures by a fresh reader who is not told what it should be, in every round and before it is held against its study. The builder chooses enough pictures that everything built is seen large once, and no more, and says why they are enough; no number is set. Each picture is also scored against the study's level of detail, 95 the bar, so the sides no study shows are held to it. [...]
+- **K-which-kit-found-by-the-agent** "Also make so that in future I can ask an agent (including outside this session) to build a place and they'll know whether to use an existing kit, and if so which one, or whether they need to extend an existing kit or even build a new one, without me having to tell them. Part of our whole approach/system for keeping track of kits"
+  - 2027-01-01; docs/rulings-index.jsonl:641; owner, chat, 2027-01-01
+  - holds the agent to: An agent asked to build a place finds out for itself which kit to use, whether to extend it or whether to make a new one: `python3 -m tools.newworld.which_kit <place>` reads the place's design, every kit as it stands on its own branch, and what each gives; the rule for judging is place-kit-session, "Use, extend or make new".
+- **K-kit-score-in-the-register-and-brought-to-95** "Make it clear in the "system for keeping track of kits" what every kit's latest score is, make it so that whenever agents create a score for a kit then they update it in there, so that any agent coming to use a kit knows how it scores and therefore what work it needs in order to be used. If they're using a kit that scores less than 95, their job is to bring it up to 95 as well as use it (or extend it) to build whatever place they're building. Make it so this will happen without me having to ask [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:643; owner, chat, 2027-01-01
+  - holds the agent to: Every kit's latest score stands in the register of kits, written there by the tool that keeps a reading, never from memory. An agent building a place reads it first (`which_kit` prints it). A kit under 95, or never scored, is brought to 95 in the same work as the place, the parts the place uses first. Scenes that passed are not gone over again, and a place already built stays as it is. The bar of 90 is for a built place's own figures; its kits' bar is 95.
+- **truowa-next-session** "And agreed I will want to build Truowa in the next session too, there's a codex agent working on a kit for it now"
+  - 2027-01-01; docs/rulings-index.jsonl:646; owner, chat, 2027-01-01
+  - holds the agent to: The next main game session builds the whole of Truowa, from the kit being made for it in Codex, with what main quest 5 needs of it first.
+- **P-economy-useful-and-varied** "Economy here and everywhere else needs to be more interesting, there is a lot of boring stuff about tolls and fish and chimes and whatever. "More interesting" means more relevant for things the player would actually use, and more varied between places across the province, whilst still being lore consistent. / "Chimes, light metal rope and boats" seems to basically be the economy of every single inhabited kothringi place. This will be very boring. Vary it, and make the economy closer to things [...]"
+  - 2026-12-27; docs/rulings-index.jsonl:532; owner, #166 review page, 2026-12-27; chat, 2026-12-28
+  - holds the agent to: Every place's economy is built on things a player would use, differs from the other places' across the province and rests on the lore. Tolls, plain fish and chimes are never what a place lives by.
+- **P-services-match-economy** "Also just thought, in the place records and data (is our database getting updated as it should be?) the sections on services (and any other relevant ones - "what it gives the player"/what the player finds there? Local goods and loot?) need to match up with the new "what it lives on" sections that have all been reauthored around things that are actually useful for the player"
+  - 2026-12-28; docs/rulings-index.jsonl:540; owner, chat, 2026-12-28
+  - holds the agent to: A place's services, sellers, trainers, what it gives the player, local goods and loot match what it lives on, so that what its economy line says a player can buy, learn or have made is really there; the database is rebuilt from the records with every change to them.
+- **P-crocodiles-only-in-water** "Our crocodiles are based on slaughter fish and cannot sit on land/roofs, only in water."
+  - 2026-12-27; docs/rulings-index.jsonl:533; owner, #166 review page, 2026-12-27
+  - holds the agent to: Crocodiles are only ever placed or described in water, never on land, roofs, banks or platforms.
+- **W-small-life-is-a-design-choice-per-place** "Fort Thornmoth, Nenria, the wreck and Ysan have not been given insects at the eight spots" we shouldn't have insects literally everywhere. It should be a design choice made during the build. Obviously an underwater shipwreck shouldn't have bees for example."
+  - 2026-12-26; docs/rulings-index.jsonl:522; owner, chat
+  - holds the agent to: Insects and birds are laid where a place's builder chooses them for that place, as part of building it; never everywhere by rule, never to fill a listed spot; an underwater wreck gets no bees.
+- **P-moving-things-allowed-sparingly** "With reauthored places, I saw you had a rule against things that move unless they moved in the base game. How confident are you that you could make things that move? E.g. water wheels, hydraulics, moving platforms, drifting floating houseboats, anything else. If you think you could then I am fine with having some moving things authored, especially for "dungeon" type places and Delves and whatever where it will make them more interesting and we can use them for creating puzzles and things. Could [...]"
+  - 2026-12-28; docs/rulings-index.jsonl:524; owner, #131
+  - holds the agent to: A thing that moves is one the player uses, and using it has a point: it is how he gets about a place of many levels, or it opens a depth, a height or a way worth reaching, and it may be broken and mended in a quest. A little that moves only for show is fine; most is for use. While a place is only a record: movement that is part of what the place is, used by the player, is written in one high-level sentence; machinery for traps and puzzles is said to be there and no more; movement that belongs [...]
+- **W-built-places-on-the-map** "On the map, I will want *all* built places on it, now (I.e. those already built) and going forward (when we add/build new places), not just Helstrom"
+  - 2026-12-28; docs/rulings-index.jsonl:541; owner, chat, 2026-12-28
+  - holds the agent to: Every built place is on the world map with its own buildings, walls and great trees, in their own shapes, those built already and each new one: a place put on the play machine gets its far view and map form in the same update, and a check fails for a built place whose buildings the map does not draw.
+- **P-triangle-cutting-stops-until-his-walk** "Ok so stop trying to cut triangles for now though and let's see how it is in my walk."
+  - 2026-12-26; docs/rulings-index.jsonl:519; owner, chat
+  - holds the agent to: No triangle cutting of Gideon, Thorn or Tsonac until he has read the frame rate on his walk; held cuts stay on their branch; the budget at a kit's making stays.
+- **P-bell-station-renamed-no-diving-bells** "This whole place is kind of dumb and very non Argonian. I overrule my earlier thing accepting a company casting bells for divers. Change the name of this place to something else and change it's visual identity and get rid of all the diving bell stuff."
+  - 2027-01-01; docs/rulings-index.jsonl:660; owner, issue 166's review page, 2027-01-01
+  - holds the agent to: Bell Station gets another name and another visual identity, with nothing of diving bells in it. This overrules the company that casts bells for divers.
+- **arrival-faces-the-way-on** "This has happened a lot. Sort it out in the skill, please."
+  - 2026-12-10; newworld/places/rulings.jsonl:47; his words
+  - holds the agent to: an arrival we author faces into the room or the way on, never the door (note on the row)
+- **mn05-way-to-island** "If you talk to them anywhere else about getting to the island, they tell you you're crazy and to come and speak to them at the drinking place in the evening if you want to hear stories (they should also give you directions to where that is). If you speak to them in the evening and ask about the island, they say they'll tell you stories about it if you buy them a drink (you can give them any alcoholic drink you already own, or buy them from the drink seller). Then you progress through a topic [...]"
+  - 2027-01-01; docs/owner-rulings.md:2908; his words
+  - holds the agent to: boat Helstrom to Truowa, townsfolk answer about the island; boatman drinks (owned or bought from the seller): 1 rumours and refusal, 2 history, too dangerous, 3 afraid, takes offence and agrees; Basket Willow place removed
+- **lake-monsters-truowa-to-island** "The water areas of lake Ulaish are mostly D4 which are probably going to kill you if you swim them (check and make sure we have dangerous lake monsters between truowa and the island)."
+  - 2027-01-01; newworld/places/rulings.jsonl:128; his words
+  - holds the agent to: dangerous lake monsters in Lake Ulaish between Truowa and Xal-Bok (open order)
+- **owing-seen-in-the-world** "Where do we see the owing in action? And abuse of it. It's a pretty major institution and key theme of one of the big factions. We need to see it - people doing hard labour work (various types of jobs) who you can talk to about it and about their backstory (see the Chainbreakers storyline for how you join the faction related to this too). Extent to which the institution is being abused should be linked to the region and culture as well - check the lore. What have we already authored on this? [...]"
+  - 2026-12-27; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8121298013; his words
+  - holds the agent to: places (Truowa too) show people labouring under an Owing who can be talked to; extent of abuse follows region and culture
+- **place-agents-never-in-main-tree** recorded as: "In the main tree commit with `tooling/lane_commit.sh -m msg -- paths` (never stash, checkout or pull on a dirty tree; the main tree, which the studio serves, is levelled only by `tooling/level_main.sh`, which runs by itself); status moves in the same commit. A lane in a worktree commits on its own branch by path and leaves the worktree clean, and lands itself when its lane check is green: `make land GATE_BASE=origin/main` in the worktree (the lane check), then `tooling/land.sh <worktree>` [...]"
+  - 2026-12-05; CLAUDE.md:59; record
+  - holds the agent to: lanes land themselves; place agents never work in the main tree
+- **studio-never-waits-on-checks** recorded as: "The owner's studio work never waits on a build, a check, a gate or a landing he does not need: a place is his to open and edit as soon as its files are committed; before making him wait on a step, say what the step is for and why he needs it (owner, 2026-11-21)."
+  - 2026-11-21; CLAUDE.md:85; record
+  - holds the agent to: a place is his to open and edit once its files are committed; no wait on builds or gates he does not need
+- **take-whole-built-kit-places-into-game** "* Places: for the kits that are now 95+, check if any have effectively "built" any of our real places whole. If so, get them in the game as well - all the physical stuff (built place, furnishing, loose items, dressing, ground patching etc) but not the people and dialogue and so on. For me to check how the physical kit stuff has gone."
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: open order: real places a 95+ kit has built whole go into the game, physical only (no people or dialogue)
 
-## 8. Minor places (90)
+## 8. Minor places (100)
 
-- **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
-  - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26
-  - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
 - **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:492; owner, chat, 2026-12-24; docs/owner-rulings.md; place-source
   - holds the agent to: look in the register's rocks first, reuse what looks right, else make one by Skyrim's methods and give it its row the same push.
-- **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
-  - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
-- **G-pale-harvest-source-shipwreck** "Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). Sort out the question about undead and draugr and whether they're too Nordic or not. And deliver the whole of that main quest so it doesn't just end at the point of leaving thorn. With Ysan (and all other minor places that the main quest touches), factor quest requirements into the minor places reauthor that's happening, they can still be reauthored if we want but just need to also enable the main quest stuff as required."
-  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: source shipwreck, mast slanted out of the water, seabed patched up if needed.
-- **E-main-quest-to-the-end-of-quest-7** "Your responsibility is to deliver up to the end of main quest 7 (the one that goes to the pale harvest), not the whole game!" / of kit briefs begun for the 19 places of main quests 8 to 19: "woah woah I didn't ask for that!"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25; docs/owner-rulings.md
-  - holds the agent to: the main quest up to the end of quest 7 and the places it needs; nothing begun for quests 8 to 19 or their places until he asks.
-- **P-minor-places-reauthored-province-wide** "add to your work pile - reauthoring and editing minor places province-wide. You have full freedom to change them completely including their type, as long as you obey all my rulings and work towards achieving all my goals and update all the records and data correctly. / I also skimmed the atlas and can't see any difference in it after our work on silhouettes, "each place is a discovery", and making minor places less boring. It's still loads of dull similar sounding hamlets, camps, mines etc. what's going on, sort it out. / This is unbelievably annoying. Go back to my original exact wording in my request from the comment. I wanted our set of minor places COMPLETELY OVERHAULED in line with what I said. Pass my exact wording onto the lane in addition to your brief for it. Sort this out. I want all their place records and data and atlas entries completely rewritten. We will be building all of these places with custom kits so we can be ambitious. / "Deshaa Post, a small watch post" is now "The Purse Beam, toll bridge with a wagon on top". This example is SO BORING. ENOUGH of the bureaucracy and tolls and tallies and records. This is BLACK MARSH we are talking about. Give me EXCITEMENT and uniqueness and wonder and discovery. Ground everything in lore. Yes you can keep project Tamriel names but can also tweak them if necessary, and you do not need to stick to the types (e.g. hamlet, outpost); they should be a rough guide to the size/scale of the *overworld* of the place only (but somewhere with a small above ground presence can still have any size of underground presence as we desire, designed place by place). / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect. The actual silhouette images should be treated as rough guides, and can be edited or changed - The main thing is that I want all of these places really properly authored and designed as exciting discoveries and experiences, in line with the verbatim comment I put on the issue, and designed in such a way that, from the ground up, metaphorically speaking, they will all have unique silhouettes. So you can use the existing generated silhouette stuff as a guide, but don't design exactly to it necessarily. Or at least, don't let it get in the way of interesting design. The interesting and exciting design is more important. And the end result needs to be unique silhouettes, but the current set of unique silhouettes we have can just be a starting point or an inspiration and can be changed. Do some more research on how Morrowind achieved its level of uniqueness, unusualness, alien experience, and feeling and vibe, and apply to this authoring design work too. / "a village whose first elder has grown to the size of a hall and wants to be told who is Emperor" that sounds stupid. And do we even have the ability to deliver giant people without causing issues? And everything needs to still be grounded in lore and extrapolation, random elders growing to giants surely is just completely made up?? Mainly (but not exclusively) I am interested in these places being *physically* places of wonder (because we now know we can do interesting physical building kits), although yes also with interesting local story hooks. The lore grounding is as crucial as ever. Get everywhere reviewed. / For the "places of wonder" thing, research how breath of the wild did this as well. The reviewing agent must read the research verbatim (botw, totk, Morrowind). Some of the stuff I've read so far in the atlas frankly sounds incredibly stupid. Like the argonians who live on the water lollies at highwater but then "hold their breath" when they come down? That is so dumb, not least because argonians can breathe underwater anyway! I don't know what the answer is but you need to set some much much better rules for this "wonder" stuff overall, grounded in lore and research, so it's not just random AI made up rubbish"
-  - 2026-12-24; docs/rulings-index.jsonl:473; owner, #131, 2026-12-23; chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: record, data and Atlas entry rewritten whole; wonder and discovery from lore, never tolls, tallies or records; Project Tamriel names may be tweaked; type guides only above-ground scale, underground designed place by place. Authoring is perfect, not 90 per cent; silhouette images are rough guides, design first, unique silhouettes at the end; research Morrowind's alien feel and apply it. The wonder is physical first, kit-built, seen from outside and walked through; every call cites the lore or the written extrapolation; no giant people or creatures, no actor, scale or behaviour not yet built and seen working; the design says what delivers it. Designs are written and reviewed by docs/design/places-of-wonder.md after reading docs/research/places-of-wonder.md whole; nothing contradicts what a people is.
-- **D-lethal-band-places** "At most one of them should be a friendly place, it can act as a quest-giver location perhaps and a safe sanctuary in the dangerous area, a bit like ghostgate in Morrowind. The other places need to be reauthored as exciting, deep-marsh, dungeon-style locations ... most of them should probably have an above-ground and a below-ground element ... Make them all sufficiently different to each other to make them varied. Overhaul their place records completely and update the atlas."
-  - 2026-12-18; docs/rulings-index.jsonl:427; owner, #128 comment, 2026-12-18
-  - holds the agent to: lethal band as ruled.
-- **P-minor-place-insides-when-built** "No need to do this now, this comes when we actually come to building each place. Unless you're just doing very high level right now."
-  - 2026-12-23; docs/rulings-index.jsonl:479; owner, chat, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: insides designed when built.
-- **A-source-or-kit-per-place** "I am planning to largely abandon the "source place" type approach and go for custom built kits going forward. / You can use/adapt the source place method for the ayleid ruin and the farm in this slice though btw. / Nenria and Urvyn Farm - I said I wanted these done by the source-place approach but tbh I'm open to them being custom built too if that approach works well. When we get to them, make an informed decision for me."
-  - 2026-12-23; docs/rulings-index.jsonl:452; owner, #131 and chat, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: kits by default; source only where he allows: the Pale Harvest wreck (source shipwreck); Nenria, Urvyn either way with reason in design.
-- **P-calvian-moved-out-of-sight** recorded as: "Calvian way station: agree with the move."
-  - 2026-12-20; docs/rulings-index.jsonl:453; owner, #131, 2026-12-20
-  - holds the agent to: Calvian at its moved spot.
-- **calvian-custom** "Calvian way station: build custom using the imperial ruin kit from the Gideon city build kits."
-  - 2026-12-20; #131 comment 7884343174
-  - holds the agent to: custom from the Gideon ruin pieces.
-- **urvyn-nenria-source** "You can use/adapt the source place method for the ayleid ruin and the farm in this slice though btw."
-  - 2026-12-23; ~/.argonia/state/owner-131-dec23.md:244
-  - holds the agent to: source method allowed for the two.
-- **when-to-build-minor** "Once you've got the "kit agent style" placing approach working well (and not before) build these places in their entirety too (excluding minor local quests but including everything else)"
-  - 2026-12-20; #131 comment 7884343174
-  - holds the agent to: whole place: rooms, people, goods, talk; no minor quests.
-- **G-first-of-a-type-delivered-well** "One of the small Ayleid ruins ... let's deliver it well and get the skills for ayleid ruins working well before we then apply to others of that place type. / Calvian way station - same - use as test case for developing imperial ruins skills as part of the skills network."
-  - 2026-12-14; docs/rulings-index.jsonl:397; owner, chat, 2026-12-14 (#125)
-  - holds the agent to: first of a type delivered well, skills made good.
-- **G-marshgate-watch-source** recorded as: "Lair of the Kraken source for Marshgate Watch. Either replace with something that makes more sense or just have the agent hand design it out of a few sensible pieces and dress appropriately, it sounds very small anyway"
-  - 2026-12-14; docs/rulings-index.jsonl:399; owner, chat, 2026-12-14 (#125)
-  - holds the agent to: Marshgate as ruled.
-- **G-ysan-small-stone-and-timber** "Should be a small stone and timber place. / Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). Sort out the question about undead and draugr and whether they're too Nordic or not. And deliver the whole of that main quest so it doesn't just end at the point of leaving thorn. With Ysan (and all other minor places that the main quest touches), factor quest requirements into the minor places reauthor that's happening, they can still be reauthored if we want but just need to also enable the main quest stuff as required."
-  - 2026-12-14; docs/rulings-index.jsonl:400; owner, chat, 2026-12-14 (#125)
-  - holds the agent to: Ysan delivered: small stone and timber, custom built by a cloud session when free, reuse reasoned, main quest enabled.
-- **G-fort-thornmoth-small-imperial-fort** recorded as: "Fort Thornmoth source needs to be a small imperial fort from somewhere"
-  - 2026-12-14; docs/rulings-index.jsonl:398; owner, chat, 2026-12-14 (#125)
-  - holds the agent to: small Imperial fort.
-- **A-carry-source-whole** "When I say build from scratch, I mean the agent would use components from mods & vanilla - including lifting whole buildings with their door pairs, furnished interiors, etc. It would be placing things, treating them in the way their authors treated them, not literally creating new buildings."
-  - 2026-12-23; docs/rulings-index.jsonl:51; docs/owner-rulings.md:278
-  - holds the agent to: a source place is carried whole (Urvyn, Nenria).
-- **A-adapt-source-to-kind** "A source place is adapted to our place's kind: what does not make sense for ours ... is taken out, relabelled to a use that fits, or moved"
-  - 2026-11-21; docs/rulings-index.jsonl:71; docs/owner-rulings.md:395
-  - holds the agent to: adapt it to what our place is.
-- **A-judge-source-before-build** recorded as: "Before a place is built from its source, the drafter looks at the source as a place and judges it against the record"
-  - 2026-11-21; docs/rulings-index.jsonl:70; docs/owner-rulings.md:390
-  - holds the agent to: grade the source before building.
-- **A-people-as-complete-as-source** recorded as: "Not everyone needs a bed and a routine: a place's people are as complete as King of the Murkmire's own places are, by type of person and place, and no more"
-  - 2026-11-20; docs/rulings-index.jsonl:53; docs/owner-rulings.md:292
-  - holds the agent to: people at least as complete as the source's.
+- **A-source-or-kit-per-place** "I am planning to largely abandon the "source place" type approach and go for custom built kits going forward. / You can use/adapt the source place method for the ayleid ruin and the farm in this slice though btw. / Nenria and Urvyn Farm - I said I wanted these done by the source-place approach but tbh I'm open to them being custom built too if that approach works well. When we get to them, make an informed decision for me. / (2026-12-24) pale harvest (use the source shipwreck; ...)"
+  - 2026-12-24; docs/rulings-index.jsonl:446; owner, #131 and chat, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: Places are built custom from kits; the source place method is used only where the owner allows it. The Wreck of the Pale Harvest uses a source shipwreck (G-pale-harvest-source-shipwreck). For Nenria (the Ayleid ruin) and Urvyn Farm he allows either (2026-12-23): when each is reached the lead decides, custom or source, from what the kits have by then proven they build well and what the best source candidate grades. The choice and its reason are written in the place's design (place-source, [...]
 - **A-layout-planned-whole** recorded as: "there is no blanket rule of sinking houses until their decks are low, nor of keeping the source's heights"
-  - 2026-11-20; docs/rulings-index.jsonl:74; docs/owner-rulings.md:414
+  - 2026-11-20; docs/rulings-index.jsonl:73; docs/owner-rulings.md:414
   - holds the agent to: plan sinking and seating for the whole layout, no blanket rule.
 - **A-climb-and-souls** recorded as: "Climb anything big enough, Breath of the Wild style, through FreeClimb"
-  - 2026-11-01; docs/rulings-index.jsonl:75; docs/owner-rulings.md:419
+  - 2026-11-01; docs/rulings-index.jsonl:74; docs/owner-rulings.md:419
   - holds the agent to: anything big enough is climbable through FreeClimb.
 - **C-places-by-hand-not-script** "place drafters/builders *must* be working mostly 'by hand' (and iteratively) not by blind script. That goes for the street network/town planning too. / 2026-11-20 (#80): Place-drafting agents get eyes and hands in the studio's own 3D scene ... a set of steps becomes an automated pipeline only once it is proven by hand"
-  - 2026-11-29; docs/rulings-index.jsonl:146; docs/owner-rulings.md:1327
+  - 2026-11-29; docs/rulings-index.jsonl:144; docs/owner-rulings.md:1327
   - holds the agent to: layouts and town plans worked by agent looking in 3D, never blind script; furnishing excluded.
 - **D-bethesda-approach-design-studies** "really didn't feel intentionally designed... nothing like the quality of Bethesda's"
-  - 2026-12-02; docs/rulings-index.jsonl:205; docs/owner-rulings.md:1777
+  - 2026-12-02; docs/rulings-index.jsonl:202; docs/owner-rulings.md:1777
   - holds the agent to: approaches, main streets, drop-offs designed from study of Bethesda.
 - **S-discs-trades-banners-factions-no-town-mark** "I can confirm they *are* the spiral. We don't have specific markers or banners per town. Discs are for trade signs, banners are for factions (and some banners for trade signs too)."
-  - 2026-12-05; docs/rulings-index.jsonl:259; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:256; owner, in session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: Discs are trade signs by the trade's door; banners are factions'; no town marks; spiral disc never placed.
 - **G-new-building-trials-are-judged-by-results-then-the-ruling-changes** "Delete our old "no new art" rule, give opus complete freedom to develop and iterate new kits as needed. Any new kits must use the Skyrim approaches to developing high quality high performance assets / I am planning to largely abandon the "source place" type approach and go for custom built kits going forward."
-  - 2026-12-23; docs/rulings-index.jsonl:409; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - 2026-12-23; docs/rulings-index.jsonl:406; owner, #131, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: New kit buildings go into real places; Skyrim asset approaches; custom kits over source places.
-- **A-bmv-last-source** "the Black Marsh and Varlenwood mod isn't actually very good, so if any of these pieces that we're talking about have been used elsewhere in a different mod, then use those as the primary source first, and only look at BM and V if the piece isn't used somewhere in a different mod. / 2026-12-14 (#125): "Ysan source - is it from the BM&V mod? Most source places from there aren't very good.""
-  - 2026-12-08; docs/rulings-index.jsonl:346; owner, chat, 2026-12-08; docs/owner-rulings.md; newworld/places/rulings.jsonl; place-plan, place-adapt, place-dressing, place-rooms, place-doors
+- **A-bmv-last-source** "the Black Marsh and Varlenwood mod isn't actually very good, so if any of these pieces that we're talking about have been used elsewhere in a different mod, then use those as the primary source first, and only look at BM and V if the piece isn't used somewhere in a different mod. / 2026-12-14 (#125): "Ysan source - is it from the BM&V mod? Most source places from there aren't very good."
+  - 2026-12-08; docs/rulings-index.jsonl:343; owner, chat, 2026-12-08; docs/owner-rulings.md; newworld/places/rulings.jsonl; place-plan, place-adapt, place-dressing, place-rooms, place-doors
   - holds the agent to: BM&V is the last source for how a piece is used and for places.
-- **A-interiors-new-built-like-carried** recorded as: "a room made entirely new from a building kit ... takes the lighting, sound and flags of one cell of the same mod and none of that cell's contents"
-  - 2026-11-29; docs/rulings-index.jsonl:84; docs/owner-rulings.md:193
-  - holds the agent to: new rooms take one cell's lighting and sound, none of its contents; furnishing placed by code.
-- **C-signs-count-is-drafters-judgment** "the default should be think about the place at every scale and holistically and use your judgment to decide what it needs"
-  - 2026-12-01; docs/rulings-index.jsonl:170; docs/owner-rulings.md:1665
-  - holds the agent to: no default or quota of signs and banners; judgement place by place.
-- **A-mod-banners-replaced-levy-is-the-rulers** ""'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:331; owner, chat, 2026-12-07; docs/owner-rulings.md
+- **A-mod-banners-replaced-levy-is-the-rulers** "'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:328; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Mod banners replaced like for like with our own; levy flies the ruler's banner.
 - **B-city-no-hostiles-no-jail** recorded as: "A city has no hostile occupants unless it has dungeon-like interiors ... A native Argonian place has no jail"
-  - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:717
+  - 2026-11-10; docs/rulings-index.jsonl:105; docs/owner-rulings.md:717
   - holds the agent to: no hostiles inside a city unless dungeon-like interiors; native Argonian places have no jail.
-- **P-first-met-out-of-the-hold-is-dralin** "Ashgate - looks like the first thing you see when you come out of the hold is hara jeel. That makes it seem like they should be part of the opening, but they're not, they're a random side character, so they should be somewhere else. The first person you should encounter after leaving the hold should be Dralin."
-  - 2026-12-06; docs/rulings-index.jsonl:276; docs/owner-rulings.md
-  - holds the agent to: Dralin is the first person met leaving the Ashgate hold.
-- **A-names-keep-canon** recorded as: "Names in general: keep what is lore and canon, drop what we invented that the owner has asked to be dropped; this is not put to him as a question again"
-  - 2026-11-23; docs/rulings-index.jsonl:40; docs/owner-rulings.md:173
-  - holds the agent to: keep canon names, drop invented ones he asked dropped; do not ask again.
-- **B-no-fast-travel-promise** recorded as: "Fast travel from the map will be removed in time (not yet), so no place promises it."
-  - 2026-11-10; docs/rulings-index.jsonl:107; docs/owner-rulings.md:713
-  - holds the agent to: places promise travel network services, never map fast travel; main quest doable without it.
-- **B-story-hooks-raw-material** recorded as: "The hooks are raw material, not canon: a writer may take, change or drop one"
-  - 2026-11-13; docs/rulings-index.jsonl:122; docs/owner-rulings.md:941
-  - holds the agent to: story hooks are raw material; fit stories to drafted places.
-- **B-check-source-before-asking-place** recorded as: "every time you refer to something that requires something major of a source place, check that the source place has it, and say in brackets that you've checked it / 2026-11-17: start non-hostile"
-  - 2026-11-17; docs/rulings-index.jsonl:128; docs/owner-rulings.md:1104
-  - holds the agent to: check each major demand against its source; talkers and sellers start non-hostile.
 - **E-extrapolation-not-invention** "Nothing invented from nothing"
-  - 2026-11-09; docs/rulings-index.jsonl:245; story/design/owner-bar.md:280
+  - 2026-11-09; docs/rulings-index.jsonl:242; story/design/owner-bar.md:280
   - holds the agent to: Gaps in lore are filled by logical extrapolation, one consistent story, true of the world.
-- **S-place-story-not-boring-lore-deep** "in terms of the 'story' of Helstrom and its conflicts, it is boring and doesn't feel very lore consistent. Do a deeper dive into the lore and vibe of Helstrom as a place"
-  - 2026-12-04; docs/rulings-index.jsonl:253; story/design/owner-bar.md:38
-  - holds the agent to: A place's story grows from a whole reading of its lore, quest rules and main plot.
-- **S-sick-hist-in-game** "the actual trees in the actual villages they say they are from will need to fall sick in game as well as the main quest progresses to fit with this. Bake this into the plan somewhere so it will get picked up without me remembering."
-  - 2026-12-05; docs/rulings-index.jsonl:257; owner, in session, 2026-12-05; docs/owner-rulings.md
-  - holds the agent to: A village spoken of with a sick Hist has that tree built sick at the right main-quest stage.
-- **A-no-quest-creatures-by-ashgate-landing** "Yeah just edit this out and leave the mudcrabs and crocodile further away (which I think was already done) so you don't get attacked in the camp or by the landing"
-  - 2026-12-06; docs/rulings-index.jsonl:277; docs/owner-rulings.md:2117
-  - holds the agent to: No quest or hostile creature where it reaches Ashgate camp or landing.
-- **S-guards-attack-on-sight** "They should attack on sight. If they 'see you at the pouch' it means you were sneaking and then have been seen. I.e. they attack on sight: they couldn't see you, then they do, then they attack you. (2026-12-08:) Please remember that this camp is hostile! So the guards attack you on sight and you can't speak to them."
-  - 2026-12-06; docs/rulings-index.jsonl:282; owner, session, 2026-12-06; owner, chat, 2026-12-08
-  - holds the agent to: Hostile camp members attack on sight and cannot be spoken to.
-- **S-landmarks-may-be-undrafted** "Also they can reference places that haven't been built yet as well, if they will be genuinely good landmarks/way points, as we will come on to build them later."
-  - 2026-12-06; docs/rulings-index.jsonl:298; owner, chat, 2026-12-06
-  - holds the agent to: An undrafted place may be a landmark; the use is listed for its draft.
-- **S-way-out-known-where-you-stand** "Should say which road the Ushaan Camp road is as well - is it north, east, south, west? How will I know which one it is? Is there a sign? Consider this for all such directions."
-  - 2026-12-06; docs/rulings-index.jsonl:300; owner, chat, 2026-12-06
-  - holds the agent to: Every road or way out is told so the player can pick it out; missing sign owed.
-- **P-karsh-naal-arrival-scene** "And actually the arrival scene sounds quite fun. Can't you make it so that if you are at this point in the main quest, whatever time you arrive the people are teleported into place and the scene automatically runs? As long as you are *undetected* by them, so you can sneak up and listen to it if you want. Then when the scene finishes they return to their normal routines from that point."
-  - 2026-12-08; docs/rulings-index.jsonl:347; owner, chat, 2026-12-08; docs/owner-rulings.md
-  - holds the agent to: Karsh-Naal arrival scene auto-plays when arriving undetected at that quest point.
-- **A-review-issue-only-needs-eye** recorded as: "A place's review issue carries only what needs the owner's eye. Working adaptations ... are always fine and are not flagged"
-  - 2026-11-22; docs/rulings-index.jsonl:30; docs/owner-rulings.md:118
-  - holds the agent to: place review issue carries only what needs his eye.
 - **A-seat-by-sinking** recorded as: "A piece is seated by sinking it into the ground; nothing is "extended" to reach it"
-  - 2026-11-20; docs/rulings-index.jsonl:52; docs/owner-rulings.md:282
+  - 2026-11-20; docs/rulings-index.jsonl:51; docs/owner-rulings.md:282
   - holds the agent to: seat by sinking, never extend anything.
-- **A-local-ground-patch-footprint** recorded as: "A place may carry its source's local ground shape with it ... as a local land patch blended into our ground at the footprint's edge. Nothing outside the footprint changes"
-  - 2026-11-21; docs/rulings-index.jsonl:57; docs/owner-rulings.md:321
-  - holds the agent to: ground reshaped only inside the footprint, blended; no water line moves.
-- **A-drop-piece-for-water-rule** recorded as: "a source piece is dropped for water only if it would stand in our water with no ground of ours for it; a piece whose own carried ground lies under it is kept"
-  - 2026-11-21; docs/rulings-index.jsonl:72; docs/owner-rulings.md:399
-  - holds the agent to: drop a source piece for water only if no ground lies under it.
-- **B-place-draft-handover-bar** recorded as: "a place draft is handed over only when nothing that's plainly wrong is left in it"
-  - 2026-11-19; docs/rulings-index.jsonl:130; docs/owner-rulings.md:1176
-  - holds the agent to: draft handed over only with nothing plainly wrong (ground, doors, paths, people).
 - **G-giovesse-two-sources** "Giovesse source needs to be updated to include a ruined imperial castle as well as the hamlet. Can give it two sources, both to be used, one for the hamlet one for the imperial castle (if we can't source a good ruined one then use a non-ruined castle/tower and have the agent dress it as abandoned) / later: I want Gideon to be walled btw; change Gideon's place record and data and any other necessary places to update it to match what we are building in that repo - the repo contains 'the place as [...]"
-  - 2026-12-18; docs/rulings-index.jsonl:389; owner, chat, 2026-12-14; owner, #128 comment 7840969346, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:386; owner, chat, 2026-12-14; owner, #128 comment 7840969346, 2026-12-18
   - holds the agent to: Giovesse (hamlet and ruined castle) built from the city kit, no source.
-- **G-major-cities-own-source** "We can't have any major city repeat a source" (#125), then, later the same day (chat): "You can use some donors from other cities. Basically I just don't want two cities to be clones of each other. You can mix and match some stuff"
-  - 2026-12-14; docs/rulings-index.jsonl:390; owner, #125 comment 7702509208 and chat, 2026-12-14
-  - holds the agent to: No two major cities are clones; donors may be mixed.
 - **P-boat-boarded-by-activated-door** "MN05: automatically entered the boat when I walked to the end of the pier. Shouldn't happen, should require me to get on the boat and activate the door."
-  - 2026-12-18; docs/rulings-index.jsonl:422; owner, #128 item 74, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:419; owner, #128 item 74, 2026-12-18
   - holds the agent to: Boats boarded only by activating door on board.
-- **A-place-drafted-to-record** recorded as: "A place is drafted to its record ... the source place is an asset pool and layout to draw from, and any source structure the record does not support is dropped"
-  - 2026-11-19; docs/rulings-index.jsonl:42; docs/owner-rulings.md:249
-  - holds the agent to: draft a place to its record; drop unsupported source structures.
-- **A-source-easier-not-binding** recorded as: "A source place is there to make a place easier to build ... a place with no close match is built from the whole asset pool"
-  - 2026-11-19; docs/rulings-index.jsonl:43; docs/owner-rulings.md:253
-  - holds the agent to: source note is a first idea; custom kits first.
-- **A-shared-source-different** recorded as: "A source place may serve several places, each adapted differently so no two feel alike"
-  - 2026-11-19; docs/rulings-index.jsonl:46; docs/owner-rulings.md:265
-  - holds the agent to: shared source adapted differently; two major cities never share a base source.
-- **A-rootworm-no-sap-pool** recorded as: "A rootworm does not come up through a Hist's sap pool ... If a stop needs a hole in the ground it is made as a local patch"
-  - 2026-11-20; docs/rulings-index.jsonl:54; docs/owner-rulings.md:294
-  - holds the agent to: rootworm stop is a mud patch with bubbles, never the sap pool.
 - **A-places-not-clones** recorded as: "Where two places share a source, part of each one's hand adaptation is making it its own"
-  - 2026-11-21; docs/rulings-index.jsonl:63; docs/owner-rulings.md:352
+  - 2026-11-21; docs/rulings-index.jsonl:62; docs/owner-rulings.md:352
   - holds the agent to: places sharing a source are made distinct.
-- **C-hidden-things-unseen-where-logic-needs** "It's not a blanket out of sight rule on everything, it's out of sight if logical for that to be a requirement. The minimum distance thing is a blanket rule though."
-  - 2026-11-30; docs/rulings-index.jsonl:160; docs/owner-rulings.md:1543
-  - holds the agent to: minimum distance always; out of sight only where logic needs.
-- **D-mixed-camps-as-skyrim** "Is that going to feel kind of weird? What does Skyrim do for camps like this?"
-  - 2026-12-04; docs/rulings-index.jsonl:181; docs/owner-rulings.md:2034
-  - holds the agent to: guard-and-worker camps built as Skyrim's mixed camps.
-- **A-borrowed-race-only-if-jarring** "They're only a problem if the behaviour and sounds will be really jarring like with the crocodiles. If the behaviour and sounds look and sound enough like the animal then it's fine. Don't bring me nexus candidates just sort it all out yourself."
-  - 2026-12-06; docs/rulings-index.jsonl:275; docs/owner-rulings.md:2116
-  - holds the agent to: Replace a borrowed-race creature only where movement and sound jar; no candidate lists to owner.
-- **S-creature-names-match-their-look** "the "spike ox" is clearly a triceratops! I think it's fine but call it a "Spike lizard" or something other different lore friendly name that more closely matches what it looks like"
-  - 2026-12-11; docs/rulings-index.jsonl:377; owner, chat, 2026-12-11
-  - holds the agent to: Creature names match their look; spike ox renamed.
-- **D-early-hostiles-animals** "Hostile encounters between early places: I would expect these to all be animals and minor monsters, not raiders and skeletons, unless there's a good local reason for them."
-  - 2026-12-19; docs/rulings-index.jsonl:436; owner, #131, 2026-12-19
-  - holds the agent to: Encounters between early places are animals and minor monsters unless the place gives a reason.
-- **G-site-output-is-notes-not-a-pass-mark** "what do you mean by "fails the site check"? Remember that if we are bringing a place over we bring its ground too as a local patch. what is the site check anyway? it may be some old rough approximation thing that we don't need to treat as a hard and fast rule anyway"
-  - 2026-12-14; docs/rulings-index.jsonl:402; owner, chat, 2026-12-14
-  - holds the agent to: Site check output is notes, never a pass mark.
-- **A-place-work-medium-effort** recorded as: "Place work runs at medium effort (the `place-drafter` agent)."
-  - 2026-11-21; docs/rulings-index.jsonl:65; docs/owner-rulings.md:359
-  - holds the agent to: place work runs at medium effort.
-- **S-next-places-in-main-quest-order** "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through."
-  - 2026-12-06; docs/rulings-index.jsonl:299; owner, chat, 2026-12-06
-  - holds the agent to: Next places drafted in the order the main quest reaches or passes them.
 - **people-sized-buildings** "Buildings are oversized maybe?? e.g. first doors I found were like 2x or 3x player height, with buildings sized to match."
-  - 2026-12-02; issue comments:1042; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: buildings and doors stand at the size of people, never two or three times his height.
 - **ways-in-lead-somewhere** "Banners and totems frame a path that looks initially like it should go into the city, but it stops after a few yards! goes straight into heavy grass/groundcover. In fact couldn't find any streets or lanes or paths at all anywhere in the city."
-  - 2026-12-02; issue comments:1040; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: a way in and every street is plain to see on the ground and leads somewhere.
 - **cliff-inside-a-place** recorded as: "A cliff or steep bank inside a place, for instance down to one of our channels, is not in itself a fault: it is allowed where it is made to look good, faced with cliff and rock pieces (Tropical Skyrim's among them); it is a fault only where it looks obviously broken, such as a bare wall of stretched ground (2026-11-21, #80)."
-  - 2026-11-21; docs/owner-rulings.md:318
+  - 2026-11-21; docs/owner-rulings.md:317
   - holds the agent to: a cliff or steep bank inside a place is faced with rock; a bare wall of stretched ground is a fault.
+- **sign-board-fits-the-building** "And wouldn't we want different underlying sign board models for different architectures anyway? Presumably it wouldn't make sense to have the same sign board for a mud hut and a tent and an Imperial customs house and a Dunmer merchant? Do we really need to generste new signs for all of these anyway rather than use ones available from vanilla/tropical Skyrim/mods anyway? Create a table: the different architectural styles that will be used in our game (the actual ones, based on the pieces we [...]"
+  - 2026-12-01; https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7304212843; owner, #94
+  - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
+- **A-undead-never-draugr** "Sort out the question about undead and draugr and whether they're too Nordic or not."
+  - 2026-12-24; docs/rulings-index.jsonl:487; owner, chat, 2026-12-24; docs/owner-rulings.md; decision 0006 point 7
+  - holds the agent to: no draugr anywhere; the dead are Bog Blights, tailed and Argonian skeletons, the bare skeleton and ghosts.
+- **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
+  - 2026-12-24; docs/rulings-index.jsonl:488; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
+- **A-interiors-new-built-like-carried** recorded as: "a room made entirely new from a building kit ... takes the lighting, sound and flags of one cell of the same mod and none of that cell's contents"
+  - 2026-11-29; docs/rulings-index.jsonl:83; docs/owner-rulings.md:193
+  - holds the agent to: new rooms take one cell's lighting and sound, none of its contents; furnishing placed by code.
 - **inside-matches-outside** "Singing house interior needs to be swapped to one that fits it's exterior, currently is linked to wrong thing I think, big cavern network with no people or dressing. Tree minder's hall interior also felt wrong - wrong size/shape and very bare. Do an audit of all Helstrom interiors - which ones are obviously wrong (size, shape, type, etc) for their exteriors, and which have not yet been hand designed/dressed by agents per our interior skills? Sort these out. And figure out where bed placement is [...]"
-  - 2026-12-15; issue comments:1205; owner, #128
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
   - holds the agent to: a building's inside matches its outside in size, shape and kind, and is furnished.
+- **C-signs-count-is-drafters-judgment** "the default should be think about the place at every scale and holistically and use your judgment to decide what it needs"
+  - 2026-12-01; docs/rulings-index.jsonl:168; docs/owner-rulings.md:1665
+  - holds the agent to: no default or quota of signs and banners; judgement place by place.
 - **bedrolls-on-purpose** recorded as: "Bedrolls are placed intentionally, at a hut's side, never loose beside a Hist or clipping a tent."
   - 2026-12-02; newworld/places/rulings.jsonl:13
   - holds the agent to: a bedroll lies at a hut's side on purpose, never loose beside a Hist or through a tent.
+- **P-first-met-out-of-the-hold-is-dralin** "Ashgate - looks like the first thing you see when you come out of the hold is hara jeel. That makes it seem like they should be part of the opening, but they're not, they're a random side character, so they should be somewhere else. The first person you should encounter after leaving the hold should be Dralin."
+  - 2026-12-06; docs/rulings-index.jsonl:273; docs/owner-rulings.md
+  - holds the agent to: Dralin is the first person met leaving the Ashgate hold.
+- **A-names-keep-canon** recorded as: "Names in general: keep what is lore and canon, drop what we invented that the owner has asked to be dropped; this is not put to him as a question again"
+  - 2026-11-23; docs/rulings-index.jsonl:39; docs/owner-rulings.md:173
+  - holds the agent to: keep canon names, drop invented ones he asked dropped; do not ask again.
+- **B-no-fast-travel-promise** recorded as: "Fast travel from the map will be removed in time (not yet), so no place promises it."
+  - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:713
+  - holds the agent to: places promise travel network services, never map fast travel; main quest doable without it.
+- **B-check-source-before-asking-place** recorded as: "every time you refer to something that requires something major of a source place, check that the source place has it, and say in brackets that you've checked it / 2026-11-17: start non-hostile"
+  - 2026-11-17; docs/rulings-index.jsonl:126; docs/owner-rulings.md:1104
+  - holds the agent to: check each major demand against its source; talkers and sellers start non-hostile.
+- **S-guards-attack-on-sight** "They should attack on sight. If they 'see you at the pouch' it means you were sneaking and then have been seen. I.e. they attack on sight: they couldn't see you, then they do, then they attack you. (2026-12-08:) Please remember that this camp is hostile! So the guards attack you on sight and you can't speak to them."
+  - 2026-12-06; docs/rulings-index.jsonl:279; owner, session, 2026-12-06; owner, chat, 2026-12-08
+  - holds the agent to: Hostile camp members attack on sight and cannot be spoken to.
+- **P-karsh-naal-arrival-scene** "And actually the arrival scene sounds quite fun. Can't you make it so that if you are at this point in the main quest, whatever time you arrive the people are teleported into place and the scene automatically runs? As long as you are *undetected* by them, so you can sneak up and listen to it if you want. Then when the scene finishes they return to their normal routines from that point."
+  - 2026-12-08; docs/rulings-index.jsonl:344; owner, chat, 2026-12-08; docs/owner-rulings.md
+  - holds the agent to: Karsh-Naal arrival scene auto-plays when arriving undetected at that quest point.
+- **D-mixed-camps-as-skyrim** "Is that going to feel kind of weird? What does Skyrim do for camps like this?"
+  - 2026-12-04; docs/rulings-index.jsonl:179; docs/owner-rulings.md:2034
+  - holds the agent to: guard-and-worker camps built as Skyrim's mixed camps.
 - **people-active-in-every-place** "Have NPCs activities and active animations been planned? In Ashgate, they're all just standing around doing nothing apart from one person who sort of has their arms out horizontally or something weird. Study skyrim **in depth** for how all of this is done, design our equivalent, and implement it for all places (now and going forward). Study across the full breadth of skyrim places not just a couple."
-  - 2026-12-02; issue comments:1000; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: every person has things to do with active animations, as Skyrim's do; nobody stands about idle.
 - **nobody-placed-in-water** "were randomly placed in the water"
-  - 2026-12-02; docs/skill-fixes.md:29
+  - 2026-12-02; docs/skill-fixes.md:32
   - holds the agent to: nobody stands or wanders in water unless their trade is there.
 - **nobody-bunched-or-alike** recorded as: "Ashgate: all Argonians identical, identically dressed, same voice; on arrival almost all stood in a group on one spot"
   - 2026-12-02; docs/owner-items.jsonl:132
   - holds the agent to: people of one place look, dress and sound different and do not stand on one spot.
 - **hostile-people-widely-varied** recorded as: "2026-11-12 (in session, nw-03b): hostile NPC bands are "widely varied (in a lore consistent way) in terms of appearance and gear", gear quality and value by danger band and by who they are (the owner's edit of the phase file)."
-  - 2026-11-12; docs/owner-rulings.md:641
+  - 2026-11-12; docs/owner-rulings.md:639
   - holds the agent to: a hostile band varies widely in looks and gear, inside the lore; gear by danger band and by who they are.
-- **sign-board-fits-the-building** "And wouldn't we want different underlying sign board models for different architectures anyway? Presumably it wouldn't make sense to have the same sign board for a mud hut and a tent and an Imperial customs house and a Dunmer merchant? Do we really need to generste new signs for all of these anyway rather than use ones available from vanilla/tropical Skyrim/mods anyway? Create a table: the different architectural styles that will be used in our game (the actual ones, based on the pieces we [...]"
-  - 2026-12-01; issue comments:927; owner, #94
-  - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
-- **minor-place-design-record** recorded as: "Reauthor and edit the minor places province-wide for silhouette variety: full freedom to change them completely, their type included, obeying all rulings and goals and updating all records and data; custom kits over source places going forward; settlements as discoveries deliverable by the kit approach; a design record per place (tradition, morphology, environmental feature, landmark, cultural reason, relation to water and terrain, what only it offers); every named settlement recognisable by [...]"
-  - 2026-12-23; docs/owner-items.jsonl:418
-  - holds the agent to: each reauthored minor place has a written design, custom from kits, a discovery with its own outline, its records updated.
-- **encounters-on-the-way** "When going through the first 4 quests following overland routes (apart from the Rootworm to Helstrom) I came across a few spike lizards and plenty of insects and critters and birds in the sky which was great. But other than the crocodiles placed for quests, I came across no hostile creature encounters. So the travel felt quite boring. Low danger band (I.e. whole area covered by first 4 quests) I encountered no hostile creatures at all in the world between places. Boring. Need hostile encounters [...]"
-  - 2026-12-15; issue comments:1186; owner, #128
-  - holds the agent to: hostile creatures are met often on the way between places; travel is never dull.
-- **creatures-varied-by-region** "Creature encounters - felt very sparse, and I only found hackwings and giant centipedes, nothing else. Thought we were supposed to have a very large variety, benign and hostile, varying by region and danger band and geography, etc."
-  - 2026-11-02; issue comments:119; owner, #37
-  - holds the agent to: a large variety of creatures, benign and hostile, by region, danger band and ground.
-- **wild-lanterns-near-places** recorded as: "2026-11-12 (in session, nw-03b music and lanterns): the death sting is ours and approved; the level-up sting is recut from the owner's own Overture. Wild Hist lanterns stay only near places ("they are presumably placed there by people"): within 2 cells of a place in Murkwood, as built."
-  - 2026-11-12; docs/owner-rulings.md:665
-  - holds the agent to: wild Hist lanterns hang only near places.
+- **G-pale-harvest-source-shipwreck** "Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). Sort out the question about undead and draugr [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:485; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: source shipwreck, mast slanted out of the water, seabed patched up if needed.
+- **E-main-quest-to-the-end-of-quest-7** "Your responsibility is to deliver up to the end of main quest 7 (the one that goes to the pale harvest), not the whole game!" / of kit briefs begun for the 19 places of main quests 8 to 19: "woah woah I didn't ask for that!"
+  - 2026-12-25; docs/rulings-index.jsonl:486; owner, chat, 2026-12-25; docs/owner-rulings.md
+  - holds the agent to: the main quest up to the end of quest 7 and the places it needs; nothing begun for quests 8 to 19 or their places until he asks.
+- **B-story-hooks-raw-material** recorded as: "The hooks are raw material, not canon: a writer may take, change or drop one"
+  - 2026-11-13; docs/rulings-index.jsonl:120; docs/owner-rulings.md:941
+  - holds the agent to: story hooks are raw material; fit stories to drafted places.
+- **S-place-story-not-boring-lore-deep** "in terms of the 'story' of Helstrom and its conflicts, it is boring and doesn't feel very lore consistent. Do a deeper dive into the lore and vibe of Helstrom as a place"
+  - 2026-12-04; docs/rulings-index.jsonl:250; story/design/owner-bar.md:38
+  - holds the agent to: A place's story grows from a whole reading of its lore, quest rules and main plot.
+- **S-sick-hist-in-game** "the actual trees in the actual villages they say they are from will need to fall sick in game as well as the main quest progresses to fit with this. Bake this into the plan somewhere so it will get picked up without me remembering."
+  - 2026-12-05; docs/rulings-index.jsonl:254; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - holds the agent to: A village spoken of with a sick Hist has that tree built sick at the right main-quest stage.
+- **A-no-quest-creatures-by-ashgate-landing** "Yeah just edit this out and leave the mudcrabs and crocodile further away (which I think was already done) so you don't get attacked in the camp or by the landing"
+  - 2026-12-06; docs/rulings-index.jsonl:274; docs/owner-rulings.md:2117
+  - holds the agent to: No quest or hostile creature where it reaches Ashgate camp or landing.
+- **S-landmarks-may-be-undrafted** "Also they can reference places that haven't been built yet as well, if they will be genuinely good landmarks/way points, as we will come on to build them later."
+  - 2026-12-06; docs/rulings-index.jsonl:295; owner, chat, 2026-12-06
+  - holds the agent to: An undrafted place may be a landmark; the use is listed for its draft.
+- **S-way-out-known-where-you-stand** "Should say which road the Ushaan Camp road is as well - is it north, east, south, west? How will I know which one it is? Is there a sign? Consider this for all such directions."
+  - 2026-12-06; docs/rulings-index.jsonl:297; owner, chat, 2026-12-06
+  - holds the agent to: Every road or way out is told so the player can pick it out; missing sign owed.
+- **A-rootworm-no-sap-pool** recorded as: "A rootworm does not come up through a Hist's sap pool ... If a stop needs a hole in the ground it is made as a local patch"
+  - 2026-11-20; docs/rulings-index.jsonl:53; docs/owner-rulings.md:294
+  - holds the agent to: rootworm stop is a mud patch with bubbles, never the sap pool.
+- **C-hidden-things-unseen-where-logic-needs** "It's not a blanket out of sight rule on everything, it's out of sight if logical for that to be a requirement. The minimum distance thing is a blanket rule though."
+  - 2026-11-30; docs/rulings-index.jsonl:158; docs/owner-rulings.md:1543
+  - holds the agent to: minimum distance always; out of sight only where logic needs.
+- **S-creature-names-match-their-look** "the "spike ox" is clearly a triceratops! I think it's fine but call it a "Spike lizard" or something other different lore friendly name that more closely matches what it looks like"
+  - 2026-12-11; docs/rulings-index.jsonl:374; owner, chat, 2026-12-11
+  - holds the agent to: Creature names match their look; spike ox renamed.
+- **S-next-places-in-main-quest-order** "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through."
+  - 2026-12-06; docs/rulings-index.jsonl:296; owner, chat, 2026-12-06
+  - holds the agent to: Next places drafted in the order the main quest reaches or passes them.
+- **G-weirs-overhauled** "As part of the minor places reauthoring, re-do Teel-Fen Weir and Reed-Sill Weir, both are super boring, overhaul them completely in line with all of the principles for that reauthoring work as discussed. Again, give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know to make them unique and deliver what is needed for the main quest. They do not have to be weirs. Frankly there are too many weirs and they're all quite boring. Sort out any knock on [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:489; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
+- **P-main-quest-destinations-stand** "One to overrule: previously I said don't change places that the main quest touches. I've changed my mind. Reauthor them too, just make them still provide what the quests need and achieve our goals about good level/dungeon/quest design etc in providing it. Give me something to compare the main quest touching places authoring side by side before and after so I can decide what I like to keep. / Don't update the story explorer and quest records yet (if they are affected), I want to know what the [...]"
+  - 2026-12-27; docs/rulings-index.jsonl:497; owner, #166; chat, 2026-12-24
+  - holds the agent to: A place that the main quest goes to may be reauthored, and still gives the quests all they need of it. It is written first as a proposal beside the place as it stands; its record, the quests and the story explorer change only after he has approved that place. A place already built stands. The most major places of each major faction that the main quest does not use are not reauthored, chosen by common sense; its lesser places may be. Ysan stays the stone giant.
+- **W-no-day-insect-requirement** "8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
+  - 2026-12-26; docs/rulings-index.jsonl:520; owner, chat
+  - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
+- **A-review-issue-only-needs-eye** recorded as: "A place's review issue carries only what needs the owner's eye. Working adaptations ... are always fine and are not flagged"
+  - 2026-11-22; docs/rulings-index.jsonl:30; docs/owner-rulings.md:118
+  - holds the agent to: place review issue carries only what needs his eye.
+- **A-local-ground-patch-footprint** recorded as: "A place may carry its source's local ground shape with it ... as a local land patch blended into our ground at the footprint's edge. Nothing outside the footprint changes"
+  - 2026-11-21; docs/rulings-index.jsonl:56; docs/owner-rulings.md:321
+  - holds the agent to: ground reshaped only inside the footprint, blended; no water line moves.
+- **A-drop-piece-for-water-rule** recorded as: "a source piece is dropped for water only if it would stand in our water with no ground of ours for it; a piece whose own carried ground lies under it is kept"
+  - 2026-11-21; docs/rulings-index.jsonl:71; docs/owner-rulings.md:399
+  - holds the agent to: drop a source piece for water only if no ground lies under it.
+- **B-place-draft-handover-bar** recorded as: "a place draft is handed over only when nothing that's plainly wrong is left in it"
+  - 2026-11-19; docs/rulings-index.jsonl:128; docs/owner-rulings.md:1176
+  - holds the agent to: draft handed over only with nothing plainly wrong (ground, doors, paths, people).
+- **G-major-cities-own-source** "We can't have any major city repeat a source" (#125), then, later the same day (chat): "You can use some donors from other cities. Basically I just don't want two cities to be clones of each other. You can mix and match some stuff"
+  - 2026-12-14; docs/rulings-index.jsonl:387; owner, #125 comment 7702509208 and chat, 2026-12-14
+  - holds the agent to: No two major cities are clones; donors may be mixed.
+- **A-place-drafted-to-record** recorded as: "A place is drafted to its record ... the source place is an asset pool and layout to draw from, and any source structure the record does not support is dropped"
+  - 2026-11-19; docs/rulings-index.jsonl:41; docs/owner-rulings.md:249
+  - holds the agent to: draft a place to its record; drop unsupported source structures.
+- **A-source-easier-not-binding** recorded as: "A source place is there to make a place easier to build ... a place with no close match is built from the whole asset pool"
+  - 2026-11-19; docs/rulings-index.jsonl:42; docs/owner-rulings.md:253
+  - holds the agent to: source note is a first idea; custom kits first.
+- **A-shared-source-different** recorded as: "A source place may serve several places, each adapted differently so no two feel alike"
+  - 2026-11-19; docs/rulings-index.jsonl:45; docs/owner-rulings.md:265
+  - holds the agent to: shared source adapted differently; two major cities never share a base source.
+- **A-place-work-medium-effort** recorded as: "Place work runs at medium effort (the `place-drafter` agent)."
+  - 2026-11-21; docs/rulings-index.jsonl:64; docs/owner-rulings.md:359
+  - holds the agent to: place work runs at medium effort.
 - **ground-blended-no-hard-edges** "still some hard edges between ground textures"
-  - 2026-11-08; docs/skill-fixes.md:21
+  - 2026-11-08; docs/skill-fixes.md:24
   - holds the agent to: ground textures blend with no hard edge.
 - **no-flat-bare-ground** "Flat mossy pebble texture - I am guessing it might be a fallback - something from BM&v. It's used very extensively, often there are huge fields of it, and it's like shiny and totally flat and looks bad."
-  - 2026-11-02; issue comments:122; owner, #37
+  - 2026-11-02; https://github.com/jtattersall09403/skyrim-argonia/issues/37#issuecomment-6589051042; owner, #37
   - holds the agent to: no wide field of one flat shiny ground texture, in the wild or in a place.
 - **roads-not-over-cleared** recorded as: "Width of ground cover, plant and grass clearance along roads reconsidered: it looks too cleared in the walk film (session, 5 Dec)"
   - undated; docs/owner-items.jsonl:207
   - holds the agent to: plants and grass are cleared along a road no wider than Skyrim does.
+- **P-minor-places-reauthored-province-wide** "add to your work pile - reauthoring and editing minor places province-wide. You have full freedom to change them completely including their type, as long as you obey all my rulings and work towards achieving all my goals and update all the records and data correctly. / I also skimmed the atlas and can't see any difference in it after our work on silhouettes, "each place is a discovery", and making minor places less boring. It's still loads of dull similar sounding hamlets, camps, mines etc. [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:467; owner, #131, 2026-12-23; chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: record, data and Atlas entry rewritten whole; wonder and discovery from lore, never tolls, tallies or records; Project Tamriel names may be tweaked; type guides only above-ground scale, underground designed place by place. Authoring is perfect, not 90 per cent; silhouette images are rough guides, design first, unique silhouettes at the end; research Morrowind's alien feel and apply it. The wonder is physical first, kit-built, seen from outside and walked through; every call cites the lore or [...]
+- **D-lethal-band-places** "At most one of them should be a friendly place, it can act as a quest-giver location perhaps and a safe sanctuary in the dangerous area, a bit like ghostgate in Morrowind. The other places need to be reauthored as exciting, deep-marsh, dungeon-style locations ... most of them should probably have an above-ground and a below-ground element ... Make them all sufficiently different to each other to make them varied. Overhaul their place records completely and update the atlas."
+  - 2026-12-18; docs/rulings-index.jsonl:423; owner, #128 comment, 2026-12-18
+  - holds the agent to: lethal band as ruled.
+- **P-minor-place-insides-when-built** "No need to do this now, this comes when we actually come to building each place. Unless you're just doing very high level right now."
+  - 2026-12-23; docs/rulings-index.jsonl:472; owner, chat, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: insides designed when built.
+- **P-calvian-moved-out-of-sight** recorded as: "Calvian way station: agree with the move."
+  - 2026-12-20; docs/rulings-index.jsonl:447; owner, #131, 2026-12-20
+  - holds the agent to: Calvian at its moved spot.
+- **G-first-of-a-type-delivered-well** "One of the small Ayleid ruins ... let's deliver it well and get the skills for ayleid ruins working well before we then apply to others of that place type. / Calvian way station - same - use as test case for developing imperial ruins skills as part of the skills network."
+  - 2026-12-14; docs/rulings-index.jsonl:393; owner, chat, 2026-12-14 (#125)
+  - holds the agent to: first of a type delivered well, skills made good.
+- **G-marshgate-watch-source** recorded as: "Lair of the Kraken source for Marshgate Watch. Either replace with something that makes more sense or just have the agent hand design it out of a few sensible pieces and dress appropriately, it sounds very small anyway"
+  - 2026-12-14; docs/rulings-index.jsonl:395; owner, chat, 2026-12-14 (#125)
+  - holds the agent to: Marshgate as ruled.
+- **G-ysan-small-stone-and-timber** "Should be a small stone and timber place. / Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:396; owner, chat, 2026-12-14 (#125) and 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: Ysan is a small stone and timber place, delivered, built custom and not from a source place, by a cloud session when one is free; what can be reused directly from existing kits is reasoned from the kit and reuse strategy and the building and material cultures. It is reauthored with the other minor places if wanted, and enables what the main quest needs of it.
+- **G-fort-thornmoth-small-imperial-fort** recorded as: "Fort Thornmoth source needs to be a small imperial fort from somewhere"
+  - 2026-12-14; docs/rulings-index.jsonl:394; owner, chat, 2026-12-14 (#125)
+  - holds the agent to: small Imperial fort.
+- **A-carry-source-whole** "When I say build from scratch, I mean the agent would use components from mods & vanilla - including lifting whole buildings with their door pairs, furnished interiors, etc. It would be placing things, treating them in the way their authors treated them, not literally creating new buildings."
+  - 2026-12-23; docs/rulings-index.jsonl:50; docs/owner-rulings.md:278
+  - holds the agent to: a source place is carried whole (Urvyn, Nenria).
+- **A-adapt-source-to-kind** "A source place is adapted to our place's kind: what does not make sense for ours ... is taken out, relabelled to a use that fits, or moved"
+  - 2026-11-21; docs/rulings-index.jsonl:70; docs/owner-rulings.md:395
+  - holds the agent to: adapt it to what our place is.
+- **A-judge-source-before-build** recorded as: "Before a place is built from its source, the drafter looks at the source as a place and judges it against the record"
+  - 2026-11-21; docs/rulings-index.jsonl:69; docs/owner-rulings.md:390
+  - holds the agent to: grade the source before building.
+- **A-people-as-complete-as-source** recorded as: "Not everyone needs a bed and a routine: a place's people are as complete as King of the Murkmire's own places are, by type of person and place, and no more"
+  - 2026-11-20; docs/rulings-index.jsonl:52; docs/owner-rulings.md:292
+  - holds the agent to: people at least as complete as the source's.
+- **A-borrowed-race-only-if-jarring** "They're only a problem if the behaviour and sounds will be really jarring like with the crocodiles. If the behaviour and sounds look and sound enough like the animal then it's fine. Don't bring me nexus candidates just sort it all out yourself."
+  - 2026-12-06; docs/rulings-index.jsonl:272; docs/owner-rulings.md:2116
+  - holds the agent to: Replace a borrowed-race creature only where movement and sound jar; no candidate lists to owner.
+- **D-early-hostiles-animals** "Hostile encounters between early places: I would expect these to all be animals and minor monsters, not raiders and skeletons, unless there's a good local reason for them."
+  - 2026-12-19; docs/rulings-index.jsonl:432; owner, #131, 2026-12-19
+  - holds the agent to: Encounters between early places are animals and minor monsters unless the place gives a reason.
+- **G-site-output-is-notes-not-a-pass-mark** "what do you mean by "fails the site check"? Remember that if we are bringing a place over we bring its ground too as a local patch. what is the site check anyway? it may be some old rough approximation thing that we don't need to treat as a hard and fast rule anyway"
+  - 2026-12-14; docs/rulings-index.jsonl:399; owner, chat, 2026-12-14
+  - holds the agent to: Site check output is notes, never a pass mark.
+- **encounters-on-the-way** "When going through the first 4 quests following overland routes (apart from the Rootworm to Helstrom) I came across a few spike lizards and plenty of insects and critters and birds in the sky which was great. But other than the crocodiles placed for quests, I came across no hostile creature encounters. So the travel felt quite boring. Low danger band (I.e. whole area covered by first 4 quests) I encountered no hostile creatures at all in the world between places. Boring. Need hostile encounters [...]"
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
+  - holds the agent to: hostile creatures are met often on the way between places; travel is never dull.
+- **creatures-varied-by-region** "Creature encounters - felt very sparse, and I only found hackwings and giant centipedes, nothing else. Thought we were supposed to have a very large variety, benign and hostile, varying by region and danger band and geography, etc."
+  - 2026-11-02; https://github.com/jtattersall09403/skyrim-argonia/issues/37#issuecomment-6589051042; owner, #37
+  - holds the agent to: a large variety of creatures, benign and hostile, by region, danger band and ground.
+- **wild-lanterns-near-places** recorded as: "2026-11-12 (in session, nw-03b music and lanterns): the death sting is ours and approved; the level-up sting is recut from the owner's own Overture. Wild Hist lanterns stay only near places ("they are presumably placed there by people"): within 2 cells of a place in Murkwood, as built."
+  - 2026-11-12; docs/owner-rulings.md:663
+  - holds the agent to: wild Hist lanterns hang only near places.
 - **torchbugs-at-night** recorded as: "Torchbugs at night in sufficient numbers where Skyrim uses them (inland swampy water and pools), and round Hist trees and sap pools (session, 5 Dec)"
   - undated; docs/owner-items.jsonl:211
   - holds the agent to: torchbugs at night over inland swamp water and round Hist trees and sap pools.
-- **G-weirs-overhauled** "As part of the minor places reauthoring, re-do Teel-Fen Weir and Reed-Sill Weir, both are super boring, overhaul them completely in line with all of the principles for that reauthoring work as discussed. Again, give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know to make them unique and deliver what is needed for the main quest. They do not have to be weirs. Frankly there are too many weirs and they're all quite boring. Sort out any knock on impacts for quests and story stuff and anything else, I authorise you to make moderate changes to the bits of story and quests affecting those places."
-  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; newworld/places/rulings.jsonl too-many-weirs
-  - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
 - **G-weirs-built-by-cloud-agents** "Get cloud agents to do them"
-  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:490; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: cloud kit sessions build Teel-Fen and Reed-Sill (the lead's reading).
-- **A-undead-never-draugr** "Sort out the question about undead and draugr and whether they're too Nordic or not."
-  - 2026-12-24; docs/rulings-index.jsonl:493; owner, chat, 2026-12-24; docs/owner-rulings.md; decision 0006 point 7
-  - holds the agent to: no draugr anywhere; the dead are Bog Blights, tailed and Argonian skeletons, the bare skeleton and ghosts.
-- **P-main-quest-destinations-stand** "Also forgot something really important: I already reviewed and signed off the main quest storyline. I am fine with the early couple of weirs being reauthored as discussed but I don't want the other later main quest locations reauthored or changed. The minor places you pass through or by can be (as long as they still deliver what's needed, like boat services and whatever) but the actual destinations should not be / Similar for the major faction places too but not quite the same, I haven't signed [...]"
-  - 2026-12-24; docs/rulings-index.jsonl:503; owner, chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: a main quest's destination is never reauthored or renamed; a place passed through keeps what the quest needs of it.
 - **P-place-names-grounded** "I'm also suspicious of the names being invented for some of the minor places too, what is that grounded in? Anything? Sort it"
-  - 2026-12-24; docs/rulings-index.jsonl:500; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:494; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: a name comes from the map, the lore or attested words, with its derivation.
 - **P-shipwrecks-stay-shipwrecks** "Pale harvest keep it as it is now. And I don't think shipwrecks massively need reauthoring as part of the minor places work, maybe a bit of tweaking if there are interesting things we can build about the seabed or rock formations or attached underwater caves or whatever that will make them interesting, but I do like shipwrecks so I don't want to get rid of them totally. I guess a couple could be overhauled and replaced if the author comes up with some particularly great ideas though / well... [...]"
-  - 2026-12-24; docs/rulings-index.jsonl:504; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:498; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: the Pale Harvest stands as it is; a wreck stays a wreck.
+- **W-no-only-or-last-claims** "on the only firm ground for miles" is an annoying AI writing pattern. Ban this sort of thing. "The only x for y" basically, or "the last x before y", or things like that. It's overused and almost always wrong anyway as you always seem to write it without actually checking if it's true."
+  - 2026-12-27; docs/rulings-index.jsonl:530; owner, #166 review page, 2026-12-27
+  - holds the agent to: No text says 'the only X for Y', 'the last X before Y', 'no other X' or the like. Say where the thing is and what is round it (lint B79).
+- **W-no-gone-in-a-day** "stopped in a day" is one of our banned constructions. I don't think the writing and text rules have been applied properly at all throughout this artifact."
+  - 2026-12-27; docs/rulings-index.jsonl:531; owner, #166 review page, 2026-12-27
+  - holds the agent to: 'Stopped in a day' and its like are banned (lint B80), and a proposal shown to him has had every writing rule applied to all of its text before he sees it.
+- **G-no-pithy-last-line** "And I've already banned these sorts of stupid AI phrases where the agent is trying to put a pithy little dramatic addendum on the end: 'Nobody asked me to carve that. I've carved it larger.'"
+  - 2027-01-02; docs/rulings-index.jsonl:657; owner, chat, 2027-01-02
+  - holds the agent to: No pithy or dramatic closing line on anything written, in the game or out of it: stop at the last fact (owner-bar).
+- **P-architectural-identity-one-table** "Do we have the per culture identity properly recorded and pointed to in the repo? (With within-region variety still for different types of places obviously). ... I liked the sound of pretty much all the things in the architectural vocabulary section. ... And check all our places against it - are they the correct architectural identity for what the place is, its history (e.g. ayleid Vs kothringi vs xanmeer-era Argonian Vs whatever else), its people and culture (if it has them), and its region. / [...]"
+  - 2026-12-27; docs/rulings-index.jsonl:523; owner, #166
+  - holds the agent to: How each people builds, the living and the gone, is one table (newworld/sources/styles/identities.json), shown in the Atlas; a place fits its builder's row, then who lives there, its region and its kind, with variety inside each. Kothringi building is far more than round stone houses. Floating reed settlements are wanted.
+- **K-which-kit-found-by-the-agent** "Also make so that in future I can ask an agent (including outside this session) to build a place and they'll know whether to use an existing kit, and if so which one, or whether they need to extend an existing kit or even build a new one, without me having to tell them. Part of our whole approach/system for keeping track of kits"
+  - 2027-01-01; docs/rulings-index.jsonl:641; owner, chat, 2027-01-01
+  - holds the agent to: An agent asked to build a place finds out for itself which kit to use, whether to extend it or whether to make a new one: `python3 -m tools.newworld.which_kit <place>` reads the place's design, every kit as it stands on its own branch, and what each gives; the rule for judging is place-kit-session, "Use, extend or make new".
+- **P-economy-useful-and-varied** "Economy here and everywhere else needs to be more interesting, there is a lot of boring stuff about tolls and fish and chimes and whatever. "More interesting" means more relevant for things the player would actually use, and more varied between places across the province, whilst still being lore consistent. / "Chimes, light metal rope and boats" seems to basically be the economy of every single inhabited kothringi place. This will be very boring. Vary it, and make the economy closer to things [...]"
+  - 2026-12-27; docs/rulings-index.jsonl:532; owner, #166 review page, 2026-12-27; chat, 2026-12-28
+  - holds the agent to: Every place's economy is built on things a player would use, differs from the other places' across the province and rests on the lore. Tolls, plain fish and chimes are never what a place lives by.
+- **P-services-match-economy** "Also just thought, in the place records and data (is our database getting updated as it should be?) the sections on services (and any other relevant ones - "what it gives the player"/what the player finds there? Local goods and loot?) need to match up with the new "what it lives on" sections that have all been reauthored around things that are actually useful for the player"
+  - 2026-12-28; docs/rulings-index.jsonl:540; owner, chat, 2026-12-28
+  - holds the agent to: A place's services, sellers, trainers, what it gives the player, local goods and loot match what it lives on, so that what its economy line says a player can buy, learn or have made is really there; the database is rebuilt from the records with every change to them.
+- **P-crocodiles-only-in-water** "Our crocodiles are based on slaughter fish and cannot sit on land/roofs, only in water."
+  - 2026-12-27; docs/rulings-index.jsonl:533; owner, #166 review page, 2026-12-27
+  - holds the agent to: Crocodiles are only ever placed or described in water, never on land, roofs, banks or platforms.
+- **P-the-dead-are-a-key-theme** "The walking dead: they're rare" no I changed my mind they don't have to be, the dead are a key theme of Argonia identity and lore."
+  - 2026-12-30; docs/rulings-index.jsonl:536; owner, chat, 2026-12-30
+  - holds the agent to: The dead (undead, ghosts, the former people of a place) don't have to be rare: they are a key theme of Argonia's identity and lore, and are used wherever they suit a place, each with its cause and its own people's body, never a draugr. Places already changed on the issue 166 page keep their records until something about them is changed for its own sake.
+- **P-claims-checked-before-shown** "I deleted this as I don't think it is true: "The mound people do not let strangers on their bank". Check all these other reauthored places in the review for factual correctness of claims and edit any that are not backed up."
+  - 2026-12-27; docs/rulings-index.jsonl:534; owner, #166 review page, 2026-12-27
+  - holds the agent to: Every claim in a place's text about a people, a custom, a creature or the wider world is backed by the lore or the records before he sees it, or it is taken out.
+- **P-no-what-is-happening** "Also just get rid of the "what is happening" section everywhere, they are all bad. We will properly author local stories and quests later."
+  - 2026-12-28; docs/rulings-index.jsonl:535; owner, chat, 2026-12-28
+  - holds the agent to: A place's text has no section on what is happening there: no invented local quarrel, loss or mystery. Local stories and quests are authored properly later, as quests.
+- **W-small-life-is-a-design-choice-per-place** "Fort Thornmoth, Nenria, the wreck and Ysan have not been given insects at the eight spots" we shouldn't have insects literally everywhere. It should be a design choice made during the build. Obviously an underwater shipwreck shouldn't have bees for example."
+  - 2026-12-26; docs/rulings-index.jsonl:522; owner, chat
+  - holds the agent to: Insects and birds are laid where a place's builder chooses them for that place, as part of building it; never everywhere by rule, never to fill a listed spot; an underwater wreck gets no bees.
+- **P-moving-things-allowed-sparingly** "With reauthored places, I saw you had a rule against things that move unless they moved in the base game. How confident are you that you could make things that move? E.g. water wheels, hydraulics, moving platforms, drifting floating houseboats, anything else. If you think you could then I am fine with having some moving things authored, especially for "dungeon" type places and Delves and whatever where it will make them more interesting and we can use them for creating puzzles and things. Could [...]"
+  - 2026-12-28; docs/rulings-index.jsonl:524; owner, #131
+  - holds the agent to: A thing that moves is one the player uses, and using it has a point: it is how he gets about a place of many levels, or it opens a depth, a height or a way worth reaching, and it may be broken and mended in a quest. A little that moves only for show is fine; most is for use. While a place is only a record: movement that is part of what the place is, used by the player, is written in one high-level sentence; machinery for traps and puzzles is said to be there and no more; movement that belongs [...]
+- **arrival-faces-the-way-on** "This has happened a lot. Sort it out in the skill, please."
+  - 2026-12-10; newworld/places/rulings.jsonl:47; his words
+  - holds the agent to: an arrival we author faces into the room or the way on, never the door (note on the row)
 
-## 9. Music and sound (10)
+## 9. Music and sound (8)
 
+- **D-new-game-starts-ashgate** recorded as: "A new game starts at Ashgate Landing."
+  - 2026-12-02; docs/rulings-index.jsonl:206; docs/owner-rulings.md:1708
+  - holds the agent to: new game starts at Ashgate Landing; menu plays our overture; no Bosmer follower.
+- **no-creepy-music-in-houses** "Really reepy music playing inside the houses that I could go into!"
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
+  - holds the agent to: no creepy music inside a house.
 - **B-music-ours-via-fal** "We do make music, we've made music already using Fal. Change whatever rule says we can't"
-  - 2026-11-17; docs/rulings-index.jsonl:137; docs/owner-rulings.md:1117
+  - 2026-11-17; docs/rulings-index.jsonl:135; docs/owner-rulings.md:1117
   - holds the agent to: our own music by Fal, slots, Skyrim shape.
 - **S-music-hall-tavern-no-high-flute** "Sounds like we should have tavern music too! Analyse skyrim's (the actual file) and design our own equivalent. Think about what an Argonian culture would have for it's tavern-equivalent music. We've got overuse of the high floaty reed flute across ours so far - it's fine but avoid it going forward, for variety."
-  - 2026-12-07; docs/rulings-index.jsonl:336; owner, chat, 2026-12-07
+  - 2026-12-07; docs/rulings-index.jsonl:332; owner, chat, 2026-12-07
   - holds the agent to: hall and tavern music from Skyrim's measured files; no high floaty reed flute.
 - **F-fal-credit** "You have $15 of Fal credit."
-  - 2026-12-23; docs/rulings-index.jsonl:476; owner, #131, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: 15 dollars in all; over 1 dollar asked of the lead first.
-- **D-new-game-starts-ashgate** recorded as: "A new game starts at Ashgate Landing."
-  - 2026-12-02; docs/rulings-index.jsonl:209; docs/owner-rulings.md:1708
-  - holds the agent to: new game starts at Ashgate Landing; menu plays our overture; no Bosmer follower.
+  - 2026-12-23; docs/rulings-index.jsonl:469; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: 15 dollars in all; over 1 dollar asked of the lead first. For Xal-Bok his words of 2027-01-02 are later: Fal is topped up, use it sensibly (fal-topped-up-for-xalbok).
 - **region-soundscape** "I want each region to have a properly layered natural soundscape, balanced appropriately, and designed to go with its music. Design for local ecology and climate and time of day (dawn/morning/day/evening/dusk/night). Use whatever source you seem most appropriate for creature sounds - existing freely available and usable sound files you can get, or new ones made with fal, or a combination. On alarm calls - before you get into danger/combat (which is when one of the combat tracks plays), but when [...]"
-  - 2026-11-29; issue comments:805; owner, #108
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
   - holds the agent to: each region has a layered soundscape by ecology, climate and hour that goes with its music.
 - **city-tracks** "Using Fal, create individual unique music for each city that plays when your within its footprint. Consider our hierarchy for consistency with our existing audio set. The new tracks should sound clearly part of the same game as all the others, then within regions the city tracks should be consistent with their region's style in some way and distinctive from the other regions, but then also the city track should be distinctive from the other tracks used within its region for general exploring [...]"
-  - 2026-11-29; issue comments:809; owner, #108
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
   - holds the agent to: each city has a track of its own in its footprint, of one family with its region's.
-- **no-creepy-music-in-houses** "Really reepy music playing inside the houses that I could go into!"
-  - 2026-12-02; issue comments:1021; owner, #118
-  - holds the agent to: no creepy music inside a house.
-- **our-own-stings** "A few other skyrim 'stings' - find them, analyse their music files to find out what they are, and create our own version. e.g. the sound that plays when you confirm new game on the main menu."
-  - 2026-12-15; issue comments:1245; owner, #128
-  - holds the agent to: our own stings in place of Skyrim's, the new-game one included.
-- **music-changes-in-a-fight** "music didn't change when I got into combat"
-  - undated; docs/skill-fixes.md:23
-  - holds the agent to: the music changes when a fight starts.
 - **sounds-at-skyrims-level** recorded as: "Not only the waves: every sound the soundtrack explorer marks as louder against the music than Skyrim's own is brought to Skyrim's level"
   - 2026-12-01; docs/owner-items.jsonl:106
   - holds the agent to: no sound stands louder against the music than Skyrim's own does.
 
-## 10. World rebuild, play machine, walks, LOD, closing (86)
+## 10. World rebuild, play machine, walks, LOD, closing (93)
 
-- **W-no-day-insect-requirement** ""8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
-  - 2026-12-26; docs/rulings-index.jsonl; owner, chat, 2026-12-26
-  - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
-- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated."
-  - 2026-12-26; docs/rulings-index.jsonl; owner, chat
+- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated. (Same day: "do we need any rerun or rebuild stages at all ever??? In my mind, we are just building a world and building places in it, and when we need to make edits to that world we make them? ... I get it for some things like tests, checking that edits we make don't break anything, but we don't need to do rebuilding or remaking things surely?"; "LOD - presumably [...]"
+  - 2026-12-26; docs/rulings-index.jsonl:518; owner, chat; docs/owner-rulings.md (2026-12-26: what is built stays built)
   - holds the agent to: nothing built is made again from its inputs; a change is an edit that names its part and leaves the rest byte for byte; checks run only over what changed and never remake; any claim that something must be made again is refused, and one that it must be checked whole is met with the measurement.
-- **W-play-machine-off-until-full-update** "2026-12-13: "The automated wake messages above, does that tell you to do an agent walk in game? I do not want that" / "Change the wake command, it shouldn't do that unless we're in a planner session where I've asked for it" / 2026-12-11: "If you have that situation again where the only reds are caused purely by tooling faults or miscounting or whatever and not representative of genuine faults, then like before push the update through and fix the faults in parallel" / 2026-12-10: "Just force the update to happen. Then in parallel sort out these tooling faults and any others" / 2026-12-09: "'Fixes for the reopened cards follow the walk.' I think you can start writing the fixes as they are discovered, just wait until they're all in before updating the play machine and doing the next walk of all the things that then need to be checked at that point (which should hopefully be a smaller number than are being checked this time!)" / 2026-12-07: "Focus on getting everything fixed, then all of it on the play machine correctly (you must root cause and deal with any test issues slowing or preventing that step), then all of it walked and tickets either kept open or marked done; then repeat. That's the loop from here, with the play machine off when it's not needed to save money. Then when everything is confirmed done, then you do the final closing tickets (Lod etc)" 2026-12-08: "the loop from here is that you fix everything, THEN AFTER THAT put everything on the play machine, then walk everything"; of a tool refusing an update: "Don't do this. This will make you do the end-of-chain stuff before the next update as well, which I still don't want. Just get rid of this refusal." / 2026-12-08, of the shared test: "remember you need to do them after all the currently 'doing' work is done, before then putting everything on the play machine" and "memory optimise the test suite too so we can more easily and reliably run it alongside work" / 2026-12-13: "however you do the update make it as fast as possible, can override all usual ways we do updates and override checks and whatever, I need these things in the game asap" / "Why do the updates take so long? Anything we can skip?" / 2026-12-14 (#126): "Do this in a version of the "fast lane" where you skip most checks apart from those that you intentionally decide are necessary for this work specifically.""
-  - 2026-12-13; docs/rulings-index.jsonl:36; owner, chat, 2026-12-07 and 2026-12-08; docs/owner-rulings.md (The loop); CLAUDE.md; owner, chat, 2026-12-13
-  - holds the agent to: The lead sequences the work for delivery. A full update of the play machine takes every place as it stands once everything except the built place is delivered on main, whatever its furnishing or street figure; later updates carry the furnishing and dressing. (latest words 2026-12-25, docs/rulings-index.jsonl)
-- **P-second-fast-update-dec23-only** recorded as: "Yeah do that one but only that one, then for all further in-game checks do them with the main update later."
-  - 2026-12-23; docs/rulings-index.jsonl:483; owner, chat, 2026-12-23
-  - holds the agent to: no further fast update or in-game check before the main update.
-- **W-walks-only-for-new-shapes** "The play machine is expensive though so prioritise keeping play machine run time down, even if it means slower time to final completion of the work. e.g. do a whole round of fixing everything, all the off-game checking you can do, then get everything on the play machine and do one walk to look at whatever needs looking at. Lots of shapes of things have already been proven in-game (e.g. like how to do various things with dialogue and quests and whatever) and we have proven-working skills for them. For anything in this category, you can just make and deploy the fix and *do not* have to check in-game in an agent walk. Agent walks are reserved for new shapes/types of thing that we don't have a known-good skill for yet. As before, save end of chain stuff (like LOD, if it's necessary) to the end after everything else is completed and checked."
-  - 2026-12-15; docs/rulings-index.jsonl:411; owner, #128, 2026-12-15
-  - holds the agent to: walk only new shapes.
-- **W-kit-places-walk-fewest-shapes** "when you get to the point of doing agent in-game walks of Gideon, don't go crazy walking and checking absolutely everything. Work out what the smallest number of shapes you can check is, such that you'd be reasonably confident a check of one shape will generalise to a bunch of other things too. Also, put one of those films of that agent check walk with captions, like we were doing before, on the artifact when you do it."
-  - 2026-12-19; docs/rulings-index.jsonl:445; owner, chat, 2026-12-19
-  - holds the agent to: shape list written first; captioned film on the artifact.
-- **D-hand-driven-checks-no-blind-scripts** "2026-12-10: "some causes won't be findable through in-game trials… And may need to come from inspecting the code. So I suppose to some extent this may need to be done by code-side agents and walk agents at the same time, or by the walk agent also having the ability to inspect the code directly. Please decide for me." / 2026-12-10: "'a thing looked at from two more angles and nearer' and from further. Make it clear that these are all examples only and that the agent should use its own reasoning and initiative." / "it should consider them but also other situational things case by case depending on the fault" / "With visual faults, I am also happy for it to try (for a bit) moving things using the console and see if it can find a seating/alternative that looks right. Must also be able to reset, and if this moving stuff is likely to cause issues for anything else then it may need to restart the game or the walk or something afterwards, you decide." / "'each trader ten times' overkill make it 5." / 2026-12-10: "before any verdict, fault or done, ask "is there any way I might be measuring or observing this thing incorrectly that would invalidate my ruling on it, i.e. would reverse my judgment"; if yes, "what simple thing could I do to check? E.g., scrolling through the dialogue lines to check if one is just off screen rather than absent, or observing a physical thing from a different angle"; iterate "until it's confident in its judgment that a thing is either done or a fault"" / "are there any in-game trials or tests that I could run to help find out the root cause of this fault? If yes… do those trials… The key thing is to get the right set of trials done, thereby enabling us to more effectively get to the root cause of a problem and fix it on the next iteration, rather than having to do lots of back and forth between fixes and walking… properly investigative… not get stuck in that loop forever." / 2026-12-10: while game up and agent walking - have it reason and try out as many different things you can think of to find the root cause. If/when it comes back to you as a card to be fixed, do a deep dive into skyrim's traders (measuring from real game, as thoroughly as possible, including broader things that might affect them) and compare with our mod - what is different, what could be stopping ours working. This feels very basic tbh it shouldn't be hard to have a trader able to trade. / 2026-12-09: "you will need to console set the walker to undetected so they can listen to the scene, otherwise they will obviously still get into a fight" / "do film going forward per what I asked for" / 2026-12-09: "do not quietly slip back into trying to do lots of the walk checks by blind script and tool. We should be leaning more on agent skills and reasoning (they *can* decide to use *some* automated tools when appropriate though) ... They should be using their (highly capable) reasoning and making judgments at each step, not just rigidly following on rails without taking any initiative ... always be slightly skeptical about camera angles and positions ... try out different vantage points or make other adjustments" / "I think the walkers should also use a bit of initiative to understand whether something that appears not to have worked may be due to their own process ... steer them (in the skill) to proactively do this and reason through these situations, so it can react live rather than having to hand back to you ... These agents are smart, let's use their reasoning capabilities." / "part of your 20 minute tick check too" / don't drift into any blind script stuff as part of the checks, we want it to be hand-driven by agents throughout, the blind script checks have almost always been useless. / 2026-12-02: never a blind script, always asking whether a capture shows what it meant to show. / 2026-12-07: Agent hand-driven walks - the agent should also reason about their 'stands' as they go, and adjust/move/change coordinates etc if the initial stand doesn't quite capture/frame what they need it to, then take the stills from where they judge to be the best position(s). Don't restrict them too much, give them guidance but also freedom to make judgements for themselves about how to drive. Also, make sensible decisions about the order to check the cards in on the walks, to maximise efficiency. Film the whole thing and cut it by place for the purposes of the video files on the artifact. / 2026-11-20: Drafters take many more captures from many more angles ... a place is never judged from one or two views / 2026-12-04: They should use their judgment to decide how many stills (1 or more) from how many angles they need to judge properly in 3D. / 2026-11-20: Drafters and the lead also judge a place as the player meets it: walks along set routes at head height, a set of looks every few steps 2026-12-16: "Navigating menus shouldn't be a tool anyway, should be agent hand driven""
-  - 2026-12-10; docs/rulings-index.jsonl:175; docs/owner-rulings.md:1879
-  - holds the agent to: hand driven, no still scripts, menus too.
-- **D-walk-fight-by-console** "walk agents shouldn't try to fight manually, they should only ever be fighting via console, they cannot fight properly. Put this in their definition and skill and whatever. / 2026-12-11: it will be much too hard to get the walker to genuinely fight and sneak successfully like a human would, it's not capable of that"
-  - 2026-12-12; docs/rulings-index.jsonl:387; owner, chat, 2026-12-12; 2026-12-11
-  - holds the agent to: fights by console.
-- **D-walk-routes-by-pieces** "Mark MN04, MN02 and MN03 routes all done. I think I *have* seen an agent get the key from the body by the fighting route. And obviously those routes will be fine for 2 and 3, the pieces are all there and known working. This is just wasted time and effort. Carry that rule forward too."
-  - 2026-12-12; docs/rulings-index.jsonl:388; owner, chat, 2026-12-12
-  - holds the agent to: only unseen blocks walked.
-- **D-walk-whole-quest-force-past-blocks** "I think they should be trying to go through the whole quest, and if they come to a non-blocking fault, record it on a list. If they come to a blocking fault, then unblock it by doing set stage or something with the console else or whatever, so that they can move past the block and get the quest to the state that it needs to be for the next bit, and then continue from there, so that they can go through the whole thing or as much of it as possible and write down all the faults, blocking and non-blocking, that they find, then get those fixed, then rewalk, then repeat. / 2026-12-07: With the place checks, a bit like with the quest check walks... if an agent hits a blocker, then it stops checking the things behind the blocker there and moves on... I would expect it to use the console to get in and complete its checks of that place, rather than wait until the door is fixed to then go do them. That way we will gather more of the things that need fixing at once, and then be able to fix them as a batch... This is not restricted narrowly to just this door situation. It's anything of this shape where checking a bunch of stuff about an area or a building or a location or people or whatever inside a place has an in-game blocker at some point. It shouldn't stop there. It should use the console to overcome the blocker if it can, and then test the rest of things about that specific location and continue with its checks. Basically doing as much of what is owed as is possible, using the console to overcome blockers where necessary, if it can."
-  - 2026-12-07; docs/rulings-index.jsonl:318; owner, chat, 2026-12-07
-  - holds the agent to: force past blocks and finish the checks.
-- **W-one-session-checks-everything** "2026-12-08: "When you get to the walk: it is *crucial* that it is resumable and its work is saved as it goes along. We *cannot* have any situations where e.g. it does a load of the walk, then there's some error or game crash or timeout or something that results in everything being lost and it having to start again from the beginning. Plan assuming crashes of some kind will happen, with work being saved along the way so it's not lost, and a record of where the walk is up to always live, so it can just be picked up and continued from that point (with no requirement to then do another one whole all the way through or anything)." / can't a single walk generally check pretty much everything on the 'waiting to be checked' list all in one walk? I don't really see why not, unless there are any things in it that require a fresh new game, but that could still be done by the single agent as part of its hand-driving work rather than having to keep starting new sessions/walks? / 2026-12-07: We should be testing each quest one at a time, including that there's seams between them, i.e. that it starts the next one. We don't need something to walk through all of them sequentially, because ... when we're then testing the final quest, it's going to have to run through the whole 50-hour game. / 2026-12-07: don't order walks that aren't owed. So if 3 and 4 are owed, fine, run 3 and 4 back-to-back, but don't run 1, 2, 3, and 4. Or if just 4 is owed, just run 4. / 2026-11-21: A place is not done until it has been walked: a full walk-through with every issue recorded; the issues fixed; only the views that showed them recaptured"
-  - 2026-12-08; docs/rulings-index.jsonl:335; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: one session.
-- **B-play-machine-stops-itself** "the play machine must stop itself when the owner is not playing (its 15-minute idle stop stays on)."
-  - 2026-11-07; docs/rulings-index.jsonl:93; docs/owner-rulings.md:570
-  - holds the agent to: machine stopped after.
-- **B-lod-our-worldspace-only** "the LOD is built for our worldspace only (ArgoniaBlackMarsh), never for any other world in the load order."
-  - 2026-11-11; docs/rulings-index.jsonl:108; docs/owner-rulings.md:748
-  - holds the agent to: LOD our worldspace, once at the end.
 - **A-climb-and-souls** recorded as: "Climb anything big enough, Breath of the Wild style, through FreeClimb"
-  - 2026-11-01; docs/rulings-index.jsonl:75; docs/owner-rulings.md:419
+  - 2026-11-01; docs/rulings-index.jsonl:74; docs/owner-rulings.md:419
   - holds the agent to: anything big enough is climbable through FreeClimb.
 - **D-lighting-no-revert** "never a revert to an earlier version he also disliked"
-  - 2026-12-02; docs/rulings-index.jsonl:203; docs/owner-rulings.md:1757
+  - 2026-12-02; docs/rulings-index.jsonl:200; docs/owner-rulings.md:1757
   - holds the agent to: lighting never reverted to an earlier disliked look.
 - **C-quest-and-world-hygiene-rules** recorded as: "Every person's slot in a quest accepts a dead person... Every load door of ours names the walking mesh beside it... Text the player reads is plain ASCII."
-  - 2026-11-29; docs/rulings-index.jsonl:149; docs/owner-rulings.md:1352
+  - 2026-11-29; docs/rulings-index.jsonl:147; docs/owner-rulings.md:1352
   - holds the agent to: quest slots accept dead; load doors name navmesh; player text plain ASCII.
 - **C-quest-marker-plain-name** recorded as: "A quest marker on a place map shows a plain name and what it is there for, never an id."
-  - 2026-11-30; docs/rulings-index.jsonl:158; docs/owner-rulings.md:1483
+  - 2026-11-30; docs/rulings-index.jsonl:156; docs/owner-rulings.md:1483
   - holds the agent to: map quest markers show plain name and purpose, never id.
 - **D-spell-crafting-dropped** "It was always a nice to have for me rather than essential"
-  - 2026-12-02; docs/rulings-index.jsonl:207; docs/owner-rulings.md:1739
+  - 2026-12-02; docs/rulings-index.jsonl:204; docs/owner-rulings.md:1739
   - holds the agent to: spell crafting dropped.
 - **S-sick-hist-in-game** "the actual trees in the actual villages they say they are from will need to fall sick in game as well as the main quest progresses to fit with this. Bake this into the plan somewhere so it will get picked up without me remembering."
-  - 2026-12-05; docs/rulings-index.jsonl:257; owner, in session, 2026-12-05; docs/owner-rulings.md
+  - 2026-12-05; docs/rulings-index.jsonl:254; owner, in session, 2026-12-05; docs/owner-rulings.md
   - holds the agent to: A village spoken of with a sick Hist has that tree built sick at the right main-quest stage.
 - **S-way-out-known-where-you-stand** "Should say which road the Ushaan Camp road is as well - is it north, east, south, west? How will I know which one it is? Is there a sign? Consider this for all such directions."
-  - 2026-12-06; docs/rulings-index.jsonl:300; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:297; owner, chat, 2026-12-06
   - holds the agent to: Every road or way out is told so the player can pick it out; missing sign owed.
 - **D-dialogue-reviewed-off-game** "Re: hearing dialogue in game… I am pretty sure you shouldn't need to do an in-game walk to test this, you can have something review lines against their speaker, location, context etc off-game. In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks."
-  - 2026-12-07; docs/rulings-index.jsonl:343; owner, chat, 2026-12-07 (via the lead); docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:340; owner, chat, 2026-12-07 (via the lead); docs/owner-rulings.md
   - holds the agent to: Dialogue proven once per shape, then checked off game by code.
+- **A-rootworm-no-sap-pool** recorded as: "A rootworm does not come up through a Hist's sap pool ... If a stop needs a hole in the ground it is made as a local patch"
+  - 2026-11-20; docs/rulings-index.jsonl:53; docs/owner-rulings.md:294
+  - holds the agent to: rootworm stop is a mud patch with bubbles, never the sap pool.
+- **D-new-game-starts-ashgate** recorded as: "A new game starts at Ashgate Landing."
+  - 2026-12-02; docs/rulings-index.jsonl:206; docs/owner-rulings.md:1708
+  - holds the agent to: new game starts at Ashgate Landing; menu plays our overture; no Bosmer follower.
+- **A-cheats-allowed-in-test** recorded as: "Cheats and shortcuts (god mode, item grants, teleports, setstage) are allowed whenever they make something easier to test"
+  - 2026-10-28; docs/rulings-index.jsonl:18; docs/owner-rulings.md:91
+  - holds the agent to: cheats and shortcuts fine to ease testing.
+- **S-player-settings-page** "2026-12-12: "Make default settings be quest markers off for when I come to my play (on map and in-play). Keep normal map markers for places on just quest markers off" / 2026-12-06: Find out if there is some inbuilt setting for toggling quest markers on/off. Same for map-based fast travel. If not, implement one for each so I can try it out. ... The 8 major cities should be marked on the map from the start so you've got something to aim for, but also give me a setting to turn that off as well / [...]"
+  - 2026-12-12; docs/rulings-index.jsonl:283; owner, chat, 2026-12-06, #118; chat, 2026-12-12; #128, 2026-12-15
+  - holds the agent to: MCM page: quest markers and compass off by default, map never offers fast travel.
+- **S-start-in-third-person** "we want the game to start in third person and mostly be played in third person, so you need to have picked your race immediately."
+  - 2026-12-07; docs/rulings-index.jsonl:321; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: New game opens race screen at once, third person.
+- **W-no-day-insect-requirement** "8 arrival spots have no daytime insect nearby (Fort Thornmoth, Nenria, Ysan and the wreck)." Get rid of this requirement. / No no I am fine with there being daytime swarms and birds and everything, and in fact I do want them, what I meant was I don't want a whole place to fail just because it doesn't have them. I meant get rid of the test."
+  - 2026-12-26; docs/rulings-index.jsonl:520; owner, chat
+  - holds the agent to: daytime swarms and birds are laid at the ways in and along the walks (`tools.places idles`, place-grounds); no check fails a place or the world for lacking one.
 - **A-studio-autosave-latest** recorded as: "The studio always shows the latest version of each place, with the corrections and edits the owner asked for or made himself, ready for him to start or keep working on"
   - 2026-11-25; docs/rulings-index.jsonl:23; docs/owner-rulings.md:110
   - holds the agent to: studio shows each place's latest version with his edits.
 - **A-local-ground-patch-footprint** recorded as: "A place may carry its source's local ground shape with it ... as a local land patch blended into our ground at the footprint's edge. Nothing outside the footprint changes"
-  - 2026-11-21; docs/rulings-index.jsonl:57; docs/owner-rulings.md:321
+  - 2026-11-21; docs/rulings-index.jsonl:56; docs/owner-rulings.md:321
   - holds the agent to: ground reshaped only inside the footprint, blended; no water line moves.
 - **A-variant-drafts-and-navmesh** recorded as: "The owner can see both drafts of a place in the studio, edit either and choose either ... He can also see the walking mesh"
-  - 2026-11-21; docs/rulings-index.jsonl:62; docs/owner-rulings.md:346
+  - 2026-11-21; docs/rulings-index.jsonl:61; docs/owner-rulings.md:346
   - holds the agent to: studio shows named variant drafts and the walking mesh.
 - **A-drop-piece-for-water-rule** recorded as: "a source piece is dropped for water only if it would stand in our water with no ground of ours for it; a piece whose own carried ground lies under it is kept"
-  - 2026-11-21; docs/rulings-index.jsonl:72; docs/owner-rulings.md:399
+  - 2026-11-21; docs/rulings-index.jsonl:71; docs/owner-rulings.md:399
   - holds the agent to: drop a source piece for water only if no ground lies under it.
 - **B-owner-plant-edits-own-record** "it would be madness to re-place everything else"
-  - 2026-11-11; docs/rulings-index.jsonl:99; docs/owner-rulings.md:774
+  - 2026-11-11; docs/rulings-index.jsonl:98; docs/owner-rulings.md:774
   - holds the agent to: an owner plant edit is its own record; never re-place anything else.
 - **B-studio-draws-what-game-draws** recorded as: "the studio draws exactly what will be in the game"
-  - 2026-11-10; docs/rulings-index.jsonl:104; docs/owner-rulings.md:693
+  - 2026-11-10; docs/rulings-index.jsonl:103; docs/owner-rulings.md:693
   - holds the agent to: studio draws exactly what the game draws.
 - **D-studio-draws-game-grass** "The studio is still clearly not drawing grass or ground cover btw. You will need this for the agent's stills judging appearance on walks / 2026-11-20: The studio viewer draws no grass or ground cover, by design; the game does."
-  - 2026-12-03; docs/rulings-index.jsonl:178; docs/owner-rulings.md:1830
+  - 2026-12-03; docs/rulings-index.jsonl:176; docs/owner-rulings.md:1830
   - holds the agent to: studio stills draw grass and ground cover as the game does.
 - **D-autosave-not-in-game-automatically** "No I don't want auto save edits put in the game automatically."
-  - 2026-12-02; docs/rulings-index.jsonl:201; docs/owner-rulings.md:1794
+  - 2026-12-02; docs/rulings-index.jsonl:199; docs/owner-rulings.md:1794
   - holds the agent to: autosaved studio edits not put in game; no place waits on his review or finalise.
 - **D-boat-entered-by-its-door** "MN05: automatically entered the boat when I walked to the end of the pier. Shouldn't happen, should require me to get on the boat and activate the door."
-  - 2026-12-18; docs/rulings-index.jsonl:429; owner, #128 comment, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:426; owner, #128 comment, 2026-12-18
   - holds the agent to: Boat entered only by its door.
-- **A-rootworm-no-sap-pool** recorded as: "A rootworm does not come up through a Hist's sap pool ... If a stop needs a hole in the ground it is made as a local patch"
-  - 2026-11-20; docs/rulings-index.jsonl:54; docs/owner-rulings.md:294
-  - holds the agent to: rootworm stop is a mud patch with bubbles, never the sap pool.
-- **A-borrowed-race-only-if-jarring** "They're only a problem if the behaviour and sounds will be really jarring like with the crocodiles. If the behaviour and sounds look and sound enough like the animal then it's fine. Don't bring me nexus candidates just sort it all out yourself."
-  - 2026-12-06; docs/rulings-index.jsonl:275; docs/owner-rulings.md:2116
-  - holds the agent to: Replace a borrowed-race creature only where movement and sound jar; no candidate lists to owner.
-- **D-early-hostiles-animals** "Hostile encounters between early places: I would expect these to all be animals and minor monsters, not raiders and skeletons, unless there's a good local reason for them."
-  - 2026-12-19; docs/rulings-index.jsonl:436; owner, #131, 2026-12-19
-  - holds the agent to: Encounters between early places are animals and minor monsters unless the place gives a reason.
-- **D-new-game-starts-ashgate** recorded as: "A new game starts at Ashgate Landing."
-  - 2026-12-02; docs/rulings-index.jsonl:209; docs/owner-rulings.md:1708
-  - holds the agent to: new game starts at Ashgate Landing; menu plays our overture; no Bosmer follower.
 - **D-agents-do-owner-walk-checks** "This agent hand driven walk thing seems to work quite well. Plan to use it to do as many of my walk checks as possible as well please. But reflect as it goes along, is it working, is it getting bogged down, is it too buggy? If so you can stop it at some point and give me the remaining walk checks to do instead. / Agents walks - have you done these for the other drafted places? Not just doing them for Helstrom right? / 2026-11-05: Process as light as possible. Agents avoid in-game testing if at [...]"
   - 2026-12-03; docs/rulings-index.jsonl:5; docs/owner-rulings.md (2026-12-03: agents do the owner's walk checks); CLAUDE.md (Never)
   - holds the agent to: agents walk the owner checks; only feel/sound/taste goes to him.
+- **B-walk-checks-minimal** recorded as: "ticked checks stay where they are as the record; add the fewest checks that prove the change; the owner reports problems in the session."
+  - 2026-11-08; docs/rulings-index.jsonl:93; docs/owner-rulings.md:596
+  - holds the agent to: fewest walk checks that prove the change.
+- **D-walk-delivered-by-eye** recorded as: "An item counts as delivered when an agent has walked to it in the deployed game and judged it by eye, with a capture, on a walk sheet; feel is judged too."
+  - 2026-12-03; docs/rulings-index.jsonl:173; docs/owner-rulings.md:1883
+  - holds the agent to: new shapes proven by hand walk with capture; proven shapes done once on play machine, unwalked.
+- **ground-blended-no-hard-edges** "still some hard edges between ground textures"
+  - 2026-11-08; docs/skill-fixes.md:24
+  - holds the agent to: ground textures blend with no hard edge.
+- **no-flat-bare-ground** "Flat mossy pebble texture - I am guessing it might be a fallback - something from BM&v. It's used very extensively, often there are huge fields of it, and it's like shiny and totally flat and looks bad."
+  - 2026-11-02; https://github.com/jtattersall09403/skyrim-argonia/issues/37#issuecomment-6589051042; owner, #37
+  - holds the agent to: no wide field of one flat shiny ground texture, in the wild or in a place.
+- **roads-not-over-cleared** recorded as: "Width of ground cover, plant and grass clearance along roads reconsidered: it looks too cleared in the walk film (session, 5 Dec)"
+  - undated; docs/owner-items.jsonl:207
+  - holds the agent to: plants and grass are cleared along a road no wider than Skyrim does.
+- **roads-by-their-builders** "* For roads and bridges that were built by imperials, use the road and bridge kit from the codex-city-buukder Gideon kit. Make them aged/mossy/slightly ruined/muddier wherever sensible to do so (do it smoothly though so there are no jarring changes between pieces). * For roads built historically by the dunmer, use the dunmer road and bridge kits you described from the mods. * For everything else, do your suggestion: Lay Skyrim's own road meshes with the marsh-mud skin on main roads, and use [...]"
+  - 2026-12-19; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-7870190861; owner, #131
+  - holds the agent to: Imperial roads and bridges from the Gideon road kit, aged and mossy; Dunmer ones from the Dunmer kits; no jarring change between pieces.
+- **A-borrowed-race-only-if-jarring** "They're only a problem if the behaviour and sounds will be really jarring like with the crocodiles. If the behaviour and sounds look and sound enough like the animal then it's fine. Don't bring me nexus candidates just sort it all out yourself."
+  - 2026-12-06; docs/rulings-index.jsonl:272; docs/owner-rulings.md:2116
+  - holds the agent to: Replace a borrowed-race creature only where movement and sound jar; no candidate lists to owner.
+- **D-early-hostiles-animals** "Hostile encounters between early places: I would expect these to all be animals and minor monsters, not raiders and skeletons, unless there's a good local reason for them."
+  - 2026-12-19; docs/rulings-index.jsonl:432; owner, #131, 2026-12-19
+  - holds the agent to: Encounters between early places are animals and minor monsters unless the place gives a reason.
+- **G-site-output-is-notes-not-a-pass-mark** "what do you mean by "fails the site check"? Remember that if we are bringing a place over we bring its ground too as a local patch. what is the site check anyway? it may be some old rough approximation thing that we don't need to treat as a hard and fast rule anyway"
+  - 2026-12-14; docs/rulings-index.jsonl:399; owner, chat, 2026-12-14
+  - holds the agent to: Site check output is notes, never a pass mark.
+- **encounters-on-the-way** "When going through the first 4 quests following overland routes (apart from the Rootworm to Helstrom) I came across a few spike lizards and plenty of insects and critters and birds in the sky which was great. But other than the crocodiles placed for quests, I came across no hostile creature encounters. So the travel felt quite boring. Low danger band (I.e. whole area covered by first 4 quests) I encountered no hostile creatures at all in the world between places. Boring. Need hostile encounters [...]"
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
+  - holds the agent to: hostile creatures are met often on the way between places; travel is never dull.
+- **creatures-varied-by-region** "Creature encounters - felt very sparse, and I only found hackwings and giant centipedes, nothing else. Thought we were supposed to have a very large variety, benign and hostile, varying by region and danger band and geography, etc."
+  - 2026-11-02; https://github.com/jtattersall09403/skyrim-argonia/issues/37#issuecomment-6589051042; owner, #37
+  - holds the agent to: a large variety of creatures, benign and hostile, by region, danger band and ground.
+- **wild-lanterns-near-places** recorded as: "2026-11-12 (in session, nw-03b music and lanterns): the death sting is ours and approved; the level-up sting is recut from the owner's own Overture. Wild Hist lanterns stay only near places ("they are presumably placed there by people"): within 2 cells of a place in Murkwood, as built."
+  - 2026-11-12; docs/owner-rulings.md:663
+  - holds the agent to: wild Hist lanterns hang only near places.
+- **torchbugs-at-night** recorded as: "Torchbugs at night in sufficient numbers where Skyrim uses them (inland swampy water and pools), and round Hist trees and sap pools (session, 5 Dec)"
+  - undated; docs/owner-items.jsonl:211
+  - holds the agent to: torchbugs at night over inland swamp water and round Hist trees and sap pools.
+- **region-soundscape** "I want each region to have a properly layered natural soundscape, balanced appropriately, and designed to go with its music. Design for local ecology and climate and time of day (dawn/morning/day/evening/dusk/night). Use whatever source you seem most appropriate for creature sounds - existing freely available and usable sound files you can get, or new ones made with fal, or a combination. On alarm calls - before you get into danger/combat (which is when one of the combat tracks plays), but when [...]"
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
+  - holds the agent to: each region has a layered soundscape by ecology, climate and hour that goes with its music.
+- **W-play-machine-off-until-full-update** "2026-12-13: "The automated wake messages above, does that tell you to do an agent walk in game? I do not want that" / "Change the wake command, it shouldn't do that unless we're in a planner session where I've asked for it" / 2026-12-11: "If you have that situation again where the only reds are caused purely by tooling faults or miscounting or whatever and not representative of genuine faults, then like before push the update through and fix the faults in parallel" / 2026-12-10: "Just force the [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:35; owner, chat, 2026-12-07 and 2026-12-08; docs/owner-rulings.md (The loop); CLAUDE.md; owner, chat, 2026-12-13; owner, chat, 2026-12-25 (late)
+  - holds the agent to: The loop: fix every known item (a place's furnishing and street figures apart, below); only then one update of the play machine with everything (tooling/update_play_machine.sh, one command; any test or tool fault slowing or stopping it found at its root and cured); the shared test runs on that final state once all the work being done is done, and that run is the one that counts (the suite is kept light on memory so it runs reliably beside work); then, only when the owner has asked for a walk [...]
+- **P-second-fast-update-dec23-only** recorded as: "Yeah do that one but only that one, then for all further in-game checks do them with the main update later."
+  - 2026-12-23; docs/rulings-index.jsonl:476; owner, chat, 2026-12-23
+  - holds the agent to: no further fast update or in-game check before the main update.
+- **W-walks-only-for-new-shapes** "The play machine is expensive though so prioritise keeping play machine run time down, even if it means slower time to final completion of the work. e.g. do a whole round of fixing everything, all the off-game checking you can do, then get everything on the play machine and do one walk to look at whatever needs looking at. Lots of shapes of things have already been proven in-game (e.g. like how to do various things with dialogue and quests and whatever) and we have proven-working skills for [...]"
+  - 2026-12-15; docs/rulings-index.jsonl:407; owner, #128, 2026-12-15
+  - holds the agent to: walk only new shapes.
+- **W-kit-places-walk-fewest-shapes** "when you get to the point of doing agent in-game walks of Gideon, don't go crazy walking and checking absolutely everything. Work out what the smallest number of shapes you can check is, such that you'd be reasonably confident a check of one shape will generalise to a bunch of other things too. Also, put one of those films of that agent check walk with captions, like we were doing before, on the artifact when you do it."
+  - 2026-12-19; docs/rulings-index.jsonl:440; owner, chat, 2026-12-19
+  - holds the agent to: shape list written first; captioned film on the artifact.
+- **D-hand-driven-checks-no-blind-scripts** "2026-12-10: "some causes won't be findable through in-game trials… And may need to come from inspecting the code. So I suppose to some extent this may need to be done by code-side agents and walk agents at the same time, or by the walk agent also having the ability to inspect the code directly. Please decide for me." / 2026-12-10: "'a thing looked at from two more angles and nearer' and from further. Make it clear that these are all examples only and that the agent should use its own reasoning [...]"
+  - 2026-12-10; docs/rulings-index.jsonl:172; docs/owner-rulings.md:1879
+  - holds the agent to: hand driven, no still scripts, menus too.
+- **D-walk-fight-by-console** "walk agents shouldn't try to fight manually, they should only ever be fighting via console, they cannot fight properly. Put this in their definition and skill and whatever. / 2026-12-11: it will be much too hard to get the walker to genuinely fight and sneak successfully like a human would, it's not capable of that"
+  - 2026-12-12; docs/rulings-index.jsonl:383; owner, chat, 2026-12-12; 2026-12-11
+  - holds the agent to: fights by console.
+- **D-walk-routes-by-pieces** "Mark MN04, MN02 and MN03 routes all done. I think I *have* seen an agent get the key from the body by the fighting route. And obviously those routes will be fine for 2 and 3, the pieces are all there and known working. This is just wasted time and effort. Carry that rule forward too."
+  - 2026-12-12; docs/rulings-index.jsonl:384; owner, chat, 2026-12-12
+  - holds the agent to: only unseen blocks walked.
+- **D-walk-whole-quest-force-past-blocks** "I think they should be trying to go through the whole quest, and if they come to a non-blocking fault, record it on a list. If they come to a blocking fault, then unblock it by doing set stage or something with the console else or whatever, so that they can move past the block and get the quest to the state that it needs to be for the next bit, and then continue from there, so that they can go through the whole thing or as much of it as possible and write down all the faults, blocking and [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:314; owner, chat, 2026-12-07
+  - holds the agent to: force past blocks and finish the checks.
+- **W-one-session-checks-everything** "2026-12-08: "When you get to the walk: it is *crucial* that it is resumable and its work is saved as it goes along. We *cannot* have any situations where e.g. it does a load of the walk, then there's some error or game crash or timeout or something that results in everything being lost and it having to start again from the beginning. Plan assuming crashes of some kind will happen, with work being saved along the way so it's not lost, and a record of where the walk is up to always live, so it [...]"
+  - 2026-12-08; docs/rulings-index.jsonl:331; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: one session.
+- **B-play-machine-stops-itself** "the play machine must stop itself when the owner is not playing (its 15-minute idle stop stays on)."
+  - 2026-11-07; docs/rulings-index.jsonl:92; docs/owner-rulings.md:570
+  - holds the agent to: machine stopped after.
+- **B-lod-our-worldspace-only** "the LOD is built for our worldspace only (ArgoniaBlackMarsh), never for any other world in the load order."
+  - 2026-11-11; docs/rulings-index.jsonl:107; docs/owner-rulings.md:748
+  - holds the agent to: LOD our worldspace, once at the end.
 - **A-agents-start-stop-game-machines** recorded as: "Agents may always start and stop the game machines; a stop is never a reason to wait"
   - 2026-10-30; docs/rulings-index.jsonl:16; docs/owner-rulings.md:49
   - holds the agent to: agents start and stop game machines themselves.
 - **A-live-services-owner-call** recorded as: "Changes to the owner's live services (the play-switch Worker, the play page, the stream config) get an owner call first"
   - 2026-10-30; docs/rulings-index.jsonl:17; docs/owner-rulings.md:80
   - holds the agent to: owner call before changing live services (play switch, play page, stream config).
-- **A-cheats-allowed-in-test** recorded as: "Cheats and shortcuts (god mode, item grants, teleports, setstage) are allowed whenever they make something easier to test"
-  - 2026-10-28; docs/rulings-index.jsonl:18; docs/owner-rulings.md:91
-  - holds the agent to: cheats and shortcuts fine to ease testing.
 - **A-build-vm-awake-only-busy** recorded as: "The build machine stays awake only while it is genuinely busy ... no timer job is run just to hold it awake"
-  - 2026-11-21; docs/rulings-index.jsonl:64; docs/owner-rulings.md:356
+  - 2026-11-21; docs/rulings-index.jsonl:63; docs/owner-rulings.md:356
   - holds the agent to: build VM awake only for real work or an open studio tab; no hold jobs.
 - **B-never-touch-idle-stop-alarm** recorded as: "never disable, rewrite or toggle the build VM's CloudWatch idle-stop alarm"
-  - 2026-11-07; docs/rulings-index.jsonl:91; docs/owner-rulings.md:561
+  - 2026-11-07; docs/rulings-index.jsonl:90; docs/owner-rulings.md:561
   - holds the agent to: never touch the idle-stop alarm.
-- **B-walk-checks-minimal** recorded as: "ticked checks stay where they are as the record; add the fewest checks that prove the change; the owner reports problems in the session."
-  - 2026-11-08; docs/rulings-index.jsonl:94; docs/owner-rulings.md:596
-  - holds the agent to: fewest walk checks that prove the change.
 - **C-origin-move-is-a-relabel** recorded as: "The move is a relabel of the world as built, never a regeneration."
-  - 2026-11-29; docs/rulings-index.jsonl:151; docs/owner-rulings.md:1379
+  - 2026-11-29; docs/rulings-index.jsonl:149; docs/owner-rulings.md:1379
   - holds the agent to: origin move is a relabel, never a regeneration.
 - **C-isles-own-worldspaces** recorded as: "Aphon Isle and Skeith Isle are each a worldspace of their own, reached only by the authored travel routes."
-  - 2026-11-30; docs/rulings-index.jsonl:155; docs/owner-rulings.md:1421
+  - 2026-11-30; docs/rulings-index.jsonl:153; docs/owner-rulings.md:1421
   - holds the agent to: Aphon and Skeith are separate worldspaces reached by travel routes; invisible walls.
 - **C-wake-relies-on-github-alone** "mm no i don't like that solution. we can just rely on github, they don't have incidents very often."
-  - 2026-12-02; docs/rulings-index.jsonl:173; docs/owner-rulings.md:1695
+  - 2026-12-02; docs/rulings-index.jsonl:171; docs/owner-rulings.md:1695
   - holds the agent to: build-machine wake relies on GitHub alone.
-- **D-walk-delivered-by-eye** recorded as: "An item counts as delivered when an agent has walked to it in the deployed game and judged it by eye, with a capture, on a walk sheet; feel is judged too."
-  - 2026-12-03; docs/rulings-index.jsonl:175; docs/owner-rulings.md:1883
-  - holds the agent to: new shapes proven by hand walk with capture; proven shapes done once on play machine, unwalked.
 - **D-old-transcripts-delete** "Claude transcripts - yes delete the older than a week ones, always."
-  - 2026-12-04; docs/rulings-index.jsonl:183; docs/owner-rulings.md:2049
+  - 2026-12-04; docs/rulings-index.jsonl:181; docs/owner-rulings.md:2049
   - holds the agent to: delete session transcripts older than a week.
-- **S-player-settings-page** "2026-12-12: "Make default settings be quest markers off for when I come to my play (on map and in-play). Keep normal map markers for places on just quest markers off" / 2026-12-06: Find out if there is some inbuilt setting for toggling quest markers on/off. Same for map-based fast travel. If not, implement one for each so I can try it out. ... The 8 major cities should be marked on the map from the start so you've got something to aim for, but also give me a setting to turn that off as well / [...]"
-  - 2026-12-12; docs/rulings-index.jsonl:286; owner, chat, 2026-12-06, #118; chat, 2026-12-12; #128, 2026-12-15
-  - holds the agent to: MCM page: quest markers and compass off by default, map never offers fast travel.
 - **S-compass-bar-off** "2026-12-11, on map markers: "no our game doesn't use the compass strip and we aren't planning the paper map any more. Only needs to read on the in game map" / 2026-12-06: I am planning for us to turn the top-of-screen compass bar off entirely in the HUD settings btw so make the game start for me with that as default. Are there any mods or anything in settings for base game or one of our existing mods for just a minimal compass type thing just to show what direction you're facing (in terms of [...]"
-  - 2026-12-11; docs/rulings-index.jsonl:287; owner, chat, 2026-12-06, #118; 2026-12-11
+  - 2026-12-11; docs/rulings-index.jsonl:284; owner, chat, 2026-12-06, #118; 2026-12-11
   - holds the agent to: Compass bar off by default; small facing dial; no paper map; icons need read on in-game map only.
 - **W-quest-walks-carry-place-checks** "Quest walks can do incidental place checks as well btw if there are any owed - they are walking in the places after all, and taking stills, so they might as well be checked for anything else they usefully can be at the same time. Just more efficient."
-  - 2026-12-06; docs/rulings-index.jsonl:291; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:288; owner, chat, 2026-12-06
   - holds the agent to: Quest walks also check owed place items on the route.
 - **D-walks-in-first-person** "2026-12-10: "the camera seems to be somewhere between first and third person, which is not great… it sort of clips into the head of the player quite a lot. I think just make it be first person throughout." / "Don't get distracted and make the work on this interrupt the other work, but just for going forward" / agent walks should largely be in first person though just to make the camera clearer, but they can switch to third and back for judging certain things if they want to."
-  - 2026-12-10; docs/rulings-index.jsonl:323; owner, chat, 2026-12-07
+  - 2026-12-10; docs/rulings-index.jsonl:320; owner, chat, 2026-12-07
   - holds the agent to: Walks and films in first person.
-- **S-start-in-third-person** "we want the game to start in third person and mostly be played in third person, so you need to have picked your race immediately."
-  - 2026-12-07; docs/rulings-index.jsonl:324; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: New game opens race screen at once, third person.
 - **D-walk-films-for-the-owner** "2026-12-11: "I do still want the bits cut out where the agent is thinking, because the view just sits in one place with nothing happening. I want the action and the movement and the dialogue, plus pauses with the view on visual things that need to be checked, all with the commentary captions on top." / 2026-12-11: "need to make sure agents captions don't cover up dialogue at the bottom of the screen (clear the captions in time to see what's being said)" / 2026-12-11: "I keep seeing captions [...]"
-  - 2026-12-11; docs/rulings-index.jsonl:366; owner, chat, 2026-12-10
+  - 2026-12-11; docs/rulings-index.jsonl:363; owner, chat, 2026-12-10
   - holds the agent to: Walk films narrated, whole checks, first person, captions clear of subtitles.
 - **D-showcase-film** "2026-12-11, on the sneak filmed with detection off by console: "Yes that's what I wanted, it will be much too hard to get the walker to genuinely fight and sneak successfully like a human would, it's not capable of that" / 2026-12-11: "After this walk, film me another high definition showcase. But this time I want more gameplay, and I want it in quest order: starting from new game in the hold, going through the conversation with Okeeh, out onto the deck and looking around at the dawn scene, [...]"
-  - 2026-12-11; docs/rulings-index.jsonl:367; owner, chat, 2026-12-10; 2026-12-11
+  - 2026-12-11; docs/rulings-index.jsonl:364; owner, chat, 2026-12-10; 2026-12-11
   - holds the agent to: Showcase film in quest order, high definition, times of day, console sneak/fight allowed.
 - **D-map-markers-bone-and-obsidian-final-page** "Do the obsidian and bone ones only, I don't like the others. / I need to see the final best set, what each is used for and why, against the Skyrim original."
-  - 2026-12-11; docs/rulings-index.jsonl:374; owner, chat, 2026-12-11
+  - 2026-12-11; docs/rulings-index.jsonl:371; owner, chat, 2026-12-11
   - holds the agent to: Map markers in bone and obsidian only; final-set page.
-- **G-site-output-is-notes-not-a-pass-mark** "what do you mean by "fails the site check"? Remember that if we are bringing a place over we bring its ground too as a local patch. what is the site check anyway? it may be some old rough approximation thing that we don't need to treat as a hard and fast rule anyway"
-  - 2026-12-14; docs/rulings-index.jsonl:402; owner, chat, 2026-12-14
-  - holds the agent to: Site check output is notes, never a pass mark.
 - **A-relief-fits-places-where-they-are** "for that place fit work, places that haven't been built yet can be moved *slightly* if desirable but not by much, especially if connected to roads as it's a faff moving or redirecting those. preference for moving the elevation under them instead (i.e. designing the elevation & relief work to provide what the game design principles recommend, with the places where they already are)"
-  - 2026-12-15; docs/rulings-index.jsonl:417; owner, chat, 2026-12-15
+  - 2026-12-15; docs/rulings-index.jsonl:414; owner, chat, 2026-12-15
   - holds the agent to: Relief designed round built places; unbuilt move only slightly.
 - **A-relief-plan-approved** "I approve the relief plan. Do it. Plan out the sequencing for everything on your list in whatever way you think is most sensible ... Relief plan: don't do per region or in stages. Do the whole province at once."
-  - 2026-12-15; docs/rulings-index.jsonl:419; owner, chat, 2026-12-15
+  - 2026-12-15; docs/rulings-index.jsonl:416; owner, chat, 2026-12-15
   - holds the agent to: Relief plan approved, whole province at once.
 - **D-main-menu-covers-the-screen** "The main menu new art screen is overlaid on top of the old one, which is fine, but it's one fixed shape and isn't big enough to cover all viewpoint shapes ... Don't want to resize the image as it'll stretch it. Do want our main menu screen to always cover full screen whatever the viewport shape."
-  - 2026-12-18; docs/rulings-index.jsonl:428; owner, #128 comment, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:425; owner, #128 comment, 2026-12-18
   - holds the agent to: Main menu covers any viewport unstretched.
 - **D-menu-talon-and-im-fell** "On the menu pointer: do the talon, make it the same colour as the font (and the elder scrolls Argonia heading). Font use IM Fell Double Pica"
-  - 2026-12-18; docs/rulings-index.jsonl:431; owner, chat, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:428; owner, chat, 2026-12-18
   - holds the agent to: Menu talon selector, cream, IM Fell Double Pica.
 - **D-menu-cream-proper-case** "yes cream please. And use Proper case for the menu items (Continue, New etc)"
-  - 2026-12-18; docs/rulings-index.jsonl:432; owner, chat, 2026-12-18
+  - 2026-12-18; docs/rulings-index.jsonl:429; owner, chat, 2026-12-18
   - holds the agent to: Menu cream, Proper case entries.
 - **D-hand-walk-loop-new-shapes** "You may use game session with agent hand driving as per our usual loop, for things whose shape hasn't been proven in game before ... fix everything, then check everything that needs to be checked in game with an agent hand driven walk, then if anything found to be not fixed fix it, then check just those things in game again."
-  - 2026-12-19; docs/rulings-index.jsonl:434; owner, #131, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:430; owner, #131, 2026-12-19
   - holds the agent to: Walk only new shapes by hand-driven agent; fix, walk, fix, re-walk only those.
 - **D-map-markers-new-designs** "Map markers: use our newly created ones. Go with the 'between' edge thickness, but reduce the width of the glow/shadow around them. And also some need to be edited: some have too many interior lines, which when zoomed out makes the whole icon look more like the line colour and less like the fill colour."
-  - 2026-12-19; docs/rulings-index.jsonl:442; owner, #131, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:438; owner, #131, 2026-12-19
   - holds the agent to: Use the new map markers, between edge, narrower glow, fewer interior lines.
 - **I-one-play-machine** "We will only ever have one play machine, close that."
-  - 2026-12-07; docs/rulings-index.jsonl:321; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:318; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Only one play machine, never propose another.
-- **encounters-on-the-way** "When going through the first 4 quests following overland routes (apart from the Rootworm to Helstrom) I came across a few spike lizards and plenty of insects and critters and birds in the sky which was great. But other than the crocodiles placed for quests, I came across no hostile creature encounters. So the travel felt quite boring. Low danger band (I.e. whole area covered by first 4 quests) I encountered no hostile creatures at all in the world between places. Boring. Need hostile encounters [...]"
-  - 2026-12-15; issue comments:1186; owner, #128
-  - holds the agent to: hostile creatures are met often on the way between places; travel is never dull.
-- **creatures-varied-by-region** "Creature encounters - felt very sparse, and I only found hackwings and giant centipedes, nothing else. Thought we were supposed to have a very large variety, benign and hostile, varying by region and danger band and geography, etc."
-  - 2026-11-02; issue comments:119; owner, #37
-  - holds the agent to: a large variety of creatures, benign and hostile, by region, danger band and ground.
-- **wild-lanterns-near-places** recorded as: "2026-11-12 (in session, nw-03b music and lanterns): the death sting is ours and approved; the level-up sting is recut from the owner's own Overture. Wild Hist lanterns stay only near places ("they are presumably placed there by people"): within 2 cells of a place in Murkwood, as built."
-  - 2026-11-12; docs/owner-rulings.md:665
-  - holds the agent to: wild Hist lanterns hang only near places.
-- **region-soundscape** "I want each region to have a properly layered natural soundscape, balanced appropriately, and designed to go with its music. Design for local ecology and climate and time of day (dawn/morning/day/evening/dusk/night). Use whatever source you seem most appropriate for creature sounds - existing freely available and usable sound files you can get, or new ones made with fal, or a combination. On alarm calls - before you get into danger/combat (which is when one of the combat tracks plays), but when [...]"
-  - 2026-11-29; issue comments:805; owner, #108
-  - holds the agent to: each region has a layered soundscape by ecology, climate and hour that goes with its music.
 - **regions-feel-different** recorded as: "2026-11-12 (in session, regional distinctiveness): after the walk of the new world the regions "still don't feel that different to each other". The owner asked for all of the lead's levers (sound, music, a wider air, water look, ground-cover colour, small signature things, creatures), planned in nw-03b's "Regional distinctiveness" section and delivered. Music: our own, made with Fal in the style of our existing soundtrack (2026-11-17), consistent as one soundtrack yet distinct."
-  - 2026-11-17; docs/owner-rulings.md:651
+  - 2026-11-17; docs/owner-rulings.md:649
   - holds the agent to: regions feel clearly different: sound, music, air, water, ground colour, small things, creatures.
 - **plants-differ-by-region** "Not sure the between region plant and tree variation has been done well, different regions felt pretty similar"
-  - 2026-11-02; issue comments:139; owner, #37
+  - 2026-11-02; https://github.com/jtattersall09403/skyrim-argonia/issues/37#issuecomment-6589051042; owner, #37
   - holds the agent to: regions differ plainly in plants and trees; a swap never evens them out.
-- **ground-blended-no-hard-edges** "still some hard edges between ground textures"
-  - 2026-11-08; docs/skill-fixes.md:21
-  - holds the agent to: ground textures blend with no hard edge.
-- **no-flat-bare-ground** "Flat mossy pebble texture - I am guessing it might be a fallback - something from BM&v. It's used very extensively, often there are huge fields of it, and it's like shiny and totally flat and looks bad."
-  - 2026-11-02; issue comments:122; owner, #37
-  - holds the agent to: no wide field of one flat shiny ground texture, in the wild or in a place.
-- **roads-not-over-cleared** recorded as: "Width of ground cover, plant and grass clearance along roads reconsidered: it looks too cleared in the walk film (session, 5 Dec)"
-  - undated; docs/owner-items.jsonl:207
-  - holds the agent to: plants and grass are cleared along a road no wider than Skyrim does.
-- **torchbugs-at-night** recorded as: "Torchbugs at night in sufficient numbers where Skyrim uses them (inland swampy water and pools), and round Hist trees and sap pools (session, 5 Dec)"
-  - undated; docs/owner-items.jsonl:211
-  - holds the agent to: torchbugs at night over inland swamp water and round Hist trees and sap pools.
-- **far-trees-alive-and-seated** recorded as: "Kotherra mangroves: a very common tree whose distant form looks dead with no leaves, and in both distant and close form hovers above the ground (root tips touching rather than the trunk base seated)."
-  - undated; docs/owner-items.jsonl:382
-  - holds the agent to: a tree's distant form is in leaf like its near form, and its trunk base sits on the ground.
-- **roads-by-their-builders** ""* For roads and bridges that were built by imperials, use the road and bridge kit from the codex-city-buukder Gideon kit. Make them aged/mossy/slightly ruined/muddier wherever sensible to do so (do it smoothly though so there are no jarring changes between pieces). * For roads built historically by the dunmer, use the dunmer road and bridge kits you described from the mods. * For everything else, do your suggestion: Lay Skyrim's own road meshes with the marsh-mud skin on main roads, and use [...]"
-  - 2026-12-19; issue comments:1384; owner, #131
-  - holds the agent to: Imperial roads and bridges from the Gideon road kit, aged and mossy; Dunmer ones from the Dunmer kits; no jarring change between pieces.
 - **saves-never-overwritten** "Don't overwrite my saves. I want to continue from my last save but with this in place."
-  - 2026-12-13; issue comments:1088; owner, #124
+  - 2026-12-13; https://github.com/jtattersall09403/skyrim-argonia/issues/124; owner, #124
   - holds the agent to: an update never overwrites his saves.
-- **one-character-throughout** "Want to play as we go with our development long term over time - the save(s) I have created so far is the character I want to continue with. I know some changes may require new game. So want something that means I can do that but then \"fast forward\" to exact location and game state of a previous save, but with the new changes in. Don't really mind how you do this but basically what I care about is being able to continue the game that I have started so far and keep playing through the game [...]"
-  - 2026-12-15; issue comments:1132; owner, #128
+- **one-character-throughout** "Want to play as we go with our development long term over time - the save(s) I have created so far is the character I want to continue with. I know some changes may require new game. So want something that means I can do that but then "fast forward" to exact location and game state of a previous save, but with the new changes in. Don't really mind how you do this but basically what I care about is being able to continue the game that I have started so far and keep playing through the game [...]"
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
   - holds the agent to: where a change needs a new game, he is taken forward to the same place and state.
-- **map-starts-as-parchment** "I'm guessing our map maybe needs to be early too? Seeing as we're implementing a whole new world so we're going to need a new map anyway? I really liked where we were going with our parchment map in the old repo and it would fit with Dear Diary's style. On that chart style map - can we have the outlines of the province, the major roads, and the major cities (Gideon, Soulrest, Lilmoth, blackrose, archon, storm hold, thorn) roughly sketched on even in the \"unrevealed\" area? So it feels kind of [...]"
-  - 2026-10-29; issue comments:37; owner, #11
-  - holds the agent to: the map starts as a chart (outline, main roads, major cities) and fills in as he explores.
-- **map-major-cities-marked** recorded as: "Starting with the major cities marked on the map has not worked: only Ot-chon of the major cities, plus a random selection of other places"
-  - undated; docs/owner-items.jsonl:293
-  - holds the agent to: a new game's map shows the major cities and no random set of places.
-- **map-warm-and-tropical** "Map is bare terrain, no trees or buildings. And it doesn't feel very marshy. Skyrim's map has some haze I think, with cold colours. What can we do using existing skyrim things to make ours feel kind of hazy but warm and tropical?"
-  - 2026-12-15; issue comments:1160; owner, #128
-  - holds the agent to: the map shows trees and buildings under a warm, light, tropical haze.
 - **skyrims-own-quests-stopped** recorded as: "Vanilla Skyrim guilds: OR 2026-11-05 (line 12) stops the main quest, dragon attacks, civil war, "Thieves Guild couriers" and radiant quests; it says nothing stopping the Companions, College, Dark Brotherhood or Thieves Guild lines themselves. 2026-11-16 supersedes with a wholly new set."
   - 2026-11-16; docs/research/writing/owner-rulings-on-factions.md:37
   - holds the agent to: Skyrim's main quest, dragon attacks, civil war, couriers and radiant quests do not run.
@@ -2307,112 +2679,132 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **latency-logged-by-itself** recorded as: "Latency and stream health are logged automatically; the owner never records anything by hand (2026-10-28)."
   - 2026-10-28; docs/owner-rulings.md:86
   - holds the agent to: play latency is logged by the tools; he records nothing.
-- **tick-laziness-cured-at-root** "is there a line somewhere that suggests you are allowed to do this? Fix it ... Figure out how you've been allowed to be so lazy like this and make it so it won't happen going forward"
-  - 2026-12-25; ~/.argonia/state/tick-audit-dec25.md:3; owner, chat; tick-audit-dec25.md
-  - holds the agent to: every duty the tick owes is found, given an owner and closed, by a tool that stops it being skipped.
 - **old-code-run-is-stopped** "you shouldn't have been waiting for the old one to run that long! ... that is so dumb that you let it go rather than stopping it and using the new one."
   - 2026-12-15; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/stop-superseded-passes.md:10; memory/stop-superseded-passes.md
   - holds the agent to: when a cure to a test or job lands, the running old-code pass is stopped and the new one started.
-- **directions-checked-by-agents** "We shouldn't have an automated tool checking against the world anyway, it won't be able to get the nuance, just have agents check against the world themselves."
-  - 2026-12-06; docs/owner-rulings.md:1840; docs/owner-rulings.md
-  - holds the agent to: directions are judged against the world by agents reading it, never by an automated judge.
+- **W-ground-under-a-place-never-moves** "The ground should not have moved under Helstrom. Fix that. It should be as it was. If that ends up not being possible then you will have to deal with the result (I.e. do the required moves and leave Helstrom in a playable state). But really the Helstrom ground should just be put back to what it was as it should never have changed. And it sounds like it's a general pattern to resolve anyway. I can't imagine which of the tasks I set you would result in the ground changing under all these places, [...]"
+  - 2026-12-26; docs/rulings-index.jsonl:513; owner, chat
+  - holds the agent to: The ground under Helstrom and under every place stays as it was: the province's ground is frozen, and an authored ground change is an edit of its own cells. An edit that would move a place's ground is narrowed or not made, never answered by moving the place's things; every edit of ground, hills or a road is compared with the ground before it, place by place, before anything is laid on it.
+- **W-built-places-on-the-map** "On the map, I will want *all* built places on it, now (I.e. those already built) and going forward (when we add/build new places), not just Helstrom"
+  - 2026-12-28; docs/rulings-index.jsonl:541; owner, chat, 2026-12-28
+  - holds the agent to: Every built place is on the world map with its own buildings, walls and great trees, in their own shapes, those built already and each new one: a place put on the play machine gets its far view and map form in the same update, and a check fails for a built place whose buildings the map does not draw.
+- **W-update-build-reads-no-stale-copy** "We cannot be having that sort of mistake in future."
+  - 2026-12-26; docs/rulings-index.jsonl:515; owner, chat
+  - holds the agent to: The update to the play machine copies what is already built, stored and checked: it makes no place and no part of the world, works from no copy other than main's committed files, the stored game files and the world file, and stops with its reason where one is not as it was built.
+- **W-far-landscape-made-before-his-walk** "It's not this - the map has never shown the trees and buildings it should - and we've made LOD loads of times. And while we're on it, please make the LOD in this session too so I have the correct version in when I do my walk. This should include the fix for the distant mangrove having no leaves"
+  - 2026-12-27; docs/rulings-index.jsonl:527; owner, chat, 2026-12-27
+  - holds the agent to: The far landscape is made now, in this session, before his walk, with the world map's trees, buildings and roads and the leafy distant mangroves right in it, each proven on the small world first. It is then used as made, and later changes to the world or a place are edits of it.
+- **W-map-trees-not-crosses** "I don't like the cross shaped trees"
+  - 2026-12-27; docs/rulings-index.jsonl:528; owner, chat, 2026-12-27
+  - holds the agent to: A leafy tree on the world map reads as a tree from the map's own camera, at both zooms, never as crossed cards: at level 16 it wears a crown made from its own model and leaves. The far landscape's check fails on a leafy tree that wears crossed cards there.
+- **O-known-possible-faults-in-his-walk-checklist** "If there are potentially known issues like those tests that suggest there are hovering trees, include them in my walk checklist."
+  - 2026-12-26; docs/rulings-index.jsonl:514; owner, chat
+  - holds the agent to: A fault a check suggests and nobody has looked into (hovering trees, hollow rocks and the like) goes into the owner's walk checklist with where to look.
+- **W-walk-as-a-developer** "You will be testing as a developer not as a player - e.g. when you step on something you're supposed to fall through, do you fall through it; do the swinging blades swing and do damage; when the chain is pulled, does the water level rise - etc. use console commands."
+  - 2027-01-02; docs/rulings-index.jsonl:664; owner, #131, 2027-01-02
+  - holds the agent to: Dungeon puzzles and traps are proven off the game as far as can be, then walked by an agent as a developer: teleport, console, simple interaction and logs, never precise timing. The owner tests the gameplay.
+- **fast-update-by-name** "can override all usual ways we do updates and override checks and whatever, I need these things in the game asap"; "skip most checks apart from those that you intentionally decide are necessary for this work specifically"
+  - 2026-12-14; CLAUDE.md:92; his words
+  - holds the agent to: a fast update he asks for by name carries what he names with only the checks the lead chooses (also docs/owner-items.jsonl:263)
+- **no-tool-refuses-an-update** recorded as: "No tool refuses an update (owner, 2026-12-08): it copies the newest commit whose game files passed every place and quest check, saying each owed thing first and loudly, and stops only for what would put a broken or unchecked file on the play machine (the lead's reconciliation, 2026-12-10); where the only reds are tooling faults or miscounts, the lead pushes the update through and the tool is fixed in parallel (owner, 2026-12-11)."
+  - 2026-12-11; CLAUDE.md:92; record
+  - holds the agent to: no tool refuses an update; it says what is owed and stops only for a broken or unchecked file; tooling reds are pushed through and fixed beside
+- **read-process-history** recorded as: "Before changing how work is landed, checked, built, checked for the play machine, copied onto it or walked, read [process-history](docs/design/process-history.md) and add its row in the same commit; never return to an entry under "do not go back to" (owner, 2026-12-06)."
+  - 2026-12-06; CLAUDE.md:60; record
+  - holds the agent to: read process-history before changing landing, checking, building or walking, add a row, never go back
+- **shader-cache-warm-launch** recorded as: "An agent may launch the game to warm Community Shaders' shader cache before the owner plays (owner, 2026-11-06); it tests nothing that way."
+  - 2026-11-06; docs/owner-rulings.md:30; record
+  - holds the agent to: an agent may launch the game to warm Community Shaders' shader cache before the owner plays; it tests nothing that way
+- **walk-quests-one-at-a-time** "We should be testing each quest one at a time, including that there's seams between them, i.e. that it starts the next one. We don't need something to walk through all of them sequentially"
+  - 2026-12-07; docs/owner-rulings.md:1859; his words
+  - holds the agent to: each quest walked alone, with its seam to the next; no run through all in sequence
+- **ui-works-on-mobile-and-pad** "you should also check that mobile controls with the gamepad and the mobile sized viewports work on the new version of the game [...] And check button mapping is set up as I have asked for it to be."
+  - 2026-10-30; https://github.com/jtattersall09403/skyrim-argonia/issues/17; his words
+  - holds the agent to: UI changes (font, map cursor) work on pad and mobile-sized viewports
 
-## 11. The lead (89)
+## 11. The lead (111)
 
 - **P-speed-up-patterns-not-stuck-jobs** "Why do you keep thinking you need to judge stuck jobs?? Where does that come from? I REPEATEDLY tell agents it's not just about stuck jobs, it's about proactively speeding up patterns, optimising tools etc that are causing work to go *slower than it could be*"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
-  - holds the agent to: each hour every `speed-` line gets its cheaper way made and measured on one unit, or its figure showing no waste; the next hour reads whether it fell.
-- **L-lanes-iterate-to-their-bar** "I don't think you should have to keep sending things back to these lanes btw, just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it. Then you can just focus on your own bigger picture responsibilities"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
-  - holds the agent to: every brief sets the bar, its measure and the order to iterate to it; no work sent back round by round; the lead's hour is for the whole delivery.
-- **E-main-quest-to-the-end-of-quest-7** "Your responsibility is to deliver up to the end of main quest 7 (the one that goes to the pale harvest), not the whole game!" / of kit briefs begun for the 19 places of main quests 8 to 19: "woah woah I didn't ask for that!"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25; docs/owner-rulings.md
-  - holds the agent to: order, brief and plan nothing past the end of main quest 7 or for the places of quests 8 to 19 until he asks; stop what was begun.
-- **NEW-lead-owns-every-agent** "You need to be staying on top of and keeping track of all these agents!" and "it's not about telling *me*, it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power"
-  - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/lead-owns-the-cloud-sessions.md; handover.md:568,570; not yet in docs/rulings-index.jsonl
-  - holds the agent to: each tick read every session (cloud too), wake a stopped one with its owed list, take its work over if it has not moved by the next tick; never report one as his to restart.
-- **NEW-reread-all-rulings** recorded as: "have all rulings read again in full and return everything relevant to the current work; pass the relevant ones verbatim to the relevant agents; the lead keeps the list to hold all agents to account"
-  - 2026-12-24; ~/.argonia/state/handover.md:572
-  - holds the agent to: this list sent verbatim per section and read at every tick.
-- **B-lanes-and-models** "2026-12-23 (chat): "Update all sonnet subagent types to sonnet 5.6" / 2026-12-23 (#131): "Change all opus subagents to 5.6 (look up the model ID if you need to) at medium effort." / 2026-12-23 (chat): "Don't have placing tool work done by fable any more. Must change to opus 5.6 medium" / 2026-12-11: "No subagent should have higher than medium effort. Change deliver effort level to low.""
-  - 2026-12-23; docs/rulings-index.jsonl:103; owner, #131, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: Opus 5.6 medium, Sonnet 5.6; model only in frontmatter.
-  - replaces: A-placing-tool-agent-fable-medium
-- **L-lead-orchestrates-opus-models** "Opus 5.6 is more capable at modelling and kit building than fable (you, the planner) so you can do general high level orchestration and efficiency pattern review but go with its expertise on modelling."
-  - 2026-12-23; docs/rulings-index.jsonl:475; owner, #131, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: lead orchestrates; defers to Opus on modelling.
-- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated."
-  - 2026-12-26; docs/rulings-index.jsonl; owner, chat
+  - 2026-12-25; docs/rulings-index.jsonl:505; owner, chat, 2026-12-25; docs/owner-rulings.md; tooling/tick.md
+  - holds the agent to: one line in its state file for each step it repeats, `Round: <step>: <minutes> min, <n> times: <what is the same>`, the minutes from its logs; a repeated step a tool could do is made a tool.
+- **L-lanes-iterate-to-their-bar** "I don't think you should have to keep sending things back to these lanes btw, just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it. Then you can just focus on your own bigger picture responsibilities / (chat, 2026-12-25) "The bar for the "everything else" stuff - it depends on exactly how agents are scoring these places. I have said 100, what I mean is 100% of what I asked for is delivered. It doesn't have to mean necessarily like [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:504; owner, chat, 2026-12-25; docs/owner-rulings.md; tooling/lead-guidance.md; owner, chat, 2026-12-25 (late)
+  - holds the agent to: works to the bar its brief sets (90 for a place's buildings, rooms, furnishing and dressing; 100 with no known gap for the rest), judging its own evidence with its own inspector, and returns only when it is met or it is truly blocked.
+- **W-world-built-once-then-edited** "What I want is that stuff that's been built stays built and if I want it edited then it is edited. That's it. It's not complicated. (Same day: "do we need any rerun or rebuild stages at all ever??? In my mind, we are just building a world and building places in it, and when we need to make edits to that world we make them? ... I get it for some things like tests, checking that edits we make don't break anything, but we don't need to do rebuilding or remaking things surely?"; "LOD - presumably [...]"
+  - 2026-12-26; docs/rulings-index.jsonl:518; owner, chat; docs/owner-rulings.md (2026-12-26: what is built stays built)
   - holds the agent to: nothing built is made again from its inputs; a change is an edit that names its part and leaves the rest byte for byte; checks run only over what changed and never remake; any claim that something must be made again is refused, and one that it must be checked whole is met with the measurement.
-- **A-usage-in-percent** recorded as: "Claude usage is reported as a percentage of the weekly allowance (about 1% per $19), never in dollars."
-  - 2026-11-02; docs/rulings-index.jsonl:15; docs/owner-rulings.md:73
-  - holds the agent to: each check-in: AWS month-to-date and allowance per cent.
-- **A-aws-150-is-a-target-until-118-done** "AWS budget - 150 was just a target - keep going until this work is completed. After it is, I will consider what we can do to work more cheaply going forward."
-  - 2026-12-07; docs/rulings-index.jsonl:136; owner, chat, 2026-12-07; decision 0008; CLAUDE.md
-  - holds the agent to: AWS target, not a stop.
-- **B-tick-and-guidance** recorded as: "The 20-minute tick is for speed and efficiency and improves only where there is real waste"
-  - 2026-11-29; docs/rulings-index.jsonl:135; docs/owner-rulings.md:1213
-  - holds the agent to: ticks and lane guidance.
-- **F-projection-tick-fixes-flat-done** "on each of the 2 hourly time measurement and estimation ticks, after the calculations have been done, look at the data behind the 'done' line. If it is not going up as it should be (e.g. it's been flat or very slowly rising), figure out why, identify the bottleneck and fix it. I was doing this job before (e.g. when I asked you to overhaul the 'landing' bottleneck). I want you to do it for me now. Do not guess. You have complete authority to totally overhaul or rewrite any test suites, gates, deploy process, landing processes or any other process equivalents to those things. You know the outcomes I want, those remain the same"
-  - 2026-12-05; docs/rulings-index.jsonl:271; owner, in session, 2026-12-05; docs/owner-rulings.md; tooling/projection-tick.md
-  - holds the agent to: flat done line: find the bottleneck by measurement and replace it in that tick.
-- **C-owner-issues-items-confirmed-at-close** "2026-12-11: "Confirmations question: delete my earlier rulings on this. There are way too many comments on the issue. Confirmation should just come at the end in future." / 2026-11-30: "Make it so I don't have to keep asking for this proper issue behaviour and planners/agents will just do it all correctly." / 2026-10-31: one GitHub issue per owner check or call, closed when answered"
-  - 2026-12-11; docs/rulings-index.jsonl:166; docs/owner-rulings.md, "The owner's issues: items acknowledged on his issue, confirmed once at the close"
-  - holds the agent to: acks, one confirmation at close.
-- **D-no-status-comments** "Don't do these. Didn't ask for them, don't want them, not reading them."
-  - 2026-12-08; docs/rulings-index.jsonl:346; owner, chat, 2026-12-08; docs/owner-rulings.md
-  - holds the agent to: no status comments.
-- **L-owner-sees-work-unfolding** "I would like to see lots of images from the place/kit agents as they go along so tell them as they create them to pass them back here (doesn't have to be every one, but I do want to see plenty). Or if better/cheaper in terms of Claude turns you could have them put them in an artifact or something, basically I just want to see the work unfolding"
-  - 2026-12-23; docs/rulings-index.jsonl:470; owner, chat, 2026-12-23; tooling/lead-guidance.md
-  - holds the agent to: no picture made for him or the gallery; only pictures the work made anyway go to the gallery. (latest words 2026-12-25, docs/rulings-index.jsonl)
-- **D-unattended-decide-and-record** recorded as: "He left the work unattended: decisions are made for him and recorded; the session stops itself when everything is delivered or when only a blocking call of his remains." / (2026-12-24) "I'm going to bed and leaving you unattended, don't let anything stall in my absence"
-  - 2026-12-02; docs/rulings-index.jsonl:207; docs/owner-rulings.md:1734
-  - holds the agent to: decide and record unattended.
 - **P-kit-fault-generalised** "Whenever you find and fix a kit fault: consider if there is a general case to fix across other kits or reusable codebases, and/or a general principle to add to/update in the relevant skills."
-  - 2026-12-23; docs/rulings-index.jsonl:482; owner, chat, 2026-12-23
-  - holds the agent to: briefs ask: this kit, other kits, skill.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect. / (2026-12-24) Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game. / (2026-12-25) the 90% quality bar always applied only to the building (interiors and exteriors) and dressing and furnishing. Quests and people and dialogue and services and stocking and navmesh etc etc as usual just need to be delivered to my specifications with no known gaps or issues. / The 8 places that are over 90: they need no further work in terms of the built places. Get them in the game, populated, stocked, people with dialogue and routines, etc. / (chat, 2026-12-25) I said the ones whose exteriors, interiors, furnishing and dressing are at 90 need no more work on those things. I didn't say those under 90 need no more work / (chat, 2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24; #131, 2026-12-25
+  - 2026-12-23; docs/rulings-index.jsonl:475; owner, chat, 2026-12-23
+  - holds the agent to: each kit fault is cured across other kits and shared code the same day, and the skill updated.
+- **L-owner-sees-work-unfolding** "I would like to see lots of images from the place/kit agents as they go along so tell them as they create them to pass them back here (doesn't have to be every one, but I do want to see plenty). Or if better/cheaper in terms of Claude turns you could have them put them in an artifact or something, basically I just want to see the work unfolding / (chat, 2026-12-25) "Nothing has been updating the 'work in progress' gallery" / (chat, 2026-12-25) "Creating pictures is not important for me, only [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:463; owner, chat, 2026-12-23; tooling/lead-guidance.md; owner, chat, 2026-12-25; owner, chat, 2026-12-25 (late)
+  - holds the agent to: No picture is made for him or for the gallery. The gallery shows only pictures the work made anyway: agents put them in ~/.argonia/state/gallery/<lane>/ with captions.jsonl, and the tick clerk builds the page (tooling/gallery.py build) and keeps the published page up to date every 20 minutes (tooling/tick-clerk.md).
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:477; owner, chat, 2026-12-23 and 2026-12-24 (22:10Z); #131, 2026-12-25, items 59 and 61; chat, 2026-12-25; owner, chat, 2026-12-25 (late)
   - holds the agent to: 90 is the bar for buildings, furnishing, dressing and kits; the outside figure is buildings alone; a place under 90 in furnishing or street dressing still goes in with the next full update; 100 means all he asked delivered to his standing requirements with no known gap, no rounds for taste. (latest words 2026-12-25, docs/rulings-index.jsonl)
-- **L-rulings-reread-and-passed-on** "have it read all of them again in full (all!) and return anything that is relevant to the current work ... Pass relevant ones verbatim on to relevant agents. Keep a list of them for yourself so you can keep holding all agents to account against them. / Relevant skills for this type of work clearly need to have something about getting a sonnet subagent to scour the rulings as well, and something on keeping track of them so they survive auto compactions etc. for planners and for interior and exterior deliverers."
-  - 2026-12-24; docs/rulings-index.jsonl:489; owner, chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: the scout before each stretch of work; every brief says its sections; every agent's ledger settled before it lands.
-- **L-cloud-sessions-for-all-work-that-can** "As a general way of working for planners (get it in claude.md and wherever else): use cloud sessions for work that can be done on them. This will enable us to do more in parallel as we will be less constrained by memory and processor on the build machine. / Ok start the cloud sessions yourself rather than requiring me to do the copy pasting. Opus 5.6 medium. Make sure they access and use and obey all relevant rulings and skills. / Several sessions are waiting for you. They seem to send pictures back to you but why dont you just get them to run their own reader subagents? / (2026-12-25) Also check what is currently running on the build machine and move to cloud sessions anything that can be. That is the standing rule going forward as well, so things don't queue for the build machine unless they absolutely have to"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 and 2026-12-25
-  - holds the agent to: at every tick each running or queued job is asked "can a cloud session run this?", by the measured table ~/.argonia/state/cloud-movable-jobs.md; one that can is moved; only what must queue for the build machine does.
-- **L-lead-owns-delivery-of-every-agent** "Thorn exterior agent seemed to have stopped early so I restarted it with a goal slash command. Gideon interiors says it's done. You need to be staying on top of and keeping track of all these agents! | it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power" | "Keep an eye on the approaches to "shared stuff" at various levels, reuse what's reusable, keep responsibility for the holistic overall project delivery, and get everything delivered as efficiently as possible."
-  - 2026-12-24; docs/rulings-index.jsonl:487; owner, chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: every agent, cloud sessions among them, kept track of and moving; none stops unseen; none is his to restart; shared things reused at every level; the whole delivery answered for, as efficiently as it can be done.
+- **failed-check-gets-a-change** "are there any other things you decided to just ignore my feedback on"
+  - 2026-11-08; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/failed-check-needs-a-change.md:17; memory/failed-check-needs-a-change.md
+  - holds the agent to: a failure he reports gets a change, or he is told no change was made and why; never 'it should work' from reading files.
 - **G-assets-beyond-mods-open-nothing-bought-until-approved** "I wouldn't mind paying a small amount if there's a good site for these ... An option to use tripo through fal to create some simple solid pieces as well if there were a smart design for that ... a kit with a relatively small number of pieces but that can be combined together to make many different composite things, and dressed cheaply with retextures/moss/plants"
-  - 2026-12-14; docs/rulings-index.jsonl:403; owner, chat, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:400; owner, chat, 2026-12-14
   - holds the agent to: Asset packs or Tripo pieces allowed; nothing bought until approved.
 - **G-a-culture-kit-is-one-repeatable-module** "With all of this fal stuff, if it's successful then eventually all of this will be like one cultural kit right, and we will then want to package up the whole of what we've done to get to that point and treat that as essentially one module, that we can then repeat for other cultural kits for other parts of the game. Plan for that from now. Different ones will need different concept art etc for example"
-  - 2026-12-14; docs/rulings-index.jsonl:408; owner, chat, 2026-12-14
+  - 2026-12-14; docs/rulings-index.jsonl:405; owner, chat, 2026-12-14
   - holds the agent to: Each culture kit is one repeatable module.
+- **C-design-brief-thought-through-by-lead** "Please just... Really think through all of this design work much better yourself please"
+  - 2026-12-01; docs/rulings-index.jsonl:165; docs/owner-rulings.md:1594
+  - holds the agent to: lead thinks design briefs through from the lore before design.
+- **A-placing-tool-agent-fable-medium** "Don't have placing tool work done by fable any more. Must change to opus 5.6 medium / 2026-12-20: "It should always look at the Gideon kit build kit approach and be aiming to use it for placing our things too"
+  - 2026-12-23; docs/rulings-index.jsonl:459; owner, chat, 2026-12-23 and 2026-12-20; docs/owner-rulings.md
+  - holds the agent to: Placing-tool work goes to the placing-tool agent, Opus 5.6 medium, never Fable.
+- **E-main-quest-to-the-end-of-quest-7** "Your responsibility is to deliver up to the end of main quest 7 (the one that goes to the pale harvest), not the whole game!" / of kit briefs begun for the 19 places of main quests 8 to 19: "woah woah I didn't ask for that!"
+  - 2026-12-25; docs/rulings-index.jsonl:486; owner, chat, 2026-12-25; docs/owner-rulings.md
+  - holds the agent to: the main quest up to the end of quest 7 and the places it needs; nothing begun for quests 8 to 19 or their places until he asks.
 - **S-helstrom-story-parked** "Helstrom: ditch the central tension and story for now. We will come back to it later, as well as side quests. Keep everything else that makes it feel alive but we will properly author its stories and quests further down the line"
-  - 2026-12-05; docs/rulings-index.jsonl:255; story/design/owner-bar.md:44
+  - 2026-12-05; docs/rulings-index.jsonl:252; story/design/owner-bar.md:44
   - holds the agent to: Helstrom has no central story or side quests until the owner authors them.
 - **L-proof-holds-across-exercised-uniform-change** "The lead, for the owner under his order of 2026-12-05 ('complete authority to totally overhaul or rewrite any test suites, gates... or any other process equivalents... the outcomes I want remain the same'), his to overrule: a uniform one-field change to every person must not send 118 shapes back to the game."
-  - 2026-12-06; docs/rulings-index.jsonl:273; docs/owner-rulings.md:2102
+  - 2026-12-06; docs/rulings-index.jsonl:270; docs/owner-rulings.md:2102
   - holds the agent to: Lead's call, owner may overrule: a station proof holds across a builder change whose fields were hand-walked.
 - **S-quest-walk-is-the-block-proof** "if we're walking quests in the game anyway, then do we really need the proving ground at all? Aren't we kind of duplicating if we're testing something in the proving ground and then testing it on the actual quest as well? Why not just test it on the quest? / 2026-11-29: the quest blocks once owed are built as Skyrim's own quests build them, each with a station at the proving ground / 2026-11-29: A quest is built only from shapes a walk has proven, and a change to the builder or a generic script [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:314; owner, chat, 2026-12-07 (question); the lead's decision on his lean; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:311; owner, chat, 2026-12-07 (question); the lead's decision on his lean; docs/owner-rulings.md
   - holds the agent to: Quest walk is the block proof; proving ground only to narrow a fault.
+- **S-next-places-in-main-quest-order** "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through."
+  - 2026-12-06; docs/rulings-index.jsonl:296; owner, chat, 2026-12-06
+  - holds the agent to: Next places drafted in the order the main quest reaches or passes them.
+- **A-dialogue-iterated-on-own-branch** "we are doing this outside of the game work by the way, separate this as a different branch of work, don't let it block the game work - you and I will iterate the dialogue separately then put it in later"
+  - 2026-12-11; docs/rulings-index.jsonl:378; owner, chat, 2026-12-11; docs/owner-rulings.md
+  - holds the agent to: Dialogue iteration on its own branch, never blocking game work.
+- **P-main-quest-destinations-stand** "One to overrule: previously I said don't change places that the main quest touches. I've changed my mind. Reauthor them too, just make them still provide what the quests need and achieve our goals about good level/dungeon/quest design etc in providing it. Give me something to compare the main quest touching places authoring side by side before and after so I can decide what I like to keep. / Don't update the story explorer and quest records yet (if they are affected), I want to know what the [...]"
+  - 2026-12-27; docs/rulings-index.jsonl:497; owner, #166; chat, 2026-12-24
+  - holds the agent to: A place that the main quest goes to may be reauthored, and still gives the quests all they need of it. It is written first as a proposal beside the place as it stands; its record, the quests and the story explorer change only after he has approved that place. A place already built stands. The most major places of each major faction that the main quest does not use are not reauthored, chosen by common sense; its lesser places may be. Ysan stays the stone giant.
 - **A-review-issue-only-needs-eye** recorded as: "A place's review issue carries only what needs the owner's eye. Working adaptations ... are always fine and are not flagged"
   - 2026-11-22; docs/rulings-index.jsonl:30; docs/owner-rulings.md:118
   - holds the agent to: place review issue carries only what needs his eye.
 - **D-stills-on-dashboard-and-atlas** "for each place, a few of the latest best and worst looking stills, updated each time new ones land. To include an overall view of the place obliquely from the air"
-  - 2026-12-04; docs/rulings-index.jsonl:187; docs/owner-rulings.md:2063
+  - 2026-12-04; docs/rulings-index.jsonl:185; docs/owner-rulings.md:2063
   - holds the agent to: dashboard and Atlas show latest best and worst stills per place.
 - **D-autosave-not-in-game-automatically** "No I don't want auto save edits put in the game automatically."
-  - 2026-12-02; docs/rulings-index.jsonl:201; docs/owner-rulings.md:1794
+  - 2026-12-02; docs/rulings-index.jsonl:199; docs/owner-rulings.md:1794
   - holds the agent to: autosaved studio edits not put in game; no place waits on his review or finalise.
 - **G-kit-built-places-copy-old-skills** "You are not adapting a source place. You are patching our terrain and using what the below agent has built to put Gideon in our world ... keep a copy of the old skill(s) somewhere sensible in case this doesn't work and we need to go back to the source-place-adapt method."
-  - 2026-12-19; docs/rulings-index.jsonl:440; owner, #131, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:436; owner, #131, 2026-12-19
   - holds the agent to: Kit-built cities are patched into the world from the kit draft, not source-adapted.
 - **D-agents-do-owner-walk-checks** "This agent hand driven walk thing seems to work quite well. Plan to use it to do as many of my walk checks as possible as well please. But reflect as it goes along, is it working, is it getting bogged down, is it too buggy? If so you can stop it at some point and give me the remaining walk checks to do instead. / Agents walks - have you done these for the other drafted places? Not just doing them for Helstrom right? / 2026-11-05: Process as light as possible. Agents avoid in-game testing if at [...]"
   - 2026-12-03; docs/rulings-index.jsonl:5; docs/owner-rulings.md (2026-12-03: agents do the owner's walk checks); CLAUDE.md (Never)
   - holds the agent to: agents walk the owner checks; only feel/sound/taste goes to him.
+- **B-walk-checks-minimal** recorded as: "ticked checks stay where they are as the record; add the fewest checks that prove the change; the owner reports problems in the session."
+  - 2026-11-08; docs/rulings-index.jsonl:93; docs/owner-rulings.md:596
+  - holds the agent to: fewest walk checks that prove the change.
+- **A-place-work-medium-effort** recorded as: "Place work runs at medium effort (the `place-drafter` agent)."
+  - 2026-11-21; docs/rulings-index.jsonl:64; docs/owner-rulings.md:359
+  - holds the agent to: place work runs at medium effort.
+- **A-dark-mode-studio** recorded as: "the studio opens in dark mode ... Every batch of notes he sends also teaches the place skills from his edits so far"
+  - 2026-11-29; docs/rulings-index.jsonl:82; docs/owner-rulings.md:176
+  - holds the agent to: studio dark mode; every note batch teaches the skills.
+- **G-weirs-built-by-cloud-agents** "Get cloud agents to do them"
+  - 2026-12-24; docs/rulings-index.jsonl:490; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: cloud kit sessions build Teel-Fen and Reed-Sill (the lead's reading).
 - **A-agents-start-stop-game-machines** recorded as: "Agents may always start and stop the game machines; a stop is never a reason to wait"
   - 2026-10-30; docs/rulings-index.jsonl:16; docs/owner-rulings.md:49
   - holds the agent to: agents start and stop game machines themselves.
@@ -2420,95 +2812,113 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-10-30; docs/rulings-index.jsonl:17; docs/owner-rulings.md:80
   - holds the agent to: owner call before changing live services (play switch, play page, stream config).
 - **A-build-vm-awake-only-busy** recorded as: "The build machine stays awake only while it is genuinely busy ... no timer job is run just to hold it awake"
-  - 2026-11-21; docs/rulings-index.jsonl:64; docs/owner-rulings.md:356
+  - 2026-11-21; docs/rulings-index.jsonl:63; docs/owner-rulings.md:356
   - holds the agent to: build VM awake only for real work or an open studio tab; no hold jobs.
 - **B-never-touch-idle-stop-alarm** recorded as: "never disable, rewrite or toggle the build VM's CloudWatch idle-stop alarm"
-  - 2026-11-07; docs/rulings-index.jsonl:91; docs/owner-rulings.md:561
+  - 2026-11-07; docs/rulings-index.jsonl:90; docs/owner-rulings.md:561
   - holds the agent to: never touch the idle-stop alarm.
-- **B-walk-checks-minimal** recorded as: "ticked checks stay where they are as the record; add the fewest checks that prove the change; the owner reports problems in the session."
-  - 2026-11-08; docs/rulings-index.jsonl:94; docs/owner-rulings.md:596
-  - holds the agent to: fewest walk checks that prove the change.
 - **W-quest-walks-carry-place-checks** "Quest walks can do incidental place checks as well btw if there are any owed - they are walking in the places after all, and taking stills, so they might as well be checked for anything else they usefully can be at the same time. Just more efficient."
-  - 2026-12-06; docs/rulings-index.jsonl:291; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:288; owner, chat, 2026-12-06
   - holds the agent to: Quest walks also check owed place items on the route.
 - **A-relief-fits-places-where-they-are** "for that place fit work, places that haven't been built yet can be moved *slightly* if desirable but not by much, especially if connected to roads as it's a faff moving or redirecting those. preference for moving the elevation under them instead (i.e. designing the elevation & relief work to provide what the game design principles recommend, with the places where they already are)"
-  - 2026-12-15; docs/rulings-index.jsonl:417; owner, chat, 2026-12-15
+  - 2026-12-15; docs/rulings-index.jsonl:414; owner, chat, 2026-12-15
   - holds the agent to: Relief designed round built places; unbuilt move only slightly.
 - **D-hand-walk-loop-new-shapes** "You may use game session with agent hand driving as per our usual loop, for things whose shape hasn't been proven in game before ... fix everything, then check everything that needs to be checked in game with an agent hand driven walk, then if anything found to be not fixed fix it, then check just those things in game again."
-  - 2026-12-19; docs/rulings-index.jsonl:434; owner, #131, 2026-12-19
+  - 2026-12-19; docs/rulings-index.jsonl:430; owner, #131, 2026-12-19
   - holds the agent to: Walk only new shapes by hand-driven agent; fix, walk, fix, re-walk only those.
+- **I-one-play-machine** "We will only ever have one play machine, close that."
+  - 2026-12-07; docs/rulings-index.jsonl:318; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: Only one play machine, never propose another.
+- **old-code-run-is-stopped** "you shouldn't have been waiting for the old one to run that long! ... that is so dumb that you let it go rather than stopping it and using the new one."
+  - 2026-12-15; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/stop-superseded-passes.md:10; memory/stop-superseded-passes.md
+  - holds the agent to: when a cure to a test or job lands, the running old-code pass is stopped and the new one started.
+- **B-lanes-and-models** "2026-12-23 (chat): "Update all sonnet subagent types to sonnet 5.6" / 2026-12-23 (#131): "Change all opus subagents to 5.6 (look up the model ID if you need to) at medium effort." / 2026-12-23 (chat): "Don't have placing tool work done by fable any more. Must change to opus 5.6 medium" / 2026-12-11: "No subagent should have higher than medium effort. Change deliver effort level to low."
+  - 2026-12-23; docs/rulings-index.jsonl:102; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: Opus 5.6 medium, Sonnet 5.6; model only in frontmatter.
+- **L-lead-orchestrates-opus-models** "Opus 5.6 is more capable at modelling and kit building than fable (you, the planner) so you can do general high level orchestration and efficiency pattern review but go with its expertise on modelling."
+  - 2026-12-23; docs/rulings-index.jsonl:468; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: lead orchestrates; defers to Opus on modelling.
+- **A-usage-in-percent** recorded as: "Claude usage is reported as a percentage of the weekly allowance (about 1% per $19), never in dollars."
+  - 2026-11-02; docs/rulings-index.jsonl:15; docs/owner-rulings.md:73
+  - holds the agent to: each check-in: AWS month-to-date and allowance per cent.
+- **A-aws-150-is-a-target-until-118-done** "AWS budget - 150 was just a target - keep going until this work is completed. After it is, I will consider what we can do to work more cheaply going forward."
+  - 2026-12-07; docs/rulings-index.jsonl:134; owner, chat, 2026-12-07; decision 0008; CLAUDE.md
+  - holds the agent to: AWS target, not a stop.
+- **B-tick-and-guidance** recorded as: "(chat, 2026-12-25) of the lead's proposal "Split the tick in two. A cheap Sonnet clerk runs every 20 minutes and does the mechanical part: the readings, the gallery, the chart, the pages, the commits, and closing lines whose evidence is in the files. It hands me only the lines that need judgement. I do the conversation about approach and quality once an hour, plus whenever an agent returns or the clerk flags something.": "I agree with this do it. And moving the skills review to two hourly tick. [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:133; owner, chat, 2026-12-25; docs/owner-rulings.md; tooling/tick.md
+  - holds the agent to: Two ticks run while any agent does. Every 20 minutes a new Sonnet clerk (tooling/tick-clerk.md) reads the whole reading, sends the gallery, the charts, the board and the owed pages, commits the tick's rows, closes the lines whose evidence is in a file it read, assigns a line to the agent that already holds that work, and hands the lead only the lines that need judgement, the urgent ones at once. Every hour, and whenever an agent returns or the clerk flags something, the lead has his own tick [...]
+- **F-projection-tick-fixes-flat-done** "on each of the 2 hourly time measurement and estimation ticks, after the calculations have been done, look at the data behind the 'done' line. If it is not going up as it should be (e.g. it's been flat or very slowly rising), figure out why, identify the bottleneck and fix it. I was doing this job before (e.g. when I asked you to overhaul the 'landing' bottleneck). I want you to do it for me now. Do not guess. You have complete authority to totally overhaul or rewrite any test suites, gates, [...]"
+  - 2026-12-05; docs/rulings-index.jsonl:267; owner, in session, 2026-12-05; docs/owner-rulings.md; tooling/projection-tick.md
+  - holds the agent to: flat done line: find the bottleneck by measurement and replace it in that tick.
+- **C-owner-issues-items-confirmed-at-close** "2026-12-11: "Confirmations question: delete my earlier rulings on this. There are way too many comments on the issue. Confirmation should just come at the end in future." / 2026-11-30: "Make it so I don't have to keep asking for this proper issue behaviour and planners/agents will just do it all correctly." / 2026-10-31: one GitHub issue per owner check or call, closed when answered / (chat, 2026-12-25) of a line in a reply, still waiting on him: "You are running unattended so I missed this, [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:163; docs/owner-rulings.md, "The owner's issues: items acknowledged on his issue, confirmed once at the close"; owner, chat, 2026-12-25
+  - holds the agent to: Owner checks and calls go on GitHub through owner_inbox.py, only by the lead, on the open issue they come from; a new issue only for a topic no open issue covers. His points are acknowledged on his issue and split into items in the ledger. Nothing is posted when an item lands: confirmation comes once, at the close, one comment per issue listing every item (what was done, where to see it, and for one not finished, why). No tool, tick reading, hook or stop asks for a confirmation before then. [...]
+- **D-no-status-comments** "Don't do these. Didn't ask for them, don't want them, not reading them."
+  - 2026-12-08; docs/rulings-index.jsonl:342; owner, chat, 2026-12-08; docs/owner-rulings.md
+  - holds the agent to: no status comments.
+- **D-unattended-decide-and-record** recorded as: "He left the work unattended: decisions are made for him and recorded; the session stops itself when everything is delivered or when only a blocking call of his remains. / (2026-12-24) I'm going to bed and leaving you unattended, don't let anything stall in my absence"
+  - 2026-12-24; docs/rulings-index.jsonl:203; docs/owner-rulings.md:1734; owner, chat, 2026-12-24 22:10Z; docs/owner-rulings.md
+  - holds the agent to: When left unattended, decide for him and record it, and let nothing stall in his absence: a stopped or waiting piece of work is found and set moving; stop only when all is delivered or only a blocking call of his remains.
+- **L-rulings-reread-and-passed-on** "have it read all of them again in full (all!) and return anything that is relevant to the current work ... Pass relevant ones verbatim on to relevant agents. Keep a list of them for yourself so you can keep holding all agents to account against them. / Relevant skills for this type of work clearly need to have something about getting a sonnet subagent to scour the rulings as well, and something on keeping track of them so they survive auto compactions etc. for planners and for interior and [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:483; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: the scout before each stretch of work; every brief says its sections; every agent's ledger settled before it lands.
+- **L-cloud-sessions-for-all-work-that-can** "As a general way of working for planners (get it in claude.md and wherever else): use cloud sessions for work that can be done on them. This will enable us to do more in parallel as we will be less constrained by memory and processor on the build machine. / Ok start the cloud sessions yourself rather than requiring me to do the copy pasting. Opus 5.6 medium. Make sure they access and use and obey all relevant rulings and skills. / Several sessions are waiting for you. They seem to send pictures [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:499; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md; owner, chat, 2026-12-25 (late)
+  - holds the agent to: at every tick each running or queued job is asked "can a cloud session run this?", by the measured table ~/.argonia/state/cloud-movable-jobs.md; one that can is moved; only what must queue for the build machine does.
+- **L-lead-owns-delivery-of-every-agent** "Thorn exterior agent seemed to have stopped early so I restarted it with a goal slash command. Gideon interiors says it's done. You need to be staying on top of and keeping track of all these agents! | it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power | Keep an eye on the approaches to "shared stuff" at various levels, reuse what's reusable, keep responsibility for the holistic [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:481; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: every agent, cloud sessions among them, kept track of and moving; none stops unseen; none is his to restart; shared things reused at every level; the whole delivery answered for, as efficiently as it can be done.
 - **A-plain-english-checkins** recorded as: "Owner check-ins are plain English: one check per bullet, places named, how to reply, costs."
-  - undated; docs/rulings-index.jsonl:19; docs/owner-rulings.md:99
+  - ; docs/rulings-index.jsonl:19; docs/owner-rulings.md:99
   - holds the agent to: owner check-ins plain English, one check per bullet, places named, how to reply, costs.
 - **A-lead-model-effort** recorded as: "The lead (planner) session runs Fable 5.2 at medium effort by default"
   - 2026-11-24; docs/rulings-index.jsonl:22; docs/owner-rulings.md:104
   - holds the agent to: lead runs Fable 5.2 at medium effort.
 - **A-uncommitted-files-lead** recorded as: "Files the tools leave uncommitted are the lead's to handle, never the owner's"
-  - 2026-11-21; docs/rulings-index.jsonl:69; docs/owner-rulings.md:389
+  - 2026-11-21; docs/rulings-index.jsonl:68; docs/owner-rulings.md:389
   - holds the agent to: uncommitted tool files are the lead's to handle.
 - **A-lead-reflects-on-approach** recorded as: "The lead reflects periodically on the approach to place drafting ... and may change method on his own judgement"
-  - 2026-11-20; docs/rulings-index.jsonl:73; docs/owner-rulings.md:412
+  - 2026-11-20; docs/rulings-index.jsonl:72; docs/owner-rulings.md:412
   - holds the agent to: lead reflects on the approach and may change method.
-- **A-place-work-medium-effort** recorded as: "Place work runs at medium effort (the `place-drafter` agent)."
-  - 2026-11-21; docs/rulings-index.jsonl:65; docs/owner-rulings.md:359
-  - holds the agent to: place work runs at medium effort.
-- **A-dark-mode-studio** recorded as: "the studio opens in dark mode ... Every batch of notes he sends also teaches the place skills from his edits so far"
-  - 2026-11-29; docs/rulings-index.jsonl:83; docs/owner-rulings.md:176
-  - holds the agent to: studio dark mode; every note batch teaches the skills.
 - **B-lead-reviews-code-itself** recorded as: "The lead reviews the code of the drafter, the builder and the studio itself, not through subagents"
-  - 2026-11-10; docs/rulings-index.jsonl:102; docs/owner-rulings.md:687
+  - 2026-11-10; docs/rulings-index.jsonl:101; docs/owner-rulings.md:687
   - holds the agent to: lead reviews drafter, builder and studio code.
-- **C-tick-is-a-conversation** recorded as: "The tick is the lead 'talking to the lane agents and finding out what patterns and approaches they are using'; 'steps done by hand is exactly what we want a lot of the time'."
-  - 2026-11-29; docs/rulings-index.jsonl:145; docs/owner-rulings.md:1318
-  - holds the agent to: the pattern behind a slow or circling lane is found and its method changed; hand work not waste; heavy jobs admitted by memory.
+- **C-tick-is-a-conversation** recorded as: "The tick is the lead 'talking to the lane agents and finding out what patterns and approaches they are using'; 'steps done by hand is exactly what we want a lot of the time'. / (chat, 2026-12-25) of the lead's tick replies listing owed lines as "not done": "is there a line somewhere that suggests you are allowed to do this? Fix it. I am suspicious you really haven't been doing all of what you are supposed to do on each tick, per what I have asked previous agents to put into its definition. [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:143; docs/owner-rulings.md:1318; owner, chat, 2026-12-25
+  - holds the agent to: The tick looks for the patterns and tools that make work slow, read from what runs cost (P-speed-up-patterns-not-stuck-jobs), and for a lane that circles, never at commit times or job tables alone; a lane that nears its bar is left to it (L-lanes-iterate-to-their-bar); hand work is not waste; the heavy-job queue admits by measured memory, not fixed slots. Every owed line is answered: by the clerk within its 20-minute tick, or by the lead in his hour when it is handed to him: assigned to an [...]
 - **C-no-issue-for-studio-lag** recorded as: "The studio falling behind because of unlanded agent files is the agents' matter: the owner is posted no issue for it."
-  - 2026-11-30; docs/rulings-index.jsonl:153; docs/owner-rulings.md:1407
+  - 2026-11-30; docs/rulings-index.jsonl:151; docs/owner-rulings.md:1407
   - holds the agent to: no owner issue about studio lag from unlanded files.
 - **C-describe-origin-as-map-position** recorded as: "A move is always described to him as where the origin goes on the map, never as a shift of the province's numbers."
-  - 2026-11-30; docs/rulings-index.jsonl:154; docs/owner-rulings.md:1412
+  - 2026-11-30; docs/rulings-index.jsonl:152; docs/owner-rulings.md:1412
   - holds the agent to: describe origin moves as map position.
 - **C-magic-proposal-delivered-integrated** "I basically don't want to have to remember to specifically ask for the plan to be delivered later on, I just want to progress through the world build."
-  - 2026-11-30; docs/rulings-index.jsonl:156; docs/owner-rulings.md:1440
+  - 2026-11-30; docs/rulings-index.jsonl:154; docs/owner-rulings.md:1440
   - holds the agent to: accepted proposals delivered through the world build without him asking again.
-- **C-design-brief-thought-through-by-lead** "Please just... Really think through all of this design work much better yourself please"
-  - 2026-12-01; docs/rulings-index.jsonl:167; docs/owner-rulings.md:1594
-  - holds the agent to: lead thinks design briefs through from the lore before design.
 - **D-lead-use-judgment-on-stills** "use your judgment more effectively on all of these. I mean look at it. There is an outdoor campfire in the middle of an indoor room, and a cook pot floating in the air"
-  - 2026-12-03; docs/rulings-index.jsonl:177; docs/owner-rulings.md:1892
+  - 2026-12-03; docs/rulings-index.jsonl:175; docs/owner-rulings.md:1892
   - holds the agent to: lead reads each still as a stranger would.
 - **D-tick-tracks-churn-circles** "You also need to be somehow tracking whether agents are creating new faults by 'curing' other things... whether they are actually making progress Vs going in slow circles, and proactively break them out"
-  - 2026-12-04; docs/rulings-index.jsonl:184; docs/owner-rulings.md:2053
+  - 2026-12-04; docs/rulings-index.jsonl:182; docs/owner-rulings.md:2053
   - holds the agent to: tick tracks churn and circles and breaks them.
 - **D-tick-kept-up-during-loop** "keep that up during that loop as well, as I can imagine it could very easily become inefficient or low quality by accident so you'll need to be really on it."
-  - 2026-12-03; docs/rulings-index.jsonl:185; docs/owner-rulings.md:1876
+  - 2026-12-03; docs/rulings-index.jsonl:183; docs/owner-rulings.md:1876
   - holds the agent to: tick runs through walk and fix loop.
 - **D-dashboard-time-projection** "2026-12-09: "The being checked in-game now bit of the time left artifact should contain all of the items that are assigned to the walk that is currently underway. Doesn't mean which card is literally being looked at right now by the agent ... The things queued in the queued section should be things that, for whatever reason, aren't going to be included in that walk or set of walks" / 2026-12-09: "Yet again, the time-taken artifact disagrees with itself. There are mismatching numbers on the line [...]"
-  - 2026-12-09; docs/rulings-index.jsonl:186; docs/owner-rulings.md:2050
+  - 2026-12-09; docs/rulings-index.jsonl:184; docs/owner-rulings.md:2050
   - holds the agent to: dashboard reads actual truth, consistent; everything worked on unless a stated limit; no time left.
 - **F-path-designed-once-plain-english** "I don't care how you do it, what I care is that you deliver work and get it walked by agents on the play machine. I don't want that held up by any bad patterns or processes. Sort it out. It still looks like a weird patchwork to me. Don't be afraid to design again from the ground up. / I never know what build, land, lay, stage, deploy etc any of that I don't know what it means, use plain English for everything."
-  - 2026-12-06; docs/rulings-index.jsonl:288; owner, chat, 2026-12-06
+  - 2026-12-06; docs/rulings-index.jsonl:285; owner, chat, 2026-12-06
   - holds the agent to: Work delivered and walked by agents held up by no process; plain English.
-- **S-next-places-in-main-quest-order** "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through."
-  - 2026-12-06; docs/rulings-index.jsonl:299; owner, chat, 2026-12-06
-  - holds the agent to: Next places drafted in the order the main quest reaches or passes them.
 - **A-no-idle-known-work-parallel-by-measure** "2026-12-09: "I told you I want everything pretty much, as [far] as possible, worked on sort of at once, but as in batched up into sets and dished out to the lanes, rather than one lane per card" / 2026-12-08: "instead of having like one agent per task or whatever, I want you to have one agent per set of tasks that are in some way sensible to do together. So we can have bigger batches being done all at once without having to have more agent sessions in parallel. The Opus 5.5 agents are more than [...]"
-  - 2026-12-09; docs/rulings-index.jsonl:320; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-09; docs/rulings-index.jsonl:317; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: All known work has an owner; one agent per set of tasks; no arbitrary caps.
-- **I-one-play-machine** "We will only ever have one play machine, close that."
-  - 2026-12-07; docs/rulings-index.jsonl:321; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: Only one play machine, never propose another.
 - **A-build-machine-size-stays** "I will not increase the size of the build machine"
-  - 2026-12-07; docs/rulings-index.jsonl:325; owner, chat, 2026-12-07
+  - 2026-12-07; docs/rulings-index.jsonl:322; owner, chat, 2026-12-07
   - holds the agent to: Never propose resizing the build VM.
-- **A-dialogue-iterated-on-own-branch** "we are doing this outside of the game work by the way, separate this as a different branch of work, don't let it block the game work - you and I will iterate the dialogue separately then put it in later"
-  - 2026-12-11; docs/rulings-index.jsonl:381; owner, chat, 2026-12-11; docs/owner-rulings.md
-  - holds the agent to: Dialogue iteration on its own branch, never blocking game work.
 - **A-projection-counts-current-session-only** "update this tick, it should only be counting the current session (see the thing in the board about the tabs), previous sessions should be left untouched, we're doing a workflow where I say when we're moving to a new session and we start counting fresh"
-  - 2026-12-16; docs/rulings-index.jsonl:421; owner, chat, 2026-12-16 (#128 projection tick)
+  - 2026-12-16; docs/rulings-index.jsonl:418; owner, chat, 2026-12-16 (#128 projection tick)
   - holds the agent to: Projection counts current session only.
-- **A-placing-tool-agent-fable-medium** "Don't have placing tool work done by fable any more. Must change to opus 5.6 medium / 2026-12-20: "It should always look at the Gideon kit build kit approach and be aiming to use it for placing our things too""
-  - 2026-12-23; docs/rulings-index.jsonl:465; owner, chat, 2026-12-23 and 2026-12-20; docs/owner-rulings.md
-  - holds the agent to: Placing-tool work goes to the placing-tool agent, Opus 5.6 medium, never Fable.
 - **no-scope-creep** recorded as: "Owner, chat 2026-12-07: "I want you specifically as the planner to be careful of scope creep... I don't want you to scope creep beyond what I've asked for, or accidentally drift away from the rules that I've set, like that one about walking, or otherwise add to the work pile in ways that I haven't asked you to. It's a nuanced thing to get right, so I'll need you to do this intentionally." He still wants the tick's check of each lane's approach and quality."
   - 2026-12-07; memory/lead-no-scope-creep-in-orders.md:13
   - holds the agent to: no work added that he did not ask for; where something more seems needed, tell him.
@@ -2516,7 +2926,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-10-29; memory/owner-wants-critical-planning.md:11
   - holds the agent to: an inherited plan is weighed and its cost challenged; it is not right because it exists.
 - **grunt-work-to-cheap-agents** "The above is a big piece of work that you must not skimp on. It will need to involve going through a lot of records and source places and stuff from our asset index etc in detail. Use cheap subagent types for the grunt work where you can define a big chunky task that is fairly simple but time consuming or will require churning through a lot of content (sonnet and haiku 5.5 medium effort; use your judgment to decide between them on a case by case basis; create agents definition for them so [...]"
-  - 2026-11-29; issue comments:792; owner, #108
+  - 2026-11-29; https://github.com/jtattersall09403/skyrim-argonia/issues/108; owner, #108
   - holds the agent to: big, simple, slow work goes to cheap agents, with nothing skimped.
 - **rulings-reconciled-or-asked** "ask me to settle things on rulings when you can't"
   - 2026-12-08; memory/walks-check-the-work-and-reopen-its-card.md:12
@@ -2524,84 +2934,143 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **calls-only-that-change-a-story** recorded as: "**Why:** On 2026-11-17 the owner answered a thirteen-item reconciliation call (#75) and then wrote: "It felt like a lot of the things you were asking me for were kind of irrelevant anyway and I'm not sure how much actually needs changing, e.g. we already had the Shadowscales having nothing to do with the main quest right?" Two items' recommendations would have *added* things he never asked for (a charter tying the Shadowscales to the main quest's order; an extra person at the reveal), so the [...]"
   - 2026-11-17; memory/owner-calls-only-what-changes-a-story.md:13
   - holds the agent to: he is asked only what changes a story or is hard to undo, and no recommendation adds a person or tie.
-- **shown-only-when-good** recorded as: "The same holds for any demo page or build shown to him, not only design sheets (owner, chat, 2026-12-14, of the kit-structures page: "why did you leave them all with a 'still wrong' known fault?? I said iterate until they are good"). I had briefed the lane to write "one honest line each on what is still wrong" and then published it. Never brief a lane to list known faults on his page: brief it to cure them, with a fresh no-brief inspector's empty list as the finish line, close-up stills of each [...]"
-  - 2026-12-14; memory/design-rounds-iterate-to-the-bar.md:17
-  - holds the agent to: a page or build shown to him is iterated until good, never with "still wrong" notes.
-- **proposals-plain-and-pictured** "What is \"the lift\"?? I honestly don't get at all what you're proposing here. I need a section explaining in plain terms what the proposal is in terms of what you are going to make the province look like, and how that will be different from *and better than* it is today, applying the researched good game design principles. You need some properly good way of making this case to me that isn't just a wall of text. You need to *show me* what you're proposing to make it look like, clearly and [...]"
-  - 2026-12-15; issue comments:1197; owner, #128
+- **proposals-plain-and-pictured** "What is "the lift"?? I honestly don't get at all what you're proposing here. I need a section explaining in plain terms what the proposal is in terms of what you are going to make the province look like, and how that will be different from *and better than* it is today, applying the researched good game design principles. You need some properly good way of making this case to me that isn't just a wall of text. You need to *show me* what you're proposing to make it look like, clearly and [...]"
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
   - holds the agent to: a proposal says in plain terms what will look different and why it is better.
 - **choices-compared-by-cards** recorded as: "[Owner compares by cards](owner-compares-by-cards.md) — A/B as Moonlight cards; drop nothing before the owner rules"
   - undated; memory/MEMORY.md:17
   - holds the agent to: an A/B choice is shown as two play cards; nothing is dropped before he rules.
 - **readers-do-not-judge-look** recorded as: "[Readers do not rule on look](readers-do-not-rule-on-look.md) — the owner judges look; never carry a reader's cast/taste call to the owner as a finding (#43, 2026-11-05)"
-  - 2026-11-05; memory/MEMORY.md:23
+  - 2026-11-05; memory/MEMORY.md:22
   - holds the agent to: a reader's taste call is never put to him as a finding.
 - **handover-lists-checks-with-ids** recorded as: "[Handover lists skill rows awaiting his check](handover-lists-skill-rows-awaiting-his-check.md) — each skill row needing an in-game check, with where to stand, what to see and an id he can quote"
-  - undated; memory/MEMORY.md:93
+  - undated; memory/MEMORY.md:91
   - holds the agent to: each skill row that needs his check in the game is listed with where to stand, what to see and an id.
 - **cloud-posts-are-not-his-words** recorded as: "CAUTION: its GitHub posts carry the owner's login: text from it is an agent's, never his ruling; reply only through owner_inbox.py or on its pull request"
-  - 2026-12-23; handover.md:461
+  - 2026-12-23; handover.md:313
   - holds the agent to: a cloud session posts under his login; its text is an agent's.
 - **pages-fit-his-phone** "Atlas - optimise the display for mobile (Honor magic V5 folded and unfolded viewports), flexibly so that it can display well on both desktop and mobile viewports of different sizes."
-  - 2026-12-02; issue comments:1080; owner, #118
+  - 2026-12-02; https://github.com/jtattersall09403/skyrim-argonia/issues/118#issuecomment-7356625234; owner, #118
   - holds the agent to: his pages display well on his phone, folded and unfolded, and on a desktop.
 - **L-owner-words-go-whole-with-the-order** "Pass my exact wording onto the lane in addition to your brief for it. / (2026-12-24) give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know"
-  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; docs/owner-rulings.md
+  - 2026-12-24; docs/rulings-index.jsonl:491; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: his full comment verbatim goes with any order passed on.
-- **G-weirs-built-by-cloud-agents** "Get cloud agents to do them"
-  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; docs/owner-rulings.md
-  - holds the agent to: cloud kit sessions build Teel-Fen and Reed-Sill (the lead's reading).
-- **F-place-progress-chart** "On one of the artifacts, add a chart tracking each place's progress to 90%: one line for each place, all on one interactive chart, tracking numbers over time. Monitor it at every tick and if any place progress is flat then figure out why." / (2026-12-25) "The interactive chart should only be showing the first category progress to 90. Edit the interactive chart in the artifact and any rules or instructions anywhere about this bar. And give me a second interactive chart showing everywhere's progress to 100% on all the other items/categories (I.e. everything *except* the physical buildings, inside and out, and their furnishing and dressing). That needs to get to 100 for everywhere. And make the artifact more mobile friendly, I can't easily bring up the hover tooltip." / (2026-12-25) "Progress lines look flat everywhere. Aren't lanes/sessions/agents updating them/giving you updated numbers regularly?" / (2026-12-25) "Update the progress charts for me asap; like you said they should be showing where everything is up to in its work not just on main"
-  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-24 22:10Z; docs/owner-rulings.md; #131, 2026-12-25
+- **F-place-progress-chart** "On one of the artifacts, add a chart tracking each place's progress to 90%: one line for each place, all on one interactive chart, tracking numbers over time. Monitor it at every tick and if any place progress is flat then figure out why. / (2026-12-25) The interactive chart should only be showing the first category progress to 90. Edit the interactive chart in the artifact and any rules or instructions anywhere about this bar. And give me a second interactive chart showing everywhere's [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:503; owner, chat, 2026-12-24 22:10Z; #131, 2026-12-25, items 59 and 60; docs/owner-rulings.md; chat, 2026-12-25; owner, chat, 2026-12-25 (late)
   - holds the agent to: two interactive charts, one line a place, both usable by a tap on a phone: the built place to 90, everything else to 100 for every place; both read at every tick; the cause of each flat line found. Every agent states its place's figures (place_progress.py set) the moment they move, from its own branch, with the count behind them; the charts show the work as it stands, not what has joined main.
-- **failed-check-gets-a-change** "are there any other things you decided to just ignore my feedback on"
-  - 2026-11-08; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/failed-check-needs-a-change.md:17; memory/failed-check-needs-a-change.md
-  - holds the agent to: a failure he reports gets a change, or he is told no change was made and why; never 'it should work' from reading files.
-- **P-main-quest-destinations-stand** "Also forgot something really important: I already reviewed and signed off the main quest storyline. I am fine with the early couple of weirs being reauthored as discussed but I don't want the other later main quest locations reauthored or changed. The minor places you pass through or by can be (as long as they still deliver what's needed, like boat services and whatever) but the actual destinations should not be / Similar for the major faction places too but not quite the same, I haven't signed [...]"
-  - 2026-12-24; docs/rulings-index.jsonl:503; owner, chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: a main quest's destination is never reauthored or renamed; a place passed through keeps what the quest needs of it.
-- **owed-tick-lines-are-done** "Why on earth not?"
-  - 2026-12-25; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/tick-duties-are-done-not-listed.md:8; owner, chat, on a tick reply listing what was not done; memory/tick-duties-are-done-not-listed.md
-  - holds the agent to: every owed line of a tick (long jobs, main's findings, memory, rulings ledgers, pages, gallery) goes to its owner in that tick; a reply never carries a 'not done' list.
-- **owner-call-goes-on-its-issue** "you didn't post an owner call issue like you are supposed to ... why can only I make it not you?"
-  - 2026-12-25; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/tick-duties-are-done-not-listed.md:8; owner, chat; memory/tick-duties-are-done-not-listed.md
-  - holds the agent to: a reversible call, or one his rulings settle, is decided by the lead and recorded; a hard-to-reverse one goes on its GitHub issue by owner_inbox.py --post call --on N, never only in chat.
-- **tick-laziness-cured-at-root** "is there a line somewhere that suggests you are allowed to do this? Fix it ... Figure out how you've been allowed to be so lazy like this and make it so it won't happen going forward"
-  - 2026-12-25; ~/.argonia/state/tick-audit-dec25.md:3; owner, chat; tick-audit-dec25.md
-  - holds the agent to: every duty the tick owes is found, given an owner and closed, by a tool that stops it being skipped.
-- **gallery-kept-fed** "Nothing has been updating the work in progress gallery"
-  - 2026-12-25; ~/.argonia/state/handover.md:717; owner, chat; with L-owner-sees-work-unfolding
-  - holds the agent to: the gallery is built and published at every tick from pictures the work made anyway; no picture is made for it. (latest words 2026-12-25, docs/rulings-index.jsonl)
-- **open-cards-worked-in-parallel** "yes I did mean do as much as possible in parallel for everything from open cards. The point is that the whole main quest isn't supposed to be an open card, only up to the end of quest 7 (I think), the pale harvest one"
-  - 2026-12-25; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/scope-ends-at-main-quest-7.md:15; owner, chat; memory/scope-ends-at-main-quest-7.md
-  - holds the agent to: every open card inside the scope is worked at once, cloud sessions included; nothing for quests 8 to 19.
 - **cloud-list-shows-active-only** "clean up the cloud sessions you create once they're completed, there are a bunch that have finished that are clogging up my "scheduled" list, I only want to see the active ones there"
   - 2026-12-24; ~/.argonia/state/cloud-sessions-owed.md:100; owner, chat; cloud-sessions-owed.md
   - holds the agent to: a finished scheduled task is re-used for the next piece of work before any new one is made.
-- **old-code-run-is-stopped** "you shouldn't have been waiting for the old one to run that long! ... that is so dumb that you let it go rather than stopping it and using the new one."
-  - 2026-12-15; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/stop-superseded-passes.md:10; memory/stop-superseded-passes.md
-  - holds the agent to: when a cure to a test or job lands, the running old-code pass is stopped and the new one started.
 - **sub-report-checked-before-relayed** "where have you got that from? genuinely answer that question / I don't particularly believe your unevidenced assertions"
   - 2026-12-14; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/check-a-sub-report-before-relaying.md:13; memory/check-a-sub-report-before-relaying.md
   - holds the agent to: a sub-agent's 'cannot', 'fails' or 'exempt' is checked against his rulings, the tool and the files before he hears it.
 - **studio-taste-edits-never-rules** recorded as: "Lessons from fault edits land in the skill as their own revertible commit; taste edits never become rules."
   - 2026-11-09; docs/owner-rulings.md:552; docs/owner-rulings.md
   - holds the agent to: learn fault lessons from his studio edits; a taste edit never becomes a rule.
+- **G-taste-never-one-shape** "past the hiding place, they come out behind you" doesn't always have to be this. For taste/preference things in general I want you to avoid forcing agents to always use exactly the same specific implementation every time for any one specific thing. Where an enemy comes out at you from (behind you, from the side, up from the floor, down from the ceiling, firing a ranged weapon or spell from somewhere, etc) is a case by case design choice not something that should be forced to the same shape [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:551; owner, chat, 2026-12-30
+  - holds the agent to: In every guide, skill and brief, a matter of taste is left to the designer case by case: it gives the questions to decide and a wide range of examples said to be examples, never one implementation, a sequence or a set to complete, and variety is got by comparing with what is already made, never by prescribing an order. What is fixed is only the owner's own rules, measured facts and the checks. Where an enemy in ambush comes from (behind, the side, the floor, the ceiling, a ranged weapon or [...]
+- **P-order-by-the-main-quest** "Priority order: prioritise getting things working in the game in the order in which you meet them in the main quest."
+  - 2027-01-02; docs/rulings-index.jsonl:663; owner, #131, 2027-01-02
+  - holds the agent to: Work for the game is ordered by when the player meets it in the main quest.
+- **K-kit-score-in-the-register-and-brought-to-95** "Make it clear in the "system for keeping track of kits" what every kit's latest score is, make it so that whenever agents create a score for a kit then they update it in there, so that any agent coming to use a kit knows how it scores and therefore what work it needs in order to be used. If they're using a kit that scores less than 95, their job is to bring it up to 95 as well as use it (or extend it) to build whatever place they're building. Make it so this will happen without me having to ask [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:643; owner, chat, 2027-01-01
+  - holds the agent to: Every kit's latest score stands in the register of kits, written there by the tool that keeps a reading, never from memory. An agent building a place reads it first (`which_kit` prints it). A kit under 95, or never scored, is brought to 95 in the same work as the place, the parts the place uses first. Scenes that passed are not gone over again, and a place already built stays as it is. The bar of 90 is for a built place's own figures; its kits' bar is 95.
+- **K-kits-work-paused** "cleanly pause all the kits work for now (wrap up all current work on it and get it pushed cleanly then stop it). / You can run two kit lanes on codex (I am only pausing the others for Claude code usage reasons but codex usage is separate). Prioritise those that would be used for Truowa and for a new main quest Xanmeer dungeon (including underground areas) we are building to replace the basket willow place on the island near Truowa. Have them push frequently in case they get interrupted"
+  - 2027-01-01; docs/rulings-index.jsonl:644; owner, chat, 2027-01-01
+  - holds the agent to: The kits work of #168 is paused on Claude, for its usage: no Claude kit session starts until he says so. Two lanes run in Codex, whose usage is separate: xanmeer (for the new main quest dungeon, underground and flooded parts) and stilt-reed, then floating (for Truowa). They push at least every 20 minutes. A place he asks to have built may still work on the kits it needs. Codex has since finished all three lanes; the session merges and carries them on (kits-carry-on-from-codex).
+- **kits-carry-on-from-codex** "Next session should pick up the kit work from wherever codex gets to."
+  - 2027-01-01; docs/rulings-index.jsonl:647; owner, chat, 2027-01-01
+  - holds the agent to: The next main game session carries on the xanmeer, stilt-reed and floating kits from where the Codex lanes have got to, for Xal-Bok and Truowa.
+- **truowa-next-session** "And agreed I will want to build Truowa in the next session too, there's a codex agent working on a kit for it now"
+  - 2027-01-01; docs/rulings-index.jsonl:646; owner, chat, 2027-01-01
+  - holds the agent to: The next main game session builds the whole of Truowa, from the kit being made for it in Codex, with what main quest 5 needs of it first.
+- **Q-faction-starts-with-built-homes** "Implement the "starts" of each of the major factions that are based in places we have already completely built or will have built by the end of this session (I.e. only do this for ones based in somewhere already built). ... Implement up to and including each of  them being joinable, but don't implement their quests yet beyond that."
+  - 2027-01-02; docs/rulings-index.jsonl:661; owner, #131, 2027-01-02
+  - holds the agent to: Each major faction whose home is built is made joinable in the way its approved story line says, up to and including the joining; none of its later quests is built with it.
+- **Q-riddle-starts-built-with-their-main-quest** "The riddle side quests off the main quest that reward you with items that help with the final fight - when do they start? Their starts need to be built as part of building each main quest going forward - should happen without me needing to remember or tell agents to do it."
+  - 2027-01-02; docs/rulings-index.jsonl:662; owner, #131, 2027-01-02
+  - holds the agent to: The start of each riddle side quest (main-plot, section 6) is built with the main quest it follows; the quest skills and a check ask for it, so that nobody has to remember.
+- **O-known-possible-faults-in-his-walk-checklist** "If there are potentially known issues like those tests that suggest there are hovering trees, include them in my walk checklist."
+  - 2026-12-26; docs/rulings-index.jsonl:514; owner, chat
+  - holds the agent to: A fault a check suggests and nobody has looked into (hovering trees, hollow rocks and the like) goes into the owner's walk checklist with where to look.
+- **P-triangle-cutting-stops-until-his-walk** "Ok so stop trying to cut triangles for now though and let's see how it is in my walk."
+  - 2026-12-26; docs/rulings-index.jsonl:519; owner, chat
+  - holds the agent to: No triangle cutting of Gideon, Thorn or Tsonac until he has read the frame rate on his walk; held cuts stay on their branch; the budget at a kit's making stays.
+- **F-stop-hook-reminder-approved** "(#131, 2026-12-26) "Add the reminder."
+  - 2026-12-26; docs/rulings-index.jsonl:507; owner-rulings.md: 2026-12-26: four calls answered (#131, comment 8088572104)
+  - holds the agent to: The end-of-turn reminder (tooling/tick_readings.py --hook as the Stop hook of .claude/settings.json) is approved: after a tick with a line still open the lead is given the open lines once.
+- **P-planner-session-opus-5-6-medium** "Change the planner session default agent to opus 5.6 medium"
+  - 2026-12-26; docs/rulings-index.jsonl:511; owner, chat
+  - holds the agent to: The planner (lead) session starts on claude-opus-5-6 at medium effort: ~/.claude/settings.json model, tooling/next_session.sh, infra/build-vm/resume.sh.
+- **P-helstrom-left-as-it-is** "(chat, 2026-12-25) "Helstrom: I know it probably isn't as good as our other new places but I don't mind it. Leave it as it is, other than the things I specifically asked to be updated for it on the issue."
+  - 2026-12-25; docs/rulings-index.jsonl:506; owner, chat, 2026-12-25 (late)
+  - holds the agent to: Helstrom stays as it is. It is changed only for the items he asked for on the issue: the torchbug jars lying on their sides, an arm to the Xanmeer on its signs and more signposts, main quest 6, and the local map trial.
+- **dungeon-pages-in-atlas** "From now onwards, dungeons that have been fully designed should have their one-page design pages (like we've had on the reauthoring review artifact) available in the atlas for them."
+  - 2027-01-01; docs/rulings-index.jsonl:621; owner, #169 and chat, 2027-01-01
+  - holds the agent to: Every fully designed dungeon's one-page design opens from the Atlas, without him having to ask.
+- **P-bell-station-renamed-no-diving-bells** "This whole place is kind of dumb and very non Argonian. I overrule my earlier thing accepting a company casting bells for divers. Change the name of this place to something else and change it's visual identity and get rid of all the diving bell stuff."
+  - 2027-01-01; docs/rulings-index.jsonl:660; owner, issue 166's review page, 2027-01-01
+  - holds the agent to: Bell Station gets another name and another visual identity, with nothing of diving bells in it. This overrules the company that casts bells for divers.
+- **challenge-full-rebuild-claims** "Whenever an agent claims it will need a full recheck or full rebuild of anything, challenge them on it."
+  - 2026-12-19; CLAUDE.md:65; his words
+  - holds the agent to: any claim that something needs a full rebuild or recheck is challenged and measured
+- **complicated-lane-design-note** recorded as: "a wrong early choice is cheap to catch in a 40-line note and costly later (owner, 2026-11-29, #108)"
+  - 2026-11-29; memory/lead-guides-lanes-throughout.md:10; record
+  - holds the agent to: short design note before long work, answered once the same hour
+- **do-next-big-session-and-handover** "Read docs/phases/next-big-session.md and do the work in it. will include using and extending one or more of the kits, for the new Mn05. Codex has finished a couple of relevant ones. And also find the last handover document that was left by the last big main game session and do all of that too - it originally was headed by a section on "the redesign", for changing how we work on the world (to the "built stays built, edits are made as edits" approach), which has since been done. Apparently an [...]"
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: open order: everything in docs/phases/next-big-session.md and the last main game session handover
+- **join-main-first-lane-check** "Agents should not be having to 'attempt' to 'land' things multiple times. This is basic. Sort out this workflow."
+  - 2026-12-19; docs/owner-rulings.md:1792; his words
+  - holds the agent to: a change joins main on its first lane check, never by repeated attempts
+- **climbing-stamina-branch** "* Read docs/phases/climbing-stamina.md on branch claude/adoring-wozniak-vszeep and do it. Bring that branch into main first."
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: open order: merge claude/adoring-wozniak-vszeep into main, then do docs/phases/climbing-stamina.md
+- **each-ask-a-card** recorded as: "Every ask of the owner's is added to the work pile when it is acknowledged (`python3 tooling/work_status.py add ask:<slug> --title ... --steps landed,deployed,seen --evidence ...`; `owner_inbox.py --item-add` does it), and its steps are marked done as they happen, so the done line counts his requests (owner, 2026-12-06)."
+  - 2026-12-06; CLAUDE.md:97; record
+  - holds the agent to: every ask of his is a work-pile card with steps marked as they happen
+- **read-rulings-before-changing-loop** recorded as: "Before the lead proposes or orders anything that changes when the play machine is updated, what is walked, or what is posted to him, it reads the matching rulings first (`tooling/rulings_recall.py "<the order>"` and the `rulings-reader` agent), above all when answering his displeasure: his complaint about a symptom never loosens a rule of his."
+  - -; CLAUDE.md:94; record
+  - holds the agent to: read matching rulings before changing updates, walks or posts; his complaint never loosens a rule
+- **fal-topped-up-for-xalbok** "* Fal is topped up, for the work on the new Xanmeer dungeon. Use it sensibly."
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: Fal topped up for the new Xanmeer dungeon; use it sensibly (replaces the 15 dollar session cap for this work)
+- **fast-update-by-name** "can override all usual ways we do updates and override checks and whatever, I need these things in the game asap"; "skip most checks apart from those that you intentionally decide are necessary for this work specifically"
+  - 2026-12-14; CLAUDE.md:92; his words
+  - holds the agent to: a fast update he asks for by name carries what he names with only the checks the lead chooses (also docs/owner-items.jsonl:263)
+- **mn05-implement-and-save-repair** "Record everything that's owed from this in terms of actual work required in-game to implement everything (completely and fully, so I can play it all through, including repairing my save) and to strip out the old Mn05"
+  - 2027-01-01; docs/owner-rulings.md:2903; his words
+  - holds the agent to: the new MN05 implemented in full so he can play it through, his save repaired, the old MN05 stripped out (the "don't implement yet" half was for that session)
+- **no-tool-refuses-an-update** recorded as: "No tool refuses an update (owner, 2026-12-08): it copies the newest commit whose game files passed every place and quest check, saying each owed thing first and loudly, and stops only for what would put a broken or unchecked file on the play machine (the lead's reconciliation, 2026-12-10); where the only reds are tooling faults or miscounts, the lead pushes the update through and the tool is fixed in parallel (owner, 2026-12-11)."
+  - 2026-12-11; CLAUDE.md:92; record
+  - holds the agent to: no tool refuses an update; it says what is owed and stops only for a broken or unchecked file; tooling reds are pushed through and fixed beside
+- **read-process-history** recorded as: "Before changing how work is landed, checked, built, checked for the play machine, copied onto it or walked, read [process-history](docs/design/process-history.md) and add its row in the same commit; never return to an entry under "do not go back to" (owner, 2026-12-06)."
+  - 2026-12-06; CLAUDE.md:60; record
+  - holds the agent to: read process-history before changing landing, checking, building or walking, add a row, never go back
+- **scores-every-30-minutes** "Lanes should be producing scores regularly, like every 30 minutes, on their work in progress, and those scores should be reaching those charts."
+  - 2026-12-25; memory/lanes-state-scores-every-30-minutes.md:11; his words
+  - holds the agent to: scores stated at least every 30 minutes from the worktree as it stands
+- **studio-never-waits-on-checks** recorded as: "The owner's studio work never waits on a build, a check, a gate or a landing he does not need: a place is his to open and edit as soon as its files are committed; before making him wait on a step, say what the step is for and why he needs it (owner, 2026-11-21)."
+  - 2026-11-21; CLAUDE.md:85; record
+  - holds the agent to: a place is his to open and edit once its files are committed; no wait on builds or gates he does not need
+- **take-whole-built-kit-places-into-game** "* Places: for the kits that are now 95+, check if any have effectively "built" any of our real places whole. If so, get them in the game as well - all the physical stuff (built place, furnishing, loose items, dressing, ground patching etc) but not the people and dialogue and so on. For me to check how the physical kit stuff has gone."
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: open order: real places a 95+ kit has built whole go into the game, physical only (no people or dialogue)
 
-## 12. Stock and goods (36)
+## 12. Stock and goods (34)
 
-With: 3; 4; 5; 6; 7; 8; 11
-
-What a person sells, wears, stores, gives or leaves lying, in a place, a kit's room, a landmark or a quest. Each is checked on the stock's own rows: `python -m tools.places.stock.rules --table` says by what.
-
+- **F-held-or-made-pieces** "I also don't want to abandon using our Skyrim and mod assets entirely! E.g. surely we don't need to remake new garlic bulb assets, what's the value add of that? The tables and stuff yes I get, the ones we have don't look right, but the garlic? We need a smart nuanced line for agents on this stuff. And loose collectible things generally should be the already owned ones I think? And all our lovely mod assets for Argonian things, weapons and armour... There's loads of other stuff. I'm not saying [...]"
+  - 2026-12-23; docs/rulings-index.jsonl:10; owner, chat, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: held where it looks right; made where it sets the character, one line saying what was tried.
 - **sellers-stock-useful** "most things anybody sells should have a use to the player. The stuff they sell should make sense for them and who they are. ... we want the large majority of things that are being sold to be stuff that is ... authored to be part of our province."
   - 2026-12-09; newworld/places/rulings.jsonl:43
   - holds the agent to: three rows in four useful; authored for the province; fits the seller.
 - **stock-fits-seller-and-useful** "she's an argonian cook on a work barge who says she sells dried fish, but she's selling healing potions, iron daggers and long bows and stuff. Just selling dried fish wouldn't meet our rule about sellingt hings that are actually useful though, so both need to meet in the middle. Food that restores health can count as 'useful' for example."
-  - 2026-12-15; issue comments:1147; owner, #128
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
   - holds the agent to: a trader's stock fits who they say they are and is useful to the player; food that restores health counts.
 - **stock-worth-it-at-every-level** "it needs to be worth going to as a low-level player and as a high-level player and everything in between."
-  - 2026-12-09; docs/owner-rulings.md:1916
+  - 2026-12-09; docs/owner-rulings.md:1910
   - holds the agent to: traders worth visiting at any level, nothing levelled.
 - **stock-seller-rewritten-when-useless** "If it only makes sense for them to sell stuff that's not very useful for the player, then we can rewrite a bit who they are"
   - 2026-12-09; newworld/places/rulings.jsonl:43; the audit of 2026-12-24
@@ -2609,8 +3078,8 @@ What a person sells, wears, stores, gives or leaves lying, in a place, a kit's r
 - **stock-armour-on-sale-in-a-town** "is there anywhere to buy armour in this city (light or heavy)?"
   - 2026-12-09; docs/rulings-index.jsonl (B-stock-authored-not-random)
   - holds the agent to: every city and town sells light armour and heavy armour.
-- **B-stock-authored-not-random** "2026-12-11: "The sword and dagger are also plainly wrong for our setting anyway. Just because something comes with the source doesn't mean we have to keep it. You know this already. It's in the interior skills. We dress interiors correctly for our place, right? So if the smith person there is selling Argonian weapons and armour, then anything on display should be Argonian weapons and armour. This should be the same for any trader who has wares on display." / 2026-12-09: "Happy with everything in the 'what we already have on sellers stock' list plus the new additions, make sure the full set of rules are all consistent with each other." / "Helstrom's ceiling : make it allow high level goods of an appropriate Argonian kind (including ability to buy high level Argonian style spells and potions and potion-making ingredients/equipment)" / 2026-12-09: "is there anywhere to buy armour in this city (light or heavy)? Remember with all these services, you've said most things you can buy need to be 'useful on the road' but then you've described potters and fishers and stuff, I can't totally imagine what they're going to sell that's useful. Do we have any rulings or stuff in skills or anything about sellers' stock generally as well? Search thoroughly and be sure. We should do. I'm basically thinking that most things anybody sells should have a use to the player. The stuff they sell should make sense for them and who they are. If it only makes sense for them to sell stuff that's not very useful for the player, then we can rewrite a bit who they are so that it does make sense for them to sell something that's useful for the player. When I say it makes sense with who they are, some different points on this spectrum. An Argonian mage from our Argonian magic faction is probably going to sell different things from an Imperial merchant in Gideon or a dark elf in Archon who has trade goods from Morrowind, or a Khajiit caravan seller coming from their province, and so on. Overall, we want the large majority of things that are being sold to be stuff that is, what's the right way of saying it? Something like authored to be part of our province. That doesn't mean everything has to be Argonian, just because it's Black Marsh. Like I said, there are some things that will make sense to have come as trade goods from Morrowind, or from the Imperial province, or from the Khajiit province. Or be ancient artifacts and relics, etc., etc. I'm sure we've discussed this kind of thing somewhere. Find it, and either add a new skill that is related to this, or find if we already have a skill where it would make sense for it to sit. But basically, for stocking what people who can sell you things have to sell, needs to follow a bunch of these sorts of rules." / "And yeah this sounds like an example of stuff mostly only minorly useful for the player: 'Each sells a different small thing a player wants on the road: food, a fisher's or forager's goods, plain wares.'" / "how will we get a full spectrum across the province and in our cities of usefulness for players of all levels? Much like Vivek in Morrowind, or other places, Hellstrom is the capital city, right? So it should have some high-level kind of end-game, high-level player stuff for sale, or, you know, available in locked chests with high-level locks and whatever else. But basically, it needs to be worth going to as a low-level player and as a high-level player and everything in between. And one of the things that makes it worth going to is availability of different types of goods that are useful for you at the level you're at and kind of affordable for you at the level you're at throughout the game. When I say goods available, there are various ways in which goods can be available. Skyrim did this through the much hated leveled chest and leveled merchant type approach, where the goods change throughout the game just based on what your level is. I don't want that. I want it to be like Morrowind, where nothing reads your level as the player, and you can see these high-level things, for example, early on, and have to go away and earn the money to be able to come back and buy them. But don't just think of things that people are selling. Look at Morrowind and how that does this across a range of types of accessibility." / anything more significant is authored on purpose from who owns it, what and where the container is, and the place's record; no random loot, nothing levelled. / 2026-11-22: Item types and frequency vary by region and locality as part of each region's identity / 2026-11-22: Gear and item rules are authored for our place ... never from what the source place's mods happened to supply"
-  - 2026-12-11; docs/rulings-index.jsonl:105; docs/owner-rulings.md:698
+- **B-stock-authored-not-random** "2026-12-11: "The sword and dagger are also plainly wrong for our setting anyway. Just because something comes with the source doesn't mean we have to keep it. You know this already. It's in the interior skills. We dress interiors correctly for our place, right? So if the smith person there is selling Argonian weapons and armour, then anything on display should be Argonian weapons and armour. This should be the same for any trader who has wares on display." / 2026-12-09: "Happy with everything [...]"
+  - 2026-12-11; docs/rulings-index.jsonl:104; docs/owner-rulings.md:698
   - holds the agent to: wares on display are what the trader sells.
 - **F-no-levelling** recorded as: "Never level anything against the player. / 2026-11-01: Nothing is ever levelled against the player: creatures, enemies, loot, chests; danger bands are fixed and the player grows into them"
   - 2026-11-12; docs/rulings-index.jsonl:8; CLAUDE.md (Never); decision 0035
@@ -2622,86 +3091,77 @@ What a person sells, wears, stores, gives or leaves lying, in a place, a kit's r
   - 2026-11-22; docs/rulings-index.jsonl (A-gear-tailored-black-marsh)
   - holds the agent to: a list has something of its own region's makes, and no list is another seller's over again.
 - **A-gear-ladder-forward-only** recorded as: "A wider gear ladder ... is for places from here on: the six Act I places are not restocked for it"
-  - 2026-11-22; docs/rulings-index.jsonl:37; docs/owner-rulings.md:156
+  - 2026-11-22; docs/rulings-index.jsonl:36; docs/owner-rulings.md:156
   - holds the agent to: wider gear ladder for new places; the six Act I places not restocked.
 - **A-guard-issue-above-ceiling** recorded as: "the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling"
-  - 2026-11-29; docs/rulings-index.jsonl:82; docs/owner-rulings.md:191
+  - 2026-11-29; docs/rulings-index.jsonl:81; docs/owner-rulings.md:191
   - holds the agent to: guard issue may go above a poor place's gear ceiling.
-- **stock-capped-by-wealth** recorded as: "a friendly place's goods are capped by its wealth as well as by the land round it"
-  - 2026-11-10; docs/owner-rulings.md:603; owner, #60
-  - holds the agent to: nothing on sale, worn or stored above the place's ceiling, nor a person's above their own.
 - **A-naga-gear-naga-only** "2026-12-09: "'Naga gear is sold only at Naga camps' are there any non-hostile Naga camps for them to be sold at? If yes, fine, if not, this needs to be changed." / the Naga's own make is the Naga's alone, weapons and armour as well as clothes"
-  - 2026-12-09; docs/rulings-index.jsonl:80; docs/owner-rulings.md:192
+  - 2026-12-09; docs/rulings-index.jsonl:79; docs/owner-rulings.md:192
   - holds the agent to: Naga gear on Naga only.
-- **xanmeer-obsidian-first** "The Xanmeer obsidian weapons are already in the gear tables, beside a second \"obsidian\" set that is a glass recolour (16 records). Mark the recolours as never stocked? - we should use the Xanmeer ones for everything they cover, and only use the recolours to fill any gaps if there are any."
-  - 2026-11-24; issue comments:560; owner, #94
+- **xanmeer-obsidian-first** "The Xanmeer obsidian weapons are already in the gear tables, beside a second "obsidian" set that is a glass recolour (16 records). Mark the recolours as never stocked? - we should use the Xanmeer ones for everything they cover, and only use the recolours to fill any gaps if there are any."
+  - 2026-11-24; https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7129805179; owner, #94
   - holds the agent to: the Xanmeer obsidian weapons for all they cover; the glass recolours only fill gaps.
-- **stolen-goods-sold-to-anyone** "Make it so you can sell stolen goods to anyone not just special fences. I.e. normal traders don't have the setting that prevents you from being able to sell stolen things to them."
-  - 2026-12-15; issue comments:1181; owner, #128
-  - holds the agent to: an ordinary trader buys stolen goods, not only a fence.
-- **every-spell-obtainable** "Need to make sure every spell is learnable/buyable/findable. Look at how Skyrim does it, distribution across levels and difficulties and types."
-  - 2026-12-15; issue comments:1242; owner, #128
-  - holds the agent to: every spell can be learnt, bought or found, spread over levels and kinds as in Skyrim.
 - **S-stock-line-varied-per-person** "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules). Fix it. Different rootworm operators should have slight variants on something like 'it's 25 gold for the ride. Come back when you've got it', or 'The fare is 25 drakes. Come back when you can afford it', or 'You have 25 gold for the fare? No? Then you'd better have a good pair of boots for the walk'. Don't reuse any specifically, and the more idiomatic ones must only be used [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:340; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - 2026-12-07; docs/rulings-index.jsonl:337; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Stock service lines varied per person; his three examples once each.
 - **P-same-headgear-authored** "this isn't necessarily a problem ... would be fine to deliberately author that if we wanted (e.g. if it's a uniform or local style or a trade signifier or something)"
-  - 2026-12-11; docs/rulings-index.jsonl:371; owner, chat, 2026-12-11; newworld/places/rulings.jsonl same-headgear-authored-or-varied; docs/owner-rulings.md
+  - 2026-12-11; docs/rulings-index.jsonl:367; owner, chat, 2026-12-11; newworld/places/rulings.jsonl same-headgear-authored-or-varied; docs/owner-rulings.md
   - holds the agent to: shared dress only when authored.
 - **P-stall-wares-move-with-it** "anything on a stall should obviously be moved with it always if it moves."
-  - 2026-12-11; docs/rulings-index.jsonl:380; owner, chat, 2026-12-11
+  - 2026-12-11; docs/rulings-index.jsonl:376; owner, chat, 2026-12-11
   - holds the agent to: a moved stall takes its wares.
-- **F-held-or-made-pieces** "I also don't want to abandon using our Skyrim and mod assets entirely! E.g. surely we don't need to remake new garlic bulb assets, what's the value add of that? The tables and stuff yes I get, the ones we have don't look right, but the garlic? We need a smart nuanced line for agents on this stuff. And loose collectible things generally should be the already owned ones I think? And all our lovely mod assets for Argonian things, weapons and armour... There's loads of other stuff. I'm not saying build everything ourselves, or always use owned assets if they exist, I'm saying something smarter in between"
-  - 2026-12-23; docs/rulings-index.jsonl:10; owner, chat, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: held where it looks right; made where it sets the character, one line saying what was tried.
 - **C-room-goods-and-lights** recorded as: "A room never has more lights reaching one spot than any Skyrim room does: four that cast shadows, six in all."
-  - 2026-11-29; docs/rulings-index.jsonl:140; docs/owner-rulings.md:1249
+  - 2026-11-29; docs/rulings-index.jsonl:138; docs/owner-rulings.md:1249
   - holds the agent to: goods fit the room; no near-copy; light caps (4 shadow, 6 in all).
 - **C-homes-lock-as-skyrim** recorded as: "Every lived-in home of a place is owned by its household and is private; its front door is locked on the inside, more strongly the richer the household."
-  - 2026-11-29; docs/rulings-index.jsonl:139; docs/owner-rulings.md:1238
+  - 2026-11-29; docs/rulings-index.jsonl:137; docs/owner-rulings.md:1238
   - holds the agent to: homes locked by wealth; shops, inns, public places as Skyrim.
 - **C-nothing-far-underground** recorded as: "Nothing of a place stands far under the ground (an evidence chest about 100 m underground at Teel-Fen Weir): checked at every place."
-  - 2026-11-30; docs/rulings-index.jsonl:162; docs/owner-rulings.md:1495
+  - 2026-11-30; docs/rulings-index.jsonl:159; docs/owner-rulings.md:1495
   - holds the agent to: nothing far underground.
-- **loose-things-picked-up-chests-open** "Several loose items on the barge that I couldn't pick up, even though they could be moved around by nudging them. And a chest that couldn't be opened - no prompt comes up when you look at it."
-  - 2026-12-15; issue comments:1141; owner, #128
-  - holds the agent to: every loose thing that can be nudged can be picked up; every chest opens.
-- **hostile-chests-hold-the-reward** "Karsh naal long house had several chests with no option to open them too which is annoying. Should contain the place's \"reward\" per our rules and principles on hostile places rewards."
-  - 2026-12-15; issue comments:1183; owner, #128
+- **hostile-chests-hold-the-reward** "Karsh naal long house had several chests with no option to open them too which is annoying. Should contain the place's "reward" per our rules and principles on hostile places rewards."
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
   - holds the agent to: a hostile place's chests open and hold its reward.
 - **no-skyrim-quest-books** "Long house has a book that starts a Skyrim quest."
-  - 2026-12-15; issue comments:1184; owner, #128
+  - 2026-12-15; https://github.com/jtattersall09403/skyrim-argonia/issues/128; owner, #128
   - holds the agent to: no book or thing that starts a Skyrim quest is laid in our places.
-- **D-landmark-hidden-rewards** "2026-12-18 (chat): "most of this is nonsense ... I'm fine with chests and containers being the majority as long as there is still variety. And it is crucial that every reward is actually genuinely useful to the player, and that my previous rulings about rewards all hold" / 2026-12-18 (chat): "Find at least a few D5 and D1 'landmarks' to add finds too (you can expand the definition of 'landmark'). NO REPEATS. Including the repeating shape. I specifically asked for a wide variety. Don't mark these as needing in-game agent hand walks, I'll do them myself." / 2026-12-18 (#128): "Across the province, newly-interesting landmarks (due to new relief added) that don't currently have a place on/attached to them: give them all an interesting reward. "Herb patch" is not a good reward unless the herbs are very rare and valuable/powerful. Come up with a wide variety of genuinely useful hand-authored rewards, with their value linked to the danger of the cell they're in, and their type/vibe derived from the region and cell's identity, culture and local geography. ... Make them slightly hidden/tucked away.""
-  - 2026-12-18; docs/rulings-index.jsonl:426; owner, #128 comment and chat, 2026-12-18
+- **D-landmark-hidden-rewards** "2026-12-18 (chat): "most of this is nonsense ... I'm fine with chests and containers being the majority as long as there is still variety. And it is crucial that every reward is actually genuinely useful to the player, and that my previous rulings about rewards all hold" / 2026-12-18 (chat): "Find at least a few D5 and D1 'landmarks' to add finds too (you can expand the definition of 'landmark'). NO REPEATS. Including the repeating shape. I specifically asked for a wide variety. Don't mark [...]"
+  - 2026-12-18; docs/rulings-index.jsonl:422; owner, #128 comment and chat, 2026-12-18
   - holds the agent to: rewards varied, useful, hidden.
-- **G-place-useful-to-the-player-at-its-point** "Urvyn farm - include but first plan consciously about how to make it actually useful/of interest to an early game player at that point in the main quest so it's not just a random pointless place ... Don't implement side quests yet though, can just leave hooks for them. | #131, 2026-12-20: "With these minor places, I think I said something to another agent about (re)designing/authoring what's in them to make them appropriate in what they 'give the player' for the point at which you are likely to find them. So if low danger band and near the early main quest locations, agent needs to reason about what role this place should be playing in a player's early game (ground this in research on good early game design for open world RPG games - find what research we have already, add to it if gaps). the higher the danger band and the further from the early main quest places the more you'd expect it to be found later on in a playthrough. Design accordingly.""
-  - 2026-12-20; docs/rulings-index.jsonl:401; owner, chat, 2026-12-14 (#125); owner, #131 item 46, 2026-12-20
+- **G-place-useful-to-the-player-at-its-point** "Urvyn farm - include but first plan consciously about how to make it actually useful/of interest to an early game player at that point in the main quest so it's not just a random pointless place ... Don't implement side quests yet though, can just leave hooks for them. | #131, 2026-12-20: "With these minor places, I think I said something to another agent about (re)designing/authoring what's in them to make them appropriate in what they 'give the player' for the point at which you are likely to [...]"
+  - 2026-12-20; docs/rulings-index.jsonl:397; owner, chat, 2026-12-14 (#125); owner, #131 item 46, 2026-12-20
   - holds the agent to: a planned give for the player at that point in the game.
 - **G-a-give-is-used-not-scenery** "Lol in what way is "a view" useful for a player?"
-  - 2026-12-20; docs/rulings-index.jsonl:454; owner, #131, 2026-12-20
+  - 2026-12-20; docs/rulings-index.jsonl:448; owner, #131, 2026-12-20
   - holds the agent to: a give is taken, used or acted on; a view is not one.
-- **NEW-every-interior-serves-the-player** "For all interiors agents: must obey my rulings about every interior serving a purpose for the player ... A city full of people's homes that affect nothing about what the player can *do* in their playthrough is boring."
-  - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/every-interior-serves-the-player.md; ~/.argonia/state/handover.md:569; not yet in docs/rulings-index.jsonl
-  - holds the agent to: every building and room has a stated give to the player before rooms are made or finished; a plain home with nothing for the player is a fault (yardsticks: skill place-design, homes about a fifth of a city, four homes in five hold something, about 60% of doors open by day).
-- **D-city-designed-as-game-by-lead** "It needs to be designed as a city in a game and be fun to explore and interact with. I want you as the lead designer not to delegate that to Opus."
-  - 2026-12-03; docs/rulings-index.jsonl:193; docs/owner-rulings.md:1847
-  - holds the agent to: per building: what it is for to the player; a good share open by day; the lead designs this, not delegated.
+- **D-city-designed-as-game-by-lead** "2026-12-24: "For all interiors agents: must obey my rulings about every interior serving a purpose for the player. Find those rulings. There may be more than one. A city full of people's homes that affect nothing about what the player can *do* in their playthrough is boring. Surely we did some good design and research work on this somewhere?" / 2026-12-03: "It needs to be designed as a city in a game and be fun to explore and interact with. I want you as the lead designer not to delegate that [...]"
+  - 2026-12-24; docs/rulings-index.jsonl:190; owner, chat, 2026-12-24; docs/owner-rulings.md (2026-12-24, 2026-12-03, 2026-11-30); newworld/places/rulings.jsonl every-interior-serves-the-player
+  - holds the agent to: Every interior serves the player. Before rooms are built, furnished or cast, every room behind an outside door has its use and what it gives the player (a thing got, a service used, knowledge acted on) as a row in the place's programme (skill place-design, What each door gives). Homes and nothing more are about a fifth of a city's buildings and a third of a town's; four homes in five hold something for the player; most doors open by day. A home too many becomes a shop, workshop, store, office, [...]
 - **E-combat-reward-proportion** recorded as: "Combat is always paired with a reward in proportion to its difficulty"
-  - 2026-11-09; docs/rulings-index.jsonl:221; story/design/owner-bar.md:58
+  - 2026-11-09; docs/rulings-index.jsonl:218; story/design/owner-bar.md:58
   - holds the agent to: combat paired with proportionate reward.
 - **E-reward-ordinary-item** "about the strength of Fargoth's ring / 2026-11-19: A reward is an ordinary item unless the story needs a named one"
-  - 2026-11-19; docs/rulings-index.jsonl:222; story/design/owner-bar.md:59
+  - 2026-11-19; docs/rulings-index.jsonl:219; story/design/owner-bar.md:59
   - holds the agent to: rewards ordinary items unless story needs named.
 - **E-rank-rewards-proportion** recorded as: "A faction's ranks bring rewards in proportion, and things unlocked, as Skyrim's guilds do"
-  - 2026-11-13; docs/rulings-index.jsonl:224; story/design/owner-bar.md:70
+  - 2026-11-13; docs/rulings-index.jsonl:221; story/design/owner-bar.md:70
   - holds the agent to: faction ranks give proportionate rewards, told before committing.
 - **E-side-quests-on-main-road** "Majora's Mask's Fierce Deity mask"
-  - 2026-11-13; docs/rulings-index.jsonl:223; story/design/owner-bar.md:65
+  - 2026-11-13; docs/rulings-index.jsonl:220; story/design/owner-bar.md:65
   - holds the agent to: side quests on main road plainly side: riddle, no marker until found.
 - **E-hardness-ladder** "an objective hardness ladder in terms of what they *require*, regardless of the player's level"
-  - 2026-11-16; docs/rulings-index.jsonl:227; story/design/owner-bar.md:80
+  - 2026-11-16; docs/rulings-index.jsonl:224; story/design/owner-bar.md:80
   - holds the agent to: faction lines climb fixed hardness ladder; nothing levelled.
+- **K-loose-items-can-be-taken** "all loose items must be able to be picked up by a player. Anything any agent places that looks like it should be possible for a player to pick up and get in inventory must be. So that should be done via a combination of using existing loose pieces and (sometimes) if desired or appropriate, authoring new loose items (with all the downstream impacts of that - balanced weights and values Vs other similar things in the game; recording in the database; if an agent wants to create a weapon then it [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:629; owner, chat, 2026-12-30
+  - holds the agent to: Whatever lies about and looks as if a player could take it is an item, never part of a model: a held one nearly always, and now and then a new one, its weight and value within those of like items, with its row in the item database. A new weapon is made only on purpose and works as one held weapon (class, grip, length, reach, speed, damage). No armour or clothes are made at this stage. Hung herbs, garlic, fish and game are harvested where they hang, as Skyrim's are; tools and rope that hang may [...]
+- **P-economy-useful-and-varied** "Economy here and everywhere else needs to be more interesting, there is a lot of boring stuff about tolls and fish and chimes and whatever. "More interesting" means more relevant for things the player would actually use, and more varied between places across the province, whilst still being lore consistent. / "Chimes, light metal rope and boats" seems to basically be the economy of every single inhabited kothringi place. This will be very boring. Vary it, and make the economy closer to things [...]"
+  - 2026-12-27; docs/rulings-index.jsonl:532; owner, #166 review page, 2026-12-27; chat, 2026-12-28
+  - holds the agent to: Every place's economy is built on things a player would use, differs from the other places' across the province and rests on the lore. Tolls, plain fish and chimes are never what a place lives by.
+- **P-services-match-economy** "Also just thought, in the place records and data (is our database getting updated as it should be?) the sections on services (and any other relevant ones - "what it gives the player"/what the player finds there? Local goods and loot?) need to match up with the new "what it lives on" sections that have all been reauthored around things that are actually useful for the player"
+  - 2026-12-28; docs/rulings-index.jsonl:540; owner, chat, 2026-12-28
+  - holds the agent to: A place's services, sellers, trainers, what it gives the player, local goods and loot match what it lives on, so that what its economy line says a player can buy, learn or have made is really there; the database is rebuilt from the records with every change to them.
 
 ## Late on 25 December: delivery (lead, furnishing and dressing, place agents)
 
@@ -2709,75 +3169,596 @@ What a person sells, wears, stores, gives or leaves lying, in a place, a kit's r
 - No stills are taken during furnishing and dressing: a room or a street is finished by its counts and the checks in code. At a place's end a seeded random sample (one room in eight and one street in eight, at least three of each) is read cold, and a fault seen there becomes a check in code run over everything.
 - A place's outside figure is its buildings alone; outdoor dressing is scored only in the dressing figure. 100 means everything he asked is delivered to his standing requirements with no known gap: a finding of an inspector or a reader counts only where it breaks a rule of his or a check, and there are no rounds for taste.
 - Helstrom stays as it is. It is changed only for the items he asked for on the issue: the torchbug jars lying on their sides, an arm to the Xanmeer on its signs and more signposts, main quest 6, and the local map trial.
-- Measurements of held pieces that say how to place them are not the assets and may be given to his private cloud sessions, so that placing runs in parallel there; no game or mod mesh or picture goes with them. Not yet acted on: the session's automatic permission check refused the order; it waits on his approval in the session.
 - No picture is made for him or for the gallery. The gallery shows only pictures the work made anyway: agents put them in ~/.argonia/state/gallery/<lane>/ with captions.jsonl, and the tick clerk builds the page (tooling/gallery.py build) and keeps the published page up to date every 20 minutes (tooling/tick-clerk.md).
+
+## 13. Dungeons, traps, puzzles and bosses (100)
+
+- **G-copy-skyrim-where-good-extend-engine** "One of our standing rules says to find out how Bethesda did a thing and do the same" yeah change that rule to make it more nuanced, and cite dungeons as exceptions. And yeah, it's good to be aware of what the Skyrim engine can do, but also to think about what we can do to extend it or edit it or add on to it. Like, I'm sure lots of mods have added things into Skyrim that the original engine didn't do, so we should think about that in terms of our restrictions too."
+  - 2026-12-29; docs/rulings-index.jsonl:550; owner, chat, 2026-12-29
+  - holds the agent to: Skyrim's way is measured and copied where Skyrim did the thing well. Dungeon and puzzle design is the named exception: the design comes from Zelda, Dark Souls 1 and puzzle designers. What the engine cannot do is called impossible only after looking at what a mod, our records and scripts, or our own plugin could add, and nothing rests on such an addition until it has been tried.
+- **K-xanmeer-towns-and-ruins** "Agreed on building out the Xanmeer kit. Decide on an appropriate split between kits for tsonac-style towns and cities vs wilder Xanmeer places and proceed as you see fit. / Why was tsonac's code not merged? If it exists, can we merge it?"
+  - 2026-12-30; docs/rulings-index.jsonl:548; owner, chat, 2026-12-30
+  - holds the agent to: The Xanmeer family is built out as a town kit (xanmeer-stone: Tsonac's kit and what other lived-in stone towns need), a ruin kit (xanmeer-ruin) and its swum part (drowned-xanmeer), on shared stone, tiers, stairs and bands. Tsonac's code is on the kit repository's main; finished kit work is merged there by the lead when its session ends.
+- **K-water-is-its-own-work** "I imagine waterfalls and anything else to do with water is going to need particular care in terms of how to implement and deliver in the Skyrim engine, and examination of like animation or movement beyond just stills. I imagine. I'm open to you advising agents yourself on how best to do this, or setting them broad goals or something to achieve it"
+  - 2026-12-30; docs/rulings-index.jsonl:630; owner, chat, 2026-12-30
+  - holds the agent to: Water in the kits is a piece of work of its own: how Skyrim does each kind is measured first, one session makes the recipe and the moving pieces, and it is judged by its movement over time, never by a still alone. A kit builds only what holds the water. How it is done is the lead's to settle.
+- **P-crocodiles-only-in-water** "Our crocodiles are based on slaughter fish and cannot sit on land/roofs, only in water."
+  - 2026-12-27; docs/rulings-index.jsonl:533; owner, #166 review page, 2026-12-27
+  - holds the agent to: Crocodiles are only ever placed or described in water, never on land, roofs, banks or platforms.
+- **P-the-dead-are-a-key-theme** "The walking dead: they're rare" no I changed my mind they don't have to be, the dead are a key theme of Argonia identity and lore."
+  - 2026-12-30; docs/rulings-index.jsonl:536; owner, chat, 2026-12-30
+  - holds the agent to: The dead (undead, ghosts, the former people of a place) don't have to be rare: they are a key theme of Argonia's identity and lore, and are used wherever they suit a place, each with its cause and its own people's body, never a draugr. Places already changed on the issue 166 page keep their records until something about them is changed for its own sake.
+- **P-moving-things-allowed-sparingly** "With reauthored places, I saw you had a rule against things that move unless they moved in the base game. How confident are you that you could make things that move? E.g. water wheels, hydraulics, moving platforms, drifting floating houseboats, anything else. If you think you could then I am fine with having some moving things authored, especially for "dungeon" type places and Delves and whatever where it will make them more interesting and we can use them for creating puzzles and things. Could [...]"
+  - 2026-12-28; docs/rulings-index.jsonl:524; owner, #131
+  - holds the agent to: A thing that moves is one the player uses, and using it has a point: it is how he gets about a place of many levels, or it opens a depth, a height or a way worth reaching, and it may be broken and mended in a quest. A little that moves only for show is fine; most is for use. While a place is only a record: movement that is part of what the place is, used by the player, is written in one high-level sentence; machinery for traps and puzzles is said to be there and no more; movement that belongs [...]
+- **quest-knowledge-is-read** "I'm imagining reading stone tablets and slabs, maybe some books and/or old parchment scrolls or notes or whatever. All needs to be embedded in the quest stages/milestones so the player has to find them. / Ten things sounds like a lot to find and read? Five feels better. Just the five stone tablets for the essential info and then more optional flavour in the smaller things?"
+  - 2027-01-01; docs/rulings-index.jsonl:626; owner, chat, 2027-01-01
+  - holds the agent to: Where a quest sends the player into a dungeon to learn something, main quest 5 first of all, they learn it by reading as well as by looking. A few things, about five, hold everything essential, and each is a milestone of the quest, so it has to be found: in Xal-Bok the five stone tablets. Smaller things to read (notes, scrolls, scratches on a table) are optional flavour: no stage, objective or later talk waits on one. This stands beside the rule against papers and lists elsewhere: these are old [...]
+- **G-carvings-are-a-solemn-record** "Also it doesn't make sense for them to be like letters from the carver… this place is recording the history/mythology of the eye and the root right? It wouldn't be written like that, it would be written as a sombre record of the myth, not like it's a letter or using the first person."
+  - 2027-01-02; docs/rulings-index.jsonl:656; owner, chat, 2027-01-02
+  - holds the agent to: Words that a people carve to record their history or a myth are a solemn record in the third person; only letters, diaries and notes speak as one person (owner-bar; dungeon guide, section 1, "Something to read").
+- **G-dungeon-quests** "some dungeons will be places the main quest sends you to (I am going to reauthor the main quest to send you to more of these) or a faction quest does, or even just some minor questline. So how do we handle that?"
+  - 2026-12-30; docs/rulings-index.jsonl:579; owner, chat, 2026-12-30
+  - holds the agent to: The dungeon guide says how a dungeon and the quest that sends the player there fit together, by who sends them: nobody, a small quest, a faction or the main quest. The owner will rewrite the main quest to send the player to more dungeons.
+- **G-dungeon-people-race-and-gender** "In general a lot of these games describe people as "the man". These designs should always intentionally think through who are the people there and what races and genders they are and describe them as such (an Argonian woman, an imperial man, etc)."
+  - 2027-01-01; docs/rulings-index.jsonl:616; owner, chat, 2027-01-01
+  - holds the agent to: Every person in a design has a race and a gender chosen on purpose from who would be in that place, and is introduced by them ("an Argonian woman", "an Imperial man"), never as "the man" (dungeon guide, section 1; the reviewer checks each person).
+- **G-dungeon-people-for-the-player** "Named people need to be introduced (update guide, reviewer should check for this too). And think from player's perspective, is this person hostile, if so then they can't talk to me, what do I care about, does it matter why they're there, are they just another fight or something else?"
+  - 2026-12-31; docs/rulings-index.jsonl:592; owner, chat, 2026-12-31
+  - holds the agent to: Every person in a dungeon is written from the player's side: hostile or not, whether they can be talked to, what they're worth, and why they're there only if it matters; anybody named is introduced wherever they're mentioned, and most enemies have no name (dungeon guide, section 1).
+- **G-dungeon-no-false-mystery** "the diver's warning should break off mid-sentence" err why??"
+  - 2026-12-31; docs/rulings-index.jsonl:606; owner, chat, 2026-12-31
+  - holds the agent to: A person who would tell the player something says it plainly; nothing is cut off or held back only to seem mysterious.
+- **G-main-quest-dungeons-sealed** "Xal-Bok should also be sealed if you try to go there outside the main quest. Same for all main quest dungeons. Put that in the guide."
+  - 2027-01-02; docs/rulings-index.jsonl:654; owner, chat, 2027-01-02
+  - holds the agent to: Every dungeon that the main quest goes into, Xal-Bok among them, is sealed until the main quest sends the player there: no way in by any means, for a reason they can see, opened by the stage that sends them and open for good after that (dungeon guide, section 1, "The player can come at any time, with anything").
+- **G-small-details-by-the-journal** "Also with small things that you are supposed to notice (like "The same cut rope is painted on the back of her hand") I am not sure we actually can deliver that in game. I think instead it would be like, when you walk over/close to her body, your journal updates and it records that detail as if you've seen it, or something. Update the guide and reviewer skill if relevant as appropriate."
+  - 2027-01-02; docs/rulings-index.jsonl:655; owner, chat, 2027-01-02
+  - holds the agent to: Nothing rests on the player seeing a detail too small for the screen. A small thing that tells the story is written in the journal as they come up beside it. A puzzle's clue or a trap's sign is made big enough to see, and never given by the journal. A key or a lock says its sign in its name (dungeon guide, section 1, "Only count on what the player can really see"; asked by dungeon-walkthrough and quest-review).
+- **mn05-dungeon** "drop the current version of this entirely, strip it out and replace it."
+  - 2027-01-01; docs/rulings-index.jsonl:620; owner, #169 and chat, 2027-01-01
+  - holds the agent to: Main quest 5 is a medium sized major dungeon (D2) in a new Xanmeer on the former Basket Willow island in Lake Ulaish, where the player uncovers old knowledge of the Eye: what it is, that it can heal or destroy greatly, the kind of place it's in and that an ancient terrible power guards it. What the seal is stays unknown. Nesh-Deeka then gives the aim. All is written and designed now; nothing is built in the game yet.
+- **W-walk-as-a-developer** "You will be testing as a developer not as a player - e.g. when you step on something you're supposed to fall through, do you fall through it; do the swinging blades swing and do damage; when the chain is pulled, does the water level rise - etc. use console commands."
+  - 2027-01-02; docs/rulings-index.jsonl:664; owner, #131, 2027-01-02
+  - holds the agent to: Dungeon puzzles and traps are proven off the game as far as can be, then walked by an agent as a developer: teleport, console, simple interaction and logs, never precise timing. The owner tests the gameplay.
+- **dungeon-pages-in-atlas** "From now onwards, dungeons that have been fully designed should have their one-page design pages (like we've had on the reauthoring review artifact) available in the atlas for them."
+  - 2027-01-01; docs/rulings-index.jsonl:621; owner, #169 and chat, 2027-01-01
+  - holds the agent to: Every fully designed dungeon's one-page design opens from the Atlas, without him having to ask.
+- **dungeon-guide-signed-off** "And I am happy to sign off the dungeon guide for now (I may request further changes to it later if course)"
+  - 2027-01-01; docs/rulings-index.jsonl:625; owner, #169 and chat, 2027-01-01
+  - holds the agent to: The dungeon guide (docs/design/dungeon-design.md) is signed off and in force; he may still change it.
+- **quest-dungeon-one-review** "For quest dungeons, can you unify it with the dungeon design review process itself somehow to make sure that the dungeon provides what is needed for the quest?"
+  - 2027-01-01; docs/rulings-index.jsonl:622; owner, #169 and chat, 2027-01-01
+  - holds the agent to: A quest dungeon and its quest are read and played on paper together in one round, so the dungeon is shown to give the quest what it needs.
+- **G-camera-shake-case-by-case** "I am going to want sensibly considered camera shake as part of the set of effects that are implemented, e.g. when water levels are changing, when heavy things thud to the ground, when things clunky into place, when friction heavy things are dragging (e.g. stone on stone), etc etc. / Yes do it. But also put that agents using the guide can apply their own initiative and decide case by case for the thing they're doing exactly how and what to implement, the guide is just a guide on this specific [...]"
+  - 2027-01-02; docs/rulings-index.jsonl:659; owner, chat, 2027-01-02
+  - holds the agent to: Camera shake is part of our effects: heavy things landing, clunking home or dragging, big water moving, a big boss's steps and slams, a building that shakes or falls. Agents consider each case, do what is appropriate and keep it reasonably consistent; the guide's section and the table are only a guide on this point (dungeon guide, section 1, "When the camera shakes"; blocks, "Camera shake").
+- **G-boss-creatures-precision** "Boss creatures: for whatever ones we choose (including the hydra), we will need to check if Precision combat already applies to them, and make it apply to them if it doesn't - that work should go into the existing handover file for the next main game session agent. We shouldn't *over* do this though, e.g. they can still have area attacks if authored to do so."
+  - 2026-12-30; docs/rulings-index.jsonl:555; owner, chat, 2026-12-30
+  - holds the agent to: Every creature chosen as a boss, the hydra included, is checked for Precision's melee collisions and given them where it has none. Attacks authored to cover an area stay area attacks. The work is in docs/phases/next-big-session.md.
+- **P-climbing-in-the-toolbox** "And yeah, I want climbing in our game well fostered. We have free climb, so it's important for the guide to bear that in mind and to use it sometimes as well, deliberately, as part of the place design. ... don't overdo this, don't use it for everything. Just saying is another thing in the toolbox / On running out of stamina: "I'm thinking more like how much stamina you have may affect how far you can climb, right? Like it does in Breath of the Wild." and "Yes I like that as how climbing should [...]"
+  - 2026-12-29; docs/rulings-index.jsonl:549; owner, chat, 2026-12-29
+  - holds the agent to: Climbing is fostered: every dungeon is designed knowing the player can climb its fixed walls, and some, never all, use a climb on purpose as part of the place, a puzzle or a challenge. Stamina decides how far a player can climb, as in Breath of the Wild: at nothing they fall, and none comes back until they stand on something (our own version of FreeClimb, docs/phases/next-big-session.md). Places are designed on the assumption that it is done. A wall's height is fixed for everyone.
+- **P-dungeons-have-puzzles** "I also want most of our dungeon and delve type places, including in the main quest, to have puzzles and physics traps and similar in them. Like Zelda BOTW or TOTK kind of thing but appropriate for our game and world. For now you can put them in the "The place is said to have it and nothing more. The traps and puzzles are designed with the rest of the place" category, but should give some thought to the province-level design appropriate thinking - how we vary the styles across the province, tie [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:538; owner, chat, 2026-12-28 and 2026-12-29; docs/owner-rulings.md; docs/research/dungeon-design/v2/owner-brief.md (2026-12-30)
+  - holds the agent to: Solving a dungeon's puzzles is necessary to complete the dungeon, level or quest, as in Breath of the Wild's and Tears of the Kingdom's shrines: that is what they are for, and it is a bonus and never the point if solving one also tells the player something about what they came for. Two shapes are allowed. (1) The puzzle is essential and there is no way round: the default and preferred, in the main quest too. (2) Rarely, a puzzle is a secret other way beside a main way that is something else, [...]
+- **G-design-for-dying-a-lot** "Could the player have known, and should there be an ambush at all?" This question sounds like it will push agents to make ambushes too obvious and also to cut down on having them in the first place. Take it out. Remember, for the whole guide, like dark souls it SHOULD be designed based on the assumption that you will die a LOT, go back to your last (or an even earlier) rest/save and repeat sections, learning as you go. Do we have a rule somewhere advising against that in some way? You seem to [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:552; owner, chat, 2026-12-30
+  - holds the agent to: Everything dangerous in the game, dungeons above all, is designed on the assumption that the player dies a lot, goes back to the last save or bed or an earlier one, plays the stretch again and learns. How easily a place kills follows its danger band and rises with it; within the band the harder version is taken over the gentler. Puzzles are fun and difficult in every band. No ambush, enemy or place owes the player a sign beforehand (a trap can be spotted, very hardly: G-traps-hard-to-spot); [...]
+- **P-dungeon-short-way-out** "I do want pretty much all dungeons to have a short one-way way out, unless there's a good reason not to; agents can decide case by case. / "A long, hard way back is good, as long as there's something to do on it" kind of think no actually, pretty much always we should have a one-way shortcut back, after you've completed the dungeon it feels weird to make you slog back out again."
+  - 2026-12-30; docs/rulings-index.jsonl:553; owner, chat, 2026-12-30
+  - holds the agent to: Nearly every dungeon ends with a short way out that opens only from the inside, from where it finishes to the outside or the front door. An agent leaves it out only for a good reason, written in the design; what it is differs from place to place. Where it's a drop, G-one-way-but-climbable says how high.
+- **G-traps-hard-to-spot** "Traps - should pretty much always be *possible* to spot in advance, but always *hard* to do so. E.g. very subtle signs, barely visible tripwires and pressure plates, perhaps sometimes clues in different rooms or similar; swinging blades that you can see if you wait for a bit before crossing a space, etc. this is for traps specifically. Agents should be designing case by case to make them possible to spot in theory but very hard/subtle to do so."
+  - 2026-12-30; docs/rulings-index.jsonl:554; owner, chat, 2026-12-30
+  - holds the agent to: Nearly every trap can be spotted before it goes off, and it is always very hard to: a very subtle sign, a barely visible wire or plate, a clue in another room, a blade seen only by somebody who waits. Which it is, is decided case by case and written in the design. This is for traps only; ambushes and enemies owe no sign.
+- **G-no-way-back-in-treatment** "Long way back: I meant going back in after a death" yeah well long way back in after a death doesn't need any special treatment, when you die you reload an earlier save, so it's just exactly the same as the last time you went in. Which is fine as you have learned things as the player so you'll do it better second time. Also if the player saves regularly then it won't be particularly long. Just don't worry about it, leave it to the player."
+  - 2026-12-30; docs/rulings-index.jsonl:556; owner, chat, 2026-12-30
+  - holds the agent to: The way back in after a death gets no design and no rule. The player loads a save and plays it again; how far back that is, is theirs.
+- **G-danger-band-player** "Deadliness: in the guide make sure agents don't make the same mistake you did earlier and assume the player will always have 100 health and 100 stamina (like they do at the start)! That's literally a level 1 player. Look at Skyrim and online guides - roughly what level would you expect people to be at various points in a typical Skyrim playthrough (each quintile of the playthrough) - what health and stamina would they have at those points - then map those to our danger bands. So D5 should be [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:557; owner, chat, 2026-12-30
+  - holds the agent to: No danger, trap, blow, boss or climb is judged against 100 health and 100 stamina, a level 1 character's. Each is judged against the player its danger band is for: the fifths of a normal playthrough give D1 about level 5, D2 15, D3 25, D4 35 and D5 50, with the health and stamina of each in docs/design/danger.md, "The bands". D5 kills a level 1 player at once and is a decent challenge to an end-game one. Nothing is levelled to the player. The bands are defined in one place, [...]
+- **G-major-bosses-in-stages** "For the most major dungeons (including a selection that we could use in the main quest - I'm going to do some work on it) they should be proper multistage boss fights. I am sure these exist in mods."
+  - 2026-12-30; docs/rulings-index.jsonl:558; owner, chat, 2026-12-30
+  - holds the agent to: The boss of every major dungeon, and the biggest fights of the main quest, go through several stages, each fought in a different way. Which bosses the main quest takes is the owner's.
+- **G-creatures-for-all-the-country** "The 81 big creatures - you said you were filtering to those most appropriate for the marsh - but remember our province isn't literally *all* marsh, it has variety."
+  - 2026-12-30; docs/rulings-index.jsonl:559; owner, chat, 2026-12-30
+  - holds the agent to: Creatures, bosses above all, are chosen for the country the place is in: Black Marsh has sea, coast, islands, jungle, mesa, ridge, grassland and caves as well as marsh.
+- **G-cover-is-decided** "cover in a boss room" I think cover is something that designing agents should think about throughout. I'm not saying always have it everywhere, I'm saying the decision to have it or not, in which areas, what kind, and what for should be conscious decisions made by the agent across the dungeon holistically, including boss rooms. Dark souls almost always had some form of cover in boss rooms, from memory, and it varied from boss to boss in both type and permanence (e.g. ornstein and Smough [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:560; owner, chat, 2026-12-30
+  - holds the agent to: Cover is a conscious decision in every area of every dungeon, made for the dungeon as a whole: whether there is any, what kind, what it stops, how long it lasts and what it is for; none is a fine answer when it is chosen. The room of every major boss has, by default, cover designed for that one fight and different from other bosses' in kind and in how long it lasts, so that using the room is a key part of working the fight out.
+- **G-climbs-count-potions** "A climb that everybody has to make is therefore set by what the mage can manage" but remember fortification and retore spells and potions! Don't make them too easy."
+  - 2026-12-30; docs/rulings-index.jsonl:561; owner, chat, 2026-12-30
+  - holds the agent to: A climb everybody has to make is not kept low for a mage with nothing: stamina potions and spells count. It may be as high as its danger band's health-first player gets unaided, a mage bringing a potion or a spell, and higher where the dungeon supplies the help. Nobody may be left for good at the foot of a climb they have no potion for.
+- **G-one-way-but-climbable** "Saving anywhere: the guide never deals with this, and it takes away much of the point of short ways back and hidden beds" forget about this. It doesn't take away the point of those things. But yeah do deal with the climbing thing and the length of fights health thing. Kicked down ladders, pits and shafts can work if tall enough I guess? Although with stamina potions they'll never be able to lock everyone out. But then again maybe that's fine, if people are determined to break the ordering and [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:562; owner, chat, 2026-12-30
+  - holds the agent to: A kicked-down ladder, a pit, a shaft or any other one-way drop is designed first to work one way: taller than its danger band's strongest climber, the stamina-first player, gets in one climb without a potion, or leaning out or roofed so that it can't be climbed. A player who gets up it anyway, with potions, spells or a higher level, is allowed to and is never punished or blocked. The dungeon can still be finished from everywhere such a climber can get to, in any order and without another climb. [...]
+- **G-no-smoke** "I really am not convinced by any of these smoke mechanics you've proposed, here and before. Ban them."
+  - 2026-12-30; docs/rulings-index.jsonl:563; owner, chat, 2026-12-30
+  - holds the agent to: Smoke is never part of a puzzle, a trap, a fight or a way past anybody in any dungeon or place: not moved, let in, hidden in or used to drive people out. It may only be scenery, as from a chimney.
+- **G-stealth-is-placement-and-timing** "your example there makes me think you've misunderstood my brief for the stealth dungeons. They don't need those kinds of puzzles. I was clear about what they should be like. Go back to my original message about it."
+  - 2026-12-30; docs/rulings-index.jsonl:564; owner, chat, 2026-12-30
+  - holds the agent to: A stealth dungeon's puzzle is only where the guards, enemies, traps, light and noisy floors are over a series of areas, and the timing of the moves that get through unseen to the prize in the last room. No machinery, no mechanic, no set-up to work out. The player keeps their weapons; caught, they fight their way out or reload; a strong fighter can go straight in and kill everybody, and that is a full way through.
+- **G-dungeon-ideas-make-sense** "Forty doors sounds frankly extremely stupid. ... And the library - if the books are flying then they won't weigh down the scales now will they!"
+  - 2026-12-30; docs/rulings-index.jsonl:565; owner, chat, 2026-12-30
+  - holds the agent to: A plain dungeon has no invented mechanic or clever trick: it is a believable mine, cave, fort or wreck. Any dungeon's main idea must make sense when it is said aloud in one sentence, and work as the real thing would: what flies weighs nothing on the floor below it. The Forty Doors design is dropped.
+- **G-own-items** "yeah ok but like in general don't copy those other games' items too obviously! We want our own items for our game."
+  - 2026-12-30; docs/rulings-index.jsonl:566; owner, chat, 2026-12-30
+  - holds the agent to: The items found in dungeons are our own: each comes out of its place and its people. Other games teach what an item is for (it opens the rest, and helps with the boss), and are never copied so that a player would name the original.
+- **G-dungeon-ideas-are-of-argonia** "I'm also...not really sure about this whole waterfall of books thing. It doesn't feel very Argonia to me? What's the lore basis for it? ... It being Ayleid isn't a problem, our province has Ayleid ruins in it"
+  - 2026-12-30; docs/rulings-index.jsonl:567; owner, chat, 2026-12-30
+  - holds the agent to: A dungeon's main idea feels like Argonia and rests on lore that can be quoted, and the design says which part is The Elder Scrolls' lore, which is our records' and which is new. Ayleid ruins belong to the province and are as good a place as any other.
+- **G-stealth-long-and-building** "The stealth dungeon also sounds kind of short. Ok with it being fort backdoor but I would expect to be working my way *up* through a number of levels and many rooms (possibly starting by going down a hatch outside into a cellar or something), with escalating stealth puzzles difficulty and varying things that affect the challenge throughout. All stealth dungeon places should have escalating difficulty, varying stealth puzzles throughout and different things that interact with the stealth [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:569; owner, chat, 2026-12-30
+  - holds the agent to: A stealth dungeon is a full-length dungeon of many rooms, usually over several levels or parts. Its stealth puzzles get harder as it goes on, no two are the same problem, and at various points something new changes how sneaking works. Which things, in what order and in what shape is designed place by place; no shape, such as climbing a building, is required. Fort Blackdoor goes up through a number of levels and many rooms, perhaps from a hatch outside into a cellar.
+- **G-dungeon-lengths-varied** "Does the guide have something on variety of lengths within danger bands and across the province? I already discussed/ruled on that at some point. / 2026-12-29: Also, I've changed my mind. Low danger band shouldn't always mean short. High danger band should always mean long. And light danger band 3 and 4 should usually be long. But even the lower ones should have a mix of short and long, if that makes sense. Otherwise, early in the game, the ones you always do is going to be kind of boring, [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:570; owner, chat, 2026-12-30
+  - holds the agent to: A danger band sets deadliness and toughness first, and length after that. Lethal dungeons are always long, except that a small puzzle dungeon may stand there at its usual size if it is deadly enough for the band; bands D4 and D3 usually long, D2 and D1 a real mix of short and long, with long ones from the start of the game to the end; only minor places are short. Lengths also differ within a band and between neighbours across the province, read against the one list of dungeons.
+- **G-dungeon-areas-differ** "Long dungeons will also need deliberately authored variety of areas and shapes within them so they're not just like 30 slight variants of the same thing. Again, go back to the Zelda and dark souls and Skyrim research."
+  - 2026-12-30; docs/rulings-index.jsonl:571; owner, chat, 2026-12-30
+  - holds the agent to: A long dungeon is made of areas that differ on purpose in shape, size, height, way through, light, surroundings and what is done there, decided before its rooms are drawn from real rooms of Zelda, Dark Souls and Skyrim, never one kind of room with small changes.
+- **G-research-your-mechanic** "Stealth dungeon things that interact with the mechanic - most of the examples you gave sound a bit iffy. Research better ones. And put in the guide that whatever mechanic(s) the designer is working on, it should do it's own research on what variants would work well for that mechanic. Zelda (but a harder more dark souls like version), dark souls and Skyrim (again, more dark souls like version) are the primary targets. And remember there is a lot of variety within those games so don't reduce them [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:572; owner, chat, 2026-12-30
+  - holds the agent to: Whatever mechanic a dungeon uses, sneaking included, its designer does their own research on which variants work well for it, going through real rooms of Zelda (made harder, closer to Dark Souls), Dark Souls and Skyrim (closer to Dark Souls) first, never working from an over-simple summary of those games; the guide's lists are only a beginning.
+- **G-test-dungeon-feedback-teaches-the-guide** "We're just doing rough tests here so doesn't have to be perfect, the primary goal is so I can test your dungeon design. / For all feedback I give on these test dungeons, think about what the feedback means for the _guide_, not just the test dungeon specifically"
+  - 2026-12-30; docs/rulings-index.jsonl:573; owner, chat, 2026-12-30
+  - holds the agent to: A dungeon played on paper is a rough test of its design: the playing tool need only be good enough to judge the dungeon by. Every piece of the owner's feedback on a test dungeon is first asked what it means for the dungeon guide, and the guide is changed for it, not only that dungeon.
+- **G-dungeon-design-loops** "The guide should also have a section on loops at various stages. Should be a design stage loop of design (including the research stuff) - fresh agent reads and reviews against the guide and requirements and goals/rules - redesign - review again etc until it passes, then build the play on paper version and do a loop of having the sonnet agent play it and feed back against the set of design criteria that the play on paper stage is intended to test (as we've been discussing), then rework and loop [...]"
+  - 2026-12-30; docs/rulings-index.jsonl:574; owner, chat, 2026-12-30
+  - holds the agent to: Every dungeon goes round two loops before it is built: design with research, then review by a fresh agent against the guide, the requirements and the goals, and redesign, until it passes; then a version played on paper by a fresh Sonnet agent that marks it on the guide's design criteria, and rework, until every criterion has 9 out of 10 or more. Then it is ready to build. Fresh research may be done at any point. The paper version is later replaced by the one-page design with its 3D map (G-dungeon-one-page-and-3d-puzzle).
+- **G-dungeon-deliverability** "I am also concerned about deliverability, e.g. the wax/sap one. Should I be or not? Deliverability should form part of the guide and the first review loop"
+  - 2026-12-30; docs/rulings-index.jsonl:575; owner, chat, 2026-12-30
+  - holds the agent to: Whether a dungeon can be built is part of the dungeon guide and of the first review loop: the design lists how everything unusual in it is done in the game, how sure we are and the plainer version, and a fresh agent checks that list. A design that needs something we cannot build does not pass.
+- **G-bosses-cannot-be-skipped** "Bosses: getting past one without fighting has to be harder than the fight, or cost you part of the prize" you shouldn't be able to skip them."
+  - 2026-12-30; docs/rulings-index.jsonl:576; owner, chat, 2026-12-30
+  - holds the agent to: A boss can't be skipped: not crept past, talked round, paid off or run past. The way on, the prize and the way out wait until the boss is beaten; cleverness makes the fight easier. A stealth dungeon's last room is still won by sneaking, as he asked, so whoever is there is a guard and not a boss.
+- **G-dungeon-endings-simple** "Simplify our requirements in the guide for endings. This sounds just dumb to me ... how do dark souls levels end? How do Zelda dungeons end? Both of those you just best the boss and get a reward. Even Skyrim, mostly if there are multiple endings it's because of choices you made earlier, not some random choice at the end."
+  - 2026-12-30; docs/rulings-index.jsonl:577; owner, chat, 2026-12-30
+  - holds the agent to: Most dungeons end simply: beat the boss or reach the last room, take the prize, leave. No choice is added at the last moment. Where a dungeon can end in more than one way it comes from what the player did or chose earlier, usually in the quest that sent them.
+- **G-dungeon-intentional-not-one-shape** "Always obey our golden rule about not forcing one shape everywhere (apart from certain fundamental things like almost always having a shortcut way back at the end) ... It's just that everything should be intentional. If you design a puzzle to not be beaten by simple sprinting, then make sure it can't be. If a puzzle can be beaten by sprinting, was that intentional? Check for anywhere else that we're forcing a single shape on everything when we shouldn't be."
+  - 2026-12-30; docs/rulings-index.jsonl:578; owner, chat, 2026-12-30
+  - holds the agent to: The guide's tests ask whether something was meant, not for one answer. Sprinting through a trap may be exactly what the designer wants; a puzzle meant to be solved must not be beaten by it. Only a few fundamentals, such as the short way out, hold nearly everywhere.
+- **G-dungeon-only-what-the-game-can-do** "The play on paper dungeons shouldn't have events in that you couldn't or wouldn't get in an elder scrolls game, e.g "A brass hook has come up between two treads and closed round your left ankle." combat doesn't work like that or go to that level of detail. ... The dungeon master agent is leaning far too DnD and not enough like it's describing what would be happening in our actual game. ... the guide should make designers only author and implement things that are actually possible and correct [...]"
+  - 2026-12-31; docs/rulings-index.jsonl:580; owner, chat, 2026-12-31
+  - holds the agent to: Designers and builders write and make only what is shown to be possible and right for our game (Skyrim's engine with our mods), in everything a design says: enemies, what the player is allowed to do, moving things, rooms and puzzle answers. Each names what makes it happen and where that was found; what can't be shown is left out or replaced with something plainer, and a new thing goes in the table of what can be built. No text says the player can do a thing unless it has been made to work. [...]
+- **G-dungeon-open-world-any-time** "remember the general open world principles: you don't know when or what order these quests will be done in Vs other things in the world, and shouldn't assume that we control that. The only linearity we can control is the order of quests within a questline. E.g. what if you already have iron ore? ... What happens if you visit this place outside of the quest? (There will be different situationally dependent sensible options for how to handle these things. E.g. some main quest essential places [...]"
+  - 2026-12-31; docs/rulings-index.jsonl:581; owner, chat, 2026-12-31
+  - holds the agent to: A dungeon or quest takes nothing for granted about what the player has done, been told or owns, apart from what the same line of quests has already given them. Each design says what somebody finds who comes without the quest, before it, during it or after it, chosen place by place, except that a main quest dungeon is always sealed until the main quest sends the player there (G-main-quest-dungeons-sealed).
+- **G-puzzle-simple-idea-hard-to-spot** "A good hard puzzle usually has a simple idea that's difficult to spot, and these may just be complicated" update the guide to say this explicitly, and let's redesign sunstone spire's puzzles so they meet this rule."
+  - 2026-12-31; docs/rulings-index.jsonl:582; owner, chat, 2026-12-31
+  - holds the agent to: A puzzle is one simple idea that is hard to spot, never a complicated one: one thing to realise, an answer of two sentences and one picture, three or four parts in plain sight. The tests are in section 4 of docs/design/dungeon-design.md and hold for every puzzle in every kind of dungeon.
+- **G-dungeon-one-page-and-3d-puzzle** "unfortunately the whole play-on-paper thing just doesn't work for me at all ... change the section on loops in the guide now that we've dropped the play on paper requirement (remove that loop, we may replace it with something later). ... one-page designs - yes ... I want to explore via interactive map (with the floors/elevation thing resolved as described). For puzzles, it should describe how they work and what they do to rooms, with visualisations if possible ... i have changed my mind and am [...]"
+  - 2026-12-31; docs/rulings-index.jsonl:583; owner, chat, 2026-12-31
+  - holds the agent to: Dungeons are not played on paper. The owner reads a one-page design of each with an interactive map that shows its floors and heights as Zelda maps do, puzzles explained with pictures of what they do to the rooms, and guards who walk their rounds; a puzzle is tried as plain shapes in 3D in the browser, one puzzle first. The puzzle and major dungeons are redesigned only once he is happy with how puzzles are designed. The page fills a phone and a desktop screen, and every word on it keeps the [...]
+- **G-stealth-tested-off-game** "i know we can only properly test sneaking in-game, but surely we can test *soemthing* about the design of the stealth puzzles off game? like the timings of patrols, places to hide, points where you need to draw guards off by firing an arrow to make a noise somewhere else (etc)"
+  - 2026-12-31; docs/rulings-index.jsonl:584; owner, chat, 2026-12-31
+  - holds the agent to: A stealth dungeon's design is tried off the game on its map: the guards' rounds and times, what each can see, the places to hide, and noises that draw guards away.
+- **G-dungeon-simple-and-followed-through** "there were lots of signs of the designer overcomplicating (which we need to change the guide to help avoid in future), and loads of weird logcal fallacies ... it says "step over it or cut it" - but cutting it would alert them! ... people in hostile places you can't talk to anyway as they attack on sight."
+  - 2026-12-31; docs/rulings-index.jsonl:585; owner, chat, 2026-12-31
+  - holds the agent to: Everything in a dungeon is simple and followed through to its result: one job a thing, nothing the player wouldn't miss, no answer that sets off what it avoids. People in a hostile place attack on sight and never bargain or chat, unless they aren't hostile (a prisoner, a stranded person), with the reason given.
+- **G-dungeon-walk-through-review** "as part of the loop engineering we should have a reviewer agent step through these designs in the way I have, including visual checking ingestion of the map at several zoom levels, not judging for taste but checking with a fine toothed comb for logical inconsistencies, and for any other rule-breaking or failure to deliver my stated principles and goals. Get that in the guide now but don't run that loop yet"
+  - 2026-12-31; docs/rulings-index.jsonl:586; owner, chat, 2026-12-31
+  - holds the agent to: The dungeon review loop has a fresh agent who steps through the one page and its map place by place, opening pictures at several distances, and lists what doesn't make sense and which rules or stated aims are broken, never taste (docs/design/dungeon-design.md, section 15). It is written and not run until the owner says so.
+- **G-dungeon-player-actions-only** "use the toe holds" isn't something you can do in our game. ... Again I'm not making a point about the narrow thing here, I'm making it about the general thing"
+  - 2026-12-31; docs/rulings-index.jsonl:587; owner, chat, 2026-12-31
+  - holds the agent to: Every answer, way past a trap and piece of advice in a dungeon is made only of actions the player has in our game (the table in section 1 of docs/design/dungeon-design.md), never of what a real person standing there could do.
+- **G-puzzle-draw-the-eye** "Only thing I would tweak slightly is having something like subtle lighting to draw your attention upwards when you're in the cellar so you are subtly drawn to looking at the tops of the pillars where the information is. Incorporate this in the guide - doesn't always have to be lighting, but the agent designing the puzzle should think of a *subtle* way to direct an observant player's attention in the direction of the clue."
+  - 2026-12-31; docs/rulings-index.jsonl:588; owner, chat, 2026-12-31
+  - holds the agent to: Every puzzle has one subtle thing, not always light, that draws an observant player's eyes in the direction of the clue and never at the answer (dungeon guide, section 4, Drawing the eye).
+- **G-puzzle-not-climbed-round** "remember the guide says you should design with free climb in mind (and reviewer should check for this) - in that puzzle couldn't I have just climbed along the walls? So they'll need to be made as a non climbable slippery surface or be too long for a mid-level player to climb in one go without running out of stamina, or something."
+  - 2026-12-31; docs/rulings-index.jsonl:589; owner, chat, 2026-12-31
+  - holds the agent to: Every puzzle is checked for climbing up, along and over its walls, by the designer and the reviewer; where that would skip it, it's closed (dungeon guide, section 10).
+- **G-dungeon-branches-followed** "for the guide and the reviewer, it needs to work through branches, like in ninth shaft, what happens if "if you step back too far you fall off the open side of the stair"? What do you do then? Do you die, or are you in a new area and what do you do from there?"
+  - 2026-12-31; docs/rulings-index.jsonl:590; owner, chat, 2026-12-31
+  - holds the agent to: Every branch (a fall, a shove, an alarm, another door) is written to its end: dead or not, where, what's there, how they go on, what they missed; the reviewer follows each (dungeon guide, section 1).
+- **G-dungeon-sequence** "There's also a sequencing error in ninth shaft (reviewers should be made to pick up on things like this too, and careful sequencing needs covering in the guide)"
+  - 2026-12-31; docs/rulings-index.jsonl:591; owner, chat, 2026-12-31
+  - holds the agent to: The numbered places of a dungeon go in the order they're walked, each with its way from the last and its mark on the right spot and floor; the designer and the reviewer trace every step (dungeon guide, section 1).
+- **G-moving-floors-allowed** "I'm pretty sure we *will* be able to do moving floors and lifts eventually in Skyrim so you can use them if you want."
+  - 2026-12-31; docs/rulings-index.jsonl:593; owner, chat, 2026-12-31
+  - holds the agent to: A dungeon design may use moving floors and lifts, each with its plainer version until we've made them work in the game.
+- **G-dungeon-exact-terms** "Number 9 says "If you've been quiet, you hear two men talking up ahead and they don't know that you're coming. If you've been noisy," this needs to be more precise, what do we mean by quiet and noisy and how will we trigger this in game? Does "quiet" mean you didn't trigger the cups, or didn't get into a fight, or both? Guide and reviewer should cover preciseness of terms and consideration of how to deliver."
+  - 2026-12-31; docs/rulings-index.jsonl:594; owner, chat, 2026-12-31
+  - holds the agent to: Wherever something in a dungeon depends on what the player did, the design names the exact event, what doesn't count, and what in the game notices it (dungeon guide, section 1); the reviewer tests each such word.
+- **G-dungeon-story-can-be-found** "if there's a story behind the place (e.g. that whole bird thing in ninth shaft) then we want the player to be able to find it out right? And if the place only has hostiles in, then that can't usually be dialogue (unless you have, say, a boss who you have some dialogue with first before the fight starts? Is that possible in Skyrim?) but basically the designer needs to design, case by case, how you find out the story (can be books and notes and things too, visual hints and clues are good as part [...]"
+  - 2026-12-31; docs/rulings-index.jsonl:595; owner, chat, 2026-12-31
+  - holds the agent to: A dungeon's story can always or nearly always be found out by a player who wants it: the designer lists its facts and decides case by case how each is learnt (somebody to talk to, something to read, a boss who talks first); things to see help but never carry the whole story (dungeon guide, section 1, Finding out the story); the reviewer tells the story back from what a player could find.
+- **G-puzzles-3d-may-kill** "First two 3D puzzles are fab. Give me another! And you can include traps that kill you this time"
+  - 2026-12-31; docs/rulings-index.jsonl:596; owner, chat, 2026-12-31
+  - holds the agent to: The long floor and The gallery are the owner's examples of good puzzles; the 3D puzzles for trying out may have traps that kill.
+- **G-puzzle-deadlier-by-its-misdirection** "For deadliness (derived from danger band) for the first two misdirection puzzles, if you wanted to put these puzzles in a deadlier dungeon you could also add deadliness integrated with the misdirection too. e.g. the pillars one - you could have some traps in the floor in the lower level (pressure pads that trigger darts, or similar), because the puzzle encourages you to look up at the tops of the pillars while you're down there, which would take your attention away from the trapped floor. So [...]"
+  - 2026-12-31; docs/rulings-index.jsonl:597; owner, chat, 2026-12-31
+  - holds the agent to: In a deadlier band a simple puzzle may be given a danger that grows out of its own misdirection, decided case by case and never overcomplicated (dungeon guide, section 4, Making a puzzle deadlier).
+- **G-dungeon-branches-all-found** "The guide and reviewer need to cover all the ways that you could end up branching - e.g. at 6, you're on a walkway above a lower cavern. So what happens if you fall or jump down there? And even if you don't, what happens if the people down there notice you? Does it matter?"
+  - 2026-12-31; docs/rulings-index.jsonl:598; owner, chat, 2026-12-31
+  - holds the agent to: At every place the designer and the reviewer look for every branch: where the player could fall, jump, climb, swim or go, who could notice them from any floor, and whether it matters (dungeon guide, section 1, Branches).
+- **G-puzzle-mini-major-3d** "I love all three of these puzzles. They are great. Make me another one! What shape haven't we tested yet that we should? How about trying to make a mini version of one of the "major" dungeon types with more than one room?"
+  - 2026-12-31; docs/rulings-index.jsonl:599; owner, chat, 2026-12-31
+  - holds the agent to: The long floor, The gallery and The stone guard are the owner's examples of good puzzles; the next to try is a very small major dungeon with several rooms.
+- **G-dungeon-transitions** "The guide and review also needs to cover something explicitly focused on the transitions between areas. ... you need to be able to come out of the water and then start climbing up, and rest ledge placement needs to work for reasonable stamina expectations. And amount of safe time I guess tuned to climbing speed too. That general shape should be in the guide (tuning safe times to movement and climbing speed in situations that rely on it). But also, what happens if they do see you? These [...]"
+  - 2026-12-31; docs/rulings-index.jsonl:600; owner, chat, 2026-12-31
+  - holds the agent to: Every join between two areas is designed and reviewed by itself, safe times are worked out from the speed of the way, rests from stamina, and what happens when the player is seen is always followed through (dungeon guide, sections 1, 10 and 14).
+- **G-dungeon-continuity** "At 22 it mentions two people sawing, and then at 23 it says there is the boss plus two fighters, but all mention of sawing is gone. What's the continuity between sections? Attention needs to be paid to this generally. ... it says you only find the strongbox after the fight, but also that it's on a rope at the bottom of the well you just came up! Doesn't make sense. Guide and reviewer need to address continuity issues like this."
+  - 2026-12-31; docs/rulings-index.jsonl:601; owner, chat, 2026-12-31
+  - holds the agent to: Each place carries on from the one before: people go on with what they were doing, and a thing is said where it's first seen (dungeon guide, section 1, Carrying on from the place before).
+- **G-dungeon-boss-telegraphed** "generally I think we want to kind of telegraph when you're about to get to the boss or when you're at it? Think about it, Zelda has obvious boss doors, dark souls has fog gates. We shouldn't copy either of those precisely but we should have something (can be tailored somewhat place by place) to telegraph the fact somehow, in general?"
+  - 2026-12-31; docs/rulings-index.jsonl:602; owner, chat, 2026-12-31
+  - holds the agent to: The player knows when they're about to reach a boss, by a sign of our own that's shared by every dungeon and tailored to the place (dungeon guide, section 9, Letting the player know that this is it).
+- **G-major-dungeon-scales** "The mini version of the major dungeon is fantastic. My only concern with it would be that some of the philosophy (e.g. "Every stone in the building is on the same chain") will probably only scale so far - after a certain size in that example it would probably have become almost impossible to track the impacts of the chain across a whole large building. So part of the challenge for agents will be designing large major dungeons that scale well."
+  - 2026-12-31; docs/rulings-index.jsonl:603; owner, chat, 2026-12-31
+  - holds the agent to: A large major dungeon is designed so that the player can always keep track of what its one idea does across the building (dungeon guide, section 6, Keeping a big one clear).
+- **G-dungeon-intended-way-matters** "It should be that if they see you then something bad happens to you - e.g. they drop a stone down the well that knocks you down and crushes & kills you. ... This general principle should be in the guide and reviewer: if the intention is that you do something a certain way, then there should be bad consequences to failing to do it that way. (It doesnt always have to be made to be impossible to do it another way, and in fact often agents may decide case by case to deliberately author more than [...]"
+  - 2026-12-31; docs/rulings-index.jsonl:604; owner, chat, 2026-12-31
+  - holds the agent to: Where the player is meant to do something a certain way, failing to do it that way has a bad consequence, unless another way was authored on purpose (dungeon guide, section 1, Doing it the way you meant has to matter).
+- **G-dungeon-major-sections** "I do think the wings could go bigger than what I just played, it was fairly short and I did beat it with only one death. Look up some dark souls walkthroughs for inspirate as well, e.g. Sen's fortress. And yeah I think you could divide large major dungeons into sections, with a shared thing within each section, and some bigger picture tie between them."
+  - 2026-12-31; docs/rulings-index.jsonl:605; owner, chat, 2026-12-31
+  - holds the agent to: A large major dungeon is divided into sections, each bigger than the fourth 3D puzzle, with a shared thing inside each section and one bigger tie between them (dungeon guide, section 6, Keeping a big one clear).
+- **G-dungeon-enemies-placed-on-purpose** "It shouldn't feel like a puzzle dungeon with random enemies scattered in. They should feel intentionally placed as part of the puzzle (in a metaphorical sense) /level design/dungeon design. ... Agents should design enemy types and placements intentionally case by case. ... at dark souls difficulty/challenge level not Zelda's. Remember we can only place enemies and creatures that we are actually able to implement (I.e. own from Skyrim or mods). || Puzzle *mechanics* must not depend on living [...]"
+  - 2027-01-02; docs/rulings-index.jsonl:608; owner, chat, 2026-12-31; owner, chat, 2027-01-02
+  - holds the agent to: No puzzle depends on anything that lives or walks: it works the same, with the same clue, when the building is empty. The kinds of enemy and where they stand are chosen for what each room has the player doing, to make that puzzle, trap or climb harder in an interesting way, so that a major dungeon (and a small puzzle dungeon that has enemies in it, which not all do) is one whole, as deadly as its band asks (dungeon guide, section 9, "Enemies in a puzzle dungeon"; each puzzle of a plan says [...]
+- **G-dungeon-marks-no-taste-bar-10** "you took out agent taste judgments right? The marks are just against the extent to which it's obeying the rules and meetings the criteria from the guide etc? ... And if so then I think the bar should be 10/10 if possible"
+  - 2027-01-01; docs/rulings-index.jsonl:609; owner, chat, 2027-01-01
+  - holds the agent to: A dungeon design is marked only against what the guide and the owner ask for, never a reviewer's taste; the bar is 10 out of 10 in every row wherever it can be reached on paper (dungeon guide, section 15).
+- **G-dungeon-designers-know-the-others** "Agents designing dungeons going forward need to always be given (somehow) enough information about all the other dungeons built so far that they can make there's unique first time without duplicating anything (rather than finding out later as a check). Update the dungeon design skill as appropriate"
+  - 2027-01-01; docs/rulings-index.jsonl:610; owner, chat, 2027-01-01
+  - holds the agent to: Whoever designs a dungeon reads what every other dungeon already does before having an idea, and claims their own idea before drawing: the cards of tools/newworld/dungeon_cards.py (dungeon guide, sections 1 and 13).
+- **G-never-assume-what-the-player-has** "Sunken garden says: "You have no weapon in this room" but this is a Skyrim like game, we can't control that."
+  - 2027-01-01; docs/rulings-index.jsonl:611; owner, chat, 2027-01-01
+  - holds the agent to: No design, puzzle or test room assumes what the player carries, wears, knows or has left behind; it has to hold for somebody with every weapon and spell, called-up creatures included (dungeon guide, section 1).
+- **G-machines-answer-at-once** "Puzzle works but the door should start opening as soon as the switch is pressed, the fact it didn't made me think it was just broken."
+  - 2027-01-01; docs/rulings-index.jsonl:612; owner, chat, 2027-01-01
+  - holds the agent to: Whatever the player sets off answers at once where they can see or hear it, even when the whole thing takes longer or hasn't worked; silence reads as broken (dungeon guide, sections 1 and 4).
+- **G-creatures-are-ones-we-have** "surely creating and animating a realistic working rootworm will be hugely difficult? Is that going to be a problem with e.g. the sunfed lizard too? I did like it in theory in just not convinced we can easily and non buggily deliver new enemy/monster types like that at scale, and the guide and reviewer should cover this. Unless you have thought this through and the plan involves using existing monsters with some easy adaptations to behaviour? || The only living things of any kind that get put in [...]"
+  - 2027-01-02; docs/rulings-index.jsonl:613; owner, chat, 2027-01-01; owner, chat, 2027-01-02
+  - holds the agent to: Every living thing in a dungeon, the bosses included, comes from Skyrim or a mod, one we hold or a new one found for it; none is made. It does what its body and behaviour already do, changed only in the easy ways the guide lists (equipment, behaviour, its room). No new animation, and no big prop passed off as alive. A boss has stages only because its mod gave it them, or because a second existing creature comes in, or because its weapons, behaviour or room change (dungeon guide, sections 1 and [...]
+- **G-creature-canon-first** "And also canonically the rootworms are harmless! We ride them around the province for transport so why does this place rest on them killing you? This isn't properly lore grounded and the whole place should be reauthored from scratch."
+  - 2027-01-01; docs/rulings-index.jsonl:614; owner, chat, 2027-01-01
+  - holds the agent to: Before an idea rests on a creature, a people or a thing, read what our lore and ecology say it's like and quote it; a design that contradicts it is thrown away, not explained away. Rootworms are harmless and carry travellers; none is ever an enemy. The Bled Root is designed again from nothing.
+- **G-dungeon-enough-puzzles** "Is three puzzles and four puzzles too few for "puzzle box" and "major" dungeons though? Feels a bit thin. || Length, including number of rooms and puzzles: we decided some stuff a while back on this right, linked to danger band in some ways. ... Choose an appropriate number of puzzles and rooms etc to tie to (a) stage of the questline you are at, for main quest dungeons and for dungeons that we will design faction quests to send you to in future, and (b) danger band for dungeons generally, [...]"
+  - 2027-01-02; docs/rulings-index.jsonl:615; owner, chat, 2027-01-01; owner, chat, 2027-01-02
+  - holds the agent to: How many rooms and puzzles a dungeon has follows its danger band, and for a quest dungeon the stage of the main quest or the faction's line that it stands in, by the one table in the dungeon guide, section 1, "How long, and how lengths are spread". A card outside it says why in `size`, and dungeon_cards.py check fails without that.
+- **G-dungeon-nothing-out-of-this-world** "Guide and reviewer should prevent apocryphal stuff. E.g. there's a man with a board game in the stealth one! Does our world ha e boardgames?? (Maybe it does in which case fine but we shouldn't let anachronistic things sneak in unintentionally)."
+  - 2027-01-01; docs/rulings-index.jsonl:617; owner, chat, 2027-01-01
+  - holds the agent to: Every object, pastime, trade, food and custom in a design is one that our lore files or the Elder Scrolls have, with its source; anything that isn't is taken out (dungeon guide, section 1; the reviewer checks).
+- **G-dungeon-npc-actions-only** "And it says "a bandit with a board game under his arm", I don't think NPCs can have things under their arm. Like how the guide has a table of things the player can do (I think?) that gets used, it should have the same for NPCs."
+  - 2027-01-01; docs/rulings-index.jsonl:618; owner, chat, 2027-01-01
+  - holds the agent to: Everything a person or creature is seen doing in a design comes from the guide's table of what they can do, as the player's does (dungeon guide, section 1).
+- **blackdoor-last-room-simpler** "Final room of stealth dungeon sounded a bit overcomplicated. / Dark souls one looks good."
+  - 2027-01-01; docs/rulings-index.jsonl:619; owner, chat, 2027-01-01
+  - holds the agent to: A dungeon's last room is no more complicated than any other: one idea, few people, told in two or three sentences. Fort Blackdoor's is made simpler. The Vaults of Gemin is liked as it is.
+- **dungeon-always-a-way-out-no-easy-way** "Somebody who's too weak for him can go and rest next door, and he keeps whatever damage they've done" wherever this came from, change the reviewer or the guidance or whatever so we don't get this sort of thing. Don't go easy on the player! If they're too weak then they need to toughen up - they can go back out and train up somewhere else to level up and then come back again (so you should make it that a player can always get back out of a dungeon again). Our game is supposed to be hard, we [...]"
+  - 2027-01-01; docs/rulings-index.jsonl:649; owner, chat, 2027-01-01
+  - holds the agent to: A player can always walk back out of a dungeon, from anywhere in it, without beating the boss or solving what's next, except from a room that locks on purpose for a boss or miniboss, where somebody too weak dies and loads their save. That's the only help somebody too weak gets: they train somewhere else and come back. No boss stays hurt while they rest, no fight gets easier, no reviewer asks for it. Difficulty is fixed. (Dungeon guide, section 1; the plan checker's `fights`.)
+- **dungeon-main-idea-not-stupid** "Also the whole "water turns walls into coloured pictures" thing sounded a) stupid and b) un-deliverable. Tighten the rules on deliverability - don't go *overboard* , just tighten them *slightly* so that level of thing wouldn't get through. And add a rule in the guide and for reviewers about something to do with these central dungeon ideas just not being...stupid. I can't think of a better way to put it. / "say the idea aloud in one sentence and have it sound good. A fresh agent judges only [...]"
+  - 2027-01-02; docs/rulings-index.jsonl:650; owner, chat, 2027-01-01; owner, chat, 2027-01-02
+  - holds the agent to: A dungeon's main idea, in one sentence, has to be one that could plausibly be in an Elder Scrolls game by Bethesda or a Dark Souls or Elden Ring game by FromSoftware set in our province in our era: in style, structure and quality. It also has to be something Skyrim, its expansions or a mod we have already does, named. A fresh agent judges only the idea, on those two questions, before anything else is designed. (Dungeon guide, section 1, "The main idea mustn't be stupid", and sections 14 and [...]
+- **xal-bok-water-levels** "When I said I wanted this dungeon to have mechanics to do with water levels I was imagining, you know, things to do with changing levels and the impact that might have on things that float, stuff getting raised and lowered, areas becoming accessible and inaccessible, puzzles involving that sort of thing (extrapolate from this, this isn't me giving you an exact spec it's a vibe) / I don't love the "barge" specifically for some reason"
+  - 2027-01-01; docs/rulings-index.jsonl:651; owner, chat, 2027-01-01
+  - holds the agent to: Xal-Bok's puzzles are about changing water levels: what floats goes up and down, things are raised and lowered, places open and close to the player. It's a feel to work from and not a specification. What floats in its great shaft isn't a barge or any boat.
+- **G-dungeon-breaks-no-lore** "Lore breaking: dungeon's central ideas (and everything else) must not be lore breaking. E.g. you mention a "serpent god", do argonians (now or in the past) *have* a serpent god? If not then it shouldn't be described as a god, could just be a serpent"
+  - 2027-01-02; docs/rulings-index.jsonl:652; owner, chat, 2027-01-02
+  - holds the agent to: Nothing in a dungeon breaks the lore, its main idea and what things are called included. A thing is never called more than the lore allows: no Argonian serpent god is known, so Xal-Bok's is a serpent (dungeon guide, section 1, "Know what's true before you use it"; the walkthrough skill asks it of every name).
+- **G-dungeon-try-to-break-the-order** "One of the dungeon & puzzle reviewer tests should be about trying to "break" the intended sequence. E.g. you mentioned going over the serpent bridge in different ways at various points through the dungeon, what if someone climbs or uses a levitation spell or a jump spell or something to try and do it in a different order? That's just one narrow examples."
+  - 2027-01-02; docs/rulings-index.jsonl:653; owner, chat, 2027-01-02
+  - holds the agent to: Every dungeon is tried for ways to do it in another order than was meant, by climbing, jump spells, Levitate, water walking, Recall, falling and the rest. First by its designer, each way that works written into the plan as a `break`, then by the fresh walker in a second pass. A break may save somebody work; it may never skip a needed puzzle or leave the dungeon impossible to finish (dungeon guide, section 1, "Trying to break the order"; dungeon-walkthrough, section 4).
+- **G-dungeon-page-shows-the-way-on** "the floors for Xal-Bok aren't in actual elevation order on the left as they should be. The descriptions also don't always actually tell me what you do next to get to the next number, they sometimes just describe where you are and what you can see. The map also is bad at showing where the serpent actually is at the point in the sequence that I'm on."
+  - 2027-01-02; docs/rulings-index.jsonl:658; owner, chat, 2027-01-02
+  - holds the agent to: A dungeon's page lists its floors by true height, shows anything big that moves where it is at the numbered place that's open, tells at every number what to do to reach the next, and gives the reason for anything that looks impossible (dungeon guide, section 14).
+- **fal-topped-up-for-xalbok** "* Fal is topped up, for the work on the new Xanmeer dungeon. Use it sensibly."
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: Fal topped up for the new Xanmeer dungeon; use it sensibly (replaces the 15 dollar session cap for this work)
+- **mn05-implement-and-save-repair** "Record everything that's owed from this in terms of actual work required in-game to implement everything (completely and fully, so I can play it all through, including repairing my save) and to strip out the old Mn05"
+  - 2027-01-01; docs/owner-rulings.md:2903; his words
+  - holds the agent to: the new MN05 implemented in full so he can play it through, his save repaired, the old MN05 stripped out (the "don't implement yet" half was for that session)
+- **mn05-answers-and-aim** "what is "the eye"? What is it for? Why are the unbound cutting trees and putting the grey paste called "the seal" in? Why does cuts-the-old-knot want sap to make a draught, and what does it have to do with the eye? MN05 must answer all of these except the stuff about the seal." / "you can surmise that cuts the old knot is collecting sap to make a powerful draught so she can defeat the ancient power and take the eye. You report back to Nesh-Deeka [...] You must find the eye and the root [...]"
+  - 2027-01-01; docs/owner-rulings.md:2905-2907; his words
+  - holds the agent to: MN05 answers every opening question but the seal, ends on Nesh-Deeka's aim, and leaves the player knowing what MN06's start needs
+- **mn05-way-to-island** "If you talk to them anywhere else about getting to the island, they tell you you're crazy and to come and speak to them at the drinking place in the evening if you want to hear stories (they should also give you directions to where that is). If you speak to them in the evening and ask about the island, they say they'll tell you stories about it if you buy them a drink (you can give them any alcoholic drink you already own, or buy them from the drink seller). Then you progress through a topic [...]"
+  - 2027-01-01; docs/owner-rulings.md:2908; his words
+  - holds the agent to: boat Helstrom to Truowa, townsfolk answer about the island; boatman drinks (owned or bought from the seller): 1 rumours and refusal, 2 history, too dangerous, 3 afraid, takes offence and agrees; Basket Willow place removed
+- **lake-monsters-truowa-to-island** "The water areas of lake Ulaish are mostly D4 which are probably going to kill you if you swim them (check and make sure we have dangerous lake monsters between truowa and the island)."
+  - 2027-01-01; newworld/places/rulings.jsonl:128; his words
+  - holds the agent to: dangerous lake monsters in Lake Ulaish between Truowa and Xal-Bok (open order)
+- **stagger-when-hit** recorded as: "with the dialogue writer. Enemies and the player must stagger when hit: use the stack's poise mod if it has one, else add Nexus SSE mods 74032 and 72653 with all their requirements. Standing still, a dodge tap is a backstep (hop back), not a backward roll. An attack pressed during a roll fires when the roll ends. - 2026-11-07: the g4dn's $0.80 an hour is fine: play is about 20 hours a month at most, not 50; the play machine"
+  - 2026-11-07; docs/owner-rulings.md:472; record
+  - holds the agent to: enemies and the player stagger when hit; standing dodge tap is a backstep; attack pressed during a roll fires when it ends
+- **stamina-regen-50** "For soulslike combat to work, stamina regen needs to be faster. In dark souls 1, the rate is 45 per second. Starting character stamina is about 90. Rate is always 45/s (unless altered by something like a buff or potion) but your max/total stamina goes up over time. Skyrim starting stamina is 100, so our regen rate should be 50/s. You may need to edit values in our soulslike combat mod for this, or just add a small plugin on top, or whatever."
+  - 2026-12-13; https://github.com/jtattersall09403/skyrim-argonia/issues/124; his words
+  - holds the agent to: stamina regenerates at a flat 50 a second; climbing stamina work must not undo it
+- **health-regen-off-by-default** "Turn off auto regenerating health by default (is there in in built setting for this?)"
+  - 2026-12-13; https://github.com/jtattersall09403/skyrim-argonia/issues/124; his words
+  - holds the agent to: automatic health regeneration off by default; kept by any update or settings change; dungeon and boss design counts on it
+- **underwater-combat-stack** recorded as: "Decided by the lead, for the owner to confirm (2026-11-29, #108): Underwater Combat (Nexus 137744) goes in as its MCO file with English text; we do not run MCO, so in water the player keeps our own attack moves while its swimming attack, spell and creature clips are used. It brings Sink Or Swim, which also slows you in deep water and lets you walk the bottom in a full set of heavy armour; its 1.7.104 rebuild (Nexus 192032) supplies the game-version file."
+  - 2026-11-29; docs/owner-rulings.md:204; record
+  - holds the agent to: lead-decided: in water the player keeps our own attack moves with Underwater Combat clips (no MCO); Sink Or Swim slows deep water and heavy armour walks the bottom
+- **root-overgrown-xanmeer-judged-when-built** "• Root-overgrown Xanmeer pieces (six, in the mossy and silted states we already make) - let's try this out when we need to, I.e. when we get to the point of actually building one of these. Make it so that I am reminded to make this judgment at the appropriate point when we are drafting/building those places without me having to remember."
+  - 2026-11-30; https://github.com/jtattersall09403/skyrim-argonia/issues/94#issuecomment-7278434694; his words
+  - holds the agent to: when a place that would use the six root-overgrown Xanmeer pieces is drafted (check Xal-Bok), put the judgement to him unprompted
+
+## 14. Deliver: quests, tools, scripts, SKSE and interface (44)
+
+- **P-moving-things-allowed-sparingly** "With reauthored places, I saw you had a rule against things that move unless they moved in the base game. How confident are you that you could make things that move? E.g. water wheels, hydraulics, moving platforms, drifting floating houseboats, anything else. If you think you could then I am fine with having some moving things authored, especially for "dungeon" type places and Delves and whatever where it will make them more interesting and we can use them for creating puzzles and things. Could [...]"
+  - 2026-12-28; docs/rulings-index.jsonl:524; owner, #131
+  - holds the agent to: A thing that moves is one the player uses, and using it has a point: it is how he gets about a place of many levels, or it opens a depth, a height or a way worth reaching, and it may be broken and mended in a quest. A little that moves only for show is fine; most is for use. While a place is only a record: movement that is part of what the place is, used by the player, is written in one high-level sentence; machinery for traps and puzzles is said to be there and no more; movement that belongs [...]
+- **Q-faction-starts-with-built-homes** "Implement the "starts" of each of the major factions that are based in places we have already completely built or will have built by the end of this session (I.e. only do this for ones based in somewhere already built). ... Implement up to and including each of  them being joinable, but don't implement their quests yet beyond that."
+  - 2027-01-02; docs/rulings-index.jsonl:661; owner, #131, 2027-01-02
+  - holds the agent to: Each major faction whose home is built is made joinable in the way its approved story line says, up to and including the joining; none of its later quests is built with it.
+- **W-walk-as-a-developer** "You will be testing as a developer not as a player - e.g. when you step on something you're supposed to fall through, do you fall through it; do the swinging blades swing and do damage; when the chain is pulled, does the water level rise - etc. use console commands."
+  - 2027-01-02; docs/rulings-index.jsonl:664; owner, #131, 2027-01-02
+  - holds the agent to: Dungeon puzzles and traps are proven off the game as far as can be, then walked by an agent as a developer: teleport, console, simple interaction and logs, never precise timing. The owner tests the gameplay.
+- **T-no-test-of-mods-ai-clause-evidence** "A test on the mods' AI-use evidence: not looked into; it is in the handover." Get rid of this test too"
+  - 2026-12-26; docs/rulings-index.jsonl:521; owner, chat
+  - holds the agent to: No test fails main for a mod's entry lacking AI-clause evidence; the recorded evidence and its tool stay.
+- **U-map-cursor-icon** "Make an icon in the style of our other icons to replace the cursor on the world map."
+  - 2027-01-02; docs/rulings-index.jsonl:666; owner, #131, 2027-01-02
+  - holds the agent to: The world map's cursor is an icon of ours in the style of our map markers.
+- **U-one-font-everywhere** "Change all font everywhere to the one I chose."
+  - 2027-01-02; docs/rulings-index.jsonl:665; owner, #131, 2027-01-02
+  - holds the agent to: Every text in the game is set in IM Fell Double Pica (his choice of 2026-12-18), the loading screens' facts too, which were in Alegreya Italic.
+- **G-camera-shake-case-by-case** "I am going to want sensibly considered camera shake as part of the set of effects that are implemented, e.g. when water levels are changing, when heavy things thud to the ground, when things clunky into place, when friction heavy things are dragging (e.g. stone on stone), etc etc. / Yes do it. But also put that agents using the guide can apply their own initiative and decide case by case for the thing they're doing exactly how and what to implement, the guide is just a guide on this specific [...]"
+  - 2027-01-02; docs/rulings-index.jsonl:659; owner, chat, 2027-01-02
+  - holds the agent to: Camera shake is part of our effects: heavy things landing, clunking home or dragging, big water moving, a big boss's steps and slams, a building that shakes or falls. Agents consider each case, do what is appropriate and keep it reasonably consistent; the guide's section and the table are only a guide on this point (dungeon guide, section 1, "When the camera shakes"; blocks, "Camera shake").
+- **G-boss-creatures-precision** "Boss creatures: for whatever ones we choose (including the hydra), we will need to check if Precision combat already applies to them, and make it apply to them if it doesn't - that work should go into the existing handover file for the next main game session agent. We shouldn't *over* do this though, e.g. they can still have area attacks if authored to do so."
+  - 2026-12-30; docs/rulings-index.jsonl:555; owner, chat, 2026-12-30
+  - holds the agent to: Every creature chosen as a boss, the hydra included, is checked for Precision's melee collisions and given them where it has none. Attacks authored to cover an area stay area attacks. The work is in docs/phases/next-big-session.md.
+- **P-climbing-in-the-toolbox** "And yeah, I want climbing in our game well fostered. We have free climb, so it's important for the guide to bear that in mind and to use it sometimes as well, deliberately, as part of the place design. ... don't overdo this, don't use it for everything. Just saying is another thing in the toolbox / On running out of stamina: "I'm thinking more like how much stamina you have may affect how far you can climb, right? Like it does in Breath of the Wild." and "Yes I like that as how climbing should [...]"
+  - 2026-12-29; docs/rulings-index.jsonl:549; owner, chat, 2026-12-29
+  - holds the agent to: Climbing is fostered: every dungeon is designed knowing the player can climb its fixed walls, and some, never all, use a climb on purpose as part of the place, a puzzle or a challenge. Stamina decides how far a player can climb, as in Breath of the Wild: at nothing they fall, and none comes back until they stand on something (our own version of FreeClimb, docs/phases/next-big-session.md). Places are designed on the assumption that it is done. A wall's height is fixed for everyone.
+- **B-own-skse-plugin** recorded as: "Reuse first: a mod or a record before a script; ... our own SKSE plugin where no mod, record or script does the job (owner, #51, 2026-11-06)."
+  - 2026-11-06; docs/rulings-index.jsonl:27; CLAUDE.md (How we build: reuse first); docs/owner-rulings.md
+  - holds the agent to: reuse first; our own SKSE plugin allowed where nothing else does the job.
+- **C-gpl-code-stays-in-build-tools** recorded as: "Code taken from other projects under the GPL licence stays in our build tools and never goes into the game plugin or our SKSE plugin."
+  - 2026-11-29; docs/rulings-index.jsonl:140; docs/owner-rulings.md:1268
+  - holds the agent to: GPL code only in build tools.
+- **A-climb-and-souls** recorded as: "Climb anything big enough, Breath of the Wild style, through FreeClimb"
+  - 2026-11-01; docs/rulings-index.jsonl:74; docs/owner-rulings.md:419
+  - holds the agent to: anything big enough is climbable through FreeClimb.
+- **S-player-settings-page** "2026-12-12: "Make default settings be quest markers off for when I come to my play (on map and in-play). Keep normal map markers for places on just quest markers off" / 2026-12-06: Find out if there is some inbuilt setting for toggling quest markers on/off. Same for map-based fast travel. If not, implement one for each so I can try it out. ... The 8 major cities should be marked on the map from the start so you've got something to aim for, but also give me a setting to turn that off as well / [...]"
+  - 2026-12-12; docs/rulings-index.jsonl:283; owner, chat, 2026-12-06, #118; chat, 2026-12-12; #128, 2026-12-15
+  - holds the agent to: MCM page: quest markers and compass off by default, map never offers fast travel.
+- **S-compass-bar-off** "2026-12-11, on map markers: "no our game doesn't use the compass strip and we aren't planning the paper map any more. Only needs to read on the in game map" / 2026-12-06: I am planning for us to turn the top-of-screen compass bar off entirely in the HUD settings btw so make the game start for me with that as default. Are there any mods or anything in settings for base game or one of our existing mods for just a minimal compass type thing just to show what direction you're facing (in terms of [...]"
+  - 2026-12-11; docs/rulings-index.jsonl:284; owner, chat, 2026-12-06, #118; 2026-12-11
+  - holds the agent to: Compass bar off by default; small facing dial; no paper map; icons need read on in-game map only.
+- **D-main-menu-covers-the-screen** "The main menu new art screen is overlaid on top of the old one, which is fine, but it's one fixed shape and isn't big enough to cover all viewpoint shapes ... Don't want to resize the image as it'll stretch it. Do want our main menu screen to always cover full screen whatever the viewport shape."
+  - 2026-12-18; docs/rulings-index.jsonl:425; owner, #128 comment, 2026-12-18
+  - holds the agent to: Main menu covers any viewport unstretched.
+- **D-menu-talon-and-im-fell** "On the menu pointer: do the talon, make it the same colour as the font (and the elder scrolls Argonia heading). Font use IM Fell Double Pica"
+  - 2026-12-18; docs/rulings-index.jsonl:428; owner, chat, 2026-12-18
+  - holds the agent to: Menu talon selector, cream, IM Fell Double Pica.
+- **D-menu-cream-proper-case** "yes cream please. And use Proper case for the menu items (Continue, New etc)"
+  - 2026-12-18; docs/rulings-index.jsonl:429; owner, chat, 2026-12-18
+  - holds the agent to: Menu cream, Proper case entries.
+- **D-map-markers-bone-and-obsidian-final-page** "Do the obsidian and bone ones only, I don't like the others. / I need to see the final best set, what each is used for and why, against the Skyrim original."
+  - 2026-12-11; docs/rulings-index.jsonl:371; owner, chat, 2026-12-11
+  - holds the agent to: Map markers in bone and obsidian only; final-set page.
+- **D-map-markers-new-designs** "Map markers: use our newly created ones. Go with the 'between' edge thickness, but reduce the width of the glow/shadow around them. And also some need to be edited: some have too many interior lines, which when zoomed out makes the whole icon look more like the line colour and less like the fill colour."
+  - 2026-12-19; docs/rulings-index.jsonl:438; owner, #131, 2026-12-19
+  - holds the agent to: Use the new map markers, between edge, narrower glow, fewer interior lines.
+- **D-design-rounds-iterated-to-bars** "You said I chose a thin edge at round 2, I never did. And your job is to iterate these rounds until whatever necessary bars are hit."
+  - 2026-12-11; docs/rulings-index.jsonl:369; owner, chat, 2026-12-11; docs/owner-rulings.md
+  - holds the agent to: nothing shown to him with a known fault listed; iterate to the bar first.
+- **S-quest-topics-first** "(walk of MN02, reported by the lead) quest topics listed after the four place topics, so the menu must be scrolled to find them"
+  - 2026-12-06; docs/rulings-index.jsonl:278; walk of MN02, the lead, 2026-12-06
+  - holds the agent to: Quest topics head the dialogue menu.
+- **C-quest-marker-plain-name** recorded as: "A quest marker on a place map shows a plain name and what it is there for, never an id."
+  - 2026-11-30; docs/rulings-index.jsonl:156; docs/owner-rulings.md:1483
+  - holds the agent to: map quest markers show plain name and purpose, never id.
+- **A-tool-gap-closed-by-us** recorded as: "A tool gap met in the work is closed by us: make whatever tool change is needed, then finish the work with it; never hand the owner an item that "needs a tool change"
+  - 2026-11-22; docs/rulings-index.jsonl:29; docs/owner-rulings.md:116
+  - holds the agent to: close tool gaps ourselves; never hand him a needs-tool-change item.
+- **P-every-place-has-a-map-marker** recorded as: "Yes of course fill! ... Do it sensibly based on what each place is. And fold into the work on designing new icons."
+  - 2026-12-11; docs/rulings-index.jsonl:370; owner, chat, 2026-12-11; newworld/places/rulings.jsonl every-place-has-a-map-marker; c9f95594f
+  - holds the agent to: map marker.
+- **F-no-art-made** "Delete our old "no new art" rule, give opus complete freedom to develop and iterate new kits as needed. Any new kits must use the Skyrim approaches to developing high quality high performance assets (find in both repos *all* of the ways this is done and where we've ruled on it/written docs on it). / You have $15 of Fal credit."
+  - 2026-12-23; docs/rulings-index.jsonl:9; owner, #131, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: new art free, only by Skyrim's asset methods.
+- **faction-words-read-whole** recorded as: "His words on each faction (skills, how it is joined, its rival, its choice and its ending) are in the factions overhaul and are read whole before a faction is written. Every earlier ruling of his on factions [...] is gathered with its source in owner-rulings-on-factions."
+  - 2026-11-16; story/design/owner-bar.md:111; record
+  - holds the agent to: read docs/phases/nw-05c-factions-overhaul.md and docs/research/writing/owner-rulings-on-factions.md whole before writing a faction (start included)
+- **quests-on-a-world-kept-current** recorded as: "A change to how quests are put onto the world updates [quests-on-a-world](docs/design/quests-on-a-world.md) and the quest skill it touches in the same commit, written as the clean recipe, never as history."
+  - -; CLAUDE.md:53; record
+  - holds the agent to: a change to how quests are put onto the world updates quests-on-a-world and the quest skill in the same commit
+- **climbing-no-clipping** "Freeclimb on trees was buggy - e.g. can't handle uneven surfaces or slightly overhangs; at rest often the player head or limbs clipped into the tree"
+  - 2026-11-02; https://github.com/jtattersall09403/skyrim-argonia/issues/37#issuecomment-6589051042; his words
+  - holds the agent to: climbing handles uneven and overhanging surfaces without clipping
+- **combat-stack-stands** recorded as: "Parry, riposte and backstab are what the owner called souls-like (2026-10-29); the collection is the base, and the owner's later changes to it (Rim Parry And Execution, Elden Parry, Precision, the attack queue, the backstep, the backstab) stand."
+  - 2026-10-29; docs/owner-rulings.md:393; record
+  - holds the agent to: souls-like parry, riposte and Dark Souls backstab (stand behind, normal attack does backstab and execution), which must actually work; Rim Parry, Elden Parry, Precision, attack queue, backstep stand
+- **keyboard-controls-dodge-jump-climb** recorded as: "written into CLAUDE.md. On the desktop keyboard, dodge and sprint move from Alt to Space, and jump moves to Shift."
+  - 2026-11-09; docs/owner-rulings.md:530; record
+  - holds the agent to: desktop: dodge and sprint on Space, jump on Left Shift; climbing starts with W and Left Shift, push-off Left Shift, run along a wall with Option (Alt)
+- **pad-layout-souls** recorded as: "2026-11-06 (#51): Add Rim Parry And Execution and Elden Parry. GameSir layout like Dark Souls: B dodge and sprint, LB block, RB light attack, RT heavy or power attack, LB+RB parry then RB riposte (Rim Parry And Execution), LT shouts, the Tween menu on d-pad left or right; RB pressed during a dodge queues the attack for straight after it."
+  - 2026-11-06; docs/owner-rulings.md:451; record
+  - holds the agent to: pad: B dodge/sprint, LB block, RB light, RT heavy, LB+RB parry then RB riposte, LT shouts, Tween on d-pad; attack pressed during a dodge queues
+- **ordered-designs-mockups-until-approved** recorded as: "the designs he orders (map markers, the main menu, the interface's styling) are sheets and mock-ups only, nothing in the game until he approves, iterated by the agents until every measurable bar is met before he is shown a round, and a choice put down to him only from his own words (owner, 2026-12-10, 2026-12-11)"
+  - 2026-12-11; CLAUDE.md:25; record
+  - holds the agent to: designs he orders (markers, menu, interface styling) stay sheets and mock-ups until he approves
+- **ui-one-design-system** "The general UI and theming is about every single screen you would ever see that has UI on it when playing the game btw. Everything needs to feel part of a very high quality overall consistent design system."
+  - 2026-12-10; docs/owner-rulings.md:1950; his words
+  - holds the agent to: every UI screen (map cursor and font included) is part of one high-quality consistent design system
+- **climbing-stamina-branch** "* Read docs/phases/climbing-stamina.md on branch claude/adoring-wozniak-vszeep and do it. Bring that branch into main first."
+  - 2027-01-02; https://github.com/jtattersall09403/skyrim-argonia/issues/131#issuecomment-8314128438; his words
+  - holds the agent to: open order: merge claude/adoring-wozniak-vszeep into main, then do docs/phases/climbing-stamina.md
+- **mn05-implement-and-save-repair** "Record everything that's owed from this in terms of actual work required in-game to implement everything (completely and fully, so I can play it all through, including repairing my save) and to strip out the old Mn05"
+  - 2027-01-01; docs/owner-rulings.md:2903; his words
+  - holds the agent to: the new MN05 implemented in full so he can play it through, his save repaired, the old MN05 stripped out (the "don't implement yet" half was for that session)
+- **mods-recorded-and-credited** recorded as: "Every mod is a row in `mods/dependencies.json` and a credit in `mods/sourcing-register.json` at first use."
+  - -; CLAUDE.md:47; record
+  - holds the agent to: every mod gets a dependencies row and a credit at first use
+- **runtime-pinned-no-drm-bypass** recorded as: "Never update the pinned runtime outside a decision ([0002](docs/decisions/0002-one-pinned-skyrim-runtime.md)); never bypass DRM or ownership checks."
+  - -; CLAUDE.md:31; record
+  - holds the agent to: pinned runtime unchanged outside a decision; no DRM bypass
+- **no-tool-refuses-an-update** recorded as: "No tool refuses an update (owner, 2026-12-08): it copies the newest commit whose game files passed every place and quest check, saying each owed thing first and loudly, and stops only for what would put a broken or unchecked file on the play machine (the lead's reconciliation, 2026-12-10); where the only reds are tooling faults or miscounts, the lead pushes the update through and the tool is fixed in parallel (owner, 2026-12-11)."
+  - 2026-12-11; CLAUDE.md:92; record
+  - holds the agent to: no tool refuses an update; it says what is owed and stops only for a broken or unchecked file; tooling reds are pushed through and fixed beside
+- **read-process-history** recorded as: "Before changing how work is landed, checked, built, checked for the play machine, copied onto it or walked, read [process-history](docs/design/process-history.md) and add its row in the same commit; never return to an entry under "do not go back to" (owner, 2026-12-06)."
+  - 2026-12-06; CLAUDE.md:60; record
+  - holds the agent to: read process-history before changing landing, checking, building or walking, add a row, never go back
+- **stagger-when-hit** recorded as: "with the dialogue writer. Enemies and the player must stagger when hit: use the stack's poise mod if it has one, else add Nexus SSE mods 74032 and 72653 with all their requirements. Standing still, a dodge tap is a backstep (hop back), not a backward roll. An attack pressed during a roll fires when the roll ends. - 2026-11-07: the g4dn's $0.80 an hour is fine: play is about 20 hours a month at most, not 50; the play machine"
+  - 2026-11-07; docs/owner-rulings.md:472; record
+  - holds the agent to: enemies and the player stagger when hit; standing dodge tap is a backstep; attack pressed during a roll fires when it ends
+- **stamina-regen-50** "For soulslike combat to work, stamina regen needs to be faster. In dark souls 1, the rate is 45 per second. Starting character stamina is about 90. Rate is always 45/s (unless altered by something like a buff or potion) but your max/total stamina goes up over time. Skyrim starting stamina is 100, so our regen rate should be 50/s. You may need to edit values in our soulslike combat mod for this, or just add a small plugin on top, or whatever."
+  - 2026-12-13; https://github.com/jtattersall09403/skyrim-argonia/issues/124; his words
+  - holds the agent to: stamina regenerates at a flat 50 a second; climbing stamina work must not undo it
+- **health-regen-off-by-default** "Turn off auto regenerating health by default (is there in in built setting for this?)"
+  - 2026-12-13; https://github.com/jtattersall09403/skyrim-argonia/issues/124; his words
+  - holds the agent to: automatic health regeneration off by default; kept by any update or settings change; dungeon and boss design counts on it
+- **underwater-combat-stack** recorded as: "Decided by the lead, for the owner to confirm (2026-11-29, #108): Underwater Combat (Nexus 137744) goes in as its MCO file with English text; we do not run MCO, so in water the player keeps our own attack moves while its swimming attack, spell and creature clips are used. It brings Sink Or Swim, which also slows you in deep water and lets you walk the bottom in a full set of heavy armour; its 1.7.104 rebuild (Nexus 192032) supplies the game-version file."
+  - 2026-11-29; docs/owner-rulings.md:204; record
+  - holds the agent to: lead-decided: in water the player keeps our own attack moves with Underwater Combat clips (no MCO); Sink Or Swim slows deep water and heavy armour walks the bottom
+- **ui-works-on-mobile-and-pad** "you should also check that mobile controls with the gamepad and the mobile sized viewports work on the new version of the game [...] And check button mapping is set up as I have asked for it to be."
+  - 2026-10-30; https://github.com/jtattersall09403/skyrim-argonia/issues/17; his words
+  - holds the agent to: UI changes (font, map cursor) work on pad and mobile-sized viewports
+
+## 15. Cloud sessions (8)
+
+- **cloud-work-goes-to-main** "You have my go ahead to get everything on main any time"
+  - 2027-01-01; docs/rulings-index.jsonl:645; owner, chat, 2027-01-01
+  - holds the agent to: A cloud session that works for him puts its finished work on main itself, without asking, and settles the merge conflicts: all of it has to be there for the next main game session to work from.
+- **K-cloud-has-measures-never-models** "you must give those cloud session agents access to the specific measurements for our owned skyrim assets and mod assets - do not give them access to the models themselves, but they must have access to the measurements so they can factor them into furnishing, dressing and loose item placement"
+  - 2026-12-30; docs/rulings-index.jsonl:543; owner, #168, 2026-12-30
+  - holds the agent to: Every cloud session that builds, furnishes or dresses has the measurements of the Skyrim and mod pieces we hold (kits/core/furnish/measures.jsonl and held.json in the kit repository), and never the models.
+- **K-kits-work-paused** "cleanly pause all the kits work for now (wrap up all current work on it and get it pushed cleanly then stop it). / You can run two kit lanes on codex (I am only pausing the others for Claude code usage reasons but codex usage is separate). Prioritise those that would be used for Truowa and for a new main quest Xanmeer dungeon (including underground areas) we are building to replace the basket willow place on the island near Truowa. Have them push frequently in case they get interrupted"
+  - 2027-01-01; docs/rulings-index.jsonl:644; owner, chat, 2027-01-01
+  - holds the agent to: The kits work of #168 is paused on Claude, for its usage: no Claude kit session starts until he says so. Two lanes run in Codex, whose usage is separate: xanmeer (for the new main quest dungeon, underground and flooded parts) and stilt-reed, then floating (for Truowa). They push at least every 20 minutes. A place he asks to have built may still work on the kits it needs. Codex has since finished all three lanes; the session merges and carries them on (kits-carry-on-from-codex).
+- **L-cloud-sessions-for-all-work-that-can** "As a general way of working for planners (get it in claude.md and wherever else): use cloud sessions for work that can be done on them. This will enable us to do more in parallel as we will be less constrained by memory and processor on the build machine. / Ok start the cloud sessions yourself rather than requiring me to do the copy pasting. Opus 5.6 medium. Make sure they access and use and obey all relevant rulings and skills. / Several sessions are waiting for you. They seem to send pictures [...]"
+  - 2026-12-25; docs/rulings-index.jsonl:499; owner, chat, 2026-12-24 and 2026-12-25; docs/owner-rulings.md; owner, chat, 2026-12-25 (late)
+  - holds the agent to: at every tick each running or queued job is asked "can a cloud session run this?", by the measured table ~/.argonia/state/cloud-movable-jobs.md; one that can is moved; only what must queue for the build machine does.
+- **G-weirs-built-by-cloud-agents** "Get cloud agents to do them"
+  - 2026-12-24; docs/rulings-index.jsonl:490; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: cloud kit sessions build Teel-Fen and Reed-Sill (the lead's reading).
+- **records-updated-in-real-time** recorded as: "status moves with the work in the same commit; ledgers for in-game checks; nothing only on a machine" (his words: "make it so that they are always updated in real time")"
+  - 2026-10-31; memory/MEMORY.md:11; record
+  - holds the agent to: records change in the commit that changes the status; nothing lives only on a game machine
+- **scores-every-30-minutes** "Lanes should be producing scores regularly, like every 30 minutes, on their work in progress, and those scores should be reaching those charts."
+  - 2026-12-25; memory/lanes-state-scores-every-30-minutes.md:11; his words
+  - holds the agent to: scores stated at least every 30 minutes from the worktree as it stands
+- **place-agents-never-in-main-tree** recorded as: "In the main tree commit with `tooling/lane_commit.sh -m msg -- paths` (never stash, checkout or pull on a dirty tree; the main tree, which the studio serves, is levelled only by `tooling/level_main.sh`, which runs by itself); status moves in the same commit. A lane in a worktree commits on its own branch by path and leaves the worktree clean, and lands itself when its lane check is green: `make land GATE_BASE=origin/main` in the worktree (the lane check), then `tooling/land.sh <worktree>` [...]"
+  - 2026-12-05; CLAUDE.md:59; record
+  - holds the agent to: lanes land themselves; place agents never work in the main tree
 
 ## Likely being broken now
 
-Read at 18:00Z on 25 December 2026. Chart figures are `python3 tooling/place_progress.py show` at that time; tick lines are `~/.argonia/state/tick-readings/tick-20261225-1740.txt`.
+Read at 19:15Z on 2 January 2027, while the first lanes were starting.
 
-- [MEASURED] **furnishing, place drafters**: under 90 for the built place (P-places-to-ninety-percent): Castle Giovesse 83.3 (furnishing 70), Fort Thornmoth 80.0 (furnishing 60), Thorn 87.7 (rooms 88, furnishing 83), Coldbrine Mine 89.3 (furnishing 88) (docs/place-progress/).
-- [MEASURED] **lead, furnishing**: Tsonac (90.0, furnishing 78) and Gideon (91.0, furnishing 85) are stated at or over 90 while rooms are thin from a known fault; "a place with faulted rooms is not at 90" (I-rooms-as-full-as-skyrims-walls-designed). Gideon has 29 of 60 rooms done; Ruction Hall covers 3% of floor against Skyrim's 19% (~/.argonia/state/furnish-density-gideon.md). The furnishing agent was ordered at 17:55Z to restate both (handover.md); not yet restated.
-- [MEASURED] **furnishing**: ~/.argonia/state/furnish-density-others.md still excuses rooms by their use (Ruction Hall, Salt Hold, Giovesse Gaol and Outshut 3, South Watch cellar passage, Hist-Deek room of hands, Ysan drowned hall), and South Watch, Hist-Deek Fen and Ysan are stated at 90 furnishing; ordered to be measured and dressed at 17:55Z, not yet shown done. Ysan's drowned hall is not in that order (I-rooms-as-full).
-- [MEASURED] **lead, furnishing**: the same file's "Decision, 25 Dec 17:40" leaves 27 Gideon rooms under Skyrim's figure because "the city [is] over 90"; his later words that day require every room to be as full as Skyrim's of its kind (I-rooms-as-full-as-skyrims-walls-designed).
-- [MEASURED] **outdoor dressing, place drafters**: Gideon's streets are bare (his still), yet its outside is stated at 90; about half of Blackwood Way and Castle Road is in no dressed space, and Thorn has 10,008 m2 of walked ground in no space (~/.argonia/state/outdoor-dressing-dec25.md). No other place's streets have been judged against Bethesda's.
-- [MEASURED] **place drafters (Thorn, fort, Coldbrine), people**: everything else must be 100 with no known gap: Coldbrine 66.2 (walking mesh 20, routines 50, not on main), Fort Thornmoth 69.1 (life 0, stock 60, routines 67, law 75, lights not known), Thorn 75.7 (life 0, routines 67, walking mesh 80, lights not known).
-- [MEASURED] **people, lead**: the eight are short of 100 on walking mesh or ground at Gideon, Giovesse and South Watch (90), Giovesse doors 89, Urvyn talk 90; Nenria 88.9 (show).
-- [MEASURED] **place lanes**: owed known gaps: waterline rows Gideon 304, Giovesse 89, South Watch 6, Tsonac 2, kit_banks rows, Gideon's 25 stale street blocks (~/.argonia/state/process-dec25.md); main's findings on Gideon, South Watch, Thorn, Helstrom, Nenria, Tsonac, 17 groups unassigned (mains-findings-1449.txt, tick line `mains_findings`).
-- [MEASURED] **lead**: owed tick lines at 17:40Z: 4 long jobs unchallenged (thorn-c5 139 min), 7 cards whose agent ended (30 h), 1 memory line, 17 mains findings, 7 rulings ledgers, 18 place lines, 2 gallery lines (tick reading) (owed-tick-lines-are-done).
-- [MEASURED] **lead**: over 24 ticks to 17:40Z no duty was ever recorded as assigned, AWS and Claude usage were never reported, lead-rulings.md was not read whole after compaction, and rulings-reader was not asked before orders since the compaction (~/.argonia/state/tick-audit-dec25.md). The assign-and-close tool is ordered, not landed.
-- [MEASURED] **lead, cloud sessions**: no cloud session list was run after 15:12Z and eleven kit sessions have been quiet for hours (handover.md 18:10Z; L-lead-owns-delivery-of-every-agent); the ordered ~/.argonia/state/cloud-kit-owed-dec25.md does not exist at 18:00Z.
-- [MEASURED] **lead, Marshgate and Coldbrine drafter**: gallery: 5 pictures not on his page (fort 4, Thorn 1), none from abea3420ab2637093 in 2 h (tick line `gallery`; gallery-kept-fed).
-- [MEASURED] **drafters**: rulings ledgers unsettled: coldbrine 452 rows, marshgate 452, thorn-intake 237, fort-thornmoth 191, ysan 137; none for ysan-land or ysan-land2 (tick line `rulings`; L-rulings-reread-and-passed-on).
-- [MEASURED] **process**: today's words on owed tick lines, owner calls and the gallery have no row in docs/rulings-index.jsonl, so rulings-reader cannot return them (CLAUDE.md: every ruling indexed the day it is made).
-- [SUSPECTED] **lead**: the Thorn id files "for the owner's call" (handover.md 15:05Z, ysan-now.md) and the river bank edge held back from him have no owner call on an issue that was found (owner-call-goes-on-its-issue).
-- [SUSPECTED] **furnishing**: "Parallelize per place" (I-rooms-as-full): room furnishing for Gideon, Giovesse, the fort and Coldbrine still runs through one furnishing agent, a5d2c59012bd934c6 (roles in the tick's place lines).
-- [SUSPECTED] **lead**: the frame rate target of Helstrom and Jal-Veesa (P-frame-rate-of-helstrom-first-time) has no live owner: card ask:chat-1224-frame-rates belongs to an ended agent (tick line `ended`).
+- [MEASURED] **every lane**, L-rulings-reread-and-passed-on: the ledgers that exist were taken from the 25 December list and are all unsettled (mn05-quest 278 owed, faction-starts 278, dungeon-blocks 87, none met or short); take again from this list (`~/.argonia/state/<lane>.md`).
+- [MEASURED] **lead**, L-rulings-reread-and-passed-on: `~/.argonia/state/lead-rulings.md` holds 154 rows still owed, from the old list.
+- [MEASURED] **kits-merge, interface, leftovers, climbing**, L-rulings-reread-and-passed-on: kits-merge, interface and leftovers have no ledger section in their state files; climbing has no state file, so nothing of it would survive a compaction (B-long-jobs-run-once, work-interrupt-proof) (`~/.argonia/state/`).
+- [SUSPECTED] **lead**, L-cloud-sessions-for-all-work-that-can ("do as much as possible on cloud sessions in parallel"): 7 local lanes and the scout against one cloud session (moving things and Bell Station) (handover.md 18:56:28Z, cloud-sessions-owed.md 19:00Z).
+- [MEASURED] **lead, climbing**, climbing-stamina-branch: the file he names, `docs/phases/climbing-stamina.md`, is not in main nor on `origin/claude/adoring-wozniak-vszeep` (whose head 77ff8d706d is already in main); the order that exists is section 1 of `docs/phases/next-big-session.md`.
+- [MEASURED] **mn05-quest**, S-nesh-runners-room and mn05-implement-and-save-repair: in his newest save Nesh-Deeka stands outdoors, not at her table, and the old quest 5 is running (`~/.argonia/state/mn05-quest.md`, His save).
+- [MEASURED] **mn05-quest**, G-main-quest-dungeons-sealed: the Gideon South Watch cellar hatch (main quest 6) and the Wreck of the Pale Harvest (7) are open today (`docs/phases/next-big-session.md`, section 6).
+- [MEASURED] **leftovers**, water models (card `fault:water-models-of-bmv`; next-big-session section 7): 33 water models are still the Black Marsh and Valenwood copies, six naming a texture nobody ships; to be cured before Xal-Bok's water is judged.
+- [MEASURED] **leftovers**, every place ruling has its row (A-every-record-consistent): `python -m tools.places rulings --audit` fails with 15 uncited #131 items (Gideon, Helstrom, Thorn, Tsonac, Ysan, Nenria and others).
+- [MEASURED] **interface**, U-one-font-everywhere: the loading screens' facts were in Alegreya Italic when he ordered one font on 2027-01-02 (rulings index); the lane is at its survey (`~/.argonia/state/interface.md`).
+- [SUSPECTED] **faction-starts**, P-helstrom-left-as-it-is: the lane places Sesk at Helstrom's landing on the reading that item 86 orders it; his words order the riddle quests' starts, not a change to Helstrom by itself, so nothing else there may move (`~/.argonia/state/faction-starts.md`, Decisions).
+- [SUSPECTED] **dungeon-blocks, xalbok**, mn05-dungeon / G-dungeon-deliverability: measured that FreeClimb takes any record on layer 1/13, so the climb-proof lining as `owed-place.md` section 2 writes it would be climbable until the nif uses layer 2 (`~/.argonia/state/dungeon-blocks.md`).
 
 
 ## Read in full
 
-Every line below was read on 25 December 2026 by ten readers, and each part's rows file ends on the part's last line (`rulings_ledger.py covered`). No source failed to read.
+Every line below was read on 2 January 2027, and each part's rows file ends on the part's last line (`rulings_ledger.py covered`). No source failed to read.
 
-- docs/owner-rulings.md 1-462
-- docs/owner-rulings.md 463-897
-- docs/owner-rulings.md 898-1381
-- docs/owner-rulings.md 1382-1802
-- docs/owner-rulings.md 1803-1876
-- docs/owner-rulings.md 1877-1932
-- docs/owner-rulings.md 1933-2069
-- docs/owner-rulings.md 2070-2311
-- docs/owner-rulings.md 2312-2481
-- docs/owner-rulings.md 2482-2490; docs/rulings-index.jsonl 1-58
-- docs/rulings-index.jsonl 59-128
-- docs/rulings-index.jsonl 129-191
-- docs/rulings-index.jsonl 192-272
-- docs/rulings-index.jsonl 273-316
-- docs/rulings-index.jsonl 317-352
-- docs/rulings-index.jsonl 353-401
-- docs/rulings-index.jsonl 402-449
-- docs/rulings-index.jsonl 450-501
-- docs/rulings-index.jsonl 502-509; story/design/owner-bar.md 1-299
-- story/design/owner-bar.md 300-568; newworld/places/rulings.jsonl 1-11
-- newworld/places/rulings.jsonl 12-77
-- newworld/places/rulings.jsonl 78-107; docs/research/writing/owner-rulings-on-factions.md 1-118
-- docs/research/writing/owner-rulings-on-factions.md 119-404; CLAUDE.md 1-54
-- CLAUDE.md 55-94; docs/skill-fixes.md 1-51; docs/owner-items.jsonl 1-54
-- docs/owner-items.jsonl 55-213
-- docs/owner-items.jsonl 214-386
-- docs/owner-items.jsonl 387-427; newworld/places/gideon/rulings.jsonl 1-4; newworld/places/helstrom/rulings.jsonl 1-23; newworld/places/imperial-ruin-m25-m85/rulings.jsonl 1-2; newworld/places/imperial-ruin-m7-m61/rulings.jsonl 1-1; newworld/places/jal-veesa/rulings.jsonl 1-7; newworld/places/outpost-29-m66/rulings.jsonl 1-1; newworld/places/outpost-m11-m63/rulings.jsonl 1-4; newworld/places/outpost-m13-m65/rulings.jsonl 1-10; newworld/places/outpost-m6-m66/rulings.jsonl 1-7; newworld/places/proving-ground/rulings.jsonl 1-5; newworld/places/shipwreck-33-m67/rulings.jsonl 1-1; newworld/places/tribal-camp-m2-m68/rulings.jsonl 1-7; newworld/places/ysan/rulings.jsonl 1-1; memory/MEMORY.md 1-56
-- memory/MEMORY.md 57-120; memory/a-place-draft-is-a-draft.md 1-12; memory/agent-comments-trigger-false-wakes.md 1-15; memory/agents-wait-in-the-foreground.md 1-12; memory/an-old-ruling-may-be-overruled.md 1-17; memory/ask-how-bethesda-did-it.md 1-21; memory/builders-furnish-as-they-build.md 1-12; memory/cancel-spot-request-terminates-stopped-instance.md 1-18; memory/chain-end-wakes-via-pending-file.md 1-11; memory/challenge-every-full-rebuild-claim.md 1-12; memory/check-a-sub-report-before-relaying.md 1-15; memory/close-owner-issues-immediately.md 1-15; memory/cloud-sessions-for-parallel-work.md 1-14; memory/commit-by-path-not-am.md 1-19; memory/commit-guard-override-standing-permission.md 1-12; memory/confirm-on-the-owners-issue-at-the-close.md 1-15; memory/core-blocks-engine-saves-after-load.md 1-11; memory/crons-survive-resumes.md 1-12; memory/cure-and-prevent-in-one-order.md 1-17; memory/design-rounds-iterate-to-the-bar.md 1-17; memory/dialogue-written-once-no-reviews.md 1-12; memory/disk-review-unasked.md 1-15; memory/do-not-overuse-names.md 1-12; memory/docs-whole-as-current-truth.md 1-15; memory/done-line-watch-at-projection-tick.md 1-15
-- memory/doors-are-part-of-their-building.md 1-17; memory/every-interior-serves-the-player.md 1-15; memory/eyes-and-hands-before-pipelines.md 1-16; memory/fable-writes-the-overall-story.md 1-12; memory/failed-check-needs-a-change.md 1-21; memory/faults-for-the-owner-say-where-to-look.md 1-12; memory/follow-on-work-is-no-excuse.md 1-17; memory/furnishing-is-automated-not-hand-placed.md 1-12; memory/game-machine-standing-permission.md 1-15; memory/geometry-not-bounding-boxes.md 1-14; memory/gideon-walk-fewest-shapes-and-film.md 1-15; memory/goal-hook-loop-burns-allowance.md 1-12; memory/handover-lists-skill-rows-awaiting-his-check.md 1-15; memory/keeps-only-literal.md 1-19; memory/kit-faults-are-generalised.md 1-12; memory/kit-labels-are-not-his-words.md 1-12; memory/kits-are-opus-to-change.md 1-15; memory/landing-is-one-attempt.md 1-12; memory/lanes-and-models.md 1-17; memory/lead-guides-lanes-throughout.md 1-12; memory/lead-is-never-the-bottleneck.md 1-15; memory/lead-no-scope-creep-in-orders.md 1-19; memory/lead-owns-the-cloud-sessions.md 1-15; memory/long-jobs-run-once.md 1-20; memory/loops-must-converge.md 1-21; memory/main-quest-destinations-are-signed-off.md 1-17; memory/make-the-tool-change.md 1-12; memory/minor-places-physical-wonder-lore-grounded.md 1-11; memory/never-ask-to-resize-the-build-machine.md 1-7
-- memory/never-ask-to-resize-the-build-machine.md 8-12; memory/never-ask-when-unattended.md 1-15; memory/never-claim-about-skyrim-unmeasured.md 1-19; memory/never-disable-the-idle-stop-alarm.md 1-12; memory/never-edit-a-running-script.md 1-18; memory/never-hold-work-on-the-owner.md 1-17; memory/never-relabel-a-build-stamp.md 1-15; memory/no-context-caps-on-agents.md 1-15; memory/no-fixed-cap-on-parallel-work.md 1-12; memory/no-guessed-times.md 1-17; memory/no-in-a-line-filler.md 1-15; memory/no-next-steps-left-written-up.md 1-14; memory/no-room-bare-by-its-use.md 1-12; memory/no-status-comments-on-issues.md 1-12; memory/no-whole-redraft-for-a-small-change.md 1-14; memory/nothing-heavy-beside-a-rebuild.md 1-18; memory/one-agent-owns-a-place.md 1-18; memory/one-agent-per-set-of-tasks.md 1-12; memory/owner-calls-as-issues.md 1-17; memory/owner-calls-only-what-changes-a-story.md 1-15; memory/owner-compares-by-cards.md 1-15; memory/owner-issue-replies-watch.md 1-19; memory/owner-prose-spell-it-out.md 1-16; memory/owner-rulings-2026-11-22-working.md 1-19; memory/owner-wants-critical-planning.md 1-15; memory/place-agents-run-without-a-length-limit.md 1-12; memory/place-builders-make-rock-and-cliff-kits.md 1-11; memory/place-the-way-the-kit-places.md 1-17; memory/places-to-ninety-percent.md 1-15; memory/placing-tool-on-opus-5-6-medium.md 1-11
-- memory/placing-tool-on-opus-5-6-medium.md 12-12; memory/plain-words-for-process.md 1-17; memory/preserve-owner-wording-in-phase-plans.md 1-12; memory/proposals-start-from-the-plan.md 1-12; memory/question-every-capture.md 1-12; memory/read-all-owner-rulings-on-quests.md 1-12; memory/read-his-comments-whole-before-ordering.md 1-12; memory/read-issue-comments-directly.md 1-16; memory/read-stills-cold.md 1-15; memory/readers-do-not-rule-on-look.md 1-15; memory/record-and-recall-owner-rulings.md 1-15; memory/records-never-stale.md 1-14; memory/reflect-on-the-approach.md 1-12; memory/rejected-step-means-skip-not-stop.md 1-15; memory/replies-are-one-or-two-tokens.md 1-17; memory/reviews-weighed-by-player-impact.md 1-19; memory/rulings-spell-out-the-fix.md 1-14; memory/scope-ends-at-main-quest-7.md 1-17; memory/search-nexus-before-calling-a-gap.md 1-17; memory/shortfalls-are-not-finished.md 1-12; memory/skills-are-a-modular-routed-system.md 1-17; memory/skills-read-as-clean-recipes.md 1-15; memory/stop-superseded-passes.md 1-12; memory/studio-always-shows-latest.md 1-12; memory/template-the-load-orders-winner.md 1-15; memory/test-our-integration-not-modders-work.md 1-20; memory/the-loop-fix-all-then-update-then-walk.md 1-25; memory/tick-duties-are-done-not-listed.md 1-12; memory/tick-means-optimise.md 1-17; memory/two-gates-lanes-land-themselves.md 1-6
-- memory/two-gates-lanes-land-themselves.md 7-17; memory/unattended-never-waits-on-a-prompt.md 1-20; memory/usage-in-percent-and-tidy-disk.md 1-21; memory/verify-main-before-deleting-lane-branch.md 1-15; memory/walk-lessons-go-into-place-skills.md 1-12; memory/walk-routes-count-by-their-pieces.md 1-12; memory/walkers-fight-only-by-console.md 1-11; memory/walks-by-agents-by-hand.md 1-26; memory/walks-check-the-work-and-reopen-its-card.md 1-12; memory/what-not-to-flag-to-the-owner.md 1-18; handover.md 438-486
-- handover.md 487-577
-- handover.md 578-642
-- handover.md 643-714
-- handover.md 715-715; issue comments 1-450
-- issue comments 451-804
-- issue comments 805-1191
-- issue comments 1192-1605
-- issue comments 1606-1651
-- Found by the readers and left off the list, each a settled one-off, about a place outside this work, or overtaken by a later ruling: S-nesh-runners-room, D-street-signs-case-by-case, S-local-map-door-names-no-city-guide, P-tree-minders-hall-panes-opaque, P-helstrom-safe-house-trapdoor, P-helstrom-market-cave-public, P-helstrom-south-gate-calm-creatures-removed, P-helstrom-f086-later, P-helstrom-f091-fixed-now, P-helstrom-f103-fixed-now, P-outpost-m13-f024-fixed-now, G-relief-proving-ground-is-no-place, D-128-closed, D-helstrom-signs-xanmeer-arm (his #131 item 17, a done order), K-teel-fen-figures-measured-not-remade (Teel-Fen is outside this work), D-spell-crafting-dropped, D-main-menu-covers-the-screen, D-menu-talon-and-im-fell, D-menu-cream-proper-case (menu work, no place). Gone from the index and from the list's rules: E-whole-main-quest-delivered (replaced by E-main-quest-to-the-end-of-quest-7).
-- Non-index rows (his items, comments, memory files, prose records) not listed: each is covered by a listed rule, is an order for one piece of work, or is about one place outside this work.
+- docs/owner-rulings.md 1-461
+- docs/owner-rulings.md 462-896
+- docs/owner-rulings.md 897-1379
+- docs/owner-rulings.md 1380-1799
+- docs/owner-rulings.md 1800-1870
+- docs/owner-rulings.md 1871-1925
+- docs/owner-rulings.md 1926-2060
+- docs/owner-rulings.md 2061-2300
+- docs/owner-rulings.md 2301-2462
+- docs/owner-rulings.md 2463-2698
+- docs/owner-rulings.md 2699-2907
+- docs/owner-rulings.md 2908-2999; docs/rulings-index.jsonl 1-24
+- docs/rulings-index.jsonl 25-92
+- docs/rulings-index.jsonl 93-157
+- docs/rulings-index.jsonl 158-220
+- docs/rulings-index.jsonl 221-285
+- docs/rulings-index.jsonl 286-325
+- docs/rulings-index.jsonl 326-362
+- docs/rulings-index.jsonl 363-413
+- docs/rulings-index.jsonl 414-462
+- docs/rulings-index.jsonl 463-501
+- docs/rulings-index.jsonl 502-546
+- docs/rulings-index.jsonl 547-603
+- docs/rulings-index.jsonl 604-660
+- docs/rulings-index.jsonl 661-666; story/design/owner-bar.md 1-371
+- story/design/owner-bar.md 372-594; newworld/places/rulings.jsonl 1-21
+- newworld/places/rulings.jsonl 22-80
+- newworld/places/rulings.jsonl 81-118
+- newworld/places/rulings.jsonl 119-130; docs/research/writing/owner-rulings-on-factions.md 1-341
+- docs/research/writing/owner-rulings-on-factions.md 342-404; CLAUDE.md 1-96
+- CLAUDE.md 97-99; docs/skill-fixes.md 1-51; docs/owner-items.jsonl 1-116
+- docs/owner-items.jsonl 117-285
+- docs/owner-items.jsonl 286-424
+- docs/owner-items.jsonl 425-538; newworld/places/gideon/rulings.jsonl 1-5; newworld/places/helstrom/rulings.jsonl 1-24; newworld/places/imperial-ruin-m25-m85/rulings.jsonl 1-2; newworld/places/imperial-ruin-m7-m61/rulings.jsonl 1-1; newworld/places/jal-veesa/rulings.jsonl 1-1
+- newworld/places/jal-veesa/rulings.jsonl 2-7; newworld/places/mine-28-m65/rulings.jsonl 1-1; newworld/places/outpost-29-m66/rulings.jsonl 1-1; newworld/places/outpost-m11-m63/rulings.jsonl 1-4; newworld/places/outpost-m13-m65/rulings.jsonl 1-10; newworld/places/outpost-m6-m66/rulings.jsonl 1-7; newworld/places/proving-ground/rulings.jsonl 1-5; newworld/places/shipwreck-33-m67/rulings.jsonl 1-1; newworld/places/tribal-camp-m2-m68/rulings.jsonl 1-7; newworld/places/ysan/rulings.jsonl 1-1; memory/MEMORY.md 1-126; memory/a-place-draft-is-a-draft.md 1-12; memory/agent-comments-trigger-false-wakes.md 1-15; memory/agents-wait-in-the-foreground.md 1-12; memory/an-old-ruling-may-be-overruled.md 1-17; memory/ask-how-bethesda-did-it.md 1-21; memory/builders-furnish-as-they-build.md 1-12; memory/built-stays-built.md 1-12; memory/cancel-spot-request-terminates-stopped-instance.md 1-18; memory/chain-end-wakes-via-pending-file.md 1-10
+- memory/chain-end-wakes-via-pending-file.md 11-11; memory/challenge-every-full-rebuild-claim.md 1-12; memory/check-a-sub-report-before-relaying.md 1-15; memory/close-owner-issues-immediately.md 1-15; memory/cloud-sessions-for-parallel-work.md 1-14; memory/commit-by-path-not-am.md 1-19; memory/commit-guard-override-standing-permission.md 1-12; memory/confirm-on-the-owners-issue-at-the-close.md 1-15; memory/core-blocks-engine-saves-after-load.md 1-11; memory/crons-survive-resumes.md 1-12; memory/cure-and-prevent-in-one-order.md 1-17; memory/design-rounds-iterate-to-the-bar.md 1-17; memory/dialogue-written-once-no-reviews.md 1-12; memory/disk-review-unasked.md 1-15; memory/do-not-overuse-names.md 1-12; memory/docs-whole-as-current-truth.md 1-15; memory/done-line-watch-at-projection-tick.md 1-15; memory/doors-are-part-of-their-building.md 1-17; memory/every-interior-serves-the-player.md 1-15; memory/eyes-and-hands-before-pipelines.md 1-16; memory/fable-writes-the-overall-story.md 1-12; memory/failed-check-needs-a-change.md 1-21; memory/faults-for-the-owner-say-where-to-look.md 1-12; memory/follow-on-work-is-no-excuse.md 1-17; memory/furnish-and-dress-is-one-learned-command.md 1-12; memory/furnishing-is-automated-not-hand-placed.md 1-12; memory/game-machine-standing-permission.md 1-15; memory/geometry-not-bounding-boxes.md 1-14; memory/gideon-walk-fewest-shapes-and-film.md 1-15; memory/goal-hook-loop-burns-allowance.md 1-11
+- memory/goal-hook-loop-burns-allowance.md 12-12; memory/handover-lists-skill-rows-awaiting-his-check.md 1-15; memory/keeps-only-literal.md 1-19; memory/kit-faults-are-generalised.md 1-12; memory/kit-labels-are-not-his-words.md 1-12; memory/kit-scores-and-bring-to-95.md 1-11; memory/kits-are-opus-to-change.md 1-15; memory/landing-is-one-attempt.md 1-12; memory/lanes-and-models.md 1-19; memory/lanes-iterate-to-their-bar.md 1-12; memory/lanes-state-scores-every-30-minutes.md 1-15; memory/lead-guides-lanes-throughout.md 1-12; memory/lead-is-never-the-bottleneck.md 1-15; memory/lead-no-scope-creep-in-orders.md 1-19; memory/lead-owns-the-cloud-sessions.md 1-15; memory/long-jobs-run-once.md 1-19; memory/loops-must-converge.md 1-21; memory/main-quest-destinations-are-signed-off.md 1-13; memory/make-the-tool-change.md 1-12; memory/minor-places-physical-wonder-lore-grounded.md 1-11; memory/never-ask-to-resize-the-build-machine.md 1-12; memory/never-ask-when-unattended.md 1-15; memory/never-claim-about-skyrim-unmeasured.md 1-19; memory/never-disable-the-idle-stop-alarm.md 1-12; memory/never-edit-a-running-script.md 1-18; memory/never-hold-work-on-the-owner.md 1-17; memory/no-context-caps-on-agents.md 1-15; memory/no-fixed-cap-on-parallel-work.md 1-12; memory/no-guessed-times.md 1-17; memory/no-in-a-line-filler.md 1-15; memory/no-kit-for-one-place-alone.md 1-11; memory/no-next-steps-left-written-up.md 1-13
+- memory/no-next-steps-left-written-up.md 14-14; memory/no-room-bare-by-its-use.md 1-12; memory/no-status-comments-on-issues.md 1-12; memory/no-whole-redraft-for-a-small-change.md 1-14; memory/one-agent-owns-a-place.md 1-18; memory/one-agent-per-set-of-tasks.md 1-12; memory/owner-calls-as-issues.md 1-17; memory/owner-calls-only-what-changes-a-story.md 1-15; memory/owner-compares-by-cards.md 1-15; memory/owner-issue-replies-watch.md 1-19; memory/owner-prose-spell-it-out.md 1-16; memory/owner-rulings-2026-11-22-working.md 1-19; memory/owner-wants-critical-planning.md 1-15; memory/passed-is-not-redone.md 1-11; memory/place-agents-run-without-a-length-limit.md 1-12; memory/place-builders-make-rock-and-cliff-kits.md 1-11; memory/place-the-way-the-kit-places.md 1-17; memory/places-to-ninety-percent.md 1-15; memory/placing-tool-on-opus-5-6-medium.md 1-12; memory/plain-words-for-process.md 1-17; memory/preserve-owner-wording-in-phase-plans.md 1-12; memory/proposals-start-from-the-plan.md 1-12; memory/question-every-capture.md 1-12; memory/read-all-owner-rulings-on-quests.md 1-12; memory/read-his-comments-whole-before-ordering.md 1-12; memory/read-issue-comments-directly.md 1-16; memory/read-stills-cold.md 1-15; memory/readers-do-not-rule-on-look.md 1-15; memory/record-and-recall-owner-rulings.md 1-15; memory/records-never-stale.md 1-14; memory/reflect-on-the-approach.md 1-12; memory/rejected-step-means-skip-not-stop.md 1-5
+- memory/rejected-step-means-skip-not-stop.md 6-15; memory/replies-are-one-or-two-tokens.md 1-17; memory/reviews-weighed-by-player-impact.md 1-19; memory/rulings-spell-out-the-fix.md 1-14; memory/say-you-to-the-owner.md 1-12; memory/scope-ends-at-main-quest-7.md 1-17; memory/search-nexus-before-calling-a-gap.md 1-17; memory/shortfalls-are-not-finished.md 1-12; memory/skills-are-a-modular-routed-system.md 1-17; memory/skills-read-as-clean-recipes.md 1-15; memory/stop-superseded-passes.md 1-12; memory/studio-always-shows-latest.md 1-12; memory/template-the-load-orders-winner.md 1-15; memory/test-our-integration-not-modders-work.md 1-20; memory/the-loop-fix-all-then-update-then-walk.md 1-25; memory/tick-duties-are-done-not-listed.md 1-12; memory/tick-means-optimise.md 1-19; memory/two-gates-lanes-land-themselves.md 1-17; memory/unattended-never-waits-on-a-prompt.md 1-20; memory/usage-in-percent-and-tidy-disk.md 1-21; memory/verify-main-before-deleting-lane-branch.md 1-15; memory/walk-lessons-go-into-place-skills.md 1-12; memory/walk-routes-count-by-their-pieces.md 1-12; memory/walkers-fight-only-by-console.md 1-11; memory/walks-by-agents-by-hand.md 1-26; memory/walks-check-the-work-and-reopen-its-card.md 1-12; memory/what-not-to-flag-to-the-owner.md 1-17
+- memory/what-not-to-flag-to-the-owner.md 18-18; handover.md 704-760; issue comments 1-318
+- issue comments 319-679
+- issue comments 680-1086
+- issue comments 1087-1423
+- issue comments 1424-1811
+
+Rows from sources outside the index were sorted by meaning: 2034 said by an index ruling, 461 orders for one past piece of work, 111 about one other place, 154 replaced or stale, the rest listed.
+
+Left off, index ids:
+
+- about one place only that is not in this work: S-local-map-door-names-no-city-guide, P-tree-minders-hall-panes-opaque, P-helstrom-safe-house-trapdoor, P-helstrom-market-cave-public, P-helstrom-south-gate-calm-creatures-removed, P-helstrom-f086-later, P-helstrom-f091-fixed-now, P-helstrom-f103-fixed-now, P-outpost-m13-f024-fixed-now, D-street-signs-case-by-case, D-helstrom-signs-xanmeer-arm, K-teel-fen-figures-measured-not-remade, P-highwater-kit-may-push, P-imperial-cities-share-a-look, P-kothringi-inland-not-sailors, P-kothringi-capital-is-a-delve, bled-root-has-a-past
+- an order for one piece of work that is done or past: G-relief-proving-ground-is-no-place, D-128-closed, F-build-machine-type-by-his-hand, W-owner-walks-this-round-himself, I-virtual-display-driver-approved, P-review-166-answers, K-machine-on-while-kits-run
+- replaced by a later ruling (K-kits-work-paused; G-dungeon-one-page-and-3d-puzzle): K-two-kits-in-codex, K-kits-budget, G-play-maps-hand-drawn
+
+Left off, rows of the 25 December list from outside the index:
+
+- study-views-set-the-detail: I-interiors-study-loop
+- shared-kit-answers: K-shared-the-hour-it-works
+- no-bare-or-rough-first: replaced by P-builders-furnish-as-they-build, K-surfaces-from-what-is-solved
+- gallery-kept-fed: L-owner-sees-work-unfolding
+- C-places-give-reasons-to-enter, NEW-every-interior-serves-the-player: D-city-designed-as-game-by-lead
+- gathering-place-fits-its-people: C-late-evening-by-kind-of-place
+- every-room-hand-dressed-for-its-use: F-furnishing-authored-then-placed-by-code
+- no-companions: B-no-companions
+- our-own-cooking-recipes: one-off done (carried as #131 item 21, done)
+- calvian-custom, when-to-build-minor: one-off done (#131 item 44)
+- urvyn-nenria-source: A-source-or-kit-per-place
+- minor-place-design-record: P-minor-places-reauthored-province-wide
+- our-own-stings, every-spell-obtainable: one-off done (#128 closed by him 2026-12-19)
+- music-changes-in-a-fight: one-off done (walk-2 track conditions fixed)
+- far-trees-alive-and-seated: one-off done (#131 item 25)
+- map-starts-as-parchment: replaced by W-far-landscape-made-before-his-walk
+- map-major-cities-marked: one-off done (#131 item 29)
+- map-warm-and-tropical: one-off done (#131 item 31; W-built-places-on-the-map)
+- tick-laziness-cured-at-root: one-off done (F-stop-hook-reminder-approved)
+- directions-checked-by-agents: S-directions-never-walked-in-game
+- NEW-lead-owns-every-agent: L-lead-owns-delivery-of-every-agent
+- NEW-reread-all-rulings: L-rulings-reread-and-passed-on
+- shown-only-when-good: A-hand-over-nothing-partial
+- owed-tick-lines-are-done: B-tick-and-guidance
+- owner-call-goes-on-its-issue: F-ask-only-hard-calls
+- open-cards-worked-in-parallel: A-no-idle-known-work-parallel-by-measure
+- stock-capped-by-wealth: A-guard-issue-above-ceiling
+- stolen-goods-sold-to-anyone: one-off done (#128 item 29)
+- loose-things-picked-up-chests-open: K-loose-items-can-be-taken
+
+Left off, told twice (the row kept after the colon):
+
+- builds-tests-narrowly-scoped: checks-narrowly-scoped
+- climbing-stamina-do-it: climbing-stamina-branch
+- do-next-big-session-doc: do-next-big-session-and-handover
+- do-last-main-session-handover: do-next-big-session-and-handover
+- door-arrival-faces-the-way-on: arrival-faces-the-way-on
+- fal-topped-up-for-xal-bok: fal-topped-up-for-xalbok
+- health-and-stamina-regen: health-regen-off-by-default
+- health-does-not-regenerate: health-regen-off-by-default
+- lands-first-time: join-main-first-lane-check
+- kits-95-whole-places-into-game: take-whole-built-kit-places-into-game
+- mn05-game-work-and-save-repair: mn05-implement-and-save-repair
+- mn05-answers-the-04-questions: mn05-answers-and-aim
+- mn05-lake-monsters-way: mn05-way-to-island
+- xal-bok-approach-and-lake: mn05-way-to-island
+- phase-plan-wording-preserved: preserve-owner-wording-in-phase-plans
+- owing-seen-in-action: owing-seen-in-the-world
+- xanmeer-root-overgrown-pieces: root-overgrown-xanmeer-judged-when-built
