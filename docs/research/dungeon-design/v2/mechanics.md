@@ -99,7 +99,7 @@ One job comes before nearly all of it. Our place builder doesn't yet write the l
 - **What the player does.** They burn webs, dry reed screens, vines or a rope, and what it held or hid is gone.
 - **Uses.** Simple: burn a web across a door. Harder: burn the rope that holds up a load, while standing somewhere other than under it. Hardest: leave one hanging thing unburnt because it's the way back up, in a room where fire travels.
 - **Who made it.** Anybody can use it. Velothi households hang things on thread and chain. Nests make their own.
-- **In the game.** Burnable webs are reported in Skyrim. A breakable vine or screen of ours is a destructible record, to be tried once.
+- **In the game.** Skyrim's webs break, they don't burn: a web across a way has 10 health and any blow or spell takes it down (skyrim-measured.md). One that only fire takes is ours to make and try. A breakable vine or screen of ours is a destructible record, to be tried once.
 - **If made badly.** Some vines burn and others that look the same don't. One look has to mean one behaviour everywhere in the province.
 
 ### 9. Carrying a flame (Small script)

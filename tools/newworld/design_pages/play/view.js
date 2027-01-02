@@ -8,7 +8,7 @@ const TONE = { good: "#2f7a34", bad: "#b3261e", info: "#1f5f8b", "": "#8b8371" }
 const store = { get(k) { try { return JSON.parse(localStorage.getItem("paper-" + k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem("paper-" + k, JSON.stringify(v)); } catch (e) { } } };
 /* the dungeons, from their cards (dungeon_pages.py), and how this page shows them. { only: one dungeon's id, back: what closes it, backWords, notes: false where no note can be left } */
 const LIST = window.PAPER_DUNGEONS, one = () => LIST.find(d => d.id === C.only); let C = {};
-const tabs = () => C.only ? one().rooms.length ? [[C.only, "The design"], ["try", "Play its puzzles in 3D"]] : [] : [...LIST.map(d => [d.id, d.kind]), ["try", "Try puzzles in 3D"]];
+const tabs = () => C.only ? one().rooms.length ? [[C.only, "The design"], ["try", "Play its puzzles in 3D"]] : [] : [...LIST.map(d => [d.id, LIST.filter(x => x.kind === d.kind).length > 1 ? `${d.kind}: ${d.name || d.title || d.id}` : d.kind]), ["try", "Try puzzles in 3D"]];
 let tab = null, D = null, P = null, F = [], fi = 0, sel = null, was = null /* the last place looked at: its changes stay while the floors are tapped through */, showI = -1, g = null, cam = null, view = "map", raf = 0, last = 0, speed = 1, you = null, model = null, puzzle = null, marks = [], hits = [], said = ["", 0], heat = {}, ver = 0;
 const load = src => new Promise((ok, no) => { const e = document.createElement("script"); e.src = window.PAPER_BASE + src + (window.PAPER_V || ""); e.onload = ok; e.onerror = () => no(Error("Part of this page didn't load. Reload it to try again.")); document.head.append(e); });
 
