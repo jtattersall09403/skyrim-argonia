@@ -889,3 +889,13 @@
     - Someone has cut the tree.
     - A man came down here with swamp fever.
   detect: '(?i)(?<!\blong )(?<!\byears )(?<!\byear )(?<!\bcenturies )(?<!\bcentury )(?<!\bgenerations )(?<!\bgeneration )(?<!\blong time )(?<!\bsome time )\bago\b|\byesterday\b|\blast (?:night|week|month|season|year|spring|summer|autumn|winter)\b(?! of\b)|\bthis (?:morning|afternoon|week|month|season|year)\b|\bthe other (?:day|night|morning|evening)\b|\b(?:these|the) (?:last|past) (?:few )?(?:days|nights|weeks|months)\b|\b(?:days?|weeks?|nights?|months?|seasons?) (?:since\b|back\b(?! along))'
+
+- id: B82-pithy-last-line
+  rule: >-
+    No pithy or dramatic line added at the end of anything, by anybody of any race: a line, a journal entry, a letter,
+    a carving, a book. Stop at the last fact. Cover the last sentence: if nothing is lost but the effect, delete it.
+  bad:
+    - Nobody asked me to carve that. I've carved it larger.
+  good:
+    - I carved it here because the first stone has sunk.
+  detect: review
