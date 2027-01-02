@@ -70,3 +70,20 @@ def test_a_landing_goes_first_and_nobody_starves(tmp_path):
     for p in (a, landing, lane):
         assert p.wait(30) == 0
     assert _order(tmp_path) == ["a", "landing", "lane"]
+
+
+def test_low_priority_work_does_not_make_a_normal_run_wait(tmp_path, monkeypatch):
+    sys.path.insert(0, str(TOOLING))
+    import cpu_turn
+    asked = []
+    monkeypatch.delenv("CPU_TURN_HELD", raising=False)
+    monkeypatch.delenv("CPU_TURN_OFF", raising=False)
+    monkeypatch.setattr(cpu_turn, "D", str(tmp_path))
+    monkeypatch.setattr(cpu_turn.cpu_room, "fits", lambda reserved, nice_free=False: asked.append(nice_free) or True)
+    other = cpu_turn._held
+    monkeypatch.setattr(cpu_turn, "_held", lambda kind: [{"at": 0, "what": "x"}] if kind == "cpu.run." else other(kind))
+    for nice in (0, 10):
+        monkeypatch.setattr(cpu_turn.os, "nice", lambda _by, n=nice: n)
+        with cpu_turn.turn("a test"):
+            pass
+    assert asked == [True, False]

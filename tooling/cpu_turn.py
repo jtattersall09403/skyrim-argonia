@@ -2,7 +2,8 @@
 a run starts when it is first in the order and either nothing is running or the busy cores now (tools/cpu_room.py,
 two reads of /proc/stat 0.3 s apart), plus 1 core for each run admitted in the last SETTLE (5) seconds whose use does
 not yet show in that reading, plus the 1 core it needs, are within the machine's cores (four on the build machine).
-A run alone always starts.
+A run alone always starts. For a run at the normal priority, cores spent on low-priority work (a compile or a batch job
+started with nice) count as free, because the machine gives it the processors first.
 
     with cpu_turn.turn("gate ..."):   # the old gate.py run, and every pytest run through conftest.py
 
@@ -84,7 +85,8 @@ def turn(what: str, poll: float = 2.0):
                 first = min(waiting, key=order, default=me)
                 now = time.time()
                 if order(first) >= order(me) and (
-                        not running or cpu_room.fits(sum(1 for r in running if now - r.get("at", 0) < SETTLE))):
+                        not running or cpu_room.fits(
+                            sum(1 for r in running if now - r.get("at", 0) < SETTLE), nice_free=os.nice(0) == 0)):
                     _drop(wait)
                     wait = None
                     run = _file("run", {**me, "at": time.time()})
