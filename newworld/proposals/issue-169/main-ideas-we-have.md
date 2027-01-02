@@ -2,6 +2,8 @@
 
 ## The short answer
 
+**Since then (2 January 2027):** the owner has relaxed the rule a little for major dungeons. Theirs may be two or three parts from these lists, joined in a new way ([the guide](../../../docs/design/dungeon-design.md), section 14).
+
 The rule leaves us 11 things that could carry a whole dungeon. Only 2 of them are big enough for a major one: water at set heights, and a building that turns or rearranges itself. Another 13 things are done somewhere but only carry a room.
 
 We expect about 28 dungeons that need one (8 major and 20 small puzzle). Plain places, stealth dungeons and most Dark Souls levels don't.
