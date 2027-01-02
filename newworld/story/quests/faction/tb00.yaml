@@ -1,0 +1,381 @@
+# TB00 The Topal Bay Company: the quest record's YAML view (new world; the joining of the Topal Bay Company).
+id: quest.faction.tb00
+code: TB00
+title: The Topal Bay Company
+line: quest.line.topal-bay-company
+group: faction
+tier: 2
+status: concept
+shapes:
+- PEOPLE
+region: kotherra-mangroves
+settlement: gideon
+anchorPlaces:
+- gideon
+premise: The Topal Bay Company, a merchant house of Gideon, is hiring swords to guard its cargoes, and its factor signs on anybody who asks.
+costTier: S
+milestone: 1
+touches:
+- id: npc.tb.nuxal-tei
+  access: write
+- id: faction.topal-bay-company
+  access: write
+sources:
+- story/design/quests/lines/merchants.md §4 (the approved joining) and §1 (the history and the name)
+- 'owner, #131, 2027-01-02: "Implement up to and including each of them being joinable, but don''t implement their quests yet beyond that."'
+essentialTopics:
+- topic.tb00-hiring
+- topic.tb00-sign
+start: 0
+recordStatus: design
+foundation: 'Built from merchants.md §4. The rumour is heard in Gideon and starts the quest; the Company house is where it is
+  built, on the harbour; Nuxal-Tei signs the player on as a hireling and nothing is tested. The line''s quest 1 is not
+  built, so she gives no first job: she says that there is none yet and that the player will be sent for. The first rank''s
+  gear (the Company''s helmet and fifty gold) is quest 1''s reward in the approved table of ranks and stays there. Nuxal-Tei
+  says before the signing that the Company wants nobody who drinks with the Brethren, so the rivalry is known before the
+  player agrees; the Brethren''s own joining, when it is written, reads this quest''s completed ending.'
+recordSources:
+  place: gideon (design.md, the Company house on the harbour; people.jsonl, Nuxal-Tei's day)
+  lore:
+  - story/lore/extrapolation/argonia-4e201-state.md §Gideon
+  - story/design/quests/lines/merchants.md §2
+centrepiece: PEOPLE
+truth:
+- id: t1
+  when: 4E 173, the year the Blackwood road opened again
+  who: []
+  where: Gideon
+  what: Gaius Cassena founded the Topal Bay Company to win the bay's trade from Soulrest. His daughter Opilia is its master now.
+- id: t2
+  when: this season
+  who:
+  - npc.tb.nuxal-tei
+  where: Gideon
+  what: Pirates rob the Company's cargoes, so it hires swords to guard them. Nuxal-Tei, its factor, sees to everybody new.
+playerStart:
+- The player has come to Gideon and may know nothing of the Company.
+facts:
+- id: fact.tb00.hiring
+  claim: The Topal Bay Company is hiring swords at its house on Gideon's harbour and pays in silver.
+  from: t2
+- id: fact.tb00.pirates
+  claim: Bramman's Brethren are pirates who rob the Company's ships, and the Company hires nobody who drinks with them.
+  from: t2
+- id: fact.tb00.history
+  claim: Gaius Cassena founded the Company in 4E 173 and named it for the bay whose trade he wanted; Soulrest had that trade. His daughter Opilia is master now.
+  from: t1
+cast:
+- id: npc.tb.nuxal-tei
+  persona:
+    status: existing in the Gideon draft (newworld/sources/people/gideon.json)
+    race: Argonian
+    sex: female
+    role: factor of the Topal Bay Company
+  name: Nuxal-Tei
+  wants: a share of the Company's trade for herself
+  fears: losing a cargo that she answered for
+  knowledge:
+    fact.tb00.hiring: knows
+    fact.tb00.pirates: knows
+    fact.tb00.history: knows
+- id: npc.tb00.junia
+  persona:
+    status: existing in the Gideon draft (newworld/sources/people/gideon.json)
+    race: Argonian
+    sex: female
+    role: keeper of the Blackwood Baths
+  name: Junia Seeleesh
+  wants: a full bathhouse
+  fears: a quarrel in the pools
+  knowledge:
+    fact.tb00.hiring: knows
+- id: npc.tb00.titus
+  persona:
+    status: existing in the Gideon draft (newworld/sources/people/gideon.json)
+    race: Imperial
+    sex: male
+    role: keeper of Blackwood Way Provisions
+  name: Titus Faenius
+  wants: his shelves filled by the next carter
+  fears: the road closing early
+  knowledge:
+    fact.tb00.hiring: knows
+things: []
+placements:
+- ref: npc.tb.nuxal-tei
+  kind: person
+  formKey: gideon:actor:gideon.JBXNW9TRZX0HHQ3YVX500AXG3K
+  name: Nuxal-Tei
+  enabled: true
+- ref: npc.tb00.junia
+  kind: person
+  formKey: gideon:actor:gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP
+  name: Junia Seeleesh
+  enabled: true
+- ref: npc.tb00.titus
+  kind: person
+  formKey: gideon:actor:gideon.37JW3FXFASNX469PKCVWXRMFDV
+  name: Titus Faenius
+  enabled: true
+- ref: door.tb00.company-house
+  kind: door
+  formKey: gideon:door:HomeCompany
+  placeName: Topal Bay Company House
+  enabled: true
+conclusions: []
+clues: []
+stages:
+- id: 0
+  place: gideon
+  hidden: 1
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.tb00-work-junia
+      - npc.tb00.junia
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.tb00-work-titus
+      - npc.tb00.titus
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.tb00-sign
+      - npc.tb.nuxal-tei
+- id: 10
+  place: gideon
+  journal: text.journal.tb00.10
+  journalText: "I heard in Gideon that the Topal Bay Company is hiring swords. It is a merchant house, it pays in silver, and it does not ask whose egg anybody came from. Its house is on the harbour. If I want the work, I should ask for it there."
+  objectives:
+  - id: ask
+    text: text.objective.tb00.ask
+    objectiveText: Ask for work at the Topal Bay Company's house on the harbour in Gideon.
+    target: door.tb00.company-house, npc.tb.nuxal-tei
+    completeWhen:
+      questStage:
+      - quest.faction.tb00
+      - ≥
+      - 90
+  successors:
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.tb00-sign
+      - npc.tb.nuxal-tei
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.tb.nuxal-tei
+  information:
+    going: A merchant house of Gideon, the Topal Bay Company, is hiring swords and pays in silver.
+    next: Ask for work at its house on the harbour, if I want it.
+    ways: I can take the work or leave it.
+    carriers:
+    - know: who is hiring, for what pay and where
+      by:
+      - journal
+      - objective
+      - line:topic.tb00-work-junia
+      - line:topic.tb00-work-titus
+      - marker:door.tb00.company-house
+    - know: that the work is mine to take or leave
+      by:
+      - line:topic.tb00-hiring
+- id: 90
+  place: gideon
+  journal: text.journal.tb00.90
+  journalText: "Nuxal-Tei, the factor of the Topal Bay Company, signed me on as a hireling. I will be paid in silver for each job. She warned me that the Company has no place for anyone who drinks with Bramman's Brethren, the pirates of Topal Bay. There is no work for me yet. She will send word when there is."
+  onEnter:
+  - setFactionRank:
+    - faction.topal-bay-company
+    - 0
+  learns:
+  - fact.tb00.pirates
+  ending: complete
+  endingId: e-hired
+  information:
+    going: I am a hireling of the Topal Bay Company. It will not have anyone who drinks with the pirates, Bramman's Brethren.
+    next: Nothing more until the Company sends for me.
+    ways: none
+    carriers:
+    - know: my rank and my pay
+      by:
+      - journal
+      - line:topic.tb00-sign
+    - know: what the Company will not put up with
+      by:
+      - journal
+      - line:topic.tb00-hiring
+    - know: that there is no work yet
+      by:
+      - journal
+      - line:topic.tb00-sign
+- id: 95
+  place: gideon
+  journal: text.journal.tb00.95
+  journalText: "Nuxal-Tei is dead. She was the one who hired for the Topal Bay Company. Nobody there will sign me on now."
+  ending: failed
+  endingId: e-dead
+  information:
+    going: The woman who hired for the Company is dead, so I cannot join it.
+    next: Nothing. This is over.
+    ways: none
+    carriers:
+    - know: what happened
+      by:
+      - journal
+endings:
+- id: e-hired
+  when: the player told Nuxal-Tei to sign them on
+  gives: the rank of hireling in the Topal Bay Company
+  costs: Bramman's Brethren will not have the player, once their own joining is in the game
+  seen: Nuxal-Tei greets the player as one of the Company's own
+- id: e-dead
+  when: Nuxal-Tei died before she signed the player on
+  seen: her desk in the Company house is empty
+hooks: []
+terms:
+- term: the Topal Bay Company
+  meets: 0, the first rumour
+  told: 'topic.tb00-work-junia, topic.tb00-work-titus: "a merchant house on the harbour"'
+  ask: topic.tb00-company
+- term: factor
+  meets: 0, topic.tb00-hiring
+  told: 'topic.tb00-hiring: "I buy and sell for the Company, and I see to everybody new"'
+  ask: "Nuxal-Tei's own place talk, Who are you?"
+- term: Bramman's Brethren
+  meets: 0, topic.tb00-hiring
+  told: 'topic.tb00-hiring: "the pirates of Topal Bay"'
+  ask: topic.tb00-brethren
+topics:
+- id: topic.tb00-work-junia
+  label: Is there any work to be had in Gideon?
+  person: npc.tb00.junia
+  stages:
+  - 0
+  essential: false
+  intent: "Junia Seeleesh, at the Blackwood Baths. Tells: the Topal Bay Company, a merchant house, is hiring swords at its house
+    on the harbour. They pay in silver and do not ask whose egg you came from. Its factor comes to the baths to drink and says that
+    they want more people than they have. The way from her door: south past the Rope Splicer's House and Chandler's House, and the Company
+    house is close by on the east. Does: sets stage 10. Checks: nothing."
+  uses:
+  - fact.tb00.hiring
+  new: true
+- id: topic.tb00-work-titus
+  label: Is there any work to be had in Gideon?
+  person: npc.tb00.titus
+  stages:
+  - 0
+  essential: false
+  intent: "Titus Faenius, at the counter of Blackwood Way Provisions. Tells: the Topal Bay Company, the merchants he buys for, is
+    hiring swords. He has sold blades and boots to some of the people they took on. They pay in silver and are not particular about where anybody was
+    hatched or born. Ask at their house on the harbour, by daylight. Does: sets stage 10. Checks: nothing."
+  uses:
+  - fact.tb00.hiring
+  new: true
+- id: topic.tb00-hiring
+  label: Is the Company hiring?
+  person: npc.tb.nuxal-tei
+  stages:
+  - 0
+  - 10
+  essential: true
+  intent: "Nuxal-Tei, at her desk in the Company house (on the quay for two hours after noon). Tells: yes. She is the Company's factor: she buys and sells for it, and anybody new comes to her first. It wants swords to guard its cargoes,
+    because Bramman's Brethren, the pirates of Topal Bay, have robbed too many of them. The pay is silver, paid for each job when it is
+    done. She does not ask whose egg anybody came from, or what they did before. There is one rule: the Company has no place for anyone who drinks with the Brethren.
+    She asks whether the player wants to be signed on. Does: nothing. Checks: nothing."
+  uses:
+  - fact.tb00.hiring
+  - fact.tb00.pirates
+  replies:
+  - topic.tb00-sign
+  - topic.tb00-not-yet
+  new: true
+- id: topic.tb00-sign
+  label: Yes. Sign me on.
+  person: npc.tb.nuxal-tei
+  stages:
+  - 0
+  - 10
+  essential: true
+  intent: "Nuxal-Tei. Tells: then the player is a hireling of the Topal Bay Company, which is where everybody begins. She has no work for
+    them at present. When a cargo needs a guard she will send word to them. Does: sets stage 90, whose start makes the player a hireling.
+    Checks: nothing."
+  new: true
+- id: topic.tb00-not-yet
+  label: I need to think about it.
+  person: npc.tb.nuxal-tei
+  stages:
+  - 0
+  - 10
+  essential: false
+  intent: "Nuxal-Tei. Tells: that is sensible; the offer stands, and she is at her desk most of the day. Does: nothing. Checks: nothing."
+  new: true
+- id: topic.tb00-brethren
+  label: Who are Bramman's Brethren?
+  person: npc.tb.nuxal-tei
+  stages:
+  - 0
+  - 10
+  essential: false
+  intent: "Nuxal-Tei. Tells only that they are pirates who live on Aphon Isle, out in the bay, and that the Company has always had trouble with them.
+    She does not say how it began. Does: nothing. Checks: nothing."
+  hides: how the trouble began
+  new: true
+- id: topic.tb00-brethren-member
+  label: Who are Bramman's Brethren?
+  person: npc.tb.nuxal-tei
+  stages:
+  - 90
+  essential: false
+  intent: "Nuxal-Tei, to a hireling. Tells only that they are pirates who live on Aphon Isle, out in the bay, and that the Company has always had trouble with them.
+    She does not say how it began. Does: nothing. Checks: nothing."
+  hides: how the trouble began
+  new: true
+- id: topic.tb00-company
+  label: Tell me about the Topal Bay Company.
+  person: npc.tb.nuxal-tei
+  stages:
+  - 90
+  essential: false
+  intent: "Nuxal-Tei, to a member. Tells: Gaius Cassena founded it in 4E 173, the year the Blackwood road opened again after the Dominion took
+    Leyawiin. He named it for the bay, because he meant to have the bay's trade, and Soulrest had it. His daughter Opilia is master now. Does: nothing.
+    Checks: nothing."
+  uses:
+  - fact.tb00.history
+  new: true
+- id: topic.tb00-next
+  label: Is there any work for me?
+  person: npc.tb.nuxal-tei
+  stages:
+  - 90
+  essential: false
+  intent: "Nuxal-Tei, to a hireling. Tells: not at present. No cargo of the Company's is short of a guard. She has not forgotten them and will
+    send word. Says nothing of what the work will be. Does: nothing. Checks: nothing."
+  new: true
+- id: topic.tb00-member
+  label: (greeting)
+  person: npc.tb.nuxal-tei
+  kind: greeting
+  stages:
+  - 90
+  essential: false
+  intent: "Nuxal-Tei, to a hireling of the Company. Tells: a civil word to one of the Company's own. Does: nothing. Checks: nothing."
+  new: true
+review:
+  findings:
+  - id: L1
+    severity: lore
+    ids:
+    - truth.t1
+    finding: The Company, its founder and the year it was founded.
+    answer: 'sourced: story/design/quests/lines/merchants.md §1 and §2 (the approved plot)'
+  - id: L2
+    severity: lore
+    ids:
+    - topics.topic.tb00-hiring
+    finding: The Company signs people on without a paper.
+    answer: 'sourced: owner-bar, "The vibe of Argonia": she takes the player''s word; no roll or contract is shown or spoken of.'
