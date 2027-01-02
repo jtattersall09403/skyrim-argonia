@@ -19,9 +19,9 @@
  "tricks": [
   "The first stair: a door with a black eye stays shut because light falls on it through the door that you opened at the top. Shut that one behind you.",
   "The gallery chain hangs in a dark dead end. Pulling it slides the light in after you and opens a door slowly. Work out where the last pillar's shadow will fall, pull, run there and wait.",
-  "The warden's walk: a piece of wall on rails fills the corridor. A dead man chained to it hauls it up and down. Creep behind it in its shade to the side door, or kill him and push it there.",
+  "The warden's walk: a piece of wall on rails fills the corridor. It runs up and down by itself while the light is on its eye. Creep behind it in its shade to the side door.",
   "The two doors: stand a tall shield so that its shade covers the black eye and misses the doorway. The first door opens. The light that goes in with you falls on a clear eye and opens the second.",
-  "The sunken garden: behind thick glass a lizard chained to a cart walks from light to light. Close both lights in time and the dark stops the cart on a slab, which holds the door up.",
+  "The sunken garden: behind thick glass two drums worked by light pull a cart to and fro. Shut off both lights in time and the cart stops on a slab, which holds the door up.",
   "The line of wardens: six statues throw six shadows on a wall. One of the shadows hides a hole. A carved band can be followed through the other five. Stand on the ledge in a wrong one and its statue drops, shadow and all.",
   "The cage hangs on the other end of the light's own chain, so it's always at the wrong end. Send the light to the bottom, climb back to the top in the dark, get in and bring the light up as you go down.",
   "Doors worked by light. One with a clear eye is open while the eye is lit. One with a black eye is open while the eye is dark."
@@ -31,11 +31,11 @@
   "Nobody who falls into the hollow reaches the bottom. The light kills them on the way down."
  ],
  "ambushes": [
-  "None. The chained warden swings at whoever comes within reach of his mace. You can watch him from the dark room first."
+  "A dead man with a mace stands just inside the walk's side door. You have to slip through it before the light comes back. The signs are a chain dragging on stone and scratches curving over the sill."
  ],
  "enemies": [
-  "Two giant lizards that the light doesn't hurt. One roams the high gallery and is fought from inside the shadows. One is behind glass, chained to a cart of stones.",
-  "One dead Argonian man with a mace, chained to the far side of a wall on rails. He's a hard fight and can be left alone. Killed, he stays dead.",
+  "A giant lizard that the light doesn't hurt roams the high gallery. You fight it from inside the shadows.",
+  "One dead Argonian man with a mace, in a small room that you enter with the light at your back. He's a hard fight. You can run past him, but he follows. Killed, he stays dead.",
   "Two divers of Bell Station on the top step, an Argonian woman and an Argonian man, friendly."
  ],
  "boss": [
@@ -48,7 +48,7 @@
   "The head diver, an Argonian woman, and the second diver, an Argonian man, pray on the top step. Drink their offering and they stop talking; otherwise nothing changes.",
   "Two pearl hunters from Lilmoth, a Khajiit man and an Argonian woman, went in one night. You find them dead on the way down."
  ],
- "story": "A Hist had its tribe build a pyramid to gather sunlight into one stone. It began to kill. The temple's guards stood in between. Their priest chained a dead one to a wall, and the others turned their backs. Carvings and a painting tell it.",
+ "story": "A Hist had its tribe build a pyramid to gather sunlight into one stone. It began to kill. The temple's guards stood in between. Their priest chained a dead one by a door to guard it. The others turned their backs.",
  "opens": "You stand waist-deep on the top step of a pyramid, with two divers praying beside a basin of sap. A door behind the altar, blocked with boulders since the first divers came, has just been cleared.",
  "turn": "The way down is a cage that's only ever there when the light is. You have to climb back to where you began and send the light up past you. In the last fight the light moves by itself.",
  "best": "Riding down in the cage, after the climb back up through the dark. You pull the thick chain from inside. The stone comes up the hollow as you go down and its light flashes in through the slots as you pass.",
@@ -59,13 +59,13 @@
  "sound": "The walls tick and creak with the heat the whole way down. That stops in the last quiet room before the sand, where you hear something large breathing.",
  "moves": [
   "The sun stone, hauled by chain to five places at four heights, with its light and shadows.",
-  "A wall on rails that a chained dead man hauls from stop to stop, or that you push.",
-  "Shutters over the garden's two lights, and a cart of stones that rolls between them with a lizard.",
+  "A wall on rails that the light drives from stop to stop.",
+  "Shutters over the garden's two lights, and a cart of stones that two drums pull between them.",
   "A cage in a shaft, on the other end of the sun stone's chain.",
   "On the sand, the stone swinging from one half to the other every twenty seconds."
  ],
  "differs": {
-  "mine-m17-m112": "Ninth Shaft is full of people at work, who can be talked to or fought. Here the danger is one light, which the player moves. Nearly every room is empty. The chained man and the lizards are parts of the puzzles.",
+  "mine-m17-m112": "Ninth Shaft is full of people at work, who can be talked to or fought. Here the danger is one light, which the player moves. Nearly every room is empty, and every puzzle is a machine.",
   "gemin": "In both, one thing that you move changes every floor. Gemin moves water. Its noise hides you from creatures that listen. Here you move a light that kills and hide from it in shade. Nothing hunts you by it.",
   "imperial-ruin-22-m105": "In Fort Blackdoor the dark hides you from people. Lanterns give you away. Here nobody is looking for you. The light itself burns. You have to send it where you need it.",
   "outpost-9-m85": "Both are Argonian pyramids in water. Xal-Bok's walls show pictures when they're wet, so you read them and swim. The Spire is dry inside and its walls tell you little. Here you move one light that kills and stay out of it."

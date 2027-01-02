@@ -167,13 +167,3 @@ Ordered by the owner on 2027-01-01: "Next session should pick up the kit work fr
 ## 5. Lines that no longer say how long ago something was
 
 Ordered by the owner on 2027-01-01 (issue #169): the player can arrive at any time, so nobody says "a month ago" or "last week". The words are changed in the sources. The ones that are already in the game are in [times-owed](../../newworld/proposals/issue-169/times-owed.md), old words beside new. They go in with the same build as section 4: the quest lines with the quests, and the talk of the towns by an edit of each line named there. A line with a recorded voice needs its voice made again. `tools/argonia_world/times_ago.py` finds any new one.
-
-## 6. Three puzzles in two other dungeons that rest on something alive
-
-The owner ruled on 2027-01-02: "Puzzle *mechanics* must not depend on living things." Xal-Bok has been reworked to that. Three puzzles in the older designs haven't. Mend each before its dungeon is built, and then walk the design again with the building empty.
-
-| Dungeon | Puzzle | What's alive in it | A small mend |
-|---|---|---|---|
-| The Sunstone Spire, `sunken-ruin-30-m101` | The warden's walk | A dead man on a chain hauls the wall along | The wall moves by itself, driven by the same works as the chains. He can stand in the walk as an enemy |
-| The same | The sunken garden | A lizard beside the cart is how you learn what the cart does | The cart goes to the light by itself, with no lizard |
-| The Bled Root, `outpost-1-m75` | The door with a hatch | A woman takes in whatever's left on the tray | The tray is a weighted drawer that slides in by itself when something's put on it |

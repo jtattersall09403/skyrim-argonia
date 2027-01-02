@@ -124,7 +124,7 @@ whoever was killed there stays dead and a bar taken off stays off. "Shut" says w
 | The tipped room | -25 to -19 | On its side. The seventh zealot, then nobody. Over the foot of his stair, the broken end of the wide gutter. A big cup | The same | The last room off the corridor, the right way up |
 | The basin room | -6 to -1.5 | The end of the gutter, the basket, a big cup | **Full to its roof.** Nobody can get in | Dry, with a big cup. No way out but that |
 | The shaft | -6 to 6.5 | The basket | Full to 0. The basket is stuck in it | A heavy lid on it |
-| The hatch room | 3 to 6.5 | The tray. A bolted door. A big cup | The same. Open once its bolts are off | A big cup. A door that's barred on the lookout's side |
+| The hatch room | 3 to 6.5 | The tray and the otter cup. A bolted door. A big cup | The same. Open once its bolts are off | A big cup. A door that's barred on the lookout's side |
 | The lookout | 3 to 6.5 | The sixth zealot, her shelves, the chain, a big cup. Its door to the road is barred on this side | The same. The chain has gone | A plain store room. A big cup. Its door is barred on this side |
 | The gate room | 0.5 to 4.5 | Can be seen through the slot and not reached | The gutter stops here. A big cup. The door to the road is barred on this side | A big cup. The door to the road is shut by stakes |
 | The way to the pool | 0.5 to 4 | Not reached | Three dart taps | Open |
@@ -179,7 +179,7 @@ Each says only what somebody standing there would see. The answers come after al
    road with four doors along one side and a little cup in each. One end is shut by stakes.
 7. **The gutter** (small). Two glazed gutters. One goes through a hole the size of a head, with light far below. One is wider and dark.
 8. **The basket** (middling, in 3D). A basket in a shaft stays down while you stand in it. A log pulls it up when you don't.
-9. **The door with a hatch** (middling). A bolted door with a tray. Whatever's on the tray is gone when you've been away.
+9. **The door with a hatch** (middling). A bolted door with a tray in a hatch. Whatever's put on the tray slides in and is tipped out inside.
 10. **Letting the river in** (big, in 3D). From the lookout: a timber that holds the river out, a chain to a hook, an old dark line round the well, and through bars a room with the gutter crossing its
     floor.
 11. **The gate across the water** (middling). A handle lifts a gate across a flooded hall for a count of 14. The far shore's edge can't be climbed from the water. On the Last Day it's dry.
@@ -255,11 +255,12 @@ Four small, six middling, two big. Each section has three or four. What each one
 
 ### 9. The door with a hatch
 
-- **The player has to realise** that if she takes cups in, she'll take the one that they're going to wake beside.
-- **The wrong ideas it invites:** putting the otter cup on the tray, which is dry, and waiting beside the hatch for her to reach out.
-- **How they can know.** The otter is gone when they've been away, and they hear a cup set down.
+- **The player has to realise** that if the tray takes cups in, it'll take the one that they're going to wake beside.
+- **The wrong ideas it invites:** holding the tray so that the hatch stays open, which is far too small for them, and shouting or knocking to make the woman open the door. She doesn't.
+- **How they can know.** The otter cup stands on the floor under the tray, and the press on it is "Put it on the tray". The tray slides in under its weight, they hear the cup tipped out inside, and the tray slides back empty. So they've seen the whole machine work before they need it.
 - **The order.** Stand at the tray and drink from the snake cup, so that it's left there. Drink from it again on its peg.
-- **Only the snake cup's own drink puts it on the tray.** Somebody who drinks from the big cup in here leaves it at the foot of that wall, 4 metres from the tray, and she takes only what's on the tray. So it can't go through the door without them being able to follow it.
+- **Only the snake cup's own drink puts it on the tray.** Somebody who drinks from the big cup in here leaves it at the foot of that wall, 4 metres from the tray. So it can't go through the door without them being able to follow it.
+- **With the building empty** it's the same puzzle. The tray works by weight, and the woman inside has nothing to do with it. She's there so that somebody who has just worked it out wakes with a fight on their hands.
 
 ### 10. Letting the river in
 
@@ -318,7 +319,7 @@ Every place where somebody can wake, or fall, and how they leave it. "Big cup" m
 - It can't be drunk from while swimming. If they try, the line is "Not in the water."
 - From the pool on they don't need it, and there's nothing that they have to go back for.
 
-The plan has every link on it that's on the map and nothing else. A big cup joins a room to itself, a little one joins its peg to where it lies. The checker played it in every order, 22,484 states, and found nobody stuck.
+The plan has every link on it that's on the map and nothing else. A big cup joins a room to itself, a little one joins its peg to where it lies. The checker played it in every order, 11,500 states, and found nobody stuck.
 
 ## The snake cup
 
@@ -328,7 +329,7 @@ Won from the seventh zealot at the end of section 2. Its peg is on the rack.
 |---|---|
 | It slides where they can't fit | The gutter |
 | It goes up when their weight has gone | The basket |
-| Somebody carries it in | The door with a hatch |
+| A tray takes it in | The door with a hatch |
 | It stops at the water | Letting the river in |
 | A way out of a fight. They vanish, drink a potion on the Last Day and come back beside it. Whoever was fighting is still there, with the same wounds | Anywhere but the last hall |
 | Afterwards it's theirs to keep, as a cup that never runs dry. It does nothing outside | |
@@ -349,7 +350,7 @@ the hatch and the leader. **On the Last Day, fifteen gatherers, all Root-Folk, a
 | Gatherers with an axe, hook, club, knife or pike | The same, Root-Folk | Strike, strike heavily, sweep, block | Gear, and they attack on sight | 410 | The Last Day would be a free walk |
 | Gatherers with bows, at the great well and the road | The same | Shoot | They keep off | 410 | No reason to hurry down the open road |
 | The last two gatherers | The same | As above, one with two knives | Stronger | 1200 each | Nobody would be keeping the bowl |
-| The sixth zealot | Argonian woman, mace and healing | Strike, bash, heal | Heals when three steps away | 1200 | You'd wake among shelves |
+| The sixth zealot | Argonian woman, mace and healing | Strike, bash, heal | Heals when three steps away | 1200 | You'd wake among shelves, with nothing to pay for the trick. The tray works the same |
 | The seventh zealot | Argonian man, spear | Thrust, strike heavily, block | Goes away and comes back healed | 2300 | The cup would just be lying there |
 | Slimes: under a heap, in the first hole down, behind the pool's gate | Ixtaxh Voriplasm, on the horker's body | Attack2, AttackLeft1, AttackLeft2, AttackRight1, ForwardPowerShort | Lies asleep until somebody is within 2 metres | 410, and 1200 for the last | Every heap, and every puddle, would be safe |
 | Two slaughterfish | Skyrim's own | Bite | Nothing | 410 each | The wrong vat would cost nothing |
@@ -484,7 +485,7 @@ If somebody leaves by the front door on the Last Day, they wake on the bank toda
 | The root died that day | On the Last Day the taps near the knot already run thin, and the cups there are half full |
 | Seven Argonians hold it now and kill whoever comes | The rings in the cups on the bank |
 | Their leader came to beg pardon and couldn't stop drinking | "Forgive us" is cut into the wall of the tipped room, over and over, in worse and worse letters. He sits under it with the cup |
-| The woman behind the hatch keeps the cups from being sold | She says it, praying aloud |
+| The woman behind the hatch keeps the cups from being sold. The others pass them in to her on the tray | She says it, praying aloud |
 | Families in Helstrom still ask for the last skin of sap | They ask, in Helstrom. Nothing in here needs it |
 | Somebody saw it die | A captive in White-Tooth Mound, a camp nearby (`newworld/sources/ties/ties.jsonl:395`). That row gives no name, race or sex. We say a Root-Folk woman, to be written there |
 
@@ -526,7 +527,7 @@ Every one of them can be missed without being stuck.
 | The tipped bowl can still be drunk from | The same press as any big cup, moved to where the bowl comes to rest | The same script |  |  |
 | He falls from the sill | He's put at the bottom, dead, with a shout | The same |  |  |
 | Her bowl rolls into the stakes | One piece with one movement | As the timber | One moving model | The bowl falls off its stand and breaks |
-| The tray is empty after they've been away | A thing moved while nobody's there | The same as the cup |  |  |
+| The tray slides in with a cup on it and comes back empty | One piece of ours with one movement. The cup is hidden at the tray and shown on the mats by her shelves when it's in. Nobody rides it | The same as the timber and the cup: a piece with its movement made in its model, `docs/research/skyrim/moving-things.md:197`, and hiding by script, `:114` | One moving model | The tray is swapped for a pushed-in one, with the sound |
 | A wall of glassy sap that can't be climbed | Our own piece, marked as moving scenery, which the climbing mod passes over. One look all through | Still to be tried, as the guide says | One surface | Walls that lean out by a third of a right angle |
 | A sheet of amber that falls in | A gate with another look | As the gate | One model |  |
 | Something huge heard behind a wall | Three sounds along the wall, one after another | To be tried. Nothing rests on it | One sound | One sound |
@@ -544,15 +545,15 @@ can't happen, because the press holds the player for that second.
 |---|---|---|---|
 | Pieces of root (the Root and Sap kit, which is ordered for the root-roads anyway, `docs/design/kits-audit.md`, kit 7, living and dead) | 14, dead: straight, bend, slope, end, wall, floor, roof, pillar, split, fallen stones, hole, door frame, lip, stump | The same 14, living | 28 |
 | Things | Big cup, dry cup, rotten mats, broken stakes, two floating vats | New mats, stake wall, wicket, pen | Little cup with 8 painted animals, tap in 3 shades, gutter, vat, tray, collar, First Tap |
-| Things that move | Timber and patch, basket and log, heavy gate, bowl | None | |
+| Things that move | Timber and patch, basket and log, heavy gate, bowl, tray | None | |
 | Scripts | | | Drinking; the snake cup; the river; going away and coming back; the falling gate |
 
-That's 28 pieces of a kit that's wanted elsewhere, about 20 things, 4 moving models and 5 scripts. Drinking can be used again wherever a place has a past to
+That's 28 pieces of a kit that's wanted elsewhere, about 20 things, 5 moving models and 5 scripts. Drinking can be used again wherever a place has a past to
 walk through. What to try first, in this order: two copies of one room and the press; the basket; the river with a cup on it; the big beast charging into a root and standing dazed.
 
 ## How it's checked
 
-- **The plan checker** (`dungeon_plan.py`) plays it in every order: no fault, 22,484 states, nobody stuck, no two rooms in each other, no step that can be left out. Every link is on the map. Pulling the hatch's bolts behind
+- **The plan checker** (`dungeon_plan.py`) plays it in every order: no fault, 11,500 states, nobody stuck, no two rooms in each other, no step that can be left out. Every link is on the map. Pulling the hatch's bolts behind
   the sixth zealot's back instead of killing her is allowed on purpose.
 - **Random play.** A script pressed things anyhow, and another pressed everything in the order it came to.
 

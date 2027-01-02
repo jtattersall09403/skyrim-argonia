@@ -173,7 +173,7 @@
     [ "the Knot", "chest room"
     ]
    ],
-   "fights": ["beat the seventh zealot", "beat the sixth zealot", "beat the Kept One"], "start": "bank",
+   "start": "bank",
    "goal": "first day",
    "exit": "bank",
    "state": {
@@ -189,7 +189,6 @@
     "bolts": 0,
     "bar": 0,
     "polegate": 0,
-    "keeper": 1,
     "boss": 0,
     "tap": 0
    },
@@ -450,9 +449,7 @@
     },
     { "at": "basin room", "do": "drink in the basket", "if": { "snake": "hand", "flood": 0 }, "set": { "snake": "hatch room" }
     },
-    { "at": "hatch room", "do": "drink at the tray", "if": { "snake": "hand", "keeper": 1 }, "set": { "snake": "lookout" }
-    },
-    { "at": "lookout", "do": "beat the sixth zealot", "set": { "keeper": 0 }, "once": true
+    { "at": "hatch room", "do": "drink at the tray", "if": { "snake": "hand" }, "set": { "snake": "lookout" }
     },
     { "at": "lookout then", "do": "unbar the hatch room then", "set": { "bar": 1 }, "once": true
     },

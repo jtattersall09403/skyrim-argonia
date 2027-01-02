@@ -291,7 +291,7 @@
      "marks": []
     }
    ],
-   "fights": ["kill the hauler", "kill the Sunfed and take the key"], "start": "T",
+   "fights": ["kill the Sunfed and take the key"], "start": "T",
    "exit": "T",
    "goal": "PR",
    "state": {
@@ -299,7 +299,6 @@
     "stone": "1 middle",
     "catch": "B2",
     "wall": "moving",
-    "hauler": "alive",
     "shield": "rack",
     "cart": "at the stair end",
     "key": "no"
@@ -564,23 +563,12 @@
     },
     {
      "at": "V",
-     "do": "the wall is hauled back",
+     "do": "the wall runs back by itself",
      "if": {
-      "wall": "over the eye",
-      "hauler": "alive"
+      "wall": "over the eye"
      },
      "set": {
       "wall": "moving"
-     }
-    },
-    {
-     "at": "V",
-     "do": "kill the hauler",
-     "if": {
-      "hauler": "alive"
-     },
-     "set": {
-      "hauler": "dead"
      }
     },
     {
@@ -842,7 +830,7 @@
      38
     ],
     [
-     "garden and the lizard's run",
+     "garden and the cart's track",
      12,
      14,
      14,
@@ -1097,7 +1085,7 @@
      "shaft"
     ],
     [
-     "garden and the lizard's run",
+     "garden and the cart's track",
      "garden's way out"
     ],
     [

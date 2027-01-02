@@ -36,4 +36,4 @@ These are read from their cards in `newworld/sources/dungeons/`.
 | | A string of cups, a wire | No wires here. The darts are told by taps of another colour |
 | Sunstone Spire | You ride or send something up a shaft | There you ride in a cage. Here nobody can ride. The basket goes up only once you've gone |
 | | A light shows what's dangerous | There the light kills. Here a gold light is always the way home |
-| Fort Blackdoor | Somebody is heard behind a door and can't be reached | There you wait for him to move. Here she brings you in |
+| Fort Blackdoor | Somebody is heard behind a door and can't be reached | There you wait for him to move. Here the tray takes your cup in, and she's in the room that it lands in |

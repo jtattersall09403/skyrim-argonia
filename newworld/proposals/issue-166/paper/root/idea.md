@@ -80,7 +80,7 @@ A cup that can be carried and never runs dry. It stays behind where you drank. T
 6. **The road on its end.** *The player has to realise that the corridor then and the pit now are the same piece of road, so the end with the stakes is down.*
 7. **The gutter.** *The player has to realise that the snake cup can go where they can't.*
 8. **The basket.** *The player has to realise that they're what's holding the basket down, and they can stop being there.*
-9. **The door with a hatch.** *The player has to realise that if she takes cups in, she'll take the one that they're going to wake beside.*
+9. **The door with a hatch.** *The player has to realise that if the tray takes cups in, it'll take the one that they're going to wake beside.*
 10. **Letting the river in.** *The player has to realise that the river will stand just as high as that room's floor, so the cup will stop there instead of running on down.*
 11. **The gate across the water.** *The player has to realise that time today goes on while they run across the dry floor then.*
 12. **The two vats.** *The player has to realise that the vat floats today, so its cup wakes them level with the ledge.*
