@@ -46,6 +46,16 @@ docs/site-kit.md
 docs/skyrim-asset-methods.md
 docs/south-watch.md
 docs/survey.md
+docs/explorer.md
+docs/identities/
+docs/studies.md
+tools/closeup.py
+tools/explore.py
+tools/loose.py
+tools/ownlook.py
+tools/scores.py
+tools/shared.py
+tools/studied.py
 docs/terrain-delta.md
 targets/skyrim-se/writer.cpp
 tools/changed.py
@@ -63,3 +73,20 @@ tools/export.py
 docs/briefs/cloud-walked-doorway.md::tests/test_lite_walked.py
 # the lists and targets `tools.places furnish` writes for each place (tools/places/furnish.py)
 newworld/sources/furnish/
+# history of how the work is done: files that a later row or commit took away, named where they were used
+docs/briefs/cloud-kept-rows-decisions.md::tools/newworld/rebuild.py
+docs/briefs/cloud-shared-test-decisions.md::tools/tests/test_stock_plan_key.py
+docs/design/process-history.md::tooling/tests/test_every_place_stamp_modules.py
+docs/design/process-history.md::tools/places/keycarry.py
+docs/design/process-history.md::tools/places/meshcode.py
+docs/design/process-history.md::tools/places/set_aside.py
+docs/design/process-history.md::tools/tests/test_newworld_rebuild.py
+docs/design/process-history.md::tools/tests/test_places_build_ids_key.py
+docs/design/process-history.md::tools/tests/test_places_refresh.py
+docs/design/process-history.md::tools/tests/test_rebuild_level_places.py
+docs/design/process-history.md::tools/tests/test_refresh_builds_main_rows.py
+docs/design/process-history.md::tools/tests/test_refresh_clearance_owed.py
+docs/design/process-history.md::tools/tests/test_set_aside.py
+docs/design/process-history.md::tools/tests/test_stock_plan_key.py
+# the last exports taken of each kit, written by tools/places/kit_last.py at an intake
+newworld/built/exports/
