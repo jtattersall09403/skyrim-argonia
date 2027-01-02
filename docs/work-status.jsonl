@@ -1730,3 +1730,6 @@
 {"item": "ask:i168-10:landed", "state": "done", "evidence": "prompts posted on issue 168 (2026-12-30 13:08Z); Codex built Velothi, PR 28 merged (kit 8cd760417)", "at": "2027-01-02T20:58:49Z"}
 {"item": "ask:i168-10:deployed", "state": "done", "evidence": "prompts posted on issue 168 (2026-12-30 13:08Z); Codex built Velothi, PR 28 merged (kit 8cd760417)", "at": "2027-01-02T20:58:49Z"}
 {"item": "ask:i168-10:seen", "state": "done", "evidence": "prompts posted on issue 168 (2026-12-30 13:08Z); Codex built Velothi, PR 28 merged (kit 8cd760417)", "at": "2027-01-02T20:58:50Z"}
+{"item": "ask:i168-20:landed", "state": "done", "evidence": "kit docs/studies.md: nothing is generated without a Fal allowance line in orders.md", "at": "2027-01-02T20:59:39Z"}
+{"item": "ask:i168-20:deployed", "state": "done", "evidence": "kit docs/studies.md: nothing is generated without a Fal allowance line in orders.md", "at": "2027-01-02T20:59:39Z"}
+{"item": "ask:i168-20:seen", "state": "done", "evidence": "kit docs/studies.md: nothing is generated without a Fal allowance line in orders.md", "at": "2027-01-02T20:59:39Z"}
