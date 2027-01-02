@@ -1167,6 +1167,9 @@ def clear_faults(o: dict, held: set, carried: set, clear_pts: dict) -> list:
     if "actor" in o and str(o["id"]).startswith("approach/"):
         return [f"{o['id']}: a place's approach lays critter spawners only (insects and birds no person fights), "
                 f"not a {o.get('kind')} actor"]
+    if str(o["id"]).startswith("set/"):    # a creature set there on purpose (patch.py, place): only what is built is held clear of it
+        near = min((math.hypot(o["x"] - x, o["y"] - y) for x, y in clear_pts.get(cell, [])), default=1e9) / 70
+        return [f"{o['id']}: {near:.0f} m from a built thing or landing, under {CLEAR_M:.0f} m"] if near < CLEAR_M - CLEAR_SLACK_M else []
     if str(o["id"]).startswith("foes/"):   # a way's encounter: foes.py holds it Skyrim's 69 m off all a place built
         return []
     if cell in carried and not str(o["id"]).startswith("approach/"):

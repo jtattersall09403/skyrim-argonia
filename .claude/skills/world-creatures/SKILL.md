@@ -13,19 +13,20 @@ The creatures change by a row of `newworld/sources/ecology_patches.jsonl` and an
 
     tools/newworld/edit.sh creatures --why "..." --cells <cells> | --place <id>
 
-The tool is `tools/newworld/ecology/patch.py`; what stands is `out/newworld/plugin/ecology`. New `swap` and `remove` rows speak of single
-things: they are laid over what stands, and every other creature of the same cells stays to the byte. New rows of any other kind lay the
+The tool is `tools/newworld/ecology/patch.py`; what stands is `out/newworld/plugin/ecology`. New `swap`, `remove` and `place` rows speak of
+single things: they are laid over what stands, and every other creature of the same cells stays to the byte. New rows of any other kind lay the
 named cells' creatures from the base and all the rows. Every other cell's creatures stay as they are, whatever a rule, a roster or a row
 would now make of them.
 
 ## The rows
 
-Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act there only.
+Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act there only. A `place` row's cells are those of its spots.
 
 | `op` | Fields | What it does | Code, in `tools/newworld/ecology/` |
 |---|---|---|---|
 | `swap` | `from`, `to`, optional `kind` | every creature of one record made another in place: position, rotation, identity and form id kept, the band actor copied with the new record's own toughness. `kind` where the new record is another kind of animal, which then counts as that kind at its size | `patch.py` |
 | `remove` | `base` | every creature of one record, or every critter spawner of one base with its landing markers, taken out with nothing in its place | `patch.py` |
+| `place` | `id`, `base`, `kind`, `size`, `hab`, `at`: each spot's `id`, `x`, `y`, `z` and `rz` (radians) | one creature of that record at each spot, where a design says it stands (a lake's monsters, a beast at its den), with the record's own toughness at its band's cap. Each keeps its form id by its row's and its spot's ids, so a spot moved is the same creature. In water, `z` is below the surface and above the bed as built | `patch.py` |
 | `replace` | `cells` | those cells laid by the placer's rules of today (the cells a change of a place touched); every earlier row is then applied again inside them, and outside them may only add what was not there | `patch.py` |
 | `relabel` | `kind`, `hostile`, optional `base` | every creature of that kind (of that one record only, with `base`) counted hostile or calm (How a creature behaves, below) | `patch.py` |
 | `thicken` | | the countryside's calm animals at the province's own density: each cell short of Skyrim's calm animals per cell of its like class, times its habitat's ratio, is given groups of its region's own calm kinds; every creature is kept, clear of roads and places; every calm kind a region's plan gives is placed there at least once | `thicken.py` |
@@ -42,8 +43,9 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 1. An `approach` row stands before the `landing` row, so its insects get their landing markers.
 2. A new `remove` row stands after every row that shares animals out and just before the first `foes` row: earlier than a sharing row it moves
    the animals of cells far off, and the lane fails it. One that takes nothing out is named wrong and fails too.
-3. A new `swap` row stands at the very end, after the `foes` rows, so it takes what they laid too.
-4. A `foes` row stands after every other row but those swaps, and its laying stays in `tools/newworld/ecology/waylay.py`, never in a module an earlier row reads, so the
+3. A new `swap` or `place` row stands at the very end, after the `foes` rows, and so does a `remove` row for what a `foes` row laid. Where a
+   `remove` clears ground that a `place` fills, the `remove` comes first.
+4. A `foes` row stands after every other row but those, and its laying stays in `tools/newworld/ecology/waylay.py`, never in a module an earlier row reads, so the
    rows before it are worked out once and served from their cache.
 
 **The cells to name.** A `swap`, `remove` or `replace` row: the cells it names, or every cell that holds the record where it names none. A place's change
@@ -120,7 +122,7 @@ A count of what was laid proves nothing the checks hold (bands, caps, the prey g
 2. A lane that changes a row, an op, a kind's name or a rule the ecology reads (a region's roster in
    `newworld/sources/ecology/regions/` among them) runs `python -m tools.newworld.ecology.patch lane` under
    `tooling/job_guard.sh`: the tool and every check over its rows, into a scratch plugin folder beside main's, main's
-   game files untouched. It lands only on all PASS. New `swap` and `remove` rows are proved with no lay by `lane --over`: they are laid over main's
+   game files untouched. It lands only on all PASS. New `swap`, `remove` and `place` rows are proved with no lay by `lane --over`: they are laid over main's
    standing output, as the edit lays them, and every check fails only on a fault main's output has not already (about three minutes).
 3. A region's roster also names the soundscape's insects and birds, so the same lane runs
    `python -m tools.newworld.soundscape design` and commits `newworld/sources/soundscape/regions.json` with the roster.

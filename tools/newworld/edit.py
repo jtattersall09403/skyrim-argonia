@@ -192,14 +192,17 @@ class Edit:
         return lambda o: o["id"] in ids or (o["base"] in bases or o.get("db") in dbs) and self.area.holds("{},{}".format(*o["cell"]))
 
     def about_creatures(self):
-        """The creatures the new rows swap or take out, with a spawner's landing markers; None where a row is about whole cells or
+        """The creatures the new rows swap, take out or place, with a spawner's landing markers; None where a row is about whole cells or
         the way creatures are shared out over them."""
         fresh = new_creature_rows(self.tree)
-        if not fresh or any(r["op"] not in ("swap", "remove") for r in fresh):
+        if not fresh or any(r["op"] not in ("swap", "remove", "place") for r in fresh):
             return None
-        srcs = {s for r in fresh for s in (r.get("from"), r.get("to"), r.get("base")) if s}
+        mine = tuple(f"set/{r['id']}/" for r in fresh if r["op"] == "place")
+        srcs = {s for r in fresh if r["op"] != "place" for s in (r.get("from"), r.get("to"), r.get("base")) if s}
 
         def hit(o: dict) -> bool:
+            if mine and o["id"].startswith(mine):
+                return True
             a = o.get("actor") or o.get("base") or ""
             return any(a == s or a.startswith((s + "@", s + "~")) for s in srcs)
         spawners = {o["id"] for p in built.LAYERS["ecology-patch"].parts for f in (self.before / "ecology-patch" / p.path).glob("cy*.jsonl")

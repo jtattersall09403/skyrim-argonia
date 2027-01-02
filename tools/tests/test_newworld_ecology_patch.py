@@ -272,13 +272,15 @@ def test_new_rows_of_single_things_are_laid_over_what_stands(tmp_path, monkeypat
              (("1", "A.esm:Frog@D1", [1, 2], "frog", "small"), ("2", "A.esm:Frog@D1", [1, 3], "frog", "small"),
               ("3", "A.esm:Serpent@D1", [1, 2], "snake", "giant"), ("4", "A.esm:Serpent@D1", [1, 3], "snake", "giant"))]
     (tmp_path / "cy+002.jsonl").write_text("\n".join(lines) + "\n")
-    assert EP.lay_over(tmp_path, new, lambda *a: None) == {"rows": 2, "swapped": 1, "removed": 1}
+    assert EP.lay_over(tmp_path, new, lambda *a: None) == {"rows": 2, "swapped": 1, "removed": 1, "placed": 0}
     got = (tmp_path / "cy+002.jsonl").read_text().splitlines()
     assert [got[0], got[2]] == [lines[1], lines[3]]
     assert json.loads(got[1]) == dict(json.loads(lines[2]), actor="A.esm:Dog@D1", kind="dog", size="small")
     with pytest.raises(SystemExit, match="takes nothing"):
         EP.lay_over(tmp_path, new, lambda *a: None)
-    for bad in ([gone, swap, foes], [swap, foes, gone], [swap, dog, foes], [swap, dict(gone, op="replace"), foes], [swap, foes]):
+    monkeypatch.setattr(EP, "rows", lambda path=None: [swap, foes, gone, dog])     # what the foes rows laid is taken out after them
+    assert EP.rows_over(was) == [gone, dog]
+    for bad in ([gone, swap, foes], [swap, dog, foes], [swap, dict(gone, op="replace"), foes], [swap, foes]):
         monkeypatch.setattr(EP, "rows", lambda path=None, bad=bad: bad)
         with pytest.raises(SystemExit):
             EP.rows_over(was)
@@ -355,3 +357,52 @@ def test_mains_rows_are_read_as_this_trees_are(monkeypatch):
     text = E.PATCHES.read_text(encoding="utf-8")
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, text, ""))
     assert E.main_rows() == E.rows()
+
+
+def test_a_place_row_sets_its_creatures_over_what_stands(tmp_path, monkeypatch):
+    """Each spot gets one hostile of its cell's band with an id of its own, which the ledger gives it again; every other line stays;
+    a spot the placer's test fails, or one over the cell's cap, stops the row."""
+    from tools.newworld.ecology import patch as EP, place as P, toughness
+    eco = tmp_path / "ecology"
+    eco.mkdir()
+    line = json.dumps({"id": "old", "actor": "A.esm:Fish@D4", "cell": [1, -2], "fid": "F00001", "kind": "fish", "size": "small"}, sort_keys=True)
+    (eco / "cy-002.jsonl").write_text(line + "\n")
+    (eco / "actors.json").write_text(json.dumps({"actors": [{"name": "A.esm:Fish@D4", "src": "A.esm:Fish", "kind": "fish", "band": "D4",
+                                                              "level": 1, "size": "small", "hostile": True}]}))
+
+    class Judge:
+        foe = {"D4": 35}
+        cells = {(0, -1): {"danger_band_id": "D4", "region_id": "lake"}}
+        wrong: list = []
+
+        def __init__(self, root):
+            assert root == tmp_path
+
+        def __call__(self, o, acts):
+            assert o["hostile"] and acts[o["actor"]]["band"] == "D4"
+            return self.wrong
+    monkeypatch.setattr(P, "RowJudge", Judge)
+    monkeypatch.setattr(P, "jsonl", lambda name: [{"id": "lake"}])
+    monkeypatch.setattr(toughness, "load", dict)
+    monkeypatch.setattr(toughness, "bonus", lambda *a: 3)
+    monkeypatch.setattr(EP, "FIDS", tmp_path / "none.json")
+    spot = {"id": "a", "x": 4200.0, "y": -8000.0, "z": -300.0, "rz": 1.0}
+    row = {"op": "place", "id": "row", "base": "A.esm:Croc", "kind": "crocodile", "size": "predator", "at": [spot, dict(spot, id="b", x=4700.0)],
+           "why": "w", "by": "b"}
+    assert EP.lay_over(eco, [row], lambda *a: None)["placed"] == 2
+    got = (eco / "cy-002.jsonl").read_text().splitlines()
+    assert got[0] == line and [json.loads(x)["id"] for x in got[1:]] == ["set/row/a", "set/row/b"]
+    fids = [json.loads(x)["fid"] for x in got[1:]]
+    led = json.loads((tmp_path / "ecology-fids.json").read_text()) if (tmp_path / "ecology-fids.json").exists() else json.loads((tmp_path / "none.json").read_text())
+    assert [led["|set/row/a"], led["|set/row/b"]] == fids and len({*fids, "F00001"}) == 3
+    with pytest.raises(SystemExit, match="takes nothing"):      # there already
+        EP.lay_over(eco, [row], lambda *a: None)
+    (eco / "cy-002.jsonl").write_text(line + "\n")
+    EP.lay_over(eco, [row], lambda *a: None)
+    assert [json.loads(x)["fid"] for x in (eco / "cy-002.jsonl").read_text().splitlines()[1:]] == fids
+    monkeypatch.setattr(Judge, "wrong", ["on land"])
+    with pytest.raises(SystemExit, match="on land"):
+        EP.lay_over(eco, [dict(row, id="other")], lambda *a: None)
+    monkeypatch.setattr(Judge, "wrong", [])
+    with pytest.raises(SystemExit, match="more than"):
+        EP.lay_over(eco, [dict(row, id="many", at=[dict(spot, id=str(i), x=4200.0 + i) for i in range(20)])], lambda *a: None)

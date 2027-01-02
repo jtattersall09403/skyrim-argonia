@@ -2,9 +2,10 @@
 
     ~/.argonia/venv/bin/python newworld/proposals/issue-169/lake_monsters.py          # write lake-monsters.json
     ~/.argonia/venv/bin/python newworld/proposals/issue-169/lake_monsters.py --check  # read it back and prove it
+    ~/.argonia/venv/bin/python newworld/proposals/issue-169/lake_monsters.py --rows   # the rows of ecology_patches.jsonl that lay it, at the built depths
 
 The water and the island are the map's (tools/cloud_data/map/raster/water.png, terrain_shape.carve_islets) and the depths are
-the lake bed's own rule (terrain_shape.BED), so no file of the built world is needed. The proof is not along one line: it is
+the lake bed's own rule (terrain_shape.BED), so the plan needs no file of the built world; `--rows` reads the built bed at every spot and stops where it is too shallow. The proof is not along one line: it is
 the widest gap that any swimmer can find, by any way round, from any other dry land to the island.
 """
 from __future__ import annotations
@@ -71,6 +72,33 @@ def gap(win, pts, isle, town) -> float:
     return round(hi, 1)
 
 
+WHY = ("Dangerous beasts between Truowa and Xal-Bok and all round the island. Owner, #169, 2027-01-01: 'The water areas of lake Ulaish are mostly "
+       "D4 which are probably going to kill you if you swim them (check and make sure we have dangerous lake monsters between truowa and the "
+       "island)'")
+SIZE = {"crocodile": "predator", "swamp-leviathan": "giant", "giant-leech": "insect", "slaughterfish": "small"}   # the lake's roster's
+SHORT = {SMALL: "crocodile", BULL: "bull", LEVI: "leviathan", LEECH: "leech", FISH: "slaughterfish"}
+
+
+def laid(spots: list[dict]) -> list[dict]:
+    """One `place` row a record (tools/newworld/ecology/patch.py), each thing between the built bed and the surface."""
+    from tools.newworld.place.place import World
+    ground, out = World().ground, {}
+    for s in spots:
+        b = s["base"]
+        row = out.setdefault(b, {"op": "place", "id": f"lake-ulaish-{SHORT[b]}", "base": b, "kind": s["kind"], "size": SIZE[s["kind"]],
+                                 "hab": "water-fresh", "at": [], "why": WHY, "by": "creatures lane for the owner, 2027-01-02"})
+        for k in range(s["count"]):
+            # two of a kind at a spot are 4 metres apart; each looks its own way
+            a = 2.4 * k + sum(map(ord, s["id"]))
+            x, y = s["x"] + 280 * k * math.cos(a), s["y"] + 280 * k * math.sin(a)
+            bed = -float(ground(x, y)) / 70
+            if bed < DEEP[b]:
+                raise SystemExit(f"{s['id']}: the built bed is {bed:.1f} m down, {DEEP[b]} needed")
+            row["at"].append({"id": s["id"] + (f"-{k + 1}" if s["count"] > 1 else ""), "x": round(x, 1), "y": round(y, 1),
+                              "z": round(-70 * min(bed / 2, 5), 1), "rz": round(a % 6.283, 3)})
+    return list(out.values())
+
+
 def main() -> int:
     win, off, depth, isle, town = lake()
 
@@ -96,6 +124,9 @@ def main() -> int:
                 out.append(f"{s['id']}: inside Truowa's water")
         return out
 
+    if "--rows" in sys.argv:
+        print("\n".join(json.dumps(x, ensure_ascii=False) for x in laid(json.loads(OUT.read_text())["spots"])))
+        return 0
     if "--check" in sys.argv:
         spots = json.loads(OUT.read_text())["spots"]
     else:

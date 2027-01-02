@@ -42,6 +42,9 @@ everything after it reads. A row is one of:
 - {"op": "foes", "mode": "spacing"}: hostile groups on every road and path of the world, one every `lay_gap_m` of
   wild way, and over the open land at `open_groups_per_km2`, by band D1 to D5 (newworld/sources/
   encounter_spacing.json; tools/newworld/ecology/foes.py; docs/design/ecology.md, Encounter spacing).
+- {"op": "place", "id": NAME, "base": SRC, "kind": K, "size": S, "at": [{"id": ID, "x": X, "y": Y, "z": Z, "rz": R}, ...]}: a
+  creature of that record set at each given spot, as a hostile of its cell's band, its id `set/NAME/ID`. The spots are chosen by
+  a plan that proves them (newworld/proposals/issue-169/lake_monsters.py is one); a spot that the placer's own test fails stops the row.
 
 `swap` and `remove` may name "cells" to act there only. Every row names "why" and "by". With no rows the patched
 ecology is the base, byte for byte.
@@ -73,7 +76,8 @@ OUT = PLUGIN / "ecology"
 PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
 SHARDS = ("", "critters", "harvest", "landing")     # the folders of cy*.jsonl rows, relative to the ecology folder
 BODY = 100.0      # a creature this far under the ground at its x, y is inside it
-OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "unhide", "thicken", "foes", "relook")
+OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "unhide", "thicken", "foes", "relook", "place")
+SINGLE = ("swap", "remove", "place")     # rows that speak of single things: laid over what stands, nothing shared out again
 
 
 def filled(r: dict) -> dict | None:
@@ -108,6 +112,9 @@ def rows(path: Path | None = None) -> list[dict]:
             raise SystemExit(f"{p.name} row {n}: a relabel names its kind and hostile true or false")
         if r["op"] == "replace" and not r.get("cells"):
             raise SystemExit(f"{p.name} row {n}: a replace names its cells")
+        if r["op"] == "place" and not (all(r.get(k) for k in ("id", "base", "kind", "size", "at"))
+                                       and all({"id", "x", "y", "z", "rz"} <= set(a) for a in r["at"])):
+            raise SystemExit(f"{p.name} row {n}: a place names its id, base, kind, size and the spots (id, x, y, z, rz)")
         out.append(r)
     return out
 
@@ -224,13 +231,53 @@ def _landing(shards: dict, r: dict, taken: set, ground=None) -> int:
     return added
 
 
+def _place(shards: dict, actors: dict, taken: set, r: dict, root: Path, ids: dict) -> int:
+    """A creature set at each of row r's spots: an actor of its cell's band, tried by the placer's own test, within the cell's cap.
+    `ids` (the ledger) gives a spot laid before its own form id again, and no id once given to another thing."""
+    from tools.newworld.ecology import place as P, toughness
+    judge, n = P.RowJudge(root), 0
+    stand = [json.loads(ln) for rel, ls in shards.items() if "/" not in rel for ln in ls if ln]
+    here, full = {o["id"] for o in stand}, Counter(tuple(o["cell"]) for o in stand)
+    given, shown = {int(f, 16) for f in taken | set(ids.values())}, {c["id"]: c for c in P.jsonl("region")}
+    for a in r["at"]:
+        ident, cell = f"set/{r['id']}/{a['id']}", (math.floor(a["x"] / 4096), math.floor(a["y"] / 4096))
+        if ident in here:
+            continue
+        c = judge.cells.get((cell[0] // 2, cell[1] // 2), {})
+        band, rel = c.get("danger_band_id"), f"cy{cell[1]:+04d}.jsonl"
+        name = f"{r['base']}@{band}"
+        level = P.band_level(band, r["size"], judge.foe) if band in judge.foe else None
+        if name in actors and actors[name]["level"] != level:
+            name += f"/{r['size']}"
+        if name in actors and not actors[name]["hostile"]:
+            name += ("-" if "/" in name else "/") + "hostile"
+        fid = ids.get(key_of(rel, {"id": ident})) or f"{P.fid_of(ident, given):06X}"
+        o = {"actor": name, "band": band, "cell": list(cell), "cls": "water" if r.get("hab", "").startswith("water") else r.get("cls", "shore"),
+             "fid": fid, "hab": r.get("hab", "water-fresh"), "hostile": True, "id": ident, "kind": r["kind"], "people": False,
+             "region": c.get("region_id"), "rz": a["rz"], "size": r["size"], "x": a["x"], "y": a["y"], "z": a["z"]}
+        act = actors.get(name) or {"name": name, "src": r["base"], "band": band, "level": level, "edid_suffix": P.edid_suffix(name, band),
+                                   "health_mult": P.BAND_HEALTH[band], "kind": r["kind"], "size": r["size"], "hostile": True,
+                                   "damage_bonus": toughness.bonus(r["base"], r["size"], band, toughness.load())}
+        full[cell] += 1
+        bad = judge(o, {name: act}) + ([f"{ident}: its cell holds more than {P.CAP[band]}"] if full[cell] > P.CAP[band] else [])
+        bad += [f"{ident}: no region here"] if o["region"] not in shown else []
+        if bad:
+            raise SystemExit("ecology patch: place: " + "; ".join(bad))
+        actors[name] = act
+        taken.add(fid)
+        shards.setdefault(rel, []).append(json.dumps(o, sort_keys=True))
+        n += 1
+    return n
+
+
 def world_ground():
     """The ground height at (x, y) from the placement's own reader of the world's land (place.py, World)."""
     from tools.newworld.place.place import World
     return World().ground
 
 
-def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str | None = None) -> dict:
+def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str | None = None,
+          ids: dict | None = None) -> dict:
     """The patched shards ({relative path: [line]}), actors and per-row tallies; nothing written. With `prefix_key`
     (prefix_key_of), the state after the rows before the first `foes` row is read from the prefix cache when that key
     holds it, else made and stored there, so a change to the foes rows or their numbers reruns only those rows."""
@@ -312,6 +359,9 @@ def patch(base: Path, pats: list[dict], log=print, ground=None, prefix_key: str 
                 return bool(g) and "z" in o and o["z"] < float(g(o["x"], o["y"])) - BODY
             n.update({f"{k}:added": v for k, v in waylay.lay(shards, actors, taken, Path(base).parents[1], say,
                                                                       r.get("mode", "main"), sunk).items()})
+        elif r["op"] == "place":
+            n["placed"] = _place(shards, actors, taken, r, Path(base).parents[1 if Path(base).parent.name == "placed" else 0], ids or {})
+            say(f"ecology patch: place {r['id']}: {n['placed']} of {r['base']}")
         elif r["op"] == "landing":
             n["added"] = _landing(shards, r, taken, ground)
             say(f"ecology patch: landing {r['marker']}: {n['added']} markers round {len(r['spawners'])} spawner kinds")
@@ -882,7 +932,7 @@ def adopt(log=print) -> None:
 
 
 def over_standing(pats: list[dict]) -> list[dict] | None:
-    """In an edit: the rows no edit has laid yet, when each is a swap or a remove. Such a row names its own things, so it
+    """In an edit: the rows no edit has laid yet, when each is of SINGLE. Such a row names its own things, so it
     is laid over what stands and nothing is shared out again. None outside an edit, or where a new row is of another op."""
     from tools.newworld import edited
     if edited.cells() is None:
@@ -890,20 +940,22 @@ def over_standing(pats: list[dict]) -> list[dict] | None:
     f = PLUGIN.parent / edited.LAID_CREATURES
     laid = {json.dumps(filled(json.loads(x)), sort_keys=True) for x in f.read_text().splitlines() if x.strip()} if f.exists() else set()
     new = [r for r in pats if json.dumps(r, sort_keys=True) not in laid]
-    return new if new and all(r["op"] in ("swap", "remove") for r in new) else None
+    return new if new and all(r["op"] in SINGLE for r in new) else None
 
 
 def rows_over(was: list[dict]) -> list[dict]:
     """This tree's rows that `was` (main's rows) lacks, when main's rows stand unchanged and each new one is a `remove`
-    just before the first foes row or a `swap` after the last row: neither shares anything out, so its result is main's
-    output with those rows laid over it. Anything else raises: it needs its lay."""
+    just before the first foes row, or a row of SINGLE after the last row (a `remove` there takes what the foes rows laid): none shares
+    anything out, so its result is main's output with those rows laid over it. Anything else raises: it needs its lay."""
     now = rows()
     new = [r for r in now if r not in was]
     at = next((i for i, r in enumerate(was) if r["op"] == "foes"), len(was))
-    outs, swaps = [r for r in new if r["op"] == "remove"], [r for r in new if r["op"] == "swap"]
-    if not new or now != was[:at] + outs + was[at:] + swaps:
+    tail = len(now) - next((i for i, r in enumerate(reversed(now)) if r in was), 0) if was else 0
+    outs, last = [r for r in now[:tail] if r not in was], now[tail:]
+    if (not new or now != was[:at] + outs + was[at:] + last or any(r["op"] != "remove" for r in outs)
+            or any(r["op"] not in SINGLE for r in last)):
         raise SystemExit("ecology patch lane --over: the change is not new remove rows just before the first foes row "
-                         "and new swap rows after the last row: run the whole lane")
+                         "and new swap, place or remove rows after the last row: run the whole lane")
     return new
 
 
@@ -920,15 +972,22 @@ def _faults(eco: Path) -> dict:
 
 
 def lay_over(eco: Path, new: list[dict], log=print) -> dict:
-    """New swap and remove rows laid on a standing output in place, every other line left to the byte."""
+    """New rows of SINGLE laid on a standing output in place, every other line left to the byte. The ledger of form ids beside it (an
+    edit's) takes the new things' ids."""
     was = {str(f.relative_to(eco)): f.read_text(encoding="utf-8").splitlines() for f in _shard_files(eco)}
-    got = patch(eco, new, log)
-    idle = [r for r, n in zip(new, got["tally"]) if not n.get("removed") and not n.get("swapped")]
+    fids = FIDS if Path(eco) == OUT else Path(eco).parent / FIDS.name
+    ids = json.loads((fids if fids.exists() else FIDS).read_text()) if fids.exists() or FIDS.exists() else {}
+    got = patch(eco, new, log, ids=ids)
+    idle = [r for r, n in zip(new, got["tally"]) if not n.get("removed") and not n.get("swapped") and not n.get("placed")]
     if idle:
         raise SystemExit("ecology patch: the row takes nothing: " + "; ".join(
             f"{r['op']} {r.get('from') or r['base']} in {r.get('cells', 'every cell')}" for r in idle))
+    placed = {key_of(rel, o): o["fid"] for rel, ls in got["shards"].items() if "/" not in rel for ln in ls if '"id": "set/' in ln
+              for o in [json.loads(ln)]}
+    if placed.keys() - ids.keys() and not fids.is_symlink():
+        fids.write_text(json.dumps({**ids, **placed}, sort_keys=True))
     for rel, lines in got["shards"].items():
-        if lines != was[rel]:
+        if lines != was.get(rel):
             (eco / rel).write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     doc = json.loads((eco / "actors.json").read_text())
     order = [a["name"] for a in doc["actors"] if a["name"] in got["actors"]]
@@ -944,9 +1003,9 @@ def lay_over(eco: Path, new: list[dict], log=print) -> dict:
                    patched=[*man.get("patched", []), *got["tally"]])
         (eco / "manifest.json").write_text(json.dumps(man, indent=1))
     log(f"ecology patch: {len(new)} rows laid over what stands: "
-        f"{sum(n.get('swapped', 0) for n in got['tally'])} swapped, {sum(n.get('removed', 0) for n in got['tally'])} taken out")
-    return {"rows": len(new), "swapped": sum(n.get("swapped", 0) for n in got["tally"]),
-            "removed": sum(n.get("removed", 0) for n in got["tally"])}
+        f"{sum(n.get('swapped', 0) for n in got['tally'])} swapped, {sum(n.get('removed', 0) for n in got['tally'])} taken out, "
+        f"{sum(n.get('placed', 0) for n in got['tally'])} placed")
+    return {"rows": len(new), **{k: sum(n.get(k, 0) for n in got["tally"]) for k in ("swapped", "removed", "placed")}}
 
 
 def main_rows() -> list[dict]:
@@ -964,7 +1023,7 @@ def main_rows() -> list[dict]:
 def early_rows(now: list[dict], was: list[dict]) -> list[dict]:
     """The remove rows new to main that do not stand below every sharing row, just before the first foes row: above
     one, an animal fewer moves the shares of cells far off."""
-    at = max((i for i, r in enumerate(now) if r["op"] not in ("remove", "foes")), default=-1)
+    at = max((i for i, r in enumerate(now) if r["op"] not in ("foes", *SINGLE)), default=-1)
     return [r for r in now[:at] if r["op"] == "remove" and r not in was]
 
 
@@ -991,7 +1050,7 @@ def lane(scratch: Path, log=print, over: bool = False) -> int:
             (scratch / e.name).symlink_to(e.resolve())
     land = any(r["op"] in ("landing", "swarm") for r in rows())
     ground = world_ground() if land else None
-    if over:      # new remove rows alone: main's standing output less those rows, and every check, with no lay
+    if over:      # new rows of SINGLE alone: main's standing output with those rows over it, and every check, with no lay
         new = rows_over(main_rows())
         shutil.copytree((PLUGIN / "ecology").resolve(), scratch / "ecology")
         place.check(scratch), harvest.check(scratch)
@@ -1029,7 +1088,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane"))
     ap.add_argument("--scratch", help="lane: the folder the patched plugin is written to (default ~/.argonia/scratch/eco-lane)")
     ap.add_argument("--over", action="store_true", help="lane: the change is new remove rows just before the foes rows "
-                    "and new swap rows after the last: check main's standing output with those rows over it, laying nothing")
+                    "and new swap, place or remove rows after the last: check main's standing output with those rows over it, laying nothing")
     a = ap.parse_args(argv)
     if a.step == "lane":
         return lane(Path(a.scratch or Path.home() / ".argonia/scratch/eco-lane"), over=a.over)

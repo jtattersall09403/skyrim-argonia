@@ -556,7 +556,7 @@ def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> li
         for ln in f.read_text().splitlines():
             if ln:
                 o = json.loads(ln)
-                if acts.get(o["actor"], {}).get("hostile", True):
+                if acts.get(o["actor"], {}).get("hostile", True) and not o["id"].startswith("set/"):   # set there on purpose
                     foes.append((o["x"], o["y"]))
     res = []
     for name in built(places):
