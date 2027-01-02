@@ -248,8 +248,8 @@ actionPlan:
   use: fight-with-magic
   reason: the same fights by magic
 - skill: Sneak
-  use: sneak-past
-  reason: most of the beasts inside can be passed unseen
+  use: steal
+  reason: the three bottles on Hums-at-Dusk's shelf, for somebody who has no gold for Nedhiel's drinks
 - skill: Alchemy
   use: brew-or-buy-a-potion
   reason: a waterbreathing potion, brewed or bought in Truowa, for somebody who isn't an Argonian
@@ -277,9 +277,10 @@ truth:
   - Walks-at-Low-Water
   where: Xal-Bok
   what: Three of the Unbound stole a boat from under Truowa and rowed to the island to find out how the old people faced what guards the Eye.
-    Nobody stayed with the boat, and it drifted home. Two of them, a man and a woman, forced the front door. Leeches bled him to death on the steps of the first pool. She got up the stair with darts in
-    her and died on the ledge at the top. Walks-at-Low-Water came in alone by a dry crack in the rock at the back of the island, and it fell shut
-    behind him. It brought him out in the yard at the bottom, where a wamasu lives that came in from the lake when it was small. He crept past
+    Nobody stayed with the boat and it drifted home. Two of them, a man and a woman, forced the front door. Leeches bled the man to death on the steps of the first
+    pool. The woman got up the stair with darts in her and died at the top, beside the first tablet. Walks-at-Low-Water came in alone by a dry crack in the rock at the back of the island and it fell shut
+    behind him. It brought him out in the yard at the bottom, where a wamasu lives, the last of the line of two that
+    came in with the lake and that the last keeper put down the drain. He crept past
     it while it slept, into a room with one door, and it lay down across the door. He saw nine warriors carved on the wall with bowls in their
     hands. He tried a clay door with his knife and couldn't get through it. He never found the last tablet, which is under the floor of that room.
     He wrote to Cuts-the-Old-Knot by the beast's light and died there. She never got the letter. She had already
@@ -305,17 +306,22 @@ facts:
     of it.
   from: t1
 - id: fact.mn05.power
-  claim: With the Eye every tree stands full, and with the same Eye every tree is cut off from every other and the sap goes cold in the bowls. The tablets
-    do not say what makes the difference.
+  claim: With the Eye every tree stands full. The carver's own tree showed her that the same Eye can cut every tree off from every other and leave
+    the sap cold in the bowls. The tablets do not say what makes the difference.
   from: t1
 - id: fact.mn05.root
   claim: The Eye lies deep under water, below another house of the old kings', far greater than Xal-Bok, where the roots of all the trees meet
-    in one knot. The old songs call that place the Root, and say that the last king shut it behind a gate under the sea. Nobody living knows where
-    it is.
+    in one knot. The tablet doesn't say where that is.
+  from: t1
+- id: fact.mn05.root-songs
+  claim: The old songs call the place where the roots of all the trees meet the Root, and say that the last king shut it behind a gate under
+    the sea. Nobody living knows where it is.
   from: t1
 - id: fact.mn05.guardian
-  claim: Something enormous, in coils, guards the Eye. It was there before the first carver came. The old songs have a beast at the Root that
-    is older than the kings and lives behind the gate.
+  claim: Something enormous, in coils, guards the Eye. It was there before the first carver came and she never saw a face.
+  from: t1
+- id: fact.mn05.guardian-songs
+  claim: The old songs have a beast at the Root that is older than the kings and lives behind the gate.
   from: t1
 - id: fact.mn05.warriors
   claim: Nine warriors drank Hist sap before they went down to face what guards the Eye, and seven of them died.
@@ -347,8 +353,8 @@ cast:
   knowledge:
     fact.mn05.eye-house: knows
     fact.mn05.eye: suspects
-    fact.mn05.root: knows
-    fact.mn05.draught: suspects
+    fact.mn05.root-songs: knows
+    fact.mn05.guardian-songs: knows
     fact.mn05.aim: knows
     fact.mn05.gideon: knows
   name: Nesh-Deeka
@@ -1017,8 +1023,8 @@ things:
     their tree. The kings asked me to carve that.
 
 
-    The same Eye cut every tree off from the rest. I saw that too. The sap went cold in our bowls. Our young lay in their eggs and wouldn''t wake.
-    Nobody asked me to carve that. I''ve carved it larger.'
+    Then I put my hand on my own tree and it showed me what else the Eye could do. Every tree stood alone. The sap had gone cold in the bowls.
+    The young lay in their eggs and wouldn''t wake. Nobody asked me to carve that. I''ve carved it larger.'
 - id: thing.mn05.carving-root
   kind: thing
   name: Tablet of the Knot
@@ -1040,10 +1046,10 @@ things:
   states:
     all: plain cut stone, always dry. It swings open when its words have been read, and stays open
   text: 'We went down to the roots in a boat. It was lying there before we came. We took the first loop for a ledge and tied the boat to it. Four
-    of us got out and walked. We walked to the end of the lamplight and it was still under our feet. Then it breathed in.
+    of us got out and stood on it with the lamp. Then it breathed in.
 
 
-    It lies in coils round the roots with the Eye in the middle. I''ve carved as much of it as I saw. The kings want me to give it a face. I didn''t
+    It lies between us and the roots. I''ve carved as much of it as I saw. The kings want me to give it a face. I didn''t
     see one and I won''t invent it.'
 - id: thing.mn05.carving-warriors
   kind: thing
@@ -1150,11 +1156,12 @@ things:
   where: inside Xal-Bok, on the steps of the outer washing room, half in the water
   states:
     all: lies there. Leeches bled him
-- id: thing.mn05.dead-ledge
+- id: thing.mn05.dead-stair
   kind: container
   name: Dead Argonian
   source: a dead Argonian woman of the Unbound
-  where: inside Xal-Bok, against the wall at the west end of the ledge, beside the darts that she pulled out of herself
+  where: inside Xal-Bok, on the landing at the head of the first stair, against the wall beside the Tablet of the Jewel, with the darts that she
+    pulled out of herself in her lap
   states:
     all: sits there
 - id: item.mn05.letter-old-knot
@@ -1289,7 +1296,7 @@ dungeons:
   - Somebody who came before they were sent, or who swam, finds all of it the same. Each tablet counts when the player has read its words, whether
     or not they've been sent.
   - Each tablet is the only door to what's beyond it and opens when it's read, so they're always read in the same order and nobody gets past one
-    unread. The Tablet of the Trees and the Tablet of the Knot are under water again whenever the well is
+    unread. The first is at the head of the only stair up from the front door, so it's read before anybody reaches the well and its water. The Tablet of the Trees and the Tablet of the Knot are under water again whenever the well is
     filled past them. That only happens once they've been read.
   - The fifth tablet is past the wamasu, so nobody finishes without beating it. The gates of its yard are shut from the moment the player walks in
     until it's dead, and so are the bars of the slime's room before it. From anywhere else the player can walk back out by the front door, leave it for as long as they like, and come back to find
@@ -1462,7 +1469,7 @@ placements:
     place: outpost-9-m85
     room: The Shore of Xal-Bok
     rule: navmesh
-    need: on the broken jetty of the island, beside the boat, on the side towards Truowa. She waits here, before the lake has come in and after
+    need: on the broken jetty of the island, beside the boat, on the side towards Truowa. She waits here until the player asks for the way back
   enabled: true
 - ref: mark.mn05.front
   kind: marker
@@ -1683,8 +1690,8 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, at the west end of the first
-      ledge. Its picture is a carver cutting one red jewel from the hard sap of a weeping Hist. Laying a hand on it reads it and opens it, so
+    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, at the head of the first stair, where
+      the stair comes out on the ledge over the well. Nobody reaches the well without reading it. Its picture is a tree with drops running down its trunk and under it a woman with something small between her fingers. Laying a hand on it reads it and opens it, so
       nobody gets past it unread
   enabled: true
   readSets: flag.mn05.read-jewel
@@ -1698,8 +1705,8 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, on the far side of the god, past the hatching hall, at low water. In the upper half of its picture every tree is full. Below are the same trees and the same jewel, with every tree cut off
-      from the rest and the sap cold in the bowls. The lower half is the larger. Laying a hand on it reads it and opens it, so nobody gets past it unread
+    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, on the far side of the god, past the hatching hall, at low water. In the upper half of its picture every tree is in leaf. In the
+      lower half, which is the larger, the same trees are bare and each one stands alone. Laying a hand on it reads it and opens it, so nobody gets past it unread
   enabled: true
   readSets: flag.mn05.read-trees
   readCounts: counter.mn05.tablets
@@ -1792,7 +1799,7 @@ placements:
     place: outpost-9-m85
     rule: surface
     need: 'on the shelf behind the last keeper, in the room beside the upper gallery with a slot that looks into the well. He stands there dead and
-      on guard, so nobody reads it without beating him or stealing past. Optional: nothing waits on it'
+      on guard, so nobody reads it without beating him. Optional: nothing waits on it'
   enabled: true
 - ref: thing.mn05.shelf-drink-1
   kind: thing
@@ -1869,7 +1876,7 @@ placements:
     rule: surface
     need: 'on the steps of the outer washing room, half in the water and off to one side of the way down. Optional: nothing waits on him'
   enabled: true
-- ref: thing.mn05.dead-ledge
+- ref: thing.mn05.dead-stair
   kind: thing
   name: Dead Argonian
   base:
@@ -1878,8 +1885,8 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: 'against the wall at the west end of the ledge, two steps from the Tablet of the Jewel, with four darts on the floor beside her. Optional:
-      nothing waits on her'
+    need: 'on the landing at the head of the first stair, against the wall beside the Tablet of the Jewel. Four darts lie in her lap, where
+      they can''t be seen from the stair below her. Optional: nothing waits on her'
   enabled: true
 - ref: item.mn05.letter-old-knot
   kind: thing
@@ -2261,7 +2268,8 @@ clues:
   form: line
   carrier: npc.mn.nesh-deeka
   gives:
-  - fact.mn05.root
+  - fact.mn05.root-songs
+  - fact.mn05.guardian-songs
   supports:
   - c1
 shapeData:
@@ -2862,8 +2870,8 @@ stages:
 - id: 55
   place: outpost-9-m85
   journal: text.journal.mn05.55
-  journalText: The second tablet is a promise and a warning. With the Eye, the carver saw every tree in the marsh stand full. With the same Eye
-    she saw every tree alone, its sap cold, and the hatchlings wouldn't wake. She carved the warning larger, and nothing on the tablet says what
+  journalText: The second tablet is a promise and a warning. With the Eye, the carver saw every tree in the marsh stand full. Her own tree
+    showed her what else the Eye could do. Every tree stood alone with its sap cold and the young wouldn't wake in their eggs. She carved the warning larger, and nothing on the tablet says what
     makes the difference. There's more to read further in.
   learns:
   - fact.mn05.power
@@ -2944,8 +2952,7 @@ stages:
 - id: 65
   place: outpost-9-m85
   journal: text.journal.mn05.65
-  journalText: Something guards the Eye. It was there before the first carvers came. They took one loop of it for a ledge, tied their boat to
-    it, and walked along it to the end of their lamplight. The carver never saw a face, so she gave it none. There's one more great tablet to
+  journalText: Something guards the Eye. It was there before the first carvers came. They took one loop of it for a ledge, tied their boat to it and stood on it until it breathed in. The carver never saw a face, so she gave it none. There's one more great tablet to
     find and read.
   learns:
   - fact.mn05.guardian
@@ -3144,7 +3151,7 @@ stages:
     to find the Root first, use the Eye where it sits to heal the trees, and kill Cuts-the-Old-Knot. Nesh-Deeka has made me a Voh-Vastei, an apprentice
     of the Toh-Reel-Ka. I have the order's armour, two hundred gold, and a key to the Runners' Room, where a chest is mine now. I also have a
     key to her house, and the spare mat there is mine to sleep on. Her one lead is that an "Eye of Argonia" is for sale in Gideon. The rootworm
-    goes there from Helstrom's city tree. When I'm ready, she'll tell me the way.
+    goes there from Helstrom's city tree. When I'm ready, she'll find me a way there.
   onEnter:
   - changeDisposition:
     - npc.mn.nesh-deeka
@@ -3152,6 +3159,8 @@ stages:
   - giveOwnership: thing.mn05.tally-chest
   - giveOwnership: thing.mn05.spare-mat
   learns:
+  - fact.mn05.root-songs
+  - fact.mn05.guardian-songs
   - fact.mn05.aim
   - fact.mn05.gideon
   ending: complete
@@ -3292,7 +3301,9 @@ topics:
   essential: false
   intent: 'Cheeval-Xu, the root-tender at the root landing under the city tree, where the rootworm comes up. Tells: he takes the rootworm''s fares
     here and shows riders where to go down to it. Nesh-Deeka keeps the city''s runners in the Xanmeer, the great stone hall at the far end of
-    the main street: through the Lamp Walk, across the hall, and the east door behind the empty throne, named Runners'' Room. Checks: nothing.
+    the main street. The player leaves the square on its west side, by the assembly''s banner, and follows the Hist Road towards the South Gate. Just before
+    the Xanmeer''s banner Market Street climbs uphill on the right, past the Stew Pot''s board. At the top is the great stone door. They cross the
+    hall along the row of lamps to the empty throne, and the east door behind it is named Runners'' Room. Checks: nothing.
     Does: nothing.'
   new: true
 - id: topic.mn05-report
@@ -3401,7 +3412,7 @@ topics:
   - topic.mn05-told-power
   new: true
 - id: topic.mn05-told-power
-  label: With it the carver saw every tree stand full. With the same Eye she saw every tree alone.
+  label: With it the carver saw every tree stand full. Her own tree showed her that it can leave every tree alone.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3430,11 +3441,12 @@ topics:
     shut it behind a gate under the sea. No song says where it is, and nobody living knows. She asks what else there was. Does: nothing.'
   uses:
   - fact.mn05.root
+  - fact.mn05.root-songs
   replies:
   - topic.mn05-told-guard
   new: true
 - id: topic.mn05-told-guard
-  label: Something lies round it in coils. The carvers took one loop for a ledge. They saw no face.
+  label: Something in coils lies in front of it. The carvers took one loop for a ledge. They saw no face.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -3446,6 +3458,7 @@ topics:
     gate. Nobody living has seen it. She asks how anybody was supposed to get past it. Does: nothing.'
   uses:
   - fact.mn05.guardian
+  - fact.mn05.guardian-songs
   replies:
   - topic.mn05-told-warriors
   new: true
@@ -3503,7 +3516,7 @@ topics:
     an apprentice and the order''s first rank. She gives them the order''s light armour, two hundred gold, a key to the Runners'' Room, where
     the chest by the table is theirs, and a key to her own house, where the spare mat is theirs to sleep on. She has one lead: an "Eye of Argonia"
     is for sale in Gideon, the relic-dealers'' city to the west. Most of those are glass, and she wants to know where this one came from. The
-    rootworm goes there from Helstrom''s city tree. When the player is ready, she''ll tell them the way. Does: sets stage 90.'
+    rootworm goes there from Helstrom''s city tree. When the player is ready, she''ll find them a way there. Does: sets stage 90.'
   uses:
   - fact.mn05.aim
   - fact.mn05.gideon
@@ -4835,7 +4848,7 @@ topics:
     - flag:
       - flag.mn05.walks
       - true
-  intent: 'Nedhiel, beside her boat in the dark. Tells: get in and sit still, and keep your hands out of the water. Does: the screen goes black,
+  intent: 'Nedhiel, beside her boat. Tells: get in and sit still, and keep your hands out of the water. Does: the screen goes black,
     and the player, Nedhiel and the boat are on the broken jetty at Xal-Bok; from stage 20 to 30, sets stage 40.'
   grants:
   - fadeToBlack:

@@ -18,7 +18,7 @@ The lake monsters are measured against the lake bed's rule, not against the buil
 3. Make the landing for Nedhiel's boat on that side, with a dry walk from it to the door. Source: the record's `quest_needs`, asked by mn05.
 4. Take the wild plants and creatures off the ground that the pyramid covers (skills `world-plants`, `world-creatures`).
 5. Build the inside from `drowned-xanmeer` to the dungeon lane's design (`newworld/sources/dungeons/outpost-9-m85.json`). The mn05 needs are the five tablets, each of them a door that opens when it's read, the four smaller things to read, the jar, the three dead Unbound and the letter.
-6. Try the five things below, in order, on test pieces. Then make the fourteen that follow. The design has every one of them under "Can we build it?", with a plainer version of each but the lining.
+6. Try the six things below, in order, on test pieces. Then make the fourteen that follow. The design has every one of them under "Can we build it?", with a plainer version of each but the lining.
 
 **The trials, in this order:**
 
@@ -26,11 +26,25 @@ The lake monsters are measured against the lake bed's rule, not against the buil
 |---|---|---|---|
 | 1 | **The smooth lining:** a wall marked as moving scenery, with somebody climbing at it with our climbing mod, dry and swimming | Nobody gets round the god, the raft, the nests' stage, the slime or the yard | The house isn't begun. Tell the lead |
 | 2 | **The lever block:** a lever, and a floor that's stood on, each working a gate through our own builder | Both levers, puzzles 2 and 7 and the yard's gates. Every dungeon needs it | It's made before anything else |
-| 3 | **Water switched on beside the player** behind a shutter, with the god and the raft, and a save and a load half way. Does swimming follow the sheet? | The three heights, in the well and the halls that it fills | Slide the one sheet behind the same shutter, as Nchardak does |
+| 3 | **Water switched on beside the player** behind a shutter, with the god and the raft, and a save and a load half way. Does swimming follow the sheet? Then the ring behind his eyes: the god at the brim is switched on before the player lands on him through the ring's door | The three heights, in the well and the halls that it fills | Slide the one sheet behind the same shutter, as Nchardak does |
 | 4 | **The wamasu leaves the fight** at 660 health, walks to its hole and comes out again | The second stage | It waits in the hole from the start, and the clay brings it out with 495 health for each of two stages |
 | 5 | **The wamasu's turning blows:** does it choose them when somebody's at its side, and is its shock doubled in the wet? | How hard the fight is | The two strikes with shock, and a wet floor that costs a little health each second |
+| 6 | **The leeches** follow somebody out of the water onto steps and go back in after them | Puzzle 1's pool, the flooded room and the foot of the well | They start on the steps, out of the water |
 
 **What has to be made, fourteen things:** ten models (the god with his crest, the lining, the raft, the bowl, the nest, the picture floor, the clay whole and broken, the slab that's all five tablets, the nine warriors standing and lying down, the maul's head), three scripts (A the water and what goes with it, B the clay that breaks, C the wamasu's stages) and the lever block. The lining and the lever block are for every dungeon.
+
+**To be read or measured before the room that needs it is built:**
+
+| What | For |
+|---|---|
+| How long the bowl's gate takes to close | Puzzle 2. The gate is 8 metres from the bowl, just over a second at a sprint. If it takes more than a second to close, the bowl goes further back |
+| On the model: how much of the archer shows over her nest's rim from the gate and from the floor, and that her line through the gate covers the east half of the bowl and not the west | Puzzles 2 and 3 |
+| On the model: what can be seen of the gallery's floor through his eyes. Widen the eyes if the whole picture doesn't show | Puzzle 6 |
+| On the model: that a straight line from the raft room's top step to the priest's ledge ends at the rock or at him (Whirlwind Sprint) | Puzzle 5 |
+| How deep the water has to be to break a fall of 25 metres | The jump from the ledge at low |
+| What the slime's and the wamasu's blows look like, by watching each one | The "looks like" columns in the design, which the page's advice rests on |
+
+**Who works what.** The lever block runs the bowl (a space over its west half, five seconds, then the swap to the full bowl with the gate left up), the worn step beyond that gate, and the archer's move to the bend. Script A runs the raft and its rope, which is part of the raft's model in two states, taut and slack. The knot can be pressed only once the player has stood at the flooded room's gate with the water high, which is another space for the lever block.
 
 **What's held already:** the necklace for breathing water in the dry store is Skyrim's `EnchNecklaceWaterbreathing` (`0FC067`) under our name. The one under the picture's stone is `EnchNecklaceResistShock`: read each strength's figure in the records and take the one nearest to a third. Two sets of abilities on the mod's creatures haven't been read (the voriplasm's "Flame Atronach abilities" and the wamasu's "Frost Atronach abilities"), and they come off our copies.
 

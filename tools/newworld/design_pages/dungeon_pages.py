@@ -15,6 +15,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -27,6 +28,9 @@ ATLAS = PLAY / "atlas.js"                                                       
 PASSED = ("reviewed", "built")
 KINDS = ("plain", "small puzzle", "Dark Souls", "major", "stealth")
 STATUS = {"built": "This dungeon is built in the game.", "reviewed": "This is a finished design. Nothing of it is built in the game yet."}
+ENDS, GETS = ("How it ends",), ("What you get", "What you win")                  # what every page says of its dungeon before the walk through it begins
+READ = """const [core, map, words, id] = process.argv.slice(1); globalThis.Paper = require(core); require(map); require(words); const d = DESIGNS[id];
+console.log(JSON.stringify({ parts: d.parts, stops: d.stops.map(s => ({ name: s.name, stages: s.stages || [], said: [s.text, s.answer, s.then].filter(Boolean).join(" ") })) }));"""
 FONTS = "https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+English:ital@0;1&display=swap"
 
 
@@ -53,6 +57,29 @@ def faults(place: str, card: dict, root: Path = ROOT) -> list[str]:
     out += [f"{place}: page: no file at {x}" for x in files(card) if not (root / x).is_file()]
     if not out and Path(p["map"]).name != Path(p["words"]).name:
         out.append(f"{place}: page: map and words have the same file name, the dungeon's id")
+    return out + ([] if out else untold(place, card, root))
+
+
+def untold(place: str, card: dict, root: Path = ROOT) -> list[str]:
+    """What the reader is never told: how it ends, what they get, and each stage of a major dungeon's boss (`stages` on its place: the words that each one begins with, in order)."""
+    if not shutil.which("node"):
+        return []
+    p = card["page"]
+    r = subprocess.run(["node", "-e", READ, *(str((root / f).resolve()) for f in (PLAY / "core.js", p["map"], p["words"])), Path(p["map"]).stem], capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        return [f"{place}: page: it can't be read: {(r.stderr.strip().splitlines() or ['no reason given'])[-1]}"]
+    page = json.loads(r.stdout)
+    told = {head for head, words in page["parts"] if words.strip()}
+    out = [f"{place}: page: no part is headed '{heads[0]}'" for heads in (ENDS, GETS) if not told & set(heads)]
+    if card["kind"] == "major" and not any(len(s["stages"]) > 1 for s in page["stops"]):
+        out.append(f"{place}: page: no place has the boss's `stages`, and a major dungeon's boss has at least two")
+    for s in page["stops"]:
+        at = 0
+        for stage in s["stages"]:
+            at = s["said"].find(stage, at) + 1
+            if not at:
+                out.append(f"{place}: page: '{s['name']}' doesn't tell its stage '{stage}', or tells it out of order")
+                break
     return out
 
 

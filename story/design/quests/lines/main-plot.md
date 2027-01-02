@@ -322,8 +322,9 @@ swim it, though large things live in that water.
 the lake. Water is part of how it works. What the player learns there they learn by finding it and reading it. Each
 great tablet has words as well as its picture, each in its own place, and the quest moves on as each one is read:
 
-1. *What the Eye is.* A carver cuts one red jewel from the hard sap of a weeping Hist.
-2. *What it can do.* With the Eye, every tree stands full. With the same Eye, every tree is cut off from every other and the sap goes cold in the bowls.
+1. *What the Eye is.* A carver cut one red jewel from the hard sap of a weeping Hist. It's at the head of the first stair, before anybody can reach the well.
+2. *What it can do.* With the Eye, every tree stands full, and the carver saw that. Her own tree showed her the rest: the same Eye can cut every tree off from
+   every other and leave the sap cold in the bowls. Nobody has seen that happen.
    The carvings don't say what makes the difference. They're a promise and a warning, and the warning is the larger.
 3. *What sort of place it's in.* Deep under water, below another house of the old kings', far greater than Xal-Bok, where
    the roots of all the trees meet in one knot. Nothing says where.
@@ -335,7 +336,7 @@ great tablet has words as well as its picture, each in its own place, and the qu
    put back. They'll need far more than they have. The jar and the letter are there for whoever looks. Nothing in the quest waits on them or points to them.
 
 The pictures and the words are cut in great slabs of plain stone. Each slab is the only door to what's beyond it, and opens when it's read, so nobody
-gets past one unread.
+gets past one unread. The first stands at the only way to the well, so nobody can jump past it into the water either.
 
 A wooden serpent god floats in a square well in the middle of the house. The player raises and lowers the water to bring his mouth to a floor,
 walks in there and out at his back, and later goes over the top of his head and down his throat. The old priests had people walk through him so that

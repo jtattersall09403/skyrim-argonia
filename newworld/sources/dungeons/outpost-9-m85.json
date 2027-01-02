@@ -5,7 +5,7 @@
  "design": "newworld/proposals/issue-169/paper/xalbok/design.md",
  "friend": "You walk in through a wooden god's mouth and out at his back. The last door is over the top of his head.",
  "does": "They set the height of the water in a great well. The god who floats in it is the only bridge, so they walk through him, over him and down inside him.",
- "idea": "A floating god is the only bridge in the house. Pull a lever and he comes to your floor, pull it again and he goes down one. Wood floats, and clay keeps things shut until it's broken.",
+ "idea": "A floating god is the only bridge in the house. Pull a lever and he comes to your floor, pull it again and he goes down one. Wood floats, and clay seals things until it's broken.",
  "tricks": [
   "A flooded room with no other door. The way in is under the water.",
   "A bowl holds a gate open only while somebody stands in it. Water just misses its rim. Stand on that side and the bowl tips under the water and fills.",
@@ -15,7 +15,7 @@
   "A floor of two hundred stones is a picture, which you can only see by looking out through the god's eyes. One stone of it is wrong.",
   "Weight on a worn floor keeps a gate shut, first a dead man's weight and then yours. Go round the wall on the roots.",
   "A bolt is out of reach below bars in the god's mouth. The water under it is the water he floats in, so swim in between his coils.",
-  "At the brim his mouth meets a blank wall. The top of his head is level with the ledge, and there's a gap in his crest.",
+  "At the brim his mouth meets a blank wall. The top of his head is level with the ledge and his crest is two rows with a way in between them.",
   "A fainter path leaves the worn line on his head and goes to a side doorway with the key.",
   "Break a clay egg over a barred hole and a key falls down a shaft. You've already been in the room that it lands in.",
   "He's hollow. When he sits on the drain the water inside him runs away, so let him down and climb down his throat.",
@@ -65,7 +65,7 @@
  ],
  "differs": {
   "gemin": "In Gemin the sound of water hides you from things that hunt by hearing. Here nothing listens. Water carries a god from floor to floor, and he's your bridge.",
-  "imperial-ruin-22-m105": "Fort Blackdoor is about guards, where they look and when they turn. Here you work out what will float and what the water is leaning on.",
+  "imperial-ruin-22-m105": "Fort Blackdoor is about guards, where they look and when they turn. Here you work out what will float and where the water has to be.",
   "mine-m17-m112": "The Ninth Shaft is smugglers in a mine, then a valley in daylight. Here everybody's dead, and everything hangs round one well that you cross at three heights.",
   "outpost-1-m75": "The Bled Root has the same rooms in two years, joined by cups. Here there's one time and one great thing that moves. Later tower designs with water going up and down a shaft have to differ from this.",
   "sunken-ruin-30-m101": "In Sunstone Spire you move a light that kills and keep out of it. Here you move water, and get inside the thing it carries. A later wamasu in wet halls has to differ from this one."

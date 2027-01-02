@@ -39,8 +39,9 @@ event in the race's own record (BEASTS, and `skyrim-measured.md` in the same fol
 chooses, unless `changed` names it, which says that we give it a chance on the record. `hides` is the room or rooms ([...], by their names in `boxes`) where it has to
 fit out of sight, and it's refused if its measured body is longer, wider or higher than the room.
 
-`puzzles` proves that each puzzle is one: [{"no": 1, "do": an act or a room, "clue": "the room the clue is in", "light": "what lights it", "wrong": "what fails first", "under": "dive", "stops": "what stops somebody who walks at everything and presses it"}, ...].
-It's refused if what it asks can be left out, if the clue is in the dark, if nothing fails first, or if more than two have the same thing underneath them.
+`puzzles` proves that each puzzle is one: [{"no": 1, "do": an act or a room, "clue": "the room the clue is in", "light": "what lights it", "wrong": "what fails first", "under": "dive", "stops": "what stops somebody who walks at everything and presses it",
+"asks": the act or room where the question is first met, "answer": the act or room that answers it (`do`, if it isn't given)}, ...].
+It's refused if what it asks can be left out, if the clue is in the dark, if nothing fails first, if the answer can be had before the question has been met, or if more than two have the same thing underneath them.
 
 `locks` proves that nobody picks their way past one: [[a, b, "key only" or "plain", what the key sets in the state], ...]. A plain one is played again standing open, and is refused if
 something that's needed can then be left out. The check says so when a dungeon that is played leaves out one of these lists."""
@@ -208,6 +209,18 @@ def without(d, name):
         return bool(finishing(d, explore(d | {"links": [link for link in d["links"] if name not in link[:2]]})))
 
 
+def early(d, asks, answer):
+    """Whether the answer, an act or a room, can be had by somebody who has never met the question. None if the question is neither an act nor a room."""
+    d = d | {"acts": [a | {"once": True} if a["do"] == answer else a for a in d["acts"]]}   # an act that's done once is remembered
+    if any(a["do"] == asks for a in d["acts"]):
+        nexts = explore(d, asks)
+    elif any(asks in link[:2] for link in d["links"]):
+        nexts = explore(d | {"links": [link for link in d["links"] if asks not in link[:2]], "acts": [a for a in d["acts"] if a["at"] != asks]})
+    else:
+        return None
+    return any(answer == at or answer in done for at, _, done in nexts)
+
+
 def unpuzzling(d):
     """The puzzles that can be left out, have their clue in the dark or no wrong idea, or ask for the same thing as two others."""
     out, under = [], {}
@@ -224,6 +237,12 @@ def unpuzzling(d):
             out.append(f"{name} has no wrong idea that fails first")
         if not p.get("stops"):
             out.append(f"{name} doesn't say what stops somebody who walks at everything and presses it")
+        if not p.get("asks"):
+            out.append(f"{name} doesn't say where its question is first met (`asks`)")
+        elif (soon := early(d, p["asks"], p.get("answer", p["do"]))) is None:
+            out.append(f"{name}: '{p['asks']}' is neither an act nor a room")
+        elif soon and p["asks"] != p.get("answer", p["do"]):
+            out.append(f"{name} can be answered before its question has been met: '{p.get('answer', p['do'])}' without '{p['asks']}'")
         under.setdefault(p.get("under"), []).append(str(p["no"]))
     return out + [f"puzzles {', '.join(nos)} all come down to the same thing: {what}" for what, nos in under.items() if what and len(nos) > 2]
 

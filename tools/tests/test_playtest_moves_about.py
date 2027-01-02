@@ -229,7 +229,7 @@ def house(rec, at=1):
 
 def test_a_tablet_is_read_at_once_moves_the_quest_and_is_the_door_to_what_is_beyond():
     g = house(R.load(REPO / "newworld/story/quests/main/mn05.yaml"), at=2)
-    assert "Nobody comes now" in g.do("read scroll") and g.s["stage"] == 40     # optional: no stage waits on it
+    assert "Nobody breathes in this house now" in g.do("read scroll") and g.s["stage"] == 40     # optional: no stage waits on it
     g.do("try 'lay a hand on the slab'")
     assert "still shut" in g.do("on")
     assert "seemed to look at me" in g.do("read tablet of the jewel")

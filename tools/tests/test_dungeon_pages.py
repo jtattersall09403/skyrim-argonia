@@ -53,6 +53,34 @@ def test_a_passed_design_with_no_page_is_a_fault(tmp_path):
     assert [f for i, c in ALL.items() for f in D.faults(i, c)] == []
 
 
+@pytest.mark.skipif(not shutil.which("node"), reason="node is not here")
+def test_a_page_tells_how_it_ends_what_you_get_and_every_stage_of_the_boss(tmp_path):
+    (tmp_path / D.PLAY).mkdir(parents=True)
+    (tmp_path / D.PLAY / "core.js").write_text("module.exports = {}")
+    for d in ("map", "page"):
+        (tmp_path / d).mkdir()
+    (tmp_path / "map/a.js").write_text("")
+    def said(parts, stop, kind="major"):
+        (tmp_path / "page/a.js").write_text(f"globalThis.DESIGNS = {{ a: {{ parts: {json.dumps(parts)}, stops: [{json.dumps({'name': 'The yard', 'text': 'It runs.', **stop})}] }} }};")
+        return D.faults("a", {"kind": kind, "state": "designed", "page": {"map": "map/a.js", "words": "page/a.js"}}, tmp_path)
+    parts, stages = [["How it ends", "You leave."], ["What you win", "A sword."]], ["It runs", "Then it swims"]
+    assert said(parts, {"then": "Then it swims.", "stages": stages}) == []
+    assert said(parts, {}, "plain") == []
+    assert "'How it ends'" in said(parts[1:], {}, "plain")[0] and "'What you get'" in said(parts[:1] + [["What you get", " "]], {}, "plain")[0]
+    assert "has the boss's `stages`" in said(parts, {"then": "Then it swims."})[0]
+    assert "doesn't tell its stage 'Then it swims'" in said(parts, {"stages": stages})[0]
+    assert "out of order" in said(parts, {"then": "Then it swims.", "stages": stages[::-1]})[0]
+    (tmp_path / "page/a.js").write_text("nonsense(")
+    assert "can't be read" in D.faults("a", {"kind": "plain", "state": "designed", "page": {"map": "map/a.js", "words": "page/a.js"}}, tmp_path)[0]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node is not here")
+def test_the_viewer_hides_nothing_that_has_no_answer_to_wait_for():
+    line = next(x for x in (D.ROOT / D.PLAY / "view.js").read_text().splitlines() if x.startswith("const atOnce"))
+    r = subprocess.run(["node", "-e", line + "\nconsole.log(JSON.stringify([atOnce({ text: 'a', then: 'b' }), atOnce({ text: 'a', answer: 'c', then: 'b' }), atOnce({ text: 'a' })]))"], capture_output=True, text=True, timeout=60)
+    assert json.loads(r.stdout) == [["a", "b"], ["a"], ["a"]], r.stderr
+
+
 def test_a_change_to_anything_a_passed_design_shows_makes_the_atlas_owed(tmp_path):
     from tools.newworld import atlas_state
     def write(rel, text):

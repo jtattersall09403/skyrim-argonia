@@ -99,7 +99,7 @@ Tall steps of dark wet stone go up from the grass, each smaller than the last. A
 
 Built custom from the kits Xanmeer stone: towns that are lived in with its the stepped foot, the bowl, the eye and its door and Drowned Xanmeer with its the halls below the lake. <!-- place_design:outpost-9-m85 -->
 
-It promises the player: Unique item: the bronze maul, one-handed, which breaks red clay, inside the slime two thirds of the way through; Unique item: the sword of one of the nine warriors, one-handed, with lightning in its blade from the wamasu that slept on it, in the wamasu's nest; Lesser treasure: a necklace that lets its wearer breathe water, with potions, in the dry store. <!-- place_give:outpost-9-m85/0; place_give:outpost-9-m85/1; place_give:outpost-9-m85/2 -->
+It promises the player: Unique item: the bronze maul, one-handed, which breaks red clay, on the block of stone that the slime lies round, two thirds of the way through; Unique item: the sword of one of the nine warriors, one-handed, with lightning in its blade from the wamasu that slept on it, in the wamasu's nest; Lesser treasure: a necklace that lets its wearer breathe water, with potions, in the dry store. <!-- place_give:outpost-9-m85/0; place_give:outpost-9-m85/1; place_give:outpost-9-m85/2 -->
 
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is wild (band 2 of 5, foes about level 10); the calmest way in crosses wild ground; its loot is of the wild band. Crocodiles and swamp leviathans hunt in the lake all round it. Traps and beasts wait inside. <!-- place_note:outpost-9-m85/dangers --> <!-- place_law:outpost-9-m85; place_danger:outpost-9-m85 -->
 
