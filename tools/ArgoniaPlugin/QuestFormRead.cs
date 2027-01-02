@@ -776,6 +776,24 @@ static class QuestFormRead
         {
             // the player's sleep, theft or a timer: ARG_AliasEffects on an alias of the player, its rows the stage from its prerequisite
             var fa = vm.Aliases.FirstOrDefault(x => x.Property.Alias == pa.ID) ?? throw No($"{pa.Name}: an alias of the player with no trigger");
+            if (fa.Scripts.Count == 1 && fa.Scripts[0].Name == QuestForm.CastBesideScript)
+            {
+                // a cast beside a person (QuestForm.Triggers): its school, the person, and the number it sets
+                var bp = fa.Scripts[0].Properties;
+                foreach (var p in bp) if (p.Name is not ("Op" or "What" or "Num" or "On" or "School" or "Beside" or "Reach")) throw No($"{pa.Name}: property {p.Name}");
+                var br = Arrays(bp, e);
+                if (br.Count != 1 || br[0].Op != QuestForm.Op.SetNumber || br[0].Num != 1
+                    || bp.OfType<IScriptIntPropertyGetter>().FirstOrDefault(p => p.Name == "On")?.Data != QuestForm.AliasOnCastBeside
+                    || bp.OfType<IScriptFloatPropertyGetter>().FirstOrDefault(p => p.Name == "Reach")?.Data != QuestForm.CastBesideReach)
+                    throw No($"{pa.Name}: a cast beside a person whose row is not a number set, or whose reach is not {QuestForm.CastBesideReach}");
+                var bs = bp.OfType<IScriptStringPropertyGetter>().FirstOrDefault(p => p.Name == "School")?.Data ?? throw No($"{pa.Name}: a cast with no school");
+                var bw = RefName(bp.OfType<IScriptObjectPropertyGetter>().FirstOrDefault(p => p.Name == "Beside")?.Object.FormKey ?? throw No($"{pa.Name}: a cast beside nobody"), pa.Name!);
+                var bnum = Name("number", br[0].What);
+                var bl = trigLabels.FirstOrDefault(p => p[1] == "castbeside" && p[2] == bw && p[3] == bs && p[4] == $"number={bnum}") ?? throw No($"a cast beside {bw} has no label");
+                if (pa.Name != $"player:{bl[0]}") throw No($"{pa.Name}: not the alias of trigger {bl[0]}");
+                triggers.Add(new JsonObject { ["id"] = bl[0], ["kind"] = "cast", ["ref"] = bw, ["school"] = bs, ["number"] = bnum, ["beside"] = true });
+                continue;
+            }
             if (fa.Scripts.Count != 1 || fa.Scripts[0].Name != QuestForm.AliasScript) throw No($"{pa.Name}: an alias of the player whose scripts are not one trigger");
             var ps = fa.Scripts[0];
             var on = ps.Properties.OfType<IScriptIntPropertyGetter>().FirstOrDefault(p => p.Name == "On")?.Data ?? 0;

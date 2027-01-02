@@ -382,6 +382,12 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   gated on, or the stage.
   Measured: MG01's spell test sits on quest alias scripts (`MG01StoneScript` on `MG01GateAlias`, `MG01NiryaScript` on
   `MG01NiryaAlias` and `MG01FaraldaAlias`), the spells as alias script properties, never on the person's base.
+- **A spell cast beside a person** (`spellCastBeside`, a `cast` trigger with `beside`). For a person who asks to be shown a
+  school of magic whose spells never land on them: a summoned creature, a bound weapon. `ARG_AliasCastBesideEffects` on an
+  alias of the player of the quest's own hears `OnSpellCast`, reads the school of the spell's first effect (SKSE's
+  `GetNthEffectMagicEffect`) and, with the player within 1,000 units of the person, sets the number a line is gated on.
+  Precedent: `MQ104PlayerScript` and `MGBridgePlayerQuest` hear the player's casts by `OnSpellCast` on the player's alias.
+  A scroll is no test of the player's own skill and sets nothing (the event's form is no Spell).
 - **A quest found at its site** (station 27). The quest runs from the game's start at a hidden stage 0; a take of its
   thing or the death of its creature there sets its first shown stage. No giver, no story manager.
 - **The player's first theft starts a quest** (`theft` trigger; station 31). The quest runs from the game's start at

@@ -33,7 +33,7 @@ MORNING, EVENING = 10, 20
 STATE_TERMS = {"all", "any", "not", "questStage", "stageEverReached", "hasItem", "flag", "counterAtLeast", "npcAlive",
                "yielded", "takenInSight", "hasKind"}
 COND_TERMS = {"all", "any", "not", "topicHeardFrom", "hasItem", "goldAtLeast", "skillAtLeast", "npcAlive",
-              "questStage", "stageEverReached", "flag", "objectiveComplete", "counterAtLeast", "spellCastNear",
+              "questStage", "stageEverReached", "flag", "objectiveComplete", "counterAtLeast", "spellCastNear", "spellCastBeside",
               "placeEntered", "sequenceStruck", "sequenceWrong", "yielded", "takenInSight",
               "speakerAt", "hasKind"}
 ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "removeGold", "setFlag", "enableRef",
@@ -643,7 +643,7 @@ class Game:
             return s["items"].get(args[0], 0) >= (args[1] if len(args) > 1 else 1)
         if k == "counterAtLeast":
             return s["counters"].get(args[0], 0) >= args[1]
-        if k in ("goldAtLeast", "skillAtLeast", "spellCastNear"):
+        if k in ("goldAtLeast", "skillAtLeast", "spellCastNear", "spellCastBeside"):
             if lenient:
                 return True
             if self.word is None:

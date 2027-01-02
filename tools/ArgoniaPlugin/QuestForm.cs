@@ -89,6 +89,9 @@ static class QuestForm
     // a cast trigger's alias: ARG_AliasEffects with OnMagicEffectApply, on no other alias (a cloak's pulse queues a stack on every
     // alias that handles the event)
     public const string CastScript = "ARG_AliasCastEffects";
+    // a cast-beside trigger's alias, one of the player: ARG_AliasEffects with OnSpellCast, any spell of a school cast near a person
+    public const string CastBesideScript = "ARG_AliasCastBesideEffects";
+    public const float CastBesideReach = 1000;
     // an entry trigger's box: ARG_AliasEffects with OnTriggerEnter, its rows run each time the player comes in
     public const string EntryScript = "ARG_AliasEntryEffects";
     public static readonly string FormIdsPath = Environment.GetEnvironmentVariable("QUESTFORM_IDS") ?? "plugin/questform-formids.json";
@@ -111,7 +114,7 @@ static class QuestForm
     public static P3Float Box() => new(2 * ZoneHalf, 2 * ZoneHalf, 2 * ZoneHalfHeight);
     // ARG_AliasEffects's On: the event its rows run on (its death when left out); a take, use or read with an `until`
     public const int AliasOnTake = 1, AliasOnActivate = 2, AliasOnRead = 3, AliasOnCast = 4, AliasOnYield = 5,
-        AliasOnWake = 6, AliasOnTheft = 7, AliasOnTimer = 8, AliasOnOpen = 9, AliasOnEnter = 10;
+        AliasOnWake = 6, AliasOnTheft = 7, AliasOnTimer = 8, AliasOnOpen = 9, AliasOnEnter = 10, AliasOnCastBeside = 11;
     // the triggers on the player's own alias (a forced reference to the player): the event, by the form's kind
     public static readonly Dictionary<string, int> PlayerTriggers = new() { ["wake"] = AliasOnWake, ["theft"] = AliasOnTheft, ["timer"] = AliasOnTimer };
     public const string PowerScript = "ARG_PowerEffects", AllyAlias = "ally";
@@ -2592,6 +2595,24 @@ static class QuestForm
                 if (!cr.Npc) throw c.No("trigger", $"{id}: a spell is cast on a person");
                 var school = S(t, "school");
                 if (!Schools.Contains(school)) throw c.No("vocabulary", $"{id}: no school {school}");
+                if (t.TryGetProperty("beside", out var bs) && bs.GetBoolean())
+                {
+                    // any spell of the school cast near the person, a summoning or a bound weapon among them (neither lands on
+                    // them): ARG_AliasCastBesideEffects on an alias of the player of its own; its row sets a number
+                    var bn = S(t, "number");
+                    var ba = new QuestAlias { ID = c.Ids.Alias(b.Qid, $"player:{id}"), Type = QuestAlias.TypeEnum.Reference, Name = $"player:{id}" };
+                    ba.ForcedReference.SetTo(Player);
+                    b.Q.Aliases.Add(ba);
+                    var be = new ScriptEntry { Name = CastBesideScript };
+                    be.Properties.AddRange(Arrays([new Row(Op.SetNumber, Number(c, bn), 1)]));
+                    be.Properties.Add(QuestKit.Int("On", AliasOnCastBeside));
+                    be.Properties.Add(new ScriptStringProperty { Name = "School", Data = school });
+                    be.Properties.Add(QuestKit.Obj("Beside", cr.Placed));
+                    be.Properties.Add(new ScriptFloatProperty { Name = "Reach", Data = CastBesideReach });
+                    b.AliasScripts[ba.ID] = [be];
+                    b.Labels.Add($"trigger={id}|castbeside|{cr.Id}|{school}|number={bn}|-1|-1|");
+                    continue;
+                }
                 var ce = new ScriptEntry { Name = CastScript };
                 List<Row> crow = So(t, "number") is { } num ? [new Row(Op.SetNumber, Number(c, num), 1)]
                     : [new Row(Op.IfStageDone, b.Q.FormKey, I(t, "prerequisite")), new Row(Op.SetStageIfRunning, b.Q.FormKey, I(t, "sets"))];

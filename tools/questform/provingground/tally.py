@@ -71,7 +71,8 @@ REF_OPS = {"switch_on", "switch_off", "lock_door", "unlock_door", "give_ownershi
 GATE_OF = {"questStage": "gate.stage", "stageEverReached": "gate.stage", "flag": "gate.number",
            "counterAtLeast": "gate.number", "factionRankAtLeast": "gate.rank", "hasItem": "gate.item",
            "goldAtLeast": "gate.gold", "skillAtLeast": "gate.skill", "npcAlive": "gate.alive",
-           "dispositionAtLeast": "gate.regard", "raceIs": "gate.race", "sexIs": "gate.sex", "spellCastNear": "gate.cast"}
+           "dispositionAtLeast": "gate.regard", "raceIs": "gate.race", "sexIs": "gate.sex", "spellCastNear": "gate.cast",
+           "spellCastBeside": "gate.cast-beside"}
 
 
 def _one(c):

@@ -320,13 +320,16 @@ class Compiler:
                 self.refuse("dispositionAtLeast", where, f"regard is Skyrim's relationship rank, -{REGARD} to "
                             f"{REGARD}: ask for 1 to {REGARD}")
             return [{"is": "regard_at_least", "ref": self.use(a[0], where), "value": int(a[1])}]
-        if term == "spellCastNear":            # a spell of a school cast on the person: a cast trigger sets a number
+        if term in ("spellCastNear", "spellCastBeside"):    # a spell of a school cast on the person, or (a summoning,
+            # a bound weapon) anywhere beside them: a cast trigger sets a number
             sk, npc = skill_of(str(a[0])), self.use(a[1], where)
             if sk not in ("Alteration", "Conjuration", "Destruction", "Illusion", "Restoration"):
                 self.refuse(term, where, f"{a[0]} is no school of magic")
                 return []
-            num = f"cast.{self.qid.rsplit('.', 1)[-1]}.{npc.rsplit('.', 1)[-1]}.{sk.lower()}"
-            self.casts[num] = {"id": f"cast.{npc}.{sk.lower()}", "kind": "cast", "ref": npc, "school": sk, "number": num}
+            beside = term == "spellCastBeside"
+            num = f"cast.{self.qid.rsplit('.', 1)[-1]}.{npc.rsplit('.', 1)[-1]}.{sk.lower()}{'.beside' if beside else ''}"
+            self.casts[num] = {"id": f"cast.{npc}.{sk.lower()}{'.beside' if beside else ''}", "kind": "cast", "ref": npc,
+                               "school": sk, "number": num} | ({"beside": True} if beside else {})
             return [{"is": "number_compare", "number": num, "op": "=", "value": 1}]
         if term in ("raceIs", "sexIs"):
             return [{"is": "race_is" if term == "raceIs" else "sex_is", "value": a[0]}]

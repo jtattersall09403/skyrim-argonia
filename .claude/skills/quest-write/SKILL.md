@@ -162,8 +162,9 @@ general.md's table of dramatic jobs, not scripted. The rules below say how each 
    - `sequenceStruck` [thing, thing, ...]: things struck (activated) in that order move the quest (a chime door); its
      `sequenceWrong` [the same things], from the same stage, moves it to the stage a wrong strike starts (the dead
      woken), and the order starts again; that stage's own `sequenceStruck` successor is the same sequence, still open.
-   - `spellCastNear` [school, person] on a topic's `when`: the line waits for a spell of that school cast at the
-     person; only spells that land on them count, not a self-cast.
+   - A spell as the test, on a topic's `when`: `spellCastNear` [school, person] waits for a spell of that school that lands
+     on the person (a calm, a ward, a bolt); `spellCastBeside` [school, person] waits for any spell of the school cast near
+     them, for a school whose spells land on nobody (a summoning, a bound weapon). A self-cast passes only the second.
 7b. **Scenes.** A place's arrival moment and its town scenes are the place's scene data
    (`newworld/story/scenes/<place>.yaml`), each built as its own small quest by `tools.questform.scenes`
    (`docs/design/town-character.md`); they are not quest records. A quest that needs a scene of its own writes it

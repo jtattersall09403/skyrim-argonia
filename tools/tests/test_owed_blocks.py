@@ -115,6 +115,14 @@ def test_record_terms_compile_to_their_blocks():
     assert list(c.casts.values())[0]["school"] == "Illusion"
 
 
+def test_a_summoning_is_heard_beside_the_person():
+    """A summoned creature lands on nobody: `spellCastBeside` is a cast heard on the player's own alias, its number its own."""
+    c = _compiler({"id": "quest.faction.hcxx", "stages": []})
+    near, by = c.gate({"spellCastNear": ["Conjuration", "npc.d"]}, "t"), c.gate({"spellCastBeside": ["Conjuration", "npc.d"]}, "t")
+    assert by == [{"is": "number_compare", "number": "cast.hcxx.d.conjuration.beside", "op": "=", "value": 1}] != near
+    assert [t.get("beside") for t in c.casts.values()] == [None, True]
+
+
 def test_a_fight_to_a_yield_compiles_to_its_start_and_its_trigger():
     c = _compiler({"id": "quest.main.mnxx", "stages": []})
     assert c.results([{"fightToYield": "npc.a"}], "stage 15") == [{"do": "fight_to_yield", "ref": "npc.a"}]

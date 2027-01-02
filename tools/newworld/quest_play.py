@@ -195,7 +195,7 @@ class Play:
                 parts.append(f"the objective {a[-1]} is done")
             elif k == "counterAtLeast":
                 parts.append(f"{self.name(a[0])} reaches {a[1] if len(a) > 1 else ''}".strip())
-            elif k == "spellCastNear":
+            elif k in ("spellCastNear", "spellCastBeside"):
                 parts.append(f"you cast {self.name(a[0])} near {self.name(a[1]) if len(a) > 1 else 'it'}")
             else:
                 parts.append(f"{humanize(k)} {', '.join(self.name(x) for x in a)}")

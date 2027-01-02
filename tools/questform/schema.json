@@ -387,7 +387,8 @@
               "ref": {"$ref": "#/$defs/id"},
               "school": {"enum": ["Alteration", "Conjuration", "Destruction", "Illusion", "Restoration"]},
               "effect": {"$ref": "#/$defs/id"},
-              "number": {"$ref": "#/$defs/id"}
+              "number": {"$ref": "#/$defs/id"},
+              "beside": {"const": true}
             }
           },
           {

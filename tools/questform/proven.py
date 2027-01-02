@@ -296,7 +296,8 @@ def form_shapes(form: dict) -> set[str]:
         elif t["kind"] in ("theft", "wake", "timer"):
             out.add(f"trigger.{t['kind']}")
         elif t["kind"] == "cast":
-            out.add(f"trigger.cast:person@{R.where(t['ref'])}" if "sets" in t else "gate.cast")
+            out.add(f"trigger.cast:person@{R.where(t['ref'])}" if "sets" in t else
+                    "gate.cast-beside" if t.get("beside") else "gate.cast")
         # a quest found at its site: running from the game's start at a hidden stage 0, a take or a death there moves it
         if st["by"] == "game" and st["stage"] == 0 and t.get("prerequisite") == 0 and t["kind"] in ("take", "death"):
             out.add("start.found:" + t["kind"])
