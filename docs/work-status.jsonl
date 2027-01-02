@@ -1742,3 +1742,6 @@
 {"item": "ask:i168-26:landed", "state": "done", "evidence": "kit main 8cd760417 (Velothi merged); answers on kit PRs 28 and 26; Ayleid export 2bb711f60 on its page", "at": "2027-01-02T21:01:19Z"}
 {"item": "ask:i168-26:deployed", "state": "done", "evidence": "kit main 8cd760417 (Velothi merged); answers on kit PRs 28 and 26; Ayleid export 2bb711f60 on its page", "at": "2027-01-02T21:01:19Z"}
 {"item": "ask:i168-26:seen", "state": "done", "evidence": "kit main 8cd760417 (Velothi merged); answers on kit PRs 28 and 26; Ayleid export 2bb711f60 on its page", "at": "2027-01-02T21:01:19Z"}
+{"item": "ask:i168-28:landed", "state": "done", "evidence": "kit main kits/core/furnish/measures.jsonl and table.json (real measures, README section 4), on both Codex branches; Velothi furnished and passed 17 of 17", "at": "2027-01-02T21:02:06Z"}
+{"item": "ask:i168-28:deployed", "state": "done", "evidence": "kit main kits/core/furnish/measures.jsonl and table.json (real measures, README section 4), on both Codex branches; Velothi furnished and passed 17 of 17", "at": "2027-01-02T21:02:06Z"}
+{"item": "ask:i168-28:seen", "state": "done", "evidence": "kit main kits/core/furnish/measures.jsonl and table.json (real measures, README section 4), on both Codex branches; Velothi furnished and passed 17 of 17", "at": "2027-01-02T21:02:06Z"}
