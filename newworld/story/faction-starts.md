@@ -9,7 +9,7 @@ in section 4 of each faction's page under `story/design/quests/lines/`.
 |---|---|---|---|
 | The Topal Bay Company | The Company house in Gideon (`gideon`, room HomeCompany, on the harbour): built | The rumour, told in Gideon; the house's door; Nuxal-Tei, who signs people on, at her desk there: all built | Joined by *The Topal Bay Company* (TB00) |
 | House Cardruhn | The house and its stall in Thorn's market square (`thorn`, rooms Cardruhn and Cardruhn_1): built | The rumour, told in Thorn; the stall; Ervyn Cardruhn; a conjuration spell cast in front of him: all built | Joined by *Find House Cardruhn* (HC00) |
-| The Sisei-Xul | The Tree-Minders' Hall in Helstrom and the hall at Tsonac: built. Aroxhu: not built | Deegla-Tsei and the burnt potters at Arorha (`sisei-xul.md` section 4): not built | Waits for Arorha. The approved line gives no other way in |
+| The Sisei-Xul | The Tree-Minders' Hall in Helstrom and the hall at Tsonac: built. Aroxhu: not built | Deegla-Tsei and the burnt potters at Arorha (`sisei-xul.md` section 4): not built | Waits for Arorha. The order's people in Helstrom (Taleeka-Ma, Xilsa-Jee, Ekaneesh) say what it is, where to join, what to bring and the way when they are asked, in their own talk. No quest, journal entry or marker comes of it yet |
 | The Chainbreakers | Stormhold: not built (a second house stands in Thorn, a safe house in Helstrom) | Jeen-Wei at the Smoking Byre (`farm-28-m89`): not built | Waits for Stormhold and the Smoking Byre |
 | The Lampbearers | The Lamp-Hall in Soulrest: not built (a branch stands on Truowa's quay) | Marcella Dovi in the Lamp-Hall: not built | Waits for Soulrest |
 | The Eelskins | Lilmoth: not built | The hulk at Blackrose: not built | Waits for Lilmoth and Blackrose |
@@ -42,6 +42,6 @@ Main-plot section 6 gives each giver, the main quest it comes with and its recor
 | Sesk's, at Helstrom's city landing | after main quest 4 | RS02 |
 
 **What the journal may say until the riddle's place is built.** It records the riddle as it was told, that it is an errand for
-when there is time, and that the player has not worked it out. The objective is to remember it. Neither says that there is a place to find, a
-marker, a find or a reward, since the place is not there to be found. When the place is built, the quest goes on from the same
+when there is time, and that the player has not worked it out. The objective is to remember it, with the marker on the giver, who will tell it again. Neither says that the player has found anything or will be rewarded, and the giver
+does not know where the place is. When the place is built, the quest goes on from the same
 stage and its objective becomes the search.

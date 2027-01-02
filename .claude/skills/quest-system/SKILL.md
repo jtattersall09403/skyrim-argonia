@@ -91,6 +91,12 @@ every landing.
 | 7 | The built quest played on paper | quest-playtest, moment 2 | runs recorded |
 | 8 | Onto the play machine with the next full update; the agent's walk of a new shape, in a walk session the owner has asked for; to the owner only what an agent cannot judge | quest-build sections 6 to 8; the walk's film, [walk-film](../walk-film/SKILL.md) | on the play machine at the next full update; a walk sheet; an owner check only where something is his to judge |
 
+- **A main quest brings its riddle with it.** Main-plot section 6 has a row for each riddle errand, with the main quest that it is
+  built with. At step 2, look for the main quest's code in that table. If a row has it, write the riddle's start as its own
+  record (group `local`, `startsAfter` the main quest, quest-write rule 1c), take it through steps 3 to 7 beside the main quest, and put its code in the row.
+  `python3 -m tools.questform.designed_built` fails a built main quest without it.
+- **A faction's start** is its joining alone, taken from the "Joining" section of its line and built once its home and the places the
+  joining uses are built: the table and what each start gives are in [faction-starts](../../../newworld/story/faction-starts.md).
 - **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 8 are the same.
 - **A whole line** runs step 1 once, then steps 2 to 7 per quest in the line's order, so each later quest is played
   with what the player knew at the end of the one before (`--know` its passing run's notes) and its state

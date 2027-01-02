@@ -96,8 +96,16 @@ the house. The player learns this in quest 8.
 
 ## 4. Joining
 
-**The rumours.** In Thorn, Tsonac, Inoja, Aroxhu and Helstrom, people asked about healers, work or the dead speak of
-the grave-singers. "If you can brew, the Sisei-Xul want hands. A kiln fire at Arorha burnt three potters, and their
+**Who tells the player.** In Helstrom the order's own people say where to join when they are asked: Taleeka-Ma, the
+tree-minder, in the Tree-Minders' Hall, her pupil Xilsa-Jee, and the grave-singer Ekaneesh (the owner, 2027-01-02: "The people in Helstrom from them
+should tell you where to go to join if you ask them"). They say what the order is: healers, who also bury the dead and set a stake over each. They say that the tree-minder
+of Arorha takes people on, and that somebody who wants to join should bring her a healing potion of their own brewing. They give the
+way: the rootworm from Helstrom to Tsonac, the raft to Thorn, a boat to Archon and another to Arorha. This is part of their own talk: until
+Arorha is built it starts no quest, journal entry or marker, and nobody says that anybody there is waiting. Once Arorha is built it starts the quest as the
+other rumours do.
+
+In Thorn, Tsonac, Inoja and Aroxhu people asked about healers, work
+or the dead speak of the order too: "If you can brew, the Sisei-Xul want hands. A kiln fire at Arorha burnt three potters, and their
 tree-minder there has more burns than salve." The first such line starts **Find the Sisei-Xul**, and its marker
 sits on Arorha's tree-minder's hut. Arorha has a boat stop on the Archon and Inoja runs.
 

@@ -35,7 +35,7 @@ lets the player in. Enemy: the Sisei-Xul.
 Soulrest's mangrove landing and an outpost at Marque Landing and Rainbreaker Keep on Skeith Isle. A tavern brawl at
 Olvani is the test. Rival: the Topal Bay Company.
 
-**The Topal Bay Company** ([merchants](merchants.md)). A Gideon house of Imperial descent on Blackwood Way, founded in
+**The Topal Bay Company** ([merchants](merchants.md)). A Gideon house of Imperial descent on the harbour, founded in
 4E 173, which ships into Topal Bay. Nuxal-Tei signs anyone on. Rival: Bramman's Brethren.
 
 **The Chainbreakers** ([chainbreakers-newworld](chainbreakers-newworld.md)). A band that frees people held under long
@@ -83,7 +83,7 @@ Jal-Veesa, Hist-Deek Fen and Karsh-Naal Camp, and then by rootworm to Helstrom. 
 Owing workers in the fields, and their stories lead to the Chainbreakers. In Helstrom the tree-minders' hall is the
 Sisei-Xul's, and the council house is the Xeech-Leel's.
 
-The fifth quest sends the player to Gideon by rootworm. There the Topal Bay Company hires on Blackwood Way, and the
+The fifth quest sends the player to Gideon by rootworm. There the Topal Bay Company hires at its house on the harbour, and the
 Brethren's recruiter drinks at Olvani, a short walk west. The hunt then goes by boat round the coast: Thorn and
 Hatandros Bight, where House Cardruhn's stall and the kilns of Arorha are; Skeith Isle; Toklea in the Tulmek Washes
 and the country of Blackrose; and at last the drowned spires off Lilmoth. In these towns the player hears of the

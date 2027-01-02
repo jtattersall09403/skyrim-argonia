@@ -1,5 +1,9 @@
 """A designed quest with things placed for it must be built: `python3 -m tools.questform.designed_built` (exit 1 on a fault).
 
+It also checks a start that nobody has to remember, the riddles of main-plot section 6: each row of its table gives the main
+quest the riddle comes with and the riddle's record; once that main quest is built, the record must exist, be built, and
+wait for that main quest.
+
 Two sources name a quest that has placed things in the world:
 
 - the main plot's places table (story/design/quests/lines/main-plot.md, "What each quest needs of its places"): each
@@ -29,6 +33,7 @@ PLACES = ROOT / "newworld/places"
 PLACE_DB = ROOT / "newworld/story/data/db/place.jsonl"
 OWED = ROOT / "story/data/designed_built_owed.json"
 HEAD = "### What each quest needs of its places"
+RIDDLES = "## 6. Side quests on the road"
 CODE = re.compile(r"\b(M[NS]\d\d)\b")
 
 
@@ -92,6 +97,34 @@ def promised_codes(places: Path = PLACES) -> dict[str, str]:
     return out
 
 
+def riddle_rows(plot: Path = PLOT) -> list[dict]:
+    """Main-plot section 6's table: each giver, the main quest (its code) their riddle comes with, and its record's code."""
+    body = plot.read_text(encoding="utf-8").split(RIDDLES, 1)[1].split("\n## ", 1)[0]
+    rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in body.splitlines() if ln.startswith("|")]
+    at = {h: i for i, h in enumerate(rows[0])}
+    return [{"giver": r[0], "with": r[at["Built with"]], "record": r[at["Record"]]} for r in rows[2:]]
+
+
+def riddle_faults(rows: list[dict], recs: list[dict], built: set[str], root: Path = ROOT) -> list[str]:
+    by_code, out = {r["code"]: r for r in recs}, []
+    for row in rows:
+        main = by_code.get(row["with"])
+        if main is None:
+            out.append(f"riddle of {row['giver']}: main-plot section 6 says it is built with {row['with']}, which is no quest record")
+            continue
+        if main["id"] not in built:
+            continue
+        r = by_code.get(row["record"])
+        if r is None:
+            out.append(f"{row['with']} is built and the start of the riddle that comes with it ({row['giver']}) has no record: write it "
+                       "with the main quest (quest-system, \"A main quest brings its riddle with it\") and put its code in main-plot section 6")
+        elif r["id"] not in built:
+            out.append(f"{row['with']} is built and {row['record']}, the start of the riddle that comes with it, is not")
+        elif f"startsAfter: {main['id']}" not in (root / r["path"]).read_text(encoding="utf-8"):
+            out.append(f"{row['record']} does not say `startsAfter: {main['id']}`, the main quest main-plot section 6 builds it with")
+    return out
+
+
 def faults(owed: dict | None = None) -> list[str]:
     owed = json.loads(OWED.read_text(encoding="utf-8")) if owed is None and OWED.exists() else (owed or {})
     recs = records()
@@ -122,7 +155,7 @@ def faults(owed: dict | None = None) -> list[str]:
     for key in sorted(owed):
         if key not in problem:
             out.append(f"{key}: listed in story/data/designed_built_owed.json and now built or no longer named: take it off the list")
-    return out
+    return out + riddle_faults(riddle_rows(), recs, built)
 
 
 def main() -> int:

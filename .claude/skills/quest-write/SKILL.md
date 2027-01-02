@@ -123,6 +123,10 @@ general.md's table of dramatic jobs, not scripted. The rules below say how each 
    one speaks-first line (rule 8). The place's talkers (talk-write) point at a quest that can start through their rumours:
    the record's `rumours` rows, one each (`place`, `person` by people-source id, `text`), which the build gates on the
    quest's start window. A rumour never tells how the quest ends.
+1c. **A start whose next place isn't built.** A quest may be written up to the moment it sends the player on: a riddle, a lead to
+   a faction. The record says `waitsForPlace: <place id>` and rests at its last stage; the objective targets the person who
+   told it and can tell it again, and the journal says what was told and that it can wait. Nobody says that a thing has been found or will be
+   earned. When that place is built, the check on the form (`way-out`) fails until the quest goes on from that stage.
 2. **A stage moves only by a trigger on that list.** To have the player
    find a place, put a named thing there to use, read or take, a person there to speak to, or an arrival zone. A person who must be elsewhere next is switched off while the
    player is in another cell and on where they are found, and their line says they went ahead.

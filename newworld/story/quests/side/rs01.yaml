@@ -25,6 +25,7 @@ sources:
 essentialTopics:
 - topic.rs01-riddle
 start: 0
+startsAfter: quest.main.mn05
 waitsForPlace: imperial-ruin-m17-m113
 recordStatus: design
 foundation: 'Built from main-plot.md §6: after main quest 5 Vosh-Leera gives a side errand as a riddle and says plainly that it can wait. The riddle is of Mistwatch, the Imperial signal tower on the south shore of Cape Percar where a second lamp brings ships onto the rocks (imperial-ruin-m17-m113). Mistwatch is not built, so this record is the start alone: the riddle, its entry and an objective to remember it. It stays at stage 10, and when the place is built the quest goes on from that stage. Nobody says that the player has found anything or will be rewarded.'

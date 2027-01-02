@@ -26,7 +26,7 @@ road and by sea from Leyawiin, and ships gold, timber and iron out. A member fig
 salvage, open mines that outlaws have taken, forge the Company's banded shields, boarding swords, gold signets and heavy cuirasses, guard its ships and hunt the smugglers and
 pirates who rob it.
 
-**Where it sits.** Its house stands on Blackwood Way in Gideon, the frontier city where Imperial habits and written
+**Where it sits.** Its house stands on Gideon's harbour. Gideon is the frontier city where Imperial habits and written
 law survived the secession, and whose people are mostly Lukiul and Nibenese-descended (`gideon.md:10`,
 `gideon.md:68-70`, `extrapolation/argonia-4e201-state.md:432-457`). It is no arm of the Empire, which has no
 presence in the province (`extrapolation/argonia-4e201-state.md:600-605`); its people are Imperial by descent. Its
@@ -90,7 +90,7 @@ captain hid it, and this line never goes there.
 ## 4. Joining
 
 **The rumours.** In Gideon, Olvani, Soulrest, Naxan, Gul-Tej and at Fort Silvermoth's toll chain, people talk of the
-Company: "The Topal Bay Company is hiring swords at its house on Blackwood Way. They pay in silver and do not ask
+Company: "The Topal Bay Company is hiring swords at its house on the harbour. They pay in silver and do not ask
 whose egg you came from." The first time the player hears it, the small quest *The Topal Bay Company* starts. Its
 journal names the Company house in Gideon, and its marker leads to the house's door.
 
@@ -396,7 +396,7 @@ player. Hollow Tide Camp is hostile unless Rajeel-Kosh was turned. The Brethren'
 
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
-| Gideon | a large hall on Blackwood Way named the Topal Bay Company House, with Nuxal-Tei, Opilia and a strong room (one of the source city's larger halls, a door named for the Company) | joining; 1; reports through the line | The player signs on and takes jobs. | its door shows the name; the marker on the house |
+| Gideon | a large hall on the harbour named the Topal Bay Company House, with Nuxal-Tei, Opilia and a strong room (one of the source city's larger halls, a door named for the Company) | joining; 1; reports through the line | The player signs on and takes jobs. | its door shows the name; the marker on the house |
 | Gideon | the Ruction Ring, a pit under the city with Drusus Faleria and a novice pit fighter (a named addition, a pit set in one of the Ratway's halls, with the fixer placed in it) | 1. One Bout in the Ruction Ring | The player wins a bout or buys Drusus's word. | Drusus speaks; the marker on the Ring |
 | Gideon | the town smith by the arena, who teaches the recipes | 2; 6; 9; 12 | The player learns each recipe. | the marker on the smithy |
 | Ropewalk | two Brethren hands at a cache in the mangrove roots, with a crate of Company wine (a placed crate in the mangrove roots) | 1. One Bout in the Ruction Ring | The player fights them and takes the crate. | the marker on the roots; the crate is a named thing |
@@ -438,7 +438,7 @@ has.
 ### What it changes elsewhere
 
 - *Bramman's Watch's record* gains the post and its stages when they are built.
-- *Gideon's record* gains the Company house on Blackwood Way.
+- *Gideon's record* gains the Company house on the harbour.
 - *Arorha's, Fort Shellmoth's and Olvani's records* gain the Company's boatmen.
 - *The Lampbearers' page* has the Company's pay chest at Naxan; it is this Company's.
 

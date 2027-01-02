@@ -27,6 +27,7 @@ sources:
 essentialTopics:
 - topic.rs02-riddle
 start: 0
+startsAfter: quest.main.mn04
 waitsForPlace: lilmothiit-ruin-14-m113
 recordStatus: design
 foundation: 'Built from main-plot.md §6: Sesk, freed in main quest 4 and waiting for a raft at Helstrom''s city landing, gives a side errand as a riddle and says plainly that it can wait. She stands there only when she was freed (npc.mn04.sesk-landing, switched on by that quest''s ending), and she tells it once she has paid her debt (MS02). The riddle is of Kitsa Burrow, the buried fox-folk village with eight chimney pots at the southern tip of an Althii island (lilmothiit-ruin-14-m113). Kitsa Burrow is not built, so this record is the start alone: the riddle, its entry and an objective to remember it. It stays at stage 10, and when the place is built the quest goes on from that stage. Nobody says that the player has found anything or will be rewarded. At Helstrom only Sesk''s talk is added.'
@@ -81,6 +82,9 @@ placements:
 - ref: marker.rs02.landing
   kind: marker
   name: Sesk's spot at the city landing
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
   anchor:
     place: helstrom
     rule: navmesh

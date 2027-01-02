@@ -630,14 +630,20 @@ first finds only the place. The work there has markers as usual and uses the pla
 Each reward is made for the fight with the guardian. A player who does them all finds that fight easy. The
 rewards serve every build: some protect, some heal and some attack.
 
-| Who gives it | Where the riddle leads | The reward, against the guardian |
-|---|---|---|
-| Vosh-Leera, after quest 5 | Two-Lamp Tower, an Imperial ruin on Cape Percar | an amulet that turns most of the guardian's venom |
-| Sesk, if freed in quest 4, who then waits for a raft at Helstrom's city landing and owes the player | Eight Vents, a Lilmothiit ruin of the Althii Archipelago | scrolls of a paralysing spell, enough to stop the guardian three times |
-| the Toklea elder, after quest 8 | The Chained Spire, a drowned tower | a spell tome: a spell of ours that burns the guardian far worse than it burns anything else |
-| a spared Unbound, after quest 9 | Anutasil, an Ayleid ruin of Blackwood | a quiver of arrows that slow what they strike |
-| Ror-Tzel's steward, after quest 13 | The Leaning Nest, a drowned tower | scrolls of a storm that strikes every head in reach at once, the roaming heads among them, and potions that cure its venom quickly |
-| the Collector, if alive after quest 14 | the Kelp Lantern, a wreck in Benthic Yobesh | a blade that bites deeper into the guardian than into anything else |
+| Who gives it | Built with | Record | Where the riddle leads | The reward, against the guardian |
+|---|---|---|---|---|
+| Vosh-Leera, in her house in Jal-Veesa, once main quest 5 is finished | MN05 | RS01 | Mistwatch, a ruined Imperial signal tower on Cape Percar where a second lamp brings ships onto the rocks | an amulet that turns most of the guardian's venom |
+| Sesk, if freed in main quest 4, once it is finished and she has paid her debt; she waits for a raft at Helstrom's city landing | MN04 | RS02 | Kitsa Burrow, a buried Lilmothiit village of the Althii Archipelago with eight chimney pots | scrolls of a paralysing spell, enough to stop the guardian three times |
+| the Toklea elder, once main quest 8 is finished | MN08 | owed | Va-Seeth Spire, a drowned tower | a spell tome: a spell of ours that burns the guardian far worse than it burns anything else |
+| a spared Unbound, once main quest 9 is finished | MN09 | owed | Anutasil, an Ayleid ruin of Blackwood | a quiver of arrows that slow what they strike |
+| Ror-Tzel's steward, once main quest 13 is finished | MN13 | owed | Zeshul-Tha Spire, a drowned tower | scrolls of a storm that strikes every head in reach at once, the roaming heads among them, and potions that cure its venom quickly |
+| the Collector, if alive once main quest 14 is finished | MN14 | owed | the Kelp Lantern, a wreck in Benthic Yobesh | a blade that bites deeper into the guardian than into anything else |
+
+**When each start is built.** The start of each riddle is built in the same work as the main quest beside it, and a check
+fails that main quest without it (`tools/questform/designed_built.py`). The start is the giver, the riddle and its
+journal entry. Until the riddle's place is built, the quest rests there: the journal records the riddle and that it can wait,
+the objective is to remember it, and nobody says that the player has found anything or will be rewarded. When the
+place is built, the quest goes on from the same stage.
 
 ## 7. The twist at the gate
 
