@@ -1068,6 +1068,12 @@ def _graph(fm: Form):
     by_scene = fm.f["quest"]["start"]["by"] == "actor_dialogue"     # its scene stops the quest as it ends
     # an overheard scene's quest (every stage hidden, no objective) rests at its last stage once heard: never a journal
     rests = not fm.f.get("objectives") and not any(s["shown"] for s in fm.f["stages"])
+    # a quest of which only the start is written rests at its last stage until the place it waits for is built
+    waits = fm.f["quest"].get("waits_for_place")
+    if waits and (Path(__file__).resolve().parents[2] / "newworld/places" / waits / "formids.json").exists():
+        out.append(("way-out", f"the quest waits for {waits}, which is built now: write its way on from stage {max(fm.numbers)} "
+                               "and take `waitsForPlace` out of its record"))
+    rests = rests or bool(waits)
     for n in fm.numbers:
         if fm.stages[n]["ending"] == "none" and not fm.edges(n) and not by_scene and not (rests and n == max(fm.numbers)):
             out.append(("way-out", f"stage {n} is not an ending and nothing moves the quest on from it"))
@@ -1097,7 +1103,8 @@ def _objectives(fm: Form):
             out.append(("objective-target-on", f"stage {n} shows in the journal and has no objective active at it"))
         for o in objs:
             for t in o["targets"]:
-                if fm.on_at(t, n):
+                # on by another quest's switch: every way into the stage is this person's own line, so they are there
+                if fm.on_at(t, n) or {(k, r) for k, r in fm.causes(n)} == {("line", t)}:
                     continue
                 if fm.start_on is None:
                     out.append(("objective-target-on", f"stage {n}: objective {o['number']}'s target {t} is not on "

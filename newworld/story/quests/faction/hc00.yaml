@@ -1,0 +1,477 @@
+# HC00 Find House Cardruhn: the quest record's YAML view (new world; the joining of House Cardruhn).
+id: quest.faction.hc00
+code: HC00
+title: Find House Cardruhn
+line: quest.line.house-cardruhn
+group: faction
+tier: 2
+status: concept
+shapes:
+- PEOPLE
+region: thornmarsh
+settlement: thorn
+anchorPlaces:
+- thorn
+- tsonac
+premise: House Cardruhn, a polite Dunmer trading family of Thorn, pays too much for old tomb pieces, and its factor takes on people who can show him a conjuration.
+costTier: S
+milestone: 1
+touches:
+- id: npc.hc.ervyn-cardruhn
+  access: write
+- id: faction.house-cardruhn
+  access: write
+sources:
+- story/design/quests/lines/house-cardruhn.md §4 (the approved joining) and §1
+- 'owner, #131, 2027-01-02: "Implement up to and including each of them being joinable, but don''t implement their quests yet beyond that."'
+essentialTopics:
+- topic.hc00-talent
+- topic.hc00-shown
+- topic.hc00-accept
+start: 0
+recordStatus: design
+foundation: 'Built from house-cardruhn.md §4. The two approved rumours are told in Thorn and Tsonac, and the first one heard starts the quest. Ervyn
+  asks a player with Conjuration 20 to show him, and any conjuration cast in front of him passes. The line''s quest 1 is not
+  built, so he sends the player nowhere: he says that he will send for them. The approved teller of the house''s history, Neeja, is
+  placed nowhere yet, so Ervyn tells what a respectable factor would tell and nothing of Morvayn or the dead. The Sisei-Xul are the
+  house''s rivals; Ervyn says so before the player agrees. The first rank''s gear is quest 1''s reward and stays there.'
+recordSources:
+  place: thorn (design.md, the market square; people.jsonl, Ervyn's day)
+  lore:
+  - story/design/quests/lines/house-cardruhn.md §1, §4
+  - story/lore/extrapolation/argonia-4e201-state.md §10.1
+centrepiece: PEOPLE
+actionPlan:
+- skill: Conjuration
+  use: summon-help
+  reason: Ervyn asks a person with Conjuration 20 to cast a conjuration in front of him; any spell of the school passes
+truth:
+- id: t1
+  when: generations ago
+  who: []
+  where: Thorn
+  what: House Cardruhn were the tomb-keepers of the Dres, a great house of Morrowind, on this coast. When the Dres went home the family stayed with the tombs.
+- id: t2
+  when: now
+  who:
+  - npc.hc.ervyn-cardruhn
+  where: Thorn
+  what: The family's masters are necromancers. Ervyn finds conjurers for them at his stall and tells a stranger nothing of what the work is.
+playerStart:
+- The player has come to Thorn and may know nothing of the house.
+facts:
+- id: fact.hc00.pays
+  claim: House Cardruhn buys old Velothi pieces and pays more than they are worth.
+  from: t2
+- id: fact.hc00.conjurer
+  claim: The factor of House Cardruhn likes a conjurer and asks them to show him.
+  from: t2
+- id: fact.hc00.rivals
+  claim: The Sisei-Xul, the Argonian healers who bury the dead, are no friends of House Cardruhn, which has no dealings with anyone who works for them.
+  from: t2
+- id: fact.hc00.history
+  claim: The family were the Dres's tomb-keepers on this coast and stayed when the Dres went home. A cardruhn is an ancestral tomb.
+  from: t1
+cast:
+- id: npc.hc.ervyn-cardruhn
+  persona:
+    status: existing in the Thorn draft (newworld/sources/people/thorn.json)
+    race: Dunmer
+    sex: male
+    role: factor of House Cardruhn, at its stall in the market square
+  name: Ervyn Cardruhn
+  wants: conjurers for the house, found without any talk
+  fears: the city learning what the house does
+  knowledge:
+    fact.hc00.pays: knows
+    fact.hc00.conjurer: knows
+    fact.hc00.rivals: knows
+    fact.hc00.history: knows
+- id: npc.hc00.varis
+  persona:
+    status: existing in the Thorn draft (newworld/sources/people/thorn.json)
+    race: Dunmer
+    sex: male
+    role: dealer in old Velothi pieces, under the west gallery
+  name: Varis Dreloth
+  wants: the good pieces that Ervyn outbids him for
+  fears: going down into a tomb himself
+  knowledge:
+    fact.hc00.pays: knows
+    fact.hc00.conjurer: knows
+- id: npc.hc00.felisa
+  persona:
+    status: existing in the Thorn draft (newworld/sources/people/thorn.json)
+    race: Dunmer
+    sex: female
+    role: seller of spells in the Conclave of the One
+  name: Felisa Arethan
+  wants: a dry roof and good conversation
+  fears: losing her books to the damp
+  knowledge:
+    fact.hc00.pays: knows
+    fact.hc00.conjurer: knows
+- id: npc.hc00.meesh-ralai
+  persona:
+    status: existing in the Tsonac draft (newworld/sources/people/tsonac.json)
+    race: Argonian
+    sex: female
+    role: raft-master of Tsonac, who poles stone down the river to Thorn
+  name: Meesh-Ralai
+  wants: a full raft and a quick start
+  fears: passengers who stand up
+  knowledge:
+    fact.hc00.pays: knows
+    fact.hc00.conjurer: knows
+things: []
+placements:
+- ref: npc.hc00.meesh-ralai
+  kind: person
+  formKey: tsonac:actor:tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y
+  name: Meesh-Ralai
+  enabled: true
+- ref: npc.hc.ervyn-cardruhn
+  kind: person
+  formKey: thorn:actor:thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M
+  name: Ervyn Cardruhn
+  enabled: true
+- ref: npc.hc00.varis
+  kind: person
+  formKey: thorn:actor:thorn.SKNAZSEH7EF0086AKFTPDR8DJ0
+  name: Varis Dreloth
+  enabled: true
+- ref: npc.hc00.felisa
+  kind: person
+  formKey: thorn:actor:thorn.Y2NSV6RCW59B2ZHFVS58RQ395A
+  name: Felisa Arethan
+  enabled: true
+conclusions: []
+clues: []
+stages:
+- id: 0
+  place: thorn
+  hidden: 1
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.hc00-relics
+      - npc.hc00.varis
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.hc00-mage-work
+      - npc.hc00.felisa
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.hc00-thorn-talk
+      - npc.hc00.meesh-ralai
+  - to: 20
+    when:
+      all:
+      - topicHeardFrom:
+        - topic.hc00-talent
+        - npc.hc.ervyn-cardruhn
+      - skillAtLeast:
+        - Conjuration
+        - 20
+- id: 10
+  place: thorn
+  journal: text.journal.hc00.10
+  journalText: "I heard about House Cardruhn, a Dunmer trading family in Thorn. Its factor, Ervyn Cardruhn, is the man who buys and sells for it. He pays more than old tomb pieces are worth, and he likes to meet anybody who can conjure. His stall is in the market square, at the foot of a wide stair. I could go and talk to him about conjuring."
+  objectives:
+  - id: find
+    text: text.objective.hc00.find
+    objectiveText: Talk to Ervyn Cardruhn about conjuring at House Cardruhn's stall in Thorn's market square.
+    target: npc.hc.ervyn-cardruhn
+    completeWhen:
+      questStage:
+      - quest.faction.hc00
+      - ≥
+      - 20
+  successors:
+  - to: 20
+    when:
+      all:
+      - topicHeardFrom:
+        - topic.hc00-talent
+        - npc.hc.ervyn-cardruhn
+      - skillAtLeast:
+        - Conjuration
+        - 20
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.hc.ervyn-cardruhn
+  information:
+    going: A Dunmer trading family pays too much for old tomb pieces, and its factor likes to meet conjurers.
+    next: Talk to Ervyn Cardruhn at his stall in the market square about conjuring.
+    ways: I can go to him or leave it.
+    carriers:
+    - know: who he is, what he likes and where his stall is
+      by:
+      - journal
+      - objective
+      - line:topic.hc00-relics
+      - line:topic.hc00-mage-work
+      - line:topic.hc00-thorn-talk
+      - marker:npc.hc.ervyn-cardruhn
+    - know: that he takes nobody who knows too little conjuration, and that I can come back
+      by:
+      - line:topic.hc00-talent
+- id: 20
+  place: thorn
+  journal: text.journal.hc00.20
+  journalText: "Ervyn Cardruhn asked me to show him what I can do. He wants to see me cast a conjuration spell in front of him. Any spell of that school will do."
+  objectives:
+  - id: show
+    text: text.objective.hc00.show
+    objectiveText: Cast a conjuration spell in front of Ervyn Cardruhn, then ask him what he thinks.
+    target: npc.hc.ervyn-cardruhn
+    completeWhen:
+      questStage:
+      - quest.faction.hc00
+      - ≥
+      - 90
+  successors:
+  - to: 90
+    when:
+      topicHeardFrom:
+      - topic.hc00-accept
+      - npc.hc.ervyn-cardruhn
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.hc.ervyn-cardruhn
+  information:
+    going: Ervyn wants to see a conjuration before he says anything about work.
+    next: Cast any conjuration spell near him and ask him what he thinks.
+    ways: Any conjuration I know. I can still walk away.
+    carriers:
+    - know: what he wants to see and where
+      by:
+      - journal
+      - objective
+      - line:topic.hc00-talent
+      - marker:npc.hc.ervyn-cardruhn
+    - know: what joining means, and that the offer is mine to refuse
+      by:
+      - line:topic.hc00-shown
+- id: 90
+  place: thorn
+  journal: text.journal.hc00.90
+  journalText: "I conjured in front of Ervyn Cardruhn and he took me on for House Cardruhn. The house pays well, but I am not to talk in the city about what I do for it. It has no dealings with anyone who works for the Sisei-Xul, the Argonian healers who bury the dead. There is no work for me yet. He will send for me when there is."
+  onEnter:
+  - setFactionRank:
+    - faction.house-cardruhn
+    - 0
+  learns:
+  - fact.hc00.rivals
+  ending: complete
+  endingId: e-joined
+  information:
+    going: I work for House Cardruhn, a discreet family that will not have a friend of the Sisei-Xul.
+    next: Nothing more until Ervyn sends for me.
+    ways: none
+    carriers:
+    - know: that I have joined, and that there is no work yet
+      by:
+      - journal
+      - line:topic.hc00-accept
+    - know: what the house asks of me
+      by:
+      - journal
+      - line:topic.hc00-shown
+- id: 95
+  place: thorn
+  journal: text.journal.hc00.95
+  journalText: "Ervyn Cardruhn is dead. He was the one who took people on for House Cardruhn. Nobody else there will talk to me about work."
+  ending: failed
+  endingId: e-dead
+  information:
+    going: The man who took people on for the house is dead, so I cannot join it.
+    next: Nothing. This is over.
+    ways: none
+    carriers:
+    - know: what happened
+      by:
+      - journal
+endings:
+- id: e-joined
+  when: the player conjured in front of Ervyn and accepted his offer
+  gives: a place in House Cardruhn, at the lowest rank
+  costs: the Sisei-Xul will not have the player, once the house's own quests set them against it
+  seen: Ervyn greets the player as one of the house
+- id: e-dead
+  when: Ervyn died before he took the player on
+  seen: nobody stands at the house's stall
+hooks: []
+terms:
+- term: House Cardruhn
+  meets: 0, the first rumour
+  told: 'topic.hc00-relics, topic.hc00-mage-work: "a Dunmer trading family"'
+  ask: topic.hc00-house
+- term: factor
+  meets: 0, the first rumour
+  told: 'topic.hc00-relics: "the man who buys and sells for it"'
+  ask: "Ervyn's own place talk, Who are you?"
+- term: Sisei-Xul
+  meets: 20, topic.hc00-shown
+  told: 'topic.hc00-shown: "the Argonian healers who bury the dead"'
+  ask: topic.hc00-sisei-xul
+topics:
+- id: topic.hc00-relics
+  label: Who else in Thorn buys old things?
+  person: npc.hc00.varis
+  stages:
+  - 0
+  essential: false
+  intent: "Varis Dreloth, at his shop under the west gallery. Tells: House Cardruhn, a Dunmer trading family. They buy Velothi pieces and pay
+    more than the pots are worth. Ervyn Cardruhn is its factor, the man who buys and sells for it. He also has a liking for anybody who can conjure, which Varis
+    finds odd in a rice merchant. His stall is in the market square, at the foot of the wide stair; he is there by day. Does: sets stage 10.
+    Checks: nothing."
+  uses:
+  - fact.hc00.pays
+  - fact.hc00.conjurer
+  new: true
+- id: topic.hc00-mage-work
+  label: Is there any work for a mage in Thorn?
+  person: npc.hc00.felisa
+  stages:
+  - 0
+  essential: false
+  intent: "Felisa Arethan, in her shop in the Conclave of the One. Tells: not much, but the factor of House Cardruhn likes a conjurer. He asks them to
+    show him. The house is a Dunmer trading family that buys old tomb pieces for more than they are worth; its factor, Ervyn, buys and sells for it. He has a stall in the market
+    square, at the foot of the wide stair. She sells no conjuring spells herself; the mage at the Topal Bay Company's house in Gideon does. Does: sets stage 10.
+    Checks: nothing."
+  uses:
+  - fact.hc00.conjurer
+  - fact.hc00.pays
+  new: true
+- id: topic.hc00-thorn-talk
+  label: What do people talk about in Thorn?
+  person: npc.hc00.meesh-ralai
+  stages:
+  - 0
+  essential: false
+  intent: "Meesh-Ralai, on the quay at Tsonac. Tells: the talk on Thorn's quay is about House Cardruhn, a Dunmer trading family there. Its factor, Ervyn, the man who buys and sells for it, buys old
+    Velothi pieces (things out of Dunmer tombs) and pays more than the pots are worth. He also likes to meet a conjurer. His stall is in Thorn's market square, at the foot of a wide stair; the raft goes to Thorn.
+    Does: sets stage 10. Checks: nothing."
+  uses:
+  - fact.hc00.pays
+  - fact.hc00.conjurer
+  new: true
+- id: topic.hc00-talent
+  label: I have some talent for conjuring.
+  person: npc.hc.ervyn-cardruhn
+  stages:
+  - 0
+  - 10
+  essential: true
+  when:
+    skillAtLeast:
+    - Conjuration
+    - 20
+  intent: "Ervyn Cardruhn, polite and interested, at his stall by day or in the house after five. Tells: he would like to see it. The player should cast a conjuration in front
+    of him, here, any one they like. Then they can talk. Does: sets stage 20. Checks: Conjuration 20."
+  fallback: "To a player whose Conjuration is under 20. Tells, kindly: he can hear that they have only begun, and he would sooner wait than see it go wrong beside his rice.
+    When they have practised more, they should come back to him; he will be glad to see it. Does: nothing."
+  new: true
+- id: topic.hc00-shown
+  label: What did you think?
+  person: npc.hc.ervyn-cardruhn
+  stages:
+  - 20
+  essential: true
+  when:
+    spellCastBeside:
+    - Conjuration
+    - npc.hc.ervyn-cardruhn
+  intent: "Ervyn Cardruhn, pleased. Tells: very good, he may have work for someone like the player. The house needs people who can conjure. It pays well, in gold, and it is a private family:
+    what they see and do for it is not to be talked about in the city. It also has no dealings with anyone who works for the Sisei-Xul, the Argonian healers who bury the dead. He
+    does not say what the work is, and says plainly that he is not saying. He asks whether they will work for the house. Does: nothing. Checks: a conjuration has been cast near him."
+  fallback: "To a player who has cast no conjuration near him yet. Tells: he has not seen anything yet. He is watching, and there is no hurry. Does: nothing."
+  uses:
+  - fact.hc00.rivals
+  hides: what the work is
+  replies:
+  - topic.hc00-accept
+  - topic.hc00-not-yet
+  new: true
+- id: topic.hc00-accept
+  label: I'll work for you.
+  person: npc.hc.ervyn-cardruhn
+  stages:
+  - 20
+  essential: true
+  intent: "Ervyn Cardruhn. Tells: then they are welcome in House Cardruhn. He has nothing for them today. He will send for them when the house needs them. Does: sets stage 90,
+    whose start makes the player a member. Checks: nothing."
+  new: true
+- id: topic.hc00-not-yet
+  label: Not without knowing what the work is.
+  person: npc.hc.ervyn-cardruhn
+  stages:
+  - 20
+  essential: false
+  intent: "Ervyn Cardruhn. Tells: he understands, and a careful person is worth more to him than a hasty one. He cannot say more to somebody outside the house. The offer stands.
+    Does: nothing. Checks: nothing."
+  new: true
+- id: topic.hc00-sisei-xul
+  label: Who are the Sisei-Xul?
+  person: npc.hc.ervyn-cardruhn
+  stages:
+  - 20
+  essential: false
+  intent: "Ervyn Cardruhn. Tells: an order of Argonian healers, who also bury the dead and sing over them. They think badly of anybody who deals in things from tombs, the house
+    among them. He says it mildly. Does: nothing. Checks: nothing."
+  new: true
+- id: topic.hc00-sisei-xul-member
+  label: Who are the Sisei-Xul?
+  person: npc.hc.ervyn-cardruhn
+  stages:
+  - 90
+  essential: false
+  intent: "Ervyn Cardruhn, to a member of the house. Tells: the order of Argonian healers who bury their dead and sing over them. They would like to see the house gone from this coast, and a member should tell them
+    nothing. Does: nothing. Checks: nothing."
+  new: true
+- id: topic.hc00-house
+  label: Tell me about House Cardruhn.
+  person: npc.hc.ervyn-cardruhn
+  stages:
+  - 90
+  essential: false
+  intent: "Ervyn Cardruhn, to a member. Tells: the family were the tomb-keepers of the Dres, a great house of Morrowind, on this coast. When the Dres went home to Morrowind, the
+    family stayed with the tombs and took over the trade that came out of them. It called itself after them: a cardruhn is an ancestral tomb. He says nothing of the dead being raised.
+    Does: nothing. Checks: nothing."
+  uses:
+  - fact.hc00.history
+  hides: that the house raises the dead
+  new: true
+- id: topic.hc00-next
+  label: Is there any work for me?
+  person: npc.hc.ervyn-cardruhn
+  stages:
+  - 90
+  essential: false
+  intent: "Ervyn Cardruhn, to a member. Tells: nothing today. The house is patient. He will send for them when they are needed. Says nothing of what the work will be. Does: nothing. Checks: nothing."
+  new: true
+- id: topic.hc00-member
+  label: (greeting)
+  person: npc.hc.ervyn-cardruhn
+  kind: greeting
+  stages:
+  - 90
+  essential: false
+  intent: "Ervyn Cardruhn, to a member of the house. Tells: a courteous welcome to one of their own. Does: nothing. Checks: nothing."
+  new: true
+review:
+  findings:
+  - id: L1
+    severity: lore
+    ids:
+    - truth.t1
+    finding: The family's history and the meaning of its name.
+    answer: 'sourced: story/design/quests/lines/house-cardruhn.md §4 (the approved plot), from UESP Lore:Dark Elvish and lore §10.1'

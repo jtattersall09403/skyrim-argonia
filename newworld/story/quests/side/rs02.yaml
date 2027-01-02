@@ -1,0 +1,147 @@
+# RS02 Eight Chimneys: the quest record's YAML view (new world; the start of a riddle errand, main-plot section 6).
+id: quest.local.rs02
+code: RS02
+title: Eight Chimneys
+line: quest.line.local
+group: local
+tier: 0
+status: concept
+shapes:
+- PEOPLE
+region: helstrom
+settlement: helstrom
+anchorPlaces:
+- helstrom
+premise: Sesk, whom the player let out of a cage, tells them a boat crew's riddle about a place that she has never seen.
+costTier: S
+milestone: 1
+touches:
+- id: npc.mn04.sesk-landing
+  access: read
+- id: flag.mn04.sesk-paid
+  access: read
+sources:
+- story/design/quests/lines/main-plot.md §6
+- newworld/story/faction-starts.md (what the journal may say until the riddle's place is built)
+- 'owner, #131, 2027-01-02: "Their starts need to be built as part of building each main quest going forward"'
+essentialTopics:
+- topic.rs02-riddle
+start: 0
+waitsForPlace: lilmothiit-ruin-14-m113
+recordStatus: design
+foundation: 'Built from main-plot.md §6: Sesk, freed in main quest 4 and waiting for a raft at Helstrom''s city landing, gives a side errand as a riddle and says plainly that it can wait. She stands there only when she was freed (npc.mn04.sesk-landing, switched on by that quest''s ending), and she tells it once she has paid her debt (MS02). The riddle is of Kitsa Burrow, the buried fox-folk village with eight chimney pots at the southern tip of an Althii island (lilmothiit-ruin-14-m113). Kitsa Burrow is not built, so this record is the start alone: the riddle, its entry and an objective to remember it. It stays at stage 10, and when the place is built the quest goes on from that stage. Nobody says that the player has found anything or will be rewarded. At Helstrom only Sesk''s talk is added.'
+recordSources:
+  place: helstrom (Sesk's spot at the city landing, as MS02)
+  lore:
+  - story/design/world/regions/althii-archipelago.md
+centrepiece: PEOPLE
+truth:
+- id: t1
+  when: this season
+  who: []
+  where: the Althii Archipelago
+  what: Smugglers live in the tunnels of a buried Lilmothiit village. Eight clay chimney pots stand along the top of its dune, and one of them smokes.
+- id: t2
+  when: now
+  who:
+  - npc.mn04.sesk-landing
+  where: Helstrom's city landing
+  what: Sesk knows the riddle from a boat crew she once travelled with. She has never seen the place.
+facts:
+- id: fact.rs02.riddle
+  claim: "Eight chimneys stand in a row on an island, and there is no house under them. Foxes built it. One chimney smokes, and one is wide enough to be a door."
+  from: t2
+cast:
+- id: npc.mn04.sesk-landing
+  wants: a raft down the river
+  knowledge:
+    fact.rs02.riddle: knows
+  name: Sesk
+things: []
+placements:
+- ref: npc.mn04.sesk-landing
+  kind: person
+  base:
+    kind: template_person
+    id: '01412F:Skyrim.esm'
+    about: Sesk at the landing, as MS02
+  name: Sesk
+  level: 5
+  anchor:
+    place: helstrom
+    rule: navmesh
+    need: outdoors at Helstrom's city landing, on the planks by the water a few steps from where the raft-master
+      Poles-Upriver works, at the end away from the Boatmen's Lodge door, facing
+      the river
+  waits:
+    from: 0
+    to: 10
+    at: marker.rs02.landing
+  enabled: false
+- ref: marker.rs02.landing
+  kind: marker
+  name: Sesk's spot at the city landing
+  anchor:
+    place: helstrom
+    rule: navmesh
+    need: where Sesk stands at the city landing (npc.mn04.sesk-landing), the spot she waits at
+  enabled: true
+conclusions: []
+clues: []
+stages:
+- id: 0
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.rs02-riddle
+      - npc.mn04.sesk-landing
+- id: 10
+  place: helstrom
+  journal: text.journal.rs02.10
+  journalText: "Sesk told me a riddle that she heard from a boat crew. Eight chimneys stand in a row on an island, but there is no house under them. Foxes built it. One chimney smokes, and one is wide enough to be a door. The crew told her that it is a real place. She has never seen it, and I do not know where it is. She says that it can wait until I have finished what I am doing."
+  objectives:
+  - id: remember
+    text: text.objective.rs02.remember
+    objectiveText: Remember Sesk's riddle about the eight chimneys. She will tell it again if I ask.
+    target: npc.mn04.sesk-landing
+  information:
+    going: Sesk told me a riddle about a real place on an island.
+    next: Nothing now. It is a side errand and it can wait. Sesk will tell me the riddle again if I ask.
+    ways: I can think about it or leave it.
+    carriers:
+    - know: the riddle, and that it can wait
+      by:
+      - journal
+      - line:topic.rs02-riddle
+hooks: []
+terms: []
+topics:
+- id: topic.rs02-riddle
+  label: Where will you go now?
+  person: npc.mn04.sesk-landing
+  stages:
+  - 0
+  essential: true
+  when:
+    flag:
+    - flag.mn04.sesk-paid
+    - true
+  intent: "Sesk, at Helstrom's city landing, after she has paid her debt. Tells: down the river, as far as the rafts go. She still feels that she owes the player something, and all she has left is a riddle. It is a side errand, and it can wait until the player has found what they are looking for. A boat crew she travelled with told it to her about a real place. She tells it in these words: eight chimneys stand in a row on an island, but there is no house under them; foxes built it; one chimney smokes, and one is wide enough to be a door. She has never seen the place and does not know which island it is. She promises nothing. Does: sets stage 10. Checks: she has paid the player."
+  uses:
+  - fact.rs02.riddle
+  new: true
+- id: topic.rs02-again
+  label: Tell me the riddle again.
+  person: npc.mn04.sesk-landing
+  stages:
+  - 10
+  essential: false
+  intent: "Sesk. Tells the riddle again in the same words, and that it can wait. Does: nothing. Checks: nothing."
+  uses:
+  - fact.rs02.riddle
+  new: true
+review:
+  findings: []

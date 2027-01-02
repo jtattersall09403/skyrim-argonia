@@ -1,0 +1,138 @@
+# RS01 Two Lamps: the quest record's YAML view (new world; the start of a riddle errand, main-plot section 6).
+id: quest.local.rs01
+code: RS01
+title: Two Lamps
+line: quest.line.local
+group: local
+tier: 0
+status: concept
+shapes:
+- PEOPLE
+region: thornmarsh
+settlement: jal-veesa
+anchorPlaces:
+- jal-veesa
+premise: Vosh-Leera tells the player an old riddle about a place that she has never been able to find.
+costTier: S
+milestone: 1
+touches:
+- id: npc.mn.vosh-leera
+  access: read
+sources:
+- story/design/quests/lines/main-plot.md §6
+- newworld/story/faction-starts.md (what the journal may say until the riddle's place is built)
+- 'owner, #131, 2027-01-02: "Their starts need to be built as part of building each main quest going forward"'
+essentialTopics:
+- topic.rs01-riddle
+start: 0
+waitsForPlace: imperial-ruin-m17-m113
+recordStatus: design
+foundation: 'Built from main-plot.md §6: after main quest 5 Vosh-Leera gives a side errand as a riddle and says plainly that it can wait. The riddle is of Mistwatch, the Imperial signal tower on the south shore of Cape Percar where a second lamp brings ships onto the rocks (imperial-ruin-m17-m113). Mistwatch is not built, so this record is the start alone: the riddle, its entry and an objective to remember it. It stays at stage 10, and when the place is built the quest goes on from that stage. Nobody says that the player has found anything or will be rewarded.'
+recordSources:
+  place: jal-veesa (Vosh-Leera's house, as MN02)
+  lore:
+  - story/design/world/regions/cape-percar.md
+centrepiece: PEOPLE
+truth:
+- id: t1
+  when: this season
+  who: []
+  where: Cape Percar
+  what: Smugglers light a second lamp at the old signal tower, and ships that steer by it are wrecked on the rocks below.
+- id: t2
+  when: now
+  who:
+  - npc.mn.vosh-leera
+  where: Jal-Veesa
+  what: Vosh-Leera knows the riddle that boat crews tell about the tower. She has never worked out where the tower is.
+facts:
+- id: fact.rs01.riddle
+  claim: "Two lamps burn on one broken tower, where the land ends in the south. Ships that follow the first lamp come home. Ships that follow the second are still there."
+  from: t2
+cast:
+- id: npc.mn.vosh-leera
+  wants: to know where the tower in the riddle stands
+  knowledge:
+    fact.rs01.riddle: knows
+  name: Vosh-Leera
+things: []
+placements:
+- ref: npc.mn.vosh-leera
+  kind: person
+  base:
+    kind: template_person
+    id: as MN02
+  name: Vosh-Leera
+  anchor:
+    place: jal-veesa
+    rule: navmesh
+    need: 'as MN02: inside Vosh-Leera''s House'
+    room: Vosh-Leera's House
+  enabled: true
+conclusions: []
+clues: []
+stages:
+- id: 0
+  place: jal-veesa
+  hidden: 1
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.rs01-riddle
+      - npc.mn.vosh-leera
+- id: 10
+  place: jal-veesa
+  journal: text.journal.rs01.10
+  journalText: "Vosh-Leera told me a riddle that boat crews tell about a real place. Two lamps burn on one broken tower, where the land ends in the south. Ships that follow the first lamp come home. Ships that follow the second are still there. She has never worked out where the tower is, and neither have I. She says that it is a side errand and that there is no hurry about it."
+  objectives:
+  - id: remember
+    text: text.objective.rs01.remember
+    objectiveText: Remember Vosh-Leera's riddle about the two lamps. She will tell it again if I ask.
+    target: npc.mn.vosh-leera
+  information:
+    going: Vosh-Leera told me a riddle about a real place somewhere in the south.
+    next: Nothing now. It is a side errand and it can wait. Vosh-Leera will tell me the riddle again if I ask.
+    ways: I can think about it or leave it.
+    carriers:
+    - know: the riddle, and that it can wait
+      by:
+      - journal
+      - line:topic.rs01-riddle
+hooks: []
+terms: []
+rumours:
+- place: jal-veesa
+  person: jal-veesa.2W0S9FR08886SKP3HS2VPP27C9
+  text: Vosh-Leera has asked me twice whether you were back from Helstrom. She has something to tell you. She says that it is not urgent.
+- place: gideon
+  person: gideon.G1C2JF83N7X3MP6Z37EJJQH84N
+  text: A rider who came in from Jal-Veesa had a message for you. Vosh-Leera, the herald there, would like to see you when you are next in the town.
+topics:
+- id: topic.rs01-riddle
+  label: Is there anything else I can do for you?
+  person: npc.mn.vosh-leera
+  stages:
+  - 0
+  essential: true
+  when:
+    questStage:
+    - quest.main.mn05
+    - '='
+    - 90
+  intent: "Vosh-Leera, at home in Jal-Veesa. Tells: there is one thing. It is a side errand of her own and no business of the order's, so there is no hurry about it. Boat crews tell a riddle about a real place, which she heard as a girl. She tells it in these words: two lamps burn on one broken tower, where the land ends in the south; ships that follow the first lamp come home; ships that follow the second are still there. She has never worked out where the tower is, and the player travels further than she does. If they ever work it out, she would like to hear. She promises nothing for it. Does: sets stage 10. Checks: main quest 5 is finished."
+  uses:
+  - fact.rs01.riddle
+  new: true
+- id: topic.rs01-again
+  label: Tell me the riddle again.
+  person: npc.mn.vosh-leera
+  stages:
+  - 10
+  essential: false
+  intent: "Vosh-Leera. Tells the riddle again in the same words, and that there is no hurry about it. Does: nothing. Checks: nothing."
+  uses:
+  - fact.rs01.riddle
+  new: true
+review:
+  findings: []

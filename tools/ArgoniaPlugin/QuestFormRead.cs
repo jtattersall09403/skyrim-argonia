@@ -577,6 +577,8 @@ static class QuestFormRead
         }
         if (opens) startJ["opening"] = mqs!.Properties.OfType<IScriptObjectPropertyGetter>().First(p => p.Name == "StartMarker").Object.FormKey.ToString();
         start = startJ["stage"]!.GetValue<int>();   // the start stage, however the quest starts
+        var questJ = new JsonObject { ["id"] = qid, ["editor_id"] = q.EditorID, ["name"] = q.Name?.String, ["kind"] = kind, ["start"] = startJ };
+        if (labels.FirstOrDefault(l => l.StartsWith("waits_for_place=")) is { } waitLabel) questJ["waits_for_place"] = waitLabel[16..];
         var objectives = new JsonArray();
         foreach (var o in objs)
             objectives.Add(new JsonObject
@@ -1068,7 +1070,7 @@ static class QuestFormRead
         {
             ["version"] = 1,
             ["names"] = itemNames,
-            ["quest"] = new JsonObject { ["id"] = qid, ["editor_id"] = q.EditorID, ["name"] = q.Name?.String, ["kind"] = kind, ["start"] = startJ },
+            ["quest"] = questJ,
             ["stages"] = stages, ["objectives"] = objectives, ["refs"] = refs, ["lines"] = lines, ["triggers"] = triggers, ["must_live"] = mustLive,
         };
     }

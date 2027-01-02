@@ -735,6 +735,8 @@ class Compiler:
                           "kind": kind, "start": start},
                 "stages": stages, "objectives": objectives, "refs": refs, "lines": lines, "triggers": triggers,
                 "must_live": must_live}
+        if q.get("waitsForPlace"):      # only its start is written: it rests at its last stage until that place is built
+            form["quest"]["waits_for_place"] = q["waitsForPlace"]
         self._until(form)
         names, texts = self.item_names(form)
         names |= self.spell_names | self.perk_names

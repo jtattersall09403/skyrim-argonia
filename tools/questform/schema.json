@@ -42,6 +42,7 @@
         "editor_id": {"$ref": "#/$defs/id"},
         "name": {"$ref": "#/$defs/text"},
         "kind": {"enum": ["main", "faction", "minor"]},
+        "waits_for_place": {"$ref": "#/$defs/id"},
         "start": {
           "oneOf": [
             {

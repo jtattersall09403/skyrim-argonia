@@ -389,6 +389,7 @@ static class QuestForm
         }
         b.Labels.Add("quest=" + b.Qid);
         b.Labels.Add("kind=" + b.Kind);
+        if (So(b.F.GetProperty("quest"), "waits_for_place") is { } wp) b.Labels.Add("waits_for_place=" + wp);
     }
     static void Add(SortedDictionary<int, List<Row>> rows, int stage, params Row[] r) { if (!rows.TryGetValue(stage, out var l)) rows[stage] = l = []; l.AddRange(r); }
     static Ref RefOf(Ctx c, Built b, string id, string where) => b.Refs.TryGetValue(id, out var r) ? r : throw c.No("refs-exist", $"{where} names {id}, which is not a ref of the form");
