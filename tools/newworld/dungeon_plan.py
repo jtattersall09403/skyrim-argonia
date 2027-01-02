@@ -30,12 +30,20 @@ one corner of the building and one height. `top` is the highest point of the cei
 push off an edge as a link, and look at what it skips.
 
 `waters` proves that nobody is left swimming: [{"name": "...", "heights": [-9, 0], "out": [["steps", -12, 1, "where"]]}, ...], one for every pool, shaft and room that
-can have water in it, with every height its surface can stand at. Each way out is a step, stair, slope, ramp, ledge or shore with its lowest and its highest point, and at each height
-one of them has to go under the surface and come up out of it. A wall isn't one, since nobody can start to climb while they swim.
+can have water in it, with every height its surface can stand at. Each way out is a step, stair, slope, ramp, ledge or shore with its lowest and its highest point, where it is and the
+lowest ceiling over its top, and at each height one of them has to go under the surface and come up out of it, or to no more than a metre under, where they stand up. There has to be 1.8 m of
+room over the place they stand. A wall isn't one, since nobody can start to climb while they swim.
 
 `creatures` proves that nothing fights with an attack it hasn't got: [{"race": "WamasuRace", "attacks": ["Attack1", ...], "changed": ["AttackLeft1"]}, ...]. Each name is the
 event in the race's own record (BEASTS, and `skyrim-measured.md` in the same folder as a table). One that does no harm is refused. So is one that the record never
-chooses, unless `changed` names it, which says that we give it a chance on the record. The check says so when a dungeon that is played has neither list."""
+chooses, unless `changed` names it, which says that we give it a chance on the record. `hides` is the room or rooms ([...], by their names in `boxes`) where it has to
+fit out of sight, and it's refused if its measured body is longer, wider or higher than the room.
+
+`puzzles` proves that each puzzle is one: [{"no": 1, "do": an act or a room, "clue": "the room the clue is in", "light": "what lights it", "wrong": "what fails first", "under": "dive"}, ...].
+It's refused if what it asks can be left out, if the clue is in the dark, if nothing fails first, or if more than two have the same thing underneath them.
+
+`locks` proves that nobody picks their way past one: [[a, b, "key only" or "plain", what the key sets in the state], ...]. A plain one is played again standing open, and is refused if
+something that's needed can then be left out. The check says so when a dungeon that is played leaves out one of these lists."""
 import json
 import sys
 from pathlib import Path
@@ -62,7 +70,7 @@ def climbs(d, at, s, done):
             yield b, s, done
 
 
-def moves(d, at, s, done, without=None):
+def moves(d, at, s, done, leaving=None):
     for a, b, cond, *how in d["links"]:
         if how and how[0] not in ("oneway", "climb"):
             raise ValueError(f"link {a} to {b}: '{how[0]}' isn't oneway or climb")
@@ -72,14 +80,14 @@ def moves(d, at, s, done, without=None):
             elif b == at and not how:
                 yield a, s, done
     for a in d["acts"]:
-        if a["at"] == at and a["do"] != without and a["do"] not in done and meets(a.get("if"), s):
+        if a["at"] == at and a["do"] != leaving and a["do"] not in done and meets(a.get("if"), s):
             t = s | a.get("set", {})
             for k, n in a.get("add", {}).items():
                 t[k] += n
             yield at, t, done | {a["do"]} if a.get("once") else done
 
 
-def explore(d, without=None, climbing=False):
+def explore(d, leaving=None, climbing=False):
     """Every state that play can reach, each with the states it leads to. With `climbing`, the states a determined climber
     reaches are there too, but no climb is among the ways on: a climber has to be able to finish without a second one."""
     first = (d["start"], d["state"], frozenset())
@@ -88,7 +96,7 @@ def explore(d, without=None, climbing=False):
     while todo:
         n = todo.pop()
         nexts[ident(n)] = out = []
-        for m in moves(d, *n, without):
+        for m in moves(d, *n, leaving):
             out.append(ident(m))
             if ident(m) not in seen:
                 seen[ident(m)] = m
@@ -138,29 +146,47 @@ def clashes(d):
 WAYS_OUT = ("step", "stair", "slope", "ramp", "ledge", "shore")
 
 
+STAND, WADE = 1.8, 1.0    # the least room to stand up in, and the deepest water that somebody stands in
+
+
 def drowned(d):
     """The waters that somebody can't get out of, at one of the heights they stand at."""
     out = []
     for w in d.get("waters", []):
-        for how, *_ in w["out"]:
+        good = []
+        for how, lo, hi, *more in w["out"]:
             if not how.startswith(WAYS_OUT):
                 out.append(f"{w['name']}: '{how}' isn't a way out of water ({', '.join(WAYS_OUT)})")
-        good = [(lo, hi) for how, lo, hi, *_ in w["out"] if how.startswith(WAYS_OUT)]
-        out += [f"{w['name']} has no way out with its water at {h}" for h in w["heights"] if not any(lo < h < hi for lo, hi in good)]
+            elif len(more) < 2:
+                out.append(f"{w['name']}: nothing says how high the ceiling is over the {how}")
+            elif more[1] - hi < STAND - 1e-9:
+                out.append(f"{w['name']}: there's only {more[1] - hi:.1f} m to stand up in at the top of the {how}")
+            else:
+                good.append((lo, hi))
+        out += [f"{w['name']} has no way out with its water at {h}" for h in w["heights"] if not any(lo < h <= hi + WADE for lo, hi in good)]
     return out
 
 
 def untrue(d):
     """The attacks that a creature is given and hasn't got on its own record."""
-    out, known = [], {}
+    out, known, sizes, rooms = [], {}, {}, {b[0]: b for b in d.get("boxes", [])}
     for line in BEASTS.read_text().splitlines() if d.get("creatures") else ():
         r = json.loads(line)
         if "race" in r:
+            sizes[r["race"]] = r.get("mesh_m")
             known[r["race"]] = {a["event"].removeprefix("attackStart_"): a for a in r.get("attacks", [])}
     for c in d.get("creatures", []):
         if c["race"] not in known:
             out.append(f"{c['race']} isn't a creature that we've measured")
             continue
+        for name in c.get("hides", []):
+            if name not in rooms or not sizes[c["race"]]:
+                out.append(f"{c['race']} hides in {name}, and " + ("its body isn't measured" if name in rooms else "there's no such box"))
+                continue
+            _, _, _, w, h, floor, top = rooms[name]
+            (wide, long), (across, along) = sorted(sizes[c["race"]][:2]), sorted((w, h))
+            if long > along or wide > across or sizes[c["race"]][2] > top - floor:
+                out.append(f"{c['race']} is {long} m long, {wide} wide and {sizes[c['race']][2]} high, and doesn't fit in {name}")
         if not c.get("attacks"):
             out.append(f"{c['race']} has no attack named")
         for name in c.get("attacks", []):
@@ -171,6 +197,48 @@ def untrue(d):
                 out.append(f"{c['race']}: {name} does no harm on its record")
             elif not a["chance"] and name not in c.get("changed", []):
                 out.append(f"{c['race']} never chooses {name} on its record, and `changed` doesn't name it")
+    return out
+
+
+def without(d, name):
+    """Whether the end can be reached with this act never done, or this room never entered. None if it's neither."""
+    if any(a["do"] == name for a in d["acts"]):
+        return bool(finishing(d, explore(d, name)))
+    if any(name in link[:2] for link in d["links"]):
+        return bool(finishing(d, explore(d | {"links": [link for link in d["links"] if name not in link[:2]]})))
+
+
+def unpuzzling(d):
+    """The puzzles that can be left out, have their clue in the dark or no wrong idea, or ask for the same thing as two others."""
+    out, under = [], {}
+    for p in d.get("puzzles", []):
+        name = f"puzzle {p['no']}"
+        skip = without(d, p["do"])
+        if skip is None:
+            out.append(f"{name}: '{p['do']}' is neither an act nor a room")
+        elif skip:
+            out.append(f"{name} can be left out, so nobody has to solve it")
+        if str(p.get("light") or "none").strip().lower() in ("none", "dark", "no light"):
+            out.append(f"{name} has its clue in {p.get('clue')}, where there's no light")
+        if not p.get("wrong"):
+            out.append(f"{name} has no wrong idea that fails first")
+        under.setdefault(p.get("under"), []).append(str(p["no"]))
+    return out + [f"puzzles {', '.join(nos)} all come down to the same thing: {what}" for what, nos in under.items() if what and len(nos) > 2]
+
+
+def picked(d):
+    """The plain locks that somebody could pick, and so leave out something that's needed."""
+    out = []
+    for a, b, kind, key in d.get("locks", []):
+        at = [n for n, link in enumerate(d["links"]) if {link[0], link[1]} == {a, b} and key in link[2]]
+        if kind not in ("plain", "key only"):
+            out.append(f"the lock between {a} and {b}: '{kind}' isn't plain or key only")
+        elif not at:
+            out.append(f"the lock between {a} and {b}: no link there asks for {key}")
+        elif kind == "plain":
+            links = [[*link[:2], {k: v for k, v in link[2].items() if k != key}, *link[3:]] if n in at else link for n, link in enumerate(d["links"])]
+            if miss := [n for n in d.get("needed", []) if without(d | {"links": links}, n)]:
+                out.append(f"the lock between {a} and {b} can be picked, which leaves out '{miss[0]}'" + (f" and {len(miss) - 1} more" if miss[1:] else ""))
     return out
 
 
@@ -234,9 +302,9 @@ def faults(d):
     for name in d.get("needed", []):
         if not any(a["do"] == name for a in d["acts"]):
             out.append(f"needed act '{name}' isn't an act")
-        elif finishing(d, explore(d, name)):
+        elif without(d, name):
             out.append(f"'{name}' can be left out")
-    return out
+    return out + unpuzzling(d) + picked(d)
 
 
 def svg(d):
@@ -319,7 +387,7 @@ def main(argv):
         print(d["id"], "; ".join(out) if out else "no fault" + (f", {len(explore(d, climbing=True))} states played" if "start" in d else ", drawn only"))
         if bare := [f"{a} to {b}" for a, b, _, *how in d.get("links", []) if how == ["oneway"]]:
             print("  these go one way and don't say why (a bolt or a bar is open from both sides once it's been opened):", ", ".join(bare))
-        if "start" in d and not d.get("example") and (bare := [k for k in ("waters", "creatures") if k not in d]):
+        if "start" in d and not d.get("example") and (bare := [k for k in ("waters", "creatures", "puzzles", "locks") if k not in d]):
             print("  it doesn't say, so nothing was checked of its", " or its ".join(bare))
         if "start" in d and (miss := skipped(d)):
             print("  the quickest way to the end never enters:", ", ".join(map(str, miss)))

@@ -4,17 +4,17 @@
    "id": "xalbok",
    "name": "Xal-Bok",
    "levels": [
-    { "name": "The front and the ledge", "rooms": [ [ "front passage", 6, 54, 4, 10 ], [ "outer washing room", 2, 42, 12, 12 ], [ "way under the water", 6, 36, 4, 6 ], [ "inner washing room", 4, 30, 8, 6 ], [ "first stair", 6, 22, 4, 8 ], [ "ledge", 2, 16.8, 12, 5.2 ], [ "ledge watching room", 14, 17.5, 5, 4.5 ], [ "hoist", 13.5, 30, 3, 3.5 ], [ "hoist's door", 12, 30.5, 1.5, 2 ] ], "ways": [], "marks": []
+    { "name": "The front and the ledge", "rooms": [ [ "front passage", 6, 54, 4, 10 ], [ "outer washing room", 2, 42, 12, 12 ], [ "way under the water", 6, 36, 4, 6 ], [ "inner washing room", 4, 30, 8, 6 ], [ "first stair", 6, 22, 4, 8 ], [ "ledge", 2, 16.8, 12, 5.2 ], [ "ledge watching room", 14, 17.5, 5, 4.5 ] ], "ways": [], "marks": []
     },
-    { "name": "The kings' floor, at the brim", "rooms": [ [ "great doorway", 6, -3, 4, 3 ], [ "robing room", 1, -15, 14, 12 ], [ "offering room", 4, -33, 11, 18 ], [ "offering hole", 10, -30, 1.5, 1.5 ], [ "woodcarver's doorway", 16, 6, 1.6, 2 ], [ "woodcarver's room", 17.6, 3, 8, 9 ] ], "ways": [], "marks": []
+    { "name": "The kings' floor, at the brim", "rooms": [ [ "great doorway", 6, -3, 4, 3 ], [ "robing room", 1, -15, 14, 12 ], [ "offering room", 15.5, -17, 13, 13 ], [ "offering hole", 18, -12, 1.5, 1.5 ], [ "woodcarver's doorway", 16, 6, 1.6, 2 ], [ "woodcarver's room", 17.6, 3, 8, 9 ] ], "ways": [], "marks": []
     },
-    { "name": "The high floor", "rooms": [ [ "upper gallery", 1, 16.8, 14, 6.2 ], [ "upper watching room", 15, 17.5, 5.5, 5.5 ], [ "cold store", -27, 17, 7.5, 8 ], [ "upper doorway", 6, -3, 4, 3 ], [ "upper hall", 1, -17, 14, 14 ], [ "way of the blades", 6, -22, 4, 5 ], [ "hall of roots", -4, -40, 24, 18 ], [ "slime room", -18, -38, 13.4, 13 ], [ "clayed way", -12, -25, 3, 16 ], [ "clayed way, east end", -9, -12, 10, 3 ] ], "ways": [], "marks": []
+    { "name": "The high floor", "rooms": [ [ "upper gallery", 1, 16.8, 14, 6.2 ], [ "upper watching room", 15, 17.5, 5.5, 5.5 ], [ "raft hall", -13.5, 17.3, 7.5, 9 ], [ "behind the figure", -16.5, 20, 3, 2.6 ], [ "dry store", -25, 17, 8.5, 8 ], [ "upper doorway", 6, -3, 4, 3 ], [ "upper hall", 1, -17, 14, 14 ], [ "burning place", 15, -15, 7, 7 ], [ "way of the blades", 6, -22, 4, 5 ], [ "hall of roots", -4, -40, 24, 18 ], [ "slime room", -18, -38, 13.4, 13 ], [ "clayed way", -12, -25, 3, 16 ], [ "clayed way, east end", -9, -12, 10, 3 ] ], "ways": [], "marks": []
     },
-    { "name": "The low floor", "rooms": [ [ "stair's lowest arch", -3, 14, 3, 3.3 ], [ "lower gallery", 1, 16.8, 14, 6.2 ], [ "raft hall", -13.5, 17.3, 7.5, 9 ], [ "under the raft", -16.5, 20, 4.5, 2 ], [ "store steps", -19.5, 20, 3, 2 ], [ "lower doorway", 6, -3, 4, 3 ], [ "hall of the bowl", 1, -15, 14, 12 ], [ "bowl gate", 6, -17, 4, 2 ], [ "hatching hall", -6, -35, 28, 18 ], [ "warm room's door", -10, -29, 4, 2 ], [ "warm room", -20, -31, 10, 11 ], [ "warm room's gate", -10, -25, 2.8, 6 ], [ "hall of trees", -22, -19, 15, 13 ], [ "drying loft", -32, -17, 9.4, 9 ] ], "ways": [], "marks": []
+    { "name": "The low floor", "rooms": [ [ "stair's lowest arch", -3, 14, 3, 3.3 ], [ "lower gallery", 1, 16.8, 14, 6.2 ], [ "lower doorway", 6, -3, 4, 3 ], [ "hall of the bowl", 1, -15, 14, 12 ], [ "bowl gate", 6, -17, 4, 2 ], [ "hatching hall", -6, -35, 28, 18 ], [ "nurses' way", -10, -32, 19.5, 2 ], [ "nurses' way, west end", -13, -32, 3, 13 ], [ "low clayed door", -7, -18.8, 1, 1.6 ], [ "hall of trees", -22, -19, 15, 13 ], [ "drying loft", -32, -17, 9.4, 9 ] ], "ways": [], "marks": []
     },
     { "name": "The well and the stair beside it", "rooms": [ [ "well", 0, 0, 16, 16.8 ], [ "collar", 2, 0.4, 12, 16 ], [ "near stair", -6, 17.3, 5.4, 9 ] ], "ways": [], "marks": []
     },
-    { "name": "The bottom", "rooms": [ [ "foot of the well", 2, 2, 12, 12 ], [ "keepers' stair", 14, 5, 10, 4 ], [ "quiet room", 24, 3, 8, 8 ], [ "the yard", 32, -9, 44, 32 ], [ "the beast's hole", 76, 3, 10, 5 ], [ "the deep cave", 86, -30, 60, 60 ], [ "room of warriors", 33, 23, 10, 10 ], [ "way to the hoist", 16.5, 30.5, 16.5, 2 ] ], "ways": [], "marks": []
+    { "name": "The bottom", "rooms": [ [ "foot of the well", 2, 2, 12, 12 ], [ "keepers' stair", 14, 5, 10, 4 ], [ "quiet room", 24, 3, 8, 8 ], [ "the yard", 32, -9, 44, 32 ], [ "the beast's hole", 76, 3, 18, 5.5 ], [ "the deep cave", 94, -30, 60, 60 ], [ "room of warriors", 33, 23, 10, 10 ], [ "under the clay floor", 34, 28, 8, 5 ], [ "the nine's way", 16, 33, 23, 2 ] ], "ways": [], "marks": []
     }
    ],
    "boxes": [
@@ -50,33 +50,33 @@
     ],
     [ "raft hall", -13.5, 17.3, 7.5, 9, -11.2, -4
     ],
-    [ "under the raft", -16.5, 20, 4.5, 2, -13.3, -11.2
+    [ "behind the figure", -16.5, 20, 3, 2.6, -8.8, -6.2
     ],
-    [ "store steps", -19.5, 20, 3, 2, -13.3, -5
-    ],
-    [ "cold store", -27, 17, 7.5, 8, -8.5, -5
+    [ "dry store", -25, 17, 8.5, 8, -8.8, -5
     ],
     [ "lower doorway", 6, -3, 4, 3, -17, -13.5
     ],
-    [ "hall of the bowl", 1, -15, 14, 12, -17, -9.6
+    [ "hall of the bowl", 1, -15, 14, 12, -17, -12
     ],
     [ "bowl gate", 6, -17, 4, 2, -17, -13.5
     ],
-    [ "hatching hall", -6, -35, 28, 18, -17, -9.6
+    [ "hatching hall", -6, -35, 28, 18, -17, -8.6
     ],
-    [ "warm room's door", -10, -29, 4, 2, -17, -14
+    [ "nurses' way", -10, -32, 19.5, 2, -17, -14.9
     ],
-    [ "warm room", -20, -31, 10, 11, -17, -12
+    [ "nurses' way, west end", -13, -32, 3, 13, -17, -14.6
     ],
-    [ "warm room's gate", -10, -25, 2.8, 6, -17, -14
+    [ "low clayed door", -7, -18.8, 1, 1.6, -17, -14.5
     ],
-    [ "hall of trees", -22, -19, 15, 13, -17, -9.6
+    [ "hall of trees", -22, -19, 15, 13, -17, -10.5
     ],
     [ "drying loft", -32, -17, 9.4, 9, -17, -4
     ],
     [ "upper doorway", 6, -3, 4, 3, -8, -4.5
     ],
     [ "upper hall", 1, -17, 14, 14, -8, -2.5
+    ],
+    [ "burning place", 15, -15, 7, 7, -8, -2.5
     ],
     [ "way of the blades", 6, -22, 4, 5, -8, -4.5
     ],
@@ -92,9 +92,9 @@
     ],
     [ "robing room", 1, -15, 14, 12, 7, 12
     ],
-    [ "offering room", 4, -33, 11, 18, 7, 12
+    [ "offering room", 15.5, -17, 13, 13, 7, 13
     ],
-    [ "offering hole", 10, -30, 1.5, 1.5, -0.6, 7
+    [ "offering hole", 18, -12, 1.5, 1.5, -2.5, 7
     ],
     [ "woodcarver's doorway", 16, 6, 1.6, 2, 7, 10
     ],
@@ -104,19 +104,17 @@
     ],
     [ "quiet room", 24, 3, 8, 8, -42.5, -38.5
     ],
-    [ "the yard", 32, -9, 44, 32, -44, -33
+    [ "the yard", 32, -9, 44, 32, -43.5, -33.5
     ],
-    [ "the beast's hole", 76, 3, 10, 5, -48, -41
+    [ "the beast's hole", 76, 3, 18, 5.5, -48, -39.5
     ],
-    [ "the deep cave", 86, -30, 60, 60, -61, -48
+    [ "the deep cave", 94, -30, 60, 60, -61, -48
     ],
     [ "room of warriors", 33, 23, 10, 10, -42.5, -38
     ],
-    [ "way to the hoist", 16.5, 30.5, 16.5, 2, -42.5, -39.5
+    [ "under the clay floor", 34, 28, 8, 5, -45.5, -42.5
     ],
-    [ "hoist", 13.5, 30, 3, 3.5, -42.5, 4
-    ],
-    [ "hoist's door", 12, 30.5, 1.5, 2, 0.5, 3.5
+    [ "the nine's way", 16, 33, 23, 2, -45.5, -43.2
     ]
    ],
    "open": [
@@ -172,11 +170,9 @@
     ],
     [ "near stair", "raft hall"
     ],
-    [ "raft hall", "under the raft"
+    [ "raft hall", "behind the figure"
     ],
-    [ "under the raft", "store steps"
-    ],
-    [ "store steps", "cold store"
+    [ "behind the figure", "dry store"
     ],
     [ "well", "lower doorway"
     ],
@@ -186,17 +182,17 @@
     ],
     [ "bowl gate", "hatching hall"
     ],
-    [ "hatching hall", "warm room's door"
+    [ "hatching hall", "nurses' way"
     ],
-    [ "warm room's door", "warm room"
+    [ "nurses' way", "nurses' way, west end"
     ],
-    [ "warm room", "warm room's gate"
-    ],
-    [ "warm room's gate", "hall of trees"
+    [ "nurses' way, west end", "hall of trees"
     ],
     [ "hall of trees", "drying loft"
     ],
-    [ "hatching hall", "warm room's gate"
+    [ "hatching hall", "low clayed door"
+    ],
+    [ "low clayed door", "hall of trees"
     ],
     [ "well", "upper doorway"
     ],
@@ -214,15 +210,17 @@
     ],
     [ "clayed way, east end", "upper hall"
     ],
-    [ "well", "great doorway"
+    [ "upper hall", "burning place"
     ],
-    [ "great doorway", "robing room"
+    [ "burning place", "offering hole"
     ],
-    [ "robing room", "offering room"
+    [ "offering hole", "offering room"
     ],
-    [ "offering room", "offering hole"
+    [ "offering room", "robing room"
     ],
-    [ "offering hole", "hall of roots"
+    [ "robing room", "great doorway"
+    ],
+    [ "great doorway", "well"
     ],
     [ "well", "woodcarver's doorway"
     ],
@@ -230,45 +228,83 @@
     ],
     [ "the yard", "room of warriors"
     ],
-    [ "room of warriors", "way to the hoist"
+    [ "room of warriors", "under the clay floor"
     ],
-    [ "way to the hoist", "hoist"
-    ],
-    [ "hoist", "hoist's door"
-    ],
-    [ "hoist's door", "inner washing room"
+    [ "under the clay floor", "the nine's way"
     ]
    ],
    "waters": [
-    { "name": "washing rooms", "heights": [ 0 ], "out": [ [ "steps", -3.5, 1, "a flight at each end, down to the bottom" ] ]
+    { "name": "washing rooms", "heights": [ 0 ], "out": [ [ "steps", -3.5, 1, "a flight at each end, down to the bottom", 5 ] ]
     },
-    { "name": "well", "heights": [ -18, -9, 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height" ] ]
+    { "name": "well", "heights": [ -18, -9, 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height", 11 ] ]
     },
-    { "name": "low halls and lower gallery", "heights": [ -9, 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height" ] ]
+    { "name": "low halls and lower gallery", "heights": [ -9, 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height", 11 ] ]
     },
-    { "name": "high halls and upper gallery", "heights": [ 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height" ] ]
+    { "name": "high halls and upper gallery", "heights": [ 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height", 11 ] ]
     },
-    { "name": "raft hall", "heights": [ -9, 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height" ] ]
+    { "name": "raft hall", "heights": [ -9, 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height", 11 ] ]
     },
-    { "name": "cold store steps", "heights": [ -9 ], "out": [ [ "steps", -13.3, -8.5, "up into the cold store" ], [ "stair", -20, 7, "the near stair, which comes up out of the water at every height" ] ]
+    { "name": "dry store", "heights": [ 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height", 11 ] ]
     },
-    { "name": "under his tongue", "heights": [ -9 ], "out": [ [ "ledge with two steps", -11, -8.6, "the wooden shelf that the handle lies on" ] ]
+    { "name": "under his tongue", "heights": [ -9 ], "out": [ [ "ledge with a step", -11, -10, "the wooden shelf, a metre under the water", -8 ] ]
     },
-    { "name": "foot of the well, drowned", "heights": [ -9, 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height" ] ]
+    { "name": "foot of the well, drowned", "heights": [ -9, 0 ], "out": [ [ "stair", -20, 7, "the near stair, which comes up out of the water at every height", 11 ] ]
     },
-    { "name": "the yard", "heights": [ -43.5, -42.9 ], "out": [ [ "slope", -44, -42.5, "the floor rises to the shelf" ] ]
+    { "name": "the yard and the hole", "heights": [ -43.2, -42.55 ], "out": [ [ "slope", -48, -42.5, "up out of the hole and up the floor to the shelf", -39.5 ] ]
     }
    ],
    "creatures": [
-    { "race": "WamasuRace", "attacks": [ "Attack1", "Attack2", "AttackLeft1", "AttackRight1", "AttackLeft2" ], "changed": [ "AttackLeft1", "AttackRight1", "AttackLeft2" ]
+    { "race": "WamasuRace", "attacks": [ "Attack1", "Attack2", "AttackLeft1", "AttackRight1", "AttackLeft2" ], "changed": [ "AttackLeft1", "AttackRight1", "AttackLeft2" ], "hides": [ "the beast's hole" ]
     },
     { "race": "VoriplasmRace01", "attacks": [ "Attack2", "AttackLeft1", "AttackLeft2", "ForwardPowerShort" ]
     },
-    { "race": "BW21_SmallLeechRace", "attacks": [ "AttackLeft1", "AttackRight1", "ForwardPowerShort", "HorkerSwim" ]
+    { "race": "BW21_SmallLeechRace", "attacks": [ "AttackLeft1", "AttackRight1", "ForwardPowerShort", "HorkerSwim" ], "hides": [ "way under the water" ]
     },
     { "race": "BW21_MediumLeechRace", "attacks": [ "AttackLeft1", "AttackRight1", "ForwardPowerShort", "HorkerSwim" ]
     },
     { "race": "ArgonianSkeletonRace", "attacks": [ "attackStart1HMSwipe", "attackStart1HMForwardPower", "attackStart2HMSlash", "attackStart2HMForwardPowerChop" ]
+    }
+   ],
+   "locks": [
+    [ "upper gallery", "upper watching room", "key only", "leverkey"
+    ],
+    [ "in his mouth, low", "behind his eyes", "key only", "eyekey"
+    ],
+    [ "in his mouth, high", "behind his eyes", "key only", "eyekey"
+    ],
+    [ "upper hall", "hall of roots", "key only", "rootkey"
+    ],
+    [ "his crown", "robing room", "key only", "doorkey"
+    ],
+    [ "foot of the well", "quiet room", "key only", "kingskey"
+    ]
+   ],
+   "puzzles": [
+    { "no": 1, "name": "The washing rooms", "size": "small", "do": "way under the water", "clue": "outer washing room", "light": "daylight from the front door", "wrong": "looking for a door in the walls", "under": "dive"
+    },
+    { "no": 2, "name": "The bowl", "size": "middling", "do": "tip the bowl under the spout", "clue": "hall of the bowl", "light": "moss", "wrong": "standing in the middle, seeing the gate lift and running for it", "under": "stand on the right spot"
+    },
+    { "no": 3, "name": "The ninth nest", "size": "small", "do": "the ninth nest", "clue": "hatching hall", "light": "glowing moss in the nests", "wrong": "the clay door at the west end", "under": "look where she stood"
+    },
+    { "no": 4, "name": "The drying loft", "size": "small", "do": "climb above the line for the lever room's key", "clue": "drying loft", "light": "moss above the line", "wrong": "searching the jars and the lower pegs", "under": "climb"
+    },
+    { "no": 5, "name": "The floor that floats", "size": "middling", "do": "take the key with an eye on it from the dry store", "clue": "raft hall", "light": "a lamp of glowing fungus", "wrong": "diving under the raft", "under": "walk behind the figure"
+    },
+    { "no": 6, "name": "His eyes", "size": "middling", "do": "lift the stone that's his eye", "clue": "upper gallery", "light": "daylight from the well", "wrong": "pressing the gallery's walls and its one carved face", "under": "look from somewhere else"
+    },
+    { "no": 7, "name": "The hall of roots", "size": "middling", "do": "the porch", "clue": "hall of roots", "light": "glowing roots", "wrong": "killing the man on the floor, then walking in or running for it", "under": "climb"
+    },
+    { "no": 8, "name": "Under his tongue", "size": "big", "do": "pull the handle out from under the bars", "clue": "in his mouth, high", "light": "daylight from the well", "wrong": "breaking the bars, or reaching through them", "under": "dive"
+    },
+    { "no": 9, "name": "To the brim", "size": "middling", "do": "his crown", "clue": "ledge", "light": "daylight from the well", "wrong": "pulling the lever again, or going down to look for his mouth", "under": "walk over him"
+    },
+    { "no": 10, "name": "The worn line", "size": "small", "do": "take the woodcarver's key", "clue": "his crown", "light": "daylight from the well", "wrong": "breaking the clay off the great door, which is still locked", "under": "follow the other branch"
+    },
+    { "no": 11, "name": "The clay egg", "size": "middling", "do": "find the kings' key in the burning place", "clue": "offering room", "light": "a slit to the sky", "wrong": "reaching between the bars, or looking for a way down here", "under": "go back to a room under this one"
+    },
+    { "no": 12, "name": "Down his throat", "size": "big", "do": "foot of the well", "clue": "woodcarver's room", "light": "daylight from the well", "wrong": "diving for the door with a drop on it", "under": "send the water away"
+    },
+    { "no": 13, "name": "The wall of warriors", "size": "big", "do": "break the floor under the warriors", "clue": "room of warriors", "light": "a lamp of glowing fungus", "wrong": "breaking the clay door in the side wall", "under": "break what they stand on"
     }
    ],
    "start": "shore",
@@ -294,24 +330,29 @@
     "t4": 0,
     "t5": 0,
     "bowl": 0,
-    "warm": 0,
     "leverkey": 0,
+    "eyekey": 0,
+    "saw": 0,
     "rootkey": 0,
     "slime": 0,
     "maul": 0,
+    "clay0": 0,
     "clay1": 0,
     "handle": 0,
-    "bars": 0,
+    "doorkey": 0,
     "clay2": 0,
     "egg": 0,
     "kingskey": 0,
     "boss": 0,
-    "plaster": 0
+    "floor": 0,
+    "ring": 0
    },
    "links": [
     [ "shore", "outer washing room", {}
     ],
-    [ "outer washing room", "inner washing room", {}
+    [ "outer washing room", "way under the water", {}
+    ],
+    [ "way under the water", "inner washing room", {}
     ],
     [ "inner washing room", "ledge", {}
     ],
@@ -325,7 +366,7 @@
     ],
     [ "near stair", "raft hall", { "water": [ "low", "high" ] }
     ],
-    [ "raft hall", "cold store", { "water": "high" }
+    [ "raft hall", "dry store", { "water": "high" }
     ],
     [ "upper gallery", "upper watching room", { "leverkey": 1 }
     ],
@@ -335,15 +376,21 @@
     ],
     [ "hall of the bowl", "hatching hall", { "bowl": 1 }
     ],
-    [ "hatching hall", "warm room", {}
+    [ "hatching hall", "the ninth nest", {}
     ],
-    [ "warm room", "hall of trees", { "warm": 1 }
+    [ "the ninth nest", "hall of trees", {}
+    ],
+    [ "hatching hall", "hall of trees", { "clay0": 1 }
     ],
     [ "hall of trees", "drying loft", { "t2": 1 }
     ],
     [ "upper gallery", "in his mouth, high", { "water": "high" }
     ],
     [ "in his mouth, high", "upper hall", { "water": "high" }
+    ],
+    [ "in his mouth, low", "behind his eyes", { "water": "low", "eyekey": 1 }
+    ],
+    [ "in his mouth, high", "behind his eyes", { "water": "high", "eyekey": 1 }
     ],
     [ "upper hall", "hall of roots", { "rootkey": 1 }
     ],
@@ -357,7 +404,7 @@
     ],
     [ "upper gallery", "under his tongue", { "water": "high" }
     ],
-    [ "under his tongue", "in his mouth, high", { "water": "high", "bars": 1 }
+    [ "under his tongue", "in his mouth, high", { "water": "high", "handle": 1 }
     ],
     [ "upper gallery", "the foot, drowned", { "water": "high" }
     ],
@@ -365,13 +412,13 @@
     ],
     [ "ledge", "his crown", { "water": "brim" }
     ],
-    [ "his crown", "robing room", { "water": "brim", "clay2": 1 }
+    [ "his crown", "robing room", { "water": "brim", "clay2": 1, "doorkey": 1 }
     ],
     [ "his crown", "woodcarver's room", { "water": "brim" }
     ],
     [ "robing room", "offering room", { "t4": 1 }
     ],
-    [ "in his mouth, low", "foot of the well", { "water": "low", "bars": 1 }
+    [ "in his mouth, low", "foot of the well", { "water": "low", "handle": 1 }
     ],
     [ "foot of the well", "quiet room", { "water": "low", "kingskey": 1 }
     ],
@@ -381,17 +428,19 @@
     ],
     [ "the yard", "room of warriors", { "boss": 1 }
     ],
-    [ "room of warriors", "inner washing room, with all five read", { "t5": 1 }, "oneway", "the hoist takes them up, and the stone door at the top has no handle outside"
+    [ "room of warriors", "under the clay floor", { "floor": 1 }
     ],
-    [ "inner washing room, with all five read", "out, with all five read", {}
+    [ "under the clay floor", "the nine's way", { "t5": 1 }
+    ],
+    [ "the nine's way", "his crown", { "water": "brim", "ring": 1 }, "oneway", "the hatch in the top of his head has no handle on the outside"
+    ],
+    [ "shore", "out, with all five read", { "t5": 1 }
     ]
    ],
    "acts": [
     { "at": "ledge", "do": "read the Tablet of the Jewel", "set": { "t1": 1 }, "once": true
     },
     { "at": "hall of the bowl", "do": "tip the bowl under the spout", "set": { "bowl": 1 }, "once": true
-    },
-    { "at": "warm room", "do": "shut the door they came in by", "set": { "warm": 1 }, "once": true
     },
     { "at": "hall of trees", "do": "read the Tablet of the Trees", "set": { "t2": 1 }, "once": true
     },
@@ -401,7 +450,11 @@
     },
     { "at": "upper watching room", "do": "let him down to the low floor", "if": { "water": "high" }, "set": { "water": "low" }
     },
-    { "at": "cold store", "do": "take the key from the cold store", "set": { "rootkey": 1 }, "once": true
+    { "at": "dry store", "do": "take the key with an eye on it from the dry store", "set": { "eyekey": 1 }, "once": true
+    },
+    { "at": "behind his eyes", "do": "look out through his eyes at the gallery floor", "if": { "water": "high" }, "set": { "saw": 1 }, "once": true
+    },
+    { "at": "upper gallery", "do": "lift the stone that's his eye", "if": { "saw": 1 }, "set": { "rootkey": 1 }, "once": true
     },
     { "at": "the porch", "do": "read the Tablet of the Knot", "set": { "t3": 1 }, "once": true
     },
@@ -409,49 +462,54 @@
     },
     { "at": "slime room", "do": "break the clay in the slime room's doorway", "if": { "maul": 1, "slime": 1 }, "set": { "clay1": 1 }, "once": true
     },
-    { "at": "under his tongue", "do": "take the lever's handle", "set": { "handle": 1 }, "once": true
+    { "at": "hatching hall", "do": "break the clay in the low door", "if": { "maul": 1 }, "set": { "clay0": 1 }, "once": true
     },
-    { "at": "under his tongue", "do": "draw the bolt under the bars", "set": { "bars": 1 }, "once": true
+    { "at": "under his tongue", "do": "pull the handle out from under the bars", "set": { "handle": 1 }, "once": true
     },
     { "at": "ledge watching room", "do": "fill the well to the brim", "if": { "handle": 1, "water": [ "low", "high" ] }, "set": { "water": "brim" }
     },
     { "at": "ledge watching room", "do": "let him down from the brim", "if": { "handle": 1, "water": "brim" }, "set": { "water": "high" }
     },
-    { "at": "his crown", "do": "break the clay round the great door", "if": { "maul": 1 }, "set": { "clay2": 1 }, "once": true
+    { "at": "woodcarver's room", "do": "take the woodcarver's key", "set": { "doorkey": 1 }, "once": true
+    },
+    { "at": "his crown", "do": "break the clay off the great door", "if": { "maul": 1 }, "set": { "clay2": 1 }, "once": true
     },
     { "at": "robing room", "do": "read the Tablet of the Coils", "set": { "t4": 1 }, "once": true
     },
     { "at": "offering room", "do": "break the clay egg, and the kings' key falls", "if": { "maul": 1 }, "set": { "egg": 1 }, "once": true
     },
-    { "at": "hall of roots", "do": "find the kings' key under the hole", "if": { "egg": 1 }, "set": { "kingskey": 1 }, "once": true
+    { "at": "upper hall", "do": "find the kings' key in the burning place", "if": { "egg": 1 }, "set": { "kingskey": 1 }, "once": true
     },
-    { "at": "the yard", "do": "beat the wamasu", "set": { "boss": 1 }, "once": true
+    { "at": "the yard", "do": "beat the wamasu", "if": { "maul": 1 }, "set": { "boss": 1 }, "once": true
     },
-    { "at": "room of warriors", "do": "break the plaster off the Tablet of the Warriors", "if": { "maul": 1 }, "set": { "plaster": 1 }, "once": true
+    { "at": "room of warriors", "do": "break the floor under the warriors", "if": { "maul": 1 }, "set": { "floor": 1 }, "once": true
     },
-    { "at": "room of warriors", "do": "read the Tablet of the Warriors", "if": { "plaster": 1 }, "set": { "t5": 1 }, "once": true
+    { "at": "under the clay floor", "do": "read the Tablet of the Warriors", "set": { "t5": 1 }, "once": true
+    },
+    { "at": "the nine's way", "do": "pull the nine's ring", "if": {}, "set": { "water": "brim", "ring": 1 }
     }
    ],
    "needed": [
     "read the Tablet of the Jewel",
     "tip the bowl under the spout",
-    "shut the door they came in by",
     "read the Tablet of the Trees",
     "climb above the line for the lever room's key",
     "bring him to the high floor",
     "let him down to the low floor",
-    "take the key from the cold store",
+    "take the key with an eye on it from the dry store",
+    "look out through his eyes at the gallery floor",
+    "lift the stone that's his eye",
     "read the Tablet of the Knot",
     "beat the voriplasm",
-    "take the lever's handle",
-    "draw the bolt under the bars",
+    "pull the handle out from under the bars",
     "fill the well to the brim",
-    "break the clay round the great door",
+    "take the woodcarver's key",
+    "break the clay off the great door",
     "read the Tablet of the Coils",
     "break the clay egg, and the kings' key falls",
-    "find the kings' key under the hole",
+    "find the kings' key in the burning place",
     "beat the wamasu",
-    "break the plaster off the Tablet of the Warriors",
+    "break the floor under the warriors",
     "read the Tablet of the Warriors"
    ]
   }

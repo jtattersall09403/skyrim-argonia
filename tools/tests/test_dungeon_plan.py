@@ -77,10 +77,10 @@ def test_somebody_too_weak_for_the_boss_has_to_have_a_way_back_out():
 
 
 def test_water_that_nobody_can_get_out_of_is_a_fault():
-    pool = {"name": "pool", "heights": [-9, 0], "out": [["steps", -12, -8, "south side"]]}
+    pool = {"name": "pool", "heights": [-9, 0], "out": [["steps", -12, -2, "south side", 3]]}
     assert D.faults(GATE | {"waters": [pool]}) == ["pool has no way out with its water at 0"]
-    assert not D.faults(GATE | {"waters": [pool | {"out": [["stair", -12, 1, "south side"]]}]})
-    assert "isn't a way out" in D.faults(GATE | {"waters": [pool | {"out": [["wall", -12, 1, "a climb"]]}]})[0]
+    assert not D.faults(GATE | {"waters": [pool | {"out": [["stair", -12, 1, "south side", 3]]}]})
+    assert "isn't a way out" in D.faults(GATE | {"waters": [pool | {"out": [["wall", -12, 1, "a climb", 3]]}]})[0]
 
 
 def test_an_attack_that_isnt_on_the_creatures_record_is_a_fault():
@@ -92,3 +92,38 @@ def test_an_attack_that_isnt_on_the_creatures_record_is_a_fault():
     assert not beast("AttackLeft1", changed=["AttackLeft1"])
     assert "no attack named" in beast()[0]
     assert "isn't a creature" in D.faults(GATE | {"creatures": [{"race": "WormOfMine", "attacks": ["Bite"]}]})[0]
+
+
+def test_a_way_out_of_water_has_room_to_stand_up_in():
+    shelf = lambda *out: D.faults(GATE | {"waters": [{"name": "pool", "heights": [-9], "out": [["ledge", *out]]}]})
+    assert "only 0.6 m to stand up in" in shelf(-11, -8.6, "shelf", -8)[0]
+    assert not shelf(-11, -10, "shelf, a metre under", -8)
+    assert "no way out" in shelf(-11, -10.5, "shelf, too deep to stand on", -8)[0]
+    assert "how high the ceiling is" in shelf(-11, -8, "shelf")[0]
+
+
+def test_a_beast_has_to_fit_where_it_hides():
+    hole = lambda *size: D.faults(GATE | {"boxes": [["hole", 0, 0, *size]], "creatures": [{"race": "WamasuRace", "attacks": ["Attack1"], "hides": ["hole"]}]})
+    assert "doesn't fit in hole" in hole(10, 5, -4, 0)[0]
+    assert "doesn't fit in hole" in hole(14, 5, -3, 0)[0]
+    assert not hole(5, 14, -4, 0)
+    assert "no such box" in D.faults(GATE | {"creatures": [{"race": "WamasuRace", "attacks": ["Attack1"], "hides": ["den"]}]})[0]
+
+
+def test_a_puzzle_has_to_be_solved_and_its_clue_seen():
+    one = {"no": 1, "do": "pull", "clue": "hall", "light": "a lamp", "wrong": "pushing", "under": "pull"}
+    ask = lambda *ps, **more: D.faults(GATE | more | {"puzzles": list(ps)})
+    assert not ask(one, one | {"no": 2, "do": 2})
+    assert "where there's no light" in ask(one | {"light": "None"})[0]
+    assert "no wrong idea" in ask(one | {"wrong": ""})[0]
+    assert "neither an act nor a room" in ask(one | {"do": "dance"})[0]
+    assert "nobody has to solve it" in ask(one | {"do": 4}, links=GATE["links"] + [[2, 4, {}]])[0]
+    assert "puzzles 1, 2, 3 all come down to the same thing" in ask(one, one | {"no": 2}, one | {"no": 3})[0]
+
+
+def test_a_lock_that_can_be_picked_leaves_nothing_out():
+    lock = lambda kind, key="gate": D.faults(GATE | {"locks": [[2, 3, kind, key]]})
+    assert not lock("key only")
+    assert "can be picked, which leaves out 'pull'" in lock("plain")[0]
+    assert "no link there asks for" in lock("plain", "key")[0]
+    assert "isn't plain or key only" in lock("rusty")[0]
