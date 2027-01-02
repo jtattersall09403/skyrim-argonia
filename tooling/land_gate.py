@@ -657,10 +657,21 @@ TALLY = "tools/questform/provingground/tally.json"
 TALLY_SOURCES = (TALLY, "newworld/story/quests/main/", "tools/questform/provingground/planned.json", "tools/questform/provingground/tally.py")
 
 
-def directions_records(paths: list[str]) -> list[str]:
-    """The quest records whose directions a change reaches: a changed record, or the record of changed lines."""
+def told_ways(text: str) -> dict:
+    """A quest record without its `dungeons`, which the directions check never reads (tools/questform/directions.py)."""
+    import yaml
+    return {k: v for k, v in (yaml.safe_load(text) or {}).items() if k != "dungeons"}
+
+
+def directions_records(paths: list[str], base: str | None = None) -> list[str]:
+    """The quest records whose directions a change reaches: a changed record, or the record of changed lines. With a
+    base, a record changed in its `dungeons` alone is not one: what main owes of its directions is main's."""
     views = REPO / "newworld/story/quests"
     out = {p for p in paths if p.startswith("newworld/story/quests/") and p.endswith(".yaml") and (REPO / p).exists()}
+    for p in sorted(out) if base else []:
+        was = subprocess.run(["git", "show", f"{base}:{p}"], cwd=REPO, capture_output=True, text=True)
+        if was.returncode == 0 and told_ways(was.stdout) == told_ways((REPO / p).read_text(encoding="utf-8")):
+            out.discard(p)
     for p in paths:
         if p.startswith("story/data/quest_lines/") and p.endswith(".json"):
             out |= {str(v.relative_to(REPO)) for v in views.glob(f"*/{Path(p).stem}.yaml")}
@@ -1307,7 +1318,7 @@ def _main(argv=None) -> int:
             print(f"{r.stdout}{r.stderr[-1500:]}land gate: cure: write the current name (story/design/retired-names.json "
                   "gives it, with each name's allowed senses)")
             ok = False
-    recs = directions_records(paths) if ok else []
+    recs = directions_records(paths, a.base) if ok else []
     if recs:
         ok = step(f"directions bookkeeping ({len(recs)} quests)",
                   [_py(), "-m", "tools.questform.directions", "check", *recs],

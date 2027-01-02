@@ -64,3 +64,6 @@
 20. **Two faults that main already had.** The sweep for dead paths named 39 files of the city kit's own repository and of tools that are gone, which are
     named on purpose, so they're in its allow list. `ways.jsonl` still said that no road joins Thatched Reach and Ranor Landing, but a link
     in `road_corrections.json` now does, and the check asks for such a row to go.
+21. **One step of the lane check was too wide.** Main quest 5's list of words that mustn't be given away had the old name. Changing that one word made the check
+    ask for the quest's spoken lines, which main doesn't have yet and another lane is writing. `tooling/land_gate.py` now leaves a quest out of its directions step when
+    only its `dungeons` changed, with a test and a row in process-history.

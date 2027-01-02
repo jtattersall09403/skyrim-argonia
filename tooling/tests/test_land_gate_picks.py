@@ -214,3 +214,22 @@ def test_a_stock_source_or_a_people_source_picks_its_place(tmp_path, monkeypatch
 def test_a_module_picks_the_tests_of_the_module_beside_it_that_calls_it():
     """2026-12-25: a rule added to questform/rules.py refused every sketch with a door: only the sketch's own test reads one."""
     assert "tools/tests/test_questform_sketch.py" in g.tests_for(["tools/questform/rules.py"])
+
+
+def test_a_record_changed_in_its_dungeons_alone_is_not_read_for_directions(tmp_path, monkeypatch):
+    import subprocess
+    monkeypatch.setattr(g, "REPO", tmp_path)
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=tmp_path, check=True, capture_output=True)  # noqa: E731
+    rec = "newworld/story/quests/main/mn99.yaml"
+    f = tmp_path / rec
+    f.parent.mkdir(parents=True)
+    f.write_text("id: q\nstages: [{id: 10}]\ndungeons: [{words: [Old]}]\n")
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "base")
+    f.write_text("id: q\nstages: [{id: 10}]\ndungeons: [{words: [New]}]\n")
+    assert g.directions_records([rec], "HEAD") == []
+    assert g.directions_records([rec]) == [rec]
+    assert g.directions_records([rec, "story/data/quest_lines/mn99.json"], "HEAD") == [rec]   # its lines changed
+    f.write_text("id: q\nstages: [{id: 20}]\ndungeons: [{words: [New]}]\n")
+    assert g.directions_records([rec], "HEAD") == [rec]
