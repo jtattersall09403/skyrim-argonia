@@ -98,6 +98,11 @@ journal names the Company house in Gideon, and its marker leads to the house's d
 gives them the first job (quest 1). *The Topal Bay Company* completes. Nothing is tested at the door. The first job
 is the easy test.
 
+**The start as it is built (record TB00).** The joining stands before quest 1 does. Junia Seeleesh and Titus Faenius in
+Gideon tell of the Company; the other places get their tellers when they're built. Nuxal-Tei signs the player on, says that
+she has nothing for them yet and will send word, and answers *The Topal Bay Company*. The first job, the helmet and the
+fifty gold stay quest 1's.
+
 **What shuts the door.** Joining Bramman's Brethren. The two lines tell the same events from the two sides from
 their second quests on (the pirates' page, section 6), so a player plays only one of them. When Ma'jirra makes the
 player a Deckhand, *The Topal Bay Company* fails with the entry "I have drunk with the Brethren. The Company's house

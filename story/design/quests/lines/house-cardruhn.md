@@ -109,6 +109,11 @@ and kept the trade that came out of them, and named themselves for it. A cardruh
 the one who taught the tombs to stand up and walk." (**X**, from the Dres coast, lore §10.1, and the house of Dres
 overseers that stayed, [owing-house](owing-house.md).)
 
+**The start as it is built (record HC00).** The joining stands before quest 1 does. Varis Dreloth and Felisa Arethan in
+Thorn and Meesh-Ralai in Tsonac tell of the house; the other places get their tellers when they're built. Ervyn takes the
+player on and says that he has nothing for them today and will send for them, so nobody is sent to Coldbrine until quest 1 is
+written. Until Neeja is placed, Ervyn himself answers *House Cardruhn*, without Morvayn. The Tomb-Hand robe stays quest 1's.
+
 **Hostile to strangers, not to members.** The house's own places attack a stranger: the bound dead in the hall at
 Ovezza, the hired Naga at the Spine and White-Tooth Mound, the diggers at Kharraluhl and the herbalist's guards at
 Kaochalit's outer tomb. Each of them is set friendly to the house's faction, so a member walks among them unharmed.
