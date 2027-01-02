@@ -3015,3 +3015,5 @@ His words, whole (the picture was not attached, and the seventh point breaks off
 > * The xanmeer's current interior I actually like so let's keep that and build the exterior to fit it. And the agent can decide for itself whether to add any dressing and loose items inside or not.
 
 The rules: index rows P-helstrom-rebuild-eight-points, P-helstrom-left-as-it-is and S-fog-mist-haze-stay.
+
+His chat answer the same evening, with two pictures of the haze (kept on the build machine, never committed): "This was the haze stuff. And meant to say most interiors aren't very good in Helstrom right now either". So the seventh point ends: most of Helstrom's interiors aren't good as they are, and they are redesigned for quality; the Xanmeer's, which he likes, is kept.
