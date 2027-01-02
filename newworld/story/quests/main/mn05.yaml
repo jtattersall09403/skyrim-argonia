@@ -240,7 +240,7 @@ centrepiece: DELVE
 actionPlan:
 - skill: One-Handed
   use: fight
-  reason: the beasts of Xal-Bok and what waits at its end
+  reason: the bones and beasts of Xal-Bok and what waits at its end
 - skill: Archery
   use: fight-at-range
   reason: the long halls and the pools give room to shoot
@@ -262,8 +262,8 @@ truth:
     all five of the great tablets. They say what the Eye of Argonia is, what it can do, what sort of place it lies in, what guards it, and how
     warriors drank sap before they faced it. She wouldn't give the thing that guards it a face, because she hadn't seen one. So the kings sent
     for an Argonian man who worked in wood, who had never seen it either, and he carved a great wooden serpent that floats in the well in the middle
-    of the house. The priests raised and lowered the water, and people walked in at his mouth and out at his back until they weren't afraid of
-    him. Most of the house is below the lake, since water lets an Argonian through and keeps other people out.
+    of the house. The priests raised and lowered the water, and people walked in at his mouth and out at his back until they weren't
+    afraid of the thing in the deep water. The kings also had the house's servants get up again when they died, to guard its doors. Most of the house is below the lake, since water lets an Argonian through and keeps other people out.
 - id: t2
   when: unknown
   who:
@@ -1031,8 +1031,7 @@ things:
   source: the dungeon's own great tablet, cut in the signs that the marsh still uses, so that everybody who was sent here could read it
   where: inside Xal-Bok
   states:
-    all: plain cut stone. It swings open when its words have been read, and stays open. It's under water when the well is full to the brim, which
-      only happens after it has been read
+    all: plain cut stone. It swings open when its words have been read, and stays open. It's under water while the well is full to the brim
   text: 'The kings have another house, far greater than this one. They built it over deep water and were proud of it. The roots were there first.
     Every tree in the marsh sends one down there, however far it has to go. They meet in the dark and close round the Eye like fingers.
 
@@ -1102,7 +1101,7 @@ things:
   source: new (a rolled scroll under our name)
   where: on the shelf behind the last keeper, in the room beside the upper gallery with a slot that looks into the well
   states:
-    all: dry. The room is above the water while anybody can be in it
+    all: dry, except that the room is under water while the well is full to the brim
   text: 'Nobody breathes in this house now except me. The kings saw to it that whoever serves here and dies gets up again to guard the doors. The others don''t
     answer when I talk to them. I asked the kings to leave me out of it, before they went away. I don''t think they were listening.
 
@@ -1186,7 +1185,7 @@ things:
 # The dungeon the quest goes into (docs/design/paper-playtest.md, "A dungeon in the quest"). The stages inside it, in the order of its
 # carvings: 40 the player lands on the island; 50 what the Eye is; 55 what it can do; 60 the sort of place it's in; 65 what guards it;
 # 70 the warriors who drink, past the boss; 75 out by the front door. Then back to Nesh-Deeka.
-# Each of 50 to 70 begins when the player reads that tablet, which also opens it: each is the only door to the next. Everything else
+# Each of 50 to 70 begins when the player reads that tablet, which also opens it: each is the only door to what's beyond it. The third and the fourth can be read in either order. Everything else
 # there is to read, and the dead man's letter, is optional. 72 is for somebody who read all five before they were sent.
 dungeons:
 - place: outpost-9-m85
@@ -1220,7 +1219,7 @@ dungeons:
     must: true
   - id: unbound-came
     kind: event
-    what: The Unbound have been here. One of their sap jars, the kind that they fill at the wooden crocodile, stands in the room of warriors, above the last tablet, and one
+    what: The Unbound have been here. One of their sap jars, the kind that they fill at the wooden crocodile, stands on the floor of the room of warriors, and one
       of them sits dead beside it. Nothing waits on it.
     before: 90
     must: false
@@ -1295,9 +1294,9 @@ dungeons:
   - Nedhiel waits on the broken jetty with her boat when she brought the player. Somebody who swam finds nobody there.
   - Somebody who came before they were sent, or who swam, finds all of it the same. Each tablet counts when the player has read its words, whether
     or not they've been sent.
-  - Each tablet is the only door to what's beyond it and opens when it's read, so they're always read in the same order and nobody gets past one
-    unread. The first is at the head of the only stair up from the front door, so it's read before anybody reaches the well and its water. The Tablet of the Trees and the Tablet of the Knot are under water again whenever the well is
-    filled past them. That only happens once they've been read.
+  - Each tablet is the only door to what's beyond it and opens when it's read, so nobody gets past one unread. The Jewel comes first, then the Trees.
+    The Knot and the Coils come next in either order, because somebody can fill the well to the brim before they've been through the hall of roots. The Warriors come last. The first is at the head of the only stair up from the front door, so it's read before anybody reaches the well and its water. The Tablet of the Trees and the Tablet of the Knot are under water again whenever the well is
+    filled past them. Letting the water down again brings them back.
   - The fifth tablet is past the wamasu, so nobody finishes without beating it. The gates of its yard are shut from the moment the player walks in
     until it's dead, and so are the bars of the slime's room before it. From anywhere else the player can walk back out by the front door, leave it for as long as they like, and come back to find
     everything as they left it.
@@ -1719,7 +1718,7 @@ placements:
   anchor:
     place: outpost-9-m85
     rule: surface
-    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, past the upper door. Its
+    need: a great slab of plain cut stone with a picture and words on it, which is the only door to what's beyond it, in the hall of roots, past the door with a root on its lock. Its
       picture is the roots of all the trees meeting in one knot, deep under water, below a great stone house. Laying a hand on it reads it and
       opens it, so nobody gets past it unread
   enabled: true
@@ -1863,7 +1862,7 @@ placements:
     place: outpost-9-m85
     rule: surface
     need: 'sitting against the wall of the room of warriors, across from the clay door. He has left everything behind but his
-      coat and his jar. Optional: nothing waits on him'
+      coat, his jar and his knife. Optional: nothing waits on him'
   enabled: true
 - ref: thing.mn05.dead-washing
   kind: thing
@@ -2274,7 +2273,7 @@ clues:
   - c1
 shapeData:
   destination: Xal-Bok, the House of the Eye, on its island in Lake Ulaish
-  hazards: crocodiles and swamp leviathans in the lake; traps, deep water and beasts inside, and a wamasu at the bottom
+  hazards: crocodiles and swamp leviathans in the lake; traps, deep water, the walking bones of the house's servants and beasts inside, and a wamasu at the bottom
   prize: what the old people knew about the Eye
   keeper: the dungeon's own
   waysIn: Nedhiel's boat, after three drinks and a hard word; the boat by itself if she is dead; the water, for somebody strong enough
@@ -2647,6 +2646,11 @@ stages:
       not:
         npcAlive: npc.mn05.nedhiel
     until: 40
+  - to: 32
+    when:
+      not:
+        npcAlive: npc.mn05.nedhiel
+    until: 40
   - to: 40
     when:
       topicHeardFrom:
@@ -2899,7 +2903,7 @@ stages:
   information:
     going: The Eye can heal every tree or ruin every tree.
     next: Find the next tablet.
-    ways: Further in, past the door that the last tablet opened.
+    ways: Through the door that it opened and up the drying loft for a key. Then back through the serpent, up the stair, and the water up one floor.
     carriers:
     - know: what the Eye can do
       by:
@@ -2940,7 +2944,7 @@ stages:
   information:
     going: The Eye lies deep under water where all the roots meet.
     next: Find the next tablet.
-    ways: Further in, past the door that the last tablet opened.
+    ways: Through the door that it opened, past the slime to the bronze maul. Then the water to the brim and over the serpent's head.
     carriers:
     - know: what sort of place it lies in
       by:
@@ -2980,7 +2984,7 @@ stages:
   information:
     going: Something enormous guards the Eye.
     next: Find the last tablet.
-    ways: Further in, past the door that the last tablet opened.
+    ways: Through the door that it opened to the clay egg. Then the water right down and down the serpent's throat to the bottom.
     carriers:
     - know: that something guards it
       by:
@@ -3807,8 +3811,7 @@ topics:
       npcAlive: npc.mn05.nedhiel
   intent: 'Hums-at-Dusk, Argonian male, keeper of the Half-Stair. Tells: it''s Xal-Bok, north-west of the town. There''s an old stone house on
     it, the House of the Eye, with an eye over its door; nobody goes there, and whoever swims it is killed by what lives in the water, crocodiles
-    and worse. In their own words: Nedhiel sits at the table nearest the stair every evening, and she''ll talk all night to anybody who keeps
-    her cup full. Nedhiel might have rowed there, and Nedhiel''s dead. Her boat is still in the first fishers'' berth, at the foot of the quay
+    and worse. In their own words: Nedhiel might have rowed there. She sat at the table nearest the stair every evening, and now she''s dead. Her boat is still in the first fishers'' berth, at the foot of the quay
     stair, and nobody has the heart to move it. Does: nothing for the quest. Anybody can ask, and nobody has to have sent them.'
   new: true
 - id: topic.mn05-island
@@ -3845,8 +3848,8 @@ topics:
       npcAlive: npc.mn05.nedhiel
   intent: 'Hums-at-Dusk, Argonian male, keeper of the Half-Stair. Tells: it''s the old stone house on the island, with an eye over its door; nobody
     goes there, and whoever swims it is killed by what lives in the water, crocodiles and worse. The island is north-west of the town, and the
-    boat people call it Xal-Bok. In their own words: Nedhiel sits at the table nearest the stair every evening, and she''ll talk all night to
-    anybody who keeps her cup full. Nedhiel might have rowed there, and Nedhiel''s dead. Her boat is still in the first fishers'' berth, at the
+    boat people call it Xal-Bok. In their own words: Nedhiel might have rowed there. She sat at the table nearest the stair every
+    evening, and now she''s dead. Her boat is still in the first fishers'' berth, at the
     foot of the quay stair, and nobody has the heart to move it. Does: sets stage 32.'
   new: true
 - id: topic.mn05-where-nedhiel
@@ -6101,3 +6104,17 @@ review:
     - topics.topic.mn05-drink-2
     finding: Water lets an Argonian through.
     answer: 'sourced: story/lore/topics/moving-things.md 22'
+  - id: L4
+    severity: lore
+    ids:
+    - truth.t1
+    - things.item.mn05.keepers-scroll
+    finding: The old kings had their dead servants get up again to guard the doors.
+    answer: 'ours. Nearest: the Murkmire sorcerer Beela-Kaar raised his dead mate (loading-facts.md 492). No source has the priest-kings doing it.'
+  - id: L5
+    severity: lore
+    ids:
+    - truth.t1
+    - facts.fact.mn05.warriors
+    finding: Nine warriors drank sap before they faced what guards the Eye.
+    answer: 'ours. Nearest: licking sap makes an Argonian fight better and too much is dangerous (hist-and-sap.md 31, 34). No source has warriors drinking it before a fight.'
