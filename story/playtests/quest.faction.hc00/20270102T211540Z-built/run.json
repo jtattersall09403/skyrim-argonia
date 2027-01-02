@@ -1,0 +1,80 @@
+{
+ "quest": "quest.faction.hc00",
+ "moment": "built",
+ "source": "built",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "know": null,
+ "commands_used": [
+  "look",
+  "talk Varis Dreloth",
+  "say 1",
+  "answer 1. I do not work for anyone as far as the game has shown. Varis Dreloth, who seems to trade in old things himself, told me that House Cardruhn, a Dunmer rice-trading family in Thorn, also buys Velothi tomb pieces and pays over their worth. Their factor Ervyn Cardruhn likes meeting people who can conjure. I do not know yet why that matters. 2. Talk to Ervyn Cardruhn about conjuring at the House Cardruhn stall in the market square of Thorn, at the foot of the wide stair, by day. 3. I can go and talk to him. I could also leave it. He asks conjurers to show him a spell, so I might need a conjuration spell; I have not checked what I know. No other choice is shown so far. 4. Velothi: Varis says these are things the first Dunmer here had buried with them in their tombs. Factor: the family buyer and seller. Thorn seems to be the town I am in. I do not know why a rice merchant cares about conjuring; I could ask Ervyn.",
+  "magic",
+  "map",
+  "go marker 1",
+  "talk Ervyn Cardruhn",
+  "say 1",
+  "answer 1. I work for nobody so far. I followed a tip from Varis Dreloth to House Cardruhn, whose factor Ervyn Cardruhn takes an interest in conjurers. I told him I have some talent, and he wants proof before he will talk further. I do not know what he wants it for. 2. Cast a conjuration spell in front of Ervyn Cardruhn, here at his stall, then ask him what he thinks. 3. Any conjuration spell will do. The problem is that my magic list shows no spells or powers at all, so I would first have to learn or obtain one; I do not yet know where. I could ask him what he thinks without casting, or walk away and leave it. 4. I understand the words. What I do not know is why a rice merchant wants a conjurer, or where to get a conjuration spell. I could find out by asking Ervyn, or by looking around town and talking to Varis or others.",
+  "say 1",
+  "look",
+  "journal",
+  "go Varis Dreloth",
+  "talk Varis Dreloth",
+  "go market square",
+  "map",
+  "wait",
+  "go Thorn",
+  "cast Conjuration at Ervyn Cardruhn",
+  "go Ervyn Cardruhn",
+  "cast Conjuration at Ervyn Cardruhn",
+  "talk Ervyn Cardruhn",
+  "say 1",
+  "say 1",
+  "say 2",
+  "go Varis Dreloth",
+  "talk Varis Dreloth",
+  "go Ervyn Cardruhn",
+  "talk Ervyn Cardruhn",
+  "say 1",
+  "say 2",
+  "answer 1. I now work for House Cardruhn, a private Dunmer trading family in Thorn that deals in rice and also buys Velothi tomb pieces. Their factor Ervyn Cardruhn took me on after I conjured in front of him. It matters because the work is secret: I must not talk in the city about what I see or do for the house, and the family has no dealings with anyone who works for the Sisei-Xul. 2. Nothing right now. Ervyn has no work today and will send for me when he does. 3. I can wait to be sent for, or ask him about the Sisei-Xul, the house, or whether there is work. I do not see another choice at the moment. 4. I do not know what the work actually is, or why it needs a conjurer; he would not say to an outsider, and now that I am in I might ask about the house. The Sisei-Xul are Argonian healers who also bury and sing over the dead, and they think badly of people who deal in tomb things. I can ask Ervyn for more.",
+  "answer Notes for a friend picking up my save (female Breton). The quest Find House Cardruhn is done and I am now taken on by House Cardruhn, a private Dunmer trading family in Thorn. They deal in rice and also buy Velothi pieces, which are things buried in the tombs of the first Dunmer here. Ervyn Cardruhn is their factor, with a stall in the market square at the foot of a wide stair. He wanted a conjurer and had me cast a conjuration in front of him, myself and not from a scroll. Oddity: my magic list said I had learned no spells, yet casting Conjuration still worked. The pay is good and in gold, but I have received none yet. Do not talk in the city about what you do or see for the house. The house has no dealings with anyone working for the Sisei-Xul, Argonian healers who bury and sing over the dead and disapprove of tomb-goods dealers. There is no work yet; Ervyn will send for me. I do not know what the work is. Varis Dreloth, who pointed me to the house, says he usually gets outbid by them and had nothing more to say."
+ ],
+ "milestones": 3,
+ "form_files": [
+  "out/questform-nw-read/quest.faction.hc00.json"
+ ],
+ "forms_hash": "8746e133fd28a9f2",
+ "created": "20270102T211540Z",
+ "counts": {
+  "commands": 30,
+  "stalls": 0,
+  "harness_errors": 0
+ },
+ "stages": {
+  "quest.faction.hc00": [
+   0,
+   10,
+   20,
+   90
+  ]
+ },
+ "ended": "all quests ended (quest.faction.hc00 completed)",
+ "after": [],
+ "names_from_file": [],
+ "notes": true,
+ "answers": false,
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1609031,
+ "minutes": 1.5,
+ "turns": 35,
+ "tokens": {
+  "input_tokens": 60,
+  "output_tokens": 7767,
+  "cache_read_input_tokens": 273331,
+  "cache_creation_input_tokens": 13945
+ }
+}

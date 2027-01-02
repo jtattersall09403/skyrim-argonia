@@ -1,0 +1,57 @@
+{
+ "quest": "quest.faction.tb00",
+ "moment": "built",
+ "source": "built",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "know": null,
+ "commands_used": [
+  "look",
+  "talk Junia Seeleesh",
+  "say 1",
+  "answer 1. I work for nobody yet. I am a male Argonian in Gideon, and Junia Seeleesh told me the Topal Bay Company, a merchant house on the harbour, is hiring fighters, pays in silver and does not ask whose egg you came from. It matters to me as paid work; I know of nothing bigger yet. 2. Go to the Company house on the harbour in Gideon and ask for work there. 3. I can go and ask, which Junia says anybody may do. I can see no other way or choice so far; I suppose I could also just not take the job. 4. I do not know exactly what the Topal Bay Company trades or why it needs swords, and \"whose egg you came from\" I take to mean it does not care about your birth or family, though that is my reading. I could find out by asking at the Company house.",
+  "map",
+  "go marker 2",
+  "talk Nuxal-Tei",
+  "say 1",
+  "say 1",
+  "say 1",
+  "answer 1. I now work for the Topal Bay Company, a merchant house in Gideon, as a hireling. Nuxal-Tei, its factor who buys and sells for it, signed me on. The Company wants swords because Bramman's Brethren, pirates living on Aphon Isle in the bay, have robbed too many of its cargoes. Pay is silver after each job. 2. Nothing right now: she has no work yet and will send word. No place or time is given, and the quest is marked completed. I must not drink with the Brethren. 3. I can wait for word, ask her about the Company, the Brethren or work, or go about my own business. The one choice I see ahead is whether to keep the rule about the Brethren. 4. I know little about Bramman himself, why the Company and the pirates are at odds beyond the robberies, or where Aphon Isle is exactly. I could ask Nuxal-Tei or others in Gideon.",
+  "answer You are a male Argonian in Gideon. Junia Seeleesh told you the Topal Bay Company, a merchant house on the harbour, was hiring swords. You went there and Nuxal-Tei, the factor (she buys and sells for the Company, and newcomers see her first), signed you on as a hireling. The quest The Topal Bay Company is complete. The Company wants guards for its cargoes because Bramman's Brethren, pirates based on Aphon Isle out in Topal Bay, have robbed too many of them. You will be paid in silver after each job; you have been paid nothing yet. The one rule: nobody who drinks with the Brethren has a place in the Company. There is no work yet; Nuxal-Tei will send word. I never looked at the magic list or inventory, and did not ask her the extra topics about the Company or work, so I only know her side of the quarrel."
+ ],
+ "milestones": 2,
+ "form_files": [
+  "out/questform-nw-read/quest.faction.tb00.json"
+ ],
+ "forms_hash": "4c42672a1db09cbf",
+ "created": "20270102T211338Z",
+ "counts": {
+  "commands": 9,
+  "stalls": 0,
+  "harness_errors": 0
+ },
+ "stages": {
+  "quest.faction.tb00": [
+   0,
+   10,
+   90
+  ]
+ },
+ "ended": "all quests ended (quest.faction.tb00 completed)",
+ "after": [],
+ "names_from_file": [],
+ "notes": true,
+ "answers": false,
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.057162799999999986,
+ "minutes": 0.7,
+ "turns": 13,
+ "tokens": {
+  "input_tokens": 26,
+  "output_tokens": 2499,
+  "cache_read_input_tokens": 67968,
+  "cache_creation_input_tokens": 6331
+ }
+}
