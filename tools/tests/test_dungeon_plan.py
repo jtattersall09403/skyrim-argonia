@@ -111,11 +111,12 @@ def test_a_beast_has_to_fit_where_it_hides():
 
 
 def test_a_puzzle_has_to_be_solved_and_its_clue_seen():
-    one = {"no": 1, "do": "pull", "clue": "hall", "light": "a lamp", "wrong": "pushing", "under": "pull"}
+    one = {"no": 1, "do": "pull", "clue": "hall", "light": "a lamp", "wrong": "pushing", "under": "pull", "stops": "the gate falls again"}
     ask = lambda *ps, **more: D.faults(GATE | more | {"puzzles": list(ps)})
     assert not ask(one, one | {"no": 2, "do": 2})
     assert "where there's no light" in ask(one | {"light": "None"})[0]
     assert "no wrong idea" in ask(one | {"wrong": ""})[0]
+    assert "walks at everything" in ask(one | {"stops": ""})[0]
     assert "neither an act nor a room" in ask(one | {"do": "dance"})[0]
     assert "nobody has to solve it" in ask(one | {"do": 4}, links=GATE["links"] + [[2, 4, {}]])[0]
     assert "puzzles 1, 2, 3 all come down to the same thing" in ask(one, one | {"no": 2}, one | {"no": 3})[0]

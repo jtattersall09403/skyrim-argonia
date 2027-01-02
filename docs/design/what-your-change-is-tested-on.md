@@ -489,7 +489,7 @@ itself (another world file's key, a record that is not a marker, a marker in bot
   names isn't in its files, or a page's files can't be read.
 - Its plan: `~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check <plan file>` (in code: `tools/tests/test_dungeon_plan.py`). It
   fails for a water with no way out or no room to stand there (`waters`), an attack that the creature's record hasn't got or a hole too
-  small for it (`creatures`), a puzzle that can be left out or has its clue in the dark (`puzzles`), and a lock that can be picked round one (`locks`).
+  small for it (`creatures`), a puzzle that can be left out, has its clue in the dark or doesn't say what stops somebody who walks at everything (`puzzles`), and a lock that can be picked round one (`locks`).
 - A change to the page of a design that has passed leaves the Atlas owed (`python3 tooling/pages.py status`), which the lead
   publishes.
 

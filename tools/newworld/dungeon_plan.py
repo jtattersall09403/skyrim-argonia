@@ -39,7 +39,7 @@ event in the race's own record (BEASTS, and `skyrim-measured.md` in the same fol
 chooses, unless `changed` names it, which says that we give it a chance on the record. `hides` is the room or rooms ([...], by their names in `boxes`) where it has to
 fit out of sight, and it's refused if its measured body is longer, wider or higher than the room.
 
-`puzzles` proves that each puzzle is one: [{"no": 1, "do": an act or a room, "clue": "the room the clue is in", "light": "what lights it", "wrong": "what fails first", "under": "dive"}, ...].
+`puzzles` proves that each puzzle is one: [{"no": 1, "do": an act or a room, "clue": "the room the clue is in", "light": "what lights it", "wrong": "what fails first", "under": "dive", "stops": "what stops somebody who walks at everything and presses it"}, ...].
 It's refused if what it asks can be left out, if the clue is in the dark, if nothing fails first, or if more than two have the same thing underneath them.
 
 `locks` proves that nobody picks their way past one: [[a, b, "key only" or "plain", what the key sets in the state], ...]. A plain one is played again standing open, and is refused if
@@ -222,6 +222,8 @@ def unpuzzling(d):
             out.append(f"{name} has its clue in {p.get('clue')}, where there's no light")
         if not p.get("wrong"):
             out.append(f"{name} has no wrong idea that fails first")
+        if not p.get("stops"):
+            out.append(f"{name} doesn't say what stops somebody who walks at everything and presses it")
         under.setdefault(p.get("under"), []).append(str(p["no"]))
     return out + [f"puzzles {', '.join(nos)} all come down to the same thing: {what}" for what, nos in under.items() if what and len(nos) > 2]
 

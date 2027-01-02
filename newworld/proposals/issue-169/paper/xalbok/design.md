@@ -4,7 +4,7 @@ Place `outpost-9-m85`, an island in Lake Ulaish. A major dungeon in Wild country
 
 This is the paper design. The page, its map, its 3D rooms and the quest record still show the house before it and they're made again from this once it has passed "Can we build it?".
 
-Heights are in metres from the face of the lake (0). The maps are drawn with the front at the bottom, so "south" is the side you stand on. In the game the building is turned so that its front faces south-east, towards Truowa. Every size comes from `make_plan.js`, which also writes `plan.json` (49 spaces, 44 ways, 3,118 states played, no fault) and [the section](section.svg).
+Heights are in metres from the face of the lake (0). The maps are drawn with the front at the bottom, so "south" is the side you stand on. In the game the building is turned so that its front faces south-east, towards Truowa. Every size comes from `make_plan.js`, which also writes `plan.json` (49 spaces, 45 ways, 3,323 states played, no fault) and [the section](section.svg).
 
 ## The seven answers
 
@@ -54,7 +54,7 @@ His mouth is 5 metres wide and 2.6 high. Behind his eyes, over the roof of his m
 
 ### How he moves
 
-**There are three of him, one at each height, and only one is ever there.** Each lever stands in a **watching room**: a stone room with a bronze gate for a door and a barred slot that looks into the well. When the lever's pulled the gate falls and so does a bronze shutter over the slot. They hear water roar and timber groan and the floor shakes. Five seconds later for one floor, or ten for two, both lift. He's there, with water running off him. The water, the raft and he are changed for the ones that belong to the new height while the shutter's down. The room can't be left while it happens, so nobody's ever on him, in him or beside him.
+**There are three of him, one at each height, and only one is ever there.** Each lever stands in a **watching room**: a stone room with a bronze gate for a door and a barred slot that looks into the well. When the lever's pulled the gate falls and so does a bronze shutter over the slot. They hear water roar and timber groan and the floor shakes. Five seconds later, however far he's come, both lift. He's there, with water running off him. The water, the raft and he are changed for the ones that belong to the new height while the shutter's down. The room can't be left while it happens. So when a lever's pulled nobody's ever on him, in him or beside him.
 
 If a trial shows that one piece this size can slide with the water, the shutter stays up and they watch him come. Nothing else changes.
 
@@ -70,7 +70,7 @@ A companion who isn't in the watching room is brought there when the gate drops.
 | A jumper | It's 16.8 metres from the south side to the north. At low, from the high floor onto his head is a fall of 3 and all it leads to is the low floor. At high, from the ledge onto his head is 9, which hurts a little and leads to the high floor |
 | A swimmer, or somebody who breathes water | Each far doorway is 1 metre above the water that serves it and nobody can climb while they swim. At high the low floor's rooms are open to a swimmer and there's nothing left to do in them |
 | A diver going under him | At high and at the brim an Argonian can swim down past him to the foot of the well. The door there opens towards the water, so the water holds it shut and it says so: "The water's leaning on it." It opens only when the foot is dry, which is only at low, and at low the only way to the foot is inside him |
-| A thief | Every lock on the way needs its own key and can't be picked. The plan's `locks` names all six |
+| A thief | Every lock on the way needs its own key and can't be picked. The plan's `locks` names all seven |
 
 ## The five parts of the house
 
@@ -95,16 +95,16 @@ A companion who isn't in the watching room is brought there when the gate drops.
 | Near stair | Turning, 5.4 by 9 | -20 to 7 | Arches onto the well | The spine of the house |
 | Upper gallery | A balcony, 14 by 6.2, 7 high | -8 | The well | **6** |
 | Upper watching room | 5.5 by 5.5 | -8 | The slot | The last keeper. The high lever |
-| Raft hall | Tall and narrow, 7.5 by 9, 7 high | -11.2, or the raft at -8.8 | A lamp of glowing fungus over the stair's arch | In from the stair at either height. **5** |
-| Dry store | 8.5 by 8, 3.8 high, behind a stone figure | -8.8 | A lamp of glowing fungus | Ring, potions, the key with an eye on it |
-| Behind his eyes | 7 by 5, 3 high, inside his head | 3.8 above the water | Daylight through his eyes | Up six steps from the back of his mouth. **6** |
+| Raft hall | Tall and narrow, 7.5 by 9, 7 high | -11.2. The raft's top is at -11 when it's tied and -8.8 when it floats | A lamp of glowing fungus over the gate | In at -8 from the near stair, by a locked gate. Stone steps down the east wall. **5** |
+| Dry store | 8.5 by 8, 3.6 high, behind a stone priest | -7.6 | A lamp of glowing fungus | Ring, potions, the key with an eye on it |
+| Behind his eyes | 7 by 5, 3 high, inside his head | 3.8 above the water | Daylight through his eyes | Up ten steps from the back of his mouth. **6** |
 | Upper hall | Square, 14 by 14, 5.5 high, with the burning place as a bay on the east, 7 by 7 | -8 | The well behind. Daylight down a shaft onto the burning place | Two bows and a sword. Later **11** ends here |
 | Way of the blades | 4 by 5 | -8 | A crack of moss at each end | Blades |
 | Hall of roots | Long and wide, 24 by 18, 7.4 high | -8 | Glowing roots | In at the east, across to the porch. **7. Tablet of the Knot** |
 | Slime room | 13.4 by 13, 5.5 high, two thick pillars | -8 | One crack of blue moss | In from the porch, out by the clay. The miniboss |
 | Lower gallery | A balcony, 14 by 6.2, 6 high | -17 | Dim, from the well | In at his mouth |
 | Hall of the bowl | 14 by 12, 5 high | -17 | Moss, and water running | North, through the gate. **2** |
-| Hatching hall | The biggest. 28 by 18, 8.4 high, with a stage 2.5 high across the back | -17, the stage -14.5 | Glowing moss in the nests | Up onto the stage and down into the ninth nest. **3** |
+| Hatching hall | The biggest. 28 by 18, 8 high, with a stage 2.5 high across the back | -17, the stage -14.5 | Glowing moss in the nests | Up onto the stage and down into the ninth nest. **3** |
 | Nurses' way | A passage under the stage, 2 wide and 2.1 high, then south | -17 | A little, from each end | West, then south. A spiked wall |
 | Hall of trees | 15 by 13, 6.5 high | -17 | Moss | In at the north. **Tablet of the Trees** is the west door |
 | Drying loft | A chimney, 9.4 by 9, **13 high** | -17 | Moss, above the line | Up the wall. **4** |
@@ -126,7 +126,7 @@ A companion who isn't in the watching room is brought there when the gate drops.
 | The well beside him | 2 | 11 | 20 | The stair |
 | Inside him | **Dry, down to the foot** | Full to 1 under the bars | Full | The shelf under his tongue, with a step. It's a metre under the water, so they stand up on it with 2 metres over them |
 | Lower gallery and the low halls | Dry | Full | Full | The stair |
-| Raft hall | Dry | 2.2 | 11 | The stair |
+| Raft hall | Dry | 2.2 | 7, to the roof | Its own stone steps, then the stair |
 | Upper gallery, dry store and the high halls | Dry | Dry | 8 or 9 | The stair |
 | Kings' floor | Dry | Dry | Dry | |
 | Foot of the well | **Dry** | 24 | 33 | The stair |
@@ -143,9 +143,9 @@ A companion who isn't in the watching room is brought there when the gate drops.
 | The great bowl on the roof, with its barred hole | It gathers rain and lets it fall on him, so that he's always wet, as a serpent should be |
 | The way under the water | "Water lets an Argonian through and keeps everybody else out", as Nedhiel's husband's people say. It's the front door's real lock |
 | The bowl | The nurses' gate. A nurse poured a jug of water into the bowl each morning and the gate stayed up while it was full. The jug is broken beside it |
-| The ninth nest | The nurses' own way to the tree room, kept among the nests so that it stayed warm and so that nobody looking for eggs would think of it. The big door beside it was for the kings' visits |
+| The ninth nest | The nurses' own way to the tree room, hidden among the nests. People came at night to steal eggs, so the nurses put darts in the other eight and laid the eggs elsewhere. The big door beside it was for the kings' visits |
 | The pegs in the drying loft | The low floor's drowned every time the water's let up. Whatever had to stay dry was hung above the line |
-| The floating floor | The dry store's door is 2 metres up the wall, so at low, when the house was full of visitors, nobody could get at it. When the water came up the floor carried the keeper to his own door |
+| The floating floor | The dry store's door is over 3 metres up the wall, so that nobody could get at it but the keeper. He kept the floor tied down. When he wanted something from the store he untied it, let the water up and was carried to his own door |
 | The chamber behind his eyes | The carver sat in it to work. The priests let children look out through his eyes at the picture of him on the gallery floor |
 | The gate that the floor shuts | Visitors sat on the worn floor to hear the priests. While anybody was on it the gate stayed down, so nobody could put a hand on the tablet |
 | The bars, and the handle that bolts them | The keepers hid the handle of the kings' lever where no visitor would look: pushed through two rings under the bars, as their bolt |
@@ -162,9 +162,9 @@ What the player has to realise is different in every one and nobody gets to the 
 |---|---|---|---|---|---|
 | 1 | The washing rooms | Small | **the way in is under the water** | Looking for a door. The walls have no seams and something has just come up out of a pool that was empty | Two leeches |
 | 2 | The bowl | Middling | **it tips towards wherever they stand** | Standing in the middle, seeing the gate lift and running for it. It shuts in their face and the water misses the rim by a hand | An archer beyond the gate, who can see the middle of the bowl |
-| 3 | The ninth nest | Small | **she was standing too low** | The big clay door, which nothing they have will open | The archer in the nest, and two who come round |
+| 3 | The ninth nest | Small | **she hasn't gone anywhere but down, so there's a way down where she stood** | The big clay door, which nothing they have will open. Then any nest that's near. A dart comes out of its side, 47 | The darts, the archer and two who come round |
 | 4 | The drying loft | Small | **only what hung above the water line stayed dry** | Searching the jars and the low pegs. The jars hold mud | An 11 metre fall |
-| 5 | The floor that floats | Middling | **the floor has come up to a doorway that they took for a statue's place** | Diving under the raft, because that's what worked before. There's a bare stone floor, and a leech | A big leech in the dark under the raft |
+| 5 | The floor that floats | Middling | **the floor's a raft and it's tied down and the rope is only slack when the water's out** | Diving, because that's what worked before. At the bottom there's a knot pulled so tight that it won't come undone, and a leech | A big leech in the dark at the bottom |
 | 6 | His eyes | Middling | **the gallery floor is a picture and he can see it** | Pressing the gallery's walls and its one carved face | Nobody. It's where they breathe |
 | 7 | The hall of roots | Middling | **it was his feet that kept the gate shut and now it's theirs** | Killing him, seeing the gate lift and walking in, then running for it | A swordsman standing on the floor |
 | 8 | Under his tongue | **Big** | **the water under the bars is the water that he floats in** | Breaking the bars, or reaching through them | Their breath. Ten metres, in the dark |
@@ -182,27 +182,27 @@ Four small, six middling, three big. **Ten have danger in them.** What's done at
 *Eye:* the steps go down on this side and the water at the far end is a little greener. *Swim:* 3 metres down, 6 along, 3 up.
 
 **2. The bowl.** A stone bowl 3 metres across hangs on a chain and the same chain holds the gate. Step into it anywhere and the gate lifts. Step out and it falls. Water runs from a spout in the west wall and misses the rim by a hand. Stand in the half of the bowl under the spout and it tips, fills in five seconds and stays tipped, with the gate up.
-*Eye:* a green stain down the outside of the bowl on that side only, and a broken jug. *The archer:* when the gate lifts she's 24 metres beyond it, in a nest, and shoots at whoever's in the middle. The gatepost hides the spout's half from her. *Running:* the gate's 8 metres from the bowl, which is over a second at a sprint. The gate piece's own closing time is read before the room is built and if it's more than a second the bowl goes further back.
+*Eye:* a green stain down the outside of the bowl on that side only, and a broken jug. *The archer:* when the gate lifts she's 24 metres beyond it, in a nest, and shoots at whoever's in the middle. The gatepost hides the spout's half from her. *Running:* the gate's 8 metres from the bowl, which is over a second at a sprint. The gate piece's own closing time is read before the room is built and if it's more than a second the bowl goes further back. *Whirlwind Sprint:* the west gatepost stands between the bowl and the gate, so a straight line from any part of the bowl runs into stone.
 
-**3. The ninth nest.** The hatching hall has nine round nests of black stone in a row along a stage, their rims at the height of a person's chest. Moss glows in all nine. At the west end there's a big double door sealed with red clay. The archer stands in the nest straight ahead and only her head and her bow show over the rim, because she's standing on a stair. Climb in where she was. The steps go down through the stage to the nurses' way.
-*Eye:* she's the first thing they see when the gate lifts. The rim of that nest is worn down in one place like a doorstep. *If they never saw her,* the worn rim is still there. *If she's killed early or comes out,* it's the nest that she came out of.
+**3. The ninth nest.** The hatching hall has nine round nests of black stone in a row along a stage. Their rims are at the height of a person's chest and a mat of glowing moss hides the bottom of every one. The archer stands in the middle one and only her head and her bow show over the rim. The stage's front is the smooth stone, 2.5 metres high, so the only ways up are the steps at its two ends. When they get up there all nine nests look alike and she's gone. She never came past them. She stood on a stair and she's walked down it. Climb into the nest that she was in, the one in line with the gate, and the steps go down under the moss to the nurses' way.
+*Eye:* she's the first thing they see when the gate lifts, in the middle of it. *The other eight* are for thieves: a plate under the moss and a dart port in the side. *What there is to notice:* under the rim of each of those eight there's a hole as big as a thumb and hers has none. *Somebody who just climbs into nests* starts at one end of the row and meets four darts before they get to hers. That's 188, and a thief has 184 health and a mage 142. *If they never saw her,* the holes still tell them. *If an arrow kills her,* she drops under the moss and can't be seen, and it's still the nest that she was in.
 
 **4. The drying loft.** A room 13 metres high with a green line round it, 8 metres up. The pegs below the line are black and bare. Above it, 11 metres up, bundles of dry reeds hang on a row of pale pegs. The key to the watching room hangs behind one of them and can't be seen from the floor. Climb.
 *Eye:* green below, pale above, and the reeds are dry.
 
-**5. The floor that floats.** At low it's a tall room with a floor of planks. A stone figure stands in a place cut in the west wall, with its feet 2.4 metres up. At high the planks have come up with the water and its feet are level with theirs. The wall behind it isn't a wall. The way goes round behind it to the dry store.
-*Eye:* the sill at its feet is worn hollow, like a doorstep. They can see that at low, over their heads. *At low* the walls are the smooth stone and nobody gets up to it.
+**5. The floor that floats.** A bronze gate opens onto the top of some stone steps, 3 metres above a floor of planks. Its key lies on the keeper's shelf beside the lever, so nearly everybody sees the room first with the water up. Then it's a pool with no floor to it. Across it a stone figure of a priest stands in a place cut in the west wall, with his feet 1.4 metres above the water, and the planks lie at the bottom. Two wooden steps are nailed to them and go up to nothing. Anybody who dives finds a rope in one corner, from a ring in the rock to the planks. The knot is pulled so tight that it won't come undone. Let the water out, come back, untie it while it's slack and bring the water up again. This time the floor comes too. The wooden steps now stop at the priest's feet, there's room to go round behind him and there's the dry store.
+*Eye:* the wooden steps, right under him and the rope, which is as straight as a bar when the water's up. The sill at his feet is worn hollow. *Somebody who walks about* at high has nothing to walk on, and at low has a dry room with a statue over their heads that they can't reach. *Jumping across* from the stone steps is 5.5 metres to a ledge that's higher than they are. The walls, the priest and his sill are all the smooth stone. *If they untie it before they've seen it under water* they have worked it out early, or been lucky. It takes a walk past the lever with the lever left alone.
 
-**6. His eyes.** At the back of his mouth there's a low door with an eye on it and six steps behind it go up to the chamber behind his eyes. At high they look down from there onto the upper gallery. Its floor, which is only pale and dark stones when you walk on it, is a picture of him from the front. He has one eye. Where the other should be, there's a stone of the wrong colour. It lifts, and under it is the key with a root on it.
+**6. His eyes.** At the back of his mouth there's a low door with an eye on it and ten steps behind it go up to the chamber behind his eyes. At high they look down from there onto the upper gallery. Its floor, which is only pale and dark stones when you walk on it, is a picture of him from the front. He has one eye. Where the other should be, there's a stone of the wrong colour. It lifts, and under it is the key with a root on it. The stone is in the far half of the gallery, where they look down at it at about 45 degrees, and the eyes are cut wider below than above. Both are checked on the model.
 *Eye:* daylight comes through his eyes onto the floor of his mouth, in two spots. On the gallery the lines of pale stones curve and lead nowhere. *Before they've looked* the stone is one of two hundred and the game doesn't pick it out. *At low* the same eyes look at the lower gallery, which has plain flags.
 
 **7. The hall of roots.** The tablet stands in a porch at the west end, behind a bronze gate. Ten metres of floor in front of it are dished and shiny and a man's bones stand in the middle with a sword. The gate's down. When he comes for them, or falls, it lifts. When they tread on that floor it drops in a second and it lifts three seconds after they're off. Climb round by the roots on the wall and step down in the porch.
-*Eye:* the gate moved when he did. *Running:* ten metres takes 1.4 seconds at a sprint. *If he's shot from the door* it lifts as he falls. *If he goes back and stands there* it's shut until he's dead. The dead don't count and neither does a companion.
+*Eye:* the gate moved when he did. *Running:* ten metres takes 1.4 seconds at a sprint. *Whirlwind Sprint:* the porch's gate isn't opposite the door. It faces the south wall, so they'd have to stop on the floor and turn. *If he's shot from the door* it lifts as he falls. *If he goes back and stands there* it's shut until he's dead. The dead don't count and neither does a companion.
 
 **8. Under his tongue.** Under the bars in the floor of his mouth a square bronze bar is pushed through two rings. It's the bolt and it's the same square as the hole in the ledge's stone post. At high, get into the water beside him, go in between his coils and come up under his tongue. They stand on a wooden shelf a metre under the water, with the bars 2 metres over it. Pull out the bolt. The bars swing up and they have the handle.
 *Eye:* at low there's a black drop under the bars with the sound of wind in it. At high there's green daylight in the water there, and small fish. *From above* the bars are too close for an arm and it says so, at every height. *Swim:* about 10 metres: 2 down, 3 along, 3 in, 2 up.
 
-**9. To the brim.** A path worn in the stone crosses the ledge, runs off the edge and stops. It looks as if a bridge has gone. Put the handle on the top lever. Both galleries drown, his mouth faces bare stone and what stands at the ledge is the back of his crest, 2 metres of carved feathers with the top of the great door showing over them. Where the path runs off, one feather stands behind the next and there's a gap as wide as a door. Go through it, over his head and up to the great door.
+**9. To the brim.** A path worn in the stone crosses the ledge, runs off the edge and stops. It looks as if a bridge has gone. Put the handle on the top lever. Both galleries drown, his mouth faces bare stone and what stands at the ledge is the back of his crest, 2 metres of carved feathers with the top of the great door showing over them. Where the path runs off, they're face to face with a feather. One step to the east of it, one feather stands behind the next and there's a gap as wide as a door. Go through it, over his head and up to the great door.
 *Eye:* from the first minute, looking down, the top of his head is flat with a pale line worn across it. The path on the ledge points at it. *From the front* the feathers look like one unbroken row.
 
 **10. The worn line.** The great door is sealed with clay. Under the clay there's a keyhole with a carver's knife on it. Halfway across his head a fainter line leaves the other. It goes east to the edge and across 2 metres of water there's a doorway in the dark stone that looked like a shadow from the ledge. Jump. The key's on the woodcarver's wall. He mended the god from there and oiled the kings' hinges.
@@ -214,7 +214,7 @@ Four small, six middling, three big. **Ten have danger in them.** What's done at
 **12. Down his throat.** They've a key with a drop of water on it and nowhere to use it. Let him down to low, walk into his mouth and lift the bars. Inside him it's dry, and a ladder goes down to the foot of the well.
 *Eye:* in the woodcarver's room a little wooden god sits in a stone basin with a hole in it. The water round him is a finger deep and inside him it's dry. The first time they stood on those bars, at low, they could hear wind under them. *Why it isn't luck:* between pulling the bolt and getting this key they've no reason to take him to low. They come down from the brim to high to fetch it, so the bars are at their feet with water under them, and that's what they try.
 
-**13. The wall of warriors.** Nine warriors are carved along the far wall with bowls in their hands and they stop at the knees. There's a door-shaped patch of red clay in the side wall with knife marks in it. Behind it is bare rock with a spring in it. The water runs across to the foot of the nine and goes down through the floor. The floor there is clay too, trodden smooth. Break it and drop three metres to the other half of the wall, where the same nine are lying down. The tablet is between them.
+**13. The wall of warriors.** Nine warriors are carved along the far wall with bowls in their hands and they stop at the knees. There's a door-shaped patch of red clay in the side wall with knife marks in it. Behind it is bare rock with a spring in it. The water runs across to the foot of the nine and goes down through the floor. The floor there is clay too, trodden smooth. Break it and drop three metres to the other half of the wall, where the same nine are lying down. The tablet is between them. The spring's water runs away there by a crack in the rock.
 *Eye:* the knees.
 
 ### Two wrong tries, and how far climbing gets
@@ -225,12 +225,12 @@ Four small, six middling, three big. **Ten have danger in them.** What's done at
 | | Waiting for the water to fall | It's the lake. It doesn't | |
 | 2 | Leaving something heavy in the bowl | Only a person's weight works it | The wall over the gate is whole |
 | | A companion in the bowl | They don't count | |
-| 3 | Another nest | Moss, and a floor | Over the stage to the nests, which is the way |
+| 3 | The nest at the end of the row | A dart, 47. So does the next | The stage's front is the smooth stone |
 | | Hitting the clay door | It needs a bronze head. It opens later and it's a short cut | |
 | 4 | Going back to the locked gate | It can't be picked | It's the answer. 11 metres, and 18 is what everybody can climb |
 | | Swimming up at high, as an Argonian | They come to the line and the key's 3 metres over the water | |
-| 5 | Jumping for the sill at low | It's 2.4 metres up | The smooth stone |
-| | Going round the raft's edge | Blank walls | |
+| 5 | Swimming to the priest's feet | They're 1.4 metres above the water and nobody can climb while they swim | The smooth stone, and he's marked the same way |
+| | Cutting the rope under water, or pulling at the planks | The rope's as thick as an arm. The planks don't move | |
 | 6 | Looking down from the ledge | The gallery's underneath it, out of sight | Nothing to climb to |
 | | Looking at low | Plain flags | |
 | 7 | Waiting for the gate | It's up until they tread | It's the answer. 12 metres at most |
@@ -253,9 +253,10 @@ Four small, six middling, three big. **Ten have danger in them.** What's done at
 | | Presses everything, walks through whatever opens | Breathes water | Full heavy armour |
 |---|---|---|---|
 | 1 | Nothing to press | Easy, as it was meant to be | Walks: steps down, along, steps up |
-| 2, 3 | The gate lifts and falls until they look at the bowl. They find the nest by climbing into nine | The same | The same |
+| 2 | The gate lifts and falls until they look at the bowl | The same | The same |
+| 3 | They press the clay door. They climb into the first nest and take a dart. They do it again in the second and by then they're looking hard at the third or they're dead | The same | The same |
 | 4 | Nothing to press below the line | See above | They can climb as far |
-| 5 | They walk about on the raft. Somebody who looks at the figure closely has found it | They look under the raft for longer | Sinks beside the raft, walks back up the stair |
+| 5 | They swim about, pull at a knot that won't give and get bitten. Nothing else in the room answers | They have all day to look at the knot and it's still tight | Sinks to the planks, finds the knot, walks back up the stone steps |
 | 6 | Two hundred stones and none of them answers until they've looked | The same | The same |
 | 7 | They stand on the floor and it's shut | The same | The same |
 | 8 | They can't get at it | No hurry | **Sinks to the well's shelf and can't get up to the gap. They have to take the breastplate off.** The Rule on the Wall says "Leave your sandals and your bronze" |
@@ -270,13 +271,13 @@ Four small, six middling, three big. **Ten have danger in them.** What's done at
 
 1. **The front.** Forced door, 1, the first stair, the ledge. Tablet of the Jewel, which opens onto the near stair.
 2. **The low floor.** Past the upper gallery, where they see the lever through a locked gate and a doorway across the gap with nothing in front of it. The lower gallery, his mouth, 2, 3, the hall of trees, Tablet of the Trees, 4. Back through him with the key.
-3. **The high floor.** The last keeper. The lever. The upper hall's far door has a root on its lock. 5 and the key with an eye on it, 6 and the key with a root on it. Back through his mouth, the way of the blades, 7, Tablet of the Knot, the slime and the maul. Break the clay and come out in the upper hall. 8.
+3. **The high floor.** The last keeper. The lever, and the key with waves on it. The upper hall's far door has a root on its lock. 5, which takes him down and up once more, and the key with an eye on it, 6 and the key with a root on it. Back through his mouth, the way of the blades, 7, Tablet of the Knot, the slime and the maul. Break the clay and come out in the upper hall. 8.
 4. **The kings' floor.** The ledge's lever, 9, 10, the robing room, Tablet of the Coils, 11.
 5. **The bottom.** High, for the key. Low, 12, the quiet room, the wamasu, 13, Tablet of the Warriors, and up inside his head.
 
 **What can be done in another order.** 8 as soon as the water's been at high. The brim and the woodcarver's key before the maul. The ladder before the key. Nothing is lost by any of it: the checker played every order.
 
-**How far they walk to move him.** From his back door to the high lever is about half a minute. From the egg to the key under it is about 45 seconds with the lever in it, once.
+**How far they walk to move him.** From his back door to the high lever is about half a minute. 5 wants the lever twice more, with a room two doors away from it between. From the egg to the key under it is about 45 seconds with the lever in it, once.
 
 **Every one of the five tablets is a door.** It's a slab with words cut in it. Lay a hand on it, the words are read and it swings. So nobody goes past one without reading it, and each is on the only way to the next.
 
@@ -289,9 +290,9 @@ Four small, six middling, three big. **Ten have danger in them.** What's done at
 | Place | Who | What it does to the room | What's lost without it | What answers it. Killed early, led off or never met |
 |---|---|---|---|---|
 | Outer washing room, 1 | **Ambush.** Two small leeches | They come up out of a pool that was empty a moment ago | The sign that the pool goes somewhere | Fight from the top step. The greener water still shows it |
-| Hall of the bowl, 2, and hatching hall, 3 | A woman's bones with a bow, in the ninth nest | She shoots through the gate at whoever stands in the wrong half of the bowl, then over the nests. Where she stands is the way on | The bowl is a toy and the nests are nine alike | The gatepost. The nests, from below. Nothing waits on her: both puzzles have another sign |
-| Hatching hall, 3 | A man's with a sword, a woman's with an axe | They come round both ends of the stage while the archer holds the middle | She can be walked up to | One end of the stage, so that only one reaches them at a time. Nothing |
-| Raft hall, 5 | A middling leech, in the dark under the raft | It punishes doing again what worked in 1 | Diving costs nothing and they search the bottom for ten minutes | Get out: it can't come up through the planks. It's only there at high. Nothing |
+| Hall of the bowl, 2, and hatching hall, 3 | A woman's bones with a bow, in the ninth nest | She shoots through the gate at whoever stands in the wrong half of the bowl, then at whoever's on the floor below the stage. As they come up the steps at either end, out of her sight, she goes down hers and waits for them in the nurses' way | Nothing hurries them off the wrong half of the bowl and the nests are nine alike | The gatepost. The nests, from below. Nothing waits on her: both puzzles have another sign |
+| Hatching hall, 3 | A man's with a sword, a woman's with an axe | They hold the steps at each end of the stage while she shoots from the middle | They can go straight up and see her leave | One end of the stage, so that only one reaches them at a time. Nothing |
+| Raft hall, 5 | A middling leech, in the dark over the planks | It punishes doing again what worked in 1 | Diving costs nothing and they search the bottom for ten minutes | The stone steps, where they can stand and hit it. It's only there at high. Nothing |
 | Lower gallery | **Ambush.** A woman's with a mace and a man's with a sword, in two niches that they've passed by the time they see them | His mouth becomes somewhere to fight from, one at a time | He's only a bridge | Go in and turn round. They don't follow: nobody but the player crosses him |
 | Upper watching room | The last keeper, a man, great sword. **Strong** | He's at the slot with his back to them, still watching the god | Nobody would know that the room was ever worked and the lever is free | The doorway, where a great sword has to come straight on. A companion can kill him |
 | Upper hall | Two women's with bows on stone blocks, a man's with a sword between them | Two lines of arrows over one floor | It's a walk from one door to the next | His back door is cover from one of them |
@@ -317,7 +318,8 @@ What each does is on its own record: the bones swing and chop (`attackStart1HMSw
 |---|---|---|---|
 | The leeches in 1 | Standing on the second step | Two seconds later, up the steps | They can be back at the door. They follow |
 | The lower gallery's two | Passing the second niche | At once, both, from behind | Running on takes them into his mouth, which is the answer |
-| The raft's leech | Going under the planks | It's already there, at the far side, 7 metres off | It comes to the edge and no further |
+| The raft's leech | Going under the water there | It's already there, at the far side, 6 metres off | It follows them onto the stone steps |
+| The archer, a second time | Coming off her stair into the nurses' way | She's at the bend, 9 metres off | The stair is cover. Going at her takes them over the plate |
 | The offering room's two | The egg breaking | The curtains fall and they're 5 metres off on each side | The doorway's 9 metres off. They follow |
 | The slime's bars | 3 metres past the door | At once | Nobody gets back through in time |
 | The wamasu | The quiet room's gate dropping behind them | It comes out of its hole three seconds later | See the boss |
@@ -348,7 +350,7 @@ The bars lift when one of the two is dead. Then the maul is theirs.
 
 ## The wamasu, the boss
 
-**In three sentences.** It lives in a hole that you can't reach into and it can't swim. Fill the hole and it has to come out. But in the wet its bite hurts twice as much.
+**In three sentences.** It lives in a hole that you can't reach into and it can't swim. Fill the hole and it has to come out. But in the wet its shock hurts twice as much.
 
 **They've heard it already.** At low something barks, far down, under the bars in his mouth. When the water's let down from high it all goes out through that hole and whatever's down there bellows until it has gone by. That's the clue to the whole fight.
 
@@ -406,6 +408,7 @@ After armour. D2's figure is about 47. A mage at this level has 142.
 | Where | What | Harm | What there is to notice | The answer |
 |---|---|---|---|---|
 | First stair | Darts from the wall, from a plate under one tread | 47 | Every tread is dished by feet except that one | **Step over it** |
+| Hatching hall, in eight of the nine nests | A dart from the nest's side, from a plate under the moss | 47 each | A hole as big as a thumb under the rim, and one nest without | **Look in before you climb in** |
 | The bend in the nurses' way | A wall of spikes swings across, from a plate | 95 | A curved scrape on the floor, as wide as the passage | **Set it off and step back** |
 | Upper hall, in front of a chest | Darts from the mouth of a carved face behind them, from a plate | 47 and poison | It's the only face in the hall with an open mouth and it's opposite the chest | **Stand beside the chest, not in front** |
 | Way of the blades | Two blades swing across, with a plate between them that shoots darts along the passage. **Two at once** | 110, 47 | Two grooves in the roof. A flat square of floor with no dust on it | **Time it, and don't stop where you want to stop** |
@@ -568,19 +571,19 @@ What a builder needs that isn't in the tables above, and what's likely to kill s
 | **Inner washing room** | The pool, a lamp, a stair | A rest |
 | **First stair** | The well opens beside the last three treads and they see him before they've reached the ledge | The darts, to a mage who's been bitten |
 | **Ledge** | He's in plain view 18 metres below, with daylight on his head, the pale line on it and its fainter branch. The same line is worn across the ledge and off its edge. The great door is opposite, 4 metres wide, with red clay in every edge. The watching room is open, with a stone post in it and a square hole in its top | The edge. 18 metres |
-| **Near stair** | Its walls are wet and green below -9. At the raft hall the arch is 5 metres high and takes in two landings | A rest |
+| **Near stair** | Its walls are wet and green below -9. The raft hall's gate is on the landing at -8, across from the upper gallery | A rest |
 | **Upper gallery** | The floor is two hundred pale and dark stones. A carved face on the back wall. The watching room's gate is locked and the lever and the keeper's back can be seen through it. Across the gap is a doorway with nothing in front of it | The edge, at low: 3 metres onto his head, or 10 into the water |
 | **Lower gallery** | There's a step of 0.4 over the gap onto his tongue | The two in the niches |
 | **In his mouth** | 7 metres wide and 2.6 high, with the bars in the middle of its floor, a metre and a half square. They walk over them. Pitch, worn teeth, two spots of light. The low door with an eye on it is at the back, on the left | Nobody. A rest, and somewhere to fight from |
 | **Hall of the bowl** | The bowl hangs with its middle in line with the west gatepost. The spout is a stone lip in the west wall that runs all day from a crack | The archer, while they think |
-| **Hatching hall** | The stage has steps at each end. The ninth nest is the one straight ahead. The clay door is at floor level in the west wall | All three at once. The hardest ordinary fight on the low floor |
+| **Hatching hall** | The stage has steps at each end. The nests stand in one row, 2.6 metres across and 3 from middle to middle. Hers is the fifth and it's in line with the gate. The clay door is at floor level in the west wall | All three at once. The hardest ordinary fight on the low floor |
 | **Nurses' way** | The plate is just past the bend | The spikes: 95 |
 | **Hall of trees** | A carved tree on each wall. The tablet is in the west one | A rest |
 | **Drying loft** | Rough stone that can be climbed | The fall |
-| **Upper watching room** | A stool, a shelf, the slot and its shutter. He watches through it and doesn't turn until they come in or touch the gate | The keeper |
-| **Raft hall** | The raft fills the room but for a strip a metre wide on the stair's side | Breath and the leech, under the planks |
+| **Upper watching room** | A stool, the slot and its shutter, and a shelf with the scroll and a key with waves on it. He watches through it and doesn't turn until they come in or touch the gate | The keeper |
+| **Raft hall** | The raft is 5.3 by 8.6. Stone steps 2 metres wide go down the east wall from the gate. The priest is at the north end of the west wall and the wooden steps are under him. The knot's in the south-west corner | Breath and the leech |
 | **Dry store** | Jars, a peg with the ring, a peg with the key | A rest |
-| **Behind his eyes** | Two holes as big as a face. A bronze ring hangs from the roof on a slack chain that goes down through the floor | A rest |
+| **Behind his eyes** | Two holes as big as a face. A bronze ring hangs from the roof on a slack chain that goes down through the floor. Pull it and the chain runs through their hand and nothing happens | A rest |
 | **Upper hall** | The burning place is a bay with a black floor, a heap and daylight on it | The archers |
 | **Hall of roots** | Roots run the whole way along the south wall, 3 to 5 metres up | The swordsman, with them on the floor |
 | **Slime room** | They see the maul from the porch with the beast lying round it | The slime |
@@ -591,7 +594,7 @@ What a builder needs that isn't in the tables above, and what's likely to kill s
 | **Quiet room** | A bed, a basin, the chest, the gate | A rest |
 | **The yard** | As above | The wamasu |
 | **Room of warriors** | The dead man, the shelf, the clay door, the nine. The clay floor is a strip 8 by 5 along the foot of their wall | A rest |
-| **The nine's way** | The tablet swings and a passage goes west to a ladder. It comes up behind his eyes and the ring's chain is tight now. Pull it. The screen goes dark and there's the roar that they know. They're standing on the top of his head at the brim, with the ledge in front of them | A rest |
+| **The nine's way** | The tablet swings and a passage goes west to a ladder. It comes up behind his eyes. The chain from the ring there is fastened to the back of the slab, so the slab drew it tight when it swung. Pull it. The screen goes dark and there's the roar that they know. They're standing on the top of his head at the brim, with the ledge in front of them | A rest |
 
 From the yard to the open air is about two minutes, and the last sight of the house is the top of his head.
 
@@ -605,9 +608,10 @@ From the yard to the open air is about two minutes, and the last sight of the ho
 | Ledge | Jump onto his head at high | No: 9 metres, about 10 health | His head | Down 6 to the upper gallery | The surprise of 9 |
 | Upper gallery | Fall at low | No: 3 metres onto his head, or 10 into 2 of water beside him, about 30 health | | The lower gallery, or the lowest arch | Nothing |
 | Bowl | Get out early | No | The gate's down | Again | Nothing |
+| Hatching hall | Climb into the wrong nest | 47 | The nest | Out again | Nothing |
 | Hatching hall | Come back with the maul | No | The clay door | It's a short cut to the trees | Nothing |
 | Loft | Run out of stamina | 11 metres: about 60 health | The floor | Again | Nothing |
-| Raft hall | Run out of breath | After ten seconds, and then their health | | Up at the strip by the stair | |
+| Raft hall | Run out of breath | After ten seconds, and then their health | | The stone steps | |
 | Hall of roots | Fall off the roots | No: 5 metres at most | The dished floor and the gate's shut | Walk off it | Nothing |
 | Under his tongue | Can't find the gap | They can die | | Straight up is air | |
 | His crown | Fall off the side at the brim | No: 7 metres into deep water | The well | The stair | Nothing |
@@ -640,17 +644,17 @@ From the yard to the open air is about two minutes, and the last sight of the ho
 
 | What the player sees | How it's done | How sure, and where it says so | New | The plainer version |
 |---|---|---|---|---|
-| **The water stands at three heights** | A sheet of water for each place at each height. A script switches on the ones for the new height while the shutter's down, and again when the place loads | **Skyrim does it.** Nchardak slides one sheet, `DLC2dunNchardakWaterPlane` on the water `019A1A`, through a list of heights. Read: `docs/research/skyrim/moving-things.md`, section 5. Whether swimming follows a sheet that's switched on is trial T5 | Script A | This is the plain one. Sliding it is the extra |
+| **The water stands at three heights** | A sheet of water for each place at each height. A script switches on the ones for the new height while the shutter's down, and again when the place loads | **Skyrim does it.** Nchardak slides one sheet, `DLC2dunNchardakWaterPlane` on the water `019A1A`, through a list of heights. Read: `docs/research/skyrim/moving-things.md`, section 5. Whether swimming follows a sheet that's switched on is trial T5 | Script A | If swimming doesn't follow a switched sheet, slide it, behind the same shutter |
 | **The god is at the height of the water** | Three of him, placed by hand. Script A switches one on | Made of known parts, by the same switch | **The god, with his crest** | The same |
 | At low it's dry inside him | At low the sheet in the well is a ring of four strips with nothing in the middle | The same switch | | The same |
 | They walk through him and over him | He's fixed stone as far as the game's concerned. He has no walking mesh, so nobody else crosses and a companion is brought over once the player's across | The same | | The same |
-| The raft | Two of it, one on the floor and one at -8.8, by the same switch. The leech under it is switched on with the second | The same | **The raft** | The same |
+| The raft | Three of it: on the floor, at -8.8, and against the roof for the brim. While it's tied there's only the first, at every height. Once it's untied it goes by the same switch as the god. The knot is a thing that they press. With the water up it says that it's pulled too tight | The same | **The raft** | The same |
 | **A lever works something** | Lever, then a script, then the gate or the water | Skyrim does it everywhere, and King of the Murkmire has a Xanmeer lever (`056D5C`) and a large gate (`0468D9`). **Our own builder can't write one yet.** Both levers, 2, 7 and the yard's gates rest on it | The lever block, owed to every dungeon | None. It's made and tried first |
 | The watching room's gate and shutter | The same gate twice, one small | As the lever | | The gate alone, with the slot bricked up |
-| Smooth stone that can't be climbed: the well, the raft hall, the slime room, the yard | The lining is marked as moving scenery, which our climbing mod refuses | Read in its source: `docs/research/dungeon-design/puzzle-mechanics.md`, section 4. To be tried | The lining, shared by every dungeon | **None. It has to work before this house is begun** |
+| Smooth stone that can't be climbed: the well, the raft hall, the front of the nests' stage, the slime room, the yard | The lining is marked as moving scenery, which our climbing mod refuses | Read in its source: `docs/research/dungeon-design/puzzle-mechanics.md`, section 4. To be tried | The lining, shared by every dungeon | **None. It has to work before this house is begun** |
 | Swimming under a wall | A swim | Skyrim does it. Ten metres is the most we ask: `docs/research/skyrim/minor-place-promises.md` | | The same |
 | The bowl | Two whole bowls, one level and one tipped and full. A space over the level one lifts the gate. A space over its west half starts five seconds, then the two are swapped and the gate stays up | Made of known parts | **The bowl** | This is the plain one |
-| The archer in the nest | Skeleton with a bow, standing on the second step of a stair | Ordinary. How much of her shows is checked on the model | **The nest** | The same |
+| The archer in the nest | Skeleton with a bow, standing on the second step of a stair. When somebody treads on the steps at either end of the stage, where they can't see her, she's put at the far end of the nurses' way. If she's dead she stays where she fell, under the moss. The moss is drawn and nothing bumps into it | Ordinary. How much of her shows is checked on the model | **The nest** | The same |
 | The picture on the gallery floor, and its stone | Stones of two colours in one floor piece. The loose one is a thing that they can press once they've been in the space behind his eyes at high | Ordinary | **The picture floor** | The same |
 | The dished floor and its gate | A space over the floor works the gate, for the player and for the one who stood there while he's alive | Made by the lever block. Skyrim's own plates do as much: `skyrim-measured.md`, the traps | | The gate starts up. He's only a guard |
 | Roots and walls to climb | Ordinary fixed stone | Our climbing mod | | The same |
@@ -658,19 +662,19 @@ From the yard to the open air is about two minutes, and the last sight of the ho
 | Red clay that breaks | The piece is told that the maul has hit it. It's hidden, broken pieces and dust are shown and the way's clear. For the water behind it a wet patch is shown | Made of known parts | Script B. **Clay:** a door, an egg, a plug and a floor, whole and broken | A press with the maul in hand |
 | The key falls | The egg breaks, a key is put on the heap below, and a sound plays | The same | | The same |
 | Tablets that are doors | A press shows the words and the slab swings | Ordinary | **The slab,** one model with five faces. **The nine,** standing and lying down | The same |
-| The five traps | Dart ports `056D58`, plates `056D5B`, the pedestal `056D57`, the blade `401A17`, the spiked wall `406B80`, all King of the Murkmire's. Each gets its own figure for harm | Skyrim does it. Read: `skyrim-measured.md`, lines 1038 to 1053. The pedestal is set off when what lies on it is lifted | | The same |
+| The six traps | Dart ports `056D58`, plates `056D5B`, the pedestal `056D57`, the blade `401A17`, the spiked wall `406B80`, all King of the Murkmire's. Each gets its own figure for harm | Skyrim does it. Read: `skyrim-measured.md`, lines 1038 to 1053. The pedestal is set off when what lies on it is lifted | | The same |
 | The slime | King of the Murkmire's voriplasm, `VoriplasmRace01 000C79`, with its health, speed and level changed on our copy | Read: the record, `skyrim-measured-beasts.jsonl`. It keeps out from between the pillars because the walking mesh does. It carries a spell called "Flame Atronach abilities", which we haven't read, so that comes off our copy | | Its own speed, as it is. An archer has an easier time |
 | The maul | A mace that we hold, with a new head | Ordinary | **The maul** | A held mace with our name on it |
 | The ring | A ring that we hold, whose own spell is to do with breath. Which one is looked up in step 2 | `minor-place-promises.md`: a worn thing keeps the spell of the thing that it's copied from | | Potions that do the same, from Skyrim's own |
 | The wamasu and its five attacks | King of the Murkmire's, `WamasuRace 000800`, at a fixed level, with the chance of three of its attacks raised from nothing. It carries "Frost Atronach abilities", unread, which come off our copy | Read: the record. Whether it picks the two that turn, when somebody's at its side, is to be tried | | Without those three: the two strikes with shock, which are the ones that the fight rests on |
-| It goes down its hole and comes out again | At 660 its health is held there. It's told to take no notice of the player and walk to a spot past the bend, 12 metres in. When the clay breaks it's told to fight again. If it's stuck for ten seconds it's put there | Made of known parts. **To be tried:** whether it breaks off a fight and walks there | Script C | It doesn't go down in the fight. It waits in the hole from the start and only the clay brings it out and the three stages are the wait, the wet third and the choked hole |
+| It goes down its hole and comes out again | At 660 its health is held there. It's told to take no notice of the player and walk to a spot past the bend, 12 metres in. When the clay breaks it's told to fight again. If it's stuck for ten seconds it's put there | Made of known parts. **To be tried:** whether it breaks off a fight and walks there | Script C | It doesn't go down in the fight. It waits in the hole from the start and only the clay brings it out with 495 health for each of two stages, the wet third and the choked hole |
 | In the wet its shock is doubled | While the player's feet are under the yard's water they're twice as weak to shock. Its own spell, `Storm Atronach Attack`, does the rest, in a copy of ours with the figure above | Made of known parts. To be tried. Kagrumez has water that carries a shock | | The wet floor costs a little health each second |
 | The yard's water | Two sheets, by script A. At 330 script C starts the second, which rises in four steps over the minute and a half | As the first | | One step |
 | The bones | `ArgonianSkeletonRace 0611CC`, standing | Skyrim does it. King of the Murkmire's fight this way in its own Xanmeers | | The same |
 | The leeches | Giant Leeches, `BW21_SmallLeechRace 000800` and `BW21_MediumLeechRace 000856`, with health set to 75 and the disease and the draining taken off our copy | Read: the records. They're made to fight in and out of water. To be tried | | They start on the steps |
-| The ladder down his throat, the ladder up, the ring | Doors. The ring's door also tells script A to fill the well | Skyrim's own lifts and hatches are doors: `moving-things.md`, section 3, and `FarmBTrapdoor01`, `0E9E07` | | The same |
+| The ladder down his throat, the ladder up, the ring | Doors. Until the fifth tablet has swung, the ring is a thing that says the chain's slack. Then it's swapped for the door, which also tells script A to fill the well. The god at the brim is switched on before they land on him, which goes with the water trial | Skyrim's own lifts and hatches are doors: `moving-things.md`, section 3, and `FarmBTrapdoor01`, `0E9E07` | | The same |
 | Worn lines, the dished floor, stains | Paint laid on the floor | Ordinary | | The same |
-| The figure by the dry store | A stone figure of an Argonian that we hold | Ordinary. Picked in step 2 | | A pillar |
+| The priest by the dry store | A stone figure of an Argonian that we hold. He and his sill are marked as the lining is | As the lining | | A pillar, marked the same |
 
 **What has to be made: 14 things.** Ten models: the god, the lining, the raft, the bowl, the nest, the picture floor, the clay, the slab, the nine and the maul. Three scripts: the water and what goes with it (A), the clay that breaks (B), the wamasu's stages (C). And the lever block. The lining and the block are owed to every dungeon whatever happens here. The little god is the god, made small. Everything else is a piece that we have.
 
@@ -761,17 +765,33 @@ Where round 2 changed something in that table, round 2 is what holds.
 | Two plainer versions don't work | The bowl is two bowls. The lining has none and is tried first |
 | Seven new things, where four or five are allowed | Five |
 | The water explained wrongly at low | Once, in two sentences, with the top lever taking the high one with it |
-| A lock that can be picked | All six need their key, and the checker plays any that doesn't |
+| A lock that can be picked | All of them need their key and the checker plays any that doesn't |
 | Ten seconds a floor, and two and a half minutes to fetch the key | Five, and 45 seconds. The hole comes out in the upper hall |
 | Clay and water never meet, and the maul only opens things | In the yard the clay holds the lake, and they break it to bring the boss out. In 13 the leak shows them where the floor is hollow |
 | The ring and the barred hole in the place's record | Both are here |
 | "Give the key to the wooden one" | The bench says what was done with it |
 | The beast would be older than the Duskfall | It's of the line of two that the keeper found. The grating lets young ones through and not this one |
-| The steps behind his eyes are a climb | Six steps and a locked door |
+| The steps behind his eyes are a climb | Steps and a locked door |
 | No silence, no "what they get", no "what's left" | All three are in the boss's part |
 | The bites and the two beasts' other spells were never read | They come off our copies |
 | The keeper's swing, and the stagger, weren't ordinary | Both gone |
 | Wrong tries, climbing, cover, surprises, first deaths, what's missed | Each has its table |
-| The low halls are all one height | 5, 8.4, 6.5 and 13 |
+| The low halls are all one height | 5, 8, 6.5 and 13 |
 | The way out is too near the Root Cistern's | No hoist. He carries them up |
 | Things missing from the count | Fourteen, with each named |
+
+**Round 3** was the same reader's. Everything passed but four things.
+
+| What they found | What was done |
+|---|---|
+| 3 falls to somebody who climbs into nests | The other eight have a dart in them and she's gone by the time they're up there. They have to remember where she stood |
+| 5 falls to somebody who walks round the figure | The raft's tied down. At high there's nothing to walk on and the knot only comes undone at low |
+| "Its bite" in the wet | Its shock |
+| Ten seconds for two floors | Five, however far he goes |
+| The raft at the brim | A third place for it, against the roof |
+| The ring works too early | The fifth tablet's slab draws its chain tight. The checker plays it |
+| The figure can be climbed | He and his sill are marked as the lining is |
+| The stone that's his eye is hard to see | It's in the far half and the eyes are wider below |
+| Walking on finds the gap in the crest | It's a step to one side |
+| Whirlwind Sprint | A line each for 2 and 7 |
+| Six steps for 2.8 metres, a hall that isn't full, a spring with nowhere to go, no fallback for the water, no figures for the plainer wamasu | Ten, 8 metres high, a crack, slide it, 495 a stage |

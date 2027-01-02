@@ -13,10 +13,10 @@
 
 **The last: down his throat.** He's hollow. At low he sits down on the hole that the water runs out by, like a stopper in a bath, and the water inside him drains away. So the way to the bottom of the well is through the bars in his mouth and down a ladder, dry.
 
-**The boss.** A wamasu lives under the house, a lizard as long as three horses with lightning in its body. It came in from the lake when it was small enough to hold. It lives in a hole that you can't reach into and it can't swim. Red clay in the wall holds back the lake. Break it and the hole fills, so the beast has to come out. But in the wet its bite hurts twice as much. Then the hole chokes and the water won't stop.
+**The boss.** A wamasu lives under the house, a lizard as long as three horses with lightning in its body. It came in from the lake when it was small enough to hold. It lives in a hole that you can't reach into and it can't swim. Red clay in the wall holds back the lake. Break it and the hole fills, so the beast has to come out. But in the wet its shock hurts twice as much. Then the hole chokes and the water won't stop.
 
 **The way out.** You climb up inside his head, pull a ring and he carries you up to the ledge.
 
 *Where a player can see it:* the water that goes between set heights and takes things with it is in Nchardak (Dragonborn). There are three of him, one at each height, changed behind the shutter.
 
-One thing is borrowed from the other ideas in [ideas.md](ideas.md): the room whose whole floor is a raft (E). Here it lifts you to a doorway that you'd taken for a statue's place.
+One thing is borrowed from the other ideas in [ideas.md](ideas.md): the room whose whole floor is a raft (E). Here it's tied down and it has to be let go before it will lift you to a doorway.
