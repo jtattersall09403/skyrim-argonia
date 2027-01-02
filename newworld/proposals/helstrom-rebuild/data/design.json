@@ -1,0 +1,44 @@
+{
+"note": "What the design adds to the plan. Places in the metres of plan.json; heights above the ground there. Nothing here has a door.",
+"ground_underfoot": {"The Gate": "rush and grass mats pegged over packed earth, log kerbs", "Mud Lane": "split-trunk boards on black heart-mud", "Root Lane": "living root and moss", "The Hist Square": "cut rounds of pale cypress set on end in dark earth", "The Landing": "grey wet planks", "Market Street": "deep red-brown bark between trunk kerbs", "The Causeway": "whole black poles laid side by side across the way", "The Heights": "steps of split log with dry red needles and earth behind", "The Seat": "old stone flags of the Xanmeer with moss in the joints"},
+"landmarks": [
+  {"district": "The Gate", "building": 10, "what": "tall tower of woven withy, lit from inside", "high": 20},
+  {"district": "Mud Lane", "building": 14, "what": "two clay flues side by side, smoking", "high": 26},
+  {"district": "Root Lane", "building": 29, "what": "ring of living trees grown into one wide green crown", "high": 26},
+  {"district": "The Hist Square", "building": null, "what": "the city tree", "at": [0, 0], "high": 79},
+  {"district": "The Landing", "building": 31, "what": "two bare masts with their yards", "high": 22},
+  {"district": "Market Street", "building": 22, "what": "root plate of a fallen giant, standing on its edge", "at": [-223, 227], "high": 17},
+  {"district": "The Causeway", "building": 42, "what": "watch tower of crossed black poles with a fire on top", "high": 24},
+  {"district": "The Heights", "building": 37, "what": "tallest standing trunk, ringed with lit decks", "high": 28},
+  {"district": "The Seat", "building": 45, "what": "the stepped stone Xanmeer", "high": 25}
+],
+"tree_roots": [
+  {"id": "R1", "name": "the Gate root", "thick": [5.0, 2.2], "line": [[-20, -4], [-34, 4], [-49, 10.5], [-58, 7.5], [-72, 17], [-84, 16], [-98, 11], [-112, 11.5], [-124, 12.5]], "crosses": [{"street": "The West Road", "at": [-118.6, 12.0]}, {"street": "The Hist Road", "at": [-24.5, -1.4]}]},
+  {"id": "R2", "name": "the Market root", "thick": [4.2, 1.2], "line": [[-98, 11], [-99, 32], [-105, 52], [-108, 70], [-115, 79], [-140, 104], [-166, 130], [-178, 149], [-199, 167], [-195, 178], [-194, 198], [-202, 214], [-203, 226], [-214, 229]], "crosses": [{"street": "Walk 3, to the door of 26", "at": [-202.9, 224.6]}, {"street": "Market Street", "at": [-204.9, 226.5]}, {"street": "Market Street", "at": [-197.7, 170.7]}, {"street": "The Hist Road", "at": [-107.9, 69.7]}]},
+  {"id": "R3", "name": "the Root Lane root", "thick": [4.5, 1.4], "line": [[-8, 24], [-24, 46], [-45, 60], [-66, 84], [-79, 112], [-80, 128], [-75, 150], [-66, 172], [-62, 190], [-60, 202]], "crosses": [{"street": "Walk 17, to the door of 16", "at": [-18.1, 37.8]}]},
+  {"id": "R4", "name": "the Mud Lane root", "thick": [2.2, 0.9], "line": [[-124, 12.5], [-140, 20], [-154, 32], [-157, 64], [-168, 74], [-188, 76], [-204, 82], [-222, 100], [-232, 104]], "crosses": [{"street": "Mound Lane", "at": [-199.6, 80.3]}]},
+  {"id": "R5", "name": "the Landing root", "thick": [4.5, 2.0], "line": [[16, -16], [22, -32], [36, -41], [50, -53], [62, -66], [80, -80]], "crosses": [{"street": "Walk 5, to the door of 28", "at": [24.9, -33.8]}, {"street": "Walk 20, to the door of 52", "at": [16.6, -17.5]}, {"street": "Walk 34, to the door of 24", "at": [16.6, -17.5]}]},
+  {"id": "R6", "name": "the Causeway root", "thick": [4.5, 1.5], "line": [[6, 24], [8, 60], [0, 120], [-6, 190], [-2, 240], [-4, 266]], "crosses": []},
+  {"id": "R7", "name": "the Seat root", "thick": [1.4, 0.7], "line": [[-214, 229], [-198, 240], [-196, 262], [-195, 286], [-197, 318], [-202, 342], [-222, 362], [-240, 378], [-257, 395], [-264, 418], [-267, 458], [-285, 490], [-292, 504]], "crosses": [{"street": "Market Street", "at": [-235.7, 374.2]}, {"street": "Market Street", "at": [-203.8, 236.0]}, {"street": "The West Road", "at": [-270.5, 464.3]}, {"street": "Walk 21, to the door of 32", "at": [-207.8, 233.2]}, {"street": "The East Causeway", "at": [-195.7, 297.3]}]},
+  {"id": "R8", "name": "the Heights root", "thick": [1.2, 0.6], "line": [[-257, 395], [-278, 398], [-300, 390], [-322, 372], [-334, 356]], "crosses": [{"street": "The West Road", "at": [-308.0, 383.4]}]}
+],
+"trunks_lying": [
+  {"id": "A", "line": [[-223, 227], [-224.4, 206], [-227, 191]], "thick": 8.5, "holds": [18], "note": "its root plate stands on edge beside the mouth of the Market Cave, its longest roots reaching over the path to the bank"},
+  {"id": "B", "line": [[-252, 224], [-256, 246], [-259, 269]], "thick": 8.0, "holds": [25, 32]},
+  {"id": "C", "line": [[-184, 252], [-150, 246]], "thick": 8.5, "holds": [26]}
+],
+"trunks_standing": [
+  {"id": "H1", "at": [-298, 285], "high": 20, "thick": 2.6},
+  {"id": "H2", "at": [-345, 301], "high": 21, "thick": 2.6},
+  {"id": "H3", "at": [-262, 348], "high": 18, "thick": 2.4},
+  {"id": "H4", "at": [-292, 372], "high": 20, "thick": 2.6},
+  {"id": "H5", "at": [-318, 383], "high": 20, "thick": 2.6}
+],
+"upper_ways": [
+  {"name": "the log walk", "what": "along the top of trunk A to its root plate, then over Market Street on the arch of the Market root", "high": 8.5, "line": [[-227, 191], [-224.4, 206], [-223, 227], [-214, 229], [-203, 226], [-199, 211]]},
+  {"name": "the south deck walk", "what": "rope bridges from Xaleet-Ur's to Meshu-Ka's", "high": 11, "line": [[-275.6, 275.7], [-298, 285], [-320.6, 294.4], [-345, 301], [-369.2, 310.3]]},
+  {"name": "the north deck walk", "what": "rope bridges from Dasheel-Ko's to Poles-Upriver's", "high": 10, "line": [[-247.6, 333.9], [-262, 348], [-275.8, 357.5], [-292, 372], [-318, 383], [-352.1, 389.4]]},
+  {"name": "the green roof", "what": "over the joined crowns of three houses grown as one row", "high": 7, "line": [[-92, 130.6], [-85.1, 148.4], [-80.2, 172.1]]},
+  {"name": "the water walk", "what": "low boards among the piles under the East Causeway", "high": -1.6, "line": [[-148, 283], [-120, 283], [-92, 284]]}
+]
+}
