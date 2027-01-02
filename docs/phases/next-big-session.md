@@ -1,6 +1,6 @@
 # For the next big session: the game work he has ordered
 
-The handover for the next session that works on the game itself. Seven pieces of work, each with what he asked for, what is there today and how it is tried.
+The handover for the next session that works on the game itself. The new work he has ordered (sections 1 to 6), and what the last game session left behind (section 7). Each has what he asked for, what is there today and how it is tried.
 
 ## 1. Climbing: running out of stamina means falling
 
@@ -147,8 +147,8 @@ Each of the first two is read whole before the work starts. They give the steps,
 
 1. **Read his save** and write down where he is in the story (owed-quest, 1). Nothing is changed first.
 2. **Try the risky things, on test pieces.** For the dungeon, in this order (owed-place, 2, has each one's plainer version): the smooth lining that can't be climbed, with somebody climbing at it; the lever block in our own builder, and how fast its gate falls; the water, the serpent, the far doors and the raft switched to another height beside the player, with a save half way, a body and a dropped thing lying in him, and a companion and an enemy walking into him afterwards; a far door's slab and the bar inside that's swum into; Recall to a Mark that's now inside his wood; Step Through Shadows and telekinesis at a grille that's one solid sheet; Levitate under the yard's low roof with the wamasu below; a fall of 25 metres into 3 metres of water; Argonian bones with a bow; the wamasu leaving a fight for its hole and coming back; its turning blows, and its shock in the wet; the leeches following somebody out of the water and back in; a snake staying on top of its root. For the lake, how far off a crocodile and a leviathan notice a swimmer. For the save, trials 1 and 2 of [save-carry](../design/save-carry.md). Each has a plainer version in the design, "Can we build it?", and the dungeon works with every one of them. **The lining has to work in one of its three forms. If people can climb all three, Xal-Bok isn't begun until that's cured.**
-3. **Truowa, the whole town.** Ordered by the owner on 2027-01-01: "I will want to build Truowa in the next session too, there's a codex agent working on a kit for it now". It isn't built, and the quest can't be played without it. Ask `python3 -m tools.newworld.which_kit truowa` first: the kits stilt-reed and floating are being made in Codex, and a kit under 95 is brought to 95 as the town is built. It's built by the skill `place-system` from its record. What the quest needs of it is in owed-place, 4, and comes first, so that the quest isn't held up by the rest of the town.
-4. **Xal-Bok** (its kit, xanmeer, is being made in Codex too, with underground and flooded parts) on its island, outside and in, and the travel menu's new name with it. The fifteen things to make (eleven models, three scripts and the lever block) are in owed-place, 2. The rooms are laid to the boxes and heights of `plan.json` beside the design.
+3. **Truowa, the whole town.** Ordered by the owner on 2027-01-01: "I will want to build Truowa in the next session too, there's a codex agent working on a kit for it now". It isn't built, and the quest can't be played without it. Ask `python3 -m tools.newworld.which_kit truowa` first: the kits stilt-reed and floating are finished (see The kits, below), and a kit under 95 is brought to 95 as the town is built. It's built by the skill `place-system` from its record. What the quest needs of it is in owed-place, 4, and comes first, so that the quest isn't held up by the rest of the town.
+4. **Xal-Bok** (its kit, xanmeer, is finished too, with underground and flooded parts) on its island, outside and in, and the travel menu's new name with it. The fifteen things to make (eleven models, three scripts and the lever block) are in owed-place, 2. The rooms are laid to the boxes and heights of `plan.json` beside the design.
 5. **The monsters in the lake.**
 6. **The six new blocks,** then the new quest, with the old one taken out in the same build. The game file is never made without a main quest 5 in it.
 7. **The repair of his save,** tried on copies for every row of its table, then the update of the play machine.
@@ -156,7 +156,18 @@ Each of the first two is read whole before the work starts. They give the steps,
 
 ### The kits
 
-Ordered by the owner on 2027-01-01: "Next session should pick up the kit work from wherever codex gets to." Codex has two lanes: xanmeer, for Xal-Bok, then stilt-reed and floating, for Truowa. Before anything is built, read where each got to: its row in the register (`python3 -m tools.newworld.place_designs register`), the last commits of its branch and its latest score. Carry on from there, never from the beginning. On 2027-01-02 the newest commit on any branch there was from 19:16 UTC the day before, though each lane is told to push every 20 minutes. So ask the owner whether Codex still holds work that it hasn't pushed, before changing either kit. Give each the pieces that the designs ask for: Xal-Bok's are in its design, "What has to be made"; Truowa's are its record in `newworld/sources/research/places/heartland.json` and owed-place, 4.
+Ordered by the owner on 2027-01-01: "Next session should pick up the kit work from wherever codex gets to." **Codex has finished all three** (read on 2027-01-02). Every scene and room passed its bar of 95. None of it is on the kit repository's main, and each lane left the merge to us.
+
+| Kit | For | Score | Pull request in `codex-city-kit-builder` | Export |
+|---|---|---|---|---|
+| xanmeer-stone, xanmeer-ruin, drowned-xanmeer | Xal-Bok | 95.7, 14 of 14 | 31, `kits/id-xanmeer` | `export/show-xanmeer`, `133bc402` |
+| argonian-stilt-reed | Truowa | 96.2, 25 of 25 | 25, `kits/id-stilt-reed` | `export/show-stilt-reed`, `2e28da60` |
+| floating, woven-reed | Truowa's landings and boats | 95.9, 17 of 17 | 22, `kits/id-woven-floating` | `export/show-woven-floating`, `2ee8da4c` |
+
+1. Read "For the lead" in each lane's `docs/identities/<lane>/handover.md` on its branch, then merge the three, one at a time. All three change the shared code and the register. Stilt-reed and floating have the same `clone_lane.sh` and `README.md` on purpose.
+2. Until then `python3 -m tools.newworld.which_kit` reads the old main and prints the old scores (92.4, 93.4 and 91.6). Don't work from those.
+3. **imperial-frontier**, for Truowa's merchants' houses, stood at 90 on that day. It's brought to 95 as the town is built.
+4. The xanmeer parts for a deep flooded ruin were made before Xal-Bok's design took its present form later on 2027-01-02. Hold them against the design's "What has to be made" and use what fits. Until somebody has looked, take all eleven models there as still to make.
 
 ### Done when
 
@@ -180,3 +191,43 @@ Ordered by the owner on 2027-01-02: "Xal-Bok should also be sealed if you try to
 - **Xal-Bok** is written that way in its design and in main quest 5, and is built that way with section 4.
 - **Already built and open today:** the cellar of Gideon South Watch (main quest 6, `door.mn06.hatch`) and the Wreck of the Pale Harvest (main quest 7). Each needs a seal with a reason that can be seen, opened by the stage that sends the player. Both are edits of the door and the quest, and nothing else in the place changes. Look at his save first: a player who is already past that stage finds it open.
 - **Not built yet,** sealed when each is designed: Vicrium's lower galleries (10), Eurydike's tomb and barracks (9), the hold of the Stormwidow (11), Teku-Sul Spire (13, 17 to 19), the vaults of Blackrose Prison (14), Orestheia and the crypt at Kyrenos (15), and the deep halls of Vorannuhl (16). In main quest 10's record the seal still has to be made for the adit and the key. The quests' own words about going in early are put right at the same time.
+
+## 7. What the last game session left
+
+Gathered on 2027-01-02 from the closing notes of the sessions of 26 and 28 December, the cards, the fault lists, the review page and the branches. Those sessions closed issues 131 and 167 with everything confirmed but the lines below. Their own notes are on the build machine (`~/.argonia/state/handover.md`) and couldn't be read from the cloud, so read the newest ones first. Anything there that isn't here is added here.
+
+### To do in this session
+
+| What | Where it stands | Source |
+|---|---|---|
+| **Water models.** 33 of Skyrim's 240 water models are replaced by copies from the Black Marsh and Valenwood mod, and six of those name a texture that nobody ships. Put the game's own above that mod, and have the assets audit read every kind of record | not started. Do it before Xal-Bok's water is judged | card `fault:water-models-of-bmv`; [water-measured](../research/skyrim/water-measured.md), section C |
+| **Things that move: he has answered.** On the review page of issue 166, 2027-01-01. Ten yes and nine no, listed under this table | nobody has acted on it. **Truowa's is a yes and the town is built in this session:** working hoists lift goods from the boats through the holes in the street, the largest through the crane-house's trapdoor. The others are written into their records | `newworld/proposals/issue-166/moving.json`; the page's choices, document `moving` |
+| **Bell Station gets a new name and a new look.** "This whole place is kind of dumb and very non Argonian. I overrule my earlier thing accepting a company casting bells for divers. Change the name of this place to something else and change it's visual identity and get rid of all the diving bell stuff." | nobody has acted on it. Records only, as it isn't built. Main quests 13 and 17 go there, so their words change with it | the same document, his note |
+| **Water that draws flat white from a height** (Lake Ulaish and the channels) | a card was started on 19 December and never closed. Look whether it's still so: Truowa and Xal-Bok stand in that lake | card `fault:world:water-white-from-height` |
+| **Tests that were red on main** on 26 December: idspace, travel_menu, roadclear, roadnet, places_one_judge, places_tree_rules, places_draft_rules | on 2027-01-02, in the cloud, `places_tree_rules` still failed one (`test_tree_notes_set_the_types_sink_window`) and `places_one_judge` passed what it could run there. The others weren't run | the notes of 26 December |
+| **Fifteen rulings about places with no row of their own** | `python -m tools.places rulings --audit` names each | that command, 2027-01-02 |
+| **Old cards and pull requests.** Many cards still say "start" for work that's done and confirmed. Pull requests 147 to 151 and 163 are open though their work is on main | close each after a look. All that isn't on main is a few lines of five places' `STATE.md` and of Tsonac's stock | compared line by line, 2027-01-02 |
+
+His yes and no for each thing that moves, by the place's id on the page:
+
+- **Yes:** icalca, jarecai, kharaxos, korydon, outpost-23-m64, peak-m4-m90, quarry-m18-m109, slough-point, truowa, uluo.
+- **No:** ayiin ("we will reauthor this in line with the new dungeons and puzzles guide"), bell-station, fort-shellmoth ("Will be redesigned by the dungeons agent"), homestead-29-m88, kothringi-ruin-m17-m86, lujei-ferry, mine-m17-m112 (Ninth Shaft, which has been redesigned), mir-xal, outpost-m25-m90.
+
+### Small faults seen and left
+
+None stops a player. They're cured when somebody works in that place for another reason, or when he asks. Helstrom's wait for his word, by his ruling of 2026-12-25.
+
+- **Gideon,** nine: F012 to F017 and F029 to F031 (`newworld/places/gideon/walk-faults.jsonl`). Brickwork and joints, a broken heron plaque in the Governor's hall, and his court paved with a wall's surface.
+- **Helstrom, Jal-Veesa, Ashgate Landing and Karsh-Naal Camp:** their open rows in the same files, and `docs/later.jsonl`.
+
+### Waiting for the owner
+
+- **His walk** of the game as it has stood since 28 December. His replies come before new work.
+- **Frame rates** at Gideon, Thorn and Tsonac, which he reads on that walk. The cuts that were made and held are on the branch `outdoor-cost-rows`. They're taken up or dropped by what he finds (2026-12-26).
+- **The build machine's type,** which he changes himself (the steps are at the end of the closing comment on issue 131). When he has, `infra/README.md`, `OWNER-SETUP.md` and decision 0008 say m7i.xlarge.
+- **The film of a walk through Gideon,** and the in-game look at the ghosts in Castle Giovesse's Gaol (`gg01`, a new block): both in a walk session, when he asks for one.
+- **The rest of the review page** of issue 166: the main quest's dungeons, quests 8 and 9 with Toklea and Eurydike, the puzzle lines of 92 places, and Zul-Etha. The dungeon guide has been written again since, so the dungeons and puzzles there are read against it before he's asked about them.
+
+### Not this session's
+
+Main quests 8 to 19 ([their page](mq8-to-end-handover.md)), the second slice of places ([nw-08](nw-08-build-slice-2-places.md)) and the other peoples' kits, which he paused on 2027-01-01. Nothing of them starts until he says.
