@@ -507,8 +507,8 @@ itself (another world file's key, a record that is not a marker, a marker in bot
 
 ## The main menu and the loading screens
 
-- A change to `tools/newart/menus.py`, `tools/newart/menu_cover.py` or `newworld/sources/art/menus.json` lands with
-  `pytest tools/tests/test_newart_menus.py tools/tests/test_newart_menu_cover.py`. Before it lands, run
+- A change to `tools/newart/menus.py`, `tools/newart/fonts.py`, `tools/newart/menu_cover.py` or `newworld/sources/art/menus.json`
+  lands with `pytest tools/tests/test_newart_menus.py tools/tests/test_newart_fonts.py tools/tests/test_newart_menu_cover.py`. Before it lands, run
   `python -m tools.newart.menus build` into a scratch root, then `python -m tools.newart.menus shapes`: both menus
   are drawn by Ruffle at 4:3, near-square, 16:9, 21:9 and 9:16, with `Stage.visibleRect` set as showAll gives it. It
   fails on any screen pixel the picture leaves uncovered, and on a loading screen whose fact puts no text on the

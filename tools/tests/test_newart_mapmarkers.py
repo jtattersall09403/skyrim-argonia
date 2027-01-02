@@ -95,3 +95,31 @@ def test_the_rim_is_the_chosen_edge_round_the_glyph():
     assert abs((glyph.bounds[0] - rim.bounds[0]) / size - mm.EDGE) < 0.003
     assert abs((rim.bounds[0] - glow.bounds[0]) / size - mm.GLOW) < 0.003
     assert rim.buffer(1).contains(glyph) and max(rim.bounds[3] - rim.bounds[1], rim.bounds[2] - rim.bounds[0]) - 813 < 3
+
+
+def _skyrims_cursor():
+    """A stand-in for the game's cursormenu.swf: one shape in a clip named mc_Cursor."""
+    import struct
+    from shapely.geometry import box
+    from tools.ui_theme import swf
+    put = swf.Tag(26, b"\x26" + struct.pack("<HH", 1, 2) + b"\0" + b"mc_Cursor\0")
+    return swf.Movie(b"FWS", 10, swf.rect(0, 100, 0, 100) + b"\0\x1e\x01\0",
+                     [mm.shape_tag(1, box(0, 0, 839, 839), (1, 2, 3)), swf.Tag(39, mm._sprite(2, [1]), True), put,
+                      swf.Tag(1, b""), swf.Tag(0, b"")]).to_bytes()
+
+
+def test_the_maps_cursor_is_our_pointer_with_its_point_on_the_old_one(tmp_path):
+    import re
+    from pathlib import Path
+    from tools.newart import mapcursor as mc
+    src = _skyrims_cursor()
+    f = tmp_path / "cursormenu.swf"
+    assert mc.faults(f, src)                               # not built
+    f.write_bytes(src); assert mc.faults(f, src)           # Skyrim's own
+    f.write_bytes(mc.patched(src)); assert mc.faults(f, src) == []
+    _, rim, glyph = mc.pointer((0, 839, 0, 839))
+    tip = min(rim.exterior.coords, key=lambda p: p[0] + p[1])
+    assert max(abs(tip[0]), abs(tip[1])) < 1 and min(rim.bounds[:2]) > -12        # twips: half a pixel
+    assert abs(max(rim.bounds[2] - rim.bounds[0], rim.bounds[3] - rim.bounds[1]) - 839) < 3
+    h = (Path(mm.__file__).resolve().parents[2] / "skse/ArgoniaLocalMap/core/localmap.h").read_text()
+    assert re.search(rf"map_open \? {mc.SHOWN_ON_MAP} : {mc.SHOWN_ELSEWHERE};", h)

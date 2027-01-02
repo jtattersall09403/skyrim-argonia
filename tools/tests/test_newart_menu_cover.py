@@ -90,7 +90,7 @@ def test_as_fontconfig_maps_faces_and_imports_them():
     html = b'<font face="$ArgoniaLoadingFont">x</font>'
     m = swf.read(_movie(POOL))
     m.tags.insert(1, swf.Tag(37, struct.pack("<H", 9) + html))
-    assert mc.as_fontconfig(m, {"$ArgoniaLoadingFont": "Alegreya Italic"}) == 1
-    assert b'face="Alegreya Italic"' in m.tags[1].data
+    assert mc.as_fontconfig(m, {"$ArgoniaLoadingFont": "IM Fell Double Pica"}) == 1
+    assert b'face="IM Fell Double Pica"' in m.tags[1].data
     imp = next(t for t in m.tags if t.code == 71).data
-    assert imp.startswith(b"gfxfontlib.swf\0") and b"Alegreya Italic\0" in imp
+    assert imp.startswith(b"gfxfontlib.swf\0") and b"IM Fell Double Pica\0" in imp

@@ -24,7 +24,8 @@ SkyUI's mapmarkerart.swf.
   python -m tools.newart.mapmarkers redraw SRCDIR    # redraw the glyphs over their limit into newworld/art/map-markers
   python -m tools.newart.mapmarkers thicken          # redraw glyphs whose solid core is under CORE_FLOOR
   python -m tools.newart.mapmarkers build            # SkyUI's own mapmarkerart.swf with our markers, into
-                                                     # $ARGONIA_DERIVED/argonia-mapmarkers/interface/skyui/ (never committed)
+                                                     # $ARGONIA_DERIVED/argonia-mapmarkers/interface/skyui/ (never committed),
+                                                     # and the map's cursor beside it (tools/newart/mapcursor.py)
   python -m tools.newart.mapmarkers built [SWF]      # the built file read back as the map reads it: every type, both
                                                      # states, ours; exit 1 on any that is not
   python -m tools.newart.mapmarkers drawn OUTDIR     # the built file's markers drawn as the map shows them
@@ -549,10 +550,12 @@ def build(out: Path | None = None) -> Path:
     dest = built_swf(out)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(patched(source_swf().read_bytes()))
-    if bad := built_faults(dest):
+    from tools.newart import mapcursor
+    cur = mapcursor.build(out)
+    if bad := built_faults(dest) + mapcursor.faults(cur):
         dest.unlink()
         raise SystemExit("mapmarkers: " + "; ".join(bad))
-    print(f"mapmarkers: {2 * len(NUMBER)} markers ours -> {dest}")
+    print(f"mapmarkers: {2 * len(NUMBER)} markers ours -> {dest}; the map's cursor ours -> {cur}")
     return dest
 
 
@@ -600,8 +603,9 @@ def main(argv: list[str]) -> int:
         thicken()
         return 0
     if cmd == "built":
-        bad = built_faults(Path(argv[2]) if len(argv) > 2 else built_swf())
-        print("\n".join(f"FAIL: {b}" for b in bad) or f"mapmarkers built: all {2 * len(NUMBER)} markers ours")
+        from tools.newart import mapcursor
+        bad = built_faults(Path(argv[2]) if len(argv) > 2 else built_swf()) + ([] if len(argv) > 2 else mapcursor.faults(mapcursor.built()))
+        print("\n".join(f"FAIL: {b}" for b in bad) or f"mapmarkers built: all {2 * len(NUMBER)} markers and the map's cursor ours")
         return 1 if bad else 0
     if cmd == "drawn":
         print(drawn(Path(argv[2])))

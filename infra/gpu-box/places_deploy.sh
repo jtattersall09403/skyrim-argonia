@@ -707,7 +707,7 @@ lay_step plugins "$lay_key" put_plugins
 # time on the machine, so stack.ps1 copies only the files that changed
 lay_step hist-states "$lay_key" sync_dir "$hs_dir" C:/argonia/ours/derived-NewWorld/argonia-hist-states argonia-hist-states textures
 lay_step banners "$lay_key" sync_dir "$bn_dir" C:/argonia/ours/derived-NewWorld/argonia-banners argonia-banners textures
-lay_step menus "$lay_key" sync_dir "$mn_dir" C:/argonia/ours/derived-NewWorld/argonia-menus argonia-menus textures meshes interface
+lay_step menus "$lay_key" sync_dir "$mn_dir" C:/argonia/ours/derived-NewWorld/argonia-menus argonia-menus textures meshes interface SKSE
 ! in_set "$mk_dir" || lay_step mapmarkers "$lay_key" sync_dir "$mk_dir" C:/argonia/ours/derived-NewWorld/argonia-mapmarkers argonia-mapmarkers interface
 lay_step signs "$lay_key" sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/argonia-signs argonia-signs textures
 lay_step still "$lay_key" sync_dir "$st_dir" C:/argonia/ours/derived-NewWorld/argonia-still argonia-still meshes

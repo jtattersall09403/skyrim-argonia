@@ -134,18 +134,20 @@
   ]
  },
  "menus": {
-  "version": 3,
-  "why": "the title and the list give way to an open panel; the picture in lossless tiles and every menu in the menu face, from 2026-12-27",
+  "version": 4,
+  "why": "every text of the game in IM Fell Double Pica, the movies with a face of their own and the plugins' menus too, from 2027-01-02",
   "code": [
    "tools/newart/menus.py",
+   "tools/newart/fonts.py",
    "tools/newart/menu_cover.py"
   ]
  },
  "mapmarkers": {
-  "version": 2,
-  "why": "the map markers written as three plain shapes each into SkyUI's own file, from 2026-12-27",
+  "version": 3,
+  "why": "the map's cursor drawn with the markers, from 2027-01-02",
   "code": [
-   "tools/newart/mapmarkers.py"
+   "tools/newart/mapmarkers.py",
+   "tools/newart/mapcursor.py"
   ]
  },
  "papyrus": {

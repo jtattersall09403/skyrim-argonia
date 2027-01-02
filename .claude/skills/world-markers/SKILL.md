@@ -45,6 +45,11 @@ record.
       python -m tools.newart.mapmarkers drawn <folder>    # the built file's markers in one picture: look at it
 
   `built` reads the file as the map does and fails on any type of `MARKER_TYPES` that would show Skyrim's drawing.
+- The map's cursor is drawn with them: `newworld/art/map-markers/cursor/Pointer.svg`, its point at the upper left, made by
+  the same build into `interface/cursormenu.swf` (`tools/newart/mapcursor.py`) as large as Skyrim's arrow and with its
+  point on the arrow's; `built` fails when it is not ours. The game has that one cursor for every menu, so the file holds both, and our plugin
+  `skse/ArgoniaLocalMap` shows ours over the world map and the arrow elsewhere. To change it, draw the SVG, build, and look at
+  `python -m tools.newart.mapcursor sheet <file>.png`, which sets it beside the markers.
 - The update makes the file, puts its folder in the set of game files and copies it. A change is on the play machine only when the
   update's log says `step mapmarkers`; a folder that is made and not in the set is printed `NOT IN THIS SET OF GAME FILES`.
 

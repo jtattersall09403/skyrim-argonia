@@ -2259,21 +2259,12 @@
   "linked_or_forked_by": "none: the font file is fetched from our bucket and compiled into interface/fonts_argonia.swf by tools/newart/menus.py on the build VM; the licence text travels with it"
  },
  {
-  "name": "Alegreya font, by Juan Pablo del Peral (Huerta Tipografica)",
-  "source_url": "https://github.com/google/fonts/tree/main/ofl/alegreya",
-  "version": "Alegreya[wght].ttf and Alegreya-Italic[wght].ttf at google/fonts main (fetched 2026-12-15)",
-  "licence": "SIL Open Font License 1.1 (https://raw.githubusercontent.com/google/fonts/main/ofl/alegreya/OFL.txt, read 2026-12-15)",
-  "used_by": "the loading screens' fact text ($ArgoniaLoadingFont, the italic) and THE ELDER SCROLLS line on the main menu plate, docs/design/menus.md",
-  "notes": "the face of the approved loading mock-up (owner, #128: 'keep that'); AI clause: none",
-  "linked_or_forked_by": "none: the font file is fetched from our bucket and compiled into interface/fonts_argonia.swf by tools/newart/menus.py on the build VM; the licence text travels with it"
- },
- {
   "name": "IM Fell Double Pica font, by Igino Marini (Google Fonts)",
   "source_url": "https://github.com/google/fonts/tree/main/ofl/imfelldoublepica",
   "version": "IMFELLDoublePica-Regular.ttf at google/fonts main (fetched 2026-12-15)",
   "licence": "SIL Open Font License 1.1 (https://raw.githubusercontent.com/google/fonts/main/ofl/imfelldoublepica/OFL.txt, read 2026-12-15); the OFL text is sent with the game files as interface/licences/OFL-imfelldoublepica.txt",
-  "used_by": "the main menu's list ($StartMenuFont), docs/design/menus.md (owner, chat, 2026-12-18: 'Font use IM Fell Double Pica')",
-  "notes": "glyph outlines unchanged (a conversion, not a modification); the private-use ornaments and one glyph wider than DefineFont3 can hold are left out; AI clause: none",
+  "used_by": "every text of the game but handwriting and the lore's own scripts, docs/design/menus.md (owner, chat, 2026-12-18: 'Font use IM Fell Double Pica'; #131, 2027-01-02: 'Change all font everywhere to the one I chose.')",
+  "notes": "glyph outlines unchanged (a conversion, not a modification); the private-use ornaments and one glyph wider than DefineFont3 can hold are left out; the non-breaking hyphen it lacks is drawn as its hyphen; the file itself is also sent under the names the plugins' own menus read; AI clause: none",
   "linked_or_forked_by": "none: the font file is fetched from our bucket and compiled into interface/fonts_argonia.swf by tools/newart/menus.py on the build VM; the licence text travels with it"
  },
  {
