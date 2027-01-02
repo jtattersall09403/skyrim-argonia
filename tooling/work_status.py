@@ -10,6 +10,8 @@
                                                     row (fault:<place>:<Fid>) or one step; the card shows in Doing
                                                     until its fix is recorded or it is reopened (a step's start row
                                                     also times its kind, start to done)
+                                                    several cards at once, in one commit: start, done, open, judge
+                                                    and proven take <card>,<card>,...
     python3 tooling/work_status.py done <item> --evidence "<what shows it: a commit, a job, a walk sheet>"
     python3 tooling/work_status.py open <item> --evidence "<why it is open again>"
     python3 tooling/work_status.py judge <card> --why "<what only the walk can show>"
@@ -336,8 +338,10 @@ def main(argv=None) -> int:
         print(json.dumps(add_ask(a.item, a.title, [x for x in a.steps.split(",") if x], a.evidence, at=a.at)))
         commit_mark(f"{a.item} add", ["docs/work-status.jsonl", "docs/asks.jsonl"])
         return 0
-    print(json.dumps(mark(a.item, a.verb, a.evidence, at=a.at, by=a.by)))
-    commit_mark(f"{a.item} {a.verb}", ["docs/work-status.jsonl"])
+    items = [x for x in a.item.split(",") if x]
+    for item in items:
+        print(json.dumps(mark(item, a.verb, a.evidence, at=a.at, by=a.by)))
+    commit_mark(f"{', '.join(items)} {a.verb}", ["docs/work-status.jsonl"])
     return 0
 
 
