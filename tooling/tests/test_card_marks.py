@@ -390,7 +390,7 @@ def test_a_cure_matches_its_card_under_both_spellings(tmp_path, monkeypatch):
     assert json.loads((r / "docs/red-lessons.jsonl").read_text())["card"] == "ask:fault:water-models-of-bmv"
 
 
-def test_an_owner_item_recorded_done_closes_its_ask_card_with_the_same_evidence(tmp_path):
+def test_an_owner_item_recorded_done_closes_the_making_of_its_ask_card_and_never_its_look_in_the_game(tmp_path):
     import projection as P
     r = repo(tmp_path)
     (r / "docs/asks.jsonl").write_text(json.dumps({"slug": "i118-31", "title": "t", "steps": ["landed", "seen"]}) + "\n")
@@ -399,10 +399,13 @@ def test_an_owner_item_recorded_done_closes_its_ask_card_with_the_same_evidence(
         {"kind": "item", "issue": 118, "k": 31, "state": "done", "commit": "abc123def", "confirm": "url",
          "confirmed_at": "2026-12-30T10:00:00Z"}) + "\n")
     pile = {"items": [{"id": f"ask:i118-31:{s}", "done_by": {}} for s in ("landed", "seen")]}
-    assert set(P.pile_done(r, pile)) == {"ask:i118-31:landed", "ask:i118-31:seen"}
+    assert set(P.pile_done(r, pile)) == {"ask:i118-31:landed"}
     assert all(m["evidence"] == "owner item 118.31 recorded done: abc123def url" for m in P.load_marks(r))
-    assert CM.settled("ask:i118-31", r)
+    # the day it was really made stands: the confirming comes later, often after the update that carried it
+    (r / "docs/work-status.jsonl").write_text(json.dumps(
+        {"item": "ask:i118-31:landed", "state": "done", "evidence": "abc", "at": "2026-12-20T00:00:00Z"}) + "\n")
+    assert [m["at"] for m in P.load_marks(r)] == ["2026-12-20T00:00:00Z"]
     # a reopening after it is done opens the step again
     (r / "docs/work-status.jsonl").write_text(json.dumps(
-        {"item": "ask:i118-31:seen", "state": "open", "evidence": "reopened: x", "at": "2027-01-01T00:00:00Z"}) + "\n")
-    assert set(P.pile_done(r, pile)) == {"ask:i118-31:landed"}
+        {"item": "ask:i118-31:landed", "state": "open", "evidence": "reopened: x", "at": "2027-01-01T00:00:00Z"}) + "\n")
+    assert P.pile_done(r, pile) == {}

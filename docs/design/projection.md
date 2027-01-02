@@ -23,7 +23,7 @@ last step; a card's steps (an ask's landed, deployed and seen; a quest's record,
 walk) are its progress. The board under the chart puts every card in one column, from the ledgers alone:
 - Done: seen right in the game (a fault row seen, a card whose every step is done; its line gives the stills or the
   film), or ruled not a fault, or set aside by a void walk. An issue item recorded done in docs/owner-items.jsonl
-  closes every step of its ask card (`ask:iN-K`), read from that ledger and never copied into docs/work-status.jsonl
+  closes the `landed` step of its ask card (`ask:iN-K`), never its update or its look in the game, read from that ledger and never copied into docs/work-status.jsonl
   (`projection.item_marks`); a later reopening of a step still opens it. A card written `fault:<slug>` with no F number
   is the ask `ask:fault:<slug>`.
 - Queued for its check in the game: its fix is made and in the shared copy, and only the look is left: a fault row

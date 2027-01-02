@@ -49,6 +49,7 @@ docs/south-watch.md
 docs/survey.md
 docs/explorer.md
 docs/identities/
+docs/rooms-for-furnishing.md
 docs/studies.md
 tools/closeup.py
 tools/explore.py
