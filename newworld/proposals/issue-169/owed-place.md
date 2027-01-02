@@ -96,3 +96,7 @@ The quest can't be played until this much of it stands. Source for every row: `n
 ## 6. Pages
 
 The Atlas and the story explorer both need republishing by the lead (`python3 tooling/pages.py owed`).
+
+## Before the first change on the build machine
+
+Run `python3 -m tools.places.promises_all` there, and rebuild the Atlas whole. This work was done on a cloud machine without the game's files. The promises check can't run on one, because it makes each room again from the game's own collision. The Atlas's drawn map of Helstrom is the old one with the old quest's marks taken off.
