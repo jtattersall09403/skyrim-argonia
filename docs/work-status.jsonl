@@ -1754,3 +1754,6 @@
 {"item": "ask:map-all-trees-not-only-cypresses:landed", "state": "done", "evidence": "38674c072, 91b27f8244; on the play machine and confirmed on issue 167 (88b8338865: map work finished, all built places on it)", "at": "2027-01-02T21:03:19Z"}
 {"item": "ask:map-all-trees-not-only-cypresses:deployed", "state": "done", "evidence": "38674c072, 91b27f8244; on the play machine and confirmed on issue 167 (88b8338865: map work finished, all built places on it)", "at": "2027-01-02T21:03:19Z"}
 {"item": "ask:map-all-trees-not-only-cypresses:seen", "state": "done", "evidence": "38674c072, 91b27f8244; on the play machine and confirmed on issue 167 (88b8338865: map work finished, all built places on it)", "at": "2027-01-02T21:03:19Z"}
+{"item": "ask:i131-gideon-walk-film:landed", "state": "done", "evidence": "film/gideon.mp4 on the work artifact (walk session-20261223-1812, published 2026-12-24, 1798132121-51d0)", "at": "2027-01-02T21:03:49Z"}
+{"item": "ask:i131-gideon-walk-film:deployed", "state": "done", "evidence": "film/gideon.mp4 on the work artifact (walk session-20261223-1812, published 2026-12-24, 1798132121-51d0)", "at": "2027-01-02T21:03:49Z"}
+{"item": "ask:i131-gideon-walk-film:seen", "state": "done", "evidence": "film/gideon.mp4 on the work artifact (walk session-20261223-1812, published 2026-12-24, 1798132121-51d0)", "at": "2027-01-02T21:03:49Z"}
