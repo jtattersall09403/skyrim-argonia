@@ -40,7 +40,7 @@ No two answers are the same. The first is about a door, the second about a place
 | Argonians bask in the sun but don't as a people worship it | The Elder Scrolls' own (the same file, 139 and 910). So the tribe here gathers light because its Hist wanted it |
 | The old kings' priests are among the dead who walk, with their attendants. To an Argonian, raising and binding the dead is slavery | Our ecology, `docs/design/ecology.md`, "The walking dead" |
 | A pyramid of this kind off Yobesh, with the top step, the posts, the basin of sap, the divers, the pearls, the chains, the dried wardens, the largest lizard and the staff | Our own record of this place, `sunken-ruin-30-m101` |
-| Ror-Tzel has a woman as steward, a head diver, a second diver and a cook. It sells potions of waterbreathing to people who want to look for their own pearls | Our own record of the station. The divers' sexes are this design's |
+| Ror-Tzel has a woman as steward, a head diver, a second diver and a cook. It sells potions of waterbreathing to people who want to look for their own pearls | Our own record of the station. The second diver's sex and the young diver are this design's |
 | Giant lizards bask on the sand in the stone's light | Our own record of this place |
 | One stone that's huge, the doors and machines with eyes, the cage, and a dead man bound to guard a door | New in this design |
 
@@ -315,8 +315,8 @@ The page's room has a short stair with what the real climb has on the way: bars 
 
 | Who | Race and sex | Where | What they want or wanted |
 |---|---|---|---|
-| The head diver of Ror-Tzel, Sees-Below | Argonian man | Praying on the top step | To dive safely, and to know what became of the two who bought his steward's potions |
-| The second diver | Argonian woman | Beside him | The same. She'd rather not go in |
+| The second diver of Ror-Tzel | Argonian woman | Praying on the top step | To dive safely, and to know what became of the two who bought her steward's potions |
+| A young diver from Lilmoth | Argonian man | Beside her | To learn the work. He'd rather not go in |
 | A pearl hunter from Lilmoth | Khajiit man, dead | Two steps out on the high gallery | They'd heard the wardens' room had gold in it. They cleared the boulders and went in one night |
 | The other pearl hunter | Argonian woman, dead | Between the last two shadows | She got further. The lamp and two health potions are hers |
 | The bound warden | Argonian man, dead and walking | Behind the walk's side door | To let nobody through, because nobody ever told him to stop |
@@ -446,7 +446,7 @@ The two lunges have no blow in the file, so they're extras. The plainer version 
 | The wardens hid their own room in one of their shadows | The line of wardens |
 | Why a dead man guards a door | The painting in the cell. The player has met him by then |
 | The sea came over the roof while one was still there, leaning on a staff | The last picture in the cell, then the temple's room |
-| The first divers blocked the door, because people who went in didn't come out | The head diver. Ror-Tzel was founded after 4E 48, so that's within three lifetimes |
+| The first divers blocked the door, because people who went in didn't come out | The second diver. Ror-Tzel was founded after 4E 48, so that's within three lifetimes |
 | Two pearl hunters went in one night | The top step, and the two bodies |
 
 ## What shakes the camera

@@ -2,7 +2,7 @@ place_id	kind	tavern	evidence (place_give inn-room, or trader-innkeeper in a cit
 acra-tiin	village	no	trader-innkeeper: fish-and-salt seller at the landing (food sold at a door or stall; no room let for the night)
 amalaja	village	no	trader-innkeeper: fish-and-rice seller on the dune (food sold at a door or stall; no room let for the night)
 archon	city	yes	trader-innkeeper: The balcony tavern over the bay: fish stew, rice, ale and Dunmer greef; buys food; inn-room: Rooms above the balcony tavern, 10 gold a day
-bell-station	station	no	trader-innkeeper: crew mess: fish, rice, grog (food sold at a door or stall; no room let for the night)
+bell-station	station	no	trader-innkeeper: the cook: fish, rice and grog (food sold at a door or stall; no room let for the night)
 blackrose	city	yes	trader-innkeeper: boardwalk tavern with rooms; inn-room: room at the boardwalk tavern
 chasepoint	village	yes	trader-innkeeper: road inn with rooms; inn-room: room at the road inn
 estate-15-m110	estate	no	trader-innkeeper: steward sells cooked rice, rice-wine and roast fowl from the veranda (food sold at a door or stall; no room let for the night)

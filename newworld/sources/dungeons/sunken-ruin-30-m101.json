@@ -36,7 +36,7 @@
  "enemies": [
   "A giant lizard that the light doesn't hurt roams the high gallery. You fight it from inside the shadows.",
   "One dead Argonian man with a mace, in a small room that you enter with the light at your back. He's a hard fight. You can run past him, but he follows. Killed, he stays dead.",
-  "Two divers of Ror-Tzel on the top step, an Argonian woman and an Argonian man, friendly."
+  "Two divers on the top step, friendly: the second diver of Ror-Tzel, an Argonian woman, and a young Argonian man from Lilmoth who is learning from her."
  ],
  "boss": [
   "The Sunfed, the largest lizard. The wardens raised it by hand. It still wears their collar. You see it beforehand from the high gallery and through thick glass.",
@@ -45,7 +45,7 @@
  ],
  "found": "A tall bronze shield in a rack gets you through the two doors. It can't leave those rooms. The staff at the end shoots fire afterwards.",
  "people": [
-  "The head diver, an Argonian man, and the second diver, an Argonian woman, pray on the top step. Drink their offering and they stop talking; otherwise nothing changes.",
+  "The second diver of Ror-Tzel, an Argonian woman, and a young diver from Lilmoth, an Argonian man, pray on the top step. Drink their offering and they stop talking; otherwise nothing changes.",
   "Two pearl hunters from Lilmoth, a Khajiit man and an Argonian woman, went in one night. You find them dead on the way down."
  ],
  "story": "A Hist had its tribe build a pyramid to gather sunlight into one stone. It began to kill. The temple's guards stood in between. Their priest chained a dead one by a door to guard it. The others turned their backs.",

@@ -977,7 +977,7 @@ stages:
     are set in its sockets. Sul-Xeeth, the ghost of a priest, stands beside it. He told me that one stone is in the warden's
     vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens
     to the knights' music. The last is in the deepest hall of Vorannuhl, a Velothi ruin in the east. I should tell Never-Writes-Twice
-    in the Runners' Room in Helstrom. From Lilmoth I can go back by boat to Archon and Thorn for the same 130 gold.
+    in the Runners' Room in Helstrom. From Ror-Tzel I can go back by boat to Lilmoth, Archon and Thorn for the same 130 gold.
   objectives:
   - id: report
     text: text.objective.mn13.report

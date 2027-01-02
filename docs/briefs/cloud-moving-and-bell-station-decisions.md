@@ -51,9 +51,16 @@
 13. **What main quests 11 to 19 need stays:** the boat and its fare, the lantern mast, Meer-Tasi at her counter with potions, necklace and chart, Sees-Below by the racks, the ledge, and the
     swim south-west. The hole under the bell is now the stair under the house. In the spoken lines and journals I changed only what was no longer true.
     "What is the bell for?" became "What does Ror-Tzel mean?".
-14. **The head diver is a man everywhere.** Sunstone Spire's page had a woman, but main quest 13 has Sees-Below. The quest stands, so the page's two divers swap.
+14. **Sees-Below stays at his racks.** Sunstone Spire's page had the head diver, a woman, praying there, and Stone Claws had both divers at work. Main quest 13 has the head diver as a man who stands by the racks,
+    and the quest stands. So the second diver, a woman, works at Stone Claws and prays at Sunstone Spire, where a young diver from Lilmoth is learning from her.
 15. **Ids stay:** `bell-station`, `npc.mn.bell-diver`, `topic.mn13-bell`, `topic.mn11-bell-station`. So do `ANWBellStation`, which is the built world's cell until its next edit, and the map's own label, which is what Project Tamriel's picture says.
 16. **Four signed places changed by the name alone** (the Kelp Lantern, Teku-Sul, Zeshul-Tha and Va-Seeth), so their seals are stored again under his order. The Kelp Lantern's lore also lost its diving-bell trade.
 17. **A guard.** `story/design/retired-names.json` has the old name, and the consistency check fails a live file that says it or "diving bell".
 18. **The quest's promises at Thorn, Tsonac and Helstrom** quote the changed sentences. Only those quotes changed. Thorn has older quotes that are out of step, and I left them as they were.
 19. **Not touched, because they're history:** the paper playtests, the quest review of November, the research notes and the proposals he judged on issue 166.
+
+## Put right so that the lane check could be green
+
+20. **Two faults that main already had.** The sweep for dead paths named 39 files of the city kit's own repository and of tools that are gone, which are
+    named on purpose, so they're in its allow list. `ways.jsonl` still said that no road joins Thatched Reach and Ranor Landing, but a link
+    in `road_corrections.json` now does, and the check asks for such a row to go.

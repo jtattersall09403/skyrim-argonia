@@ -573,7 +573,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the strait it is a yellow island with high curled ends, like many boats in one. The streets, squares and houses are all bundled reed, gold where it is new and grey where it is old. The beds at the edge rise and fall with the water, but the streets lie still. Five leaf-shaped vanes over the halls tell raft-masters and travellers how the wind blows on the strait. Arched reed bridges cross the channels between its five islands. Rice and herbs grow in beds of mud along the edges. In the middle is a round pool with an islet of real earth, and the young Hist stands on it. Beside each door is a round well with dark green water in it.",
+     "text": "From the strait it is a yellow island with high curled ends, like many boats in one. The streets, squares and houses are all bundled reed, gold where it is new and grey where it is old. The beds at the edge rise and fall with the water, but the streets lie still. Raft-masters and travellers read the wind on the strait from five leaf-shaped vanes over the halls. Arched reed bridges cross the channels between its five islands. Rice and herbs grow in beds of mud along the edges. In the middle is a round pool with an islet of real earth, and the young Hist stands on it. Beside each door is a round well with dark green water in it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5786,7 +5786,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A stone stair comes up out of the sea onto a bare rock. The rock was a hilltop until the country round it sank. Divers from Lilmoth have built a tall house of reed over the head of the stair, and they go down the drowned steps to work.",
+   "summary": "A stone stair comes up out of the sea onto a bare rock. The rock was a hilltop until the country round it sank. Divers from Lilmoth have built a tall house of reed over the head of the stair. They go down the drowned steps to work.",
    "notes": [
     {
      "aspect": "look",
@@ -5800,12 +5800,12 @@
     },
     {
      "aspect": "people",
-     "text": "A steward, a head diver, a second diver and a cook. Before a dive they pray to Sithis and the water-spirits on the lowest dry step. A stranger who speaks to them there gets no answer.",
+     "text": "A steward, a head diver, a second diver and a Khajiit cook. Before a dive they pray to Sithis and the water-spirits on the lowest dry step. A stranger who speaks to them there gets no answer.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "War gear of the old kings. The divers bring up bronze blades and armour from the spires, older than the Empire. The steward sells them with pearls and vakka stones. She also sells potions of waterbreathing to those who want to look for their own.",
+     "text": "War gear of the old kings. The divers bring up bronze blades and armour from the spires, older than the Empire. Lilmoth's merchants get a share. The rest is for sale at the steward's counter, with pearls, vakka stones and potions of waterbreathing.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -5943,7 +5943,7 @@
       "part": "the stair and the ledge"
      }
     ],
-    "interiors": "Three round rooms joined by ladders. The divers' room with its hearth and hammocks is the lowest, then the steward's store, then the lamp room in the point.",
+    "interiors": "Three round rooms joined by ladders. The divers' room with its hearth and hammocks is the lowest, then the steward's store, then the lamp room in the point. Her counter stands in the open by the landing.",
     "pieces": [
      "round reed room in three widths, made to stand one on another",
      "old stone stair going down into the sea, with lamp niches and a rope beside it",
@@ -6024,7 +6024,7 @@
     },
     {
      "aspect": "people",
-     "text": "The trench has no people. Ror-Tzel's crew send no diver past the rim. The divers pray there, and neither of them calls out over the drop.",
+     "text": "The trench has no people. Ror-Tzel's crew send no diver past the rim. The divers pray there. Neither of them calls out over the drop.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -6472,7 +6472,7 @@
    "what": "drowned temple with its floors fallen in",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "Ror-Tzel's divers in the upper rooms, dreugh below",
+   "held_by": "Ror-Tzel's second diver in the upper rooms, dreugh below",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "seabed",
@@ -6515,7 +6515,7 @@
     },
     {
      "aspect": "people",
-     "text": "The two divers of Ror-Tzel work here by day and go home before dark. They jump down the shaft to save themselves the stair. They touch no lever, because a lever dropped each of the floors.",
+     "text": "The second diver of Ror-Tzel works here by day and goes home before dark. She jumps down the shaft to save herself the stair. She touches no lever, because a lever dropped each of the floors.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7104,7 +7104,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Va-Seeth is a stone tower in harness: chains thicker than a man's leg are wrapped round its waist and go up through the water to the light. The Company chained the spire to use it as an anchor. Its upper floors have been emptied, and a platform of old salvage is heaped at its foot. A failed salvage crew lies in the lower gallery on the wrong side of their own cable. Its top is a few metres under the surface beside Ror-Tzel. The spire that a player can climb down hand over hand.",
+     "text": "Va-Seeth is a stone tower in harness: chains thicker than a man's leg are wrapped round its waist and go up through the water to the light. The Company chained the spire to use it as an anchor. Its upper floors have been emptied, and a platform of old salvage is heaped at its foot. A failed salvage crew lies in the lower gallery on the wrong side of their own cable. Its top is a few metres under the surface beside Ror-Tzel. A diver can climb down it hand over hand.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -7119,7 +7119,7 @@
     },
     {
      "aspect": "history",
-     "text": "Because Argonians raised it in the Stone-Nest age, the station's founders built over it. Their first diving platform stood at its foot. It was the nearest strong thing.",
+     "text": "Argonians raised it in the Stone-Nest age. The founders of Ror-Tzel dived from a platform beside it before they built their house, because it was the nearest spire.",
      "tier": "EXTRAPOLATED"
     },
     {
