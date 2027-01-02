@@ -10,7 +10,7 @@ A face kept as it is stands in menus.json `fonts.kept`, with why: handwriting, a
 
 IM Fell is wider than the Futura it takes the place of, so a field that neither grows nor shrinks with its text has its
 letters set at the size its longest text fits at: a field that shows a $KEY by the game's own English for it, any other
-by `play.longest`. Where the old face already ran over, the new one runs over no further."""
+by `play.longest`."""
 from __future__ import annotations
 
 import functools
@@ -231,17 +231,17 @@ def lines(font, text: str, size: float, spacing: float, box: float) -> int:
 
 
 def fit(f: dict, text: str, font, old) -> float:
-    """What the field's letters are multiplied by so that `text` in `font` takes no more than its box, or than it took in
-    the old face where that ran over the box already. Never above 1."""
+    """What the field's letters are multiplied by so that `text` in `font` stays inside its box; a text that took one
+    line in the old face takes one. Never above 1."""
     size, sp = f["size"], f["spacing"]
-    if f["wraps"] and f["h"] >= 1.6 * size:
-        room = max(f["h"], lines(old, text, size, sp, f["w"]) * line_height(old, size))
+    if f["wraps"] and f["h"] >= 1.6 * size and lines(old, text, size, sp, f["w"]) > 1:
+        room = f["h"]
         for k in range(100, 49, -1):
             s = int(size * k / 100)
             if lines(font, text, s, sp, f["w"]) * line_height(font, s) <= room + 1:
                 return k / 100
         return 0.5
-    room = max(f["w"], width(old, text, size, sp)) - sp * len(text)
+    room = f["w"] - sp * len(text)
     return min(1.0, 0.985 * room / (width(font, text, size) or 1))
 
 
@@ -253,7 +253,7 @@ def whole_sizes(f: dict, k: float) -> float:
 def sizes(blob: bytes, play: dict, path: str, table: dict, font, olds: dict) -> dict[int, float]:
     """Field id -> factor, for each field whose letters must be smaller (menus.json `play`: its longest text, the room its
     box gains, the row it keeps one size with). `olds`: font name -> the game's own face for it."""
-    longest, widen = (play.get(k, {}).get(path, {}) for k in ("longest", "widen"))
+    longest, widen, edge = (play.get(k, {}).get(path, {}) for k in ("longest", "widen", "edge"))
     out, size = {}, {}
     for f in fields(blob):
         shown = f["text"].strip()
@@ -261,7 +261,7 @@ def sizes(blob: bytes, play: dict, path: str, table: dict, font, olds: dict) -> 
         old = olds.get(f["faces"][0] if f["faces"] else "", olds["$EverywhereMediumFont"])
         size[f["id"]] = f["size"]
         if text and f["size"] and old:
-            out[f["id"]] = whole_sizes(f, fit(f | {"w": f["w"] + abs(widen.get(str(f["id"]), 0))}, text, font, old))
+            out[f["id"]] = whole_sizes(f, fit(f | {"w": f["w"] + abs(widen.get(str(f["id"]), 0)) - edge.get(str(f["id"]), 0)}, text, font, old))
     for row in play.get("same", {}).get(path, []):
         least = min(size[i] * out.get(i, 1.0) for i in row)
         out |= {i: min(1.0, least / size[i]) for i in row}

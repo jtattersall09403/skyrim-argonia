@@ -76,6 +76,7 @@
    "skyui/bottombar.swf": {"7": 16, "10": 8, "60": 8},
    "statsmenu.swf": {"54": -8, "82": -9},
    "tweenmenu.swf": {"42": -34, "44": 36}},
+  "edge": {"levelupmenu.swf": {"15": 44}, "hudmenu.swf": {"463": 16}},
   "same": {
    "skyui/itemcard.swf": [[97, 98, 99, 107, 108, 113, 114, 115, 116, 121, 122, 123, 129, 130, 131, 136, 138, 139, 140, 146, 148, 149, 154, 155, 162, 163, 166, 167, 170, 171, 176, 181, 184, 190, 220, 221, 226, 229, 230, 234, 235, 236, 237, 244, 245]],
    "skyui/bottombar.swf": [[7, 10, 12, 14, 45, 49, 52, 54, 56, 58, 60, 62, 65]],
@@ -89,13 +90,14 @@
    "creationclubmenu.swf": {"39": "FEATURED", "42": "FEATURED"}}
  },
  "play": {
-  "_about": "The movies of play take his face from the fontconfig. longest: for each field that neither grows nor shrinks with its text and shows something other than a $KEY, a text of ours or the game's as long as the field is given; its letters are set at the size that text fits at (tools/newart/fonts.py). widen: a field whose box grows by so many px, to the right or (below 0) to the left, into room its row leaves empty, so that its letters stay readable. same: fields of one row, all set at the smallest size any of them needs. header: SkyUI's list headings, whose column widths and sizes are in its config.txt.",
+  "_about": "The movies of play take his face from the fontconfig. longest: for each field that neither grows nor shrinks with its text and shows something other than a $KEY, a text of ours or the game's as long as the field is given; its letters are set at the size that text fits at (tools/newart/fonts.py). widen: a field whose box grows by so many px, to the right or (below 0) to the left, into room its row leaves empty, so that its letters stay readable. edge: px of a field's box that lie under its panel's frame or against its neighbour, where no letter goes. same: fields of one row, all set at the smallest size any of them needs. header: SkyUI's list headings, whose column widths and sizes are in its config.txt.",
   "header": {"size": 11, "letterSpacing": 0.3},
   "widen": {
    "skyui/itemcard.swf": {"99": -9, "108": -9, "116": -9, "123": -9, "230": -9, "237": -9, "226": -6},
    "skyui/bottombar.swf": {"7": 16, "10": 8, "60": 8},
    "statsmenu.swf": {"54": -8, "82": -9},
    "tweenmenu.swf": {"42": -34, "44": 36}},
+  "edge": {"levelupmenu.swf": {"15": 44}, "hudmenu.swf": {"463": 16}},
   "same": {
    "skyui/itemcard.swf": [[97, 98, 99, 107, 108, 113, 114, 115, 116, 121, 122, 123, 129, 130, 131, 136, 138, 139, 140, 146, 148, 149, 154, 155, 162, 163, 166, 167, 170, 171, 176, 181, 184, 190, 220, 221, 226, 229, 230, 234, 235, 236, 237, 244, 245]],
    "skyui/bottombar.swf": [[7, 10, 12, 14, 45, 49, 52, 54, 56, 58, 60, 62, 65]],
