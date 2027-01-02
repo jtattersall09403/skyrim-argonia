@@ -27,11 +27,20 @@ purpose while a fight is on ([...]): whoever is too weak for that one dies there
 `boxes` proves that the building fits together: [[name, x, y, w, h, floor, top], ...] for every room, shaft and passage of every level, in metres, all measured from
 one corner of the building and one height. `top` is the highest point of the ceiling. Two of them must have at least half a metre of wall, floor or rock between them, unless
 `open` names the pair ([[name, name], ...]) because they're one space or a doorway, stair or hole joins them. A dungeon with more than one level fails without them (the guide's worked examples are marked `example` and are let off). The check also prints the rooms that the quickest way to the end never enters: write every fall and every
-push off an edge as a link, and look at what it skips."""
+push off an edge as a link, and look at what it skips.
+
+`waters` proves that nobody is left swimming: [{"name": "...", "heights": [-9, 0], "out": [["steps", -12, 1, "where"]]}, ...], one for every pool, shaft and room that
+can have water in it, with every height its surface can stand at. Each way out is a step, stair, slope, ramp, ledge or shore with its lowest and its highest point, and at each height
+one of them has to go under the surface and come up out of it. A wall isn't one, since nobody can start to climb while they swim.
+
+`creatures` proves that nothing fights with an attack it hasn't got: [{"race": "WamasuRace", "attacks": ["Attack1", ...], "changed": ["AttackLeft1"]}, ...]. Each name is the
+event in the race's own record (BEASTS, and `skyrim-measured.md` in the same folder as a table). One that does no harm is refused. So is one that the record never
+chooses, unless `changed` names it, which says that we give it a chance on the record. The check says so when a dungeon that is played has neither list."""
 import json
 import sys
 from pathlib import Path
 
+BEASTS = Path(__file__).resolve().parents[2] / "docs/research/dungeon-design/v2/skyrim-measured-beasts.jsonl"
 KINDS = {"foe": "enemy", "hid": "hidden enemy", "trap": "trap", "work": "lever or wheel", "stair": "stair or lift", "ore": "ore", "key": "key or found item", "prize": "prize", "bed": "bed"}
 
 
@@ -126,6 +135,45 @@ def clashes(d):
     return out
 
 
+WAYS_OUT = ("step", "stair", "slope", "ramp", "ledge", "shore")
+
+
+def drowned(d):
+    """The waters that somebody can't get out of, at one of the heights they stand at."""
+    out = []
+    for w in d.get("waters", []):
+        for how, *_ in w["out"]:
+            if not how.startswith(WAYS_OUT):
+                out.append(f"{w['name']}: '{how}' isn't a way out of water ({', '.join(WAYS_OUT)})")
+        good = [(lo, hi) for how, lo, hi, *_ in w["out"] if how.startswith(WAYS_OUT)]
+        out += [f"{w['name']} has no way out with its water at {h}" for h in w["heights"] if not any(lo < h < hi for lo, hi in good)]
+    return out
+
+
+def untrue(d):
+    """The attacks that a creature is given and hasn't got on its own record."""
+    out, known = [], {}
+    for line in BEASTS.read_text().splitlines() if d.get("creatures") else ():
+        r = json.loads(line)
+        if "race" in r:
+            known[r["race"]] = {a["event"].removeprefix("attackStart_"): a for a in r.get("attacks", [])}
+    for c in d.get("creatures", []):
+        if c["race"] not in known:
+            out.append(f"{c['race']} isn't a creature that we've measured")
+            continue
+        if not c.get("attacks"):
+            out.append(f"{c['race']} has no attack named")
+        for name in c.get("attacks", []):
+            a = known[c["race"]].get(name)
+            if not a:
+                out.append(f"{c['race']} has no attack called {name}. It has {', '.join(known[c['race']])}")
+            elif not a["mult"]:
+                out.append(f"{c['race']}: {name} does no harm on its record")
+            elif not a["chance"] and name not in c.get("changed", []):
+                out.append(f"{c['race']} never chooses {name} on its record, and `changed` doesn't name it")
+    return out
+
+
 def skipped(d):
     """The rooms that the quickest way to the end never enters."""
     first = (d["start"], d["state"], frozenset())
@@ -163,7 +211,7 @@ def shut_in(d):
 def faults(d):
     if "start" not in d:
         return clashes(d)
-    nexts, out = explore(d), clashes(d)
+    nexts, out = explore(d), clashes(d) + drowned(d) + untrue(d)
     if "boxes" not in d and len(d.get("levels", [])) > 1 and not d.get("example"):
         out.append("there's more than one level and no `boxes`, so nothing shows that the floors fit together")
     ok = finishing(d, nexts)
@@ -271,6 +319,8 @@ def main(argv):
         print(d["id"], "; ".join(out) if out else "no fault" + (f", {len(explore(d, climbing=True))} states played" if "start" in d else ", drawn only"))
         if bare := [f"{a} to {b}" for a, b, _, *how in d.get("links", []) if how == ["oneway"]]:
             print("  these go one way and don't say why (a bolt or a bar is open from both sides once it's been opened):", ", ".join(bare))
+        if "start" in d and not d.get("example") and (bare := [k for k in ("waters", "creatures") if k not in d]):
+            print("  it doesn't say, so nothing was checked of its", " or its ".join(bare))
         if "start" in d and (miss := skipped(d)):
             print("  the quickest way to the end never enters:", ", ".join(map(str, miss)))
     return bad and 1

@@ -28,6 +28,7 @@ that goes into one. An order that hands a dungeon to another agent names this sk
 | 2 | The card, started when the idea is settled: `dungeon_cards.py start <place id> <kind>` | the guide, section 13 |
 | 3 | The full design, with the plan and the room script | the guide, section 14 |
 | 4 | The plan file, checked: `~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check <plan file>` | the guide, section 14, and the top of that file |
+| 4b | "Can we build it?" answered by a fresh agent from the paper design, and mended there. No page, map or 3D room is made until it passes | the guide, section 15, step 2 |
 | 5 | The page with its maps, and a 3D room for each puzzle that the guide asks one for | the guide, section 14; [FORMAT](../../../tools/newworld/design_pages/play/FORMAT.md) for the files |
 | 6 | For a quest: each need marked on the numbered place that meets it, while the record is written by [quest-write](../quest-write/SKILL.md). `python3 -m tools.playtest needs <record>` finds no fault | [paper-playtest](../../../docs/design/paper-playtest.md), "A dungeon in the quest" |
 | 7 | The review round, and again until it passes | the guide, section 15. The walk through the map is [dungeon-walkthrough](../dungeon-walkthrough/SKILL.md). For a quest the round is a joint one, with [quest-review](../quest-review/SKILL.md) and [quest-playtest](../quest-playtest/SKILL.md) |

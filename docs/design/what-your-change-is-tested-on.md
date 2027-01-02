@@ -487,7 +487,8 @@ itself (another world file's key, a record that is not a marker, a marker in bot
 - Its page, its maps, its 3D rooms or the code that draws them: `pytest tools/tests/test_paper_play.py
   tools/tests/test_dungeon_pages.py`. They fail when a numbered place, stair or label stands on no floor, a 3D room that the page
   names isn't in its files, or a page's files can't be read.
-- Its plan: `~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check <plan file>`.
+- Its plan: `~/.argonia/venv/bin/python -m tools.newworld.dungeon_plan check <plan file>` (in code: `tools/tests/test_dungeon_plan.py`). It
+  fails for a water with no way out (`waters`) and for an attack that the creature's record hasn't got (`creatures`).
 - A change to the page of a design that has passed leaves the Atlas owed (`python3 tooling/pages.py status`), which the lead
   publishes.
 

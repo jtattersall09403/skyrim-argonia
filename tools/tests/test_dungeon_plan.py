@@ -74,3 +74,21 @@ def test_somebody_too_weak_for_the_boss_has_to_have_a_way_back_out():
     assert not D.faults(pit | {"locked": ["pit"]})
     hole = [["door", "hole", {}, "oneway"], ["hole", "pit", {}]]
     assert "the first at hole" in D.faults(pit | {"links": pit["links"][1:] + hole, "locked": ["pit"]})[0]
+
+
+def test_water_that_nobody_can_get_out_of_is_a_fault():
+    pool = {"name": "pool", "heights": [-9, 0], "out": [["steps", -12, -8, "south side"]]}
+    assert D.faults(GATE | {"waters": [pool]}) == ["pool has no way out with its water at 0"]
+    assert not D.faults(GATE | {"waters": [pool | {"out": [["stair", -12, 1, "south side"]]}]})
+    assert "isn't a way out" in D.faults(GATE | {"waters": [pool | {"out": [["wall", -12, 1, "a climb"]]}]})[0]
+
+
+def test_an_attack_that_isnt_on_the_creatures_record_is_a_fault():
+    beast = lambda *attacks, **more: D.faults(GATE | {"creatures": [{"race": "WamasuRace", "attacks": list(attacks), **more}]})
+    assert not beast("Attack1", "Attack2")
+    assert "no attack called Charge" in beast("Charge")[0]
+    assert "does no harm" in beast("ForwardPower")[0]
+    assert "never chooses AttackLeft1" in beast("AttackLeft1")[0]
+    assert not beast("AttackLeft1", changed=["AttackLeft1"])
+    assert "no attack named" in beast()[0]
+    assert "isn't a creature" in D.faults(GATE | {"creatures": [{"race": "WormOfMine", "attacks": ["Bite"]}]})[0]
