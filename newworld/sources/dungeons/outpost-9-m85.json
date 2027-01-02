@@ -3,19 +3,18 @@
  "state": "reviewed",
  "length": "26 rooms, 36 numbered places",
  "rooms": 26,
- "puzzles": 9,
+ "puzzles": 8,
  "design": "newworld/proposals/issue-169/paper/xalbok/design.md",
  "friend": "You walk in through a wooden serpent's mouth and out at his back. Then you walk over his head, and last you climb down his throat.",
  "does": "They set the height of the water in a great well. The hollow serpent who floats in it is the only bridge, so they walk through him, over him and down inside him.",
  "idea": "A hollow wooden serpent is the only bridge in the house. Pull a lever and he comes to your floor, pull it again and he goes down one. Each far door opens only when he comes up against it.",
  "tricks": [
   "A flooded room with no other door. Green light comes up from under its far wall, and so does the way in.",
-  "A bowl lifts a stone gate only to your knee. Water just misses its rim. Stand on that side and it tips under the water, fills and lifts the gate whole.",
+  "A bowl lifts a stone gate only to your knee. Water just misses its rim. Stand still at that side and it leans under the water, fills and lifts the gate whole.",
   "Everything that had to stay dry hangs above a green line on the wall. Climb to it for the key.",
   "A flooded room's floor is a raft that's tied down. Untie it with the water out, then bring the water back. It lifts you to a door and opens it.",
   "A floor of two hundred stones is a picture, which you can only see by looking out through the serpent's eyes. One stone of it is wrong.",
-  "Leaves lie under the bars in his mouth, where nothing can fall. It's the water he floats in, so swim in between his coils for the bolt.",
-  "At the brim his mouth meets a blank wall. But the worn path that stops at the edge of the ledge goes on over the top of his head.",
+  "Leaves lie under the bars in his mouth, where nothing can fall. It's the water he floats in, so swim up into him for the bolt.",
   "Break a clay egg over a barred hole and a key falls down a shaft. You've already been in the room that it lands in.",
   "He's hollow. When he sits on the drain the water inside him runs away, so let him down and climb down his throat."
  ],
@@ -29,13 +28,12 @@
  "ambushes": [
   "Two leeches come up out of a pool that looks empty.",
   "A mace and a sword come out of two niches once you've gone past them.",
-  "Two strong guards step out past rotten curtains when the clay egg breaks. Look first and you'll see a foot behind each.",
-  "Two kotu gava drop from the roof of a quiet room while you read what's carved on a bench."
+  "Two strong guards step out past rotten curtains when the clay egg breaks. Look first and you'll see a foot behind each."
  ],
  "enemies": [
   "The bones of the Argonians who served in the house, each where they make what you're doing harder: on a stage you have to climb to, over a floor you have to cross, in lanes you have to choose between.",
   "Leeches as long as a man in the first pool, and two half as long again that hunt whoever dives for the wrong reason.",
-  "A long snake on top of a root, where you'd climb to get behind somebody. Two flying kotu gava that spit acid.",
+  "A long snake on top of a root, where you'd climb to get behind somebody.",
   "The last keeper's bones with a great sword, in the small room with the lever that you need."
  ],
  "boss": [
@@ -49,7 +47,7 @@
  "story": "Priest-kings had a wooden serpent made so that people would stop fearing the real thing that guards the Eye. Nine warriors walked through it every morning, then went down to the real one. Seven died. Five tablets and a few smaller writings tell it.",
  "opens": "A dark pyramid with a stone bowl on its roof and a forced door. Inside there's black water from wall to wall and a dead man. Then a ledge over a well, with a wooden serpent as big as a house floating far below.",
  "turn": "With the lever's own handle back on its post, the water comes up to the brim and the way goes over his head to the kings' rooms.",
- "best": "You've filled the well to the brim and his mouth faces bare wall. Then you see the top of his head, lying level with your feet like a floor.",
+ "best": "You've filled the well to the brim. The gate lifts and he's right there, with the top of his head level with your feet and the old path running on over it to the great door.",
  "ends": "Break the clay by the nine warriors and the last tablet is behind it. Then you pull a ring, climb their own ladder and come out on the top of his head, a few steps from the front stair.",
  "prize": "The bronze maul, and a dead warrior's sword with lightning in it from the wamasu's heap. In the keeper's store there's a necklace for breathing water.",
  "shape": "One square well down the middle with halls off it. You cross it low, then high, then at the very top, and last you climb down inside the thing that floats in it.",

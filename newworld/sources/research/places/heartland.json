@@ -3496,7 +3496,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the bronze maul, one-handed, which breaks red clay, on the block of stone that the slime lies round, two thirds of the way through",
+     "detail": "the bronze maul, one-handed, which breaks red clay, inside the slime, which leaves it on the floor when it dies, two thirds of the way through",
      "count": 1,
      "sharp": true
     },

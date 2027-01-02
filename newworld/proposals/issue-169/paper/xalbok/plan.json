@@ -274,8 +274,6 @@
     },
     { "race": "BW21_SmallLeechRace", "attacks": [ "AttackLeft1", "AttackRight1", "ForwardPowerShort", "HorkerSwim" ], "hides": [ "way under the water" ]
     },
-    { "race": "KotuGavaRace", "attacks": [ "attackPowerStart_GroundDive", "AttackLtoR", "AttackRtoL" ]
-    },
     { "race": "mihailsnakerace", "attacks": [ "AttackLtoR", "AttackRtoL" ]
     },
     { "race": "BW21_MediumLeechRace", "attacks": [ "AttackLeft1", "AttackRight1", "ForwardPowerShort", "HorkerSwim" ]
@@ -302,7 +300,7 @@
    "puzzles": [
     { "no": 1, "name": "The washing rooms", "size": "small", "do": "way under the water", "clue": "outer washing room", "light": "daylight from the front door, and green light under the far wall", "wrong": "looking for a door in the walls", "under": "dive", "stops": "the walls have no door, and nothing leads on but going under", "alive": [], "broken": "Levitate and every jump: the walls are whole up to a shut roof. Water walking only keeps them out of the one way on", "asks": "outer washing room"
     },
-    { "no": 2, "name": "The bowl", "size": "middling", "do": "tip the bowl under the spout", "clue": "hall of the bowl", "light": "moss", "wrong": "standing in the middle, where their weight lifts the gate as high as a knee", "under": "stand on the right spot", "stops": "one person's weight never lifts it higher than a knee, wherever they stand, until there's water in the bowl as well", "alive": [], "broken": "Whirlwind Sprint, or a companion in the bowl: the gate lifts only as high as the step behind it, so nobody gets under it or sees past it until the bowl is full", "asks": "hall of the bowl"
+    { "no": 2, "name": "The bowl", "size": "middling", "do": "tip the bowl under the spout", "clue": "hall of the bowl", "light": "moss", "wrong": "standing in the middle, where their weight lifts the gate as high as a knee", "under": "stand on the right spot", "stops": "one person's weight never lifts it higher than a knee until the bowl is full as well. It takes in water only while somebody stands at the rim beside the spout, it needs ten seconds of that, and it spills when they step away", "alive": [], "broken": "Whirlwind Sprint, or a companion in the bowl: the gate lifts only as high as the step behind it, so nobody gets under it or sees past it until the bowl is full", "asks": "hall of the bowl"
     },
     { "no": 3, "name": "The drying loft", "size": "small", "do": "climb above the line for the lever room's key", "clue": "drying loft", "light": "moss above the line", "wrong": "searching the jars and the lower pegs", "under": "climb", "stops": "the jars and the low pegs are empty and the climb is 11 metres with the key out of sight", "alive": [], "broken": "Levitate, or three jumps, instead of the climb: they still have to see that only what's above the line is dry, and telekinesis can't take a key that's hidden behind the reeds", "asks": "drying loft"
     },
@@ -310,13 +308,11 @@
     },
     { "no": 5, "name": "His eyes", "size": "middling", "do": "lift the stone that's his eye", "clue": "upper gallery", "light": "daylight from the well", "wrong": "pressing the gallery's walls and its one carved face", "under": "look from somewhere else", "stops": "two hundred stones, each with the same slit and the same answer, and the hook that lifts one hangs behind his eyes", "alive": [], "broken": "Levitate by the far wall at low, from where the picture can be seen: they know which stone it is and have nothing to lift it with", "asks": "look out through his eyes at the gallery floor"
     },
-    { "no": 6, "name": "Under his tongue", "size": "big", "do": "pull the handle out from under the bars", "clue": "in his mouth, high", "light": "daylight from the well", "wrong": "breaking the bars, or reaching through them", "under": "dive", "stops": "the bars don't move and the gap in his coils is 3 metres under the water, round at his side", "alive": [], "broken": "a swim right down and up the middle of him from below, for somebody who breathes water, or a Mark on the bars at low and Recall at high, or a Mark at the drowned door and a climb up inside him at low: each takes the same thought, that the water under the bars is the water he floats in, and each ends at the bolt. Telekinesis pulls the bolt upwards and it only slides sideways", "asks": "in his mouth, low"
+    { "no": 6, "name": "Under his tongue", "size": "big", "do": "pull the handle out from under the bars", "clue": "in his mouth, high", "light": "daylight from the well", "wrong": "breaking the bars, or reaching through them", "under": "dive", "stops": "the bars don't move and the gap in his coils is 3 metres under the water, round at his side, or from right under him", "alive": [], "broken": "a Mark on the bars at low and Recall at high, or a Mark at the drowned door and a climb up inside him at low. They pay for it with two spells, nobody's stuck and the house can still be finished, which the owner allows. Telekinesis pulls the bolt upwards and it only slides sideways", "asks": "in his mouth, low"
     },
-    { "no": 7, "name": "To the brim", "size": "small", "do": "his crown", "clue": "ledge", "light": "daylight from the well", "wrong": "pulling the lever again, or going down to look for his mouth", "under": "walk over him", "stops": "his mouth is against bare wall, and both galleries where they've always met him are drowned", "alive": [], "broken": "Levitate across to the great door at high: it's down, and it stays down until he's against its arm. A jump over the crest at the brim is going over his head, which is the answer", "asks": "fill the well to the brim"
+    { "no": 7, "name": "The clay egg", "size": "middling", "do": "find the kings' key in the burning place", "clue": "offering room", "light": "a slit to the sky", "wrong": "reaching between the bars, or looking for a way down here", "under": "go back to a room under this one", "stops": "the key falls where no arm can reach it", "alive": [], "broken": "telekinesis down the hole: the shaft turns, so the key's out of sight. From below, nothing that they throw can break the egg round the same turn", "asks": "break the clay egg and the kings' key falls"
     },
-    { "no": 8, "name": "The clay egg", "size": "middling", "do": "find the kings' key in the burning place", "clue": "offering room", "light": "a slit to the sky", "wrong": "reaching between the bars, or looking for a way down here", "under": "go back to a room under this one", "stops": "the key falls where no arm can reach it", "alive": [], "broken": "telekinesis down the hole: the shaft turns, so the key's out of sight. From below, nothing that they throw can break the egg round the same turn", "asks": "break the clay egg and the kings' key falls"
-    },
-    { "no": 9, "name": "Down his throat", "size": "big", "do": "foot of the well", "clue": "woodcarver's room", "light": "daylight from the well", "wrong": "diving for the door with a drop on it", "under": "send the water away", "stops": "there's water under the bars when they get the key and the door below is held shut by it", "alive": [], "broken": "a Mark at the drowned door and Recall once he's sitting: they've had to see that the foot is dry then, which is the answer", "asks": "in his mouth, low"
+    { "no": 8, "name": "Down his throat", "size": "big", "do": "foot of the well", "clue": "woodcarver's room", "light": "daylight from the well", "wrong": "diving for the door with a drop on it", "under": "send the water away", "stops": "there's water under the bars when they get the key and the door below is held shut by it", "alive": [], "broken": "a Mark at the drowned door and Recall once he's sitting: they've had to see that the foot is dry then, which is the answer", "asks": "in his mouth, low"
     }
    ],
    "start": "shore",
@@ -432,6 +428,8 @@
     ],
     [ "slime room", "upper hall", { "slime": 1, "clay1": 1 }
     ],
+    [ "hall of roots", "near stair", { "water": "brim" }, "oneway", "the door with the root on its lock is a slab too, and the bar inside lifts it. Then it's a swim to the air beside him and the stair"
+    ],
     [ "upper gallery", "under his tongue", { "water": "high" }
     ],
     [ "ledge", "under his tongue", { "water": "brim" }
@@ -478,7 +476,7 @@
     ],
     [ "shore", "out, with all five read", { "t5": 1 }
     ],
-    [ "the foot, drowned", "under his tongue", { "water": "high" }, "break", "a swim from underneath, for somebody who breathes water: down beside him, under his coils and up the middle of him. They've had to see that the water under the bars is the water that he floats in, which is the answer"
+    [ "the foot, drowned", "under his tongue", { "water": "high" }, "break", "the second way in, and it's meant: a swim from underneath, for somebody who breathes water, down beside him, under his coils and up the middle of him. It's written as a break so that the checker never asks it of somebody who can't"
     ],
     [ "ledge", "woodcarver's room", { "water": [ "low", "high" ] }, "break", "Levitate, or the strongest jump, across to the woodcarver's doorway before he's at the brim. They have the woodcarver's key early. The great door stays down until he's against its arm"
     ],
@@ -492,7 +490,7 @@
     ],
     [ "near stair", "upper hall", { "water": [ "low", "brim" ], "hi": 1 }, "break", "a Mark made in the upper hall and Recall when he's gone from it. The bar inside the far door lets them out"
     ],
-    [ "near stair", "hall of roots", { "water": "brim", "t3": 1 }, "break", "a Mark made in the hall of roots and Recall at the brim. The water holds its door shut and they go on by the slime's room"
+    [ "near stair", "hall of roots", { "water": "brim", "t3": 1 }, "break", "a Mark made in the hall of roots and Recall at the brim. The bar inside its door lets them out into the water, as in every other room here"
     ],
     [ "near stair", "dry store", { "water": [ "low", "brim" ], "eyekey": 1 }, "break", "a Mark made in the dry store and Recall when the raft has gone. The bar inside lets them out"
     ],

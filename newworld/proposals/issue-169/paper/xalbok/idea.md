@@ -7,9 +7,9 @@
 - His jaws float just above the water. At low water they're at the low floor and at high water they're at the high one.
 - You can see him from every floor, so you always know how high the water is. The far doors only open when he comes up against them, so nobody gets across without him. While he moves you're shut in at the lever, listening to it. When the shutter lifts he's there.
 
-**A puzzle: the handle under his tongue.** Bars in the floor of his mouth are held shut by a bolt that you can see and can't reach. It's the handle of the last lever. Leaves float under the bars, where nothing can fall in. The water under his tongue is the same water that he floats in. Swim down beside him, go in between his coils and come up inside.
+**A puzzle: the handle under his tongue.** Bars in the floor of his mouth are held shut by a bolt that you can see and can't reach. It's the handle of the last lever. Leaves float under the bars, where nothing can fall in. The water under his tongue is the same water that he floats in. Swim down beside him, go in between his coils and come up inside. Or come up from right under him.
 
-**Another: full to the brim.** A path worn in the stone runs off the edge of the first ledge, as if a bridge had gone. With the handle you can fill the well to the top and then his mouth faces bare stone. It looks like a mistake. The flat top of his head is level with the ledge and the path goes on over it, to the great door that you saw when you came in.
+**What the handle wins you: full to the brim.** A path worn in the stone runs off the edge of the first ledge, as if a bridge had gone. With the handle you can fill the well to the top. The flat top of his head comes up level with the ledge and the path goes on over it, to the great door that you saw when you came in.
 
 **The last: down his throat.** He's hollow. At low he sits down on the hole that the water runs out by, like a stopper in a bath, and the water inside him drains away. So the way to the bottom of the well is through the bars in his mouth and down a ladder, dry.
 
