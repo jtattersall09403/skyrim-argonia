@@ -194,7 +194,7 @@ touches:
   access: read
 sources:
 - story/design/quests/lines/main-plot.md §3 §4 §5 quest 5 and the rank table §9
-- newworld/proposals/issue-169/paper/xalbok/plan.md
+- newworld/proposals/issue-169/paper/xalbok/design.md
 essentialTopics:
 - topic.mn05-afraid
 - topic.mn05-back
