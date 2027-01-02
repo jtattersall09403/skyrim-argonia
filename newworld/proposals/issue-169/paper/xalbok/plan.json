@@ -106,7 +106,7 @@
     ],
     [ "quiet room", 24, 3, 8, 8, -42.5, -38.5
     ],
-    [ "the yard", 32, -9, 44, 32, -43.5, -33.5
+    [ "the yard", 32, -9, 44, 32, -43.5, -37.5
     ],
     [ "the beast's hole", 76, 3, 18, 5.5, -48, -39.5
     ],
@@ -274,6 +274,10 @@
     },
     { "race": "BW21_SmallLeechRace", "attacks": [ "AttackLeft1", "AttackRight1", "ForwardPowerShort", "HorkerSwim" ], "hides": [ "way under the water" ]
     },
+    { "race": "KotuGavaRace", "attacks": [ "attackPowerStart_GroundDive", "AttackLtoR", "AttackRtoL" ]
+    },
+    { "race": "mihailsnakerace", "attacks": [ "AttackLtoR", "AttackRtoL" ]
+    },
     { "race": "BW21_MediumLeechRace", "attacks": [ "AttackLeft1", "AttackRight1", "ForwardPowerShort", "HorkerSwim" ]
     },
     { "race": "ArgonianSkeletonRace", "attacks": [ "attackStart1HMSwipe", "attackStart1HMForwardPower", "attackStart2HMSlash", "attackStart2HMForwardPowerChop" ]
@@ -302,13 +306,13 @@
     },
     { "no": 3, "name": "The drying loft", "size": "small", "do": "climb above the line for the lever room's key", "clue": "drying loft", "light": "moss above the line", "wrong": "searching the jars and the lower pegs", "under": "climb", "stops": "the jars and the low pegs are empty and the climb is 11 metres with the key out of sight", "alive": [], "broken": "Levitate, or three jumps, instead of the climb: they still have to see that only what's above the line is dry, and telekinesis can't take a key that's hidden behind the reeds", "asks": "drying loft"
     },
-    { "no": 4, "name": "The floor that floats", "size": "middling", "do": "take the key with an eye on it from the dry store", "clue": "raft hall", "light": "a lamp of glowing fungus", "wrong": "diving to the bottom, where the knot is too tight", "under": "come back when it's dry", "stops": "at high there's nothing to walk on and the knot won't come undone, at low nobody can reach the priest's feet and the knot isn't offered until they've seen the floor under the water", "alive": [], "broken": "walking on the water, or Levitate, to the priest: the door behind him stays down until the raft pushes up the post beside his sill", "asks": "see that the floor's under the water", "answer": "untie the floor while the rope is slack"
+    { "no": 4, "name": "The floor that floats", "size": "middling", "do": "take the key with an eye on it from the dry store", "clue": "raft hall", "light": "a lamp of glowing fungus", "wrong": "diving to the bottom, where the knot is too tight", "under": "come back when it's dry", "stops": "at high there's nothing to walk on and the knot won't come undone, at low nobody can reach the priest's feet", "alive": [], "broken": "walking on the water, or Levitate, to the priest: the slab behind him stays down until the raft pushes up the bronze post beside his sill", "asks": "raft hall", "answer": "untie the floor while the rope is slack"
     },
-    { "no": 5, "name": "His eyes", "size": "middling", "do": "lift the stone that's his eye", "clue": "upper gallery", "light": "daylight from the well", "wrong": "pressing the gallery's walls and its one carved face", "under": "look from somewhere else", "stops": "two hundred stones, each with the same slit, and the hook that lifts one hangs behind his eyes", "alive": [], "broken": "Levitate by the far wall at low, from where the picture can be seen: they know which stone it is and have nothing to lift it with", "asks": "look out through his eyes at the gallery floor"
+    { "no": 5, "name": "His eyes", "size": "middling", "do": "lift the stone that's his eye", "clue": "upper gallery", "light": "daylight from the well", "wrong": "pressing the gallery's walls and its one carved face", "under": "look from somewhere else", "stops": "two hundred stones, each with the same slit and the same answer, and the hook that lifts one hangs behind his eyes", "alive": [], "broken": "Levitate by the far wall at low, from where the picture can be seen: they know which stone it is and have nothing to lift it with", "asks": "look out through his eyes at the gallery floor"
     },
-    { "no": 6, "name": "Under his tongue", "size": "big", "do": "pull the handle out from under the bars", "clue": "in his mouth, high", "light": "daylight from the well", "wrong": "breaking the bars, or reaching through them", "under": "dive", "stops": "the bars don't move and the gap in his coils is 3 metres under the water, round at his side", "alive": [], "broken": "a Mark on the bars at low and Recall at high, into the water inside him: it takes the same thought as the swim. Telekinesis pulls the bolt upwards and it only slides sideways", "asks": "in his mouth, low"
+    { "no": 6, "name": "Under his tongue", "size": "big", "do": "pull the handle out from under the bars", "clue": "in his mouth, high", "light": "daylight from the well", "wrong": "breaking the bars, or reaching through them", "under": "dive", "stops": "the bars don't move and the gap in his coils is 3 metres under the water, round at his side", "alive": [], "broken": "a swim right down and up the middle of him from below, for somebody who breathes water, or a Mark on the bars at low and Recall at high, or a Mark at the drowned door and a climb up inside him at low: each takes the same thought, that the water under the bars is the water he floats in, and each ends at the bolt. Telekinesis pulls the bolt upwards and it only slides sideways", "asks": "in his mouth, low"
     },
-    { "no": 7, "name": "To the brim", "size": "middling", "do": "his crown", "clue": "ledge", "light": "daylight from the well", "wrong": "pulling the lever again, or going down to look for his mouth", "under": "walk over him", "stops": "his mouth meets bare wall and the crest looks like an unbroken row", "alive": [], "broken": "Levitate across to the great door at high: it's down, and it stays down until he's against its arm", "asks": "fill the well to the brim"
+    { "no": 7, "name": "To the brim", "size": "small", "do": "his crown", "clue": "ledge", "light": "daylight from the well", "wrong": "pulling the lever again, or going down to look for his mouth", "under": "walk over him", "stops": "his mouth is against bare wall, and both galleries where they've always met him are drowned", "alive": [], "broken": "Levitate across to the great door at high: it's down, and it stays down until he's against its arm. A jump over the crest at the brim is going over his head, which is the answer", "asks": "fill the well to the brim"
     },
     { "no": 8, "name": "The clay egg", "size": "middling", "do": "find the kings' key in the burning place", "clue": "offering room", "light": "a slit to the sky", "wrong": "reaching between the bars, or looking for a way down here", "under": "go back to a room under this one", "stops": "the key falls where no arm can reach it", "alive": [], "broken": "telekinesis down the hole: the shaft turns, so the key's out of sight. From below, nothing that they throw can break the egg round the same turn", "asks": "break the clay egg and the kings' key falls"
     },
@@ -341,9 +345,9 @@
     "bowl": 0,
     "leverkey": 0,
     "wavekey": 0,
-    "sawraft": 0,
     "raft": 0,
     "eyekey": 0,
+    "hook": 0,
     "saw": 0,
     "rootkey": 0,
     "slime": 0,
@@ -470,9 +474,11 @@
     ],
     [ "the nine's way", "behind his eyes", { "water": "low", "t5": 1 }
     ],
-    [ "behind his eyes", "his crown", { "water": "brim", "ring": 1 }, "oneway", "the hatch in the top of his head has no handle on the outside"
+    [ "the nine's way", "his crown", { "water": "brim", "ring": 1 }, "oneway", "up the ladder with the screen dark. The lid in the rock falls shut behind them and the water holds it down"
     ],
     [ "shore", "out, with all five read", { "t5": 1 }
+    ],
+    [ "the foot, drowned", "under his tongue", { "water": "high" }, "break", "a swim from underneath, for somebody who breathes water: down beside him, under his coils and up the middle of him. They've had to see that the water under the bars is the water that he floats in, which is the answer"
     ],
     [ "ledge", "woodcarver's room", { "water": [ "low", "high" ] }, "break", "Levitate, or the strongest jump, across to the woodcarver's doorway before he's at the brim. They have the woodcarver's key early. The great door stays down until he's against its arm"
     ],
@@ -494,7 +500,7 @@
     ],
     [ "near stair", "quiet room", { "water": [ "high", "brim" ], "rest": 1 }, "break", "a Mark made in the quiet room and Recall with water in the well. The keepers' chain there lets it down"
     ],
-    [ "the yard", "near stair", { "boss": 0 }, "break", "Recall out of the fight with the wamasu. The gates lift once the yard's empty and it goes back to the start of its stage"
+    [ "the yard", "near stair", { "boss": 0 }, "break", "Recall out of the fight with the wamasu. The gates lift once the yard's empty. The beast is whole again and so is the yard"
     ],
     [ "slime room", "near stair", { "slime": 0 }, "break", "Recall out of the fight with the slime. The bars lift once the room's empty and it has all its health again"
     ]
@@ -512,17 +518,17 @@
     },
     { "at": "upper lever room", "do": "let him down to the low floor", "if": { "water": "high" }, "set": { "water": "low" }
     },
-    { "at": "upper lever room", "do": "take the key with waves on it from the keeper's shelf", "set": { "wavekey": 1 }, "once": true
+    { "at": "upper hall", "do": "take the key with waves on it from the chest", "set": { "wavekey": 1 }, "once": true
     },
-    { "at": "raft hall", "do": "see that the floor's under the water", "if": { "water": "high" }, "set": { "sawraft": 1 }, "once": true
-    },
-    { "at": "raft hall", "do": "untie the floor while the rope is slack", "if": { "water": "low", "sawraft": 1 }, "set": { "raft": 1 }, "once": true
+    { "at": "raft hall", "do": "untie the floor while the rope is slack", "if": { "water": "low" }, "set": { "raft": 1 }, "once": true
     },
     { "at": "dry store", "do": "take the key with an eye on it from the dry store", "set": { "eyekey": 1 }, "once": true
     },
+    { "at": "behind his eyes", "do": "take the carver's hook", "set": { "hook": 1 }, "once": true
+    },
     { "at": "behind his eyes", "do": "look out through his eyes at the gallery floor", "if": { "water": "high" }, "set": { "saw": 1 }, "once": true
     },
-    { "at": "upper gallery", "do": "lift the stone that's his eye", "if": { "saw": 1, "water": [ "low", "high" ] }, "set": { "rootkey": 1 }, "once": true
+    { "at": "upper gallery", "do": "lift the stone that's his eye", "if": { "saw": 1, "hook": 1, "water": [ "low", "high" ] }, "set": { "rootkey": 1 }, "once": true
     },
     { "at": "hall of roots", "do": "read the Tablet of the Knot", "set": { "t3": 1 }, "once": true
     },
@@ -556,7 +562,7 @@
     },
     { "at": "behind the clay", "do": "read the Tablet of the Warriors", "set": { "t5": 1 }, "once": true
     },
-    { "at": "behind his eyes", "do": "pull the nine's ring", "if": { "t5": 1, "water": [ "low", "high" ] }, "set": { "water": "brim", "ring": 1 }
+    { "at": "the nine's way", "do": "pull the nine's ring", "if": { "t5": 1, "water": [ "low", "high" ] }, "set": { "water": "brim", "ring": 1 }
     }
    ],
    "needed": [
@@ -566,10 +572,10 @@
     "climb above the line for the lever room's key",
     "bring him to the high floor",
     "let him down to the low floor",
-    "take the key with waves on it from the keeper's shelf",
-    "see that the floor's under the water",
+    "take the key with waves on it from the chest",
     "untie the floor while the rope is slack",
     "take the key with an eye on it from the dry store",
+    "take the carver's hook",
     "look out through his eyes at the gallery floor",
     "lift the stone that's his eye",
     "read the Tablet of the Knot",

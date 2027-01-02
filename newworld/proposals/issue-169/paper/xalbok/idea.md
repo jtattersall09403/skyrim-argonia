@@ -15,7 +15,7 @@
 
 **The boss.** A wamasu lives under the house, a lizard as long as three horses with lightning in its body. It came in from the lake when it was small enough to hold. It lives in a hole that you can't reach into. Red clay in the wall holds back the lake. Break it and the hole fills, so the beast has to come out to breathe. But in the wet its shock hurts twice as much. Then the hole chokes and the water won't stop.
 
-**The way out.** You climb up inside his head, pull a ring and he carries you up to the ledge.
+**The way out.** You pull a ring at the foot of the warriors' own ladder and climb. It brings you out on the top of his head, up at the ledge.
 
 *Where a player can see it:* the water that goes between set heights and takes things with it is in Nchardak (Dragonborn). There are three of him, one at each height, changed behind the shutter.
 

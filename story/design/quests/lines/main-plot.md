@@ -330,8 +330,8 @@ great tablet has words as well as its picture, each in its own place, and the qu
    the roots of all the trees meet in one knot. Nothing says where.
 4. *What guards it.* Something enormous, in coils, that was there before the first carver came. They gave it no face.
 5. *What the draught is for.* A row of warriors drink sap before they go down to it. That's enough to work out what the
-   Unbound want. It's past the boss, a wamasu, under the clay floor of a room with nine warriors carved on its wall. In that room an Unbound man sits
-   dead beside a sap jar like the ones at the wooden crocodile. He never found the tablet under him. A letter to Cuts-the-Old-Knot sticks
+   Unbound want. It's past the boss, a wamasu, behind a clay door in the side wall of a room with nine warriors carved on its wall. In that room an Unbound man sits
+   dead beside a sap jar like the ones at the wooden crocodile. He couldn't get through the clay and never found the tablet. A letter to Cuts-the-Old-Knot sticks
    out of his coat. She was right, he writes. Nine of the old people drank sap before they faced it, and only two of their nine bowls were
    put back. They'll need far more than they have. The jar and the letter are there for whoever looks. Nothing in the quest waits on them or points to them.
 

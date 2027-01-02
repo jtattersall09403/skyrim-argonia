@@ -1103,8 +1103,8 @@ things:
   where: on the shelf behind the last keeper, in the room beside the upper gallery with a slot that looks into the well
   states:
     all: dry. The room is above the water while anybody can be in it
-  text: 'Nobody breathes in this house now except me. The kings had the others called up when they died, to go on guarding the doors. They don''t
-    answer when I talk to them. I asked the kings not to do it to me, before they went away. I don''t think they were listening.
+  text: 'Nobody breathes in this house now except me. The kings saw to it that whoever serves here and dies gets up again to guard the doors. The others don''t
+    answer when I talk to them. I asked the kings to leave me out of it, before they went away. I don''t think they were listening.
 
 
     I still raise him in the morning and let him down at night, because he looks sad when he''s left. The gate still drops behind me when I do it. There
@@ -1152,14 +1152,14 @@ things:
 - id: thing.mn05.dead-washing
   kind: container
   name: Dead Argonian
-  source: a dead Argonian man of the Unbound
+  source: a dead Argonian man of the Unbound, with their cut rope painted on the jar at his belt
   where: inside Xal-Bok, on the steps of the outer washing room, half in the water
   states:
     all: lies there. Leeches bled him
 - id: thing.mn05.dead-stair
   kind: container
   name: Dead Argonian
-  source: a dead Argonian woman of the Unbound
+  source: a dead Argonian woman of the Unbound, with their cut rope painted on the back of her hand
   where: inside Xal-Bok, on the landing at the head of the first stair, against the wall beside the Tablet of the Jewel, with the darts that she
     pulled out of herself in her lap
   states:
@@ -1301,7 +1301,7 @@ dungeons:
   - The fifth tablet is past the wamasu, so nobody finishes without beating it. The gates of its yard are shut from the moment the player walks in
     until it's dead, and so are the bars of the slime's room before it. From anywhere else the player can walk back out by the front door, leave it for as long as they like, and come back to find
     everything as they left it.
-  - After the fifth tablet a ladder goes up inside the wooden serpent's head. The player pulls a ring there, he floats up to the brim and they're
+  - After the fifth tablet a ladder goes up inside the wooden serpent. The player pulls a ring at the foot of it and climbs, he floats up to the brim and they're
     on the top of his head, a few steps from the front stair. They can walk back the way they came instead.
 placements:
 - ref: npc.mn.nesh-deeka
@@ -1870,7 +1870,7 @@ placements:
   name: Dead Argonian
   base:
     kind: existing_base
-    id: a dead Argonian man of the Unbound
+    id: a dead Argonian man of the Unbound, with their cut rope painted on the jar at his belt
   anchor:
     place: outpost-9-m85
     rule: surface
@@ -1881,7 +1881,7 @@ placements:
   name: Dead Argonian
   base:
     kind: existing_base
-    id: a dead Argonian woman of the Unbound
+    id: a dead Argonian woman of the Unbound, with their cut rope painted on the back of her hand
   anchor:
     place: outpost-9-m85
     rule: surface

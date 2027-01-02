@@ -12,10 +12,10 @@
   "A flooded room with no other door. Green light comes up from under its far wall, and so does the way in.",
   "A bowl lifts a stone gate only to your knee. Water just misses its rim. Stand on that side and it tips under the water, fills and lifts the gate whole.",
   "Everything that had to stay dry hangs above a green line on the wall. Climb to it for the key.",
-  "A flooded room's floor is a raft, tied down by a knot that's pulled too tight. Untie it with the water out, then bring the water back. It lifts you to a door and opens it.",
+  "A flooded room's floor is a raft that's tied down. Untie it with the water out, then bring the water back. It lifts you to a door and opens it.",
   "A floor of two hundred stones is a picture, which you can only see by looking out through the serpent's eyes. One stone of it is wrong.",
   "Leaves lie under the bars in his mouth, where nothing can fall. It's the water he floats in, so swim in between his coils for the bolt.",
-  "At the brim his mouth meets a blank wall. The top of his head is level with the ledge and his crest is two rows with a way in between them.",
+  "At the brim his mouth meets a blank wall. But the worn path that stops at the edge of the ledge goes on over the top of his head.",
   "Break a clay egg over a barred hole and a key falls down a shaft. You've already been in the room that it lands in.",
   "He's hollow. When he sits on the drain the water inside him runs away, so let him down and climb down his throat."
  ],
@@ -29,11 +29,13 @@
  "ambushes": [
   "Two leeches come up out of a pool that looks empty.",
   "A mace and a sword come out of two niches once you've gone past them.",
-  "Two strong guards step out from behind rotten curtains when the clay egg breaks."
+  "Two strong guards step out past rotten curtains when the clay egg breaks. Look first and you'll see a foot behind each.",
+  "Two kotu gava drop from the roof of a quiet room while you read what's carved on a bench."
  ],
  "enemies": [
   "The bones of the Argonians who served in the house, each where they make what you're doing harder: on a stage you have to climb to, over a floor you have to cross, in lanes you have to choose between.",
-  "Leeches as long as an arm in the first pool, and two as long as a man that hunt whoever dives for the wrong reason.",
+  "Leeches as long as a man in the first pool, and two half as long again that hunt whoever dives for the wrong reason.",
+  "A long snake on top of a root, where you'd climb to get behind somebody. Two flying kotu gava that spit acid.",
   "The last keeper's bones with a great sword, in the small room with the lever that you need."
  ],
  "boss": [
@@ -48,11 +50,11 @@
  "opens": "A dark pyramid with a stone bowl on its roof and a forced door. Inside there's black water from wall to wall and a dead man. Then a ledge over a well, with a wooden serpent as big as a house floating far below.",
  "turn": "With the lever's own handle back on its post, the water comes up to the brim and the way goes over his head to the kings' rooms.",
  "best": "You've filled the well to the brim and his mouth faces bare wall. Then you see the top of his head, lying level with your feet like a floor.",
- "ends": "Break the clay by the nine warriors and the last tablet is behind it. Then comes their own way up, to a ring behind his eyes. You pull it and come out on the top of his head, a few steps from the front stair.",
+ "ends": "Break the clay by the nine warriors and the last tablet is behind it. Then you pull a ring, climb their own ladder and come out on the top of his head, a few steps from the front stair.",
  "prize": "The bronze maul, and a dead warrior's sword with lightning in it from the wamasu's heap. In the keeper's store there's a necklace for breathing water.",
  "shape": "One square well down the middle with halls off it. You cross it low, then high, then at the very top, and last you climb down inside the thing that floats in it.",
  "light": "Daylight down the well on black water and dark wood. Glowing fungus and roots in the halls. Blue light coming and going round a bend at the bottom.",
- "sound": "Water roars and timber groans for five seconds whenever he moves. The rest of the time it drips. Something barks a long way down.",
+ "sound": "Water roars and timber groans for five seconds whenever he moves. The rest of the time it drips, and wind blows under the bars in his mouth.",
  "moves": [
   "A wooden serpent as big as a house, from floor to floor while a shutter is down.",
   "Stone slabs across the well, which go up when he comes against them.",
