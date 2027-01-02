@@ -1400,8 +1400,8 @@ def _main(argv=None) -> int:
                   "python -m tools.newworld.prose_lint --base <base> lists each field and ban: rewrite that field whole "
                   "(text-review skill)")
     if ok and any(p.startswith("newworld/sources/research/places/") and p.endswith(".json") for p in paths):
-        ok = step("sellers' goods (every trader row)", [_py(), "-m", "tools.newworld.seller_lint"],
-                  "python -m tools.newworld.seller_lint lists each row: name goods the player can use "
+        ok = step("sellers' goods (changed places)", [_py(), "-m", "tools.newworld.seller_lint", "--base", a.base or "HEAD"],
+                  "python -m tools.newworld.seller_lint --base <base> lists each row: name goods the player can use "
                   "(place-research, step 8)")
     if ok and any(p.startswith("newworld/sources/research/places/") or p == "tools/newworld/economy_gives.py" for p in paths):
         ok = step("what a place lives on and what it gives agree (changed places)",

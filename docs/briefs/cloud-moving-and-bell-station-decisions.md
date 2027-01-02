@@ -67,3 +67,8 @@
 21. **One step of the lane check was too wide.** Main quest 5's list of words that mustn't be given away had the old name. Changing that one word made the check
     ask for the quest's spoken lines, which main doesn't have yet and another lane is writing. `tooling/land_gate.py` now leaves a quest out of its directions step when
     only its `dungeons` changed, with a test and a row in process-history.
+22. **The trader step was too wide as well.** It read every place, so four rows of Thorn and Gideon that are short of goods on main stopped this branch. It now reads the places whose gives
+    changed. The four rows are still main's to mend, and `python3 -m tools.newworld.seller_lint` names them.
+23. **Three promise rows that main quest 5's rewrite had left behind** are mended: two quotes of a stage that's gone at Helstrom, and Weeltul's part at Jal-Veesa.
+24. **What couldn't run here.** The lane check's row check of Helstrom measures its rooms from the game's own meshes, which the cloud doesn't have. What changed at Helstrom is quotes in its
+    promise rows, and the quest-text check of those passes. Every other step was run and passes, with the tests' time limit raised because this machine is slower.

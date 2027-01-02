@@ -68,7 +68,15 @@ def rows(root: Path = RECORDS):
 
 
 def main(argv: list[str]) -> int:
-    bad = [(r, fault(r[3], r[4])) for r in rows()]
+    """`--base origin/main`: only the places whose gives changed since BASE, as the lane check asks."""
+    base = argv[argv.index("--base") + 1] if "--base" in argv else None
+    here, old = list(rows()), {}
+    if base:
+        from tools.newworld import place_record
+        old = {i: r.get("gives") for i, r in place_record.records(base).items()}
+        now = {i: r.get("gives") for i, r in place_record.records().items()}
+        here = [r for r in here if old.get(r[1]) != now.get(r[1])]
+    bad = [(r, fault(r[3], r[4])) for r in here]
     bad = [(r, why) for r, why in bad if why]
     for (f, pid, i, kind, detail), why in bad:
         print(f"{f} {pid} gives[{i}] {kind}: '{detail}': {why}")

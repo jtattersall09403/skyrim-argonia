@@ -34,6 +34,7 @@ docs/plant-kit.md
 docs/furnish-while-building.md
 docs/handover.md
 docs/kits.md
+docs/layout.md
 docs/light-kit.md
 docs/briefs/README.md
 docs/solved-materials.md
