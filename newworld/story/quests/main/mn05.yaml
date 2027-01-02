@@ -1185,7 +1185,7 @@ things:
 # The dungeon the quest goes into (docs/design/paper-playtest.md, "A dungeon in the quest"). The stages inside it, in the order of its
 # carvings: 40 the player lands on the island; 50 what the Eye is; 55 what it can do; 60 the sort of place it's in; 65 what guards it;
 # 70 the warriors who drink, past the boss; 75 out by the front door. Then back to Nesh-Deeka.
-# Each of 50 to 70 begins when the player reads that tablet, which also opens it: each is the only door to what's beyond it. The third and the fourth can be read in either order. Everything else
+# Each of 50 to 70 begins when the player reads that tablet, which also opens it: each is the only door to what's beyond it. They're always read in this order. Everything else
 # there is to read, and the dead man's letter, is optional. 72 is for somebody who read all five before they were sent.
 dungeons:
 - place: outpost-9-m85
@@ -1294,8 +1294,8 @@ dungeons:
   - Nedhiel waits on the broken jetty with her boat when she brought the player. Somebody who swam finds nobody there.
   - Somebody who came before they were sent, or who swam, finds all of it the same. Each tablet counts when the player has read its words, whether
     or not they've been sent.
-  - Each tablet is the only door to what's beyond it and opens when it's read, so nobody gets past one unread. The Jewel comes first, then the Trees.
-    The Knot and the Coils come next in either order, because somebody can fill the well to the brim before they've been through the hall of roots. The Warriors come last. The first is at the head of the only stair up from the front door, so it's read before anybody reaches the well and its water. The Tablet of the Trees and the Tablet of the Knot are under water again whenever the well is
+  - Each tablet is the only door to what's beyond it and opens when it's read, so nobody gets past one unread. They're always read in the same order.
+    The Coils is behind the great door, which is sealed with clay, and the maul that breaks clay is past the Knot. The first is at the head of the only stair up from the front door, so it's read before anybody reaches the well and its water. The Tablet of the Trees and the Tablet of the Knot are under water again whenever the well is
     filled past them. Letting the water down again brings them back.
   - The fifth tablet is past the wamasu, so nobody finishes without beating it. The gates of its yard are shut from the moment the player walks in
     until it's dead, and so are the bars of the slime's room before it. From anywhere else the player can walk back out by the front door, leave it for as long as they like, and come back to find
