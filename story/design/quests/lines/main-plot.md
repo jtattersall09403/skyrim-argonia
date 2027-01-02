@@ -329,11 +329,15 @@ great tablet has words as well as its picture, each in its own place, and the qu
    the roots of all the trees meet in one knot. Nothing says where.
 4. *What guards it.* Something enormous, in coils, that was there before the first carver came. They gave it no face.
 5. *What the draught is for.* A row of warriors drink sap before they go down to it. That's enough to work out what the
-   Unbound want. The tablet is the door of a hall. It opens when it's read, and shuts behind the player. Inside, beside that door, an Unbound man sits dead with his hand
-   on a sap jar like the ones at the wooden crocodile. A letter to Cuts-the-Old-Knot sticks out of his coat. She was right, he writes. The old people drank sap before they faced it, and most of them died
+   Unbound want. It's behind the boss, a wamasu. In front of it an Unbound man lies dead beside
+   a sap jar like the ones at the wooden crocodile. A letter to Cuts-the-Old-Knot sticks out of his coat. She was right, he writes. The old people drank sap before they faced it, and most of them died
    anyway. They'll need far more than they have. The jar and the letter are there for whoever looks. Nothing in the quest waits on them or points to them.
 
-The pictures are set in great stone tablets. They're blank and grey until they're wet, and then they turn to colour.
+The pictures and the words are cut in great slabs of plain stone. Each slab is the only door to what's beyond it, and opens when it's read, so nobody
+gets past one unread.
+
+A wooden serpent god floats in a square well in the middle of the house. The player raises and lowers the water to bring his mouth to each floor, and
+walks in there and out at his back. The old priests had people do it so that they'd stop being afraid of what guards the Eye. Nobody remarks on his head.
 
 The player isn't told the seal's purpose, and nobody guesses at it. Nothing there shows a stone, a socket, a route, a tower's
 name, the thing's heads, or that lifting the Eye from its place is what does the harm. Those belong to quests 9 to 18.

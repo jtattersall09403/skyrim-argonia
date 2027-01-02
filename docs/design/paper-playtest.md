@@ -172,7 +172,6 @@ says at which numbered place each need is met. Neither repeats the other (`tools
 | `needs[]` `ref`, `safe` | for a thing or a person, its id in the record; for a thing that the quest can't go on without, why it can't be sold, lost or destroyed for good |
 | `notYet[]` `what`, `words` | what mustn't be given away yet, and the words that would give it away |
 | `differs[]` | what may be different because of something the player did earlier |
-| `shutsBehind` | `past` (the mark that a numbered place `enters`) and `when` (a condition): from there on the player can't go back out, only on |
 
 What the player must know on arriving is the `information` of the stage before, so it isn't written again.
 

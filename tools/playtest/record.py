@@ -1068,8 +1068,6 @@ class Game:
         d = self.walk()
         if d.main(d.s["at"], 1) is None and "side" not in d.stop:
             return self.c_on()
-        if d.shut():
-            return "The way back has shut behind you, and there's nothing on this side to open it by. The only way is on."
         return self._out_of(d, d.out(f"You go back out of {d.design['name']} the way you came."))
 
     def _out_of(self, d, said) -> str:
@@ -1360,9 +1358,7 @@ class Game:
         text = self.R.text(r)
         if not text:
             return f"There is nothing written on {self.R.must_name(r)}."
-        row, d = self.R.rows.get(r) or {}, self.walk()
-        if row.get("readCounts") and d and self.where(r) == d.place and (self.R.things.get(r) or {}).get("kind") != "item" and not d.past(r):
-            return "You can't make out any words on it yet. Say first what you make of this place and what you'd try: try '...'"
+        row = self.R.rows.get(r) or {}
         if row.get("readCounts") and not self.s["flags"].get(row.get("readSets")):
             self.s["counters"][row["readCounts"]] = self.s["counters"].get(row["readCounts"], 0) + 1
         self._hook(r, "read")

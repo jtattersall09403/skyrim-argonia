@@ -205,33 +205,41 @@ def test_each_tablet_read_moves_the_quest_and_one_read_early_counts_when_its_tur
     read(g, "carving-power")
     assert g.stage(MN05) == 60
     read(g, "carving-warriors", "carving-guardian")
-    assert g.stage(MN05) == 65                  # somebody who reads it and turns away hasn't met what's in the hall
-    g.do("go #mark.mn05.hall")
     assert g.stage(MN05) == 70
-    for small in ("thing.mn05.carvers-table", "item.mn05.letter-old-knot"):        # optional: no stage moves
+    for small in ("thing.mn05.kings-bench", "item.mn05.letter-old-knot"):        # optional: no stage moves
         g.do(f"go #{small}")
         g.do(f"use #{small}")
     assert g.stage(MN05) == 70
 
 
-def test_a_grey_tablet_has_no_words_and_one_in_colour_moves_the_quest_when_it_is_read():
-    from tools.playtest import dungeon as D
-    rec = R.load(REPO / "newworld/story/quests/main/mn05.yaml")
-    g = R.Game(rec, pages=D.pages_for(rec))
-    g.s["stage"], g.s["done"], g.s["at"] = 40, [0, 10, 20, 25, 30, 40], "outpost-9-m85"
-    w = g.walk()
-    w.enter()
-    w.s["at"] = next(i for i, s in enumerate(w.stops, 1) if "thing.mn05.carving-eye" in (D.part(s, MN05).get("has") or []))
-    assert "can't make out any words" in g.do("read tablet of the jewel") and g.s["stage"] == 40
-    assert "Leave your sandals" in g.do("read keepers' slab")        # the page's own, and no stage waits on it
-    g.do("try 'wet the wall'")
-    assert g.s["stage"] == 40
-    g.do("read tablet of the jewel")
+def house(rec, at=1):
+    """The quest standing in a small house of three places, one tablet to a door: the words are the record's."""
+    page = {"name": "Xal-Bok", "stops": [
+        {"name": "The front", "text": "A tall door.", "quest": {MN05: {"enters": "mark.mn05.front"}}},
+        {"name": "The ledge", "text": "A slab of stone, and a chest.", "quest": {MN05: {"has": ["thing.mn05.carving-eye", "item.mn05.keepers-scroll"],
+         "gives": [{"need": "eye-what", "how": "read", "by": "thing.mn05.carving-eye"}]}}},
+        {"name": "Beyond", "text": "A dry room."}]}
+    g = R.Game(rec, pages={"outpost-9-m85": page})
+    g.begin()
+    g.s.update(stage=40, done=[0, 10, 20, 25, 30, 40], at="outpost-9-m85", pending=[], questions=None)
+    g.walk().enter()
+    g.walk().s["at"] = at
+    return g
+
+
+def test_a_tablet_is_read_at_once_moves_the_quest_and_is_the_door_to_what_is_beyond():
+    g = house(R.load(REPO / "newworld/story/quests/main/mn05.yaml"), at=2)
+    assert "Nobody comes now" in g.do("read scroll") and g.s["stage"] == 40     # optional: no stage waits on it
+    g.do("try 'lay a hand on the slab'")
+    assert "still shut" in g.do("on")
+    assert "seemed to look at me" in g.do("read tablet of the jewel")
     assert g.s["stage"] == 50 and g.s["counters"]["counter.mn05.tablets"] == 1
+    g.s["pending"] = []
+    assert "Beyond" in g.do("on")
 
 
 @pytest.mark.parametrize("stage", [70, 72, 75])
-@pytest.mark.parametrize("extra", [(), ("read-table",), ("read-letter",), ("read-table", "read-letter")])
+@pytest.mark.parametrize("extra", [(), ("read-letter",)])
 def test_the_report_can_be_opened_and_finished_at_every_stage_it_waits_at(form, stage, extra):
     """Whatever else was read, and after a talk that was broken off: nothing but the five tablets is asked for."""
     g = sent(form)
@@ -249,30 +257,9 @@ def test_the_report_can_be_opened_and_finished_at_every_stage_it_waits_at(form, 
     assert g.stage(MN05) == 90
 
 
-def test_nobody_goes_on_from_the_fifth_tablet_without_its_words_or_gets_out_again_the_way_they_came():
-    from tools.playtest import dungeon as D
-    rec = R.load(REPO / "newworld/story/quests/main/mn05.yaml")
-    g = R.Game(rec, pages=D.pages_for(rec))
-    g.s["stage"], g.s["done"], g.s["at"] = 65, [0, 10, 20, 25, 30, 40, 50, 55, 60, 65], "outpost-9-m85"
-    w = g.walk()
-    w.enter()
-    hall = next(i for i, s in enumerate(w.stops, 1) if D.part(s, MN05).get("enters") == "mark.mn05.hall")
-    w.s["at"] = hall
-    g.do("look")
-    assert g.s["stage"] == 65 and not g.walk().shut()
-    g.do("try 'the two who stand'")
-    g.do("read tablet of the warriors")
-    assert g.s["stage"] == 70
-    g.s["pending"] = []
-    assert "shut behind you" in g.do("leave") and g.walk().s["in"]
-    w.s["at"] = hall - 1                        # and somebody who never went in can walk out
-    assert "shut behind you" not in g.do("leave")
-
-
 def test_what_the_page_alone_shows_can_be_looked_at_and_what_the_record_places_can_be_read_and_stolen():
-    from tools.playtest import dungeon as D
     q = R.load(REPO / "newworld/story/quests/main/mn05.yaml")
-    g = R.Game(q, pages=D.pages_for(q))
+    g = R.Game(q)
     g.begin()
     g.s.update(stage=25, pending=None, questions=None)
     shelf = [f"thing.mn05.shelf-drink-{n}" for n in (1, 2, 3)]
@@ -281,15 +268,10 @@ def test_what_the_page_alone_shows_can_be_looked_at_and_what_the_record_places_c
         assert "Added: Ale" in g.c_take("Ale unseen")
     assert g.holds({"hasKind": ["alcohol", 3]})                         # nobody without gold is stuck
     assert "sells:" in g.c_talk("Hums-at-Dusk")
-    g.s["at"] = "outpost-9-m85"
-    w = g.walk()
-    w.s["in"] = True
-    w.s["at"] = 1
-    assert g._came("mark.mn05.front")
-    for n, thing, words in ((2, "keepers' slab", "Leave your sandals"), (6, "notebook", "make my drawing of the pool"), (14, "scroll", "No more pupils come")):
-        w.s["at"] = n
-        assert words in g.c_read(thing)
-    assert "nothing" in g.c_use("chest").lower() and "There is no" in g.c_use("piano")
+    h = house(q)
+    assert h._came("mark.mn05.front")
+    h.walk().s["at"] = 2
+    assert "nothing" in h.c_use("chest").lower() and "There is no" in h.c_use("piano")
     assert g.apply([{"setFactionRank": ["faction.toh-reel-ka-contact", 0]}]) == []
     g.s["stage"] = 10                                                   # nobody is offered an answer before its question
     nesh = "npc.mn.nesh-deeka"

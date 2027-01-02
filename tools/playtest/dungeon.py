@@ -14,7 +14,6 @@ says the other's half, and the words that a person speaks or a thing has written
       notYet:
       - {what: "What the seal is.", words: ["seal is", "made of the seal"]}                            any of these words would give it away
       differs: ["what may differ because of something the player did earlier"]
-      shutsBehind: {past: mark.x, when: {flag: [flag.x, true]}}    # from that spot on nobody can go back out, only on
 
     quest: { "<quest id>": {                  on a stop of the page
       stage: 30,                              the quest reaches this stage here (a list when it's more than one)
@@ -331,11 +330,6 @@ class Walk:
     def has(self, ref) -> bool:
         return self.s["in"] and ref in (part(self.stop, self.g.R.id).get("has") or [])
 
-    def past(self, ref) -> bool:
-        """Whether the player has gone past the place where `ref` stands: it has been shown as it goes, or lies behind them."""
-        n = next((i for i, s in enumerate(self.stops, 1) if ref in (part(s, self.g.R.id).get("has") or [])), None)
-        return self.s["in"] and n is not None and (self.s["at"] > n or self.s["at"] == n and str(n) in self.s["tried"])
-
     def reads(self, arg) -> str | None:
         """The words of something here that only the page has: nothing of the quest's waits on it."""
         want = arg.strip().strip("'\"").lower().removeprefix("the ")
@@ -348,12 +342,6 @@ class Walk:
         if want and self.s["in"] and re.search(rf"\b{re.escape(want[-1])}", shown(self.stop).lower()):
             return f"The {' '.join(want)} is here. You look it over, and there's no more to it than you've been told. Nothing of your quest's is in it."
         return None
-
-    def shut(self) -> bool:
-        """Whether the way back out is gone: the player is at or past the spot that the sheet's `shutsBehind` names, and its condition holds."""
-        b = self.row.get("shutsBehind") or {}
-        n = next((i for i, s in enumerate(self.stops, 1) if part(s, self.g.R.id).get("enters") == b.get("past")), None) if b else None
-        return n is not None and self.s["in"] and self.s["at"] >= n and self.g.holds(b.get("when"))
 
     def sides(self) -> list[int]:
         """The side branches that hang on the place the player stands in."""
