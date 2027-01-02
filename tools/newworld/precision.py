@@ -34,6 +34,7 @@ REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "newworld/sources/precision"
 MEASURED = SRC / "measured.json"
 BLOCKS = SRC / "blocks.json"
+BOSSES = SRC / "bosses.json"
 DEPS = REPO / "mods/dependencies.json"
 TOML_PATH = "SKSE/Plugins/Precision/Precision_Argonia.toml"
 WORLD = "ArgoniaNewWorld.esm"
@@ -231,6 +232,8 @@ def render(blocks: dict) -> str:
     """The toml of every block of blocks.json, in Precision_base.toml's own layout."""
     out = [l for l in blocks.get("header", [])]
     for b in blocks["blocks"]:
+        if not b["bptd"]:                        # a boss's own, waiting for the record that it will be named to
+            continue
         out.append("")
         out += [f"# {ln}" for ln in b["about"]]
         out.append("[[AttackDefinitions]]")
@@ -244,7 +247,7 @@ def render(blocks: dict) -> str:
             for c in a["collisions"]:
                 out.append("        [[AttackDefinitions.Attacks.Collisions]]")
                 out.append(f'            NodeName = "{c["node"]}"')
-                for k in ("ID", "Radius", "Length", "Scale", "RadiusMult", "LengthMult"):
+                for k in ("ID", "Length", "Scale", "RadiusMult", "LengthMult"):
                     if k in c:
                         out.append(f"            {k} = {c[k]}")
                 for k in ("Rotation", "Translation"):
@@ -255,6 +258,43 @@ def render(blocks: dict) -> str:
 
 
 SPECIAL_NODES = {"WEAPON", "SHIELD"}     # Precision's own names for the held weapon and shield (Precision_base.toml)
+
+
+def misfit(block: str, c: dict, bone: dict | None, where: str) -> list[str]:
+    """What is wrong with the bone a collision hangs on."""
+    if c["node"] in SPECIAL_NODES:
+        return []
+    if bone is None:
+        return [f"{block}: bone {c['node']!r} not in {where}"]
+    if bone["shape"] != "bhkCapsuleShape" and "RadiusMult" not in c:
+        return [f"{block}: bone {c['node']!r} of {where} has no capsule ({bone['shape']}) and the block sets no RadiusMult: a ball of 4.8 units"]
+    return []
+
+
+def boss_faults(meas: dict, blocks: dict) -> list[str]:
+    """Each boss of bosses.json is measured, every one of its blows is in its block, in Precision's base file or said to be an area
+    attack, and each bone of its block is its own."""
+    bad, by_id = [], {b["id"]: b for b in blocks["blocks"]}
+    rows = json.loads(BOSSES.read_text())["bosses"]
+    for row in rows:
+        m = meas.get("bosses", {}).get(row["id"])
+        if m is None or m["actor"] != row["actor"]:
+            bad.append(f"{row['id']}: not measured (precision_fit measure)")
+            continue
+        b = by_id.get(row["block"]) if "block" in row else next((b for b in blocks["blocks"] if m["bptd"] in b["bptd"]), None)
+        if "block" in row and b is None:
+            bad.append(f"{row['id']}: no block {row['block']}")
+            continue
+        named = {e for a in (b or {"attacks": []})["attacks"] for e in a["events"]} | set(row.get("area", [])) | (set() if "block" in row else set(meas["base"].get(m["bptd"], [])))
+        gone = [e for e in m["events"] if e not in named]
+        if gone:
+            bad.append(f"{row['id']} ({m['race']}): blows in no block and not said to be over an area: {', '.join(gone)}")
+        for a in (b or {"attacks": []})["attacks"]:
+            if set(a["events"]) & set(m["events"]):
+                for c in a["collisions"]:
+                    bad += misfit(b["id"], c, meas["boss_skeletons"][m["skeleton"]].get(c["node"]), f"{m['skeleton']} ({row['id']})")
+    own = {r["block"] for r in rows if "block" in r}
+    return bad + [f"{b['id']}: a block that waits is no boss's" for b in blocks["blocks"] if not b["bptd"] and b["id"] not in own]
 
 
 def faults(meas: dict, blocks: dict, toml_text: str | None = None) -> list[str]:
@@ -284,9 +324,11 @@ def faults(meas: dict, blocks: dict, toml_text: str | None = None) -> list[str]:
             gone = [e for e in race["events"] if e not in named]
             if gone:
                 bad.append(f"{kind} ({rn}, body part data {k}): attacks in no block: {', '.join(gone)}")
+    own = {r["block"]: r["id"] for r in json.loads(BOSSES.read_text())["bosses"] if "block" in r}
     for b in blocks["blocks"]:
         rs = {rn: r for rn, r in meas["races"].items() if r["bptd"] in b["bptd"]}
         evs = set().union(*(set(r["events"]) for r in rs.values())) if rs else set()
+        evs |= set(meas.get("bosses", {}).get(own.get(b["id"]), {}).get("events", []))
         for a in b["attacks"]:
             swing = a.get("swing", "weaponSwing")
             for e in a["events"]:
@@ -298,15 +340,14 @@ def faults(meas: dict, blocks: dict, toml_text: str | None = None) -> list[str]:
                 if swing not in r["swing"]:
                     bad.append(f"{b['id']}: {rn}'s behaviour carries no {swing} event")
                 for c in a["collisions"]:
-                    if c["node"] in SPECIAL_NODES:
-                        continue
                     for sk in r["skeletons"]:
-                        bone = meas["skeletons"][sk].get(c["node"])
-                        if bone is None:
-                            bad.append(f"{b['id']}: bone {c['node']!r} not in {sk} ({rn})")
-                        elif bone["shape"] != "bhkCapsuleShape" and not ("Radius" in c and "Length" in c):
-                            bad.append(f"{b['id']}: bone {c['node']!r} of {sk} has no capsule ({bone['shape']}) "
-                                       "and the block sets no Radius and Length")
+                        bad += misfit(b["id"], c, meas["skeletons"][sk].get(c["node"]), f"{sk} ({rn})")
+            if len(a["collisions"]) > 1 and not all("ID" in c for c in a["collisions"]):
+                bad.append(f"{b['id']}: {a['events'][0]} has several shapes and one without an ID: each would strike by itself, so one blow lands twice")
+            bad += [f"{b['id']}: {a['events'][0]}, {c['node']}: Radius never widens a shape (PrecisionHandler.cpp); write RadiusMult, by precision_fit" for c in a["collisions"] if "Radius" in c]
+        if not b["bptd"] and not b.get("waits"):
+            bad.append(f"{b['id']}: names no body part data and doesn't say what it waits for")
+    bad += boss_faults(meas, blocks)
     if toml_text is not None:
         if toml_text != render(blocks):
             bad.append(f"the precision row's {TOML_PATH} is not blocks.json rendered (run `write`)")
@@ -344,6 +385,8 @@ def main(argv: list[str]) -> int:
         if not a.audit:
             ap.error("measure needs --audit (the anim audit's --json report)")
         m = measure(a.esm, a.audit, a.placed)
+        old = json.loads(MEASURED.read_text())
+        m |= {k: old[k] for k in ("bosses", "boss_skeletons") if k in old}     # precision_fit's, by name
         SRC.mkdir(parents=True, exist_ok=True)
         MEASURED.write_text(json.dumps(m, indent=1, sort_keys=True) + "\n")
         print(f"measured: {len(m['kinds'])} kinds, {len(m['races'])} races, {len(m['skeletons'])} skeletons")

@@ -366,8 +366,8 @@ So the fight is this: fight it in the dark half. When the stone sways, run behin
 
 | Attack | In the file | What you see first | What answers it | What you get for it |
 |---|---|---|---|---|
-| Two bites, left and right | Attack1 and Attack2, 20 each | It growls and turns its head | Step back, staying in the dark | It has followed you into the dark. The next blow counts three times |
-| A slash in front | AttackLeft2, 32 | It lifts a foot | Step to its side | A second and a half at its flank, for one blow |
+| Two bites, one straight down in front of it and one swung across | Attack1 and Attack2, 20 each | It growls and lifts its head, or turns it aside | Step back, staying in the dark | It has followed you into the dark. The next blow counts three times |
+| Two slashes in front, with the left forefoot and then the right | AttackLeft2, 32 | It lifts its left foot | Step to its side | A second and a half at its flank, for one blow |
 | A slash to either side | AttackLeft1 and AttackRight1, 32 each | It turns its shoulder to you | Stand behind the back leg | The same. Nothing of its set reaches behind it, so one more blow if you stay there |
 | A short lunge | ForwardPowerShort, no blow in the file | It sinks down | Put a stone between you | It stops against the stone. Two blows while it draws back |
 | A long lunge | ForwardPower, no blow in the file | It sinks down and draws back | The same | The same. Or it has come right through into the dark.  |

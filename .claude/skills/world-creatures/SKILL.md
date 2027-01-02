@@ -106,6 +106,28 @@ aggression, confidence, assistance, ring, factions and packages and changes none
 - A look added to a people group in `bindings.json` is first checked by `python3 -m tools.newworld.ecology.looks audit`
   (aggression above 0, no `Warehouse*` or `Test*` editor id).
 
+## Where a creature's blows land
+
+Precision makes a bite, a claw or a tail hurt only where that part of the body reaches. It picks a block by the body part data of the
+creature's race and by the name of the attack. Our blocks are `newworld/sources/precision/blocks.json`, one a kind of body, written into the
+Precision row by `tools/newworld/precision.py write`. `precision measure` reads every placed kind; a boss or a creature of a quest gets a row
+in `bosses.json` and is read by name with `precision_fit measure`.
+
+1. Find what each attack strikes with in its own animation: the bones that swing while the blow is out (`tools/newworld/hkanim.py` reads the
+   clip and its `weaponSwing` times). An attack's name says nothing: the sabre cat's `AttackRight1` is its left paw.
+2. See whether those bones carry flesh in this creature (`precision_fit bones <boss>`). A creature that borrows a body often wears nothing on
+   the bone that its owner bites with.
+3. Lay each shape on the flesh, from the mesh's own points: `precision_fit.wanted`, or `lay` between two points. A shape is its bone's
+   capsule multiplied, or a ball of 4.8 units where the bone has none, so its width is `RadiusMult`. `Radius` only shortens it.
+   `precision_fit show <boss>` says how much of the flesh is inside.
+4. Give every shape of one swing the same `ID`, or the blow lands once for each shape. Where the animation swings one limb and then another,
+   each limb has its own number. Where it swings the same limb twice, one shape without an `ID` may land both times.
+5. An attack over an area (a breath, a cloud, a stamp) stays in no block and is listed in the boss's `area`.
+6. A creature whose flesh asks for other bones than its body's kind gets its own copy of the body part data and its own block. A block whose
+   copy isn't made yet says what it waits for (`waits`) and isn't written into the row.
+
+`precision check` refuses a bone that isn't there, a shape with no width, a blow without a shared `ID` and a boss's attack that nobody placed.
+
 ## The name it shows
 
 A creature's shown name is one row: `shown_name` (and `shown_replaces`, the author's word it replaces) on the kind in

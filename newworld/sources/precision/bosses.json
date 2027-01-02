@@ -1,0 +1,15 @@
+{
+ "about": "The creatures chosen as bosses and minibosses by the dungeon designs that are signed off, and the hydra of main quest 18 (docs/phases/next-big-session.md, section 2). `python -m tools.newworld.precision_fit measure` reads each by name, wherever it stands, into measured.json, and `precision check` holds it to its block. `block` is the block of its own body part data, where the one of its body's kind doesn't fit its flesh. `area` lists the attacks that are meant to cover an area and are left to the game.",
+ "bosses": [
+  {"id": "xalbok-wamasu", "label": "The wamasu of Xal-Bok", "actor": "000823:King of the Murkmire.esp"},
+  {"id": "xalbok-slime", "label": "The slime of Xal-Bok", "actor": "051BC0:King of the Murkmire.esp", "block": "slime"},
+  {"id": "gemin-centipede", "label": "The giant centipede of the Vaults of Gemin", "actor": "000B32:King of the Murkmire.esp"},
+  {"id": "spire-sunfed", "label": "The Sunfed of Sunstone Spire", "actor": "000803:BirbWalker21_Megalania.esp"},
+  {"id": "root-kept-one", "label": "The Kept One of the Bled Root", "actor": "309DD1:King of the Murkmire.esp", "area": ["AttackStartHowlExplode"]},
+  {"id": "hydra-1", "label": "The hydra, first stage", "actor": "000803:Hydra.esp", "archive": {"mod": "hydra-skinwalker", "name": "63082-*", "file": "Hydra.esp"}, "block": "hydra-1"},
+  {"id": "hydra-2", "label": "The hydra, second stage", "actor": "000811:Hydra.esp", "archive": {"mod": "hydra-skinwalker", "name": "63082-*", "file": "Hydra.esp"}, "block": "hydra-2"},
+  {"id": "hydra-3", "label": "The hydra, third stage", "actor": "00081B:Hydra.esp", "archive": {"mod": "hydra-skinwalker", "name": "63082-*", "file": "Hydra.esp"}, "block": "hydra-3"},
+  {"id": "hydra-4", "label": "The hydra, last stage", "actor": "00084A:Hydra.esp", "archive": {"mod": "hydra-skinwalker", "name": "63082-*", "file": "Hydra.esp"}, "block": "hydra-4"},
+  {"id": "hydra-head", "label": "The hydra's severed heads", "actor": "000825:Hydra.esp", "archive": {"mod": "hydra-skinwalker", "name": "63082-*", "file": "Hydra.esp"}, "block": "hydra-head"}
+ ]
+}

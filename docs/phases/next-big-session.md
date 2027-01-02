@@ -63,22 +63,22 @@ Ordered by the owner on 2026-12-30, in chat: "for whatever ones we choose (inclu
 
 ### What is there today
 
-Our own file for Precision, `SKSE/Plugins/Precision/Precision_Argonia.toml`, is written from `newworld/sources/precision/blocks.json` by `tools/newworld/precision.py`. It has 21 blocks, one for each kind of body. Precision picks a block by the body part data
-of the creature's race and by the name of the attack. An attack that no block names falls back on the game's own way of hitting (the tool's docstring gives the source). `measured.json` holds only creatures that are **placed in the world**, so one used only by a quest or a dungeon has not been looked at.
+Our own file for Precision, `SKSE/Plugins/Precision/Precision_Argonia.toml`, is written from `newworld/sources/precision/blocks.json` by `tools/newworld/precision.py`. It has one block for each kind of body. Precision picks a block by the body part data of the creature's race and by the name of the attack. An attack that no block names falls back on the game's own way of hitting (the tool's docstring gives the source). `measured.json` holds the creatures placed in the world and, by name, the bosses of `bosses.json`. How a blow's shape is laid on the flesh is in [world-creatures](../../.claude/skills/world-creatures/SKILL.md), "Where a creature's blows land".
 
-| Creature | Read from `measured.json` and `blocks.json`, 2026-12-30 |
+| Boss | Its blows |
 |---|---|
-| Hydra (`hydra-skinwalker`, main quest 18: four phases and the severed heads) | **Not there.** Its meshes, sounds and one script are on the build machine and its plugin, `Hydra.esp`, was not found there on 2026-12-30 ([measured](../research/dungeon-design/v2/skyrim-measured.md), section 7), though main quest 18 cites its records. The whole disk was searched the same day: the plugin and its archive are gone, and only the loose files are left, with no behaviour file among them. So download the mod again first (Nexus 63082, version 1.4, row `hydra-skinwalker` in `mods/dependencies.json`), as main quest 18 needs its records too, then measure its race, attacks and skeletons. Its skeleton lies in a folder of the frostbite spider's name and the severed head's in one of the chaurus's. Do this one first |
-| Kraken; kraken and leviathan young | their bodies have a block (`spider`; `fish`) |
-| Crocodiles, wamasu, miregaunts, rootworm, giant snake, leeches, snails, lamia, swamp leviathan | their bodies have a block |
-| Anything taken from a mod we do not hold yet (plesiosaurs, for instance) | not measured until the mod is in |
+| The wamasu of Xal-Bok; the Sunfed of Sunstone Spire | the block `sabrecat`, each blow on the jaws or the forefeet that its animation swings |
+| The slime of Xal-Bok and of the Bled Root | its own block, `slime`, which waits for the copy of the body part data that its race will carry |
+| The giant centipede of the Vaults of Gemin | the block `chaurus`: head and pincers |
+| The Kept One of the Bled Root | Precision's own werewolf file covers every blow. Its howl is an area attack |
+| The hydra of main quest 18, its four stages and its severed heads | five blocks of its own, which wait for main quest 18's records. Its clouds, spit, fumes and spray are area attacks |
 
-Having a block is not proof that it fits. Several creatures share one, and a boss is often made bigger. Section 7 of the same page gives each big creature's size, attack names, blow and stored reach, 81 of them. Some reaches are far too short for the body: the Leviathan is 19 m long with a reach of 0.9 m and a blow of 5, copied from the slaughterfish. For each boss set the race's reach and blow by hand, and try from how far off it starts an attack.
+Section 7 of [the measurements](../research/dungeon-design/v2/skyrim-measured.md) gives each big creature's size, attack names, blow and stored reach. Some reaches are far too short for the body. For each boss the race's reach and blow are set by hand, and how far off it starts an attack is tried.
 
 ### The work
 
 1. Take the list of bosses from the dungeon designs he has signed off, with the hydra. Do not do creatures nobody has chosen.
-2. Measure each one's race, attack names and skeleton. `precision measure` reads placed kinds, so give it a way to take named quest and dungeon creatures as well.
+2. Measure each one's race, attack names and skeleton: a row in `bosses.json`, then `python -m tools.newworld.precision_fit measure`.
 3. For each attack, say whether it is a blow of the body or an area attack. Give the blows their bones in a block. Leave area attacks out and list them in the block's `about`, so that nobody adds them later as a gap.
 4. Where a boss shares body part data with an ordinary creature and needs other bones, give it its own copy of the data, as the giant snake has.
 5. Where a boss's level is a multiple of the player's (many are, in the same section), give it a fixed one from its danger band ([0035](../decisions/0035-nothing-is-levelled-against-the-player.md)).

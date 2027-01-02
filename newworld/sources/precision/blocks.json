@@ -140,18 +140,34 @@
       "attackStart_AttackLeft1",
       "attackStart_AttackRight1",
       "attackStart_ForwardPowerLarge",
-      "attackStart_ForwardPowerShort",
+      "attackStart_ForwardPowerShort"
+     ],
+     "collisions": [
+      {
+       "node": "Boar_Head",
+       "ID": 1,
+       "Scale": 1.5
+      },
+      {
+       "node": "Boar_Jaw1",
+       "ID": 1,
+       "Translation": [
+        20.8,
+        2.8,
+        -3.8
+       ],
+       "RadiusMult": 2.71
+      }
+     ]
+    },
+    {
+     "events": [
       "attackStart_StandingPower"
      ],
      "collisions": [
       {
        "node": "Boar_Head",
        "Scale": 1.5
-      },
-      {
-       "node": "Boar_Jaw1",
-       "Radius": 8,
-       "Length": 20
       }
      ]
     }
@@ -178,13 +194,23 @@
      "collisions": [
       {
        "node": "SlaughterfishHead",
-       "Radius": 10,
-       "Length": 25
+       "ID": 1,
+       "Translation": [
+        -0.2,
+        8.8,
+        -3.8
+       ],
+       "RadiusMult": 2.08
       },
       {
        "node": "SlaughterfishJaw",
-       "Radius": 8,
-       "Length": 20
+       "ID": 1,
+       "Translation": [
+        10.8,
+        -0.2,
+        -3.8
+       ],
+       "RadiusMult": 1.67
       }
      ]
     }
@@ -212,12 +238,29 @@
      "collisions": [
       {
        "node": "Horker_Head01",
+       "ID": 1,
        "Scale": 1.5
       },
       {
        "node": "Horker_JawBone",
-       "Radius": 12,
-       "Length": 20
+       "ID": 1,
+       "Translation": [
+        -0.2,
+        -0.2,
+        12.2
+       ],
+       "RadiusMult": 2.5
+      },
+      {
+       "node": "Horker_Neck3",
+       "ID": 1,
+       "LengthMult": 0.07,
+       "Translation": [
+        0.0,
+        20.4,
+        3.4
+       ],
+       "RadiusMult": 1.56
       }
      ]
     }
@@ -248,12 +291,18 @@
      "collisions": [
       {
        "node": "Canine_Head",
+       "ID": 1,
        "Scale": 1.5
       },
       {
        "node": "Canine_JawBone",
-       "Radius": 8,
-       "Length": 18
+       "ID": 1,
+       "Translation": [
+        -0.2,
+        2.8,
+        10.2
+       ],
+       "RadiusMult": 2.5
       }
      ]
     },
@@ -265,10 +314,12 @@
      "collisions": [
       {
        "node": "Canine_Head",
+       "ID": 1,
        "Scale": 1.5
       },
       {
        "node": "Canine_LFrontLegPalm",
+       "ID": 1,
        "Scale": 2
       }
      ]
@@ -281,10 +332,12 @@
      "collisions": [
       {
        "node": "Canine_Head",
+       "ID": 1,
        "Scale": 1.5
       },
       {
        "node": "Canine_RFrontLegPalm",
+       "ID": 1,
        "Scale": 2
       }
      ]
@@ -299,25 +352,126 @@
    ],
    "about": [
     "Stalker cat, megalania, wamasu, swamp leviathan (sabre cat body part data): bites on the head and jaw,",
-    "paw swipes on the hand and forearm of their side."
+    "paw swipes on the hand and forearm of their side.",
+    "Each blow's bones are those its own animation swings: AttackLeft1 and AttackLeft2 swing the left paw and then the right,",
+    "AttackRight1 the left paw, AttackRight2 the right paw twice, the pounces the whole front. Nothing strikes with the tail."
    ],
    "attacks": [
     {
      "events": [
-      "attackStart_Attack1",
-      "attackStart_Attack2",
+      "attackStart_Attack1"
+     ],
+     "collisions": [
+      {
+       "node": "Sabrecat_Head [Head]",
+       "ID": 1,
+       "Scale": 1.5
+      },
+      {
+       "node": "Sabrecat_Head[jaw]",
+       "ID": 1,
+       "Rotation": [
+        -92.3,
+        -8.5,
+        16.9
+       ],
+       "LengthMult": 8.84,
+       "Translation": [
+        15.2,
+        -10.2,
+        -0.0
+       ],
+       "RadiusMult": 4.79
+      },
+      {
+       "node": "Sabrecat_RightHand[RHnd]",
+       "ID": 1,
+       "LengthMult": 0.82,
+       "Translation": [
+        7.7,
+        4.8,
+        -2.2
+       ],
+       "RadiusMult": 2.66
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_Attack2"
+     ],
+     "collisions": [
+      {
+       "node": "Sabrecat_Head [Head]",
+       "ID": 1,
+       "Scale": 1.5
+      },
+      {
+       "node": "Sabrecat_Head[jaw]",
+       "ID": 1,
+       "Rotation": [
+        -92.3,
+        -8.5,
+        16.9
+       ],
+       "LengthMult": 8.84,
+       "Translation": [
+        15.2,
+        -10.2,
+        -0.0
+       ],
+       "RadiusMult": 4.79
+      }
+     ]
+    },
+    {
+     "events": [
       "attackStart_ForwardPower",
       "attackStart_ForwardPowerShort"
      ],
      "collisions": [
       {
        "node": "Sabrecat_Head [Head]",
+       "ID": 1,
        "Scale": 1.5
       },
       {
        "node": "Sabrecat_Head[jaw]",
-       "Radius": 10,
-       "Length": 20
+       "ID": 1,
+       "Rotation": [
+        -92.3,
+        -8.5,
+        16.9
+       ],
+       "LengthMult": 8.84,
+       "Translation": [
+        15.2,
+        -10.2,
+        -0.0
+       ],
+       "RadiusMult": 4.79
+      },
+      {
+       "node": "Sabrecat_LeftHand[LHnd]",
+       "ID": 1,
+       "LengthMult": 0.85,
+       "Translation": [
+        7.6,
+        4.2,
+        2.8
+       ],
+       "RadiusMult": 2.66
+      },
+      {
+       "node": "Sabrecat_RightHand[RHnd]",
+       "ID": 1,
+       "LengthMult": 0.82,
+       "Translation": [
+        7.7,
+        4.8,
+        -2.2
+       ],
+       "RadiusMult": 2.66
       }
      ]
     },
@@ -329,25 +483,75 @@
      "collisions": [
       {
        "node": "Sabrecat_LeftHand[LHnd]",
-       "Scale": 2
+       "ID": 1,
+       "LengthMult": 0.85,
+       "Translation": [
+        7.6,
+        4.2,
+        2.8
+       ],
+       "RadiusMult": 2.66
       },
       {
-       "node": "Sabrecat_LeftForearm[LFar]"
+       "node": "Sabrecat_LeftForearm[LFar]",
+       "ID": 1,
+       "RadiusMult": 2.7
+      },
+      {
+       "node": "Sabrecat_RightHand[RHnd]",
+       "ID": 2,
+       "LengthMult": 0.82,
+       "Translation": [
+        7.7,
+        4.8,
+        -2.2
+       ],
+       "RadiusMult": 2.66
+      },
+      {
+       "node": "Sabrecat_RightForearm[RFar]",
+       "ID": 2,
+       "RadiusMult": 2.7
       }
      ]
     },
     {
      "events": [
-      "attackStart_AttackRight1",
+      "attackStart_AttackRight1"
+     ],
+     "collisions": [
+      {
+       "node": "Sabrecat_LeftHand[LHnd]",
+       "ID": 1,
+       "LengthMult": 0.85,
+       "Translation": [
+        7.6,
+        4.2,
+        2.8
+       ],
+       "RadiusMult": 2.66
+      },
+      {
+       "node": "Sabrecat_LeftForearm[LFar]",
+       "ID": 1,
+       "RadiusMult": 2.7
+      }
+     ]
+    },
+    {
+     "events": [
       "attackStart_AttackRight2"
      ],
      "collisions": [
       {
        "node": "Sabrecat_RightHand[RHnd]",
-       "Scale": 2
-      },
-      {
-       "node": "Sabrecat_RightForearm[RFar]"
+       "LengthMult": 0.82,
+       "Translation": [
+        7.7,
+        4.8,
+        -2.2
+       ],
+       "RadiusMult": 2.66
       }
      ]
     }
@@ -376,18 +580,33 @@
      "collisions": [
       {
        "node": "NPC Head [Head]",
-       "Radius": 14,
-       "Length": 20
+       "ID": 1,
+       "Translation": [
+        -0.2,
+        -0.2,
+        -3.8
+       ],
+       "RadiusMult": 2.92
       },
       {
        "node": "FangL[00]",
-       "Radius": 5,
-       "Length": 20
+       "ID": 1,
+       "Translation": [
+        3.8,
+        -0.2,
+        -3.8
+       ],
+       "RadiusMult": 2.08
       },
       {
        "node": "FangR[00]",
-       "Radius": 5,
-       "Length": 20
+       "ID": 1,
+       "Translation": [
+        3.8,
+        -0.2,
+        -3.8
+       ],
+       "RadiusMult": 2.08
       }
      ]
     },
@@ -420,10 +639,12 @@
      "collisions": [
       {
        "node": "ArmLClaw",
+       "ID": 1,
        "Scale": 1.5
       },
       {
        "node": "ArmRClaw",
+       "ID": 2,
        "Scale": 1.5
       }
      ]
@@ -438,7 +659,9 @@
    ],
    "about": [
     "Giant centipede, rootworm (chaurus body part data): bites and head bashes on the head capsule and pincers",
-    "(no capsule: sized from the hand capsule), chops and side swipes on the foreleg of their side."
+    "(no capsule: sized from the hand capsule), chops and side swipes on the foreleg of their side.",
+    "All of its blows, the chops and the sweeps to the side too, are made with the head: the bones its own animations swing.",
+    "ComboChop bites twice, so its one shape has no ID and may strike at each."
    ],
    "attacks": [
     {
@@ -449,52 +672,49 @@
       "AttackStart_LBite4",
       "AttackStart_RBite3",
       "AttackStart_LHeadBash",
-      "AttackStart_RHeadBash"
-     ],
-     "collisions": [
-      {
-       "node": "NPC Head [Head]",
-       "Scale": 1.2
-      },
-      {
-       "node": "Head[LeftPincher]",
-       "Radius": 5,
-       "Length": 20
-      },
-      {
-       "node": "Head[RightPincher]",
-       "Radius": 5,
-       "Length": 20
-      }
-     ]
-    },
-    {
-     "events": [
+      "AttackStart_RHeadBash",
       "AttackStart_LeftChop",
-      "AttackStart_LeftSide"
-     ],
-     "collisions": [
-      {
-       "node": "L UpperArm[LLar]"
-      },
-      {
-       "node": "L UpperArm[LHnd]",
-       "Scale": 2
-      }
-     ]
-    },
-    {
-     "events": [
+      "AttackStart_LeftSide",
       "AttackStart_RightChop",
       "AttackStart_RightSide"
      ],
      "collisions": [
       {
-       "node": "R UpperArm[RLar]"
+       "node": "NPC Head [Head]",
+       "ID": 1,
+       "RadiusMult": 1.7
       },
       {
-       "node": "R UpperArm[RHnd]",
-       "Scale": 2
+       "node": "Head[LeftPincher]",
+       "ID": 1,
+       "Rotation": [
+        85.2,
+        -23.8,
+        -24.6
+       ],
+       "LengthMult": 8.99,
+       "Translation": [
+        8.4,
+        -3.5,
+        -0.0
+       ],
+       "RadiusMult": 1.88
+      },
+      {
+       "node": "Head[RightPincher]",
+       "ID": 1,
+       "Rotation": [
+        85.2,
+        -23.8,
+        -24.6
+       ],
+       "LengthMult": 8.99,
+       "Translation": [
+        8.4,
+        -3.5,
+        -0.0
+       ],
+       "RadiusMult": 1.88
       }
      ]
     },
@@ -504,10 +724,8 @@
      ],
      "collisions": [
       {
-       "node": "L UpperArm[LLar]"
-      },
-      {
-       "node": "R UpperArm[RLar]"
+       "node": "NPC Head [Head]",
+       "RadiusMult": 1.7
       }
      ]
     }
@@ -535,14 +753,6 @@
       {
        "node": "ChaurusFlyerHead",
        "Scale": 2
-      },
-      {
-       "node": "ChaurusFlyerLArmPalm",
-       "Scale": 1.5
-      },
-      {
-       "node": "ChaurusFlyerRArmPalm",
-       "Scale": 1.5
       }
      ]
     }
@@ -569,13 +779,18 @@
      "collisions": [
       {
        "node": "IW Head",
-       "Radius": 10,
-       "Length": 25
-      },
-      {
-       "node": "IW Jaw",
-       "Radius": 6,
-       "Length": 15
+       "Rotation": [
+        -43.0,
+        -85.4,
+        46.2
+       ],
+       "LengthMult": 9.51,
+       "Translation": [
+        -43.8,
+        1.0,
+        -4.1
+       ],
+       "RadiusMult": 1.46
       }
      ]
     }
@@ -598,16 +813,20 @@
      ],
      "collisions": [
       {
-       "node": "NetchFrontLeftArm04"
+       "node": "NetchFrontLeftArm04",
+       "ID": 1
       },
       {
-       "node": "NetchFrontLeftArm05"
+       "node": "NetchFrontLeftArm05",
+       "ID": 1
       },
       {
-       "node": "NetchMidLeftArm04"
+       "node": "NetchMidLeftArm04",
+       "ID": 1
       },
       {
-       "node": "NetchMidLeftArm05"
+       "node": "NetchMidLeftArm05",
+       "ID": 1
       }
      ]
     },
@@ -617,16 +836,20 @@
      ],
      "collisions": [
       {
-       "node": "NetchFrontRightArm04"
+       "node": "NetchFrontRightArm04",
+       "ID": 1
       },
       {
-       "node": "NetchFrontRightArm05"
+       "node": "NetchFrontRightArm05",
+       "ID": 1
       },
       {
-       "node": "NetchMidRightArm04"
+       "node": "NetchMidRightArm04",
+       "ID": 1
       },
       {
-       "node": "NetchMidRightArm05"
+       "node": "NetchMidRightArm05",
+       "ID": 1
       }
      ]
     },
@@ -636,16 +859,20 @@
      ],
      "collisions": [
       {
-       "node": "NetchFrontLeftArm05"
+       "node": "NetchFrontLeftArm05",
+       "ID": 1
       },
       {
-       "node": "NetchFrontRightArm05"
+       "node": "NetchFrontRightArm05",
+       "ID": 1
       },
       {
-       "node": "NetchMidLeftArm05"
+       "node": "NetchMidLeftArm05",
+       "ID": 1
       },
       {
-       "node": "NetchMidRightArm05"
+       "node": "NetchMidRightArm05",
+       "ID": 1
       }
      ]
     }
@@ -674,12 +901,18 @@
      "collisions": [
       {
        "node": "HEAD",
+       "ID": 1,
        "Scale": 1.5
       },
       {
        "node": "Jaw",
-       "Radius": 6,
-       "Length": 12
+       "ID": 1,
+       "Translation": [
+        -0.2,
+        -3.2,
+        5.2
+       ],
+       "RadiusMult": 1.88
       }
      ]
     }
@@ -727,10 +960,12 @@
      "collisions": [
       {
        "node": "Mcrab_LClaw",
+       "ID": 1,
        "Scale": 1.2
       },
       {
        "node": "Mcrab_RClaw",
+       "ID": 2,
        "Scale": 1.2
       }
      ]
@@ -758,7 +993,19 @@
      ],
      "collisions": [
       {
-       "node": "Mammoth Head"
+       "node": "Mammoth Head",
+       "Rotation": [
+        -0.0,
+        0.0,
+        -3.1
+       ],
+       "LengthMult": 1.0,
+       "Translation": [
+        92.0,
+        24.7,
+        0.0
+       ],
+       "RadiusMult": 0.97
       }
      ]
     },
@@ -769,10 +1016,12 @@
      "collisions": [
       {
        "node": "Mammoth Front L Foot",
+       "ID": 1,
        "Scale": 1.5
       },
       {
        "node": "Mammoth Front R Foot",
+       "ID": 1,
        "Scale": 1.5
       }
      ]
@@ -818,10 +1067,12 @@
      "collisions": [
       {
        "node": "ElkLFrontHoof",
+       "ID": 1,
        "Scale": 2
       },
       {
        "node": "ElkRFrontHoof",
+       "ID": 1,
        "Scale": 2
       }
      ]
@@ -857,10 +1108,12 @@
      "collisions": [
       {
        "node": "Goat_LFrontLegPalm",
+       "ID": 1,
        "Scale": 2
       },
       {
        "node": "Goat_RFrontLegPalm",
+       "ID": 1,
        "Scale": 2
       }
      ]
@@ -884,10 +1137,12 @@
      "collisions": [
       {
        "node": "NPC L Hand [LHnd]",
+       "ID": 1,
        "Scale": 2
       },
       {
-       "node": "NPC L Forearm [LLar]"
+       "node": "NPC L Forearm [LLar]",
+       "ID": 1
       }
      ]
     },
@@ -898,10 +1153,12 @@
      "collisions": [
       {
        "node": "NPC R Hand [RHnd]",
+       "ID": 1,
        "Scale": 2
       },
       {
-       "node": "NPC R Forearm [RLar]"
+       "node": "NPC R Forearm [RLar]",
+       "ID": 1
       }
      ]
     },
@@ -914,10 +1171,12 @@
      "collisions": [
       {
        "node": "NPC L Hand [LHnd]",
+       "ID": 1,
        "Scale": 2
       },
       {
        "node": "NPC R Hand [RHnd]",
+       "ID": 1,
        "Scale": 2
       }
      ]
@@ -941,10 +1200,12 @@
      "collisions": [
       {
        "node": "FireAtronach_L Hand [LHnd]",
+       "ID": 1,
        "Scale": 2
       },
       {
-       "node": "FireAtronach_L Forearm [LLar]"
+       "node": "FireAtronach_L Forearm [LLar]",
+       "ID": 1
       }
      ]
     },
@@ -955,10 +1216,12 @@
      "collisions": [
       {
        "node": "FireAtronach_R Hand [RHnd]",
+       "ID": 1,
        "Scale": 2
       },
       {
-       "node": "FireAtronach_R Forearm [RLar]"
+       "node": "FireAtronach_R Forearm [RLar]",
+       "ID": 1
       }
      ]
     },
@@ -970,10 +1233,12 @@
      "collisions": [
       {
        "node": "FireAtronach_L Hand [LHnd]",
+       "ID": 1,
        "Scale": 2
       },
       {
        "node": "FireAtronach_R Hand [RHnd]",
+       "ID": 1,
        "Scale": 2
       }
      ]
@@ -1000,17 +1265,21 @@
      "collisions": [
       {
        "node": "Wisp L Hand",
+       "ID": 1,
        "Scale": 2
       },
       {
-       "node": "Wisp L Forearm"
+       "node": "Wisp L Forearm",
+       "ID": 1
       },
       {
        "node": "Wisp R Hand",
+       "ID": 1,
        "Scale": 2
       },
       {
-       "node": "Wisp R Forearm"
+       "node": "Wisp R Forearm",
+       "ID": 1
       }
      ]
     }
@@ -1033,8 +1302,12 @@
      "collisions": [
       {
        "node": "Witchlight Body",
-       "Radius": 15,
-       "Length": 15
+       "Translation": [
+        -0.2,
+        -0.2,
+        -3.8
+       ],
+       "RadiusMult": 3.13
       }
      ]
     }
@@ -1121,6 +1394,1335 @@
         0,
         0
        ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slime",
+   "label": "The slime of Xal-Bok",
+   "bptd": [],
+   "waits": "Xal-Bok: the copy of the horker's body part data that its race will carry in our plugin",
+   "about": [
+    "The voriplasm's head and jaw bones carry none of its flesh: the front of it rides Horker_Neck3, Horker_Neck4 and Horker_Ribcage,",
+    "which its own animations throw forward in each of its blows."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "attackStart_Attack2",
+      "attackStart_AttackLeft1",
+      "attackStart_AttackLeft2",
+      "attackStart_AttackRight1",
+      "attackStart_ForwardPowerShort",
+      "attackStart_HorkerSwim"
+     ],
+     "collisions": [
+      {
+       "node": "Horker_Neck3",
+       "ID": 1,
+       "Rotation": [
+        -18.2,
+        -6.4,
+        106.3
+       ],
+       "LengthMult": 1.91,
+       "Translation": [
+        -13.4,
+        28.9,
+        8.9
+       ],
+       "RadiusMult": 3.72
+      },
+      {
+       "node": "Horker_Ribcage",
+       "ID": 1,
+       "Rotation": [
+        -34.5,
+        -84.4,
+        37.6
+       ],
+       "LengthMult": 22.71,
+       "Translation": [
+        -33.4,
+        5.7,
+        1.9
+       ],
+       "RadiusMult": 14.76
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hydra-1",
+   "label": "The hydra of main quest 18, stage 1",
+   "bptd": [],
+   "waits": "main quest 18: the copy of the spider's (the severed heads': the chaurus's) body part data that its races will carry in our plugin",
+   "about": [
+    "Stage 1, eight heads, and the small one on its chest. Its heads ride the ends of a spider's legs and arms, and nothing of it rides the spider's own head, so",
+    "each blow's shapes hang on the heads that its animation throws forward. ComboChop strikes with the right and then the left.",
+    "Left to the game, as attacks over an area: the cloud of HydraVenomScent round it, the spit of HydraPoisonSpit, the fumes of PoisonBiteFumes",
+    "(80 units round what it bit), the spray of HydraSpray, and the heads it calls."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "AttackStartLungeBite"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_L[04]",
+       "ID": 1,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -2.5,
+        -4.9,
+        54.1
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        14.0,
+        2.7,
+        0.8
+       ],
+       "RadiusMult": 7.72
+      },
+      {
+       "node": "Leg_L[14]",
+       "ID": 1,
+       "Rotation": [
+        -2.6,
+        -4.4,
+        60.9
+       ],
+       "LengthMult": 1.57,
+       "Translation": [
+        15.2,
+        5.2,
+        3.4
+       ],
+       "RadiusMult": 7.23
+      },
+      {
+       "node": "Leg_R[14]",
+       "ID": 1,
+       "Rotation": [
+        -2.2,
+        -5.1,
+        46.9
+       ],
+       "LengthMult": 2.58,
+       "Translation": [
+        6.6,
+        10.8,
+        0.8
+       ],
+       "RadiusMult": 7.7
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        17.7,
+        -7.5,
+        -134.7
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        33.9,
+        -18.3,
+        2.6
+       ],
+       "RadiusMult": 7.55
+      },
+      {
+       "node": "Leg_R[34]",
+       "ID": 1,
+       "Rotation": [
+        -3.4,
+        1.8,
+        -125.0
+       ],
+       "LengthMult": 1.45,
+       "Translation": [
+        26.6,
+        -13.2,
+        0.2
+       ],
+       "RadiusMult": 6.44
+      },
+      {
+       "node": "FangL[01]",
+       "ID": 1,
+       "Rotation": [
+        44.7,
+        88.2,
+        36.4
+       ],
+       "LengthMult": 3.56,
+       "Translation": [
+        18.2,
+        -0.4,
+        -2.5
+       ],
+       "RadiusMult": 1.23
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_ComboChop"
+     ],
+     "collisions": [
+      {
+       "node": "ArmR[01]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        -4.8,
+        -64.9
+       ],
+       "LengthMult": 2.43,
+       "Translation": [
+        32.5,
+        -12.8,
+        -0.4
+       ],
+       "RadiusMult": 3.11
+      },
+      {
+       "node": "Leg_R[34]",
+       "ID": 1,
+       "Rotation": [
+        -3.4,
+        1.8,
+        -125.0
+       ],
+       "LengthMult": 1.45,
+       "Translation": [
+        26.6,
+        -13.2,
+        0.2
+       ],
+       "RadiusMult": 6.44
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -2.5,
+        -4.9,
+        54.1
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        14.0,
+        2.7,
+        0.8
+       ],
+       "RadiusMult": 7.72
+      },
+      {
+       "node": "ArmL[01]",
+       "ID": 2,
+       "Rotation": [
+        5.7,
+        -9.8,
+        -60.6
+       ],
+       "LengthMult": 1.84,
+       "Translation": [
+        30.1,
+        -6.4,
+        0.2
+       ],
+       "RadiusMult": 3.76
+      },
+      {
+       "node": "Leg_L[04]",
+       "ID": 2,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 2,
+       "Rotation": [
+        17.7,
+        -7.5,
+        -134.7
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        33.9,
+        -18.3,
+        2.6
+       ],
+       "RadiusMult": 7.55
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_LeftChop"
+     ],
+     "collisions": [
+      {
+       "node": "ArmL[01]",
+       "ID": 1,
+       "Rotation": [
+        5.7,
+        -9.8,
+        -60.6
+       ],
+       "LengthMult": 1.84,
+       "Translation": [
+        30.1,
+        -6.4,
+        0.2
+       ],
+       "RadiusMult": 3.76
+      },
+      {
+       "node": "Leg_L[04]",
+       "ID": 1,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -2.5,
+        -4.9,
+        54.1
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        14.0,
+        2.7,
+        0.8
+       ],
+       "RadiusMult": 7.72
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        17.7,
+        -7.5,
+        -134.7
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        33.9,
+        -18.3,
+        2.6
+       ],
+       "RadiusMult": 7.55
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_RightChop"
+     ],
+     "collisions": [
+      {
+       "node": "ArmR[01]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        -4.8,
+        -64.9
+       ],
+       "LengthMult": 2.43,
+       "Translation": [
+        32.5,
+        -12.8,
+        -0.4
+       ],
+       "RadiusMult": 3.11
+      },
+      {
+       "node": "Leg_R[34]",
+       "ID": 1,
+       "Rotation": [
+        -3.4,
+        1.8,
+        -125.0
+       ],
+       "LengthMult": 1.45,
+       "Translation": [
+        26.6,
+        -13.2,
+        0.2
+       ],
+       "RadiusMult": 6.44
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        17.7,
+        -7.5,
+        -134.7
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        33.9,
+        -18.3,
+        2.6
+       ],
+       "RadiusMult": 7.55
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -2.5,
+        -4.9,
+        54.1
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        14.0,
+        2.7,
+        0.8
+       ],
+       "RadiusMult": 7.72
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_Bite1",
+      "attackStart_Bite2",
+      "bashStart"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        17.7,
+        -7.5,
+        -134.7
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        33.9,
+        -18.3,
+        2.6
+       ],
+       "RadiusMult": 7.55
+      },
+      {
+       "node": "Leg_R[34]",
+       "ID": 1,
+       "Rotation": [
+        -3.4,
+        1.8,
+        -125.0
+       ],
+       "LengthMult": 1.45,
+       "Translation": [
+        26.6,
+        -13.2,
+        0.2
+       ],
+       "RadiusMult": 6.44
+      },
+      {
+       "node": "Leg_L[04]",
+       "ID": 1,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "FangL[01]",
+       "ID": 1,
+       "Rotation": [
+        44.7,
+        88.2,
+        36.4
+       ],
+       "LengthMult": 3.56,
+       "Translation": [
+        18.2,
+        -0.4,
+        -2.5
+       ],
+       "RadiusMult": 1.23
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hydra-2",
+   "label": "The hydra of main quest 18, stage 2",
+   "bptd": [],
+   "waits": "main quest 18: the copy of the spider's (the severed heads': the chaurus's) body part data that its races will carry in our plugin",
+   "about": [
+    "Stage 2, six heads: the two on the arms are gone. Its heads ride the ends of a spider's legs and arms, and nothing of it rides the spider's own head, so",
+    "each blow's shapes hang on the heads that its animation throws forward. ComboChop strikes with the right and then the left.",
+    "Left to the game, as attacks over an area: the cloud of HydraVenomScent round it, the spit of HydraPoisonSpit, the fumes of PoisonBiteFumes",
+    "(80 units round what it bit), the spray of HydraSpray, and the heads it calls."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "AttackStartLungeBite"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_L[04]",
+       "ID": 1,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -9.5,
+        4.9,
+        -125.9
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        32.8,
+        -23.2,
+        -1.9
+       ],
+       "RadiusMult": 7.72
+      },
+      {
+       "node": "Leg_L[14]",
+       "ID": 1,
+       "Rotation": [
+        -7.4,
+        4.4,
+        -119.1
+       ],
+       "LengthMult": 1.57,
+       "Translation": [
+        27.3,
+        -16.6,
+        1.5
+       ],
+       "RadiusMult": 7.23
+      },
+      {
+       "node": "Leg_R[14]",
+       "ID": 1,
+       "Rotation": [
+        -2.2,
+        -5.1,
+        46.9
+       ],
+       "LengthMult": 2.58,
+       "Translation": [
+        6.6,
+        10.8,
+        0.8
+       ],
+       "RadiusMult": 7.7
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      },
+      {
+       "node": "Leg_R[34]",
+       "ID": 1,
+       "Rotation": [
+        -3.4,
+        1.8,
+        -125.0
+       ],
+       "LengthMult": 1.45,
+       "Translation": [
+        26.6,
+        -13.2,
+        0.2
+       ],
+       "RadiusMult": 6.44
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_ComboChop"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_R[34]",
+       "ID": 1,
+       "Rotation": [
+        -3.4,
+        1.8,
+        -125.0
+       ],
+       "LengthMult": 1.45,
+       "Translation": [
+        26.6,
+        -13.2,
+        0.2
+       ],
+       "RadiusMult": 6.44
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -9.5,
+        4.9,
+        -125.9
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        32.8,
+        -23.2,
+        -1.9
+       ],
+       "RadiusMult": 7.72
+      },
+      {
+       "node": "Leg_L[04]",
+       "ID": 2,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 2,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_LeftChop"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_L[04]",
+       "ID": 1,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -9.5,
+        4.9,
+        -125.9
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        32.8,
+        -23.2,
+        -1.9
+       ],
+       "RadiusMult": 7.72
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_RightChop"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_R[34]",
+       "ID": 1,
+       "Rotation": [
+        -3.4,
+        1.8,
+        -125.0
+       ],
+       "LengthMult": 1.45,
+       "Translation": [
+        26.6,
+        -13.2,
+        0.2
+       ],
+       "RadiusMult": 6.44
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -9.5,
+        4.9,
+        -125.9
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        32.8,
+        -23.2,
+        -1.9
+       ],
+       "RadiusMult": 7.72
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_Bite1",
+      "attackStart_Bite2",
+      "bashStart"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      },
+      {
+       "node": "Leg_R[34]",
+       "ID": 1,
+       "Rotation": [
+        -3.4,
+        1.8,
+        -125.0
+       ],
+       "LengthMult": 1.45,
+       "Translation": [
+        26.6,
+        -13.2,
+        0.2
+       ],
+       "RadiusMult": 6.44
+      },
+      {
+       "node": "Leg_L[04]",
+       "ID": 1,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hydra-3",
+   "label": "The hydra of main quest 18, stage 3",
+   "bptd": [],
+   "waits": "main quest 18: the copy of the spider's (the severed heads': the chaurus's) body part data that its races will carry in our plugin",
+   "about": [
+    "Stage 3, three heads: the left front, the left back and the right front. Its heads ride the ends of a spider's legs and arms, and nothing of it rides the spider's own head, so",
+    "each blow's shapes hang on the heads that its animation throws forward. ComboChop strikes with the right and then the left.",
+    "Left to the game, as attacks over an area: the cloud of HydraVenomScent round it, the spit of HydraPoisonSpit, the fumes of PoisonBiteFumes",
+    "(80 units round what it bit), the spray of HydraSpray, and the heads it calls."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "AttackStartLungeBite"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_L[04]",
+       "ID": 1,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -2.5,
+        -4.9,
+        54.1
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        14.0,
+        2.7,
+        0.8
+       ],
+       "RadiusMult": 7.72
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_ComboChop"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -2.5,
+        -4.9,
+        54.1
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        14.0,
+        2.7,
+        0.8
+       ],
+       "RadiusMult": 7.72
+      },
+      {
+       "node": "Leg_L[04]",
+       "ID": 2,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 2,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_LeftChop"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_L[04]",
+       "ID": 1,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -2.5,
+        -4.9,
+        54.1
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        14.0,
+        2.7,
+        0.8
+       ],
+       "RadiusMult": 7.72
+      },
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_RightChop"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      },
+      {
+       "node": "Leg_R[04]",
+       "ID": 1,
+       "Rotation": [
+        -2.5,
+        -4.9,
+        54.1
+       ],
+       "LengthMult": 2.03,
+       "Translation": [
+        14.0,
+        2.7,
+        0.8
+       ],
+       "RadiusMult": 7.72
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_Bite1",
+      "attackStart_Bite2",
+      "bashStart"
+     ],
+     "collisions": [
+      {
+       "node": "Leg_L[34]",
+       "ID": 1,
+       "Rotation": [
+        3.1,
+        7.5,
+        45.3
+       ],
+       "LengthMult": 1.89,
+       "Translation": [
+        13.0,
+        2.8,
+        -1.3
+       ],
+       "RadiusMult": 7.55
+      },
+      {
+       "node": "Leg_L[04]",
+       "ID": 1,
+       "Rotation": [
+        1.2,
+        1.5,
+        77.5
+       ],
+       "LengthMult": 2.47,
+       "Translation": [
+        11.4,
+        13.3,
+        -0.6
+       ],
+       "RadiusMult": 7.74
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hydra-4",
+   "label": "The hydra of main quest 18, stage 4",
+   "bptd": [],
+   "waits": "main quest 18: the copy of the spider's (the severed heads': the chaurus's) body part data that its races will carry in our plugin",
+   "about": [
+    "Stage 4, no heads: it throws its body at you. Its heads ride the ends of a spider's legs and arms, and nothing of it rides the spider's own head, so",
+    "each blow's shapes hang on the heads that its animation throws forward. ComboChop strikes with the right and then the left.",
+    "Left to the game, as attacks over an area: the cloud of HydraVenomScent round it, the spit of HydraPoisonSpit, the fumes of PoisonBiteFumes",
+    "(80 units round what it bit), the spray of HydraSpray, and the heads it calls."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "AttackStartLungeBite"
+     ],
+     "collisions": [
+      {
+       "node": "[body]",
+       "Rotation": [
+        40.2,
+        -76.4,
+        -37.0
+       ],
+       "LengthMult": 4.96,
+       "Translation": [
+        20.9,
+        5.6,
+        57.9
+       ],
+       "RadiusMult": 1.0
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_ComboChop"
+     ],
+     "collisions": [
+      {
+       "node": "[body]",
+       "Rotation": [
+        40.2,
+        -76.4,
+        -37.0
+       ],
+       "LengthMult": 4.96,
+       "Translation": [
+        20.9,
+        5.6,
+        57.9
+       ],
+       "RadiusMult": 1.0
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_LeftChop"
+     ],
+     "collisions": [
+      {
+       "node": "[body]",
+       "Rotation": [
+        40.2,
+        -76.4,
+        -37.0
+       ],
+       "LengthMult": 4.96,
+       "Translation": [
+        20.9,
+        5.6,
+        57.9
+       ],
+       "RadiusMult": 1.0
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_RightChop"
+     ],
+     "collisions": [
+      {
+       "node": "[body]",
+       "Rotation": [
+        40.2,
+        -76.4,
+        -37.0
+       ],
+       "LengthMult": 4.96,
+       "Translation": [
+        20.9,
+        5.6,
+        57.9
+       ],
+       "RadiusMult": 1.0
+      }
+     ]
+    },
+    {
+     "events": [
+      "attackStart_Bite1",
+      "attackStart_Bite2",
+      "bashStart"
+     ],
+     "collisions": [
+      {
+       "node": "[body]",
+       "Rotation": [
+        40.2,
+        -76.4,
+        -37.0
+       ],
+       "LengthMult": 4.96,
+       "Translation": [
+        20.9,
+        5.6,
+        57.9
+       ],
+       "RadiusMult": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hydra-head",
+   "label": "The hydra's severed heads",
+   "bptd": [],
+   "waits": "main quest 18: the copy of the spider's (the severed heads': the chaurus's) body part data that its races will carry in our plugin",
+   "about": [
+    "The chaurus's body: the head and its one jaw carry the flesh, and each of its blows is made with them. ComboChop bites twice."
+   ],
+   "attacks": [
+    {
+     "events": [
+      "AttackStartLungeBite",
+      "AttackStart_LBite4",
+      "AttackStart_LHeadBash",
+      "AttackStart_LeftChop",
+      "AttackStart_LeftSide",
+      "AttackStart_RBite3",
+      "AttackStart_RHeadBash",
+      "AttackStart_RightChop",
+      "AttackStart_RightSide",
+      "attackStart_Bite1",
+      "attackStart_Bite2"
+     ],
+     "collisions": [
+      {
+       "node": "NPC Head [Head]",
+       "ID": 1,
+       "Rotation": [
+        -5.1,
+        -0.8,
+        169.8
+       ],
+       "LengthMult": 1.37,
+       "Translation": [
+        92.0,
+        -8.1,
+        -0.2
+       ],
+       "RadiusMult": 1.9
+      },
+      {
+       "node": "Head[LeftPincher]",
+       "ID": 1,
+       "Rotation": [
+        25.8,
+        -79.7,
+        -16.7
+       ],
+       "LengthMult": 9.36,
+       "Translation": [
+        13.1,
+        -4.2,
+        -6.1
+       ],
+       "RadiusMult": 2.71
+      }
+     ]
+    },
+    {
+     "events": [
+      "AttackStart_ComboChop"
+     ],
+     "collisions": [
+      {
+       "node": "NPC Head [Head]",
+       "Rotation": [
+        -5.1,
+        -0.8,
+        169.8
+       ],
+       "LengthMult": 1.37,
+       "Translation": [
+        92.0,
+        -8.1,
+        -0.2
+       ],
+       "RadiusMult": 1.9
       }
      ]
     }

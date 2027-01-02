@@ -79,6 +79,2930 @@
    "attackStartRightPower"
   ]
  },
+ "boss_skeletons": {
+  "Actors\\WerewolfBeast\\Character Assets\\skeleton.nif": {
+   ":488": {
+    "shape": null
+   },
+   ":489": {
+    "shape": null
+   },
+   "AnimObjectA": {
+    "shape": null
+   },
+   "AnimObjectB": {
+    "shape": null
+   },
+   "Belly": {
+    "shape": null
+   },
+   "Breast": {
+    "shape": null
+   },
+   "Breast P1": {
+    "shape": null
+   },
+   "Breast P2": {
+    "shape": null
+   },
+   "Breast P3": {
+    "shape": null
+   },
+   "Butt": {
+    "shape": null
+   },
+   "CME Body [Body]": {
+    "shape": null
+   },
+   "CME Camera3rd [Cam3]": {
+    "shape": null
+   },
+   "CME Genitals01 [Gen01]": {
+    "shape": null
+   },
+   "CME Genitals02 [Gen02]": {
+    "shape": null
+   },
+   "CME Genitals03 [Gen03]": {
+    "shape": null
+   },
+   "CME Genitals04 [Gen04]": {
+    "shape": null
+   },
+   "CME Genitals05 [Gen05]": {
+    "shape": null
+   },
+   "CME GenitalsBase [GenBase]": {
+    "shape": null
+   },
+   "CME GenitalsScrotum [GenScrot]": {
+    "shape": null
+   },
+   "CME L Calf [LClf]": {
+    "shape": null
+   },
+   "CME L Clavicle [LClv]": {
+    "shape": null
+   },
+   "CME L Finger00 [LF00]": {
+    "shape": null
+   },
+   "CME L Finger01 [LF01]": {
+    "shape": null
+   },
+   "CME L Finger10 [LF10]": {
+    "shape": null
+   },
+   "CME L Finger11 [LF11]": {
+    "shape": null
+   },
+   "CME L Finger20 [LF20]": {
+    "shape": null
+   },
+   "CME L Finger21 [LF21]": {
+    "shape": null
+   },
+   "CME L Finger30 [LF30]": {
+    "shape": null
+   },
+   "CME L Finger31 [LF31]": {
+    "shape": null
+   },
+   "CME L Finger40 [LF40]": {
+    "shape": null
+   },
+   "CME L Finger41 [LF41]": {
+    "shape": null
+   },
+   "CME L Foot [Lft ]": {
+    "shape": null
+   },
+   "CME L Forearm [LLar]": {
+    "shape": null
+   },
+   "CME L Hand [LHnd]": {
+    "shape": null
+   },
+   "CME L Knee [LKne]": {
+    "shape": null
+   },
+   "CME L Thigh [LThg]": {
+    "shape": null
+   },
+   "CME L UpperArm [LUar]": {
+    "shape": null
+   },
+   "CME LBody [LBody]": {
+    "shape": null
+   },
+   "CME Neck [Neck]": {
+    "shape": null
+   },
+   "CME Pelvis [Pelv]": {
+    "shape": null
+   },
+   "CME Pelvis [Pelv]:488": {
+    "shape": null
+   },
+   "CME R Calf [RClf]": {
+    "shape": null
+   },
+   "CME R Clavicle [RClv]": {
+    "shape": null
+   },
+   "CME R Finger00 [RF00]": {
+    "shape": null
+   },
+   "CME R Finger01 [RF01]": {
+    "shape": null
+   },
+   "CME R Finger10 [RF10]": {
+    "shape": null
+   },
+   "CME R Finger11 [RF11]": {
+    "shape": null
+   },
+   "CME R Finger20 [RF20]": {
+    "shape": null
+   },
+   "CME R Finger21 [RF21]": {
+    "shape": null
+   },
+   "CME R Finger30 [RF30]": {
+    "shape": null
+   },
+   "CME R Finger31 [RF31]": {
+    "shape": null
+   },
+   "CME R Finger40 [RF40]": {
+    "shape": null
+   },
+   "CME R Finger41 [RF41]": {
+    "shape": null
+   },
+   "CME R Foot [Rft ]": {
+    "shape": null
+   },
+   "CME R Forearm [RLar]": {
+    "shape": null
+   },
+   "CME R Hand [RHnd]": {
+    "shape": null
+   },
+   "CME R Knee [RKne]": {
+    "shape": null
+   },
+   "CME R Thigh [RThg]": {
+    "shape": null
+   },
+   "CME R UpperArm [RUar]": {
+    "shape": null
+   },
+   "CME Spine [Spn0]": {
+    "shape": null
+   },
+   "CME Spine1 [Spn1]": {
+    "shape": null
+   },
+   "CME Spine2 [Spn2]": {
+    "shape": null
+   },
+   "CME TailBone01": {
+    "shape": null
+   },
+   "CME TailBone02": {
+    "shape": null
+   },
+   "CME TailBone03": {
+    "shape": null
+   },
+   "CME TailBone04": {
+    "shape": null
+   },
+   "CME UBody [UBody]": {
+    "shape": null
+   },
+   "Camera Control": {
+    "shape": null
+   },
+   "Camera01": {
+    "shape": null
+   },
+   "Camera3rd [Cam3]": {
+    "shape": null
+   },
+   "Capsule02": {
+    "shape": null
+   },
+   "Cloak": {
+    "shape": null
+   },
+   "CloakBone01": {
+    "shape": null
+   },
+   "CloakBone02": {
+    "shape": null
+   },
+   "CloakBone03": {
+    "shape": null
+   },
+   "CloakBone04": {
+    "shape": null
+   },
+   "CloakLBone01": {
+    "shape": null
+   },
+   "CloakLBone02": {
+    "shape": null
+   },
+   "CloakLBone03": {
+    "shape": null
+   },
+   "CloakLBone04": {
+    "shape": null
+   },
+   "CloakRBone01": {
+    "shape": null
+   },
+   "CloakRBone02": {
+    "shape": null
+   },
+   "CloakRBone03": {
+    "shape": null
+   },
+   "CloakRBone04": {
+    "shape": null
+   },
+   "Genitals": {
+    "shape": null
+   },
+   "GenitalsLag01": {
+    "shape": null
+   },
+   "GenitalsLag02": {
+    "shape": null
+   },
+   "GenitalsLag03": {
+    "shape": null
+   },
+   "GenitalsLag04": {
+    "shape": null
+   },
+   "GenitalsLag05": {
+    "shape": null
+   },
+   "GenitalsLag06": {
+    "shape": null
+   },
+   "GenitalsScrotumLag": {
+    "shape": null
+   },
+   "HDT Belly": {
+    "shape": null
+   },
+   "HDT L Butt": {
+    "shape": null
+   },
+   "HDT L PrePussy01": {
+    "shape": null
+   },
+   "HDT L PrePussy02": {
+    "shape": null
+   },
+   "HDT L Pussy01": {
+    "shape": null
+   },
+   "HDT L Pussy02": {
+    "shape": null
+   },
+   "HDT R Butt": {
+    "shape": null
+   },
+   "HDT R PrePussy01": {
+    "shape": null
+   },
+   "HDT R PrePussy02": {
+    "shape": null
+   },
+   "HDT R Pussy01": {
+    "shape": null
+   },
+   "HDT R Pussy02": {
+    "shape": null
+   },
+   "HelmetTopBone01": {
+    "shape": null
+   },
+   "HelmetTopBone02": {
+    "shape": null
+   },
+   "HelmetTopBone03": {
+    "shape": null
+   },
+   "HorseSpine2": {
+    "shape": null
+   },
+   "MagicEffectsNode": {
+    "shape": null
+   },
+   "NPC": {
+    "shape": null
+   },
+   "NPC Belly": {
+    "shape": null
+   },
+   "NPC COM [COM ]": {
+    "length": 5.9,
+    "radius": 9.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC Camera3rd Ctrl": {
+    "shape": null
+   },
+   "NPC Camera3rd FOV": {
+    "shape": null
+   },
+   "NPC Camera3rd FOV Helper": {
+    "shape": null
+   },
+   "NPC EarL [EarL]Bone01": {
+    "shape": null
+   },
+   "NPC EarL [EarL]Bone02": {
+    "shape": null
+   },
+   "NPC EarR [EarR]Bone01": {
+    "shape": null
+   },
+   "NPC EarR [EarR]Bone02": {
+    "shape": null
+   },
+   "NPC Genitals01 [Gen01]": {
+    "shape": null
+   },
+   "NPC Genitals02 [Gen02]": {
+    "shape": null
+   },
+   "NPC Genitals03 [Gen03]": {
+    "shape": null
+   },
+   "NPC Genitals04 [Gen04]": {
+    "shape": null
+   },
+   "NPC Genitals05 [Gen05]": {
+    "shape": null
+   },
+   "NPC Genitals06 [Gen06]": {
+    "shape": null
+   },
+   "NPC GenitalsBase [GenBase]": {
+    "shape": null
+   },
+   "NPC GenitalsScrotum [GenScrot]": {
+    "shape": null
+   },
+   "NPC Head MagicNode [Hmag]": {
+    "shape": null
+   },
+   "NPC Head [Head]": {
+    "length": 7.9,
+    "radius": 13.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC Jaw [Jaw]": {
+    "shape": null
+   },
+   "NPC L Breast": {
+    "shape": null
+   },
+   "NPC L Breast P1": {
+    "shape": null
+   },
+   "NPC L Breast P2": {
+    "shape": null
+   },
+   "NPC L Breast P3": {
+    "shape": null
+   },
+   "NPC L Breast01": {
+    "shape": null
+   },
+   "NPC L Breast01 P1": {
+    "shape": null
+   },
+   "NPC L Breast01 P2": {
+    "shape": null
+   },
+   "NPC L Breast01 P3": {
+    "shape": null
+   },
+   "NPC L Butt": {
+    "shape": null
+   },
+   "NPC L Calf [LClf]": {
+    "length": 20.3,
+    "radius": 8.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC L Clavicle [LClv]": {
+    "shape": null
+   },
+   "NPC L Clavicle [RClv]": {
+    "shape": null
+   },
+   "NPC L Finger00 [LF00]": {
+    "shape": null
+   },
+   "NPC L Finger00 [RF00]": {
+    "shape": null
+   },
+   "NPC L Finger01 [LF01]": {
+    "shape": null
+   },
+   "NPC L Finger01 [RF01]": {
+    "shape": null
+   },
+   "NPC L Finger02 [LF02]": {
+    "shape": null
+   },
+   "NPC L Finger02 [RF02]": {
+    "shape": null
+   },
+   "NPC L Finger10 [LF10]": {
+    "shape": null
+   },
+   "NPC L Finger10 [RF10]": {
+    "shape": null
+   },
+   "NPC L Finger11 [LF11]": {
+    "shape": null
+   },
+   "NPC L Finger11 [RF11]": {
+    "shape": null
+   },
+   "NPC L Finger12 [LF12]": {
+    "shape": null
+   },
+   "NPC L Finger12 [RF12]": {
+    "shape": null
+   },
+   "NPC L Finger20 [LF20]": {
+    "shape": null
+   },
+   "NPC L Finger20 [RF20]": {
+    "shape": null
+   },
+   "NPC L Finger21 [LF21]": {
+    "shape": null
+   },
+   "NPC L Finger21 [RF21]": {
+    "shape": null
+   },
+   "NPC L Finger22 [LF22]": {
+    "shape": null
+   },
+   "NPC L Finger22 [RF22]": {
+    "shape": null
+   },
+   "NPC L Finger30 [LF30]": {
+    "shape": null
+   },
+   "NPC L Finger30 [RF30]": {
+    "shape": null
+   },
+   "NPC L Finger31 [LF31]": {
+    "shape": null
+   },
+   "NPC L Finger31 [RF31]": {
+    "shape": null
+   },
+   "NPC L Finger32 [LF32]": {
+    "shape": null
+   },
+   "NPC L Finger32 [RF32]": {
+    "shape": null
+   },
+   "NPC L Finger40 [LF40]": {
+    "shape": null
+   },
+   "NPC L Finger40 [RF40]": {
+    "shape": null
+   },
+   "NPC L Finger41 [LF41]": {
+    "shape": null
+   },
+   "NPC L Finger41 [RF41]": {
+    "shape": null
+   },
+   "NPC L Finger42 [LF42]": {
+    "shape": null
+   },
+   "NPC L Finger42 [RF42]": {
+    "shape": null
+   },
+   "NPC L Foot [Lft ]": {
+    "length": 13.1,
+    "radius": 8.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC L FootBox": {
+    "shape": null
+   },
+   "NPC L Forearm [LLar]": {
+    "shape": null
+   },
+   "NPC L Forearm [RLar]": {
+    "length": 25.0,
+    "radius": 5.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC L ForearmTwist1 [LLt1]": {
+    "shape": null
+   },
+   "NPC L ForearmTwist2 [LLt2]": {
+    "shape": null
+   },
+   "NPC L FrontThigh": {
+    "shape": null
+   },
+   "NPC L GenitalsScrotum [LGenScrot]": {
+    "shape": null
+   },
+   "NPC L Hand [LHnd]": {
+    "shape": null
+   },
+   "NPC L Hand [RHnd]": {
+    "length": 0.0,
+    "radius": 10.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC L HeelPivot": {
+    "shape": null
+   },
+   "NPC L MagicNode [LMag]": {
+    "shape": null
+   },
+   "NPC L Pauldron": {
+    "shape": null
+   },
+   "NPC L PauldronOverride": {
+    "shape": null
+   },
+   "NPC L PreBreast": {
+    "shape": null
+   },
+   "NPC L PreBreast P1": {
+    "shape": null
+   },
+   "NPC L PreBreast P2": {
+    "shape": null
+   },
+   "NPC L PreBreast P3": {
+    "shape": null
+   },
+   "NPC L PreBut": {
+    "shape": null
+   },
+   "NPC L PreButt": {
+    "shape": null
+   },
+   "NPC L PreButt0": {
+    "shape": null
+   },
+   "NPC L PreFrontThigh": {
+    "shape": null
+   },
+   "NPC L PrePussy01": {
+    "shape": null
+   },
+   "NPC L PrePussy02": {
+    "shape": null
+   },
+   "NPC L PreRearCalf": {
+    "shape": null
+   },
+   "NPC L PreRearThigh": {
+    "shape": null
+   },
+   "NPC L Pussy01": {
+    "shape": null
+   },
+   "NPC L Pussy02": {
+    "shape": null
+   },
+   "NPC L RearCalf [LrClf]": {
+    "shape": null
+   },
+   "NPC L RearThigh": {
+    "shape": null
+   },
+   "NPC L Thigh [LThg]": {
+    "length": 21.0,
+    "radius": 10.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC L Toe0 [LToe]": {
+    "shape": null
+   },
+   "NPC L ToePivot": {
+    "shape": null
+   },
+   "NPC L UpperArm [LUar]": {
+    "shape": null
+   },
+   "NPC L UpperArm [RUar]": {
+    "length": 15.0,
+    "radius": 10.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC L UpperarmTwist1 [LUt1]": {
+    "shape": null
+   },
+   "NPC L UpperarmTwist2 [LUt2]": {
+    "shape": null
+   },
+   "NPC Neck [Neck]": {
+    "length": 2.3,
+    "radius": 8.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC Pelvis [Pelv]": {
+    "shape": null
+   },
+   "NPC R Breast": {
+    "shape": null
+   },
+   "NPC R Breast P1": {
+    "shape": null
+   },
+   "NPC R Breast P2": {
+    "shape": null
+   },
+   "NPC R Breast P3": {
+    "shape": null
+   },
+   "NPC R Breast01": {
+    "shape": null
+   },
+   "NPC R Breast01 P1": {
+    "shape": null
+   },
+   "NPC R Breast01 P2": {
+    "shape": null
+   },
+   "NPC R Breast01 P3": {
+    "shape": null
+   },
+   "NPC R Butt": {
+    "shape": null
+   },
+   "NPC R Calf [LClf]": {
+    "length": 20.3,
+    "radius": 8.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC R Calf [RClf]": {
+    "shape": null
+   },
+   "NPC R Clavicle [RClv]": {
+    "shape": null
+   },
+   "NPC R Finger00 [RF00]": {
+    "shape": null
+   },
+   "NPC R Finger01 [RF01]": {
+    "shape": null
+   },
+   "NPC R Finger02 [RF02]": {
+    "shape": null
+   },
+   "NPC R Finger10 [RF10]": {
+    "shape": null
+   },
+   "NPC R Finger11 [RF11]": {
+    "shape": null
+   },
+   "NPC R Finger12 [RF12]": {
+    "shape": null
+   },
+   "NPC R Finger20 [RF20]": {
+    "shape": null
+   },
+   "NPC R Finger21 [RF21]": {
+    "shape": null
+   },
+   "NPC R Finger22 [RF22]": {
+    "shape": null
+   },
+   "NPC R Finger30 [RF30]": {
+    "shape": null
+   },
+   "NPC R Finger31 [RF31]": {
+    "shape": null
+   },
+   "NPC R Finger32 [RF32]": {
+    "shape": null
+   },
+   "NPC R Finger40 [RF40]": {
+    "shape": null
+   },
+   "NPC R Finger41 [RF41]": {
+    "shape": null
+   },
+   "NPC R Finger42 [RF42]": {
+    "shape": null
+   },
+   "NPC R Foot [Lft ]": {
+    "length": 13.1,
+    "radius": 8.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC R Foot [Rft ]": {
+    "shape": null
+   },
+   "NPC R FootBox": {
+    "shape": null
+   },
+   "NPC R Forearm [RLar]": {
+    "length": 25.0,
+    "radius": 5.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC R ForearmTwist1 [RLt1]": {
+    "shape": null
+   },
+   "NPC R ForearmTwist2 [RLt2]": {
+    "shape": null
+   },
+   "NPC R FrontThigh": {
+    "shape": null
+   },
+   "NPC R GenitalsScrotum [RGenScrot]": {
+    "shape": null
+   },
+   "NPC R Hand [RHnd]": {
+    "length": 0.0,
+    "radius": 10.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC R HeelPivot": {
+    "shape": null
+   },
+   "NPC R MagicNode [RMag]": {
+    "shape": null
+   },
+   "NPC R Pauldron": {
+    "shape": null
+   },
+   "NPC R PauldronOverride": {
+    "shape": null
+   },
+   "NPC R PreBreast": {
+    "shape": null
+   },
+   "NPC R PreBreast P1": {
+    "shape": null
+   },
+   "NPC R PreBreast P2": {
+    "shape": null
+   },
+   "NPC R PreBreast P3": {
+    "shape": null
+   },
+   "NPC R PreBut": {
+    "shape": null
+   },
+   "NPC R PreButt": {
+    "shape": null
+   },
+   "NPC R PreButt0": {
+    "shape": null
+   },
+   "NPC R PreFrontThigh": {
+    "shape": null
+   },
+   "NPC R PrePussy01": {
+    "shape": null
+   },
+   "NPC R PrePussy02": {
+    "shape": null
+   },
+   "NPC R PreRearCalf": {
+    "shape": null
+   },
+   "NPC R PreRearThigh": {
+    "shape": null
+   },
+   "NPC R Pussy01": {
+    "shape": null
+   },
+   "NPC R Pussy02": {
+    "shape": null
+   },
+   "NPC R RearCalf [RrClf]": {
+    "shape": null
+   },
+   "NPC R RearThigh": {
+    "shape": null
+   },
+   "NPC R Thigh [LThg]": {
+    "length": 21.0,
+    "radius": 10.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC R Thigh [RThg]": {
+    "shape": null
+   },
+   "NPC R Toe0 [LToe]": {
+    "shape": null
+   },
+   "NPC R Toe0 [RToe]": {
+    "shape": null
+   },
+   "NPC R ToePivot": {
+    "shape": null
+   },
+   "NPC R UpperArm [RUar]": {
+    "length": 15.0,
+    "radius": 10.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC R UpperarmTwist1 [RUt1]": {
+    "shape": null
+   },
+   "NPC R UpperarmTwist2 [RUt2]": {
+    "shape": null
+   },
+   "NPC Root [Root]": {
+    "shape": null
+   },
+   "NPC Spine [Spn0]": {
+    "length": 6.9,
+    "radius": 8.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC Spine1 [Spn1]": {
+    "length": 6.7,
+    "radius": 9.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC Spine2 [Spn2]": {
+    "length": 0.0,
+    "radius": 20.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPCEyeBone": {
+    "shape": null
+   },
+   "PreviewCam": {
+    "shape": null
+   },
+   "PreviewCamTarget": {
+    "shape": null
+   },
+   "Pussy": {
+    "shape": null
+   },
+   "QUIVER": {
+    "shape": null
+   },
+   "Robe": {
+    "shape": null
+   },
+   "RobeBone01": {
+    "shape": null
+   },
+   "RobeBone02": {
+    "shape": null
+   },
+   "RobeBone03": {
+    "shape": null
+   },
+   "RobeBone04": {
+    "shape": null
+   },
+   "RobeLBone01": {
+    "shape": null
+   },
+   "RobeLBone02": {
+    "shape": null
+   },
+   "RobeLBone03": {
+    "shape": null
+   },
+   "RobeLBone04": {
+    "shape": null
+   },
+   "RobeRBone01": {
+    "shape": null
+   },
+   "RobeRBone02": {
+    "shape": null
+   },
+   "RobeRBone03": {
+    "shape": null
+   },
+   "RobeRBone04": {
+    "shape": null
+   },
+   "Schlong": {
+    "shape": null
+   },
+   "Skirt": {
+    "shape": null
+   },
+   "SkirtBBone01": {
+    "shape": null
+   },
+   "SkirtBBone02": {
+    "shape": null
+   },
+   "SkirtBBone03": {
+    "shape": null
+   },
+   "SkirtFBone01": {
+    "shape": null
+   },
+   "SkirtFBone02": {
+    "shape": null
+   },
+   "SkirtFBone03": {
+    "shape": null
+   },
+   "SkirtLBone01": {
+    "shape": null
+   },
+   "SkirtLBone02": {
+    "shape": null
+   },
+   "SkirtLBone03": {
+    "shape": null
+   },
+   "SkirtRBone01": {
+    "shape": null
+   },
+   "SkirtRBone02": {
+    "shape": null
+   },
+   "SkirtRBone03": {
+    "shape": null
+   },
+   "TailBone01": {
+    "length": 7.9,
+    "radius": 1.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "TailBone02": {
+    "length": 8.1,
+    "radius": 1.5,
+    "shape": "bhkCapsuleShape"
+   },
+   "TailBone03": {
+    "length": 8.4,
+    "radius": 1.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "TailBone04": {
+    "length": 8.7,
+    "radius": 1.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "TailBone05": {
+    "length": 8.9,
+    "radius": 1.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Tails": {
+    "shape": null
+   },
+   "WEAPON": {
+    "shape": null
+   },
+   "WWD 1": {
+    "shape": null
+   },
+   "WWD 2": {
+    "shape": null
+   },
+   "WWD 3": {
+    "shape": null
+   },
+   "WWD 4": {
+    "shape": null
+   },
+   "WWD 5": {
+    "shape": null
+   },
+   "WWD 6": {
+    "shape": null
+   },
+   "WWD 7": {
+    "shape": null
+   },
+   "WWD 8": {
+    "shape": null
+   },
+   "WWD 9": {
+    "shape": null
+   },
+   "WWLB 1": {
+    "shape": null
+   },
+   "WWLK 1": {
+    "shape": null
+   },
+   "WWRB 1": {
+    "shape": null
+   },
+   "WWRK 1": {
+    "shape": null
+   },
+   "WWTongue 2": {
+    "shape": null
+   },
+   "WWTongue 3": {
+    "shape": null
+   },
+   "WWTongue 4": {
+    "shape": null
+   },
+   "WWTongue 5": {
+    "shape": null
+   },
+   "WWTongue Base": {
+    "shape": null
+   },
+   "Weapon Pelvis": {
+    "shape": null
+   },
+   "Weapon Spine2": {
+    "shape": null
+   },
+   "WeaponAxe": {
+    "shape": null
+   },
+   "WeaponBack": {
+    "shape": null
+   },
+   "WeaponBow": {
+    "shape": null
+   },
+   "WeaponDagger": {
+    "shape": null
+   },
+   "WeaponMace": {
+    "shape": null
+   },
+   "WeaponStaff": {
+    "shape": null
+   },
+   "WeaponSword": {
+    "shape": null
+   },
+   "skeleton.nif": {
+    "shape": null
+   }
+  },
+  "Mihail Monsters and Animals\\Chaurus\\Giant Centipede\\skeletongiantcentipede.nif": {
+   "Chaurus": {
+    "shape": null
+   },
+   "Head[LeftPincher]": {
+    "shape": null
+   },
+   "Head[RightPincher]": {
+    "shape": null
+   },
+   "L UpperArm[LHnd]": {
+    "length": 3.8,
+    "radius": 2.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "L UpperArm[LLar]": {
+    "length": 41.3,
+    "radius": 7.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "L UpperArm[LUar]": {
+    "length": 29.2,
+    "radius": 7.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "L UpperArm[RClv]": {
+    "length": 13.9,
+    "radius": 3.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "LLeg[LAnkle]": {
+    "length": 5.9,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "LLeg[LClf]": {
+    "length": 35.7,
+    "radius": 5.8,
+    "shape": "bhkCapsuleShape"
+   },
+   "LLeg[LThg1]": {
+    "length": 35.0,
+    "radius": 6.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "LLeg[RThg0]": {
+    "length": 14.1,
+    "radius": 3.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "LagBone": {
+    "shape": null
+   },
+   "MagicEffectsNode": {
+    "shape": null
+   },
+   "NPC Head [Head]": {
+    "length": 44.3,
+    "radius": 15.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC Head [Head]:119": {
+    "shape": null
+   },
+   "NPC L MagicNode [LMag]": {
+    "shape": null
+   },
+   "NPC Root [Root]": {
+    "shape": null
+   },
+   "Pelvis [Pelv]": {
+    "length": 9.5,
+    "radius": 21.2,
+    "shape": "bhkCapsuleShape"
+   },
+   "ProjectileNode": {
+    "shape": null
+   },
+   "R Leg[RAnkle]": {
+    "length": 5.9,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "R Leg[RClf]": {
+    "length": 35.7,
+    "radius": 5.8,
+    "shape": "bhkCapsuleShape"
+   },
+   "R Leg[RThg0]": {
+    "length": 14.1,
+    "radius": 3.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "R Leg[RThg1]": {
+    "length": 35.2,
+    "radius": 6.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "R UpperArm[RClv]": {
+    "length": 14.0,
+    "radius": 3.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "R UpperArm[RHnd]": {
+    "length": 3.8,
+    "radius": 2.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "R UpperArm[RLar]": {
+    "length": 41.3,
+    "radius": 7.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "R UpperArm[RUar]": {
+    "length": 29.2,
+    "radius": 7.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Ribcage[Spn3]": {
+    "length": 6.3,
+    "radius": 21.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Spine[Spn0]": {
+    "shape": null
+   },
+   "Spine[Spn1]": {
+    "shape": null
+   },
+   "Spine[Spn2]": {
+    "shape": null
+   },
+   "Tail[Tal0]": {
+    "shape": null
+   },
+   "Tail[Tal1]": {
+    "length": 22.6,
+    "radius": 13.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Tail[Tal2]": {
+    "length": 19.5,
+    "radius": 12.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Tail[Tal3]": {
+    "length": 30.8,
+    "radius": 18.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "[Neck0]": {
+    "length": 29.0,
+    "radius": 9.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "[Neck1]": {
+    "length": 32.8,
+    "radius": 7.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "[Neck2]": {
+    "length": 31.7,
+    "radius": 8.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "[Neck3]": {
+    "length": 32.1,
+    "radius": 8.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "[Tal3]Bone01": {
+    "shape": null
+   },
+   "[TalLeftPincher]": {
+    "shape": null
+   },
+   "[TalRightPincher]": {
+    "shape": null
+   },
+   "skeleton.nif": {
+    "shape": null
+   },
+   "skeletongiantcentipede:0": {
+    "shape": null
+   }
+  },
+  "Mihail Monsters and Animals\\Horker\\Voriplasm\\skeletonvoriplasm.nif": {
+   "Camera02.Target": {
+    "shape": null
+   },
+   "Horker_": {
+    "shape": null
+   },
+   "Horker_COM": {
+    "length": 3.2,
+    "radius": 18.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Horker_Head": {
+    "shape": null
+   },
+   "Horker_Head01": {
+    "length": 16.4,
+    "radius": 14.8,
+    "shape": "bhkCapsuleShape"
+   },
+   "Horker_JawBone": {
+    "shape": null
+   },
+   "Horker_LBackLegPalm": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_LBackLegToe": {
+    "shape": null
+   },
+   "Horker_LBackLeg_Caf": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_LBackLeg_Thigh": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_LFrontLegPalm": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_LFrontLegShoulderblade": {
+    "shape": null
+   },
+   "Horker_LFrontLegToe": {
+    "shape": null
+   },
+   "Horker_LFrontLeg_Thigh": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_LFrontLeg_Upper": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_LUpperLip": {
+    "shape": null
+   },
+   "Horker_MagicEffectsNode": {
+    "shape": null
+   },
+   "Horker_Neck1": {
+    "length": 31.6,
+    "radius": 13.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Horker_Neck2": {
+    "shape": null
+   },
+   "Horker_Neck3": {
+    "length": 18.9,
+    "radius": 12.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Horker_Neck4": {
+    "shape": null
+   },
+   "Horker_Pelvis": {
+    "shape": null
+   },
+   "Horker_RBackLegPalm": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_RBackLegToe": {
+    "shape": null
+   },
+   "Horker_RBackLeg_Caf": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_RBackLeg_Thigh": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_RFrontLegPalm": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_RFrontLegShoulderblade": {
+    "shape": null
+   },
+   "Horker_RFrontLegToe": {
+    "shape": null
+   },
+   "Horker_RFrontLeg_Thigh": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_RFrontLeg_Upper": {
+    "shape": "bhkBoxShape"
+   },
+   "Horker_RUpperLip": {
+    "shape": null
+   },
+   "Horker_Ribcage": {
+    "shape": null
+   },
+   "Horker_Spine1": {
+    "length": 11.2,
+    "radius": 7.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Horker_Spine2": {
+    "length": 13.7,
+    "radius": 5.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Horker_Spine3": {
+    "length": 0.0,
+    "radius": 14.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "Horker_Spine4": {
+    "length": 0.0,
+    "radius": 28.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC Root [Root]": {
+    "shape": null
+   },
+   "Tape01.Target": {
+    "shape": null
+   },
+   "skeleton.nif": {
+    "shape": null
+   }
+  },
+  "Mihail Monsters and Animals\\Sabrecat\\Wamasu\\skeletonwamasu.nif": {
+   ":125": {
+    "shape": null
+   },
+   ":141": {
+    "shape": null
+   },
+   ":148": {
+    "shape": null
+   },
+   ":20": {
+    "shape": null
+   },
+   ":63": {
+    "shape": null
+   },
+   "Camera01.Target": {
+    "shape": null
+   },
+   "NPC Head MagicNode [Hmag]": {
+    "shape": null
+   },
+   "NPC Root [Root]": {
+    "shape": null
+   },
+   "Sabrecat_Finger4[LF04]": {
+    "shape": null
+   },
+   "Sabrecat_Finger4[RF04]": {
+    "shape": null
+   },
+   "Sabrecat_Head EyeLid[HELT]": {
+    "shape": null
+   },
+   "Sabrecat_Head Head [LChk]": {
+    "shape": null
+   },
+   "Sabrecat_Head [Head]": {
+    "length": 7.0,
+    "radius": 16.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Head [Head]:124": {
+    "shape": null
+   },
+   "Sabrecat_Head [Head]:131": {
+    "shape": null
+   },
+   "Sabrecat_Head [LEye]": {
+    "shape": null
+   },
+   "Sabrecat_Head [RChk]": {
+    "shape": null
+   },
+   "Sabrecat_Head [REye]": {
+    "shape": null
+   },
+   "Sabrecat_HeadEyeLid [HELB]": {
+    "shape": null
+   },
+   "Sabrecat_HeadLeftEar[LEar]": {
+    "shape": null
+   },
+   "Sabrecat_HeadRightEar[REar]": {
+    "shape": null
+   },
+   "Sabrecat_Head[LM01]": {
+    "shape": null
+   },
+   "Sabrecat_Head[RM01]": {
+    "shape": null
+   },
+   "Sabrecat_Head[jaw]": {
+    "shape": null
+   },
+   "Sabrecat_LeftCalf[LClf]": {
+    "length": 13.5,
+    "radius": 5.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftClavicle[LClv]": {
+    "shape": null
+   },
+   "Sabrecat_LeftClavicle[LClv]:31": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger0[LF00]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger0[LF01]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger1[LF10]": {
+    "length": 5.0,
+    "radius": 6.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftFinger1[LF11]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger2[LF20]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger2[LF21]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger3[RF30]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger3[RF31]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFoot[LFot]": {
+    "length": 15.7,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftForearm[LFar]": {
+    "length": 30.3,
+    "radius": 5.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftForearm[LFar]:42": {
+    "shape": null
+   },
+   "Sabrecat_LeftHand[LHnd]": {
+    "length": 1.7,
+    "radius": 6.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftThigh[LThi]": {
+    "length": 62.4,
+    "radius": 8.2,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftToe0[LT00]": {
+    "length": 1.9,
+    "radius": 5.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftToe0[LT01]": {
+    "length": 0.8,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftTwistBone[LFTB]": {
+    "shape": null
+   },
+   "Sabrecat_LeftUpperArm[LUar]": {
+    "length": 46.8,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Neck[Nek0]": {
+    "length": 0.0,
+    "radius": 28.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Neck[Nek0]:100": {
+    "shape": null
+   },
+   "Sabrecat_Neck[Nek1]": {
+    "length": 7.0,
+    "radius": 23.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Neck[Nek1]:106": {
+    "shape": null
+   },
+   "Sabrecat_Neck[Nek2]": {
+    "length": 12.6,
+    "radius": 21.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Neck[Nek2]:112": {
+    "shape": null
+   },
+   "Sabrecat_Ribcage[Spn1]": {
+    "shape": null
+   },
+   "Sabrecat_Ribcage[Spn4]": {
+    "shape": null
+   },
+   "Sabrecat_Ribcage[Spn4]:29": {
+    "shape": null
+   },
+   "Sabrecat_Ribcage[Spn4]:62": {
+    "shape": null
+   },
+   "Sabrecat_RightCalf[RClf]": {
+    "length": 13.5,
+    "radius": 5.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightClavicle[RClv]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger0[RF00]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger0[RF01]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger1[RF10]": {
+    "length": 5.0,
+    "radius": 6.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightFinger1[RF11]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger2[RF20]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger2[RF21]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger3[RF30]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger3[RF31]": {
+    "shape": null
+   },
+   "Sabrecat_RightFoot[RFot]": {
+    "length": 15.7,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightForearm[RFar]": {
+    "length": 30.3,
+    "radius": 5.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightForearm[RFar]:75": {
+    "shape": null
+   },
+   "Sabrecat_RightHand[RHnd]": {
+    "length": 1.7,
+    "radius": 6.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightThigh[RThi]": {
+    "length": 62.4,
+    "radius": 8.2,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightToe0[RT00]": {
+    "length": 1.9,
+    "radius": 5.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightToe0[RT01]": {
+    "length": 0.8,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightTwistBone[RFTB]": {
+    "shape": null
+   },
+   "Sabrecat_RightUpperArm[RUar]": {
+    "length": 46.8,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Spine[Spn0]": {
+    "shape": null
+   },
+   "Sabrecat_Spine[Spn0]:13": {
+    "shape": null
+   },
+   "Sabrecat_Spine[Spn1]": {
+    "length": 0.0,
+    "radius": 32.2,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Spine[Spn1]:19": {
+    "shape": null
+   },
+   "Sabrecat_Spine[Spn2]": {
+    "length": 10.2,
+    "radius": 38.5,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Spine[Spn2]:26": {
+    "shape": null
+   },
+   "Sabrecat_Spine[Spn3]": {
+    "shape": null
+   },
+   "Sabrecat_Tail0[Tal0]": {
+    "length": 56.0,
+    "radius": 2.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Tail0[Tal0]:140": {
+    "shape": null
+   },
+   "Sabrecat_Tail1[Tal1]": {
+    "length": 12.6,
+    "radius": 2.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Tail1[Tal1]:147": {
+    "shape": null
+   },
+   "Sabrecat_Tail2[Tal2]": {
+    "length": 143.9,
+    "radius": 2.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_[pelv]": {
+    "length": 85.1,
+    "radius": 30.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_[pelv]:11": {
+    "shape": null
+   },
+   "Sabrecat_[pelv]:134": {
+    "shape": null
+   },
+   "Sabrecat_[pelv]:154": {
+    "shape": null
+   },
+   "Sabrecat_[pelv]:180": {
+    "shape": null
+   },
+   "Skeleton.nif": {
+    "shape": null
+   },
+   "skeletonwamasu:0": {
+    "shape": null
+   }
+  },
+  "Skinwalker21 Creatures\\Hydra\\Chaurus\\skeleton.nif": {
+   "Chaurus": {
+    "shape": null
+   },
+   "Head[LeftPincher]": {
+    "shape": null
+   },
+   "Head[RightPincher]": {
+    "shape": null
+   },
+   "L UpperArm[LHnd]": {
+    "length": 3.8,
+    "radius": 2.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "L UpperArm[LLar]": {
+    "length": 41.3,
+    "radius": 7.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "L UpperArm[LUar]": {
+    "length": 29.2,
+    "radius": 7.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "L UpperArm[RClv]": {
+    "length": 13.9,
+    "radius": 3.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "LLeg[LAnkle]": {
+    "length": 5.9,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "LLeg[LClf]": {
+    "length": 35.7,
+    "radius": 5.8,
+    "shape": "bhkCapsuleShape"
+   },
+   "LLeg[LThg1]": {
+    "length": 35.0,
+    "radius": 6.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "LLeg[RThg0]": {
+    "length": 14.1,
+    "radius": 3.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "LagBone": {
+    "shape": null
+   },
+   "MagicEffectsNode": {
+    "shape": null
+   },
+   "NPC Head [Head]": {
+    "length": 44.3,
+    "radius": 15.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "NPC Head [Head]:122": {
+    "shape": null
+   },
+   "NPC Head [Head]:127": {
+    "shape": null
+   },
+   "NPC L MagicNode [LMag]": {
+    "shape": null
+   },
+   "NPC Root [Root]": {
+    "shape": null
+   },
+   "Pelvis [Pelv]": {
+    "length": 9.5,
+    "radius": 21.2,
+    "shape": "bhkCapsuleShape"
+   },
+   "Pelvis [Pelv]:15": {
+    "shape": null
+   },
+   "Pelvis [Pelv]:210": {
+    "shape": null
+   },
+   "Pelvis [Pelv]:243": {
+    "shape": null
+   },
+   "ProjectileNode": {
+    "shape": null
+   },
+   "R Leg[RAnkle]": {
+    "length": 5.9,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "R Leg[RClf]": {
+    "length": 35.7,
+    "radius": 5.8,
+    "shape": "bhkCapsuleShape"
+   },
+   "R Leg[RThg0]": {
+    "length": 14.1,
+    "radius": 3.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "R Leg[RThg1]": {
+    "length": 35.2,
+    "radius": 6.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "R UpperArm[RClv]": {
+    "length": 14.0,
+    "radius": 3.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "R UpperArm[RHnd]": {
+    "length": 3.8,
+    "radius": 2.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "R UpperArm[RLar]": {
+    "length": 41.3,
+    "radius": 7.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "R UpperArm[RUar]": {
+    "length": 29.2,
+    "radius": 7.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Ribcage[Spn3]": {
+    "length": 6.3,
+    "radius": 21.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Ribcage[Spn3]:144": {
+    "shape": null
+   },
+   "Ribcage[Spn3]:177": {
+    "shape": null
+   },
+   "Ribcage[Spn3]:83": {
+    "shape": null
+   },
+   "Spine[Spn0]": {
+    "shape": null
+   },
+   "Spine[Spn0]:63": {
+    "shape": null
+   },
+   "Spine[Spn1]": {
+    "shape": null
+   },
+   "Spine[Spn1]:68": {
+    "shape": null
+   },
+   "Spine[Spn2]": {
+    "shape": null
+   },
+   "Spine[Spn2]:73": {
+    "shape": null
+   },
+   "Tail[Tal0]": {
+    "shape": null
+   },
+   "Tail[Tal0]:19": {
+    "shape": null
+   },
+   "Tail[Tal1]": {
+    "length": 22.6,
+    "radius": 13.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Tail[Tal1]:28": {
+    "shape": null
+   },
+   "Tail[Tal2]": {
+    "length": 19.5,
+    "radius": 12.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Tail[Tal2]:37": {
+    "shape": null
+   },
+   "Tail[Tal3]": {
+    "length": 30.8,
+    "radius": 18.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Tail[Tal3]:46": {
+    "shape": null
+   },
+   "[Neck0]": {
+    "length": 29.0,
+    "radius": 9.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "[Neck0]:92": {
+    "shape": null
+   },
+   "[Neck1]": {
+    "length": 32.8,
+    "radius": 7.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "[Neck1]:101": {
+    "shape": null
+   },
+   "[Neck2]": {
+    "length": 31.7,
+    "radius": 8.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "[Neck2]:110": {
+    "shape": null
+   },
+   "[Neck3]": {
+    "length": 32.1,
+    "radius": 8.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "[Neck3]:119": {
+    "shape": null
+   },
+   "[Tal3]Bone01": {
+    "shape": null
+   },
+   "[TalLeftPincher]": {
+    "shape": null
+   },
+   "[TalRightPincher]": {
+    "shape": null
+   },
+   "skeleton.nif": {
+    "shape": null
+   }
+  },
+  "Skinwalker21 Creatures\\Hydra\\Frostbite Spider\\skeleton.nif": {
+   "ArmLClaw": {
+    "length": 29.0,
+    "radius": 6.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "ArmLCollarbone": {
+    "shape": null
+   },
+   "ArmL[01]": {
+    "length": 30.9,
+    "radius": 6.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "ArmL[01]:243": {
+    "shape": null
+   },
+   "ArmL[02]": {
+    "length": 29.7,
+    "radius": 4.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "ArmL[02]:248": {
+    "shape": null
+   },
+   "ArmRClaw": {
+    "length": 29.0,
+    "radius": 6.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "ArmRCollarbone": {
+    "shape": null
+   },
+   "ArmR[01]": {
+    "length": 30.9,
+    "radius": 6.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "ArmR[01]:261": {
+    "shape": null
+   },
+   "ArmR[02]": {
+    "length": 29.7,
+    "radius": 4.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "ArmR[02]:265": {
+    "shape": null
+   },
+   "Camera": {
+    "shape": null
+   },
+   "Camera Interest": {
+    "shape": null
+   },
+   "FangL[00]": {
+    "shape": null
+   },
+   "FangL[00]:276": {
+    "shape": null
+   },
+   "FangL[01]": {
+    "shape": null
+   },
+   "FangL[02]": {
+    "shape": null
+   },
+   "FangR[00]": {
+    "shape": null
+   },
+   "FangR[01]": {
+    "shape": null
+   },
+   "FangR[02]": {
+    "shape": null
+   },
+   "L[Jaw]": {
+    "shape": null
+   },
+   "Leg_L[00]": {
+    "length": 9.2,
+    "radius": 4.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[01]": {
+    "length": 32.9,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[01]:27": {
+    "shape": null
+   },
+   "Leg_L[02]": {
+    "length": 30.4,
+    "radius": 2.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[02]:32": {
+    "shape": null
+   },
+   "Leg_L[03]": {
+    "length": 30.9,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[03]:39": {
+    "shape": null
+   },
+   "Leg_L[04]": {
+    "length": 12.8,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[04]:42": {
+    "shape": null
+   },
+   "Leg_L[04]:43": {
+    "shape": null
+   },
+   "Leg_L[04]:45": {
+    "shape": null
+   },
+   "Leg_L[10]": {
+    "length": 11.9,
+    "radius": 4.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[11]": {
+    "length": 34.0,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[12]": {
+    "length": 30.4,
+    "radius": 2.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[12]:84": {
+    "shape": null
+   },
+   "Leg_L[12]:84:91": {
+    "shape": null
+   },
+   "Leg_L[13]": {
+    "length": 30.9,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[14]": {
+    "length": 12.8,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[14]:102": {
+    "shape": null
+   },
+   "Leg_L[14]:97": {
+    "shape": null
+   },
+   "Leg_L[20]": {
+    "length": 12.0,
+    "radius": 4.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[21]": {
+    "length": 36.7,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[22]": {
+    "length": 30.3,
+    "radius": 2.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[23]": {
+    "length": 32.3,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[24]": {
+    "length": 12.8,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[24]:150": {
+    "shape": null
+   },
+   "Leg_L[30]": {
+    "length": 13.8,
+    "radius": 2.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[31]": {
+    "length": 32.3,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[31]:201": {
+    "shape": null
+   },
+   "Leg_L[32]": {
+    "length": 29.7,
+    "radius": 2.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[32]:206": {
+    "shape": null
+   },
+   "Leg_L[33]": {
+    "length": 30.7,
+    "radius": 1.8,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[34]": {
+    "length": 12.8,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_L[34]:212": {
+    "shape": null
+   },
+   "Leg_L[34]:220": {
+    "shape": null
+   },
+   "Leg_R[00]": {
+    "length": 9.2,
+    "radius": 4.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[01]": {
+    "length": 32.9,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[01]:58": {
+    "shape": null
+   },
+   "Leg_R[02]": {
+    "length": 30.4,
+    "radius": 2.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[02]:61": {
+    "shape": null
+   },
+   "Leg_R[03]": {
+    "length": 30.9,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[03]:70": {
+    "shape": null
+   },
+   "Leg_R[04]": {
+    "length": 12.8,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[04]:70": {
+    "shape": null
+   },
+   "Leg_R[04]:72": {
+    "shape": null
+   },
+   "Leg_R[10]": {
+    "length": 11.9,
+    "radius": 4.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[11]": {
+    "length": 34.0,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[11]:107": {
+    "shape": null
+   },
+   "Leg_R[12]": {
+    "length": 30.4,
+    "radius": 2.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[12]:121": {
+    "shape": null
+   },
+   "Leg_R[12]:122": {
+    "shape": null
+   },
+   "Leg_R[13]": {
+    "length": 30.9,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[14]": {
+    "length": 12.8,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[14]:126": {
+    "shape": null
+   },
+   "Leg_R[14]:134": {
+    "shape": null
+   },
+   "Leg_R[20]": {
+    "length": 12.0,
+    "radius": 4.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[21]": {
+    "length": 36.7,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[22]": {
+    "length": 30.3,
+    "radius": 2.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[23]": {
+    "length": 32.3,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[24]": {
+    "length": 12.8,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[24]:178": {
+    "shape": null
+   },
+   "Leg_R[30]": {
+    "length": 13.8,
+    "radius": 2.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[31]": {
+    "length": 32.3,
+    "radius": 3.3,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[31]:231": {
+    "shape": null
+   },
+   "Leg_R[32]": {
+    "length": 29.7,
+    "radius": 2.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[32]:235": {
+    "shape": null
+   },
+   "Leg_R[33]": {
+    "length": 30.7,
+    "radius": 1.8,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[34]": {
+    "length": 12.8,
+    "radius": 1.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Leg_R[34]:239": {
+    "shape": null
+   },
+   "Leg_R[34]:251": {
+    "shape": null
+   },
+   "MagicEffectsNode": {
+    "shape": null
+   },
+   "NPC Head [Head]": {
+    "shape": null
+   },
+   "NPC L MagicNode [LMag]": {
+    "shape": null
+   },
+   "NPC Root [Root]": {
+    "shape": null
+   },
+   "R[Jaw]": {
+    "shape": null
+   },
+   "Tail1": {
+    "length": 18.0,
+    "radius": 20.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Tail1:235": {
+    "shape": null
+   },
+   "Tail2": {
+    "shape": null
+   },
+   "Tail2:237": {
+    "shape": null
+   },
+   "Tail3": {
+    "shape": null
+   },
+   "[LToe0]": {
+    "shape": null
+   },
+   "[LToe1]": {
+    "shape": null
+   },
+   "[LToe2]": {
+    "shape": null
+   },
+   "[LToe3]": {
+    "shape": null
+   },
+   "[RToe0]": {
+    "shape": null
+   },
+   "[RToe1]": {
+    "shape": null
+   },
+   "[RToe2]": {
+    "shape": null
+   },
+   "[RToe3]": {
+    "shape": null
+   },
+   "[body]": {
+    "length": 2.4,
+    "radius": 23.5,
+    "shape": "bhkCapsuleShape"
+   },
+   "[body]:104": {
+    "shape": null
+   },
+   "[body]:120": {
+    "shape": null
+   },
+   "[body]:14": {
+    "shape": null
+   },
+   "[body]:148": {
+    "shape": null
+   },
+   "[body]:15": {
+    "shape": null
+   },
+   "[body]:175": {
+    "shape": null
+   },
+   "[body]:202": {
+    "shape": null
+   },
+   "[body]:229": {
+    "shape": null
+   },
+   "[body]:234": {
+    "shape": null
+   },
+   "[body]:245": {
+    "shape": null
+   },
+   "[body]:245:274": {
+    "shape": null
+   },
+   "[body]:246": {
+    "shape": null
+   },
+   "[body]:250": {
+    "shape": null
+   },
+   "[body]:251": {
+    "shape": null
+   },
+   "[body]:257": {
+    "shape": null
+   },
+   "[body]:276": {
+    "shape": null
+   },
+   "[body]:324": {
+    "shape": null
+   },
+   "[body]:41": {
+    "shape": null
+   },
+   "[body]:68": {
+    "shape": null
+   },
+   "[body]:94": {
+    "shape": null
+   },
+   "skeleton.nif": {
+    "shape": null
+   }
+  },
+  "Skinwalker21 Creatures\\Sabrecat\\Megalania\\skeleton.nif": {
+   "Camera01.Target": {
+    "shape": null
+   },
+   "MagicEffectsNode": {
+    "shape": null
+   },
+   "NPC Root [Root]": {
+    "shape": null
+   },
+   "Sabrecat_Finger4[LF04]": {
+    "shape": null
+   },
+   "Sabrecat_Finger4[RF04]": {
+    "shape": null
+   },
+   "Sabrecat_Head EyeLid[HELT]": {
+    "shape": null
+   },
+   "Sabrecat_Head Head [LChk]": {
+    "shape": null
+   },
+   "Sabrecat_Head [Head]": {
+    "length": 7.0,
+    "radius": 16.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Head [LEye]": {
+    "shape": null
+   },
+   "Sabrecat_Head [RChk]": {
+    "shape": null
+   },
+   "Sabrecat_Head [REye]": {
+    "shape": null
+   },
+   "Sabrecat_HeadEyeLid [HELB]": {
+    "shape": null
+   },
+   "Sabrecat_HeadLeftEar[LEar]": {
+    "shape": null
+   },
+   "Sabrecat_HeadRightEar[REar]": {
+    "shape": null
+   },
+   "Sabrecat_Head[LM01]": {
+    "shape": null
+   },
+   "Sabrecat_Head[RM01]": {
+    "shape": null
+   },
+   "Sabrecat_Head[jaw]": {
+    "shape": null
+   },
+   "Sabrecat_LeftCalf[LClf]": {
+    "length": 13.5,
+    "radius": 5.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftClavicle[LClv]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger0[LF00]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger0[LF01]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger1[LF10]": {
+    "length": 5.0,
+    "radius": 6.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftFinger1[LF11]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger2[LF20]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger2[LF21]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger3[RF30]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFinger3[RF31]": {
+    "shape": null
+   },
+   "Sabrecat_LeftFoot[LFot]": {
+    "length": 15.7,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftForearm[LFar]": {
+    "length": 30.3,
+    "radius": 5.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftHand[LHnd]": {
+    "length": 1.7,
+    "radius": 6.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftThigh[LThi]": {
+    "length": 62.4,
+    "radius": 8.2,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftToe0[LT00]": {
+    "length": 1.9,
+    "radius": 5.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftToe0[LT01]": {
+    "length": 0.8,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_LeftTwistBone[LFTB]": {
+    "shape": null
+   },
+   "Sabrecat_LeftUpperArm[LUar]": {
+    "length": 46.8,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Neck[Nek0]": {
+    "length": 0.0,
+    "radius": 28.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Neck[Nek1]": {
+    "length": 7.0,
+    "radius": 23.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Neck[Nek2]": {
+    "length": 12.6,
+    "radius": 21.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Ribcage[Spn1]": {
+    "shape": null
+   },
+   "Sabrecat_Ribcage[Spn4]": {
+    "shape": null
+   },
+   "Sabrecat_RightCalf[RClf]": {
+    "length": 13.5,
+    "radius": 5.9,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightClavicle[RClv]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger0[RF00]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger0[RF01]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger1[RF10]": {
+    "length": 5.0,
+    "radius": 6.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightFinger1[RF11]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger2[RF20]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger2[RF21]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger3[RF30]": {
+    "shape": null
+   },
+   "Sabrecat_RightFinger3[RF31]": {
+    "shape": null
+   },
+   "Sabrecat_RightFoot[RFot]": {
+    "length": 15.7,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightForearm[RFar]": {
+    "length": 30.3,
+    "radius": 5.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightHand[RHnd]": {
+    "length": 1.7,
+    "radius": 6.4,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightThigh[RThi]": {
+    "length": 62.4,
+    "radius": 8.2,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightToe0[RT00]": {
+    "length": 1.9,
+    "radius": 5.0,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightToe0[RT01]": {
+    "length": 0.8,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_RightTwistBone[RFTB]": {
+    "shape": null
+   },
+   "Sabrecat_RightUpperArm[RUar]": {
+    "length": 46.8,
+    "radius": 5.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Spine[Spn0]": {
+    "shape": null
+   },
+   "Sabrecat_Spine[Spn1]": {
+    "length": 0.0,
+    "radius": 32.2,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Spine[Spn2]": {
+    "length": 10.2,
+    "radius": 38.5,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Spine[Spn3]": {
+    "shape": null
+   },
+   "Sabrecat_Tail0[Tal0]": {
+    "length": 56.0,
+    "radius": 2.7,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Tail1[Tal1]": {
+    "length": 12.6,
+    "radius": 2.6,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_Tail2[Tal2]": {
+    "length": 143.9,
+    "radius": 2.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Sabrecat_[pelv]": {
+    "length": 85.1,
+    "radius": 30.1,
+    "shape": "bhkCapsuleShape"
+   },
+   "Skeleton.nif": {
+    "shape": null
+   }
+  }
+ },
+ "bosses": {
+  "gemin-centipede": {
+   "actor": "000B32:King of the Murkmire.esp",
+   "bptd": "059060:Skyrim.esm",
+   "events": [
+    "AttackStartLungeBite",
+    "AttackStart_ComboChop",
+    "AttackStart_LBite4",
+    "AttackStart_LHeadBash",
+    "AttackStart_LeftChop",
+    "AttackStart_LeftSide",
+    "AttackStart_RBite3",
+    "AttackStart_RHeadBash",
+    "AttackStart_RightChop",
+    "AttackStart_RightSide",
+    "attackStart_Bite1",
+    "attackStart_Bite2"
+   ],
+   "race": "mihailgiantcentipede_race2",
+   "reach": 98,
+   "scale": 3.25,
+   "skeleton": "Mihail Monsters and Animals\\Chaurus\\Giant Centipede\\skeletongiantcentipede.nif"
+  },
+  "hydra-1": {
+   "actor": "000803:Hydra.esp",
+   "bptd": "017929:Skyrim.esm",
+   "events": [
+    "AttackStartLungeBite",
+    "AttackStart_ComboChop",
+    "AttackStart_LeftChop",
+    "AttackStart_RightChop",
+    "attackStart_Bite1",
+    "attackStart_Bite2",
+    "bashStart"
+   ],
+   "race": "HydraRace",
+   "reach": 147,
+   "scale": 3.375,
+   "skeleton": "Skinwalker21 Creatures\\Hydra\\Frostbite Spider\\skeleton.nif"
+  },
+  "hydra-2": {
+   "actor": "000811:Hydra.esp",
+   "bptd": "017929:Skyrim.esm",
+   "events": [
+    "AttackStartLungeBite",
+    "AttackStart_ComboChop",
+    "AttackStart_LeftChop",
+    "AttackStart_RightChop",
+    "attackStart_Bite1",
+    "attackStart_Bite2",
+    "bashStart"
+   ],
+   "race": "HydraRacePhase2",
+   "reach": 147,
+   "scale": 3.375,
+   "skeleton": "Skinwalker21 Creatures\\Hydra\\Frostbite Spider\\skeleton.nif"
+  },
+  "hydra-3": {
+   "actor": "00081B:Hydra.esp",
+   "bptd": "017929:Skyrim.esm",
+   "events": [
+    "AttackStartLungeBite",
+    "AttackStart_ComboChop",
+    "AttackStart_LeftChop",
+    "AttackStart_RightChop",
+    "attackStart_Bite1",
+    "attackStart_Bite2",
+    "bashStart"
+   ],
+   "race": "HydraRacePhase3",
+   "reach": 147,
+   "scale": 3.375,
+   "skeleton": "Skinwalker21 Creatures\\Hydra\\Frostbite Spider\\skeleton.nif"
+  },
+  "hydra-4": {
+   "actor": "00084A:Hydra.esp",
+   "bptd": "017929:Skyrim.esm",
+   "events": [
+    "AttackStartLungeBite",
+    "AttackStart_ComboChop",
+    "AttackStart_LeftChop",
+    "AttackStart_RightChop",
+    "attackStart_Bite1",
+    "attackStart_Bite2",
+    "bashStart"
+   ],
+   "race": "HydraRacePhase4",
+   "reach": 147,
+   "scale": 3.375,
+   "skeleton": "Skinwalker21 Creatures\\Hydra\\Frostbite Spider\\skeleton.nif"
+  },
+  "hydra-head": {
+   "actor": "000825:Hydra.esp",
+   "bptd": "059060:Skyrim.esm",
+   "events": [
+    "AttackStartLungeBite",
+    "AttackStart_ComboChop",
+    "AttackStart_LBite4",
+    "AttackStart_LHeadBash",
+    "AttackStart_LeftChop",
+    "AttackStart_LeftSide",
+    "AttackStart_RBite3",
+    "AttackStart_RHeadBash",
+    "AttackStart_RightChop",
+    "AttackStart_RightSide",
+    "attackStart_Bite1",
+    "attackStart_Bite2"
+   ],
+   "race": "SeveredHydraHeadRace",
+   "reach": 98,
+   "scale": 1.7,
+   "skeleton": "Skinwalker21 Creatures\\Hydra\\Chaurus\\skeleton.nif"
+  },
+  "root-kept-one": {
+   "actor": "309DD1:King of the Murkmire.esp",
+   "bptd": "0CDD85:Skyrim.esm",
+   "events": [
+    "AttackStartBackHand",
+    "AttackStartDual",
+    "AttackStartDualRunning",
+    "AttackStartDualSprinting",
+    "AttackStartHowlExplode",
+    "AttackStartLeftPower",
+    "AttackStartLeftRunningPower",
+    "AttackStartLeftSide",
+    "AttackStartLeftSprinting",
+    "AttackStartRightRunningPower",
+    "AttackStartRightSide",
+    "AttackStartRightSprinting",
+    "attackStartLeft",
+    "attackStartRight",
+    "attackStartRightPower"
+   ],
+   "race": "ArgonianBehemothRace",
+   "reach": 147,
+   "scale": 1.921,
+   "skeleton": "Actors\\WerewolfBeast\\Character Assets\\skeleton.nif"
+  },
+  "spire-sunfed": {
+   "actor": "000803:BirbWalker21_Megalania.esp",
+   "bptd": "020E26:Skyrim.esm",
+   "events": [
+    "attackStart_Attack1",
+    "attackStart_Attack2",
+    "attackStart_AttackLeft1",
+    "attackStart_AttackLeft2",
+    "attackStart_AttackRight1",
+    "attackStart_AttackRight2",
+    "attackStart_ForwardPower",
+    "attackStart_ForwardPowerShort"
+   ],
+   "race": "BW21_MegalaniaRace",
+   "reach": 133,
+   "scale": 1.0,
+   "skeleton": "Skinwalker21 Creatures\\Sabrecat\\Megalania\\skeleton.nif"
+  },
+  "xalbok-slime": {
+   "actor": "051BC0:King of the Murkmire.esp",
+   "bptd": "08CA6B:Skyrim.esm",
+   "events": [
+    "attackStart_Attack2",
+    "attackStart_AttackLeft1",
+    "attackStart_AttackLeft2",
+    "attackStart_AttackRight1",
+    "attackStart_ForwardPowerShort",
+    "attackStart_HorkerSwim"
+   ],
+   "race": "VoriplasmRace01",
+   "reach": 63,
+   "scale": 0.96,
+   "skeleton": "Mihail Monsters and Animals\\Horker\\Voriplasm\\skeletonvoriplasm.nif"
+  },
+  "xalbok-wamasu": {
+   "actor": "000823:King of the Murkmire.esp",
+   "bptd": "020E26:Skyrim.esm",
+   "events": [
+    "attackStart_Attack1",
+    "attackStart_Attack2",
+    "attackStart_AttackLeft1",
+    "attackStart_AttackLeft2",
+    "attackStart_AttackRight1",
+    "attackStart_AttackRight2",
+    "attackStart_ForwardPower",
+    "attackStart_ForwardPowerShort"
+   ],
+   "race": "WamasuRace",
+   "reach": 133,
+   "scale": 1.3,
+   "skeleton": "Mihail Monsters and Animals\\Sabrecat\\Wamasu\\skeletonwamasu.nif"
+  }
+ },
  "kinds": {
   "alit": {
    "hostile": 147,

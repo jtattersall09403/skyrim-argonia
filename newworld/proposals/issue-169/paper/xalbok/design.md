@@ -562,11 +562,11 @@ It's never deep enough to swim in, except in the hole. Our lore has wamasu at ho
 
 | Its attack | What it looks like | Harm after armour | What answers it | What they get for it |
 |---|---|---|---|---|
-| `Attack1` and `Attack2`. A strike with the left forefoot, or the right, and its shock | It lifts that foot and the shoulder drops | 26 and 26 more of shock, and a stagger. **In the wet, 26 and 52** | Step in past the foot. Stand on something dry | Two blows at the ribs, if they don't stay for the turn |
-| `AttackLeft1` and `AttackRight1`. It turns on whoever's at its left side, or its right | Its head goes the other way first | 70 | **Don't stand at its shoulder,** which is where everybody learns to stand with big animals. Get behind its back legs, or stay in front | Three for a fighter, one for a mage or a thief, before it's round |
-| `AttackLeft2`. A bite straight ahead | It opens its mouth before it moves | 60. No shock, so the wet doesn't matter | Back, or to the side and on past | One blow or one arrow |
+| `Attack1` and `Attack2`. It drops on its right forefoot and snaps at what's in front of it, or swings its open jaws across from side to side, each with its shock | Its head goes up, or round to one side | 26 and 26 more of shock, and a stagger. **In the wet, 26 and 52** | Step in past the head. Stand on something dry | Two blows at the ribs, if they don't stay for the turn |
+| `AttackLeft1` and `AttackRight1`. It turns on whoever's at its left side, or its right, and rakes with its forefeet: the left and then the right as it turns left, the left alone as it turns right | It lifts its left forefoot | 70 | **Don't stand at its shoulder,** which is where everybody learns to stand with big animals. Get behind its back legs, or stay in front | Three for a fighter, one for a mage or a thief, before it's round |
+| `AttackLeft2`. Two rakes straight ahead, with the left forefoot and then the right | It lifts its left forefoot and doesn't turn | 60. No shock, so the wet doesn't matter | Back, or to the side and on past | One blow or one arrow |
 
-The looks in the second column are what the fight needs to show. They're put right when somebody has watched the sabre cat's own movements, which it uses.
+What each blow strikes with is read from the sabre cat's own movements, which it uses, posed on the wamasu's body (`tools/newworld/precision_fit.py`, `hkanim.py`; the block `sabrecat` of `newworld/sources/precision/blocks.json`). Nothing strikes with the tail.
 
 It moves as a sabre cat does, fast in a straight line and slow to turn. So the openings are behind it. That's 8 to 11 openings a stage.
 
