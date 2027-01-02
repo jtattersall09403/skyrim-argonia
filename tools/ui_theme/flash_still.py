@@ -20,6 +20,7 @@ import argparse
 import json
 import os
 import re
+import resource
 import shutil
 import struct
 import subprocess
@@ -39,6 +40,9 @@ STAGE_DIR = Path.home() / ".argonia/cache/flash-stills/stage"  # must be a lower
 DO_ACTION, SHOW_FRAME, END = 12, 1, 0
 SETTLE = 40  # frames between the driving script and the capture (the faders run 10 frames at 30 fps)
 
+# What one still's exporter may hold (a still measured 0.46 GB at most): a movie whose script searches without end takes
+# all the machine has (18 GB, the message box before its focus call was left out), so it is stopped here and named.
+EXPORTER_BYTES = 1_200_000_000
 JOURNAL = "_root.QuestJournalFader.Menu_mc"
 SYSTEM = JOURNAL + ".SystemFader.Page_mc"
 CATEGORIES = ["Save", "Load", "Creations", "Settings", "Mod configuration", "Controls", "Help"]
@@ -82,6 +86,19 @@ def _main(a: Asm) -> None:
 
 
 STATES = {"system-main": _main, "system-settings": _settings, "system-load": _load}
+
+
+def _cap() -> None:
+    resource.setrlimit(resource.RLIMIT_DATA, (EXPORTER_BYTES, EXPORTER_BYTES))
+
+
+def export(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess:
+    """The exporter run for one movie and one still, in its own process, so its memory goes back when it ends."""
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300, cwd=cwd, preexec_fn=_cap)
+    if r.returncode and "memory allocation" in r.stderr:
+        raise RuntimeError(f"{Path(cmd[1]).name}: the exporter passed {EXPORTER_BYTES / 1e9} GB drawing {cmd[-3]}x{cmd[-1]} "
+                           f"and was stopped: a script of the movie runs without end")
+    return r
 
 
 def _set_frame_count(movie: swf.Movie, n: int) -> None:
@@ -229,7 +246,7 @@ def render(src: Path, out: Path, *, state: str | None = None, frame: int | None 
             (t / "gfxfontlib.swf").write_bytes(lib)
         cmd = [str(EXPORTER), str(t / name), str(Path(tmp) / "shot.png"), "--silent", "--frames", "1",
                "--skipframes", str(capture + 8), "--width", str(width), "--height", str(height)]
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=300, cwd=t)
+        r = export(cmd, t)
         pngs = [p for p in [Path(tmp) / "shot.png"] if p.is_file()]
         if os.environ.get("FLASH_STILL_DEBUG"):
             print("\n".join(x for x in r.stderr.splitlines() if not x.startswith("fetch:")), file=sys.stderr)

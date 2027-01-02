@@ -108,7 +108,9 @@ The owner, #131, 2027-01-02: "Change all font everywhere to the one I chose." Th
   `interface/translate_english.txt` (with SkyUI's).
 - `python -m tools.newart.menus screens [--out D]`: the screens behind the first, opened as the game opens them (the
   character list, the saves, every state of the start menu with a panel and the start menu again after Back, a message box, the system menu, its settings and its saves, the credits, the login), at
-  the same shapes.
+  the same shapes. Each still is its own exporter run, one at a time, so its memory goes back before the next; a run
+  that passes `flash_still.EXPORTER_BYTES` is stopped and its movie named (a script that searches without end, as the
+  message box's focus search does in Ruffle, takes all the machine has).
 - `menus check` fails while the fader is still pinned, a movie lacks the picture, a movie holds a JPEG tag or a tile
   over the title's size, any field of the nine files asks for a face other than the menu's, a `longest` text does not
   fit its field, the selector is not what `selector.mark` asks for, the lists' text is not `selector.colour`, an entry

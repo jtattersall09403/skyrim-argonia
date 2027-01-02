@@ -1,11 +1,14 @@
 """The menus' cover picture and the loading fact's placement (tools/newart/menu_cover.py; owner #128, 2026-12-18)."""
+import json
 import struct
+import sys
 
 import numpy as np
+import pytest
 from PIL import Image
 
 from tools.newart import menu_cover as mc
-from tools.ui_theme import swf
+from tools.ui_theme import flash_still as fs, swf
 
 
 def _movie(init: bytes) -> bytes:
@@ -94,3 +97,55 @@ def test_as_fontconfig_maps_faces_and_imports_them():
     assert b'face="IM Fell Double Pica"' in m.tags[1].data
     imp = next(t for t in m.tags if t.code == 71).data
     assert imp.startswith(b"gfxfontlib.swf\0") and b"IM Fell Double Pica\0" in imp
+
+
+def _exporter(tmp_path, monkeypatch, body: str):
+    """A stand-in for Ruffle's exporter: `body` run with the exporter's arguments."""
+    exe = tmp_path / "exporter"
+    exe.write_text(f"#!{sys.executable}\nimport json, sys, time\n{body}")
+    exe.chmod(0o755)
+    monkeypatch.setattr(fs, "EXPORTER", exe)
+    monkeypatch.setattr(fs, "STAGE_DIR", tmp_path / "stage")
+
+
+def test_screens_never_hold_two_menus_at_once(tmp_path, monkeypatch):
+    log = tmp_path / "runs.jsonl"
+    _exporter(tmp_path, monkeypatch, f"""start = time.monotonic()
+time.sleep(0.05)
+open(sys.argv[2], "wb").write(b"png")
+print("argonia: driven argonia: captured", file=sys.stderr)
+movies = [a for a in sys.argv[1:] if a.endswith(".swf")]
+open({str(log)!r}, "a").write(json.dumps([start, time.monotonic(), movies]) + "\\n")
+""")
+    from tools.places.assets import resolve
+    monkeypatch.setattr(resolve, "default", lambda: type("R", (), {"read": lambda s, p: _movie(POOL)})())
+    monkeypatch.setattr(mc, "render_fonts", lambda *a: _write(tmp_path / "lib.swf", _movie(POOL)))
+    monkeypatch.setattr(mc, "library_faces", lambda *a: (set(), set()))
+    monkeypatch.setattr(mc, "fontconfig_maps", lambda *a: {})
+    monkeypatch.setattr(mc, "translation_table", lambda: {})
+    shapes = mc.SHAPES[:2]
+    made = mc.render_screens(tmp_path / "menus", tmp_path / "out", shapes=shapes)
+    runs = sorted(json.loads(ln) for ln in log.read_text().splitlines())
+    assert len(made) == len(runs) == len(mc.SCREENS) * len(shapes)
+    together = [r[2] for r in runs if len(r[2]) != 1]
+    assert not together, f"menus held by one exporter run: {together}"
+    overlap = [(a[2], b[2]) for a, b in zip(runs, runs[1:]) if b[0] < a[1]]
+    assert not overlap, f"menus drawn at once: {overlap}"
+
+
+def test_a_still_that_takes_the_machine_is_stopped_and_named(tmp_path, monkeypatch):
+    _exporter(tmp_path, monkeypatch, """try:
+    held = bytearray(fs_cap + 1)
+except MemoryError:
+    sys.exit("memory allocation failed")
+""".replace("fs_cap", str(fs.EXPORTER_BYTES)))
+    _write(tmp_path / "messagebox.swf", _movie(POOL))
+    _write(tmp_path / "lib.swf", b"")
+    with pytest.raises(RuntimeError, match="messagebox.swf.*stopped"):
+        mc.draw(tmp_path / "messagebox.swf", tmp_path / "s.png", mc.Asm(), 320, 180, False, tmp_path / "lib.swf")
+    assert fs.EXPORTER_BYTES < 1_500_000_000
+
+
+def _write(f, raw):
+    f.write_bytes(raw)
+    return f

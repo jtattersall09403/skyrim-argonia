@@ -401,7 +401,6 @@ def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib, ta
     1 instead, and the text is hidden (bare) by a clip's onEnterFrame, every frame, so it holds whatever the movie
     does after. The still is the 60th frame, or the one asked for."""
     import shutil
-    import subprocess
     import tempfile
     from pathlib import Path
     from tools.ui_theme import flash_still as fs
@@ -430,9 +429,8 @@ def draw(src, out, script: Asm, width: int, height: int, bare: bool, fontlib, ta
         for part in Path(src).parent.glob("skyui/*.swf"):   # what a menu loads beside itself (the journal's config page)
             (t / "skyui").mkdir(exist_ok=True); shutil.copyfile(part, t / "skyui" / part.name)
         (t / "gfxfontlib.swf").write_bytes(Path(fontlib).read_bytes())
-        r = subprocess.run([str(fs.EXPORTER), str(t / Path(src).name.lower()), str(Path(tmp) / "shot.png"), "--silent",
-                            "--frames", "1", "--skipframes", str(frame), "--width", str(width), "--height", str(height)],
-                           capture_output=True, text=True, timeout=300, cwd=t)
+        r = fs.export([str(fs.EXPORTER), str(t / Path(src).name.lower()), str(Path(tmp) / "shot.png"), "--silent",
+                       "--frames", "1", "--skipframes", str(frame), "--width", str(width), "--height", str(height)], t)
         if "argonia: driven" not in r.stderr or not (Path(tmp) / "shot.png").is_file():
             raise RuntimeError(f"menu_cover: the still was not drawn: {r.stderr[-600:]}")
         Path(out).parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(Path(tmp) / "shot.png", out)
@@ -574,7 +572,8 @@ SCREENS = (("start", "startmenu.swf", _start_open), ("load-characters", "startme
 
 
 def render_screens(menus_dir, out, shapes=SHAPES, only=()) -> list[str]:
-    """Every menu in the menu face as built, opened as the game opens it, drawn at each screen shape."""
+    """Every menu in the menu face as built, opened as the game opens it, drawn at each screen shape,
+    one exporter run at a time and one movie to a run, so no two menus are ever held together."""
     from tools.places.assets.resolve import default
     menus_dir, out = Path(menus_dir), Path(out)
     d = menus_dir / "interface"; lib = render_fonts(menus_dir, out / "_fonts")
