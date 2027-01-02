@@ -1631,12 +1631,28 @@ def cast_at(place: str, ref: str, places: Path = NW_PLACES) -> dict | None:
     """Where the place's person cast as a quest's person stands: where the built places plugin
     (out/places/plugin/ArgoniaNWPlaces.esp, the main tree's) holds its actor, as the plugin read back holds it; before
     the place is built, their work spot (people.jsonl, moved with the People tool). None where neither is known."""
+    return person_at(place, _cast_person(place, ref), places)
+
+
+def actor_at(form_key: str, places: Path = NW_PLACES) -> dict | None:
+    """Where the place's person whose built actor is this form key stands (a record's `formKey: <place>:actor:<person>`)."""
+    from tools.places import formids
+    local = int(form_key.split(":", 1)[0], 16)
+    for d in sorted(p for p in places.iterdir() if (p / "formids.json").exists()):
+        who = next((k[6:] for k, v in formids.read(d).items() if k.startswith("actor:") and v == local), None)
+        if who:
+            return person_at(d.name, who, places)
+    return None
+
+
+def person_at(place: str, person: str | None, places: Path = NW_PLACES) -> dict | None:
+    """Where a person of the place stands, as cast_at says."""
     from tools.places import quest_spots
     try:
         ids = json.loads((places / place / "formids.json").read_text())
     except (OSError, ValueError):
         ids = {}
-    local = ids.get(f"actor:{_cast_person(place, ref)}")
+    local = ids.get(f"actor:{person}")
     got = _built_actors(PLACES_ESP).get(local) if local is not None else None
     if got:
         x, y, z, rz, cell, interior = got
@@ -1645,7 +1661,7 @@ def cast_at(place: str, ref: str, places: Path = NW_PLACES) -> dict | None:
         from tools.newworld import worldspaces
         wc, x, y = worldspaces.exterior(x, y)
         return {"cell": wc, "interior": False, "x": x, "y": y, "z": z}
-    spot = quest_spots._person_spot(places / place, _cast_person(place, ref))
+    spot = quest_spots._person_spot(places / place, person)
     if not spot or len(spot["pos"]) != 3:
         return None
     x, y, z = (float(v) for v in spot["pos"])

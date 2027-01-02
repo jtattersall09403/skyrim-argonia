@@ -183,7 +183,8 @@ stages:
       - marker:door.tb00.company-house
     - know: that the work is mine to take or leave
       by:
-      - line:topic.tb00-hiring
+      - journal
+      - ask:topic.tb00-hiring
 - id: 90
   place: gideon
   journal: text.journal.tb00.90
@@ -208,7 +209,7 @@ stages:
     - know: what the Company will not put up with
       by:
       - journal
-      - line:topic.tb00-hiring
+      - ask:topic.tb00-hiring
     - know: that there is no work yet
       by:
       - journal
@@ -245,7 +246,6 @@ terms:
 - term: factor
   meets: 0, topic.tb00-hiring
   told: 'topic.tb00-hiring: "I buy and sell for the Company, and I see to everybody new"'
-  ask: "Nuxal-Tei's own place talk, Who are you?"
 - term: Bramman's Brethren
   meets: 0, topic.tb00-hiring
   told: 'topic.tb00-hiring: "the pirates of Topal Bay"'

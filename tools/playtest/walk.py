@@ -153,6 +153,9 @@ def _at(g, e, fightable, used, picks) -> list[tuple]:
         if g._alive(e):
             if not (x["hostile"] or e in s["hostile"]):
                 out.append(("talk", e, ""))
+                for t in (t for f in g.forms.values() for t in f["triggers"] if t["kind"] == "cast" and t["ref"] == e):
+                    if not s["numbers"].get(t.get("number")):      # a spell somebody asks to see
+                        out.append(("cast", None, f"{t['school']} at #{e}"))
                 if g._listing(e):
                     out.append(("pickpocket", e, ""))
                 if x.get("sells") and not any(s["items"].get(i) for i in x["sells"]):   # one of it, never a hoard
@@ -560,6 +563,19 @@ def _completed(f) -> list[int]:
     return [s["number"] for s in f["stages"] if s["ending"] == "completed"]
 
 
+def _joins(f) -> bool:
+    """A faction's joining (its completed ending makes the player a member of the lowest rank): it may ask a skill of the
+    player, who comes back when they have it."""
+    return f["quest"].get("kind") == "faction" and any(
+        r["do"] == "set_rank" and r["rank"] == 0 for s in f["stages"] if s["ending"] == "completed" for r in s["results"])
+
+
+def _leaves(f) -> list[int]:
+    """The stages an earlier quest is played to for the quests after it: its completed endings, or its last stage when
+    it has none (a person's standing thanks)."""
+    return _completed(f) or [f["stages"][-1]["number"]]
+
+
 # -- the carried state: what a later quest can read of what the earlier ones left ----------------------------------
 
 def _results(f, lines=None) -> list[dict]:
@@ -910,10 +926,10 @@ def reach(forms: list[dict], world: dict | None = None, sheets: dict | None = No
         whole = G.Game([by_id[x] for x in loaded], world, strict=False)
         reads = [Reads(by_id, [x for x in loaded if x not in before[:i]], before[:i]) for i in range(len(before) + 1)]
         rows = {}
-        for ends in product(*[_completed(by_id[d]) for d in before]):
+        for ends in product(*[_leaves(by_id[d]) for d in before]):
             rows[ends] = {"quest": q, "name": f["quest"]["name"], "after": [list(x) for x in zip(before, ends)],
                           "stages": [{"stage": s["number"], "ending": s["ending"], "by": {}, "why": {}}
-                                     for s in f["stages"]], "completes": {}, "blocked": {}, "walked": {}}
+                                     for s in f["stages"]], "completes": {}, "blocked": {}, "walked": {}, "joins": _joins(f)}
         out += rows.values()
         proofs: dict = {}                   # each goal: the paths an earlier search of this quest found to it
         for name, sheet in sheets.items():
@@ -921,7 +937,7 @@ def reach(forms: list[dict], world: dict | None = None, sheets: dict | None = No
             for i, d in enumerate(before):
                 new: dict = {}
                 for group in groups(classes):
-                    for end in _completed(by_id[d]):
+                    for end in _leaves(by_id[d]):
                         done = []                   # (amounts, the class its result went to) of each one played
                         for more, state, ways in group:
                             ways1 = [w + (end,) for w in ways]
@@ -1019,7 +1035,8 @@ def report(rows: list[dict]) -> str:
 
 def unreached(rows: list[dict]) -> list[str]:
     """What the gate fails on: a way through the earlier quests that no character can take; a stage or ending that
-    no character reaches; a character who takes the way through and cannot complete the quest. A way one character
+    no character reaches; a character who takes the way through and cannot complete the quest (but a faction's joining
+    that asks a skill, when one character completes it). A way one character
     cannot take (an earlier ending only a skill opens) is that character's limit, not a fault."""
     bad = []
     for r in rows:
@@ -1031,7 +1048,7 @@ def unreached(rows: list[dict]) -> list[str]:
                 what = "ending" if s["ending"] != "none" else "stage"
                 bad.append(f"{head}: {what} {s['stage']} not reached: {next(iter(s['why'].values()))}")
         bad += [f"{head}: the {n} character reaches no completed ending" for n, ok in r["completes"].items()
-                if not ok]
+                if not ok and not (r.get("joins") and any(r["completes"].values()))]
     return bad
 
 

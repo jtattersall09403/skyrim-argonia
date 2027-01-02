@@ -257,9 +257,6 @@ stages:
       - objective
       - line:topic.hc00-talent
       - marker:npc.hc.ervyn-cardruhn
-    - know: what joining means, and that the offer is mine to refuse
-      by:
-      - line:topic.hc00-shown
 - id: 90
   place: thorn
   journal: text.journal.hc00.90
@@ -284,7 +281,7 @@ stages:
     - know: what the house asks of me
       by:
       - journal
-      - line:topic.hc00-shown
+      - ask:topic.hc00-shown
 - id: 95
   place: thorn
   journal: text.journal.hc00.95
@@ -317,7 +314,6 @@ terms:
 - term: factor
   meets: 0, the first rumour
   told: 'topic.hc00-relics: "the man who buys and sells for it"'
-  ask: "Ervyn's own place talk, Who are you?"
 - term: Sisei-Xul
   meets: 20, topic.hc00-shown
   told: 'topic.hc00-shown: "the Argonian healers who bury the dead"'

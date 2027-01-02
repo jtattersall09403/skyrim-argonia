@@ -192,6 +192,12 @@ class Game:
                                     else r["placement"].get(k)) or ([] if k == "contents" else None)
                 if key in talkers:
                     e["talker"] = talkers.pop(key)
+        for f in self.forms.values():           # a place's own person whose line moves the quest stands where the place has them
+            movers = {ln.get("speaker") for ln in f["lines"] if any(r["do"] == "set_stage" for r in ln["results"])}
+            for r in f["refs"]:
+                if r["id"] in movers and ents[r["id"]]["at"] is None and str(r["placement"].get("existing")).endswith("ArgoniaNWPlaces.esp"):
+                    from tools.questform.compile import actor_at
+                    ents[r["id"]]["at"] = actor_at(r["placement"]["existing"])
         for f in self.forms.values():           # a ref put beside another (an arrival's box at a thing) stands where it does
             for r in f["refs"]:
                 near = (r["placement"].get("anchor") or {}).get("near")
@@ -1355,7 +1361,7 @@ class Game:
         e, err = self._find(who, [x for x in self._visible() if self.ents[x]["kind"] == "person"])
         if err or e is None:
             return err or f"Nobody called '{who.strip()}' is near you."
-        out = [f"You cast a spell of {school} at {self.name(e)}."]
+        out = [f"You cast a spell of {school} beside {self.name(e)}." if school == "Conjuration" else f"You cast a spell of {school} at {self.name(e)}."]
         for q, f in self.forms.items():
             for t in f["triggers"]:
                 if t["kind"] != "cast" or t["ref"] != e or t["school"] != school:
