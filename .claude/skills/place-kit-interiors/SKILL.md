@@ -40,7 +40,7 @@ and solids, and writes the room's place files. `<export>` is `<out>/rooms` of th
 - Each room's header cell and name are place.json `kit.rooms.heads` (`{<Room>: {copy_of, name}}`, `*` for the rest), else `--copy-of`
   (The header cell, below).
 
-### The first kit
+### The Blackwood kit
 
 Its rooms are not in `ProjectDraft`: each is exported as a game folder from `work/<City>`, one or two at a time (one
 export of a whole city holds the machine), `python src/roomset.py RoomBuild-<tag> --export $PWD/RoomDraft-<tag> --only

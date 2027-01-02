@@ -1,6 +1,6 @@
 ---
 name: place-people
-description: Give every person of one drafted place of the new world a light identity - a name, a household and a place in it, a trade, a wealth band and a line or two of backstory, each grounded in the place record and the lore - as rows of the place's people source. Use after the place is drafted (place-system) and before place-stock, and again for the one person a recast or a changed promise touches.
+description: Give every person of one drafted place of the new world a light identity - a name, a household and a place in it, a trade, a wealth band, a line or two of backstory, a face and body and a voice, each grounded in the place record and the lore - as rows of the place's people source. Use after the place is drafted (place-system) and before place-stock, and again for the one person a recast or a changed promise touches.
 ---
 
 # Light identities for a place's people

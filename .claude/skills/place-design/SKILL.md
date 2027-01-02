@@ -246,6 +246,13 @@ Skyrim sets on its own landmarks. The build writes it to the reference, the pari
 studio's unit list shows it, and the LOD plan (skill `world-lod`) gives the reference its far levels. Mark only what
 the approaches show, a handful a place, never clutter. A landmark inside a room fails the parity check.
 
+## A standing place designed again
+
+Where the owner asks for a new design of a place that is built, the design is all that is made: its files, its people and the game stay as they are until he
+orders the rebuild. Write first what he wants left as it is (the layout, people, services and routines, say) and hold each choice against it. Then
+measure the built place, say what is dull or unclear in each district or building, and design each so that a player can tell where they are by
+looking, and the whole still reads as one place. It goes back to him as the design, with the key views to draw.
+
 ## Carrying it out
 
 The table is the brief for every later step: `place-adapt` removes or changes the shells, `place-rooms` gives each

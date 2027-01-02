@@ -10,7 +10,6 @@ interiors. Step 2a of the place path ([place-system](../place-system/SKILL.md)) 
 [kit-built places](../../../docs/design/kit-built-places.md).
 
 What should look better or cost less is changed in the kit by the Opus 5.6 kit agents, who lead every kit, and that change alone is taken in (After the kit changes);
-made for the part's general case, since no kit is made for one place alone ([place-kit-session](../place-kit-session/SKILL.md), "Use, extend or make new");
 it is never patched on our copy, and the kit's work is never designed again during an intake. The kit's signs alone stay as the owner authored them
 (`place-signs`).
 
@@ -39,7 +38,7 @@ place is built.
 
 ## 1. Take the kit's made models
 
-**A light kit is built, drawn and tested by its session**, which pushes what it made. (The first kit is taken otherwise for a place's first
+**A light kit is built, drawn and tested by its session**, which pushes what it made. (The Blackwood kit is taken otherwise for a place's first
 intake: below.) In a kit checkout of your own,
 level with the kit's main:
 
@@ -54,7 +53,7 @@ of a mod, which no session has, or when the session is gone; it runs through the
 **`<ProjectDraft>`**, in every command below, is the kit's output at our coordinates already; never apply its transform twice, and never combine the
 kit's survey-frame output with it.
 
-- The first kit's is `work/<City>/ProjectDraft`.
+- The Blackwood kit's is `work/<City>/ProjectDraft`.
 - A light kit's is made from its hand-over: `python -m tools.places.kit_stage <draft> <Data> <rooms export> <out> --place <City> [--part
   <Name> x0 y0 x1 y1 --own <Name> <section words>]` writes `<out>/ProjectDraft`, whose sections begin with the place's name, the Hist as
   a stand-in, and `<out>/rooms` beside it; the steps read it with `--sections <Name>/`. `--part` and `--own` split a draft that holds two of our places (Thorn and Fort
@@ -80,10 +79,10 @@ the play machine runs: the update would send rows of one state with models of an
 A lane that places from a kit checkout of its own runs `ARGONIA_KIT=<it> python -m tools.places.kit_intake atlases <namespace>`
 before it places.
 
-**The first kit's pieces** (`kits/core/fabric.py`: Gideon, Castle Giovesse, South Watch and all their rooms) have two settings. Every
+**The Blackwood kit's pieces** (`kits/core/fabric.py`: Gideon, Castle Giovesse, South Watch and all their rooms) have two settings. Every
 command that builds or exports them for the game runs with `KIT_PROFILE=game`; without it each piece comes at the master's own
 detail, four to seven times the triangles. `data` and `changed` count the models over 6,000 triangles, and a list of them is a hand-over made the wrong
-way: it goes back before anything is placed. The light kit (Tsonac, Thorn) has the one setting. The first kit alone is rebuilt whole here, once, for a place's first intake, in
+way: it goes back before anything is placed. A light kit has the one setting. The Blackwood kit alone is rebuilt whole here, once, for a place's first intake, in
 place of `export.py take`: [first-kit-rebuild.md](first-kit-rebuild.md).
 
 ## 2. Models and bases
@@ -141,7 +140,7 @@ stay, since the checks and the furnishing read them. The kit's own `Data` beside
 
 **Which sections.** Each place takes the kit sections the kit's own staging gives it (its `stage.py`: `Giovesse*` to Giovesse, `Watch*`
 to South Watch, the rest to the city); `python -m tools.places.kit_intake sections <ProjectDraft>` lists them with their counts.
-`statics` and `refs` read a light kit's one `refs.jsonl` as they read the first kit's `refs/cy*.jsonl`.
+`statics` and `refs` read a light kit's one `refs.jsonl` as they read the Blackwood kit's `refs/cy*.jsonl`.
 
 **The rows.** `python -m tools.places.kit_intake refs <ProjectDraft> <place> --namespace <ns> --sections <prefix>... [--exclude <prefix>...]` writes the
 place's `spaces/exterior/refs.jsonl`: an id minted from the kit's own identity (stable across rebuilds), the kit key's base, the
@@ -161,7 +160,7 @@ the hash of that pose (`kit_intake.pose_key`).
 tools that read it, from the kit table and that ground (`kit_intake.ensure_bundle`, the studio page among them); nothing is extracted for
 it, and every tool reads a kit place as it reads a carried one.
 
-**The Hist.** A Hist tree in our world is always the held model (King of the Murkmire's `HistTree01` to `HistTree05`), so a kit's Hist is
+**The Hist.** Every Hist tree is a held model ([place-grounds](../place-grounds/SKILL.md), Hist sap), so a kit's Hist is
 a stand-in, under a name that ends in `Hist` (`ThornHist`). `refs` puts the held Hist nearest its height in its place, at its foot, turn
 and height, whether the stand-in has a model of its own or none, and prints each one. Look at every one: its trunk must stand clear of
 what the kit built round it, read from the real triangles, and where another held Hist fits the kit's space better, swap the base.

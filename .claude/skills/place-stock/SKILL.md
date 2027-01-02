@@ -278,7 +278,8 @@ drinks only are known across the province. Both carry wealth: a labourer's drink
 and in rich ones. The dishes they are served in follow [room goods](../../../docs/design/room-goods.md). Each is set dressing, authored and placed by code (`place-interiors`, Furnish a place); never a whole province's
 larder in one room.
 
-**Books** are content, not decoration. Each is chosen for the room: what its owner would read or keep for their
+**Books** are content, not decoration. Most of a full shelf may be the shelf's own model; among them, in every room that has books, stand and lie real ones
+a player can take (`kits/core/furnish/books.jsonl` in the kit repository lists them by title, sort and value). Each is chosen for the room: what its owner would read or keep for their
 trade, faith or story, never a book that fits no one there (a history of the Empire in a reed-cutter's hut). A home
 holds one to three common books; a bookseller, a library, a scribe, a temple or a council hall holds many, still one
 copy of each unless the work is meant to be widely kept and the place is its home, and even then each copy is placed

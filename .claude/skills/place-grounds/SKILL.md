@@ -112,7 +112,7 @@ As little as possible is painted (`place-site`, section 4).
 
 ## Hist sap
 
-Every Hist tree is the held Hist model, living, sick or dead, never a tree made by us or by a kit.
+Every Hist tree is the held Hist model (King of the Murkmire's `HistTree01` to `HistTree05`), living, sick or dead, never a tree made by us or by a kit.
 
 Every living Hist has a still pool of its own amber sap at its roots: our `ArgoniaHistSapPool` (vanilla's round
 puddle) carrying our water type `ArgoniaHistSapWater` (tools/places/own_bases.py), in a bowl the `sap` stage digs
@@ -131,6 +131,10 @@ A Hist whose minder or sap-seller draws its sap has a tap: Skyrim's `dunSleeping
 driven into the trunk or a root over the pool, facing where the minder stands, at about twice its size on a big tree.
 Place the vanilla spigot; the build swaps it at every place for our `ArgoniaHistSapSpigot`, which hands out our own
 drink, Hist Sap (`own_bases.py` HARVESTS and POTIONS), never the Sleeping Tree's.
+
+A tree with a `communion` row in `newworld/sources/magic/magic.json` has the scar the power is learnt at: the scar activator of ours on the
+trunk at hand height, facing the way the player comes, a trigger round the tree for the whisper, and the glow at the scar
+(`communion_rules.learning`). A place in `communion_rules.no_communion` gets no scar. The spots of its deed are `place-story`'s (A Hist's deed).
 
 Where the record, its people or a quest say eggs are kept or hatched at the Hist (an egg-pool, hatchlings at the
 pool), the pool holds them: King of the Murkmire's `ArgonianEgg*01` (Pale, Bronze, Black, Blue, Red) at scale 1.3

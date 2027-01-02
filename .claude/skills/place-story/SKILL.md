@@ -121,13 +121,10 @@ the nearest stops (`look <place> at <spot> --stand <stop x,y>`), and run `python
 (`place-check`): it lists any hostile or hidden spot nearer than the distance, and any unseen row in sight of a
 stop, and by how much.
 
-## A Hist's scar and its deed
+## A Hist's deed
 
-A tree with a `communion` row in `newworld/sources/magic/magic.json` gets, beside its sap pool, the scar the power is
-learnt at: the scar activator of ours on the trunk at hand height, facing the way the player comes, a trigger round
-the tree for the whisper, and the glow at the scar (`communion_rules.learning`). Its deed's things and site (the
-row's `deed` and `things`: an egg-stone, a basket, a raft, a camp) get spots as every quest thing does, where the
-deed says, off the place's own ground. A place in `communion_rules.no_communion` gets no scar.
+Where a tree has a scar that a power is learnt at (`place-grounds`, Hist sap), its deed's things and site (the `deed` and `things` of its
+`communion` row: an egg-stone, a basket, a raft, a camp) get spots as every quest thing does, where the deed says, off the place's own ground.
 
 ## A thing a story needs, placed by hand
 

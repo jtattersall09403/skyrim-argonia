@@ -73,13 +73,13 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    - **It obeys the writing rules** (the "Writing" section of `story/design/owner-bar.md` and
      `story/design/text/style-core.md`, read whole first), written so from the first draft: a town, hall, fort or source
      never does a person's act (its elders, merchants or wardens do); keep and hold are only for storing and gripping ("believe",
-     "still bears its name", "look after the shrine"); no one, someone and "rather than" are not used; a clause on a noun has
-     its joining word ("a tree that cats climb") or, better, a form of its own: the doer leads ("Cats climb that tree"), the
-     fact stands on the noun ("a sleeping Hist"), or two facts take two sentences. The form varies from place to place.
+     "still bears its name", "look after the shrine"). The form varies from place to place.
    - **It can be delivered** (FORMAT.md, Deliverable in Skyrim): every structure is one that its kits build or its source has;
      it agrees with the `siting` and the ground; a water word names water within a few hundred metres. A Hist pool is always a
      pool of Hist sap. A beast that lives only in water is said in water ([world-creatures](../world-creatures/SKILL.md)). What moves is
      said as places-of-wonder rule 10 says, and a dungeon's puzzles in one plain sentence, their design being the place's own ([dungeon-design](../../../docs/design/dungeon-design.md)). A mine names the ores in it (that guide's section 12).
+   - **It agrees with itself and its neighbours.** One person stands in one place at one hour, so a second of the trade has another name. A fare is
+     told from where it is paid. Each moving thing says what the player does with it.
    - **It is about this place alone.** No sentence is shared with another place with only the names changed.
    - **Its sources are its `lore`**, each with what of the place rests on it. A claim about a people, a custom, a creature or the wider
      world that no source or record bears out is taken out.
@@ -109,7 +109,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
 7. Carry Argonian life in what Black Marsh's own lore uses: the Hist, eggs, trade by water, raiding, ruins,
    beasts, kin, memory kept in speech and carving. Black Marsh is not a place of ledgers, rolls, registers,
    tallies and counts, and no place's life or play turns on them; a document appears only where it is natural (an
-   outsider's papers).
+   outsider's papers). Nobody in 4E 201 is a slave, a slaver or for sale: what is abused is the Owing ([the Owing](../../../docs/design/the-owing.md)).
 8. Settle what the place lives by (`economy`) before its gives. It is made of things a player would buy, learn, have made or use, it differs from
    what its neighbours and the other places of its people live by (read theirs first), and the lore bears it out. A toll, plain fish or
    chimes may be there but are never what a place lives by. Everything the note says a player can get there is then a give, a seller or a trainer, and

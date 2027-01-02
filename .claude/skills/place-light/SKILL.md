@@ -180,8 +180,9 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
   camp fire, or with no fire at all.
 - **Aboard a ship nothing burns, so nothing cooks.** No ship of Skyrim's cooks below deck (the Katariah, the Dainty
   Sload and the Red Wave have no pot; the Strident Squall's crew cook ashore at a camp fire). No flame, burner, camp
-  fire, pot or spit of ours is laid in a ship's or a barge's rooms. Where a ship's cook works is
-  `place-npcs`' (The day and the evening). A brazier on an open
+  fire, pot or spit of ours is laid in a ship's or a barge's rooms. Her cook works as Skyrim's
+  cooks work at a kitchen table: behind it, with its food, ladle and pot as dressing, her work stop on a `BrowseIdleMarker` that faces the table (Bethesda's choice
+  at the kitchen tables of the Blue Palace, Understone Keep and the Thalmor Embassy, where it stands among the food). A brazier on an open
   deck, for warmth, is a standing lamp and is allowed there.
 - **Under it.** Bare ground (`place-grounds`, Bare ground), never deck planks: a fire on a deck stands on a clay or stone
   hearth piece.

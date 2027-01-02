@@ -68,6 +68,9 @@ reads by path (the check refuses a changed file not yet committed, by its name):
     make land GATE_BASE=origin/main
     tooling/land.sh <worktree>
 
+- **A rule, a table or a field changed brings its tests in the same commit**: grep `tools/tests` and `tooling/tests` for its name, and run each that reads it.
+- **A path that a page or a docstring names is in the tree**, or stands in `tooling/dead_paths_allow.txt` in the commit that names it (a file of the kit's as
+  `<our file>::<kit path>`): `python3 tooling/dead_paths.py --changed`.
 - What the check's own steps write from your files (the form ids, the time log, canonical order, the world tables, the story digest,
   the tally) it commits itself.
 - The place's stated figures (`docs/place-progress/<place>.json`), its time log and its notes are read by no

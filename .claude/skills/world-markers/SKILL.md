@@ -5,6 +5,8 @@ description: The world map's markers - which places have one, of what type, name
 
 # The world map's markers
 
+The map's lettering, like every screen's, is [interface-look](../interface-look/SKILL.md)'s.
+
 Which places have a marker, and of what type, is `tools/newworld/world/mapdata.py` (`MARKER_TYPE` by kind, `MARKER_TYPE_OF` by
 place); it stands at the place's arrival (`place-streets`). A change there reaches the game by the marker
 plugin laid after the world file, as Dawnguard and Dragonborn add markers to Tamriel: `ArgoniaMapMarkers.esp`, kept as Spriggit

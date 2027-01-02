@@ -30,11 +30,11 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-system`: The map of Argonia's place skills.
 - `quest-system`: The map of Argonia's quest skills.
 - `place-npcs`: A person of a place, any person (a child, an elder at home, a guard, a beggar, a bandit, a trader, a quest person), made whole.
-- `world-build`: The open world changed by local patches over a fixed base, and rebuilt with one command.
+- `world-build`: The open world as built: every change is an edit of the cells or the road it names, made by one command.
 
 ## A place, in place-system's order
 
-- `place-research`: Research places and regions of the new world (Project Tamriel's Black Marsh, newworld/) as they stand in 4E 201 and write their records for the database, each with who li.
+- `place-research`: Research places and regions as they stand in 4E 201 and write their records: who lives there, why, what is there and what it gives the player.
 - `place-plan`: Start a place draft of the new world.
 - `place-kit-intake`: Take a place built custom from the city kits into our world: the order of its parts, and its outside.
 - `place-kit-session`: Which kits a place takes (use, extend or make new), and work with a kit's own session: the kit register and rock kits, its brief, its hand-over judged by its pictures, a fault sent back.
@@ -62,19 +62,19 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-check`: Verify a drafted place once at the end.
 - `place-walk`: The agent's walk of a drafted place in the game, walked in a walk session the owner has asked for, after a full update of the play machine, the loop that cures what only the game shows.
 - `walk-film`: The film of a walk session and the owner's showcase: recorded, captioned, cut and checked.
-- `place-people`: Give every person of one drafted place of the new world a light identity.
+- `place-people`: Who each person of a place is: name, household, trade, wealth, backstory, face, body and voice.
 - `place-stock`: Stock one place of the new world (a city, a village, a camp, a ruin, a wreck) with what is in it.
-- `place-change`: Change a drafted place narrowly.
+- `place-change`: Change a drafted place one thing at a time.
 - `place-notes`: The owner's studio notes and edits of a place, answered over his open session and closed.
 - `place-lane`: How a place's agent works in its worktree, logs its time and lands.
 - `place-lessons`: Turn the owner's studio edits of one place, as he goes or finalised, into better place recipes.
 
 ## A quest, in quest-system's order
 
-- `story-line`: Write the overall story of Argonia's main quest or of one faction's line of quests inside the quest ceiling (first a short plot page the owner reads, then the arc and eac.
-- `quest-write`: Write or rework one Argonia quest as a record in the story database (truth, cast, things, placements, stages, objectives, lines, who must live) that compiles to the quest.
-- `quest-review`: A fresh reader's review of one Argonia quest record (or a line's record) against the quest ceiling, the owner's bar and the design principles' checklists, as a player and.
-- `quest-playtest`: Play an Argonia quest on paper with a fresh headless player who knows nothing of it, milestone by milestone, to prove the player always knows what is going on, what they .
+- `story-line`: Write the overall story of the main quest or of one faction's line: first a short plot page the owner reads, then the arc and each quest's outline.
+- `quest-write`: Write or rework one quest as a record that compiles to the quest form, then make its dialogue briefs.
+- `quest-review`: A fresh reader's review of a quest's record, as a player and as a designer, before it is played on paper.
+- `quest-playtest`: Play a quest on paper with a fresh player who knows nothing of it, to prove they always know what is going on, what to do next and what they may choose.
 - `quest-build`: Take Argonia's quest records into the game.
 
 ## A dungeon, by the guide
@@ -87,7 +87,7 @@ The guide is [dungeon-design](../../docs/design/dungeon-design.md). It holds the
 ## Talk and text
 
 - `talk-write`: General dialogue for everyone in one drafted place of the new world.
-- `dialogue-write`: Write topic dialogue in Morrowind's voice, built as Skyrim topics, for one Argonia NPC of any race from a generated speaker brief, using matched Morrowind lines as the mo.
+- `dialogue-write`: Write one person's lines in Morrowind's voice, built as Skyrim topics, from a brief.
 - `text-review`: Review world-record prose before commit, and any text the owner asks to have reviewed; dialogue is written once by its writer and not sent here unless he asks.
 
 ## The world
@@ -107,11 +107,12 @@ The guide is [dungeon-design](../../docs/design/dungeon-design.md). It holds the
 - `story-feedback`: Pick up his notes and thumbs from the pages, act on each through the skill that owns its subject, and answer it.
 - `owner-pages`: The Atlas and the story explorer: built, checked in a lane, published when owed.
 - `owner-checklist`: His own walk checklist: what goes on it, how a check is written, when it is posted.
-- `design-pages`: The design pages he judges: built whole by a builder, given notes, published round by round.
+- `design-pages`: The design pages he judges: built whole by a builder, given notes, published round by round; the kits' page has a page of its own beside it.
 
-## Art and music
+## Art, music and the interface
 
 - `banner-make`: Make a new faction banner for Argonia.
+- `interface-look`: The game's own screens: the one font of every text, the main menu, the loading screens, a mod's menus.
 - `hall-music`: Make a place's hall music and tavern music.
 
 ## The process
@@ -119,4 +120,4 @@ The guide is [dungeon-design](../../docs/design/dungeon-design.md). It holds the
 - `rulings-ledger`: The owner's rulings a stretch of work is held to: the scout's list, the brief's sections, each agent's ledger.
 - `play-machine-update`: One update of the play machine, and the fast update of places the owner asks for.
 - `cost-review`: Periodic cost review of our Claude Code usage.
-- `grill-me`: Grill the owner relentlessly about a plan, decision or idea until we share one understanding, answering everything the repo already knows first and asking one question at.
+- `grill-me`: Question the owner about a plan, one question at a time, until both understand it alike.

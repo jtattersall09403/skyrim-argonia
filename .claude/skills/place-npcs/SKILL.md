@@ -80,16 +80,11 @@ the kneel) stands beside the worker's piece, a `pos` a metre or two off with a s
 their own, never on it; the life check (town-life rule 41) fails each pair. A
 person whose role the source has no furniture for gets it added beside the place's own (`place-adapt`). Look at
 each spot (`look at <person>`): every stop, and the whole circle a wander stop's radius sweeps, stands on the walking
-mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it. Then prove them all
+mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it. A ship's cook has no fire to stand at: `place-light`, A camp fire. Then prove them all
 on the built place: `python -m tools.places people_mesh <place>` names every spot that is not on the mesh the place's
 arrival reaches, by a body's width, and `--fix` moves those written as points. Last, each stop is given
 something to do there and a sound where one belongs: the idle markers and point sounds of
 [setting things](../place-interiors/references/setting-things.md) (Where people spend the day; Point sounds).
-
-A ship's cook (`place-light`, A camp fire: she has no fire aboard) works as Skyrim's cooks work at a kitchen table: behind
-her table with its food, ladle and pot as dressing, at a `BrowseIdleMarker` facing the table, her work stop on that marker (its idles
-are IdleExamine and IdleStudy; Bethesda's choice at the kitchen tables of the Blue Palace, Understone Keep and the Thalmor Embassy,
-where it stands among the food).
 
 The place record's `arrival` note names the two people of the arrival moment, their spot in sight of a way in and
 their hours. Give each of them a work or day stop there for those hours, a few metres apart, so the player who arrives

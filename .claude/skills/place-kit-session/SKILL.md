@@ -1,6 +1,6 @@
 ---
 name: place-kit-session
-description: Working with a city kit's own session (jtattersall09403/codex-city-kit-builder), which kits a place is built from (use one, extend it or make a new one), and from a kit's row in the register to a hand-over we can take in - the register and the rock and cliff kits, the programme and brief, what the brief orders, how a session builds, checking what it builds against the place's programme, judging a hand-over by its pictures, drawing its rooms with the game's real pieces, and sending a fault back. Use when a place is to be built and its kits are not settled, when a kit is started, briefed or changed, when a hand-over arrives, and whenever a piece the kit made looks or behaves wrong in our world.
+description: Working with a city kit's own session (jtattersall09403/codex-city-kit-builder), which kits a place is built from (use one, extend it or make a new one), and from a kit's row in the register to a hand-over we can take in - the register and the rock and cliff kits, the programme and brief, what the brief orders, how a session builds and judges its rounds, checking what it builds against the place's programme, judging a hand-over by its pictures, drawing its rooms with the game's real pieces, and sending a fault back. Use when a place is to be built and its kits are not settled, when a kit is started, briefed or changed, when a hand-over arrives, and whenever a piece the kit made looks or behaves wrong in our world.
 ---
 
 # Working with a kit's session
@@ -24,13 +24,12 @@ Settle which kits a place is built from before anything is briefed or made; nobo
    - **Extend** the kit where it is of the right people, material or way of building and lacks a part: the part is added to
      that kit in the kit repository, on its branch while a session works there, never in a second kit beside it.
    - **Make new** only where no kit has that people, material or way of building: a row first, then every place that could
-     want it read before its first part (step 11 below).
+     want it read before its first part (How a session builds it, step 5).
 3. **A kit under 95 is brought to 95 in the same work.** The score is the latest reading of each of its scenes and rooms against
    its study, and the list under it is what is short, poorest first. Under 95, or never scored: curing the kit is part of building
    the place, the parts this place uses first and then the rest of the list, until every scene and room has passed. It is done in
-   the kit repository on the kit's branch, in the kit's own parts and never in a copy for this place, by `docs/studies.md` there; a
-   pause order on that branch was for the sessions it stopped, not for you. What has passed is not read again, and a place that is
-   already in the game stays as it is. `tools/closeup.py keep` writes each new score into the register by itself: push the branch
+   the kit repository on the kit's branch, in the kit's own parts and never in a copy for this place (How a session builds it, step 6).
+   What has passed is not read again, and a place that is already in the game stays as it is. `tools/closeup.py keep` writes each new score into the register by itself: push the branch
    after each reading. At 95 the kit is used as it stands. Every kit's score: `python3 -m tools.newworld.which_kit --scores`.
 4. **No kit is made for one place alone.** Before a part is modelled, ask what its general case is: which other places have, or
    should have, something of this shape, this stuff or these people. Make the part that serves them all, and get this place's
@@ -47,7 +46,7 @@ Start its kit from the register of kits, which lists every kit and what each may
 (`docs/kits.md` in the kit repository; our copy is `newworld/places/kits.jsonl`, printed by
 `python3 -m tools.newworld.place_designs register [<kit>|<kind>]` with where each stands today).
 
-Before anything is designed, steps 1 to 8; while it is built, the rest.
+All of it comes before anything is designed.
 
 1. **The programme comes first** ([place-programme](../../../docs/design/place-programme.md)): what its people,
    stories, services and law need of each building, room and street, exported to the kit repository's main before
@@ -55,7 +54,8 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
 2. **Find the row**: `python tools/register.py show <kit>` in the kit repository. The place's design says which
    families it is built from. A place with a kit of its own gets a row before any work starts: its look in one line, its
    family, branch, folders and places.
-   A row's `models` tells which game models are the kit's. After a row is added or changed on the kit repository's main,
+   A row's `models` tells which game models are the kit's. Its words (`own`, `lends`, a count in a sentence) are for a reader, never
+   read by code as a list: a fact that a tool needs gets a field of its own, and a check of a new field is changed with it in the same commit. After a row is added or changed on the kit repository's main,
    `python3 -m tools.newworld.place_designs kits` brings our copy level; a place that stands on a model no row owns
    fails its check.
 3. **The brief.** Write the brief from the place's design (the `made` part of its record: its
@@ -76,7 +76,7 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    stone, plaster, metal, reed, cloth and weather and the methods for joints, cranes, roofs and rooms
    (`docs/materials-and-methods.md` there), each given this place's own kind, colour, working and age; and the parts of
    its own family.
-6. **What is held is used**: every Hist tree, every loose thing, and any piece that already looks right. What no kit
+6. **What is held is used**: every Hist tree (`place-grounds`, Hist sap), every loose thing, and any piece that already looks right. What no kit
    gives and nobody has is made, as `docs/design/skyrim-asset-methods.md` (when a piece is worth making) decides,
    nothing Nordic in it.
 7. **Say what is its own and what it lends**: in the row's `own`, the finished landmark, the plan and the emblems that give
@@ -91,37 +91,38 @@ Before anything is designed, steps 1 to 8; while it is built, the rest.
    `kits/core/lite/rock.py` in the kit repository by `docs/design/skyrim-asset-methods.md`, for this country's stone,
    and in the same push give it a row of its own (kind `rocks`: picture, pieces, measured cost, how to take it, and the
    start of its models' names in `models`), so that the next place finds it.
-9. **Work in the order** of `docs/design/kit-approach.md`: the whole place coarse and walked, the list of its materials
-   and parts, each part on it with its general case beside it (Use, extend or make new, step 4), then all three levels raised together in rounds.
-10. **Compare it with its design** once the kit has laid the place out:
-   `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`.
-11. **A kit for a people, before any of its places is built**: `docs/identities/README.md` in the kit repository is the whole recipe. Its
+## How a session builds it
+
+1. **Work in the order** of `docs/design/kit-approach.md`: the whole place coarse and walked, the list of its materials
+   and parts, each part on it with its general case beside it, then all three levels raised together in rounds.
+   Once the kit has laid the place out, compare it with its design: `python3 -m tools.newworld.place_designs built <place> --mesh <place.obj>`.
+2. **Everything in it can be walked and touches what it hangs on.** A body of the player's size goes along every passage, through every door and up
+   and down every stair with headroom the whole way; staircases stand clear of each other; a window frame, a lamp, a shelf or a carving meets its wall.
+   It is settled in the kit's own part, so that every place built from it has it right.
+3. **Water is a kit of its own** (`water` in the register): how Skyrim does each kind is measured first, and its moving pieces are judged by their movement,
+   never by a still alone. Every other kit builds only what holds the water (a lip, a chute, a basin, a bank) and gives each spot a row in its `water.json`.
+4. **Books are never a building material.** No wall, hill or ceiling is made of them, whatever a study shows: they stand on shelves, and lie in drifts
+   or in heaps where a shelf gave way.
+5. **A kit for a people, before any of its places is built**: `docs/identities/README.md` in the kit repository is the whole recipe. Its
    builder reads every place of that people in full, writes the parts they ask for, and builds the fewest complete scenes, insides joined
    to outsides, that use most of those parts. Its kit folders and its show stand together in `folders` of its register row, or no check
-   reads the kit's own code. How far each people's kit is, what holds them back and how its sessions are started and directed:
-   `docs/identities/handover.md` there, read before any of them is started again.
-12. **Each round begins with the kit's own pictures, gone over square by square** by a fresh reader with `tools/ownlook.py` in the kit
-   repository, who is told nothing of what it should be and names what is badly made or placed (`docs/studies.md` there, "Look closely at
-   your own"). The builder chooses enough pictures that everything built is seen large once, and no more, and says why they are enough.
-   Each is also scored beside the study, 95 the bar. What a player walking by would see is wrong is cured before the next step, lesser
-   things are written down, and after a cure only the squares that changed are looked at again. The hand-over's check refuses a scene or
-   room without it.
-13. **Every render is then held against its study whole and square by square**, by a fresh reader with `tools/closeup.py` in the kit
-   repository: the study is cut in twelve squares, each square's thing is named, found in the kit's own picture wherever it stands, and the
-   two are compared enlarged (`docs/studies.md` there, "Hold your render against it"). It scores quality and detail, never likeness:
-   95 per cent of the study's over all is the bar, and what is odd in it or different on purpose is not counted. The tool writes the verdict, never
-   the builder, and the hand-over's check refuses a study no reader has gone over so. The lead who judges a hand-over opens the pairs too,
-   and asks whether each room is as full as its study. Two readers of one picture differ by 5 to 10 points, so a smaller change is no
-   change. What was cured after the last reading is read before anything more is built, and each round takes one room or scene and cures
-   its one plain fault, found at full size; small things added to every room at once raise nothing.
-14. `python tools/register.py check <kit>` passes before each push of the kit.
-15. **What others can use is sent the hour it works.** A builder decides its level by `docs/kits.md` in the kit repository: code, painters,
-   methods and checks go to its main with `python tools/shared.py send`, a family's parts stay in the family's folder, and what gives the place its
-   character stays its own. A step of a page or a skill that led a builder wrong is rewritten where it stands. The hand-over's check fails while
-   anything is held back. While kits are built the lead runs a **lesson keeper** (a `deliver` agent) about hourly: it reads
-   `tools/shared.py owed <branch>` and each `lessons.md`, joins two versions of one thing into one on main, proves that what stands comes out the same,
-   keeps an old address answering where a lane still calls it, and tells each branch in one comment which files to take. The
-   whole recipe is "How a lesson gets here" in `docs/materials-and-methods.md` there.
+   reads the kit's own code. How its sessions are started and directed: `docs/identities/handover.md` there.
+6. **Each round is judged in squares, twice** (`docs/studies.md` in the kit repository holds both readings whole):
+   - first the kit's own pictures, by a fresh reader with `tools/ownlook.py` who is told nothing of what they should show. There are enough pictures that
+     everything built is seen large once, and no more;
+   - then each render against its study, by a fresh reader with `tools/closeup.py`: the whole, and each of the study's twelve squares beside the
+     same thing in the render. The bar is 95 per cent of the study's quality and detail, never likeness.
+
+   What the kit's viewer makes of light, haze, mist, sky and water is no part of either reading. What a player walking by would see is wrong is cured
+   before the next step, the plainest fault first and where it is made; lesser things are written down. After a cure only the squares that changed are
+   read again, and what has passed is not. Two readers of one picture differ by 5 to 10 points, so a smaller change is no change. The tool writes the verdict,
+   and the hand-over's check refuses a scene or room without both readings.
+7. `python tools/register.py check <kit>` passes before each push of the kit.
+8. **What others can use is sent the hour it works**, by `docs/kits.md` there: code, painters, methods and checks go to its main with
+   `python tools/shared.py send`, a family's parts stay in the family's folder, and what gives the place its character stays its own. A step of a page or a skill
+   that led a builder wrong is rewritten where it stands. The hand-over's check fails while anything is held back. While kits are built the lead runs a
+   **lesson keeper** (a `deliver` agent) about hourly, by "How a lesson gets here" in `docs/materials-and-methods.md` there: it joins two versions of one thing into
+   one on main, proves that what stands comes out the same, and tells each branch in one comment which files to take.
 
 ## What the brief orders
 

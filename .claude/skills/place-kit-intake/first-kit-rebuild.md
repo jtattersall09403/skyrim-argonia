@@ -1,6 +1,6 @@
-# The first kit made whole for a place's first intake
+# The Blackwood kit made whole for a place's first intake
 
-Only the first kit (`kits/blackwood`: Gideon and its forts) is ever made whole on our machine, and only for a place's first intake: it reads
+Only this kit (`kits/blackwood`: Gideon and its forts) is ever made whole on our machine, and only for a place's first intake: it reads
 held things of the game's. Every later change is taken by [the intake](SKILL.md), After the kit changes.
 
 1. Clone the kit's branch beside the main checkout (`/home/ubuntu/codex-city-kit-builder`, never inside the repo) and read its

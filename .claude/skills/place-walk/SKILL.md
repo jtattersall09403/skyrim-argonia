@@ -522,6 +522,19 @@ written topics it reads.
    (a test, a place check, the studio drawing what the game draws), said in the hand-back, so the machine is used only for what the game alone
    can show.
 
+## A dungeon's puzzles and traps
+
+They are proven off the game first, as far as code can: the scripts compiled and read, the records read back, each puzzle's states run through on paper, every
+way measured by `reach`. What is left for the game is walked as a developer, never as a player: whether the dungeon is fun, fair or hard is the owner's to find.
+
+1. **Write each trial before the machine starts**: what to copy and take away again, the ids, and numbered steps of one act each (`coc` or
+   `player.moveto` to a mark that faces the thing, then E, a step onto a square, a `setpos`), each with the line of the log or the reading that proves it.
+   Give every moving part its own line in the Papyrus log.
+2. **Ask of each thing only whether it works.** Does the floor let the player fall through? Do the blades swing, and what health is left after? Does the chain
+   raise the water? Is it still so after a save and a load, when it is used twice at once, and when the player leaves by console in the middle?
+3. **No step needs precise timing.** A time is read from the log or from a film, and a blow is taken by standing in it.
+4. **Say beside each trial what the plainer version is** if it fails, and write what was seen under it, pass or fail, with the log and the stills.
+
 ## The tally
 
 Keep it honestly on the walk sheet: machine minutes, minutes per fault found and per fault closed, stills taken and

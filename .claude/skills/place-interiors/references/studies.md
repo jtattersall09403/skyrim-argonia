@@ -18,6 +18,10 @@ from it; one with no study of its own is brought to the detail of its kind's. A 
 - The image model is `google/nano-banana-3/edit`, by the fal tools and within the credit the owner gave: each image put up once (`upload_file` with
   `prepare_upload`, then `curl --upload-file` to the signed url), every view's prompt in one `submit_jobs`, read with one `wait_for_jobs`, each result
   fetched beside its prompt. Never one `run_model` an image: each answer costs about 20k tokens. Studies are working files outside the repository, never committed.
+- Judge each key overall view before anything is taken from it: is it great by the owner's taste, or only pleasant, and can it be built? One that
+  falls short is made again with its prompt changed at the fault, at most three times in all. After that it is dropped: you design that view
+  yourself, and make studies only of smaller parts of it, over stills of what is built. One that passed is never made again. Where the owner gave
+  art of his own for the place, that is the start and outranks every study.
 - Read each in enlarged tiles and write what it shows as relations, never as places (a generated picture bends the room): which group stands on which
   wall, what stands beside what and on what, what faces the door or the fire. Those relations go into the lists.
 - While the place is furnished a study is read only through those lists: a room is finished by its counts and the checks in code. At the place's end
@@ -26,5 +30,3 @@ from it; one with no study of its own is brought to the detail of its kind's. A 
   squares shows and where our still shows that thing, `pair <dir>` lays the two side by side enlarged, and the reader judges the whole and every
   pair. A view is done at 95 per cent of the study's quality and detail, over the whole and its squares. Likeness is not scored: what is odd in
   the study, or that we made otherwise on purpose, is not counted, with the reason. What falls short is cured as a fault of the sample is, and only its squares are read again.
-- Books: most of a full shelf is the shelf's own. Among them, in every room that has books, stand and lie real ones a player can take, each
-  chosen by title for that room (`kits/core/furnish/books.jsonl` in the kit repository lists them by title, sort and value), a variety.

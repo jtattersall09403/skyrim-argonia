@@ -7,8 +7,7 @@ description: A kit-built place's outside finished to run as Skyrim's towns run -
 
 The last part of step 2a of the place path ([place-system](../place-system/SKILL.md)), over the pieces `place-kit-intake` placed. How a
 kit is built cheap in the first place is [skyrim-asset-methods](../../../docs/design/skyrim-asset-methods.md); how a refused model goes
-back is `place-kit-session`, A fault goes back to the kit; the cure is made in the kit's own part, for every place that uses it, since no kit is
-made for one place alone (the same skill, "Use, extend or make new").
+back is `place-kit-session`, A fault goes back to the kit; the cure is made in the kit's own part, for every place that uses it.
 
 | # | Step | When |
 |---|---|---|
@@ -41,7 +40,7 @@ made for one place alone (the same skill, "Use, extend or make new").
 
 Run it for every place of the kit before the streets are joined: a street's joined model takes its glass from these.
 
-- **The first kit's lanterns.** `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the
+- **The Blackwood kit's lanterns** (Gideon and its forts). `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the
   glow Skyrim gives a lit window and sets Solitude's street light, brighter by night, at the glass of as many lanterns as can have one
   8.4 m (588 units) or more from the next. The glass is the kit's texture for it (`--glass`, Gideon's `amber`). It fails on a lantern left dark or two
   lights too near. The same run gives every house window its night, dark by day and full after dark: a glow picture made from the
@@ -67,7 +66,7 @@ block no longer draws what stands there, since its pieces are then drawn alone, 
 
 **A light kit** (its shade in its models' corners) is right-sized as made, so nothing of it is cut: seconds a place.
 
-**The first kit** has each part cut to the nearest spot a walker can see it from. A picture from a stand shows only what that stand
+**The Blackwood kit** has each part cut to the nearest spot a walker can see it from. A picture from a stand shows only what that stand
 sees, so the cut is proved by glances first and looked at second:
 
 1. `python -m tools.kits.economy.blocks <place> --squares <the changed ones> --out <folder>` makes the cut and changes nothing.
@@ -106,7 +105,7 @@ Into the square goes each plain static, and each plant and small tree our own co
 solid shape in it is cut to what a walker two metres off can tell. A thing that opens, burns, glows by the hour, is taken, has its picture swapped by its record, or
 sways because a builder or a hand planted it so, is drawn by itself, once for each of its materials, each time it is placed.
 
-A place that stands is cut further only when he asks (the ruling `P-triangle-cutting-stops-until-his-walk` in `docs/rulings-index.jsonl` says which wait on his walk). A place being made is made light as it goes.
+A place being made is made light as it goes. A place that stands is cut further only when the owner asks for it.
 
 A place comes out at its cost the first time, because each part is made light where it is made:
 

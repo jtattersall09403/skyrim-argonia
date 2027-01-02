@@ -14,8 +14,8 @@ game has already is composed, not rebuilt. In a worktree of the kit repository o
    piece standing deep. Set the level by the gate: measure the clear height under its arch.
 2. **Square to the world** where you can. An outdoor space drawn about axes of its own (`turn` in its room.json) is squared by the
    placing itself; in it, each thing stands by a spot or by another thing, never against a wall by the compass.
-3. **A piece made only for what no held piece does**, and then for its general case, in the kit it belongs to: no kit is made for one
-   place alone ([place-kit-session](../place-kit-session/SKILL.md), "Use, extend or make new"). Its maker script stands beside the composition, its base is one row of the
+3. **A piece made only for what no held piece does**, and then in the kit it belongs to
+   ([place-kit-session](../place-kit-session/SKILL.md), "Use, extend or make new"). Its maker script stands beside the composition, its base is one row of the
    place's file under `newworld/sources/own/kit_statics/`, and its docstring says what was tried.
 4. **Taken in** by `place-kit-intake`, Placements, with `--sections` as the composition's own name.
 5. **A level pad of ground** (`land.jsonl`) under each corner that will be furnished, before it is furnished.
